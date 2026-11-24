@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "source_base_commit": "4f57a1ead3f0465e62e54229fbfd0a92a970d6ab",
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_profile": false,
+  "new_throughput": false,
+  "model_inference": false,
+  "production_default_changed": false,
+  "candidate_implemented": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "goal_complete": false,
+  "real_mask_records": 48,
+  "synthetic_cases": 168,
+  "invalid_geometry_refusals": 8,
+  "independent_counterexample": true,
+  "native_work_matches_qualified_GPU_counters": true,
+  "current_selected_profile_traces": 3,
+  "unclassified_dispatches": 0,
+  "phase_totals_match_frozen_review": true,
+  "phase_ledgers_close": true,
+  "selected_captured_sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28",
+  "masked_row_tiles": [
+    {
+      "depth": 8192,
+      "records": 12,
+      "row_tiles_per_KV": 4327938,
+      "fully_masked_row_tiles_per_KV": 112403,
+      "fully_masked_row_tile_percent": 2.597149034944586,
+      "QK_only_total_WMMA_delta_percent": -1.298574517472293,
+      "QK_and_PV_total_WMMA_delta_percent": -2.597149034944586,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_QK_only_delta_percent": -1.8227935586426152,
+      "maximum_per_call_QK_only_delta_percent": -0.3590483817282437
+    },
+    {
+      "depth": 32768,
+      "records": 12,
+      "row_tiles_per_KV": 6015246,
+      "fully_masked_row_tiles_per_KV": 369633,
+      "fully_masked_row_tile_percent": 6.144935718339699,
+      "QK_only_total_WMMA_delta_percent": -3.0724678591698495,
+      "QK_and_PV_total_WMMA_delta_percent": -6.144935718339699,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_QK_only_delta_percent": -4.803460813489175,
+      "maximum_per_call_QK_only_delta_percent": -0.9576394846638363
+    },
+    {
+      "depth": 131072,
+      "records": 12,
+      "row_tiles_per_KV": 6263778,
+      "fully_masked_row_tiles_per_KV": 419773,
+      "fully_masked_row_tile_percent": 6.701594469024924,
+      "QK_only_total_WMMA_delta_percent": -3.350797234512462,
+      "QK_and_PV_total_WMMA_delta_percent": -6.701594469024924,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_QK_only_delta_percent": -5.0552187904251795,
+      "maximum_per_call_QK_only_delta_percent": -1.2778223529761374
+    },
+    {
+      "depth": 262144,
+      "records": 12,
+      "row_tiles_per_KV": 6157341,
+      "fully_masked_row_tiles_per_KV": 421547,
+      "fully_masked_row_tile_percent": 6.8462506786614545,
+      "QK_only_total_WMMA_delta_percent": -3.4231253393307273,
+      "QK_and_PV_total_WMMA_delta_percent": -6.8462506786614545,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_QK_only_delta_percent": -5.294855776771758,
+      "maximum_per_call_QK_only_delta_percent": -1.5211185500145736
+    }
+  ],
+  "physical_DRAM_traffic_measured": false,
+  "physical_DRAM_ceiling_measured": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "2a28a2361aef7e2eb4afa6bf56371d42f65f25afc8e8f2f9acff6052afcd11a2",
+    "tools/qualification/attention_tile_work.py": "1bb74114dfc140b13270145462f2a095faf05ce6bbb96b86e2b7578c79fe0d9f",
+    "tools/qualification/test-attention-tile-work.py": "8850f901a8dba8ed3c4182bdff2515c3fef67093b583b110da9386344f9360da"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r432-attention-native-tile-work",
+  "evidence_sha256": {
+    "audit.json": "9a4095a81b8840e382876bc93dde30069719143055bd30d517132d35c464b95a",
+    "work.csv": "35e8c7db6d3f795b707b9ade5fb78eaaa737935ae6cc44b6d4b3a8428f241d2c",
+    "current-stages.json": "72758e8a507de095ddc732fca94648ee9baa28bee3acf86eaa4cfb0cd03ac755",
+    "CURRENT-PHASES.csv": "2d4ac6efa7d5ceecf7ca29f3bda026e6f993fabc21bfcdc270374718c425d46b",
+    "CURRENT-STAGES.csv": "6287a090504c18c3c600dbadbc68adf25d8fc0d0b5b40101cd579a582b43aa75",
+    "CURRENT-KERNELS.csv": "a9e275075f542e59da140bd5059a258f86aaad2d379e8c20b70e475f2cfbeb43",
+    "commands.json": "024880fd0afdc63019445f3ac45a014143e93434a7d72fbc6eb5853f056c09d4",
+    "analyze.py": "3ed439900bcce7a0bdf8e7edbcf3cd2024e1d124a53f93946b708bc7975b7de7",
+    "current-stages.py": "d4ebfc4d86dddb7d8339a0254a038a29270d41ef27b76af0f9faa4d8edf99c1c",
+    "thermal/result.json": "0aed398a12a53a097ef75b3b71d7051b772d2170b380ed1037d3087d636b936b",
+    "stages-thermal/result.json": "5a28748714f860cb83574d768a5a42dbf08fe8cfb0103999f4ae776ec9982097"
+  },
+  "report_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-TILE-WORK-R432.csv": "35e8c7db6d3f795b707b9ade5fb78eaaa737935ae6cc44b6d4b3a8428f241d2c",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGES-R432.csv": "6287a090504c18c3c600dbadbc68adf25d8fc0d0b5b40101cd579a582b43aa75",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PHASES-R432.csv": "2d4ac6efa7d5ceecf7ca29f3bda026e6f993fabc21bfcdc270374718c425d46b",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-TILE-WORK-R432.md": "b6c2bb329d059c3227d779f20c843b0418403d0c3081bd07f46c52e21daa2b0b"
+  },
+  "remaining": [
+    "Price one exact-shape routed Q2/HC/AR-Q8 hypothesis and its actual caller",
+    "Audit prior negative variants in their recorded scope",
+    "CPU/static, numerical and complete-operator qualification before model/default changes"
+  ]
+}

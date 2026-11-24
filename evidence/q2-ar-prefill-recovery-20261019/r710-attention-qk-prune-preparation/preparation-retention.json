@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "retained_compiler_and_test_sources": {
+    "compile-commands.json": {
+      "source": "build/attention-qk-prune-r710/compile_commands.json",
+      "sha256": "e949aafe7b568ce18b3b16f10632949ea79bf371da9fc7fa78376fb33f316462"
+    },
+    "actual-CTest.log": {
+      "source": "build/attention-qk-prune-r710/Testing/Temporary/LastTest.log",
+      "sha256": "026868959cccd7106265c3d1018f4097784f390afab16feba64fd9f69eb0db71"
+    }
+  },
+  "numerical_binaries_excluded_from_Git": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/original-images/co00.hsaco",
+      "sha256": "8397562ead4b333accb6988ddda362ecb503d7847313020f881928b5ed058bd0",
+      "bytes": 604392,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/original-images-r2/co00.hsaco",
+      "sha256": "8397562ead4b333accb6988ddda362ecb503d7847313020f881928b5ed058bd0",
+      "bytes": 604392,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/prune-images/co00.hsaco",
+      "sha256": "1288b409f1559fae7a97bd53a0cc9bfde33dad137210655760a5f1bf55cc9e17",
+      "bytes": 221696,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/prune-images-r2/co00.hsaco",
+      "sha256": "b6bfe331df1a51d808c8dab1fb414d1b0b485ffcfabbb5f82d74536c5a8739b0",
+      "bytes": 223808,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/selected-attention.hip.o",
+      "sha256": "6ec31f1369f68d46c189ab2a3ddcf21126c0da1d46090edef9dccc981024472b",
+      "bytes": 693744,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/selected-images/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/selected-images-r2/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904,
+      "retained_locally": true
+    }
+  ],
+  "local_raw_deleted": false,
+  "lossless_frozen_text_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/tests-r2-thermal/command.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/tests-r2-thermal/command.log.raw.json",
+      "sha256": "1fce85b11fa90fde1dafe27009288566b0bca70978961338620583801f3b5e4f"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/tests-thermal/command.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/tests-thermal/command.log.raw.json",
+      "sha256": "8fb30c57492a9e740bc178a02b62de30923df66cd9825e9e759a40450048ee5a"
+    }
+  ],
+  "original_bytes_unchanged": true,
+  "model_PP_TG_measured": false,
+  "operator_GPU_timing_measured": false,
+  "future_grant": false
+}

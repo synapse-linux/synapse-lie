@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-01T00:56:10.179145+00:00",
+  "pid": 2922158,
+  "start_ticks": 51421596,
+  "reason": "Actual source dependency requires publication verification before family attribution; old CPU wait has no completed stages",
+  "owned_CPU_worker_only": true,
+  "GPU_launcher_not_signalled": true,
+  "no_model_restart": true,
+  "signal": "SIGINT"
+}

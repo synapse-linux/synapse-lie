@@ -1,0 +1,1 @@
+{"label": "lie-q2-attention-wave-model256k-20261031-r641", "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

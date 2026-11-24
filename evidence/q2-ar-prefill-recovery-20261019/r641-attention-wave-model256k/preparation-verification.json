@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "frozen_plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+  "checked_inputs": {
+    "binding.json": "424d8cade8f41dc7332648e6560a93b7773163b887f871d115780452460ce4d4",
+    "core-case.py": "02e05f50ccbe50330849ab4235557434167a13b10c5624dd0fa0b84d81d54e2d",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51",
+    "expected-parent.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "profile-review.py": "df5e83a4f2a6ee4ba9003f70891709b5425bb1bb98a237e09efd9fcce6a8d0d9",
+    "qwen-bench": "d109a8b8bd5fb0337a6f8c23e4e8a2307ab829e1aac041f5b92be86dae9f0c76",
+    "reference-frontiers.json": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+    "review.py": "62c6dc2ca3b41c13fa7a15bf4f26163ca42f65a1d1f21dfbd1440bb239ab87df",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "method_receipts": {
+    "method-checks.json": "d5532aae33764209a5aa03124d1147b90c8a8ab4124a591df74469f19251237a",
+    "freeze-controls.json": "2bba5177bee373dbde1a545da5cba5766df470c4315398bb45f2dd0cbae16e87"
+  },
+  "GPU_benchmark_still_active": true,
+  "final_result_claimed": false,
+  "source_after_admission_unchanged": true,
+  "postprocessing_new_source_is_not_remote_control": true
+}

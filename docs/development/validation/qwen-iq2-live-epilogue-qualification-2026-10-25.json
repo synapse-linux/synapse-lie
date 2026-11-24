@@ -1,0 +1,262 @@
+{
+  "schema": "synapse-lie.iq2-live-epilogue-qualification.v1",
+  "status": "experiment-closed-both-widths-negative",
+  "windows": [
+    {
+      "run": "lie-q2-iq2-live-epilogue64-20261025-r339b",
+      "plan_sha256": "1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc",
+      "tile_rows": 64,
+      "verification": {
+        "passed": true,
+        "local_artifact_hashes_verified": 27,
+        "artifact_hashes_verified": 28,
+        "raw_arrays_retained_remote": true,
+        "raw_arrays_collected_locally": false,
+        "full_array_CPU_replay": true,
+        "actual_launch_exit": 0,
+        "external_passed": true,
+        "strong_sha256": "9dd1481e361105dd479449c0757ddb0d531bfc998003d8e19d62cd1caa2a4524",
+        "release_sha256": "fb322057d89b945b0e73fde04c5efa139611c9177c3e58abeaebadef24d51c71",
+        "quality_assessed": false,
+        "performance_assessed": true,
+        "error": null
+      },
+      "admission": {
+        "at": "2026-10-25T03:37:15.588704+00:00",
+        "lease_policy": "owner-waived-five-fds",
+        "plan_sha256": "1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc",
+        "preflight_exits": {
+          "fixture": 0
+        },
+        "supervisor_pid": 72193,
+        "supervisor_start_ticks": 30060483
+      },
+      "released_at": "2026-10-25T03:37:38.180144+00:00",
+      "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r339b-iq2-live-epilogue64",
+      "review_sha256": "f43e9daf491dc83ce9b609a6846173d4ec2013ca2258bed5cf04316346d57dd1",
+      "independent_replay_sha256": "5eb6a81bd54b879c71314cb2231b9f41e79341b1f973a452bb12f56ab238383f",
+      "external_check_sha256": "31ad1130bd401d42c5e6b6d91a2697f244ef561f59a0fb93ea6d87f68632bc3c",
+      "timing": {
+        "6": {
+          "native_ms": 5.589698018231666,
+          "candidate_ms": 5.638051135416667,
+          "latency_delta_pct": 0.8650398827859673,
+          "favorable_pairs": 1
+        },
+        "7": {
+          "native_ms": 4.674324265626667,
+          "candidate_ms": 4.721463609376666,
+          "latency_delta_pct": 1.0084739755144012,
+          "favorable_pairs": 0
+        }
+      },
+      "qualified_counts": {
+        "cases": 30,
+        "full_array_pairs": 30,
+        "unique_archived_full_pairs": 14,
+        "explicit_exact_full_array_references": 16,
+        "fp64_witnesses": 960,
+        "graph_replays": 3,
+        "refusals": 110,
+        "complete_compared_bytes_per_arm": 832828400,
+        "unique_archived_bytes_per_arm": 95914864
+      },
+      "actual_loaded_codeobjects": {
+        "parent": {
+          "expected_codeobject_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "expected_codeobject_bytes": 2173352,
+          "actual_storage_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "actual_storage_bytes": 2173352,
+          "actual_storage_suffix_bytes": 0
+        },
+        "candidate": {
+          "expected_codeobject_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+          "expected_codeobject_bytes": 93720,
+          "actual_storage_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+          "actual_storage_bytes": 93720,
+          "actual_storage_suffix_bytes": 0
+        }
+      },
+      "exact_captured_projection_symbols": true,
+      "graph_changed_inputs_independently_checked": true,
+      "method_rejections": 29,
+      "adapter_rejections": 12,
+      "whole_image_rejections": 8,
+      "normal_admission": false,
+      "decision": "Private/OFF; complete operator regresses in both measured cohorts"
+    },
+    {
+      "run": "lie-q2-iq2-live-epilogue128-20261025-r340",
+      "plan_sha256": "e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb",
+      "tile_rows": 128,
+      "verification": {
+        "passed": true,
+        "local_artifact_hashes_verified": 27,
+        "artifact_hashes_verified": 28,
+        "raw_arrays_retained_remote": true,
+        "raw_arrays_collected_locally": false,
+        "full_array_CPU_replay": true,
+        "actual_launch_exit": 0,
+        "external_passed": true,
+        "strong_sha256": "cd11b96505400689e13448678031b0753966322115354659a7d2d95c211498dd",
+        "release_sha256": "9dc79419b1e1b2bd42bf98f94ae0c29c067252b0b76238aa09ddbfd1cb9b9232",
+        "quality_assessed": false,
+        "performance_assessed": true,
+        "error": null
+      },
+      "admission": {
+        "at": "2026-10-25T03:42:40.761421+00:00",
+        "lease_policy": "owner-waived-five-fds",
+        "plan_sha256": "e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb",
+        "preflight_exits": {
+          "fixture": 0
+        },
+        "supervisor_pid": 72344,
+        "supervisor_start_ticks": 30092188
+      },
+      "released_at": "2026-10-25T03:42:59.838020+00:00",
+      "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r340-iq2-live-epilogue128",
+      "review_sha256": "e0bb66c01c3f60be40e59a7c962209ce35fa95313a4053e44aaab77b7da43a52",
+      "independent_replay_sha256": "880ce05c9455b95347a5ab509db6792e5b0015b018b44975cdfeb848f18b4682",
+      "external_check_sha256": "a8bfa6115ce62ef31493bb85d6a9e449f612779143eecef2864e16a2435857e9",
+      "timing": {
+        "6": {
+          "native_ms": 3.86992228125,
+          "candidate_ms": 3.9333529479166667,
+          "latency_delta_pct": 1.6390682307495297,
+          "favorable_pairs": 0
+        },
+        "7": {
+          "native_ms": 3.1936437812516663,
+          "candidate_ms": 3.2437636536450003,
+          "latency_delta_pct": 1.5693632673613678,
+          "favorable_pairs": 0
+        }
+      },
+      "qualified_counts": {
+        "cases": 30,
+        "full_array_pairs": 30,
+        "unique_archived_full_pairs": 14,
+        "explicit_exact_full_array_references": 16,
+        "fp64_witnesses": 960,
+        "graph_replays": 3,
+        "refusals": 110,
+        "complete_compared_bytes_per_arm": 832828400,
+        "unique_archived_bytes_per_arm": 95914864
+      },
+      "actual_loaded_codeobjects": {
+        "parent": {
+          "expected_codeobject_sha256": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+          "expected_codeobject_bytes": 130184,
+          "actual_storage_sha256": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+          "actual_storage_bytes": 130184,
+          "actual_storage_suffix_bytes": 0
+        },
+        "candidate": {
+          "expected_codeobject_sha256": "a08b546601cf7e0e9c6b5c4e0b2cd7d80fc15c164d0170806b2bd9713102b67f",
+          "expected_codeobject_bytes": 133888,
+          "actual_storage_sha256": "a08b546601cf7e0e9c6b5c4e0b2cd7d80fc15c164d0170806b2bd9713102b67f",
+          "actual_storage_bytes": 133888,
+          "actual_storage_suffix_bytes": 0
+        }
+      },
+      "exact_captured_projection_symbols": true,
+      "graph_changed_inputs_independently_checked": true,
+      "method_rejections": 29,
+      "adapter_rejections": 12,
+      "whole_image_rejections": 8,
+      "normal_admission": false,
+      "decision": "Private/OFF; complete operator regresses in both measured cohorts"
+    }
+  ],
+  "initial_failed_attempt": {
+    "run": "lie-q2-iq2-live-epilogue64-20261025-r339",
+    "plan_sha256": "f659d6f25c514e821218a0574ab8c4663a2b4320fea3c2f1e0449cad69e261d6",
+    "verification": {
+      "passed": false,
+      "local_artifact_hashes_verified": 21,
+      "artifact_hashes_verified": 21,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": false,
+      "actual_launch_exit": 1,
+      "external_passed": true,
+      "strong_sha256": "16a260ba43b4fa831768be17f159b2879b01e183e996b2cdcadd3d7815136d48",
+      "release_sha256": "8b580fc5465af177e21ddf8be0ff09a5efc89385151b0a847aede156d581aaa9",
+      "quality_assessed": false,
+      "performance_assessed": false,
+      "error": "RuntimeError('case 0/fixture exited 1')"
+    },
+    "expected_image_diagnosis": {
+      "passed": true,
+      "scope": "Static post-failure binding diagnosis; not recovered actual-loaded proof",
+      "roles": [
+        {
+          "role": "parent",
+          "expected_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "actual_linked_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "whole_image_matches": true,
+          "qualified_function_body_matches": true,
+          "actual_image_path": "evidence/q2-ar-prefill-recovery-20261019/r339-iq2-live-epilogue64/post-failure-linked-images/co00.hsaco",
+          "expected_image_bytes": 2173352,
+          "actual_image_bytes": 2173352
+        },
+        {
+          "role": "candidate",
+          "expected_sha256": "11547d8e17d9140b789d47550d9a765afdb5883bc784717d27aa36020553b3a6",
+          "actual_linked_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+          "whole_image_matches": false,
+          "qualified_function_body_matches": true,
+          "actual_image_path": "evidence/q2-ar-prefill-recovery-20261019/r339-iq2-live-epilogue64/post-failure-linked-images/co02.hsaco",
+          "expected_image_bytes": 93720,
+          "actual_image_bytes": 93720
+        }
+      ],
+      "kernel_source_or_arithmetic_changed": false,
+      "root_cause": "Expected candidate image came from the earlier pre-header-rebuild resource path, while the qualifier linked the final source-bound object. Only function/metadata equality had been checked between those two versions; whole image identity had not been checked for the copied role files.",
+      "fresh_corrected_window_required": true
+    },
+    "section_differences": {
+      "different_sections": [
+        ".dynamic",
+        ".dynstr",
+        ".gnu.hash",
+        ".hash",
+        ".strtab",
+        ".symtab"
+      ],
+      "text_identical": true,
+      "rodata_identical": true,
+      "scope": "Static artifact diagnosis only, no recovered runtime proof"
+    },
+    "raw_timing_samples_retained": 16,
+    "used_for_qualified_performance": false,
+    "files_and_exit_codes_unchanged": true
+  },
+  "normal_product": "R334/R335 unchanged; this campaign performs no new full-model benchmark",
+  "normal_default_changed": false,
+  "model_inference": false,
+  "model_quality_assessed": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "ordinary_AR_guard_R335_open": true,
+  "MTP_optimization_paused": true,
+  "hypothesis": "Omit only wholly dead16 paired epilogue scatter/barriers; preserve original numerical arithmetic, live barriers, selected per-width native/direct commits and ABI.",
+  "interpretation": "The source work bound is real, but these two private instances regress complete-operator timing. More VGPR/instructions are static observations, not an identified slowdown cause. No global algorithm veto, physical bandwidth/occupancy verdict or context cutoff follows.",
+  "next": "Audit actual paired gate/up fragment delivery and reuse under existing P02 before proposing another kernel; do not repeat dead-epilogue pruning as a new finding.",
+  "source_and_build_record": "docs/development/validation/qwen-iq2-live-epilogue-preparation-2026-10-25.json",
+  "complete_samples": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-SAMPLES.csv",
+  "failed_samples": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-FAILED-ATTEMPT-SAMPLES.csv",
+  "whole_image_gate": "tools/qualification/hip_codeobjects.py::verify_expected_codeobjects",
+  "whole_image_gate_sha256": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+  "whole_image_controls": "tools/qualification/test-expected-codeobjects.py",
+  "whole_image_controls_sha256": "7db62b96f422b7dfd2c81524ee212bb0b14ca0850a81db45e1b38f03930b5e09",
+  "synthetic_distribution_scope": {
+    "input_row_pool": 2048,
+    "uniform_routed_output_slots": 20480,
+    "nonuniform_routed_output_slots": 15476,
+    "not_two_canonical_model_requests": true,
+    "no_exact_model_live_count_histogram_claim": true
+  }
+}

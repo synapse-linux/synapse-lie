@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "decision": "PRIVATE_OPTION_NOT_RETAINED_BY_FROZEN_PP_RULE",
+  "retain_for_full_context": false,
+  "normal_promotion_blocked_by_AR_guard": false,
+  "normal_promotion": false,
+  "selected_normal_build": "build/ssm-grid4-normal-r654",
+  "selected_normal_changed": false,
+  "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
+  "aggregate": {
+    "PP": {
+      "control_tps": 1616.450135832291,
+      "candidate_tps": 1616.9597862134724,
+      "delta_percent": 0.03152898873177712
+    },
+    "AR": {
+      "control_tps": 27.745889022745857,
+      "candidate_tps": 27.764771018914058,
+      "delta_percent": 0.06805331107870849
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1710.9364490145492,
+        "AR": 27.74294002335779
+      },
+      "candidate": {
+        "PP": 1712.3545011471106,
+        "AR": 27.763439452500922
+      },
+      "PP_delta_percent": 0.08288163674214921,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.0738906155074881,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1606.1658416620264,
+        "AR": 27.727902228687277
+      },
+      "candidate": {
+        "PP": 1606.9130125934228,
+        "AR": 27.757788272806206
+      },
+      "PP_delta_percent": 0.04651891554505738,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.10778328584846175,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1579.6210740486947,
+        "AR": 27.77212122107562
+      },
+      "candidate": {
+        "PP": 1578.8688157210843,
+        "AR": 27.789642706850746
+      },
+      "PP_delta_percent": -0.04762270774739674,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": 0.06309019622825485,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1576.245199795092,
+        "AR": 27.740630373691623
+      },
+      "candidate": {
+        "PP": 1577.0109837794737,
+        "AR": 27.748247563408523
+      },
+      "PP_delta_percent": 0.04858279565140844,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.02745860355113372,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "order_pair_delta_percent": {
+    "PP": {
+      "a": -0.0944779649335814,
+      "b": 0.15772303441750068
+    },
+    "AR": {
+      "a": -0.047200565512650616,
+      "b": 0.18342366809660504
+    }
+  },
+  "all_samples_preserved": true,
+  "excluded_samples": 0,
+  "actual_model_test": true,
+  "quality_assessed": false,
+  "full_context_tested": false,
+  "MTP_optimization_paused": true,
+  "native_IQ2_wide_profile_calls": 192,
+  "private_IQ2_wide_profile_calls": 192,
+  "native_IQ2_tail_calls_per_profile": 192,
+  "HC_preparation_preserved_both": true,
+  "artifact_hashes_verified": 147,
+  "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
+  "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
+  "released_at": "2026-10-31T19:00:03.498038+00:00",
+  "exact_CPU_replay": true,
+  "external_retirement_passed": true,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "postprocessing_added_after_freeze": true,
+  "postprocessing_changed_frozen_workload": false,
+  "CPU_peak_C": 79.0,
+  "GPU_peak_C": 78.0
+}

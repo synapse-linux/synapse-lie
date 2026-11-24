@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "actual_C17_runtime": true,
+  "normal_compile_exit": 0,
+  "normal_run_exit": 0,
+  "sanitized_compile_exit": 0,
+  "initial_sanitized_run_exit": 1,
+  "initial_failure": "LSan sandbox ptrace limitation; retained",
+  "same_sanitized_binary_untraced_exit": 0,
+  "LeakSanitizer_enabled": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false
+}

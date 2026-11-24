@@ -1,0 +1,8 @@
+{
+  "original_actual_exit_code": 1,
+  "original_source_sha256": "f72484b889d25877ac67f625d73af89461fdd212c2e169642f6b7cf55e272316",
+  "reason": "Raw 64-byte descriptors include a module-relative code entry displacement. Exact native function bytes and full metadata already match; compare all descriptor resource bytes and independently resolve each displacement to its ELF function.",
+  "original_thermal_log": "audit-thermal/command.log",
+  "numerical_source_or_binary_changed": false,
+  "new_GPU_work": false
+}

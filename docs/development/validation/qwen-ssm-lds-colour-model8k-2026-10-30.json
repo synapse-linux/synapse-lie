@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+  "private_shared_model_functional_gate_passed": true,
+  "composition_matched_model_gate_passed": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1605.3605089727062,
+      "candidate_tps": 1612.1978687651626,
+      "delta_percent": 0.4259080595443221
+    },
+    "AR": {
+      "control_tps": 27.7585922622805,
+      "candidate_tps": 27.74043277324973,
+      "delta_percent": -0.0654193442491291
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.398974349281378,
+      "b": 0.45284365754765243
+    },
+    "AR": {
+      "a": -0.2140428704756392,
+      "b": 0.08352367980501985
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1698.9601825706263,
+        "AR": 27.755609102339204
+      },
+      "candidate": {
+        "PP": 1705.8212524141052,
+        "AR": 27.73013092263
+      },
+      "PP_delta_percent": 0.40383935502819046,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.0917947057665458,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1596.66278766486,
+        "AR": 27.756485183469863
+      },
+      "candidate": {
+        "PP": 1600.2398459484104,
+        "AR": 27.746298518269015
+      },
+      "PP_delta_percent": 0.22403342215935318,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.03670012659569011,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1568.9629471967523,
+        "AR": 27.759757258454798
+      },
+      "candidate": {
+        "PP": 1576.9601289559146,
+        "AR": 27.744081062031807
+      },
+      "PP_delta_percent": 0.5097113206816495,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.056470942008024494,
+      "AR_positive_pairs": 0
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1563.9983709842006,
+        "AR": 27.76251858961571
+      },
+      "candidate": {
+        "PP": 1572.7737220837498,
+        "AR": 27.741226159734225
+      },
+      "PP_delta_percent": 0.5610844143032478,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.07669487843026124,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1605.7349041636273,
+      "AR": 27.770119719797293
+    },
+    "candidate-a": {
+      "PP": 1612.141374548698,
+      "AR": 27.710679758414518
+    },
+    "candidate-b": {
+      "PP": 1612.2543669412162,
+      "AR": 27.77024974850794
+    },
+    "control-b": {
+      "PP": 1604.9862883300043,
+      "AR": 27.747074370955083
+    }
+  },
+  "all_candidate_whole_curve_PP_samples_above_all_controls": true,
+  "all_cell_PP_noninferiority_proven": false,
+  "all_samples_preserved": true,
+  "excluded_samples": 0,
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "ordinary_AR_dispatch_changed": false,
+  "profile_operator_delta_ns": -101679,
+  "profile_span_delta_ns": 13560989,
+  "profile_kernel_delta_ns": 10936509,
+  "profile_timing_is_not_throughput": true,
+  "causal_resource_explanation_established": false,
+  "CPU_peak_C": 82.25,
+  "GPU_peak_C": 77.0,
+  "selected_normal_changed": false,
+  "selection_decision_pending": true,
+  "quality_assessed": false,
+  "future_grant": false,
+  "schema": "lie.qwen.ssm-lds-colour.model8k.v1",
+  "label": "lie-ssm-lds-colour-model8k-20261030-r622",
+  "decision": {
+    "model_PP_benefit_consistent_across_order_pairs": true,
+    "small_component_positive_retained": true,
+    "aggregate_positive_retained": true,
+    "arbitrary_gain_floor": null,
+    "normal_default_promoted": false,
+    "context_cutoff_fitted_post_hoc": false,
+    "unchanged_short_retry_planned": false,
+    "ordinary_AR_dispatch_changed": false,
+    "causal_AR_change_established": false,
+    "reason": "Matched PP aggregate and both whole-curve order pairs improve; retain for the full256K curve before any normal/context-specific admission.",
+    "next": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused."
+  },
+  "actual_GPU_test": true,
+  "actual_original_model_test": true,
+  "actual_model_launch_verified": true,
+  "actual_candidate_profile_calls": 144,
+  "numerical_kernel_recompiled": false,
+  "exact_R620_R621_module": true,
+  "same_binary_OFF_ON": true,
+  "shared_C17_selector": true,
+  "shared_bench_server_captured_fatbin": true,
+  "original_model_physical_IDs_and_full_reference_output_IDs_verified": true,
+  "new_precision_narrowing": false,
+  "source_sha256": {
+    "cmake/qwen-matrix.cmake": "d74c52bf9525561ca6b0db5b464e12567f11222c321b02cf0db408eca3c0189a",
+    "include/lie/qwen_ssm_component.h": "7728bf3ecc94d4beae54a2ab2404ca93565f9589aa04bf78dc1fd369e712cd6a",
+    "include/lie/qwen_ssm_tap_cache.h": "b8e2ea129e9073dc642d84b3e43c8006aa95b83586d149a4eba00b08df5258bf",
+    "src/models/qwen_ssm_component.c": "53e765c77097d3e1a54c993e8056a70aab046262f48884409301d482d50e5a0e",
+    "src/models/qwen_ssm_tap_cache.c": "be127e8d31fbd3d9e0524e33f63c90d0d3fdc03b31e397f7c903fba78ce44324",
+    "tools/qualification/ssm-lds-colour-model-entry.cpp": "d14505fd444a5a2948db3a9ffb5775397391b617845f151b2255e97137565764",
+    "tools/qualification/ssm-lds-colour-probe.h": "cefaace26d2827889eabdca7a115180331f1f90198217a27bc33b46cfc8d9f02",
+    "tools/qualification/ssm_tap_cache_model/CMakeLists.txt": "b05c055d30753354fce7ef533a08af9c24edaf2fca5e47db1b152144edfa4272",
+    "tools/qualification/test-ssm-tap-cache-model-entry.cpp": "e3815a84e794aa5c346a00f6a8c890e80c839440942a40a5df02f3c870dac3b5"
+  },
+  "source_commit": "4d4db268b2597fc5f6ac6b97b5d7fe67041b49f2",
+  "admission": {
+    "at": "2026-10-30T16:12:55.454200+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 174169,
+    "supervisor_start_ticks": 77793854
+  },
+  "released_at": "2026-10-30T16:17:04.747620+00:00",
+  "strong_sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+  "release_sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+  "artifact_hashes_verified": 148,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 256.7586137779872,
+    "identity": {
+      "pid": 1303597,
+      "start_ticks": 39824804
+    },
+    "heartbeats": 13,
+    "future_grant": false
+  },
+  "method_negative_controls": 205,
+  "invalid_fresh_states_rejected": 31,
+  "CPU_CTests": 20,
+  "ASan_UBSan_LSan": true,
+  "actual_command_exits": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "frozen_review_actual_exit": 0,
+  "preflight_actual_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "model_payload_hashed": false,
+  "foreign_cleanup": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false
+}

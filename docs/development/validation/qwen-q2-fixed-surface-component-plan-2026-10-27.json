@@ -1,0 +1,32 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-component-plan.v1",
+  "state": "FROZEN_NOT_ADMITTED",
+  "label": "lie-q2-fixed-surface-20261027-r447",
+  "plan_sha256": "672fc6f170e8d8effb5bf12cd06efe69bc80d598afd10b261855c74879c1a41d",
+  "plan": "evidence/q2-ar-prefill-recovery-20261019/r447-q2-fixed-surface-component/window-plan.json",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447-PLAN.md",
+  "GPU_started": false,
+  "method_refusals": 57,
+  "fresh_state_refusals": 16,
+  "actual_graph_arguments": {
+    "parent": 12,
+    "candidate": 7
+  },
+  "source_receipt": "docs/development/validation/qwen-q2-fixed-surface-preparation-2026-10-27.json",
+  "source_receipt_sha256": "c3eeda667d1507db98717503c7121c7b4fb9c468f26985ae90f2d862cffcca17",
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q2-palette-stage-20261027-r445",
+    "plan_sha256": "5e83c38837932316a8a1aa83af358753c30d9cef9f107e3c4c4419125edae00f",
+    "release_sha256": "d79d543326a01f60dfc58c720169b61ed2904ad0d93682a2ff5f7c9a40200314",
+    "strong_sha256": "8215cc4d30b977c4020208adafb67b97651c5369ae888576a4241943b86ca015",
+    "workload_passed": true
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "normal_default_changed": false,
+  "model_inference": false,
+  "MTP_optimization_paused": true
+}

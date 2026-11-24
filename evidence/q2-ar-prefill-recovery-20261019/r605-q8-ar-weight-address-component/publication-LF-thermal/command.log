@@ -1,0 +1,1 @@
+{"passed": true, "actual_GPU_result": true, "timing": {"16384": {"native_ms": 0.19158397786458334, "candidate_ms": 0.19471540069444446, "latency_percent": 1.6344909761057957}, "13312": {"native_ms": 0.15662661857638888, "candidate_ms": 0.15886349895833335, "latency_percent": 1.4281610637297382}}, "selected": "R584", "candidate": "OFF"}

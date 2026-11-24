@@ -1,0 +1,125 @@
+Start testing: Nov 05 12:24 CET
+----------------------------------------------------------
+1/7 Testing: attention_chunk2048_reader_normal
+1/7 Test: attention_chunk2048_reader_normal
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/tools/qualification/test-attention-query-group-review.py" "--wave-staging" "--candidate-stem" "WmmaQkTaggedAttentionKernel" "--cpu-binary" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/lie-attention-chunk2048-qualify-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build
+"attention_chunk2048_reader_normal" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+<end of output>
+Test time =   0.47 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_reader_normal" end time: Nov 05 12:24 CET
+"attention_chunk2048_reader_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/7 Testing: attention_chunk2048_reader_sanitized
+2/7 Test: attention_chunk2048_reader_sanitized
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/tools/qualification/test-attention-query-group-review.py" "--wave-staging" "--candidate-stem" "WmmaQkTaggedAttentionKernel" "--cpu-binary" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/lie-attention-chunk2048-qualify-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build
+"attention_chunk2048_reader_sanitized" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+<end of output>
+Test time =   0.51 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_reader_sanitized" end time: Nov 05 12:24 CET
+"attention_chunk2048_reader_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/7 Testing: attention_chunk2048_extended_log
+3/7 Test: attention_chunk2048_extended_log
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/tools/qualification/test-attention-chunk2048-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build
+"attention_chunk2048_extended_log" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "CPU_only": true, "GPU_used": false, "old_cases_retained": 23, "full_chunk_graph_cases_added": 6, "changed_graph_inputs": 9, "negative_controls": 61, "refused": ["wrong-mode", "non-boolean-mode", "graph-12-symbol", "graph-12-nodes", "graph-12-edges", "graph-12-grid", "graph-12-arguments_exact", "graph-12-missing", "graph-13-symbol", "graph-13-nodes", "graph-13-edges", "graph-13-grid", "graph-13-arguments_exact", "graph-13-missing", "graph-121-symbol", "graph-121-nodes", "graph-121-edges", "graph-121-grid", "graph-121-arguments_exact", "graph-121-missing", "graph-122-symbol", "graph-122-nodes", "graph-122-edges", "graph-122-grid", "graph-122-arguments_exact", "graph-122-missing", "graph-126-symbol", "graph-126-nodes", "graph-126-edges", "graph-126-grid", "graph-126-arguments_exact", "graph-126-missing", "graph-127-symbol", "graph-127-nodes", "graph-127-edges", "graph-127-grid", "graph-127-arguments_exact", "graph-127-missing", "full-chunk-fallback-name", "fallback-specialized-name", "graph-input-23-FP64", "graph-input-23-bits", "graph-input-23-replay", "graph-input-24-FP64", "graph-input-24-bits", "graph-input-24-replay", "graph-input-25-FP64", "graph-input-25-bits", "graph-input-25-replay", "graph-input-26-FP64", "graph-input-26-bits", "graph-input-26-replay", "graph-input-27-FP64", "graph-input-27-bits", "graph-input-27-replay", "graph-input-28-FP64", "graph-input-28-bits", "graph-input-28-replay", "invalid-bounded-FP64-0", "invalid-bounded-FP64-1", "invalid-bounded-FP64-23"]}
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_extended_log" end time: Nov 05 12:24 CET
+"attention_chunk2048_extended_log" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/7 Testing: attention_chunk2048_fixture_composition
+4/7 Test: attention_chunk2048_fixture_composition
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/tools/qualification/test-attention-chunk2048-fixture-compose.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build
+"attention_chunk2048_fixture_composition" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_fixture_composition" end time: Nov 05 12:24 CET
+"attention_chunk2048_fixture_composition" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/7 Testing: attention_chunk2048_entry_normal
+5/7 Test: attention_chunk2048_entry_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/boundary/attention_chunk2048_entry_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/boundary
+"attention_chunk2048_entry_normal" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"specialized_launches":12,"unchanged_fallback_launches":108,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_entry_normal" end time: Nov 05 12:24 CET
+"attention_chunk2048_entry_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/7 Testing: attention_chunk2048_entry_sanitized
+6/7 Test: attention_chunk2048_entry_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/boundary/attention_chunk2048_entry_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/boundary
+"attention_chunk2048_entry_sanitized" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"specialized_launches":12,"unchanged_fallback_launches":108,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_entry_sanitized" end time: Nov 05 12:24 CET
+"attention_chunk2048_entry_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/7 Testing: attention_chunk2048_composition
+7/7 Test: attention_chunk2048_composition
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/tools/qualification/attention_chunk2048/../test-attention-chunk2048-compose.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace/build/boundary
+"attention_chunk2048_composition" start time: Nov 05 12:24 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"attention_chunk2048_composition" end time: Nov 05 12:24 CET
+"attention_chunk2048_composition" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 12:24 CET

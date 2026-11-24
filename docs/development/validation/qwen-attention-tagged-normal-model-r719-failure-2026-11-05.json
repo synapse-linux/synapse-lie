@@ -1,0 +1,86 @@
+{
+  "schema": "lie.qwen.attention-tagged-normal-model-failure.v1",
+  "passed": false,
+  "run": "lie-q2-attention-tagged-normal-model256k-20261105-r719",
+  "plan_sha256": "e5d436539d93ee58767a4f2869a53885ad86072e9836ec0c581ee623b47ad03c",
+  "actual_model_requests": 1,
+  "candidate_requests": 0,
+  "driver": {
+    "actual_child_exit_code": 1,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 222.70393693599908,
+    "identity": {
+      "pid": 165511,
+      "start_ticks": 8803747
+    },
+    "heartbeats": 12,
+    "future_grant": false
+  },
+  "case_exit": {
+    "actual_exit_code": 1,
+    "model_exit_code": 1,
+    "model_timed_out": false,
+    "error": null,
+    "independent_case_review_exit": null,
+    "elapsed_s": 204.01067817490548
+  },
+  "verification": {
+    "passed": false,
+    "artifact_hashes_verified": 30,
+    "strong_sha256": "59953d5c3d4ff20d9fa4c7135b6a591ad5b24233c5462270f2a1ba7f05d56ad4",
+    "release_sha256": "9709f1be3d2b98c264856cdaf627cd07e1aec9bf2a6f073e18fb3513b40d4e95",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false,
+    "external_checker_sha256": "df9f6da941ecaf60be9386008e3b203a8f1d21507b920c0a954a8bfc73f26bc5",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 5791756,
+      "archive_sha256": "1327f214657413e1de68ec778074b5190de482d594472400ffbd574de4ea7580",
+      "transfer_seconds": 8.726487070991425,
+      "extraction_seconds": 0.026363988014054485,
+      "verification_seconds": 1.3134534459968563,
+      "frozen_workload_changed": false
+    }
+  },
+  "external": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "ports_free": {},
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-11-05T07:41:41.641688+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-attention-tagged-normal-model256k-20261105-r719",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-tagged-normal-model256k-20261105-r719/release.json",
+      "receipt_sha256": "9709f1be3d2b98c264856cdaf627cd07e1aec9bf2a6f073e18fb3513b40d4e95",
+      "strong_closure_sha256": "59953d5c3d4ff20d9fa4c7135b6a591ad5b24233c5462270f2a1ba7f05d56ad4"
+    },
+    "release_sha256": "9709f1be3d2b98c264856cdaf627cd07e1aec9bf2a6f073e18fb3513b40d4e95",
+    "scans": [
+      {
+        "groups": {
+          "249833": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "249833": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "cause": "Post-main two-role capture wrapper expected candidate logical-role file absent in original-normal control. Original model JSONL completed exit0; wrapped process remains exit1. No candidate or unprofiled throughput comparison.",
+  "normal_artifact_promoted": false,
+  "quality_assessed": false,
+  "future_grant": false
+}

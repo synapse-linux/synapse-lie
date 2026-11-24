@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.historical-setup-retained-log-search.v1",
+  "date": "2026-11-15",
+  "classification": "READ-ONLY-HISTORICAL-EVIDENCE-AVAILABILITY",
+  "observation_completed": true,
+  "original_scope": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+  "task": "fix-ocaml-gc",
+  "exact_original_receipt_hash_verified": true,
+  "query_window_UTC": {
+    "start": "2026-11-10 11:59:12 UTC",
+    "end": "2026-11-10 12:03:48 UTC",
+    "basis": "Original Z-timestamped task interval plus 60 seconds on either side"
+  },
+  "current_accessible_Docker_name_queries": 2,
+  "matching_original_container_names": 0,
+  "Docker_service_journal_records_in_inspected_interval": 0,
+  "all_three_query_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "query_stderr_bytes": [
+    0,
+    0,
+    0
+  ],
+  "no_original_container_archive_was_available": true,
+  "no_docker_cp_or_exec_or_installer_was_run": true,
+  "historical_daemon_or_journal_identity_not_independently_reconstructed": true,
+  "negative_search_is_not_proof_no_historical_environment_fault": true,
+  "actual_install_subcommand_network_repository_lock_or_runtime_cause_established": false,
+  "original_failed_result_and_Harbor_limits_preserved": true,
+  "original_task_attempts_added": 0,
+  "original_harness_environment_service_or_container_changed": false,
+  "new_GPU_or_model_work": false,
+  "current_R1118_keeper_verified_before_read": true,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "TB_A03_closed": false,
+  "next_action": "Do not rerun the historical installer or repeat this same search absent new retained evidence; continue the live suite and model-state investigation.",
+  "source_sha256": {
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/collect.py": "78ff1888a633e80514ba86b22920e7721289fb4a9ce9b5d66fccedb62ce81430",
+    "docs/development/validation/mini-ocaml-install-operation-r1095-2026-11-14.json": "f343a74549bb42bb91077ec51cb13072582ca6d5a938e118a5c6f624c66feac1",
+    "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/halo-q2-mini-medium-full-rocm10-20261110-r913/q2/benchmark/jobs/lie-q2-mini-medium-full-rocm10-r913-02-fix-ocaml-gc/fix-ocaml-gc__imWHMR4/result.json": "1aa1327252c665e5700da96d8b699dabc663f8867fe2b39f32d056fa748d7c9b",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/publish.py": "c3084851d1e636ab953df705cd545b41130fa8a38b4452996ea69cea6f13ac35"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/result.json": "e12dac6e562be7d555236b2293ed072e87cc5613f3d56910cb918e23983398ac",
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/read.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-ocaml-retained-service-logs-20261115-r1140/private-logs/matching-original-container-journal.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "future_grant": false
+}

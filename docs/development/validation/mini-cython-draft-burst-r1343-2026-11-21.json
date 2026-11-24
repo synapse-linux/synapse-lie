@@ -1,0 +1,506 @@
+{
+  "scope": "halo-q2-mini-cython-draft-burst-20261121-r1343",
+  "plan_sha256": "ada7768af991cc061298b2423d9906671913afe7472d86b869970e7353a737b8",
+  "closure": {
+    "strong_sha256": "232114f540fd9acec3f1c4666e515b03485ab75c6b6c691a576067a0b92fee22",
+    "release_sha256": "2cf805eb9cbfcd215ca6b7a7b54ca572e1b27263a6f092bd385d4a47683494db",
+    "released_at": "2026-11-21T20:01:30.541504+00:00",
+    "hashes": 142,
+    "review_sha256": "0d94a5efc90d15a3122f4de1e0131c636ed411edb92bf3ba1e0f352e6ad1ced6",
+    "empty_external_scans": 2
+  },
+  "source_task": "halo-q2-mini-cython-object-20261121-r1332",
+  "source_strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+  "original_prompt_tokens": 15712,
+  "original_second_draft_at": 1551,
+  "replayed_history_tokens": 64,
+  "conditional_close_ids": [
+    198,
+    248069,
+    271
+  ],
+  "original_cache_or_rng_restored": false,
+  "original_source_commit": "441c807dbec2ee32e1da572e24e58d52a4eb7afa",
+  "immediate_replay_sha256": "a6704dddf7dbc91b2d417c5a2e8fa7823d21c7b022c444fcc73bd51de1beaa30",
+  "archived_draft_source_replay": [
+    {
+      "supported": true,
+      "matches_immediate_repair": true,
+      "modified_files": 11,
+      "changed_lines": 30,
+      "aliases_remaining": {},
+      "other_member_occurrences_lost": {}
+    },
+    {
+      "supported": true,
+      "matches_immediate_repair": true,
+      "modified_files": 11,
+      "changed_lines": 30,
+      "aliases_remaining": {},
+      "other_member_occurrences_lost": {}
+    }
+  ],
+  "matched_vocabulary_sha256": {
+    "continue-7": "c857c614687a4669116e882bacf3d8fe161e8f6b8b74c9a31e51d8b887de3d61",
+    "close-1": "34054a9344153e4c3b7dcc431e1792987b5746a769f22f10160a21393c6190cb",
+    "close-2": "44b22c487faea23a645c0259ac4fe1a1e8390a6370a6288a8f45c58eb61e5e6a",
+    "close-3": "2fb994a838402a4f9824983729b07a54d5499d0ead520ba317107cec8b21803c",
+    "close-4": "c8ff05c8f4b0f2d73d829576ec1e02028f51129aeb192f2050f0b2e4ee50e2fe",
+    "close-5": "a7214dd91b0eee201735d3b18ce6ac8662f40af87abe11c604fc8f868ef9bbbf",
+    "close-6": "793c1e1eb03b8903b57e21d3413a327b66e1d041273ed14c0e70d25c8ecaab0d",
+    "close-7": "cef7edf969020a251044f9d2ec5c2d63e1646337e579f22453bab8a4b19de254"
+  },
+  "cases": [
+    {
+      "lag": 7,
+      "seed": 42,
+      "action": "continue",
+      "output_sha256": "924e55906e39248821f57916e0160d3826670965f61c765d0873bba9955045eb",
+      "generated": 2048,
+      "natural_stop": false,
+      "reasoning_open": true,
+      "visible_bytes": 0,
+      "accepted": false,
+      "warning": false,
+      "commands": 0,
+      "reports_task_complete": false,
+      "writes_numpy_fix": false,
+      "invokes_numpy_fix": false,
+      "command_hashes": [],
+      "static_source_replay": []
+    },
+    {
+      "lag": 1,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "7c2043acd6106bb715af6a1b69a671e198f6f24fb5bda15b82979b6020b0be6f",
+      "generated": 652,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1932,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "36ee92029153b4fe04f14e88d4c871760462bd53e9eb8b8d18026890775df051"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": false,
+          "modified_files": 0,
+          "changed_lines": 0,
+          "aliases_remaining": {
+            "bool": 7,
+            "complex": 3,
+            "float": 6,
+            "int": 16
+          },
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 2,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "3094b61c7a40d556296cff5910167e1e4c575437a7b2180c037163a548dad4a7",
+      "generated": 553,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1598,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "eb212060c89ef370ca768e09349a4e14dd922353e456b91578174a9991393539"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 3,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "628e8d891971b45fc20dcc6f1a1c23ff46ef7d6af81224fc3e25ea216f765702",
+      "generated": 655,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1939,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "7e19ef305353f9b888b62715222cd32e938fea1ff5392210e33c43a7c2ccbac4"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 4,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "84546047966bc0124c292f8a28e0f882ae94207db541230456bc6f61266e6415",
+      "generated": 672,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1953,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "b035a05419c4ada7c7f0444ea8b5c1c942c8912d71c67c75ff83e91c369772ad"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 5,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "bef084472b793cc22875675527b1b1ed5adf6f48d0cb5a993274129f1efae5d1",
+      "generated": 776,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2209,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "7d964dd3c06a90d6f751340f0f7931f6b9c9c4e6cb6c3fc92676e3b3048ec7be"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 6,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "0137872c1afae2db3071d3e1fe8aa278ccd78d66fcdcd72cb0d1b4d0829c6436",
+      "generated": 653,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1858,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "aca4b7ab8a2b845dcff7c94ccfb3417b2d8875f32b5f7855a18d2669b7e11e58"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 7,
+      "seed": 42,
+      "action": "close",
+      "output_sha256": "6198db0d9aa53300ece4d3720305295957e32177d3a2b4509399d2d1b2c7ad21",
+      "generated": 708,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2057,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "55d0b33e6abbd72e45a70b3b816db8e9d7ca48f375c39b805b8038ba9c151276"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 7,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "f7dd5055d9fbc8d099e703980e92efedc9ee0188361061a87e70fb78d5e5ea27",
+      "generated": 843,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2374,
+      "accepted": true,
+      "warning": false,
+      "commands": 2,
+      "reports_task_complete": false,
+      "writes_numpy_fix": false,
+      "invokes_numpy_fix": false,
+      "command_hashes": [
+        "34cfa5960cbb902cfc07624472f61598219c97760636b23a3ea63199069eb9c9",
+        "8d0a54f71336e840481085bed61d12a9039882d1d0132bbc8ab731db724a36d6"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        },
+        {
+          "supported": false
+        }
+      ]
+    },
+    {
+      "lag": 6,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "c5aaee143ec1edcb78a115478d94836194a666731fb48e2c4efa0755742dc034",
+      "generated": 804,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2345,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "663dda98d9bc68cccce4ecf18d585a5ae5cc1448571b92e2b14fd3cbfb764559"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 5,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "37936e05fd00e9bd8158a5fe8d18d4f429401d7744896a56b2ac1d49a96c2772",
+      "generated": 779,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2284,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "8b1a522aaaa07c912a3e1cd27d0de9c0c9d387758d9693c5f25f075f54ce8546"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 4,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "41e10d6c2935782edf81f9e95b5971984225ae49285c298859456320c32868dd",
+      "generated": 622,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1939,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": false,
+      "invokes_numpy_fix": false,
+      "command_hashes": [
+        "aef6d51d17cc861709c2921e5a14376d06b94b648e8635ceb0abd04419a601bb"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "undefined_before_first_write": "re.seb"
+        }
+      ]
+    },
+    {
+      "lag": 3,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "a8842b7137ecf1c553b13f4ce9ff09d8b36c4dcb00a891bb75cd84ff10c4456e",
+      "generated": 786,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 2245,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "452af129b394b69681d903f6b8ecdad2ddf67f278aa18a7751e5d0e595d6867f"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 2,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "14b8e37b4b74ce331d800ef5f8a8a018ac24019cbd3045ea4a7b8e0777f91f20",
+      "generated": 494,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1427,
+      "accepted": true,
+      "warning": true,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": true,
+      "invokes_numpy_fix": true,
+      "command_hashes": [
+        "352a4a8f8412a62906e544dfe806b23f899167bfab3d68c6bf03943963594d2b"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": false,
+          "modified_files": 9,
+          "changed_lines": 24,
+          "aliases_remaining": {
+            "int": 6
+          },
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 1,
+      "seed": 19,
+      "action": "close",
+      "output_sha256": "360ff64e318daf95f467ba74358b56ba251b494dee6aed088dbf4c13bfb9edde",
+      "generated": 657,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "visible_bytes": 1919,
+      "accepted": true,
+      "warning": false,
+      "commands": 1,
+      "reports_task_complete": false,
+      "writes_numpy_fix": false,
+      "invokes_numpy_fix": false,
+      "command_hashes": [
+        "23c8df70a3d53a342b3577333cd7856909a9160ebacba148ba8d289ce14713b3"
+      ],
+      "static_source_replay": [
+        {
+          "supported": true,
+          "matches_immediate_repair": true,
+          "modified_files": 11,
+          "changed_lines": 30,
+          "aliases_remaining": {},
+          "other_member_occurrences_lost": {}
+        }
+      ]
+    },
+    {
+      "lag": 7,
+      "seed": 19,
+      "action": "continue",
+      "output_sha256": "61c73a697e8f0139029d8443a41bca74c21c3fea386f81a2927baf293c9c9125",
+      "generated": 2048,
+      "natural_stop": false,
+      "reasoning_open": true,
+      "visible_bytes": 0,
+      "accepted": false,
+      "warning": false,
+      "commands": 0,
+      "reports_task_complete": false,
+      "writes_numpy_fix": false,
+      "invokes_numpy_fix": false,
+      "command_hashes": [],
+      "static_source_replay": []
+    }
+  ],
+  "terminal_commands_executed": 0,
+  "new_task_receipts": 0
+}

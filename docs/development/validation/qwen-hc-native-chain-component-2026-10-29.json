@@ -1,0 +1,235 @@
+{
+  "schema": "synapse-lie.hc-native-chain-component-result.v1",
+  "passed": true,
+  "state": "COMPLETE_NUMERIC_PASS_NO_STABLE_NATIVE_GAIN_PRIVATE",
+  "run": "lie-hc-native-chain-20261029-r548",
+  "plan_sha256": "c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc",
+  "GPU_numerics_qualified": true,
+  "actual_GPU_launch_verified": true,
+  "operator_performance_assessed": true,
+  "operator_performance_positive": false,
+  "operator_performance_admitted": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "normal_reference": "build/q2-hc-moe-normal-candidate-r509",
+  "normal_artifact_sha256": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "full_output_pairs": 272,
+  "FP64_summaries": 3128,
+  "corrupt_array_controls": 272,
+  "common_mode_corrupt_controls": 612,
+  "graph_nodes": 24,
+  "actual_arguments": 296,
+  "graph_edges": 21,
+  "invalid_enqueue_refusals": 12,
+  "timing": [
+    {
+      "order": "all",
+      "pairs": 6,
+      "parent_ms_per_call": 3.369332204861111,
+      "candidate_ms_per_call": 3.392797734375,
+      "latency_delta_pct": 0.6964445203721414,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.3598025625,
+      "parent_max_ms": 3.38079865625,
+      "candidate_min_ms": 3.3780371354166667,
+      "candidate_max_ms": 3.408741947916667
+    },
+    {
+      "order": "AB",
+      "pairs": 3,
+      "parent_ms_per_call": 3.370356875,
+      "candidate_ms_per_call": 3.4014086180555556,
+      "latency_delta_pct": 0.9213191423699252,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.3628533645833336,
+      "parent_max_ms": 3.38079865625,
+      "candidate_min_ms": 3.3972015416666665,
+      "candidate_max_ms": 3.408741947916667
+    },
+    {
+      "order": "BA",
+      "pairs": 3,
+      "parent_ms_per_call": 3.368307534722222,
+      "candidate_ms_per_call": 3.3841868506944444,
+      "latency_delta_pct": 0.4714330805168476,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.3598025625,
+      "parent_max_ms": 3.37799071875,
+      "candidate_min_ms": 3.3780371354166667,
+      "candidate_max_ms": 3.391059875
+    }
+  ],
+  "all_samples": [
+    {
+      "round": 0,
+      "warmup": true,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3567390416666663,
+      "candidate_ms_per_call": 3.4195667916666665,
+      "latency_delta_pct": 1.8716900307152118
+    },
+    {
+      "round": 1,
+      "warmup": true,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3708629583333334,
+      "candidate_ms_per_call": 3.3821541458333333,
+      "latency_delta_pct": 0.33496429963391083
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3628533645833336,
+      "candidate_ms_per_call": 3.3972015416666665,
+      "latency_delta_pct": 1.0213997864158664
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.37799071875,
+      "candidate_ms_per_call": 3.391059875,
+      "latency_delta_pct": 0.3868914197264539
+    },
+    {
+      "round": 4,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3674186041666663,
+      "candidate_ms_per_call": 3.3982823645833338,
+      "latency_delta_pct": 0.9165406515981855
+    },
+    {
+      "round": 5,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3671293229166666,
+      "candidate_ms_per_call": 3.3834635416666665,
+      "latency_delta_pct": 0.4851081495097054
+    },
+    {
+      "round": 6,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.38079865625,
+      "candidate_ms_per_call": 3.408741947916667,
+      "latency_delta_pct": 0.8265293058789203
+    },
+    {
+      "round": 7,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3598025625,
+      "candidate_ms_per_call": 3.3780371354166667,
+      "latency_delta_pct": 0.5427275138184973
+    }
+  ],
+  "artifact_hashes_verified": 29,
+  "local_artifact_hashes_verified": 28,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "raw_array_sha256": "4521ad9f09eb3bc26ae544f7052f03a218b3c5f5dc89a34c26ac3238b7f164d1",
+  "raw_array_gzip_bytes": 10300420184,
+  "raw_array_uncompressed_bytes": 10450453528,
+  "exact_full_array_CPU_replay": true,
+  "arrays_hash_verified_after_CPU_replay": true,
+  "admission": {
+    "at": "2026-10-28T23:38:01.395380+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 146521,
+    "supervisor_start_ticks": 63185075
+  },
+  "released_at": "2026-10-28T23:39:50.604910+00:00",
+  "strong_sha256": "2929526065d338d69e182034a1e5fae8c28fe7822ebec893e700c2e03ae65cc7",
+  "release_sha256": "a7437be40e762c255a2cc71d503ac6db7e4d5c4d63f23e868f6cefa5c5983bf6",
+  "actual_exit_codes": {
+    "fixture": 0,
+    "review": 0,
+    "driver": 0,
+    "external": 0,
+    "CPUreplay": 0
+  },
+  "external_scans": 2,
+  "external_scans_precede_CPU_replay": true,
+  "owned_identities": [
+    {
+      "pid": 146526,
+      "process_group": 146526,
+      "start_ticks": 63185122
+    },
+    {
+      "pid": 146540,
+      "process_group": 146540,
+      "start_ticks": 63192750
+    }
+  ],
+  "owned_GPU_work_remaining": false,
+  "remote_peak_temperature_mC": {
+    "amdgpu/temp1_input": 54000,
+    "k10temp/temp1_input": 73000
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "CPU_method_refusals": 69,
+  "fresh_state_refusals": 16,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "25366144e947fa92959a422f9bc5b962e0a151b38bac228a080ac504c9e93129",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+    "tools/qualification/hc-native-chain.cpp": "ea067d454c948163a230369ccde25b369246c050e3e009652b6dcfadfdefeb39",
+    "tools/qualification/hc-native-chain.h": "183f02d26cc2b03352710e937117ab644a98faed5027799a692ad6fe187714e0",
+    "tools/qualification/hc-native-chains-probe.h": "596a1bec98a2117399846cd74a6c69aa761a162209ebc9f82ba8228e44349086",
+    "tools/qualification/hc-native-chains-probe.hip": "bd2b1cfd5350d2cc8062c4189f4cd917cf65f39ea2477d614cb8c846a549eb68",
+    "tools/qualification/hc-register-chain-gpu.cpp": "9db4239e3126dc7b42f4f84d863a0d01f794fae30378170f22ca85d99bd8335b",
+    "tools/qualification/hc-register-chain.h": "d795d4d386c72bcbe1eb697d8ea0253b1d109363a3bcac74f0ecbca4753ce092",
+    "tools/qualification/hc_native_chain/CMakeLists.txt": "a81a4dc85c46908a0c825a40c9273237138bc014433123aec8a442ce5b18189e",
+    "tools/qualification/review-hc-native-chain.py": "89a33acf047130032275ae5050b6a7bea7c0bfc6f8d20f715bf926fb9875febb",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/test-hc-native-chain-review.py": "8a1ed2b43a4c0979731c8aace558bbd5b20f8cdc0d2435f8828eb3b6d3693b27"
+  },
+  "fixture_sha256": "8079b45f017dd72e35c0034634b4f63a21f3cd49c68750d7eea20583a6913341",
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r548-hc-native-chain-component",
+  "evidence_sha256": {
+    "window-plan.json": "c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc",
+    "verification.json": "cc4120481afee4fa56a5f86ff4165063c5920a4eddd781ac0dcdf0fe185bb62a",
+    "external-check.json": "b6f32db7507d57c7a98114b6b3b30557343416d8c3ad07ff39f4110e4c7794fd",
+    "remote-full-array-replay.json": "161fab55174a0a2ab6e87f9e22e6ae38e7830e911a4dcac2c01d0203dfffd778",
+    "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "actual-window-driver-result.json": "2fb100bbbd077711ecf1ec4909f51eca93d5b249459623f78e915967dee21b9b",
+    "publish-result.py": "59cb384f46b4dd197c6f1dceeb5c8897081e379b030b41525f9592b342430fe2"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548.md",
+  "report_sha256": "deaa14e4f2686afab631273c187392605c3f6c8c5637c3e2b2dabb914160060f",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548-SAMPLES.csv": "ce2264d0a5949d3b02738e2777c2c26bc395ef58b84c4c7949a751cd94777397",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548-TIMES.csv": "7066a0f1e37bfb86e662ef337971aca124db8b9c04311750e959a3789586a3ad"
+  }
+}

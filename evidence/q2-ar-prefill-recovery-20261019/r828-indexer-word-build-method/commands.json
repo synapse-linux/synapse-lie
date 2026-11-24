@@ -1,0 +1,22 @@
+[
+  {
+    "label": "sentinel-methods",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-sentinel.py"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "static-audit-methods",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-audit.py"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 0
+  }
+]

@@ -1,5 +1,72 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Complete prompt retention under cache pressure
+# Prompt retention under cache pressure
+
+## November 14: preserve numerical partitions and both input anchors
+
+The original-weight R1073 diagnostic completed all 32 AR/MTP calls but failed
+qualification. The additional unaligned input checkpoint changed numerical
+prefill partitions: no candidate initial row matched the fresh reference bit
+for bit, and some generated outputs changed. Under the real roughly three-state
+automatic budget, generated captures also evicted the complete input. The
+[fully collected failed result](validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json)
+retains all 286 hashes and all six traces, with an identical offline replay of
+the failed review. Its native external port-check failure and the later
+unchanged-checker retirement pass remain separate immutable receipts.
+
+The shared C17 core now captures an earlier trimmed/aligned input only when
+ordinary prefill reaches it. It does not add a numerical prefill cut to obtain
+that checkpoint. A short prompt below the minimum aligned frontier retains its
+complete prompt; an unaligned restored prefix does not acquire a new cache-only
+split. Existing cold, continued, explicit-checkpoint and steering boundaries
+keep their prior contracts. Physical input tokens are never rewritten or
+re-evaluated to construct a snapshot.
+
+The complete input is still captured before decode, best effort. Later generated
+captures protect both the longest compatible stable prefix and the exact
+complete-input record when present. If those distinct anchors plus the new
+capture cannot fit, skip the optional capture before eviction. If the complete
+input itself cannot coexist with the stable prefix, the stable fallback retains
+priority. Protection belongs to that capture, not a permanent pin: unrelated
+requests can replace these records. Matching uses scope, canonical physical
+prefixes, compatible context and each record's visibility kind.
+
+RAM includes metadata and in-progress allocation in its existing byte limit.
+SSD independently charges logical and allocated bytes, including a replacement
+until atomic rename. Neither store changes the utility ranking for unprotected
+entries. No new thread, model geometry, numerical kernel or wire format is added.
+The additive `lie_store_write_anchors` API carries the two lengths/kinds on the
+existing bounded I/O ticket; old `write_prompt`, `write_ex` and `write` remain
+wrappers with their original contracts. Public structures and executor ABI stay
+unchanged. Bench and HTTP receive the policy through the same C17 core.
+
+[R1077 HOST qualification](validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+first reproduces both regressions, then passes 13 focused tests normally and
+with native ASan/UBSan/default LeakSanitizer. Native and KVC fixtures cover
+one-, two-, three-record and ample RAM/SSD budgets, exact repeat, another changed
+tail, disk restart, explicit keys, cache-off, preparation, temporary checkpoints,
+automatic budgeting and steering scope. These synthetic checks are not numerical
+model or performance evidence. A new original-weight qualification is required;
+the failed R1073 candidate and DRY policy are not promoted.
+
+The [R1078 coherent pair](validation/mini-cache-native-partition-paired-build-r1078-2026-11-14.json)
+then passes the [actual R1079 RAM-cache qualification](validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json):
+all 32 derived original-weight AR/MTP calls complete, all 24 initial target rows
+match their fresh references bit for bit, all 24 output streams agree and all
+eight cache checks pass. Both complete repeats execute no prefill. All 288 hashes
+and six traces are collected; independent HOST replay is identical. The native
+external port-check failure remains separate from the later positive retirement
+reconciliation. This qualifies the current cache contract for those cases,
+not a Mini generation-quality fix or GPU SSD qualification.
+
+The earlier [R1067](validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json),
+[R1071](validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json),
+[R1072](validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
+and [R1074](validation/mini-cache-pair-static-ABI-r1074-2026-11-14.json)
+records qualify their historical HOST slices only. The retired prefix audit
+measures a changed tail in 473 prompt pairs; potential saved input tokens are
+not a measured speedup or a cause of the earlier generation failures.
+
+## Historical complete-prompt correction
 
 The DS4 progressive schedule previously left an uncached prompt tail and allowed
 a generated checkpoint to evict the last prefix usable by the same input. At

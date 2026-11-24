@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "variant_id": "qwen.hc.down.fixed-surface.prefill2048.gfx1151.v1",
+  "inherited_provenance": "third_party/gufo/qwen-hc-down-chain.json",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "algorithm": "Same fused HC-down/scale0.25/SiLU/F32 and RN-half publication. Scalar M320/K10240/T2048/strides/scale become caller constants; same numerical body.",
+  "caller": "Shared HcMixPrepared attention and FFN paths; existing lie_qwen_hc_down_chain_eligible ordinary-prefill gate and native fallback.",
+  "symbol": "lie_hip_qwen_hc_down_fixed_surface",
+  "normal_build_target": "gfx1151",
+  "normal_activation": "Optimized Q2 ordinary prefill,2048rows,4streams,M320,K10240,raw F16 staging; no MTP/speculative/decode; no new user switch",
+  "fallback": "Existing native path on unsupported targets/phases/rows/format; no retry after accepted enqueue failure.",
+  "source_recipe": "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json",
+  "declaration": "include/lie/hip_qwen_matrix.h",
+  "numerical_source": "kernels/hip/qwen_flash/hc_down_fixed_surface.hip",
+  "C17_plan": "lie_qwen_hc_down_fixed_surface_plan_make",
+  "numerical_qualification": [
+    "docs/development/validation/qwen-hc-fixed-surface-result-2026-10-27.json",
+    "docs/development/validation/qwen-hc-order-calibration-result-2026-10-27.json"
+  ],
+  "model_assessment": [
+    "docs/development/validation/qwen-hc-fixed-surface-model256k-2026-10-27.json",
+    "docs/development/validation/qwen-sustained-ar-assessment-2026-10-27.json"
+  ],
+  "normal_delivery_build": "build/hc-fixed-surface-normal-r467",
+  "normal_delivery_qualification_pending": false,
+  "actual_normal_model_launch_verified": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "original_F32_fidelity_and_task_quality_open": true,
+  "normal_delivery_qualification": "docs/development/validation/qwen-hc-fixed-surface-normal8k-2026-10-27.json",
+  "normal_delivery_measured_through": 8192,
+  "full_256K_HC_assessment": "R463 exact numerical body; not a fresh normal R467256Kmeasurement"
+}

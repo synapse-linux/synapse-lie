@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.iq2-global32-model-preparation.v1",
+  "hypothesis": "Retain the qualified small global32 mixed-operator improvement in the current shared model caller without extending its phase/shape/context envelope.",
+  "normal_selected_build": "R584",
+  "component_decision": "docs/development/validation/qwen-iq2-weight-address-decision-2026-10-30.json",
+  "qualified_kernel_body": "kernels/hip/qwen_flash/iq2_paired_owner.inc",
+  "shared_C17_caller": "lie_qwen_iq2_feature_wide_select + lie_qwen_iq2_feature_wide_normal_scope_allowed",
+  "model_caller_manifest": "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json",
+  "stage_attribution": "R571 exact current operator pricing: first 2K IQ2-wide 129.790 ms; no measured address-site/DRAM attribution",
+  "qualified_component_latency_changes_percent": [
+    -0.149797711588,
+    -0.0617033648
+  ],
+  "opposed_order_stratum_retained": true,
+  "buffer32_private_OFF": true,
+  "arithmetic_or_precision_change": false,
+  "MTP_optimization_paused": true,
+  "GPU_used": false,
+  "actual_model_launch_verified": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

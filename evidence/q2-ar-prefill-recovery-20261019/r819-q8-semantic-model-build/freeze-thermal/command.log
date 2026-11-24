@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/freeze-build.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/freeze-build.py", line 53, in main
+    for name,pin in strong['artifact_hashes'].items():assert sha(root/name)==pin,name
+                                                             ~~~^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/freeze-build.py", line 9, in sha
+    with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+         ~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/lie-q8-selective-model256k-20261106-r817/qwen-candidate'

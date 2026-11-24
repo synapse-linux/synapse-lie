@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "SSM cooperative B-owner qualification requires gfx1151")
+endif()
+project(lie_ssm_b_striped LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+if(NOT IS_ABSOLUTE "${LIE_SSM_OBJECT}" OR NOT EXISTS "${LIE_SSM_OBJECT}")
+  message(FATAL_ERROR "The audited complete native/private object is required")
+endif()
+foreach(role IN ITEMS NATIVE CANDIDATE BOUNDARY)
+  if(NOT LIE_SSM_${role}_SYMBOL MATCHES "^_Z[A-Za-z0-9_]+$")
+    message(FATAL_ERROR "Exact audited ${role} function symbol is required")
+  endif()
+endforeach()
+configure_file(../ssm_compact_q8/symbols.h.in ssm-b-striped-symbols.h @ONLY)
+set_source_files_properties("${LIE_SSM_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+find_package(ZLIB REQUIRED)
+find_path(LIE_HSA_INCLUDE hsa/hsa.h PATHS /opt/rocm/include REQUIRED)
+find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 PATHS /opt/rocm/lib REQUIRED)
+add_executable(lie-ssm-b-striped-qualify ../ssm-wave16-gpu.cpp
+  ../capture-loaded-main.cpp "${LIE_SSM_OBJECT}"
+  "${LIE_ROOT}/src/models/qwen_f16_projection.c"
+  "${LIE_ROOT}/src/models/qwen_stage.c"
+  "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
+  "${LIE_ROOT}/src/models/qwen_q8_planar.c")
+set_source_files_properties(../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
+  PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
+target_compile_definitions(lie-ssm-b-striped-qualify PRIVATE LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC=1)
+target_include_directories(lie-ssm-b-striped-qualify PRIVATE "${LIE_ROOT}/include" "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}")
+target_link_libraries(lie-ssm-b-striped-qualify PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
+target_link_options(lie-ssm-b-striped-qualify PRIVATE -no-pie -Wl,--wrap=main)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME ssm_review_dispatch COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-reviewer-dispatch.py")
+add_test(NAME ssm_stage_reader_regression COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-stages.py")
+foreach(mode IN ITEMS normal sanitized)
+  add_executable(ssm_graph_${mode} ../test-ssm-compact-q8-graph.c
+    "${LIE_ROOT}/src/models/qwen_f16_projection.c")
+  target_include_directories(ssm_graph_${mode} PRIVATE "${LIE_ROOT}/include")
+  target_compile_options(ssm_graph_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  if(mode STREQUAL "sanitized")
+    target_compile_options(ssm_graph_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(ssm_graph_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME ssm_graph_${mode} COMMAND ssm_graph_${mode})
+endforeach()
+
+add_test(NAME ssm_original_loaded_reader COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-register-b-review.py")
+add_test(NAME ssm_b_striped_reader COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-b-striped-review.py")

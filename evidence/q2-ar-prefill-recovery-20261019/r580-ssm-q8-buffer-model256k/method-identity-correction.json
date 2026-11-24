@@ -1,0 +1,11 @@
+{
+  "actual_initial_method_exit": 1,
+  "failed_at": "exact GPU-masked build-info comparison",
+  "cause": "R579 receipt records raw JSON stdout; decode it before binding the identity dictionary",
+  "same_decoded_identity_as_saved_R509": true,
+  "model_opened": false,
+  "GPU_used": false,
+  "remote_stage": false,
+  "previous_scope_retained": "first-method-draft.json",
+  "changed_scope_requires_fresh_method_check": true
+}

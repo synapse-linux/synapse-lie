@@ -1,0 +1,7 @@
+{
+  "actual_script_exit_code": 1,
+  "GPU_used": false,
+  "failed_nested_git_diff_check_exit_code": 3,
+  "reason": "Git no-index check combines diff and whitespace-warning status bits; status3 must be preserved and wrapped, not rejected as a tool error",
+  "observed_in": "functions.exec exec_command result"
+}

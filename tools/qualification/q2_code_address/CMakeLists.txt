@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "Q2 code-address qualification requires gfx1151")
+endif()
+project(lie_q2_code_address LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_package(ZLIB REQUIRED)
+include(CTest)
+
+add_library(q2_original OBJECT "${LIE_ROOT}/kernels/hip/qwen_flash/routed.hip")
+target_include_directories(q2_original PRIVATE "${LIE_ROOT}/include")
+target_compile_options(q2_original PRIVATE -O3 -g -ffast-math -fno-finite-math-only -include chrono)
+file(READ "${LIE_ROOT}/tools/qualification/q2-wave-gpu.cpp" FIXTURE_SOURCE)
+foreach(mode IN ITEMS 1 2)
+  if(mode EQUAL 1)
+    set(role global32)
+    set(symbol RoutedQ2CodeGlobal32Kernel)
+    set(entry lie_hip_qwen_routed_q2_code_global32)
+  else()
+    set(role buffer128)
+    set(symbol RoutedQ2CodeBuffer128Kernel)
+    set(entry lie_hip_qwen_routed_q2_code_buffer128)
+  endif()
+  add_library(q2_${role} OBJECT "${LIE_ROOT}/kernels/hip/qwen_flash/q2_code_address.hip")
+  target_include_directories(q2_${role} PRIVATE "${LIE_ROOT}/include")
+  target_compile_definitions(q2_${role} PRIVATE LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC=1
+    LIE_QWEN_Q2_CODE_ADDRESS_MODE=${mode})
+  target_compile_options(q2_${role} PRIVATE -O3 -g -ffast-math -fno-finite-math-only -include chrono)
+
+  # Configure the existing complete operator client; preserve every oracle,
+  # timing condition, graph check, tail and case. No numerical fixture fork.
+  set(fixture "${FIXTURE_SOURCE}")
+  foreach(pair IN ITEMS "LIE_Q2_CANDIDATE_CODE_REUSE|LIE_Q2_CANDIDATE_CODE_ADDRESS"
+      "RoutedQ2CodeReuseKernel|${symbol}"
+      "lie_hip_qwen_routed_code_reuse|${entry}" "q2-code-reuse|q2-code-${role}")
+    string(REPLACE "|" ";" parts "${pair}")
+    list(GET parts 0 old)
+    list(GET parts 1 new)
+    string(REPLACE "${old}" "${new}" fixture "${fixture}")
+  endforeach()
+  set(path "${CMAKE_CURRENT_BINARY_DIR}/q2-code-${role}-gpu.cpp")
+  file(WRITE "${path}" "#include \"lie/hip_qwen_q2_code_address.h\"\n${fixture}")
+  set_source_files_properties("${path}" PROPERTIES LANGUAGE HIP
+    COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off;-include;array")
+  add_executable(lie-q2-code-${role}-qualify "${path}" $<TARGET_OBJECTS:q2_original>
+    $<TARGET_OBJECTS:q2_${role}> "${LIE_ROOT}/src/models/qwen_routed.c")
+  target_include_directories(lie-q2-code-${role}-qualify PRIVATE "${LIE_ROOT}/include"
+    "${LIE_ROOT}/tools/qualification")
+  target_compile_definitions(lie-q2-code-${role}-qualify PRIVATE
+    LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC=1 LIE_QWEN_Q2_CODE_ADDRESS_MODE=${mode}
+    LIE_Q2_CANDIDATE_CODE_ADDRESS=1 LIE_Q2_TIMING_CONDITIONED=1)
+  target_link_libraries(lie-q2-code-${role}-qualify PRIVATE ZLIB::ZLIB)
+  target_link_options(lie-q2-code-${role}-qualify PRIVATE -no-pie)
+endforeach()
+
+foreach(mode IN ITEMS normal sanitized)
+  foreach(kind IN ITEMS address binding1 binding2)
+    if(kind STREQUAL address)
+      set(source "${LIE_ROOT}/tests/test_qwen_q2_code_address.c")
+    else()
+      set(source "${LIE_ROOT}/tests/test_qwen_q2_code_address_binding.cpp")
+    endif()
+    set(name q2-code-${kind}-${mode})
+    add_executable(${name} "${source}" "${LIE_ROOT}/src/models/qwen_routed.c")
+    target_include_directories(${name} PRIVATE "${LIE_ROOT}/include")
+    target_compile_options(${name} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+    if(kind MATCHES "binding([12])")
+      target_compile_definitions(${name} PRIVATE LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC=1
+        LIE_QWEN_Q2_CODE_ADDRESS_MODE=${CMAKE_MATCH_1})
+    endif()
+    if(mode STREQUAL sanitized)
+      target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+      target_link_options(${name} PRIVATE -fsanitize=address,undefined -no-pie)
+    endif()
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES TIMEOUT 120
+      ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+  endforeach()
+endforeach()

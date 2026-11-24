@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "raw_probe_recompiled": false,
+  "numerical_object": {
+    "path": "build/q2-ssm-q8-native-address-r576/CMakeFiles/ssm_q8_address_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-native-address-probe.hip.o",
+    "sha256": "6e5f0c1811e8a1eb7e6c8ceab012c1584825b489b5e73fb793e8ee90023c8e00"
+  },
+  "raw_object": {
+    "path": "build/q2-ssm-q8-address-r575/CMakeFiles/ssm_q8_address_probe.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-address-compile.hip.o",
+    "sha256": "d1cd48a531d310165e82a621b4feaf2f6fe8e27c2f745c746505501f1d4cd333"
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "GLOBAL": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BUFFER": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "fixtures": {
+    "global32": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-address-1",
+      "sha256": "b4422222d4f0c425f8d21407cac4ac191815726c70eb0333b180cd0d54b47a54",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-native-address",
+        "comparison": 1,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "buffer32": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-address-2",
+      "sha256": "3cbe43b01cd3a19da39e93d4f8e0b74199cf0d74aee500f4cf0ac5f4d8be2385",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-native-address",
+        "comparison": 2,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "raw": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-transport",
+      "sha256": "a8f8b596c0c01d394110b7934c4bece01ab9b44c1da50ee4c41a699d2e217f22",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-byte-transport",
+        "source_bytes": 44564480,
+        "alignment_phases": 8,
+        "arms": 2,
+        "performance_assessed": false
+      }
+    }
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_q8_address_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-address-qualifier-r577",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_SSM_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-native-address-r576/CMakeFiles/ssm_q8_address_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-native-address-probe.hip.o",
+        "-DLIE_SSM_NUMERICAL_SHA256=6e5f0c1811e8a1eb7e6c8ceab012c1584825b489b5e73fb793e8ee90023c8e00",
+        "-DLIE_SSM_RAW_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-address-r575/CMakeFiles/ssm_q8_address_probe.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-address-compile.hip.o",
+        "-DLIE_SSM_RAW_SHA256=d1cd48a531d310165e82a621b4feaf2f6fe8e27c2f745c746505501f1d4cd333",
+        "-DLIE_SSM_NATIVE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "-DLIE_SSM_GLOBAL_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "-DLIE_SSM_BUFFER_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "-DLIE_SSM_BOUNDARY_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-address-qualifier-r577",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-address-qualifier-r577",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

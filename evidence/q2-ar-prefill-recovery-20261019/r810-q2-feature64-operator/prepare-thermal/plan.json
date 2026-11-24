@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r810-q2-feature64-operator/prepare-method.py"
+  ],
+  "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+  "sensors": [
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp1_input",
+      "limit_c": 82.85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp2_input",
+      "limit_c": 85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon5/temp1_input",
+      "limit_c": null,
+      "policy": "observe-only"
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon6/temp1_input",
+      "limit_c": 98.0,
+      "policy": "operating-ceiling"
+    }
+  ],
+  "timeout_s": 120.0,
+  "pid": 2,
+  "scope": "Owned child process group only; no power/fan/clock changes"
+}

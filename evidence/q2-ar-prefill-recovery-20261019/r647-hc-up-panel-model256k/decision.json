@@ -1,0 +1,10 @@
+{
+  "result_sha256": "0968298b31db952941968c836d735eca4f217212ff5741c1cbdcf414d361550c",
+  "normal_default_changed": false,
+  "minimum_gain_floor": null,
+  "context_cutoff_fitted": false,
+  "AR_causal_gain_claimed": false,
+  "retain_for_normal_delivery": true,
+  "assessment": "Retain the measured small prefill benefit for normal/shared delivery qualification: PP improves +0.203282% in aggregate, AB +0.155847% and BA +0.250764%. Of128context means,124 improve and4 regress;102 improve in both orders and none regress in both. All128context rows and both order signs, all768samples, the slower candidate warmup and contrary diagnostic-profile costs remain retained. The600MiB mirror and one-time preparation cost are disclosed. Ordinary AR dispatch is unchanged; its -0.013645% aggregate guard and opposing order signs are not an isolated decode effect. This is numeric/output-equivalent model qualification, not task-quality assessment or automatic default admission.",
+  "next_action": "Qualify automatic shared C17 delivery over the measured ordinary-prefill2048-row scope, memory/model preparation and graph/lifetime contracts before changing selected normal R627. Preserve the unchanged generic/ordinary-decode paths and MTP pause. No context cutoff is fitted and no unchanged GPU retry is requested."
+}

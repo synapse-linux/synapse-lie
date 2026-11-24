@@ -1,0 +1,267 @@
+{
+  "schema": "synapse-lie.hc-native-chains-preparation.v1",
+  "passed": true,
+  "hypothesis": {
+    "schema": "synapse-lie.hc-native-chains-intake.v1",
+    "existing_item": "P05 HC projection/writeback",
+    "parent_commit": "5bd218cb2c14a997ce23eb7044c64ac6e5b259bd",
+    "prior_result": "docs/development/validation/qwen-hc-local-chain-component-2026-10-29.json",
+    "prior_result_sha256": "b2a21e6adc231d75288a6085686924ca050cf28f34629260708d583677497526",
+    "prior_matched_latency_delta_percent": -1.1689655262186238,
+    "prior_native_latency_delta_percent": 10.04984553280741,
+    "stage_source": "docs/development/validation/qwen-first2k-priority-check-2026-10-28.json",
+    "stage_source_sha256": "81ec28f3c1f4dcfe52b031f33ebee4cbbcd744773669f881f11a766899ee9963",
+    "physical_tokens": 2048,
+    "chunk": 2048,
+    "stage_source_case": "profile-candidate-262144",
+    "total_kernel_ms": 1222.283691,
+    "HC_family_ms": 305.265933,
+    "target_deferred_mixer_calls": 46,
+    "target_deferred_mixer_ms": 40.796161,
+    "unclassified_dispatches": 0,
+    "axis": "Wave ownership of the same original low/high K16 chains at unchanged native tile,CTA count,512threads,operand staging and full ABI",
+    "layouts": [
+      {
+        "arm": 0,
+        "WM": 4,
+        "WN": 2,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": true,
+        "wave_row_tiles": 4,
+        "wave_token_tiles": 4,
+        "accumulator_F32_per_thread": 128,
+        "tile": [
+          256,
+          128,
+          1
+        ],
+        "grid": [
+          16,
+          40,
+          1
+        ]
+      },
+      {
+        "arm": 1,
+        "WM": 16,
+        "WN": 1,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": false,
+        "wave_row_tiles": 1,
+        "wave_token_tiles": 8,
+        "accumulator_F32_per_thread": 128,
+        "tile": [
+          256,
+          128,
+          1
+        ],
+        "grid": [
+          16,
+          40,
+          1
+        ]
+      },
+      {
+        "arm": 2,
+        "WM": 8,
+        "WN": 2,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": false,
+        "wave_row_tiles": 2,
+        "wave_token_tiles": 4,
+        "accumulator_F32_per_thread": 128,
+        "tile": [
+          256,
+          128,
+          1
+        ],
+        "grid": [
+          16,
+          40,
+          1
+        ]
+      },
+      {
+        "arm": 3,
+        "WM": 4,
+        "WN": 4,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": false,
+        "wave_row_tiles": 4,
+        "wave_token_tiles": 2,
+        "accumulator_F32_per_thread": 128,
+        "tile": [
+          256,
+          128,
+          1
+        ],
+        "grid": [
+          16,
+          40,
+          1
+        ]
+      }
+    ],
+    "reason_no_separate_retiled_control": "All physical workgroup/tile/request geometry is native;only distribution of independent output/chain owners changes. R545 already isolated co-location at its own fixed geometry. Do not retry that losing retile.",
+    "logical_requests_all_arms": {
+      "unique_up_F16_bytes": 6553600,
+      "unique_low_F16_bytes": 1310720,
+      "CTAs": 640,
+      "A_stage_bytes": 104857600,
+      "B_stage_bytes": 52428800,
+      "A_plus_B_stage_bytes": 157286400,
+      "LDS_storage_bytes_per_CTA": 24576
+    },
+    "source_gate_LDS_requests": {
+      "native_bytes_per_CTA": 524288,
+      "each_private_bytes_per_CTA": 262144,
+      "native_all_CTAs": 335544320,
+      "each_private_all_CTAs": 167772160
+    },
+    "source_barriers_per_CTA": {
+      "native": 44,
+      "each_private": 36
+    },
+    "risk": [
+      "Keeping both accumulator arrays may still spill;actual compiler/ISA required",
+      "Larger logical-wave grid changes LDS read/reuse scheduling;no occupancy or speed inferred",
+      "All three layouts have same128F32 accumulator values per thread;smaller argument count is not the change"
+    ],
+    "numeric_invariants": [
+      "Both10-update K16 chains keep original WMMA order per output",
+      "Original rounded low+high before sigmoid",
+      "Same4ordered F32 mix FMAs,norm reconstruction,F32/F16 publication",
+      "Samecooperative256writerlane mapping and strict no-Q8 envelope",
+      "Sameoriginal borrowed spans/inplaceinjection/shared half/gate arenas at complete-chain qualification"
+    ],
+    "planned_checks": [
+      "All27 existing numerical functions/metadata and20public host bodies exact to R543 qualified object",
+      "Integer output/provenance and full11argument/geometry/span refusal C17 tests normal+ASan/UBSan/LSan",
+      "Full function extent ISA,args,register,LDS,scratch/spill audit for each private layout",
+      "Only viable prepared designs proceed to exact-object complete-chain GPU numerical/graph/image and balanced timing gates before any model caller"
+    ],
+    "current_body_sha256": "a6de264016c8661a1598618b0fbbfa2af5c4ca507f090056094d284b343a093b",
+    "GPU_used": false,
+    "operator_performance_assessed": false,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "physical_DRAM_traffic_measured": false,
+    "occupancy_measured": false,
+    "MTP_resumed": false,
+    "future_grant": false
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "25366144e947fa92959a422f9bc5b962e0a151b38bac228a080ac504c9e93129",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+    "tools/qualification/hc-native-chains-probe.h": "596a1bec98a2117399846cd74a6c69aa761a162209ebc9f82ba8228e44349086",
+    "tools/qualification/hc-native-chains-probe.hip": "bd2b1cfd5350d2cc8062c4189f4cd917cf65f39ea2477d614cb8c846a549eb68",
+    "tools/qualification/test-hc-native-chains.c": "58a2e8450ebfc892c010a3061afeb464ffe2064fa58a03602bea9e4d1d15c144",
+    "tools/qualification/hc_native_chains/CMakeLists.txt": "bdf72c62461b2f350c3189b2f7bc3cfcb727cfaabb16054c699c4c7841686249"
+  },
+  "objects": {
+    "native": {
+      "path": "build/q2-hc-native-chains-r546/native.o",
+      "sha256": "2ec99b96cf73f65dd8cce86206949129957ec8a40bb5c2f33be9003b0e970347"
+    },
+    "candidate": {
+      "path": "build/q2-hc-native-chains-r546/candidate.o",
+      "sha256": "35d7daf3efa8e2ec51fc383f91e9a9b4170526225d0b53896059512a9d73f045"
+    }
+  },
+  "resources": {
+    "native": {
+      "VGPR": 242,
+      "SGPR": 33,
+      "LDS": 24576,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3817,
+      "barriers": 26,
+      "WMMA": 16
+    },
+    "row16": {
+      "VGPR": 244,
+      "SGPR": 34,
+      "LDS": 24576,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3028,
+      "barriers": 18,
+      "WMMA": 16
+    },
+    "row8": {
+      "VGPR": 256,
+      "SGPR": 33,
+      "LDS": 24576,
+      "scratch": 80,
+      "VGPR_spills": 55,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3144,
+      "barriers": 18,
+      "WMMA": 16
+    },
+    "row4": {
+      "VGPR": 256,
+      "SGPR": 33,
+      "LDS": 24576,
+      "scratch": 84,
+      "VGPR_spills": 44,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3272,
+      "barriers": 18,
+      "WMMA": 16
+    }
+  },
+  "selected_functions_and_metadata_exact": 24,
+  "prior_functions_and_metadata_exact": 27,
+  "public_native_host_bodies_exact": 20,
+  "original_body_restored_byte_exact": true,
+  "full11argument_ABI_layout_exact": true,
+  "CPU_CTests": 4,
+  "ASan_UBSan_LSan_passed": true,
+  "full_output_indices": 20971520,
+  "bad_chain_maps": 16,
+  "graph_refusals": 184,
+  "binding_refusals": 8245,
+  "global_misuse_refusals": 4,
+  "local_peak_C": 80.375,
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r546-hc-native-chains-preparation",
+  "evidence_sha256": {
+    "hypothesis.json": "b357168d3a2314d874b8ea34165310f38b51781069fa75aa3dd32b3b6bd20e1d",
+    "stage-source.json": "81ec28f3c1f4dcfe52b031f33ebee4cbbcd744773669f881f11a766899ee9963",
+    "ISA-proof.json": "19d2e7d3646094956fd530d91cfd14f73a154ff942fbf85a7c0bf7a3e93f3d0c",
+    "build.py": "a5573a743bbfaa36171f113586c2472ca938d9a2d364ea54ffb41680e9f7761a",
+    "audit.py": "054d4a7061607f1b824ba7ed8000a06179049c56d91ad02d270a1dac4f8e09e0",
+    "commands.json": "0ab517aa93ace463baf7ddbf4c8f42e6f976e5e2b5c5103d400f19ecdf49f3d4",
+    "CTest.log": "d3db4f3e0b1960569306fe88994b9c3d2ab6c21eca5d3bf32e06771963fbc1b2",
+    "build-run/result.json": "5d6e03727d5b0a22fb5cb18c9b8cf113faa4c944572192eab03c705ffc8f5e3c",
+    "audit-run/result.json": "7346e093f510c9aea0c1a022dd5baeda45b39ff882041e0b38838ad1714d69c1"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md",
+  "report_sha256": "bf7598a79fa5fd01f5c4e6039d74ca9edd765208e680c032838f70c94d026962",
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

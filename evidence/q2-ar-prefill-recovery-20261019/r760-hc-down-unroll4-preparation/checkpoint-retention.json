@@ -1,0 +1,315 @@
+{
+  "schema": "lie.preparation-checkpoint-retention.v1",
+  "passed": true,
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/0-profile-control-262144-prefill-map.json": {
+      "bytes": 23839,
+      "sha256": "6a8be5f44d1c8f107a930e8120304240318af0ddc5e35d8afd540c17e87912bd"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/1-profile-candidate-262144-prefill-map.json": {
+      "bytes": 23842,
+      "sha256": "0c0cac5da175fd00d87fa58f5b9e5f5634519e2b84da39d04350991c06193de1"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis-thermal/command.log": {
+      "bytes": 3565,
+      "sha256": "f43e39fa5bc9c37edb0d33bfc1bba22c8f13000c46cb4d686f1600ee85cef37e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis-thermal/plan.json": {
+      "bytes": 950,
+      "sha256": "2035d439c00e834f43121d08c31a0aa6c7331c8ceb8d6f31d1f2e89b8b802d19"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis-thermal/result.json": {
+      "bytes": 441,
+      "sha256": "013fa45d15837a665ea54f507da387972cc3d567add0471c1de04b41ce8c50cd"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis-thermal/temperatures.jsonl": {
+      "bytes": 1837,
+      "sha256": "efec8cf92fdce3f4b9bb4711f79ed907eeedad91305137c29e45b6065a7ab98b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis.json": {
+      "bytes": 60284,
+      "sha256": "383a23ed7e1f32b613f4d536cd9a6e5851458c3493aafc6cf1e524fa7997e8af"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analyze.py": {
+      "bytes": 7242,
+      "sha256": "17033a4454c1509fc061c28ff88cd7a5bb00bef0ffdebaac631dafe2107475ac"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/collection-failure-1793914689.158948.json": {
+      "bytes": 227,
+      "sha256": "85f58f0654953838997c925a9ab4b33a769fb0a8a711fc45e6bb81f313147864"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/collection-failure-1793914754.788408.json": {
+      "bytes": 341,
+      "sha256": "da4774d57d26dffee1086e2359d7d1fae285ad73bd3141cbc48bea60e073b78c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/collection.json": {
+      "bytes": 49658,
+      "sha256": "955e588fbbb61935e3d6833b3169cacade6fb5ed3b92388e8630fbfb2dad2b2f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/current-hc-ISA-binding.json": {
+      "bytes": 4570,
+      "sha256": "a89cf90b3178ceffb930ee3b6be889c8b1cb04bfe58c520ba3756d9508395963"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/families.csv": {
+      "bytes": 2408,
+      "sha256": "82c6c8618beae468405a227503fff0311fbffefc657ceadc96027448bb6397a9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/kernels.csv": {
+      "bytes": 31862,
+      "sha256": "64b7e74dd73b727e2e478547f6381baea75d9ed1a5ce23409e0c3286b3a7ccc7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/read-current-profile-first-executed.py": {
+      "bytes": 3102,
+      "sha256": "f562f43cba5f943c5081dcfd825e64666702979c503b899eebad7215db381c0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/read-current-profile-second-executed.py": {
+      "bytes": 3576,
+      "sha256": "59146764856e0396259ef5804361db318bc3acc3f742d8de322d3476df38ddc6"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/read-current-profile.py": {
+      "bytes": 3639,
+      "sha256": "8169a714ccc2af071b7c1b7a7bf8fa2861a4a5dc62ccf8e162bd601b25a5333c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/commands-build.json": {
+      "bytes": 5776,
+      "sha256": "53535b3bf888c762cd57b85a373c050f54cf015e7abc4f6d179ee205f995b6ad"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/commands-sanitized.json": {
+      "bytes": 258,
+      "sha256": "e7c3caf78a7147a9781c211b5caef60897a9b854ac72742800c8da96586d9aaa"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc_state-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc_state-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc_state-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_hc_state-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_token_ops-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_token_ops-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_token_ops-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compile-qwen_token_ops-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compose.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/compose.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/composition.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/composition.stdout": {
+      "bytes": 120,
+      "sha256": "2a5143ca1798bd049f2ec10caaabc6d582aded7798f040a332ce1b21473aa4b9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/entry-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/entry-normal.stdout": {
+      "bytes": 162,
+      "sha256": "537f94d22078f7d18cbfa3a3bf96550efb9cb7137d650d989b6d1fb60340b45b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/entry-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/entry-sanitized.stdout": {
+      "bytes": 162,
+      "sha256": "537f94d22078f7d18cbfa3a3bf96550efb9cb7137d650d989b6d1fb60340b45b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-tests.py": {
+      "bytes": 2866,
+      "sha256": "cc0d66fad604bafe50a6e23af14a5c98bde1745baf2122324a34a44040aeb4f6"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-thermal/command.log": {
+      "bytes": 309,
+      "sha256": "214077b1211e76e69cde551a8477f565439936498a67c261f2599f6026330735"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-thermal/plan.json": {
+      "bytes": 973,
+      "sha256": "45099e6607029bc226090f2ac1ead8f46a745663e2fa2b7f1ae18bbe749dc928"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-thermal/result.json": {
+      "bytes": 462,
+      "sha256": "7b4aea505a730316f84e7facb03f0a271efee43879e391a59a561220b23cfbc9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-thermal/temperatures.jsonl": {
+      "bytes": 2449,
+      "sha256": "40f3a360dcfdae5163384fda933b2e0a009d78eb13ff3900a4c962d2760f682c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/link-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/link-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/link-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/link-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/result-build.json": {
+      "bytes": 333,
+      "sha256": "6ba0cf325a94a384d0101d49a39f3f5bc975dc5c32afe1b085160c9ed53f3c42"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/result-sanitized.json": {
+      "bytes": 336,
+      "sha256": "afdc29b6d8aedee2b3bbba9a342355ec1fa290fa922fbc056677bc04ced997c7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/sanitizer-thermal/command.log": {
+      "bytes": 312,
+      "sha256": "07516ea5ee5bc6958c147c12966d69f3d4ac0104afe0efce9685f9376afdb6ab"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/sanitizer-thermal/plan.json": {
+      "bytes": 983,
+      "sha256": "c0aaf7775b607aed5732f99df193f7a3d462d260a9096901a5d2a556ccb2c13e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/sanitizer-thermal/result.json": {
+      "bytes": 469,
+      "sha256": "31190000bccb25816be5fecdf9f0b49a80c2022e622ce1d1187e8ada28e95c3b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/sanitizer-thermal/temperatures.jsonl": {
+      "bytes": 1839,
+      "sha256": "2353273c26556f48977197927a0092f21e7169a6da13362679da9ee59e32b764"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T213612626819Z.json": {
+      "bytes": 3462,
+      "sha256": "fc660aae256ba6a8fecf6aa5ac0c47233b108314757c2b45d095ab97d977435b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T214451934209Z.json": {
+      "bytes": 3702,
+      "sha256": "eee05f1066e48680b822f6343e736c4a37885efcf590af0dba8d8bbceb3921ce"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json": {
+      "bytes": 3702,
+      "sha256": "4fa3a27354733c25fa0aa046c9f108ec89dbe89a88b8f4359bf6f60bb3a57e7b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": {
+      "bytes": 1283647,
+      "sha256": "a447538a751e7110bcce1786e5b6ea7e524d3b0ba4906df1fc3f07fcdddccc7d"
+    },
+    "README.md": {
+      "bytes": 285035,
+      "sha256": "2ed830817eff0cf70e0a4fae3420c33d08f1fa9cdd8e92213339b0881129fa52"
+    },
+    "docs/PROGRESS.md": {
+      "bytes": 2521327,
+      "sha256": "99f348c96046fa0b21a9e978ef386ae6b1b188fb8108ba564afb8a2c7b357f01"
+    },
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": {
+      "bytes": 575327,
+      "sha256": "9f3b89300fa9ec8da97dc02549edf016430171c320152c778781ab0bac605a2f"
+    },
+    "docs/development/validation/qwen-current-prefill-costs-r759-2026-11-05.json": {
+      "bytes": 1626,
+      "sha256": "9090da03750df1454e865b0d0594c21af265d4cb0215517e603abe6702a88163"
+    },
+    "docs/development/validation/qwen-hc-down-unroll4-preparation-r760-2026-11-05.json": {
+      "bytes": 3015,
+      "sha256": "7f89b976e909ca1a17078a9d2d5b0187c1d1cfd92c57d1a0fa2d826473cd6baf"
+    },
+    "third_party/gufo/qwen-hc-down-unroll4.json": {
+      "bytes": 841,
+      "sha256": "48e7089dfbea2a3ef94e6cdd4d612e3132bfaff7cc48f5dce22639383d0a3042"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md": {
+      "bytes": 5415,
+      "sha256": "19cbd479aa415996644c5e0cbfd4c25ddaf5cab2845a4e73b26148b506e15032"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759-FAMILIES.csv": {
+      "bytes": 2408,
+      "sha256": "82c6c8618beae468405a227503fff0311fbffefc657ceadc96027448bb6397a9"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759-KERNELS.csv": {
+      "bytes": 31862,
+      "sha256": "64b7e74dd73b727e2e478547f6381baea75d9ed1a5ce23409e0c3286b3a7ccc7"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md": {
+      "bytes": 4158,
+      "sha256": "6f03abcaaa48d8f70e7ff72877a6b2698d30881b103c24f57763904e8f9247ea"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md": {
+      "bytes": 40461,
+      "sha256": "26f0958889c56534f7a182c1399a015c31cee76619958ba85fc3a3c28927858e"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md": {
+      "bytes": 4550,
+      "sha256": "7ee05eb542c5e8d08dd27941f48b9612009db011dd9661e5fdec9744f508bc19"
+    },
+    "tools/qualification/hc-down-unroll4-compose.py": {
+      "bytes": 1279,
+      "sha256": "4815fa7826c81eaf81fc8009a0f102401a6d4f5158a335bb64748c1726be0d23"
+    },
+    "tools/qualification/hc-down-unroll4-probe.h": {
+      "bytes": 411,
+      "sha256": "1ff7065f98b99b8f071533bffcf6ef9c297d3212fe7d3b2514a1ef94a43189b7"
+    },
+    "tools/qualification/hc-down-unroll4-probe.hip": {
+      "bytes": 1681,
+      "sha256": "259dc40ff99830144d1a9f7e7d7b9f91a2e62d0429f257e6036e8fae6d99993d"
+    },
+    "tools/qualification/test-hc-down-unroll4-compose.py": {
+      "bytes": 1686,
+      "sha256": "c62b94895d3db6062437e486ef0155c8805ccc3782e94e582314aed4c8185d74"
+    },
+    "tools/qualification/test-hc-down-unroll4-entry.cpp": {
+      "bytes": 378,
+      "sha256": "ef288efeeff00387e823024c6dad545483f4fbccd8dd60e658220ad09db69e92"
+    },
+    "tools/qualification/hc_down_unroll4/CMakeLists.txt": {
+      "bytes": 2631,
+      "sha256": "5726d5e5f58d99779a1cfc58b5429049903c4ecfc3f4337167d032ce4c12d235"
+    }
+  },
+  "no_binaries_objects_archives_or_arrays_staged": true,
+  "no_live_log_files_staged": true,
+  "R758_inputs_unchanged": true,
+  "normal_selected": "R718",
+  "new_GPU_work": false
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+  "runner_source_sha256": "110d7e5c8a9ea58d14b9e08b83815568205fb9f37f3772c24050004a29770662",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r663-current-phase-intake/analyze.py", line 48, in <module>
+    name=row['Kernel_Name'];tag=family(name);duration=end-start
+                                ~~~~~~^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r663-current-phase-intake/analyze.py", line 23, in family
+    def family(n):return rules.family(normalizations.get(n,n))
+                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py", line 65, in family
+    return base_family(name)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py", line 41, in base_family
+    raise ValueError('Unclassified reached kernel: ' + name)
+ValueError: Unclassified reached kernel: lie::qwen_hip::hc_panel::HcUpPanelPackKernel(unsigned short const*, unsigned short*)

@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "04beefbf865c614c90d7e8e0b87ad183407f47bb",
+  "origin": "Local materialized F32 residual/norm and next-mixer injection at 04beefbf; compiled FMA graphs preserved explicitly, no BF16 conversion or donor kernel import",
+  "target": "gfx1151/wave32",
+  "purpose": "Fixed-path prefill specialization; scalar/decode, snapshot and existing fallbacks retained",
+  "files": {
+    "include/lie/qwen_hc.h": "eec1df592f4f116f65f4af2bc65f3bd02aeda11966993145a303ef0f1bc70090",
+    "include/lie/qwen_hc_state.h": "0a1dbe65f84e50979b7002e46e9ddde5a290c4f81d7f0493c6cfeb92c0cc403d",
+    "src/models/qwen_hc.c": "79710ee45c86c2b33e10b097c5da8b9dfe5a13ea790ba1b80c30984240cec2a4",
+    "src/models/qwen_hc_state.c": "a01839724e8eb2b46844983748a1ee6834796021a5bd18219aeb6737f757681a",
+    "include/lie/hip_qwen_hc.h": "899eec6a4cd1be5928a114019f0f750b7ef2006a35ece7593b8c86fe03ab50af",
+    "kernels/hip/qwen_flash/hc.hip": "2b12129ac489893731fc7caf8181a438895526183296ba2852f6fcd362679109",
+    "kernels/hip/qwen_flash/hc_combine.hpp": "8e0cfa32a60bda16d8f39dc90778133d9ecad499e3508daa29c32646c31d984a",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "0e3c015e97be39444a5dc310035f54832552b23dcf0a8ede0e61057149dbc40e",
+    "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "66a0a40fe30739067b50058089497f42aa07ee9a6a548e05bf49b6b163d20335",
+    "adapters/gufo-state/qwen-hc-next-inject-candidate-edits.json": "a366bdc3bb7d3594f00fb1edf693c579e6f8b35a1afc5119480a7bf87ca73621",
+    "tools/qualification/hc-next-parent.hpp": "b31c9527c623c6ed0989d58492d31bae36384e808f1c7b047aaf9b2c0aac1de3",
+    "tools/qualification/hc-next-inject-gpu.cpp": "a244d93a206613e2b8e2b769dac70a29332c721f3522d5457bea19c2609cd306"
+  },
+  "numerical_contract": "Exact complete parent output/state, not tolerance-only",
+  "ownership": "LIE C17 launch/state plans; borrowed device memory and existing stream; no CPU model forward",
+  "third_party_code_imported_this_change": false,
+  "default_enabled": true,
+  "qualification_record": "docs/development/validation/q2-hc-prefill-promotion-2026-10-20.json",
+  "selection": "Automatic gfx1151 ordinary-AR materialized PP2048 path, hidden2560/streams4/rank320/parts3/rawF16; MTP/speculative and all existing unsupported routes retain native path; internal0 disables for matched diagnostics",
+  "promotion_evidence": [
+    "docs/development/validation/q2-hc-phase-attribution-2026-10-20.json",
+    "docs/development/validation/q2-hc-prefill-promotion-2026-10-20.json"
+  ],
+  "component_qualification_record": "docs/development/validation/q2-fixed-path-implementations-2026-10-20.json"
+}

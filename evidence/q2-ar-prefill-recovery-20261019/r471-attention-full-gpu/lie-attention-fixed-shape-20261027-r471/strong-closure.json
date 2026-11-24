@@ -1,0 +1,57 @@
+{
+  "artifact_hashes": {
+    "admission.json": "6511b6454265cc516cd132b4057e9be95277c05975e6f17be1cbedb9a1397a4e",
+    "arrays.bin.gz": "90dec00af0eb8f0009f52f0db105367aa8c07657985a2d2eaeb37098301e8868",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "7f80f53972dde4e43967945ec658efb6210b656289d8562a5ac9bfe35524bf82",
+    "case-0-fixture.usage.json": "758bfd670906eec8a83a97f862dd55528a6aa1d3f77c80ebdc87c4d9a58fefd7",
+    "component.json": "45c4ba22e713a1025f73c5689fd871375eec653acbba3cc70e4b978e0b8d00a3",
+    "core-case.py": "da32ad2fdbc14859f0e0f79de78b687cec17e99e8f99e808c032f8cf18f5fa9e",
+    "expected-candidate.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "expected-parent.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "fixture": "e76a647fc00a1c9f30245f419326dc009882c37bfb55815ec9d62f96a1f29a1b",
+    "fixture-exit.json": "b030d89ac19eb08562fb579c46bbbf99495e5ca671c58868bb0b3d9aeee91b98",
+    "fixture-preflight.log": "84b127867b26c4f7ed1a08b49cfe6eb66cb4876f683b8539c75746e5264ef17b",
+    "fixture.jsonl": "dc6c788c8f6fefde1a6c0a5db25dba1744c3a7c578418db5aa7a02b3c4b6c149",
+    "fixture.stderr": "32c2584779fe75aed208d0fdb5afa1803563a44c7aa33443d2ac5515a86b26e6",
+    "literal-reference.bin": "c4de97febd6f565c4c44009ba01cfcd34f523a7d61fb230620d2cd908d736337",
+    "plan.json": "4d7ddddd3e4d06433811c54d9ce1cdd03c47bdd1857385dd5d176cfce71ec62f",
+    "review-attention-fixed-shape.py": "0ed59ce58befd318bcbb2f1cc9a1b474a69953544b19be6827a9a73245b97343",
+    "review.py": "12efecf82946cbacc24a7782e1559f3332ba6d5b8d6a32058ecc81dad6f141a9"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/fixture exited 1')",
+  "future_grant": false,
+  "label": "lie-attention-fixed-shape-20261027-r471",
+  "owned_identities": [
+    {
+      "pid": 127061,
+      "process_group": 127061,
+      "start_ticks": 52843091
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "4d7ddddd3e4d06433811c54d9ce1cdd03c47bdd1857385dd5d176cfce71ec62f",
+  "scans": [
+    {
+      "groups": {
+        "127061": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "127061": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-27T18:54:22.027997+00:00"
+}

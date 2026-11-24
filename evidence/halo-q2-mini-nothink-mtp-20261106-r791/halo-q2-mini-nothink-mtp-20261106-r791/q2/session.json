@@ -1,0 +1,78 @@
+{
+  "state": "FAILED_RETAINED",
+  "started_at": "2026-11-06T06:49:06.179716+00:00",
+  "commands": [],
+  "task_results": [],
+  "server": {
+    "pid": 292763,
+    "state": "R",
+    "group": 292762,
+    "session": 292762,
+    "start_ticks": 134891602
+  },
+  "scope": "Owner-requested original Mini Core-19, Qwen Q2, thinking OFF and embedded MTP ON. R790 metadata-corrected normal server with all39 selected R757 GPU images exact, original tasks/agent/verifiers and original Mini CLI, one attempt/task, C1; all 19 tasks attempted unless an executor, safety or infrastructure/nonterminal failure interrupts. No retries or harness patches. Original Docker task lifecycle only; no LIE/remote GPU build, host installation/tuning, model hash/conversion/change, foreign cleanup or future grant. Owned closure/release/external verification. Includes three additional unscored prefix-reuse admission requests; no original Mini/Harbor prompt or task change.",
+  "server_argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r791/synapse-lie-server",
+    "--model",
+    "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "--mtp",
+    "--model-id",
+    "qwen3.8-flash-next",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--management-host",
+    "127.0.0.1",
+    "--management-port",
+    "19880",
+    "--context",
+    "262144",
+    "--rope-scaling",
+    "yarn2",
+    "--prefill-chunk",
+    "2048",
+    "--prefill-capacity",
+    "2048",
+    "--max-active",
+    "1",
+    "--kv-cache-ram-mb",
+    "auto",
+    "--kv-live-session-cache",
+    "on",
+    "--kv-cache-policy",
+    "ds4",
+    "--thinking",
+    "off",
+    "--max-output-tokens",
+    "16384",
+    "--request-timeout-ms",
+    "10800000",
+    "--diagnostics",
+    "--debug-completions",
+    "--debug-loops",
+    "--debug-timings"
+  ],
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen3.8-flash-next",
+        "object": "model",
+        "owned_by": "gufo-embedded-f783fedb",
+        "context_length": 262144,
+        "max_output_tokens": 16384
+      }
+    ]
+  },
+  "ready_at": "2026-11-06T06:49:18.216778+00:00",
+  "actual_exit_code": 1,
+  "error": "AssertionError('No actual prefix-cache reuse in application admission')",
+  "server_actual_exit_code": 0,
+  "container_closure": {
+    "owned_projects": [],
+    "owned_containers_remaining": [],
+    "query_actual_exit_code": 0
+  },
+  "ended_at": "2026-11-06T06:49:29.123838+00:00"
+}

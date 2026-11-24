@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "actual_result_and_closure_consistent": true,
+  "current_index_distinguishes_operator_and_model_evidence": true,
+  "selected_R648_artifacts_unchanged": true,
+  "model_integration_and_model_rate_gates_open": true,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}

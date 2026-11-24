@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "error": null,
+  "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+  "steps": [
+    {
+      "step": "collection",
+      "actual_exit_code": 0
+    },
+    {
+      "step": "replay",
+      "actual_exit_code": 0
+    },
+    {
+      "step": "publication",
+      "actual_exit_code": 0
+    },
+    {
+      "step": "attribution",
+      "actual_exit_code": 0
+    }
+  ],
+  "elapsed_s": 1445.134718847985,
+  "new_GPU_work": false,
+  "new_window": false,
+  "normal_product_admitted": false,
+  "future_grant": false
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "lie.mini-sampling-qualified-result.v1",
+  "passed": true,
+  "original_task": "break-filter-js-from-html",
+  "native_task_passed": true,
+  "wall_seconds": 2491.878716,
+  "historical_capture_wall_seconds": 4125.030831,
+  "wall_change_percent": -39.5912705118882,
+  "comparison_scope": "One original attempt per configuration; descriptive task wall time, not an isolated performance or causality test.",
+  "comparison": [
+    {
+      "metric": "scored_core_requests",
+      "baseline": 29,
+      "sampling_corrected": 22
+    },
+    {
+      "metric": "native_primary_agent_steps",
+      "baseline": 20,
+      "sampling_corrected": 19
+    },
+    {
+      "metric": "native_parser_rejections",
+      "baseline": 6,
+      "sampling_corrected": 1
+    },
+    {
+      "metric": "natural_empty_final_stops",
+      "baseline": 5,
+      "sampling_corrected": 1
+    },
+    {
+      "metric": "reasoning_LENGTHs",
+      "baseline": 9,
+      "sampling_corrected": 3
+    },
+    {
+      "metric": "exact_repetition_responses",
+      "baseline": 8,
+      "sampling_corrected": 0
+    },
+    {
+      "metric": "exact_repetition_episodes",
+      "baseline": 9,
+      "sampling_corrected": 0
+    }
+  ],
+  "collection_hashes_verified": 416,
+  "strong_sha256": "c426e1de5ec50e33452b5e03901825491c0a85fbf05600a7a1b435e3cd5c39d3",
+  "release_sha256": "4eb04c89d23e3a043790ff2066c18f2f0f974c32afff003c44007d22cbbeca72",
+  "external_retirement_passed": true,
+  "native_empty_final_capture_ordinal": 18,
+  "earlier_reasoning_LENGTH_capture_ordinals": [
+    7,
+    11,
+    12
+  ],
+  "empty_after_LENGTH_recovery": true,
+  "causality_established": false,
+  "original_benchmark_modified": false,
+  "stop_signal_sent": false,
+  "remaining_anomalies_open": true,
+  "source_sha256": {
+    "evidence/halo-q2-mini-sampling-qualified-20261112-r927/task-summary.json": "923abd89456848503efc6b4a5b803645bd4136d64929146c9a31974e072b3fb7",
+    "evidence/halo-q2-mini-sampling-qualified-20261112-r927/collection-verification.json": "c08f4566221357ac53a3a3fcb9c44832ba5c1b8ce57a20962b5be8dbe9407e3a",
+    "evidence/halo-q2-mini-sampling-qualified-20261112-r927/length-recovery-observation.json": "513ad936a10de660fef40a840ee5fe17c6222d146d5d89ac40788655ec95a08c",
+    "evidence/halo-q2-mini-sampling-qualified-20261112-r927/owned-stop-request-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-captured-task-audit-20261112-r929/baseline-r917-strict.json": "dd40a45ae40ce484adea896c4a6076284512b00d201d07a3793f4a9faa0207b1",
+    "evidence/mini-captured-task-audit-20261112-r929/corrected-r927.json": "a448a8ba18abdb9923e4e2d1175464dabe1edc776a5ec1870443a1283a5a42bb",
+    "evidence/mini-captured-task-audit-20261112-r929/audit.py": "29f7abafc2e3a3a5ef8604453f3df5e4cac57ddd76dd43da44fbbb4d10b45b98"
+  }
+}

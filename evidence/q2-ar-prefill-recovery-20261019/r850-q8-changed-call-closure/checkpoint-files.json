@@ -1,0 +1,24 @@
+{
+  "paths": [
+    "docs/COORDINATION.md",
+    "docs/PROGRESS.md",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CHANGED-CALL-CLOSURE-R850.md",
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-final-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-final-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-final-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analysis.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analyze-attempt1.py.exact",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/analyze.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/checkpoint-files.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/paired-dispatches.csv",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/shape-route-cells.csv",
+    "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/verification.json"
+  ],
+  "new_GPU_work": false,
+  "scope": "CPU-only exact saved changed-call attribution, failures retained; original Mini untouched"
+}

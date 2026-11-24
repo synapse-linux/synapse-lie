@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-review.py", line 23, in <module>
+    old=module('historical_q2_complete_CPU_controls',HERE/'test-q2-code-reuse-review.py')
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-review.py", line 18, in module
+    result=importlib.util.module_from_spec(spec);spec.loader.exec_module(result)
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-code-reuse-review.py", line 7, in <module>
+    r=importlib.util.module_from_spec(s);s.loader.exec_module(r)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q2-code-reuse.py", line 11, in <module>
+    oracle=module('q2_original_encoded_oracle',HERE/'q2-array-oracle.py')
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q2-code-reuse.py", line 9, in module
+    value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-array-oracle.py", line 5, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

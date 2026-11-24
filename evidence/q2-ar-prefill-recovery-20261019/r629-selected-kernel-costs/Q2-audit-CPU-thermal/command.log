@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r629-selected-kernel-costs/audit-q2.py", line 62, in <module>
+    assert vgpr == reserved and lds == md['.group_segment_fixed_size']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

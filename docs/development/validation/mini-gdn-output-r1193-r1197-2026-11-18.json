@@ -1,0 +1,399 @@
+{
+  "CPU_neural_forward": false,
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "complete_owner_reader_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "complete_owner_reader_thermal_sha256": "9edc2671816f8ba734f8a7b801f5172aa59e80bad4f47fd66c1bb84649bf3c2f",
+    "default_off_parity": {
+      "default_off_preprocessed_bytes_equal": true,
+      "passed": true,
+      "sha256": "bf6e23121e37244e58db6f07ccf5deb505bfbe5e66eb4ad406570a72e0ea78b7",
+      "source_after_sha256": "879f259a70721c05e2c7f1e9e99e4e2d4cf39bea75c7fe58ea237a5f1af98b30",
+      "source_before_sha256": "fc76ec055ebf14533754e70eeb39e292db88edf5d5becef9734cbf0ad27a6ace"
+    },
+    "failures_preserved": [
+      "Initial LSan under ptrace exit1; final unsandboxed defaultLSan exit0",
+      "Initial R1195 preparation syntax error exit1 before execution",
+      "Initial R1195 collection missing method receipt exit1 before transport"
+    ],
+    "input_reader_controls": {
+      "CPU_neural_forward": false,
+      "GPU_used": false,
+      "checks": [
+        {
+          "actual_exit_code": 0,
+          "case": "synthetic_zero_representations",
+          "expected_exit_code": 0
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "public_directory_refused",
+          "expected_exit_code": 1
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "public_file_refused",
+          "expected_exit_code": 1
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "nonfinite_scale_refused",
+          "expected_exit_code": 1
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "symlink_refused",
+          "expected_exit_code": 1
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "hardlink_refused",
+          "expected_exit_code": 1
+        },
+        {
+          "actual_exit_code": 1,
+          "case": "short_input_refused",
+          "expected_exit_code": 1
+        }
+      ],
+      "passed": true,
+      "synthetic_representations_only": true
+    },
+    "normal_sanitized_CTests": 6,
+    "oracle_owner_cases_per_mode": 13,
+    "owner_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "reader_cases_per_mode": 10,
+    "review_controls": {
+      "CPU_neural_forward": false,
+      "GPU_used": false,
+      "passed": true,
+      "positive": {
+        "CPU_neural_forward": false,
+        "absolute_bound": 1e-12,
+        "full_graph_or_quality_claim": false,
+        "native_activation_input_held_fixed": true,
+        "native_vs_matched_rounded_FP64": {
+          "RMS": 0.0,
+          "elements": 10240,
+          "max_absolute": 0.0,
+          "maximum_bound_fraction": 0.0,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 0.0
+        },
+        "negative_controls": {
+          "nonfinite": true,
+          "wrong_channel": true,
+          "wrong_scale": true,
+          "wrong_token_row": true
+        },
+        "passed": true,
+        "performance_claim": false,
+        "relative_L1_bound": 0.0003663450977635718,
+        "weight_rounding_axis": {
+          "RMS": 0.0,
+          "elements": 10240,
+          "max_absolute": 0.0,
+          "maximum_bound_fraction": 0.0,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 0.0
+        }
+      },
+      "refusals": [
+        "nonfinite",
+        "short",
+        "negative_l1"
+      ],
+      "synthetic_values_only": true
+    },
+    "transport_cases_per_mode": 30,
+    "transport_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ]
+  },
+  "R1194": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 1,
+        "role": "preflight"
+      }
+    ],
+    "cause": "New diagnostic linked host libcrypto.so.4 absent from frozen target runtime",
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "no_original_forward_started": true,
+    "original_failed_receipts_preserved": true,
+    "peer_ACK_claimed": false,
+    "receipts_sha256": {
+      "external-check.json": "44c618e020992cdae0d72056d7a5213e6dee3599a7c57fa530cd9739505266ca",
+      "independent-review.json": "1dbdb007618e3f2893759f071321e7333e6dd30b4c5916a31840822c7a58c87d",
+      "plan.json": "15df7a55b82a295925e757bcf6144b1420d76017a0af62f29d1f9ac22895f710",
+      "release.json": "42059b863a9a8ace4480dcb750e9a01a1fc9c354ff5af2d67c37db1e1778519a",
+      "strong-closure.json": "d39444695a5ed84efb0dd02013771b94592bee12e9304768aeb56fb37165ff29"
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 34,
+    "workload_passed": false
+  },
+  "R1195": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "peer_ACK_claimed": false,
+    "receipts_sha256": {
+      "external-check.json": "96091c37275491e221724dda8e278783a6ca158b884fe54512811695f4038dd9",
+      "independent-review.json": "5b6c1282aedfaa225bd1f2cff237c48f5d793e143a9116066d0f006da814deda",
+      "plan.json": "6fa2d8942e084bd6735725511d8531fa4ef1e88179c3fdfe3c8b37330e9b015d",
+      "release.json": "7aa6ef6a7c02a4f5b65586a9bb7fe15a33358e5ff5f5fde4a60d8106393de183",
+      "strong-closure.json": "290d9ad2833d42d65e8d99fa3924fe6900026022ca66bf2a35fc4e280c8894fd"
+    },
+    "review": {
+      "actual_original_verification_accepted": true,
+      "fresh_AR_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "fresh_AR_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "future_grant": false,
+      "history_tokens_after_original_operation_start": 3,
+      "inventory_artifacts_verified": 49,
+      "last_input_matches_qualified_GDN_output": true,
+      "original_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "original_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "original_task_retried": false,
+      "original_verifier_vs_fresh_causal_AR": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "passed": true,
+      "passive_GDN_output_capture_complete": true,
+      "performance_qualified": false,
+      "plan_sha256": "6fa2d8942e084bd6735725511d8531fa4ef1e88179c3fdfe3c8b37330e9b015d",
+      "projection_arithmetic_accuracy_proven": false,
+      "projection_capture_bytes": 16801792,
+      "projection_records": 3,
+      "quality_fix_claimed": false,
+      "quality_fix_proven": false,
+      "rows_bit_identical": true
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 93,
+    "workload_passed": true
+  },
+  "R1197": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "peer_ACK_claimed": false,
+    "receipts_sha256": {
+      "external-check.json": "48d9a3b95c238d8d430dde4a5834eed8e30bbebe885d399aaf194324c59be1c7",
+      "independent-review.json": "6c89fe27deff5f66820c69dfb7b564096d057bbe21cc8bef56dc6b4f60c470c2",
+      "plan.json": "bbb2addc2ec6967530b73ff909162927f596157ae0742e976103e06a41bbcd20",
+      "release.json": "d86e13e2e442f99b16cd14117bf06f4d9108f686dfc3512f8483fc05f60cd499",
+      "strong-closure.json": "82c659fc1b799c40f4e5c4cfd2394b19446573133ef2c83942340078fd96f191"
+    },
+    "review": {
+      "CPU_neural_forward": false,
+      "absolute_bound": 1e-12,
+      "full_graph_or_quality_claim": false,
+      "native_activation_input_held_fixed": true,
+      "native_vs_matched_rounded_FP64": {
+        "RMS": 2.084321118010873e-06,
+        "elements": 10240,
+        "max_absolute": 2.0756467250748756e-05,
+        "maximum_bound_fraction": 0.019868540821136076,
+        "outside_predeclared_bound": 0,
+        "relative_L2": 1.8779865097381396e-05
+      },
+      "negative_controls": {
+        "nonfinite": true,
+        "wrong_channel": true,
+        "wrong_scale": true,
+        "wrong_token_row": true
+      },
+      "passed": true,
+      "performance_claim": false,
+      "relative_L1_bound": 0.0003663450977635718,
+      "weight_rounding_axis": {
+        "RMS": 1.9333049902448594e-05,
+        "elements": 10240,
+        "max_absolute": 0.0001130576181935794,
+        "maximum_bound_fraction": 0.0,
+        "outside_predeclared_bound": 0,
+        "relative_L2": 0.0001741912992326491
+      }
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 48,
+    "workload_passed": true
+  },
+  "classification": "PASSIVE_CAPTURE_AND_FIXED_OPERAND_GPU_ARITHMETIC_NOT_TASK_RETRY",
+  "date": "2026-11-18",
+  "earlier_private_result_sha256": "ed72fba4cf8553cfb79adf59203289e2adc3a15fb99093cdc40a4c7028b4ce23",
+  "evidence_roots": [
+    "evidence/mini-gdn-output-original-input-20261118-r1194",
+    "evidence/mini-gdn-output-original-input-20261118-r1195",
+    "evidence/mini-gdn-output-fp64-20261118-r1196",
+    "evidence/mini-gdn-output-fp64-original-20261118-r1197"
+  ],
+  "future_grant": false,
+  "next_boundary": "Actual post-attention CombinePrepared residual/inject/normalization -> HcMixPrepared(hc_ffn), followed by routed experts; bind reached operands and dispatch before another GPU scope",
+  "original_Mini_Harbor_or_task_modified": false,
+  "precision_limits": [
+    "Only last four rows of first 2048-token GDN output projection",
+    "Native F16 input held fixed; this is not whole graph or generation accuracy",
+    "Exact Q8 weight axis observes representation error; it does not authorize global precision changes"
+  ],
+  "production_numerical_objects_recompiled": false,
+  "production_server_replaced": false,
+  "quality_fix_proven": false,
+  "schema": "synapse-lie.original-gdn-output-qualification.v1",
+  "score_unchanged": "16/19 original high; 3 stable anomaly IDs closed / 5 open",
+  "source_sha256": {
+    "tests/gdn_output_trace/CMakeLists.txt": "dd41db2c557d130f27878a03e3e6e19126654334c23b8b6324559b4a975b6380",
+    "tests/projection_fp64_oracle/CMakeLists.txt": "9df3543ecc8b68e4a75f8a779c4d5d66a2585c2acbc0ffac8074a678489a88c0",
+    "tests/projection_fp64_oracle/input_controls.py": "a32378786f522e5fb4c7e690f0f04c59e0b34fde25fd363c1e8e3e3b5ddf58b3",
+    "tools/qualification/gdn_output_trace.c": "e851b221fbe2d4d7ab12356bee1ec3e630c9c42011e5fb1844da478a5abcf3fe",
+    "tools/qualification/gdn_output_trace.h": "60100b6eacf38e4f1b8ff9f22303d5401533ac1e8e0642c26603a23d0a96781d",
+    "tools/qualification/gdn_output_wrap.c": "627d2ab04cd7c794bac51c787522d8fc5d8e1ef759df4500f4694ac95dc94f24",
+    "tools/qualification/mtp-frontier-capture.c": "879f259a70721c05e2c7f1e9e99e4e2d4cf39bea75c7fe58ea237a5f1af98b30",
+    "tools/qualification/projection-fp64-reference.c": "de644f813a771b5f150290a5487441385634ace49f7dcad5939d4a9306f3dbff",
+    "tools/qualification/projection_fp64_oracle.c": "411c1851e6f2f4b96bedda0933a95fcf0326abbffd6b8dd157f4843fcc00455c",
+    "tools/qualification/projection_fp64_oracle.h": "9a52316b0c154b25fd5342d5fbf84bb7367e03786700c2982a41c6ce118a90d3",
+    "tools/qualification/projection_fp64_review.py": "6b61da0630ec3b1fbd29190d87a140c688e7d556625452842092f6338f0d12da",
+    "tools/qualification/test-gdn-output-trace.c": "4610a1ed47ea0d42f9a8cbab76055fe70ffb4d40bd1562aef0e61670059fa00b",
+    "tools/qualification/test-projection-fp64-oracle.c": "91c1898dbb740ffff97bdb074173a550aec02cd4c70c2aa7f0029e8385cbab7d"
+  }
+}

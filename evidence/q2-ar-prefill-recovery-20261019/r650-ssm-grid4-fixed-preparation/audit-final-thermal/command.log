@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "native_functions_exact": 26, "ABI_bytes": 160, "resources": {"parent": {"VGPR": 211, "LDS": 49152, "bytes": 21888}, "candidate": {"VGPR": 211, "LDS": 49152, "bytes": 19936}}}

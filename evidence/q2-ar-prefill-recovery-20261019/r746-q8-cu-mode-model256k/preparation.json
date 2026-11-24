@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "previous_goal_turn": "progress:actual R745 original-model comparison,147hashes/replay/publication and commitf9ae849de complete",
+  "exact_binary_sha256": "7d03d7ef86f30a40b21b8cf1b29316e70da9000dd0ca7caa68d81eedd610d167",
+  "source_reference": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/reference-frontiers.json",
+  "reference_sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+  "physical_frontiers": 128,
+  "complete_output_streams": 768,
+  "target_calls_per_profile": 48,
+  "whole_seconds": 12000,
+  "CPU_limit_C": 100,
+  "binary_or_kernel_rebuilt": false,
+  "normal_default_changed": false
+}

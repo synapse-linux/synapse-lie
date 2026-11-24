@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "retained_compiler_and_test_sources": {
+    "compile-commands.json": {
+      "source": "build/attention-qk-tagged-r712/compile_commands.json",
+      "sha256": "d57180c0bcf5ab9a67e53b83caad5e6b55030a5db951e312e9ba49b623d6ec89"
+    },
+    "actual-CTest.log": {
+      "source": "build/attention-qk-tagged-r712/Testing/Temporary/LastTest.log",
+      "sha256": "b1995efeda752b441f048a8bbc228205185e1a6dc8461e4423feb051cbd09877"
+    }
+  },
+  "numerical_binaries_excluded_from_Git": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/original-images-r2/co00.hsaco",
+      "sha256": "33defd730bd80fe7ec8ca3cd39f8df4578111651a459097ded7708e385d4032f",
+      "bytes": 605096,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/prune-images-r2/co00.hsaco",
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "bytes": 260568,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/selected-attention.hip.o",
+      "sha256": "6ec31f1369f68d46c189ab2a3ddcf21126c0da1d46090edef9dccc981024472b",
+      "bytes": 693744,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/selected-images-r2/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904,
+      "retained_locally": true
+    }
+  ],
+  "local_raw_deleted": false,
+  "lossless_frozen_text_wrappers": [],
+  "original_bytes_unchanged": true,
+  "model_PP_TG_measured": false,
+  "operator_GPU_timing_measured": false,
+  "future_grant": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "lie.original-thinking-mini-wait.v1",
+  "passed": true,
+  "observed_at": "2026-11-08T08:04:26.858231+00:00",
+  "controller_pid": 1274862,
+  "controller_start_ticks": 34860133,
+  "controller_live": true,
+  "state": "WAITING_FOR_COMPLETE_OFF_COLLECTION",
+  "local_wait_start_sha256": "9a9e70910970a63d57cfd1da80fc5b6ea243d45022be33ba32bad8d8b89c6b59",
+  "controller_source_sha256": "07db0db5128148913ed5b5d98d49660884b785c9f57bfcd1d43133a2861f9f22",
+  "host_controls_sha256": "bb6692e3a2535c505a0c1231aa8d8f0d5113afe1c0f3b6a7c5af14db91d97d35",
+  "preparation_binding_sha256": "80bca4e18d3faea9dd0492a00b84f74e819c07fcca7320b400a524b766c15df9",
+  "one_owner_requested_thinking_suite": true,
+  "frozen_plan_present": false,
+  "actual_GPU_admission_present": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

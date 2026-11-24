@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.24)
+project(lie_normal_attention_key LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+if(NOT IS_ABSOLUTE "${LIE_BOUND_OBJECT}" OR NOT EXISTS "${LIE_BOUND_OBJECT}")
+  message(FATAL_ERROR "Actual normal bound numerical object required")
+endif()
+file(SHA256 "${LIE_BOUND_OBJECT}" actual)
+if(NOT actual STREQUAL LIE_BOUND_SHA256)
+  message(FATAL_ERROR "Normal bound object differs")
+endif()
+set_source_files_properties("${LIE_BOUND_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+set_source_files_properties("${ROOT}/tools/qualification/test-attention-tagged-linked-residency.cpp"
+  "${ROOT}/kernels/hip/qwen_flash/attention_tagged_residency.hip"
+  PROPERTIES LANGUAGE HIP COMPILE_OPTIONS --offload-host-only)
+enable_testing()
+foreach(mode IN ITEMS normal sanitized)
+  set(target normal_key_${mode})
+  add_executable(${target} "${ROOT}/tools/qualification/test-attention-tagged-linked-residency.cpp"
+    "${ROOT}/kernels/hip/qwen_flash/attention_tagged_residency.hip" "${LIE_BOUND_OBJECT}"
+    "${ROOT}/tools/qualification/attention-query-group-plan.c"
+    "${ROOT}/src/models/qwen_attention_view.c" "${ROOT}/src/models/qwen_attention.c" "${ROOT}/src/models/qwen_dense.c"
+    "${ROOT}/src/dispatch.c")
+  target_include_directories(${target} PRIVATE "${ROOT}/include" "${ROOT}/tools/qualification")
+  target_compile_definitions(${target} PRIVATE LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1
+    LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0)
+  target_compile_options(${target} PRIVATE -O2 -UNDEBUG -Wall -Wextra -Werror)
+  target_link_options(${target} PRIVATE -Wl,--wrap=hipFuncGetAttributes)
+  if(mode STREQUAL sanitized)
+    target_compile_options(${target} PRIVATE
+      "$<$<COMPILE_LANGUAGE:HIP>:-Xarch_host;-fsanitize=address,undefined;-Xarch_host;-fno-omit-frame-pointer;-Xarch_host;-fno-pie>"
+      "$<$<COMPILE_LANGUAGE:C,CXX>:-fsanitize=address,undefined;-fno-omit-frame-pointer;-fno-pie>")
+    target_link_options(${target} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME ${target} COMMAND ${target})
+  set_tests_properties(${target} PROPERTIES TIMEOUT 120
+    ENVIRONMENT "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1;ASAN_OPTIONS=detect_leaks=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+endforeach()

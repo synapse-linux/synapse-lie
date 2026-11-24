@@ -1,0 +1,794 @@
+{
+  "passed": true,
+  "schema": "lie.row-request-retention.cpu.v1",
+  "base_commit": "42e623a39",
+  "source_before": {
+    "src/row_reader.c": "93269ccec6823f621841435ca98eaf7514c9bbda7ed2819e626af4d52c618fff",
+    "src/row_stage.c": "018a1b80fa32c3efe69cab624bb6ddf684b8bb3d252c3dcc46a75861c39f1942",
+    "src/models/qwen_preparation.c": "0e033585dd98c3e4c820928a554324d3d3db3278f5489bdb1ab1a7118f53e73d",
+    "adapters/gufo_preparation.hpp": "3edd0c5f24d12a9bb661b0f7214890488bd9b556eaee2d2b62ee6faa0e19e1fa",
+    "CMakeLists.txt": "1d1f343b5d278f2ee93ff2bf5615f48390ec19eb637409aa0597e6900033ac68"
+  },
+  "source_sha256": {
+    "src/row_reader.c": "06246af85c4bbfba258a4a69f859aa6c9443f4741d3bbda8f32c14d33229946c",
+    "src/row_stage.c": "d5e9b855dddd5ced6a508d0fa2a4de5fe5927fd56a5fa0e29687c625e23ec757",
+    "CMakeLists.txt": "3685f7ebec6f4942145eace432a20585bb7e3297b1a0c754f4154c44fba50217",
+    "include/lie/row_request_retention.h": "866141ac793de0a26783d4cde39e43d331bd44be864dd110eaf9fc94d39d9a76",
+    "tools/qualification/test-row-request-retention.c": "1e4a54b02c5347f9f160da3ec581d70266d2920d5d589f13a513c9094f08afbf"
+  },
+  "tracked_source_patch": "diff --git a/CMakeLists.txt b/CMakeLists.txt\nindex 2e72e27bd..c1418ef96 100644\n--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -637,6 +637,19 @@ if(BUILD_TESTING)\n   target_link_options(test-row-cache-first PRIVATE -Wl,--wrap=pread)\n   add_test(NAME core-row-cache-first-diagnostic COMMAND test-row-cache-first)\n   set_tests_properties(core-row-cache-first-diagnostic PROPERTIES TIMEOUT 30)\n+  add_executable(test-row-request-retention\n+    tools/qualification/test-row-request-retention.c src/row_reader.c src/row_stage.c)\n+  target_include_directories(test-row-request-retention PRIVATE include)\n+  target_compile_definitions(test-row-request-retention PRIVATE\n+    LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)\n+  target_compile_options(test-row-request-retention PRIVATE -UNDEBUG)\n+  target_link_libraries(test-row-request-retention PRIVATE lie_weight_decode Threads::Threads)\n+  target_link_options(test-row-request-retention PRIVATE -Wl,--wrap=pread)\n+  foreach(retention_case native bounded limits mixed cancel cached stage stage-cancel interrupted io-error)\n+    add_test(NAME core-row-request-retention-${retention_case}\n+      COMMAND test-row-request-retention ${retention_case})\n+    set_tests_properties(core-row-request-retention-${retention_case} PROPERTIES TIMEOUT 30)\n+  endforeach()\n   add_executable(test-row-phase-admission\n     tools/qualification/test-row-phase-admission.c src/row_reader.c)\n   target_include_directories(test-row-phase-admission PRIVATE include)\ndiff --git a/src/row_reader.c b/src/row_reader.c\nindex fe1cbe598..e411c15a4 100644\n--- a/src/row_reader.c\n+++ b/src/row_reader.c\n@@ -26,12 +26,21 @@\n #ifndef LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n #define LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC 0\n #endif\n+#ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+#define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0\n+#endif\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+#error \"Cold phase admission and per-request retention are separate qualification variants\"\n+#endif\n #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC\n #include \"lie/row_service_credits.h\"\n #endif\n #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n #include \"lie/row_phase_admission.h\"\n #endif\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+#include \"lie/row_request_retention.h\"\n+#endif\n \n _Static_assert(sizeof(off_t) >= 8, \"64-bit file offsets are required\");\n \n@@ -63,6 +72,9 @@ typedef struct {\n #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC\n     bool service_expanded;\n #endif\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+    uint64_t retention_end;\n+#endif\n } request;\n typedef struct {\n     struct lie_row_reader *reader;\n@@ -87,6 +99,9 @@ struct lie_row_reader {\n #endif\n #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n     lie_row_phase_admission_info admission;\n+#endif\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+    lie_row_request_retention_info retention;\n #endif\n     pthread_mutex_t mutex;\n     pthread_cond_t wake, done;\n@@ -164,12 +179,12 @@ static bool cached(lie_row_reader *r, uint32_t row, float *out) {\n }\n typedef struct {\n     uint64_t hits, calls, bytes;\n-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n     uint64_t published, bypassed;\n #endif\n } read_counts;\n static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,\n-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n                     uint64_t admit_below,\n #endif\n                     read_counts *counts) {\n@@ -199,7 +214,7 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,\n     }\n     const unsigned char *encoded = buffer + (size_t)(offset - begin);\n     bool publish = r->cache_count != 0;\n-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n     if (publish && admit_below && row >= admit_below) {\n         publish = false;\n         ++counts->bypassed;\n@@ -212,7 +227,7 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,\n             memcpy(r->cache + slot * r->info.row_bytes, encoded, r->info.row_bytes);\n             c->row = row;\n             c->valid = true;\n-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n             ++counts->published;\n #endif\n             atomic_flag_clear_explicit(&c->busy, memory_order_release);\n@@ -295,6 +310,8 @@ static void *run(void *context) {\n         uint64_t admit_below = r->admission.enabled &&\n             q->count == r->admission.policy.request_rows && q->job_count >= LARGE_GATHER\n                 ? r->admission.policy.row_end : 0;\n+#elif LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+        const uint64_t admit_below = q->retention_end;\n #endif\n #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC\n         bool sample_service = r->credit_info.enabled && !q->service_expanded &&\n@@ -314,7 +331,7 @@ static void *run(void *context) {\n         for (size_t i = 0; i < n; ++i) {\n             int rc = read_one(r, jobs[i].row, q->out + (size_t)jobs[i].output * r->options.elements,\n                               w->scratch,\n-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n                               admit_below,\n #endif\n                               &counts);\n@@ -331,6 +348,9 @@ static void *run(void *context) {\n #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC\n         r->admission.published_rows += counts.published;\n         r->admission.bypassed_rows += counts.bypassed;\n+#elif LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+        r->retention.published_rows += counts.published;\n+        r->retention.bypassed_rows += counts.bypassed;\n #endif\n         if (error && !q->io_errno)\n             q->io_errno = error;\n@@ -630,15 +650,26 @@ static int compare_jobs(const void *a, const void *b) {\n     uint32_t x = ((const row_job *)a)->row, y = ((const row_job *)b)->row;\n     return (x > y) - (x < y);\n }\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+static lie_row_status submit_retained(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,\n+    size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket,\n+    uint64_t retention_end)\n+#else\n lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,\n                                      size_t capacity, lie_row_priority priority, uint64_t tag,\n-                                     lie_row_ticket *ticket) {\n+                                     lie_row_ticket *ticket)\n+#endif\n+{\n     if (r && r->closing)\n         return LIE_ROW_CLOSED;\n     if (!r || !ticket || (unsigned)priority > LIE_ROW_PREFETCH || n > r->options.max_rows ||\n         (n && (!rows || !out)) || n > SIZE_MAX / r->options.elements ||\n         n * r->options.elements > capacity || n * r->options.elements > SIZE_MAX / sizeof(float))\n         return LIE_ROW_INVALID;\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+    if (retention_end > r->options.rows)\n+        return LIE_ROW_INVALID;\n+#endif\n     size_t output_bytes = n * r->options.elements * sizeof(float), hash_count = 1;\n     if (output_bytes > UINTPTR_MAX - (uintptr_t)out)\n         return LIE_ROW_INVALID;\n@@ -695,6 +726,11 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si\n                    .out = out,\n                    .output_bytes = output_bytes,\n                    .bytes = plan_bytes};\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+    q->retention_end = retention_end;\n+    if (retention_end)\n+        ++r->retention.bounded_requests;\n+#endif\n     for (size_t i = 0; i < n; ++i) {\n         size_t h = ((uint32_t)(rows[i] * UINT32_C(2654435761))) & (hash_count - 1);\n         while (hash[h] && jobs[hash[h] - 1].row != rows[i])\n@@ -776,6 +812,33 @@ refuse:\n     pthread_mutex_unlock(&r->mutex);\n     return rc;\n }\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,\n+    size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket) {\n+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, 0);\n+}\n+lie_row_status lie_row_reader_submit_retained(lie_row_reader *r, const uint32_t *rows,\n+    size_t n, float *out, size_t capacity, lie_row_priority priority, uint64_t tag,\n+    uint64_t row_end, lie_row_ticket *ticket) {\n+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, row_end);\n+}\n+lie_row_status lie_row_reader_retention_limit(const lie_row_reader *r, uint64_t row_end) {\n+    if (r && r->closing)\n+        return LIE_ROW_CLOSED;\n+    return r && row_end <= r->options.rows ? LIE_ROW_OK : LIE_ROW_INVALID;\n+}\n+lie_row_status lie_row_reader_retention_describe(lie_row_reader *r,\n+    lie_row_request_retention_info *out) {\n+    if (r && r->closing)\n+        return LIE_ROW_CLOSED;\n+    if (!r || !out)\n+        return LIE_ROW_INVALID;\n+    pthread_mutex_lock(&r->mutex);\n+    *out = r->retention;\n+    pthread_mutex_unlock(&r->mutex);\n+    return LIE_ROW_OK;\n+}\n+#endif\n static lie_row_status collect(lie_row_reader *r, lie_row_ticket t, lie_row_completion *out,\n                               bool wait) {\n     if (r && r->closing)\ndiff --git a/src/row_stage.c b/src/row_stage.c\nindex 29311870e..2ff7be513 100644\n--- a/src/row_stage.c\n+++ b/src/row_stage.c\n@@ -6,6 +6,13 @@\n #include <string.h>\n #include <time.h>\n \n+#ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+#define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0\n+#endif\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+#include \"lie/row_request_retention.h\"\n+#endif\n+\n typedef enum { EMPTY, READING, READY, CLAIMED, DRAINING } stage_phase;\n typedef struct {\n     stage_phase phase;\n@@ -101,11 +108,24 @@ lie_row_status lie_row_stage_create(const lie_row_stage_options *o, lie_row_stag\n     *out = p;\n     return LIE_ROW_OK;\n }\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+static lie_row_status submit_retained(lie_row_stage *p, const lie_row_stage_key *key,\n+    const uint32_t *rows, size_t count, lie_row_ticket *out, uint64_t row_end)\n+#else\n lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,\n-                                    const uint32_t *rows, size_t count, lie_row_ticket *out) {\n+                                    const uint32_t *rows, size_t count, lie_row_ticket *out)\n+#endif\n+{\n     if (!p || !key_valid(key) || !rows || !count || !out || count > SIZE_MAX / sizeof(*rows) ||\n         count > SIZE_MAX / sizeof(float) / p->elements)\n         return LIE_ROW_INVALID;\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+    if (row_end) {\n+        lie_row_status valid = lie_row_reader_retention_limit(p->options.reader, row_end);\n+        if (valid != LIE_ROW_OK)\n+            return valid;\n+    }\n+#endif\n     size_t ids = count * sizeof(*rows), values = count * p->elements * sizeof(float);\n     if (ids > SIZE_MAX - values || ids + values > p->options.max_bytes - p->info.owned_bytes)\n         return LIE_ROW_LIMIT;\n@@ -134,8 +154,13 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k\n     memcpy(ids_copy, rows, ids);\n     lie_row_ticket ticket;\n     lie_row_status status =\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+        lie_row_reader_submit_retained(p->options.reader, ids_copy, count, buffer,\n+            count * p->elements, LIE_ROW_PREFETCH, key->sequence, row_end, &ticket);\n+#else\n         lie_row_reader_submit(p->options.reader, ids_copy, count, buffer, count * p->elements,\n                               LIE_ROW_PREFETCH, key->sequence, &ticket);\n+#endif\n     if (status != LIE_ROW_OK) {\n         free(ids_copy);\n         free(buffer);\n@@ -156,6 +181,16 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k\n     *out = ticket;\n     return LIE_ROW_OK;\n }\n+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n+lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,\n+    const uint32_t *rows, size_t count, lie_row_ticket *out) {\n+    return submit_retained(p, key, rows, count, out, 0);\n+}\n+lie_row_status lie_row_stage_submit_retained(lie_row_stage *p, const lie_row_stage_key *key,\n+    const uint32_t *rows, size_t count, uint64_t row_end, lie_row_ticket *out) {\n+    return submit_retained(p, key, rows, count, out, row_end);\n+}\n+#endif\n static lie_row_status collect(lie_row_stage *p, stage_slot *s, bool wait) {\n     if (s->phase != READING && s->phase != DRAINING)\n         return s->status;\n",
+  "new_sources": {
+    "include/lie/row_request_retention.h": "/* SPDX-License-Identifier: MIT */\n#ifndef LIE_ROW_REQUEST_RETENTION_H\n#define LIE_ROW_REQUEST_RETENTION_H\n#include \"lie/row_stage.h\"\n\n/* Private qualification API, not a product default or a KV-cache policy.\n * An explicitly selected request may retain missed encoded rows below\n * row_end. Every row may still hit the cache; every miss is read and decoded\n * normally. Zero means native publication. Phase/context/model selection\n * belongs to the caller's C17 model owner, not to an I/O worker. */\n#if defined(LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC) && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC\n#ifdef __cplusplus\nextern \"C\" {\n#endif\ntypedef struct {\n    uint64_t bounded_requests, published_rows, bypassed_rows;\n} lie_row_request_retention_info;\n/* Read-only limit validation; no allocation, policy mutation or I/O. */\nlie_row_status lie_row_reader_retention_limit(const lie_row_reader *, uint64_t row_end);\n/* Same ownership/refusal contract as submit. Copies row_end into this ticket\n * before dispatch; changing another request never changes issued work. */\nlie_row_status lie_row_reader_submit_retained(lie_row_reader *, const uint32_t *, size_t,\n    float *, size_t capacity, lie_row_priority, uint64_t tag, uint64_t row_end,\n    lie_row_ticket *);\nlie_row_status lie_row_reader_retention_describe(lie_row_reader *, lie_row_request_retention_info *);\n/* Same immutable key, row-vector, reservation and lifetime contract as the\n * ordinary stage submit. No new slot, worker, lock or live policy setter. */\nlie_row_status lie_row_stage_submit_retained(lie_row_stage *, const lie_row_stage_key *,\n    const uint32_t *, size_t count, uint64_t row_end, lie_row_ticket *);\n#ifdef __cplusplus\n}\n#endif\n#endif\n#endif\n",
+    "tools/qualification/test-row-request-retention.c": "/* SPDX-License-Identifier: MIT */\n/* Owned private-file cache/borrow oracles; no model weights or GPU forward. */\n#define _GNU_SOURCE 1\n#include \"lie/row_request_retention.h\"\n#include <assert.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\nenum { WIDTH = 160, ROWS = 8192, COUNT = 1024, CUT = 2560, GUARD = 16 };\nstatic pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;\nstatic pthread_cond_t changed = PTHREAD_COND_INITIALIZER;\nstatic bool held, entered;\nstatic atomic_int io_error, interruptions, shortened;\nssize_t __real_pread(int, void *, size_t, off_t);\nssize_t __wrap_pread(int fd, void *out, size_t n, off_t at) {\n    pthread_mutex_lock(&mutex);\n    if (held) {\n        entered = true;\n        pthread_cond_broadcast(&changed);\n        while (held) pthread_cond_wait(&changed, &mutex);\n    }\n    pthread_mutex_unlock(&mutex);\n    if (atomic_load(&io_error)) { errno = atomic_load(&io_error); return -1; }\n    if (atomic_exchange(&interruptions, 0)) { errno = EINTR; return -1; }\n    if (atomic_load(&shortened) && n > 7) n = 7;\n    return __real_pread(fd, out, n, at);\n}\nstatic void hold(bool value) {\n    pthread_mutex_lock(&mutex);\n    held = value; entered = false;\n    pthread_cond_broadcast(&changed);\n    pthread_mutex_unlock(&mutex);\n}\nstatic void wait_entered(void) {\n    pthread_mutex_lock(&mutex);\n    while (!entered) pthread_cond_wait(&changed, &mutex);\n    pthread_mutex_unlock(&mutex);\n}\nstatic uint16_t bits(uint32_t row, unsigned dim) {\n    return (uint16_t)(row * 1039u + dim * 73u);\n}\nstatic int fixture(void) {\n    char path[] = \"/tmp/lie-row-retention-XXXXXX\";\n    int fd = mkstemp(path); assert(fd >= 0 && !unlink(path));\n    unsigned char encoded[WIDTH * 2];\n    for (uint32_t row = 0; row < ROWS; ++row) {\n        for (unsigned d = 0; d < WIDTH; ++d) {\n            uint16_t v = bits(row, d);\n            encoded[2 * d] = (unsigned char)v;\n            encoded[2 * d + 1] = (unsigned char)(v >> 8);\n        }\n        assert(write(fd, encoded, sizeof(encoded)) == (ssize_t)sizeof(encoded));\n    }\n    return fd;\n}\nstatic lie_row_reader *create(int fd, unsigned readers) {\n    lie_row_reader_options o; lie_row_reader_options_init(&o);\n    o.descriptor = fd; o.rows = ROWS; o.elements = WIDTH;\n    o.readers = readers; o.requests = 3; o.io = LIE_ROW_BUFFERED;\n    o.cache_bytes = (size_t)ROWS * WIDTH * 2;\n    lie_row_reader *r = NULL;\n    assert(lie_row_reader_create(&o, &r) == LIE_ROW_OK);\n    return r;\n}\nstatic lie_row_reader_info describe(lie_row_reader *r) {\n    lie_row_reader_info info; assert(lie_row_reader_describe(r, &info) == LIE_ROW_OK);\n    return info;\n}\nstatic lie_row_request_retention_info retention(lie_row_reader *r) {\n    lie_row_request_retention_info info;\n    assert(lie_row_reader_retention_describe(r, &info) == LIE_ROW_OK); return info;\n}\nstatic void ids(uint32_t *out, uint32_t begin) {\n    for (unsigned k = 0; k < COUNT; ++k) out[k] = begin + COUNT - 1 - k;\n}\nstatic void exact(const uint32_t *rows, size_t n, const float *out) {\n    for (size_t k = 0; k < n; ++k) for (unsigned d = 0; d < WIDTH; ++d) {\n        uint32_t v; memcpy(&v, out + k * WIDTH + d, 4);\n        assert(v == (uint32_t)bits(rows[k], d) << 16);\n    }\n}\nstatic float *storage(void) {\n    float *p = malloc(((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float));\n    assert(p); memset(p, 0x35, ((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float));\n    return p;\n}\nstatic void guards(const float *p) {\n    const unsigned char *b = (const unsigned char *)p;\n    for (size_t k = 0; k < GUARD * sizeof(float); ++k) {\n        assert(b[k] == 0x35);\n        assert(b[(GUARD + COUNT * WIDTH) * sizeof(float) + k] == 0x35);\n    }\n}\nstatic void wait_read(lie_row_reader *r, lie_row_ticket t, const uint32_t *rows,\n                      float *out, lie_row_status status) {\n    lie_row_completion c;\n    assert(lie_row_reader_wait(r, t, &c) == LIE_ROW_OK && c.status == status);\n    if (status == LIE_ROW_OK) exact(rows, COUNT, out);\n    assert(lie_row_reader_collect(r, t, &c) == LIE_ROW_STALE);\n}\nstatic void bounded(int fd, uint64_t end, bool ordinary) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t input[COUNT]; ids(input, 2048);\n    float *s = storage(); lie_row_ticket t;\n    lie_row_status rc = ordinary ? lie_row_reader_submit(r, input, COUNT, s + GUARD,\n        COUNT * WIDTH, LIE_ROW_DEMAND, 11, &t) : lie_row_reader_submit_retained(r,\n        input, COUNT, s + GUARD, COUNT * WIDTH, LIE_ROW_DEMAND, 11, end, &t);\n    assert(rc == LIE_ROW_OK); wait_read(r, t, input, s + GUARD, LIE_ROW_OK);\n    lie_row_request_retention_info i = retention(r);\n    uint64_t bypass = !end || end >= 3072 ? 0 : end <= 2048 ? COUNT : 3072 - end;\n    assert(i.bounded_requests == (end != 0));\n    assert(i.bypassed_rows == bypass && i.published_rows == COUNT - bypass);\n    assert(!describe(r).active && !describe(r).output_bytes);\n    guards(s); free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK && !r);\n}\nstatic void mixed(int fd, bool cancel) {\n    lie_row_reader *r = create(fd, 2);\n    uint32_t selected[COUNT], native[COUNT]; ids(selected, 2048); ids(native, 4096);\n    float *a = storage(), *b = storage(); lie_row_ticket ta, tb;\n    hold(true);\n    assert(lie_row_reader_submit_retained(r, selected, COUNT, a + GUARD, COUNT * WIDTH,\n        LIE_ROW_PREFETCH, 11, CUT, &ta) == LIE_ROW_OK);\n    wait_entered();\n    assert(lie_row_reader_submit(r, native, COUNT, b + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 22, &tb) == LIE_ROW_OK);\n    lie_row_completion untouched = {.tag = 999}, before = untouched;\n    assert(lie_row_reader_collect(r, ta, &untouched) == LIE_ROW_PENDING);\n    assert(!memcmp(&untouched, &before, sizeof(before)));\n    if (cancel) assert(lie_row_reader_cancel(r, ta) == LIE_ROW_OK);\n    hold(false);\n    wait_read(r, ta, selected, a + GUARD, cancel ? LIE_ROW_CANCELLED : LIE_ROW_OK);\n    wait_read(r, tb, native, b + GUARD, LIE_ROW_OK);\n    lie_row_request_retention_info i = retention(r);\n    assert(i.bounded_requests == 1 && i.bypassed_rows <= COUNT / 2);\n    assert(i.published_rows >= COUNT); /* Untagged high rows never inherit CUT. */\n    if (!cancel) assert(i.bypassed_rows == COUNT / 2 && i.published_rows == COUNT + COUNT / 2);\n    guards(a); guards(b); free(a); free(b);\n    assert(!describe(r).active && !describe(r).output_bytes);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void cached(int fd) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t row = 3071; float one[WIDTH]; lie_row_ticket t;\n    assert(lie_row_reader_submit(r, &row, 1, one, WIDTH, LIE_ROW_DEMAND, 1, &t) == LIE_ROW_OK);\n    lie_row_completion c; assert(lie_row_reader_wait(r, t, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n    uint32_t input[COUNT]; ids(input, 2048); float *s = storage();\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 2, CUT, &t) == LIE_ROW_OK);\n    wait_read(r, t, input, s + GUARD, LIE_ROW_OK);\n    assert(describe(r).cache_hits == 1 && retention(r).bypassed_rows == COUNT / 2 - 1);\n    guards(s); free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void invalid(int fd) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t input[COUNT]; ids(input, 2048); float *s = storage();\n    lie_row_ticket t = {17, 19, 23}, before = t;\n    lie_row_reader_info a = describe(r);\n    assert(lie_row_reader_retention_limit(NULL, 1) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_limit(r, ROWS) == LIE_ROW_OK);\n    assert(lie_row_reader_retention_limit(r, UINT64_MAX) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_describe(NULL, NULL) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_describe(r, NULL) == LIE_ROW_INVALID);\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 1, ROWS + 1, &t) == LIE_ROW_INVALID);\n    assert(!memcmp(&t, &before, sizeof(t)));\n    lie_row_reader_info b = describe(r); assert(!memcmp(&a, &b, sizeof(a)));\n    for (size_t k = 0; k < ((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float); ++k)\n        assert(((unsigned char *)s)[k] == 0x35);\n    lie_row_stage_options o; lie_row_stage_options_init(&o); o.reader = r;\n    lie_row_stage *p = NULL; assert(lie_row_stage_create(&o, &p) == LIE_ROW_OK);\n    lie_row_stage_key key = {1, 2, 3, 4, 0, 64};\n    lie_row_stage_info sa, sb; assert(lie_row_stage_describe(p, &sa) == LIE_ROW_OK);\n    assert(lie_row_stage_submit_retained(p, &key, input, COUNT, ROWS + 1, &t) == LIE_ROW_INVALID);\n    assert(!memcmp(&t, &before, sizeof(t)) && lie_row_stage_describe(p, &sb) == LIE_ROW_OK);\n    assert(!memcmp(&sa, &sb, sizeof(sa)));\n    assert(lie_row_stage_close(&p) == LIE_ROW_OK);\n    free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void staged(int fd, bool cancel) {\n    lie_row_reader *r = create(fd, 2);\n    lie_row_stage_options o; lie_row_stage_options_init(&o); o.reader = r;\n    lie_row_stage *p = NULL; assert(lie_row_stage_create(&o, &p) == LIE_ROW_OK);\n    uint32_t selected[COUNT], native[COUNT]; ids(selected, 2048); ids(native, 4096);\n    lie_row_stage_key ka = {1, 2, 3, 4, 0, 64}, kb = {1, 5, 3, 4, 64, 128};\n    lie_row_ticket ta, tb; float *a = storage(), *b = storage();\n    hold(true);\n    assert(lie_row_stage_submit_retained(p, &ka, selected, COUNT, CUT, &ta) == LIE_ROW_OK);\n    wait_entered();\n    assert(lie_row_stage_submit(p, &kb, native, COUNT, &tb) == LIE_ROW_OK);\n    lie_row_stage_key bad = ka; ++bad.generation;\n    assert(lie_row_stage_copy_start(p, ta, &bad, selected, COUNT, a + GUARD,\n        COUNT * WIDTH) == LIE_ROW_STALE);\n    assert(lie_row_stage_copy_start(p, ta, &ka, selected, COUNT, a + GUARD, COUNT * WIDTH) == LIE_ROW_OK);\n    assert(lie_row_stage_copy_start(p, tb, &kb, native, COUNT, b + GUARD, COUNT * WIDTH) == LIE_ROW_OK);\n    if (cancel) {\n        assert(lie_row_stage_release(p, ta) == LIE_ROW_PENDING);\n        /* Release detached the consumer while the stage still owns issued I/O. */\n        guards(a); free(a); a = NULL;\n    }\n    /* The stage owns its copied identity; a caller cannot rewrite issued work. */\n    ka.end = 999; memset(selected, 0, sizeof(selected));\n    hold(false); lie_row_completion c;\n    if (cancel) assert(lie_row_stage_copy_finish(p, ta, false, &c) == LIE_ROW_STALE);\n    else {\n        assert(lie_row_stage_copy_finish(p, ta, true, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n        ids(selected, 2048); exact(selected, COUNT, a + GUARD);\n    }\n    assert(lie_row_stage_copy_finish(p, tb, true, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n    exact(native, COUNT, b + GUARD);\n    assert(retention(r).bounded_requests == 1 && retention(r).bypassed_rows <= COUNT / 2);\n    assert(retention(r).published_rows >= COUNT);\n    if (!cancel) { assert(retention(r).bypassed_rows == COUNT / 2); guards(a); }\n    guards(b); free(a); free(b);\n    lie_row_stage_info info;\n    assert(lie_row_stage_describe(p, &info) == LIE_ROW_OK && (!info.active || cancel));\n    assert(lie_row_stage_close(&p) == LIE_ROW_OK && !p);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void interrupted(int fd, bool failure) {\n    lie_row_reader *r = create(fd, 1); uint32_t input[COUNT]; ids(input, 2048);\n    float *s = storage(); lie_row_ticket t;\n    if (failure) atomic_store(&io_error, EIO);\n    else { atomic_store(&interruptions, 1); atomic_store(&shortened, 1); }\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 1, CUT, &t) == LIE_ROW_OK);\n    wait_read(r, t, input, s + GUARD, failure ? LIE_ROW_IO : LIE_ROW_OK);\n    assert(describe(r).read_calls >= COUNT);\n    assert(describe(r).io_failures == (uint64_t)failure);\n    if (failure) assert(!retention(r).published_rows && !retention(r).bypassed_rows);\n    guards(s); free(s); atomic_store(&io_error, 0); atomic_store(&shortened, 0);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nint main(int argc, char **argv) {\n    assert(argc == 2); int fd = fixture();\n    if (!strcmp(argv[1], \"native\")) bounded(fd, 0, true);\n    else if (!strcmp(argv[1], \"bounded\")) bounded(fd, CUT, false);\n    else if (!strcmp(argv[1], \"limits\")) { bounded(fd, 1, false); bounded(fd, ROWS, false); invalid(fd); }\n    else if (!strcmp(argv[1], \"mixed\")) mixed(fd, false);\n    else if (!strcmp(argv[1], \"cancel\")) mixed(fd, true);\n    else if (!strcmp(argv[1], \"cached\")) cached(fd);\n    else if (!strcmp(argv[1], \"stage\")) staged(fd, false);\n    else if (!strcmp(argv[1], \"stage-cancel\")) staged(fd, true);\n    else if (!strcmp(argv[1], \"interrupted\")) interrupted(fd, false);\n    else if (!strcmp(argv[1], \"io-error\")) interrupted(fd, true);\n    else assert(!\"unknown private retention case\");\n    assert(!close(fd)); puts(\"private request-retention fixture passed\"); return 0;\n}\n"
+  },
+  "checks": {
+    "normal-attempt3": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt3",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_GLM53_HOST_TESTS=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DLIE_GUFO_STATE_ACCESS=ON",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DLIE_SANITIZERS=OFF"
+          ],
+          "actual_exit_code": 0,
+          "log": "normal-attempt3-0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt3",
+            "--parallel",
+            "2",
+            "--target",
+            "test-row-request-retention",
+            "test-row-reader",
+            "test-row-cache-first",
+            "test-row-phase-admission",
+            "test-row-phase-admission-probe",
+            "test-row-retirement",
+            "test-row-service-credits",
+            "test-row-service-credits-probe"
+          ],
+          "actual_exit_code": 0,
+          "log": "normal-attempt3-1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt3",
+            "--output-on-failure",
+            "-j",
+            "2",
+            "-R",
+            "^core-row-(reader-(reactive|checked-retirement)|cache-first-diagnostic|phase-admission-.*|request-retention-.*|service-credits-.*)$"
+          ],
+          "actual_exit_code": 0,
+          "log": "normal-attempt3-2.log"
+        }
+      ],
+      "actual_test_count": 42,
+      "test_names": [
+        "core-row-reader-reactive",
+        "core-row-request-retention-native",
+        "core-row-cache-first-diagnostic",
+        "core-row-request-retention-bounded",
+        "core-row-request-retention-limits",
+        "core-row-request-retention-mixed",
+        "core-row-request-retention-cancel",
+        "core-row-request-retention-cached",
+        "core-row-request-retention-stage",
+        "core-row-request-retention-stage-cancel",
+        "core-row-request-retention-io-error",
+        "core-row-request-retention-interrupted",
+        "core-row-phase-admission-native",
+        "core-row-phase-admission-phase",
+        "core-row-phase-admission-prefetch",
+        "core-row-phase-admission-concurrent",
+        "core-row-phase-admission-cached-high",
+        "core-row-phase-admission-duplicates",
+        "core-row-phase-admission-other-shape",
+        "core-row-phase-admission-limits",
+        "core-row-phase-admission-cancel",
+        "core-row-phase-admission-io-error",
+        "core-row-phase-admission-probe",
+        "core-row-phase-admission-short-interrupted",
+        "core-row-service-credits-small",
+        "core-row-service-credits-disabled",
+        "core-row-service-credits-normal",
+        "core-row-service-credits-priority",
+        "core-row-service-credits-global-cap",
+        "core-row-service-credits-other-shape",
+        "core-row-service-credits-cancel",
+        "core-row-service-credits-close-held",
+        "core-row-service-credits-error",
+        "core-row-service-credits-short",
+        "core-row-service-credits-budget",
+        "core-row-service-credits-limits",
+        "core-row-service-credits-create-failure",
+        "core-row-service-credits-join-failure",
+        "core-row-service-credits-clock-failure",
+        "core-row-service-credits-ticket-reuse",
+        "core-row-service-credits-probe",
+        "core-row-reader-checked-retirement"
+      ],
+      "ctest_log": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt3\n      Start 24: core-row-reader-reactive\n      Start 25: core-row-cache-first-diagnostic\n 1/42 Test #24: core-row-reader-reactive .....................   Passed    0.02 sec\n      Start 26: core-row-request-retention-native\n 2/42 Test #26: core-row-request-retention-native ............   Passed    0.01 sec\n      Start 27: core-row-request-retention-bounded\n 3/42 Test #25: core-row-cache-first-diagnostic ..............   Passed    0.03 sec\n      Start 28: core-row-request-retention-limits\n 4/42 Test #27: core-row-request-retention-bounded ...........   Passed    0.01 sec\n      Start 29: core-row-request-retention-mixed\n 5/42 Test #28: core-row-request-retention-limits ............   Passed    0.01 sec\n      Start 30: core-row-request-retention-cancel\n 6/42 Test #29: core-row-request-retention-mixed .............   Passed    0.01 sec\n      Start 31: core-row-request-retention-cached\n 7/42 Test #30: core-row-request-retention-cancel ............   Passed    0.01 sec\n      Start 32: core-row-request-retention-stage\n 8/42 Test #31: core-row-request-retention-cached ............   Passed    0.00 sec\n      Start 33: core-row-request-retention-stage-cancel\n 9/42 Test #32: core-row-request-retention-stage .............   Passed    0.01 sec\n      Start 34: core-row-request-retention-interrupted\n10/42 Test #33: core-row-request-retention-stage-cancel ......   Passed    0.00 sec\n      Start 35: core-row-request-retention-io-error\n11/42 Test #35: core-row-request-retention-io-error ..........   Passed    0.00 sec\n      Start 36: core-row-phase-admission-native\n12/42 Test #34: core-row-request-retention-interrupted .......   Passed    0.01 sec\n      Start 37: core-row-phase-admission-phase\n13/42 Test #36: core-row-phase-admission-native ..............   Passed    0.00 sec\n      Start 38: core-row-phase-admission-prefetch\n14/42 Test #37: core-row-phase-admission-phase ...............   Passed    0.00 sec\n      Start 39: core-row-phase-admission-concurrent\n15/42 Test #38: core-row-phase-admission-prefetch ............   Passed    0.00 sec\n      Start 40: core-row-phase-admission-cached-high\n16/42 Test #39: core-row-phase-admission-concurrent ..........   Passed    0.00 sec\n      Start 41: core-row-phase-admission-other-shape\n17/42 Test #40: core-row-phase-admission-cached-high .........   Passed    0.00 sec\n      Start 42: core-row-phase-admission-duplicates\n18/42 Test #42: core-row-phase-admission-duplicates ..........   Passed    0.00 sec\n      Start 43: core-row-phase-admission-limits\n19/42 Test #41: core-row-phase-admission-other-shape .........   Passed    0.00 sec\n      Start 44: core-row-phase-admission-cancel\n20/42 Test #43: core-row-phase-admission-limits ..............   Passed    0.00 sec\n      Start 45: core-row-phase-admission-short-interrupted\n21/42 Test #44: core-row-phase-admission-cancel ..............   Passed    0.00 sec\n      Start 46: core-row-phase-admission-io-error\n22/42 Test #46: core-row-phase-admission-io-error ............   Passed    0.00 sec\n      Start 47: core-row-phase-admission-probe\n23/42 Test #47: core-row-phase-admission-probe ...............   Passed    0.00 sec\n      Start 62: core-row-service-credits-disabled\n24/42 Test #45: core-row-phase-admission-short-interrupted ...   Passed    0.01 sec\n      Start 63: core-row-service-credits-small\n25/42 Test #63: core-row-service-credits-small ...............   Passed    0.00 sec\n      Start 64: core-row-service-credits-normal\n26/42 Test #62: core-row-service-credits-disabled ............   Passed    0.01 sec\n      Start 65: core-row-service-credits-priority\n27/42 Test #64: core-row-service-credits-normal ..............   Passed    0.02 sec\n      Start 66: core-row-service-credits-global-cap\n28/42 Test #65: core-row-service-credits-priority ............   Passed    0.02 sec\n      Start 67: core-row-service-credits-other-shape\n29/42 Test #66: core-row-service-credits-global-cap ..........   Passed    0.01 sec\n      Start 68: core-row-service-credits-cancel\n30/42 Test #67: core-row-service-credits-other-shape .........   Passed    0.01 sec\n      Start 69: core-row-service-credits-close-held\n31/42 Test #68: core-row-service-credits-cancel ..............   Passed    0.01 sec\n      Start 70: core-row-service-credits-short\n32/42 Test #69: core-row-service-credits-close-held ..........   Passed    0.01 sec\n      Start 71: core-row-service-credits-error\n33/42 Test #71: core-row-service-credits-error ...............   Passed    0.01 sec\n      Start 72: core-row-service-credits-budget\n34/42 Test #70: core-row-service-credits-short ...............   Passed    0.02 sec\n      Start 73: core-row-service-credits-limits\n35/42 Test #72: core-row-service-credits-budget ..............   Passed    0.00 sec\n      Start 74: core-row-service-credits-create-failure\n36/42 Test #73: core-row-service-credits-limits ..............   Passed    0.00 sec\n      Start 75: core-row-service-credits-join-failure\n37/42 Test #74: core-row-service-credits-create-failure ......   Passed    0.00 sec\n      Start 76: core-row-service-credits-clock-failure\n38/42 Test #75: core-row-service-credits-join-failure ........   Passed    0.00 sec\n      Start 77: core-row-service-credits-ticket-reuse\n39/42 Test #76: core-row-service-credits-clock-failure .......   Passed    0.02 sec\n      Start 78: core-row-service-credits-probe\n40/42 Test #77: core-row-service-credits-ticket-reuse ........   Passed    0.02 sec\n      Start 79: core-row-reader-checked-retirement\n41/42 Test #78: core-row-service-credits-probe ...............   Passed    0.01 sec\n42/42 Test #79: core-row-reader-checked-retirement ...........   Passed    0.00 sec\n\n100% tests passed out of 42\n\nTotal Test time (real) =   0.18 sec\n",
+      "thermal": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/check.py",
+          "normal",
+          "3"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 68.0
+        },
+        "elapsed_s": 4.096939288981957
+      }
+    },
+    "sanitizer-attempt1": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/sanitizer-attempt1",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_GLM53_HOST_TESTS=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DLIE_GUFO_STATE_ACCESS=ON",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "actual_exit_code": 0,
+          "log": "sanitizer-attempt1-0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/sanitizer-attempt1",
+            "--parallel",
+            "2",
+            "--target",
+            "test-row-request-retention",
+            "test-row-reader",
+            "test-row-cache-first",
+            "test-row-phase-admission",
+            "test-row-phase-admission-probe",
+            "test-row-retirement",
+            "test-row-service-credits",
+            "test-row-service-credits-probe"
+          ],
+          "actual_exit_code": 0,
+          "log": "sanitizer-attempt1-1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/sanitizer-attempt1",
+            "--output-on-failure",
+            "-j",
+            "2",
+            "-R",
+            "^core-row-(reader-(reactive|checked-retirement)|cache-first-diagnostic|phase-admission-.*|request-retention-.*|service-credits-.*)$"
+          ],
+          "actual_exit_code": 0,
+          "log": "sanitizer-attempt1-2.log"
+        }
+      ],
+      "actual_test_count": 42,
+      "test_names": [
+        "core-row-reader-reactive",
+        "core-row-request-retention-native",
+        "core-row-request-retention-bounded",
+        "core-row-cache-first-diagnostic",
+        "core-row-request-retention-limits",
+        "core-row-request-retention-mixed",
+        "core-row-request-retention-cancel",
+        "core-row-request-retention-cached",
+        "core-row-request-retention-stage",
+        "core-row-request-retention-stage-cancel",
+        "core-row-request-retention-io-error",
+        "core-row-request-retention-interrupted",
+        "core-row-phase-admission-native",
+        "core-row-phase-admission-phase",
+        "core-row-phase-admission-concurrent",
+        "core-row-phase-admission-prefetch",
+        "core-row-phase-admission-cached-high",
+        "core-row-phase-admission-other-shape",
+        "core-row-phase-admission-duplicates",
+        "core-row-phase-admission-limits",
+        "core-row-phase-admission-cancel",
+        "core-row-phase-admission-io-error",
+        "core-row-phase-admission-short-interrupted",
+        "core-row-phase-admission-probe",
+        "core-row-service-credits-small",
+        "core-row-service-credits-disabled",
+        "core-row-service-credits-normal",
+        "core-row-service-credits-priority",
+        "core-row-service-credits-global-cap",
+        "core-row-service-credits-other-shape",
+        "core-row-service-credits-cancel",
+        "core-row-service-credits-close-held",
+        "core-row-service-credits-error",
+        "core-row-service-credits-budget",
+        "core-row-service-credits-short",
+        "core-row-service-credits-limits",
+        "core-row-service-credits-create-failure",
+        "core-row-service-credits-join-failure",
+        "core-row-service-credits-clock-failure",
+        "core-row-service-credits-ticket-reuse",
+        "core-row-reader-checked-retirement",
+        "core-row-service-credits-probe"
+      ],
+      "ctest_log": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/sanitizer-attempt1\n      Start 24: core-row-reader-reactive\n      Start 25: core-row-cache-first-diagnostic\n 1/42 Test #24: core-row-reader-reactive .....................   Passed    0.05 sec\n      Start 26: core-row-request-retention-native\n 2/42 Test #26: core-row-request-retention-native ............   Passed    0.01 sec\n      Start 27: core-row-request-retention-bounded\n 3/42 Test #27: core-row-request-retention-bounded ...........   Passed    0.02 sec\n      Start 28: core-row-request-retention-limits\n 4/42 Test #25: core-row-cache-first-diagnostic ..............   Passed    0.08 sec\n      Start 29: core-row-request-retention-mixed\n 5/42 Test #28: core-row-request-retention-limits ............   Passed    0.02 sec\n      Start 30: core-row-request-retention-cancel\n 6/42 Test #29: core-row-request-retention-mixed .............   Passed    0.02 sec\n      Start 31: core-row-request-retention-cached\n 7/42 Test #30: core-row-request-retention-cancel ............   Passed    0.01 sec\n      Start 32: core-row-request-retention-stage\n 8/42 Test #31: core-row-request-retention-cached ............   Passed    0.01 sec\n      Start 33: core-row-request-retention-stage-cancel\n 9/42 Test #32: core-row-request-retention-stage .............   Passed    0.01 sec\n      Start 34: core-row-request-retention-interrupted\n10/42 Test #33: core-row-request-retention-stage-cancel ......   Passed    0.01 sec\n      Start 35: core-row-request-retention-io-error\n11/42 Test #35: core-row-request-retention-io-error ..........   Passed    0.01 sec\n      Start 36: core-row-phase-admission-native\n12/42 Test #34: core-row-request-retention-interrupted .......   Passed    0.02 sec\n      Start 37: core-row-phase-admission-phase\n13/42 Test #36: core-row-phase-admission-native ..............   Passed    0.01 sec\n      Start 38: core-row-phase-admission-prefetch\n14/42 Test #37: core-row-phase-admission-phase ...............   Passed    0.01 sec\n      Start 39: core-row-phase-admission-concurrent\n15/42 Test #39: core-row-phase-admission-concurrent ..........   Passed    0.01 sec\n      Start 40: core-row-phase-admission-cached-high\n16/42 Test #38: core-row-phase-admission-prefetch ............   Passed    0.01 sec\n      Start 41: core-row-phase-admission-other-shape\n17/42 Test #40: core-row-phase-admission-cached-high .........   Passed    0.01 sec\n      Start 42: core-row-phase-admission-duplicates\n18/42 Test #41: core-row-phase-admission-other-shape .........   Passed    0.01 sec\n      Start 43: core-row-phase-admission-limits\n19/42 Test #42: core-row-phase-admission-duplicates ..........   Passed    0.01 sec\n      Start 44: core-row-phase-admission-cancel\n20/42 Test #43: core-row-phase-admission-limits ..............   Passed    0.01 sec\n      Start 45: core-row-phase-admission-short-interrupted\n21/42 Test #44: core-row-phase-admission-cancel ..............   Passed    0.01 sec\n      Start 46: core-row-phase-admission-io-error\n22/42 Test #46: core-row-phase-admission-io-error ............   Passed    0.01 sec\n      Start 47: core-row-phase-admission-probe\n23/42 Test #45: core-row-phase-admission-short-interrupted ...   Passed    0.02 sec\n      Start 62: core-row-service-credits-disabled\n24/42 Test #47: core-row-phase-admission-probe ...............   Passed    0.02 sec\n      Start 63: core-row-service-credits-small\n25/42 Test #63: core-row-service-credits-small ...............   Passed    0.02 sec\n      Start 64: core-row-service-credits-normal\n26/42 Test #62: core-row-service-credits-disabled ............   Passed    0.04 sec\n      Start 65: core-row-service-credits-priority\n27/42 Test #64: core-row-service-credits-normal ..............   Passed    0.05 sec\n      Start 66: core-row-service-credits-global-cap\n28/42 Test #65: core-row-service-credits-priority ............   Passed    0.05 sec\n      Start 67: core-row-service-credits-other-shape\n29/42 Test #66: core-row-service-credits-global-cap ..........   Passed    0.03 sec\n      Start 68: core-row-service-credits-cancel\n30/42 Test #67: core-row-service-credits-other-shape .........   Passed    0.03 sec\n      Start 69: core-row-service-credits-close-held\n31/42 Test #68: core-row-service-credits-cancel ..............   Passed    0.02 sec\n      Start 70: core-row-service-credits-short\n32/42 Test #69: core-row-service-credits-close-held ..........   Passed    0.03 sec\n      Start 71: core-row-service-credits-error\n33/42 Test #71: core-row-service-credits-error ...............   Passed    0.02 sec\n      Start 72: core-row-service-credits-budget\n34/42 Test #72: core-row-service-credits-budget ..............   Passed    0.02 sec\n      Start 73: core-row-service-credits-limits\n35/42 Test #70: core-row-service-credits-short ...............   Passed    0.05 sec\n      Start 74: core-row-service-credits-create-failure\n36/42 Test #73: core-row-service-credits-limits ..............   Passed    0.01 sec\n      Start 75: core-row-service-credits-join-failure\n37/42 Test #74: core-row-service-credits-create-failure ......   Passed    0.01 sec\n      Start 76: core-row-service-credits-clock-failure\n38/42 Test #75: core-row-service-credits-join-failure ........   Passed    0.02 sec\n      Start 77: core-row-service-credits-ticket-reuse\n39/42 Test #76: core-row-service-credits-clock-failure .......   Passed    0.05 sec\n      Start 78: core-row-service-credits-probe\n40/42 Test #77: core-row-service-credits-ticket-reuse ........   Passed    0.05 sec\n      Start 79: core-row-reader-checked-retirement\n41/42 Test #79: core-row-reader-checked-retirement ...........   Passed    0.01 sec\n42/42 Test #78: core-row-service-credits-probe ...............   Passed    0.02 sec\n\n100% tests passed out of 42\n\nTotal Test time (real) =   0.49 sec\n",
+      "thermal": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/check.py",
+          "sanitizer",
+          "1"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 80.125
+        },
+        "elapsed_s": 5.0831523230008315
+      }
+    }
+  },
+  "neutrality": {
+    "passed": true,
+    "GPU_used": false,
+    "model_payload_read": false,
+    "numerical_model_forward": false,
+    "performance_assessed": false,
+    "normal_public_ABI_unchanged": true,
+    "complete_object_neutrality_pairs": [
+      {
+        "mode": "normal",
+        "source": "src/row_reader.c",
+        "before_source_sha256": "93269ccec6823f621841435ca98eaf7514c9bbda7ed2819e626af4d52c618fff",
+        "after_source_sha256": "06246af85c4bbfba258a4a69f859aa6c9443f4741d3bbda8f32c14d33229946c",
+        "before_object_sha256": "9df00e01890e0fffed30fce1081dc2f755362fcbd7451c7a6afd5487eeb261aa",
+        "after_object_sha256": "9df00e01890e0fffed30fce1081dc2f755362fcbd7451c7a6afd5487eeb261aa",
+        "complete_object_bytes_identical": true
+      },
+      {
+        "mode": "normal",
+        "source": "src/row_stage.c",
+        "before_source_sha256": "018a1b80fa32c3efe69cab624bb6ddf684b8bb3d252c3dcc46a75861c39f1942",
+        "after_source_sha256": "d5e9b855dddd5ced6a508d0fa2a4de5fe5927fd56a5fa0e29687c625e23ec757",
+        "before_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "after_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "complete_object_bytes_identical": true
+      },
+      {
+        "mode": "cold-phase",
+        "source": "src/row_reader.c",
+        "before_source_sha256": "93269ccec6823f621841435ca98eaf7514c9bbda7ed2819e626af4d52c618fff",
+        "after_source_sha256": "06246af85c4bbfba258a4a69f859aa6c9443f4741d3bbda8f32c14d33229946c",
+        "before_object_sha256": "43981c4d80274321fb3604ecfe33e8f84f4b625f8ecf30342c999c40477640b1",
+        "after_object_sha256": "43981c4d80274321fb3604ecfe33e8f84f4b625f8ecf30342c999c40477640b1",
+        "complete_object_bytes_identical": true
+      },
+      {
+        "mode": "cold-phase",
+        "source": "src/row_stage.c",
+        "before_source_sha256": "018a1b80fa32c3efe69cab624bb6ddf684b8bb3d252c3dcc46a75861c39f1942",
+        "after_source_sha256": "d5e9b855dddd5ced6a508d0fa2a4de5fe5927fd56a5fa0e29687c625e23ec757",
+        "before_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "after_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "complete_object_bytes_identical": true
+      },
+      {
+        "mode": "service-credits",
+        "source": "src/row_reader.c",
+        "before_source_sha256": "93269ccec6823f621841435ca98eaf7514c9bbda7ed2819e626af4d52c618fff",
+        "after_source_sha256": "06246af85c4bbfba258a4a69f859aa6c9443f4741d3bbda8f32c14d33229946c",
+        "before_object_sha256": "9999ffc93c82a17531d6e515724dd86e54992c7d32678856f6bc8718090ec741",
+        "after_object_sha256": "9999ffc93c82a17531d6e515724dd86e54992c7d32678856f6bc8718090ec741",
+        "complete_object_bytes_identical": true
+      },
+      {
+        "mode": "service-credits",
+        "source": "src/row_stage.c",
+        "before_source_sha256": "018a1b80fa32c3efe69cab624bb6ddf684b8bb3d252c3dcc46a75861c39f1942",
+        "after_source_sha256": "d5e9b855dddd5ced6a508d0fa2a4de5fe5927fd56a5fa0e29687c625e23ec757",
+        "before_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "after_object_sha256": "44cd497b437cde919cb6f3e1e23b36a3012ea29bebec351c37fa9b8cd2852210",
+        "complete_object_bytes_identical": true
+      }
+    ],
+    "C17_and_CXX20_header_checked": true,
+    "ambiguous_two_policy_composition_rejected": true,
+    "actual_commands": [
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/normal-before-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-0.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/normal-after-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-1.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/normal-before-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-2.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/normal-after-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-3.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/cold-phase-before-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-4.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/cold-phase-after-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-5.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/cold-phase-before-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-6.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/cold-phase-after-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-7.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/service-credits-before-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-8.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_reader.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/service-credits-after-row_reader.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-9.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/source-before/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/service-credits-before-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-10.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-g0",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_RANDOM_ACCESS=0",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0",
+          "-DLIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_stage.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/neutrality/service-credits-after-row_stage.c.o"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-11.log"
+      },
+      {
+        "argv": [
+          "c++",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1",
+          "-fsyntax-only",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/header-cxx20.cpp"
+        ],
+        "actual_exit_code": 0,
+        "expected_exit_code": 0,
+        "log": "neutrality-12.log"
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-I",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-pthread",
+          "-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1",
+          "-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1",
+          "-fsyntax-only",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/row_reader.c"
+        ],
+        "actual_exit_code": 1,
+        "expected_exit_code": 1,
+        "log": "neutrality-13.log"
+      }
+    ],
+    "no_normal_default_changed": true
+  },
+  "actual_sanitizer_link": {
+    "argv": [
+      "readelf",
+      "-d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/sanitizer-attempt1/test-row-request-retention"
+    ],
+    "actual_exit_code": 0,
+    "output": "\nDynamic section at offset 0x60da0 contains 30 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]\n 0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2f000\n 0x000000000000000d (FINI)               0x54b10\n 0x0000000000000020 (PREINIT_ARRAY)      0x60d48\n 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)\n 0x0000000000000019 (INIT_ARRAY)         0x60d50\n 0x000000000000001b (INIT_ARRAYSZ)       40 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x60d78\n 0x000000000000001c (FINI_ARRAYSZ)       40 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3c8\n 0x0000000000000005 (STRTAB)             0xb40\n 0x0000000000000006 (SYMTAB)             0x3f0\n 0x000000000000000a (STRSZ)              1494 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x60fe8\n 0x0000000000000002 (PLTRELSZ)           1632 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2e648\n 0x0000000000000007 (RELA)               0x1228\n 0x0000000000000008 (RELASZ)             185376 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffb (FLAGS_1)            Flags: PIE\n 0x000000006ffffffe (VERNEED)            0x11b8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x1116\n 0x000000006ffffff9 (RELACOUNT)          7717\n 0x0000000000000000 (NULL)               0x0\n"
+  },
+  "sanitizer_runtime_options": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "original_failures": [
+    {
+      "actual_exit_code": 1,
+      "phase": "CMake configure",
+      "reason": "Missing LIE_GUFO_STATE_ACCESS=ON before compilation",
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_GLM53_HOST_TESTS=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DLIE_SANITIZERS=OFF"
+          ],
+          "actual_exit_code": 1,
+          "log": "normal-0.log"
+        }
+      ],
+      "log": "-- The C compiler identification is GNU 16.2.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\nCMake Error at CMakeLists.txt:55 (message):\n  C17 Qwen row reader requires the verified Gufo state-access variant\n\n\n-- Configuring incomplete, errors occurred!\n"
+    },
+    {
+      "actual_exit_code": 8,
+      "phase": "CTest",
+      "reason": "Two new fixtures expected INVALID for a stale generation; only test expectation corrected to existing STALE contract",
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt2",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_GLM53_HOST_TESTS=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DLIE_GUFO_STATE_ACCESS=ON",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DLIE_SANITIZERS=OFF"
+          ],
+          "actual_exit_code": 0,
+          "log": "normal-attempt2-0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt2",
+            "--parallel",
+            "2",
+            "--target",
+            "test-row-request-retention",
+            "test-row-reader",
+            "test-row-cache-first",
+            "test-row-phase-admission",
+            "test-row-phase-admission-probe",
+            "test-row-retirement",
+            "test-row-service-credits",
+            "test-row-service-credits-probe"
+          ],
+          "actual_exit_code": 0,
+          "log": "normal-attempt2-1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt2",
+            "--output-on-failure",
+            "-j",
+            "2",
+            "-R",
+            "^core-row-(reader-(reactive|checked-retirement)|cache-first-diagnostic|phase-admission-.*|request-retention-.*|service-credits-.*)$"
+          ],
+          "actual_exit_code": 8,
+          "log": "normal-attempt2-2.log"
+        }
+      ],
+      "log": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-request-retention-r272/normal-attempt2\n      Start 24: core-row-reader-reactive\n      Start 25: core-row-cache-first-diagnostic\n 1/42 Test #24: core-row-reader-reactive .....................   Passed    0.02 sec\n      Start 26: core-row-request-retention-native\n 2/42 Test #25: core-row-cache-first-diagnostic ..............   Passed    0.03 sec\n      Start 27: core-row-request-retention-bounded\n 3/42 Test #26: core-row-request-retention-native ............   Passed    0.01 sec\n      Start 28: core-row-request-retention-limits\n 4/42 Test #27: core-row-request-retention-bounded ...........   Passed    0.01 sec\n      Start 29: core-row-request-retention-mixed\n 5/42 Test #28: core-row-request-retention-limits ............   Passed    0.01 sec\n      Start 30: core-row-request-retention-cancel\n 6/42 Test #29: core-row-request-retention-mixed .............   Passed    0.01 sec\n      Start 31: core-row-request-retention-cached\n 7/42 Test #30: core-row-request-retention-cancel ............   Passed    0.01 sec\n      Start 32: core-row-request-retention-stage\n 8/42 Test #31: core-row-request-retention-cached ............   Passed    0.01 sec\n      Start 33: core-row-request-retention-stage-cancel\n 9/42 Test #33: core-row-request-retention-stage-cancel ......Subprocess aborted***Exception:   0.09 sec\ntest-row-request-retention: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-row-request-retention.c:198: staged: Assertion `lie_row_stage_copy_start(p, ta, &bad, selected, COUNT, a + GUARD, COUNT * WIDTH) == LIE_ROW_INVALID' failed.\n\n      Start 34: core-row-request-retention-interrupted\n10/42 Test #32: core-row-request-retention-stage .............Subprocess aborted***Exception:   0.09 sec\ntest-row-request-retention: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-row-request-retention.c:198: staged: Assertion `lie_row_stage_copy_start(p, ta, &bad, selected, COUNT, a + GUARD, COUNT * WIDTH) == LIE_ROW_INVALID' failed.\n\n      Start 35: core-row-request-retention-io-error\n11/42 Test #35: core-row-request-retention-io-error ..........   Passed    0.00 sec\n      Start 36: core-row-phase-admission-native\n12/42 Test #36: core-row-phase-admission-native ..............   Passed    0.00 sec\n      Start 37: core-row-phase-admission-phase\n13/42 Test #34: core-row-request-retention-interrupted .......   Passed    0.01 sec\n      Start 38: core-row-phase-admission-prefetch\n14/42 Test #37: core-row-phase-admission-phase ...............   Passed    0.00 sec\n      Start 39: core-row-phase-admission-concurrent\n15/42 Test #38: core-row-phase-admission-prefetch ............   Passed    0.00 sec\n      Start 40: core-row-phase-admission-cached-high\n16/42 Test #39: core-row-phase-admission-concurrent ..........   Passed    0.00 sec\n      Start 41: core-row-phase-admission-other-shape\n17/42 Test #40: core-row-phase-admission-cached-high .........   Passed    0.00 sec\n      Start 42: core-row-phase-admission-duplicates\n18/42 Test #41: core-row-phase-admission-other-shape .........   Passed    0.00 sec\n      Start 43: core-row-phase-admission-limits\n19/42 Test #42: core-row-phase-admission-duplicates ..........   Passed    0.00 sec\n      Start 44: core-row-phase-admission-cancel\n20/42 Test #43: core-row-phase-admission-limits ..............   Passed    0.00 sec\n      Start 45: core-row-phase-admission-short-interrupted\n21/42 Test #44: core-row-phase-admission-cancel ..............   Passed    0.00 sec\n      Start 46: core-row-phase-admission-io-error\n22/42 Test #46: core-row-phase-admission-io-error ............   Passed    0.00 sec\n      Start 47: core-row-phase-admission-probe\n23/42 Test #47: core-row-phase-admission-probe ...............   Passed    0.00 sec\n      Start 62: core-row-service-credits-disabled\n24/42 Test #45: core-row-phase-admission-short-interrupted ...   Passed    0.01 sec\n      Start 63: core-row-service-credits-small\n25/42 Test #63: core-row-service-credits-small ...............   Passed    0.01 sec\n      Start 64: core-row-service-credits-normal\n26/42 Test #62: core-row-service-credits-disabled ............   Passed    0.02 sec\n      Start 65: core-row-service-credits-priority\n27/42 Test #64: core-row-service-credits-normal ..............   Passed    0.02 sec\n      Start 66: core-row-service-credits-global-cap\n28/42 Test #65: core-row-service-credits-priority ............   Passed    0.02 sec\n      Start 67: core-row-service-credits-other-shape\n29/42 Test #66: core-row-service-credits-global-cap ..........   Passed    0.01 sec\n      Start 68: core-row-service-credits-cancel\n30/42 Test #68: core-row-service-credits-cancel ..............   Passed    0.01 sec\n      Start 69: core-row-service-credits-close-held\n31/42 Test #67: core-row-service-credits-other-shape .........   Passed    0.01 sec\n      Start 70: core-row-service-credits-short\n32/42 Test #69: core-row-service-credits-close-held ..........   Passed    0.01 sec\n      Start 71: core-row-service-credits-error\n33/42 Test #71: core-row-service-credits-error ...............   Passed    0.01 sec\n      Start 72: core-row-service-credits-budget\n34/42 Test #70: core-row-service-credits-short ...............   Passed    0.02 sec\n      Start 73: core-row-service-credits-limits\n35/42 Test #73: core-row-service-credits-limits ..............   Passed    0.00 sec\n      Start 74: core-row-service-credits-create-failure\n36/42 Test #72: core-row-service-credits-budget ..............   Passed    0.01 sec\n      Start 75: core-row-service-credits-join-failure\n37/42 Test #74: core-row-service-credits-create-failure ......   Passed    0.00 sec\n      Start 76: core-row-service-credits-clock-failure\n38/42 Test #75: core-row-service-credits-join-failure ........   Passed    0.00 sec\n      Start 77: core-row-service-credits-ticket-reuse\n39/42 Test #76: core-row-service-credits-clock-failure .......   Passed    0.02 sec\n      Start 78: core-row-service-credits-probe\n40/42 Test #77: core-row-service-credits-ticket-reuse ........   Passed    0.02 sec\n41/42 Test #78: core-row-service-credits-probe ...............   Passed    0.01 sec\n      Start 79: core-row-reader-checked-retirement\n42/42 Test #79: core-row-reader-checked-retirement ...........   Passed    0.00 sec\n\n95% tests passed, 2 tests failed out of 42\n\nTotal Test time (real) =   0.28 sec\n\nThe following tests FAILED:\n\t 32 - core-row-request-retention-stage (Subprocess aborted)\n\t 33 - core-row-request-retention-stage-cancel (Subprocess aborted)\nErrors while running CTest\n",
+      "original_fixture_source": "/* SPDX-License-Identifier: MIT */\n/* Owned private-file cache/borrow oracles; no model weights or GPU forward. */\n#define _GNU_SOURCE 1\n#include \"lie/row_request_retention.h\"\n#include <assert.h>\n#include <errno.h>\n#include <fcntl.h>\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\nenum { WIDTH = 160, ROWS = 8192, COUNT = 1024, CUT = 2560, GUARD = 16 };\nstatic pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;\nstatic pthread_cond_t changed = PTHREAD_COND_INITIALIZER;\nstatic bool held, entered;\nstatic atomic_int io_error, interruptions, shortened;\nssize_t __real_pread(int, void *, size_t, off_t);\nssize_t __wrap_pread(int fd, void *out, size_t n, off_t at) {\n    pthread_mutex_lock(&mutex);\n    if (held) {\n        entered = true;\n        pthread_cond_broadcast(&changed);\n        while (held) pthread_cond_wait(&changed, &mutex);\n    }\n    pthread_mutex_unlock(&mutex);\n    if (atomic_load(&io_error)) { errno = atomic_load(&io_error); return -1; }\n    if (atomic_exchange(&interruptions, 0)) { errno = EINTR; return -1; }\n    if (atomic_load(&shortened) && n > 7) n = 7;\n    return __real_pread(fd, out, n, at);\n}\nstatic void hold(bool value) {\n    pthread_mutex_lock(&mutex);\n    held = value; entered = false;\n    pthread_cond_broadcast(&changed);\n    pthread_mutex_unlock(&mutex);\n}\nstatic void wait_entered(void) {\n    pthread_mutex_lock(&mutex);\n    while (!entered) pthread_cond_wait(&changed, &mutex);\n    pthread_mutex_unlock(&mutex);\n}\nstatic uint16_t bits(uint32_t row, unsigned dim) {\n    return (uint16_t)(row * 1039u + dim * 73u);\n}\nstatic int fixture(void) {\n    char path[] = \"/tmp/lie-row-retention-XXXXXX\";\n    int fd = mkstemp(path); assert(fd >= 0 && !unlink(path));\n    unsigned char encoded[WIDTH * 2];\n    for (uint32_t row = 0; row < ROWS; ++row) {\n        for (unsigned d = 0; d < WIDTH; ++d) {\n            uint16_t v = bits(row, d);\n            encoded[2 * d] = (unsigned char)v;\n            encoded[2 * d + 1] = (unsigned char)(v >> 8);\n        }\n        assert(write(fd, encoded, sizeof(encoded)) == (ssize_t)sizeof(encoded));\n    }\n    return fd;\n}\nstatic lie_row_reader *create(int fd, unsigned readers) {\n    lie_row_reader_options o; lie_row_reader_options_init(&o);\n    o.descriptor = fd; o.rows = ROWS; o.elements = WIDTH;\n    o.readers = readers; o.requests = 3; o.io = LIE_ROW_BUFFERED;\n    o.cache_bytes = (size_t)ROWS * WIDTH * 2;\n    lie_row_reader *r = NULL;\n    assert(lie_row_reader_create(&o, &r) == LIE_ROW_OK);\n    return r;\n}\nstatic lie_row_reader_info describe(lie_row_reader *r) {\n    lie_row_reader_info info; assert(lie_row_reader_describe(r, &info) == LIE_ROW_OK);\n    return info;\n}\nstatic lie_row_request_retention_info retention(lie_row_reader *r) {\n    lie_row_request_retention_info info;\n    assert(lie_row_reader_retention_describe(r, &info) == LIE_ROW_OK); return info;\n}\nstatic void ids(uint32_t *out, uint32_t begin) {\n    for (unsigned k = 0; k < COUNT; ++k) out[k] = begin + COUNT - 1 - k;\n}\nstatic void exact(const uint32_t *rows, size_t n, const float *out) {\n    for (size_t k = 0; k < n; ++k) for (unsigned d = 0; d < WIDTH; ++d) {\n        uint32_t v; memcpy(&v, out + k * WIDTH + d, 4);\n        assert(v == (uint32_t)bits(rows[k], d) << 16);\n    }\n}\nstatic float *storage(void) {\n    float *p = malloc(((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float));\n    assert(p); memset(p, 0x35, ((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float));\n    return p;\n}\nstatic void guards(const float *p) {\n    const unsigned char *b = (const unsigned char *)p;\n    for (size_t k = 0; k < GUARD * sizeof(float); ++k) {\n        assert(b[k] == 0x35);\n        assert(b[(GUARD + COUNT * WIDTH) * sizeof(float) + k] == 0x35);\n    }\n}\nstatic void wait_read(lie_row_reader *r, lie_row_ticket t, const uint32_t *rows,\n                      float *out, lie_row_status status) {\n    lie_row_completion c;\n    assert(lie_row_reader_wait(r, t, &c) == LIE_ROW_OK && c.status == status);\n    if (status == LIE_ROW_OK) exact(rows, COUNT, out);\n    assert(lie_row_reader_collect(r, t, &c) == LIE_ROW_STALE);\n}\nstatic void bounded(int fd, uint64_t end, bool ordinary) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t input[COUNT]; ids(input, 2048);\n    float *s = storage(); lie_row_ticket t;\n    lie_row_status rc = ordinary ? lie_row_reader_submit(r, input, COUNT, s + GUARD,\n        COUNT * WIDTH, LIE_ROW_DEMAND, 11, &t) : lie_row_reader_submit_retained(r,\n        input, COUNT, s + GUARD, COUNT * WIDTH, LIE_ROW_DEMAND, 11, end, &t);\n    assert(rc == LIE_ROW_OK); wait_read(r, t, input, s + GUARD, LIE_ROW_OK);\n    lie_row_request_retention_info i = retention(r);\n    uint64_t bypass = !end || end >= 3072 ? 0 : end <= 2048 ? COUNT : 3072 - end;\n    assert(i.bounded_requests == (end != 0));\n    assert(i.bypassed_rows == bypass && i.published_rows == COUNT - bypass);\n    assert(!describe(r).active && !describe(r).output_bytes);\n    guards(s); free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK && !r);\n}\nstatic void mixed(int fd, bool cancel) {\n    lie_row_reader *r = create(fd, 2);\n    uint32_t selected[COUNT], native[COUNT]; ids(selected, 2048); ids(native, 4096);\n    float *a = storage(), *b = storage(); lie_row_ticket ta, tb;\n    hold(true);\n    assert(lie_row_reader_submit_retained(r, selected, COUNT, a + GUARD, COUNT * WIDTH,\n        LIE_ROW_PREFETCH, 11, CUT, &ta) == LIE_ROW_OK);\n    wait_entered();\n    assert(lie_row_reader_submit(r, native, COUNT, b + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 22, &tb) == LIE_ROW_OK);\n    lie_row_completion untouched = {.tag = 999}, before = untouched;\n    assert(lie_row_reader_collect(r, ta, &untouched) == LIE_ROW_PENDING);\n    assert(!memcmp(&untouched, &before, sizeof(before)));\n    if (cancel) assert(lie_row_reader_cancel(r, ta) == LIE_ROW_OK);\n    hold(false);\n    wait_read(r, ta, selected, a + GUARD, cancel ? LIE_ROW_CANCELLED : LIE_ROW_OK);\n    wait_read(r, tb, native, b + GUARD, LIE_ROW_OK);\n    lie_row_request_retention_info i = retention(r);\n    assert(i.bounded_requests == 1 && i.bypassed_rows <= COUNT / 2);\n    assert(i.published_rows >= COUNT); /* Untagged high rows never inherit CUT. */\n    if (!cancel) assert(i.bypassed_rows == COUNT / 2 && i.published_rows == COUNT + COUNT / 2);\n    guards(a); guards(b); free(a); free(b);\n    assert(!describe(r).active && !describe(r).output_bytes);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void cached(int fd) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t row = 3071; float one[WIDTH]; lie_row_ticket t;\n    assert(lie_row_reader_submit(r, &row, 1, one, WIDTH, LIE_ROW_DEMAND, 1, &t) == LIE_ROW_OK);\n    lie_row_completion c; assert(lie_row_reader_wait(r, t, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n    uint32_t input[COUNT]; ids(input, 2048); float *s = storage();\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 2, CUT, &t) == LIE_ROW_OK);\n    wait_read(r, t, input, s + GUARD, LIE_ROW_OK);\n    assert(describe(r).cache_hits == 1 && retention(r).bypassed_rows == COUNT / 2 - 1);\n    guards(s); free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void invalid(int fd) {\n    lie_row_reader *r = create(fd, 1);\n    uint32_t input[COUNT]; ids(input, 2048); float *s = storage();\n    lie_row_ticket t = {17, 19, 23}, before = t;\n    lie_row_reader_info a = describe(r);\n    assert(lie_row_reader_retention_limit(NULL, 1) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_limit(r, ROWS) == LIE_ROW_OK);\n    assert(lie_row_reader_retention_limit(r, UINT64_MAX) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_describe(NULL, NULL) == LIE_ROW_INVALID);\n    assert(lie_row_reader_retention_describe(r, NULL) == LIE_ROW_INVALID);\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 1, ROWS + 1, &t) == LIE_ROW_INVALID);\n    assert(!memcmp(&t, &before, sizeof(t)));\n    lie_row_reader_info b = describe(r); assert(!memcmp(&a, &b, sizeof(a)));\n    for (size_t k = 0; k < ((size_t)COUNT * WIDTH + 2 * GUARD) * sizeof(float); ++k)\n        assert(((unsigned char *)s)[k] == 0x35);\n    lie_row_stage_options o; lie_row_stage_options_init(&o); o.reader = r;\n    lie_row_stage *p = NULL; assert(lie_row_stage_create(&o, &p) == LIE_ROW_OK);\n    lie_row_stage_key key = {1, 2, 3, 4, 0, 64};\n    lie_row_stage_info sa, sb; assert(lie_row_stage_describe(p, &sa) == LIE_ROW_OK);\n    assert(lie_row_stage_submit_retained(p, &key, input, COUNT, ROWS + 1, &t) == LIE_ROW_INVALID);\n    assert(!memcmp(&t, &before, sizeof(t)) && lie_row_stage_describe(p, &sb) == LIE_ROW_OK);\n    assert(!memcmp(&sa, &sb, sizeof(sa)));\n    assert(lie_row_stage_close(&p) == LIE_ROW_OK);\n    free(s); assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void staged(int fd, bool cancel) {\n    lie_row_reader *r = create(fd, 2);\n    lie_row_stage_options o; lie_row_stage_options_init(&o); o.reader = r;\n    lie_row_stage *p = NULL; assert(lie_row_stage_create(&o, &p) == LIE_ROW_OK);\n    uint32_t selected[COUNT], native[COUNT]; ids(selected, 2048); ids(native, 4096);\n    lie_row_stage_key ka = {1, 2, 3, 4, 0, 64}, kb = {1, 5, 3, 4, 64, 128};\n    lie_row_ticket ta, tb; float *a = storage(), *b = storage();\n    hold(true);\n    assert(lie_row_stage_submit_retained(p, &ka, selected, COUNT, CUT, &ta) == LIE_ROW_OK);\n    wait_entered();\n    assert(lie_row_stage_submit(p, &kb, native, COUNT, &tb) == LIE_ROW_OK);\n    lie_row_stage_key bad = ka; ++bad.generation;\n    assert(lie_row_stage_copy_start(p, ta, &bad, selected, COUNT, a + GUARD,\n        COUNT * WIDTH) == LIE_ROW_INVALID);\n    assert(lie_row_stage_copy_start(p, ta, &ka, selected, COUNT, a + GUARD, COUNT * WIDTH) == LIE_ROW_OK);\n    assert(lie_row_stage_copy_start(p, tb, &kb, native, COUNT, b + GUARD, COUNT * WIDTH) == LIE_ROW_OK);\n    if (cancel) {\n        assert(lie_row_stage_release(p, ta) == LIE_ROW_PENDING);\n        /* Release detached the consumer while the stage still owns issued I/O. */\n        guards(a); free(a); a = NULL;\n    }\n    /* The stage owns its copied identity; a caller cannot rewrite issued work. */\n    ka.end = 999; memset(selected, 0, sizeof(selected));\n    hold(false); lie_row_completion c;\n    if (cancel) assert(lie_row_stage_copy_finish(p, ta, false, &c) == LIE_ROW_STALE);\n    else {\n        assert(lie_row_stage_copy_finish(p, ta, true, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n        ids(selected, 2048); exact(selected, COUNT, a + GUARD);\n    }\n    assert(lie_row_stage_copy_finish(p, tb, true, &c) == LIE_ROW_OK && c.status == LIE_ROW_OK);\n    exact(native, COUNT, b + GUARD);\n    assert(retention(r).bounded_requests == 1 && retention(r).bypassed_rows <= COUNT / 2);\n    assert(retention(r).published_rows >= COUNT);\n    if (!cancel) { assert(retention(r).bypassed_rows == COUNT / 2); guards(a); }\n    guards(b); free(a); free(b);\n    lie_row_stage_info info;\n    assert(lie_row_stage_describe(p, &info) == LIE_ROW_OK && (!info.active || cancel));\n    assert(lie_row_stage_close(&p) == LIE_ROW_OK && !p);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nstatic void interrupted(int fd, bool failure) {\n    lie_row_reader *r = create(fd, 1); uint32_t input[COUNT]; ids(input, 2048);\n    float *s = storage(); lie_row_ticket t;\n    if (failure) atomic_store(&io_error, EIO);\n    else { atomic_store(&interruptions, 1); atomic_store(&shortened, 1); }\n    assert(lie_row_reader_submit_retained(r, input, COUNT, s + GUARD, COUNT * WIDTH,\n        LIE_ROW_DEMAND, 1, CUT, &t) == LIE_ROW_OK);\n    wait_read(r, t, input, s + GUARD, failure ? LIE_ROW_IO : LIE_ROW_OK);\n    assert(describe(r).read_calls >= COUNT);\n    assert(describe(r).io_failures == (uint64_t)failure);\n    if (failure) assert(!retention(r).published_rows && !retention(r).bypassed_rows);\n    guards(s); free(s); atomic_store(&io_error, 0); atomic_store(&shortened, 0);\n    assert(lie_row_reader_close(&r, NULL) == LIE_ROW_OK);\n}\nint main(int argc, char **argv) {\n    assert(argc == 2); int fd = fixture();\n    if (!strcmp(argv[1], \"native\")) bounded(fd, 0, true);\n    else if (!strcmp(argv[1], \"bounded\")) bounded(fd, CUT, false);\n    else if (!strcmp(argv[1], \"limits\")) { bounded(fd, 1, false); bounded(fd, ROWS, false); invalid(fd); }\n    else if (!strcmp(argv[1], \"mixed\")) mixed(fd, false);\n    else if (!strcmp(argv[1], \"cancel\")) mixed(fd, true);\n    else if (!strcmp(argv[1], \"cached\")) cached(fd);\n    else if (!strcmp(argv[1], \"stage\")) staged(fd, false);\n    else if (!strcmp(argv[1], \"stage-cancel\")) staged(fd, true);\n    else if (!strcmp(argv[1], \"interrupted\")) interrupted(fd, false);\n    else if (!strcmp(argv[1], \"io-error\")) interrupted(fd, true);\n    else assert(!\"unknown private retention case\");\n    assert(!close(fd)); puts(\"private request-retention fixture passed\"); return 0;\n}\n"
+    }
+  ],
+  "qualification_scripts": {
+    "check.py": "# SPDX-License-Identifier: MIT\n\"\"\"Focused owned-file CPU tests; no model forward or GPU work.\"\"\"\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\nassert len(sys.argv) in [2, 3] and sys.argv[1] in ['normal', 'sanitizer']\nmode = sys.argv[1]\nattempt = int(sys.argv[2]) if len(sys.argv) == 3 else 1\nassert 1 <= attempt <= 3\nlabel = mode + '-attempt' + str(attempt)\nbuild = ROOT / 'build/q2-request-retention-r272' / label\ncommands = []\nenvironment = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',\n                   UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')\n\n\ndef run(argv):\n    name = label + '-' + str(len(commands)) + '.log'\n    with (H / name).open('xb') as output:\n        child = subprocess.run(argv, cwd=ROOT, env=environment, stdout=output, stderr=subprocess.STDOUT)\n    commands.append(dict(argv=[str(x) for x in argv], actual_exit_code=child.returncode, log=name))\n    (H / (label + '-commands.json')).write_text(json.dumps(commands, indent=2) + '\\n')\n    if child.returncode:\n        print((H / name).read_text()[-7000:])\n        raise SystemExit(child.returncode)\n\n\nrun(['cmake', '-S', str(ROOT), '-B', str(build), '-DLIE_CORE_ONLY=ON',\n     '-DBUILD_TESTING=ON', '-DLIE_GLM53_HOST_TESTS=OFF', '-DLIE_GUFO_RUNTIME=OFF',\n     '-DLIE_GUFO_STATE_ACCESS=ON',\n     '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DLIE_SANITIZERS=' + ('ON' if mode == 'sanitizer' else 'OFF')])\nrun(['cmake', '--build', str(build), '--parallel', '2', '--target',\n     'test-row-request-retention', 'test-row-reader', 'test-row-cache-first',\n     'test-row-phase-admission', 'test-row-phase-admission-probe',\n     'test-row-retirement', 'test-row-service-credits', 'test-row-service-credits-probe'])\nrun(['ctest', '--test-dir', str(build), '--output-on-failure', '-j', '2', '-R',\n     '^core-row-(reader-(reactive|checked-retirement)|cache-first-diagnostic|phase-admission-.*|request-retention-.*|service-credits-.*)$'])\nprint(json.dumps(dict(passed=True, mode=mode, commands=commands, GPU_used=False,\n                      model_payload_read=False, numerical_model_forward=False)))\n",
+    "neutrality.py": "# SPDX-License-Identifier: MIT\n\"\"\"Compile retained/changed C17 sources and compare every object byte.\n\nThis proves flag-off neutrality and the retained private cold/service variants;\nit is not original-model serving, GPU numerical or performance evidence.\n\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\nB = ROOT / 'build/q2-request-retention-r272/neutrality'\nB.mkdir(parents=True, exist_ok=False)\ncommands, pairs = [], []\n\n\ndef sha(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\nbefore = json.loads((H / 'source-before.json').read_text())\n\n\ndef run(argv, expected=0):\n    log = H / ('neutrality-' + str(len(commands)) + '.log')\n    with log.open('xb') as output:\n        proc = subprocess.run(argv, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)\n    commands.append(dict(argv=[str(x) for x in argv], actual_exit_code=proc.returncode,\n                         expected_exit_code=expected, log=log.name))\n    (H / 'neutrality-commands.json').write_text(json.dumps(commands, indent=2) + '\\n')\n    assert proc.returncode == expected, str(log)\n    return log\n\n\nfor mode, extra in [('normal', []), ('cold-phase', ['-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1']),\n                    ('service-credits', ['-DLIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1'])]:\n    for name in ['row_reader.c', 'row_stage.c']:\n        old = H / 'source-before/src' / name\n        new = ROOT / 'src' / name\n        assert sha(old) == before['src/' + name]\n        objects = []\n        for role, source in [('before', old), ('after', new)]:\n            target = B / (mode + '-' + role + '-' + name + '.o')\n            run(['cc', '-std=c17', '-O2', '-g0', '-Wall', '-Wextra', '-Wpedantic', '-Werror',\n                 '-pthread', '-I', str(ROOT / 'include'), '-DLIE_ROW_RANDOM_ACCESS=0',\n                 '-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=0', *extra, '-c', str(source), '-o', str(target)])\n            objects.append(target)\n        assert objects[0].read_bytes() == objects[1].read_bytes(), mode + '/' + name\n        pairs.append(dict(mode=mode, source='src/' + name,\n                          before_source_sha256=sha(old), after_source_sha256=sha(new),\n                          before_object_sha256=sha(objects[0]), after_object_sha256=sha(objects[1]),\n                          complete_object_bytes_identical=True))\nheader = H / 'header-cxx20.cpp'\nheader.write_text('/* SPDX-License-Identifier: MIT */\\n#include \"lie/row_request_retention.h\"\\n'\n                  'static_assert(LIE_ROW_READER_ABI == 2 && LIE_ROW_STAGE_ABI == 2);\\n'\n                  'static_assert(sizeof(lie_row_request_retention_info) == 3 * sizeof(uint64_t));\\n'\n                  'int main() { return 0; }\\n')\nrun(['c++', '-std=c++20', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-I', str(ROOT / 'include'),\n     '-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1', '-fsyntax-only', str(header)])\nreject = run(['cc', '-std=c17', '-I', str(ROOT / 'include'), '-pthread',\n              '-DLIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1', '-DLIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1',\n              '-fsyntax-only', str(ROOT / 'src/row_reader.c')], expected=1)\nassert 'Cold phase admission and per-request retention are separate qualification variants' in reject.read_text()\nout = dict(passed=True, GPU_used=False, model_payload_read=False, numerical_model_forward=False,\n    performance_assessed=False, normal_public_ABI_unchanged=True,\n    complete_object_neutrality_pairs=pairs, C17_and_CXX20_header_checked=True,\n    ambiguous_two_policy_composition_rejected=True, actual_commands=commands,\n    no_normal_default_changed=True)\nwith (H / 'neutrality.json').open('x') as data:\n    data.write(json.dumps(out, indent=2) + '\\n')\nprint(json.dumps({key: value for key, value in out.items() if key != 'actual_commands'}))\n",
+    "publish.py": "# SPDX-License-Identifier: MIT\n\"\"\"Publish CPU-only delivery evidence, including actual failed attempts.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport re\nimport subprocess\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\n\n\ndef sha(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\nchecks = {}\nfor label, thermal_dir in [('normal-attempt3', 'normal-attempt3-thermal'),\n                            ('sanitizer-attempt1', 'sanitizer-attempt1-thermal')]:\n    commands = json.loads((H / (label + '-commands.json')).read_text())\n    thermal = json.loads((H / thermal_dir / 'result.json').read_text())\n    text = (H / (label + '-2.log')).read_text()\n    names = re.findall(r'\\d+/\\d+ Test\\s+#\\d+: ([a-zA-Z0-9_-]+)\\s+\\.+\\s+Passed', text)\n    assert len(names) == len(set(names)) == 42\n    assert len([n for n in names if n.startswith('core-row-request-retention-')]) == 10\n    assert '100% tests passed out of 42' in text\n    assert len(commands) == 3 and all(c['actual_exit_code'] == 0 for c in commands)\n    assert thermal['child_exit_code'] == thermal['exit_code'] == 0\n    checks[label] = dict(commands=commands, actual_test_count=42,\n                        test_names=names, ctest_log=text, thermal=thermal)\nneutral = json.loads((H / 'neutrality.json').read_text())\nassert neutral['passed'] and len(neutral['complete_object_neutrality_pairs']) == 6\nassert all(x['complete_object_bytes_identical'] for x in neutral['complete_object_neutrality_pairs'])\nfirst = json.loads((H / 'normal-commands.json').read_text())\nsecond = json.loads((H / 'normal-attempt2-commands.json').read_text())\nassert len(first) == 1 and first[0]['actual_exit_code'] == 1\nassert second[-1]['actual_exit_code'] == 8\nfailed_fixture = (H / 'normal-attempt2-2.log').read_text()\nassert '2 tests failed out of 42' in failed_fixture\nassert 'core-row-request-retention-stage' in failed_fixture\nbinary = ROOT / 'build/q2-request-retention-r272/sanitizer-attempt1/test-row-request-retention'\nlinked = subprocess.run(['readelf', '-d', str(binary)], capture_output=True, text=True)\nassert linked.returncode == 0 and 'libasan' in linked.stdout and 'libubsan' in linked.stdout\n(H / 'sanitizer-dynamic.txt').write_text(linked.stdout)\nfiles = ['src/row_reader.c', 'src/row_stage.c', 'CMakeLists.txt',\n         'include/lie/row_request_retention.h', 'tools/qualification/test-row-request-retention.c']\ndiff = subprocess.run(['git', 'diff', '--', *files[:3]], cwd=ROOT, capture_output=True, text=True)\nassert diff.returncode == 0\nout = dict(passed=True, schema='lie.row-request-retention.cpu.v1',\n    base_commit='42e623a39', source_before=json.loads((H / 'source-before.json').read_text()),\n    source_sha256={n: sha(ROOT / n) for n in files}, tracked_source_patch=diff.stdout,\n    new_sources={n: (ROOT / n).read_text() for n in files[3:]},\n    checks=checks, neutrality=neutral,\n    actual_sanitizer_link=dict(argv=['readelf', '-d', str(binary)], actual_exit_code=linked.returncode,\n                               output=linked.stdout),\n    sanitizer_runtime_options=dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',\n                                   UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1'),\n    original_failures=[dict(actual_exit_code=1, phase='CMake configure',\n        reason='Missing LIE_GUFO_STATE_ACCESS=ON before compilation', commands=first,\n        log=(H / 'normal-0.log').read_text()),\n        dict(actual_exit_code=8, phase='CTest',\n        reason='Two new fixtures expected INVALID for a stale generation; only test expectation corrected to existing STALE contract',\n        commands=second, log=failed_fixture,\n        original_fixture_source=(H / 'test-before-stale-expectation.c').read_text())],\n    qualification_scripts={n: (H / n).read_text() for n in ['check.py', 'neutrality.py', 'publish.py']},\n    GPU_used=False, model_payload_read=False, numerical_model_forward=False,\n    actual_model_phase_context_policy_connected=False, actual_client_bindings_verified=False,\n    performance_assessed=False, normal_default_changed=False, public_ABI_changed=False,\n    MTP_optimization_paused=True,\n    next=['Shared C17 model metadata and explicit phase/frontier/cohort selection.',\n          'CPU owner/boundary/restore/lookahead/AR fallback qualification.',\n          'Actual bench/server linkage and unchanged numerical modules.',\n          'Fresh prospective GPU whole-history comparison before normal admission.'])\ntarget = ROOT / 'docs/development/validation/qwen-row-request-retention-cpu-2026-10-23.json'\nwith target.open('x') as data:\n    data.write(json.dumps(out, indent=2) + '\\n')\nprint(json.dumps(dict(passed=True, normal_tests=42, sanitizer_tests=42, neutrality_pairs=6,\n    actual_model_policy_connected=False, performance_assessed=False, portable=str(target.relative_to(ROOT)))))\n"
+  },
+  "GPU_used": false,
+  "model_payload_read": false,
+  "numerical_model_forward": false,
+  "actual_model_phase_context_policy_connected": false,
+  "actual_client_bindings_verified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "public_ABI_changed": false,
+  "MTP_optimization_paused": true,
+  "next": [
+    "Shared C17 model metadata and explicit phase/frontier/cohort selection.",
+    "CPU owner/boundary/restore/lookahead/AR fallback qualification.",
+    "Actual bench/server linkage and unchanged numerical modules.",
+    "Fresh prospective GPU whole-history comparison before normal admission."
+  ]
+}

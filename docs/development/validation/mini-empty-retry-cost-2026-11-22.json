@@ -1,0 +1,720 @@
+{
+  "eligibility_sha256": "11fb111b3f29f7777fa353c9742492e2842f0b78485ea4f0a79c182b6e0c1605",
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "unjoined_jobs": [
+        225
+      ],
+      "all_scored_turns": {
+        "replies": 546,
+        "output_tokens": 1656703,
+        "prefill_ns": 1107211729201,
+        "decode_ns": 46414458176055
+      },
+      "all_parser_rejections": {
+        "replies": 49,
+        "output_tokens": 224111,
+        "prefill_ns": 113113412550,
+        "decode_ns": 6221213760642
+      },
+      "categories": {
+        "EMPTY_FINAL": {
+          "replies": 15,
+          "output_tokens": 34259,
+          "prefill_ns": 38721387920,
+          "decode_ns": 901595944284
+        },
+        "INVALID_JSON": {
+          "replies": 7,
+          "output_tokens": 76648,
+          "prefill_ns": 19821583241,
+          "decode_ns": 2074010305357
+        },
+        "MISSING_FIELDS": {
+          "replies": 5,
+          "output_tokens": 47173,
+          "prefill_ns": 7659197263,
+          "decode_ns": 1420078653883
+        },
+        "NO_JSON_OBJECT": {
+          "replies": 22,
+          "output_tokens": 66031,
+          "prefill_ns": 46911244126,
+          "decode_ns": 1825528857118
+        }
+      },
+      "rejected_by_task": {
+        "break-filter-js-from-html": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 10964,
+            "prefill_ns": 1637709102,
+            "decode_ns": 329268680345
+          }
+        },
+        "fix-ocaml-gc": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 3111,
+            "prefill_ns": 3143058993,
+            "decode_ns": 79980551168
+          }
+        },
+        "cobol-modernization": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 9385,
+            "prefill_ns": 2601698776,
+            "decode_ns": 234051577200
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 2,
+            "output_tokens": 13643,
+            "prefill_ns": 2403379698,
+            "decode_ns": 350290149628
+          }
+        },
+        "regex-log": {
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 5086,
+            "prefill_ns": 2143923860,
+            "decode_ns": 130617543641
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 2,
+            "output_tokens": 4461,
+            "prefill_ns": 3330831921,
+            "decode_ns": 122573004327
+          },
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 646,
+            "prefill_ns": 1647662923,
+            "decode_ns": 15458558209
+          }
+        },
+        "headless-terminal": {
+          "MISSING_FIELDS": {
+            "replies": 2,
+            "output_tokens": 38840,
+            "prefill_ns": 4922961005,
+            "decode_ns": 1173394605544
+          },
+          "INVALID_JSON": {
+            "replies": 2,
+            "output_tokens": 62882,
+            "prefill_ns": 5024776118,
+            "decode_ns": 1700462054890
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 5,
+            "output_tokens": 16264,
+            "prefill_ns": 16908470244,
+            "decode_ns": 437616765001
+          },
+          "EMPTY_FINAL": {
+            "replies": 2,
+            "output_tokens": 2319,
+            "prefill_ns": 4412052258,
+            "decode_ns": 53588316163
+          }
+        },
+        "mailman": {
+          "NO_JSON_OBJECT": {
+            "replies": 3,
+            "output_tokens": 9160,
+            "prefill_ns": 6414429835,
+            "decode_ns": 273282286209
+          }
+        },
+        "sparql-university": {
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 369,
+            "prefill_ns": 2079837341,
+            "decode_ns": 10232934588
+          }
+        },
+        "llm-inference-batching-scheduler": {
+          "EMPTY_FINAL": {
+            "replies": 6,
+            "output_tokens": 18905,
+            "prefill_ns": 20698918951,
+            "decode_ns": 518138364594
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 7,
+            "output_tokens": 4360,
+            "prefill_ns": 9679690321,
+            "decode_ns": 109229788933
+          }
+        },
+        "configure-git-webserver": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 2379,
+            "prefill_ns": 2437751564,
+            "decode_ns": 63788614671
+          }
+        },
+        "build-cython-ext": {
+          "EMPTY_FINAL": {
+            "replies": 3,
+            "output_tokens": 562,
+            "prefill_ns": 4805419189,
+            "decode_ns": 14970699001
+          }
+        },
+        "extract-elf": {
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 654,
+            "prefill_ns": 1065316947,
+            "decode_ns": 19743932543
+          },
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 63,
+            "prefill_ns": 2117884259,
+            "decode_ns": 1599814446
+          }
+        },
+        "overfull-hbox": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 4068,
+            "prefill_ns": 3393674012,
+            "decode_ns": 123287631507
+          },
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 240,
+            "prefill_ns": 667411533,
+            "decode_ns": 6008230299
+          },
+          "INVALID_JSON": {
+            "replies": 3,
+            "output_tokens": 8311,
+            "prefill_ns": 10573045922,
+            "decode_ns": 232697772238
+          }
+        },
+        "mteb-retrieve": {
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 7439,
+            "prefill_ns": 1003507778,
+            "decode_ns": 220931885497
+          }
+        }
+      },
+      "eligible_empty_replies": {
+        "replies": 13,
+        "output_tokens": 34217,
+        "prefill_ns": 30796115106,
+        "decode_ns": 899932351893
+      },
+      "retry_episodes": [
+        {
+          "task": "cobol-modernization",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "ae03753b15566596501cc0f43286dc5170911904e21bae34ff3dd90c9cabe331",
+          "first_turn": 44,
+          "last_rejected_turn": 46,
+          "matching_jobs": [
+            130
+          ],
+          "rejected_replies": {
+            "replies": 3,
+            "output_tokens": 23028,
+            "prefill_ns": 5005078474,
+            "decode_ns": 584341726828
+          },
+          "categories": {
+            "EMPTY_FINAL": 1,
+            "NO_JSON_OBJECT": 2
+          },
+          "next_accepted": {
+            "turn": 47,
+            "job": 133,
+            "error": null,
+            "native_actions": 3,
+            "prefill_ns": 1497898349,
+            "decode_ns": 22006849207,
+            "output_tokens": 958
+          }
+        },
+        {
+          "task": "regex-log",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "0953427ac6618a0dc4c752cc40fb8bf66a3a6afd35f1c1bac6bc94e59c563160",
+          "first_turn": 10,
+          "last_rejected_turn": 10,
+          "matching_jobs": [
+            148
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 646,
+            "prefill_ns": 1647662923,
+            "decode_ns": 15458558209
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 11,
+            "job": 149,
+            "error": null,
+            "native_actions": 2,
+            "prefill_ns": 1684846294,
+            "decode_ns": 62866659336,
+            "output_tokens": 2448
+          }
+        },
+        {
+          "task": "headless-terminal",
+          "reward": null,
+          "receipt_sha256": "4ada00bb2e16e5fd80340da5d7c9f8531db927ab53eaaa55d8e343f635e2fc1a",
+          "first_turn": 28,
+          "last_rejected_turn": 29,
+          "matching_jobs": [
+            179
+          ],
+          "rejected_replies": {
+            "replies": 2,
+            "output_tokens": 805,
+            "prefill_ns": 3354022075,
+            "decode_ns": 22263325473
+          },
+          "categories": {
+            "EMPTY_FINAL": 1,
+            "NO_JSON_OBJECT": 1
+          },
+          "next_accepted": {
+            "turn": 30,
+            "job": 181,
+            "error": null,
+            "native_actions": 2,
+            "prefill_ns": 1955578276,
+            "decode_ns": 52069584108,
+            "output_tokens": 1933
+          }
+        },
+        {
+          "task": "headless-terminal",
+          "reward": null,
+          "receipt_sha256": "4ada00bb2e16e5fd80340da5d7c9f8531db927ab53eaaa55d8e343f635e2fc1a",
+          "first_turn": 47,
+          "last_rejected_turn": 47,
+          "matching_jobs": [
+            198
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 2038,
+            "prefill_ns": 2751970575,
+            "decode_ns": 45990180563
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 48,
+            "job": 199,
+            "error": null,
+            "native_actions": 2,
+            "prefill_ns": 1102969237,
+            "decode_ns": 46707686024,
+            "output_tokens": 1872
+          }
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "372255194d90319cba1188ce8a4fe4066cc602d785f00a61209ac7fdc0073384",
+          "first_turn": 8,
+          "last_rejected_turn": 8,
+          "matching_jobs": [
+            335
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 4519,
+            "prefill_ns": 6118755699,
+            "decode_ns": 126004841562
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 9,
+            "job": 336,
+            "error": null,
+            "native_actions": 1,
+            "prefill_ns": 1438092487,
+            "decode_ns": 959078461560,
+            "output_tokens": 34041
+          }
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "372255194d90319cba1188ce8a4fe4066cc602d785f00a61209ac7fdc0073384",
+          "first_turn": 11,
+          "last_rejected_turn": 14,
+          "matching_jobs": [
+            338,
+            340
+          ],
+          "rejected_replies": {
+            "replies": 4,
+            "output_tokens": 16427,
+            "prefill_ns": 10051122706,
+            "decode_ns": 439633955063
+          },
+          "categories": {
+            "EMPTY_FINAL": 2,
+            "NO_JSON_OBJECT": 2
+          },
+          "next_accepted": {
+            "turn": 15,
+            "job": 342,
+            "error": null,
+            "native_actions": 1,
+            "prefill_ns": 1546729026,
+            "decode_ns": 5500035900,
+            "output_tokens": 181
+          }
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "372255194d90319cba1188ce8a4fe4066cc602d785f00a61209ac7fdc0073384",
+          "first_turn": 25,
+          "last_rejected_turn": 26,
+          "matching_jobs": [
+            352,
+            353
+          ],
+          "rejected_replies": {
+            "replies": 2,
+            "output_tokens": 410,
+            "prefill_ns": 1499964577,
+            "decode_ns": 11666348127
+          },
+          "categories": {
+            "EMPTY_FINAL": 2
+          },
+          "next_accepted": {
+            "turn": 27,
+            "job": 354,
+            "error": null,
+            "native_actions": 3,
+            "prefill_ns": 811343841,
+            "decode_ns": 18600819807,
+            "output_tokens": 782
+          }
+        },
+        {
+          "task": "configure-git-webserver",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "6fabbee72fadc95ad67a55b79cf3c850cdea603735fb6d5149e7a471d9440538",
+          "first_turn": 6,
+          "last_rejected_turn": 6,
+          "matching_jobs": [
+            362
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 2379,
+            "prefill_ns": 2437751564,
+            "decode_ns": 63788614671
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 7,
+            "job": 363,
+            "error": null,
+            "native_actions": 3,
+            "prefill_ns": 868548269,
+            "decode_ns": 20089237429,
+            "output_tokens": 780
+          }
+        },
+        {
+          "task": "build-cython-ext",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "365ecd2eddfd2f2a6371cd790fbb59c34a1f11a17a491f3ca665f34f7c6e5b6b",
+          "first_turn": 19,
+          "last_rejected_turn": 19,
+          "matching_jobs": [
+            391
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 261,
+            "prefill_ns": 1657390273,
+            "decode_ns": 7270767682
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 20,
+            "job": 392,
+            "error": null,
+            "native_actions": 2,
+            "prefill_ns": 1690891752,
+            "decode_ns": 4681026683,
+            "output_tokens": 169
+          }
+        },
+        {
+          "task": "build-cython-ext",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "365ecd2eddfd2f2a6371cd790fbb59c34a1f11a17a491f3ca665f34f7c6e5b6b",
+          "first_turn": 25,
+          "last_rejected_turn": 25,
+          "matching_jobs": [
+            397
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 301,
+            "prefill_ns": 896283192,
+            "decode_ns": 7697334999
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 26,
+            "job": 398,
+            "error": null,
+            "native_actions": 3,
+            "prefill_ns": 930501734,
+            "decode_ns": 34875051483,
+            "output_tokens": 1300
+          }
+        },
+        {
+          "task": "extract-elf",
+          "reward": {
+            "reward": 0.0
+          },
+          "receipt_sha256": "f6d365d3b74d70004dc179f8c34cc3b54cdf2ded8b945725c6f2b33be7daf357",
+          "first_turn": 16,
+          "last_rejected_turn": 16,
+          "matching_jobs": [
+            456
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 63,
+            "prefill_ns": 2117884259,
+            "decode_ns": 1599814446
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 17,
+            "job": 457,
+            "error": null,
+            "native_actions": 1,
+            "prefill_ns": 513417418,
+            "decode_ns": 2618242550,
+            "output_tokens": 106
+          }
+        }
+      ],
+      "next_accepted_total": {
+        "replies": 11,
+        "output_tokens": 44570,
+        "prefill_ns": 14040816683,
+        "decode_ns": 1229093654087
+      }
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "unjoined_jobs": [],
+      "all_scored_turns": {
+        "replies": 401,
+        "output_tokens": 477704,
+        "prefill_ns": 650989780755,
+        "decode_ns": 12480467457058
+      },
+      "all_parser_rejections": {
+        "replies": 32,
+        "output_tokens": 16128,
+        "prefill_ns": 42489878455,
+        "decode_ns": 463247719131
+      },
+      "categories": {
+        "EMPTY_FINAL": {
+          "replies": 2,
+          "output_tokens": 98,
+          "prefill_ns": 3715216527,
+          "decode_ns": 3457238826
+        },
+        "INVALID_JSON": {
+          "replies": 1,
+          "output_tokens": 638,
+          "prefill_ns": 1605256472,
+          "decode_ns": 19440090199
+        },
+        "NO_JSON_OBJECT": {
+          "replies": 29,
+          "output_tokens": 15392,
+          "prefill_ns": 37169405456,
+          "decode_ns": 440350390106
+        }
+      },
+      "rejected_by_task": {
+        "nginx-request-logging": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 156,
+            "prefill_ns": 1001427878,
+            "decode_ns": 4262541286
+          }
+        },
+        "headless-terminal": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 31,
+            "prefill_ns": 1222910550,
+            "decode_ns": 1323236835
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 27,
+            "output_tokens": 15003,
+            "prefill_ns": 34956418471,
+            "decode_ns": 429671017310
+          },
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 638,
+            "prefill_ns": 1605256472,
+            "decode_ns": 19440090199
+          }
+        },
+        "openssl-selfsigned-cert": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 233,
+            "prefill_ns": 1211559107,
+            "decode_ns": 6416831510
+          }
+        },
+        "mteb-retrieve": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 67,
+            "prefill_ns": 2492305977,
+            "decode_ns": 2134001991
+          }
+        }
+      },
+      "eligible_empty_replies": {
+        "replies": 2,
+        "output_tokens": 98,
+        "prefill_ns": 3715216527,
+        "decode_ns": 3457238826
+      },
+      "retry_episodes": [
+        {
+          "task": "headless-terminal",
+          "reward": {
+            "reward": 0.0
+          },
+          "receipt_sha256": "96e77083c982770c6053e4a0f4f0ef3ca9a97d552e67dbf37d408a19a121fccf",
+          "first_turn": 10,
+          "last_rejected_turn": 10,
+          "matching_jobs": [
+            103
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 31,
+            "prefill_ns": 1222910550,
+            "decode_ns": 1323236835
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 11,
+            "job": 104,
+            "error": null,
+            "native_actions": 2,
+            "prefill_ns": 1251229601,
+            "decode_ns": 9281715447,
+            "output_tokens": 342
+          }
+        },
+        {
+          "task": "mteb-retrieve",
+          "reward": {
+            "reward": 1.0
+          },
+          "receipt_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+          "first_turn": 4,
+          "last_rejected_turn": 4,
+          "matching_jobs": [
+            389
+          ],
+          "rejected_replies": {
+            "replies": 1,
+            "output_tokens": 67,
+            "prefill_ns": 2492305977,
+            "decode_ns": 2134001991
+          },
+          "categories": {
+            "EMPTY_FINAL": 1
+          },
+          "next_accepted": {
+            "turn": 5,
+            "job": 390,
+            "error": null,
+            "native_actions": 3,
+            "prefill_ns": 1074013865,
+            "decode_ns": 23239818186,
+            "output_tokens": 747
+          }
+        }
+      ],
+      "next_accepted_total": {
+        "replies": 2,
+        "output_tokens": 1089,
+        "prefill_ns": 2325243466,
+        "decode_ns": 32521533633
+      }
+    }
+  ],
+  "timing": "Core prefill and decode from retired requests. Each retry episode is counted once. The next accepted reply performed new work. No elapsed-time saving is inferred.",
+  "new_task_attempts": 0
+}

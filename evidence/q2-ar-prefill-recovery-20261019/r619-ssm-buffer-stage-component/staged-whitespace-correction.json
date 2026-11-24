@@ -1,0 +1,6 @@
+{
+  "initial_actual_exit_code": 2,
+  "cause": "Two derived report CSV files used CRLF;generated CSV writer now emits LF.",
+  "frozen_raw_artifacts_changed": false,
+  "parsed_CSV_values_unchanged": true
+}

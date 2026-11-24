@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "plan_sha256": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+  "source_commit": "5e8af07f8d6dbed5721e2df55c3a8ed8a3ecf7bd",
+  "actual_CTests": 38,
+  "skipped_CTests": 0,
+  "actual_attention_envelope_refusals": 8,
+  "actual_historical_MTP_reference_refusals": 9,
+  "numerical_HIP_units_compiled": 1,
+  "original38_device_images_exact": true,
+  "exact_hint_function_metadata_descriptor": true,
+  "unaffected_archive_members_independently_replayed": true,
+  "clients": {
+    "bench": {
+      "path": "build/model/synapse-lie-bench",
+      "sha256": "5a59db4d0364decc708430998214a26303b20f674fbd23908d41a69dd7c5b20d",
+      "bytes": 56594160
+    },
+    "server": {
+      "path": "build/model/synapse-lie-server",
+      "sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04",
+      "bytes": 56695176
+    },
+    "captured": {
+      "path": "build/model/synapse-lie-bench-captured",
+      "sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+      "bytes": 56611416
+    }
+  },
+  "actual_build_receipt_sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac",
+  "actual_independent_review_sha256": "3a000d75abe94100366e2f091754c0ea965932112dbdcedd0e82b7f1a657ce51",
+  "test_XML_sha256": "b102d8158b93db9bd2034fbc5c4bddf0269bd45a847aed9676e91e881d16e462",
+  "normal_hint_image_sha256": "b6a92336ff5b537d3b466f81e13761ffa1ae273b330e613466ef4f4d48cb6e50",
+  "sensor_peaks_mc": {
+    "amdgpu/temp1_input": 38000,
+    "k10temp/temp1_input": 76750
+  },
+  "collected_artifact_hashes": 7662,
+  "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "release_sha256": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc",
+  "released_at": "2026-11-08T00:38:06.382777+00:00",
+  "external_passed": true,
+  "numerical_runtime_source_changes_from_failed_R874": false,
+  "original_failure_rewritten": false,
+  "actual_GPU_launch_verified": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_artifact_promoted": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

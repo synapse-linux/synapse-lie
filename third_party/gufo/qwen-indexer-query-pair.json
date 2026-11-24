@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "derived_from": "Preserved Gufo SelectScoreKernel F32 four-head tree, via kernels/hip/qwen_flash/indexer.hpp",
+  "notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE",
+  "adaptations": "Private adjacent-query original-F16-key reuse; C17 borrowed span/alias/launch plan; unchanged original compiled SelectMarkKernel",
+  "precision_changed": false,
+  "production_selected": false,
+  "model_inference": false,
+  "status": "Exact full GPU score/mask arrays; complete operator faster at8K/32K, slower at128K; selector/model integration pending",
+  "source_sha256": {
+    "tools/qualification/capture-loaded-hip-code.hpp": "44f79046062c61fa9b6fc1d02ee7bf3b762a1e7c05a9e4b13c35904bf88aad25",
+    "tools/qualification/test-loaded-hip-code.cpp": "6876f81053462ebe0d74b8f06a733da81b0ce719dc6c1349867c561a7c3d1a34",
+    "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+    "tools/qualification/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "tools/qualification/test-indexer-query-pair-review.py": "247ac90d7717eef0463646d8769875c5819d0e9b031b3bfd55a0b6d899a37e1b",
+    "tools/qualification/indexer-query-pair.h": "41796498b85d05410f72f1665f8ccb3c2285f789b5643e0f92d78b55c96d041c",
+    "tools/qualification/indexer-query-pair-plan.c": "48014d221ece22517ab7cdbcf52c0fbebc11964863e4fa2770b38bd0c1782faa",
+    "tools/qualification/indexer-query-pair-probe.hip": "a4ce547ed93f632e822749ce4e94d8f226c8496d664d4dc1f668b9816f0a0977",
+    "tools/qualification/indexer-query-pair-gpu.cpp": "a0e23f7f6304e9668524aaac94d9b23cd80feab73c53f31e82bd96a663c1e024",
+    "tools/qualification/test-indexer-query-pair-plan.c": "9f4bacb1f8e1564a78276da6807b5ebc4ee0e715f3797f48d94a82bbeec400ac",
+    "tools/qualification/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "tools/qualification/indexer_query_pair/CMakeLists.txt": "4f26353f30dfcf6a648774af60d80e963895b1d76b02528be97fa73577aa615d",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_launch.c": "b19e8e779ad2bc1a68bbf880b5d8405d4dd077972b241b67d51d97b9fc927c34",
+    "include/lie/qwen_indexer.h": "e05fdf182310921e3d555c9e50188e446b8d31f2603e0408e604a19694fb705b",
+    "include/lie/hip_qwen_attention.h": "15f9c3d7d7b6f82f1c1319cccd9617415135c1a30a009f21a21c7188bc75181b",
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34"
+  },
+  "validation": "docs/development/validation/qwen-indexer-query-pair-2026-10-22.json",
+  "shared_owner_followup": {
+    "source_files": [
+      "include/lie/qwen_indexer_pair.h",
+      "src/models/qwen_indexer_pair.c",
+      "kernels/hip/qwen_flash/indexer_query_pair.hip"
+    ],
+    "qualified_component": "R234",
+    "validation": "docs/development/validation/qwen-indexer-query-pair-shared-2026-10-22.json",
+    "same_object_linked_into_bench_and_server": true,
+    "model_default_changed": false
+  }
+}

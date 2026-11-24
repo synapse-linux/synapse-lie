@@ -1,0 +1,112 @@
+{
+  "schema": "lie.mini.cross-engine-reasoning-history.v1",
+  "source_sha256": "6b64a80f83383f98cb7890781063e74d862c0b2c444d45e43a15f2e6b0f28373",
+  "gufo_engine": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+  "encoder_sha256": "76ed09cbddc0a3b5b66b527336e7825f45230aa89834442d84e76afb05cc36cb",
+  "tokenizer_metadata_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+  "common_model_tasks": 15,
+  "first_reply_totals": {
+    "gufo_reencoded": {
+      "replies": 15,
+      "affected_replies": 3,
+      "late_affected_replies": 0,
+      "eligible_positions": 13223,
+      "tokens": 14680,
+      "gate_on": 399,
+      "larger_deduction_on_observed_token": 114,
+      "gate_on_after_8192": 0,
+      "larger_deduction_after_8192": 0,
+      "independent_deduction_checks": 22
+    },
+    "lie_reencoded": {
+      "replies": 15,
+      "affected_replies": 1,
+      "late_affected_replies": 1,
+      "eligible_positions": 41821,
+      "tokens": 44238,
+      "gate_on": 1495,
+      "larger_deduction_on_observed_token": 990,
+      "gate_on_after_8192": 1259,
+      "larger_deduction_after_8192": 814,
+      "independent_deduction_checks": 64
+    },
+    "lie_physical": {
+      "replies": 15,
+      "affected_replies": 1,
+      "late_affected_replies": 1,
+      "eligible_positions": 41822,
+      "tokens": 44239,
+      "gate_on": 1496,
+      "larger_deduction_on_observed_token": 991,
+      "gate_on_after_8192": 1260,
+      "larger_deduction_after_8192": 815,
+      "independent_deduction_checks": 64
+    }
+  },
+  "later_reply_totals": {
+    "gufo_later_reencoded": {
+      "replies": 364,
+      "affected_replies": 39,
+      "late_affected_replies": 0,
+      "eligible_positions": 405220,
+      "tokens": 473548,
+      "gate_on": 4167,
+      "larger_deduction_on_observed_token": 3264,
+      "gate_on_after_8192": 0,
+      "larger_deduction_after_8192": 0,
+      "independent_deduction_checks": 276
+    },
+    "lie_later_physical": {
+      "replies": 215,
+      "affected_replies": 32,
+      "late_affected_replies": 3,
+      "eligible_positions": 206080,
+      "tokens": 243322,
+      "gate_on": 1510,
+      "larger_deduction_on_observed_token": 765,
+      "gate_on_after_8192": 158,
+      "larger_deduction_after_8192": 39,
+      "independent_deduction_checks": 122
+    }
+  },
+  "interpretation": "Each test uses only past reasoning IDs after the first 256 tokens. Positive counts show where an extended penalty would subtract more from the observed continuation. Re-encoded Gufo reasoning is a text proxy. Positions and scores on an alternative generated path, model probabilities and runtime effects are unmeasured.",
+  "regex_first_reply": {
+    "lie_physical": {
+      "tokens": 41878,
+      "eligible_positions": 41622,
+      "gate_on": 1496,
+      "larger_deduction_on_observed_token": 991,
+      "first_larger_deduction_after_generated": 343,
+      "gate_on_after_8192": 1260,
+      "larger_deduction_after_8192": 815,
+      "independent_deduction_checks": 64
+    },
+    "lie_reencoded": {
+      "tokens": 41877,
+      "eligible_positions": 41621,
+      "gate_on": 1495,
+      "larger_deduction_on_observed_token": 990,
+      "first_larger_deduction_after_generated": 343,
+      "gate_on_after_8192": 1259,
+      "larger_deduction_after_8192": 814,
+      "independent_deduction_checks": 64
+    },
+    "gufo_reencoded": {
+      "tokens": 4577,
+      "eligible_positions": 4321,
+      "gate_on": 321,
+      "larger_deduction_on_observed_token": 106,
+      "first_larger_deduction_after_generated": 1322,
+      "gate_on_after_8192": 0,
+      "larger_deduction_after_8192": 0,
+      "independent_deduction_checks": 14
+    }
+  },
+  "subsequent_affected_lie_tasks_after_8192": {
+    "mailman": 10,
+    "llm-inference-batching-scheduler": 26,
+    "build-cython-ext": 3
+  },
+  "full_local_counter_report_sha256": "a9f37d7a4fa846d15c2a9f18c63a5cc1c272cd38bc3cfab825742fec4f14d8a9",
+  "policy": "64-token base, 256-token comparison. Compare only within reasoning after at least 256 generated reasoning tokens when the last 16 IDs appeared disjointly within the previous 256. The secondary 8192-token threshold was examined after the first-turn comparison."
+}

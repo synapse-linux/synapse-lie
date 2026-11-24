@@ -2,6 +2,7 @@
 #ifndef LIE_CORE_H
 #define LIE_CORE_H
 #include "lie/executor.h"
+#include "lie/cache_ram.h"
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/steering.h"
@@ -13,6 +14,7 @@
 #include "lie/token_loop.h"
 #include "lie/throughput.h"
 #include "lie/preparation.h"
+#include "lie/prompt_budget.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -23,10 +25,14 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 13u
+#define LIE_CORE_REQUEST_ABI 15u
+#define LIE_SAMPLING_INHERIT_TEMPERATURE 1u
+#define LIE_SAMPLING_INHERIT_TOP_K 2u
+#define LIE_SAMPLING_INHERIT_TOP_P 4u
+#define LIE_SAMPLING_INHERIT_ALL 7u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
-#define LIE_PREFIX_CACHE_DEFAULT_BYTES UINT64_C(0)
+#define LIE_PREFIX_CACHE_DEFAULT_BYTES LIE_CACHE_RAM_AUTO
 typedef struct {
     uint64_t budget_bytes, retained_bytes, peak_retained_bytes;
     uint64_t index_bytes, index_budget_bytes;
@@ -34,6 +40,9 @@ typedef struct {
     uint64_t expanded_bytes, compression_attempts, compressed_captures;
     bool utility_policy, compression_enabled;
     unsigned entries;
+    uint64_t requested_bytes, desired_bytes, largest_state_bytes;
+    uint32_t observed_tokens, context_tokens;
+    lie_cache_ram_status budget_status;
 } lie_prefix_cache_info;
 typedef enum { LIE_TOOLS_AUTO, LIE_TOOLS_NONE, LIE_TOOLS_REQUIRED, LIE_TOOLS_NAMED } lie_tool_choice;
 typedef enum { LIE_INPUT_MESSAGES, LIE_INPUT_TOKENS, LIE_INPUT_TEXT } lie_input_kind;
@@ -61,11 +70,16 @@ typedef struct {
     const char *schema_json;
     bool strict;
     bool truncate_oldest; /* Preserve system messages and the latest user turn. */
+    bool reasoning_history_set; /* Explicit chat history choice, including preserve. */
     const char *stop[LIE_STOP_MAX];
     size_t stop_count;
     lie_cache_metadata cache; /* Optional client-owned visible key / extension bytes. */
     lie_eos_policy eos_policy; /* Default STOP. IGNORE: raw text/tokens only,
                                * no stop strings or constrained output. */
+    /* Only these omitted controls inherit the core policy at admission.
+     * Zero preserves all explicit numeric values, including temperature zero.
+     * request_init/direct token clients keep zero; protocol parsers mark absence. */
+    uint32_t sampling_inherit;
 } lie_core_request;
 void lie_core_request_init(lie_core_request *);
 
@@ -104,6 +118,9 @@ void lie_completion_info_init(lie_completion_info *);
  * live provider. Latest job is bounded; counters include every retired job. */
 lie_status lie_job_completion_snapshot(lie_job *, lie_job_completion_info *, lie_error *);
 lie_status lie_core_completion_snapshot(lie_core *, lie_completion_info *, lie_error *);
+/* Bounded latest-retirement observation. Match job_id before joining a
+ * separately obtained completion snapshot; reads never run the tokenizer. */
+lie_status lie_core_prompt_budget_snapshot(lie_core *, lie_prompt_budget_info *, lie_error *);
 typedef struct {
     const char *model_path;
     const char *mtp_model_path; /* Optional sidecar; NULL with draft tokens uses model_path. */
@@ -114,12 +131,12 @@ typedef struct {
     /* Idle device sessions and serialized prefix snapshots are separate tiers.
      * max_active bounds active plus retained live sessions. RAM is optional. */
     bool live_session_cache;
-    uint64_t prefix_cache_bytes; /* Zero disables host RAM snapshots only. */
+    uint64_t prefix_cache_bytes; /* AUTO by default; zero disables snapshots. */
     lie_cache_policy cache_policy;
     lie_store_options ssd; /* Explicit directory enables; zero defaults off. */
 } lie_core_options;
-/* Live device-session retention is enabled by default. Serialized RAM and
- * independent SSD snapshots are opt-in. */
+/* Live device-session retention and automatic RAM snapshot sizing are enabled
+ * by default. Independent SSD persistence remains opt-in. */
 void lie_core_options_init(lie_core_options *);
 typedef enum {
     LIE_CORE_OPTIONS_OK,
@@ -136,14 +153,29 @@ typedef enum {
 lie_core_options_problem lie_core_options_check(const lie_core_options *,
                                                 const lie_prefill_options *,
                                                 bool model_optional);
-#define LIE_GENERATION_POLICY_ABI 3u
+#define LIE_GENERATION_POLICY_ABI 10u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
     lie_penalty_options penalties;
     double frequency_penalty, presence_penalty;
+    double temperature, top_p;
+    int32_t top_k;
+    bool require_reasoning_answer; /* Plain thinking chat only. */
+    bool require_reasoning_object; /* Stronger policy for the same eligible requests. */
+    uint32_t reasoning_answer_reserve; /* Slots after the forced close for thinking chat
+                                       * with no explicit request budget. Zero disables. */
+    bool close_repeated_reasoning_object; /* Opt-in plain thinking chat with an object answer. */
+    bool recover_reasoning_draft_eos; /* Resume a sampled stop after a complete hidden object. */
+    bool recover_reasoning_eos; /* Resume after nonempty open reasoning, including plain prose. */
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
+/* Resolve a chat request against its captured policy before prompt sizing.
+ * budget_inherited may be NULL. A nonzero result budget can still be clipped
+ * to the available output space when inherited. */
+lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *,
+                                                 const lie_generation_policy *,
+                                                 bool *budget_inherited);
 /* Captured for subsequently admitted jobs, including queued jobs. No provider
  * work, allocation or added thread. Explicit request limits exceeding policy
  * are refused; AUTO is bounded again after actual prompt preparation. */
@@ -259,8 +291,9 @@ lie_status lie_core_diagnostics_enable(lie_core *, bool, lie_error *);
 lie_status lie_core_diagnostics_snapshot(lie_core *, lie_diagnostics_info *, lie_error *);
 /* Admission-copied loop policy. Default REPORT observes exact output IDs only;
  * STOP explicitly cancels that job after its completed decode burst, preserving
- * physical usage and normal cancellation semantics. It never changes sampling,
- * fabricates EOS/answers or poisons peer jobs. OFF performs no token scan.
+ * physical usage and normal cancellation semantics. CLOSE_REASONING accepts
+ * the complete model-declared close after a committed reasoning loop if the
+ * output budget leaves room for an answer token. OFF performs no token scan.
  * Snapshots use existing metadata gates and make no provider calls. Existing
  * request/options/info layouts and ABI remain unchanged. */
 lie_status lie_core_set_loop_policy(lie_core *, const lie_loop_options *, lie_error *);

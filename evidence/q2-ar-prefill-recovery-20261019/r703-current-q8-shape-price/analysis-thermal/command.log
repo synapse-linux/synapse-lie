@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "actual_shape_rows": 20, "generic_calls": 122, "generic_weight_bytes": 941424640, "generic_K6144_weight_share_percent": 85.20710059171599, "per_K_latency_not_proven": true, "new_GPU_work": false}

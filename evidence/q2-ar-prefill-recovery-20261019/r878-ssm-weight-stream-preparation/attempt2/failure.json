@@ -1,0 +1,12 @@
+{
+  "actual_test_exit_code": 1,
+  "actual_wrapper_exit_code": 1,
+  "failure": "strict helper ISA checker expected older buffer_load_ushort spelling; actual Clang23 emits buffer_load_u16",
+  "load_assembly_exit_code": 0,
+  "load_IR_exit_code": 0,
+  "host_entry_normal": 0,
+  "host_entry_sanitized": 0,
+  "source_sha256": "82f280f86e775da3aa834c2cda62a9c88163e9c5e8426cb0c3572d9e2624eae6",
+  "GPU_used": false,
+  "performance_measured": false
+}

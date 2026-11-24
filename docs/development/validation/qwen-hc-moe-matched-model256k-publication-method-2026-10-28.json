@@ -1,0 +1,65 @@
+{
+  "schema": "synapse-lie.hc-moe-matched-model256k-publication-method.v1",
+  "passed": true,
+  "at": "2026-10-28T04:29:26.637996+00:00",
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "oracles": [
+    {
+      "experiment": "r505-hc-moe-matched-model8k",
+      "cells": 4,
+      "samples": 24
+    },
+    {
+      "experiment": "r463-hc-fixed-surface-model256k",
+      "cells": 128,
+      "samples": 768
+    }
+  ],
+  "negative_controls": [
+    "r505-hc-moe-matched-model8k: exclude slow sample",
+    "r505-hc-moe-matched-model8k: reorder ABBA",
+    "r505-hc-moe-matched-model8k: drop last frontier",
+    "r505-hc-moe-matched-model8k: wrong final output",
+    "r505-hc-moe-matched-model8k: wrong final prefix",
+    "r505-hc-moe-matched-model8k: zero final PP",
+    "r505-hc-moe-matched-model8k: float duration",
+    "r505-hc-moe-matched-model8k: wrong token divisor",
+    "r505-hc-moe-matched-model8k: nonfinite rate",
+    "r505-hc-moe-matched-model8k: false positive pair",
+    "r505-hc-moe-matched-model8k: filter published cell",
+    "r505-hc-moe-matched-model8k: wrong counted frontiers",
+    "r505-hc-moe-matched-model8k: missing profile ledger",
+    "r505-hc-moe-matched-model8k: unclosed profile interval",
+    "r463-hc-fixed-surface-model256k: exclude slow sample",
+    "r463-hc-fixed-surface-model256k: reorder ABBA",
+    "r463-hc-fixed-surface-model256k: drop last frontier",
+    "r463-hc-fixed-surface-model256k: wrong final output",
+    "r463-hc-fixed-surface-model256k: wrong final prefix",
+    "r463-hc-fixed-surface-model256k: zero final PP",
+    "r463-hc-fixed-surface-model256k: float duration",
+    "r463-hc-fixed-surface-model256k: wrong token divisor",
+    "r463-hc-fixed-surface-model256k: nonfinite rate",
+    "r463-hc-fixed-surface-model256k: false positive pair",
+    "r463-hc-fixed-surface-model256k: filter published cell",
+    "r463-hc-fixed-surface-model256k: wrong counted frontiers",
+    "r463-hc-fixed-surface-model256k: missing profile ledger",
+    "r463-hc-fixed-surface-model256k: unclosed profile interval"
+  ],
+  "all_published_cells_and_equal_token_aggregates_reproduced": true,
+  "source_sha256": {
+    "tools/qualification/hc-corpus-report.py": "cd322f971263457b6137813ac719dff8a12b72ced28530622b1b781589d6a601",
+    "tools/qualification/test-hc-corpus-report.py": "d68aaf7a889eaad55ca507a6ed644cc7bd7caf7b5dd21fc1ccbd0696df717798"
+  },
+  "postclosure_publisher": "evidence/q2-ar-prefill-recovery-20261019/r508-hc-moe-matched-model256k/complete-result.py",
+  "postclosure_publisher_sha256": "fea8700d44b64ac968ad101544dfb22126f2e63f28d98093109619661f90f5cc",
+  "active_keeper_publication_refusal": {
+    "passed": true,
+    "expected_rejection": true,
+    "actual_child_exit_code": 1,
+    "GPU_used": false,
+    "reason": "Active keeper has no terminal driver receipt; publication refused before any result output."
+  },
+  "frozen_workload_or_reviewer_changed": false,
+  "normal_promoted": false
+}

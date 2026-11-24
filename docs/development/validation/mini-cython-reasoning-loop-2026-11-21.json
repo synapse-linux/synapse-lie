@@ -1,0 +1,219 @@
+{
+  "exposure_method_sha256": "fdfd42c0bcf279f59bf686cb65d2b000762b50a2abc6cacb05ce3a0b91b13992",
+  "historical_budget_exposure": {
+    "definition": "Recorded reasoning tokens strictly above each cap. Counts are exposures, not predicted outcomes or time saved.",
+    "new_trials": 0,
+    "source_sha256": "b961a09cb109b9969feae815074fd3446f519cd7fd8e04f656bda0615ac30ba4",
+    "suites": [
+      {
+        "counts": {
+          "parser_accepted": 497,
+          "parser_rejected": 49
+        },
+        "observed_above_reasoning_tokens": {
+          "16384": {
+            "observed_tokens_beyond_cap": 143410,
+            "parser_accepted": 14,
+            "parser_rejected": 2
+          },
+          "32768": {
+            "observed_tokens_beyond_cap": 31193,
+            "parser_accepted": 1,
+            "parser_rejected": 1
+          },
+          "4096": {
+            "observed_tokens_beyond_cap": 664574,
+            "parser_accepted": 85,
+            "parser_rejected": 10
+          },
+          "8192": {
+            "observed_tokens_beyond_cap": 378840,
+            "parser_accepted": 46,
+            "parser_rejected": 8
+          }
+        },
+        "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118"
+      },
+      {
+        "counts": {
+          "parser_accepted": 369,
+          "parser_rejected": 32
+        },
+        "observed_above_reasoning_tokens": {
+          "16384": {
+            "observed_tokens_beyond_cap": 20376,
+            "parser_accepted": 4
+          },
+          "32768": {},
+          "4096": {
+            "observed_tokens_beyond_cap": 130219,
+            "parser_accepted": 21
+          },
+          "8192": {
+            "observed_tokens_beyond_cap": 64700,
+            "parser_accepted": 10
+          }
+        },
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "scope": "halo-q2-mini-length8-full-20261114-r1094"
+      }
+    ]
+  },
+  "model_context": 262144,
+  "observed_span_tokens": 146039,
+  "original_observation_line_sha256": "b51ef81eff6dbd3d7898fd1fb285131c7ce791d0e3d0146a3e80339d388fdbb1",
+  "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4",
+  "previous_six_output_tokens": 7975,
+  "previous_task_result_reference": "mini-cython-answer-r1330-2026-11-21.json",
+  "recovery_at_snapshot": {
+    "at": "2026-11-21T14:35:01.242936+00:00",
+    "long_request_and_retry": [
+      {
+        "body_sha256": "f6ed2becdcd3ad9a82f22968107359d748d50744d5c5b1995e754f0f6914ac83",
+        "finish": 2,
+        "generated": 246432,
+        "matching_native_turns": [],
+        "message_count": 13,
+        "messages_sha256": "2395f9ee6cad1586069fca5f78978d0af0833f12ac02f12a310573c52af72117",
+        "position": 7,
+        "previous_assistant_content_bytes": 2302,
+        "prompt_tokens": 15712,
+        "reasoning": 246432,
+        "request_max_tokens": null,
+        "retired": true,
+        "roles": [
+          "assistant",
+          "user"
+        ],
+        "stock_length_warning": false
+      },
+      {
+        "body_sha256": "6efb7ac64110e3e879a1196a9ce89094184e063933d956845e290a6cfc88e218",
+        "finish": 1,
+        "generated": 693,
+        "matching_native_turns": [
+          7
+        ],
+        "message_count": 15,
+        "messages_sha256": "cd1911b1089a4805090b4ecb93ac51aadf9782624a759dbb17a0f6c21f40d379",
+        "position": 8,
+        "previous_assistant_content_bytes": 0,
+        "prompt_tokens": 15791,
+        "reasoning": 62,
+        "request_max_tokens": null,
+        "retired": true,
+        "roles": [
+          "assistant",
+          "user"
+        ],
+        "stock_length_warning": true
+      }
+    ],
+    "original_terminus_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "recorded_agent_steps": 14
+  },
+  "retired_seventh_turn": {
+    "cycle_deductions": {
+      "1024": {
+        "max_finite_penalty": 87.96388244628906,
+        "min_finite_penalty": 5.359375,
+        "negative_infinity": 0,
+        "penalized_positions": 16,
+        "reference_sampler_checks": 130,
+        "scores_float32_big_endian_sha256": "1bedbfcb5a9cfe830a3f5617146af4eb7b29ee885ab1ad118b0087a70ffdef1b"
+      },
+      "256": {
+        "max_finite_penalty": 87.96388244628906,
+        "min_finite_penalty": 5.359375,
+        "negative_infinity": 0,
+        "penalized_positions": 16,
+        "reference_sampler_checks": 130,
+        "scores_float32_big_endian_sha256": "1bedbfcb5a9cfe830a3f5617146af4eb7b29ee885ab1ad118b0087a70ffdef1b"
+      },
+      "64": {
+        "max_finite_penalty": null,
+        "min_finite_penalty": null,
+        "negative_infinity": 0,
+        "penalized_positions": 0,
+        "reference_sampler_checks": 130,
+        "scores_float32_big_endian_sha256": "20aa497d9bd4c19e851e3df6e386700faada213db38acf7679f6365832830b3d"
+      }
+    },
+    "decode_ns": 5395237901234,
+    "end_exclusive": 246432,
+    "finish": 2,
+    "full_repetitions": 1631,
+    "generated": 246432,
+    "interpretation": "Fixed historical IDs; the previous 1024 physical IDs repeat the same verified period. No alternative tokens sampled.",
+    "job_id": 11,
+    "label": "halo-q2-mini-cython-object-20261121-r1332",
+    "method_sha256": "98641e52be9c5bd1ab86eb57823ec62dcd0adcbcbb15797d628fddb09a9632e2",
+    "output_ids_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+    "partial_read_before_window_review": true,
+    "period": 130,
+    "prefill_ns": 2840892365,
+    "prompt_tokens": 15712,
+    "reasoning": 246432,
+    "remaining": 101,
+    "start": 34301,
+    "witness_sha256": "8a2bcb94add817241938d45ae572b511bc5698e775dddc277c1c20e117102587"
+  },
+  "scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "scope_at_snapshot": "One ongoing original trial; six accepted turns and one still generating. No native reward available at this timestamp.",
+  "selected_dry": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "server_sha256": "4c342f3aee5867dc0819882707f5d861af9d6e69a01aa974072d77502365d171",
+  "snapshot": {
+    "active_sequences": 1,
+    "at": "2026-11-21T14:04:29.648969+00:00",
+    "cancelled": 0,
+    "failed": 0,
+    "generated_tokens": 188315,
+    "last_loop": {
+      "active_suffix": true,
+      "detected_at": 34821,
+      "end_offset": 180340,
+      "job_id": 11,
+      "job_retired": false,
+      "live_active_suffix": true,
+      "mode": "report",
+      "period_tokens": 130,
+      "phase": "reasoning",
+      "repetitions": 1123,
+      "start_offset": 34301,
+      "stopped": false
+    },
+    "loop_policy": "report",
+    "model_http_sockets_by_state": {
+      "ESTAB": 1
+    },
+    "observations_with_warning_prefix": 0,
+    "output_blocked": 0,
+    "output_validation_errors": 0,
+    "parser_rejections": 0,
+    "queued_sequences": 0,
+    "reasoning_tokens": 185894,
+    "recorded_turns": 6,
+    "retired_empty_answers": 0,
+    "terminal_commands": 22,
+    "token_loop_answer_episodes": 0,
+    "token_loop_detected_jobs": 1,
+    "token_loop_episodes": 4,
+    "token_loop_reasoning_episodes": 4,
+    "token_loop_stopped_jobs": 0,
+    "turn7_http_token_limit": null,
+    "turn7_last_prefill_end": 15712,
+    "turn7_received_pattern_error": true
+  },
+  "task": "build-cython-ext"
+}

@@ -1,0 +1,50 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "f5174b84ebc2ec2382c57efc3f824dbbd652d5464d483e6f5411ef4fd84f80c9",
+  "tail": {
+    "at": "2026-10-30T05:17:00.087607+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-output-q8-address-model8k-20261030-r600",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-output-q8-address-model8k-20261030-r600/release.json",
+    "receipt_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+    "strong_closure_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb"
+  },
+  "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+  "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127853336,
+  "disk_free_bytes": 345427152896,
+  "CPU_mC": [
+    39875
+  ],
+  "profiler_sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+  "installed_files": {
+    "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+  },
+  "storage": {
+    "passed": true,
+    "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "source_stat": {
+      "device": 52,
+      "inode": 3116203,
+      "bytes": 147207127040,
+      "mtime_ns": 1789830972390000000,
+      "ctime_ns": 1790245042601989314
+    },
+    "source_offset": 44806635520,
+    "source_bytes": 102400491520,
+    "unencoded_coverage_bytes": 102400491520,
+    "persistent_copy_created": false,
+    "cache_inventory": {}
+  }
+}

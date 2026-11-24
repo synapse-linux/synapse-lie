@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "phase": "local reader preparation",
+  "error": "Exact source replacement assertion failed before SSH; second local invocation found no expanded source file",
+  "remote_calls": 0,
+  "GPU_used": false,
+  "workload_changed": false
+}

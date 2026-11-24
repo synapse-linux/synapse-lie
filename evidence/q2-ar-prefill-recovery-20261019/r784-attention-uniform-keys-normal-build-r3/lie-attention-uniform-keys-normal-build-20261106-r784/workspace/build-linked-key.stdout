@@ -1,0 +1,16 @@
+[1/16] Building HIP object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/kernels/hip/qwen_flash/attention_tagged_residency.hip.o
+[2/16] Building C object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/tools/qualification/attention-query-group-plan.c.o
+[3/16] Building HIP object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/tools/qualification/test-attention-tagged-linked-residency.cpp.o
+[4/16] Building C object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_attention_view.c.o
+[5/16] Building C object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_attention.c.o
+[6/16] Building C object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_dense.c.o
+[7/16] Building C object CMakeFiles/normal_key_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/dispatch.c.o
+[8/16] Building HIP object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/tools/qualification/test-attention-tagged-linked-residency.cpp.o
+[9/16] Building C object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/tools/qualification/attention-query-group-plan.c.o
+[10/16] Building HIP object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/kernels/hip/qwen_flash/attention_tagged_residency.hip.o
+[11/16] Building C object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_attention_view.c.o
+[12/16] Building C object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_attention.c.o
+[13/16] Building C object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/models/qwen_dense.c.o
+[14/16] Linking HIP executable normal_key_normal
+[15/16] Building C object CMakeFiles/normal_key_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/src/dispatch.c.o
+[16/16] Linking HIP executable normal_key_sanitized

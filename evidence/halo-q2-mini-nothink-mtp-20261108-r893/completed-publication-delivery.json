@@ -1,0 +1,19 @@
+{
+  "schema": "lie.original-mini-completed-publication-delivery.v1",
+  "distinct_original_tasks": 19,
+  "reward_one": 10,
+  "exceptions": 4,
+  "original_first_failed_review_preserved": true,
+  "first_task_retried": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/combined-native-results.json": "0a43583b10f803b69f76c4449786e4c35dd3121e553d98bbc0b9f1a251bed1d8",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/combined-native-results.csv": "d982a79285414ec19aab9b08bbb40c11f5b5be58cece10b465b18eca5026eacd",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/completed-verifier-evidence.json": "018068328ed88d306e807779007e8e05e5b2562856ae45830d32245976a6b5d4",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891-R893.csv": "d982a79285414ec19aab9b08bbb40c11f5b5be58cece10b465b18eca5026eacd"
+  },
+  "source_CSV_matches_published_CSV": true,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "raw_private_text_exported": false,
+  "future_grant": false
+}

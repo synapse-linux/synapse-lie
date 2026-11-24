@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gufo contributors; Synapse adaptations.
+// IQ2 prefill arithmetic/staging derived from routed.hpp at f783fedb plus
+// retained LIE fixes. See third_party/gufo-NOTICE. This adaptation
+// widens paired feature ownership to128outputs/CTA, without storage/precision/K changes.
+#include "lie/qwen_iq2_commit.h"
+#if !defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) || !LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC
+#error "IQ2 wider-feature numerical unit requires its explicit compilation guard"
+#endif
+#if LIE_IQ2_FEATURE_WIDE_TILE_ROWS != 64 && LIE_IQ2_FEATURE_WIDE_TILE_ROWS != 128
+#error "Only reached IQ2 BN64 and BN128 are supported"
+#endif
+#define LIE_QWEN_ROUTED_TEMPLATE_ONLY 1
+#include "routed.hpp"
+#undef LIE_QWEN_ROUTED_TEMPLATE_ONLY
+
+namespace lie::qwen_hip::routed {
+template<int BN>
+__launch_bounds__(256) __global__ void RoutedIq2FeatureWideKernel(
+    const void* __restrict__ w, const __half* __restrict__ x,
+    const std::int32_t* __restrict__ tiles,
+    const std::int32_t* __restrict__ pad_bounds,
+    const std::int32_t* __restrict__ rows_in,
+    const std::int32_t* __restrict__ rows_out,
+    const float* __restrict__ swiglu_gate, float* __restrict__ out,
+    __half* __restrict__ out_half, std::size_t input_m, std::size_t input_k,
+    const void* __restrict__ w_up) {
+  static_assert(BN==64 || BN==128);
+  constexpr int M=640,K=2560,Rows=128,CombinedRows=256,Threads=256;
+  #include "iq2_paired_owner.inc"
+}
+} // namespace lie::qwen_hip::routed
+
+#if LIE_IQ2_FEATURE_WIDE_TILE_ROWS == 64
+#define LIE_FEATURE_ENTRY lie_hip_qwen_iq2_feature_wide64
+#else
+#define LIE_FEATURE_ENTRY lie_hip_qwen_iq2_feature_wide128
+#endif
+#include "iq2_feature_wide_entry.inc"
+#undef LIE_FEATURE_ENTRY

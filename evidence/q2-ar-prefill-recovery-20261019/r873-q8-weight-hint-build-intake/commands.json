@@ -1,0 +1,263 @@
+[
+  {
+    "name": "compile-normal-0",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-c",
+      "src/models/qwen_kernel_plan.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/normal0.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-normal-1",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-c",
+      "src/models/qwen_dense.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/normal1.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-normal-2",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-c",
+      "src/models/qwen_q8_planar.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/normal2.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-scope-normal",
+    "argv": [
+      "/usr/bin/clang++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-Iadapters",
+      "tests/test_qwen_matrix_scope.cpp",
+      "/tmp/lie-r873-intake-7ck4ha55/normal0.o",
+      "/tmp/lie-r873-intake-7ck4ha55/normal1.o",
+      "/tmp/lie-r873-intake-7ck4ha55/normal2.o",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/scope-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "scope-normal",
+    "argv": [
+      "/tmp/lie-r873-intake-7ck4ha55/scope-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-http-normal",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Isrc",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "tests/test_http_errors.c",
+      "src/http/response.c",
+      "-Wl,--gc-sections",
+      "-ljson-c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/http-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "http-normal",
+    "argv": [
+      "/tmp/lie-r873-intake-7ck4ha55/http-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-sanitized-0",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-c",
+      "src/models/qwen_kernel_plan.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized0.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-sanitized-1",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-c",
+      "src/models/qwen_dense.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized1.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-sanitized-2",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-c",
+      "src/models/qwen_q8_planar.c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized2.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-scope-sanitized",
+    "argv": [
+      "/usr/bin/clang++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-Iadapters",
+      "tests/test_qwen_matrix_scope.cpp",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized0.o",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized1.o",
+      "/tmp/lie-r873-intake-7ck4ha55/sanitized2.o",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/scope-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "scope-sanitized",
+    "argv": [
+      "/tmp/lie-r873-intake-7ck4ha55/scope-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-http-sanitized",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Isrc",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "tests/test_http_errors.c",
+      "src/http/response.c",
+      "-Wl,--gc-sections",
+      "-ljson-c",
+      "-o",
+      "/tmp/lie-r873-intake-7ck4ha55/http-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "http-sanitized",
+    "argv": [
+      "/tmp/lie-r873-intake-7ck4ha55/http-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

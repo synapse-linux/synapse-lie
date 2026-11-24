@@ -1,0 +1,17 @@
+{
+  "actual_validator_exit_code": 1,
+  "source_sha256": "4493e052d1517c975b14045632fb12966592fe822e02bd5b8f5c8e95d66a44b2",
+  "source_copy": "bind-build.py",
+  "thermal_record": "../actual-binding-thermal/result.json",
+  "failure": "KeyError: label in a valid build release receipt whose declared schema has no label field.",
+  "no_GPU_or_model_retry": true,
+  "actual_build_kept": true,
+  "actual_release_keys": [
+    "future_grant",
+    "lease_policy",
+    "passed",
+    "plan_sha256",
+    "released_at",
+    "strong_closure_sha256"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "lie.mini-generation-policy-start.v1",
+  "recorded_at": "2026-11-12T01:51:11.825465+00:00",
+  "label": "halo-q2-mini-generation-policy-20261112-r921",
+  "plan_sha256": "c1405dba0691dd9753e739695c634fec3e18646f59ffa1a7217b23a844521627",
+  "admitted_at": "2026-11-12T01:39:05.859582+00:00",
+  "last_verified_live": "2026-11-12T01:51:06.293660+00:00",
+  "state": "CONTEXT_LIMIT_TARGET",
+  "selected_arms": {
+    "context_limit": {
+      "max_output": 262144,
+      "sampling": {}
+    },
+    "preset42": {
+      "max_output": 16384,
+      "sampling": {
+        "seed": 42,
+        "temperature": 1,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    },
+    "preset43": {
+      "max_output": 16384,
+      "sampling": {
+        "seed": 43,
+        "temperature": 1,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    }
+  },
+  "request_order": [
+    "warmup",
+    "target"
+  ],
+  "source_server_sha256": "8e3d4eadba6bf52b293d930b7d033cf78eb74ed41772941df715a0699fd65129",
+  "input_provenance": {
+    "audit_sha256": "b15f9e2e043f70ed3e0f5d7e2d9424bca3a563f4344d8ad58c185279fba9c1ee",
+    "baseline_result_sha256": "7ece87948a69c86bf6dbf414ff380617a6e61983fb177e4808cd25bce8611213",
+    "kernels_changed": false,
+    "matched_baseline_label": "halo-q2-mini-mtp-matched-20261112-r920",
+    "matched_baseline_plan_sha256": "605391dc93c9cd1324de86945f30410d7919732f5aaacffd6200d4e68a68d1aa",
+    "matched_baseline_release_sha256": "006d99e8900611bd98aec79f946ff1b3bed5ce6616d5e1e06d51f8c26e3f11bd",
+    "matched_baseline_strong_sha256": "91bde0ab7178a85c32d12482b67a6fe430cf5ecccf4cab5b6a6b478fa5744855",
+    "message_sha256": {
+      "target": "567f1f08978a37eec3f5974e0e5d3e7d596a7d7b5ddd9f0eceb72b34ab6f5181",
+      "warmup": "f465f7f27facf9e298e0c93d8c8439e18ccaba66d9ade2c215322f2a37f59004"
+    },
+    "messages_changed": false,
+    "raw_expected_output_supplied": false,
+    "sampling_reference_sha256": "6558b91fd7a6d8c17cf3a76759f9d96bcd52504b01858546a3abc4d524f6b1cc",
+    "source_label": "halo-q2-mini-request-capture-rocm10-20261111-r917",
+    "source_ordinals": {
+      "target": 5,
+      "warmup": 4
+    },
+    "source_plan_sha256": "080e5dee00f53819a168c501c225b12fa0ce94c54072cc0643a6c06df04f6d47",
+    "source_release_sha256": "fd1c45257a7e269fedc706fe290d37b5dd49c7855798c2541d81df003bb0232c",
+    "source_strong_sha256": "aff6b33350215b1ca74a0842fd6b3e2fe6c35be6e81a4bbcebeb5ab991a4140d"
+  },
+  "context": 262144,
+  "chunk": 2048,
+  "thinking": "medium",
+  "reasoning_budget": 0,
+  "MTP": "embedded",
+  "prefix_cache": "auto RAM/live ON",
+  "physical_prompt_tokens": {
+    "target": 2100,
+    "warmup": 875
+  },
+  "original_messages_identical": true,
+  "original_benchmark_executed": false,
+  "expected_output_gate": false,
+  "production_default_changed": false,
+  "kernels_changed": false,
+  "native_task_score": null,
+  "CPU_limit_mc": 100000,
+  "request_bound_seconds": 1800,
+  "whole_bound_seconds": 15000,
+  "leases": [],
+  "ports": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "goal_complete": false
+}

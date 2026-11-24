@@ -1,0 +1,2185 @@
+{
+  "passed": true,
+  "raw_numerical_arrays_or_binaries_included": false,
+  "original_frozen_sources_unchanged": true,
+  "records": [
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/commands-normal.json",
+      "original_sha256": "91094109db6894f84bfac872e7a6e9b9064ed510f930476acf856b50dcdc3788",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/commands-normal.json",
+      "retained_sha256": "91094109db6894f84bfac872e7a6e9b9064ed510f930476acf856b50dcdc3788",
+      "bytes": 1275
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/compose.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/compose.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/compose.stdout",
+      "original_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/compose.stdout",
+      "retained_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "bytes": 61
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-audit.py.stderr",
+      "original_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-audit.py.stderr",
+      "retained_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "bytes": 101
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-audit.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-audit.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-compose.py.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-compose.py.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-compose.py.stdout",
+      "original_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-compose.py.stdout",
+      "retained_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "bytes": 150
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-qualification.py.stderr",
+      "original_sha256": "7c81f4196c81902887178ea36249a8ae37a7195273dab21c5e0ed328e54129ba",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-qualification.py.stderr",
+      "retained_sha256": "7c81f4196c81902887178ea36249a8ae37a7195273dab21c5e0ed328e54129ba",
+      "bytes": 1006
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-qualification.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-BK1-symbol-correction/test-ssm-stage32-qualification.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/commands-normal.json",
+      "original_sha256": "91094109db6894f84bfac872e7a6e9b9064ed510f930476acf856b50dcdc3788",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/commands-normal.json",
+      "retained_sha256": "91094109db6894f84bfac872e7a6e9b9064ed510f930476acf856b50dcdc3788",
+      "bytes": 1275
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/compose.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/compose.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/compose.stdout",
+      "original_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/compose.stdout",
+      "retained_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "bytes": 61
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-audit.py.stderr",
+      "original_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-audit.py.stderr",
+      "retained_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "bytes": 101
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-audit.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-audit.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-compose.py.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-compose.py.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-compose.py.stdout",
+      "original_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-compose.py.stdout",
+      "retained_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "bytes": 150
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-qualification.py.stderr",
+      "original_sha256": "21a98158cb739638742352ccf776fc606ac14013b5d4313f8e167d94df5e1196",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-qualification.py.stderr",
+      "retained_sha256": "21a98158cb739638742352ccf776fc606ac14013b5d4313f8e167d94df5e1196",
+      "bytes": 906
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-qualification.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/before-reader-rename-correction/test-ssm-stage32-qualification.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/commands-normal.json",
+      "original_sha256": "4ccd4a4f564445e9f005b479d0d8996e6c373ba565336f56e9b09be49c9f8fa0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/commands-normal.json",
+      "retained_sha256": "4ccd4a4f564445e9f005b479d0d8996e6c373ba565336f56e9b09be49c9f8fa0",
+      "bytes": 5712
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/commands-sanitized.json",
+      "original_sha256": "36d2d5ff841fcd497a38c0442a303fe03f8332a6531552695f76e3b111fb67f9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/commands-sanitized.json",
+      "retained_sha256": "36d2d5ff841fcd497a38c0442a303fe03f8332a6531552695f76e3b111fb67f9",
+      "bytes": 4948
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-address-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-entry-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_f16_projection-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compile-qwen_ssm_component-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compose.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compose.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compose.stdout",
+      "original_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/compose.stdout",
+      "retained_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "bytes": 61
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/command.log",
+      "original_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/command.log",
+      "retained_sha256": "769c7fc68d2114507b837e852c7b83823d39856ebc70222ac69a3e84a24c2a6d",
+      "bytes": 61
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/plan.json",
+      "original_sha256": "db6d49826636ba4fa31dd3cde8973b0af8354318ceedcdac1b08308fcb83b362",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/plan.json",
+      "retained_sha256": "db6d49826636ba4fa31dd3cde8973b0af8354318ceedcdac1b08308fcb83b362",
+      "bytes": 950
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/result.json",
+      "original_sha256": "90bb6e9ccebe0678875ab5e76ac7a2623a3e9b8e8c5f9478f0072cc4ddb54a3b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/result.json",
+      "retained_sha256": "90bb6e9ccebe0678875ab5e76ac7a2623a3e9b8e8c5f9478f0072cc4ddb54a3b",
+      "bytes": 441
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/temperatures.jsonl",
+      "original_sha256": "88f7509ca97a197106e11a95325094a7da091e01fbc4c98d5039d2c11c0f3376",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-r2-thermal/temperatures.jsonl",
+      "retained_sha256": "88f7509ca97a197106e11a95325094a7da091e01fbc4c98d5039d2c11c0f3376",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/command.log",
+      "original_sha256": "2255ec18640cf0b4cabe38ce44bef5b21afa9dd46f4f3e69b3dfc184a12382be",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/command.log",
+      "retained_sha256": "2255ec18640cf0b4cabe38ce44bef5b21afa9dd46f4f3e69b3dfc184a12382be",
+      "bytes": 960
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/plan.json",
+      "original_sha256": "db6d49826636ba4fa31dd3cde8973b0af8354318ceedcdac1b08308fcb83b362",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/plan.json",
+      "retained_sha256": "db6d49826636ba4fa31dd3cde8973b0af8354318ceedcdac1b08308fcb83b362",
+      "bytes": 950
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/result.json",
+      "original_sha256": "cb0dd5e552af8a8c8be2589975d29efbe61a31611872721dae699436b7b63c50",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/result.json",
+      "retained_sha256": "cb0dd5e552af8a8c8be2589975d29efbe61a31611872721dae699436b7b63c50",
+      "bytes": 442
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/temperatures.jsonl",
+      "original_sha256": "8e1e40700acf775f83b7c6e7ea2edde7eede2d70449d017e5eee7b6dbd455643",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/composition-thermal/temperatures.jsonl",
+      "retained_sha256": "8e1e40700acf775f83b7c6e7ea2edde7eede2d70449d017e5eee7b6dbd455643",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-normal.json",
+      "original_sha256": "683cb085692382fc7f2ae2ce5aaae3856b65b00b4ddcbcb599ad7219de15a131",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-normal.json",
+      "retained_sha256": "683cb085692382fc7f2ae2ce5aaae3856b65b00b4ddcbcb599ad7219de15a131",
+      "bytes": 7413
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-sanitized.json",
+      "original_sha256": "47c7f282e662e29007ddc349fa3a7a56ce3703dd0ccfcb341caecc3989fc1482",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-sanitized.json",
+      "retained_sha256": "47c7f282e662e29007ddc349fa3a7a56ce3703dd0ccfcb341caecc3989fc1482",
+      "bytes": 6610
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-tests.py",
+      "original_sha256": "755d3abae53877713129fc84d96a65019f2fcc935d086faed3ee17ca61534fca",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/host-tests.py",
+      "retained_sha256": "755d3abae53877713129fc84d96a65019f2fcc935d086faed3ee17ca61534fca",
+      "bytes": 2759
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/command.log",
+      "original_sha256": "56e03afda220e7ba78bbcecf9a2e53a0149cfc3e311fa10bbd01b25e8e5ba671",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/command.log",
+      "retained_sha256": "56e03afda220e7ba78bbcecf9a2e53a0149cfc3e311fa10bbd01b25e8e5ba671",
+      "bytes": 102
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/plan.json",
+      "original_sha256": "b9c44c974135046140dec3c7e9a6a29a5f63e20980516ff86dbabd324467d54a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/plan.json",
+      "retained_sha256": "b9c44c974135046140dec3c7e9a6a29a5f63e20980516ff86dbabd324467d54a",
+      "bytes": 918
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/result.json",
+      "original_sha256": "1cc42515d27402a45515b1a1050fd243bd146dcaaf0a72742284cfb110df1ee6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/result.json",
+      "retained_sha256": "1cc42515d27402a45515b1a1050fd243bd146dcaaf0a72742284cfb110df1ee6",
+      "bytes": 409
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/temperatures.jsonl",
+      "original_sha256": "aa442ddbeaf89c9e979947668ecb6aaef8e6d329c4087d114adcb68038cc228b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/loop-audit-thermal/temperatures.jsonl",
+      "retained_sha256": "aa442ddbeaf89c9e979947668ecb6aaef8e6d329c4087d114adcb68038cc228b",
+      "bytes": 1840
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/command.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/command.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/plan.json",
+      "original_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/plan.json",
+      "retained_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "bytes": 970
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/result.json",
+      "original_sha256": "12250894a10524d2e581445a9a4bdcdb3253017970806ead88727c1a37013ab8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/result.json",
+      "retained_sha256": "12250894a10524d2e581445a9a4bdcdb3253017970806ead88727c1a37013ab8",
+      "bytes": 461
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/temperatures.jsonl",
+      "original_sha256": "db1ae824d25b9eab7aa7c77cd576ad4a2311c0425b83800465d5e76b0d1ad1f8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r2-thermal/temperatures.jsonl",
+      "retained_sha256": "db1ae824d25b9eab7aa7c77cd576ad4a2311c0425b83800465d5e76b0d1ad1f8",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/command.log",
+      "original_sha256": "5fb6878a501b158f5bc6bec3cabebca0f8d4d1a49c17c9eca85a74e1dea73735",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/command.log",
+      "retained_sha256": "5fb6878a501b158f5bc6bec3cabebca0f8d4d1a49c17c9eca85a74e1dea73735",
+      "bytes": 80
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/plan.json",
+      "original_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/plan.json",
+      "retained_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "bytes": 970
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/result.json",
+      "original_sha256": "c929ac07bafa21e5bebe05dcc3df65a4c3fe34e6d5ace2951ef866cfad462687",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/result.json",
+      "retained_sha256": "c929ac07bafa21e5bebe05dcc3df65a4c3fe34e6d5ace2951ef866cfad462687",
+      "bytes": 462
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/temperatures.jsonl",
+      "original_sha256": "3594553704712e05daa9e842a036b3993b5b3bbb6361310676e2eb0f2b566033",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-r3-thermal/temperatures.jsonl",
+      "retained_sha256": "3594553704712e05daa9e842a036b3993b5b3bbb6361310676e2eb0f2b566033",
+      "bytes": 1842
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/command.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/command.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/plan.json",
+      "original_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/plan.json",
+      "retained_sha256": "2f48aefcdaaec03d648ce478c148de149906f6dc10000c00d238f49c1a7d87c0",
+      "bytes": 970
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/result.json",
+      "original_sha256": "870377e6fb5d5f536e1132a04c157d45d414b3d8eaab46e2585da25a5da4bedf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/result.json",
+      "retained_sha256": "870377e6fb5d5f536e1132a04c157d45d414b3d8eaab46e2585da25a5da4bedf",
+      "bytes": 462
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/temperatures.jsonl",
+      "original_sha256": "38e557c8a4bf1a87b85de2e6fc0dd22ab9cd4cee413c1624547b17f280558e17",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/normal-thermal/temperatures.jsonl",
+      "retained_sha256": "38e557c8a4bf1a87b85de2e6fc0dd22ab9cd4cee413c1624547b17f280558e17",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-normal.stdout",
+      "original_sha256": "2e649827a44a1e73ec6f56aae4668933a60d464931dec1ca28b2b37a8fc1cf66",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-normal.stdout",
+      "retained_sha256": "2e649827a44a1e73ec6f56aae4668933a60d464931dec1ca28b2b37a8fc1cf66",
+      "bytes": 122
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-sanitized.stdout",
+      "original_sha256": "2e649827a44a1e73ec6f56aae4668933a60d464931dec1ca28b2b37a8fc1cf66",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-address-sanitized.stdout",
+      "retained_sha256": "2e649827a44a1e73ec6f56aae4668933a60d464931dec1ca28b2b37a8fc1cf66",
+      "bytes": 122
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-normal.stdout",
+      "original_sha256": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-normal.stdout",
+      "retained_sha256": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+      "bytes": 175
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-sanitized.stdout",
+      "original_sha256": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/run-entry-sanitized.stdout",
+      "retained_sha256": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+      "bytes": 175
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/command.log",
+      "original_sha256": "11f57265df75a3b19d5a9e23ac711b6e40dfde847b06342f3da18deb207dc381",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/command.log",
+      "retained_sha256": "11f57265df75a3b19d5a9e23ac711b6e40dfde847b06342f3da18deb207dc381",
+      "bytes": 83
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/plan.json",
+      "original_sha256": "3c99ec74ea65187fa717bb121dd7943ee3f69906a49ce619a8d176616024ccca",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/plan.json",
+      "retained_sha256": "3c99ec74ea65187fa717bb121dd7943ee3f69906a49ce619a8d176616024ccca",
+      "bytes": 979
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/result.json",
+      "original_sha256": "6576c1ada955405203a4c9c9796dfd080d89490016ef5233bfb854b958bacb84",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/result.json",
+      "retained_sha256": "6576c1ada955405203a4c9c9796dfd080d89490016ef5233bfb854b958bacb84",
+      "bytes": 462
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/temperatures.jsonl",
+      "original_sha256": "09f1c58e98e106556cf2704824c5ddb16234589ea8452a4f99a03255d95ec4dc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/sanitized-thermal/temperatures.jsonl",
+      "retained_sha256": "09f1c58e98e106556cf2704824c5ddb16234589ea8452a4f99a03255d95ec4dc",
+      "bytes": 1840
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-audit.py.stderr",
+      "original_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-audit.py.stderr",
+      "retained_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+      "bytes": 101
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-audit.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-audit.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-compose.py.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-compose.py.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-compose.py.stdout",
+      "original_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-compose.py.stdout",
+      "retained_sha256": "f1c59471ef8f3d6c255ba106c6125b03ab7cbdadf51935ff8b8690fcb4de131c",
+      "bytes": 150
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-qualification.py.stderr",
+      "original_sha256": "24759018e26ca4869a717d1cfca1705830d88f6e5a7f92214b9e6d23bea30216",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-qualification.py.stderr",
+      "retained_sha256": "24759018e26ca4869a717d1cfca1705830d88f6e5a7f92214b9e6d23bea30216",
+      "bytes": 102
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-qualification.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r770-ssm-stage32-preparation/test-ssm-stage32-qualification.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-driver-result.json",
+      "original_sha256": "90ea80fac5faa17cee8fe0a461262b7e6515618c78aa3aa5496571efc705c18a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-driver-result.json",
+      "retained_sha256": "90ea80fac5faa17cee8fe0a461262b7e6515618c78aa3aa5496571efc705c18a",
+      "bytes": 218
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-stdout.log",
+      "original_sha256": "1267718a9a83339725fe895764d80d08642fe8cb68c28217f687dad952c9f91f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/actual-masked-build-stdout.log",
+      "retained_sha256": "1267718a9a83339725fe895764d80d08642fe8cb68c28217f687dad952c9f91f",
+      "bytes": 581
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-case.py",
+      "original_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-case.py",
+      "retained_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "bytes": 3630
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-controller-base.py",
+      "original_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-controller-base.py",
+      "retained_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "bytes": 9535
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-controller.py",
+      "original_sha256": "de9d3e858e0bb5181150b6cf440db1c35852a67349b31d3255f536b2d2cbd1da",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-controller.py",
+      "retained_sha256": "de9d3e858e0bb5181150b6cf440db1c35852a67349b31d3255f536b2d2cbd1da",
+      "bytes": 21382
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-review.py",
+      "original_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/build-review.py",
+      "retained_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "bytes": 5697
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collect-build.py",
+      "original_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collect-build.py",
+      "retained_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "bytes": 5619
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collection-transport-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collection-transport-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collection-transport.stderr",
+      "original_sha256": "2c097d1143c387e3552fa1b68468b3f4422be0f45c100602e6c0c45db4018d3a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/collection-transport.stderr",
+      "retained_sha256": "2c097d1143c387e3552fa1b68468b3f4422be0f45c100602e6c0c45db4018d3a",
+      "bytes": 127
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/drive-build.py",
+      "original_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/drive-build.py",
+      "retained_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "bytes": 2856
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-build-check.py",
+      "original_sha256": "b430d1f8f1fa91f8dbc2fb27f6750b598888bcc76fb8b9eae9fb56b772c0315e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-build-check.py",
+      "retained_sha256": "b430d1f8f1fa91f8dbc2fb27f6750b598888bcc76fb8b9eae9fb56b772c0315e",
+      "bytes": 3456
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check.json",
+      "original_sha256": "5612f519447c1651e8b8b6c84f19a46adcc9dbd92375dbed877d8e6aa21e528c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check.json",
+      "retained_sha256": "5612f519447c1651e8b8b6c84f19a46adcc9dbd92375dbed877d8e6aa21e528c",
+      "bytes": 871
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/first-read-only-timeout/masked-build-preflight-exit.json",
+      "original_sha256": "12911f9d1d7f3986796f9940528f7a07995b31e3b407de3a387fc6e5557c90eb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/first-read-only-timeout/masked-build-preflight-exit.json",
+      "retained_sha256": "12911f9d1d7f3986796f9940528f7a07995b31e3b407de3a387fc6e5557c90eb",
+      "bytes": 26
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/first-read-only-timeout/masked-build-preflight.stderr",
+      "original_sha256": "e6b96713d431665894be48542e261282437a308c71f8f8d59e762c82ce845ab4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/frozen-text/r771-ssm-stage32-build__first-read-only-timeout__masked-build-preflight.stderr.json",
+      "retained_sha256": "07383608ef5946a59dc82d387c3dbee5cb1b01c7edf4090ea1a4b98dbe459547",
+      "bytes": 66
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/first-read-only-timeout/masked-build-preflight.stdout.json",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/first-read-only-timeout/masked-build-preflight.stdout.json",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/freeze-build.py",
+      "original_sha256": "3f8ca0b9f35a490ca1c9e6873047db28413d103d54e5f1c0bbb4d3c6f312aca2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/freeze-build.py",
+      "retained_sha256": "3f8ca0b9f35a490ca1c9e6873047db28413d103d54e5f1c0bbb4d3c6f312aca2",
+      "bytes": 5233
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/helper-preservation.json",
+      "original_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/helper-preservation.json",
+      "retained_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "bytes": 1897
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/launch-build.py",
+      "original_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/launch-build.py",
+      "retained_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "bytes": 4097
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/launcher-inputs.json",
+      "original_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/launcher-inputs.json",
+      "retained_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "bytes": 180
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/admission.json",
+      "original_sha256": "d868510e099cc052639192a796286ba79cd0d87eff296c7641d0b8c8da0a0614",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/admission.json",
+      "retained_sha256": "d868510e099cc052639192a796286ba79cd0d87eff296c7641d0b8c8da0a0614",
+      "bytes": 292
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-case-result.json",
+      "original_sha256": "9f16ed8d1312f1016042b81472a38a80ee25a106efa6fa130955f52f16ed9e6a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-case-result.json",
+      "retained_sha256": "9f16ed8d1312f1016042b81472a38a80ee25a106efa6fa130955f52f16ed9e6a",
+      "bytes": 305
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-case.py",
+      "original_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-case.py",
+      "retained_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "bytes": 3630
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-controller.py",
+      "original_sha256": "de9d3e858e0bb5181150b6cf440db1c35852a67349b31d3255f536b2d2cbd1da",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-controller.py",
+      "retained_sha256": "de9d3e858e0bb5181150b6cf440db1c35852a67349b31d3255f536b2d2cbd1da",
+      "bytes": 21382
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-review.py",
+      "original_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build-review.py",
+      "retained_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "bytes": 5697
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.log",
+      "original_sha256": "ba4f434510a5fba8aee96e5a73171bc860990cb40c12ee30605e265743f7d12c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.log",
+      "retained_sha256": "ba4f434510a5fba8aee96e5a73171bc860990cb40c12ee30605e265743f7d12c",
+      "bytes": 275
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.observations.json",
+      "original_sha256": "59ae487a06e92050bcd515f0c14e0c83eda82d5e5793a1e1e9d20561f9561a51",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.observations.json",
+      "retained_sha256": "59ae487a06e92050bcd515f0c14e0c83eda82d5e5793a1e1e9d20561f9561a51",
+      "bytes": 5067
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.stderr.log",
+      "original_sha256": "9e1efcb19af5a01f8f146051fdb9d6bebb55b7bd8d96f80487ff4394f666c3a2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.stderr.log",
+      "retained_sha256": "9e1efcb19af5a01f8f146051fdb9d6bebb55b7bd8d96f80487ff4394f666c3a2",
+      "bytes": 726
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.stdout.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.stdout.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.usage.json",
+      "original_sha256": "f12b8c64c916b667a54c8f5ea61540d52c1e3de004e5ac6cc8469ef102462344",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/build.usage.json",
+      "retained_sha256": "f12b8c64c916b667a54c8f5ea61540d52c1e3de004e5ac6cc8469ef102462344",
+      "bytes": 234
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/frozen-text/r771-ssm-stage32-build__lie-ssm-stage32-build-20261106-r771__owned-build-helpers.py.json",
+      "retained_sha256": "08daeab4f0a615422154f97d8d5788b90555dd5f9d53e3c162f48dc2f89a6715",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/plan.json",
+      "original_sha256": "d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/plan.json",
+      "retained_sha256": "d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac",
+      "bytes": 8337
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/release.json",
+      "original_sha256": "b2bffec1bdee9f9792aaca135dc4331dbbe196c3b45e86f5248934e34a6acab3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/release.json",
+      "retained_sha256": "b2bffec1bdee9f9792aaca135dc4331dbbe196c3b45e86f5248934e34a6acab3",
+      "bytes": 323
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/strong-closure.json",
+      "original_sha256": "d80ef10a59448e90a0cb1cfd004a7631ed0f5811bc98def68dc642fa1512e39e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/strong-closure.json",
+      "retained_sha256": "d80ef10a59448e90a0cb1cfd004a7631ed0f5811bc98def68dc642fa1512e39e",
+      "bytes": 26746
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/build-ssm.py",
+      "original_sha256": "0103bd1265b1e99a6872a7190687bcdf8ecc40cadeedbcc2cef97992c489cffe",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/build-ssm.py",
+      "retained_sha256": "0103bd1265b1e99a6872a7190687bcdf8ecc40cadeedbcc2cef97992c489cffe",
+      "bytes": 6528
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/commands.json",
+      "original_sha256": "521793e6fdc168a20b171fae1b7b028c25b1ca256a1adcbb4d0c655d09a3fd09",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/commands.json",
+      "retained_sha256": "521793e6fdc168a20b171fae1b7b028c25b1ca256a1adcbb4d0c655d09a3fd09",
+      "bytes": 1481
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/input-contract.json",
+      "original_sha256": "a771aaf7ffdd4dd6f3b670d39ee5db413bf78cd134305aff2e872ec9b3cbe729",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/input-contract.json",
+      "retained_sha256": "a771aaf7ffdd4dd6f3b670d39ee5db413bf78cd134305aff2e872ec9b3cbe729",
+      "bytes": 15926
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.stdout",
+      "original_sha256": "f2410eac73d97640aa96d1cb4b0a5e07fa1c4e5e2545d84d3f422948558d5915",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.stdout",
+      "retained_sha256": "f2410eac73d97640aa96d1cb4b0a5e07fa1c4e5e2545d84d3f422948558d5915",
+      "bytes": 857
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.xml",
+      "original_sha256": "1ccdd46802b1e1a69dfa4a844d2a30e21d6fd5ba193c56e2140208f1788ee547",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-CTest.xml",
+      "retained_sha256": "1ccdd46802b1e1a69dfa4a844d2a30e21d6fd5ba193c56e2140208f1788ee547",
+      "bytes": 2068
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-build.stdout",
+      "original_sha256": "6afb047b962d0a88630d24d7e2ba95449e034b056ff4ee520c1c0cf57a781e09",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-build.stdout",
+      "retained_sha256": "6afb047b962d0a88630d24d7e2ba95449e034b056ff4ee520c1c0cf57a781e09",
+      "bytes": 1901
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-configure.stdout",
+      "original_sha256": "2e2a4d12db4e99796042f9c230a45b3c788843ebf6074b44be0de3a09a329310",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-configure.stdout",
+      "retained_sha256": "2e2a4d12db4e99796042f9c230a45b3c788843ebf6074b44be0de3a09a329310",
+      "bytes": 1147
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/candidate-projection-ISA.txt",
+      "original_sha256": "691244dbfd1c18a05609d7717c31edacdcb192553cf38017fb78cd23cc5206c2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/candidate-projection-ISA.txt",
+      "retained_sha256": "691244dbfd1c18a05609d7717c31edacdcb192553cf38017fb78cd23cc5206c2",
+      "bytes": 352696
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/native-boundary-ISA.txt",
+      "original_sha256": "7e5ce33b83ae7abfef87ee8df0b4179afd7eaaf0a16b5327ec43e4b098995251",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/native-boundary-ISA.txt",
+      "retained_sha256": "7e5ce33b83ae7abfef87ee8df0b4179afd7eaaf0a16b5327ec43e4b098995251",
+      "bytes": 15730
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/native-projection-ISA.txt",
+      "original_sha256": "ce4d20b5fd3adc6a8ffee1fe7e4d3af5bb12aa76cdaab5cf1d26cdaeed7727e3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace/numerical-images/native-projection-ISA.txt",
+      "retained_sha256": "ce4d20b5fd3adc6a8ffee1fe7e4d3af5bb12aa76cdaab5cf1d26cdaeed7727e3",
+      "bytes": 359190
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace-inputs.json",
+      "original_sha256": "6baa565f0595bdb7d82a62354c7ab02dd8fa4af72ada8260e81a139bbb40bf00",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771/workspace-inputs.json",
+      "retained_sha256": "6baa565f0595bdb7d82a62354c7ab02dd8fa4af72ada8260e81a139bbb40bf00",
+      "bytes": 19078
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-launch.json",
+      "original_sha256": "37dc952c36b1fc0efa49a0c38cf39eab07be1ec0f8fc703db0e497ee1607b29e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-launch.json",
+      "retained_sha256": "37dc952c36b1fc0efa49a0c38cf39eab07be1ec0f8fc703db0e497ee1607b29e",
+      "bytes": 603
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-stdout.jsonl",
+      "original_sha256": "abe78d73f7bb515c8b3db1aeeb11b93033573cc547a24b8aa869715e22f87725",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/lie-ssm-stage32-build-20261106-r771-stdout.jsonl",
+      "retained_sha256": "abe78d73f7bb515c8b3db1aeeb11b93033573cc547a24b8aa869715e22f87725",
+      "bytes": 203
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-method-checks.json",
+      "original_sha256": "609cee8bb1096205f9d78d16a83cc4900f37eab42d2dd2833c964fa5bd46aa2e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-method-checks.json",
+      "retained_sha256": "609cee8bb1096205f9d78d16a83cc4900f37eab42d2dd2833c964fa5bd46aa2e",
+      "bytes": 778
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-plan.json",
+      "original_sha256": "d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-plan.json",
+      "retained_sha256": "d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac",
+      "bytes": 8337
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-plan.sha256",
+      "original_sha256": "4aaf781c43d9b36fd7f5cfee69d754be4b9516424d88eeecf55c3403a27699b8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-plan.sha256",
+      "retained_sha256": "4aaf781c43d9b36fd7f5cfee69d754be4b9516424d88eeecf55c3403a27699b8",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight.stdout.json",
+      "original_sha256": "7e7db2b33e7ee91f53234483e7487dadfda6e6672ae4cef02abdc2868168d3a4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/masked-build-preflight.stdout.json",
+      "retained_sha256": "7e7db2b33e7ee91f53234483e7487dadfda6e6672ae4cef02abdc2868168d3a4",
+      "bytes": 4301
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/command.log",
+      "original_sha256": "0480be0f1a5678f465d6b89be708e921dc99d7c355820801725b434fb1a33717",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/command.log",
+      "retained_sha256": "0480be0f1a5678f465d6b89be708e921dc99d7c355820801725b434fb1a33717",
+      "bytes": 734
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/plan.json",
+      "original_sha256": "d69ecd18183e0501dec1a1e8ad789ed6f94da168473a51c06120fd0153fdbe17",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/plan.json",
+      "retained_sha256": "d69ecd18183e0501dec1a1e8ad789ed6f94da168473a51c06120fd0153fdbe17",
+      "bytes": 957
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/result.json",
+      "original_sha256": "73580cb65d0af62e4b9f6daff182902240e835f551bd48c92c5a8b1b4205bef0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/result.json",
+      "retained_sha256": "73580cb65d0af62e4b9f6daff182902240e835f551bd48c92c5a8b1b4205bef0",
+      "bytes": 448
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/temperatures.jsonl",
+      "original_sha256": "02b4a0e5f174ddacd1b5f322aa306476245de37878da13de47655a908ae31a64",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/method-thermal/temperatures.jsonl",
+      "retained_sha256": "02b4a0e5f174ddacd1b5f322aa306476245de37878da13de47655a908ae31a64",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/frozen-text/r771-ssm-stage32-build__owned-build-helpers.py.json",
+      "retained_sha256": "63eed84e94e46e08bdfe4145e8e0c12d189b2ff33489cdd6c964477bc0781f44",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/test-build-method.py",
+      "original_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/test-build-method.py",
+      "retained_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "bytes": 5551
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/verification.json",
+      "original_sha256": "3bb651b2b65d5c185f4e4e61cb49f8bc023af408119e5e6b3971047a183a8de5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/verification.json",
+      "retained_sha256": "3bb651b2b65d5c185f4e4e61cb49f8bc023af408119e5e6b3971047a183a8de5",
+      "bytes": 520
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/workspace-export.json",
+      "original_sha256": "3bf6e45ebdc0ebcf0cc1f52018ff01a6399347757e1d164e5da1a239fa5e59c8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/workspace-export.json",
+      "retained_sha256": "3bf6e45ebdc0ebcf0cc1f52018ff01a6399347757e1d164e5da1a239fa5e59c8",
+      "bytes": 373
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/workspace-inputs.json",
+      "original_sha256": "6baa565f0595bdb7d82a62354c7ab02dd8fa4af72ada8260e81a139bbb40bf00",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r771-ssm-stage32-build/workspace-inputs.json",
+      "retained_sha256": "6baa565f0595bdb7d82a62354c7ab02dd8fa4af72ada8260e81a139bbb40bf00",
+      "bytes": 19078
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-driver-result.json",
+      "original_sha256": "06c90080d99bd187d190f0ed78a53918a18956437db075cb8b3153166bddbae3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-driver-result.json",
+      "retained_sha256": "06c90080d99bd187d190f0ed78a53918a18956437db075cb8b3153166bddbae3",
+      "bytes": 219
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-stdout.log",
+      "original_sha256": "425511d578d9d732daf5cbea25956f4819e67f41c70797da6c505085bd55a256",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/actual-masked-build-stdout.log",
+      "retained_sha256": "425511d578d9d732daf5cbea25956f4819e67f41c70797da6c505085bd55a256",
+      "bytes": 584
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-case.py",
+      "original_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-case.py",
+      "retained_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "bytes": 3630
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-controller-base.py",
+      "original_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-controller-base.py",
+      "retained_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "bytes": 9535
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-controller.py",
+      "original_sha256": "fc18cd4f7fabb9cb2884baf722ae25cb9377d65a892981472f7405118ecd9782",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-controller.py",
+      "retained_sha256": "fc18cd4f7fabb9cb2884baf722ae25cb9377d65a892981472f7405118ecd9782",
+      "bytes": 21382
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-review.py",
+      "original_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/build-review.py",
+      "retained_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "bytes": 5697
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collect-build.py",
+      "original_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collect-build.py",
+      "retained_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "bytes": 5619
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collection-transport-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collection-transport-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collection-transport.stderr",
+      "original_sha256": "9688ab9afc5502c1421dff91f607078cb712ebce02da80e7e7c59da99c5edf05",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/collection-transport.stderr",
+      "retained_sha256": "9688ab9afc5502c1421dff91f607078cb712ebce02da80e7e7c59da99c5edf05",
+      "bytes": 126
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/drive-build.py",
+      "original_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/drive-build.py",
+      "retained_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "bytes": 2856
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-build-check.py",
+      "original_sha256": "dcc1d6f6cfea89331247cfdcf1b2a451a0761d57b528261c1642d9b971e0bd8f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-build-check.py",
+      "retained_sha256": "dcc1d6f6cfea89331247cfdcf1b2a451a0761d57b528261c1642d9b971e0bd8f",
+      "bytes": 3456
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check.json",
+      "original_sha256": "dbb34ec5c1cbe88e11cb2192bb3095e39b7c204c898cea5d6ffcf98091cb085a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check.json",
+      "retained_sha256": "dbb34ec5c1cbe88e11cb2192bb3095e39b7c204c898cea5d6ffcf98091cb085a",
+      "bytes": 899
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/freeze-build.py",
+      "original_sha256": "fd34ef884aa5b11422c6b8b0fd8f90d201f1dc10e8ae4c815cc233358483b7d2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/freeze-build.py",
+      "retained_sha256": "fd34ef884aa5b11422c6b8b0fd8f90d201f1dc10e8ae4c815cc233358483b7d2",
+      "bytes": 5256
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/helper-preservation.json",
+      "original_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/helper-preservation.json",
+      "retained_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "bytes": 1897
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/launch-build.py",
+      "original_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/launch-build.py",
+      "retained_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "bytes": 4097
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/launcher-inputs.json",
+      "original_sha256": "47d09dc65aa14f02d170ff3c0602919cbce5f178c426cbbc626e893b38debe31",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/launcher-inputs.json",
+      "retained_sha256": "47d09dc65aa14f02d170ff3c0602919cbce5f178c426cbbc626e893b38debe31",
+      "bytes": 180
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/admission.json",
+      "original_sha256": "f9749aa5259ba3d3d03f56ad01a70c3d3240bae0ddc4897e11e3fe129a92ae5f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/admission.json",
+      "retained_sha256": "f9749aa5259ba3d3d03f56ad01a70c3d3240bae0ddc4897e11e3fe129a92ae5f",
+      "bytes": 292
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-case-result.json",
+      "original_sha256": "70dd4d29929ba6ec7d2f5244610fa20c564295ddbd67548ac0139f121b6eeed8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-case-result.json",
+      "retained_sha256": "70dd4d29929ba6ec7d2f5244610fa20c564295ddbd67548ac0139f121b6eeed8",
+      "bytes": 305
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-case.py",
+      "original_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-case.py",
+      "retained_sha256": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+      "bytes": 3630
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-controller.py",
+      "original_sha256": "fc18cd4f7fabb9cb2884baf722ae25cb9377d65a892981472f7405118ecd9782",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-controller.py",
+      "retained_sha256": "fc18cd4f7fabb9cb2884baf722ae25cb9377d65a892981472f7405118ecd9782",
+      "bytes": 21382
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-review.py",
+      "original_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build-review.py",
+      "retained_sha256": "8c98c10b59e07c9c5c743022ae1b737fd00983fe267577dde404ffc2b6021f4d",
+      "bytes": 5697
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.log",
+      "original_sha256": "4c296b10808161db962c6be689c71c0c3a9621af864c22268eadc1e9681d641e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.log",
+      "retained_sha256": "4c296b10808161db962c6be689c71c0c3a9621af864c22268eadc1e9681d641e",
+      "bytes": 275
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.observations.json",
+      "original_sha256": "81f051ebc15f9e86e321a19ba947fc9815c3956ea58cae48498301297d4081c3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.observations.json",
+      "retained_sha256": "81f051ebc15f9e86e321a19ba947fc9815c3956ea58cae48498301297d4081c3",
+      "bytes": 9007
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.stdout.log",
+      "original_sha256": "12eefc16a1f3836611880347580d99a2279039a1ac6475c770aae52644a66721",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.stdout.log",
+      "retained_sha256": "12eefc16a1f3836611880347580d99a2279039a1ac6475c770aae52644a66721",
+      "bytes": 84
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.usage.json",
+      "original_sha256": "58d899b8159a0efaa0d648f821c06f5b68cb94ce245ab87cbebe3ff1b66a8ad6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/build.usage.json",
+      "retained_sha256": "58d899b8159a0efaa0d648f821c06f5b68cb94ce245ab87cbebe3ff1b66a8ad6",
+      "bytes": 223
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/ISA-audit.json",
+      "original_sha256": "7b3fb1269f3636fbd5058034b7c112a3d2d4dd0974b977f66a30a52f97746d85",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/ISA-audit.json",
+      "retained_sha256": "7b3fb1269f3636fbd5058034b7c112a3d2d4dd0974b977f66a30a52f97746d85",
+      "bytes": 28399
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/candidate-boundary-ISA.txt",
+      "original_sha256": "e5206c5efc1417ea268b5523c3dc78afe252e51334184aad3c76631f7d0336b3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/candidate-boundary-ISA.txt",
+      "retained_sha256": "e5206c5efc1417ea268b5523c3dc78afe252e51334184aad3c76631f7d0336b3",
+      "bytes": 15777
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/candidate-projection-ISA.txt",
+      "original_sha256": "8c6803a916953b6c18c17c33bdcc2b76925ef636a5414cc6aa1f82ff60f764ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/candidate-projection-ISA.txt",
+      "retained_sha256": "8c6803a916953b6c18c17c33bdcc2b76925ef636a5414cc6aa1f82ff60f764ce",
+      "bytes": 352698
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/native-boundary-ISA.txt",
+      "original_sha256": "45e5bb89f2c38afd70d57c34cfd7b3c1d79305f98f5b0753539ddaa7ab9cae89",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/native-boundary-ISA.txt",
+      "retained_sha256": "45e5bb89f2c38afd70d57c34cfd7b3c1d79305f98f5b0753539ddaa7ab9cae89",
+      "bytes": 15732
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/native-projection-ISA.txt",
+      "original_sha256": "c299de7d0d711533276473e706fc751748e157b3915c703370a99fee74e0de07",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-numerical-images/native-projection-ISA.txt",
+      "retained_sha256": "c299de7d0d711533276473e706fc751748e157b3915c703370a99fee74e0de07",
+      "bytes": 359192
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-review.json",
+      "original_sha256": "8b78dc11e619c3ad7aa5f5936d83b9a41ab850fafb67b05ad731e344d9579736",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/independent-review.json",
+      "retained_sha256": "8b78dc11e619c3ad7aa5f5936d83b9a41ab850fafb67b05ad731e344d9579736",
+      "bytes": 1638
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/frozen-text/r772-ssm-stage32-build-r2__lie-ssm-stage32-build-20261106-r772__owned-build-helpers.py.json",
+      "retained_sha256": "ca4d59e41385088687f4c29baa8ce28f5b85b3af2e67617e977db2ac33c2d780",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/plan.json",
+      "original_sha256": "b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/plan.json",
+      "retained_sha256": "b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767",
+      "bytes": 8426
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/release.json",
+      "original_sha256": "938f58134a286bce162148b77c3f2cd934903a4600a1abd28cee523374549472",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/release.json",
+      "retained_sha256": "938f58134a286bce162148b77c3f2cd934903a4600a1abd28cee523374549472",
+      "bytes": 322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.log",
+      "original_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.log",
+      "retained_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.observations.json",
+      "original_sha256": "db8ada8d074d5a2a4ed7d9ceb6a3305c25d90b50c575f382c82210f04f132507",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.observations.json",
+      "retained_sha256": "db8ada8d074d5a2a4ed7d9ceb6a3305c25d90b50c575f382c82210f04f132507",
+      "bytes": 566
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.usage.json",
+      "original_sha256": "2089e6d5440a5ab474ca2074126b4a8413507a8b7a9e484543630d6e33a13b32",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/review.usage.json",
+      "retained_sha256": "2089e6d5440a5ab474ca2074126b4a8413507a8b7a9e484543630d6e33a13b32",
+      "bytes": 247
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/strong-closure.json",
+      "original_sha256": "c83790cde130e93719ac0c49f9de751cea93e2a362c4515422f3edaf40777c30",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/strong-closure.json",
+      "retained_sha256": "c83790cde130e93719ac0c49f9de751cea93e2a362c4515422f3edaf40777c30",
+      "bytes": 35907
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/build-receipt.json",
+      "original_sha256": "b9d2b1b5b32a917366f39feb9c6eab67dca251856ad72716b75fd7ebbee3830d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/build-receipt.json",
+      "retained_sha256": "b9d2b1b5b32a917366f39feb9c6eab67dca251856ad72716b75fd7ebbee3830d",
+      "bytes": 53411
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/build-ssm.py",
+      "original_sha256": "0103bd1265b1e99a6872a7190687bcdf8ecc40cadeedbcc2cef97992c489cffe",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/build-ssm.py",
+      "retained_sha256": "0103bd1265b1e99a6872a7190687bcdf8ecc40cadeedbcc2cef97992c489cffe",
+      "bytes": 6528
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/commands.json",
+      "original_sha256": "389c70499e4aa2fb5db4b5500a54a6886ef48181dedfd8eb4de0427dba7052eb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/commands.json",
+      "retained_sha256": "389c70499e4aa2fb5db4b5500a54a6886ef48181dedfd8eb4de0427dba7052eb",
+      "bytes": 4530
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/input-contract.json",
+      "original_sha256": "3e55367b2de017023817e124ac6bcc029fd044f7c6007734e76f902e875b9a79",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/input-contract.json",
+      "retained_sha256": "3e55367b2de017023817e124ac6bcc029fd044f7c6007734e76f902e875b9a79",
+      "bytes": 15926
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/masked-build-info.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/masked-build-info.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/masked-build-info.stdout",
+      "original_sha256": "324c7a3a4eb46ae634baf12e9c0c0d8ed25d44ee2504dbba2515c9a4d520dbac",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/masked-build-info.stdout",
+      "retained_sha256": "324c7a3a4eb46ae634baf12e9c0c0d8ed25d44ee2504dbba2515c9a4d520dbac",
+      "bytes": 185
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.stdout",
+      "original_sha256": "120f70ad6ef5110fc34aafc6d7c9c622c31e906f06c994fd5199c892f314e4b7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.stdout",
+      "retained_sha256": "120f70ad6ef5110fc34aafc6d7c9c622c31e906f06c994fd5199c892f314e4b7",
+      "bytes": 857
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.xml",
+      "original_sha256": "86bc08d61e684f1ecc20923015f67d0b948fa0c969ae32d4d3973a68a041e28e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-CTest.xml",
+      "retained_sha256": "86bc08d61e684f1ecc20923015f67d0b948fa0c969ae32d4d3973a68a041e28e",
+      "bytes": 2068
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-build.stdout",
+      "original_sha256": "a72f5a5da10aa1b80fa4cd34771687d20f36667504f680a98df2a8d5efea3a29",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-build.stdout",
+      "retained_sha256": "a72f5a5da10aa1b80fa4cd34771687d20f36667504f680a98df2a8d5efea3a29",
+      "bytes": 1901
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-configure.stdout",
+      "original_sha256": "ae1173b547906192e56bd932e2aac1e72eacdef40beb311951c8d25b76e5fd36",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-configure.stdout",
+      "retained_sha256": "ae1173b547906192e56bd932e2aac1e72eacdef40beb311951c8d25b76e5fd36",
+      "bytes": 1147
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/ISA-audit.json",
+      "original_sha256": "7b3fb1269f3636fbd5058034b7c112a3d2d4dd0974b977f66a30a52f97746d85",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/ISA-audit.json",
+      "retained_sha256": "7b3fb1269f3636fbd5058034b7c112a3d2d4dd0974b977f66a30a52f97746d85",
+      "bytes": 28399
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/candidate-boundary-ISA.txt",
+      "original_sha256": "3f872322cc29bf0c65ffe333336ae3f0ee491eeb0c37adf88bc8e9d6710e8354",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/candidate-boundary-ISA.txt",
+      "retained_sha256": "3f872322cc29bf0c65ffe333336ae3f0ee491eeb0c37adf88bc8e9d6710e8354",
+      "bytes": 15775
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/candidate-projection-ISA.txt",
+      "original_sha256": "7b80b3590da325c65662c4ad7261dc0ea926fa27894fac73022bd0e0ffa217fb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/candidate-projection-ISA.txt",
+      "retained_sha256": "7b80b3590da325c65662c4ad7261dc0ea926fa27894fac73022bd0e0ffa217fb",
+      "bytes": 352696
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/native-boundary-ISA.txt",
+      "original_sha256": "55d901934da0013cc6d04899d8dc4be4f63ffa47c1294ba2d52ebcb84a8fcc36",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/native-boundary-ISA.txt",
+      "retained_sha256": "55d901934da0013cc6d04899d8dc4be4f63ffa47c1294ba2d52ebcb84a8fcc36",
+      "bytes": 15730
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/native-projection-ISA.txt",
+      "original_sha256": "82a9bba5934771c133cf57d70a915363fadfaf565837a03601c1937bd9c627cc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/numerical-images/native-projection-ISA.txt",
+      "retained_sha256": "82a9bba5934771c133cf57d70a915363fadfaf565837a03601c1937bd9c627cc",
+      "bytes": 359190
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.stdout",
+      "original_sha256": "d0c085a33d12ada73e9049873e3aaf881a21477cdd96d1cd177c6eb8ffaf89f1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.stdout",
+      "retained_sha256": "d0c085a33d12ada73e9049873e3aaf881a21477cdd96d1cd177c6eb8ffaf89f1",
+      "bytes": 444
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.xml",
+      "original_sha256": "eaf6b9c65e21cbf73dc4264ea82bff0489b00b1be1207b91ab926b82c330e5b2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-CTest.xml",
+      "retained_sha256": "eaf6b9c65e21cbf73dc4264ea82bff0489b00b1be1207b91ab926b82c330e5b2",
+      "bytes": 758
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-build.stdout",
+      "original_sha256": "d6148b9f0c8c436ba7897b3f3c89495dec6bbcc6f993946c9f1e01eb8ecb7ebd",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-build.stdout",
+      "retained_sha256": "d6148b9f0c8c436ba7897b3f3c89495dec6bbcc6f993946c9f1e01eb8ecb7ebd",
+      "bytes": 1281
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-configure.stdout",
+      "original_sha256": "d22bf60c6d6abc75f1209c47c34fa4619c5b56df3990a10811ee62baa37f9a1d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace/qualifier-configure.stdout",
+      "retained_sha256": "d22bf60c6d6abc75f1209c47c34fa4619c5b56df3990a10811ee62baa37f9a1d",
+      "bytes": 1177
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace-inputs.json",
+      "original_sha256": "63ca503d6fe88c5af14bdb239103b2d3f49bc3c0b4f51440558c259b08ae2ea0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772/workspace-inputs.json",
+      "retained_sha256": "63ca503d6fe88c5af14bdb239103b2d3f49bc3c0b4f51440558c259b08ae2ea0",
+      "bytes": 19078
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-launch.json",
+      "original_sha256": "42e7adf8b87f400e866073d1916821f8e529ddbd374ee946ba9a4ec3cee82b94",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-launch.json",
+      "retained_sha256": "42e7adf8b87f400e866073d1916821f8e529ddbd374ee946ba9a4ec3cee82b94",
+      "bytes": 606
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-stdout.jsonl",
+      "original_sha256": "0305a8add98e07995cb800a3de0a2a95758ab5606c7217bf05a8181c02704993",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/lie-ssm-stage32-build-20261106-r772-stdout.jsonl",
+      "retained_sha256": "0305a8add98e07995cb800a3de0a2a95758ab5606c7217bf05a8181c02704993",
+      "bytes": 254
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-method-checks.json",
+      "original_sha256": "5ee4f129c951a06922d5ea8819d8dfe98b410914a4aa7357a72f8a44e302d33f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-method-checks.json",
+      "retained_sha256": "5ee4f129c951a06922d5ea8819d8dfe98b410914a4aa7357a72f8a44e302d33f",
+      "bytes": 778
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-plan.json",
+      "original_sha256": "b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-plan.json",
+      "retained_sha256": "b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767",
+      "bytes": 8426
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-plan.sha256",
+      "original_sha256": "1a20a4bc15b7443cefd1391832036e0fc3655cefce629c1c3af6d94c861fbc39",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-plan.sha256",
+      "retained_sha256": "1a20a4bc15b7443cefd1391832036e0fc3655cefce629c1c3af6d94c861fbc39",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight.stdout.json",
+      "original_sha256": "9137ea751107712ceec1cb8fd225371b1df0a84bdf37a26f797b1b326480f6b2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/masked-build-preflight.stdout.json",
+      "retained_sha256": "9137ea751107712ceec1cb8fd225371b1df0a84bdf37a26f797b1b326480f6b2",
+      "bytes": 4305
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/command.log",
+      "original_sha256": "5580fa862ec13c486c899c7e6d41159be828e8efccb5b004763245efa0efa5c4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/command.log",
+      "retained_sha256": "5580fa862ec13c486c899c7e6d41159be828e8efccb5b004763245efa0efa5c4",
+      "bytes": 734
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/plan.json",
+      "original_sha256": "56b7bc33cb850d273a795fc5deeb034ad0371378dc016361269451b43f2444fc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/plan.json",
+      "retained_sha256": "56b7bc33cb850d273a795fc5deeb034ad0371378dc016361269451b43f2444fc",
+      "bytes": 960
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/result.json",
+      "original_sha256": "4eb3abb11d589d42660d75ad5272ac3482d513d70e150340e2236deec5c2df46",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/result.json",
+      "retained_sha256": "4eb3abb11d589d42660d75ad5272ac3482d513d70e150340e2236deec5c2df46",
+      "bytes": 452
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/temperatures.jsonl",
+      "original_sha256": "4413d712fa1a7bbd0c0ca04ddc935e4f58b92b61c3b3177dcb1d3ae551856fc0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-r2-thermal/temperatures.jsonl",
+      "retained_sha256": "4413d712fa1a7bbd0c0ca04ddc935e4f58b92b61c3b3177dcb1d3ae551856fc0",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/command.log",
+      "original_sha256": "b465d6f0a7a1fb15d43a1eeb4fa727f4b06eb4df1cf2b96d73530820fd18b592",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/command.log",
+      "retained_sha256": "b465d6f0a7a1fb15d43a1eeb4fa727f4b06eb4df1cf2b96d73530820fd18b592",
+      "bytes": 1008
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/plan.json",
+      "original_sha256": "56b7bc33cb850d273a795fc5deeb034ad0371378dc016361269451b43f2444fc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/plan.json",
+      "retained_sha256": "56b7bc33cb850d273a795fc5deeb034ad0371378dc016361269451b43f2444fc",
+      "bytes": 960
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/result.json",
+      "original_sha256": "61d442b7b7ff86b608688a5884e4ed201b5934e0c05c15981fc3ade996e436a7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/result.json",
+      "retained_sha256": "61d442b7b7ff86b608688a5884e4ed201b5934e0c05c15981fc3ade996e436a7",
+      "bytes": 452
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/temperatures.jsonl",
+      "original_sha256": "3986734409886298ffffa8a0c73d92ef137f2f3cd6a41cb0046c5ff34279cd81",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/method-thermal/temperatures.jsonl",
+      "retained_sha256": "3986734409886298ffffa8a0c73d92ef137f2f3cd6a41cb0046c5ff34279cd81",
+      "bytes": 1837
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/frozen-text/r772-ssm-stage32-build-r2__owned-build-helpers.py.json",
+      "retained_sha256": "7b714acf270b1b3bda1cc9375053ab32c035f07cc3bfd1b0421e070591352172",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/test-build-method.py",
+      "original_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/test-build-method.py",
+      "retained_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "bytes": 5551
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/verification.json",
+      "original_sha256": "3f0afd1d93dadeb864c1c7e4a6c37e671f0c147cc1b08aa714e09473b7048e98",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/verification.json",
+      "retained_sha256": "3f0afd1d93dadeb864c1c7e4a6c37e671f0c147cc1b08aa714e09473b7048e98",
+      "bytes": 519
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/workspace-export.json",
+      "original_sha256": "84bf48b57615521d1518f8471dced130c8acafb52b7f94c8b376c9fb9b449e43",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/workspace-export.json",
+      "retained_sha256": "84bf48b57615521d1518f8471dced130c8acafb52b7f94c8b376c9fb9b449e43",
+      "bytes": 390
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/workspace-inputs.json",
+      "original_sha256": "63ca503d6fe88c5af14bdb239103b2d3f49bc3c0b4f51440558c259b08ae2ea0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r772-ssm-stage32-build-r2/workspace-inputs.json",
+      "retained_sha256": "63ca503d6fe88c5af14bdb239103b2d3f49bc3c0b4f51440558c259b08ae2ea0",
+      "bytes": 19078
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-driver-result.json",
+      "original_sha256": "32ab2d80fa4a0a92fd59fb93000fe1bc4f9dad0f88367d1709a5255d254e768d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-driver-result.json",
+      "retained_sha256": "32ab2d80fa4a0a92fd59fb93000fe1bc4f9dad0f88367d1709a5255d254e768d",
+      "bytes": 219
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-stdout.log",
+      "original_sha256": "b2a68b51a2aacbb8d0696a5a3967d2c16c7f95cc6b5712b57e3395e237c4cd90",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/actual-window-stdout.log",
+      "retained_sha256": "b2a68b51a2aacbb8d0696a5a3967d2c16c7f95cc6b5712b57e3395e237c4cd90",
+      "bytes": 536
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/collect.py",
+      "original_sha256": "cd67c997af432b92c1668570861a47ef0d51195b7ccba9a99ddfab472bbb2167",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/collect.py",
+      "retained_sha256": "cd67c997af432b92c1668570861a47ef0d51195b7ccba9a99ddfab472bbb2167",
+      "bytes": 5448
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/core-case.py",
+      "original_sha256": "3fe3680780ea51e6d688287c799d4e4afbd677f9a03ad86cdf954eb9f9210ef9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/core-case.py",
+      "retained_sha256": "3fe3680780ea51e6d688287c799d4e4afbd677f9a03ad86cdf954eb9f9210ef9",
+      "bytes": 1763
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/drive-window.py",
+      "original_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/drive-window.py",
+      "retained_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.json",
+      "original_sha256": "35ef7b1de8407a9f925753931c17e90078eac71ed74d4d04615fa6442c8e4f06",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.json",
+      "retained_sha256": "35ef7b1de8407a9f925753931c17e90078eac71ed74d4d04615fa6442c8e4f06",
+      "bytes": 887
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.py",
+      "original_sha256": "65f1b4c7ad49fb7d6acf9f9d57caa8abc22ddb68cdfb94163912f356278fceca",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.py",
+      "retained_sha256": "65f1b4c7ad49fb7d6acf9f9d57caa8abc22ddb68cdfb94163912f356278fceca",
+      "bytes": 3450
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-live.json",
+      "original_sha256": "ba751b9a9b2b30a90a5d2e3d6d7fe7038a8e8f83b7324243503832ac6bcfe14e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-live.json",
+      "retained_sha256": "ba751b9a9b2b30a90a5d2e3d6d7fe7038a8e8f83b7324243503832ac6bcfe14e",
+      "bytes": 5164
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-lookup.json",
+      "original_sha256": "3950a49e1838cdcaedc310c94aab22e3a833d1be40b16a2a4e99dda75ff9ae23",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-lookup.json",
+      "retained_sha256": "3950a49e1838cdcaedc310c94aab22e3a833d1be40b16a2a4e99dda75ff9ae23",
+      "bytes": 4749
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-plan.py",
+      "original_sha256": "0224b106c3e4c2b365a975ff35c88de79633902ea437be8f5b4367ff5ab936bf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/freeze-plan.py",
+      "retained_sha256": "0224b106c3e4c2b365a975ff35c88de79633902ea437be8f5b4367ff5ab936bf",
+      "bytes": 4835
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/launch-window.py",
+      "original_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/launch-window.py",
+      "retained_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/admission.json",
+      "original_sha256": "2f77df6639fbc09d89d3c1fc861d2971cc22f7ec29f7cb88f42c758e785dede5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/admission.json",
+      "retained_sha256": "2f77df6639fbc09d89d3c1fc861d2971cc22f7ec29f7cb88f42c758e785dede5",
+      "bytes": 297
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.observations.json",
+      "original_sha256": "14151e69d35d468b9c84d5bc6d71131a334941e8e61e29d215d160f4fc1ddc9f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.observations.json",
+      "retained_sha256": "14151e69d35d468b9c84d5bc6d71131a334941e8e61e29d215d160f4fc1ddc9f",
+      "bytes": 15472
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.usage.json",
+      "original_sha256": "4bccbff7ab04a3be2cf8058df22ec409e57cf340290bca531b7b30410ddf2050",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/case-0-numerical.usage.json",
+      "retained_sha256": "4bccbff7ab04a3be2cf8058df22ec409e57cf340290bca531b7b30410ddf2050",
+      "bytes": 224
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/core-case.py",
+      "original_sha256": "3fe3680780ea51e6d688287c799d4e4afbd677f9a03ad86cdf954eb9f9210ef9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/core-case.py",
+      "retained_sha256": "3fe3680780ea51e6d688287c799d4e4afbd677f9a03ad86cdf954eb9f9210ef9",
+      "bytes": 1763
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/fixture-numerical-preflight.log",
+      "original_sha256": "324c7a3a4eb46ae634baf12e9c0c0d8ed25d44ee2504dbba2515c9a4d520dbac",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/fixture-numerical-preflight.log",
+      "retained_sha256": "324c7a3a4eb46ae634baf12e9c0c0d8ed25d44ee2504dbba2515c9a4d520dbac",
+      "bytes": 185
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.json",
+      "original_sha256": "94cbb34a2cbd6838c3a4e19493727d01a0a74c5e29b9e1f08aaecc238f8728a3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.json",
+      "retained_sha256": "94cbb34a2cbd6838c3a4e19493727d01a0a74c5e29b9e1f08aaecc238f8728a3",
+      "bytes": 9878
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.log",
+      "original_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.log",
+      "retained_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.observations.json",
+      "original_sha256": "48f7871b7144b70ec4e9b3935b160a695a69d8274ceaeed4b63d175956072911",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.observations.json",
+      "retained_sha256": "48f7871b7144b70ec4e9b3935b160a695a69d8274ceaeed4b63d175956072911",
+      "bytes": 26541
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.usage.json",
+      "original_sha256": "30b874a5742689ee8d5fbdb9c0ce65b01d8569c16dd9d2e9d713b0a7184d1e40",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/independent-review.usage.json",
+      "retained_sha256": "30b874a5742689ee8d5fbdb9c0ce65b01d8569c16dd9d2e9d713b0a7184d1e40",
+      "bytes": 245
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/arrays.bin.gz.witness.jsonl",
+      "original_sha256": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/arrays.bin.gz.witness.jsonl",
+      "retained_sha256": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+      "bytes": 695369
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture-exit.json",
+      "original_sha256": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture-exit.json",
+      "retained_sha256": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+      "bytes": 108
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture.jsonl",
+      "original_sha256": "e3735e17042d559e6e2a353003470fe26dda771cac4693d0561f2cb20d4e213a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture.jsonl",
+      "retained_sha256": "e3735e17042d559e6e2a353003470fe26dda771cac4693d0561f2cb20d4e213a",
+      "bytes": 16981
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/fixture.stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/loaded-images/loaded-codeobjects.json",
+      "original_sha256": "da21d9e9dde424c10e653ef956d1aae005602ac22a090a7e085d71dc08077bfb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/loaded-images/loaded-codeobjects.json",
+      "retained_sha256": "da21d9e9dde424c10e653ef956d1aae005602ac22a090a7e085d71dc08077bfb",
+      "bytes": 219
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/plan.json",
+      "original_sha256": "2bbb43b23411e64bec3891037ea46998ebb5108b5c2f63ba5f2163d2a3deb914",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/numerical/plan.json",
+      "retained_sha256": "2bbb43b23411e64bec3891037ea46998ebb5108b5c2f63ba5f2163d2a3deb914",
+      "bytes": 1289
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/plan.json",
+      "original_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/plan.json",
+      "retained_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+      "bytes": 19160
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/release.json",
+      "original_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/release.json",
+      "retained_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
+      "bytes": 322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-register-b.py",
+      "original_sha256": "c7f477f6dd5af08507469bd9b1ba083bb73e9797a81d27d129b44a71bdc42e4b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-register-b.py",
+      "retained_sha256": "c7f477f6dd5af08507469bd9b1ba083bb73e9797a81d27d129b44a71bdc42e4b",
+      "bytes": 3914
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-stage32.py",
+      "original_sha256": "1067f996b12673024e09a3c945e6d26b26571c96eded0e7a04f11af413f972fe",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-stage32.py",
+      "retained_sha256": "1067f996b12673024e09a3c945e6d26b26571c96eded0e7a04f11af413f972fe",
+      "bytes": 2062
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-wave16.py",
+      "original_sha256": "dc2a5ef023a80b8880be27e8d010e20b1afa39d871f1797c53b80277c4289f3c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review-ssm-wave16.py",
+      "retained_sha256": "dc2a5ef023a80b8880be27e8d010e20b1afa39d871f1797c53b80277c4289f3c",
+      "bytes": 26854
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review.py",
+      "original_sha256": "cb2059461db700046b0093f4631d0a06e2bf5b469a3556bbb4ead13822cac6eb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/review.py",
+      "retained_sha256": "cb2059461db700046b0093f4631d0a06e2bf5b469a3556bbb4ead13822cac6eb",
+      "bytes": 2494
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/strong-closure.json",
+      "original_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773/strong-closure.json",
+      "retained_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
+      "bytes": 4137
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-launch.json",
+      "original_sha256": "e70155328137a41a57ff0fe765d7eefd26c27ef6c6c7ef5caf6f0ab867fe68af",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-launch.json",
+      "retained_sha256": "e70155328137a41a57ff0fe765d7eefd26c27ef6c6c7ef5caf6f0ab867fe68af",
+      "bytes": 554
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-stdout.jsonl",
+      "original_sha256": "788c29655006011db94d5b243bbdcf05969b0cffe511ac1180ddbdb7f7635875",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/lie-ssm-stage32-20261106-r773-stdout.jsonl",
+      "retained_sha256": "788c29655006011db94d5b243bbdcf05969b0cffe511ac1180ddbdb7f7635875",
+      "bytes": 355
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-checks.json",
+      "original_sha256": "cf2276894d681978b7b2fccbc6e22d47ac8db9a8343bd78035b724ac1c202d21",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-checks.json",
+      "retained_sha256": "cf2276894d681978b7b2fccbc6e22d47ac8db9a8343bd78035b724ac1c202d21",
+      "bytes": 3046
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-draft.json",
+      "original_sha256": "200516d10aa7a7a3299ade56dc2602a0cd50ce776570215dbd84d2caefc9907e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-draft.json",
+      "retained_sha256": "200516d10aa7a7a3299ade56dc2602a0cd50ce776570215dbd84d2caefc9907e",
+      "bytes": 16252
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/command.log",
+      "original_sha256": "4b6a83fa1a4a96065134c62c88b5b3c22c572533052e9cfcc075be0ec25a273a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/command.log",
+      "retained_sha256": "4b6a83fa1a4a96065134c62c88b5b3c22c572533052e9cfcc075be0ec25a273a",
+      "bytes": 80
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/plan.json",
+      "original_sha256": "71193a0bcb22114b6ed82d0001672ae9dbb5d0d8c3624b1599ad9b02af18e243",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/plan.json",
+      "retained_sha256": "71193a0bcb22114b6ed82d0001672ae9dbb5d0d8c3624b1599ad9b02af18e243",
+      "bytes": 955
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/result.json",
+      "original_sha256": "06b400c7ac3590d3e52c821efa9c8da7f7e0d2dafbbdefa3a568b79061ecfe1a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/result.json",
+      "retained_sha256": "06b400c7ac3590d3e52c821efa9c8da7f7e0d2dafbbdefa3a568b79061ecfe1a",
+      "bytes": 447
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/temperatures.jsonl",
+      "original_sha256": "7a7f1d453ec45cabda28f90f098c4c8bad007f5623296156a3282486f3ed7a3e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-r2-thermal/temperatures.jsonl",
+      "retained_sha256": "7a7f1d453ec45cabda28f90f098c4c8bad007f5623296156a3282486f3ed7a3e",
+      "bytes": 1840
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/command.log",
+      "original_sha256": "7d3b5f44a6430500fd7aaa09af513b549a119e2c8adc593e2f4a6000541bfed6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/command.log",
+      "retained_sha256": "7d3b5f44a6430500fd7aaa09af513b549a119e2c8adc593e2f4a6000541bfed6",
+      "bytes": 696
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/plan.json",
+      "original_sha256": "71193a0bcb22114b6ed82d0001672ae9dbb5d0d8c3624b1599ad9b02af18e243",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/plan.json",
+      "retained_sha256": "71193a0bcb22114b6ed82d0001672ae9dbb5d0d8c3624b1599ad9b02af18e243",
+      "bytes": 955
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/result.json",
+      "original_sha256": "f33a160b6c26ad51e2ea37d2a2d0625ed531fb12e08a61303846e07765498b63",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/result.json",
+      "retained_sha256": "f33a160b6c26ad51e2ea37d2a2d0625ed531fb12e08a61303846e07765498b63",
+      "bytes": 446
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/temperatures.jsonl",
+      "original_sha256": "8b36221692fed1c3a2eaa96cb8c85f988b8c2129746f5d32dc66308c718aeb58",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/method-thermal/temperatures.jsonl",
+      "retained_sha256": "8b36221692fed1c3a2eaa96cb8c85f988b8c2129746f5d32dc66308c718aeb58",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/prepare-method.py",
+      "original_sha256": "d011ce1e45dabdb4acd92975f5b9e77f35bcfbd17564f3d3b1c48ac2d81ce572",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/prepare-method.py",
+      "retained_sha256": "d011ce1e45dabdb4acd92975f5b9e77f35bcfbd17564f3d3b1c48ac2d81ce572",
+      "bytes": 7733
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/publish-result.py",
+      "original_sha256": "b9a980658edf40913a88fd29fdfe39176e3baa35bec684c4c69061914252c66b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/publish-result.py",
+      "retained_sha256": "b9a980658edf40913a88fd29fdfe39176e3baa35bec684c4c69061914252c66b",
+      "bytes": 9693
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay.json",
+      "original_sha256": "1ae853f4657e30889174113e31f4575851cc4f0d90632b15b32ec7ce3a54536f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay.json",
+      "retained_sha256": "1ae853f4657e30889174113e31f4575851cc4f0d90632b15b32ec7ce3a54536f",
+      "bytes": 10787
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/remote-full-array-replay.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/replay-source.py",
+      "original_sha256": "c6c03f042c2adb89a5a69d64cd66931570e284904c0a56b72796593999f515b8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/replay-source.py",
+      "retained_sha256": "c6c03f042c2adb89a5a69d64cd66931570e284904c0a56b72796593999f515b8",
+      "bytes": 2059
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/replay.py",
+      "original_sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/replay.py",
+      "retained_sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "bytes": 104
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/result.json",
+      "original_sha256": "023d247b907112af4e9395724fee27ba3da72d5b8293691acf1136bead1a0fb9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/result.json",
+      "retained_sha256": "023d247b907112af4e9395724fee27ba3da72d5b8293691acf1136bead1a0fb9",
+      "bytes": 3423
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/retain-text.py",
+      "original_sha256": "4ddf84ae99bd60ea8620f602f443813ef45c1b5c01a80b9ba38c8269df34de50",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/retain-text.py",
+      "retained_sha256": "4ddf84ae99bd60ea8620f602f443813ef45c1b5c01a80b9ba38c8269df34de50",
+      "bytes": 2822
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/review.py",
+      "original_sha256": "cb2059461db700046b0093f4631d0a06e2bf5b469a3556bbb4ead13822cac6eb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/review.py",
+      "retained_sha256": "cb2059461db700046b0093f4631d0a06e2bf5b469a3556bbb4ead13822cac6eb",
+      "bytes": 2494
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/test-method.py",
+      "original_sha256": "eea6ac363bc81f4859eaecedaef445584f64b3a61323bcefe60d679748b4a1c6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/test-method.py",
+      "retained_sha256": "eea6ac363bc81f4859eaecedaef445584f64b3a61323bcefe60d679748b4a1c6",
+      "bytes": 6684
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/verification.json",
+      "original_sha256": "480c5f7ee21bd5a66fe432f18311b1a2c1710fc26501827d12db4fa88492e9d0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/verification.json",
+      "retained_sha256": "480c5f7ee21bd5a66fe432f18311b1a2c1710fc26501827d12db4fa88492e9d0",
+      "bytes": 556
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-plan.json",
+      "original_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-plan.json",
+      "retained_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+      "bytes": 19160
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-plan.sha256",
+      "original_sha256": "1a3c8f3d644651a0402165605017a8b636387aaf12f481f2940cc5e6ec8892fa",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-plan.sha256",
+      "retained_sha256": "1a3c8f3d644651a0402165605017a8b636387aaf12f481f2940cc5e6ec8892fa",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-runner.py",
+      "original_sha256": "aaff61db90c4bfb06e07d0a774dbbf746d95ea034eb9f9ec3ac9509565b20fd1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r773-ssm-stage32-component/window-runner.py",
+      "retained_sha256": "aaff61db90c4bfb06e07d0a774dbbf746d95ea034eb9f9ec3ac9509565b20fd1",
+      "bytes": 31909
+    }
+  ],
+  "total_original_bytes": 3902865
+}

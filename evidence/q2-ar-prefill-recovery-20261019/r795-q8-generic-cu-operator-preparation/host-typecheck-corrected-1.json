@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "c++",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic-errors",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-D__HIP_PLATFORM_AMD__=1",
+    "-DLIE_GENERIC_Q8_CU_SYMBOL=\"_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj\"",
+    "-isystem",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+    "-Iinclude",
+    "-Itests/hip",
+    "-fsyntax-only",
+    "tools/qualification/capture-loaded-main.cpp"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

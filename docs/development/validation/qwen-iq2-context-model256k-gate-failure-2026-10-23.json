@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.iq2-context-model256k-frozen-gate-failure.v1",
+  "date": "2026-10-23",
+  "plan_sha256": "1ddf9afdbe9ed50bfce55a1a42b2a3767658e32917e99d1fdfa442c9373a52ac",
+  "label": "lie-q2-iq2-context-commit-model256k-20261023-r261",
+  "frozen_window_passed": false,
+  "actual_local_driver_exit": 1,
+  "actual_launcher_exit": 1,
+  "actual_model_exit_codes": [
+    0,
+    0
+  ],
+  "actual_wrapper_exit_codes": [
+    0,
+    1
+  ],
+  "original_model_jobs": 256,
+  "measured_TG128_jobs": 0,
+  "declared_warmup_jobs": 0,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "verification": {
+    "passed": false,
+    "artifact_hashes_verified": 41,
+    "strong_sha256": "a70071270bfb99f91845c0b819ad181ff71b852bb8ff3e62f336fcff48d1f4d5",
+    "release_sha256": "9bfae1162a7015f83da88dafff6f9555f3bcb18b7ad39125c665a7f6343881dc",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false
+  },
+  "cause": "Frozen checker compared global GPU-start-timestamp order across parallel streams. Three phase fingerprints differ although all256phase geometry multisets and per-stream dispatch-order sequences are identical. Original failure stays1; new independent read-only stream-order qualification is separate.",
+  "mismatch_contexts": [
+    {
+      "context": 45056,
+      "different_fields": [
+        "decode_launches_sha256"
+      ]
+    },
+    {
+      "context": 81920,
+      "different_fields": [
+        "normalized_prefill_launches_sha256"
+      ]
+    },
+    {
+      "context": 124928,
+      "different_fields": [
+        "decode_launches_sha256"
+      ]
+    }
+  ],
+  "diagnostic_output_pair_mismatches": [],
+  "actual_new_calls": 4656,
+  "actual_loaded_images_match": true,
+  "selected_contexts": 97,
+  "selected_target_control_ns": 13285797209,
+  "selected_target_candidate_ns": 12934235490,
+  "selected_target_latency_delta_pct": -2.646146960318252,
+  "selected_target_faster_contexts": 97,
+  "source_and_numerical_kernels_unchanged": true,
+  "read_only_requalification": "r262-iq2-context-model256k-perf/retained-profile-proof.json",
+  "next": "Same binaries/input/envelope, separate frozen768job full256Kperformance-only scope. Reuse retained256diagnostic jobs; no diagnostic inference rerun.",
+  "no_owned_GPU_job": true,
+  "future_grant": false
+}

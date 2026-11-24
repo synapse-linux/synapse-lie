@@ -1,0 +1,18 @@
+{
+  "canonical_sha256": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+  "generated_sha256": "7967d2735629f73f901a4a883eccea6ec7e092941a4f3f3e12072fdf426e2d13",
+  "reverse_exact": true,
+  "original_numeric_expressions_preserved": true,
+  "feature_rows": 64,
+  "threads": 128,
+  "wave_size": 32,
+  "token_rows": 48,
+  "K_blocks_per_stage": 2,
+  "activation_fetch_slots": 3,
+  "static_LDS_source_bytes": 12416,
+  "actual_HIP_compilation": false,
+  "device_numerics_or_timing": false,
+  "production_default_changed": false,
+  "fixture_sha256": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+  "generated_fixture_sha256": "1c1604f8911294a1aa42812aff07e4abcaba33b39fabfa6f8764d2a442879147"
+}

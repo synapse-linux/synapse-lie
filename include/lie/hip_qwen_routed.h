@@ -10,6 +10,36 @@ extern "C" {
  * Graph users retain all borrowed buffers through completion. */
 bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_bindings *,
                          void *stream);
+#if defined(LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC
+/* Private raw-code temporal reuse; same original borrowed Q2 bindings/stream. */
+bool lie_hip_qwen_routed_code_reuse(const lie_qwen_routed_request *,
+                                   const lie_qwen_routed_bindings *, void *stream);
+#endif
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+/* Internal model/qualifier entry: native transport, seven live arguments. */
+bool lie_hip_qwen_routed_fixed_surface(const lie_qwen_routed_request *,
+                                       const lie_qwen_routed_bindings *, void *stream);
+#endif
+#if defined(LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC) && LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC
+/* Opt-in synthetic qualifier only, borrowed bindings/stream; no model selector. */
+bool lie_hip_qwen_routed_pair_load(const lie_qwen_routed_request *,
+                                   const lie_qwen_routed_bindings *, void *stream);
+#endif
+#if defined(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC) && LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
+/* Isolated dead-fragment-store qualifier; same borrowed original Q2 bindings. */
+bool lie_hip_qwen_routed_live_act(const lie_qwen_routed_request *,
+                                 const lie_qwen_routed_bindings *, void *stream);
+#endif
+#if defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC
+/* Private palette/fragment qualifier; original borrowed Q2 bindings and stream. */
+bool lie_hip_qwen_routed_half_fragment(const lie_qwen_routed_request *,
+                                      const lie_qwen_routed_bindings *, void *stream);
+#endif
+#if defined(LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC
+/* Borrowed original IQ2 pair bindings/stream; no model selector or wait. */
+bool lie_hip_qwen_routed_iq2_halfwave(const lie_qwen_routed_request *,
+                                     const lie_qwen_routed_bindings *, void *stream);
+#endif
 bool lie_hip_qwen_routed_scaled_pack(const float *input, void *half_output, float *inverse,
                                      uint32_t rows, uint32_t cols, void *stream);
 bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts, int32_t *bounds,

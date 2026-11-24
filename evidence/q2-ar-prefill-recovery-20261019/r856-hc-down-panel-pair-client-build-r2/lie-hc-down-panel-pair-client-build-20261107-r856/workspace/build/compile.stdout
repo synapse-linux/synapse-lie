@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/lie-hc-down-panel-pair-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/tools/qualification/capture-loaded-main.cpp.o
+[2/6] Building C object CMakeFiles/lie-hc-down-panel-pair-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/src/models/qwen_hc.c.o
+[3/6] Building C object CMakeFiles/lie-hc-down-panel-pair-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/src/models/qwen_hc_state.c.o
+[4/6] Building C object CMakeFiles/lie-hc-down-panel-pair-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/src/models/qwen_token_ops.c.o
+[5/6] Building HIP object CMakeFiles/lie-hc-down-panel-pair-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/tools/qualification/hc-down-panel-pair-gpu.cpp.o
+[6/6] Linking HIP executable lie-hc-down-panel-pair-qualify

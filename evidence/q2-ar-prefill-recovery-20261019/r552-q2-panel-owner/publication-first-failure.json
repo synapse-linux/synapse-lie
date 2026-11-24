@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Publication expected an older CTest summary literal; all seven named tests actually pass",
+  "tests_repeated": false
+}

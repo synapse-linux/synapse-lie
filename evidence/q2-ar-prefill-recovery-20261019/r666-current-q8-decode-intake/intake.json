@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "previous_goal_turn": "progress:R663-R665 GPU result and source committed827b29c8d",
+  "trace_intake_sha256": "03e16c995a31cdeab73b9f4b2c4dd7414d6cca7d0889989cd372403e5b360d75",
+  "diagnostic_decode_steps": 1,
+  "router_and_combine_calls_each": 48,
+  "target": {
+    "arm": "OFF",
+    "phase": "decode",
+    "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+    "short_name": "mul_mat_vec_q8_k_cooperative",
+    "family": "Q8 and small dense projection",
+    "calls": 48,
+    "calls_per_unit": 48.0,
+    "ms_per_unit": 8.775967,
+    "share_percent": 25.64029170791426,
+    "mean_us": 182.83264583333334,
+    "p95_us": 193.635,
+    "geometry": [
+      {
+        "values": [
+          64,
+          1,
+          1,
+          851968,
+          1,
+          1,
+          40,
+          128,
+          2560,
+          0
+        ],
+        "calls": 12
+      },
+      {
+        "values": [
+          64,
+          1,
+          1,
+          1048576,
+          1,
+          1,
+          40,
+          128,
+          2560,
+          0
+        ],
+        "calls": 36
+      }
+    ]
+  },
+  "shapes": [
+    {
+      "M": 13312,
+      "K": 2560,
+      "rows": 1,
+      "prefill": false,
+      "calls": 12,
+      "original_weight_bytes": 36208640,
+      "unique_input_bytes": 2880,
+      "output_bytes": 53248,
+      "logical_weight_code_requests": 34078720,
+      "logical_weight_scale_requests": 8519680,
+      "logical_input_code_requests": 34078720,
+      "logical_input_scale_requests": 8519680,
+      "LDS_allocation_per_CTA": 2560,
+      "source_LDS_write_bytes_per_CTA": 2560,
+      "source_LDS_read_bytes_per_CTA": 2560,
+      "original_F32_product_scale_pairs_per_CTA": 320
+    },
+    {
+      "M": 16384,
+      "K": 2560,
+      "rows": 1,
+      "prefill": false,
+      "calls": 36,
+      "original_weight_bytes": 44564480,
+      "unique_input_bytes": 2880,
+      "output_bytes": 65536,
+      "logical_weight_code_requests": 41943040,
+      "logical_weight_scale_requests": 10485760,
+      "logical_input_code_requests": 41943040,
+      "logical_input_scale_requests": 10485760,
+      "LDS_allocation_per_CTA": 2560,
+      "source_LDS_write_bytes_per_CTA": 2560,
+      "source_LDS_read_bytes_per_CTA": 2560,
+      "original_F32_product_scale_pairs_per_CTA": 320
+    }
+  ],
+  "total_unique_logical_weight_bytes": 2038824960,
+  "requested_unique_weight_GB_per_s": 232.31912335130707,
+  "vocabulary": {
+    "weight_bytes": 675430400,
+    "ms": 2.853125,
+    "requested_unique_weight_GB_per_s": 236.73354654983572
+  },
+  "requested_bytes_are_not_DRAM_counters": true,
+  "measured_physical_bandwidth_ceiling": false,
+  "bandwidth_bound_verdict": "UNVERIFIED",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "adapters/gufo-state/qwen-q8-k-cooperative-candidate-edits.json": "9173d1d62a9b966873ab55c708bbba9c68fcd815870c91837c897511088da232"
+  },
+  "historical_counterevidence": {
+    "Q8-K-ROW-PAIRS-COMPONENT.md": "55874a90508e9e91271794e7d4caaf5ca8a29924d8c35eec68f99fd097be60e6",
+    "Q8-K-PARALLEL-PAIRS-COMPONENT.md": "ca7b15f8ac5775d791ca822be3d0cf8c43c229260eda683c7f3a453519d6ef3e",
+    "Q8-COMPACT-SCALES-R438.md": "018133c07e024b47d72aa200053e21a6351e592fede0b010c7da33848e80278f",
+    "Q8-SCALE-PUBLICATION-R440.md": "67a3fce33cc648ed7c1e06b9283d84de5af6a818c0af69ecb9c8c98a219b7d65",
+    "Q8-LOCAL-OWNER-R485.md": "a4425624431716b40dc3dea3f5cbe6f2b7bc33f0bc08500a7fd6928e87e5576c",
+    "Q8-AR-WEIGHT-ADDRESS-R605.md": "740600c8e9c1dff6c43c02fbb219dcbdbd3405a6c250f79d95f948f10c64faa7"
+  },
+  "distinct_hypothesis": "Interleave the original F32 product/scale pair in an aligned float2 LDS slot; inspect actual write/read64 before any GPU qualification",
+  "unchanged_axes": [
+    "AoS Q8_0/Q8_1",
+    "original global reads",
+    "two-wave ownership",
+    "64threads",
+    "oneCTA/output",
+    "2560LDSbytes",
+    "oneCTAbarrier",
+    "ordered ten FMA updates",
+    "native wave butterfly"
+  ],
+  "old_negative_variants_not_retested": true,
+  "normal_R654_unchanged": true,
+  "MTP_paused": true,
+  "future_grant": false
+}

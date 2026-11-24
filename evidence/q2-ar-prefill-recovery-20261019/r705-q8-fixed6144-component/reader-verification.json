@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "negative_controls": 19,
+  "synthetic_full_rows_FP64": 53760,
+  "source_sha256": {
+    "tools/qualification/review-q8-fixed6144.py": "76d21ddfd58cd4c2f751e12f0952268a8acba54d824a618d25e72108384b6901",
+    "tools/qualification/test-q8-fixed6144-review.py": "05e3c0cef26f5af57f7b1e0473b32480a97508cac89667902b4d956d8e6ccb47"
+  }
+}

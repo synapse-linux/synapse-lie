@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "read_only": true,
+  "new_GPU_work": false,
+  "source_sha256": {
+    "mini/terminal_bench.py": "97e9aee2acd21e5b69f2641dfe96938be497b3a00262d3abf28f4f2ead9c4cc6",
+    "harbor/llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "harbor/llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+    "harbor/environments/docker/docker.py": "8afcb733fac3ff9d0df0d7e4c6c0583a59ae6c0df0be196094157af36c8ee22d",
+    "harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "harbor/agents/terminus_2/tmux_session.py": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976"
+  },
+  "config_sha256": "ff161d2c83919de2deb787185fa880b53c75d73cdb8ae13f9576545ca9395838",
+  "task_files": [
+    {
+      "path": "runner-meta.json",
+      "bytes": 3992
+    },
+    {
+      "path": "harbor-console.log",
+      "bytes": 0
+    },
+    {
+      "path": "job.log",
+      "bytes": 31087
+    },
+    {
+      "path": "config.json",
+      "bytes": 1114
+    },
+    {
+      "path": "lock.json",
+      "bytes": 2551
+    },
+    {
+      "path": "result.json",
+      "bytes": 547
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/lock.json",
+      "bytes": 1453
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/trial.log",
+      "bytes": 11558
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/config.json",
+      "bytes": 1034
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/agent/terminus_2.pane",
+      "bytes": 30327
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/agent/recording.cast",
+      "bytes": 61004
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/agent/trajectory.json",
+      "bytes": 122839
+    }
+  ]
+}

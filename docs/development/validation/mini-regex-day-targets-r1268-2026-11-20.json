@@ -1,0 +1,230 @@
+{
+  "schema": "lie.mini.regex-day-targets.v1",
+  "run": "halo-q2-regex-day-targets-20261119-r1268",
+  "plan_sha256": "216b9b51bb744eb0fa957c6e6b9e4d66a04ddab3fad90bd96d80a1aec5df91ba",
+  "admission_utc": "2026-11-20T14:06:00.966950Z",
+  "release_utc": "2026-11-20T14:14:29.230920Z",
+  "method": "Rebuild the two recorded physical prefixes with the Q2 model. An independent cold reconstruction reproduced each complete 248320-score F32 row. Apply the request sampler on CPU to those rows with the original final 64 history tokens. Report probabilities after temperature 1, top-k 20 and top-p 0.95.",
+  "role_to_original_run": {
+    "previous": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+    "earlier_medium": "halo-q2-mini-length8-full-20261114-r1094"
+  },
+  "physical_input_tokens": {
+    "previous": 5471,
+    "earlier_medium": 9014
+  },
+  "token_ids": {
+    "zero": 15,
+    "one": 16
+  },
+  "profiles": {
+    "disabled": {
+      "dry_multiplier": 0
+    },
+    "earlier": {
+      "dry_multiplier": 1,
+      "dry_allowed_length": 8
+    },
+    "selected": {
+      "dry_multiplier": 5.359375,
+      "dry_allowed_length": 11
+    },
+    "common": {
+      "dry_base": 1.75,
+      "dry_history": 64,
+      "breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    }
+  },
+  "profile_replay": {
+    "previous": {
+      "row_sha256": "450354e096d3a4607753e89328f3d3441eba2cc762d1aef073ae214c8f0bf3ac",
+      "observed_next_id": 16,
+      "raw_zero_minus_one": 8.38870620727539,
+      "profiles": {
+        "disabled": {
+          "adjusted_zero_minus_one": 8.38870620727539,
+          "zero_probability": 1,
+          "one_probability": 0,
+          "retained_tokens": 1
+        },
+        "earlier": {
+          "adjusted_zero_minus_one": -0.9902000427246094,
+          "zero_probability": 0.0671539988389923,
+          "one_probability": 0.1807633134007506,
+          "retained_tokens": 9
+        },
+        "selected": {
+          "adjusted_zero_minus_one": -0.9902000427246094,
+          "zero_probability": 0.0671539988389923,
+          "one_probability": 0.1807633134007506,
+          "retained_tokens": 9
+        }
+      }
+    },
+    "earlier_medium": {
+      "row_sha256": "86253031f1931336ffcd21f5dc34bc8c5a0b6e5acf113c3b43ada7aa63b78369",
+      "observed_next_id": 15,
+      "raw_zero_minus_one": 12.473660469055176,
+      "profiles": {
+        "disabled": {
+          "adjusted_zero_minus_one": 12.473660469055176,
+          "zero_probability": 1,
+          "one_probability": 0,
+          "retained_tokens": 1
+        },
+        "earlier": {
+          "adjusted_zero_minus_one": 10.723660469055176,
+          "zero_probability": 1,
+          "one_probability": 0,
+          "retained_tokens": 1
+        },
+        "selected": {
+          "adjusted_zero_minus_one": 12.473660469055176,
+          "zero_probability": 1,
+          "one_probability": 0,
+          "retained_tokens": 1
+        }
+      }
+    }
+  },
+  "breaker_comparison": {
+    "order": [
+      "selected",
+      "selected with additional [ breaker"
+    ],
+    "rows": [
+      {
+        "role": "previous",
+        "row_sha256": "450354e096d3a4607753e89328f3d3441eba2cc762d1aef073ae214c8f0bf3ac",
+        "changed_adjusted_logits": 1,
+        "retained_distributions_equal": false,
+        "stop_probability": [
+          0,
+          0
+        ],
+        "zero_minus_one_adjusted_logits": [
+          -0.9902000427246094,
+          8.38870620727539
+        ],
+        "zero_probability": [
+          0.0671539988389923,
+          1
+        ],
+        "one_probability": [
+          0.1807633134007506,
+          0
+        ]
+      },
+      {
+        "role": "earlier_medium",
+        "row_sha256": "86253031f1931336ffcd21f5dc34bc8c5a0b6e5acf113c3b43ada7aa63b78369",
+        "changed_adjusted_logits": 0,
+        "retained_distributions_equal": true,
+        "stop_probability": [
+          0,
+          0
+        ],
+        "zero_minus_one_adjusted_logits": [
+          12.473660469055176,
+          12.473660469055176
+        ],
+        "zero_probability": [
+          1,
+          1
+        ],
+        "one_probability": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "calendar_counterfactual": {
+    "method": "Take the archived first selected expression. Independently replace either or both occurrences of [12][1-9] with [12][0-9]. For each variant, use the same broadcast IP and each of the days 00 through 32 in the twelve months of 2024. Recheck the nine expected dates from the 25-line original verifier input.",
+    "variants": {
+      "saved": {
+        "changed_zero_based_offsets": [],
+        "pattern_sha256": "2596700367aabe4bafd697f372f114a835a2370692d5a995e11f740f81a8357e",
+        "valid_dates_matched": 358,
+        "false_positives": 0,
+        "dates_missed": [
+          "2024-04-10",
+          "2024-04-20",
+          "2024-06-10",
+          "2024-06-20",
+          "2024-09-10",
+          "2024-09-20",
+          "2024-11-10",
+          "2024-11-20"
+        ],
+        "original_fixture_matches": 9
+      },
+      "first_copy_only": {
+        "changed_zero_based_offsets": [
+          355
+        ],
+        "pattern_sha256": "5de2947e6c16821142858b552ea0e4fbb98014ff234efd6bd95f16b7318c852e",
+        "valid_dates_matched": 366,
+        "false_positives": 0,
+        "dates_missed": [],
+        "original_fixture_matches": 9
+      },
+      "second_copy_only": {
+        "changed_zero_based_offsets": [
+          513
+        ],
+        "pattern_sha256": "a398a257d870dcc15febb9f72534ff3e711f2f2e2a5972ef534744168a55f238",
+        "valid_dates_matched": 358,
+        "false_positives": 0,
+        "dates_missed": [
+          "2024-04-10",
+          "2024-04-20",
+          "2024-06-10",
+          "2024-06-20",
+          "2024-09-10",
+          "2024-09-20",
+          "2024-11-10",
+          "2024-11-20"
+        ],
+        "original_fixture_matches": 9
+      },
+      "both_copies": {
+        "changed_zero_based_offsets": [
+          355,
+          513
+        ],
+        "pattern_sha256": "e029725d6a5afd79ea8742374595c4fc756ebea15c010ed989595ccab8b79c1e",
+        "valid_dates_matched": 366,
+        "false_positives": 0,
+        "dates_missed": [],
+        "original_fixture_matches": 9
+      }
+    }
+  },
+  "limits": [
+    "The original live sampler state and draw were not recorded. The replay quantifies the policy effect on a fixed prefix.",
+    "This window did not rerun the Mini task or measure latency. The separately scored failed repeat used a different day range and had no DRY deduction at that decision."
+  ],
+  "closure": {
+    "strong_sha256": "efb22a31856e33972b39b0803c780087461c3576e0b9747808cc2e0809e30ede",
+    "release_sha256": "694422fc2e02143b18589a18778c2522bb9ed1ac33ce5c27779d432454b37762",
+    "external_exit_code": 0,
+    "retirement_scans": 2,
+    "preflight_exit_code": 0,
+    "workload_exit_code": 0,
+    "review_exit_code": 0,
+    "collection_files_verified": 588,
+    "receipt_and_script_sha256": {
+      "interpret-day.py": "197a6026bf4749ca757961b098ed967d7d09f7390ec386382fae316c3f61b927",
+      "rows.py": "e01f9ebbdb604a05685e55ce61546127a1b0dcd911b11a515190ca0e9324d366",
+      "calendar-audit.py": "14e4ece4b47f9e51d816efdb7837bfd06f550d4bda64ebc4291c009c5a7a9951",
+      "independent-review.json": "83b1f8c1167cc325e2b4e1809414e9253d780f71d1698209ff7c3216bce61cdc",
+      "external-check.json": "f9ed875a4ce52a587901506e60043a7cb05668a8a07b194b88460986f26bb695",
+      "collection-manifest.json": "e0ab493c6170e5ffe2061676156fc348e2e9a0a595b5cc71f735bbe855f91f11"
+    }
+  }
+}

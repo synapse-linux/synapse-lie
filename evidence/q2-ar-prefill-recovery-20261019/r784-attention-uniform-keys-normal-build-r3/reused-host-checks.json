@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "previous_checks_sha256": "c138996d6cab81f758a326d619f94960e1f664c7ca55a742631dc23b87643dcd",
+  "actual_programs_reused": 14,
+  "only_source_delta": "canonical sibling header include directory",
+  "corrected_cmake_sha256": "30aaea8e5bb88914f241c036f516e84bce8ecd932e7bbb929e02ca89860dee88",
+  "old_cmake_exact_inverse": true,
+  "unaffected_host_sources_exact": true,
+  "no_new_host_execution_claim": true
+}

@@ -1,0 +1,34 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "schema": "lie.indexer-word-native-ABI.v1",
+  "native_image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+  "native_function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+  "native_notes": {
+    "fields": {
+      ".name": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+      ".group_segment_fixed_size": 17456,
+      ".kernarg_segment_align": 8,
+      ".kernarg_segment_size": 304,
+      ".max_flat_workgroup_size": 1024,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 32,
+      ".sgpr_spill_count": 0,
+      ".uniform_work_group_size": 1,
+      ".vgpr_count": 45,
+      ".vgpr_spill_count": 0,
+      ".wavefront_size": 32,
+      ".workgroup_processor_mode": 1,
+      ".uses_dynamic_stack": false,
+      ".symbol": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj.kd"
+    },
+    "complete_selected_block": "      - .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n      - .offset:         24\n        .size:           4\n        .value_kind:     by_value\n      - .offset:         28\n        .size:           4\n        .value_kind:     by_value\n      - .offset:         32\n        .size:           4\n        .value_kind:     by_value\n      - .offset:         36\n        .size:           4\n        .value_kind:     by_value\n      - .offset:         40\n        .size:           4\n        .value_kind:     by_value\n      - .offset:         48\n        .size:           4\n        .value_kind:     hidden_block_count_x\n      - .offset:         52\n        .size:           4\n        .value_kind:     hidden_block_count_y\n      - .offset:         56\n        .size:           4\n        .value_kind:     hidden_block_count_z\n      - .offset:         60\n        .size:           2\n        .value_kind:     hidden_group_size_x\n      - .offset:         62\n        .size:           2\n        .value_kind:     hidden_group_size_y\n      - .offset:         64\n        .size:           2\n        .value_kind:     hidden_group_size_z\n      - .offset:         66\n        .size:           2\n        .value_kind:     hidden_remainder_x\n      - .offset:         68\n        .size:           2\n        .value_kind:     hidden_remainder_y\n      - .offset:         70\n        .size:           2\n        .value_kind:     hidden_remainder_z\n      - .offset:         88\n        .size:           8\n        .value_kind:     hidden_global_offset_x\n      - .offset:         96\n        .size:           8\n        .value_kind:     hidden_global_offset_y\n      - .offset:         104\n        .size:           8\n        .value_kind:     hidden_global_offset_z\n      - .offset:         112\n        .size:           2\n        .value_kind:     hidden_grid_dims\n    .group_segment_fixed_size: 17456\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 304\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 1024\n    .name:           _ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj\n    .private_segment_fixed_size: 0\n    .sgpr_count:     32\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     45\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 1",
+    "kernel_count": 4,
+    "target": "amdgcn-amd-amdhsa--gfx1151",
+    "family_ABI_validated": false
+  },
+  "native_descriptor_hex": "30440000000000003001000000000000c0340000000000000000000000000000000000000000000000000000000300000500afe0840000000804000000000000",
+  "original_metadata_source": "evidence/q2-ar-prefill-recovery-20261019/r824-indexer-word-mark-preparation/native-metadata.stdout",
+  "original_metadata_sha256": "be2ae5f25b46665b41137a506971274ac1325791036047799be374d24d776e1a",
+  "derived_from_retained_R826": true,
+  "GPU_used": false
+}

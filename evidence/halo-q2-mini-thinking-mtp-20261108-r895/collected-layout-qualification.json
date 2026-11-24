@@ -1,0 +1,38 @@
+{
+  "schema": "lie.thinking-comparison-collected-layout.v1",
+  "passed": true,
+  "CPU_unit_methods": 5,
+  "positive_complete_19_task_fixture": true,
+  "fixture_is_synthetic_not_GPU_or_native_task_evidence": true,
+  "rehashed_semantic_refusals": [
+    "local_argv_in_remote_session",
+    "changed_original_Mini_source",
+    "changed_saved_binary"
+  ],
+  "original_row_setup_refusals": 19,
+  "only_reporting_and_test_sources_changed": true,
+  "running_thinking_controller_inputs_unchanged": true,
+  "old_reader_replay_performed": false,
+  "new_model_or_GPU_request": false,
+  "original_harness_or_server_changed": false,
+  "actual_ON_results_still_pending": true,
+  "source_sha256": {
+    "tools/qualification/mini_thinking_comparison.py": "11820eae62513b4a703b2a955705d75ff7cc8235f20e4bd3f491da67c351a47f",
+    "tools/qualification/mini_thinking_collection_fixture.py": "8789bbc50625b5e19edf943562ca83f66454bcb151e28e0d8e740929195fdffc",
+    "tools/qualification/test-mini-thinking-comparison.py": "91d7fa74e32c76f2d31cc0679a3a8c8f744f009ff5e682720bf2db8aa14030b8",
+    "tools/qualification/mini_combined_report.py": "984484d3dd2bba12a5dd73dc7073097912c24ef6d201cfd71e9d035d093d8ec2"
+  },
+  "actual_controls": {
+    "collected-layout-controls-thermal": {
+      "result_sha256": "b2c41c8e8fdc935e2ea37a5db8c1d732a113be74dcff572c9d64d540721f955a",
+      "actual_exit_code": 0,
+      "peak_c": 53.125
+    },
+    "collected-layout-semantic-controls-thermal": {
+      "result_sha256": "11712c89034a67a94e167eb5e34a607f4a5ab0401adc5e271e8899251f05cd00",
+      "actual_exit_code": 0,
+      "peak_c": 51.75
+    }
+  },
+  "future_grant": false
+}

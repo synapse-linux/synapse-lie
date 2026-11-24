@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "commands": [
+    {
+      "label": "transport",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/test-build-method.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "capsule-inputs",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs/tools/qualification/q8-generic-cu-build.py",
+        "--root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs",
+        "--check-inputs"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "driver",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs/tools/qualification/test-q8-generic-cu-build.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "prior_failure_reproduced": true,
+  "original_failed_build_artifacts_verified": 122,
+  "hypothesized_strict_standard_command_replay_passed": true,
+  "actual_new_CMake_configuration": false,
+  "actual_new_HIP_compile": false,
+  "compile_guard_unchanged": true,
+  "numerical_sources_unchanged": true,
+  "preparation_sha256": "98f95bf57a303fd9f816c4e5ff220b3527ddd4456d9dc822563a9d9f0c3de44c",
+  "new_GPU_work": false,
+  "model_inference": false,
+  "future_grant": false
+}

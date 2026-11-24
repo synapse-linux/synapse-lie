@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "parent_sha256": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+  "original_injection_suffix_unchanged": true,
+  "source_reversible": true,
+  "edits": [
+    {
+      "before": "  const unsigned h = blockIdx.x * kWaves + wave;\n  float acc[kStreams]{};\n#pragma unroll\n  for (unsigned step = 0; step < 3; ++step) {\n    if (step == 2 && lane >= 16)\n      continue;\n    const unsigned i = step * 128 + lane * 4;\n    const float4 x = *reinterpret_cast<const float4*>(lo + i);\n#pragma unroll\n    for (unsigned s = 0; s < kStreams; ++s) {\n      const __half* row = w + std::size_t(s * kHidden + h) * kRank;\n      const uint2 packed = *reinterpret_cast<const uint2*>(row + i);\n      const __half2 a = __builtin_bit_cast(__half2, packed.x);\n      const __half2 b = __builtin_bit_cast(__half2, packed.y);\n      acc[s] = __fmaf_rn(__half2float(__low2half(a)), x.x, acc[s]);\n      acc[s] = __fmaf_rn(__half2float(__high2half(a)), x.y, acc[s]);\n      acc[s] = __fmaf_rn(__half2float(__low2half(b)), x.z, acc[s]);\n      acc[s] = __fmaf_rn(__half2float(__high2half(b)), x.w, acc[s]);\n    }\n  }\n#pragma unroll\n  for (unsigned s = 0; s < kStreams; ++s)\n    acc[s] = WaveSum(acc[s]);\n",
+      "after": "  lie_hcu_subwave_map map{};\n  if (!lie_hcu_subwave_map_make(blockIdx.x, threadIdx.x, &map)) return;\n  const unsigned h = map.hidden;\n  float low[kStreams]{}, high[kStreams]{};\n#pragma unroll\n  for (unsigned step = 0; step < 3; ++step) {\n    const unsigned i = step * 128 + map.low_lane * 4;\n    const float4 xlo = *reinterpret_cast<const float4*>(lo + i);\n    float4 xhi{};\n    if (step < 2) xhi = *reinterpret_cast<const float4*>(lo + i + 64);\n#pragma unroll\n    for (unsigned s = 0; s < kStreams; ++s) {\n      const __half* row = w + std::size_t(s * kHidden + h) * kRank;\n      const uint2 packed = *reinterpret_cast<const uint2*>(row + i);\n      const __half2 a = __builtin_bit_cast(__half2, packed.x);\n      const __half2 b = __builtin_bit_cast(__half2, packed.y);\n      low[s] = __fmaf_rn(__half2float(__low2half(a)), xlo.x, low[s]);\n      low[s] = __fmaf_rn(__half2float(__high2half(a)), xlo.y, low[s]);\n      low[s] = __fmaf_rn(__half2float(__low2half(b)), xlo.z, low[s]);\n      low[s] = __fmaf_rn(__half2float(__high2half(b)), xlo.w, low[s]);\n      if (step < 2) {\n        const uint2 peer = *reinterpret_cast<const uint2*>(row + i + 64);\n        const __half2 c = __builtin_bit_cast(__half2, peer.x);\n        const __half2 d = __builtin_bit_cast(__half2, peer.y);\n        high[s] = __fmaf_rn(__half2float(__low2half(c)), xhi.x, high[s]);\n        high[s] = __fmaf_rn(__half2float(__high2half(c)), xhi.y, high[s]);\n        high[s] = __fmaf_rn(__half2float(__low2half(d)), xhi.z, high[s]);\n        high[s] = __fmaf_rn(__half2float(__high2half(d)), xhi.w, high[s]);\n      }\n    }\n  }\n  float acc[kStreams]{};\n#pragma unroll\n  for (unsigned s = 0; s < kStreams; ++s) {\n    // Exactly the native lower lane's first XOR16 add, then XOR8..1.\n    float value = __fadd_rn(low[s], high[s]);\n#pragma unroll\n    for (unsigned offset = 8; offset; offset >>= 1U)\n      value = __fadd_rn(value, __shfl_xor(value, offset, 16));\n    acc[s] = value;\n  }\n"
+    },
+    {
+      "before": "float* mixed, float* inject, float* gates) {",
+      "after": "float* mixed, float* inject, float* gates) {\n#pragma clang fp reassociate(off)"
+    },
+    {
+      "before": "  if (lane == 0) {",
+      "after": "  if (map.store_owner) {"
+    },
+    {
+      "before": "HcScalarUpMixKernel",
+      "after": "HcSubwaveUpMixKernel"
+    }
+  ],
+  "GPU_used": false,
+  "numerical_or_performance_qualification": false
+}

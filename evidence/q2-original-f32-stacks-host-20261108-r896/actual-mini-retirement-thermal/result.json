@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import hashlib,json,sys\nfrom pathlib import Path\nR=Path.cwd()\nQ=R/'tools/qualification'\nsys.path.insert(0,str(Q))\nimport mini_thinking_retirement as retirement\nassert hashlib.sha256((Q/'mini_thinking_retirement.py').read_bytes()).hexdigest()=='097c2a64e26978e0f1fdd46e53454edd2971f180bbbb7647383c796d58fd3cf1'\nresult=retirement.bind_collected(R/'evidence/halo-q2-mini-thinking-mtp-20261108-r895')\nassert result['original_tasks']==19 and result['reward_one']==18 and result['native_exceptions']==0\nassert result['native_failures_preserved'] and not result['quality_promoted'] and not result['future_grant']\nassert result['final_comparison_sha256']=='226c8474379e4673295fdd87a09221c3dd4b619316610d2ca59f3faf206d6765'\ntarget=R/'evidence/q2-original-f32-stacks-host-20261108-r896/actual-mini-predecessor.json'\nwith target.open('x')as f:json.dump(result,f,indent=2);f.write('\\n')\nprint(json.dumps(dict(passed=True,original_tasks=result['original_tasks'],reward_one=result['reward_one'],native_exceptions=result['native_exceptions'],projection_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),read_only_native_verification=True,remote_action=False,admitted=False,new_GPU_work=False,future_grant=False)))\n"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 76.0
+  },
+  "elapsed_s": 1.1784032710129395
+}

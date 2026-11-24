@@ -1,0 +1,43 @@
+{
+  "method": "Checked every committed output prefix, including the draw for end of turn. The proposed DRY history extension requires a preceding disjoint 16-token match within 256 reasoning IDs.",
+  "gate_source_sha256": "fd08bd64ffd09684d5d49ad26b8a54101c796a557a4422b1f9fd15735da2e9c9",
+  "rows": [
+    {
+      "task": "build-cython-ext",
+      "turn": 36,
+      "reasoning_ids": 62,
+      "checked_positions": 63,
+      "eligible_before_output": 0,
+      "eligible_at_end_of_turn": false,
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c",
+      "witness_sha256": "74a52dfecafb0dbec78eb96dd7766e8eb95a3ee360a84d338e8d20836881f9de",
+      "output_ids_sha256": "4d9de2afa1fa10736d182e51c403c2a40c97ac7020ad244a40cc5ff51c7a7b06"
+    },
+    {
+      "task": "nginx-request-logging",
+      "turn": 3,
+      "reasoning_ids": 40,
+      "checked_positions": 41,
+      "eligible_before_output": 0,
+      "eligible_at_end_of_turn": false,
+      "strong_sha256": "945407e83f1b2bc6261161374b7dbec7dce0a2960150070773ba22dc1cd837eb",
+      "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "witness_sha256": "1caac70c0c9535bcfc81c3a53298b95bba9db23ae5404be68bbaad50c3767573",
+      "output_ids_sha256": "8e51736e3fb5d99e80e8290fad03ac0bd81fe999edd7dbc92d4995109302e52b"
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "turn": 8,
+      "reasoning_ids": 192,
+      "checked_positions": 193,
+      "eligible_before_output": 0,
+      "eligible_at_end_of_turn": false,
+      "strong_sha256": "55a4955f43eaee19c56b09793fb280565727980fdaa14224c7a352942c5a2442",
+      "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "witness_sha256": "75bad7f53dea46f33764edd1a0e6d4d4346826eabe1e1671f13bf51ef6eddaf6",
+      "output_ids_sha256": "3d6d1e53568c135e8e781971bc7b9617d1f247692d32ec089b8be1979ddb5397"
+    }
+  ],
+  "conclusion": "The proposed history trigger remained inactive at all 297 draws on the three recorded empty replies. The experiment does not measure rejected MTP-draft branches or alternative generations."
+}

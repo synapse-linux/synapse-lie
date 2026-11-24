@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "GPU_used": false,
+  "plan_sha256": "1d644cdced2267d8115b03b3d78ad2a8c17017cbbbaeb315ea27cf8958874936",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/build-review.py\", line 47, in <module>\n    result.update(check(root))\n                  ~~~~~^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/build-review.py\", line 29, in check\n    assert re.search(r'100% tests passed, 0 tests failed out of\\s+5\\b', (workspace / 'command-2.stdout').read_text())\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

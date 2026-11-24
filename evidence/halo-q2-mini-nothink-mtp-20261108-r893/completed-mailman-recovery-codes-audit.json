@@ -1,0 +1,586 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "20808f9d79b51c42b8836cb68446230162d0383dd761aa07205ab8b219cfcd8a",
+  "sent_source_sha256": "4a64c3946f8fbcc342a583fe463fb43a69c2128d01f4733b5f90bed0402345d2",
+  "previous_audit_sha256": "210595ffd5f7dff1352548a01a4007bc90205d9ce4f83869fce2602282158a72",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T10:56:33.313218+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "mailman",
+    "native_result_sha256": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+    "native_log_sha256": "5f3737c94cb13f85c1af0029dae16ae428cff78ec741ea2f9f5268095b52c554",
+    "native_trajectory_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc",
+    "recovery_error_literals": {
+      "full_summary_failed": {
+        "log_lines": 100,
+        "reported_code_literals": {},
+        "reported_status_literals": {},
+        "exception_type_literals": {},
+        "payload_fingerprint_counts": [
+          {
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+            "count": 100
+          }
+        ],
+        "markers_not_distinct_requests": true
+      },
+      "fallback_chat_failed": {
+        "log_lines": 100,
+        "reported_code_literals": {},
+        "reported_status_literals": {},
+        "exception_type_literals": {},
+        "payload_fingerprint_counts": [
+          {
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+            "count": 100
+          }
+        ],
+        "markers_not_distinct_requests": true
+      }
+    },
+    "public_sources": {
+      "agents/terminus_2/terminus_2.py": {
+        "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "methods": [
+          {
+            "name": "_query_llm",
+            "first_line": 995,
+            "last_line": 1155,
+            "public_source": [
+              {
+                "line": 1014,
+                "text": "        except ContextLengthExceededError:"
+              },
+              {
+                "line": 1015,
+                "text": "            # First, we check whether we want to summarize or not"
+              },
+              {
+                "line": 1016,
+                "text": "            if not self._enable_summarize:"
+              },
+              {
+                "line": 1017,
+                "text": "                self.logger.debug(\"Context length exceeded and summarization is OFF.\")"
+              },
+              {
+                "line": 1018,
+                "text": "                raise"
+              },
+              {
+                "line": 1019,
+                "text": ""
+              },
+              {
+                "line": 1020,
+                "text": "            self.logger.debug(\"Context length exceeded. Using fallback summarization.\")"
+              },
+              {
+                "line": 1021,
+                "text": ""
+              },
+              {
+                "line": 1022,
+                "text": "            if session is None:"
+              },
+              {
+                "line": 1023,
+                "text": "                raise RuntimeError(\"Cannot handle context length error without session\")"
+              },
+              {
+                "line": 1024,
+                "text": ""
+              },
+              {
+                "line": 1025,
+                "text": "            self._unwind_messages_to_free_tokens(chat, target_free_tokens=4000)"
+              },
+              {
+                "line": 1026,
+                "text": ""
+              },
+              {
+                "line": 1027,
+                "text": "            summary_prompt = None"
+              },
+              {
+                "line": 1028,
+                "text": "            # Fallback 1: Try full summary"
+              },
+              {
+                "line": 1029,
+                "text": "            try:"
+              },
+              {
+                "line": 1030,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Attempting full summary\")"
+              },
+              {
+                "line": 1031,
+                "text": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+              },
+              {
+                "line": 1032,
+                "text": "                    chat, original_instruction, session"
+              },
+              {
+                "line": 1033,
+                "text": "                )"
+              },
+              {
+                "line": 1034,
+                "text": "                # Store subagent_refs to include in the trajectory"
+              },
+              {
+                "line": 1035,
+                "text": "                self._pending_subagent_refs = subagent_trajectory_refs"
+              },
+              {
+                "line": 1036,
+                "text": "                # Store handoff prompt to add as a user step"
+              },
+              {
+                "line": 1037,
+                "text": "                self._pending_handoff_prompt = summary_prompt"
+              },
+              {
+                "line": 1038,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Full summary succeeded\")"
+              },
+              {
+                "line": 1039,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 1040,
+                "text": "                self.logger.debug(f\"SUMMARIZATION: Full summary failed: {e}\")"
+              },
+              {
+                "line": 1041,
+                "text": ""
+              },
+              {
+                "line": 1042,
+                "text": "            # Fallback 2: Try short summary"
+              },
+              {
+                "line": 1043,
+                "text": "            if summary_prompt is None:"
+              },
+              {
+                "line": 1044,
+                "text": "                try:"
+              },
+              {
+                "line": 1045,
+                "text": "                    self.logger.debug(\"SUMMARIZATION: Attempting short summary\")"
+              },
+              {
+                "line": 1046,
+                "text": "                    current_screen = await session.capture_pane(capture_entire=False)"
+              },
+              {
+                "line": 1047,
+                "text": "                    limited_screen = current_screen[-1000:] if current_screen else \"\""
+              },
+              {
+                "line": 1048,
+                "text": ""
+              },
+              {
+                "line": 1049,
+                "text": "                    short_prompt = f\"Briefly continue this task: {original_instruction}\\n\\nCurrent state: {limited_screen}\\n\\nNext steps (2-3 sentences):\""
+              },
+              {
+                "line": 1050,
+                "text": ""
+              },
+              {
+                "line": 1051,
+                "text": "                    short_llm_response: LLMResponse = await self._llm.call("
+              },
+              {
+                "line": 1052,
+                "text": "                        prompt=short_prompt,"
+              },
+              {
+                "line": 1053,
+                "text": "                        **self._llm_call_kwargs,"
+              },
+              {
+                "line": 1054,
+                "text": "                    )"
+              },
+              {
+                "line": 1055,
+                "text": "                    summary_prompt = f\"{original_instruction}\\n\\nSummary: {short_llm_response.content}\""
+              },
+              {
+                "line": 1056,
+                "text": "                    self.logger.debug(\"SUMMARIZATION: Short summary succeeded\")"
+              },
+              {
+                "line": 1057,
+                "text": "                except Exception as e:"
+              },
+              {
+                "line": 1058,
+                "text": "                    self.logger.error(f\"SUMMARIZATION: Short summary failed: {e}\")"
+              },
+              {
+                "line": 1059,
+                "text": ""
+              },
+              {
+                "line": 1060,
+                "text": "            # Fallback 3: Ultimate fallback (no LLM calls)"
+              },
+              {
+                "line": 1061,
+                "text": "            if summary_prompt is None:"
+              },
+              {
+                "line": 1062,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Using ultimate fallback\")"
+              },
+              {
+                "line": 1063,
+                "text": "                current_screen = await session.capture_pane(capture_entire=False)"
+              },
+              {
+                "line": 1064,
+                "text": "                limited_screen = current_screen[-1000:] if current_screen else \"\""
+              },
+              {
+                "line": 1065,
+                "text": "                summary_prompt = ("
+              },
+              {
+                "line": 1066,
+                "text": "                    f\"{original_instruction}\\n\\nCurrent state: {limited_screen}\""
+              },
+              {
+                "line": 1067,
+                "text": "                )"
+              },
+              {
+                "line": 1068,
+                "text": ""
+              },
+              {
+                "line": 1069,
+                "text": "            try:"
+              },
+              {
+                "line": 1070,
+                "text": "                start_time = time.time()"
+              },
+              {
+                "line": 1071,
+                "text": "                llm_response = await chat.chat("
+              },
+              {
+                "line": 1072,
+                "text": "                    summary_prompt,"
+              },
+              {
+                "line": 1073,
+                "text": "                    **self._llm_call_kwargs,"
+              },
+              {
+                "line": 1074,
+                "text": "                )"
+              },
+              {
+                "line": 1075,
+                "text": "                end_time = time.time()"
+              },
+              {
+                "line": 1076,
+                "text": "                request_time_ms = (end_time - start_time) * 1000"
+              },
+              {
+                "line": 1077,
+                "text": "                self._api_request_times.append(request_time_ms)"
+              },
+              {
+                "line": 1078,
+                "text": ""
+              },
+              {
+                "line": 1079,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 1080,
+                "text": "                self.logger.error(f\"Even fallback chat failed: {e}\")"
+              },
+              {
+                "line": 1081,
+                "text": "                llm_response = LLMResponse("
+              },
+              {
+                "line": 1082,
+                "text": "                    content=\"Technical difficulties. Please continue with the task.\""
+              },
+              {
+                "line": 1083,
+                "text": "                )"
+              },
+              {
+                "line": 1084,
+                "text": ""
+              }
+            ]
+          }
+        ]
+      },
+      "llms/chat.py": {
+        "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "methods": [
+          {
+            "name": "chat",
+            "first_line": 83,
+            "last_line": 123,
+            "public_source": [
+              {
+                "line": 83,
+                "text": "    async def chat("
+              },
+              {
+                "line": 84,
+                "text": "        self,"
+              },
+              {
+                "line": 85,
+                "text": "        prompt: str,"
+              },
+              {
+                "line": 86,
+                "text": "        logging_path: Path | None = None,"
+              },
+              {
+                "line": 87,
+                "text": "        **kwargs,"
+              },
+              {
+                "line": 88,
+                "text": "    ) -> LLMResponse:"
+              },
+              {
+                "line": 89,
+                "text": "        llm_response: LLMResponse = await self._model.call("
+              },
+              {
+                "line": 90,
+                "text": "            prompt=prompt,"
+              },
+              {
+                "line": 91,
+                "text": "            message_history=self._messages,"
+              },
+              {
+                "line": 92,
+                "text": "            logging_path=logging_path,"
+              },
+              {
+                "line": 93,
+                "text": "            previous_response_id=self._last_response_id,"
+              },
+              {
+                "line": 94,
+                "text": "            **kwargs,"
+              },
+              {
+                "line": 95,
+                "text": "        )"
+              },
+              {
+                "line": 96,
+                "text": ""
+              },
+              {
+                "line": 97,
+                "text": "        # Track response chain for Responses API"
+              },
+              {
+                "line": 98,
+                "text": "        if llm_response.response_id is not None:"
+              },
+              {
+                "line": 99,
+                "text": "            self._last_response_id = llm_response.response_id"
+              },
+              {
+                "line": 100,
+                "text": ""
+              },
+              {
+                "line": 101,
+                "text": "        # Get token usage and cost from the LLM response"
+              },
+              {
+                "line": 102,
+                "text": "        usage = llm_response.usage"
+              },
+              {
+                "line": 103,
+                "text": "        if usage is not None:"
+              },
+              {
+                "line": 104,
+                "text": "            self._cumulative_input_tokens += usage.prompt_tokens"
+              },
+              {
+                "line": 105,
+                "text": "            self._cumulative_output_tokens += usage.completion_tokens"
+              },
+              {
+                "line": 106,
+                "text": "            self._cumulative_cache_tokens += usage.cache_tokens"
+              },
+              {
+                "line": 107,
+                "text": "            self._cumulative_cost += usage.cost_usd"
+              },
+              {
+                "line": 108,
+                "text": ""
+              },
+              {
+                "line": 109,
+                "text": "        # Accumulate rollout details from the response"
+              },
+              {
+                "line": 110,
+                "text": "        self._accumulate_rollout_details(llm_response)"
+              },
+              {
+                "line": 111,
+                "text": ""
+              },
+              {
+                "line": 112,
+                "text": "        # Build assistant message with optional reasoning content"
+              },
+              {
+                "line": 113,
+                "text": "        assistant_message = {\"role\": \"assistant\", \"content\": llm_response.content}"
+              },
+              {
+                "line": 114,
+                "text": "        if self._interleaved_thinking and llm_response.reasoning_content:"
+              },
+              {
+                "line": 115,
+                "text": "            assistant_message[\"reasoning_content\"] = llm_response.reasoning_content"
+              },
+              {
+                "line": 116,
+                "text": ""
+              },
+              {
+                "line": 117,
+                "text": "        self._messages.extend("
+              },
+              {
+                "line": 118,
+                "text": "            ["
+              },
+              {
+                "line": 119,
+                "text": "                {\"role\": \"user\", \"content\": prompt},"
+              },
+              {
+                "line": 120,
+                "text": "                assistant_message,"
+              },
+              {
+                "line": 121,
+                "text": "            ]"
+              },
+              {
+                "line": 122,
+                "text": "        )"
+              },
+              {
+                "line": 123,
+                "text": "        return llm_response"
+              }
+            ]
+          }
+        ]
+      },
+      "llms/lite_llm.py": {
+        "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "methods": []
+      }
+    },
+    "native_configuration": [
+      {
+        "file_sha256": "71f30ca62b43db969074e6cd0128d7677a31a668550a47c61040764e669ff0f6",
+        "max_input_tokens": 262144,
+        "proactive_summarization_threshold": 8000,
+        "enable_summarize": true
+      }
+    ],
+    "native_positive_usage": {
+      "steps": 458,
+      "maximum_prompt_tokens": 261487,
+      "maximum_prompt_plus_completion": 261779,
+      "last_eight": [
+        {
+          "agent_index": 450,
+          "prompt_tokens": 257840,
+          "completion_tokens": 285
+        },
+        {
+          "agent_index": 451,
+          "prompt_tokens": 258355,
+          "completion_tokens": 292
+        },
+        {
+          "agent_index": 452,
+          "prompt_tokens": 258884,
+          "completion_tokens": 285
+        },
+        {
+          "agent_index": 453,
+          "prompt_tokens": 259399,
+          "completion_tokens": 292
+        },
+        {
+          "agent_index": 454,
+          "prompt_tokens": 259928,
+          "completion_tokens": 285
+        },
+        {
+          "agent_index": 455,
+          "prompt_tokens": 260443,
+          "completion_tokens": 292
+        },
+        {
+          "agent_index": 456,
+          "prompt_tokens": 260972,
+          "completion_tokens": 285
+        },
+        {
+          "agent_index": 457,
+          "prompt_tokens": 261487,
+          "completion_tokens": 292
+        }
+      ]
+    },
+    "source_only_or_saved_data": true,
+    "actual_rejected_wire_request_observed": false,
+    "harness_modified": false,
+    "server_modified": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "raw_private_text_exported": false,
+    "primary_repetition_cause_established": false,
+    "future_grant": false
+  }
+}

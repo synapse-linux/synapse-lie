@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "actual_CPU_unittest_cases": 7,
+  "saved_hsa_capture_replays": 2,
+  "original_qualified_function_bytes": 1032,
+  "original_qualified_function_sha256": "69674ee0510df7ddb596161a7632e963d655b8d1eba0266d8cce3ad295c70547",
+  "new_normal_artifact_checked": false,
+  "new_normal_model_GPU_run": false,
+  "actual_MTP_inference_verified": false,
+  "capture_origin_reused_from_original_qualified_scope": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_artifact_promoted": false,
+  "source_sha256": {
+    "tools/qualification/q8-weight-hint-normal-images.py": "247124f75eae04d0088d92f9f2debce94d45aa6dd284426ec498ca41668cd308",
+    "tools/qualification/test-q8-weight-hint-normal-images.py": "36f6d6f530acc09c7512fce6649c564627045dd357ce2c03e71f8651bb754a67",
+    "evidence/q2-ar-prefill-recovery-20261019/r884-normal-q8-image-custody/verify-saved-captures.py": "c68b9a7f2f1002afa9a609aa07811cfbe7c7a959d8bb164ec3394ea8f4bf5dc4"
+  },
+  "original_scope_plan_sha256": "e8bf98c6b7da38b9768850e4091b2f4c26aa7ef01c8172a42d2cb322ec63b661",
+  "original_scope_strong_sha256": "20fa9360ba1accdc8df5735da52259ad71ec463f531ed3f188db3d416ed8cc5b",
+  "saved_replays": [
+    {
+      "original_case": "profile-control-8192",
+      "original_model_mode": "ordinary-ar",
+      "tested_byte_mapping": "native-and-hint-in-both-original-AR-arms",
+      "actual_MTP_inference_verified": false,
+      "capture_file_sha256": {
+        "loaded-codeobjects.json": "a9ddfa3f287d72bdfc4b3b65ea1182000cd49d55949914fb55fba2ef1949cb1a",
+        "expected-parent.hsaco": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+        "expected-candidate.hsaco": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+        "loaded-parent-storage.hsaco": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+        "loaded-candidate-storage.hsaco": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04"
+      },
+      "proof": {
+        "loaded_storage_matches_bound_images": true,
+        "targets": {
+          "parent": {
+            "source_role": "native",
+            "bytes": 56896,
+            "sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c"
+          },
+          "candidate": {
+            "source_role": "hint",
+            "bytes": 57144,
+            "sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04"
+          }
+        },
+        "distinct_bound_images": 2,
+        "hint_loaded_required": true,
+        "capture_origin_verified_by_this_reader": false,
+        "GPU_launch_verified": false
+      }
+    },
+    {
+      "original_case": "profile-candidate-8192",
+      "original_model_mode": "ordinary-ar",
+      "tested_byte_mapping": "native-and-hint-in-both-original-AR-arms",
+      "actual_MTP_inference_verified": false,
+      "capture_file_sha256": {
+        "loaded-codeobjects.json": "a9ddfa3f287d72bdfc4b3b65ea1182000cd49d55949914fb55fba2ef1949cb1a",
+        "expected-parent.hsaco": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+        "expected-candidate.hsaco": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+        "loaded-parent-storage.hsaco": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+        "loaded-candidate-storage.hsaco": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04"
+      },
+      "proof": {
+        "loaded_storage_matches_bound_images": true,
+        "targets": {
+          "parent": {
+            "source_role": "native",
+            "bytes": 56896,
+            "sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c"
+          },
+          "candidate": {
+            "source_role": "hint",
+            "bytes": 57144,
+            "sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04"
+          }
+        },
+        "distinct_bound_images": 2,
+        "hint_loaded_required": true,
+        "capture_origin_verified_by_this_reader": false,
+        "GPU_launch_verified": false
+      }
+    }
+  ],
+  "future_grant": false
+}

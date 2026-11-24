@@ -1,0 +1,86 @@
+{
+  "policy": "recover_reasoning_draft_eos",
+  "default": false,
+  "provider": "Qwen HIP with verified state access",
+  "generation_policy_abi": 9,
+  "masked_server_sha256": "36b59ed65fec22f4aae59d6ec0a145bf581e1d57249eb6e8958006a0c34018c2",
+  "provider_archive_sha256": "1a93b834d05b30ef6002acfdad3d3eefd42301512c9e2e991346915707288b20",
+  "adapter_object_sha256": "cd672398103b37050971fb950d2ef47d733310db49ca77be7877e30e294a5137",
+  "checks": {
+    "normal": {
+      "actual_exit_code": 0,
+      "total_passed": 4,
+      "output_log_sha256": "6098c725b49692ef263565ba3863a639b8c49760a2467d479b9bd12aea516d30"
+    },
+    "asan_ubsan": {
+      "actual_exit_code": 0,
+      "total_passed": 4,
+      "output_log_sha256": "124afe7e82829b884be9278be48ab5bb35817940c4743d5110686d212fd47564"
+    }
+  },
+  "focused_tests": [
+    "reasoning-draft-boundary",
+    "core-token-loop-lifecycle",
+    "yaml-model-profile-resolution",
+    "model-config-frontend-parity"
+  ],
+  "tests_in_restricted_sandbox": {
+    "exit": 8,
+    "reasons": [
+      "loopback denied",
+      "LeakSanitizer restricted by ptrace"
+    ]
+  },
+  "original_cpu_boundaries": [
+    {
+      "job": 148,
+      "task": "regex-log",
+      "original_turn": 10,
+      "eot": 248046,
+      "output_ids_sha256": "b1a623f1f015b29c96292bb0be0ee67691e6ddbc9330db2d9afc84b579d2e803",
+      "eligible_at_eot": true
+    },
+    {
+      "job": 179,
+      "task": "headless-terminal",
+      "original_turn": 28,
+      "eot": 248046,
+      "output_ids_sha256": "fc737efa2f4a7b207db2193f28cadb94c8fe9f74b6680e7635aaf19424d7e4d0",
+      "eligible_at_eot": true
+    },
+    {
+      "job": 362,
+      "task": "configure-git-webserver",
+      "original_turn": 6,
+      "eot": 248046,
+      "output_ids_sha256": "e4f0d846c2c91a404a3c568c560b18a33c10d7aca6c8cc5227d71488db431b59",
+      "eligible_at_eot": true
+    },
+    {
+      "job": 391,
+      "task": "build-cython-ext",
+      "original_turn": 19,
+      "eot": 248046,
+      "output_ids_sha256": "03d715bbe17ac65920da230510f79ab468531f425aefefde92d3a99cbdf1d53f",
+      "eligible_at_eot": true
+    },
+    {
+      "job": 397,
+      "task": "build-cython-ext",
+      "original_turn": 25,
+      "eot": 248046,
+      "output_ids_sha256": "e70015ab878982174d89bf521c5ac7a8c8248671a8d9552250ddb44db8efb499",
+      "eligible_at_eot": true
+    },
+    {
+      "job": 456,
+      "task": "extract-elf",
+      "original_turn": 16,
+      "eot": 248046,
+      "output_ids_sha256": "119a4359030b266471fb0cf7502754584fad0a503b4dac7c794f92d277dc7f51",
+      "eligible_at_eot": true
+    }
+  ],
+  "source_r1350": "mini-hidden-eot-continuations-r1350-2026-11-21.json",
+  "scope": "CPU lifecycle and archived token recognition. Masked server build. Zero scored Mini tasks in R1351."
+}

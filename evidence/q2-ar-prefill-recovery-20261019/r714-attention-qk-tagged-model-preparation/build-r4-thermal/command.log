@@ -1,0 +1,9 @@
+{"label": "build-public-host-imports-r2", "actual_exit_code": 0}
+{"label": "bind-core-r2", "actual_exit_code": 0}
+{"label": "link-bench-r2", "actual_exit_code": 0}
+{"label": "masked-bench", "actual_exit_code": 0}
+{"label": "link-server-r2", "actual_exit_code": 0}
+{"label": "masked-server", "actual_exit_code": 0}
+{"label": "link-captured-r2", "actual_exit_code": 0}
+{"label": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "binaries": {"bench": {"path": "build/attention-tagged-model-r714/synapse-lie-bench", "sha256": "6fce30445279d80f9e0d394237ad10187712ba8697a6c0427c7d69af2e67c060"}, "server": {"path": "build/attention-tagged-model-r714/synapse-lie-server", "sha256": "386b1c879c2671c9ae7df52485394aa2c3a2224a2f5e71f30cc9c1033ca52438"}, "captured": {"path": "build/attention-tagged-model-r714/synapse-lie-bench-captured", "sha256": "3e9a2e118ee1bdfb1f2b9db69c1c1cdb26f82fb0b58aa5ba97b1bcbbe5d0090a"}}, "images_exact": true, "GPU_used": false}

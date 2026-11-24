@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r553-q2-panel-model-preparation/audit-calls.py", line 39, in <module>
+    else:require('executor.cpp.o','LieCloseResources','lie_qwen_q2_panel_drop')
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r553-q2-panel-model-preparation/audit-calls.py", line 26, in require
+    assert found,(unit,caller,callee);checks.extend(dict(unit=unit,caller=a,callee=b)for a,b in found)
+           ^^^^^
+AssertionError: ('executor.cpp.o', 'LieCloseResources', 'lie_qwen_q2_panel_drop')

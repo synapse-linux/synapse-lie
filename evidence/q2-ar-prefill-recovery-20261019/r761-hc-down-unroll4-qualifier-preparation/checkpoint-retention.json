@@ -1,0 +1,557 @@
+{
+  "schema": "lie.hc-unroll4-qualifier-retention.v1",
+  "passed": true,
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/commands-prepare.json": {
+      "bytes": 288,
+      "sha256": "108de1f7ff77ea05aa644c678394b2acb82ff36b701bf8e143076795e9762ec7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/composition.stderr": {
+      "bytes": 1256,
+      "sha256": "950d78e4e331b3684fb2fc73503acbbd3731e9174f671c8f43518831e0304b74"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/composition.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/failure.json": {
+      "bytes": 218,
+      "sha256": "3b219780ca4e0407d617dc0e60d788dd187964c5c7510570c5ad65a5d36b05e9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/hc-down-unroll4-fixture-compose.py": {
+      "bytes": 4274,
+      "sha256": "03ad28e0bdaba6f311caed4301d589d3fa8a65ccc92b2bf968ecbdc4b0a6d67b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/prepare-thermal/command.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/prepare-thermal/plan.json": {
+      "bytes": 985,
+      "sha256": "78ad621cc08c2d86e312e2e734da8feb79c74bbe6ec29e710aba5021043af384"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/prepare-thermal/result.json": {
+      "bytes": 477,
+      "sha256": "e7ba5de6c267f4ab1e2e50a600554290dc69c3fd3ce3da57335ce27b569a3360"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/prepare-thermal/temperatures.jsonl": {
+      "bytes": 1840,
+      "sha256": "fc05a43ff5fc4e89d65034613a37ce6694e9ca8b2e4bab89a614c0b897604c7d"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/alignment-attempt1-failure/test-hc-down-unroll4-fixture-compose.py": {
+      "bytes": 1889,
+      "sha256": "59b307e88a198ea5f88949947be10ec142c69b729ba7137039ef214400a28668"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/commands-prepare.json": {
+      "bytes": 6703,
+      "sha256": "e723d8403cb10384fb4bb1266af93fbcea06b1c47db0c4a977ae7503792b1b0c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/commands-reader.json": {
+      "bytes": 465,
+      "sha256": "3bb497ee3a83e24499c7cdf76c4c6fa0a8fbe86a1edf017d57303c162088d00f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/commands-sanitized.json": {
+      "bytes": 530,
+      "sha256": "39360856f5dd407c236d6f715cf0ff99dd6d13b46fccf607003b797324475a43"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-fixture.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-fixture.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-gpu.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-gpu.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-reader-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-reader-base.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/compose-reader.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/composition.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/composition.stdout": {
+      "bytes": 165,
+      "sha256": "bf7aafd853d3700d4da5db2540774d217d5841c957de3e289977f71cce9ff7ec"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/graph-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/graph-normal.stdout": {
+      "bytes": 81,
+      "sha256": "fd14300ea9c5b93e44f504820af2760c3f8b842250b946e1e8965d0652e2c553"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/graph-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/graph-sanitized.stdout": {
+      "bytes": 81,
+      "sha256": "fd14300ea9c5b93e44f504820af2760c3f8b842250b946e1e8965d0652e2c553"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/audit-controls-thermal/command.log": {
+      "bytes": 202,
+      "sha256": "f3d5e03e893e6d26a1459bf8fe59ee27f7e6f128a90200c92c199df4f8b7936c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/audit-controls-thermal/plan.json": {
+      "bytes": 1049,
+      "sha256": "42e2187e641addf1129df976db21ac0d7dc6239040cf59e7c453d2eb5cd3935c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/audit-controls-thermal/result.json": {
+      "bytes": 540,
+      "sha256": "601971d015bb41060629388d8ff20fddc6d660cc65e420a745ec99d24cfd5eba"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/audit-controls-thermal/temperatures.jsonl": {
+      "bytes": 1837,
+      "sha256": "afbbe8a41d79e6b21c1e2f9e8be06e8aff89ca57475b58e371ad499fb7adc902"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/commands-prepare.json": {
+      "bytes": 5219,
+      "sha256": "5cfb49e5e77448040f6fd4a3e8b4b9bd0b9729d9d79b885e4f08e74c2e7d11c1"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/commands-reader.json": {
+      "bytes": 465,
+      "sha256": "3bb497ee3a83e24499c7cdf76c4c6fa0a8fbe86a1edf017d57303c162088d00f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/commands-sanitized.json": {
+      "bytes": 268,
+      "sha256": "aab64f8193131355f65ab5207ebdb4217629df05695c9fd87ab77c9a57fc47e3"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-fixture.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-fixture.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-gpu.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-gpu.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-reader-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-reader-base.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/compose-reader.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/composition.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/composition.stdout": {
+      "bytes": 164,
+      "sha256": "4ea41310abbf441acd05112671385399897c8b48f2ec27d51da0e45ee32a13c7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/hc-down-buffer-fixture-body.composition.json": {
+      "bytes": 369,
+      "sha256": "3527e8b59a6628c426385357574c925cce44e3e58c7d5e75edacff0da8f96907"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/hc-down-buffer-fixture-body.inc": {
+      "bytes": 23423,
+      "sha256": "06671fca99f3779776d47208977549da4f3404229b1b3c7c428e4d952d90d94c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/hc-down-unroll4-gpu.composition.json": {
+      "bytes": 365,
+      "sha256": "541b6936169de7bc438585069bdc3f14a2f20f6911d92e106076f82a0e7e5f39"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/hc-down-unroll4-gpu.cpp": {
+      "bytes": 1623,
+      "sha256": "06bb53e8f23f3a32f10293cc7ca2a14db1813916363141e2987d6882510235db"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/review-hc-down-unroll4-base.composition.json": {
+      "bytes": 373,
+      "sha256": "a88d236db2e39ef4cf2ade2765e2a56f8b638fbe972de709bb563369bcdc6eb6"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/review-hc-down-unroll4-base.py": {
+      "bytes": 17261,
+      "sha256": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/review-hc-down-unroll4.composition.json": {
+      "bytes": 368,
+      "sha256": "a44cccff34f77e6c60ba7a33caa44483e85c507b41086a7f9e61e19780d0b115"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/generated-source/review-hc-down-unroll4.py": {
+      "bytes": 2039,
+      "sha256": "f65731fb08de8d2591b8c81f029a1b0e64fe4648243339dfd2df18b591bf572e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/graph-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/graph-normal.stdout": {
+      "bytes": 81,
+      "sha256": "fd14300ea9c5b93e44f504820af2760c3f8b842250b946e1e8965d0652e2c553"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/graph-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/graph-sanitized.stdout": {
+      "bytes": 81,
+      "sha256": "fd14300ea9c5b93e44f504820af2760c3f8b842250b946e1e8965d0652e2c553"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/host-tests.py": {
+      "bytes": 3855,
+      "sha256": "345c964ad23ebe1ec4126fb2a06d4532d5015626ab257a872003a65bea29bcac"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/imported-C17-objects.json": {
+      "bytes": 770,
+      "sha256": "ae77673d4ba21df6d204eac299420e974ea021b1c10a79d7c9aff5ad20861948"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/link-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/link-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/link-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/link-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/prepare-thermal/command.log": {
+      "bytes": 97,
+      "sha256": "44e23e6e27e0bf308f7a8cd8013e4d47c9cb3c37fe0a97f2a6d50ca359ddf547"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/prepare-thermal/plan.json": {
+      "bytes": 985,
+      "sha256": "78ad621cc08c2d86e312e2e734da8feb79c74bbe6ec29e710aba5021043af384"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/prepare-thermal/result.json": {
+      "bytes": 477,
+      "sha256": "3ff8677b2845912e8c2653ade0eaf9e3050a2ce3efbf27d08591b7a947109905"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/prepare-thermal/temperatures.jsonl": {
+      "bytes": 1836,
+      "sha256": "a0c94974af7d7c570beb55e77f3119ff91637c0f91f67fcc4ea88bcc33438ac7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader-thermal/command.log": {
+      "bytes": 96,
+      "sha256": "b59d3548eba8fded3d4c2db99555bdfdb689924f64a41f420d71e4903440f26a"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader-thermal/plan.json": {
+      "bytes": 984,
+      "sha256": "928a3bc4b74511a2b8c1373780ee9d39fd64e5eb6ba065773acf5a03e4d5390b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader-thermal/result.json": {
+      "bytes": 474,
+      "sha256": "5c17abd788da700a886a03d96aa9d22e757b1a901b8a95e1d4e77f73e8a2a0fe"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader-thermal/temperatures.jsonl": {
+      "bytes": 6717,
+      "sha256": "2757f333e16eb64c21dd6abef5f04f5b38eaecfa10c61da4a793cb7dfc5ccedc"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/reader.stdout": {
+      "bytes": 354,
+      "sha256": "dab2a4fb2c31998d13cdc197e102e8623005c11e2bb4e0f63ef3fcce0bb5b57d"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/result-prepare.json": {
+      "bytes": 1846,
+      "sha256": "1b77879f05c8c534401147b9bf8e91f1ff565637cfaefc0372ac8732ed4748c8"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/result-reader.json": {
+      "bytes": 1845,
+      "sha256": "4767c06621bc7b131a083a307fb78af50dec9bc13ae53ab0d3a561a42f9f657b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/result-sanitized.json": {
+      "bytes": 1848,
+      "sha256": "dd8ed9bbb6d493505f4715c97c5e765ed7a25d715e8fe361d6b51e24b6a1b419"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/sanitizer-thermal/command.log": {
+      "bytes": 99,
+      "sha256": "fbe1bb8f6fb48d397ad06a6b621249c23e253673ee2b7d6ca46002eb2e023c7b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/sanitizer-thermal/plan.json": {
+      "bytes": 993,
+      "sha256": "388b62c6c278a09953fd26c0baf4b528e58d26036610475295fd44601a33eb71"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/sanitizer-thermal/result.json": {
+      "bytes": 477,
+      "sha256": "bb00447fe8857ea8dc53fb274c2b3c0d5329c413b0147f16c2ffe926ab1646b9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/guarded-initial-preparation/sanitizer-thermal/temperatures.jsonl": {
+      "bytes": 1836,
+      "sha256": "8cef07b76fe262989faaa4693a84b66a316c16ff9d2c154c1ed7743c9ca5bda6"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/host-tests.py": {
+      "bytes": 4248,
+      "sha256": "923570e7d7534623b32241dba90b577dc4ba0cd4cb861d5b68b5ddb8db50d8c9"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/imported-C17-objects.json": {
+      "bytes": 770,
+      "sha256": "ae77673d4ba21df6d204eac299420e974ea021b1c10a79d7c9aff5ad20861948"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-origin-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-origin-normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-origin-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-origin-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/link-sanitized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/origin-normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/origin-normal.stdout": {
+      "bytes": 112,
+      "sha256": "2e9be218ec6fa4b2490b659e9ef1394e222828d158ec0bd78a89a494b4447915"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/origin-sanitized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/origin-sanitized.stdout": {
+      "bytes": 112,
+      "sha256": "2e9be218ec6fa4b2490b659e9ef1394e222828d158ec0bd78a89a494b4447915"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/prepare-thermal/command.log": {
+      "bytes": 98,
+      "sha256": "dc2706e6def41cefe79eb6ce89f9d2569a6ee094af6debbafd99fc1d6f9bdb7f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/prepare-thermal/plan.json": {
+      "bytes": 985,
+      "sha256": "78ad621cc08c2d86e312e2e734da8feb79c74bbe6ec29e710aba5021043af384"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/prepare-thermal/result.json": {
+      "bytes": 476,
+      "sha256": "11941ff08b1547f8dd685d60112ce827c5d2f0dc6b86c81680f3df89d166e3a0"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/prepare-thermal/temperatures.jsonl": {
+      "bytes": 1840,
+      "sha256": "811eb97a7dd0553ddb78800444b2220d9fe9c4024e4ddc0b88d8191934e2e24f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader-thermal/command.log": {
+      "bytes": 96,
+      "sha256": "b59d3548eba8fded3d4c2db99555bdfdb689924f64a41f420d71e4903440f26a"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader-thermal/plan.json": {
+      "bytes": 984,
+      "sha256": "928a3bc4b74511a2b8c1373780ee9d39fd64e5eb6ba065773acf5a03e4d5390b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader-thermal/result.json": {
+      "bytes": 476,
+      "sha256": "a1a6633e029aefb8c5dfa19b287ff3b12612e06fda0a0dc1407a3de9fa4afeaa"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader-thermal/temperatures.jsonl": {
+      "bytes": 9168,
+      "sha256": "ce657ebbc4ea63d1081b6278aea8064a386baabb12581f5d8a9cc4660c7d4faa"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/reader.stdout": {
+      "bytes": 439,
+      "sha256": "f34ad585eefb09ad6cd1c18ce922f67b8f4122d9d55ac936f1d60d2cd31cfd6f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/result-prepare.json": {
+      "bytes": 2134,
+      "sha256": "48b78d71a3ab17c34dc34050d0220cd4605d499c9d1c11d243b9809ca656d159"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/result-reader.json": {
+      "bytes": 2132,
+      "sha256": "3aed9f988f175dc8fcdad031fbf8f548dcfb201e3953673f96b4c0875f648614"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/result-sanitized.json": {
+      "bytes": 2135,
+      "sha256": "56ad2e4c6493b2c5d1b88041f32d591483df7571098322475456b027029888fe"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/sanitizer-thermal/command.log": {
+      "bytes": 99,
+      "sha256": "3c49569be06230232424f4f30eeef8c3f46fd1d2019b7ef44d30a43616ed57d4"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/sanitizer-thermal/plan.json": {
+      "bytes": 993,
+      "sha256": "c222f4473597a8e4f7f90b90fd0c7959e69746be145cf869fe34338bc6fbaf80"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/sanitizer-thermal/result.json": {
+      "bytes": 479,
+      "sha256": "b485003385a7abf086abeb552d96920fcf63939f6c30a6a9f40468785082c3dd"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r761-hc-down-unroll4-qualifier-preparation/sanitizer-thermal/temperatures.jsonl": {
+      "bytes": 1837,
+      "sha256": "fee57b9b6bba97aea15fc27b4fbc419235a0c568267d9d7eed13074aa842029c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/read-completed-walks.py": {
+      "bytes": 3437,
+      "sha256": "8f6807ba7a05748e578c41e1c23eca8f15e4096837e795acda59bd18c845f32f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215744411192Z.json": {
+      "bytes": 3702,
+      "sha256": "dac1ec6066c2eadf0f1e019e366e41f6a044571c7f87b44b1e202109cf148111"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215819693318Z.json": {
+      "bytes": 3702,
+      "sha256": "dc32c498bbe888e44133a4e587559bc53591c1f428e0372bb5dc60977c22d52a"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T220902731914Z.json": {
+      "bytes": 3928,
+      "sha256": "2ddf42589bd5eb1a206922d36dcb141d7c93728e6f9f8284e4dfc3338420f01b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json": {
+      "bytes": 4158,
+      "sha256": "5f1b6699cb87a1d91d2b2e9907aa48a94687f3ea45c1b4c034d23a6c17cbddbc"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T221201474940Z.json": {
+      "bytes": 3451,
+      "sha256": "e8e1c5fead8ccb761dd74dda265e90b89d586e3adf68545b042af128a3fa20b3"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json": {
+      "bytes": 6179,
+      "sha256": "7181f6cc688b6f4f1537f106ae92c2e2cf8e080d1e8d356b630f2a74fef431af"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/first-AB-pair-provisional.json": {
+      "bytes": 1928,
+      "sha256": "72a0718d9af5ae5a10fcc3284a6ac1f81059c85f34b8c4a18eec9bee073fc87b"
+    },
+    "README.md": {
+      "bytes": 285701,
+      "sha256": "3e87e1afc87906334bc8c7457350e756d1557bcfde837cf026bb88b1ca426e76"
+    },
+    "docs/PROGRESS.md": {
+      "bytes": 2522858,
+      "sha256": "b8e3d8fa335f78cea73421f2c62557184dc649d759149728cf0c7a0cf2afe357"
+    },
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": {
+      "bytes": 576262,
+      "sha256": "81772c84c8b24be493e9475809ca1818fef44357b94325c6dafa98827cc470fe"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": {
+      "bytes": 1284808,
+      "sha256": "6c66314cd7dcb2e70ac5e6192e87a88ef9789dc596cdddb5155d8d517478aa15"
+    },
+    "third_party/gufo/qwen-hc-down-unroll4.json": {
+      "bytes": 1410,
+      "sha256": "51baba241263a2e04847d378e0c54597f3dc2803a16d258c2c5aaae7eef7934c"
+    },
+    "docs/development/validation/qwen-hc-down-unroll4-qualifier-preparation-r761-2026-11-05.json": {
+      "bytes": 4896,
+      "sha256": "cc8186eb4700d08f79b54fc0a042ddc66844a9c75885f2033643a8be9cb5c9ac"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md": {
+      "bytes": 5245,
+      "sha256": "48e3d2cee2d8a0d51ffe343e4bd702ad516e0e366471673a611315351154a20d"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md": {
+      "bytes": 4548,
+      "sha256": "e74218c0572e892af8479ac1ac1af51b761726d140930a934dffa2a2ac318b4a"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md": {
+      "bytes": 41586,
+      "sha256": "f523790e9f439ace9bbb19fa07473b61c7ce5dcd1f357d5a33045593de6d16e6"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md": {
+      "bytes": 7002,
+      "sha256": "a9fb3ae1adfaebb45c2ae0af51a20d2d82118e2092c18fba28e0098f67e2c2cc"
+    },
+    "tools/qualification/hc-down-unroll4-fixture-compose.py": {
+      "bytes": 4289,
+      "sha256": "01e9a5db8812167edbbf0fc369762966364f8eb0f2468ca6ab7907eaa5db4979"
+    },
+    "tools/qualification/test-hc-down-unroll4-fixture-compose.py": {
+      "bytes": 1889,
+      "sha256": "59b307e88a198ea5f88949947be10ec142c69b729ba7137039ef214400a28668"
+    },
+    "tools/qualification/test-hc-down-unroll4-review.py": {
+      "bytes": 1893,
+      "sha256": "7c418ba92a71db27c578f01b40173d38e621e1ab0a3860b156094937e741082b"
+    },
+    "tools/qualification/hc-down-unroll4-audit.py": {
+      "bytes": 7428,
+      "sha256": "df930169ca18a3655264412c61516ae119ae2898506881918e72ff51b0059daa"
+    },
+    "tools/qualification/test-hc-down-unroll4-audit.py": {
+      "bytes": 3069,
+      "sha256": "a190323230eb617653af198482c788b07cfd3754ae7fb19ba41594cddc11fad0"
+    },
+    "tools/qualification/hc-payload-aligned.hpp": {
+      "bytes": 967,
+      "sha256": "841261ace57386de11c2967e01198fccd01add7ba20b18b3ed68cf68b8bb6319"
+    },
+    "tools/qualification/test-hc-payload-aligned.cpp": {
+      "bytes": 2379,
+      "sha256": "2e20edd36e507725c50a2fb9c146351bf0579fe5fcd88af12183ca7c44da464d"
+    },
+    "tools/qualification/hc_down_unroll4/CMakeLists.txt": {
+      "bytes": 3189,
+      "sha256": "901cc7cfc2981e0fe1271fde550dff2478aaa0661b045f9c355788cdfc6c8121"
+    },
+    "tools/qualification/hc_down_unroll4_component/CMakeLists.txt": {
+      "bytes": 5032,
+      "sha256": "aa0bde3a73b6bb395bee639dc8e0c292d48b2165cf241e4584765661bf916d47"
+    }
+  },
+  "wrapped_original_text_without_modification": [],
+  "no_binary_object_archive_or_array_staged": true,
+  "no_active_log_staged": true
+}

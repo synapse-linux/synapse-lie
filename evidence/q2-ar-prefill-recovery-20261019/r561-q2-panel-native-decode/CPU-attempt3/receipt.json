@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_model_forward": false,
+  "attempt": 3,
+  "build": "build/q2-panel-native-decode-r561-cpu3",
+  "logs": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/CPU-attempt3",
+  "state": "PRIVATE_NATIVE_LOADER_TRANSPORT_AND_ENTRY_HOST_QUALIFIED_GPU_PENDING",
+  "exact_original_function_weight_edits": 4,
+  "source_delta": {
+    "passed": true,
+    "GPU_used": false,
+    "original_source": "kernels/hip/quantized_dot.hpp",
+    "original_source_sha256": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+    "original_function_sha256": "ccd15c4c3f1862aa18de626adc466d9b0ff86aa985ca17b4ff2df77d2c6d34f4",
+    "exact_reversible_weight_address_edits": true,
+    "weight_edits": 4,
+    "original_Q8_input_loop_and_dot_helper_unchanged": true,
+    "numerical_reduction_tested": false,
+    "outputs": {
+      "q2-panel-native-dot-body.inc": "ca9f88f4d3ff6d85db680978b5d15ea9387b2933ab74c8687df29ba02fa5b38e",
+      "q2-panel-rowmajor-dot-body.inc": "84104bd1003ae67930902abcc6af73c9b21c47a7f2638900f88ef961199825f1"
+    }
+  },
+  "original_reduction_body_not_copied_or_changed": true,
+  "actual_loader_transport_comparisons_per_case": 737280,
+  "wrong_field_mutants_per_case": 3,
+  "actual_entry_arguments": 14,
+  "actual_C17_planner": true,
+  "normal_and_sanitized_cases": 4,
+  "command_exits": [
+    0,
+    0,
+    0
+  ],
+  "fixture_arithmetic_is_an_argument_recorder": true,
+  "GPU_numerics_qualified": false,
+  "GPU_variant_compiled": false,
+  "model_upload_changed": false,
+  "model_memory_saving_bytes": 0,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "source_sha256": {
+    "tools/qualification/prepare-q2-panel-native-dot.py": "443d3731df846855dd5477142faf3a3a3252569c6b6e7d2f0d4be2586735ac3a",
+    "tools/qualification/test-q2-panel-native-dot.cpp": "15e3532031c6118652d1352448769cdacb221b54ba316e84a616ea3bcb153810",
+    "tools/qualification/test-q2-panel-native-binding.cpp": "0d8ec36394da3c90d8d2f12e30e1c0717d1dcdf0173e13befc205d94249ce083",
+    "tools/qualification/q2-panel-native-decode-probe.h": "82a1d32984a1164736290e2eb65742b7a7156f77f581fe530e13ee5e658dd831",
+    "tools/qualification/q2-panel-native-decode-probe.hip": "c8fac0ad74c71b6dba06477ef8a41ca3d123fef155d5750aaff6860e53889741",
+    "tools/qualification/q2_panel_native_decode/CMakeLists.txt": "1ddad2758d11a376d9897ca2944b964e2079ddb8871ec31bb4a7120f4ccafd6c",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b"
+  },
+  "retained_source_sha256": {
+    "tools/qualification/q2-panel-native-map.h": "1d6eb00b1181b866818d8c063957a260d1194617199c8911e403e4395674cc4e",
+    "tools/qualification/test-q2-panel-native-map.c": "f088dcd47e0bdfe1e12ce206dad478f2ba32871e48b1382df29f7f71e89b1491",
+    "tools/qualification/q2_panel_native_layout/CMakeLists.txt": "47f7fc935597ca35c6a52113b8240865eed777c249308d2b04bcafc39008eb92",
+    "tools/qualification/q2-weight-panel-map.h": "cad262e2d6ee87fb2ec5ec25727d2c0d91e8277d4b95d35f4ebbfa242489f6cd",
+    "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+    "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+    "kernels/hip/qwen_flash/moe_vector.hpp": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+    "kernels/hip/qwen_flash/moe_vector.hip": "288859516962ce74003c5bcc08b1ac3b680893e94b97ce7cbd0ee3c420e7cc59",
+    "kernels/hip/qwen_flash/routed.hpp": "bea51b4f9c2b70c0288886b9b1cef5be6b306d6c702149fbd96cf27e890f1e54",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_q2_panel_owner.c": "ec04db35a4c1b6c3198c61232465c36359e235d4e9110944689626644f02e388",
+    "adapters/hip/qwen-q2-panel-model.inc": "78a03bc5b1ff4a696213d5210fbef59b75d1cd916f2be3bad1eb1eab3f5224b2",
+    "adapters/hip/qwen-q2-panel-executor.inc": "2ab9553443acd06562a26e4f705820c9df9122154bcb7fd956dc031456000d0c"
+  },
+  "source_script_sha256": "d3be2a55132f0061a7c5e51148ccb65f8cea262f71b7818409428324eba677f5",
+  "future_grant": false
+}

@@ -1,0 +1,1 @@
+{"operator":"hc-register-chain","target":"gfx1151","rows":2048,"selected_issue_fence_producer":true,"shared_half_arena":true,"shared_gate_arena":true,"inplace_inject":true,"full_chain_timing":true,"warm_graphs":8,"timed_graphs":32,"banks":3,"model_inference":false}

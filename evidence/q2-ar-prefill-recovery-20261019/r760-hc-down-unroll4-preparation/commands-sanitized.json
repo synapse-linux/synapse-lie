@@ -1,0 +1,9 @@
+[
+  {
+    "name": "entry-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/hc-down-unroll4-entry-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

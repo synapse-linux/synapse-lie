@@ -1,0 +1,128 @@
+{
+  "MTP_optimization_paused": true,
+  "array_archive_uncompressed_bytes": 372296,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "case_seconds": {
+    "fixture": 180
+  },
+  "cases": [
+    "fixture"
+  ],
+  "component_sha256": "0ec92e181764dbd1c2eaa8b105d928c5824a1b1323c3fef8adeea5cd3a0ca895",
+  "cpu_limit_mc": 100000,
+  "expected_build_info": {
+    "GPU_used": false,
+    "WMMA_checkpoints": 160,
+    "kernels": 3,
+    "model_inference": false,
+    "operator": "attention-wmma-arithmetic",
+    "synthetic": true,
+    "target": "gfx1151"
+  },
+  "external_checker_sha256": "9511914034bc89ff8a7ed14a12a3bfa7b58ada5564373718ca47ad8f4c7eb444",
+  "fixed_environment": {},
+  "future_grant": false,
+  "hypothesis": "Isolate the native first gate discrepancy: identical decoded operands, K16 WMMA checkpoints and scalar GPU FMA control",
+  "installed_files": [],
+  "label": "lie-attention-arithmetic-20261027-r475",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "parent": {
+      "bytes": 9184,
+      "sha256": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component.json": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/component.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/core-case.py",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r474-attention-arithmetic-preparation/expected-parent.hsaco",
+    "fixture": "build/attention-arithmetic-r474/lie-attention-arithmetic-captured",
+    "review-attention-wmma-arithmetic.py": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/review-attention-wmma-arithmetic.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "no_foreign_cleanup": true,
+  "no_install": true,
+  "no_model_hash": true,
+  "no_remote_build": true,
+  "no_tuning": true,
+  "operation_contract": {
+    "K": 2560,
+    "WMMA_checkpoints": 160,
+    "first_row": 256,
+    "input_bank": 0,
+    "input_classes": 3,
+    "kernels": 3,
+    "numerical_qualification_claimed": false,
+    "original_dequantizer": true,
+    "performance_assessed": false,
+    "rows": 16,
+    "scalar_GPU_control": true,
+    "tokens": 16,
+    "weight_bank": 0
+  },
+  "operator_performance_planned": false,
+  "per_command_seconds": 180,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-attention-gate-diagnostic-20261027-r473",
+  "predecessor_pending_plan_sha256": "d67388d72bcdd983816992b53fbbd7bc3850f727fda1dc4c75b14f4005adb5ea",
+  "prior_CPU_static_preparation_sha256": "0ec92e181764dbd1c2eaa8b105d928c5824a1b1323c3fef8adeea5cd3a0ca895",
+  "prior_reader_refusals": 9,
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "978c0e3cb94579d99ce013ec8c6c8b98917f130e319ecec8a38202079ae02b3e",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.attention-arithmetic-window.v1",
+  "source_commit": "METHOD_ONLY_NOT_ADMITTED",
+  "source_has_frozen_uncommitted_qualification_updates": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/attention-wmma-arithmetic.hip": "f02b67a5b8bca0694cffaaf2378041f69ca66450e3ae7d7078602458b6a6f62b",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/hc-fixture-resources.hpp": "939f18bbe7f735e5915ec908bb5f46063bddbf6a68cefda98c36e9602f0173e4",
+    "tools/qualification/review-attention-wmma-arithmetic.py": "04f853e3b99821f7ee9bc8f0e4072c2cfbfd58ba7f2431b7ef6551712e6d10fc",
+    "tools/qualification/test-attention-wmma-arithmetic-review.py": "b39f05a1a6c2397e0ceea0b0ec5071bd7c51639c1d1a2a1058c58104f674928b"
+  },
+  "staged_sha256": {
+    "component.json": "0ec92e181764dbd1c2eaa8b105d928c5824a1b1323c3fef8adeea5cd3a0ca895",
+    "core-case.py": "0711972b655c3199961105da3d5cf57c4036a72f4d5e5e41c4858c40df2bd305",
+    "expected-parent.hsaco": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+    "fixture": "670b3811237774331c1ffe67b09f541fba0204e8f1832dfad12480b254319ecf",
+    "review-attention-wmma-arithmetic.py": "04f853e3b99821f7ee9bc8f0e4072c2cfbfd58ba7f2431b7ef6551712e6d10fc",
+    "review.py": "16de3572796da542ad2c9d1209b7cd9e5986dabddc58fd60465080ec4be2e4db"
+  },
+  "staged_sizes": {
+    "component.json": 2040,
+    "core-case.py": 652,
+    "expected-parent.hsaco": 9184,
+    "fixture": 60848,
+    "review-attention-wmma-arithmetic.py": 4578,
+    "review.py": 1598
+  },
+  "whole_seconds": 600
+}

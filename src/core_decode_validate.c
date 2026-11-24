@@ -35,10 +35,14 @@ lie_status lie_core_validate_decode_batch(lie_core *w, lie_inference_row *rows,
           lie_job *j = w->jobs[indices[i]];
           bool active = j->reasoning.active;
           size_t thought = 0, answer = 0;
+          char thought_text[LIE_CORE_TOKEN_BYTES + LIE_REASONING_MARKER_BYTES];
+          bool track_draft = j->reasoning_draft && active && !j->forcing_reasoning;
           if (!lie_reasoning_feed(
                   &j->reasoning, (char *)r->reservation.data + output->bytes[i], part,
-                  false, NULL, NULL, part + LIE_REASONING_MARKER_BYTES, &thought, &answer))
+                  false, track_draft ? thought_text : NULL, NULL, part + LIE_REASONING_MARKER_BYTES, &thought, &answer))
             abort();
+          if (track_draft && j->reasoning.active)
+            lie_reasoning_draft_token(j->reasoning_draft, thought_text, thought);
           if (active)
             ++output->reasoning_tokens[i];
           output->answer_bytes[i] += answer;
@@ -98,6 +102,26 @@ lie_status lie_core_validate_decode_batch(lie_core *w, lie_inference_row *rows,
       output->answer_bytes[i] = visible;
       if (j->stop.matched)
         d->stop = 1;
+      else if (rc == LIE_OK && d->stop && j->recover_reasoning_eos &&
+               (j->info.reasoning_tokens || output->reasoning_tokens[i]) &&
+               j->reasoning.active && !j->reasoning.pending_bytes && !j->forcing_reasoning &&
+               !j->reasoning_close_offset && j->reasoning_close_count &&
+               j->output_limit - j->info.output_tokens - d->emitted > j->reasoning_close_count &&
+               (!j->reasoning_draft || lie_reasoning_draft_ended(j->reasoning_draft))) {
+        int32_t terminal = -1;
+        lie_status resume = lie_sequence_terminal_token(j->sequence, &terminal, error);
+        if (resume == LIE_OK && terminal >= 0) {
+          resume = lie_sequence_resume_after_terminal(j->sequence, d->position, error);
+          if (resume == LIE_OK) {
+            j->forcing_reasoning = true;
+            d->stop = 0;
+          }
+        }
+        if (resume == LIE_CANCELLED)
+          rows[i].outcome.status = LIE_CANCELLED;
+        else if (resume != LIE_OK && resume != LIE_UNSUPPORTED)
+          rc = resume;
+      }
     }
   return rc;
 }

@@ -1,0 +1,35 @@
+{
+  "actual_exit_code": 0,
+  "local_source_sha256": "c829f94be0f5626e39a793978e6985ea471f86b5093b7798b74998e5718e4656",
+  "helper_sha256": "a40c563e4df0acf45d47db579a75f702baab6c50a4b8246095fc505ac832217f",
+  "manifest_sha256": "fa51e98319d1dd4985de01a52605c30a3ffca56014720677e48264ddbae9538e",
+  "helper_IO_only_rebased_to_anonymous_JSON_fd": true,
+  "remote_source_sha256": "cb87e5966c56b50c6538aace1d14c3b21e23d4aaac415dfe7fbe2ce852d8899f",
+  "future_grant": false,
+  "observed": {
+    "actual_CMake_source_query_exit_code": 0,
+    "error": null,
+    "source_recipe_sha256": "e531a5f86e0c9dd60b3164108504e6810a4bb7ca072535e4331df001b1447824",
+    "query_sha256": "cbbb0e808f46e2272cf2d011562dc9e73bacec858eae20eadb8c91199bf611a2",
+    "values": {
+      "LIE_REFERENCE_CODE_SHA": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+      "LIE_REFERENCE_BEFORE_SHA": "450ce6136d91828bc154340d12cf7be18d3b2d149f826c5d14d0a2286dc9b478",
+      "LIE_REFERENCE_FIXED_SHA": "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7"
+    },
+    "stdout_sha256": "925f3f342ccfb89ee3bc5a3de6a1a75d2f89a6cb5f1f6a2d70b4d1689a6dd9e2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CPU_peak_mc": 76125,
+    "elapsed_s": 39.07877801777795,
+    "owned_child": {
+      "pid": 1701519,
+      "start_ticks": 149835244,
+      "group": 1701519
+    },
+    "target_file_written": false,
+    "model_payload_read_or_hashed": false,
+    "GPU_used": false,
+    "build": false,
+    "registry_unchanged": true,
+    "future_grant": false
+  }
+}

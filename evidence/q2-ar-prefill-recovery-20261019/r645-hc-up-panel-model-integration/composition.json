@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "files": {
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "parent_sha256": "497f46c2a317fa57647b0904827ec1497a2d66b02ff2cd6656f42d4564dc4913",
+      "candidate_sha256": "94d02575e78beb27a4d7d9a35d07d6455ede34345456572f146cf32a652c831d"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "parent_sha256": "590c14f5e2f48300d8201f99bc9b87ba93914dae1b9002a2ff08b6d7054afe7e",
+      "candidate_sha256": "791de095d5b2db45a5c6515221559c6243bdc8c6eedb495cc2d0ab503266a4e3"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": {
+      "parent": "build/attention-fixed-surface-normal-tests-r482/executor.cpp",
+      "parent_sha256": "c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201",
+      "candidate_sha256": "5371d8604ae81513bbf9295edaf541a02aa80eb1822bd156e4008c32026dcc31"
+    },
+    "src/models/qwen38_flash_next/engine.cpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/engine.cpp",
+      "parent_sha256": "db9b13a55081fbb47a65d68631c75719de9f79fe8accac0c88e24f72bc1c5a61",
+      "candidate_sha256": "56eca1fb59836645b3999fc80c7d9adaaf2687df96c9624f8f212250cbcca826"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "parent_sha256": "eddcf2381b482aed399f5c09f80b2993c3a249597d02b4b87c2efa7cdbdf2826",
+      "candidate_sha256": "f0f201273deca0f976ae5d05a348a6cdb46a51390e918fb95a58c89007a33992"
+    }
+  },
+  "edits": 14,
+  "full_inverse_exact": true
+}

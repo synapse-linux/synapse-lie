@@ -1,0 +1,48 @@
+[
+  {
+    "label": "configure-public-runtime",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-r684/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-r684/source",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DENGINE_ENABLE_HIP=ON",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DLIE_QWEN_OUTPUT_COMPLETE_TILE_MODEL_SCREEN=ON",
+      "-DLIE_QWEN_OUTPUT_COMPLETE_TILE_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-r654/f16_projection.hip.o",
+      "-DLIE_QWEN_OUTPUT_COMPLETE_TILE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-fixed-r682-r3/CMakeFiles/output_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-fixed-probe.hip.o",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "build-public-target-host-imports",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-r684/runtime",
+      "-j",
+      "2",
+      "--target",
+      "lie-output-complete-tile/f16_projection.hip.o",
+      "lie-output-complete-tile/output-complete-tile-qualified.o",
+      "src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_complete_tile_submit.c.o",
+      "src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/output_complete_tile_residency.hip.o",
+      "CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_q8_address.c.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 1,
+    "expected_exit_code": 0
+  }
+]

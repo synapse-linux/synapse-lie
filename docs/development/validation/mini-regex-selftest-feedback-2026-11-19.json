@@ -1,0 +1,277 @@
+{
+  "date": "2026-11-19",
+  "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+  "retained_trials": [
+    {
+      "run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+      "trial": "regex-log__gC6Z5FU",
+      "native_sha256": "4bd45d7b68ae4a61acece598543cb9dfbf36d381a7794e1fe5f5ae7fcafd3c63",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "trial": "regex-log__oY686YT",
+      "native_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-dry-qualified-20261112-r945",
+      "trial": "regex-log__L6LXnnK",
+      "native_sha256": "99c8d4a7988869e162abd645970ea8ac3cd9202f95c5b83cc84d04772e748389",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": "CancelledError",
+      "reward": null
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "trial": "regex-log__U8FYwaG",
+      "native_sha256": "0953427ac6618a0dc4c752cc40fb8bf66a3a6afd35f1c1bac6bc94e59c563160",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "trial": "regex-log__BvwrvUr",
+      "native_sha256": "be68b1c2c85e63aaf562281eef0a80b8957932e340fc449da16ed0880dfcd745",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+      "trial": "regex-log__sZm5Waf",
+      "native_sha256": "ae23f2e2d06edf92a18a483d540ecf38ba773d559d989bf22c0c4fcfe15002a2",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-native-rope-20261112-r959",
+      "trial": "regex-log__k9Ccthn",
+      "native_sha256": "ead4ea54d13fdac6d54eb5b64b9b8b512a7572da2ede4b4826578b695b8a3edb",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261106-r792",
+      "trial": "regex-log__gcJw3cM",
+      "native_sha256": "c32572cda152a60d3f4f62b53f9d346d3955e75e0c168f76e957732874eaf5c2",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r848",
+      "trial": "regex-log__uyXZb3m",
+      "native_sha256": "a5bc850b7b564f3106d5714f4bbf088d7e525f1f26394193e25a3f90136c2a79",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r867",
+      "trial": "regex-log__8LtRBcW",
+      "native_sha256": "b5d6e1be458f72a0435bcee14c17175335c6ec373393a8ed7df5a4f02af785dd",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 0.0
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r871",
+      "trial": "regex-log__JEfSrYS",
+      "native_sha256": "bd0140af41c5156ec078cfe884ef9d1a9543678032ec8142459f8ad91ad87664",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "trial": "regex-log__RQVr9fX",
+      "native_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": "BadRequestError",
+      "reward": null
+    },
+    {
+      "run": "halo-q2-mini-regex-repeat-20261119-r1266",
+      "trial": "regex-log__Zy6BCuk",
+      "native_sha256": "1b94b832dcb68f45766edcc04dcb66f924024a11c229008492d4548fcf475809",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 0.0
+    },
+    {
+      "run": "halo-q2-mini-thinking-mtp-20261108-r895",
+      "trial": "regex-log__hMsEYAk",
+      "native_sha256": "36272b13771aa408aafafe2d64f1bfd0ab59ee374a4104b6f977851b6f10c74c",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    },
+    {
+      "run": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+      "trial": "regex-log__MMJ6HMA",
+      "native_sha256": "81903769ebe289975f8ff72ba647b2730e66d401626eec2eeefd71519a39ad0d",
+      "task_instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+      "verifier_source_sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72",
+      "exception": null,
+      "reward": 1.0
+    }
+  ],
+  "counts": {
+    "passed": 11,
+    "failed_native_assertion": 2,
+    "exception": 2
+  },
+  "two_failed_solutions": [
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r867",
+      "final_cat_turn": 17,
+      "pattern_sha256": "e6866afc6267a3675e35e859ba67f08bc23b3ecbace4590ca5cb4bab03623953",
+      "witness_trajectory_sha256": "f59a25907d9076714236ed4c6b93c73f4bd69b002f3384d35423a2ba40736a48",
+      "verifier_stdout_sha256": "fa8ad56c2ac1e3e851afdf2fdb5eb7505b10f18bdb2269688ed9a778c8bcd349",
+      "missing": "2016-12-31",
+      "matched_original": 8,
+      "expected_original": 9,
+      "thinking": "off",
+      "explicit_dry_arguments": [],
+      "checks": {
+        "255.255.255.255 2024-12-29": [
+          "2024-12-29"
+        ],
+        "255.255.255.255 2024-12-30": [],
+        "255.255.255.255 2024-12-31": [],
+        "2024-12-29 255.255.255.255": [
+          "2024-12-29"
+        ],
+        "2024-12-30 255.255.255.255": [],
+        "2024-12-31 255.255.255.255": [],
+        "10.0.0.1 2024-12-29": [
+          "2024-12-29"
+        ],
+        "10.0.0.1 2024-12-30": [],
+        "10.0.0.1 2024-12-31": [],
+        "2024-12-29 10.0.0.1": [
+          "2024-12-29"
+        ],
+        "2024-12-30 10.0.0.1": [],
+        "2024-12-31 10.0.0.1": []
+      },
+      "calendar_grid_2024": {
+        "valid_matched": 348,
+        "valid_missed": 18,
+        "invalid_matched": 0,
+        "invalid_rejected": 30
+      }
+    },
+    {
+      "run": "halo-q2-mini-regex-repeat-20261119-r1266",
+      "final_cat_turn": 13,
+      "pattern_sha256": "d3eb47a3c0ddd788d9fc610d10c1d6121ebc6cc254f23dcdbf0ebf0ef4854500",
+      "witness_trajectory_sha256": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710",
+      "verifier_stdout_sha256": "d1fcf2fb7c39e7aefb897d48a0a8a51efe1c74a5b7b8fd46e5bed7baf07276fc",
+      "missing": "2016-12-31",
+      "matched_original": 8,
+      "expected_original": 9,
+      "thinking": "on",
+      "explicit_dry_arguments": [
+        "--dry-multiplier",
+        "--dry-base",
+        "--dry-allowed-length",
+        "--dry-penalty-last-n",
+        "--dry-sequence-breaker",
+        "--dry-sequence-breaker",
+        "--dry-sequence-breaker"
+      ],
+      "checks": {
+        "255.255.255.255 2024-12-29": [
+          "2024-12-29"
+        ],
+        "255.255.255.255 2024-12-30": [],
+        "255.255.255.255 2024-12-31": [],
+        "2024-12-29 255.255.255.255": [
+          "2024-12-29"
+        ],
+        "2024-12-30 255.255.255.255": [],
+        "2024-12-31 255.255.255.255": [],
+        "10.0.0.1 2024-12-29": [
+          "2024-12-29"
+        ],
+        "10.0.0.1 2024-12-30": [],
+        "10.0.0.1 2024-12-31": [],
+        "2024-12-29 10.0.0.1": [
+          "2024-12-29"
+        ],
+        "2024-12-30 10.0.0.1": [],
+        "2024-12-31 10.0.0.1": []
+      },
+      "calendar_grid_2024": {
+        "valid_matched": 348,
+        "valid_missed": 18,
+        "invalid_matched": 0,
+        "invalid_rejected": 30
+      }
+    }
+  ],
+  "selected_repeat": {
+    "physical_prompt_job_id": 16,
+    "turn": 12,
+    "physical_prompt_sha256": "21de97c2b8913f661ad2250180836d920231b07cbdf58cf9395ed1d694d4add6",
+    "four_failed_self_tests_delivered": [
+      {
+        "turn": 3,
+        "original_observation_bytes": 4167,
+        "observation_sha256": "983a5c5bee173feb9cbfb058eb9e35282c4805dadeed0c50a96640550b42e262"
+      },
+      {
+        "turn": 4,
+        "original_observation_bytes": 4139,
+        "observation_sha256": "99f78f471a74ec98481d4a2c4573887ef73d4440c48346b3485e706819b35fcc"
+      },
+      {
+        "turn": 8,
+        "original_observation_bytes": 2263,
+        "observation_sha256": "484d332e4dc243ea80be5559338a52a5eb3b2f16774d430ecbd8220ff72f708d"
+      },
+      {
+        "turn": 10,
+        "original_observation_bytes": 1939,
+        "observation_sha256": "ada6ba545e7f889191157f8c6de6047c217f98ab031845adcc6778db37a88980"
+      }
+    ],
+    "previous_ip_diagnostic_delivered": true,
+    "original_trial_reward": 0,
+    "self_test_changed_expected_match_to_empty": true,
+    "replayed_sampler_positions": 53,
+    "selected_policy_changed_any_candidate_at_positions": 0,
+    "wrong_empty_answer_token_deduction": 0,
+    "earlier_policy_at_same_position": {
+      "token": 2429,
+      "token_text": " ['",
+      "deduction": 3.0625
+    },
+    "sampler_witness_sha256": "50ae40072b0678102cd2040140b09568a7530725563e3b64e1d42fcbfff39ec6",
+    "replay_source_sha256": "858d287ca118838573741fa6419026fdeb2c8c5f7ea1b0d305ef71440785139e"
+  },
+  "limitations": "Historical profiles differ in binary, settings and trajectory. No original logit or random draw is available for this self-test position. CPU replay exercises only the penalty on fixed histories."
+}

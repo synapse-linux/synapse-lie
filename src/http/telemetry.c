@@ -118,6 +118,15 @@ json_object *lie_http_backend_json_view(lie_http_telemetry_view *s) {
     json_object_object_add(b,"rope_scaling",json_object_new_string(lie_rope_profile_name(info.rope_profile)));
     json_object_object_add(b, "max_output_tokens",
                            json_object_new_int64(lie_http_worker_output_policy_limit(s->worker)));
+    lie_generation_policy sampling_policy;
+    lie_generation_policy_init(&sampling_policy);
+    if (lie_core_generation_policy_snapshot(s->worker, &sampling_policy, NULL) == LIE_OK) {
+      json_object *defaults = json_object_new_object();
+      json_object_object_add(defaults, "temperature", json_object_new_double(sampling_policy.temperature));
+      json_object_object_add(defaults, "top_k", json_object_new_int(sampling_policy.top_k));
+      json_object_object_add(defaults, "top_p", json_object_new_double(sampling_policy.top_p));
+      json_object_object_add(b, "sampling_defaults", defaults);
+    }
     json_object_object_add(b,"max_request_bytes",json_object_new_int64(LIE_CHAT_BODY_BYTES));
     json_object_object_add(b,"max_messages",json_object_new_int64(LIE_CHAT_MAX_MESSAGES));
     json_object_object_add(b,"vision",json_object_new_boolean(info.vision.max_images!=0));
@@ -171,6 +180,15 @@ static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_s
     json_object *o=json_object_new_object();
     json_object_object_add(o,"kind",json_object_new_string("ram-prefix-checkpoints"));
     json_object_object_add(o,"enabled",json_object_new_boolean(i->budget_bytes!=0));
+    json_object_object_add(o,"budget_mode",json_object_new_string(
+        i->requested_bytes==LIE_CACHE_RAM_AUTO?"auto":i->requested_bytes?"explicit":"off"));
+    json_object_object_add(o,"budget_status",json_object_new_string(lie_cache_ram_status_name(i->budget_status)));
+    json_object_object_add(o,"requested_bytes",i->requested_bytes==LIE_CACHE_RAM_AUTO?
+        NULL:json_object_new_uint64(i->requested_bytes));
+    json_object_object_add(o,"desired_bytes",json_object_new_uint64(i->desired_bytes));
+    json_object_object_add(o,"largest_state_bytes",json_object_new_uint64(i->largest_state_bytes));
+    json_object_object_add(o,"observed_tokens",json_object_new_uint64(i->observed_tokens));
+    json_object_object_add(o,"context_tokens",json_object_new_uint64(i->context_tokens));
     json_object_object_add(o,"ssd_enabled",json_object_new_boolean(ssd->enabled));
     json_object_object_add(o,"retention_policy",json_object_new_string(i->utility_policy?"ds4-time-token-byte-utility-v1":"lru"));
     json_object_object_add(o,"checkpoint_compression",json_object_new_boolean(i->compression_enabled));

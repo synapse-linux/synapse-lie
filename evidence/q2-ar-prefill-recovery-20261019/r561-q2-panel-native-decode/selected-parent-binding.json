@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "selected_client": {
+    "path": "build/q2-panel-short-policy-r558/synapse-lie-bench-captured",
+    "sha256": "b86328529851aa377607e7d48d215dd1306237fcc0642954253c973ba9aad442",
+    "bytes": 55628904
+  },
+  "measured_client_archive_record_sha256": "aced4b6847163dbd05cef33b45bf6befcee18c301a377ce98d3bdb0201ea0483",
+  "complete_parent_image_sha256": "2f2debc89277cedebe0c84cf4dc6bb811398f58015dd70f1961f6fef470f51af",
+  "embedded_image_index": 27,
+  "embedded_image_count": 37,
+  "selected_parent_function_sha256": "eb134f2cb51582ffe4d709aa50f2007061ce043319c0bfd4516e280b01f3ae85",
+  "control_function_sha256": "eb134f2cb51582ffe4d709aa50f2007061ce043319c0bfd4516e280b01f3ae85",
+  "complete_image_present": true,
+  "scalar_control_machine_body_exact": true,
+  "new_candidate_launch_verified": false,
+  "future_grant": false
+}

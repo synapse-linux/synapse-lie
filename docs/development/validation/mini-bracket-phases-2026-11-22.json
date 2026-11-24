@@ -1,0 +1,154 @@
+{
+  "server_sha256": "36b59ed65fec22f4aae59d6ec0a145bf581e1d57249eb6e8958006a0c34018c2",
+  "trials": [
+    {
+      "task": "headless-terminal",
+      "scope": "halo-q2-mini-headless-object-20261121-r1353",
+      "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+      "source_receipt_sha256": "afa726aaed9c7d072a52bfc56fcfd96387bbd624216dc72d265618f4eafb540f",
+      "measured_reward": {
+        "reward": 1.0
+      },
+      "requests": 9,
+      "channels": {
+        "reasoning": {
+          "positions": 3916,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "close": {
+          "positions": 9,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "visible": {
+          "positions": 5370,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "stop": {
+          "positions": 9,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        }
+      },
+      "reference_checked_positions": 28
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "scope": "halo-q2-mini-openssl-object-20261122-r1354",
+      "strong_sha256": "38014116a297f8cb52057c3e42aeb832ce8cbc57bee094870f2bee7b54ff4b34",
+      "source_receipt_sha256": "39e82963f980aeb7acc444876c0847e9214d9c73cce368044dc3423639fbab3d",
+      "measured_reward": {
+        "reward": 1.0
+      },
+      "requests": 11,
+      "channels": {
+        "reasoning": {
+          "positions": 1649,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "close": {
+          "positions": 11,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "visible": {
+          "positions": 5432,
+          "changed_rows": 2,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "stop": {
+          "positions": 11,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        }
+      },
+      "reference_checked_positions": 35
+    },
+    {
+      "task": "mailman",
+      "scope": "halo-q2-mini-mailman-object-20261122-r1359",
+      "strong_sha256": "60079454f1067c645e9492172d0d0ce258344990125907adcd4c62192b8e8a39",
+      "source_receipt_sha256": "29ea2a16fd9b601eff6e4b1eb58cd8fd3f20a8b614df7336429b408319f1cb45",
+      "measured_reward": {
+        "reward": 1.0
+      },
+      "requests": 26,
+      "channels": {
+        "reasoning": {
+          "positions": 14009,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "close": {
+          "positions": 26,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "visible": {
+          "positions": 7854,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "stop": {
+          "positions": 26,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        }
+      },
+      "reference_checked_positions": 81
+    },
+    {
+      "task": "regex-log",
+      "scope": "halo-q2-mini-regex-object-20261122-r1360",
+      "strong_sha256": "ec2c4fd160621e0ae20f26e3bcce9805daeccfeebfe2f1e1a49523f37a8f3534",
+      "source_receipt_sha256": "3b6fc46f09bc7475385f54ce759e115d997359fba85dc4d8888e0e8ffbd6b989",
+      "measured_reward": {
+        "reward": 1.0
+      },
+      "requests": 10,
+      "channels": {
+        "reasoning": {
+          "positions": 55500,
+          "changed_rows": 1624,
+          "emitted_deduction_reduced": 1158,
+          "emitted_deduction_removed": 1141
+        },
+        "close": {
+          "positions": 10,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        },
+        "visible": {
+          "positions": 6354,
+          "changed_rows": 70,
+          "emitted_deduction_reduced": 48,
+          "emitted_deduction_removed": 48
+        },
+        "stop": {
+          "positions": 10,
+          "changed_rows": 0,
+          "emitted_deduction_reduced": 0,
+          "emitted_deduction_removed": 0
+        }
+      },
+      "reference_checked_positions": 95
+    }
+  ],
+  "method": "Both policies use the original physical prompts and accepted outputs. Changed rows can include unselected tokens. Neural probabilities, alternative responses and alternative task rewards are not measured."
+}

@@ -1,0 +1,32 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714
+      Start  1: attention_tagged_model_normal
+ 1/11 Test  #1: attention_tagged_model_normal ..............   Passed    0.00 sec
+      Start  2: attention_tagged_compatibility_normal
+ 2/11 Test  #2: attention_tagged_compatibility_normal ......   Passed    0.02 sec
+      Start  3: tagged_residency_normal_normal
+ 3/11 Test  #3: tagged_residency_normal_normal .............   Passed    0.00 sec
+      Start  4: tagged_residency_null_early_normal
+ 4/11 Test  #4: tagged_residency_null_early_normal .........   Passed    0.00 sec
+      Start  5: tagged_residency_null_late_normal
+ 5/11 Test  #5: tagged_residency_null_late_normal ..........   Passed    0.00 sec
+      Start  6: attention_tagged_model_sanitized
+ 6/11 Test  #6: attention_tagged_model_sanitized ...........   Passed    0.00 sec
+      Start  7: attention_tagged_compatibility_sanitized
+ 7/11 Test  #7: attention_tagged_compatibility_sanitized ...   Passed    0.07 sec
+      Start  8: tagged_residency_normal_sanitized
+ 8/11 Test  #8: tagged_residency_normal_sanitized ..........   Passed    0.00 sec
+      Start  9: tagged_residency_null_early_sanitized
+ 9/11 Test  #9: tagged_residency_null_early_sanitized ......   Passed    0.00 sec
+      Start 10: tagged_residency_null_late_sanitized
+10/11 Test #10: tagged_residency_null_late_sanitized .......   Passed    0.00 sec
+      Start 11: attention_tagged_source_recipe
+11/11 Test #11: attention_tagged_source_recipe .............   Passed   41.50 sec
+
+100% tests passed out of 11
+
+Label Time Summary:
+host               =  41.60 sec*proc (5 tests)
+not-inference      =  41.60 sec*proc (5 tests)
+source-contract    =  41.50 sec*proc (1 test)
+
+Total Test time (real) =  41.62 sec

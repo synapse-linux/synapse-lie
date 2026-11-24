@@ -1,0 +1,8 @@
+test_changing_feedback_breaks_a_roundtrip_but_not_action_repetition (__main__.Boundary.test_changing_feedback_breaks_a_roundtrip_but_not_action_repetition) ... ok
+test_invalid_empty_usage_and_reversed_time_cannot_be_qualified (__main__.Boundary.test_invalid_empty_usage_and_reversed_time_cannot_be_qualified) ... ok
+test_longest_repetition_has_exact_boundary_and_growing_usage (__main__.Boundary.test_longest_repetition_has_exact_boundary_and_growing_usage) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,1820 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "4156bad7f62ea2d20c2369b6ade00a1d57d6869b23348e28cf93d006aa678748",
+  "sent_source_sha256": "d0a00110d8e2d489d2b874943b5d072eab69dbcf9371f1448fc97b52d268b459",
+  "count_auditor_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "read_only": true,
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T07:46:25.579242+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "regex-log",
+    "native_result_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+    "native_trajectory_sha256": "e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6",
+    "trajectory": {
+      "schema": "lie.native-mini-trajectory-counts.v1",
+      "native_steps": 513,
+      "sources": {
+        "user": 1,
+        "agent": 512
+      },
+      "agent_steps": 512,
+      "prompt_tokens_accounted": 38081818,
+      "completion_tokens_accounted": 50263,
+      "zero_usage_agent_steps": 0,
+      "terminal_empty_wait_calls": 0,
+      "exact_messages": {
+        "total": 512,
+        "distinct": 27,
+        "occurrences_beyond_first": 485,
+        "maximum_count": 473,
+        "longest_consecutive": 473,
+        "most_frequent": [
+          {
+            "sha256": "a7ed57fac9f55639d2c497a127ff0460ca30ecb579a7dea22a0cb0acd792ce03",
+            "count": 473
+          },
+          {
+            "sha256": "d68acb7741247dcba8efb949d239c33fd780c2c99732ee1d5508d7abd0afff5c",
+            "count": 8
+          },
+          {
+            "sha256": "a8f533f581b76a34714c0b0491bfa0399e48f8cea581fe6d5db66c54e34ce01e",
+            "count": 7
+          },
+          {
+            "sha256": "379e8e609380203b453e9d3fd258459a6ae1d23eb41d7859c03cb0b4f79aa3b6",
+            "count": 1
+          },
+          {
+            "sha256": "3b92dcde476ec797139bc71ba7f38dbaa41fd6ce0260dc7db10a8493225dbad1",
+            "count": 1
+          }
+        ]
+      },
+      "exact_tool_calls": {
+        "total": 16,
+        "distinct": 7,
+        "occurrences_beyond_first": 9,
+        "maximum_count": 4,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "c01ffb7934ea2716a927fdc5aaa1cc421daf3d5bbd56fc52c56a7e482c931fb5",
+            "count": 4
+          },
+          {
+            "sha256": "9010d6330b1c3dd6d6a86bc7226c6e3a94c312417e637b61f973d4b967c21447",
+            "count": 4
+          },
+          {
+            "sha256": "6a42f4564247a6e5dc3a4b8d7905a9d2d55cfd4146e6a758e71d1ae0f8703543",
+            "count": 4
+          },
+          {
+            "sha256": "1ba6ed076f541fe57e1fd52a338d3ca8b3732da1f8871a506119e46ff58247e1",
+            "count": 1
+          },
+          {
+            "sha256": "e12a258a226a72beffad8353f0a90f841dfaa911420cbd92712c16fce5250fd8",
+            "count": 1
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 512,
+        "distinct": 6,
+        "occurrences_beyond_first": 506,
+        "maximum_count": 505,
+        "longest_consecutive": 479,
+        "most_frequent": [
+          {
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "count": 505
+          },
+          {
+            "sha256": "e29ceb156e10975e12849c4f666cdb89bcb7ff0afa400daa23684fc2997013f4",
+            "count": 3
+          },
+          {
+            "sha256": "619fd26fc6677d237077a1bb702f77143361f55d85de214fa05804e3d7d81c4c",
+            "count": 1
+          },
+          {
+            "sha256": "410b755d7f376903352d8700b44afb9fffe195501adb02749aebc2a8a53ff082",
+            "count": 1
+          },
+          {
+            "sha256": "889c05395ec525deaa30d90ced99fd7d62faf1ee1db1cd49c2cd53d1cf9eecb6",
+            "count": 1
+          }
+        ]
+      },
+      "steps_with_observations": 512,
+      "exact_observation_content_lists": {
+        "total": 512,
+        "distinct": 6,
+        "occurrences_beyond_first": 506,
+        "maximum_count": 505,
+        "longest_consecutive": 479,
+        "most_frequent": [
+          {
+            "sha256": "34a7316fac6a3a9b191f8e2805989c8a041e3e253ffa0883ea12ea9eb4a22e2f",
+            "count": 505
+          },
+          {
+            "sha256": "ecbbc24d9664dd2d1b95607a29b984cfc08e03fc9a127572cd1833467542e9f0",
+            "count": 3
+          },
+          {
+            "sha256": "0aa4481cd9ef39cc246883ff22bf687055e1c705efb13ff05ad4f25f724c12b2",
+            "count": 1
+          },
+          {
+            "sha256": "2b5e8831da568fa05cfc762ae8b89d54616609ceed5e4adfef30f40f67170eba",
+            "count": 1
+          },
+          {
+            "sha256": "c2928672a1846ffc9875d747ac9f48c89a76b33fa40b3e88229747ce7e2f47ef",
+            "count": 1
+          }
+        ]
+      },
+      "exact_message_action_observation_roundtrips": {
+        "total": 512,
+        "distinct": 27,
+        "occurrences_beyond_first": 485,
+        "maximum_count": 473,
+        "longest_consecutive": 473,
+        "most_frequent": [
+          {
+            "sha256": "a7e94443cef576306705146cee706cb02a7b624eeef5c9250d9e4cb14900a6ca",
+            "count": 473
+          },
+          {
+            "sha256": "d38720bf59cfd39a4a46cb2dfc46d3b6722fab2d5ca8596443455d304069743f",
+            "count": 8
+          },
+          {
+            "sha256": "b410963f892b62cc709c8a421f0bbba5488987c492436fda083ea1e92d2ae08d",
+            "count": 7
+          },
+          {
+            "sha256": "f6b3625328ffd23bd3c02861960ce79954420b46a3027b0169be6d87592ef6d0",
+            "count": 1
+          },
+          {
+            "sha256": "79c1052b8862200caa72fecad910790c7857de87f301192111ab4f74d38441f7",
+            "count": 1
+          }
+        ]
+      },
+      "terminal_program_categories": {
+        "ls": 1,
+        "find": 1,
+        "cat": 9,
+        "python3": 5
+      },
+      "observation_text_marker_occurrences": {
+        "assertion_marker": 0,
+        "traceback_marker": 4,
+        "syntax_error_marker": 0,
+        "JSON_error_marker": 0,
+        "missing_file_marker": 0,
+        "connection_refused_marker": 0,
+        "timeout_marker": 0,
+        "tmux_absent_marker": 0
+      },
+      "observation_markers_are_not_distinct_exceptions": true,
+      "first_agent_timestamp": "2026-11-08T07:02:18.029360+00:00",
+      "last_agent_timestamp": "2026-11-08T07:36:41.827143+00:00",
+      "exports_raw_text": false,
+      "task_verdict_inferred": false,
+      "unproductive_loop_proven": false,
+      "GPU_numerics_assessed": false
+    },
+    "warning_fingerprints": [
+      {
+        "sha256": "4495c13fefc08255251ce6feb904f570f593756f921228c28bebb31e5d6ec39e",
+        "count": 505
+      },
+      {
+        "sha256": "04428ead77a459bca5854ed8cff2579b75e9c55284026487292adf2b0578d3dc",
+        "count": 1
+      }
+    ],
+    "public_sources": {
+      "agents/terminus_2/terminus_json_plain_parser.py": {
+        "sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+        "hash_in_original_frozen_plan": false,
+        "selected_public_source": [
+          {
+            "line": 16,
+            "text": "    is_task_complete: bool"
+          },
+          {
+            "line": 17,
+            "text": "    error: str"
+          },
+          {
+            "line": 18,
+            "text": "    warning: str"
+          },
+          {
+            "line": 19,
+            "text": "    analysis: str = \"\""
+          },
+          {
+            "line": 36,
+            "text": "        Returns:"
+          },
+          {
+            "line": 37,
+            "text": "            ParseResult with commands, completion status, errors and warnings"
+          },
+          {
+            "line": 38,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 42,
+            "text": ""
+          },
+          {
+            "line": 43,
+            "text": "        if result.error:"
+          },
+          {
+            "line": 44,
+            "text": "            # Try auto-fixes in order until one works"
+          },
+          {
+            "line": 45,
+            "text": "            for fix_name, fix_function in self._get_auto_fixes():"
+          },
+          {
+            "line": 46,
+            "text": "                corrected_response, was_fixed = fix_function(response, result.error)"
+          },
+          {
+            "line": 47,
+            "text": "                if was_fixed:"
+          },
+          {
+            "line": 49,
+            "text": ""
+          },
+          {
+            "line": 50,
+            "text": "                    if corrected_result.error == \"\":"
+          },
+          {
+            "line": 51,
+            "text": "                        # Success! Add auto-correction warning"
+          },
+          {
+            "line": 52,
+            "text": "                        auto_warning = ("
+          },
+          {
+            "line": 53,
+            "text": "                            f\"AUTO-CORRECTED: {fix_name} - \""
+          },
+          {
+            "line": 55,
+            "text": "                        )"
+          },
+          {
+            "line": 56,
+            "text": "                        corrected_result.warning = self._combine_warnings("
+          },
+          {
+            "line": 57,
+            "text": "                            auto_warning, corrected_result.warning"
+          },
+          {
+            "line": 58,
+            "text": "                        )"
+          },
+          {
+            "line": 71,
+            "text": "        Returns:"
+          },
+          {
+            "line": 72,
+            "text": "            ParseResult with commands, completion status, errors and warnings"
+          },
+          {
+            "line": 73,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 74,
+            "text": "        warnings = []"
+          },
+          {
+            "line": 75,
+            "text": ""
+          },
+          {
+            "line": 76,
+            "text": "        # Check for extra text before/after JSON"
+          },
+          {
+            "line": 77,
+            "text": "        json_content, extra_text_warnings = self._extract_json_content(response)"
+          },
+          {
+            "line": 78,
+            "text": "        warnings.extend(extra_text_warnings)"
+          },
+          {
+            "line": 79,
+            "text": ""
+          },
+          {
+            "line": 84,
+            "text": "                \"No valid JSON found in response\","
+          },
+          {
+            "line": 85,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 86,
+            "text": "                \"\","
+          },
+          {
+            "line": 91,
+            "text": "        try:"
+          },
+          {
+            "line": 92,
+            "text": "            parsed_data = json.loads(json_content)"
+          },
+          {
+            "line": 93,
+            "text": "        except json.JSONDecodeError as e:"
+          },
+          {
+            "line": 94,
+            "text": "            # Add debug info"
+          },
+          {
+            "line": 95,
+            "text": "            error_msg = f\"Invalid JSON: {str(e)}\""
+          },
+          {
+            "line": 96,
+            "text": "            if len(json_content) < 200:"
+          },
+          {
+            "line": 97,
+            "text": "                error_msg += f\" | Content: {repr(json_content)}\""
+          },
+          {
+            "line": 98,
+            "text": "            else:"
+          },
+          {
+            "line": 99,
+            "text": "                error_msg += f\" | Content preview: {repr(json_content[:100])}...\""
+          },
+          {
+            "line": 100,
+            "text": "            return ParseResult("
+          },
+          {
+            "line": 102,
+            "text": "                False,"
+          },
+          {
+            "line": 103,
+            "text": "                error_msg,"
+          },
+          {
+            "line": 104,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 105,
+            "text": "                \"\","
+          },
+          {
+            "line": 109,
+            "text": "        # Validate structure"
+          },
+          {
+            "line": 110,
+            "text": "        validation_error = self._validate_json_structure("
+          },
+          {
+            "line": 111,
+            "text": "            parsed_data, json_content, warnings"
+          },
+          {
+            "line": 112,
+            "text": "        )"
+          },
+          {
+            "line": 113,
+            "text": "        if validation_error:"
+          },
+          {
+            "line": 114,
+            "text": "            return ParseResult("
+          },
+          {
+            "line": 116,
+            "text": "                False,"
+          },
+          {
+            "line": 117,
+            "text": "                validation_error,"
+          },
+          {
+            "line": 118,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 119,
+            "text": "                \"\","
+          },
+          {
+            "line": 133,
+            "text": "        commands_data = parsed_data.get(\"commands\", [])"
+          },
+          {
+            "line": 134,
+            "text": "        commands, parse_error = self._parse_commands(commands_data, warnings)"
+          },
+          {
+            "line": 135,
+            "text": "        if parse_error:"
+          },
+          {
+            "line": 136,
+            "text": "            # If task is complete, parse errors are just warnings"
+          },
+          {
+            "line": 137,
+            "text": "            if is_complete:"
+          },
+          {
+            "line": 138,
+            "text": "                warnings.append(parse_error)"
+          },
+          {
+            "line": 139,
+            "text": "                return ParseResult("
+          },
+          {
+            "line": 142,
+            "text": "                    \"\","
+          },
+          {
+            "line": 143,
+            "text": "                    \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 144,
+            "text": "                    analysis,"
+          },
+          {
+            "line": 149,
+            "text": "                False,"
+          },
+          {
+            "line": 150,
+            "text": "                parse_error,"
+          },
+          {
+            "line": 151,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 152,
+            "text": "                analysis,"
+          },
+          {
+            "line": 159,
+            "text": "            \"\","
+          },
+          {
+            "line": 160,
+            "text": "            \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 161,
+            "text": "            analysis,"
+          },
+          {
+            "line": 166,
+            "text": "        \"\"\"Extract JSON content from response, handling extra text.\"\"\""
+          },
+          {
+            "line": 167,
+            "text": "        warnings = []"
+          },
+          {
+            "line": 168,
+            "text": ""
+          },
+          {
+            "line": 207,
+            "text": "        if before_text:"
+          },
+          {
+            "line": 208,
+            "text": "            warnings.append(\"Extra text detected before JSON object\")"
+          },
+          {
+            "line": 209,
+            "text": "        if after_text:"
+          },
+          {
+            "line": 210,
+            "text": "            warnings.append(\"Extra text detected after JSON object\")"
+          },
+          {
+            "line": 211,
+            "text": ""
+          },
+          {
+            "line": 212,
+            "text": "        return response[json_start:json_end], warnings"
+          },
+          {
+            "line": 213,
+            "text": ""
+          },
+          {
+            "line": 214,
+            "text": "    def _validate_json_structure("
+          },
+          {
+            "line": 215,
+            "text": "        self, data: dict[str, Any], json_content: str, warnings: list[str]"
+          },
+          {
+            "line": 216,
+            "text": "    ) -> str:"
+          },
+          {
+            "line": 224,
+            "text": "            if field not in data:"
+          },
+          {
+            "line": 225,
+            "text": "                missing_fields.append(field)"
+          },
+          {
+            "line": 226,
+            "text": ""
+          },
+          {
+            "line": 231,
+            "text": "        if not isinstance(data.get(\"analysis\", \"\"), str):"
+          },
+          {
+            "line": 232,
+            "text": "            warnings.append(\"Field 'analysis' should be a string\")"
+          },
+          {
+            "line": 233,
+            "text": ""
+          },
+          {
+            "line": 234,
+            "text": "        if not isinstance(data.get(\"plan\", \"\"), str):"
+          },
+          {
+            "line": 235,
+            "text": "            warnings.append(\"Field 'plan' should be a string\")"
+          },
+          {
+            "line": 236,
+            "text": ""
+          },
+          {
+            "line": 241,
+            "text": "        # Check for correct order of fields (analysis, plan, commands)"
+          },
+          {
+            "line": 242,
+            "text": "        self._check_field_order(data, json_content, warnings)"
+          },
+          {
+            "line": 243,
+            "text": ""
+          },
+          {
+            "line": 246,
+            "text": "        if task_complete is not None and not isinstance(task_complete, (bool, str)):"
+          },
+          {
+            "line": 247,
+            "text": "            warnings.append(\"Field 'task_complete' should be a boolean or string\")"
+          },
+          {
+            "line": 248,
+            "text": ""
+          },
+          {
+            "line": 251,
+            "text": "    def _parse_commands("
+          },
+          {
+            "line": 252,
+            "text": "        self, commands_data: list[dict[str, Any]], warnings: list[str]"
+          },
+          {
+            "line": 253,
+            "text": "    ) -> tuple[list[ParsedCommand], str]:"
+          },
+          {
+            "line": 272,
+            "text": "                if not isinstance(duration, (int, float)):"
+          },
+          {
+            "line": 273,
+            "text": "                    warnings.append("
+          },
+          {
+            "line": 274,
+            "text": "                        f\"Command {i + 1}: Invalid duration value, using default 1.0\""
+          },
+          {
+            "line": 277,
+            "text": "            else:"
+          },
+          {
+            "line": 278,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 279,
+            "text": "                    f\"Command {i + 1}: Missing duration field, using default 1.0\""
+          },
+          {
+            "line": 286,
+            "text": "            if unknown_fields:"
+          },
+          {
+            "line": 287,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 288,
+            "text": "                    f\"Command {i + 1}: Unknown fields: {', '.join(unknown_fields)}\""
+          },
+          {
+            "line": 293,
+            "text": "            if ("
+          },
+          {
+            "line": 294,
+            "text": "                i < len(commands_data) - 1"
+          },
+          {
+            "line": 295,
+            "text": "                and keystrokes"
+          },
+          {
+            "line": 297,
+            "text": "            ):"
+          },
+          {
+            "line": 298,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 299,
+            "text": "                    f\"Command {i + 1} should end with newline when followed \""
+          },
+          {
+            "line": 303,
+            "text": ""
+          },
+          {
+            "line": 304,
+            "text": "            commands.append("
+          },
+          {
+            "line": 305,
+            "text": "                ParsedCommand(keystrokes=keystrokes, duration=float(duration))"
+          },
+          {
+            "line": 319,
+            "text": ""
+          },
+          {
+            "line": 320,
+            "text": "    def _fix_incomplete_json(self, response: str, error: str) -> tuple[str, bool]:"
+          },
+          {
+            "line": 321,
+            "text": "        \"\"\"Fix incomplete JSON by adding missing closing braces.\"\"\""
+          },
+          {
+            "line": 322,
+            "text": "        if ("
+          },
+          {
+            "line": 323,
+            "text": "            \"Invalid JSON\" in error"
+          },
+          {
+            "line": 324,
+            "text": "            or \"Expecting\" in error"
+          },
+          {
+            "line": 325,
+            "text": "            or \"Unterminated\" in error"
+          },
+          {
+            "line": 326,
+            "text": "            or \"No valid JSON found\" in error"
+          },
+          {
+            "line": 327,
+            "text": "        ):"
+          },
+          {
+            "line": 334,
+            "text": ""
+          },
+          {
+            "line": 335,
+            "text": "    def _fix_mixed_content(self, response: str, error: str) -> tuple[str, bool]:"
+          },
+          {
+            "line": 336,
+            "text": "        \"\"\"Extract JSON from response with mixed content.\"\"\""
+          },
+          {
+            "line": 342,
+            "text": "            try:"
+          },
+          {
+            "line": 343,
+            "text": "                json.loads(match)"
+          },
+          {
+            "line": 344,
+            "text": "                return match, True"
+          },
+          {
+            "line": 345,
+            "text": "            except json.JSONDecodeError:"
+          },
+          {
+            "line": 346,
+            "text": "                continue"
+          },
+          {
+            "line": 349,
+            "text": ""
+          },
+          {
+            "line": 350,
+            "text": "    def _combine_warnings(self, auto_warning: str, existing_warning: str) -> str:"
+          },
+          {
+            "line": 351,
+            "text": "        \"\"\"Combine auto-correction warning with existing warnings.\"\"\""
+          },
+          {
+            "line": 352,
+            "text": "        if existing_warning:"
+          },
+          {
+            "line": 353,
+            "text": "            return f\"- {auto_warning}\\n{existing_warning}\""
+          },
+          {
+            "line": 354,
+            "text": "        else:"
+          },
+          {
+            "line": 355,
+            "text": "            return f\"- {auto_warning}\""
+          },
+          {
+            "line": 356,
+            "text": ""
+          },
+          {
+            "line": 357,
+            "text": "    def _check_field_order("
+          },
+          {
+            "line": 358,
+            "text": "        self, data: dict[str, Any], response: str, warnings: list[str]"
+          },
+          {
+            "line": 359,
+            "text": "    ) -> None:"
+          },
+          {
+            "line": 373,
+            "text": "        # Check if we have at least 2 fields to compare order"
+          },
+          {
+            "line": 374,
+            "text": "        if len(positions) < 2:"
+          },
+          {
+            "line": 375,
+            "text": "            return"
+          },
+          {
+            "line": 380,
+            "text": "            if field in positions:"
+          },
+          {
+            "line": 381,
+            "text": "                present_fields.append((field, positions[field]))"
+          },
+          {
+            "line": 382,
+            "text": ""
+          },
+          {
+            "line": 394,
+            "text": "            expected_str = \" \u2192 \".join(expected_present)"
+          },
+          {
+            "line": 395,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 396,
+            "text": "                f\"Fields appear in wrong order. Found: {actual_str}, \""
+          }
+        ]
+      },
+      "agents/terminus_2/terminus_xml_plain_parser.py": {
+        "sha256": "b36a7349ebb5db3fcac94cc61df36d8473869672f9d62fbdf5c63548861760c2",
+        "hash_in_original_frozen_plan": false,
+        "selected_public_source": [
+          {
+            "line": 15,
+            "text": "    is_task_complete: bool"
+          },
+          {
+            "line": 16,
+            "text": "    error: str"
+          },
+          {
+            "line": 17,
+            "text": "    warning: str"
+          },
+          {
+            "line": 18,
+            "text": "    analysis: str = \"\""
+          },
+          {
+            "line": 35,
+            "text": "        Returns:"
+          },
+          {
+            "line": 36,
+            "text": "            ParseResult with commands, completion status, errors and warnings"
+          },
+          {
+            "line": 37,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 40,
+            "text": ""
+          },
+          {
+            "line": 41,
+            "text": "        if result.error:"
+          },
+          {
+            "line": 42,
+            "text": "            # Try auto-fixes in order until one works"
+          },
+          {
+            "line": 43,
+            "text": "            for fix_name, fix_function in self._get_auto_fixes():"
+          },
+          {
+            "line": 44,
+            "text": "                corrected_response, was_fixed = fix_function(response, result.error)"
+          },
+          {
+            "line": 45,
+            "text": "                if was_fixed:"
+          },
+          {
+            "line": 47,
+            "text": ""
+          },
+          {
+            "line": 48,
+            "text": "                    if corrected_result.error == \"\":"
+          },
+          {
+            "line": 49,
+            "text": "                        # Success! Add auto-correction warning"
+          },
+          {
+            "line": 50,
+            "text": "                        auto_warning = ("
+          },
+          {
+            "line": 51,
+            "text": "                            f\"AUTO-CORRECTED: {fix_name} - \""
+          },
+          {
+            "line": 53,
+            "text": "                        )"
+          },
+          {
+            "line": 54,
+            "text": "                        corrected_result.warning = self._combine_warnings("
+          },
+          {
+            "line": 55,
+            "text": "                            auto_warning, corrected_result.warning"
+          },
+          {
+            "line": 56,
+            "text": "                        )"
+          },
+          {
+            "line": 69,
+            "text": "        Returns:"
+          },
+          {
+            "line": 70,
+            "text": "            ParseResult with commands, completion status, errors and warnings"
+          },
+          {
+            "line": 71,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 72,
+            "text": "        warnings = []"
+          },
+          {
+            "line": 73,
+            "text": ""
+          },
+          {
+            "line": 74,
+            "text": "        # Check for extra text before/after <response> tags"
+          },
+          {
+            "line": 75,
+            "text": "        self._check_extra_text(response, warnings)"
+          },
+          {
+            "line": 76,
+            "text": ""
+          },
+          {
+            "line": 83,
+            "text": "                \"No <response> tag found\","
+          },
+          {
+            "line": 84,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 85,
+            "text": "                \"\","
+          },
+          {
+            "line": 92,
+            "text": "        # Check for required sections and extract content"
+          },
+          {
+            "line": 93,
+            "text": "        sections = self._extract_sections(response_content, warnings)"
+          },
+          {
+            "line": 94,
+            "text": ""
+          },
+          {
+            "line": 104,
+            "text": "                if not is_complete:"
+          },
+          {
+            "line": 105,
+            "text": "                    warnings.append("
+          },
+          {
+            "line": 106,
+            "text": "                        \"Commands section is empty; not taking any action. \""
+          },
+          {
+            "line": 114,
+            "text": "                    \"\","
+          },
+          {
+            "line": 115,
+            "text": "                    \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 116,
+            "text": "                    analysis,"
+          },
+          {
+            "line": 125,
+            "text": "                        \"\","
+          },
+          {
+            "line": 126,
+            "text": "                        \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 127,
+            "text": "                        analysis,"
+          },
+          {
+            "line": 133,
+            "text": "                    \"Missing <commands> section\","
+          },
+          {
+            "line": 134,
+            "text": "                    \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 135,
+            "text": "                    analysis,"
+          },
+          {
+            "line": 139,
+            "text": "        # Parse commands directly from XML (no code blocks in plain format)"
+          },
+          {
+            "line": 140,
+            "text": "        commands, parse_error = self._parse_xml_commands(commands_content, warnings)"
+          },
+          {
+            "line": 141,
+            "text": "        if parse_error:"
+          },
+          {
+            "line": 142,
+            "text": "            # If task is complete, parse errors are just warnings"
+          },
+          {
+            "line": 143,
+            "text": "            if is_complete:"
+          },
+          {
+            "line": 144,
+            "text": "                warnings.append(parse_error)"
+          },
+          {
+            "line": 145,
+            "text": "                return ParseResult("
+          },
+          {
+            "line": 148,
+            "text": "                    \"\","
+          },
+          {
+            "line": 149,
+            "text": "                    \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 150,
+            "text": "                    analysis,"
+          },
+          {
+            "line": 155,
+            "text": "                False,"
+          },
+          {
+            "line": 156,
+            "text": "                parse_error,"
+          },
+          {
+            "line": 157,
+            "text": "                \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 158,
+            "text": "                analysis,"
+          },
+          {
+            "line": 165,
+            "text": "            \"\","
+          },
+          {
+            "line": 166,
+            "text": "            \"- \" + \"\\n- \".join(warnings) if warnings else \"\","
+          },
+          {
+            "line": 167,
+            "text": "            analysis,"
+          },
+          {
+            "line": 179,
+            "text": ""
+          },
+          {
+            "line": 180,
+            "text": "    def _combine_warnings(self, auto_warning: str, existing_warning: str) -> str:"
+          },
+          {
+            "line": 181,
+            "text": "        \"\"\"Combine auto-correction warning with existing warnings.\"\"\""
+          },
+          {
+            "line": 182,
+            "text": "        if existing_warning:"
+          },
+          {
+            "line": 183,
+            "text": "            return f\"- {auto_warning}\\n{existing_warning}\""
+          },
+          {
+            "line": 184,
+            "text": "        else:"
+          },
+          {
+            "line": 185,
+            "text": "            return f\"- {auto_warning}\""
+          },
+          {
+            "line": 186,
+            "text": ""
+          },
+          {
+            "line": 187,
+            "text": "    def _fix_missing_response_tag(self, response: str, error: str) -> tuple[str, bool]:"
+          },
+          {
+            "line": 188,
+            "text": "        \"\"\"Fix missing </response> closing tag by appending it.\"\"\""
+          },
+          {
+            "line": 189,
+            "text": "        if \"Missing </response> closing tag\" not in error:"
+          },
+          {
+            "line": 190,
+            "text": "            return response, False"
+          },
+          {
+            "line": 195,
+            "text": ""
+          },
+          {
+            "line": 196,
+            "text": "    def _check_extra_text(self, response: str, warnings: list[str]) -> None:"
+          },
+          {
+            "line": 197,
+            "text": "        \"\"\"Check for extra text before/after <response> tags.\"\"\""
+          },
+          {
+            "line": 202,
+            "text": "        if start_pos == -1:"
+          },
+          {
+            "line": 203,
+            "text": "            return  # Will be handled as error later"
+          },
+          {
+            "line": 204,
+            "text": ""
+          },
+          {
+            "line": 207,
+            "text": "        if before_text:"
+          },
+          {
+            "line": 208,
+            "text": "            warnings.append(\"Extra text detected before <response> tag\")"
+          },
+          {
+            "line": 209,
+            "text": ""
+          },
+          {
+            "line": 211,
+            "text": "        if end_pos != -1:"
+          },
+          {
+            "line": 212,
+            "text": "            after_text = response[end_pos + len(\"</response>\") :].strip()"
+          },
+          {
+            "line": 213,
+            "text": "            if after_text:"
+          },
+          {
+            "line": 214,
+            "text": "                warnings.append(\"Extra text detected after </response> tag\")"
+          },
+          {
+            "line": 215,
+            "text": ""
+          },
+          {
+            "line": 218,
+            "text": "                if total_response_count > 1:"
+          },
+          {
+            "line": 219,
+            "text": "                    warnings.append("
+          },
+          {
+            "line": 220,
+            "text": "                        f\"IMPORTANT: Only issue one <response> block at a time. \""
+          },
+          {
+            "line": 233,
+            "text": "            # Missing closing tag - return content from opening tag to end"
+          },
+          {
+            "line": 234,
+            "text": "            return response[start_pos + len(\"<response>\") :].strip()"
+          },
+          {
+            "line": 235,
+            "text": ""
+          },
+          {
+            "line": 236,
+            "text": "        return response[start_pos + len(\"<response>\") : end_pos].strip()"
+          },
+          {
+            "line": 237,
+            "text": ""
+          },
+          {
+            "line": 238,
+            "text": "    def _extract_sections(self, content: str, warnings: list[str]) -> dict[str, Any]:"
+          },
+          {
+            "line": 239,
+            "text": "        \"\"\"Extract analysis, plan, commands, and task_complete sections.\"\"\""
+          },
+          {
+            "line": 289,
+            "text": "            if section != \"task_complete\":  # task_complete is optional"
+          },
+          {
+            "line": 290,
+            "text": "                warnings.append(f\"Missing <{section}> section\")"
+          },
+          {
+            "line": 291,
+            "text": ""
+          },
+          {
+            "line": 297,
+            "text": "        for tag in unexpected:"
+          },
+          {
+            "line": 298,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 299,
+            "text": "                f\"Unknown tag found: <{tag}>, expected \""
+          },
+          {
+            "line": 304,
+            "text": "        for section_name in self.required_sections + [\"task_complete\"]:"
+          },
+          {
+            "line": 305,
+            "text": "            tag_count = len(re.findall(f\"<{section_name}(?:\\\\s|>|/>)\", content))"
+          },
+          {
+            "line": 306,
+            "text": "            if tag_count > 1:"
+          },
+          {
+            "line": 307,
+            "text": "                if section_name == \"commands\":"
+          },
+          {
+            "line": 308,
+            "text": "                    warnings.append("
+          },
+          {
+            "line": 309,
+            "text": "                        f\"IMPORTANT: Only issue one <commands> block at a time. \""
+          },
+          {
+            "line": 312,
+            "text": "                else:"
+          },
+          {
+            "line": 313,
+            "text": "                    warnings.append(f\"Multiple <{section_name}> sections found\")"
+          },
+          {
+            "line": 314,
+            "text": ""
+          },
+          {
+            "line": 315,
+            "text": "        # Check for correct order of sections (analysis, plan, commands)"
+          },
+          {
+            "line": 316,
+            "text": "        self._check_section_order(content, warnings)"
+          },
+          {
+            "line": 317,
+            "text": ""
+          },
+          {
+            "line": 320,
+            "text": "    def _parse_xml_commands("
+          },
+          {
+            "line": 321,
+            "text": "        self, xml_content: str, warnings: list[str]"
+          },
+          {
+            "line": 322,
+            "text": "    ) -> tuple[list[ParsedCommand], str]:"
+          },
+          {
+            "line": 324,
+            "text": ""
+          },
+          {
+            "line": 325,
+            "text": "        # Find all keystrokes elements manually for better error reporting"
+          },
+          {
+            "line": 326,
+            "text": "        commands = []"
+          },
+          {
+            "line": 333,
+            "text": "            # Check for attribute issues"
+          },
+          {
+            "line": 334,
+            "text": "            self._check_attribute_issues(attributes_str, i + 1, warnings)"
+          },
+          {
+            "line": 335,
+            "text": ""
+          },
+          {
+            "line": 345,
+            "text": "                    duration = float(duration_match.group(1))"
+          },
+          {
+            "line": 346,
+            "text": "                except ValueError:"
+          },
+          {
+            "line": 347,
+            "text": "                    warnings.append("
+          },
+          {
+            "line": 348,
+            "text": "                        f\"Command {i + 1}: Invalid duration value \""
+          },
+          {
+            "line": 351,
+            "text": "            else:"
+          },
+          {
+            "line": 352,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 353,
+            "text": "                    f\"Command {i + 1}: Missing duration attribute, using default 1.0\""
+          },
+          {
+            "line": 356,
+            "text": "            # Check for newline at end of keystrokes"
+          },
+          {
+            "line": 357,
+            "text": "            if i < len(matches) - 1 and not keystrokes_content.endswith(\"\\n\"):"
+          },
+          {
+            "line": 358,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 359,
+            "text": "                    f\"Command {i + 1} should end with newline when followed \""
+          },
+          {
+            "line": 363,
+            "text": ""
+          },
+          {
+            "line": 364,
+            "text": "            commands.append("
+          },
+          {
+            "line": 365,
+            "text": "                ParsedCommand(keystrokes=keystrokes_content, duration=duration)"
+          },
+          {
+            "line": 377,
+            "text": "            if entity in xml_content:"
+          },
+          {
+            "line": 378,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 379,
+            "text": "                    f\"Warning: {entity} is read verbatim and not converted to {char}. \""
+          },
+          {
+            "line": 380,
+            "text": "                    f\"NEVER USE {entity}, unless you want these exact characters to \""
+          },
+          {
+            "line": 385,
+            "text": "        if \"\\\\r\\\\n\" in xml_content:"
+          },
+          {
+            "line": 386,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 387,
+            "text": "                \"Warning: \\\\r\\\\n line endings are not necessary - use \\\\n \""
+          },
+          {
+            "line": 388,
+            "text": "                \"instead for simpler output\""
+          },
+          {
+            "line": 399,
+            "text": ""
+          },
+          {
+            "line": 400,
+            "text": "        while i < len(content):"
+          },
+          {
+            "line": 401,
+            "text": "            if content[i] == \"<\":"
+          },
+          {
+            "line": 429,
+            "text": "                if depth == 0:"
+          },
+          {
+            "line": 430,
+            "text": "                    top_level_tags.append(tag_name)"
+          },
+          {
+            "line": 431,
+            "text": ""
+          },
+          {
+            "line": 441,
+            "text": ""
+          },
+          {
+            "line": 442,
+            "text": "    def _check_section_order(self, content: str, warnings: list[str]) -> None:"
+          },
+          {
+            "line": 443,
+            "text": "        \"\"\"Check if sections appear in the correct order: analysis, plan, commands.\"\"\""
+          },
+          {
+            "line": 452,
+            "text": "        # Check if we have at least 2 sections to compare order"
+          },
+          {
+            "line": 453,
+            "text": "        if len(positions) < 2:"
+          },
+          {
+            "line": 454,
+            "text": "            return"
+          },
+          {
+            "line": 462,
+            "text": "            if section in positions:"
+          },
+          {
+            "line": 463,
+            "text": "                present_sections.append((section, positions[section]))"
+          },
+          {
+            "line": 464,
+            "text": ""
+          },
+          {
+            "line": 476,
+            "text": "            expected_str = \" \u2192 \".join(expected_present)"
+          },
+          {
+            "line": 477,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 478,
+            "text": "                f\"Sections appear in wrong order. Found: {actual_str}, \""
+          },
+          {
+            "line": 482,
+            "text": "    def _check_attribute_issues("
+          },
+          {
+            "line": 483,
+            "text": "        self, attributes_str: str, command_num: int, warnings: list[str]"
+          },
+          {
+            "line": 484,
+            "text": "    ) -> None:"
+          },
+          {
+            "line": 489,
+            "text": "        for attr_name, attr_value in unquoted_matches:"
+          },
+          {
+            "line": 490,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 491,
+            "text": "                f\"Command {command_num}: Attribute '{attr_name}' value should be \""
+          },
+          {
+            "line": 498,
+            "text": "        for attr_name, attr_value in single_quote_matches:"
+          },
+          {
+            "line": 499,
+            "text": "            warnings.append("
+          },
+          {
+            "line": 500,
+            "text": "                f\"Command {command_num}: Use double quotes for attribute \""
+          },
+          {
+            "line": 508,
+            "text": "            if attr_name not in known_attributes:"
+          },
+          {
+            "line": 509,
+            "text": "                warnings.append("
+          },
+          {
+            "line": 510,
+            "text": "                    f\"Command {command_num}: Unknown attribute '{attr_name}' - \""
+          },
+          {
+            "line": 555,
+            "text": "        # Truncate cleanly at </response>"
+          },
+          {
+            "line": 556,
+            "text": "        clean_response = truncated_response[: response_end + len(\"</response>\")]"
+          },
+          {
+            "line": 557,
+            "text": ""
+          },
+          {
+            "line": 561,
+            "text": ""
+          },
+          {
+            "line": 562,
+            "text": "            # Check if there are no errors and no \"multiple blocks\" warnings"
+          },
+          {
+            "line": 563,
+            "text": "            has_multiple_blocks = False"
+          },
+          {
+            "line": 564,
+            "text": "            if parse_result.warning:"
+          },
+          {
+            "line": 565,
+            "text": "                warning_lower = parse_result.warning.lower()"
+          },
+          {
+            "line": 566,
+            "text": "                has_multiple_blocks = ("
+          },
+          {
+            "line": 567,
+            "text": "                    \"only issue one\" in warning_lower"
+          },
+          {
+            "line": 568,
+            "text": "                    and \"block at a time\" in warning_lower"
+          },
+          {
+            "line": 569,
+            "text": "                )"
+          },
+          {
+            "line": 570,
+            "text": ""
+          },
+          {
+            "line": 571,
+            "text": "            if not parse_result.error and not has_multiple_blocks:"
+          },
+          {
+            "line": 572,
+            "text": "                # Valid response! Return the clean truncated version"
+          },
+          {
+            "line": 574,
+            "text": "            else:"
+          },
+          {
+            "line": 575,
+            "text": "                # Has errors or multiple blocks"
+          },
+          {
+            "line": 576,
+            "text": "                return None, has_multiple_blocks"
+          }
+        ]
+      },
+      "llms/chat.py": {
+        "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "hash_in_original_frozen_plan": true,
+        "selected_public_source": [
+          {
+            "line": 10,
+            "text": "        self._model = model"
+          },
+          {
+            "line": 11,
+            "text": "        self._messages = []"
+          },
+          {
+            "line": 12,
+            "text": "        self._cumulative_input_tokens = 0"
+          },
+          {
+            "line": 39,
+            "text": "    @property"
+          },
+          {
+            "line": 40,
+            "text": "    def messages(self) -> list[Any]:"
+          },
+          {
+            "line": 41,
+            "text": "        return self._messages"
+          },
+          {
+            "line": 42,
+            "text": ""
+          },
+          {
+            "line": 48,
+            "text": "            List containing a single RolloutDetail representing the complete"
+          },
+          {
+            "line": 49,
+            "text": "            linear chat history, or an empty list if no rollout data was collected."
+          },
+          {
+            "line": 50,
+            "text": ""
+          },
+          {
+            "line": 90,
+            "text": "            prompt=prompt,"
+          },
+          {
+            "line": 91,
+            "text": "            message_history=self._messages,"
+          },
+          {
+            "line": 92,
+            "text": "            logging_path=logging_path,"
+          },
+          {
+            "line": 116,
+            "text": ""
+          },
+          {
+            "line": 117,
+            "text": "        self._messages.extend("
+          },
+          {
+            "line": 118,
+            "text": "            ["
+          },
+          {
+            "line": 125,
+            "text": "    def reset_response_chain(self) -> None:"
+          },
+          {
+            "line": 126,
+            "text": "        \"\"\"Reset the response chain so the next call sends full message history."
+          },
+          {
+            "line": 127,
+            "text": ""
+          },
+          {
+            "line": 128,
+            "text": "        Call this whenever chat._messages is directly modified (e.g., after"
+          },
+          {
+            "line": 129,
+            "text": "        summarization or unwinding) to ensure the next Responses API call"
+          },
+          {
+            "line": 141,
+            "text": "        if llm_response.prompt_token_ids:"
+          },
+          {
+            "line": 142,
+            "text": "            self._prompt_token_ids_list.append(llm_response.prompt_token_ids)"
+          },
+          {
+            "line": 143,
+            "text": ""
+          },
+          {
+            "line": 146,
+            "text": "            # Store completion token IDs for this turn"
+          },
+          {
+            "line": 147,
+            "text": "            self._completion_token_ids_list.append(llm_response.completion_token_ids)"
+          },
+          {
+            "line": 148,
+            "text": ""
+          },
+          {
+            "line": 150,
+            "text": "            if llm_response.logprobs:"
+          },
+          {
+            "line": 151,
+            "text": "                self._logprobs_list.append(llm_response.logprobs)"
+          },
+          {
+            "line": 152,
+            "text": ""
+          },
+          {
+            "line": 154,
+            "text": "        if llm_response.extra:"
+          },
+          {
+            "line": 155,
+            "text": "            self._extra_list.append(llm_response.extra)"
+          }
+        ]
+      }
+    },
+    "saved_message_shapes": {
+      "message_types": {
+        "str": 512
+      },
+      "counts": {
+        "not_entire_JSON_object": 512
+      },
+      "saved_messages_may_be_normalized_not_wire_responses": true
+    },
+    "original_wire_requests_observed": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false,
+    "original_parser_imports": [
+      {
+        "module": "harbor.agents.terminus_2.terminus_json_plain_parser",
+        "names": [
+          "TerminusJSONPlainParser"
+        ]
+      },
+      {
+        "module": "harbor.agents.terminus_2.terminus_xml_plain_parser",
+        "names": [
+          "TerminusXMLPlainParser"
+        ]
+      }
+    ]
+  }
+}

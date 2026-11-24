@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-model256k-decision.v1",
+  "passed": true,
+  "result_receipt_sha256": "9c12a1ea636692c7a735382631f83aba968186dbc9276fc98a38d0f0ee001ee1",
+  "decision": "retain-qualified-prefill-benefit-investigate-AR-guard",
+  "normal_default_changed": false,
+  "selected_build": "build/q2-indexer-query-reuse4-model-r420",
+  "candidate_build": "build/q2-fixed-surface-model-r449",
+  "prefill_observed_benefit_preserved": true,
+  "gain_ignored_due_to_size": false,
+  "fitted_context_selector": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1378.4367161676253,
+      "candidate_tps": 1385.1753605058402,
+      "delta_percent": 0.48886134990295815,
+      "paired_delta_percent": [
+        0.6676359064738069,
+        0.31015100283935393
+      ],
+      "equal_token_observations": 256,
+      "tokens_per_observation": 2048
+    },
+    "AR": {
+      "control_tps": 26.587045226631236,
+      "candidate_tps": 26.54937409315557,
+      "delta_percent": -0.1416898085310092,
+      "paired_delta_percent": [
+        -0.04854935039945163,
+        -0.23478656196668224
+      ],
+      "equal_token_observations": 256,
+      "tokens_per_observation": 128
+    }
+  },
+  "positive_PP_cells": 123,
+  "total_cells": 128,
+  "AR_mean_negative_cells": 128,
+  "AR_both_pairs_negative_cells": 117,
+  "AR_guard_resolved": false,
+  "core_job_elapsed_change_percent": -0.003326627097399726,
+  "source_facts": {
+    "hook_inside_matrix_branch": true,
+    "matrix_gate_false_for_AR_prefill_false_rows1": true,
+    "option_read_is_process_static": true,
+    "no_per_token_getenv_in_this_hook": true
+  },
+  "AR_GPU_kernel_changed": false,
+  "whole_executable_changed": true,
+  "phase_specific_clock_attribution_available": false,
+  "cause_identified": false,
+  "current_protocol_unchanged": true,
+  "all_checkpoint_payload_sizes_equal": true,
+  "payload_bytes_compared": false,
+  "contrary_long_profile_preserved": true,
+  "guard_audit_sha256": "22c104e02cef7bc721e46694848c0ff2e3b8af427317aab081cc257a198ecd4b",
+  "guard_audit_source_sha256": "b38fd05d0ef473874257c647c15a11fb6590041880e4555dd6ab0880bcd3a34a",
+  "guard_audit_thermal_sha256": "787b4507938764c15a4c159bd8157299c4b9b1c6be9832fc2f7f271b5830d579",
+  "next": "Use the same R449 binary OFF/ON and the unchanged original corpus protocol to isolate the path from executable/layout differences before normal promotion. Do not invent a per-token environment fix; this hook is process-static and inside the matrix branch.",
+  "original_F32_fidelity_or_task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

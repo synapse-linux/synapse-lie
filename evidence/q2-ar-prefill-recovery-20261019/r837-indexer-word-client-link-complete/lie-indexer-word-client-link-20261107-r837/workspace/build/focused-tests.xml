@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="0"
+	timestamp="2026-11-07T00:06:36"
+	>
+	<testcase name="indexer-word-launch-normal" classname="indexer-word-launch-normal" time="0.00207542" status="run">
+		<properties/>
+		<system-out>{"passed":true,"accepted_chains":104,"refused_chains":188,"source_bound_host_entries":2,"shared_actual_C17_owner":true,"sealed_timing_name_queries":0,"HIP_compiled":false,"GPU_used":false}
+{"passed":true,"accepted_chains":104,"refused_chains":188,"source_bound_host_entries":2,"shared_actual_C17_owner":true,"sealed_timing_name_queries":0,"HIP_compiled":false,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-graph-normal" classname="indexer-word-graph-normal" time="0.00362777" status="run">
+		<properties/>
+		<system-out>{"passed":true,"actual_graph_checker":true,"positive_graphs":3,"refused_mutations":1109,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-launch-sanitized" classname="indexer-word-launch-sanitized" time="0.0107147" status="run">
+		<properties/>
+		<system-out>{"passed":true,"accepted_chains":104,"refused_chains":188,"source_bound_host_entries":2,"shared_actual_C17_owner":true,"sealed_timing_name_queries":0,"HIP_compiled":false,"GPU_used":false}
+{"passed":true,"accepted_chains":104,"refused_chains":188,"source_bound_host_entries":2,"shared_actual_C17_owner":true,"sealed_timing_name_queries":0,"HIP_compiled":false,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-graph-sanitized" classname="indexer-word-graph-sanitized" time="0.0207548" status="run">
+		<properties/>
+		<system-out>{"passed":true,"actual_graph_checker":true,"positive_graphs":3,"refused_mutations":1109,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-review" classname="indexer-word-review" time="0.106987" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "composition": {"passed": true, "parent_sha256": "db218cd360a00678dabe9aab1ed664e3e699976e8cfc522b9d6033a6c70e58f7", "generated_sha256": "872a47a8c5139b6a826966c5f1e9f4f7520ce1f0b661b9025b971d0eb291b59f", "edits": 14, "inverse_exact": true, "numerical_generation_and_guard_archive_bodies_exact": true, "same_selected_scorer": true, "native_and_candidate_marks_distinct": true, "numerical_objects_rebuilt": false, "model_default_changed": false, "GPU_used": false, "GPU_numerically_qualified": false, "performance_measured": false}, "full_array_numeric_oracle": "unchanged review-indexer-query-pair.py::validate", "balanced_order_strata_discriminated": true, "negative_controls_rejected": 577}
+</system-out>
+	</testcase>
+	<testcase name="indexer-query-pair-review" classname="indexer-query-pair-review" time="0.0587717" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "full_score_mask_oracle_positive_cases": 2, "negative_controls_rejected": ["one-bit score", "one-bit mask", "matching wrong mask", "matching unwritten scores", "matching nonfinite/negative 2143289344", "matching nonfinite/negative 2139095040", "matching nonfinite/negative 3212836864", "matching guard change", "short full array", "wrong causal first_token", "swapped query rows", "swapped key rows", "wrong lowest-index ties", "matching wrong heads reduction", "matching wrong lanes reduction", "log/nodes", "log/mark_functions", "log/same_mark", "log/calls", "log/warmup", "log/candidate_ms", "log/first", "log/records", "log/retired"]}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-operator-link" classname="indexer-word-operator-link" time="0.0402999" status="run">
+		<properties/>
+		<system-out>{"passed": true, "refused_mutations": 72, "actual_compile_records_fixture": 22, "numerical_objects_recompiled": false, "GPU_used": false, "performance_measured": false}
+</system-out>
+	</testcase>
+</testsuite>

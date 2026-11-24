@@ -1,0 +1,17 @@
+{
+  "actual_compile_exit_code": 1,
+  "GPU_used": false,
+  "reason": "new blanket Werror exposed unused variables in unchanged included native kernels; no numerical change to silence them",
+  "files": {
+    "build.py": "818647a19529da1b3d3ed64af53eb8a6cb51c3d4bfb5d6979ce0da8de2448352",
+    "configure.log": "15350d264dbcacc86e4511bbbd72bfe5c6ed0f4bc68769a4a1cd3cd3a69c6e31",
+    "actual-commands.json": "4197e52a2e9c32f6505d8c4744332aea0f2446d7634df1e9923c7f029ac4a454",
+    "build-CPU.log": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+    "CPU-CTest.log": "d2b6b7747b158692ddbee6d798a987fdb747e16374b2c642605a30803813bd1f",
+    "compose-deferred.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compose-view.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-pack.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ctest.xml": "6b2341ae893e8f3811d260c50cba7cda20700739823d2c169cd9c7017578fbe1",
+    "compile-deferred.log": "c3bf558fa5e7ca5d76009e14f05f1936b3d6b8ad7b7976b6d2e8de24e35efbbd"
+  }
+}

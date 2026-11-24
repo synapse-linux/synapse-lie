@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "model_inference": false,
+  "GPU_used": false,
+  "numerical_leaf_mocked": true,
+  "actual_caller_expressions": true,
+  "full_model_compilation_verified": false,
+  "sanitizer": "none",
+  "commands": [
+    {
+      "case": "R817-missing-flags",
+      "compile_argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/R817-missing-flags.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/R817-missing-flags"
+      ],
+      "compiler_exit": 0,
+      "actual_exit_code": 7,
+      "expected_exit_code": 7,
+      "expected_refusal": true,
+      "counters": {
+        "CPU_call_expression_cases": 96,
+        "missing_or_wrong_forwarded_flags": 6
+      }
+    },
+    {
+      "case": "forwarded",
+      "compile_argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/forwarded.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/forwarded"
+      ],
+      "compiler_exit": 0,
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_refusal": false,
+      "counters": {
+        "CPU_call_expression_cases": 96,
+        "missing_or_wrong_forwarded_flags": 0
+      }
+    },
+    {
+      "case": "missing-session-mtp_enabled_",
+      "compile_argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-session-mtp_enabled_.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-session-mtp_enabled_"
+      ],
+      "compiler_exit": 0,
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_refusal": true,
+      "counters": {
+        "CPU_call_expression_cases": 96,
+        "missing_or_wrong_forwarded_flags": 1
+      }
+    },
+    {
+      "case": "missing-speculative",
+      "compile_argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-speculative.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-speculative"
+      ],
+      "compiler_exit": 0,
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_refusal": true,
+      "counters": {
+        "CPU_call_expression_cases": 96,
+        "missing_or_wrong_forwarded_flags": 1
+      }
+    },
+    {
+      "case": "missing-prefill_phase",
+      "compile_argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-prefill_phase.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/seams-normal/missing-prefill_phase"
+      ],
+      "compiler_exit": 0,
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_refusal": true,
+      "counters": {
+        "CPU_call_expression_cases": 96,
+        "missing_or_wrong_forwarded_flags": 1
+      }
+    }
+  ],
+  "original_source_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+  "composed_source_sha256": "b1f1d4ea698740acfb355a42ff38fe5dd267f5a4bd4ce68bef0b8f2d2b877cad",
+  "original_header_sha256": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11",
+  "composed_header_sha256": "c0d2d22a06c6d0e195c2fdf8eceb8e3ec5a1ca4ca24d13c835b750bde06e3b48",
+  "original_call_expressions": [
+    "Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg)",
+    "Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg)",
+    "Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                    error_msg)",
+    "MoeShared(l, x, n_tokens, error_msg)",
+    "MoePrepare(l, x, n_tokens, error_msg)",
+    "Moe(l, s_.mixed, s_.block_out, n, error_msg, false, &iq2_scope)"
+  ],
+  "composed_call_expressions": [
+    "Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg, ordinary_input_decode)",
+    "Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg, ordinary_input_decode)",
+    "Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                    error_msg, ordinary_decode)",
+    "MoeShared(l, x, n_tokens, error_msg, ordinary_decode)",
+    "MoePrepare(l, x, n_tokens, error_msg, false, false, false, ordinary_decode)",
+    "Moe(l, s_.mixed, s_.block_out, n, error_msg, false, &iq2_scope,\n               ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase)"
+  ],
+  "source_sha256": {
+    "tools/qualification/check-q8-generic-cu-semantic-seams.py": "6c638c28bca806e95d18a0c02f2b9015b834e7670ce28ebd5ceb553157bb8388",
+    "tools/qualification/q8-generic-cu-model-compose.py": "3131d30da51592aff8fd9301a223925c6d5516cbf4439a4a509d16975b7ccc52"
+  },
+  "model_launch_verified": false,
+  "model_performance_measured": false,
+  "future_grant": false
+}

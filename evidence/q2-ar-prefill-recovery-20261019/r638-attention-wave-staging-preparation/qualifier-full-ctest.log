@@ -1,0 +1,53 @@
+Start testing: Oct 31 01:27 CET
+----------------------------------------------------------
+1/3 Testing: attention_query_group_reader_normal
+1/3 Test: attention_query_group_reader_normal
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_query_group_qualification/../test-attention-query-group-review.py" "--wave-staging" "--cpu-binary" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638/lie-attention-wave-staging-qualify"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638
+"attention_query_group_reader_normal" start time: Oct 31 01:27 CET
+Output:
+----------------------------------------------------------
+{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+<end of output>
+Test time =   0.46 sec
+----------------------------------------------------------
+Test Passed.
+"attention_query_group_reader_normal" end time: Oct 31 01:27 CET
+"attention_query_group_reader_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: attention_query_group_reader_sanitized
+2/3 Test: attention_query_group_reader_sanitized
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_query_group_qualification/../test-attention-query-group-review.py" "--wave-staging" "--cpu-binary" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638/lie-attention-wave-staging-qualify-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638
+"attention_query_group_reader_sanitized" start time: Oct 31 01:27 CET
+Output:
+----------------------------------------------------------
+{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"attention_query_group_reader_sanitized" end time: Oct 31 01:27 CET
+"attention_query_group_reader_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: attention_query_group_legacy_reader
+3/3 Test: attention_query_group_legacy_reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_query_group_qualification/../test-attention-query-group-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638
+"attention_query_group_legacy_reader" start time: Oct 31 01:27 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "CPU_only_records": 9, "negative_controls": 47, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-width", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"attention_query_group_legacy_reader" end time: Oct 31 01:27 CET
+"attention_query_group_legacy_reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 31 01:27 CET

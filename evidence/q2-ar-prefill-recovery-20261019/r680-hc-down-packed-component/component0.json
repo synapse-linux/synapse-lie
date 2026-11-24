@@ -1,0 +1,45 @@
+{
+  "array_encoding": "hc-chain-typed-v1",
+  "axis": "native-padded-BK256-vs-packed-wide-BK256",
+  "cases": [
+    "fixture"
+  ],
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half",
+    "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+  },
+  "future_grant": false,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 79016,
+      "sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681"
+    },
+    "parent": {
+      "bytes": 79016,
+      "sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.hc-down-packed-component.v1",
+  "staged_sha256": {
+    "fixture": "d5c938eee4e620579a6d789e148d2653fcc0606da94af0aff2f5145296cd0be4",
+    "loaded-images/expected-candidate.hsaco": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+    "loaded-images/expected-parent.hsaco": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+    "review-hc-down-packed-base.py": "83b2f1c9146d12573bb5d525c0c4ca4098d2dd256b29242a8b5fe75751e7ee7b",
+    "review-hc-down-packed.py": "3ba6ca828bd59efaea28aa08ecc30c0c2508ba84498e24718e52314f24c38c49"
+  },
+  "staged_sizes": {
+    "fixture": 319640,
+    "loaded-images/expected-candidate.hsaco": 79016,
+    "loaded-images/expected-parent.hsaco": 79016,
+    "review-hc-down-packed-base.py": 17260,
+    "review-hc-down-packed.py": 2169
+  },
+  "variant_pair": [
+    0,
+    2
+  ]
+}

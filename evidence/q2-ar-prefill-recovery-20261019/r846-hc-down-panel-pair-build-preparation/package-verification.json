@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "remote_contact": false,
+  "source_commit_at_export": "4c65843dcd8689e1a50181737192c8c66e1938ec",
+  "qualification_build_updates_uncommitted_at_export": true,
+  "owned_source_files": 548,
+  "total_archive_members": 552,
+  "archive_bytes": 801971,
+  "archive_sha256": "033cad04e862a38d8ef8626f940c428d1c88b747e301d92570f91aa8c5448904",
+  "manifest_sha256": "12fffbd3489a636a1feb958cc045ae864597824ba4192bb57a222d6654ec4051",
+  "full_archive_and_source_inventory_replayed": true,
+  "contract": {
+    "schema": "lie.hc-down-panel-pair-build-input.v1",
+    "native_image_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+    "native_function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+    "native_reference": "R840 complete captured model image, actually reached in R842",
+    "native_body_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernel_source_sha256": "fcbb5015795d49db6bbe2fbf66b5b297cb11e10b144721ee319c90b10f53fb3c",
+    "private_geometry": {
+      "M": 320,
+      "K": 10240,
+      "T": 2048,
+      "BM": 64,
+      "BN": 32,
+      "BK": 256,
+      "panels": [
+        2,
+        2,
+        1
+      ]
+    },
+    "intended_HIP_translation_units": 1,
+    "intended_CPU_CTests": 6,
+    "model_inference": false,
+    "model_payload_access": false,
+    "GPU_forward_authorized": false,
+    "client_linked": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "R843_stage_or_controller_changed": false,
+  "frozen_runtime_plan": false,
+  "HIP_compiled": false,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

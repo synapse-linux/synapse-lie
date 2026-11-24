@@ -1,0 +1,207 @@
+{
+  "schema": "lie.attention.cpu-layout-qualification.v1",
+  "passed": true,
+  "scope": "R637 CPU integer layout, native static ISA and archive/client binding only",
+  "GPU_used": false,
+  "model_inference": false,
+  "integer_layout_only": true,
+  "CPU_tests": [
+    {
+      "name": "attention_k_layout",
+      "elapsed_s": 0.00277335,
+      "result": {
+        "passed": true,
+        "GPU_used": false,
+        "integer_layout_only": true,
+        "checks": 2215952,
+        "native_conflicting_packets": 316,
+        "candidate_conflicting_packets": 0,
+        "K_packets": 512,
+        "packets_per_thread": 2,
+        "logical_K_packet_delta": 0,
+        "device_traffic_measured": false
+      }
+    },
+    {
+      "name": "attention_k_layout_sanitized",
+      "elapsed_s": 0.0128934,
+      "result": {
+        "passed": true,
+        "GPU_used": false,
+        "integer_layout_only": true,
+        "checks": 2215952,
+        "native_conflicting_packets": 316,
+        "candidate_conflicting_packets": 0,
+        "K_packets": 512,
+        "packets_per_thread": 2,
+        "logical_K_packet_delta": 0,
+        "device_traffic_measured": false
+      }
+    }
+  ],
+  "checks_per_test": 2215952,
+  "sanitizers": "address,undefined,leaks",
+  "native_cross_wave_conflicting_packets": 316,
+  "proposed_cross_wave_conflicting_packets": 0,
+  "logical_KV_request_ratio": 1.0,
+  "physical_DRAM_bandwidth_measured": false,
+  "native_module_sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+  "native_complete_function_coverage": true,
+  "native_static_block_barrier_sites": 7,
+  "native_static_WMMA_sites": 14,
+  "native_used_VGPR": 223,
+  "native_reserved_VGPR": 224,
+  "native_static_LDS": 29744,
+  "native_scratch": 0,
+  "runtime_module_capture": false,
+  "exact_R431_native_image": true,
+  "complete_native_image_bound_to_four_clients": true,
+  "GPU_kernel_implemented": false,
+  "GPU_numerics_verified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "MTP_paused": true,
+  "latest_actual_GPU_test": "R636",
+  "latest_actual_GPU_release_sha256": "3eac9b77b6794f3d49ff7cb3ef0bd90f8aaf9a6eb04e752c61fb0021dbb33c9d",
+  "initial_reader_failure_preserved": true,
+  "thermal_results": {
+    "audit-thermal": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/audit.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 57.375
+      },
+      "elapsed_s": 1.1239070459851064
+    },
+    "binding-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/bind-archive.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 49.625
+      },
+      "elapsed_s": 1.0366065329872072
+    },
+    "layout-tests-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/build-layout.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 59.875
+      },
+      "elapsed_s": 1.0189497530227527
+    },
+    "ctest-junit-thermal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/attention-k-wave-layout-r637",
+        "--output-on-failure",
+        "--stop-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/ctest.xml"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 28.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 28.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 84.25
+      },
+      "elapsed_s": 1.0546220110263675
+    },
+    "layout-oracle-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/check-layout.py"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 47.25
+      },
+      "elapsed_s": 1.0427808100357652
+    },
+    "layout-oracle-corrected-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/check-layout.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 55.625
+      },
+      "elapsed_s": 1.0556025579571724
+    }
+  },
+  "remaining_gates": [
+    "private HIP implementation",
+    "compiled wave/barrier ISA and resources",
+    "full GPU numerical outputs, witnesses, negative controls and graph replay",
+    "complete GPU operator timings",
+    "eligible original-model PP2048/TG128 comparison"
+  ],
+  "future_grant": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_k_wave_layout.h": "7d6ef20d3bdbfb5f960598a01016f2ec45922958623197e790ddcd132140dab3",
+    "tools/qualification/test-attention-k-wave-layout.c": "9055cefaa117bafbcefc1f434e00b3805c4d173939bcc458d2a57d40dc9871a6",
+    "tools/qualification/attention_k_wave_layout/CMakeLists.txt": "972bba58b782ee7c0ac903ecc0527773e8fd3892ab37b2938e8fc373e3b433ed"
+  },
+  "provenance_sha256": "64e098ae063fdaf0107cf20543881e74b8d422ccc238d30fedfe0964bc21fa51",
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/audit.json": "94ac1312e2dc072af84c305771bd476fcc5b0e030cad2691fd7c87269f69bd3c",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/archive-binding.json": "2c92cc41d8e7167e759bf84c04db390f20625704ca3726ef826573bf832568db",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/layout-build.json": "bcf5cce8ffc6ea9d2b6e7c778cda5b4b39399aff8a045a6f053a64c8e5a0df62",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/layout-proof.json": "ab545bb2babc9709e64eb18eea84fc64526935475a8e9a025e7f29585e90453d",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/ctest.xml": "48deb1752cb3f330d200f48f10326ea6d1bbac5d04a1fac973bb42fe55895334",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/compiled-layout.json": "eb1bf87ee5d063c2aec3e4b2e7f1041a48452b3b5340304b730c789affdd0398",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/initial-layout-oracle.raw.json": "2d5eff0b603ca4b328dc8dea0c51ba470c4249cd5ea435c9825370bfa689634e",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/native-late-v.isa.raw.json": "8a53e107c20fb972eae1e5a8b620d0d6603c1db55e07d9fd5dd904f74fb45f10",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/model-caller.txt": "fb2e4d0237fa026f1a1d64caa6c25a30b211e3135bdf0b3734621775d42d85e4",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/audit.py": "fe98163277c68de55accd16abe44d33ea6a666cda34dceda214be8d6b011b9ef",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/bind-archive.py": "3897cc5f684c4a87efdce18c8df50daf1249aa40a67f04ea6f44ff5494afe092",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/build-layout.py": "055ba5a5f659c97282c0c11d517e9f01c27d5b1ad1c0f0e715e7f783cfb2727e",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/check-layout.py": "b71140705b15c1419769d9ec33f380b0312890a48c1155ffdaa54568db058334",
+    "evidence/q2-ar-prefill-recovery-20261019/r637-attention-native-isa-audit/record.py": "32cb2a0355172334c82452596f6e8c5388404c48869e6d93f4ed1b0d3d8b1c98"
+  },
+  "document_sha256": "385a3770f9bc8b9a90171f36ff97b18b5305b2055b8db61895d99645916cd669"
+}

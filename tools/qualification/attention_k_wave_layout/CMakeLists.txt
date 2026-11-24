@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.24)
+project(lie_attention_k_wave_layout LANGUAGES C)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
+enable_testing()
+if(NOT CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  message(FATAL_ERROR "A compiler supporting ASan/UBSan is required")
+endif()
+foreach(target IN ITEMS attention_k_layout attention_k_layout_sanitized)
+  add_executable(${target} "${LIE_ROOT}/tools/qualification/test-attention-k-wave-layout.c")
+  target_include_directories(${target} PRIVATE "${LIE_ROOT}/kernels/hip/qwen_flash")
+  target_compile_options(${target} PRIVATE -Wall -Wextra -Werror -Wconversion -Wshadow -Wstrict-prototypes)
+  add_test(NAME ${target} COMMAND ${target})
+endforeach()
+target_compile_options(attention_k_layout_sanitized PRIVATE -fsanitize=address,undefined
+  -fno-sanitize-recover=all -fno-omit-frame-pointer)
+target_link_options(attention_k_layout_sanitized PRIVATE -fsanitize=address,undefined)
+set_tests_properties(attention_k_layout_sanitized PROPERTIES ENVIRONMENT
+  "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1;UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1")

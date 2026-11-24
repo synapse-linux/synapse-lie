@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.qwen-iq2-context-policy-build.v1",
+  "date": "2026-10-23",
+  "passed": true,
+  "source_parent": "08066e94d",
+  "implementation_status": "private shared model selector built; GPU qualification pending",
+  "context_scope": {
+    "minimum_tokens": 65536,
+    "maximum_tokens": 131072,
+    "inclusive": true,
+    "key": "restored physical prefix plus current chunk, after checked capacity arithmetic",
+    "performance_admitted": false
+  },
+  "shared_owner": "src/models/qwen_iq2_commit.c",
+  "actual_caller": "ForwardBody(start_pos,n,session.max_context_) in composed Qwen HIP executor, shared by bench/server",
+  "native_fallback": "outside interval, decode, MTP, speculative/catch-up, batch, vision, steering and unsupported shapes retain the existing native producer",
+  "normal_default_changed": false,
+  "GPU_used": false,
+  "actual_model_launch_verified": false,
+  "throughput_measured": false,
+  "precision_changed": false,
+  "numerical_objects_recompiled": false,
+  "binary_sha256": "f7ba8776d1fa79eacad078058919d592feaf9b59fed27d74167e4df22bcebbb7",
+  "server_binary_sha256": "183e05d061ba7da9163a9cd08d6338ddfe8ba42eb7cbb162e734de35dae8a22e",
+  "hip_fatbin_sha256": "71c62caddaf14d273600eb4fdbc81b74c0f5a0f4b5fd6426f87b94cd3868fb9e",
+  "all_1237_native_device_occurrences_unchanged": true,
+  "new_entry_matches_previously_GPU_qualified_wide_component": true,
+  "CPU_gates": {
+    "normal_and_actual_composition": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/build-tests.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 63.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 95.0
+      },
+      "elapsed_s": 73.08051675300521
+    },
+    "ASan_UBSan_LSan_outside_ptrace": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/iq2-context-policy-r258",
+        "-R",
+        "model-policy-sanitized",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 56.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 74.75
+      },
+      "elapsed_s": 1.0286279499996454
+    },
+    "model_build": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/build-model.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 58.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 93.75
+      },
+      "elapsed_s": 8.142523210000945
+    }
+  },
+  "source_sha256": {
+    "include/lie/qwen_iq2_commit.h": "58e572e173695f6597a51dd87895082dd360c9f4016f84e76c300b78cc8189fb",
+    "src/models/qwen_iq2_commit.c": "3e6d0b7e00bee8104aba0508864fda77e0874a5e5f8bb54e0d8aaaf3e0b2c88d",
+    "tests/test_qwen_iq2_commit.c": "c0f2e2d2f7b5ac8622eeada18296fde0564f91791eb7d1cf6ea58a31f95a33e6",
+    "tests/qwen_iq2_commit_recipe.cmake": "5a4288d3aa0ffe1e66d9afb4f09e1e47029c3180c215500f37eca893cff465fc",
+    "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "3e165b5ab864789707f32142b6d1fe398e5fc74dbea16d33bea1676f782c166a",
+    "cmake/gufo-runtime/CMakeLists.txt": "dd59291f2fa2d47f0e4d67bf0e509c2d9af7f5d96f157eb5642cc9f7ed9d8c37"
+  },
+  "evidence": [
+    "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/build-receipt.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/loaded-module-audit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/module-function-manifest.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/normal.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r258-iq2-context-policy/recipe.log"
+  ],
+  "next_requirements": [
+    "actual model trace below/at/above both interval boundaries, including restored prefixes",
+    "verify first selected use at64K does not move the retained initial delay to64K",
+    "independent matched PP2048/TG128 throughput comparison through128K, retaining every sample and AR guard",
+    "no isolated-cell post-hoc selection; admit only measured stable intervals with fallback outside"
+  ],
+  "historical_limits": "R253 mixed long-walk results retained; R257 short TG1 diagnostic did not reproduce the hundreds-of-ms penalty and does not identify its cause. Private64K..128K is a qualification hypothesis, not a measured winning interval.",
+  "MTP_optimization_paused": true,
+  "goal_achieved": false
+}

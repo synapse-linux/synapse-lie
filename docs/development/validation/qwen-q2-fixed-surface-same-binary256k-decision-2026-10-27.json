@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-same-binary-decision.v1",
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "model_result_complete": true,
+  "result_receipt_sha256": "9b1cf1f0c0bd15445c83d42f6d74a752e1af538a7c45331054263ba8406553f5",
+  "strong_sha256": "aa948aaae57bfaa177803a74391315ba280440cd9c72d4465aad8a17f48e535e",
+  "release_sha256": "210a356430337245274aa4fe5776fa23dedcf7f7e79c594dd0f8d900d71211f6",
+  "released_at": "2026-10-27T11:27:29.294320+00:00",
+  "external_passed": true,
+  "exact_frozen_CPU_replay": true,
+  "summary": {
+    "cells": 128,
+    "PP_positive_cells": 88,
+    "PP_negative_cells": 40,
+    "PP_both_pairs_positive": 25,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1382.6533685720988,
+        "candidate_tps": 1383.3107332992902,
+        "delta_percent": 0.04754371139819025,
+        "paired_delta_percent": [
+          -0.14927358829869286,
+          0.24461316991626347
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 26.58241184724307,
+        "candidate_tps": 26.59068041649961,
+        "delta_percent": 0.031105414001020293,
+        "paired_delta_percent": [
+          0.05875399316206398,
+          0.003491708552783024
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_delta_range": [
+      -0.750094362262943,
+      0.2984301038971626
+    ],
+    "AR_guard_delta_range": [
+      -0.07913664695469169,
+      0.11508173681293865
+    ],
+    "CPU_peak_C": 96.0,
+    "GPU_peak_C": 84.0
+  },
+  "guard_audit_sha256": "b778a8c251613f736bd66212a7dfa81fffa64e626148806513338ec5f354c292",
+  "intermediate_snapshot_final_binding_sha256": "99be99686236e1dfbeef591a0509fd561d1c943aa41249933493483f7a19e2a2",
+  "profile_ledgers": [
+    {
+      "depth": 8192,
+      "target_delta_ns": -2697986,
+      "other_kernel_delta_ns": 2753990,
+      "target_elapsed_delta_percent": -0.4521422128236918,
+      "interval_deltas_ns": {
+        "kernel_ns": 56004,
+        "union_ns": 56004,
+        "span_ns": -647204,
+        "gap_ns": -703208,
+        "overlap_ns": 0
+      },
+      "closure_residual_ns": 0
+    },
+    {
+      "depth": 16384,
+      "target_delta_ns": -7152780,
+      "other_kernel_delta_ns": 27546020,
+      "target_elapsed_delta_percent": -0.6039792389375243,
+      "interval_deltas_ns": {
+        "kernel_ns": 20393240,
+        "union_ns": 20393372,
+        "span_ns": 17908275,
+        "gap_ns": -2485097,
+        "overlap_ns": -132
+      },
+      "closure_residual_ns": 0
+    },
+    {
+      "depth": 262144,
+      "target_delta_ns": 303834088,
+      "other_kernel_delta_ns": 4180039552,
+      "target_elapsed_delta_percent": 1.6417403526708618,
+      "interval_deltas_ns": {
+        "kernel_ns": 4483873640,
+        "union_ns": 4483870321,
+        "span_ns": 4518133566,
+        "gap_ns": 34263245,
+        "overlap_ns": 3319
+      },
+      "closure_residual_ns": 0
+    }
+  ],
+  "normal_default_changed": false,
+  "selected_build": "build/q2-indexer-query-reuse4-model-r420",
+  "promote": false,
+  "decision": "HOLD_NO_COHERENT_MATCHED_MODEL_GAIN",
+  "reason": "Same-binary PP pair signs oppose; long diagnostic Q2 and other-kernel costs worsen. This is not a minimum-gain veto. Retain all component/model evidence; do not select a context cutoff from this curve.",
+  "prior_R450_AR_guard_reproduced": false,
+  "AR_cause_identified": false,
+  "loaded_object_count_is_causal": false,
+  "physical_bandwidth_ceiling": null,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "MTP_optimization_paused": true,
+  "original_F32_fidelity_and_task_quality_still_open": true,
+  "R457_further_GPU_test": "Deferred: same-binary AR regression did not reproduce; no object-count causal claim. Retain CPU preparation for a separately justified composition hypothesis.",
+  "next": "Qualify the already prepared R456 HC complete-operator fixture after this verified retirement and fresh live gates. No current HC admission, model promotion or future grant.",
+  "target_2300PP_37AR_reached": false,
+  "future_grant": false,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-DECISION.md",
+  "report_sha256": "439ec9b0571487b3567c54adb48d516a74c414a85a6fd00353c4757cc8d57482",
+  "decision_source_sha256": "00fae1b87c19c1a2958be827109a2341bbd716d28fb13fce9eb104ed0e13c1f5"
+}

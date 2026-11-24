@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_synthetic_metadata_read": true,
+  "negative_controls": [
+    "type",
+    "shape",
+    "missing",
+    "duplicate",
+    "overlap",
+    "metadata"
+  ]
+}

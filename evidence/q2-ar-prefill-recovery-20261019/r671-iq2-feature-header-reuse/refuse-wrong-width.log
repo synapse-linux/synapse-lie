@@ -1,0 +1,21 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:9:2: error: "IQ2 header reuse is limited to the reached BN128 feature-wide body"
+    9 | #error "IQ2 header reuse is limited to the reached BN128 feature-wide body"
+      |  ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:14:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_feature_wide.hip:30:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_paired_owner.inc:13:17: error: static assertion failed due to requirement '64 == 128'
+   13 |   static_assert(BN==128 && Rows==128 && CombinedRows==256 && Threads==256);
+      |                 ^~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_feature_wide_entry.inc:36:23: note: in instantiation of function template specialization 'lie::qwen_hip::routed::RoutedIq2FeatureHeaderReuseKernel<64>' requested here
+   36 |   hipLaunchKernelGGL((RoutedIq2FeatureWideKernel<LIE_IQ2_FEATURE_WIDE_TILE_ROWS>),
+      |                       ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:12:36: note: expanded from macro 'RoutedIq2FeatureWideKernel'
+   12 | #define RoutedIq2FeatureWideKernel RoutedIq2FeatureHeaderReuseKernel
+      |                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+2 errors generated when compiling for host.

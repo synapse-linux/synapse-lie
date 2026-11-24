@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_GPU_objects_recompiled": false,
+  "actual_device_model_executor_engine_compiled": true,
+  "shared_bench_server_owner": true,
+  "normal_default_changed": false,
+  "objects": {
+    "build/hc-up-panel-model-r645/core/gpu_weight_mirror_owner.c.o": "ae602260d49b3c3c2e5590aeae706c8d68f6df6413fb9764df537e2b0d0ee0df",
+    "build/hc-up-panel-model-r645/core/gpu_weight_mirror_budget.c.o": "a67295a7a3ef1817c90a16482ac41a0bbb6cad5f70152f281d87343eac8f8d43",
+    "build/hc-up-panel-model-r645/core/qwen_q2_panel_owner.c.o": "bd7b178f698ed1236ebe2b5d46b076643d7c24ea0f3cf00771ff7eb2eb668e03",
+    "build/hc-up-panel-model-r645/core/qwen_q2_panel_model.c.o": "362f11598ce4fd245635a13505e7fa9ac827b09aacd66f0e2cb7de5492b1107a",
+    "build/hc-up-panel-model-r645/core/qwen_hc_up_panel_model.c.o": "e6c6a4dd81ab920a481bc71becb5ee833f4b5528daa701ee946efd8469fd74d9",
+    "build/hc-up-panel-model-r645/core/gpu_resources.c.o": "56a73ca3d05d6821c64b32d35b7ce44015e30cae80084fa1d0c6bf20e91946e1",
+    "build/hc-up-panel-model-r645/matrix/gpu_weight_mirror_owner.c.o": "7b6effd5f6cbcdb4b8e1c4d3787fe79a8fef5e418c0cdb161be26dd2ed77f6ad",
+    "build/hc-up-panel-model-r645/matrix/gpu_weight_mirror_budget.c.o": "d7b34f0af6d450c7e4cd61f3e1af9dfd40dcf20919cde2e83b127f1030d8df37",
+    "build/hc-up-panel-model-r645/matrix/qwen_q2_panel_owner.c.o": "e22107ab595cb9b07a1b24a54be0cc589484a5c00ed9540754b4b09393d45a1f",
+    "build/hc-up-panel-model-r645/matrix/qwen_q2_panel_model.c.o": "18b520f2391dbbc386f4ddefcabf019072f62fe9d2af9fce1d8bf642121d71fd",
+    "build/hc-up-panel-model-r645/matrix/qwen_hc_up_panel_model.c.o": "0da0360e4373ff9d0026d2dfe6cfe55e29d405760f25d455dd59c439fb847318",
+    "build/hc-up-panel-model-r645/matrix/gpu_resources.c.o": "951571091f830b1750666ac2ae3bf7f7f1012b2e5732e0457980ecd5dd410137",
+    "build/hc-up-panel-model-r645/hc-up-panel-entry.c.o": "05954b86aad8ec296390cacb82ec8689cdde62494c659122514c73314a9b41b5"
+  }
+}

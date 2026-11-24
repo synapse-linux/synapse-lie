@@ -1,0 +1,74 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "source_sha256": "244ff81a08cd4fc809bbc8c79db1b9f97f087ef643bd8ce47a15f5ba7b3177c0",
+  "sent_source_sha256": "0e9ad81a9e538c5b0de8af1ba3059910d919023b55c356c287c55a92866d494c",
+  "stderr": "",
+  "observation": {
+    "passed": true,
+    "scope": "Original task receipt and per-task counter audit, not complete-window review",
+    "observed_at": "2026-11-08T06:33:35.922145+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261108-r893",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "fix-ocaml-gc",
+    "native_passed": true,
+    "original_reward": {
+      "reward": 1.0
+    },
+    "exception_type": null,
+    "original_task_seconds": 1560.700709,
+    "command_wall_seconds": 1566.2642749398947,
+    "original_CLI_exit_code": 0,
+    "native_result_sha256": "c423b1fd1718867da5813560088da87190e4306c52b8b2fd7b530d0608ba0e97",
+    "task_audit_sha256": "49bf2b97610583c39ace69901d512ab30aa342ff3a770c232e62281ad8a7337a",
+    "before_sha256": "6092f28c5f47348c4bc4b4ad6430668647bd31b4627e6a60f7806683d9cb32d9",
+    "after_sha256": "fb5784d3639fec5eddaa64d4d06632f582b2cf4874ede398bacd1c3c38df507b",
+    "original_started_at": "2026-11-08T06:02:52.405560Z",
+    "original_finished_at": "2026-11-08T06:28:53.106269Z",
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 56,
+        "tokens": 27779,
+        "duration_ns": 31129536253,
+        "failed_calls": 0,
+        "tokens_per_second": 892.3679355269193
+      },
+      "decode": {
+        "calls": 1892,
+        "tokens": 5859,
+        "duration_ns": 132123138351,
+        "failed_calls": 0,
+        "tokens_per_second": 44.34499568451747
+      }
+    },
+    "mtp": {
+      "mtp_drafted_tokens": 5084,
+      "mtp_accepted_tokens": 3976
+    },
+    "reasoning_tokens": 0,
+    "executor_outcome": {
+      "allowed_to_continue": true,
+      "classification": "no_failed_executor_call",
+      "original_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "original_cancelled_jobs": 0,
+      "original_cancel_during_decode": 0,
+      "original_cancel_during_prefill": 0,
+      "native_passed": true,
+      "native_exception_type": null,
+      "quality_verdict_changed": false,
+      "counters_rewritten": false,
+      "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+    },
+    "remaining_task_loop_state": "RUNNER-03",
+    "complete_window_collected": false,
+    "final_independent_window_review_pending": true,
+    "GPU_work_started": false,
+    "new_model_request": false,
+    "original_task_retried": false,
+    "harness_modified": false,
+    "future_grant": false
+  }
+}

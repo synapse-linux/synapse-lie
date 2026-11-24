@@ -1,0 +1,8 @@
+[ 16%] Building CXX object CMakeFiles/hc-up-subwave-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-up-subwave-entry.cpp.o
+[ 33%] Building C object CMakeFiles/hc-up-subwave-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-entry.c.o
+[ 50%] Linking CXX executable hc-up-subwave-entry-normal
+[ 50%] Built target hc-up-subwave-entry-normal
+[ 66%] Building CXX object CMakeFiles/hc-up-subwave-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-up-subwave-entry.cpp.o
+[ 83%] Building C object CMakeFiles/hc-up-subwave-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-entry.c.o
+[100%] Linking CXX executable hc-up-subwave-entry-sanitized
+[100%] Built target hc-up-subwave-entry-sanitized

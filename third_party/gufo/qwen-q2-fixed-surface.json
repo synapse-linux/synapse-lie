@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "adaptation": "Private compile-time/runtime parameter-surface specialization only. Preserve native cooperative Q2_K/BK2 transport, original reconstruction/F32 coefficient and F16 rounding, ordered WMMA and aligned/unaligned epilogue. Bind M2560/K640, aliased map, null gate/alternate output already supplied by current exact caller; expose seven live pointers.",
+  "candidate_file": "kernels/hip/qwen_flash/q2_fixed_surface.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "C17_eligibility": "lie_qwen_routed_q2_down_diagnostic_eligible plus unchanged borrowed binding/grid plan",
+  "compiled_gate": "Default-OFF LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC=1 in standalone qualifier or shared gfx1151 model diagnostic",
+  "scope": "Q2_K down,M2560,K640/physical768,BM128,BN48,BK2,256threads,wave32",
+  "R444_palette_change_combined": false,
+  "default_enabled": false,
+  "model_selector": false,
+  "GPU_qualified": false,
+  "performance_claim": false,
+  "shared_model_preparation": {
+    "default": "OFF; unqualified model performance",
+    "numerical_entry": "kernels/hip/qwen_flash/q2_fixed_surface.hip",
+    "qualifier": "tools/qualification/q2-fixed-surface-probe.hip",
+    "shared_session_bridge": "Existing immutable lie_qwen_iq2_prefill_scope; no new session signatures",
+    "leaf": "adapters/gufo-state/qwen-q2-model-entry-candidate-edits.json",
+    "common_C17_eligibility": "lie_qwen_routed_fixed_surface_eligible",
+    "phase": "ordinary non-MTP2048-row prefill",
+    "no_Gufo_session_duplication": true,
+    "no_normal_default_change": true
+  },
+  "qualifier_leaf": "tools/qualification/q2-fixed-surface-probe.hip",
+  "component_GPU_qualified": true,
+  "component_qualification": "docs/development/validation/qwen-q2-fixed-surface-component-2026-10-27.json",
+  "model_GPU_qualified": false,
+  "private_model_selector_prepared": true
+}

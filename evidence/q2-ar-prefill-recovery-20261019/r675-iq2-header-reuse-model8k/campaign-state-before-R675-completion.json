@@ -1,0 +1,117 @@
+{
+  "sha256": "f4ec8ff1ab272eba831b9c3e967f00bf9d6b08bb86d74765005db9c4b500a76d",
+  "fields": {
+    "latest_release": {
+      "label": "lie-iq2-header-reuse-20261031-r673",
+      "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+      "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+      "released_at": "2026-10-31T18:09:55.837793+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 86,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_actual_release": {
+      "label": "lie-q8-k-paired-transport-20261031-r668",
+      "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+      "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+      "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+      "released_at": "2026-10-31T16:51:48.278628+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 29,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_remote_window": {
+      "label": "lie-iq2-header-reuse-20261031-r673",
+      "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+      "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+      "released_at": "2026-10-31T18:09:55.837793+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 86,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_window": {
+      "label": "lie-hc-up-panel-20261031-r644",
+      "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+      "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+      "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+      "released_at": "2026-10-31T04:40:38.660122+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 36,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "runtime": {
+      "run_id": "lie-iq2-header-reuse-model8k-20261031-r675",
+      "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+      "admission": "2026-10-31T18:41:10.432619+00:00",
+      "supervisor_pid": 195176,
+      "supervisor_start_ticks": 87322792,
+      "local_driver_session": 61999,
+      "local_launcher_pid": 1799621,
+      "local_launcher_start_ticks": 49353735,
+      "live_observation": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/observation-20261031T184129293101Z.json",
+      "future_grant": false
+    },
+    "active_runtime": {
+      "run_id": "lie-iq2-header-reuse-model8k-20261031-r675",
+      "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+      "admission": "2026-10-31T18:41:10.432619+00:00",
+      "supervisor_pid": 195176,
+      "supervisor_start_ticks": 87322792,
+      "local_driver_session": 61999,
+      "local_launcher_pid": 1799621,
+      "local_launcher_start_ticks": 49353735,
+      "live_observation": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/observation-20261031T184129293101Z.json",
+      "future_grant": false
+    },
+    "active_gpu_window": {
+      "run_id": "lie-iq2-header-reuse-model8k-20261031-r675",
+      "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+      "admission": "2026-10-31T18:41:10.432619+00:00",
+      "supervisor_pid": 195176,
+      "supervisor_start_ticks": 87322792,
+      "local_driver_session": 61999,
+      "local_launcher_pid": 1799621,
+      "local_launcher_start_ticks": 49353735,
+      "live_observation": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/observation-20261031T184129293101Z.json",
+      "future_grant": false
+    },
+    "r675": {
+      "status": "ADMITTED_MODEL_COMPARISON_RUNNING",
+      "scope": "Same-binary original-model C1 AR PP2048/TG128 2K..8K IQ2 header-reuse ABBA",
+      "goal_complete": false,
+      "runtime": {
+        "run_id": "lie-iq2-header-reuse-model8k-20261031-r675",
+        "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+        "admission": "2026-10-31T18:41:10.432619+00:00",
+        "supervisor_pid": 195176,
+        "supervisor_start_ticks": 87322792,
+        "local_driver_session": 61999,
+        "local_launcher_pid": 1799621,
+        "local_launcher_start_ticks": 49353735,
+        "live_observation": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/observation-20261031T184129293101Z.json",
+        "future_grant": false
+      }
+    }
+  }
+}

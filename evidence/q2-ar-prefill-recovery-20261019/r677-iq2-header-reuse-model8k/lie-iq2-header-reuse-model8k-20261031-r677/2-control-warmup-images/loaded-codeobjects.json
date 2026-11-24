@@ -1,0 +1,1 @@
+{"passed":true,"memory_objects_observed":24,"targets":[{"name":"parent","expected_prefix_bytes":131304,"loaded_storage_bytes":131304},{"name":"candidate","expected_prefix_bytes":131408,"loaded_storage_bytes":131408}]}

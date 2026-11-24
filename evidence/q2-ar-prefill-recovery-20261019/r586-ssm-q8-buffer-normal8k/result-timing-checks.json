@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "raw_timing_points_checked": 24,
+  "measured_points": 16,
+  "warmup_points": 8,
+  "all_four_contexts_and_paired_sums_independently_checked": true,
+  "no_sample_excluded": true,
+  "retained_four_cell_publication_arithmetic_sha256": "d9a3e0ebde296ff17387e2cd4f99b45d5b07e363b7fa4208c7929cf1f9f29dbf",
+  "raw_JSONL_sha256": {
+    "2-control-warmup.jsonl": "62d56fd603afe97c5e90600098623fb43c730cbb1d8ee9dc0caeed4486040118",
+    "3-candidate-warmup.jsonl": "ffa3d22cc3ed24c7360e0bc32a56d00860bcfadaf96f972708dce742632415b1",
+    "4-control-a.jsonl": "aa8467e97633ed0a33234a4ea525cecec3ab2762be0516d96fafce3659b4f35a",
+    "5-candidate-a.jsonl": "c29c731756e002a0c12c5b35bfa457e6eb24a8244051be69b587f3cb327875af",
+    "6-candidate-b.jsonl": "535b9f2a42020003d142a3446f0bac82d4113c2cfbde6c54986c4c64429c6d1a",
+    "7-control-b.jsonl": "a1a3251abb4d963011376632d32f1a9017a29fa07ae8322c83d6e8753a9d55ce"
+  },
+  "publisher_sha256": "be0b2326294b52a94e06a428620e1e498a52919e878d340bcb836646befa35ee"
+}

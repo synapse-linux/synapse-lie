@@ -1,0 +1,43 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_wave_partition.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:20:66: error: static assertion failed due to requirement '8 == 4'
+   20 |   static_assert(AddressMode==2 && BM==128 && BN==128 && BK==2 && WM==4 && WN==2);
+      |                                                                  ^~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:18:29: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8Tile128Kernel<128, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   18 |     LIE_SSM_TILE128_LAUNCH((DenseF16SsmQ8Tile128Kernel<>));
+      |                             ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:12:22: note: expanded from macro 'LIE_SSM_TILE128_LAUNCH'
+   12 |   hipLaunchKernelGGL(kernel,dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                      ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:35:1: note: in instantiation of function template specialization 'SsmQ8Tile128Entry<true>' requested here
+   35 | LIE_SSM_TILE128_ENTRY(lie_qualify_ssm_q8_tile128_candidate,true)
+      | ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:32:10: note: expanded from macro 'LIE_SSM_TILE128_ENTRY'
+   32 |   return SsmQ8Tile128Entry<candidate>(w,x,cw,h,q,c,n,m,k,nc,t,s); \
+      |          ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_wave_partition.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:1069:17: error: static assertion failed due to requirement 'kWaveRowTiles % 2 == 0': the epilogue pairs row tiles
+ 1069 |   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:1069:35: note: expression evaluates to '1 == 0'
+ 1069 |   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+      |                 ~~~~~~~~~~~~~~~~~~^~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:1147:29: error: static assertion failed due to requirement 'kRegisterScaleA || kQualifiedSsmSmallTile || kWave16 || (128 == 128 && 2 == 2 && ((128 == 256 && 8 == 8 && 1 == 1) || (128 == 256 && 8 == 4 && 1 == 2) || (128 == 128 && 8 == 4 && 1 == 2))) || (128 == 256 && 128 == 64 && 2 == 1 && 8 == 8 && 1 == 1) || (128 == 128 && 128 == 256 && 2 == 2 && 8 == 4 && 1 == 2)'
+ 1147 |               static_assert(kRegisterScaleA || kQualifiedSsmSmallTile || kWave16 || (BN == 128 && BK == 2 &&
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1148 |                              ((BM == 256 && WM == 8 && WN == 1) ||
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1149 |                               (BM == 256 && WM == 4 && WN == 2) ||
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1150 |                               (BM == 128 && WM == 4 && WN == 2))) ||
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1151 |                             (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1152 |                             (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated when compiling for host.

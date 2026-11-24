@@ -1,0 +1,13 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604
+    Start 1: q8-original-row-pairs-reader
+1/4 Test #1: q8-original-row-pairs-reader ........   Passed    1.39 sec
+    Start 2: q8-original-parallel-pairs-reader
+2/4 Test #2: q8-original-parallel-pairs-reader ...   Passed    0.06 sec
+    Start 3: q8-compact-scales-reader
+3/4 Test #3: q8-compact-scales-reader ............   Passed    0.07 sec
+    Start 4: q8-ar-weight-raw-reader
+4/4 Test #4: q8-ar-weight-raw-reader .............   Passed    0.06 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   1.58 sec

@@ -1,0 +1,56 @@
+{
+  "schema": "synapse-lie.qwen-attention-union-qualifier-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_performance_result": false,
+  "full_fixture_compiled": true,
+  "expected_GPU_records": 35,
+  "expected_graph_replays": 3,
+  "CPU_oracle_CTests": 1,
+  "CPU_toy_complete_records": 3,
+  "CPU_rejecting_controls": 25,
+  "independent_whole_row_bitset_oracle": true,
+  "actual_GPU_launch_verified": false,
+  "frozen_independent_run_reviewer_ready": false,
+  "model_hook_implemented": false,
+  "actual_model_overlap_measured": false,
+  "compiled_counter_image_exact_R423": true,
+  "image_sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+  "binary": {
+    "path": "build/attention-union-qualifier-r424/lie-attention-union-qualify",
+    "sha256": "4513075159471cf7e592d5406ec0ed7b16c196b882fe55bfd44aa2148640d57d"
+  },
+  "source_sha256": {
+    "tools/qualification/review-attention-mask-union.py": "1b8525cd536a4b70d02823cc0f658f9e5935092ad833465c8373ae3d554a0861",
+    "tools/qualification/test-attention-mask-union-review.py": "16cd79cb60ae8f8a7eb6c2fe38825ea7dbc72c569cf7246f7aba7b055c596a02",
+    "tools/qualification/attention-mask-union-gpu.cpp": "7d576710b78a234350aaf5fa38cd370b248e39e73cadbd0e8e1937f0c85194fa",
+    "tools/qualification/attention_mask_union_qualification/CMakeLists.txt": "8bf3f7689b70a7108bde7d0f914cbbcfd988bef03787c064409906c0534ddc3f"
+  },
+  "old_counter_source_sha256": {
+    "tools/qualification/attention-mask-union.h": "f9993ec0749ad4e0d9dd8b29d058576ca78a6adbef6e0728a943ba4eb70c5aae",
+    "tools/qualification/attention-mask-union-plan.c": "2eda102d6e5c6fb4d145f777f6a397f2f9d67d807e078c542f92246f6d2c17c6",
+    "tools/qualification/attention-mask-union.hip": "22e5b24a61b0afff0e5fae36062d4b0665bdd32213a0ce3a3d07e921b7fff89f",
+    "tools/qualification/test-attention-mask-union.c": "52af9613ec058f8fbe6b3e0547607056de31d4e4fb97d25fb889b6043593eb92",
+    "tools/qualification/attention_mask_union/CMakeLists.txt": "a44345a598f41f6e8f41bd32650aaf007be7a7d0457d00bd1cd0da9aa83aba9f"
+  },
+  "CPU_peak_C": 88.25,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md",
+  "report_sha256": "d9b8cac0a5ec34925afd4fed536c8f4d491bc0e885fdc7c7a1f812d74042d05d",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r424-attention-union-oracle-preparation",
+  "preparation_sha256": "f36b577a5232ff2af51fd6ff4b393cef204c2e88d2dada3c521f1b7064a5d2a9",
+  "publication_source_sha256": "3afa73ff05df043c07e87ca708b5b7909b29117f4de49d54ffa34da72b3961d6",
+  "normal_default_changed": false,
+  "additional_quantization": false,
+  "F32_narrowed": false,
+  "MTP_optimization_paused": true,
+  "frozen_R421_sources_unchanged": 21,
+  "future_grant": false,
+  "remaining": [
+    "Freeze/reject-test the independent exit/graph/loaded-image/full-array run reviewer.",
+    "Full device counts/immutability/guards and graph argument/launch verification.",
+    "Actual loaded-module capture and unchanged complete-array CPU replay.",
+    "Opt-in original-model mask diagnostic hook.",
+    "Fresh bounded window only after R421 closure and delivery decision."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Exact deferred half-MoE combine to adjacent attention injection; R197 component and R199/R200 original-model qualified; automatic optimized gfx1151 ordinary2048 prefill, shared bench/server owner, MTP/decode/batch/PLE/steering native fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket) const;",
+      "new": "const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "lie_qwen_hc_inject_ticket* ticket, bool ordinary_prefill = false) const;",
+      "new": "lie_qwen_hc_inject_ticket* ticket, bool ordinary_prefill = false,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_inject_ticket* ticket) const {\n  lie_qwen_hc_inject_clear(ticket);",
+      "new": "lie_qwen_hc_inject_ticket* ticket,\n                       lie_qwen_hc_deferred_inject_ticket* deferred_ticket) const {\n  lie_qwen_hc_inject_clear(ticket);\n  lie_qwen_hc_deferred_inject_clear(deferred_ticket);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (HcCombineMoeHalfDeferredNorm(\n              res, down, s_.weights, s_.shexp_out, s_.router + c.num_experts,",
+      "new": "      // Adjacent ordinary-prefill consumer only. The separate F32 deferred\n      // norm ticket cannot be mistaken for the materialized/half input stage.\n      if (deferred_ticket && next && n_tokens == 2048 &&\n          hc_state_.inject_parts == 3 && gamma == next->norm.f32()) {\n        static const bool enabled = [] {\n          const char* p = std::getenv(\"LIE_DIAG_HC_MOE_NEXT\");\n#if defined(LIE_QWEN_HC_MOE_NEXT_ENABLED) && LIE_QWEN_HC_MOE_NEXT_ENABLED\n          return !p || std::strcmp(p, \"0\") != 0;\n#else\n          (void)p;\n          return false;\n#endif\n        }();\n        const auto request = HcProjection(*next, s_.inject, n_tokens, false);\n        lie_qwen_hc_projection_route route{};\n        if (enabled && lie_qwen_hc_projection_route_make(&request, &route) &&\n            route.fused_raw_projection && request.down.storage_type == 1 &&\n            request.up.storage_type == 1 && request.inject.storage_type == 0) {\n          const std::size_t rows = n_tokens, dim = c.HcDim(), hidden = c.hidden_size;\n          const std::size_t used = c.num_experts_used, stride = c.num_experts + 1;\n          lie_qwen_hc_moe_next_binding b{n_tokens,c.hidden_size,c.hc_count,\n              c.num_experts_used,hc_state_.inject_parts,c.num_experts + 1,{}};\n          b.buffer[LIE_QWEN_HMN_RES] = {res, rows * dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_EXPERT] = {s_.down_e, rows * used * hidden * sizeof(__half)};\n          b.buffer[LIE_QWEN_HMN_WEIGHTS] = {s_.weights, rows * used * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_SHARED] = {s_.shexp_out, rows * hidden * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_GATE] = {s_.router + c.num_experts,\n              ((rows - 1) * stride + 1) * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_INJECT] = {s_.inject, rows * 12 * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_GAMMA] = {const_cast<float*>(gamma), dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_SCALES] = {scales, rows * 4 * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_HALF] = {norm_half, rows * dim * sizeof(__half)};\n          b.buffer[LIE_QWEN_HMN_NEXT_W] = {const_cast<float*>(next->inject.f32()),\n              4 * dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_NEXT] = b.buffer[LIE_QWEN_HMN_INJECT];\n          if (lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)) {\n            lie_qwen_hc_norm_publish(&hc_state_.deferred,res,gamma,scales,n_tokens);\n            (void)lie_qwen_hc_deferred_inject_publish(deferred_ticket,\n                &hc_state_.deferred,next->inject.f32(),s_.inject);\n            publish_half();\n            return;  // Enqueued producer: never fall back on the mutated row.\n          }\n        }\n      }\n      if (HcCombineMoeHalfDeferredNorm(\n              res, down, s_.weights, s_.shexp_out, s_.router + c.num_experts,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool ordinary_prefill) const {\n  const Config& c = config();\n  // Without `normed`",
+      "new": "bool ordinary_prefill,\n                     lie_qwen_hc_deferred_inject_ticket* deferred_ticket) const {\n  const Config& c = config();\n  // Without `normed`"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool reused_inject = lie_qwen_hc_inject_take(ticket, res,",
+      "new": "  const bool reused_materialized = lie_qwen_hc_inject_take(ticket, res,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool fused_inject = epilogue_route.fused_inject && !reused_inject;",
+      "new": "  const bool reused_deferred = lie_qwen_hc_deferred_inject_take(\n      deferred_ticket, &deferred, has_inject ? m.inject.f32() : nullptr,\n      inject, ordinary_prefill && normed && consume_deferred &&\n        epilogue_route.fused_inject && epilogue_route.inject_parts == 3 &&\n        epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_DEFERRED);\n  const bool reused_inject = reused_materialized || reused_deferred;\n  const bool fused_inject = epilogue_route.fused_inject && !reused_inject;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool normed = false;  ///< xn holds the next mixer's grouped norm of res\n",
+      "new": "  bool normed = false;  ///< xn holds the next mixer's grouped norm of res\n  lie_qwen_hc_deferred_inject_ticket deferred_inject{};\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               speculative && n >= 2 && n <= 8 && MtpVectorExactPair(), nullptr,\n               prefill_phase && !session.mtp_enabled_ && !speculative)) {",
+      "new": "               speculative && n >= 2 && n <= 8 && MtpVectorExactPair(), nullptr,\n               prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Combine(s_.res, next_norm_route.combine_gamma, n);",
+      "new": "    const bool adjacent = il + 1 < end_layer && !c.IsPleLayer(il + 1);\n    const bool prepare_inject = lie_qwen_hc_moe_next_rows(n,\n        prefill_phase && !session.mtp_enabled_ && !speculative,\n        adjacent, steering_ffn);\n    CombinePrepared(s_.res, next_norm_route.combine_gamma, n,\n        prepare_inject ? &layers[il + 1].hc_attn : nullptr, nullptr,\n        prepare_inject ? &deferred_inject : nullptr);"
+    }
+  ]
+}

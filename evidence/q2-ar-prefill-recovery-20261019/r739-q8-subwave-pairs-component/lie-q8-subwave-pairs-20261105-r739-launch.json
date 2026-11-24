@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba",
+  "runner_source_sha256": "760795977aaf1d0701de4efadf90ac394729d0190e38ab86d5b25321fef56c86",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

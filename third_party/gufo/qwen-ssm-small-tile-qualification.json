@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation": "third_party/gufo/qwen-ssm-small-tile.json",
+  "preparation_sha256": "ed0c773da2fb3a321c28067939f43a7240417c2f559263ffa13ca508d81dd899",
+  "qualified_scope": "R489 complete synthetic original-SSM projection/convolution on the retained seven row counts through2049;timing2048only",
+  "GPU_numerically_qualified": true,
+  "actual_all_three_launches_verified": true,
+  "performance_benefit_vs_native": false,
+  "matched_K_stage_benefit_qualified": true,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "receipt": "docs/development/validation/qwen-ssm-small-tile-component-2026-10-27.json",
+  "receipt_sha256": "b082f4932fb9deca1e7cbe31821e7c0cc4e0b6a3a5d396cf86b80e1852d899f3",
+  "fallback_reason": "Keep native. SmallBK2+99.7368%and smallBK4+55.9519%latency;matchedBK4versusBK2-19.8786%preserved but not native/model improvement."
+}

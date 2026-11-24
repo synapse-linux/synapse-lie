@@ -30,10 +30,11 @@ struct connection {
   connection *next;
   char url[2048];
   size_t url_size, headers_size, body_size, wire_size;
-  uint64_t started;
+  uint64_t started, last_read_ns, input_completed_ns, declared_body_bytes;
   char *response, *body;
   size_t body_capacity;
   bool management, responded, input_done, closing, writing;
+  bool headers_done, body_length_known, timeout_reported;
   unsigned handles;
   int write_kind;
   uv_poll_t output_poll;

@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "HIP_compilation_executed": false,
+  "full_product_configure_claimed": false,
+  "actual_production_binding_function_executed": true,
+  "generated_panel_bodies_exact_R643": true,
+  "cases": [
+    {
+      "case": "normal",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        1,
+        0
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "diagnostic",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        0,
+        1
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "other-comparison",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        0,
+        0
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "other-device",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        0,
+        0
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "unoptimized",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        0,
+        0
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "multiple-devices",
+      "actual_exit_code": 0,
+      "expected_definitions": [
+        0,
+        0
+      ],
+      "owning_sources_unique": true,
+      "prior_numerical_properties_inherited": true
+    },
+    {
+      "case": "invalid-diagnostic-target",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "invalid-diagnostic-mix",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "missing-native-source",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "duplicate-native-source",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    }
+  ],
+  "runtime_source_sha256": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
+  "binding_source_sha256": "1cdd104365dbfa74b4c9a5809d068f9151839489467d3be85c5459ce77b3836e"
+}

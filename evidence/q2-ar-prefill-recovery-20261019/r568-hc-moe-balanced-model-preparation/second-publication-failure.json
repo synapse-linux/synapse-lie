@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "failure": "CTest pads before #, rather than after it, for single-digit test numbers. The first reporter correction covered the wrong position.",
+  "correction": "Inspect the actual saved lines, parse 51 unique named Passed records with whitespace at both permitted positions, and require all ten balanced-entry cases explicitly. The original test exit remains zero and was not rerun."
+}

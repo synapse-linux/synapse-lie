@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 14,
+  "actual_C17_submit": true,
+  "actual_host_residency_intercept": true,
+  "model_performance_measured": false
+}

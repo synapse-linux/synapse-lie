@@ -140,7 +140,7 @@ static void nested_tools(void) {
       "\"minItems\":1,\"items\":{\"$ref\":\"#/$defs/"
       "value\"}}},\"required\":[\"items\"],\"additionalProperties\":false,\"$"
       "defs\":{\"value\":{\"type\":\"string\",\"enum\":[\"a\"]}}}";
-  lie_chat_tool tool = {"read", "", schema, "{}"};
+  lie_chat_tool tool = {"read", "", schema, "{\"function\":{\"strict\":true}}"};
   lie_output_policy policy = {&tool, 1, LIE_TOOLS_REQUIRED, false, NULL};
   const char *valid = "<tool_call>{\"name\":\"read\",\"arguments\":{\"items\":["
                       "\"a\"]}}</tool_call>";
@@ -253,6 +253,18 @@ int main(void) {
   lie_job_info info = consume(job, text, sizeof(text));
   assert(info.finish == LIE_FINISH_STOP && !strcmp(text, "fixture: ") &&
          info.output_tokens == 5);
+  lie_job_release(job);
+  /* The whole visible answer is a proper prefix of the stop string.
+   * The provider selects EOS on a separate step without emitting a token. */
+  r = request("REASONING-WHITESPACE-TEXT", &m);
+  r.chat.reasoning.mode = LIE_THINKING_ON;
+  r.stop[0] = " \nFinal!";
+  r.stop_count = 1;
+  job = NULL;
+  assert(!lie_core_submit(core, &r, &job));
+  info = consume(job, text, sizeof(text));
+  assert(info.finish == LIE_FINISH_STOP && !strcmp(text, " \nFinal") &&
+         info.output_tokens == strlen("Done.</think> \nFinal"));
   lie_job_release(job);
   r = request("ok", &m);
   r.stop[0] = "🙂";

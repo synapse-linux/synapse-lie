@@ -1,0 +1,55 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer_word_operator",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_INDEXER_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/native.o",
+      "-DLIE_INDEXER_SCORER_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/scorer.o",
+      "-DLIE_INDEXER_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/candidate.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-host-client",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "focused-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/focused-tests.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "masked-build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/lie-indexer-word-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

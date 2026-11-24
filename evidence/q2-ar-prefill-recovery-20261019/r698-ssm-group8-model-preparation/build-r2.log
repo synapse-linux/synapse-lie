@@ -1,0 +1,12 @@
+[1/12] Building C object CMakeFiles/ssm-group8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_model.c.o
+[2/12] Building CXX object CMakeFiles/ssm-group8-residency-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[3/12] Building CXX object CMakeFiles/ssm-group8-null-residency-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[4/12] Building C object CMakeFiles/ssm-group8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_model.c.o
+[5/12] Building CXX object CMakeFiles/ssm-group8-residency-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[6/12] Linking C executable ssm-group8-normal
+[7/12] Building CXX object CMakeFiles/ssm-group8-null-residency-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[8/12] Linking CXX executable ssm-group8-residency-normal
+[9/12] Linking CXX executable ssm-group8-null-residency-normal
+[10/12] Linking C executable ssm-group8-sanitized
+[11/12] Linking CXX executable ssm-group8-residency-sanitized
+[12/12] Linking CXX executable ssm-group8-null-residency-sanitized

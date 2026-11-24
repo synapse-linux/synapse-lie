@@ -1,0 +1,98 @@
+{
+  "schema": "synapse-lie.read-wait-missing-bursts.v1",
+  "saved_source_audit_sha256": "20931781deff517439c47fc5afccfbb4e75385ac400e6ee0796c841a0d7c59d1",
+  "original_qualification_passed": false,
+  "original_reviews_unchanged": true,
+  "new_GPU_work": false,
+  "recovered_read_records": 0,
+  "missing_count": 13,
+  "rows": [
+    {
+      "context": 6144,
+      "tid": 46220,
+      "absent_read_count": 10,
+      "first_after_service_start_ns": 138706,
+      "last_before_service_end_ns": 124070206,
+      "burst_elapsed_ns": 1634226,
+      "wrapper_read_duration_sum_ns": 1592968,
+      "consecutive_among_own_wrapper_reads": true,
+      "all_reads_return_requested_bytes": true,
+      "zero_input_block_reads": 9,
+      "wrapper_reported_input_blocks": 624,
+      "wrapper_reported_voluntary_switches": 1
+    },
+    {
+      "context": 10240,
+      "tid": 46206,
+      "absent_read_count": 3,
+      "first_after_service_start_ns": 208085,
+      "last_before_service_end_ns": 968684278,
+      "burst_elapsed_ns": 1747793,
+      "wrapper_read_duration_sum_ns": 1738454,
+      "consecutive_among_own_wrapper_reads": true,
+      "all_reads_return_requested_bytes": true,
+      "zero_input_block_reads": 2,
+      "wrapper_reported_input_blocks": 208,
+      "wrapper_reported_voluntary_switches": 1
+    }
+  ],
+  "collector_final_counts": {
+    "bytes": 1048905192,
+    "clock_errors": 0,
+    "completed": 2100475,
+    "end_ns": 204918619324818,
+    "entries": 3104642,
+    "exit_code": 0,
+    "frames_drained": true,
+    "links_closed": true,
+    "lost": 0,
+    "map_errors": 0,
+    "nested_errors": 0,
+    "off_cpu_events": 1060541,
+    "read_errors": 0,
+    "read_events": 2100475,
+    "reason": "requested",
+    "samples": 5269877,
+    "selected": 2100475,
+    "stack_errors": 0,
+    "switch_errors": 0,
+    "switch_in_events": 1060541,
+    "switch_out_events": 1060541,
+    "wakes": 1048320,
+    "wakeup_events": 1048320
+  },
+  "established": [
+    "All 13 absent associations lie strictly inside their service frame.",
+    "Each affected thread has one consecutive burst of absent associations.",
+    "Returned wrapper byte counts are complete; this does not establish kernel capture completeness."
+  ],
+  "unknown": [
+    "The old wrapper does not record FD, offset or CPU identity, so selection filtering cannot be independently reconstructed for these 13 calls.",
+    "Zero selected-event loss/error counters do not count all ways a syscall can remain unselected or unobserved.",
+    "The saved data do not identify a tracing, filtering, clock or runtime root cause."
+  ],
+  "next_observer_requirement": "Record wrapper FD/offset and CPU, and count entry/filter/exit decisions by reason; preserve old qualification failures. Do not change inference code or rerun an unchanged model curve to waive the discrepancy.",
+  "CPU_analysis": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r285-read-wait-model128k/inspect-missing-bursts.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 36.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 36.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 61.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 83.5
+    },
+    "elapsed_s": 1.0458083040139172
+  },
+  "analysis_script_sha256": "d58029b2bc8cd2289c4c085d957bd587911daabce9df65204cb17a9543a59ab8",
+  "source_wrapper_sha256": "38b92329c890ea0dc3a3f58428abde708c3304037fe277f6be1dc11b1b895cec",
+  "source_observer_sha256": "c42a4e89a36b16b98b02ab2cbe8fca1eee67153d58ba5435ca46abedd2bcad3f"
+}

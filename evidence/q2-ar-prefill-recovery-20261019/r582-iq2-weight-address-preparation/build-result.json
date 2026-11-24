@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "normal_R580_inputs_unchanged": true,
+  "objects": {
+    "control": {
+      "path": "build/q2-iq2-weight-address-r582/control.o",
+      "sha256": "3e676c77aff8da7a4d8ce419fc7dd0d528727420256c53152d34f284d47b60e1"
+    },
+    "global32": {
+      "path": "build/q2-iq2-weight-address-r582/global32.o",
+      "sha256": "023d54c6efe0be5d2f6b1a15f3cc76acf50d981f69b0ccdafab02047d157c01a"
+    },
+    "buffer32": {
+      "path": "build/q2-iq2-weight-address-r582/buffer32.o",
+      "sha256": "609fccd6bb7b322fe370cdd0a0b0509b170e2f3c5bd1f5fee4f5eb4e3c5ed2a4"
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "b2f7cb8d82faa622230036545866a291a5933ea1e296f60c481fbf082f8ee333",
+    "include/lie/qwen_iq2_weight_address.h": "d59168ad063ea8c4a7e10653bb2319d2a03f07e61bdb59a22ddcbff71be32575",
+    "kernels/hip/qwen_flash/iq2_weight_buffer.hpp": "c51b9383f27c31219b6a9359f9a608cc5b1a1a4d6adbc23dcaa25a9105454495",
+    "tools/qualification/iq2-weight-address-probe.hip": "a5987e1b9701ad0628de915463f6b2e812190cb5ebe745e340bb9528d03264c6",
+    "tools/qualification/iq2-weight-address-probe.h": "09fa3477380831161881b0caae863cf11b96200d0af2edb7ab4ce977f43e0405",
+    "tools/qualification/test-iq2-weight-address.c": "cd413e41358fba6ecf3a1ef6c7269208e198f90b79daf6f38f8f838860f031e8",
+    "tools/qualification/iq2_weight_address/CMakeLists.txt": "01bfd365f318b684a7c52dd5c0a2ea2d9d62712dde0a4dab881a4ac3ef7ba4bf",
+    "evidence/q2-ar-prefill-recovery-20261019/r582-iq2-weight-address-preparation/build.py": "37b7a54eb9e72641ec15e811f0c277668385f2f944beb0b2e25fad4efe45fa1a"
+  },
+  "native_control_equivalence_pending": true,
+  "actual_GPU_bytes_arrays_and_graphs_pending": true,
+  "mixed_route_timing_pending": true,
+  "future_grant": false
+}

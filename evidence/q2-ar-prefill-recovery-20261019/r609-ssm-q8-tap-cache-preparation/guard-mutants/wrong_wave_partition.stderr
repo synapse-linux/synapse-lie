@@ -1,0 +1,33 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r609-ssm-q8-tap-cache-preparation/guard-mutants/wrong_wave_partition.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:9:66: error: static assertion failed due to requirement '4 == 8'
+    9 |   static_assert(AddressMode==2 && BM==256 && BN==128 && BK==2 && WM==8 && WN==1);
+      |                                                                  ^~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-entry.inc:18:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmTapCacheKernel<256, 128, 2, 4, 2, 1, false, true, false, false, false, false, false, false>' requested here
+   18 |     LIE_SSM_TAP_LAUNCH((DenseF16SsmTapCacheKernel<>));
+      |                         ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-entry.inc:12:22: note: expanded from macro 'LIE_SSM_TAP_LAUNCH'
+   12 |   hipLaunchKernelGGL(kernel,dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                      ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-entry.inc:35:1: note: in instantiation of function template specialization 'SsmQ8TapCacheEntry<true>' requested here
+   35 | LIE_SSM_TAP_ENTRY(lie_qualify_ssm_q8_tap_cache_candidate,true)
+      | ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-entry.inc:32:10: note: expanded from macro 'LIE_SSM_TAP_ENTRY'
+   32 |   return SsmQ8TapCacheEntry<candidate>(w,x,cw,h,q,c,n,m,k,nc,t,s); \
+      |          ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r609-ssm-q8-tap-cache-preparation/guard-mutants/wrong_wave_partition.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:31:25: error: static assertion failed due to requirement '4 == 8'
+   31 |     BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1 && !kHcMix &&
+      |                         ^~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:1083:53: error: static assertion failed due to requirement 'kWaveRowTiles == 2'
+ 1083 |   static_assert(kSsmConv && kSsmScratchSlices==8 && kWaveRowTiles==2 &&
+      |                                                     ^~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:1083:66: note: expression evaluates to '4 == 2'
+ 1083 |   static_assert(kSsmConv && kSsmScratchSlices==8 && kWaveRowTiles==2 &&
+      |                                                     ~~~~~~~~~~~~~^~~
+3 errors generated when compiling for host.

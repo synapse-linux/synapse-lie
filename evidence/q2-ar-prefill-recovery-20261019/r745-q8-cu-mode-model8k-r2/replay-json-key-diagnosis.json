@@ -1,0 +1,56 @@
+{
+  "original_replay_exit_code": 1,
+  "differences": [
+    {
+      "path": "/profiles/0/reached_shape_calls",
+      "key": "16384",
+      "local_key_present": true,
+      "saved_key_present": false
+    },
+    {
+      "path": "/profiles/0/reached_shape_calls",
+      "key": "13312",
+      "local_key_present": true,
+      "saved_key_present": false
+    },
+    {
+      "path": "/profiles/0/reached_shape_calls",
+      "key": "'13312'",
+      "local_key_present": false,
+      "saved_key_present": true
+    },
+    {
+      "path": "/profiles/0/reached_shape_calls",
+      "key": "'16384'",
+      "local_key_present": false,
+      "saved_key_present": true
+    },
+    {
+      "path": "/profiles/1/reached_shape_calls",
+      "key": "16384",
+      "local_key_present": true,
+      "saved_key_present": false
+    },
+    {
+      "path": "/profiles/1/reached_shape_calls",
+      "key": "13312",
+      "local_key_present": true,
+      "saved_key_present": false
+    },
+    {
+      "path": "/profiles/1/reached_shape_calls",
+      "key": "'13312'",
+      "local_key_present": false,
+      "saved_key_present": true
+    },
+    {
+      "path": "/profiles/1/reached_shape_calls",
+      "key": "'16384'",
+      "local_key_present": false,
+      "saved_key_present": true
+    }
+  ],
+  "identical_JSON_representation": true,
+  "frozen_reviewer_changed": false,
+  "new_GPU_work": false
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/build-local.py",
+    "attempt5"
+  ],
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 70.0
+  },
+  "elapsed_s": 4.247390891017858
+}

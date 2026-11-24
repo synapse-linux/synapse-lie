@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-x",
+      "hip",
+      "-std=c++20",
+      "-O2",
+      "--offload-device-only",
+      "--offload-arch=gfx1151",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-probe.hip",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/clang-offload-bundler",
+      "--unbundle",
+      "--type=o",
+      "--targets=hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "--input=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.o",
+      "--output=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--disassemble",
+      "--mcpu=gfx1151",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-nm",
+      "--undefined-only",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.fixed-path-donor-source-validation.v1",
+  "passed": true,
+  "analysis_only": true,
+  "date": "2026-10-20",
+  "branch": "feature/core-owner-phase4-integration",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r90-fixed-path-donor-audit",
+  "checks": {
+    "retained_report_artifact_hashes": 39,
+    "deeper_pinned_donor_source_hashes": 15,
+    "local_source_hashes": 15,
+    "local_callsite_anchors": 12,
+    "historical_stage_aggregation": "R78 candidate CSV; PP1273.115ms/AR4227.146ms, nonrouted871.656/3655.656ms; PP top8 618.254ms",
+    "logical_byte_budget": "20MiB block_out,80MiB residual per2048-row boundary; conditional only"
+  },
+  "source_pins": {
+    "gufo": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "hipfire": "bfb90b9c822ec58c8f2ff1a0f01c3f4f0202c86d",
+    "tensorfold_qwen_recipe": "4e1239ddb9d9a4cc3c748e771ae4725335c46a95",
+    "tensorfold_base": "db281878ddb836fd0df510d8771ecb7e0fe47d26",
+    "REF": "Retained skill source/ISA summary only; private artifact not reopened"
+  },
+  "source_analysis_records": 5,
+  "current_runtime_launch_inventory_verified": false,
+  "gpu_benchmark_run": false,
+  "numerical_or_model_quality_qualification": false,
+  "new_kernel_or_algorithm": false,
+  "mtp_prefill_run_started": false,
+  "evidence_sha256": {
+    "dossier-integrity.json": "53ded77b2d3fd2a4645e137efad570044471675e4c90019ad959a4977a9d2a79",
+    "source-integrity.json": "f37cf38921ddf5fe3519ead330c7d4171aca0ad67c34611cfe0b11e28cc05191",
+    "historical-stage-map.json": "b8ae9ed6cd3b0e18f8927630a349ec29c2d2dd30816124646e7736253d3785bb",
+    "local-source-binding.json": "617dd3810ba4ec3802d3c071bd4815273423c75ae12a7a3e0a2616015ebcc153",
+    "audit.json": "524df0bb3d34c6f50d398458b3f024860836af9f798a5e2d52bec561abedc77c"
+  },
+  "open": [
+    "Residual HC boundary ownership/reduction and whole-chain byte budget",
+    "Current-parent selected-hypothesis attribution and any subsequent numerical/performance gate",
+    "MTP prefill attribution paused behind owner-prioritized fixed-path work"
+  ]
+}

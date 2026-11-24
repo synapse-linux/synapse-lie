@@ -1,0 +1,162 @@
+{
+  "schema": "synapse-lie.sampling-initial-anchors-HOST-prototype.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "purpose": "Retain first-target RNG words that selected-terminal-only sampling capture can omit under a negative seed sentinel",
+  "source_base_commit": "5280c6c1b",
+  "source_uncommitted_at_HOST_build": true,
+  "implementation": {
+    "language": "C17",
+    "standalone_qualification_component": true,
+    "API": "lie_sampling_initial_anchors_openat/observer/snapshot/close",
+    "actual_caller": "Synthetic tests/test_sampling_initial_anchors.c, optionally wrapping the unchanged selected-trace observer",
+    "production_server_or_bench_caller_present": false,
+    "production_build_link_changed": false,
+    "model_kernel_sampling_algorithm_or_policy_changed": false,
+    "private_file": "Exclusive owner-only sampling-initial-targets.jsonl, mode0600",
+    "data": "One first TARGET per job: actual RNG before/after, configured seed, conditions, positions and raw-bit fingerprints; no full rows/text",
+    "raw_RNG_ID_or_row_printed_by_CLI": false,
+    "forwarding": "Every callback forwarded exactly once, including sink failure; forward context outlives wrapper; wrapper lock released before forwarding",
+    "lifetime": "Only synchronous borrowed data; caller removes observer or joins stopped owner before close",
+    "caps": {
+      "default_file_bytes": 33554432,
+      "absolute_file_bytes": 67108864,
+      "max_jobs": 65536,
+      "max_source_events": 4194304
+    },
+    "fingerprints": "Canonical little-endian raw-word FNV-1a, not cryptographic authentication",
+    "producer_final_exit_final_IO_prompt_KV_and_neural_bindings_remain_external": true
+  },
+  "HOST_checks": {
+    "modes": [
+      "normal",
+      "ASan/UBSan/default-LSan native fixture"
+    ],
+    "positive_wire_profiles_per_mode": 8,
+    "source_condition_failures_per_mode": 13,
+    "final_IO_failures_per_mode": 2,
+    "partial_writer_failures_per_mode": 2,
+    "semantic_or_framing_mutations_per_mode": 14,
+    "privacy_refusals_per_mode": 2,
+    "actual_native_fixture_exits": {
+      "normal": 0,
+      "sanitized": 0
+    },
+    "borrowed_input_bits_and_RNG_preserved": true,
+    "parallel_interleaved_wide_job_and_optional_forward_paths_checked": true,
+    "legacy_selected_trace_and_policy_bytes_identical_in_coupled_fixture": true,
+    "readable_footer_does_not_hide_final_fsync_or_close_failure": true,
+    "ASan_preload_LSan_suppression_or_sanitizer_override_added": false,
+    "GPU_DSO_linked": false,
+    "CTest_executed": false,
+    "CMake_CTest_unavailable": true,
+    "standalone_CTest_target_supplied_but_not_run": true,
+    "actual_HOST_receipts": {
+      "HOST-build": {
+        "actual_exit_code": 0,
+        "seconds": 2.190193213056773,
+        "peak_CPU_C": 86.75,
+        "receipt_sha256": "e4b54b8cdd733687227c90e9138f6334fc63cb61c36fd4da7250bc2a8dae2bd1"
+      },
+      "HOST-tests": {
+        "actual_exit_code": 1,
+        "seconds": 1.2179722239961848,
+        "peak_CPU_C": 88.125,
+        "receipt_sha256": "0cff5e1dca878051a3cf9984783c8f5288203be9a075121bf103f8fa29207842"
+      },
+      "HOST-tests-v2": {
+        "actual_exit_code": 0,
+        "seconds": 1.2558906569611281,
+        "peak_CPU_C": 90.875,
+        "receipt_sha256": "484b144adbe2a85479ed63ebdc576ddc67e5c6311310e98bea7fee9c7456f7ef"
+      }
+    }
+  },
+  "initial_local_failure": {
+    "actual_exit_code": 1,
+    "category": "SyntaxError in private HOST driver before any fixture; source preserved, corrected driver then passes",
+    "GPU_or_model_work_started": false
+  },
+  "selected_in_production": false,
+  "actual_original_model_trace_or_initial_seed_reproduction_qualified": false,
+  "original_model_or_GPU_build_or_forward": false,
+  "numerical_or_task_quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "current_suite_checkpoint": {
+    "at": "2026-11-15T05:21:22.729310+00:00",
+    "completed": 2,
+    "passes": 2,
+    "exceptions": 0,
+    "original_task_names": [
+      "break-filter-js-from-html",
+      "fix-ocaml-gc"
+    ],
+    "active_command_names": [
+      "runner-03"
+    ],
+    "keeper_and_server_live": true,
+    "original_suite_or_server_modified": false,
+    "whole_suite_complete": false
+  },
+  "pending": [
+    "Explicit diagnostic-only shared-core/server lifecycle integration, while keeping producer and downstream writer lifetime/status independent.",
+    "Focused CLI/HTTP shutdown and parser checks normally and under sanitizers for that integration.",
+    "A fresh frozen original-model scope after R1118 retires; bind first TARGET to the real physical prompt and actual producer exit/inventory.",
+    "Actual generation/neural-state and task-quality assessment. HOST metadata checks cannot close the original Mini anomalies."
+  ],
+  "source_snapshot_sha256": {
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/sampling_observer.h": "81c7d4e1ec36b9961e46d0765a7327a3d8276e593c50fc40f26409860292ad89",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/cache_ram.h": "eefde13db048ccaf90ec5dfd38203927d5b8ec607322dda878989b2922d44e61",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/dry.h": "a1ad45d33eff54ada4641b864935e56cc6386501637918d67c1ac46584385ad7",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/preparation.h": "6649bf98225b30b2bd3d775ccd429d9383bec7f0b0e6a932a2910069b9c67751",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/token_loop.h": "5e161da1b3b2c9f66f2504ad27935b7b7c7a2feb24461456b41e64c91cf8ea81",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tools/qualification/sampling_initial_anchors.h": "ceafa0a83183d2425f58a97ddf8c8d58e294ee560c3a632a1092b1202433cfeb",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/core.h": "68f8a3be741e4ef4ff8ea5ff9f92c033e471c30b68b8bc0af0b7c4abe1e0f378",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/prefill.h": "926ad3334ef151ae97be015ebe6646a647c25d3959589c0cc3c8a9f6b4e9e6fc",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/steering.h": "665c3c12bb7c4a64d29fa76b8904afff5aa0ed011dc42399e31b58d6d8d15103",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/sampling.h": "76784dcea7de94a805ae2a88025a963d4df9144b6de14cffbbb7b405ba3aaa03",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tools/qualification/sampling_initial_anchors.c": "3ab0c78f587c27387b0fd3c573b99e5f9a5c3c05844167c4bd789c7119c97c82",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tests/test_sampling_initial_anchors.c": "e6ff40507fd6e10aa05c0db3ee0dc4e2132741c22cca563806621ab61ca850b8",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/vision.h": "4caa6db635b251c82175f97d39e0d3bba57174866c2f75c4ea9c5dccd6793285",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/prompt_budget.h": "723ea0dfab75c9f546e84af04d0844ad8d9afe2f5ac573cb672543958475376a",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/src/sampling_trace.c": "1efb62144d79e7ae9a31af2ee627326eb76b634c3d7643a9890f551cd1076ce4",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/mtp.h": "3c1528db13b544dca2ec2d360ada350b6eb6b23ea8d31590c5930c1e36cf1e1f",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/store.h": "1c87f1bf73c07015a1e9f386bb6b2b483fbc6cb519ec8c23db22fa6cec6e7c7f",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/core_sampling_observer.h": "cf94d2062426378c6afd80aca59a804781879f120a9ab46980cac103b5aa36c4",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/state.h": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/sampling_trace.h": "c477ddc977bf756ad00a8ebb0cfb1c766151be6bfe8d458ba5c18e9b61d756bb",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/diagnostics.h": "1106180f6c4a8335f69c95fd3d1359b71085c3e5cfdb98002131bf6905d4809a",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/throughput.h": "e261c55a4996a69798e39909a9a7e65a0cf53b89475f0c7d7f8224d6e833e9ea",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/scheduler.h": "922334a104138065f68077b544fa09b8f8e8596b13b159ef9901d4b669b8be73",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/flow.h": "c6f5ac18c9fdc716704d3ce705fbd5ce19dd1c216e98b3fcca6ddbba6c2984b2",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/include/lie/cache_policy.h": "20072e098ee39d5f20444f70f513c39a652841a3a85952a40e4bceda6bd4bf22",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tools/qualification/sampling_initial_anchor_reader.py": "0ceeec96b2e1db21cd788978bf29e8bef61c03109f758472f6385ca667604fbf",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tests/test_sampling_initial_anchors.py": "8fb52be0d66c2f599c571af4810848a869fda7356ef0ac61a97c2fba47f3164b",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tests/sampling_initial_anchors/CMakeLists.txt": "c3524199d0a0b0fe8f6643d83c40761b16042e2ea763dc03ff979c03c6482291",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source/tools/qualification/sampling_initial_anchors/README.md": "7af074224537a49e1ebdd059bebaf9aaa64a13993241261278ccf3f54c24c571"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/record.py": "6f9638c0e6c7d5cac8cdb26f09bf150be66da02a8b71947e4bd2fb2a75a0a8bc",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/build-checks.py": "356fa3e5cfe72ea2ffbcd3c09f49191e21f79f7bcd40194ad617f6bbd3bde570",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/test-checks.py": "aa8060d26f99364418a4625d064115dfc100c5b09f6df371e4162ac065e0eb9c",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/build-result.json": "86424c70ac3866b6cca85b231659a74642f62cc7f66223d6be64305746202268",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/test-result.json": "8c8c59bb0a7eff40e1a75f37c7f3e724f1b50bcf7e1d1daf943aa0829adadc90",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/qualified-source-manifest.json": "b01f8b1157bdc7c4a53e31adfa20a6ca1c738b7dc7d7a7dcf9165ee850fcfe66",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/suite-observation.json": "4d1d753ceb4ee8c402f38547bcd3ee1176f6b0affc85d7670eea082660d6e3dc",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/initial-test-driver/test-checks.py": "59c1bc7356221cfb195d1fc839cb3e00a8bf90d49aee685737fd8a2effbe035d",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/initial-test-driver/failure.json": "c7b6153e60c18514be473d2d40a1ef4a698ff001c5d32127e0dd8f2c4b5a89ac",
+    "evidence/mini-initial-target-anchor-prototype-20261115-r1123/tool-availability.json": "c32a756b891975dc9df72e9a9f285a49b1e6f39fb9133c5457f1fbd9f453836c"
+  },
+  "future_grant": false
+}

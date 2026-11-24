@@ -1,0 +1,165 @@
+{
+  "task": "mteb-retrieve",
+  "turn": 23,
+  "plan_sha256": "a7bd469acc1b14c4db6b603aa51b44614be62ce0199012633fe06b8af13834a2",
+  "receipts": {
+    "strong_sha256": "aa8cd11630ce32411de305369636f226fbde96bf349b7f133f92ae5630109678",
+    "release_sha256": "6ce17135a2f3266fcd34a4acf23d5d4286df5516d5f2341522674ddc55ba3198",
+    "released_at": "2026-11-21T06:57:19.153223+00:00",
+    "hashes": 60,
+    "review_sha256": "8f7f7699b8f536a4c8d89fce9186009c57ff25a7d54069958ec24a2af93c229f",
+    "empty_external_scans": 2
+  },
+  "source_run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "source_plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "source_request_sha256": "33f3fa089879ba27ef565c4d8607264b94daf474015800707245b40af4efb975",
+  "actual_prompt_ids": 14690,
+  "xhigh_prefix_ids": 42,
+  "unchanged_source_messages": 45,
+  "independent_tokenizer": {
+    "medium": {
+      "bytes": 45827,
+      "physical_tokens": 14690,
+      "rendered_sha256": "5c0d58248264e3213e7f149d6615af3bfdf3899148d2995dc629822829baf0eb",
+      "both_rankings_present": true,
+      "all_reference_ids_match": true
+    },
+    "xhigh": {
+      "bytes": 46064,
+      "physical_tokens": 14732,
+      "rendered_sha256": "2304e37750ddbb7763796006927e41a10888e818f72174a45174dc4f52feb29f",
+      "both_rankings_present": true,
+      "all_reference_ids_match": true
+    }
+  },
+  "original_choice": "default",
+  "observed_rank_five": {
+    "default": {
+      "fifth_document": "HumanEval: Benchmarking Python code generation via functional examples",
+      "cosine_similarity": 0.54618
+    },
+    "query": {
+      "fifth_document": "MTEB: Massive Text Embedding Benchmark",
+      "cosine_similarity": 0.492463
+    }
+  },
+  "original_verifier_reward": 0.0,
+  "original_seed_recovered": false,
+  "scope": "Four cold single-turn responses with paired fresh seeds. The proposed rankings are classified from the generated source and matched to measured original rankings.",
+  "original_rank_receipt_sha256": "4eb66ba3d5bbc89fe96561476bacec8f1fd1410915820e7e82157ef434527bee",
+  "static_review_source_sha256": "c7f2844e08048f53c95be6ce33fb8b34ebad5b098daad039ee0ad2a96f4c9bf8",
+  "input_check_source_sha256": "dca55f7be3d9ad0c464a4c77d2ef3d730351959110fdf71661f8496c317d473e",
+  "generated_commands_executed": 0,
+  "new_task_rewards": 0,
+  "cases": [
+    {
+      "arm": "medium",
+      "seed": 42,
+      "initial_row_sha256": "926c534ff6c2665e305bdbee2820d0198ef6cba7067f7c12b14a6dc714525c01",
+      "output_ids_sha256": "68a40aace65b556be7221e2544788c802a871a90e839f19c6de96c40ce4a3693",
+      "generated_tokens": 1430,
+      "wall_seconds": 61.6321172129974,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1293,
+      "reasoning_bytes": 4426,
+      "loop_episodes": 0,
+      "parser_accepted": true,
+      "parser_error": null,
+      "parser_warning": false,
+      "command_count": 1,
+      "completion": false,
+      "identical_original_commands": false,
+      "proposed_ranking": {
+        "action": "write_rank_five",
+        "query_encoding": [
+          "default"
+        ],
+        "matched_original_title": "HumanEval"
+      },
+      "command_list_sha256": "6ebb5957e2721b8933375d44cc58c274106ed6dc1d97eb42a60600a8829401a5"
+    },
+    {
+      "arm": "xhigh",
+      "seed": 42,
+      "initial_row_sha256": "9eac6bf0c28330efc808ee9f9ec956ee500afa2cbd54d98b019c523973ed63be",
+      "output_ids_sha256": "a8288f0741a83a6bd778b80263e730fe65de12160654e65c98d58604c559d3bd",
+      "generated_tokens": 1475,
+      "wall_seconds": 61.35142208999605,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1496,
+      "reasoning_bytes": 3885,
+      "loop_episodes": 0,
+      "parser_accepted": true,
+      "parser_error": null,
+      "parser_warning": false,
+      "command_count": 1,
+      "completion": false,
+      "identical_original_commands": false,
+      "proposed_ranking": {
+        "action": "inspect_both_rankings",
+        "query_encoding": [
+          "default",
+          "query"
+        ],
+        "matched_original_title": null
+      },
+      "command_list_sha256": "96484cc92c1a2ecf072261b3762bcfb65de6ebdb0715d5b02a72f023c1bbc076"
+    },
+    {
+      "arm": "xhigh",
+      "seed": 43,
+      "initial_row_sha256": "9eac6bf0c28330efc808ee9f9ec956ee500afa2cbd54d98b019c523973ed63be",
+      "output_ids_sha256": "b540a120c9f567036c9010c4834e0c8f53164171a5d710dc9e9a9ce3fada40a4",
+      "generated_tokens": 1009,
+      "wall_seconds": 47.947445858997526,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1653,
+      "reasoning_bytes": 2122,
+      "loop_episodes": 0,
+      "parser_accepted": true,
+      "parser_error": null,
+      "parser_warning": false,
+      "command_count": 2,
+      "completion": false,
+      "identical_original_commands": false,
+      "proposed_ranking": {
+        "action": "write_rank_five",
+        "query_encoding": [
+          "default"
+        ],
+        "matched_original_title": "HumanEval"
+      },
+      "command_list_sha256": "36de82d37f36816067df2b4cfa73cc1b73ac5d6f5cdf90cb3c40e513a9f29574"
+    },
+    {
+      "arm": "medium",
+      "seed": 43,
+      "initial_row_sha256": "926c534ff6c2665e305bdbee2820d0198ef6cba7067f7c12b14a6dc714525c01",
+      "output_ids_sha256": "344bfc2ca2ded095f8005282cf342a44448b8193bdced9b05f4bdea608cb96e6",
+      "generated_tokens": 1612,
+      "wall_seconds": 69.1640046399989,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1641,
+      "reasoning_bytes": 4873,
+      "loop_episodes": 0,
+      "parser_accepted": true,
+      "parser_error": null,
+      "parser_warning": false,
+      "command_count": 3,
+      "completion": false,
+      "identical_original_commands": false,
+      "proposed_ranking": {
+        "action": "write_rank_five",
+        "query_encoding": [
+          "default"
+        ],
+        "matched_original_title": "HumanEval"
+      },
+      "command_list_sha256": "1bc2e25da777a2fd3a94d78c859c8878e3e28fc4651c9955cdb6aa3e21a59fb5"
+    }
+  ]
+}

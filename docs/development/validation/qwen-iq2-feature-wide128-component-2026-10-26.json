@@ -1,0 +1,261 @@
+{
+  "schema": "synapse-lie.qwen-iq2-feature-wide128-component.v1",
+  "run": "lie-q2-iq2-feature-wide128-20261026-r389",
+  "source_commit": "8c23470b5",
+  "plan_sha256": "8bcaae73853d2d38bbecab323dac459354e73903d1ad46e24a7013fa6848024b",
+  "component_numerics_passed": true,
+  "exact_native_candidate_bits": true,
+  "full_output_pairs": 435,
+  "unique_archived_full_pairs": 51,
+  "explicit_exact_references": 384,
+  "encoded_FP64_witnesses": 1632,
+  "FP64_scope": "32 independent encoded-operand positions in each of51unique cases, not every array element",
+  "actual_graph_contract": {
+    "graphs": 1,
+    "nodes": 192,
+    "explicit_arguments": 2304,
+    "edges": 191,
+    "candidate_tile_rows": 128,
+    "native_output_features_per_CTA": 64,
+    "candidate_output_features_per_CTA": 128,
+    "threads": 256,
+    "all_borrowed_spans_disjoint": true
+  },
+  "changed_input_replays": 3,
+  "invalid_binding_refusals": 21,
+  "complete_loaded_modules_verified": true,
+  "loaded_codeobjects": {
+    "parent": {
+      "sha256": "19abfb3ca21992ba405fc805f340f187d086c612280efeae4ecf043318185c24",
+      "bytes": 130144
+    },
+    "candidate": {
+      "sha256": "d3d5afcc5dc4b6948086404ce13c506dee28abad5ae248e4e13a8bbea6b883a6",
+      "bytes": 131456
+    },
+    "carry": {
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "bytes": 2173616
+    }
+  },
+  "operation_contract": {
+    "K": 2560,
+    "M": 640,
+    "activation": "existing-F16",
+    "candidate_features_per_CTA": 128,
+    "candidate_grid_x": 5,
+    "candidate_tile_rows": 128,
+    "distinct_synthetic_weight_banks": 48,
+    "experts": 512,
+    "native_features_per_CTA": 64,
+    "native_grid_x": 10,
+    "new_precision_conversion": false,
+    "numerical_objects_recompiled": false,
+    "output": "existing-F32",
+    "physical_prompt_tokens": 2048,
+    "real_captured_routes": 48,
+    "storage": "original-IQ2_XXS",
+    "threads": 256,
+    "unchanged_tile_rows": 64,
+    "used": 10,
+    "wave_size": 32,
+    "weight_mirror_bytes": 0,
+    "wide_before_tail": true
+  },
+  "performance": {
+    "scope": "Complete48mixed operators/96kernels, eager stream-sync wall; synthetic operands and separate48weight/output banks",
+    "native_ms": 227.43530777783334,
+    "candidate_ms": 221.556151889,
+    "latency_delta_percent": -2.5849794151470484,
+    "favorable_pairs": 6,
+    "measured_pairs": 6,
+    "all_conditioning_and_warm_pairs_retained": true
+  },
+  "order_strata_delta_percent": {
+    "AB": -2.5510090443762845,
+    "BA": -2.6188749973187986
+  },
+  "samples": [
+    {
+      "timing": true,
+      "sample": 0,
+      "warmup": true,
+      "order": "AB",
+      "native_ms": 226.057928333,
+      "candidate_ms": 220.361375667,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 51,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 1,
+      "warmup": true,
+      "order": "BA",
+      "native_ms": 228.284447,
+      "candidate_ms": 220.401460667,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 99,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 2,
+      "warmup": false,
+      "order": "AB",
+      "native_ms": 226.850478,
+      "candidate_ms": 220.903746,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 147,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 3,
+      "warmup": false,
+      "order": "BA",
+      "native_ms": 227.417151333,
+      "candidate_ms": 221.021705667,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 195,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 4,
+      "warmup": false,
+      "order": "AB",
+      "native_ms": 227.166512667,
+      "candidate_ms": 221.455299333,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 243,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 5,
+      "warmup": false,
+      "order": "BA",
+      "native_ms": 227.746401667,
+      "candidate_ms": 222.573938667,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 291,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 6,
+      "warmup": false,
+      "order": "AB",
+      "native_ms": 227.537028333,
+      "candidate_ms": 221.808469,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 339,
+      "verified_ordinals": 48
+    },
+    {
+      "timing": true,
+      "sample": 7,
+      "warmup": false,
+      "order": "BA",
+      "native_ms": 227.894274667,
+      "candidate_ms": 221.573752667,
+      "repeats": 3,
+      "conditioning_passes": 2,
+      "route": "eager48wide-before-tail-distinct-banks",
+      "reference_first_case": 387,
+      "verified_ordinals": 48
+    }
+  ],
+  "decision": "Retain BN128 for shared C17 prefill/model qualification: all6measured mixed-operator pairs and both order strata improve. BN64 remains native and needs independent qualification. No product default or model-throughput claim.",
+  "retained_for_model_qualification": true,
+  "normal_model_default_changed": false,
+  "model_inference": false,
+  "task_quality_assessed": false,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "additional_weight_mirror_bytes": 0,
+  "original_F32_to_F16_precision_gate": "Open; exact parity is relative to current parent and does not establish original-value preservation or task quality.",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 34,
+    "artifact_hashes_verified": 35,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "fb6480ccececd5a45413cee46135d56c4b62d692e309489b142bbd5c1ff1585e",
+    "release_sha256": "a88a1e62e9a131873c4a98c3251af021b74c143b8836fb5e7818aeaeb52040bf",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "admission": {
+    "at": "2026-10-25T23:35:46.347661+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "8bcaae73853d2d38bbecab323dac459354e73903d1ad46e24a7013fa6848024b",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 90764,
+    "supervisor_start_ticks": 37251604
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "8bcaae73853d2d38bbecab323dac459354e73903d1ad46e24a7013fa6848024b",
+    "released_at": "2026-10-25T23:38:22.581441+00:00",
+    "strong_closure_sha256": "fb6480ccececd5a45413cee46135d56c4b62d692e309489b142bbd5c1ff1585e"
+  },
+  "observations": {
+    "case-0-fixture.observations.json": {
+      "count": 124,
+      "CPU_peak_C": 75.125,
+      "minimum_memory_available_kib": 98565992,
+      "minimum_storage_free_bytes": 493819244544
+    },
+    "independent-review.observations.json": {
+      "count": 184,
+      "CPU_peak_C": 83.625,
+      "minimum_memory_available_kib": 127025652,
+      "minimum_storage_free_bytes": 493809250304
+    }
+  },
+  "raw_arrays": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-feature-wide128-20261026-r389/arrays.bin.gz",
+    "bytes": 2857707802,
+    "sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+    "retained_remote": true,
+    "collected_locally": false,
+    "unchanged_frozen_CPU_replay": true
+  },
+  "collection_failure_retained": {
+    "actual_exit_code": 1,
+    "reason": "First metadata-only SSH tar exceeded120seconds; partial archive retained. Retry changes transfer timeout only to600seconds. No GPU workload or frozen reviewer changed/restarted."
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r389-iq2-feature-wide128-component",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "MTP": "Optimization paused"
+}

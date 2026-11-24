@@ -1,0 +1,80 @@
+{
+  "schema": "synapse-lie.original-mini-cython-time-reconciliation.v1",
+  "artifact_hashes_verified": 3,
+  "original_reward": {
+    "reward": 1.0
+  },
+  "original_exception": null,
+  "original_task_wall_seconds": 2026.813321,
+  "original_runner_exit": 0,
+  "native_agent_execution_seconds": 1959.10764,
+  "native_recorded_API_calls": 40,
+  "native_agent_episodes": 40,
+  "native_summarization_count": 0,
+  "native_recorded_API_seconds": 258.2747666835785,
+  "native_recorded_API_fraction_of_agent_seconds": 0.13183286176331716,
+  "native_agent_seconds_outside_recorded_API_intervals": 1700.8328733164215,
+  "native_task_seconds_outside_agent_phase": 67.70568100000014,
+  "agent_time_closure_seconds": 0.0,
+  "task_time_closure_seconds": 0.0,
+  "API_timer_scope": "Original _query_llm records successful awaited Chat calls with time.time; not kernel timings or proof of all attempted requests.",
+  "unassigned_remainder_scope": "Outside measured successful API intervals; may include command execution/waits, terminal I/O, bookkeeping or unrecorded retry intervals. Not GPU idle or harness-defect evidence.",
+  "native_bash_command_count": 71,
+  "sum_requested_command_durations_seconds": 1546.7,
+  "requested_command_durations_are_measured_wall_times": false,
+  "application_core_phase_seconds": 246.181675064,
+  "application_core_phase_measurements": {
+    "prefill": {
+      "calls": 49,
+      "tokens": 23884,
+      "duration_ns": 27780197544,
+      "failed_calls": 0,
+      "tokens_per_second": 859.7491058935431
+    },
+    "decode": {
+      "calls": 3198,
+      "tokens": 9627,
+      "duration_ns": 218401477520,
+      "failed_calls": 0,
+      "tokens_per_second": 44.07937212383745
+    }
+  },
+  "application_core_phase_scope": "Per-task server counter differences; separate timing source, not canonical fixed-prompt throughput or a hardware utilization measurement.",
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 8190,
+    "mtp_accepted_tokens": 6436
+  },
+  "harness_or_solution_patched": false,
+  "task_commands_executed_by_review": false,
+  "new_model_request": false,
+  "new_GPU_scope": false,
+  "full_suite_complete": false,
+  "native_phase_timestamps": {
+    "environment_setup": {
+      "started_at": "2026-11-07T07:39:18.969840Z",
+      "finished_at": "2026-11-07T07:39:26.505455Z"
+    },
+    "agent_setup": {
+      "started_at": "2026-11-07T07:39:26.505518Z",
+      "finished_at": "2026-11-07T07:39:51.977791Z"
+    },
+    "agent_execution": {
+      "started_at": "2026-11-07T07:39:51.977913Z",
+      "finished_at": "2026-11-07T08:12:31.085553Z"
+    },
+    "verifier": {
+      "started_at": "2026-11-07T08:12:36.656410Z",
+      "finished_at": "2026-11-07T08:12:49.584696Z"
+    }
+  },
+  "API_timing_source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "API_timing_function_AST_sha256": "6d69f3fec0da9b2efeb195f587f1a81ebebd0c01ecc61380242665c5cc5fb306",
+  "inputs": {
+    "build-cython-ext__ZuNxdv7/result.json": "6280804c27f0ce91744b802d0bb7c0ecdcdf717f0d8315a42c2ccb3e3a98c13b",
+    "build-cython-ext__ZuNxdv7/trial.log": "7554d017b4391da426e9e524f45815e5bbf3f979238fb4fdf72ec7b2759ef256",
+    "build-cython-ext__ZuNxdv7/agent/trajectory.json": "c8d9914acdd8017121f5c550cf7d44863c7ffe77f46008ac492911c7540d1ca9"
+  },
+  "receipt_sha256": "9525b295391165ddac84cf2d6fdc9deb12dbed7192385f4e59115c7df703761b",
+  "reviewer_sha256": "9c4bd05684a49dc93ae57ed3e17e2c152912dc4c00b659e632a253c1b3cf3a63"
+}

@@ -1,0 +1,91 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "sent_source_sha256": "2d36b96e2606c34d73de532dfc8ff433f88f25f6d74f380c1fcc8c4b2ef1ae3a",
+  "sent_public_probe_source": "import collections,datetime,hashlib,json,re\nfrom pathlib import Path\nbase=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r893')\nraw=(base/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741'\np=json.loads(raw);E={'sqlite-with-gcov': '711bed3773dfaee56b55c7e18861f6139d7e1f8359feb119d6ce4ad9771f5867', 'sparql-university': 'ab140bb4d5f174e5926d8dd1b034fb82e42ae4d084e428ffcd5d8465cabb17d8', 'llm-inference-batching-scheduler': '99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588', 'configure-git-webserver': '48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b'}\ncanonical='https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz'\nrows=[]\nfor task,pin in E.items():\n job=next(j for j in p['evaluation']['jobs']if j['task']==task)\n paths=list((base/'q2/benchmark/jobs'/job['job_name']).glob('*__*/verifier/test-stdout.txt'));assert len(paths)==1\n path=paths[0];assert not path.is_symlink()and path.stat().st_size<32*1024**2\n raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==pin\n text=raw.decode(errors='replace')\n codes=re.findall(r'^curl: \\(22\\) The requested URL returned error: ([1-5][0-9]{2})\\s*$',text,re.M)\n failed=canonical in text and bool(re.search(r'failed to download',text,re.I))\n env_missing=bool(re.search(r'\\.local/bin/env: No such file or directory',text))\n uvx_absent=bool(re.search(r'uvx: command not found',text))\n pytest_headers=bool(re.search(r'^=+ (?:test session starts|.*[0-9]+ (?:failed|passed).* in [0-9.]+s)',text,re.M))\n malformed_literal=[m.group(0)for m in re.finditer(r'\\b503\\s+failed\\b',text,re.I)]\n rows.append(dict(task=task,test_stdout_sha256=pin,curl_reported_HTTP_statuses=dict(collections.Counter(codes)),\n  public_uv_archive_URL_present=canonical in text,public_uv_download_failed=failed,installed_uv_environment_missing=env_missing,\n  uvx_command_not_found=uvx_absent,pytest_session_header_or_summary_observed=pytest_headers,\n  initial_coarse_503_failed_literal_crossed_line_break=any('\\n'in v for v in malformed_literal),\n  expected_CTRF_absent=not(path.parent/'ctrf.json').exists(),\n  verifier_bootstrap_failed_before_pytest=bool('503'in codes and failed and env_missing and uvx_absent and not pytest_headers),\n  task_solution_correctness_assessed=False,native_reward_zero_preserved=True))\nassert len(rows)==4\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256=hashlib.sha256((base/'plan.json').read_bytes()).hexdigest(),\n public_dependency_archive=canonical,tasks=rows,all_four_bootstrap_failures=all(r['verifier_bootstrap_failed_before_pytest']for r in rows),\n no_actual_pytest_count_inferred_from_503_literal=True,new_model_request=False,new_GPU_work=False,harness_or_runtime_modified=False,\n raw_private_text_exported=False,quality_verdicts_changed=False,future_grant=False)))\n",
+  "prior_execution_log_audit_sha256": "8eecb4c3d89d6a3e16f3569dc2f9c3822f6c54ff290526c97adda289bfbc8036",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T11:49:36.137322+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "public_dependency_archive": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz",
+    "tasks": [
+      {
+        "task": "sqlite-with-gcov",
+        "test_stdout_sha256": "711bed3773dfaee56b55c7e18861f6139d7e1f8359feb119d6ce4ad9771f5867",
+        "curl_reported_HTTP_statuses": {
+          "503": 1
+        },
+        "public_uv_archive_URL_present": true,
+        "public_uv_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_or_summary_observed": false,
+        "initial_coarse_503_failed_literal_crossed_line_break": true,
+        "expected_CTRF_absent": true,
+        "verifier_bootstrap_failed_before_pytest": true,
+        "task_solution_correctness_assessed": false,
+        "native_reward_zero_preserved": true
+      },
+      {
+        "task": "sparql-university",
+        "test_stdout_sha256": "ab140bb4d5f174e5926d8dd1b034fb82e42ae4d084e428ffcd5d8465cabb17d8",
+        "curl_reported_HTTP_statuses": {
+          "503": 1
+        },
+        "public_uv_archive_URL_present": true,
+        "public_uv_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_or_summary_observed": false,
+        "initial_coarse_503_failed_literal_crossed_line_break": true,
+        "expected_CTRF_absent": true,
+        "verifier_bootstrap_failed_before_pytest": true,
+        "task_solution_correctness_assessed": false,
+        "native_reward_zero_preserved": true
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "test_stdout_sha256": "99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588",
+        "curl_reported_HTTP_statuses": {
+          "503": 1
+        },
+        "public_uv_archive_URL_present": true,
+        "public_uv_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_or_summary_observed": false,
+        "initial_coarse_503_failed_literal_crossed_line_break": true,
+        "expected_CTRF_absent": true,
+        "verifier_bootstrap_failed_before_pytest": true,
+        "task_solution_correctness_assessed": false,
+        "native_reward_zero_preserved": true
+      },
+      {
+        "task": "configure-git-webserver",
+        "test_stdout_sha256": "48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b",
+        "curl_reported_HTTP_statuses": {
+          "503": 1
+        },
+        "public_uv_archive_URL_present": true,
+        "public_uv_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_or_summary_observed": false,
+        "initial_coarse_503_failed_literal_crossed_line_break": true,
+        "expected_CTRF_absent": true,
+        "verifier_bootstrap_failed_before_pytest": true,
+        "task_solution_correctness_assessed": false,
+        "native_reward_zero_preserved": true
+      }
+    ],
+    "all_four_bootstrap_failures": true,
+    "no_actual_pytest_count_inferred_from_503_literal": true,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_or_runtime_modified": false,
+    "raw_private_text_exported": false,
+    "quality_verdicts_changed": false,
+    "future_grant": false
+  }
+}

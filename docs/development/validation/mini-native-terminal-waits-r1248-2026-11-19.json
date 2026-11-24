@@ -1,0 +1,400 @@
+{
+  "schema": "lie.mini.terminal-wait-recount.v1",
+  "runs": [
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "release_sha256": "b222451c68eccf6148626665546403c87fbbd8cf0c5bf890c66241ca162d030d",
+      "trajectories": 19,
+      "totals": {
+        "blank_calls_v1": 76,
+        "zero_bytes": 44,
+        "one_lf": 32,
+        "other_whitespace": 0
+      },
+      "tasks": [
+        {
+          "task": "break-filter-js-from-html",
+          "trajectory_sha256": "cff8081d4ad9682c4910f3b66b5db919c36bfc72b28ad44297f32968b6b7f739",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "fix-ocaml-gc",
+          "trajectory_sha256": "1eec5e667edc2bf7ff8fdcdbad9e08d20cefbe17d34e73aef0b7170707a613bc",
+          "blank_calls_v1": 4,
+          "zero_bytes": 4,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "pypi-server",
+          "trajectory_sha256": "7a6aea0c7cb3131fa03f57a75a25990557bb229ba1f1eb15555ffa459b6bc274",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "nginx-request-logging",
+          "trajectory_sha256": "ae04cdd9da0e3318e52edeaafc568b3fe52410383d704a8078a87bce48b5aed6",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "git-leak-recovery",
+          "trajectory_sha256": "4173d356fe076db17ae7eb03098ba68e060b8679fc8de268cd1365b70b12c5b6",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "fix-git",
+          "trajectory_sha256": "b20c1e605b679f862ed905b0100b291dd5bd0d470892a5cd3725bc0bc47af3ea",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "cobol-modernization",
+          "trajectory_sha256": "50205a05327918eee078b21fb17b04212a1a43732d060811cb627db22a88956f",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "regex-log",
+          "trajectory_sha256": "91952e30029d067107810578973650d9176dff13da469b066d765b005cd60907",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "headless-terminal",
+          "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+          "blank_calls_v1": 63,
+          "zero_bytes": 31,
+          "one_lf": 32,
+          "other_whitespace": 0,
+          "observed_request_timing": {
+            "all_agent_turns_mapped": 135,
+            "zero_input_only_turns": 31,
+            "zero_input_calls_in_those_turns": 31,
+            "zero_input_only_turn_decode_ns": 175341644664,
+            "requested_minimum_terminal_seconds_in_those_turns": 281.0
+          }
+        },
+        {
+          "task": "mailman",
+          "trajectory_sha256": "385904483f3a81aac8e8c0a8eddf43af47250bf376cd4664e8b52c27294f4270",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "sqlite-with-gcov",
+          "trajectory_sha256": "36293f5e029f3d2bfeb05cc3f7ceaaf2d620be1ed32a7f288488bb10d894808e",
+          "blank_calls_v1": 2,
+          "zero_bytes": 2,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "sparql-university",
+          "trajectory_sha256": "5baeef921018fe3a456770c5f5f5b1268de30c8867bd33c8243eb87492765810",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "trajectory_sha256": "f8bc0eff1db0b8147bace71d34eff331378d240ad8bd7fc6feeee637c862bfb6",
+          "blank_calls_v1": 3,
+          "zero_bytes": 3,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "configure-git-webserver",
+          "trajectory_sha256": "008b9abbdaaf4aa15508545f46fb543333c6b2dd6852df2d741af35a77b2f760",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "build-cython-ext",
+          "trajectory_sha256": "157ff4328420f1399c06a013d47a8dc2ed36906bb2d2d07f53b552b71589b791",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "extract-elf",
+          "trajectory_sha256": "952de7a27c7d6eaddf6d16c5f6c45d406261513a317eefdb97b0dd16842aa29c",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "openssl-selfsigned-cert",
+          "trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "overfull-hbox",
+          "trajectory_sha256": "3e1ecd864cc8e91eddbf619ba25e56487934ddecc8412bbfcd5c6a0e6cd9de49",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "trajectory_sha256": "ca617bca991adc8507ce98cac34df85ca899e9aab1750843d2d01b60dc4b80ca",
+          "blank_calls_v1": 4,
+          "zero_bytes": 4,
+          "one_lf": 0,
+          "other_whitespace": 0
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "release_sha256": "6e8488d072daf8e5dd754b6ab9941577f5b69f28eb2f182d37f39c1aae1b2769",
+      "trajectories": 19,
+      "totals": {
+        "blank_calls_v1": 37,
+        "zero_bytes": 22,
+        "one_lf": 15,
+        "other_whitespace": 0
+      },
+      "tasks": [
+        {
+          "task": "break-filter-js-from-html",
+          "trajectory_sha256": "20ab1540186b90623839ddb5203ff055d78347d81f452e8c2d039a771ef9a73a",
+          "blank_calls_v1": 1,
+          "zero_bytes": 1,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "fix-ocaml-gc",
+          "trajectory_sha256": "5eef906d638c7c0fc5b7a31922452a8e592defbfeca233d63863c9dabf52da4a",
+          "blank_calls_v1": 3,
+          "zero_bytes": 3,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "pypi-server",
+          "trajectory_sha256": "a66eb29b1fe9f0242aa4402859a511937c8084e16bb60e501bd0e5190ab362c8",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "nginx-request-logging",
+          "trajectory_sha256": "7cfc50d23ea8eadba9be722dfa4ab7e5ed0475774f9e4c8818ead671be9bf4ec",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "git-leak-recovery",
+          "trajectory_sha256": "48a50202102305eb19cf3f5538d60d6c614d9724f6b08af4a95da29bc6615d7f",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "fix-git",
+          "trajectory_sha256": "3e519be3ba0a6a3c56409b37f13a3a51e4bad661dabcfa97e10fed63c432b308",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "cobol-modernization",
+          "trajectory_sha256": "53a7e5febb9e35626c75abe741fcc60578cb1da1f12ee85cb75ac47c0441848a",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "regex-log",
+          "trajectory_sha256": "5889a9b520be0f39ea97b5c3aa9a9c47a7cee8a85c5438cf47447ac72b18e473",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "headless-terminal",
+          "trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+          "blank_calls_v1": 2,
+          "zero_bytes": 2,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "mailman",
+          "trajectory_sha256": "428c3c2407114a3ad3c5c2b359456af8844ea593716a665a80c9b1729a8801dd",
+          "blank_calls_v1": 1,
+          "zero_bytes": 1,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "sqlite-with-gcov",
+          "trajectory_sha256": "3b09e2dacbd0bab1e22fc607226c0c97865516f5dcc60a337f2d30df7023cb1f",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "sparql-university",
+          "trajectory_sha256": "00e2e3e84ee7729762dd8f6926cf25e01d5d54709bd390b6219d8df497b1bf41",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "trajectory_sha256": "15f6772a4a62eb79f0a3bb999f1c80681743e34fe23f8d8f79e0b73b68a88124",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "configure-git-webserver",
+          "trajectory_sha256": "be925ac95ec8affbb0e4de93f0ef5505ca856ada486572a81b07bfc628493439",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "build-cython-ext",
+          "trajectory_sha256": "e026a9a78548d8d94d16b917c102e31900fd00e54775e49349cc17e6aa6c1c39",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "extract-elf",
+          "trajectory_sha256": "1f02accb7496386d2cb8cd89a1b549d80ba262911e5ecc8afe5ac9833dd37f03",
+          "blank_calls_v1": 30,
+          "zero_bytes": 15,
+          "one_lf": 15,
+          "other_whitespace": 0,
+          "observed_request_timing": {
+            "all_agent_turns_mapped": 48,
+            "zero_input_only_turns": 10,
+            "zero_input_calls_in_those_turns": 10,
+            "zero_input_only_turn_decode_ns": 72442717242,
+            "requested_minimum_terminal_seconds_in_those_turns": 139.0
+          }
+        },
+        {
+          "task": "openssl-selfsigned-cert",
+          "trajectory_sha256": "9e2db47b1d069f8ca592d44b366197d34c16a2c0cd5c6bd01a3e1f66cf739e7f",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "overfull-hbox",
+          "trajectory_sha256": "7d7517c2f13e72de264463e9fb2a487a6b170ddae831364ff9f3a4acb75a5eb6",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "trajectory_sha256": "3f45f0c5def9dac2c6f66c9841cbdcb3c2ad77f3eb8f90fb428329b6d20d6dbd",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-dry-onset11-20261119-r1246",
+      "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+      "strong_sha256": "e877e26d2d65f7a217ca3827c3220c8d3b8adef75508a673a0d5e5960e070401",
+      "release_sha256": "16e51598238d5394caf3626babe975cab9ce59400f752cb2eb23f59a8dba4490",
+      "trajectories": 2,
+      "totals": {
+        "blank_calls_v1": 0,
+        "zero_bytes": 0,
+        "one_lf": 0,
+        "other_whitespace": 0
+      },
+      "tasks": [
+        {
+          "task": "headless-terminal",
+          "trajectory_sha256": "a7bf4237e73cf90df170b161d87a59f534d0913b81a82fd059f4d45159c3d96e",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        },
+        {
+          "task": "sparql-university",
+          "trajectory_sha256": "d38874dfd149ebaaa7ddc7d1925ce0b7ba0a3c3f8c67b96b92fd99f99da9fbba",
+          "blank_calls_v1": 0,
+          "zero_bytes": 0,
+          "one_lf": 0,
+          "other_whitespace": 0
+        }
+      ]
+    }
+  ],
+  "input_semantics": "A zero-length recorded terminal payload sends no character. A single LF is one byte of input. Neither observation identifies what the process did with the input.",
+  "original_harbor_sources": {
+    "terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "tmux_session.py": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976"
+  },
+  "original_nonblocking_key_path": {
+    "input_cases_count": 6,
+    "all_last_argv_exact": true,
+    "scope": "Original nonblocking key preparation and shell-argument construction. No tmux server or task was started."
+  },
+  "original_receipts_unchanged": true,
+  "identical_fingerprints_and_usage": true,
+  "qualification_v1_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "qualification_v2_sha256": "4881fa38a17b81b59e5c41f1b13c096eb2d9b3746cd3b18a4eb5fdcdb325b142",
+  "replay_sha256": "d8b497c8b5d569792602bbd171fbd1c7c5ab2190130ea82984b8f28457edee4d",
+  "gpu_used": false
+}

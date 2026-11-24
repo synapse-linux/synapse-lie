@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parent_provenance": "third_party/gufo/qwen-hc-deferred-surface.json",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixDeferredLocalChainsKernel",
+  "matched_function": "lie::qwen_hip::hc::HcMixDeferredLocalMatchedKernel",
+  "actual_runtime_caller": "Private lie_qualify_hc_local_chains only;no model selector",
+  "adaptation": "Co-locate separate original K16 chains within wave32 on matched BM128/BN64;preserve rounded final sum and native cooperative writeback",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "8c9cdbd5ae1a670bce4e26bfd208336e714ceed3f0a820450a2d52316d09d01c",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "a6de264016c8661a1598618b0fbbfa2af5c4ca507f090056094d284b343a093b",
+    "tools/qualification/hc-local-chains-probe.h": "490c7eafa4b9eb93b6ef42e62e6502de250a06b7e4505bb8f4edff7208629591",
+    "tools/qualification/hc-local-chains-probe.hip": "c0710a9401cced706a4896268a7417be90bb688e2e08ead6f7acb6adc4eeaf14",
+    "tools/qualification/test-hc-local-chains.c": "568e2c8c4b9501447bb9abe21068fd9ccba1255c9bd610f90dcf13d0e5bf03ac",
+    "tools/qualification/hc_local_chains/CMakeLists.txt": "8332f2425f1da3668a1b148f4420cded6cc003c65acc7161300c58430bc56f72"
+  },
+  "qualification_record": "docs/development/validation/qwen-hc-local-chains-preparation-2026-10-28.json",
+  "qualification_record_sha256": "f965190c8480f9366399c50681ee405220a2f7e50053a9cf30c587267d2f41c5",
+  "GPU_qualified": true,
+  "performance_assessed": true,
+  "default_enabled": false,
+  "qualifier_record": "docs/development/validation/qwen-hc-local-chain-qualifier-2026-10-28.json",
+  "qualifier_record_sha256": "7a34bb6edb6b69f82b1bd448baa2cfc211784a07e0d19355ba5531c3a1ecd278",
+  "qualifier_source_sha256": {
+    "tools/qualification/hc-local-chain.h": "6d5abdfccb74022152591a4858cf3cf29265369565478af9c12c83c0ccda1e63",
+    "tools/qualification/hc-local-chain.cpp": "7bf64902647b6261a9c0b673c9d97968ba3079a8d40e4a8d8868ad49ccf6eaf8",
+    "tools/qualification/hc-register-chain-gpu.cpp": "362bab156932f3511b04c1fb319c4cbae5a3fd4df40c84434339f61d34f2580f",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/review-hc-local-chain.py": "ffdd6e666d6e7b9954137ce919e1dd99f876767da324567bf7887d48130a3ad3",
+    "tools/qualification/test-hc-local-chain.c": "ad5fc596c9d48f40cabe5362cf96c726515e6a4600b2d16fff0de0e422a596cf",
+    "tools/qualification/test-hc-local-chain-review.py": "e4c30909bd43f583087fe937f04cc07a2445be64837f006dfc19c44ab2c96196",
+    "tools/qualification/hc_local_chain/CMakeLists.txt": "44ad1ae0ceac0473e8fe4750b17779ff11ea52a0c1caae723ce36aad9a1d8d4b"
+  },
+  "component_record": "docs/development/validation/qwen-hc-local-chain-component-2026-10-29.json",
+  "component_record_sha256": "b2a21e6adc231d75288a6085686924ca050cf28f34629260708d583677497526",
+  "performance_scope": "Two same-process complete synthetic HC comparisons;not model PP/TG",
+  "component_decision": "MATCHED_SIGNAL_NATIVE_REGRESSION_PRIVATE",
+  "matched_signal_retained": true
+}

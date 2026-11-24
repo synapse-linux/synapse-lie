@@ -1,0 +1,1 @@
+{"passed": true, "registry_sha256": "d910bcedba9ecd6b7bfcf421058e4351903c0df3a81f04a64f8db5e9897eccc6", "CPU_mc": [{"device": "amdgpu", "path": "/sys/class/hwmon/hwmon2/temp1_input", "value_mc": 37000, "limit_mc": null}, {"device": "k10temp", "path": "/sys/class/hwmon/hwmon3/temp1_input", "value_mc": 38375, "limit_mc": 100000}], "remote_stage": false, "new_GPU_work": false}

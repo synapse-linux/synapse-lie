@@ -1,0 +1,494 @@
+[
+  {
+    "at": "2026-10-30T15:08:38.243044+00:00",
+    "kfd_identities": [],
+    "memory_available_kib": 127829992,
+    "monotonic": 774088.067881638,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "0",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 611Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 611000000,
+      "amdgpu/power1_average": 5497000,
+      "amdgpu/temp1_input": 37000,
+      "k10temp/temp1_input": 38625
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:38.746354+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126505692,
+    "monotonic": 774088.571203996,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "13",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 937Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 937000000,
+      "amdgpu/power1_average": 12337000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 39125
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:39.252583+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126799876,
+    "monotonic": 774089.077431294,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "8",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 819Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 819000000,
+      "amdgpu/power1_average": 14040000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 40125
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:39.754602+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126494740,
+    "monotonic": 774089.57945799,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "8",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 837Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 837000000,
+      "amdgpu/power1_average": 19959000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 46000
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:40.256525+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126494360,
+    "monotonic": 774090.081379629,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "7",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 809Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 809000000,
+      "amdgpu/power1_average": 25046000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 54250
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:40.758569+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126489356,
+    "monotonic": 774090.583424896,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "6",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 790Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 790000000,
+      "amdgpu/power1_average": 28366000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 59375
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:41.260334+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126490740,
+    "monotonic": 774091.085188092,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "4",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 722Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 722000000,
+      "amdgpu/power1_average": 29241000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 64125
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:41.762088+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126490200,
+    "monotonic": 774091.58693391,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "4",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 723Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 723000000,
+      "amdgpu/power1_average": 30361000,
+      "amdgpu/temp1_input": 38000,
+      "k10temp/temp1_input": 65375
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:42.264096+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126497652,
+    "monotonic": 774092.088943241,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "4",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 741Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 741000000,
+      "amdgpu/power1_average": 31474000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 66750
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:42.765563+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126652868,
+    "monotonic": 774092.590413648,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "5",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 744Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 744000000,
+      "amdgpu/power1_average": 31970000,
+      "amdgpu/temp1_input": 41000,
+      "k10temp/temp1_input": 67500
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:43.267387+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126491284,
+    "monotonic": 774093.092238206,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "3",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 711Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 711000000,
+      "amdgpu/power1_average": 31449000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 68500
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:43.769091+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126500644,
+    "monotonic": 774093.593935718,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "4",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 734Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 734000000,
+      "amdgpu/power1_average": 31188000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 68625
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:44.270633+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126501672,
+    "monotonic": 774094.095488116,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "5",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 757Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 757000000,
+      "amdgpu/power1_average": 30905000,
+      "amdgpu/temp1_input": 40000,
+      "k10temp/temp1_input": 68875
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:44.772352+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126493456,
+    "monotonic": 774094.597203379,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "3",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 702Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 702000000,
+      "amdgpu/power1_average": 29517000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 69500
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:45.274259+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 126447328,
+    "monotonic": 774095.099107739,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "5",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 800Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 800000000,
+      "amdgpu/power1_average": 30209000,
+      "amdgpu/temp1_input": 39000,
+      "k10temp/temp1_input": 68375
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:45.776399+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125898752,
+    "monotonic": 774095.601248753,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "4",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 769Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 769000000,
+      "amdgpu/power1_average": 29073000,
+      "amdgpu/temp1_input": 40000,
+      "k10temp/temp1_input": 68125
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:46.278452+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125111488,
+    "monotonic": 774096.10330175,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "31",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 1386Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 1386000000,
+      "amdgpu/power1_average": 62213000,
+      "amdgpu/temp1_input": 57000,
+      "k10temp/temp1_input": 65250
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:46.780454+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125110028,
+    "monotonic": 774096.60529725,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "49",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 1735Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 1735000000,
+      "amdgpu/power1_average": 84191000,
+      "amdgpu/temp1_input": 60000,
+      "k10temp/temp1_input": 63750
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:47.282463+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125045868,
+    "monotonic": 774097.1073053,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "60",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 1962Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 1962000000,
+      "amdgpu/power1_average": 98972000,
+      "amdgpu/temp1_input": 62000,
+      "k10temp/temp1_input": 62875
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:47.784234+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125046096,
+    "monotonic": 774097.609087067,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "65",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 2059Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 2059000000,
+      "amdgpu/power1_average": 104712000,
+      "amdgpu/temp1_input": 51000,
+      "k10temp/temp1_input": 62250
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:48.286417+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125078160,
+    "monotonic": 774098.111265294,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "65",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 2077Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 2077000000,
+      "amdgpu/power1_average": 102785000,
+      "amdgpu/temp1_input": 46000,
+      "k10temp/temp1_input": 61625
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:48.788440+00:00",
+    "kfd_identities": [
+      {
+        "group": 173635,
+        "ownership": "live-current-group",
+        "pid": 173636,
+        "start_ticks": 77408809
+      }
+    ],
+    "memory_available_kib": 125086808,
+    "monotonic": 774098.613285437,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "66",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 2096Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 2096000000,
+      "amdgpu/power1_average": 102133000,
+      "amdgpu/temp1_input": 56000,
+      "k10temp/temp1_input": 61250
+    }
+  },
+  {
+    "at": "2026-10-30T15:08:49.291411+00:00",
+    "kfd_identities": [],
+    "memory_available_kib": 127620532,
+    "monotonic": 774099.116276864,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "61",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 2050Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 2050000000,
+      "amdgpu/power1_average": 95223000,
+      "amdgpu/temp1_input": 44000,
+      "k10temp/temp1_input": 60625
+    }
+  }
+]

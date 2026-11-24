@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "K_packets": 512, "native_cross_wave_conflicting_packets": 316, "candidate_cross_wave_conflicting_packets": 0, "logical_KV_request_ratio": 1.0, "negative_controls": ["native-without-block-barrier", "duplicate", "K-padding", "out-of-range", "cross-wave-swap"], "block_barrier_replacement_compiled": false}

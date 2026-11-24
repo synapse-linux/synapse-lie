@@ -1,0 +1,835 @@
+{
+  "schema": "synapse-lie.hc-q8-three-arm8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r355-hc-q8-three-arm8k",
+  "source_commit": "eb62ce7bc41fb7fe1033708dcd051d65bd477556",
+  "plan_sha256": "2b1ee1bd3c8ae9fc1faef8159cef9a12f8fb3d9ed817f1645ea2f0d4674227ad",
+  "strong_sha256": "648130ccf5738786c6c71c446a43b64cfb4a38d13abcf8b1a1d87b05f68c77fd",
+  "release_sha256": "47fe4e666d519a97020fb7e5df40b42fca2e20e276312dec786e20adcc914fe3",
+  "artifact_hashes_verified": 357,
+  "independent_CPU_replay_sha256": "555959acd328542bb5a0fd768796e3b153dc4cef7fcda4e75381c9b07d941b6e",
+  "original_model_frontiers": 85,
+  "measured_frontiers": 72,
+  "warmup_frontiers": 12,
+  "diagnostic_frontiers": 1,
+  "arm_cells": [
+    {
+      "context": 2048,
+      "arms": {
+        "normal": {
+          "PP": 1672.0656318341826,
+          "TG": 27.754551800513664,
+          "PP_samples": [
+            1672.5688487996495,
+            1671.337175423036,
+            1668.6562268873697,
+            1672.6408489308296,
+            1676.4110048151026,
+            1670.7995418918929
+          ],
+          "TG_samples": [
+            27.721410716810468,
+            27.80375169506441,
+            27.776704209365672,
+            27.702621017845377,
+            27.734141386494294,
+            27.788981151577307
+          ]
+        },
+        "private-off": {
+          "PP": 1671.8951886990492,
+          "TG": 27.739958993103656,
+          "PP_samples": [
+            1671.3846899440418,
+            1672.2422186219533,
+            1666.2162011572507,
+            1673.102653330118,
+            1674.6693332897462,
+            1673.7832161370022
+          ],
+          "TG_samples": [
+            27.769200379195286,
+            27.717052008536452,
+            27.704138194436652,
+            27.772768367143854,
+            27.720281696543168,
+            27.756471902717003
+          ]
+        },
+        "private-on": {
+          "PP": 1681.9371418334583,
+          "TG": 27.768069467928676,
+          "PP_samples": [
+            1682.5493879222986,
+            1680.143355212776,
+            1685.4579273519128,
+            1678.2788209633688,
+            1681.9346308550153,
+            1683.2772625841599
+          ],
+          "TG_samples": [
+            27.780670385822578,
+            27.81480876507781,
+            27.765453929208974,
+            27.75491552141172,
+            27.759648504363824,
+            27.7330571938962
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.010193567279204174,
+          "TG_delta_percent": -0.05257806904933604,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.07079881085059192,
+              "TG_delta_percent": 0.17239260610875107
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.054150844738343196,
+              "TG_delta_percent": -0.3118272939523714
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.14622698736878048,
+              "TG_delta_percent": -0.2612477505684496
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.027609298169628538,
+              "TG_delta_percent": 0.25321556849544624
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.10389287116070456,
+              "TG_delta_percent": -0.04997338752255054
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.17857763126574167,
+              "TG_delta_percent": -0.11698611288761818
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.600632934545553,
+          "TG_delta_percent": 0.10133567548533673,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.6679909206677381,
+              "TG_delta_percent": 0.04130477820991629
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.47248756805899905,
+              "TG_delta_percent": 0.3526953606438843
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 1.1548156944637844,
+              "TG_delta_percent": 0.22132337899121168
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.3093753765166962,
+              "TG_delta_percent": -0.06428183714394242
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.4338347529776021,
+              "TG_delta_percent": 0.1420144580477567
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.567220793925105,
+              "TG_delta_percent": -0.08435765504660742
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.5903781413440834,
+          "TG_delta_percent": 0.04870432609458408,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.5967191801887095,
+              "TG_delta_percent": 0.21376859070225684
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.5268942688067213,
+              "TG_delta_percent": 0.03976826629250585
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 1.006900054895321,
+              "TG_delta_percent": -0.040502573926337604
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.33707009105650165,
+              "TG_delta_percent": 0.18877095973213187
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.3294911584359239,
+              "TG_delta_percent": 0.09197010108974446
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.746811354648691,
+              "TG_delta_percent": -0.20124508119266915
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 4096,
+      "arms": {
+        "normal": {
+          "PP": 1570.941231273272,
+          "TG": 27.757638729397872,
+          "PP_samples": [
+            1576.232498732874,
+            1574.0301418640702,
+            1566.637360756537,
+            1569.7183932407288,
+            1570.2677698194407,
+            1568.8010320375975
+          ],
+          "TG_samples": [
+            27.71939687203355,
+            27.80516444070265,
+            27.81831982763251,
+            27.66213023924615,
+            27.784470319858762,
+            27.756972721992927
+          ]
+        },
+        "private-off": {
+          "PP": 1569.978251160791,
+          "TG": 27.745897623993528,
+          "PP_samples": [
+            1570.6409631313952,
+            1567.5826996144904,
+            1569.9949471230493,
+            1572.6086936967627,
+            1568.9584464144045,
+            1570.0927686782438
+          ],
+          "TG_samples": [
+            27.77213110926716,
+            27.73467678998317,
+            27.725419268127684,
+            27.746073282770514,
+            27.717803674818658,
+            27.779394932827717
+          ]
+        },
+        "private-on": {
+          "PP": 1580.7967100409471,
+          "TG": 27.756154766447604,
+          "PP_samples": [
+            1580.1087235624577,
+            1581.9764483936,
+            1579.9972801056588,
+            1582.249254895803,
+            1579.4834441765277,
+            1580.969137122569
+          ],
+          "TG_samples": [
+            27.751968296697786,
+            27.80418062890977,
+            27.756730387634317,
+            27.755486369690797,
+            27.75629323825215,
+            27.71242230570992
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.061299563173378147,
+          "TG_delta_percent": -0.042298646217009406,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.3547405351668531,
+              "TG_delta_percent": 0.19024309034232356
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.40961364576820314,
+              "TG_delta_percent": -0.25350560637684705
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.21431803240610225,
+              "TG_delta_percent": -0.33395460286765877
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.18412859710885687,
+              "TG_delta_percent": 0.30345834828464646
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.08338217405982062,
+              "TG_delta_percent": -0.23994211252771347
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.08233909936741224,
+              "TG_delta_percent": 0.08078046211799084
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.6890833597317236,
+          "TG_delta_percent": 0.036968140634985325,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.602795970136083,
+              "TG_delta_percent": -0.07260088356217942
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.9182130411779621,
+              "TG_delta_percent": 0.25060266414103083
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.6370933231943487,
+              "TG_delta_percent": 0.11293289816045604
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.6130298807122792,
+              "TG_delta_percent": 0.03392583456531817
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.6708270563937635,
+              "TG_delta_percent": 0.1388622413415197
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.6927213895444595,
+              "TG_delta_percent": -0.24108742209735246
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.627361391468928,
+          "TG_delta_percent": -0.005346142605044957,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.24591707331880208,
+              "TG_delta_percent": 0.11750408861563866
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.5048382694958775,
+              "TG_delta_percent": -0.0035382340391465483
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.8527767614753046,
+              "TG_delta_percent": -0.22139884931877685
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.7982872411403497,
+              "TG_delta_percent": 0.33748713362717897
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.5868855321501387,
+              "TG_delta_percent": -0.10141306018157659
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.7756308694651493,
+              "TG_delta_percent": -0.16050171151303916
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 6144,
+      "arms": {
+        "normal": {
+          "PP": 1546.5387831800256,
+          "TG": 27.77516880658474,
+          "PP_samples": [
+            1548.3320868919825,
+            1546.7628725782818,
+            1542.5481032007915,
+            1545.9229217399732,
+            1549.6096106642779,
+            1546.0760069294463
+          ],
+          "TG_samples": [
+            27.716758845969725,
+            27.768776915623278,
+            27.831799457561967,
+            27.72992398077478,
+            27.798617190929,
+            27.80550293560236
+          ]
+        },
+        "private-off": {
+          "PP": 1545.9101904171846,
+          "TG": 27.77552503280944,
+          "PP_samples": [
+            1545.3513350827434,
+            1546.462365738514,
+            1547.034153026962,
+            1543.4390563739782,
+            1546.6793367093455,
+            1546.5006757954986
+          ],
+          "TG_samples": [
+            27.797828771533723,
+            27.752227419790426,
+            27.747134054884835,
+            27.80478479816558,
+            27.76365209191091,
+            27.787630705983812
+          ]
+        },
+        "private-on": {
+          "PP": 1554.7738800253003,
+          "TG": 27.769437495197952,
+          "PP_samples": [
+            1555.738823310788,
+            1551.8144600803735,
+            1555.9926713109867,
+            1557.1095938453432,
+            1552.8179610789878,
+            1555.183042473643
+          ],
+          "TG_samples": [
+            27.81346350169843,
+            27.803965341975765,
+            27.74211277526803,
+            27.7691729860876,
+            27.74856445283999,
+            27.739533334939726
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.0406451341329106,
+          "TG_delta_percent": 0.0012825348683964677,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.19251372715671788,
+              "TG_delta_percent": 0.2924942487486648
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.019428113067310182,
+              "TG_delta_percent": -0.05959749643686951
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.2908207411400632,
+              "TG_delta_percent": -0.30420383995015676
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": -0.16067200576851404,
+              "TG_delta_percent": 0.26996401952887883
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.1890975594605493,
+              "TG_delta_percent": -0.12577999393976746
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.027467528384694795,
+              "TG_delta_percent": -0.06427587251321976
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.5733638126625973,
+          "TG_delta_percent": -0.021916912837105507,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.6721764813105269,
+              "TG_delta_percent": 0.056244429351681724
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.3460862973735157,
+              "TG_delta_percent": 0.18642799874306615
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.579076956154867,
+              "TG_delta_percent": -0.018096570286763036
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.8857192912742118,
+              "TG_delta_percent": -0.12807799929576147
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.3968905657395272,
+              "TG_delta_percent": -0.054343135481504934
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.5614201670929297,
+              "TG_delta_percent": -0.1730891401033663
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.5324856340389594,
+          "TG_delta_percent": -0.020634659060758676,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.47836872215656356,
+              "TG_delta_percent": 0.34890318982143675
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.3265909462690564,
+              "TG_delta_percent": 0.12671939588628778
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.8715817731905773,
+              "TG_delta_percent": -0.3222453597752195
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.7236241825549161,
+              "TG_delta_percent": 0.1415402557180867
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.20704249590544066,
+              "TG_delta_percent": -0.18005477662875746
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.5890419037213768,
+              "TG_delta_percent": -0.2372537580615619
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "arms": {
+        "normal": {
+          "PP": 1527.5141876404696,
+          "TG": 27.766071802559072,
+          "PP_samples": [
+            1527.8341561387945,
+            1529.184786968166,
+            1522.365853170378,
+            1530.1041217027366,
+            1528.8639057928156,
+            1526.7575551949863
+          ],
+          "TG_samples": [
+            27.732590710943697,
+            27.803697098613657,
+            27.788783342091634,
+            27.745094664391285,
+            27.740087054209926,
+            27.7863428335359
+          ]
+        },
+        "private-off": {
+          "PP": 1529.5580070022331,
+          "TG": 27.754366938146187,
+          "PP_samples": [
+            1532.8786796208187,
+            1527.5671662779953,
+            1528.1493371702616,
+            1529.6376743879657,
+            1530.392850260466,
+            1528.7343243737268
+          ],
+          "TG_samples": [
+            27.75437783776398,
+            27.74109987174598,
+            27.73004428572129,
+            27.773874614160423,
+            27.75092936187621,
+            27.775934210422196
+          ]
+        },
+        "private-on": {
+          "PP": 1536.9101808785415,
+          "TG": 27.759041991702784,
+          "PP_samples": [
+            1539.7699195489615,
+            1536.0105723607696,
+            1537.2260046080062,
+            1537.3659538777767,
+            1535.845798778034,
+            1535.2514041229056
+          ],
+          "TG_samples": [
+            27.792649257687,
+            27.779563422553522,
+            27.766159369440985,
+            27.717456394119672,
+            27.749899390571798,
+            27.74865103406999
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": 0.1338003521211606,
+          "TG_delta_percent": -0.04215527675688335,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.33017480737391747,
+              "TG_delta_percent": 0.07856145517513013
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.10578320579410772,
+              "TG_delta_percent": -0.22513993964780044
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.3799010591205354,
+              "TG_delta_percent": -0.2113768553564932
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": -0.030484678013409372,
+              "TG_delta_percent": 0.10372986690896369
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.10000526939366594,
+              "TG_delta_percent": 0.039085341171052335
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.12947498913722377,
+              "TG_delta_percent": -0.03745949287411454
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.48067309919928025,
+          "TG_delta_percent": 0.01684438909024255,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.44956199207151215,
+              "TG_delta_percent": 0.13789327271802598
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.5527355044784743,
+              "TG_delta_percent": 0.13865185946255743
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.5939646876758964,
+              "TG_delta_percent": 0.13023810329177987
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.5052359535341111,
+              "TG_delta_percent": -0.20313413531429791
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.3563103759038011,
+              "TG_delta_percent": -0.003711484004664811
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.4263055813735761,
+              "TG_delta_percent": -0.09822595396977718
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.6151165936197245,
+          "TG_delta_percent": -0.025317988465478614,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.7812211398867897,
+              "TG_delta_percent": 0.21656305885480176
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.446367597348174,
+              "TG_delta_percent": -0.08680024089795513
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.9761222249357049,
+              "TG_delta_percent": -0.08141404527193252
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.4745972559670575,
+              "TG_delta_percent": -0.09961497917354567
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.4566719744487413,
+              "TG_delta_percent": 0.03537240652020657
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.5563325296159771,
+              "TG_delta_percent": -0.1356486518996669
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "balanced_six_permutations": true,
+  "all_samples_preserved": true,
+  "all_native_output_IDs_equal": true,
+  "actual_private_OFF_launch_and_image_verified": true,
+  "prior_HC_Q8_ON_launch_proof_reused": true,
+  "reused_performance_measurements": false,
+  "ordinary_IQ2_wide_ON_all": true,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "CPU_cost_measured_directly": false,
+  "causal_interpretation": "OFF/N includes host+code-image delivery, not a sole CPU cost. ON/OFF uses identical artifact; total uses accepted normal reference.",
+  "long_context_qualified": false,
+  "future_grant": false,
+  "status": "positive_prefill_replicated_balanced_AR_mixed_signs_no_default",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 357,
+    "strong_sha256": "648130ccf5738786c6c71c446a43b64cfb4a38d13abcf8b1a1d87b05f68c77fd",
+    "release_sha256": "47fe4e666d519a97020fb7e5df40b42fca2e20e276312dec786e20adcc914fe3",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "268e28d8eed68f8d5f8f5fddb1c6e98c113d36078fb7d4df739e9f48f3ef8e65",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1126907,
+      "archive_sha256": "8630abe820f102fec83b9943deb7f4af1869f63b290af56c3b8e8fd95c4879b7",
+      "transfer_seconds": 61.53273892798461,
+      "extraction_seconds": 0.10182625701418146,
+      "verification_seconds": 7.98563758097589,
+      "frozen_workload_changed": false
+    }
+  },
+  "assigned_ports": [],
+  "unassigned_port_availability_checked": false,
+  "exact_independent_CPU_replay": {
+    "passed": true,
+    "saved_review_exactly_reproduced": true,
+    "frozen_reviewer_changed": false,
+    "plan_sha256": "2b1ee1bd3c8ae9fc1faef8159cef9a12f8fb3d9ed817f1645ea2f0d4674227ad",
+    "strong_sha256": "648130ccf5738786c6c71c446a43b64cfb4a38d13abcf8b1a1d87b05f68c77fd",
+    "reviewer_sha256": "27d699bf76cdef0d770caddade02c18bab4398030121a5a63bfd3d656e8798b6",
+    "actual_CPU_replay": true,
+    "new_GPU_work": false,
+    "read_only_path_mapping": "Remote logical names map only to hash-verified collected files and pinned local binaries; no frozen assertions or artifact bytes changed",
+    "artifact_hashes_verified": 357,
+    "saved_artifact_hashes_reverified_after_replay": true,
+    "final_progress_journal_verified": true
+  },
+  "within_block_sign_counts": {
+    "host": {
+      "PP": {
+        "positive": 12,
+        "negative": 12,
+        "zero": 0
+      },
+      "TG": {
+        "positive": 10,
+        "negative": 14,
+        "zero": 0
+      }
+    },
+    "delivery": {
+      "PP": {
+        "positive": 24,
+        "negative": 0,
+        "zero": 0
+      },
+      "TG": {
+        "positive": 13,
+        "negative": 11,
+        "zero": 0
+      }
+    },
+    "total": {
+      "PP": {
+        "positive": 24,
+        "negative": 0,
+        "zero": 0
+      },
+      "TG": {
+        "positive": 11,
+        "negative": 13,
+        "zero": 0
+      }
+    }
+  },
+  "decision": "Retain the positive prefill instance:24/24same-private and24/24total PP contrasts improve. The earlier uniform negative AR sign does not reproduce in balanced permutations; preserve mixed signs, claim no causal AR gain/zero-cost guarantee, and proceed to supported-context qualification before normal delivery.",
+  "public_artifact_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-THREE-ARM8K.md": "abc0ecea7f93ab3811e3cb3d55d2cf976a32268de49756e4db99bcde99d80bca",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-THREE-ARM8K-SAMPLES.csv": "4be344def7a39d699ae3bbfb01d8523b60393936bd4890c875a9233394ce1b0a",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-THREE-ARM8K-CONTRASTS.csv": "9ce6f82feb9f4a3548c02d0f5060499656e2a1e2e99c037d9531a81ee134551a"
+  }
+}

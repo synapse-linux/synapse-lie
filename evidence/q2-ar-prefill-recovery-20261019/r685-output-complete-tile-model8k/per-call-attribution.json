@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "traces": [
+    {
+      "path": "0-profile-control-8192-profile/cachyos-x8664/196808_kernel_trace.csv",
+      "sha256": "fa92c6ce708cf4971dbb938f69b576a931a00fe6b8870c4e05ef372d1b09bba3"
+    },
+    {
+      "path": "1-profile-candidate-8192-profile/cachyos-x8664/196868_kernel_trace.csv",
+      "sha256": "e7291f48daceb2f540df38a00b48a3cddfefefb453165b42f92bce80a4bad947"
+    }
+  ],
+  "source_review_sha256": "cce6c2922fc0963b98f1806c46e6f9d7448e2fc561212762a381784a71dbad30",
+  "chunks": [
+    {
+      "context": 2048,
+      "control_target_ns": 71318394,
+      "candidate_target_ns": 72792600,
+      "delta_ns": 1474206,
+      "first_dispatch_delta_ns": -181996,
+      "remaining35_delta_ns": 1656202,
+      "faster_calls": 15,
+      "calls": 36
+    },
+    {
+      "context": 4096,
+      "control_target_ns": 70944885,
+      "candidate_target_ns": 72017418,
+      "delta_ns": 1072533,
+      "first_dispatch_delta_ns": -88358,
+      "remaining35_delta_ns": 1160891,
+      "faster_calls": 13,
+      "calls": 36
+    },
+    {
+      "context": 6144,
+      "control_target_ns": 69548880,
+      "candidate_target_ns": 72642802,
+      "delta_ns": 3093922,
+      "first_dispatch_delta_ns": 299552,
+      "remaining35_delta_ns": 2794370,
+      "faster_calls": 7,
+      "calls": 36
+    },
+    {
+      "context": 8192,
+      "control_target_ns": 70440577,
+      "candidate_target_ns": 71955900,
+      "delta_ns": 1515323,
+      "first_dispatch_delta_ns": 110437,
+      "remaining35_delta_ns": 1404886,
+      "faster_calls": 12,
+      "calls": 36
+    }
+  ],
+  "actual_target_dispatches_per_arm": 144,
+  "full_normalized_prefill_sequence_equal": true,
+  "observed_target_resources_by_arm": [
+    [
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ]
+    ]
+  ],
+  "target_delta_ns": 7155984,
+  "other_kernel_delta_ns": 8702420,
+  "signed_interval_deltas_ns": {
+    "kernel_ns": 15858404,
+    "union_ns": 15858404,
+    "span_ns": 16764236,
+    "gap_ns": 905832,
+    "overlap_ns": 0
+  },
+  "closure_residual_ns": 0,
+  "regression_not_confined_to_first_dispatch": true,
+  "ordinal_pairing_is_not_observed_tensor_pointer_identity": true,
+  "synthetic_graph_event_and_model_kernel_intervals_have_different_timing_scope": true,
+  "physical_DRAM_or_cache_cause_measured": false,
+  "CPU_or_GPU_resource_cause_proven": false,
+  "actual_model_performance_measured_elsewhere": "analysis.json",
+  "next": "Keep the normal path. Reconcile real operand/producer/stream conditions with the isolated fixture before another trial of this exact specialization; no cold-start-only explanation or unchanged full-context retry."
+}

@@ -125,6 +125,19 @@ def main(bench, server):
         assert initial_bench["context"] == 4096
         assert initial_bench["prefill_capacity_tokens"] == 2048
         assert initial_bench["live_session_cache"] is True
+        assert initial_bench["preserve_thinking"] is True
+        assert initial_bench["require_reasoning_answer"] is False
+        assert initial_bench["close_repeated_reasoning_object"] is False
+        assert initial_bench["require_reasoning_object"] is False
+        assert initial_bench["reasoning_answer_reserve"] == 0
+
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            unlimited = resolved(binary, [*base, *common, "--thinking", "on",
+                                          "--reasoning-budget", "0"])
+            assert unlimited["thinking_mode"] == 2 and unlimited["reasoning_budget"] == 0
+            for key, value in (("--reasoning-budget", "-1"), ("--reasoning-budget", "1048577"),
+                               ("--thinking", "sometimes")):
+                assert run(binary, *base, *common, key, value).returncode == 2
 
         # YAML and both CLIs must preserve the zero thresholds already accepted
         # by the core, including disabled alignment and continued capture.
@@ -212,6 +225,16 @@ def main(bench, server):
             assert from_bench == from_server
             assert from_server["prefix_cache_bytes"] == 0
             assert from_server["live_session_cache"] is True
+
+        automatic=[*common,"--kv-cache-ram-mb","auto"]
+        from_bench=resolved(bench,["--suite","core",*automatic])
+        from_server=resolved(server,automatic)
+        assert from_bench==from_server
+        assert from_server["cache_budget_mode"]=="auto"
+        assert from_server["prefix_cache_bytes"] is None
+        for invalid in ("-1","AUTO","1.5","1048577"):
+            assert run(bench,"--suite","core",*common,"--kv-cache-ram-mb",invalid).returncode==2
+            assert run(server,*common,"--kv-cache-ram-mb",invalid).returncode==2
 
         disabled_live = [*common, "--kv-live-session-cache", "off"]
         from_bench = resolved(bench, ["--suite", "core", *disabled_live])
@@ -309,12 +332,31 @@ def main(bench, server):
         reasoning = {"model": "demo", "max_tokens": 64,
                      "messages": [{"role": "user", "content": "REASONING"}],
                      "chat_template_kwargs": {"enable_thinking": True}}
+        thinking_tools = {**tool_history, "chat_template_kwargs": {"enable_thinking": True}}
         image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQUDAAAACkAGE0Zn1yAAAAAElFTkSuQmCC"
         vision = {"model": "demo", "max_tokens": 16, "messages": [
             {"role": "user", "content": [{"type": "text", "text": "look"},
                 {"type": "image_url", "image_url": {"url": image_url}}]}]}
         for name, request, extra in (("tool-history", tool_history, []),
+                                     ("tools-opt-in", tool_history, ["--require-reasoning-answer"]),
+                                     ("off-opt-in", {**chat_request, "n": 1}, ["--require-reasoning-answer"]),
+                                     ("length-opt-in", {**reasoning, "max_tokens": 2}, ["--require-reasoning-answer"]),
                                      ("reasoning", reasoning, []),
+                                     ("plain-answer", reasoning, ["--require-reasoning-answer"]),
+                                     ("object-answer", reasoning, ["--require-reasoning-object"]),
+                                     ("bounded-object-answer", reasoning,
+                                      ["--thinking", "on", "--reasoning-effort", "medium",
+                                       "--reasoning-budget", "32", "--require-reasoning-object"]),
+                                     ("object-tools", tool_history, ["--require-reasoning-object"]),
+                                     ("object-off", {**chat_request, "n": 1}, ["--require-reasoning-object"]),
+                                     ("object-explicit", {**reasoning, "response_format": {"type": "json_object"}},
+                                      ["--require-reasoning-object"]),
+                                     ("draft-answer", reasoning, ["--close-repeated-reasoning-object"]),
+                                     ("thinking-tools", thinking_tools, []),
+                                     ("draft-tools", thinking_tools, ["--close-repeated-reasoning-object"]),
+                                     ("draft-off", {**chat_request, "n": 1}, ["--close-repeated-reasoning-object"]),
+                                     ("draft-explicit", {**reasoning, "response_format": {"type": "json_object"}},
+                                      ["--close-repeated-reasoning-object"]),
                                      ("vision", vision, ["--model-vision", ":vision-a:"])):
             source, output = root / (name + ".json"), root / (name + ".jsonl")
             source.write_text(json.dumps(request), encoding="utf-8")
@@ -326,13 +368,112 @@ def main(bench, server):
             events = [json.loads(line) for line in output.read_text().splitlines()]
             body = serve_profile(server, root, request, bench_events=events, extra=extra)
             message = body["choices"][0]["message"]
-            if name == "tool-history":
+            assert events[0]["require_reasoning_answer"] is ("--require-reasoning-answer" in extra)
+            assert events[0]["require_reasoning_object"] is ("--require-reasoning-object" in extra)
+            assert events[0]["close_repeated_reasoning_object"] is ("--close-repeated-reasoning-object" in extra)
+            if name in ("tool-history", "tools-opt-in", "object-tools"):
                 assert message["content"] == "Tool result received.", message
+            elif name == "thinking-tools":
+                thinking_tool_output = next(row["output_ids"] for row in events if row["event"] == "job")
+            elif name == "draft-tools":
+                assert next(row["output_ids"] for row in events if row["event"] == "job") == thinking_tool_output
             elif name == "reasoning":
                 assert message["reasoning_content"], message
+            elif name in ("off-opt-in", "object-off", "draft-off"):
+                assert body["choices"][0]["message"] == served["choices"][0]["message"], message
+            elif name == "length-opt-in":
+                assert body["choices"][0]["finish_reason"] == "length" and not message.get("content"), body
+            elif name in ("object-answer", "bounded-object-answer", "draft-answer"):
+                assert message["reasoning_content"] == "Check." and message["content"] == "Result: {}", message
+                if name == "bounded-object-answer":
+                    assert events[0]["reasoning_effort"] == 3 and events[0]["reasoning_budget_tokens"] == 32
+            elif name in ("object-explicit", "draft-explicit"):
+                assert json.loads(message["content"]) == {"ok": True}, message
+            elif name == "plain-answer":
+                assert message["reasoning_content"] == "Check." and message["content"] == "Free text.", message
             else:
                 assert events[0]["input_kind"] == "chat-messages-with-image"
                 assert events[0]["image_inputs"][0]["text_offset"] == 4
+
+        invalid_history = root / "profiles" / "invalid.yaml"
+        invalid_history.write_text("version: 1\nid: invalid\nmodel:\n  path: model.gguf\n"
+                                   "generation:\n  preserve_thinking: sometimes\n")
+        args = ["--config-dir", str(root), "--profile", "invalid", "--config-check"]
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            bad = run(binary, *base, *args)
+            assert bad.returncode == 2 and "preserve_thinking" in bad.stderr, bad.stderr
+
+        profile = root / "profiles" / "demo.yaml"
+        effort_file = root / "profiles" / "effort.yaml"
+        effort_base = "version: 1\nid: effort\nmodel:\n  path: model.gguf\ngeneration:\n"
+        effort_args = ["--config-dir", str(root), "--profile", "effort", "--config-check"]
+        effort_file.write_text(effort_base + "  require_reasoning_answer: true\n")
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            assert resolved(binary, [*base, *effort_args])["require_reasoning_answer"] is True
+        effort_file.write_text(effort_base + "  require_reasoning_object: true\n")
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            assert resolved(binary, [*base, *effort_args])["require_reasoning_object"] is True
+        for setting in ("true", "false"):
+            effort_file.write_text(effort_base + f"  close_repeated_reasoning_object: {setting}\n")
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                assert resolved(binary, [*base, *effort_args])["close_repeated_reasoning_object"] == (setting == "true")
+                assert resolved(binary, [*base, *effort_args, "--close-repeated-reasoning-object"])["close_repeated_reasoning_object"] is True
+        for field in ("recover_reasoning_draft_eos", "recover_reasoning_eos"):
+            for setting in ("true", "false"):
+                effort_file.write_text(effort_base + f"  {field}: {setting}\n")
+                for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                    assert resolved(binary, [*base, *effort_args])[field] == (setting == "true")
+                    flag = "--" + field.replace("_", "-")
+                    assert resolved(binary, [*base, *effort_args, flag])[field] is True
+        effort_file.write_text(effort_base + "  reasoning_answer_reserve: 512\n")
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            assert resolved(binary, [*base, *effort_args])["reasoning_answer_reserve"] == 512
+            assert resolved(binary, [*base, *effort_args, "--reasoning-answer-reserve", "0"])["reasoning_answer_reserve"] == 0
+            assert run(binary, *base, *effort_args, "--reasoning-answer-reserve", "-1").returncode == 2
+        for level, name in enumerate(("none", "minimal", "low", "medium", "high", "xhigh")):
+            effort_file.write_text(effort_base + f"  reasoning_effort: {name}\n")
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                actual = resolved(binary, [*base, *effort_args])
+                assert (actual["thinking_mode"], actual["reasoning_effort"]) == (2 if level else 1, level)
+                override = "none" if level else "medium"
+                cli = resolved(binary, [*base, *effort_args, "--reasoning-effort", override])
+                assert (cli["thinking_mode"], cli["reasoning_effort"]) == ((1, 0) if level else (2, 3))
+        for fields in ("  reasoning_effort: unknown\n", "  thinking: off\n  reasoning_effort: medium\n",
+                       "  reasoning_effort: none\n  thinking: on\n"):
+            effort_file.write_text(effort_base + fields)
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                bad = run(binary, *base, *effort_args)
+                assert bad.returncode == 2 and "reasoning_effort" in bad.stderr, bad.stderr
+        profile.write_text(profile.read_text().replace("thinking: off", "thinking: on")
+                           + "  preserve_thinking: false\n  reasoning_budget: 32\n  reasoning_effort: medium\n")
+        assert resolved(server, common)["preserve_thinking"] is False
+        history = [{"role": "system", "content": "REASONING-HISTORY-FIXTURE"},
+                   {"role": "user", "content": "start"},
+                   {"role": "assistant", "content": "answer", "reasoning_content": "prior"},
+                   {"role": "user", "content": "continue"}]
+        for name, overrides, cli, preserve, effort, budget in (
+                ("inherit", {}, [], False, 3, 32),
+                ("cli", {}, ["--reasoning-effort", "low"], False, 2, 32),
+                ("effort", {"reasoning_effort": "high"}, ["--reasoning-effort", "low"], False, 4, 32),
+                ("preserve", {"chat_template_kwargs": {"preserve_thinking": True}}, [], True, 3, 32),
+                ("discard", {"chat_template_kwargs": {"preserve_thinking": False},
+                             "reasoning_budget": 0}, [], False, 3, 0)):
+            request = {"model": "demo", "max_tokens": 64, "messages": history, **overrides}
+            source = root / "history.json"
+            output = root / ("history-" + name + ".jsonl")
+            source.write_text(json.dumps(request))
+            sample = run(bench, "--suite", "core", "--config-dir", str(root),
+                         "--model", ":fixture:", "--chat-file", str(source),
+                         "--output", str(output), "--repetitions", "1", "--warmups", "0", *cli)
+            assert sample.returncode == 0, (name, sample.stderr)
+            events = [json.loads(line) for line in output.read_text().splitlines()]
+            identity = events[0]
+            assert identity["reasoning_discard_history"] is (not preserve), identity
+            assert identity["reasoning_mode"] == "on" and identity["reasoning_effort"] == effort, identity
+            assert identity["reasoning_budget_tokens"] == budget, identity
+            prompt = next(row["physical_ids"] for row in events if row["event"] == "input")
+            assert prompt == [0, 10, 10, 10] + ([128 + b for b in b"prior"] if preserve else [])
+            serve_profile(server, root, request, bench_events=events, extra=cli)
 
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert run(binary, *base, "--config-check").returncode == 2

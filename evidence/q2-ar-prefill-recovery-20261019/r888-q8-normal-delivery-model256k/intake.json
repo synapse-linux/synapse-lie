@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "control_binary_sha256": "5198bcc559688e551ecd238d4b977e45975a694cfdb9909551d4cc118be70f4a",
+  "candidate_binary_sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+  "actual_control_images": 39,
+  "original38_images_exact_in_both": true,
+  "frontend_link_object_coordinates_identical": true,
+  "control_image_sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+  "candidate_image_sha256": "b6a92336ff5b537d3b466f81e13761ffa1ae273b330e613466ef4f4d48cb6e50",
+  "canonical_walk_reader_sha256": "b4b678fe5f17a3a9a80e5da789ad3d6d144d7d0f3ece7b4b565a0766284fd05b",
+  "canonical_reader_byte_exact_to_R870": true,
+  "comparison_scope": "net-normal-build-upgrade-not-isolated-leaf",
+  "actual_AR_and_MTP_route_verified": true,
+  "processes": 6,
+  "frontiers": 768,
+  "remote_access": false,
+  "GPU_used": false,
+  "future_grant": false
+}

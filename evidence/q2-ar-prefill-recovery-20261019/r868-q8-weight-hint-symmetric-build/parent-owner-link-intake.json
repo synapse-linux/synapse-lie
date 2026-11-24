@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "actual_parent_archive_sha256": "4055d599209086c91594f5f3dd46e0ebab1f1df2839d0d2f3ecb3fc213787724",
+  "actual_owner_member": "qwen_q8_cu_submit.c.o",
+  "actual_owner_member_sha256": "47d8e89ee19cb01eb822a88ddd3ce438e7a6a545a8556f57a14ca52efb66ebc7",
+  "R790_owner_identical_to_R757": true,
+  "owner_has_undefined_leaf_reference": true,
+  "exact_retained_owner_linked": true,
+  "actual_executions": 15,
+  "actual_compile_commands": 1,
+  "numerical_leaves_mocked": true,
+  "numerical_GPU_execution": false,
+  "model_link_tested": false,
+  "selected_model_caller_source_sha256": "82d6b700ee0ef5e6e91c18e4dafec263841c643380ff89b34fef006c1d143c63",
+  "actual_semantic_exclusions_retained": true,
+  "test_source_sha256": {
+    "tools/qualification/test-q8-weight-cache-hint-model.c": "186ad42fdb51c9490e696d1e08e9794340dd360d1ac006fed67da77f9cae23d3",
+    "tools/qualification/q8-weight-cache-hint-model-submit.c": "9e1da5022265d4864231431385d320dcc3e58fef9bebb96063506d80eab43c34",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e"
+  },
+  "archive_sha256": "a87ff24fb08d4ebe363f0071b67dcc49590d53dce523b0bb009c55dca722ff6b",
+  "remote_stage": false,
+  "admission": false,
+  "future_grant": false
+}

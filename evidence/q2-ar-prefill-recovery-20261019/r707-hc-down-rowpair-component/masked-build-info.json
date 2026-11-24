@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"hc-down-rowpair","m":320,"k":10240,"rows":1,"threads":512,"conditioning_replays":128,"timing_banks":16}

@@ -1,0 +1,30 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "26666a8c6f8de4b2185ff2a4e6365a209070fa22bfb03c24b846c11b3b61d789",
+  "tail": {
+    "at": "2026-10-30T19:17:33.232930+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-lds-layout-normal8k-20261030-r628/release.json",
+    "receipt_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "strong_closure_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777"
+  },
+  "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+  "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127853888,
+  "disk_free_bytes": 331954405376,
+  "CPU_mC": [
+    37750
+  ]
+}

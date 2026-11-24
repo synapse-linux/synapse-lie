@@ -1,0 +1,594 @@
+{
+  "schema": "lie.mini.regex-reasoning-recurrence.v1",
+  "date": "2026-11-19",
+  "reason_for_measurement": "The first regex-log request accounted for most of the longer decode on the selected medium run. The server reported zero episodes of consecutive periodic token output.",
+  "timing": {
+    "previous_medium_wall_seconds": 803.254708,
+    "selected_medium_wall_seconds": 1510.378665,
+    "historical_gufo_wall_seconds": 1003.946,
+    "historical_gufo": {
+      "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+      "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+      "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+      "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+      "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+      "reference_quant": "UD-Q4_K_XL",
+      "reference_context": 133760,
+      "reference_profile": "mtp-7",
+      "reference_backend_version": "10.0",
+      "reference_sampling_or_thinking_controls_recorded": false
+    }
+  },
+  "definition": "Union of token intervals with an earlier byte-identical sequence of the same token IDs. An earlier occurrence must be disjoint from the later span. A token is counted once per width. Widths are not additive.",
+  "exhaustive_interval_controls": "All binary sequences of lengths 0 through 8, widths 1, 2, 3 and near distance 4 against brute force.",
+  "first_regex_reply": [
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "witness_sha256": "281d53adc803952d7c6b6f38055e0ee9521f0cae121dcd9f2a2c57e3a2f79832",
+      "output_sha256": "4385562cdbe5a5b1f9a6822e76f92dd821eca277ddf232afcdcfc3babe379a5d",
+      "prompt_tokens": 999,
+      "all_output_tokens": 20192,
+      "reasoning_ids_before_close": 18701,
+      "decode_ns": 499896711469,
+      "levels": [
+        {
+          "width": 16,
+          "spans_with_prior_disjoint_match": 1911,
+          "spans_with_match_within_64_starts": 27,
+          "reasoning_tokens_covered": 3246,
+          "fraction_covered": 0.1735736056895353,
+          "tokens_covered_by_near_match": 102,
+          "tokens_covered_only_by_far_matches": 3144,
+          "largest_gap_to_nearest_eligible_match": 13502
+        },
+        {
+          "width": 32,
+          "spans_with_prior_disjoint_match": 946,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 2130,
+          "fraction_covered": 0.11389765253195017,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 2130,
+          "largest_gap_to_nearest_eligible_match": 13502
+        },
+        {
+          "width": 64,
+          "spans_with_prior_disjoint_match": 261,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 1143,
+          "fraction_covered": 0.061119726217849314,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 1143,
+          "largest_gap_to_nearest_eligible_match": 13502
+        },
+        {
+          "width": 128,
+          "spans_with_prior_disjoint_match": 0,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 0,
+          "fraction_covered": 0.0,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 0,
+          "largest_gap_to_nearest_eligible_match": 0
+        },
+        {
+          "width": 256,
+          "spans_with_prior_disjoint_match": 0,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 0,
+          "fraction_covered": 0.0,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 0,
+          "largest_gap_to_nearest_eligible_match": 0
+        }
+      ],
+      "history_replay": {
+        "64": {
+          "penalized_emitted_tokens": {
+            "reasoning": 74,
+            "reasoning_close": 0,
+            "answer": 11
+          },
+          "upstream_sample_checks": 28,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "256": {
+          "penalized_emitted_tokens": {
+            "reasoning": 677,
+            "reasoning_close": 0,
+            "answer": 49
+          },
+          "upstream_sample_checks": 28,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "1024": {
+          "penalized_emitted_tokens": {
+            "reasoning": 1060,
+            "reasoning_close": 0,
+            "answer": 56
+          },
+          "upstream_sample_checks": 28,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "4096": {
+          "penalized_emitted_tokens": {
+            "reasoning": 1344,
+            "reasoning_close": 0,
+            "answer": 116
+          },
+          "upstream_sample_checks": 28,
+          "upstream_nonzero_sample_checks": 5
+        }
+      },
+      "answer_ids_after_close": 1490
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "witness_sha256": "3ee286bda4f0ef48b8d84c7f2c8cce2761d934c91be2133cfe165640be1246ce",
+      "output_sha256": "aad19e5c1aca410e8b99c2eada97e6cdcd7275c3bbef8d786a1ed3f1b302f655",
+      "prompt_tokens": 1043,
+      "all_output_tokens": 29579,
+      "reasoning_ids_before_close": 28907,
+      "decode_ns": 778527541346,
+      "levels": [
+        {
+          "width": 16,
+          "spans_with_prior_disjoint_match": 3254,
+          "spans_with_match_within_64_starts": 43,
+          "reasoning_tokens_covered": 5608,
+          "fraction_covered": 0.19400145293527518,
+          "tokens_covered_by_near_match": 103,
+          "tokens_covered_only_by_far_matches": 5505,
+          "largest_gap_to_nearest_eligible_match": 18651
+        },
+        {
+          "width": 32,
+          "spans_with_prior_disjoint_match": 1672,
+          "spans_with_match_within_64_starts": 9,
+          "reasoning_tokens_covered": 3307,
+          "fraction_covered": 0.11440135607292351,
+          "tokens_covered_by_near_match": 40,
+          "tokens_covered_only_by_far_matches": 3267,
+          "largest_gap_to_nearest_eligible_match": 12140
+        },
+        {
+          "width": 64,
+          "spans_with_prior_disjoint_match": 628,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 1890,
+          "fraction_covered": 0.06538208738367869,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 1890,
+          "largest_gap_to_nearest_eligible_match": 12140
+        },
+        {
+          "width": 128,
+          "spans_with_prior_disjoint_match": 135,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 262,
+          "fraction_covered": 0.009063548621441174,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 262,
+          "largest_gap_to_nearest_eligible_match": 2444
+        },
+        {
+          "width": 256,
+          "spans_with_prior_disjoint_match": 7,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 262,
+          "fraction_covered": 0.009063548621441174,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 262,
+          "largest_gap_to_nearest_eligible_match": 2444
+        }
+      ],
+      "history_replay": {
+        "64": {
+          "penalized_emitted_tokens": {
+            "reasoning": 92,
+            "reasoning_close": 0,
+            "answer": 1
+          },
+          "upstream_sample_checks": 38,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "256": {
+          "penalized_emitted_tokens": {
+            "reasoning": 863,
+            "reasoning_close": 0,
+            "answer": 1
+          },
+          "upstream_sample_checks": 38,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "1024": {
+          "penalized_emitted_tokens": {
+            "reasoning": 1283,
+            "reasoning_close": 0,
+            "answer": 63
+          },
+          "upstream_sample_checks": 38,
+          "upstream_nonzero_sample_checks": 5
+        },
+        "4096": {
+          "penalized_emitted_tokens": {
+            "reasoning": 2342,
+            "reasoning_close": 0,
+            "answer": 66
+          },
+          "upstream_sample_checks": 38,
+          "upstream_nonzero_sample_checks": 7
+        }
+      },
+      "answer_ids_after_close": 671
+    },
+    {
+      "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "witness_sha256": "e333ba4a5ded9b469d812678581d099a996c3c4bc2603bc65e237de4375c8102",
+      "output_sha256": "82199e55016ab7f1b810116d15695cc96596c63723afa444108a4808e8482614",
+      "prompt_tokens": 999,
+      "all_output_tokens": 43201,
+      "reasoning_ids_before_close": 41878,
+      "decode_ns": 1042020886173,
+      "levels": [
+        {
+          "width": 16,
+          "spans_with_prior_disjoint_match": 6424,
+          "spans_with_match_within_64_starts": 178,
+          "reasoning_tokens_covered": 12582,
+          "fraction_covered": 0.30044414728497065,
+          "tokens_covered_by_near_match": 596,
+          "tokens_covered_only_by_far_matches": 11986,
+          "largest_gap_to_nearest_eligible_match": 31901
+        },
+        {
+          "width": 32,
+          "spans_with_prior_disjoint_match": 2728,
+          "spans_with_match_within_64_starts": 17,
+          "reasoning_tokens_covered": 6000,
+          "fraction_covered": 0.14327331773246096,
+          "tokens_covered_by_near_match": 79,
+          "tokens_covered_only_by_far_matches": 5921,
+          "largest_gap_to_nearest_eligible_match": 28494
+        },
+        {
+          "width": 64,
+          "spans_with_prior_disjoint_match": 812,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 2236,
+          "fraction_covered": 0.05339318974163045,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 2236,
+          "largest_gap_to_nearest_eligible_match": 27052
+        },
+        {
+          "width": 128,
+          "spans_with_prior_disjoint_match": 130,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 511,
+          "fraction_covered": 0.012202110893547925,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 511,
+          "largest_gap_to_nearest_eligible_match": 4283
+        },
+        {
+          "width": 256,
+          "spans_with_prior_disjoint_match": 0,
+          "spans_with_match_within_64_starts": 0,
+          "reasoning_tokens_covered": 0,
+          "fraction_covered": 0.0,
+          "tokens_covered_by_near_match": 0,
+          "tokens_covered_only_by_far_matches": 0,
+          "largest_gap_to_nearest_eligible_match": 0
+        }
+      ],
+      "history_replay": {
+        "64": {
+          "penalized_emitted_tokens": {
+            "reasoning": 92,
+            "reasoning_close": 0,
+            "answer": 2
+          },
+          "upstream_sample_checks": 51,
+          "upstream_nonzero_sample_checks": 4
+        },
+        "256": {
+          "penalized_emitted_tokens": {
+            "reasoning": 1798,
+            "reasoning_close": 0,
+            "answer": 8
+          },
+          "upstream_sample_checks": 51,
+          "upstream_nonzero_sample_checks": 5
+        },
+        "1024": {
+          "penalized_emitted_tokens": {
+            "reasoning": 3357,
+            "reasoning_close": 0,
+            "answer": 8
+          },
+          "upstream_sample_checks": 51,
+          "upstream_nonzero_sample_checks": 6
+        },
+        "4096": {
+          "penalized_emitted_tokens": {
+            "reasoning": 5093,
+            "reasoning_close": 0,
+            "answer": 117
+          },
+          "upstream_sample_checks": 51,
+          "upstream_nonzero_sample_checks": 7
+        }
+      },
+      "answer_ids_after_close": 1322
+    }
+  ],
+  "dry_replay": {
+    "policy": "Multiplier 5.359375, allowed length 11, base 1.75, original compiled sequence breakers. Each prefix is computed from the actual original prompt and accepted output IDs.",
+    "six_original_trials": [
+      {
+        "task": "headless-terminal",
+        "run": "halo-q2-mini-dry-onset11-20261119-r1246",
+        "original_plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+        "replies": 7,
+        "counts": {
+          "reasoning": {
+            "positions": 2116,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 7,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 2794,
+            "penalized_64": 2,
+            "penalized_256": 26,
+            "only_256": 24,
+            "stronger_256": 24,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 7,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 42
+      },
+      {
+        "task": "sparql-university",
+        "run": "halo-q2-mini-dry-onset11-20261119-r1246",
+        "original_plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+        "replies": 9,
+        "counts": {
+          "reasoning": {
+            "positions": 8740,
+            "penalized_64": 21,
+            "penalized_256": 177,
+            "only_256": 156,
+            "stronger_256": 159,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 9,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 2985,
+            "penalized_64": 0,
+            "penalized_256": 10,
+            "only_256": 10,
+            "stronger_256": 10,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 9,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 54
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+        "original_plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+        "replies": 4,
+        "counts": {
+          "reasoning": {
+            "positions": 728,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 4,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 1724,
+            "penalized_64": 3,
+            "penalized_256": 18,
+            "only_256": 15,
+            "stronger_256": 15,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 4,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 24
+      },
+      {
+        "task": "mailman",
+        "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+        "original_plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+        "replies": 30,
+        "counts": {
+          "reasoning": {
+            "positions": 62190,
+            "penalized_64": 11,
+            "penalized_256": 229,
+            "only_256": 218,
+            "stronger_256": 218,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 30,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 9745,
+            "penalized_64": 28,
+            "penalized_256": 89,
+            "only_256": 61,
+            "stronger_256": 67,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 30,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 180
+      },
+      {
+        "task": "regex-log",
+        "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+        "original_plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+        "replies": 5,
+        "counts": {
+          "reasoning": {
+            "positions": 50559,
+            "penalized_64": 119,
+            "penalized_256": 2351,
+            "only_256": 2232,
+            "stronger_256": 2241,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 5,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 5485,
+            "penalized_64": 24,
+            "penalized_256": 107,
+            "only_256": 83,
+            "stronger_256": 83,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 5,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 30
+      },
+      {
+        "task": "build-cython-ext",
+        "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+        "original_plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+        "replies": 40,
+        "counts": {
+          "reasoning": {
+            "positions": 39631,
+            "penalized_64": 79,
+            "penalized_256": 468,
+            "only_256": 389,
+            "stronger_256": 393,
+            "weaker_256": 0
+          },
+          "reasoning_close": {
+            "positions": 39,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          },
+          "answer": {
+            "positions": 14258,
+            "penalized_64": 47,
+            "penalized_256": 216,
+            "only_256": 169,
+            "stronger_256": 173,
+            "weaker_256": 0
+          },
+          "observed_stop": {
+            "positions": 40,
+            "penalized_64": 0,
+            "penalized_256": 0,
+            "only_256": 0,
+            "stronger_256": 0,
+            "weaker_256": 0
+          }
+        },
+        "matched_upstream_checks": 238
+      }
+    ],
+    "reply_count": 95,
+    "upstream_checks_on_six_trials": 568,
+    "additionally_penalized_reasoning_tokens_256": 2995,
+    "additionally_penalized_visible_tokens_256": 362
+  },
+  "limitations": [
+    "Repeated code or text can serve the task. The exact-match counts do not establish a semantic loop or recoverable seconds.",
+    "Historical token paths are fixed. A deduction on the recorded token does not establish that another token would be drawn.",
+    "The history comparison changes neither model inputs in the original trials nor their verdicts. Gufo used different weights."
+  ],
+  "source_sha256": {
+    "evidence/mini-regex-repeated-passages-20261119-r1256/check.py": "5d496d970be5702eff130f412c3a56d0926f981dffa5d90b57da09c8bace387d",
+    "evidence/mini-regex-repeated-passages-20261119-r1256/history.py": "fdac803268a678df00fba299d03ec882e509009972777dc86a28dc88a92e63b9",
+    "evidence/mini-regex-repeated-passages-20261119-r1256/transfer-history.py": "6e491b47e1617ed07c762b05361c79005a06cb1fcf5c78f585b792e2f623ce31",
+    "evidence/mini-regex-repeated-passages-20261119-r1256/result.json": "7f98feb9de43edf72c00bb2ffc3b0722a159c22e333c4f5b61e920f159b318c9",
+    "evidence/mini-regex-repeated-passages-20261119-r1256/history.json": "aee5a5bb8dc23905cc70438fc9b5ac17bf8e7b212923e70ab69b84a13709e66f",
+    "evidence/mini-regex-repeated-passages-20261119-r1256/transfer.json": "fa856afa9012afb68daa742ddd2604ceeedd7e569e944eeb1af0ace69abaccaa"
+  }
+}

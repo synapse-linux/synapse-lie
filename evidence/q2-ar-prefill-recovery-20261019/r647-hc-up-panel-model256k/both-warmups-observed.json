@@ -1,0 +1,28 @@
+{
+  "read_only": true,
+  "source_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0012.json",
+  "actual_completed_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "control_warmup": {
+    "actual_exit_code": 0,
+    "model_exit_code": 0,
+    "model_timed_out": false,
+    "error": null,
+    "independent_case_review_exit": 0,
+    "elapsed_s": 869.0518841790035
+  },
+  "candidate_warmup": {
+    "actual_exit_code": 0,
+    "model_exit_code": 0,
+    "model_timed_out": false,
+    "error": null,
+    "independent_case_review_exit": 0,
+    "elapsed_s": 875.7614305799361
+  },
+  "measured_ABBA_complete": false,
+  "final_inventory_pending": true
+}

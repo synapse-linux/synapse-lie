@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "mini-headless-generated-lifetime-r1239",
+  "date": "2026-11-19",
+  "scope": "Read-only reconstruction of generated application and isolated HOST lifetime witness; no Mini rerun",
+  "original_run": "halo-q2-mini-high-selected-full-20261115-r1118",
+  "task": "headless-terminal",
+  "original_reward_changed": false,
+  "original_high_score": "16/19",
+  "original_medium_score": "16/19",
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "stable_issue": "TB-A04",
+  "issue_closed": false,
+  "original_strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+  "original_bound_inputs": {
+    "strong-closure.json": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-09-headless-terminal/headless-terminal__AMbyRDz/agent/trajectory.json": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-09-headless-terminal/headless-terminal__AMbyRDz/verifier/test-stdout.txt": "e2a065462956aa5c3017a56c1841e99905a80236baf7194068327231bf4857b5"
+  },
+  "reconstruction": {
+    "private_derived_source_sha256": "d1051551e314d3b2edcaace6374729628944371d0f835aaafeda8aaf24459697",
+    "lines": 1653,
+    "recorded_step56_lines": 1633,
+    "verifier_forkpty_warning_line": 787,
+    "lifetime_methods_unchanged_after_step56": true,
+    "final_disk_byte_identity_proven": false,
+    "recorded_code_executed": false
+  },
+  "finding": {
+    "owner": "model-generated task application; not production LIE or original Harbor",
+    "mechanism": [
+      "close sets _closed before calling terminate",
+      "is_alive returns false whenever _closed is true",
+      "terminate therefore returns before sending SIGTERM or escalating",
+      "close later calls blocking waitpid(pid, 0) without a bound"
+    ],
+    "reader_thread_daemon": true,
+    "historical_child_survival_or_blocked_stack_observed": false,
+    "historical_879_219_seconds_cause_proven": false
+  },
+  "host_witness": {
+    "passed": true,
+    "cases": [
+      {
+        "corrected_order": false,
+        "SIGTERM_sent": false,
+        "child_retired_before_cleanup": false,
+        "blocking_waitpid_would_wait": true,
+        "child_deliberately_ignores_SIGHUP": true,
+        "owned_child_reaped": true
+      },
+      {
+        "corrected_order": true,
+        "SIGTERM_sent": true,
+        "child_retired_before_cleanup": true,
+        "blocking_waitpid_would_wait": false,
+        "child_deliberately_ignores_SIGHUP": true,
+        "owned_child_reaped": true
+      }
+    ],
+    "seconds_bound_per_child": 5,
+    "constructed_child_ignores_SIGHUP": true,
+    "historical_reproduction": false,
+    "original_generated_code_or_benchmark_executed": false
+  },
+  "actions": {
+    "GPU_run": false,
+    "new_original_task": false,
+    "benchmark_or_harness_patch": false,
+    "production_patch": false,
+    "deployment": false,
+    "hidden_retry_or_rescore": false
+  },
+  "next_action": "Do not repair the benchmark program or rerun it as a LIE fix. Preserve this generated-code defect under TB-A04; exact historical wait attribution requires new process/stack evidence, not another reply-count audit.",
+  "evidence": {
+    "evidence/mini-headless-generated-lifetime-20261119-r1239/analyze.py": "962e248bb68632e807d922a03c12c4d8f61311fc167c4da86efdb66708b1ef2c",
+    "evidence/mini-headless-generated-lifetime-20261119-r1239/analysis.json": "19ded77b8bc21c69b208d2d8039f3ae54961db9eeeee90f2a056c7e4460c790e",
+    "evidence/mini-headless-generated-lifetime-20261119-r1239/analysis-exit.json": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+    "evidence/mini-headless-generated-lifetime-20261119-r1239/lifetime_witness.py": "3bd801ca5b331b1fb78692b18cdd69caca1193cf4457786ac05982a31e5100cd",
+    "evidence/mini-headless-generated-lifetime-20261119-r1239/lifetime-witness.json": "23a1f928819ab82133b87f40d0cd12e550cd3bdf67c3c8c2c67ae87e350c629d"
+  }
+}

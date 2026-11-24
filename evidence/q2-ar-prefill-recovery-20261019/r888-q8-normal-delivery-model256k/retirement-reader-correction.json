@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "original_reader_failure_retained": true,
+  "sole_guard_change": "Require actual complete_model_walks_collected field; no profiles alias",
+  "actual_original_artifact_hashes_reverified": 109,
+  "actual_original_frontiers": 768,
+  "refused_schema_or_completeness_mutations": 4,
+  "corrected_reader_path": "tools/qualification/q8-normal-delivery-retirement.py",
+  "corrected_reader_sha256": "09f0a97a55b71544de3233b37e19d4d9aae49e74e7e3f5b1959ba3d059c6367a",
+  "original_reader_sha256": "4f3cabf583690aa386b473a2d096c9e852c0fa5d47599e8496d583147e909832",
+  "actual_GPU_used": false,
+  "original_GPU_run_restarted": false,
+  "future_grant": false
+}

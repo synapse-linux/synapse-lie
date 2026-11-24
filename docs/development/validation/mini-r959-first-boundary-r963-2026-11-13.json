@@ -1,0 +1,146 @@
+{
+  "schema": "synapse-lie.completed-original-mini-and-reference-output.v1",
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "observation_UTC": "2026-11-12T23:09:02.437850+00:00",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "completed_task": {
+    "task": "break-filter-js-from-html",
+    "passed": true,
+    "reward_one": true,
+    "exception_type": null,
+    "original_wall_seconds": 3349.251443,
+    "native_phase_seconds": {
+      "environment_setup": 7.49207,
+      "agent_setup": 24.088973,
+      "agent_execution": 3279.462817,
+      "verifier": 16.526769
+    },
+    "phase_rates": {
+      "prefill": 1301.7029535855656,
+      "decode": 34.609933059703955
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 67011,
+      "mtp_accepted_tokens": 45766
+    },
+    "reasoning_tokens": 79913,
+    "scheduler_deltas": {
+      "completed": 34,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 2,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0
+    },
+    "literal_loop_episodes": 0,
+    "native": {
+      "agent_steps": 34,
+      "parser_rejections": 3,
+      "empty_rejected_finals": 2,
+      "empty_terminal_waits": 0,
+      "zero_usage_steps": 0,
+      "longest_action_run": 1,
+      "longest_observation_run": 1,
+      "longest_roundtrip_run": 1,
+      "trajectory_sha256": "34d07786cb3d89f52b6b2e913cca1fd16bc9995697a9700e0780b0c995616afd"
+    },
+    "receipt_sha256": "c5f885354c28f8064dd6bada1547ba67fa8bd4b8f4b9b4d062480224f16a1e19",
+    "before_sha256": "df733d4ebb3b1b72bfc62e149dae05ed9aca9eabc6c663de1d643401425c5ebe",
+    "after_sha256": "9b31e9d652f9d0b7ee32d608e33d226a0a53273f8148539df74987481933d707",
+    "original_wall_minutes": 55.82085738333333,
+    "named_phase_sum_seconds": 3327.5706290000003,
+    "unassigned_between_original_phase_fields_seconds": 21.680813999999828,
+    "time_gap_not_attributed_to_LIE": true
+  },
+  "original_tasks_planned": 19,
+  "full_suite_complete": false,
+  "full_suite_quality_result": false,
+  "previous_scope_failures_not_rescored_or_combined": true,
+  "physical_native": {
+    "original_turns": 34,
+    "original_rejections": 3,
+    "accepted_commands": 51,
+    "completion_markers": 2,
+    "every_turn_boundary_matches": true,
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "proof_sha256": "fdcb8c310790fca41a98c6ad84aa9db8f64e3f0bfe11ae0d3cb72898ee53bebf"
+  },
+  "original_Gufo_output_reference": {
+    "original_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "original_source_archive_sha256": "4b61a3f23e5ab51f7c95d6a7b6d2d82c8f7976e39f9566196f75323ab5eb2110",
+    "reference_binary_sha256": "6329e467655adf37144970dfbf4187a5e0e81921be161b873698c08a2bec326f",
+    "source_dependency_proof_sha256": "03f44b014fb081f475d81ef7a0e1c400f1cc87f423e40be2088b1e4db89f0370",
+    "actual_output_sequences": 34,
+    "exact_UTF8_matches": 34,
+    "strict_final_answer_byte_matches": 2,
+    "strict_final_answer_byte_mismatches": 32,
+    "strict_final_answer_byte_check_passed": false,
+    "strict_final_answer_byte_check_exit_code": 1,
+    "strict_byte_proof_sha256": "274217896e026eb61b4031f9e9477d4e2768a1967835ff168f9f46aab32a62e5",
+    "all32differences_are_two_leading_newlines_removed_by_original_Gufo_parser": true,
+    "no_original_or_actual_response_bytes_repaired": true,
+    "all_original_Harbor_parser_dataclasses_identical": true,
+    "original_parser_fields_compared": [
+      "commands",
+      "is_task_complete",
+      "error",
+      "warning",
+      "analysis",
+      "plan"
+    ],
+    "dataclass_projection_proof_sha256": "efd8375119152fc220bd1d2c44f5a4f2ccc120f359f46645cd57e67d49d20316",
+    "commands_analysis_plan_completion_error_warning_identical": true,
+    "original_reasoning_Trim_policy_matches": 34,
+    "original_request_defaults_bound": 34,
+    "request_controls_proof_sha256": "9339b4f2663c0ad8b0add7c3f9d5dffd2a67690e87a976687adf9862c98e089d",
+    "identical_original_rejection_categories": {
+      "EMPTY_FINAL": 2,
+      "INVALID_JSON": 1
+    },
+    "actual_Gufo_model_inference_performed": false
+  },
+  "actual_checks": {
+    "physical-native-replay": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 91.5,
+      "thermal_sha256": "5eae8c3802ff15aa99d8f9d26c802e453ce3defebc3cd12b1187a3ba810b66ef"
+    },
+    "original-HTTP-raw-byte-comparison": {
+      "actual_exit_code": 1,
+      "CPU_peak_c": 94.75,
+      "thermal_sha256": "2c570a3780e1790498297baf1670d0877e3b628a26f3a8b29d38109ae1d34bca"
+    },
+    "original-parser-dataclass-comparison": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 88.25,
+      "thermal_sha256": "a5302d961ff1de35af14ddb4bad8dd6ecb0e0b91a029633a9273c1dfada7ae82"
+    }
+  },
+  "completed_receipt_observer_sha256": "2bc6c8272b9fb1880d997b8760919bc5e5a9f0e6ba98e2787e1620df4ccaf561",
+  "GPU_used_for_this_audit": false,
+  "new_model_forward_for_this_audit": false,
+  "original_task_or_harness_modified": false,
+  "production_runtime_changed": false,
+  "active_suite_changed": false,
+  "commands_executed_by_audit": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "canonical_throughput_benchmark": false,
+  "task_phase_rates_are_debug_scope_observations": true,
+  "task_PASS_does_not_close_generation_anomalies": true,
+  "numerical_or_generation_cause_proven": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false,
+  "limits": [
+    "The original first task passes in55:49.251, but retains two EMPTY_FINAL rejections and one INVALID_JSON; no error is hidden by the PASS.",
+    "All34completed physical/native turns agree, including51commands and two original completion markers.",
+    "The original Gufo parser on these same generated token sequences differs by separator whitespace, while the complete unmodified original Harbor parser dataclasses match exactly.",
+    "Strict byte-check failure remains retained. The separate semantic check never changes source responses, native evidence, benchmark code or original outcomes.",
+    "This excludes output-parser recovery as an explanation for these three rejections, not every HTTP state or numerical/model defect.",
+    "Reported phase PP/TG are collected during this instrumented quality scope; they are not a matched fixed-input throughput comparison. The full19suite is still active."
+  ]
+}

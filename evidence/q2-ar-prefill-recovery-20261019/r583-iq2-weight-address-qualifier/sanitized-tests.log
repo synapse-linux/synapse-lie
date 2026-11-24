@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build
+    Start 3: iq2-weight-graph-current-sanitized
+1/2 Test #3: iq2-weight-graph-current-sanitized ...   Passed    0.01 sec
+    Start 4: iq2-weight-graph-legacy-sanitized
+2/2 Test #4: iq2-weight-graph-legacy-sanitized ....   Passed    0.00 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.01 sec

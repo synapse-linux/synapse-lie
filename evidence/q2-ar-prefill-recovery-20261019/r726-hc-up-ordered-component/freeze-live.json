@@ -1,0 +1,52 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "tail": {
+    "at": "2026-11-05T10:29:19.040281+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-hc-up-ordered-intrinsics-build-20261105-r725",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/release.json",
+    "receipt_sha256": "f9d0271ca81f453c0b57eb2288077991ca28172a96ff8313e63e4d0e254ed4cf",
+    "strong_closure_sha256": "5409f0f9ddbc4483b933b3728c2255a5b1fb52048211fdba0e8373aa6bdf3cc3"
+  },
+  "registry_sha256": "05d77b4ab0c0cabe4121e3bf73fffad3136f44cb8d67b78a08ab02a3de54b50f",
+  "strong_sha256": "5409f0f9ddbc4483b933b3728c2255a5b1fb52048211fdba0e8373aa6bdf3cc3",
+  "release_sha256": "f9d0271ca81f453c0b57eb2288077991ca28172a96ff8313e63e4d0e254ed4cf",
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "KFD": [],
+  "memory_available_kib": 127754840,
+  "disk_free_bytes": 285819670528,
+  "CPU_mC": [
+    36500
+  ],
+  "installed_files": [
+    {
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "bytes": 25220,
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 8280296,
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    },
+    {
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "bytes": 28625040,
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "bytes": 4570184,
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tools/qualification/check-q8-generic-cu-compile.py": {
+    "snapshot": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/initial-failed-check-q8-generic-cu-compile.py",
+    "sha256": "98f0ea40470a2fec5c5e00a56b1b6a5aabcf4856e7a3c124dc800c3c1bf64f43"
+  },
+  "tools/qualification/test-q8-generic-cu-compile.py": {
+    "snapshot": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/initial-failed-test-q8-generic-cu-compile.py",
+    "sha256": "b112f81828323f24d17be5176e4ed04ddf250583ccf2af56d76daa3a9c326402"
+  }
+}

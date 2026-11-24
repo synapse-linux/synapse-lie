@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "actual_model_gate": true,
+  "actual_driver_exit": 0,
+  "all8commands_exit0": true,
+  "frozen_review_exit": 0,
+  "frozen_sources_unchanged": true,
+  "artifact_hashes_verified": 148,
+  "exact_CPU_replay": true,
+  "external_two_scans": true,
+  "CPU_CTests": 10,
+  "method_negative_controls": 205,
+  "fresh_state_negative_controls": 21,
+  "normal_default_changed": false,
+  "long_context_gate_pending": true,
+  "leases": [],
+  "ports": [],
+  "future_grant": false,
+  "initial_cached_check_exit": 2,
+  "frozen_source_bytes_preserved": true,
+  "raw_replay_helper_retained_as_lossless_base64": true
+}

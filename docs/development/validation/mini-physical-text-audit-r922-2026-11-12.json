@@ -1,0 +1,43 @@
+{
+  "schema": "lie.mini-physical-text-audit.v1",
+  "date": "2026-11-12",
+  "audit": "R922",
+  "passed": true,
+  "CPU_metadata_only": true,
+  "GPU_used": false,
+  "model_tensor_payload_read": false,
+  "original_task_modified": false,
+  "catalog_bytes": 11025350,
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "capture_count": 33,
+  "empty_final_native_rejections": 5,
+  "all_five_reasoning_and_empty_answer_bytes_match": true,
+  "nonempty_native_rejections": [
+    {
+      "native_step_index": 14,
+      "category": "INVALID_JSON",
+      "physical_capture_ordinal": 27,
+      "message_bytes": 1931,
+      "message_sha256": "57b9601867c27df451921a7dce40bb6f6413c008145140d37587997a17ce853e",
+      "physical_to_native_answer_bytes_identical": true,
+      "strict_json": {
+        "strict_json_valid": false,
+        "message": "Expecting property name enclosed in double quotes",
+        "line": 8,
+        "column": 1343,
+        "character_offset": 1867
+      }
+    }
+  ],
+  "known_HTTP_warmup_channel_bytes_identical": true,
+  "canonical_decoder_source_sha256": {
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "src/reasoning.c": "e06f31edc98119b33029c985750a7784b436e6f5bd3c145ebf26e8f49daa89c3",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d"
+  },
+  "helper_source_sha256": "9f64344e98b9d16ccf5eabbd2bcb13d1028f20a7f9c451c13e40a1bca206bc6c",
+  "private_audit_sha256": "1a008cff6777bd6df940267a4a2552bcb70412637616c91b6d07fda4623a71fa",
+  "meaning": "The nonempty malformed JSON and five empty finals precede HTTP serialization in these captured responses. This does not establish a sampling, numerical, MTP or model-quality cause, nor close the original-task quality gates.",
+  "raw_text_or_physical_or_logical_IDs_exported": false
+}

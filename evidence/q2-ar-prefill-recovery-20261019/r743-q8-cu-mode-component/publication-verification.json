@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "component_hashes_verified": 31,
+  "build_hashes_verified": 702,
+  "model_link_hashes_verified": 861,
+  "full_saved_replay_identical": true,
+  "published_pairs": 28,
+  "measured_pairs": 24,
+  "all_pairs_improve": true,
+  "samples_sha256": "e8dcc3dfc235a827d825eeaa29b14ef71e21ecd7953e3de0024bf57015cb433d",
+  "source_algorithm_and_precision_unchanged": true,
+  "normal_default_changed": false,
+  "model_rates_measured": false
+}

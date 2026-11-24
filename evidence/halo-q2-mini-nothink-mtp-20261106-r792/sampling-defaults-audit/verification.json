@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "8b41a795b1a1f30f363809ea4148c4fa8e37a69e79a5b2c5c2e1a9c44570202d",
+  "analysis_sha256": "3e13f5af1c43ab5a35860808c2ad97e0b3ecaabec37af7e1fa4794eb542291aa",
+  "five_reported_controls_compared": true,
+  "cases": 8,
+  "identical": 2,
+  "differing": 6,
+  "actual_compiler_dependencies": 72,
+  "peak_C": 70.375,
+  "original_code_used_without_stubs": true,
+  "reference_assumes_no_server_CLI_sampling_override": true,
+  "source_policy_random_path_preserved": true,
+  "native_Mini_exact_HTTP_requests_or_sampling_not_reconstructed": true,
+  "model_cause_proven": false,
+  "native_Mini_or_harness_changed": false,
+  "actual_CMake_or_CTest": false,
+  "GPU_work": false,
+  "performance_measured": false,
+  "dependency_installed": false,
+  "local_preparation_failures": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt1-thermal/result.json",
+      "sha256": "7f6d86e1c1b91942af465a79317815b63df54cc04d01336c2104aba38d2e870f",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt2-thermal/result.json",
+      "sha256": "02880ad33c4f1ed8fd93f4652bec4458c60577c1e7972238cb6743195c125dde",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt3-thermal/result.json",
+      "sha256": "cd17b06e1bd973c6586cad8565f0b299f3b70d6df234a2b461920157067cd091",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4-thermal/result.json",
+      "sha256": "945049c20f8b2b5c651ca65c33d05c92b3ed9f3eca0e1dfbcd2769e2d2f70988",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt5-thermal/result.json",
+      "sha256": "e553d184b01ad89f3277ed3fcea47a629c29a97904f3a368343e98d418924553",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt6-thermal/result.json",
+      "sha256": "e58fc3e0a02733475a27c23b56d7ca098d14c3a4d7d3ee91d36d096f458b70c7",
+      "actual_exit_code": 1
+    }
+  ],
+  "future_grant": false
+}

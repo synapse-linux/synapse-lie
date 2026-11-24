@@ -1,0 +1,91 @@
+{
+  "schema": "lie.mini.sqlite.reference-readback-preparation.v1",
+  "scope": "halo-q2-sqlite-nextn-reference-20261120-r1284",
+  "plan_sha256": "3d30b2f234a778db41eef21b9ef1d8ec2ff3c0c93a21f18c088976d799783ee3",
+  "predecessor_release_sha256": "3067ea351d75b17812b306b8798e71fc7fe86545292b4cdc230339b096885d61",
+  "scope_detail": "Same SQLite physical input. ABBA: original R1282 ELF, NextN final-singleton readback, readback, original R1282 ELF. All four use F32 BLAS.",
+  "expected_control_logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+  "archived_control_client_sha256": "9d2625d9ba06eb8f3431328147f563bc942394c6233687c14ce139052daa8432",
+  "nextn_client_sha256": "a41b789d6025e9dec887f211bb796e5e4759244f67fc7cc2e385ae2c4cceec48",
+  "source_sha256": {
+    "reference-prefix-logits.c": "7807039b5b5eca67a3a9f57f0dd09aa624c12629722c468206a7c8fb53c4bfbc",
+    "reference_nextn_row.cpp": "b792e637ef4e3293b375f534fcd3932e32af8eda2e2175087fc8f9bee165dd64",
+    "test-reference-nextn-row.cpp": "f5110c9b6a75565b48f4357e3340ad72ce7ea33c73f30372e6b269e0cea19ad0"
+  },
+  "local_checks": {
+    "masked_original_input_validation": true,
+    "cpu_CTest": 2,
+    "asan_ubsan_lsan": true,
+    "C_frontend_default_preprocessing_unchanged": true,
+    "baseline_uses_original_retained_ELF": true,
+    "local_default_relink_byte_identical_to_archived_ELF": false,
+    "default_rebuild_used_in_plan": false
+  },
+  "successful_readonly_precheck": {
+    "passed": true,
+    "previous_registry_sha256": "68af205e2896b7db47827017dde014c0dba21a9a12557a9117c8e8fb86604f37",
+    "fresh_previous_external": {
+      "boot_matches": true,
+      "model_metadata_unchanged": true,
+      "passed": true,
+      "ports_free": {
+        "19880": true,
+        "8000": true
+      },
+      "receipts_match": true,
+      "registry_tail": {
+        "at": "2026-11-20T19:09:56.741520+00:00",
+        "boot_id": "8986cb88-72fd-4f9d-b2ca-c2d60704fb9e",
+        "event": "window_release",
+        "future_grant": false,
+        "label": "halo-q2-sqlite-final-head-20261120-r1283",
+        "owner": "synapse-lie-root",
+        "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-sqlite-final-head-20261120-r1283/release.json",
+        "receipt_sha256": "3067ea351d75b17812b306b8798e71fc7fe86545292b4cdc230339b096885d61",
+        "strong_closure_sha256": "776eb06e6647b69158c4a1ce15880dabff95094438f75372dd6a0457e6a8a9f0"
+      },
+      "release_sha256": "3067ea351d75b17812b306b8798e71fc7fe86545292b4cdc230339b096885d61",
+      "scans": [
+        {
+          "groups": {
+            "110340": [],
+            "110342": [],
+            "110462": []
+          },
+          "kfd": [],
+          "owned_pids": []
+        },
+        {
+          "groups": {
+            "110340": [],
+            "110342": [],
+            "110462": []
+          },
+          "kfd": [],
+          "owned_pids": []
+        }
+      ]
+    },
+    "boot_id": "8986cb88-72fd-4f9d-b2ca-c2d60704fb9e",
+    "KFD_empty": true,
+    "model_metadata_unchanged": true,
+    "previous_keeper_absent": true,
+    "ports_free": true,
+    "admitted": false,
+    "target_stage_started": false,
+    "GPU_used": false,
+    "future_grant": false
+  },
+  "launch": {
+    "transport_exit": 255,
+    "stderr": "ssh: connect to host 192.168.5.157 port 22: Connection timed out",
+    "remote_stdout_bytes": 0,
+    "receipt_sha256": "0cb3f52252fadf5a5a37f50eacb556af88b0119203a859cb3a6452e0a8ceb371"
+  },
+  "later_SSH_error": "No route to host",
+  "attempt_opened_SSH_connection": false,
+  "remote_admission_claimed": false,
+  "workload_result_available": false,
+  "task_rerun": false,
+  "quality_fix_claimed": false
+}

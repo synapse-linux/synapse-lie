@@ -1,0 +1,209 @@
+{
+  "schema": "synapse-lie.current-model-resource-assessment.v1",
+  "scope": "R183 selected R165 Qwen Q2 prefill resource diagnostic; separate from throughput and task quality",
+  "collection_passed": true,
+  "resource_cause_qualified": false,
+  "root_cause_proven": false,
+  "product_changed": false,
+  "throughput_claim": false,
+  "plan_sha256": "5d7f560516e9338d812e69d5fcf25f355d76d4d8c7ad2b1d0a063264ca8f63e7",
+  "selected_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "protocol": {
+    "suite": "corpus-walk-core",
+    "physical_prompt_tokens": 2048,
+    "prefill_chunk": 2048,
+    "generated_tokens": 1,
+    "users": 1,
+    "context_capacity": 262273,
+    "cache_policy": "off",
+    "MTP": false,
+    "profiler": "rocprofv3",
+    "performance_test": false
+  },
+  "scalar_counter_calibration": {
+    "record": "qwen-lds-resource-calibration-2026-10-21.json",
+    "sha256": "a38cc4918a36c401a044fc1c65d5569284432f8fce3b13be4f444b9e334262c2",
+    "passed_on_known_scalar_controls": true,
+    "applies_to_all_model_accesses": false
+  },
+  "frozen_remote_review_exit": 0,
+  "actual_launcher_exit": 0,
+  "CPU_replay_matches_all_frozen_review_fields": true,
+  "CPU_replay_sha256": "f1fdda1c22151f4049387b1a70c502893702db602273c467d617aa244201a371",
+  "frozen_remote_review_sha256": "f1fdda1c22151f4049387b1a70c502893702db602273c467d617aa244201a371",
+  "artifact_hashes_verified": 27,
+  "loaded_module_bindings": [
+    {
+      "bytes": 61592,
+      "code_object_id": 5,
+      "file_offset": 4386816,
+      "sha256": "ea3a15c2fe1ee3ae31f038ace19d459aa06e59dcc0906e47133f910bd9c3bb76",
+      "symbol": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)"
+    },
+    {
+      "bytes": 1501128,
+      "code_object_id": 6,
+      "file_offset": 8638464,
+      "sha256": "05d580d733ae3f74b091411e1d329b94484982d9ee7fc34ccf7b5ea6d160336b",
+      "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)"
+    },
+    {
+      "bytes": 247352,
+      "code_object_id": 7,
+      "file_offset": 10956800,
+      "sha256": "0f74fef1364bd49b3b370d1949f5b4523b2f487e19a14e87382fbb1a3e239879",
+      "symbol": "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)"
+    },
+    {
+      "bytes": 2173352,
+      "code_object_id": 11,
+      "file_offset": 11210752,
+      "sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    {
+      "bytes": 2173352,
+      "code_object_id": 11,
+      "file_offset": 11210752,
+      "sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    {
+      "bytes": 2173352,
+      "code_object_id": 11,
+      "file_offset": 11210752,
+      "sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    }
+  ],
+  "prior_non_counter_trace_time_coverage_pct": 54.898051989029526,
+  "counter_dispatches": 312,
+  "actual_shape_keys": 106,
+  "counter_quality": {
+    "single_identical_slot_dispatches": 305,
+    "first_suspect_dispatch": 1793,
+    "last_suspect_dispatch": 3318,
+    "suspect_slots": [
+      10
+    ],
+    "all_remaining_dispatches_suspect_after_first": true,
+    "selected_dispatches_with_recorded_overlap": 0
+  },
+  "families": [
+    {
+      "calls": 36,
+      "frozen_arithmetic_checks_passed": true,
+      "kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+      "prior_kernel_trace_ms": 149.279041,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 35,
+      "wave_errors": []
+    },
+    {
+      "calls": 48,
+      "frozen_arithmetic_checks_passed": false,
+      "kernel": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "prior_kernel_trace_ms": 147.698566,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 47,
+      "wave_errors": [
+        {
+          "actual": 157120.0,
+          "dispatch_id": 2538,
+          "expected": 107200
+        }
+      ]
+    },
+    {
+      "calls": 48,
+      "frozen_arithmetic_checks_passed": true,
+      "kernel": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "prior_kernel_trace_ms": 136.802946,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 47,
+      "wave_errors": []
+    },
+    {
+      "calls": 36,
+      "frozen_arithmetic_checks_passed": true,
+      "kernel": "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)",
+      "prior_kernel_trace_ms": 84.573863,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 35,
+      "wave_errors": []
+    },
+    {
+      "calls": 96,
+      "frozen_arithmetic_checks_passed": true,
+      "kernel": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+      "prior_kernel_trace_ms": 82.61942,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 94,
+      "wave_errors": []
+    },
+    {
+      "calls": 48,
+      "frozen_arithmetic_checks_passed": false,
+      "kernel": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "prior_kernel_trace_ms": 79.259389,
+      "resource_cause_qualified": false,
+      "single_identical_slot_dispatches": 47,
+      "wave_errors": [
+        {
+          "actual": 55234.0,
+          "dispatch_id": 2536,
+          "expected": 22640
+        }
+      ]
+    }
+  ],
+  "interpretation": "Collection integrity and CSV/JSON arithmetic pass. After seven dispatches, the two raw LDS vectors become equal in a single serialized slot for all remaining 305 dispatches. Two wave counts also violate launch geometry. Resource-cause classification is unqualified for every profiled family; do not use family aggregates or select only early rows to claim a model bottleneck.",
+  "frozen_flag_limit": "The frozen LDS_counter_valid flags check launch-wave arithmetic and the ratio, not raw-instance distribution stability. They are preserved but are not sufficient to qualify model-resource interpretation.",
+  "timing_label_clarification": "Family milliseconds come from the earlier R176 kernel trace without counters. They are not unprofiled throughput or new R183 timings.",
+  "limitations": [
+    "No recorded kernel overlap explains the anomaly; this does not exclude unrecorded interference.",
+    "A serialized raw-instance position is not an independently established physical CU identity.",
+    "Scalar known-work calibration does not qualify vector LDS or this model collection route.",
+    "No throughput, DRAM ceiling, occupancy or total-time loss is inferred."
+  ],
+  "hashes": {
+    "raw_json": "55206b97f7c2c12a646ac57c1cc0f3e791410c2555a40a080cb9eb7243280e9e",
+    "kernel_trace": "3302dd0f0fb7a89c40981bf2337525299b4f3582f5143de2d1441ba77b5bd4b9",
+    "shape_contract": "bd2e8db146cef255768054712a9f90a049b8f75d4be95018d8002fdce59ea810",
+    "instance_audit": "6540fd1831c16fc5fd602aebeed60667cae8e72c0aa6afab382b698acf06a4a7",
+    "instance_audit_script": "417bc75d3e203f4a2640cbeb2ddc7266f95d581b092144f6560263d1882c50a9"
+  },
+  "pre_admission_failure_R182": {
+    "actual_exit_code": 1,
+    "GPU_admitted": false,
+    "model_commands": 0,
+    "stage_completed": true,
+    "masked_preflight_exit": 0,
+    "error": "RuntimeError('fixture identity differs')",
+    "strong_sha256": "414df5db4f411e661418d5f6efee571f2cbcbd1ba1f9b3e72d72adf3e5bd8110",
+    "frozen_plan_unchanged": true,
+    "retry_is_new_window": "lie-model-resource-20261021-r183"
+  },
+  "external_passed": true,
+  "strong_closure_sha256": "6c690d12d663818f901a453e44849d66cd65039265d6ef88daf0d96f2c990a5f",
+  "release_sha256": "65ba3d4920ffb8abc54876591b952cf38a76d7c95fa2a8d92203f6b7fdc99410",
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "next": "Investigate why raw-instance distribution collapses on the actual collection route, with the existing saved trace first. Before another GPU diagnostic choose one bounded discriminating change. If counters remain unreliable, use a fixed-operand complete-operator dependency/reuse comparison. Do not sweep microvariants or infer a DRAM ceiling.",
+  "independent_CPU_replay_thermal": {
+    "argv": [
+      "python3",
+      "evidence/q2-ar-prefill-recovery-20261019/r183-model-resource/replay-and-audit.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 60.375
+    },
+    "elapsed_s": 1.0342634916305542
+  }
+}

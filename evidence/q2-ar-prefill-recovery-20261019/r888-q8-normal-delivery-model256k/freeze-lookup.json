@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\": true, \"tail\": {\"at\": \"2026-11-08T00:54:36.283884+00:00\", \"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"event\": \"window_release\", \"future_grant\": false, \"label\": \"lie-q8-normal-delivery-model-gates-20261108-r887\", \"owner\": \"synapse-lie-root\", \"receipt\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-normal-delivery-model-gates-20261108-r887/release.json\", \"receipt_sha256\": \"539737f5010459eaa31a983c8f9b584aa140799140bd051c9dcca5fb8afaf413\", \"strong_closure_sha256\": \"e8b18703f7b65fc8fdd3e7ff93b1856f2b8cdcd9e64918d9b44870d22561af55\"}, \"registry_sha256\": \"47c739178f69005eda4ed35717f02009abbb61858e7c40cce3ee4afd0ff2039e\", \"sensors\": [{\"device\": \"amdgpu\", \"path\": \"/sys/class/hwmon/hwmon2/temp1_input\", \"value_mc\": 36000, \"limit_mc\": null}, {\"device\": \"k10temp\", \"path\": \"/sys/class/hwmon/hwmon3/temp1_input\", \"value_mc\": 38875, \"limit_mc\": 100000}], \"cache_inventory\": {}, \"prior_owned_work_retired\": true, \"GPU_started\": false, \"remote_stage\": false, \"future_grant\": false}\n",
+  "stderr": "",
+  "remote_source_sha256": "06a254192c895c3e134f2510d0564fe0abfbc5445b044c28ee9e9b7f4e5a917d"
+}

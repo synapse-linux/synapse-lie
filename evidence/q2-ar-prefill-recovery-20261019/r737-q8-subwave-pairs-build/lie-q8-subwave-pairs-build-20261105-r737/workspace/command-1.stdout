@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/q8-subwave-headers-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/tools/qualification/test-q8-subwave-pairs-map.c.o
+[2/13] Building C object CMakeFiles/q8-subwave-headers-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/src/models/qwen_vector.c.o
+[3/13] Building C object CMakeFiles/q8-subwave-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/src/models/qwen_vector.c.o
+[4/13] Building C object CMakeFiles/q8-subwave-headers-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/tools/qualification/test-q8-subwave-pairs-map.c.o
+[5/13] Building CXX object CMakeFiles/q8-subwave-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/tools/qualification/test-q8-subwave-pairs.cpp.o
+[6/13] Building C object CMakeFiles/q8-subwave-headers-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/src/models/qwen_vector.c.o
+[7/13] Building C object CMakeFiles/q8-subwave-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/src/models/qwen_vector.c.o
+[8/13] Building CXX object CMakeFiles/q8-subwave-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/tools/qualification/test-q8-subwave-pairs.cpp.o
+[9/13] Linking C executable q8-subwave-headers-normal
+[10/13] Linking CXX executable q8-subwave-entry-normal
+[11/13] Linking C executable q8-subwave-headers-sanitized
+[12/13] Linking CXX executable q8-subwave-entry-sanitized
+[13/13] Building HIP object CMakeFiles/q8_subwave_pairs.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/tools/qualification/q8-subwave-pairs-probe.hip.o

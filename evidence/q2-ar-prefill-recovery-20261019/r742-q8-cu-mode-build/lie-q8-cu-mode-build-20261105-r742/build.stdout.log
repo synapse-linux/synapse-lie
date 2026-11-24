@@ -1,0 +1,2 @@
+{"passed": true, "actual_CTests": 8, "numerical_objects_recompiled": false, "GPU_used": false}
+{"passed": true, "actual_CTests": 8, "numerical_TUs": 1, "native_recompiled": false, "GPU_used": false}

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="30"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="118"
+	timestamp="2026-11-07T01:11:54"
+	>
+	<testcase name="indexer-word-model-policy-normal" classname="indexer-word-model-policy-normal" time="0.00220489" status="run">
+		<properties/>
+		<system-out>Indexer word policy: 1 accepted, 264218 native; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-entry-normal" classname="indexer-word-model-entry-normal" time="0.00178123" status="run">
+		<properties/>
+		<system-out>Indexer model entries: 90 accepted, 44 refused; CPU-only recorder
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-normal-unset" classname="indexer-word-model-private-normal-unset" time="0.00139727" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-normal-0" classname="indexer-word-model-private-normal-0" time="0.00211149" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-normal-1" classname="indexer-word-model-private-normal-1" time="0.00121099" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=1; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-normal-invalid" classname="indexer-word-model-private-normal-invalid" time="0.00165634" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-normal-unset" classname="indexer-word-model-normal-normal-unset" time="0.00166129" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-normal-0" classname="indexer-word-model-normal-normal-0" time="0.0013315" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-normal-1" classname="indexer-word-model-normal-normal-1" time="0.0016562" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-normal-invalid" classname="indexer-word-model-normal-normal-invalid" time="0.00117101" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-normal-unset" classname="indexer-word-model-unqualified-normal-unset" time="0.00151716" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-normal-0" classname="indexer-word-model-unqualified-normal-0" time="0.00127786" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-normal-1" classname="indexer-word-model-unqualified-normal-1" time="0.00113917" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-normal-invalid" classname="indexer-word-model-unqualified-normal-invalid" time="0.00151591" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-policy-sanitized" classname="indexer-word-model-policy-sanitized" time="0.00951342" status="run">
+		<properties/>
+		<system-out>Indexer word policy: 1 accepted, 264218 native; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-entry-sanitized" classname="indexer-word-model-entry-sanitized" time="0.0059698" status="run">
+		<properties/>
+		<system-out>Indexer model entries: 90 accepted, 44 refused; CPU-only recorder
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-sanitized-unset" classname="indexer-word-model-private-sanitized-unset" time="0.00917696" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-sanitized-0" classname="indexer-word-model-private-sanitized-0" time="0.0110109" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-sanitized-1" classname="indexer-word-model-private-sanitized-1" time="0.0118908" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=1; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-private-sanitized-invalid" classname="indexer-word-model-private-sanitized-invalid" time="0.0120923" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-sanitized-unset" classname="indexer-word-model-normal-sanitized-unset" time="0.0107428" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-sanitized-0" classname="indexer-word-model-normal-sanitized-0" time="0.0101073" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-sanitized-1" classname="indexer-word-model-normal-sanitized-1" time="0.0101419" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-normal-sanitized-invalid" classname="indexer-word-model-normal-sanitized-invalid" time="0.011838" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-sanitized-unset" classname="indexer-word-model-unqualified-sanitized-unset" time="0.00999861" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-sanitized-0" classname="indexer-word-model-unqualified-sanitized-0" time="0.00969078" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-sanitized-1" classname="indexer-word-model-unqualified-sanitized-1" time="0.00970126" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-unqualified-sanitized-invalid" classname="indexer-word-model-unqualified-sanitized-invalid" time="0.00991017" status="run">
+		<properties/>
+		<system-out>Indexer shared model caller: 529 cases, word=0; CPU-only
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-composition" classname="indexer-word-model-composition" time="0.0337905" status="run">
+		<properties/>
+		<system-out>{"passed": true, "negative_controls": 13, "composition": {"passed": true, "parent_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609", "composed_sha256": "8a10d2188fedd2edb5b8ea07d35de5828b0e4fc10626fcc4dfc6dc878f6d538c", "recipe_sha256": "251a4e505882b29aca5315d32f79dc4b4d43e2b6a71a08e70320e5b9085074b2", "edits": 3, "inverse_exact": true, "shared_bench_server_caller": true, "session_ABI_changed": false, "numerical_bodies_changed": false, "HIP_compiled": false, "model_compiled": false, "GPU_used": false, "normal_default_changed": false, "performance_assessed": false}, "actual_model_compiled": false, "CPU_fixture_only": true, "GPU_used": false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-model-provider-recipe" classname="indexer-word-model-provider-recipe" time="118.683" status="run">
+		<properties/>
+		<system-out>-- HC deferred native source/state/phase and automatic-default isolation PASS; NOT-INFERENCE
+-- HC parallel native source/binding/stage/fallback contract PASS; NOT-INFERENCE
+-- HC normalized-view native shared owner, stage alias, phase and failure propagation PASS; NOT-INFERENCE
+-- Shared C17 indexer/phase/position caller and unrelated-source isolation PASS; NOT-INFERENCE
+-- Shared carry selector, native fallback and client isolation PASS; NOT-INFERENCE
+-- Private shared indexer word recipe inverse and client isolation PASS; NOT-INFERENCE
+</system-out>
+	</testcase>
+</testsuite>

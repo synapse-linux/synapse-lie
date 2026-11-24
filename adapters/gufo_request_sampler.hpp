@@ -113,6 +113,12 @@ public:
   }
   lie_dry_state *dry() const noexcept { return lie_request_sampler_dry(state_); }
   lie_sampling_draw_state *draw() const noexcept { return lie_request_sampler_draw(state_); }
+  std::uint64_t diagnosticTag() const noexcept {
+    return lie_request_sampler_diagnostic_tag(state_);
+  }
+  bool setDiagnosticTag(std::uint64_t tag) noexcept {
+    return lie_request_sampler_set_diagnostic_tag(state_, tag);
+  }
   void prepareReport() const noexcept { lie_request_sampler_prepare_report(state_); }
   void report(std::span<float> row, std::span<const float> bias) const {
     request_sampler_check(lie_request_sampler_report(state_, row.data(), row.size(),

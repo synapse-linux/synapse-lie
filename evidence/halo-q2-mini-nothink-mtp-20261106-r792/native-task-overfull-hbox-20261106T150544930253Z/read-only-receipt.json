@@ -1,0 +1,60 @@
+{
+  "actual_exit_code": 0,
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "source_sha256": "2e407027c0e6b22733229927737bb8ee827b1f81601517925bf7337438730e18",
+  "observed": {
+    "observed_at": "2026-11-06T15:05:44.817144+00:00",
+    "task": "overfull-hbox",
+    "job": {
+      "job_name": "lie-q2-mini-mtp-r792-18-overfull-hbox",
+      "task": "overfull-hbox"
+    },
+    "keeper": {
+      "pid": 292953,
+      "start_ticks": 134940193,
+      "group": 292953
+    },
+    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+    "files": [
+      {
+        "path": "overfull-hbox__M8hDn8t/agent/trajectory.json",
+        "bytes": 782620,
+        "sha256": "f09534d17a3f0b0979b9b7c1238b89a26e5495c7b52cf3b9a39be18385d020f7"
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/result.json",
+        "bytes": 8666,
+        "sha256": "950d97fc32a21c1806b49f95ed9cd12b38d999730365c9832c12a5bf53da6ec3"
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/trial.log",
+        "bytes": 12520,
+        "sha256": "85e65cdd8f83773b353d4850ee43c028618f2ded45dae5fe15e4e3183ddba3b9"
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/verifier/reward.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/verifier/test-stdout.txt",
+        "bytes": 15145,
+        "sha256": "92cdbffabfd7819e4ada47cbf33b71b5742e2bd067f5585c3a6732a332e13a47"
+      },
+      {
+        "path": "result.json",
+        "bytes": 1138,
+        "sha256": "bf1e9be1af001494cfddbcdfdc6b4907e631538829aab39dc0354c0fea96769c"
+      }
+    ],
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_serving_request": false,
+    "new_task": false,
+    "full_suite_collected": false,
+    "release_performed": false,
+    "original_harness_or_server_changed": false
+  }
+}

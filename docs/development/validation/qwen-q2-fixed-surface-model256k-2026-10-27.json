@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-model256k-result.v1",
+  "passed": true,
+  "plan_sha256": "733442b2b494d5f616338811502ef6f7131327f56eabcd25113e91f764c9e2db",
+  "strong_sha256": "faeb4dbda9a211affb711aab1a5c5da85fd2a8eff7c3f25507274725b26a0c7a",
+  "release_sha256": "1a73b7a4eb1c9e57d05f82bd9c26918fb0acf707133ecca3b48a675af81901bb",
+  "summary": {
+    "cells": 128,
+    "PP_positive_cells": 123,
+    "PP_negative_cells": 5,
+    "PP_both_pairs_positive": 83,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1378.4367161676253,
+        "candidate_tps": 1385.1753605058402,
+        "delta_percent": 0.48886134990295815,
+        "paired_delta_percent": [
+          0.6676359064738069,
+          0.31015100283935393
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 26.587045226631236,
+        "candidate_tps": 26.54937409315557,
+        "delta_percent": -0.1416898085310092,
+        "paired_delta_percent": [
+          -0.04854935039945163,
+          -0.23478656196668224
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_delta_range": [
+      -0.09876540476030371,
+      2.5705322504819383
+    ],
+    "AR_guard_delta_range": [
+      -0.23516239558928342,
+      -0.01309811170953079
+    ],
+    "CPU_peak_C": 97.75,
+    "GPU_peak_C": 84.0
+  },
+  "outputs": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450.csv": "d475c84297de2b4ad3052f9798ca266b0b5ff6f251fbc7f4b727171873720650",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-SAMPLES.csv": "a0e1687d001115a9bc5b95af80c792eb3fe541f7de88cf7d6de588bde3684cfa",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-LAUNCHES.csv": "1d6d1032a60af34668ebfd71f01091e78b4440722e3bc671343d0da887a0e3e1",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-PROFILES.csv": "6c0e268403c5024b001dbfd8ac3d24e9b40e2ca5de7cb577b5ced7186f2fa874",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-PROFILE-DELTAS.csv": "1e0842037fbebe843009431f7a3eeaced6b4e9fca1981292cf1c40554217586d",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450.md": "f650945d0aafcb830ba1ef8877eedbef72803b1f8e0c55ff102fa4ec6e1f6e71"
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r450-q2-fixed-surface-model256k/publish-result.py": "95ea2010a5062c7f16debeaed3c62a45a3e7bcbb7e0aa417d4a92639f42c2611",
+    "evidence/q2-ar-prefill-recovery-20261019/r450-q2-fixed-surface-model256k/test-publication.py": "d83c68ef5561313637f7a466c5c0cf6d2c5055aa335474671969ed6db6c31cbc",
+    "evidence/q2-ar-prefill-recovery-20261019/r450-q2-fixed-surface-model256k/review.py": "74efafa268a4259dc6bd5c13bb8fcd75130a54bfd0024ec762064c23a9de8098",
+    "evidence/q2-ar-prefill-recovery-20261019/r450-q2-fixed-surface-model256k/profile-review.py": "d99018b2e017247055ca931b5da61bd0fa06ced9c4dea4bc3421dbd2457cac2f",
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "all_frontiers": 774,
+  "measured_frontiers": 512,
+  "full_unprofiled_output_vectors": 768,
+  "artifact_hashes": 216,
+  "exact_frozen_replay": true,
+  "other_launch_geometry_unchanged": true,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "lease_policy": "owner-waived-five-fds",
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

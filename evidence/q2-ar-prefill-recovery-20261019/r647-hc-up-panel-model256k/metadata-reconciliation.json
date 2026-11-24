@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "no_frozen_runtime_or_historical_measurements_changed": true,
+  "previous_values_retained": true,
+  "all_canonical_normal_rates_and_builds_preserved": true,
+  "last_completed_release": "lie-hc-up-panel-model8k-20261031-r646",
+  "active_scope": "R647",
+  "active_driver_session": 60756,
+  "post_exit_session": 65139,
+  "post_exit_GPU_work": false,
+  "source_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0014.json",
+  "latest_state_sha256": "15e03d7c48687a0d4102bea85fa0ea7be5fce74f6df6985119d1ff23319263e2",
+  "goal_complete": false
+}

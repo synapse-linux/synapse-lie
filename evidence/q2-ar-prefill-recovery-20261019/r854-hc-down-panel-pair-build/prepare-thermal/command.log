@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r854-hc-down-panel-pair-build/prepare-method.py", line 92, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r854-hc-down-panel-pair-build/prepare-method.py", line 76, in main
+    assert path.is_file(),str(path)
+           ~~~~~~~~~~~~^^
+AssertionError: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r854-hc-down-panel-pair-build/build-review.py

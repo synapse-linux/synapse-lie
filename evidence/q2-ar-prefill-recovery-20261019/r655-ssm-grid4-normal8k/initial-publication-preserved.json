@@ -1,0 +1,9 @@
+{
+  "reason": "Preserve initial successful offline report before clarifying stale inherited selection fields. No plan, frozen reviewer, input, measured duration or GPU code change.",
+  "sha256": {
+    "publish-result.py": "7d33ee9a9b595655846925be4421529ca8e751abf367c0260b772d0b7d6a418a",
+    "verify-publication.py": "180b74bc4c891f07b378c1557623a9e6267ef3965acbf68d55333b7d866b5d5e",
+    "result.json": "0aca55870d26edb28218b097fed57befb56baaea90230a104eba40ca1065c2fd",
+    "publication-verification.json": "d7e8ac4b288d6cb8fa4531edc66675f6f288d9fcf41d27a0c9f560bcb294195a"
+  }
+}

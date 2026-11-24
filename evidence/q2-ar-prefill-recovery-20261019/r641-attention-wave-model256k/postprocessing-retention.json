@@ -1,0 +1,205 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "actual_CPU_tests": 3,
+  "metric_refusals": 7,
+  "publication_refusals": 13,
+  "raw_event_refusals": 6,
+  "new_model_throughput_result_claimed": false,
+  "model_GPU_scope_still_active": true,
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/compare-closed-profiles.py",
+      "bytes": 2900,
+      "sha256": "ae63b269748230e5f6b26fdb2ae063216cfcb31fbba41839f874a8d30d3d6d99"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/summarize-profiles.py",
+      "bytes": 4725,
+      "sha256": "1702dfcb1fbfd9fd47105e2b8b386105fc7a2213783b1208e1781723c124da52"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publish-result.py",
+      "bytes": 13387,
+      "sha256": "b5e530f7e0d81c49a78fc6d537cd55f0f8fc636a255782a1a6d7791ebeaf0970"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/verify-result.py",
+      "bytes": 8996,
+      "sha256": "37c73aa5c1dc6113937db1182e2271b547416708a97f360c3ad2381c4212beac"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py",
+      "bytes": 4499,
+      "sha256": "2198d5351eb00a74be3f0eec7deec7e36bf779aba3c49ce24d518e504ba41aa9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py",
+      "bytes": 4890,
+      "sha256": "c7b0e821ba9662981bc6a0abf0ba69c5a370e76c133276c8e1d06c5c41be5c67"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py",
+      "bytes": 4178,
+      "sha256": "2963681ecb5ea37c874b22c76ee4f19b0cbfd2c82e82c9d24ca2e2526e83a89f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-postprocessing.py",
+      "bytes": 1524,
+      "sha256": "ca597f51803cae886de69af9cf650d858f868259d4c3cdaed7bb961bd612656e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stdout.json",
+      "bytes": 12926,
+      "sha256": "9492d60bcec2f82c25136a02b0cad2c81d3e93045e26e93e94ceb7e6859363ee"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-exit.json",
+      "bytes": 70,
+      "sha256": "4866bf91d0f3d9266f0db9d26c84c1f27f4f20692ee2d2fe2f1b7c019df6ab33"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-summary.json",
+      "bytes": 13282,
+      "sha256": "d466585a5a3c4d4e98a22327f1f781abd9b0b3a2a96e3aad8c87d071dc8c094e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-commands.json",
+      "bytes": 874,
+      "sha256": "7f3227d0c17f2dbf9883fd8a206f62171ce15bb64a8a69c620bb66e11d8a028d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-check.json",
+      "bytes": 1789,
+      "sha256": "f7370a2d2fd437ee214b683a61e240ca964196a783bda1dbd2fbf8f6cb4f13cd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocess-CPU-controls.json",
+      "bytes": 851,
+      "sha256": "1fe16872a8cbb2d1727a57e7f6bfcca240af8113e32d6012b6bd03f4f7eb1ab9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-CPU-controls.json",
+      "bytes": 1061,
+      "sha256": "cde63d7bc1da5b9b58202dd78f82a8ae3c5013dfe1eb952c7bb14d0af67001b4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/raw-publication-CPU-controls.json",
+      "bytes": 1509,
+      "sha256": "91458e471abef41cb3471a4f7f49864876d60178674af1e58f41a0ac1f542b1c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/plan.json",
+      "bytes": 963,
+      "sha256": "71e94f902fd45d0341a0ec14cbd22d6572ea98bcac706ec02ebc1495001d5eae"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/result.json",
+      "bytes": 457,
+      "sha256": "0074100deea1902ed37ec8acefcb33183026bead76dfa9cf7bfc0349473d64ac"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/temperatures.jsonl",
+      "bytes": 6081,
+      "sha256": "74ffaf5ecbe735e97d6e501d3a76493d5df6686ca45f56bb54a5d4921f952892"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/plan.json",
+      "bytes": 961,
+      "sha256": "54711f04ff74960ac9ed6193443bb15c4e33b7e5cc550086a6558f486d322c88"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/result.json",
+      "bytes": 455,
+      "sha256": "9d3d5653dbb43b2f39f353051724c88724c50aee8da72aa7cd64a634ddf459b8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "af8e8579148d9df4411af5d52588b7750adf02aea54ab0caf5c37b6be8155beb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log.raw.json",
+      "bytes": 1303,
+      "sha256": "ae4c259d2777e4deee51d8a67a27285eeda92c2121ca4ca2895bb019efe0435d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log.raw.json",
+      "bytes": 1547,
+      "sha256": "7cd227cc911f9227dfcac91732d05b6a89a9c81c54bcbd0ce023d3607699feca"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log.raw.json",
+      "bytes": 2144,
+      "sha256": "034e0dab86d069b75a6d392de1329f2c44564e03ca1b12037c06d217ee9aa97f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log.raw.json",
+      "bytes": 251,
+      "sha256": "5fa2c93ba40ee07a6be84bf48a37a07456223d4a1f3b069c9d80219e8f582a5a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log.raw.json",
+      "bytes": 466,
+      "sha256": "0dc192abd293d1fca3980c0c8231c9a3ec560a90e69c5c827416849b6c2f2cc0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log.raw.json",
+      "bytes": 522,
+      "sha256": "aee9e52d080ba26fcf2cf51870d90f4d69ac8c653d5afdbfaf825b1d592fe77f"
+    },
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md",
+      "bytes": 1734,
+      "sha256": "197456cf9d499fc0f3cbbcb9bf845b98be98205f83c689d8bc81d056e316389c"
+    },
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC-KERNELS.csv",
+      "bytes": 12298,
+      "sha256": "e141ef3492a45e7a4e3bc21ac072effc255b22b5f6399ed6250806dc7c023e5d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-source-extents.py",
+      "bytes": 2468,
+      "sha256": "69a9388c02ede91deaa8b423f1ff13d2c7383fbf8639217b02ced9c50d03101f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-audit.json",
+      "bytes": 2010,
+      "sha256": "5bad7960fa7547dfda8cfa4c60a7f926a50c93c31209973200d3715bd45f394d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/plan.json",
+      "bytes": 962,
+      "sha256": "58b529534b5fad746d67f8a838987143691b2a6e3816b4b662e5140d579531fe"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/result.json",
+      "bytes": 456,
+      "sha256": "c5bf52bcf0d379b55d1a69fdc986ee55cd4344bf1f9af00decf198e909f3848f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "681822963a44b27523c30a261fe7931158df82008c6ec9dabf42d7b848a6e548"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log.raw.json",
+      "bytes": 357,
+      "sha256": "ca7a1b6c9af4d3e43fbbb64ed67ef21ae7a3570e0b53735a06ac08d8735d8233"
+    }
+  ],
+  "raw_wrappers": [
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log.raw.json"
+  ],
+  "frozen_workload_sources_after_admission_unchanged": true,
+  "source_extent_audit_passed": true,
+  "source_extent_audit_is_runtime_memory_checker": false
+}

@@ -1,0 +1,39 @@
+[1/31] Building C object CMakeFiles/ssm-buffer-stages-legacy-capture-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[2/31] Building CXX object CMakeFiles/ssm-buffer-stages-legacy-capture-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage-capture.cpp.o
+[3/31] Building CXX object CMakeFiles/ssm-buffer-stages-buffer-capture-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage-capture.cpp.o
+[4/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-capture-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[5/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[6/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[7/31] Building C object CMakeFiles/ssm-buffer-stages-legacy-capture-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[8/31] Building CXX object CMakeFiles/ssm-buffer-stages-legacy-capture-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage-capture.cpp.o
+[9/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-capture-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[10/31] Building CXX object CMakeFiles/ssm-buffer-stages-buffer-capture-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage-capture.cpp.o
+[11/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[12/31] Building C object CMakeFiles/ssm-buffer-stages-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[13/31] Building HIP object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[14/31] Building C object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[15/31] Building C object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[16/31] Building C object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_operand.c.o
+[17/31] Building C object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[18/31] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[19/31] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[20/31] Building HIP object CMakeFiles/lie-ssm-buffer-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:487:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  487 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:487:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  487 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[21/31] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[22/31] Linking CXX executable ssm-buffer-stages-legacy-capture-normal
+[23/31] Linking CXX executable ssm-buffer-stages-buffer-capture-normal
+[24/31] Linking C executable ssm-buffer-stages-buffer-graph-normal
+[25/31] Linking CXX executable ssm-buffer-stages-legacy-capture-sanitized
+[26/31] Linking CXX executable ssm-buffer-stages-buffer-capture-sanitized
+[27/31] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[28/31] Linking C executable ssm-buffer-stages-buffer-graph-sanitized
+[29/31] Linking C executable ssm-tap-cache-graph-normal
+[30/31] Linking HIP executable lie-ssm-buffer-stages-qualify
+[31/31] Linking C executable ssm-tap-cache-graph-sanitized

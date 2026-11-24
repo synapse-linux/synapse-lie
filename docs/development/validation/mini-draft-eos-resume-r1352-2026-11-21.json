@@ -1,0 +1,188 @@
+{
+  "plan_sha256": "60f6a4521434e481f98f9042c1245e327801a7770f78587a3ea13d0da23c38a6",
+  "classification": "Original-weight HIP backend MTP replay of sampled end-of-turn and recovery, one seed per physical history.",
+  "source_commit": "e849ddbf0",
+  "rows": [
+    {
+      "task": "regex-log",
+      "original_turn": 10,
+      "action": "continue",
+      "seed": 42,
+      "position": 19022,
+      "native_target_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": null,
+      "separator": [],
+      "sampled": 0,
+      "visible_sampled_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_action_as_draft": null,
+      "same_action_as_original_retry": null
+    },
+    {
+      "task": "regex-log",
+      "original_turn": 10,
+      "action": "resume",
+      "seed": 42,
+      "position": 19022,
+      "native_target_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "separator": [
+        198,
+        248069,
+        271
+      ],
+      "sampled": 648,
+      "visible_sampled_bytes": 1722,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_action_as_draft": true,
+      "same_action_as_original_retry": false,
+      "same_sampled_ids_as_r1350_preemptive_close_at_same_seed": true
+    },
+    {
+      "task": "build-cython-ext",
+      "original_turn": 19,
+      "action": "continue",
+      "seed": 42,
+      "position": 30913,
+      "native_target_sha256": "1d5353c34aee840af0e5057d3d59d365c5f0188763f7b0f57d35907350d43155",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": null,
+      "separator": [],
+      "sampled": 0,
+      "visible_sampled_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_action_as_draft": null,
+      "same_action_as_original_retry": null
+    },
+    {
+      "task": "build-cython-ext",
+      "original_turn": 19,
+      "action": "resume",
+      "seed": 42,
+      "position": 30913,
+      "native_target_sha256": "1d5353c34aee840af0e5057d3d59d365c5f0188763f7b0f57d35907350d43155",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": "1d5353c34aee840af0e5057d3d59d365c5f0188763f7b0f57d35907350d43155",
+      "separator": [
+        198,
+        248069,
+        271
+      ],
+      "sampled": 201,
+      "visible_sampled_bytes": 649,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 2,
+      "same_action_as_draft": false,
+      "same_action_as_original_retry": false,
+      "same_sampled_ids_as_r1350_preemptive_close_at_same_seed": true
+    },
+    {
+      "task": "build-cython-ext",
+      "original_turn": 25,
+      "action": "continue",
+      "seed": 42,
+      "position": 33927,
+      "native_target_sha256": "eb623cff1efdbe2bc5cc91b3de8a8643c67879b99b8891b4ab7fc074c97e1fd2",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": null,
+      "separator": [],
+      "sampled": 0,
+      "visible_sampled_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_action_as_draft": null,
+      "same_action_as_original_retry": null
+    },
+    {
+      "task": "build-cython-ext",
+      "original_turn": 25,
+      "action": "resume",
+      "seed": 42,
+      "position": 33927,
+      "native_target_sha256": "eb623cff1efdbe2bc5cc91b3de8a8643c67879b99b8891b4ab7fc074c97e1fd2",
+      "observed_original_stop": 248046,
+      "post_resume_target_sha256": "eb623cff1efdbe2bc5cc91b3de8a8643c67879b99b8891b4ab7fc074c97e1fd2",
+      "separator": [
+        198,
+        248069,
+        271
+      ],
+      "sampled": 214,
+      "visible_sampled_bytes": 693,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_action_as_draft": false,
+      "same_action_as_original_retry": false,
+      "same_sampled_ids_as_r1350_preemptive_close_at_same_seed": true
+    }
+  ],
+  "closure": {
+    "strong_sha256": "be1c61c41b4bd67744d3bd28fdd8d0c0b97701026e0f1b71f12a262cde38201b",
+    "release_sha256": "3cdf8b1b3bb5b448bb6e0e7052783f1df7ccf861ab2ae92c9bd8cf529ad5afcb",
+    "released_at": "2026-11-21T22:44:34.644385+00:00",
+    "hashes": 75,
+    "review_sha256": "d9fc019912fcb3a84713fa3d685cd16b143c5c633327a8fa401cf43c95b8277f",
+    "empty_external_scans": 2
+  },
+  "local_review_matches": true,
+  "executed_generated_commands": 0,
+  "scored_tasks": 0,
+  "original_core19_cpu_replay": [
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "requests": 401,
+      "verified_stop_and_budget": 401,
+      "eligible_at_eot": []
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "requests": 547,
+      "verified_stop_and_budget": 547,
+      "eligible_at_eot": [
+        {
+          "task": "regex-log",
+          "job": 148
+        },
+        {
+          "task": "headless-terminal",
+          "job": 179
+        },
+        {
+          "task": "configure-git-webserver",
+          "job": 362
+        },
+        {
+          "task": "build-cython-ext",
+          "job": 391
+        },
+        {
+          "task": "build-cython-ext",
+          "job": 397
+        },
+        {
+          "task": "extract-elf",
+          "job": 456
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "lie.ssm-epilogue-vector-preparation-verification.v1",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/ssm-epilogue-vector-compose.py": "db4e97a3c8a6f653078a927eaa9f34b928b973c609b780ce508953d3899d79d7",
+    "tools/qualification/ssm-epilogue-vector-probe.h": "1d077a875c0b0def3185865cdb381bacf7689046d5e61b24da28ee4ef989b602",
+    "tools/qualification/ssm-epilogue-vector-probe.hip": "bcbddb051698bbf6687a6d7e6c81262e7bc7c040b419ac552fc8bcb275820b37",
+    "tools/qualification/ssm-epilogue-vector-audit.py": "8747eca7187da782193e4d57a74dc23475a3c43cb6e119c02077e8598c471a11",
+    "tools/qualification/test-ssm-epilogue-vector-compose.py": "9ce53c0be4a455f60b4609fc0178975cc37bb11e7786c160870e047e00745c87",
+    "tools/qualification/test-ssm-epilogue-vector-audit.py": "300757f0692167228166823c62e6f60237effec008bfe396eede8a12d2660c9a",
+    "tools/qualification/ssm_epilogue_vector/CMakeLists.txt": "6c5163b93c5a76fb978a2c96b7416642242534499bc2ec9ea0ccb679a16e2ae5",
+    "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py": "738088862bf06ea80cf29ae349245e2f45e66149644997ce26205291c6bccce6",
+    "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/host-tests.py": "84205d35a079095d3518bb27decad6258aba7d38fe88ccb41e1495e072d1cee6",
+    "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/publish.py": "b7cf42ae512ce97a8e50741e880f4b3b0d928ee75149e136bbd592e11135d1c7"
+  },
+  "evidence_sha256": {
+    "intake.py": "738088862bf06ea80cf29ae349245e2f45e66149644997ce26205291c6bccce6",
+    "host-tests.py": "84205d35a079095d3518bb27decad6258aba7d38fe88ccb41e1495e072d1cee6",
+    "compose.stdout": "f8d1feaf4686275e5ff57e9925ae07edf24c55cb901f283a595b65cc0a062beb",
+    "compose.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commands-normal.json": "7b5b8e359fc9268319744e63752844a91cdc36266fb190d8e9482050fde5be31",
+    "composition-tests.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "composition-tests.stderr": "d094b1bd2c8318c96097f80c50da282add5b2972970a77046de8db6c8935f6ca",
+    "projection-ISA.txt": "f7a2b94c3ff3d4c6198390409ed1c05f1db8a1be2a8c5a0a9c4d90128c03bef8",
+    "boundary-ISA.txt": "7129c8d2b2a6f976a27eddc0fc1370b2af10a0d0d0ac3a9e024385749dfa6b37",
+    "compile-qwen_f16_projection-normal.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-qwen_f16_projection-normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-qwen_ssm_component-normal.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-qwen_ssm_component-normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-entry-normal.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-entry-normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-entry-normal.stdout": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+    "run-entry-normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host-normal.json": "ae67ee34776b0d74914f0be7b8a93f0ceaaa9589955dc7664a46d8b87be1f692",
+    "compile-qwen_f16_projection-sanitized.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-qwen_f16_projection-sanitized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commands-sanitized.json": "ec7963f96fa0cc96d0a4fa0f02186344a263871e685c5e03bc89276ab05d96e3",
+    "compile-qwen_ssm_component-sanitized.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-qwen_ssm_component-sanitized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-entry-sanitized.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-entry-sanitized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-entry-sanitized.stdout": "216cf7c15310da6d92e87fcdd5eedb5a852b02449ee0776da08554763db0ed59",
+    "run-entry-sanitized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host-sanitized.json": "c09971e7d79f909b3e5bbe89efc15fd291d1df773c469bb1ad00ca119c17f2ce",
+    "intake.json": "fbf8c143ddf48c3acf1317246cf7dafefee67244c4ce584b2a54e0a6b6aed235",
+    "publish.py": "b7cf42ae512ce97a8e50741e880f4b3b0d928ee75149e136bbd592e11135d1c7",
+    "initial-composition-failure.json": "1e1537fb2572548e5e90fd90413fa25ce8243fd7eebad0eeac1a2b1d55648c0e",
+    "verification-before-publication-log-finalized.json": "9c8d142fec85316e742fb614c30d495a03154769e4d9b75f2914209b4dee6e29",
+    "publication-final-check-initial-failure.json": "d7eadf2302c94bf1d18539f3b72f13ef6c71dbf9332d89532e0503d0707830f2",
+    "intake-thermal/plan.json": "bf25664441f4c3e84677969db6b1b3e7f46e2bb5714c9c2be25f11f1dca28780",
+    "intake-thermal/temperatures.jsonl": "73a576df8544a7d1e11144f6d312bb1ecca18df829ecc1dc234379793e6e451f",
+    "intake-thermal/command.log": "6a595418fc4fca36765b9e834d26ffa9ead116c9cacd760ec232704111e604a4",
+    "intake-thermal/result.json": "fb96ca2f14ca39df972148811bcd315a00f468c267f31cc61a553e660cb56205",
+    "host-normal-thermal/plan.json": "b1844d9bb7a04edb7275ca7da1bf7bfc4030dc55bd81273993c75e39a6095ce8",
+    "host-normal-thermal/temperatures.jsonl": "f4297b5aa68fed0935a2b58dab67772d47738715ccd92c4c366d4d77e92620ef",
+    "host-normal-thermal/command.log": "0283fb9e228ce98df08c5dd1eb29d888e9d8d7a633b93752780dac53369f0e09",
+    "host-normal-thermal/result.json": "5d260c6a7b943b7155f46f848125db03d097b26e6e810555df297330d1c5abcf",
+    "host-sanitized-thermal/plan.json": "287eb3c1e55ee151446f0884e2d40f8a28688c1aea919973002c0cee6c9bbf76",
+    "host-sanitized-thermal/temperatures.jsonl": "4548740f5f03abb10981bf3d77bef5761fa8a448d844347119286b3872a7a6cc",
+    "host-sanitized-thermal/command.log": "6305832c0ee889e73f460b643e8d5de67a94cd7b00768c35fd30a2b45e70aabe",
+    "host-sanitized-thermal/result.json": "a3624fbcd83e6c3d188bbd12e3389cd4772e08c29132ee2b753940ff20316f8c",
+    "intake-r2-thermal/plan.json": "bf25664441f4c3e84677969db6b1b3e7f46e2bb5714c9c2be25f11f1dca28780",
+    "intake-r2-thermal/temperatures.jsonl": "fa2d130ebf88c137dd68e179f0434dd8ae3113fb7316997b28c8fbea2ea89f58",
+    "intake-r2-thermal/command.log": "a5ef878e4d0c8f0c5ee3e06e829ba1247ff95c0ca52bac471b610bdcf566e538",
+    "intake-r2-thermal/result.json": "abdddfbcd75d0b282d71796824bbaf4152a8be07dece603a84585325e128b9d4",
+    "intake-r3-thermal/plan.json": "bf25664441f4c3e84677969db6b1b3e7f46e2bb5714c9c2be25f11f1dca28780",
+    "intake-r3-thermal/temperatures.jsonl": "37ce6bb5b42ece7648ae34a1fd8ec14989c9be54644407b285ce22dbdf97f049",
+    "intake-r3-thermal/command.log": "02e42f19045d8cac6e1396455fe189019460d75005fc4d4169efd591155da11a",
+    "intake-r3-thermal/result.json": "b9c1db1fbd5b948f0790c1884cf1695f9bf00b8d3f9767f0638da28991ac4085",
+    "audit-controls-thermal/plan.json": "3cd0b1f2b60d5b4cee4c5c064e5786e3d690cb34f922dfda2a5fe8690d41b97d",
+    "audit-controls-thermal/temperatures.jsonl": "150c4381d851e39f3f3798e6403f3f7f5483989ec42379c12e1374b7c1a708cf",
+    "audit-controls-thermal/command.log": "7f651a454b7b284efe70fac28605ab5d9c389d39a8b6c9aae1f2193f021e78e2",
+    "audit-controls-thermal/result.json": "749c551f36e548650ba8b125f94beea505d18af526f23e462a9ed27c9d5a94b0"
+  },
+  "selected_SSM_object_and_complete_image_exact": true,
+  "selected_executable_contains_native_image": true,
+  "complete_native_ISA_replayed": true,
+  "native_VGPR": 211,
+  "native_SGPR": 23,
+  "native_LDS_bytes": 49152,
+  "native_scratch_bytes": 0,
+  "source_single_reversible_pragma_edit": true,
+  "complete_entry_normal_and_ASan_UBSan_LSan_pass": true,
+  "programs_run": 2,
+  "valid_calls_per_program": 8,
+  "invalid_input_refusals_per_program": 456,
+  "sticky_failure_checks_per_program": 16,
+  "composition_test_methods": 4,
+  "audit_test_methods": 3,
+  "descriptor_forbidden_single_bit_changes_refused": 438,
+  "thermal": {
+    "intake-r3": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 50.625
+      },
+      "elapsed_s": 1.1067686019814573
+    },
+    "host-normal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/host-tests.py",
+        "normal"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 54.875
+      },
+      "elapsed_s": 1.1300071649893653
+    },
+    "host-sanitized": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/host-tests.py",
+        "sanitized"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 57.375
+      },
+      "elapsed_s": 1.1427355709893163
+    },
+    "audit-controls": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/qualification/test-ssm-epilogue-vector-audit.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 52.125
+      },
+      "elapsed_s": 1.1085679800016806
+    }
+  },
+  "first_composition_failure_retained": true,
+  "initial_intake_failures_retained": 2,
+  "publication_wrapper_records_checked_separately_after_termination": true,
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "numerical_GPU_qualified": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "remaining": [
+    "admitted masked sentinel/candidate HIP build and real CTest",
+    "exact extraction sentinel and candidate code/metadata/descriptor audit",
+    "unchanged complete GPU numerical/FP64/graph/loaded-image reader and matched operator timing",
+    "shared-core normal integration and model comparison only if benefit remains"
+  ]
+}

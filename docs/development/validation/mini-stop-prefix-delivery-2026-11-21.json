@@ -1,0 +1,128 @@
+{
+  "change": "Publish deferred stop-prefix bytes on a separate zero-token EOS step, before retiring the flow.",
+  "validation": {
+    "kind": "host CPU fixtures and replay of existing captures",
+    "before_ctest_exit": 8,
+    "after_ctest_exit": {
+      "normal": 0,
+      "asan_ubsan": 0
+    },
+    "tests_passed_per_build": 7,
+    "new_original_task_runs": 0
+  },
+  "original_mini_cohorts": {
+    "mini-selected-medium-core19-2026-11-19.json": {
+      "source_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+      "counts": {
+        "requests": 230,
+        "request_with_stop_field": 0,
+        "request_with_nonempty_stop": 0,
+        "natural_token_stop": 230
+      },
+      "original_empty_finals": [
+        {
+          "task": "nginx-request-logging",
+          "turn": 3,
+          "reasoning_tokens": 40,
+          "terminal_token": 248046,
+          "request_sha256": "523b4f70ef2cb5b9cbb0347cbe94eda3b32266c858a09bca9f224627b503f077"
+        },
+        {
+          "task": "sqlite-with-gcov",
+          "turn": 8,
+          "reasoning_tokens": 192,
+          "terminal_token": 248046,
+          "request_sha256": "aebc2ccfac319b321e5588fa99c2197a475de14939fc603449bb353f3aeee8bb"
+        },
+        {
+          "task": "build-cython-ext",
+          "turn": 36,
+          "reasoning_tokens": 62,
+          "terminal_token": 248046,
+          "request_sha256": "20cf758c110ead27d75e1fcc386f6c5950da3ce7b130a30f9e8583cd77b4bc6a"
+        }
+      ]
+    },
+    "mini-budget-four-original-tasks-2026-11-21.json": {
+      "source_sha256": "c2380e893eb3ef7ce1a90ba13037b7cf48bf5273b61aa90b0e1aeddbc94777d6",
+      "counts": {
+        "requests": 84,
+        "request_with_stop_field": 0,
+        "request_with_nonempty_stop": 0,
+        "natural_token_stop": 84
+      },
+      "original_empty_finals": []
+    }
+  },
+  "sqlite_turn_8_conditional_lie_distributions": {
+    "source_sha256": "b7b909a6ce99b94593f26557ecc8f0eb52e7c6b32ee6456f42e750e03c99cf43",
+    "forced_original_reasoning_tokens": 192,
+    "conditional_rows": [
+      {
+        "additional_conditional_ids": [],
+        "row_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+        "eligible": 2,
+        "end_turn": 0.12023267419464705,
+        "endoftext": 0,
+        "reasoning_close": 0,
+        "leading": [
+          {
+            "id": 5272,
+            "vocabulary_piece": "\u0120Use",
+            "probability": 0.8797673258053529
+          },
+          {
+            "id": 248046,
+            "vocabulary_piece": "<|im_end|>",
+            "probability": 0.12023267419464705
+          }
+        ]
+      },
+      {
+        "additional_conditional_ids": [
+          5272
+        ],
+        "row_sha256": "b603e390b7b8c9c318cf991f99ba1564fde317da2c65aa1e86e200816576363e",
+        "eligible": 1,
+        "end_turn": 0,
+        "endoftext": 0,
+        "reasoning_close": 0,
+        "leading": [
+          {
+            "id": 1137,
+            "vocabulary_piece": "\u0120--",
+            "probability": 1.0
+          }
+        ]
+      },
+      {
+        "additional_conditional_ids": [
+          5272,
+          1137
+        ],
+        "row_sha256": "999a85dcb5eb2017da9fa22439a2bd077314e45538b792982f67b2da18462fde",
+        "eligible": 1,
+        "end_turn": 0,
+        "endoftext": 0,
+        "reasoning_close": 0,
+        "leading": [
+          {
+            "id": 2251,
+            "vocabulary_piece": "init",
+            "probability": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "The two conditional rows follow the alternative token on the archived SQLite prefix. The eventual answer and reward on that branch were not observed.",
+  "local_sha256": {
+    "evidence/mini-stop-prefix-retirement-20261121/before-core.log": "561726dcdb46afe36b2ad135f4e6f821c146a83d70e0fd9ae5409cbf11441e5f",
+    "evidence/mini-stop-prefix-retirement-20261121/final-normal.log": "268e91bc0712073589074e81e9c9b33e6b699d364242886cdcf8ce1a0e78c58e",
+    "evidence/mini-stop-prefix-retirement-20261121/final-sanitized.log": "48f272b846567b4facf782cb7932379279a62633b9576fbc9efbbe99cdec5cf5",
+    "evidence/mini-stop-prefix-retirement-20261121/cohort.py": "48f71dfd136929f8c148e3965bec0779d19ccb58908dcf837fec05593cdcde0b",
+    "evidence/mini-stop-prefix-retirement-20261121/cohort.json": "e51d240eade0ac14692cd1374b70e07b1e3723c509d591ba5a6f9e4f69210cd6",
+    "evidence/mini-stop-prefix-retirement-20261121/sqlite-continuation.py": "e74ad34654b07925e6f829e8c198f7040fbd72b25bb3ecf0d050ecf06bc200ab",
+    "evidence/mini-stop-prefix-retirement-20261121/sqlite-continuation.json": "970d7085070d172e78dec89f74b7e329176f81b88a3c5d09bb42b92990668fd8"
+  }
+}

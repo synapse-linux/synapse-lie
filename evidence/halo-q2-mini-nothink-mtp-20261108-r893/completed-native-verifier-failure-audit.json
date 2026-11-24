@@ -1,0 +1,319 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "06341cac0adee63cf10564953e6bd1f91722aea57b89944cfdd8ed4d483dffeb",
+  "sent_source_sha256": "f112f13c60603b3d411ac86039e4cf2df687de816fc04e16d80bb961fce88b21",
+  "stderr": "",
+  "observation": {
+    "schema": "lie.original-Mini-completed-verifier-observation.v1",
+    "observed_at": "2026-11-08T11:41:22.106846+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "session_state": "RUNNER-14",
+    "completed_task_snapshot": 13,
+    "completed_tasks_at_end": 13,
+    "native_reward_zero_no_exception_tasks": [
+      {
+        "task": "sqlite-with-gcov",
+        "native_result_sha256": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "original_task_wall_seconds": 493.249061,
+        "original_CLI_exit_code": 0,
+        "executor_outcome": {
+          "allowed_to_continue": true,
+          "classification": "no_failed_executor_call",
+          "original_failed_calls": {
+            "prefill": 0,
+            "decode": 0
+          },
+          "original_cancelled_jobs": 0,
+          "original_cancel_during_decode": 0,
+          "original_cancel_during_prefill": 0,
+          "native_passed": false,
+          "native_exception_type": null,
+          "quality_verdict_changed": false,
+          "counters_rewritten": false,
+          "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+        },
+        "completed_phase_failed_calls": {
+          "prefill": 0,
+          "decode": 0
+        },
+        "scheduler_deltas": {
+          "completed": 14,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0
+        },
+        "recorded_token_loop_deltas": {
+          "episodes": 0,
+          "detected_jobs": 0,
+          "stopped_jobs": 0
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 1674,
+          "mtp_accepted_tokens": 1316
+        },
+        "verifier_report_present": false,
+        "verifier_phase_markers": {
+          "verifier": {
+            "started": true,
+            "finished": true
+          }
+        },
+        "original_task_source_sha256": {
+          "tasks/sqlite-with-gcov/.gitignore": "9a8dd8d9b6c3adb8e9e56328df27deef859a3e98fffc9b8133c8b22207c25953",
+          "tasks/sqlite-with-gcov/README.md": "ba1a1f05c7152b9a4d355382212fa4d8e6829f604fee4b8a4f3aa4a7a603bac6",
+          "tasks/sqlite-with-gcov/environment/Dockerfile": "f4be72b64b710962e5d9d5236716b4823ec72401a5379423039101cc00a73cd6",
+          "tasks/sqlite-with-gcov/environment/vendor/sqlite-fossil-release.tar.gz": "7c02b6cc04dddc2f90e63d43ab8900cb694ba4665f4e4ac877ec724733125229",
+          "tasks/sqlite-with-gcov/environment/vendor/sqlite-fossil-release.tar.gz.sha256": "3574015c694bd2465942ff17731db62293fea6ec7d90f34be09de1445fcdb18a",
+          "tasks/sqlite-with-gcov/instruction.md": "b6ba9acf62292bc2a0bab40d4805b3abceededbb0ccd4477a1ce9ccc42c14dd9",
+          "tasks/sqlite-with-gcov/solution/solve.sh": "e054f4092eb4b2895866a89c4d4e3591dda0fa28bd9d825ca60403f359a8f027",
+          "tasks/sqlite-with-gcov/task.toml": "9a0da96990ee2ecbf4d92682a4c5301a53db45fc6e2d46ac7d45d3b8ee7fe523",
+          "tasks/sqlite-with-gcov/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+          "tasks/sqlite-with-gcov/tests/test_outputs.py": "b165f8504bb93a901451b80c4ea73344b71b6af377ebdabef745fbcdd1d2993b"
+        }
+      },
+      {
+        "task": "sparql-university",
+        "native_result_sha256": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "original_task_wall_seconds": 658.251207,
+        "original_CLI_exit_code": 0,
+        "executor_outcome": {
+          "allowed_to_continue": true,
+          "classification": "no_failed_executor_call",
+          "original_failed_calls": {
+            "prefill": 0,
+            "decode": 0
+          },
+          "original_cancelled_jobs": 0,
+          "original_cancel_during_decode": 0,
+          "original_cancel_during_prefill": 0,
+          "native_passed": false,
+          "native_exception_type": null,
+          "quality_verdict_changed": false,
+          "counters_rewritten": false,
+          "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+        },
+        "completed_phase_failed_calls": {
+          "prefill": 0,
+          "decode": 0
+        },
+        "scheduler_deltas": {
+          "completed": 18,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0
+        },
+        "recorded_token_loop_deltas": {
+          "episodes": 0,
+          "detected_jobs": 0,
+          "stopped_jobs": 0
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 7331,
+          "mtp_accepted_tokens": 6482
+        },
+        "verifier_report_present": false,
+        "verifier_phase_markers": {
+          "verifier": {
+            "started": true,
+            "finished": true
+          }
+        },
+        "original_task_source_sha256": {
+          "tasks/sparql-university/.gitignore": "9a8dd8d9b6c3adb8e9e56328df27deef859a3e98fffc9b8133c8b22207c25953",
+          "tasks/sparql-university/README.md": "947086de0f27f93c2d8700dcba8c3bfc96b289fc62dec6f956d86388dc908d05",
+          "tasks/sparql-university/environment/Dockerfile": "dd0abcd64e90ab16141169bcbf88a8e5f52732f207cb37765d351cc7a48916a9",
+          "tasks/sparql-university/environment/university_graph.ttl": "0b0b1f2c0ee7ea7ddc9382f94ff8181996ffa7be60a1651111c1f57b49e09a85",
+          "tasks/sparql-university/instruction.md": "22eeab47d3b27b06df2627b3c21cfbd579ed7dcc85ebcb7c4b3a241c3c35f449",
+          "tasks/sparql-university/solution/solve.sh": "d17995a8f29c6d656c749271fd28e10d31afee6aa75f40ad28fea1c907f2a791",
+          "tasks/sparql-university/task.toml": "47a6f6dd9ce0fc7631ef607e900fcd039b2d064ea90545645b49c678cddc9585",
+          "tasks/sparql-university/tests/test.sh": "45902b57bd0f1dd6959216bc9943ab27bb349edc7ff557035a1ecc8732e4cc6b",
+          "tasks/sparql-university/tests/test_outputs.py": "ecf15840fc14f1eeff2f3b6317d7f0febc8fa81f688d24e3054205ba13207b39",
+          "tasks/sparql-university/tests/university_graph_test.ttl": "368ce01d32513ee04dfe592784b0c976086e514c1eab9b3165a016ca7b0192cb"
+        }
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "native_result_sha256": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "original_task_wall_seconds": 899.358979,
+        "original_CLI_exit_code": 0,
+        "executor_outcome": {
+          "allowed_to_continue": true,
+          "classification": "no_failed_executor_call",
+          "original_failed_calls": {
+            "prefill": 0,
+            "decode": 0
+          },
+          "original_cancelled_jobs": 0,
+          "original_cancel_during_decode": 0,
+          "original_cancel_during_prefill": 0,
+          "native_passed": false,
+          "native_exception_type": null,
+          "quality_verdict_changed": false,
+          "counters_rewritten": false,
+          "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+        },
+        "completed_phase_failed_calls": {
+          "prefill": 0,
+          "decode": 0
+        },
+        "scheduler_deltas": {
+          "completed": 19,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0
+        },
+        "recorded_token_loop_deltas": {
+          "episodes": 0,
+          "detected_jobs": 0,
+          "stopped_jobs": 0
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 19851,
+          "mtp_accepted_tokens": 17872
+        },
+        "verifier_report_present": false,
+        "verifier_phase_markers": {
+          "verifier": {
+            "started": true,
+            "finished": true
+          }
+        },
+        "original_task_source_sha256": {
+          "tasks/llm-inference-batching-scheduler/.gitignore": "9a8dd8d9b6c3adb8e9e56328df27deef859a3e98fffc9b8133c8b22207c25953",
+          "tasks/llm-inference-batching-scheduler/README.md": "ecc9dd635357c184742cf72fc1e452a8946e207b183fc9a7eebbcf07133b911f",
+          "tasks/llm-inference-batching-scheduler/environment/Dockerfile": "10a6193904ee0022ac098504182989893b196dfc74e626a3ca48534a8eacde48",
+          "tasks/llm-inference-batching-scheduler/environment/task_file/input_data/requests_bucket_1.jsonl": "8b3cf1e2b06074162038064dd2c114abe308acd32cec7d365ee63ee81978f7de",
+          "tasks/llm-inference-batching-scheduler/environment/task_file/input_data/requests_bucket_2.jsonl": "e15e2d4c4d55f875c42a6042610d6282f6c0657c39d3e0d0f087268252525cb5",
+          "tasks/llm-inference-batching-scheduler/environment/task_file/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tasks/llm-inference-batching-scheduler/environment/task_file/scripts/baseline_packer.py": "547d230d5e6d93197803480cb81cab0ec6ac63fcfa0a24b246f549523f216c4e",
+          "tasks/llm-inference-batching-scheduler/environment/task_file/scripts/cost_model.py": "0cf417fd5ff0112defcd46970d37a290c0763c5a9092e91cb3ebb86c3f20e6ce",
+          "tasks/llm-inference-batching-scheduler/instruction.md": "0817374767533fbf51bb93345ee1bba266263c216c6cc55c096e71b4a1d37dfc",
+          "tasks/llm-inference-batching-scheduler/solution/solve.sh": "cb9efb586d76a893c3027e62029e286eb6c7583dc92dbf1840a3adc236a926d7",
+          "tasks/llm-inference-batching-scheduler/task.toml": "52aaac942f917e6a91ff658e0272195bd1cd842d41d71e302414c52603cc588b",
+          "tasks/llm-inference-batching-scheduler/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tasks/llm-inference-batching-scheduler/tests/cost_model_for_tests.py": "d3e810a99d40327fb8317f6512d879c52c6aeebdf5dcdc0c5e117c7df61c9ab9",
+          "tasks/llm-inference-batching-scheduler/tests/test.sh": "005f980332355e2fe143d4ff4aac11828adf070594bbe7055399c238f06953ca",
+          "tasks/llm-inference-batching-scheduler/tests/test_outputs.py": "80b06b7c4ba0db28832b767d48be74bb462d7f5df5798d9cb58c4f1160d96ffa"
+        }
+      },
+      {
+        "task": "configure-git-webserver",
+        "native_result_sha256": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "original_task_wall_seconds": 477.650323,
+        "original_CLI_exit_code": 0,
+        "executor_outcome": {
+          "allowed_to_continue": true,
+          "classification": "no_failed_executor_call",
+          "original_failed_calls": {
+            "prefill": 0,
+            "decode": 0
+          },
+          "original_cancelled_jobs": 0,
+          "original_cancel_during_decode": 0,
+          "original_cancel_during_prefill": 0,
+          "native_passed": false,
+          "native_exception_type": null,
+          "quality_verdict_changed": false,
+          "counters_rewritten": false,
+          "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+        },
+        "completed_phase_failed_calls": {
+          "prefill": 0,
+          "decode": 0
+        },
+        "scheduler_deltas": {
+          "completed": 17,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0
+        },
+        "recorded_token_loop_deltas": {
+          "episodes": 0,
+          "detected_jobs": 0,
+          "stopped_jobs": 0
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 4511,
+          "mtp_accepted_tokens": 3685
+        },
+        "verifier_report_present": false,
+        "verifier_phase_markers": {
+          "verifier": {
+            "started": true,
+            "finished": true
+          }
+        },
+        "original_task_source_sha256": {
+          "tasks/configure-git-webserver/.gitignore": "9a8dd8d9b6c3adb8e9e56328df27deef859a3e98fffc9b8133c8b22207c25953",
+          "tasks/configure-git-webserver/README.md": "d1db8dfb8883e39adf902eced862bfd7bf8240f2fc7eb6364a74d77b09b899b5",
+          "tasks/configure-git-webserver/environment/Dockerfile": "8c87039a43581841b7ef11d80c4ff1a5c5f43011877e167403063d55435aaa19",
+          "tasks/configure-git-webserver/instruction.md": "62151b7371bc364277a3c118bba755334c640fb0cefc7a5af106e6e763cf1d97",
+          "tasks/configure-git-webserver/solution/solve.sh": "921ff9c1dabdbd130e1a6616c24b236b7ba9a1517b3dff4c33fe8c8a129e2e7a",
+          "tasks/configure-git-webserver/task.toml": "ebb40d72f689512cbd90d865d88ef966b6665ab215544f9247b898b7fa94751b",
+          "tasks/configure-git-webserver/tests/test.sh": "afafc3ffdaf911f7a93003c0746f217188099c174e5d3eb7dada17133df15895",
+          "tasks/configure-git-webserver/tests/test_outputs.py": "809bcd8092d412985db64dac24cedc3bfd48a64ce709909d7f1eb3453db1c75b",
+          "tasks/configure-git-webserver/tests/verify.sh": "1c104e90aa0fe48fb1f24de84d35aef571424c3555505c433d19e14d94f8cf69"
+        }
+      }
+    ],
+    "native_exception_tasks_excluded": [
+      {
+        "task": "regex-log",
+        "native_result_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+        "exception_type": "BadRequestError"
+      },
+      {
+        "task": "mailman",
+        "native_result_sha256": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+        "exception_type": "AgentTimeoutError"
+      }
+    ],
+    "native_verifier_totals": {
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0
+    },
+    "all_selected_have_native_verifier_report": false,
+    "read_input_sha256": {
+      "q2/session.json": "fe9cbd5a242977ce7b2ed476629dde99c4ab3e5cb3fa84cadcb1d07f9201dda7",
+      "q2/benchmark/jobs/lie-q2-mini-mtp-r893-11-sqlite-with-gcov/sqlite-with-gcov__CWTUwsY/result.json": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+      "q2/sqlite-with-gcov-before.json": "6efd9d82992172edf217d1bd745f75f01221b8547b6e68d588f44c0b5efc00b9",
+      "q2/sqlite-with-gcov-after.json": "b8ebdd24e9dcefb82771f365df058e3ff12ebc7c7d79aa8292eb6ca1cb1ff4e2",
+      "q2/task-metrics/sqlite-with-gcov-audit.json": "44c8af76f2a76b8842488658eb11c697d352bc1ef729685068930420bf89447d",
+      "q2/benchmark/jobs/lie-q2-mini-mtp-r893-12-sparql-university/sparql-university__YsWqQUa/result.json": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+      "q2/sparql-university-before.json": "b8ebdd24e9dcefb82771f365df058e3ff12ebc7c7d79aa8292eb6ca1cb1ff4e2",
+      "q2/sparql-university-after.json": "7c133f25fa616c3be8def490f6c1856747430c6c52bbb31c2876359b554c08ae",
+      "q2/task-metrics/sparql-university-audit.json": "da6ea4a18b5df8c3a29377e7d50b183264b8abdaf00fb5fc2658e3fa55563a36",
+      "q2/benchmark/jobs/lie-q2-mini-mtp-r893-13-llm-inference-batching-scheduler/llm-inference-batching-scheduler__SzpxH2j/result.json": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+      "q2/llm-inference-batching-scheduler-before.json": "7c133f25fa616c3be8def490f6c1856747430c6c52bbb31c2876359b554c08ae",
+      "q2/llm-inference-batching-scheduler-after.json": "7506b071a58cd544e8e2a0e6db76ae4e708cdb2380ef5c8885bb0881cf03e532",
+      "q2/task-metrics/llm-inference-batching-scheduler-audit.json": "bcf836d031cd00d50776b9c7a1a803ea52f74832302f508f1d4277bd06b6b0da",
+      "q2/benchmark/jobs/lie-q2-mini-mtp-r893-14-configure-git-webserver/configure-git-webserver__DgovP6i/result.json": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+      "q2/configure-git-webserver-before.json": "7506b071a58cd544e8e2a0e6db76ae4e708cdb2380ef5c8885bb0881cf03e532",
+      "q2/configure-git-webserver-after.json": "e7467c3f884a1c086c353e6e2eebb6d73857ef6d8edaed52bdd00a3d131ab155",
+      "q2/task-metrics/configure-git-webserver-audit.json": "2a13e1ae222ebec968a42562a650149c564549a5aa7714ba722397310ed21dad"
+    },
+    "literal_tags_are_not_distinct_failures": true,
+    "quality_verdicts_changed": false,
+    "engine_or_model_root_cause_proven": false,
+    "actual_private_F32_control_used": false,
+    "complete_window_collected": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_or_runtime_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false
+  }
+}

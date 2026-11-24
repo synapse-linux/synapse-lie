@@ -17,7 +17,9 @@ typedef enum {
  /* Diagnostic: exact ordinary HC scale reduction owned by four lanes/wave. */
  LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,
  /* Qualified gfx1151 caller: wave scale only for full 2048-row prefill. */
- LIE_QWEN_HC_COMBINE_F32_HALF_AUTO
+ LIE_QWEN_HC_COMBINE_F32_HALF_AUTO,
+ /* Diagnostic: exact materialized norm plus next three injection parts. */
+ LIE_QWEN_HC_COMBINE_NEXT_INJECT
 } lie_qwen_hc_operation;
 typedef struct {
  uint32_t rows,hidden,streams,inject_parts,used,gate_stride,rank;
@@ -99,6 +101,48 @@ bool lie_qwen_hc_cache_rows_plan_make(uint32_t storage_type, uint32_t rows,
 /* Existing geometry/eligibility only. No allocation, device access, scheduling
  * or precision change. Invalid/index-overflow leaves output unchanged. */
 bool lie_qwen_hc_plan_make(lie_qwen_hc_operation,const lie_qwen_hc_shape *,lie_qwen_hc_plan *);
+/* Diagnostic prefill-only original F16 HC-down/SiLU/narrow chain. Borrowed,
+ * nonoverlapping spans; final activated F32 is still published. No allocation
+ * or default selection. Refusal leaves the output plan unchanged. */
+typedef struct {
+ const void *weights,*input;
+ float *activated;
+ void *half;
+ size_t weight_bytes,input_bytes,activated_bytes,half_bytes;
+ uint32_t rows,m,k,streams;
+} lie_qwen_hc_down_chain_bindings;
+typedef struct { uint32_t grid_x,grid_y,threads; float scale; }
+ lie_qwen_hc_down_chain_plan;
+bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *,
+ lie_qwen_hc_down_chain_plan *);
+/* Private fixed-caller numerical plan: exactly2048rows, original F16 inputs,
+ * both F32/F16 publications. Reuse the full chain span/alias checks. This is
+ * not semantic admission: model owners must also prove ordinary prefill.
+ * Unsupported rows/tails retain the generic chain. Refusal preserves out. */
+bool lie_qwen_hc_down_fixed_surface_plan_make(
+ const lie_qwen_hc_down_chain_bindings *,lie_qwen_hc_down_chain_plan *);
+/* Semantic ordinary-prefill scope is supplied by the owning request/session;
+ * row count alone never admits decode, MTP or batched-session calls. */
+bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *,
+ bool ordinary_prefill);
+/* Unselected half-publication candidate. The owner must supply qualified
+ * ordinary-prefill semantics and report every activated-F32 observer. Only
+ * resolved epilogues that consume the existing half low-rank rows qualify.
+ * This does not allocate, enqueue, publish or enable a model route. */
+bool lie_qwen_hc_down_half_only_eligible(const lie_qwen_hc_projection_request *,
+ bool ordinary_prefill,lie_qwen_hc_epilogue_kind consumer,
+ bool activated_f32_observed);
+
+/* Private model-composition scope. Only the direct single-session owner may
+ * supply batched=false. Original batch paths keep the NULL/default scope. */
+typedef struct {
+ uint32_t prefix,rows,capacity;
+ bool prefill,mtp,speculative,batched,vision,steering,observed;
+} lie_qwen_hc_half_only_scope;
+bool lie_qwen_hc_half_only_model_eligible(
+ const lie_qwen_hc_projection_request *,lie_qwen_hc_epilogue_kind,
+ const lie_qwen_hc_half_only_scope *);
+
 #ifdef __cplusplus
 }
 #endif

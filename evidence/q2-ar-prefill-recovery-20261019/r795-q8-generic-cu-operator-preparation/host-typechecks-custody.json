@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "actual_host_CXX20_typechecks": 2,
+  "actual_commands": [
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GENERIC_Q8_CU_SYMBOL=\"_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj\"",
+        "-isystem",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+        "-Iinclude",
+        "-Itests/hip",
+        "-fsyntax-only",
+        "tools/qualification/q8-generic-cu-gpu.cpp"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GENERIC_Q8_CU_SYMBOL=\"_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj\"",
+        "-isystem",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+        "-Iinclude",
+        "-Itests/hip",
+        "-fsyntax-only",
+        "tools/qualification/capture-loaded-main.cpp"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "exact_remote_SDK_headers": true,
+  "SDK_header_count": 43,
+  "SDK_manifest_sha256": "e41ff3dfde74e30ffc55c88c037d300a30145091dadce9667ae3bdcc956faeec",
+  "candidate_symbol_expected": "_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+  "candidate_symbol_actually_emitted_verified": false,
+  "HIP_device_compile": false,
+  "HIP_link": false,
+  "GPU_API_calls": false,
+  "GPU_numerics": false,
+  "GPU_graphs": false,
+  "performance_measured": false,
+  "local_CMake_CTest": false,
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-gpu.cpp": "3166e140bae8617dcf88e216a49930f6f56ecb38f2a077ed31dc3d7ff156f29b",
+    "tools/qualification/q8-encoded-fixture.h": "58418f8da4b9e8926c714ff0c0eb4f0c17188705a7114d01f1736a6f9faa657d",
+    "tools/qualification/q8-encoded-reference.h": "a700bf94f7255a59209a49ab654d4c34c8b3c5628d306aecaca9fce6b979c9ee",
+    "tools/qualification/q8_generic_cu_component/CMakeLists.txt": "44b5d40f9ff7c2bbdeca4ba6166e42bf8ce143f08782ca209c2a8112db353c5a",
+    "tools/qualification/capture-loaded-main.cpp": "ee54d9171128dedf5946964053ba75546a94f81f0ec2cc791689115c007ee08f",
+    "tests/hip/fixture_resources.hpp": "8db55af6a1ab233b96f1e6a59b7271b66557ea26dfb1d10023b896d91acdcb9c"
+  }
+}

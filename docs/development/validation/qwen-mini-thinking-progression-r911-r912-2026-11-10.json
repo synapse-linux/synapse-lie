@@ -1,0 +1,194 @@
+{
+  "schema": "lie.original-mini-thinking-progression.v1",
+  "task": "mteb-retrieve",
+  "attempts_per_level": 1,
+  "levels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "xhigh_alias_of_high_in_current_Qwen_renderer": true,
+  "manual_reasoning_budget": 0,
+  "same_server_sha256": "8e3d4eadba6bf52b293d930b7d033cf78eb74ed41772941df715a0699fd65129",
+  "same_ROCm10_runtime": true,
+  "same_MTP_auto_KV_context_chunk": true,
+  "original_Mini_Harbor_unchanged": true,
+  "full_Core19_score_replaced": false,
+  "results": [
+    {
+      "level": "low",
+      "native_passed": false,
+      "native_exception": null,
+      "wall_seconds": 855.388878,
+      "native_phase_seconds": {
+        "agent_execution": 330.493998,
+        "verifier": 483.277182,
+        "environment_setup": 7.518181,
+        "agent_setup": 9.759779
+      },
+      "reasoning_tokens": 1513,
+      "accepted_output_tokens": 4375,
+      "model_requests": 9,
+      "backend_failures": 0,
+      "cancelled": 0,
+      "validation_errors": 0,
+      "forced_reasoning_tokens": 0,
+      "token_repeat_episodes": 0,
+      "native_checks": [
+        {
+          "name": "test_outputs.py::test_result_exists",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_data_matches",
+          "status": "failed"
+        }
+      ],
+      "descriptive_task_PP_tps": 1290.340416904909,
+      "descriptive_task_TG_tps": 44.99079070172427,
+      "MTP": {
+        "mtp_drafted_tokens": 3649,
+        "mtp_accepted_tokens": 2920
+      },
+      "plan_sha256": "090270c2ee32de9560d035fac131a78217ad9e54579cd4bafbdd5729b78df919",
+      "collected_hashes": 310,
+      "strong_sha256": "c6f01b2fecbd96e7fe2a4cc05ec84f920a4b507ee464d6ad5ec8a7855033ebde",
+      "release_sha256": "168b432e52b8b9ad40d2b8500d42c0c7cf66b2f5646b6cc686cb6d7b6563756b",
+      "external_sha256": "971bd8f644c62a6663d40e2ccf8adfeb9ca3002ed74b790e3fbdc36124006f15"
+    },
+    {
+      "level": "medium",
+      "native_passed": true,
+      "native_exception": null,
+      "wall_seconds": 947.174441,
+      "native_phase_seconds": {
+        "agent_execution": 430.101047,
+        "verifier": 475.414674,
+        "environment_setup": 7.609753,
+        "agent_setup": 9.849721
+      },
+      "reasoning_tokens": 3725,
+      "accepted_output_tokens": 7526,
+      "model_requests": 13,
+      "backend_failures": 0,
+      "cancelled": 0,
+      "validation_errors": 0,
+      "forced_reasoning_tokens": 0,
+      "token_repeat_episodes": 0,
+      "native_checks": [
+        {
+          "name": "test_outputs.py::test_result_exists",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_data_matches",
+          "status": "passed"
+        }
+      ],
+      "descriptive_task_PP_tps": 1298.533993638757,
+      "descriptive_task_TG_tps": 44.980046231297884,
+      "MTP": {
+        "mtp_drafted_tokens": 6216,
+        "mtp_accepted_tokens": 5007
+      },
+      "plan_sha256": "a4161ec413623d784fa26a34b3b505fb1a953ec866a061fb529cc0933929a174",
+      "collected_hashes": 310,
+      "strong_sha256": "7aaa01ec5497e2f568f155cd34b34a6e804f794294db81a1a21107300988a29d",
+      "release_sha256": "5e9513e617c52d55675b61fd42bf27e99feb39628b012632c9af27a6621fd662",
+      "external_sha256": "b2fbf4ab0df9729517f6603eb0abcc2833fd066755b97fe4c1ea84f4df55954d",
+      "retirement_verified": true,
+      "model_metadata_unchanged": true,
+      "owned_containers_remaining": 0,
+      "owned_process_group_and_KFD_scans_empty": true,
+      "actual_ROCm10_library_mapping_verified": true
+    },
+    {
+      "level": "high",
+      "native_passed": true,
+      "native_exception": null,
+      "wall_seconds": 1270.913073,
+      "native_phase_seconds": {
+        "agent_execution": 752.743418,
+        "verifier": 476.100047,
+        "environment_setup": 7.607001,
+        "agent_setup": 9.836951
+      },
+      "reasoning_tokens": 9307,
+      "accepted_output_tokens": 13641,
+      "model_requests": 18,
+      "backend_failures": 0,
+      "cancelled": 0,
+      "validation_errors": 0,
+      "forced_reasoning_tokens": 0,
+      "token_repeat_episodes": 0,
+      "native_checks": [
+        {
+          "name": "test_outputs.py::test_result_exists",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_data_matches",
+          "status": "passed"
+        }
+      ],
+      "descriptive_task_PP_tps": 1302.069169509976,
+      "descriptive_task_TG_tps": 39.68719167786305,
+      "MTP": {
+        "mtp_drafted_tokens": 10537,
+        "mtp_accepted_tokens": 7815
+      },
+      "plan_sha256": "166fe043e6bd4e37826c8cd19c379a5b5163e4d1e3811b30578faae29cb49053",
+      "collected_hashes": 310,
+      "strong_sha256": "974241ed38e3c4389966f67fc5e4c5e40636a5398b4139ae5bfec8c1e652e84d",
+      "release_sha256": "ea1ba89d36739d1158f7430020968b59c510c2a3a7e3f0a6b0f799fe78ba5d05",
+      "external_sha256": "cf2b71f6aa5de6091d56d668531249bfaa5cacf1f145dd998f7c0fe9f19f5fdf",
+      "retirement_verified": true,
+      "model_metadata_unchanged": true,
+      "owned_containers_remaining": 0,
+      "owned_process_group_and_KFD_scans_empty": true,
+      "actual_ROCm10_library_mapping_verified": true
+    }
+  ],
+  "evidence_sha256": {
+    "low": {
+      "window-plan.json": "090270c2ee32de9560d035fac131a78217ad9e54579cd4bafbdd5729b78df919",
+      "collection-verification.json": "767626899e9fa9441ab10b900a05c88d7ed263b91142a20a0feeb0c7de136f73",
+      "task-summary.json": "e8828332594a4c23d0780bd38b043737f83c255358198278f893f8a43a0800e3"
+    },
+    "medium": {
+      "window-plan.json": "a4161ec413623d784fa26a34b3b505fb1a953ec866a061fb529cc0933929a174",
+      "collection-verification.json": "b66bc57644c74ade22b7b793d22fa4208a48d8fc6cec2f0151d3c1a0a6e7415e",
+      "task-summary.json": "d71a8e39894f5cd19ee48c7a687b3e12aed529120d03e5dd26d37240acdd1e5a"
+    },
+    "high": {
+      "window-plan.json": "166fe043e6bd4e37826c8cd19c379a5b5163e4d1e3811b30578faae29cb49053",
+      "collection-verification.json": "28143d968549e7097078974ecb91bf1a9e39baca0bc1d7b730dc021671d247c7",
+      "task-summary.json": "ea876333e7590e3e04cf7d3305d2c62f7515e993019e91603a84408279cb1216"
+    }
+  },
+  "new_GPU_work": false,
+  "future_grant": false,
+  "limitation": "Single generated attempt per level; different histories and routing are not fixed-work performance measurements or a statistical quality comparison.",
+  "preserved_preparation_failures": {
+    "medium_first_read_only_preflight": "Local sandbox socket restriction before SSH; no remote stage or original trial.",
+    "high_first_read_only_preflight": "Bind EADDRINUSE before freeze/admission/stage; later read-only socket counts empty, then fresh unchanged gates pass. Cause of transient bind was not established.",
+    "automatic_high_advancement": "Stopped after first failed read-only freeze; manual fresh preflight and the sole original high trial follow.",
+    "late_medium_observer": "Refused after scope was already released; final collected native evidence used instead.",
+    "extra_original_task_attempts": 0
+  },
+  "report_reader_sha256": "29c60342d2272785e18b808a9739a9ce5950e03ccaf6e62754f7a06c304e838a",
+  "CPU_scope_controls": {
+    "medium": {
+      "negative_scope_mutations_refused": 9,
+      "host_control_sha256": "6a16be16e6dbf8e781574e5bea7445a21f72859942f899adbde80f72b9880a8a",
+      "independent_progression_binding_sha256": "f075170acbb007a43180ecd9a5373df785d1386cb6883cc80f6b19e8e9c5dac1",
+      "new_product_or_kernel_build": false
+    },
+    "high": {
+      "negative_scope_mutations_refused": 9,
+      "host_control_sha256": "e0883c4fe3f21794dbbf1dd4bbb9899c92012fb76be79d572b4fbcf30ff1a64b",
+      "independent_progression_binding_sha256": "eb615419cee112297b483011dc42d9904a8b31687c1715dcc2f49a6802cf7f11",
+      "new_product_or_kernel_build": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "error": "SyntaxError: expected else after if expression; missing delimiter in else96",
+  "original_source": "test-inventory-initial.py"
+}

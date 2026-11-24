@@ -1,0 +1,9 @@
+{
+  "actual_wrapper_exit_code": 1,
+  "actual_SSH_exit_code": 255,
+  "read_only": true,
+  "new_GPU_work": false,
+  "GPU_restarted": false,
+  "failed_output_bytes": 0,
+  "source_sha256": "50c878639675c48beca2155d5b8fdfea38df16fcbf43c3736d58084842b44a55"
+}

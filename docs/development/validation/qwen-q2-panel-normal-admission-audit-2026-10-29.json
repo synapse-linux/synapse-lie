@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.q2-panel-normal-admission-audit.v1",
+  "passed": true,
+  "evidence_level": "SOURCE_AND_CLOSED_R557_COST_ARITHMETIC_ONLY",
+  "GPU_used": false,
+  "R559_plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+  "R559_inputs_unchanged": true,
+  "normal_default_changed": false,
+  "normal_product_admitted": false,
+  "source_sha256": {
+    "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "include/lie/qwen_matrix.h": "a180d2f420a03a7664b358b9da5bd256f48de16fd03d82ae9d8cdca5299b72f5",
+    "src/models/qwen_kernel_plan.c": "a7eba4c9c8b20959adf729b862ebefe80cff9f2f2f89b5e622f97f84e021b22f",
+    "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+    "adapters/hip/qwen-q2-panel-model.inc": "78a03bc5b1ff4a696213d5210fbef59b75d1cd916f2be3bad1eb1eab3f5224b2",
+    "adapters/hip/qwen-q2-panel-executor.inc": "2ab9553443acd06562a26e4f705820c9df9122154bcb7fd956dc031456000d0c",
+    "src/core_kernel_plan.c": "161e97c07559c3153a30f4b925e0667cb8b8fd6d0e4544a3bdf1395a9c21a2b1",
+    "src/core_observation.c": "d07fdf0a85c4de922ea4feccb118b21328abf74466f5a8797bcc0498c6de6525",
+    "src/core_model_admission.c": "fcdd6b63f953959d1e3a3aded3c41209177af53b75c074d771d4b796e3b785d3",
+    "src/kernel_plan_json.c": "8fb26c8b9bae24c2219214b8231a41247fd8520a0c353f7b5af57f255f9d4b49",
+    "src/http/actuator.c": "3237170b889c1c05c2cb799d2ded64c24340e76746c0e65b847a3047602edc0e",
+    "include/lie/qwen_q2_panel_model.h": "e05150a6e3381170c81b2b88efb03a1c5a785e03184d6c3992cac612da81f5b9",
+    "include/lie/qwen_q2_panel_owner.h": "1d67ccef6ffc5cc095bc7742b5fe97158eae86c69c5878b7c74363107a5b1b02"
+  },
+  "source_facts": {
+    "current_public_provider": "qwen-dense",
+    "current_ABI": 2,
+    "entry_capacity": 128,
+    "current_snapshot_is_dense_observer_only": true,
+    "panel_consumer_actually_bound": true,
+    "panel_success_not_recorded_in_public_kernel_plan": true,
+    "actuator_and_bench_share_core_plan": true,
+    "host_dispatch_is_not_device_launch_proof": true,
+    "static_selection_and_fingerprint_must_not_drift": true
+  },
+  "required_normal_delivery": [
+    "Keep the existing dense observer and its immutable indices; add a bounded C17 routed-panel observation/composition boundary.",
+    "Bind actual original storage, logical and physical shape, experts, policy, context envelope and preparation outcome before core admission.",
+    "Keep static variant/fallback/fingerprint fixed; count only successful host launcher returns, not GPU graph replays.",
+    "Keep panel and native host routes distinguishable; ordinary decode remains native.",
+    "Refuse overflow, stale generation, incompatible bindings and counter regression; keep accepted consumer failure sticky.",
+    "Reuse the shared core JSON/actuator path; do not create an independent HTTP or benchmark-only registry.",
+    "Preserve original numerical images, borrow/graph lifetime, budget fallback and supported-family behavior.",
+    "Require host/sanitizer, linked bench/server and affected original-model gates before changing normal selection."
+  ],
+  "saved_cost_source": {
+    "plan_sha256": "ea19d9eb9039721deba4b553324e474d14cb3a4bc657a0b31cd39be1d2855f7f",
+    "review_sha256": "708d7c5f0344cb5467a7f7fbbe3d651d3f61f1ac403a99b5ec09398f03c75451",
+    "strong_sha256": "059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660",
+    "release_sha256": "fc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9"
+  },
+  "saved_R557_costs": {
+    "samples_per_state": 6,
+    "mirror_bytes": 15854469120,
+    "mean_four_frontier_PP_saved_ns": 44850886.166666664,
+    "mean_four_frontier_total_saved_ns": 53556690.166666664,
+    "mean_one_time_preparation_ns": 439936188.1666667,
+    "preparation_divided_by_PP_saving": 9.808862784379695,
+    "rounded_PP_only_amortization_walks": 10,
+    "mean_load_to_ready_delta_ns": -633717496.666666
+  },
+  "limits": [
+    "R557 is the previous short comparison, not current R559 throughput.",
+    "Preparation/PP ratio is arithmetic on saved means, not measured server request break-even or a forecast.",
+    "Load-to-ready includes other work and variability; its delta is not the isolated panel preparation cost.",
+    "The measured small positive remains retained; this audit does not reject it by magnitude or admit a normal default.",
+    "No source, executable, numerical body, running process or frozen R559 plan was changed.",
+    "Original-model whole-context/AR guards and final R559 retirement remain pending."
+  ],
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

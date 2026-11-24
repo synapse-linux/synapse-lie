@@ -1,0 +1,674 @@
+{
+  "task": "llm-inference-batching-scheduler",
+  "previous": {
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+    "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+    "original_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+    "wall_seconds": 4655.499398,
+    "original_phase_seconds": {
+      "agent_execution": 4584.950318,
+      "environment_setup": 7.461654,
+      "agent_setup": 27.58526,
+      "verifier": 13.760053
+    },
+    "core_seconds": {
+      "prefill": 112.48674886,
+      "decode": 3302.380815971
+    },
+    "core_rates": {
+      "prefill": 1193.4828000681894,
+      "decode": 40.747269166906904
+    },
+    "recorded_terminal_commands": 79,
+    "terminal_wait_seconds_requested": 1014.3,
+    "waits_at_60_second_cap": 13,
+    "generated_tokens": 134563,
+    "reasoning_tokens": 83032,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier_tests": {
+      "test_outputs.py::test_output_files_exist": "passed",
+      "test_outputs.py::test_input_data_integrity": "passed",
+      "test_outputs.py::test_generate_and_schema": "passed",
+      "test_outputs.py::test_solution_shape_feasibility_and_batch_consistency": "passed",
+      "test_outputs.py::test_solution_coverage_no_duplicates": "passed",
+      "test_outputs.py::test_performance_thresholds": "passed"
+    },
+    "agent_calls": 32,
+    "native_rejections": {
+      "INVALID_JSON": 1
+    },
+    "native_warnings": 3,
+    "repeat_episodes": 0,
+    "empty_replies": 0,
+    "forced_turns": [],
+    "turns": [
+      {
+        "turn": 1,
+        "job_id": 32,
+        "output_tokens": 346,
+        "reasoning_tokens": 192,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1921452786,
+        "decode_ns": 8227944935,
+        "finish": 1
+      },
+      {
+        "turn": 2,
+        "job_id": 33,
+        "output_tokens": 1531,
+        "reasoning_tokens": 1172,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3663432115,
+        "decode_ns": 39063416221,
+        "finish": 1
+      },
+      {
+        "turn": 3,
+        "job_id": 34,
+        "output_tokens": 1138,
+        "reasoning_tokens": 455,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2279937576,
+        "decode_ns": 28110718842,
+        "finish": 1
+      },
+      {
+        "turn": 4,
+        "job_id": 35,
+        "output_tokens": 396,
+        "reasoning_tokens": 36,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1614030478,
+        "decode_ns": 9764983963,
+        "finish": 1
+      },
+      {
+        "turn": 5,
+        "job_id": 36,
+        "output_tokens": 413,
+        "reasoning_tokens": 40,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2249685818,
+        "decode_ns": 9346085224,
+        "finish": 1
+      },
+      {
+        "turn": 6,
+        "job_id": 37,
+        "output_tokens": 4879,
+        "reasoning_tokens": 1864,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1295628396,
+        "decode_ns": 115815054621,
+        "finish": 1
+      },
+      {
+        "turn": 7,
+        "job_id": 38,
+        "output_tokens": 4915,
+        "reasoning_tokens": 3287,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 6816395526,
+        "decode_ns": 121075164049,
+        "finish": 1
+      },
+      {
+        "turn": 8,
+        "job_id": 39,
+        "output_tokens": 5568,
+        "reasoning_tokens": 3339,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 5048023366,
+        "decode_ns": 135684111046,
+        "finish": 1
+      },
+      {
+        "turn": 9,
+        "job_id": 40,
+        "output_tokens": 5171,
+        "reasoning_tokens": 4236,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4702146414,
+        "decode_ns": 134216779773,
+        "finish": 1
+      },
+      {
+        "turn": 10,
+        "job_id": 41,
+        "output_tokens": 6433,
+        "reasoning_tokens": 4545,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3031601993,
+        "decode_ns": 162584820092,
+        "finish": 1
+      },
+      {
+        "turn": 11,
+        "job_id": 42,
+        "output_tokens": 3284,
+        "reasoning_tokens": 392,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 5094815337,
+        "decode_ns": 74741811508,
+        "finish": 1
+      },
+      {
+        "turn": 12,
+        "job_id": 43,
+        "output_tokens": 5440,
+        "reasoning_tokens": 2413,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3920783211,
+        "decode_ns": 128608305446,
+        "finish": 1
+      },
+      {
+        "turn": 13,
+        "job_id": 44,
+        "output_tokens": 210,
+        "reasoning_tokens": 36,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3020171896,
+        "decode_ns": 5224836054,
+        "finish": 1
+      },
+      {
+        "turn": 14,
+        "job_id": 45,
+        "output_tokens": 230,
+        "reasoning_tokens": 31,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1629953995,
+        "decode_ns": 5877589056,
+        "finish": 1
+      },
+      {
+        "turn": 15,
+        "job_id": 46,
+        "output_tokens": 1078,
+        "reasoning_tokens": 802,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2252665648,
+        "decode_ns": 27647815136,
+        "finish": 1
+      },
+      {
+        "turn": 16,
+        "job_id": 47,
+        "output_tokens": 3053,
+        "reasoning_tokens": 375,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3887997240,
+        "decode_ns": 70271658867,
+        "finish": 1
+      },
+      {
+        "turn": 17,
+        "job_id": 48,
+        "output_tokens": 2938,
+        "reasoning_tokens": 81,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4744671732,
+        "decode_ns": 63382307572,
+        "finish": 1
+      },
+      {
+        "turn": 18,
+        "job_id": 49,
+        "output_tokens": 5973,
+        "reasoning_tokens": 3314,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4331438755,
+        "decode_ns": 148723025929,
+        "finish": 1
+      },
+      {
+        "turn": 19,
+        "job_id": 50,
+        "output_tokens": 10658,
+        "reasoning_tokens": 7663,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4747964839,
+        "decode_ns": 270030087155,
+        "finish": 1
+      },
+      {
+        "turn": 20,
+        "job_id": 51,
+        "output_tokens": 2479,
+        "reasoning_tokens": 99,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4471840241,
+        "decode_ns": 52309764590,
+        "finish": 1
+      },
+      {
+        "turn": 21,
+        "job_id": 52,
+        "output_tokens": 13301,
+        "reasoning_tokens": 11094,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3980279033,
+        "decode_ns": 335395003317,
+        "finish": 1
+      },
+      {
+        "turn": 22,
+        "job_id": 53,
+        "output_tokens": 8125,
+        "reasoning_tokens": 5645,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4779124567,
+        "decode_ns": 204776724834,
+        "finish": 1
+      },
+      {
+        "turn": 23,
+        "job_id": 54,
+        "output_tokens": 2560,
+        "reasoning_tokens": 291,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4285025781,
+        "decode_ns": 55883458018,
+        "finish": 1
+      },
+      {
+        "turn": 24,
+        "job_id": 55,
+        "output_tokens": 17013,
+        "reasoning_tokens": 14740,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3389644144,
+        "decode_ns": 424720659239,
+        "finish": 1
+      },
+      {
+        "turn": 25,
+        "job_id": 56,
+        "output_tokens": 13390,
+        "reasoning_tokens": 11071,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4618657560,
+        "decode_ns": 341930345327,
+        "finish": 1
+      },
+      {
+        "turn": 26,
+        "job_id": 57,
+        "output_tokens": 4948,
+        "reasoning_tokens": 2652,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 5339000397,
+        "decode_ns": 119041741251,
+        "finish": 1
+      },
+      {
+        "turn": 27,
+        "job_id": 58,
+        "output_tokens": 4032,
+        "reasoning_tokens": 1634,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3227399645,
+        "decode_ns": 94031853100,
+        "finish": 1
+      },
+      {
+        "turn": 28,
+        "job_id": 59,
+        "output_tokens": 1214,
+        "reasoning_tokens": 576,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4403822441,
+        "decode_ns": 28093889008,
+        "finish": 1
+      },
+      {
+        "turn": 29,
+        "job_id": 60,
+        "output_tokens": 2111,
+        "reasoning_tokens": 573,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2395817346,
+        "decode_ns": 48556854938,
+        "finish": 1
+      },
+      {
+        "turn": 30,
+        "job_id": 61,
+        "output_tokens": 839,
+        "reasoning_tokens": 16,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1996721118,
+        "decode_ns": 18795608713,
+        "finish": 1
+      },
+      {
+        "turn": 31,
+        "job_id": 62,
+        "output_tokens": 507,
+        "reasoning_tokens": 147,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1482560616,
+        "decode_ns": 11362418313,
+        "finish": 1
+      },
+      {
+        "turn": 32,
+        "job_id": 63,
+        "output_tokens": 390,
+        "reasoning_tokens": 221,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1864058850,
+        "decode_ns": 9085979834,
+        "finish": 1
+      }
+    ],
+    "original_external_exit": 1,
+    "receipts": {
+      "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf",
+      "external_passed": true,
+      "artifact_hashes_verified": 850
+    }
+  },
+  "budget8192": {
+    "scope": "halo-q2-mini-scheduler-budget8192-20261120-r1285",
+    "receipt_sha256": "857ee5097eae42ef83142448ecaf1e6eed06ed2998d535fc8c46f10def2ec3e6",
+    "original_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+    "wall_seconds": 1518.768369,
+    "original_phase_seconds": {
+      "agent_execution": 1450.682767,
+      "environment_setup": 7.662445,
+      "agent_setup": 26.424282,
+      "verifier": 12.424576
+    },
+    "core_seconds": {
+      "prefill": 48.967464739,
+      "decode": 1164.945045602
+    },
+    "core_rates": {
+      "prefill": 1183.0712557568909,
+      "decode": 41.00279251826537
+    },
+    "recorded_terminal_commands": 33,
+    "terminal_wait_seconds_requested": 148.7,
+    "waits_at_60_second_cap": 0,
+    "generated_tokens": 47766,
+    "reasoning_tokens": 32947,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier_tests": {
+      "test_outputs.py::test_output_files_exist": "passed",
+      "test_outputs.py::test_input_data_integrity": "passed",
+      "test_outputs.py::test_generate_and_schema": "passed",
+      "test_outputs.py::test_solution_shape_feasibility_and_batch_consistency": "passed",
+      "test_outputs.py::test_solution_coverage_no_duplicates": "passed",
+      "test_outputs.py::test_performance_thresholds": "passed"
+    },
+    "agent_calls": 20,
+    "native_rejections": {},
+    "native_warnings": 1,
+    "repeat_episodes": 0,
+    "empty_replies": 0,
+    "forced_turns": [
+      13
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "job_id": 5,
+        "output_tokens": 339,
+        "reasoning_tokens": 78,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1732127745,
+        "decode_ns": 7866008702,
+        "finish": 1
+      },
+      {
+        "turn": 2,
+        "job_id": 6,
+        "output_tokens": 190,
+        "reasoning_tokens": 18,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2326760352,
+        "decode_ns": 4541639906,
+        "finish": 1
+      },
+      {
+        "turn": 3,
+        "job_id": 7,
+        "output_tokens": 2682,
+        "reasoning_tokens": 2473,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2803556232,
+        "decode_ns": 68824250787,
+        "finish": 1
+      },
+      {
+        "turn": 4,
+        "job_id": 8,
+        "output_tokens": 1949,
+        "reasoning_tokens": 1548,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2451751328,
+        "decode_ns": 51265786180,
+        "finish": 1
+      },
+      {
+        "turn": 5,
+        "job_id": 9,
+        "output_tokens": 455,
+        "reasoning_tokens": 23,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1323382953,
+        "decode_ns": 10030981416,
+        "finish": 1
+      },
+      {
+        "turn": 6,
+        "job_id": 10,
+        "output_tokens": 91,
+        "reasoning_tokens": 1,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1935878160,
+        "decode_ns": 2509682652,
+        "finish": 1
+      },
+      {
+        "turn": 7,
+        "job_id": 11,
+        "output_tokens": 524,
+        "reasoning_tokens": 19,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 498139266,
+        "decode_ns": 11131099997,
+        "finish": 1
+      },
+      {
+        "turn": 8,
+        "job_id": 12,
+        "output_tokens": 5811,
+        "reasoning_tokens": 3529,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1630012658,
+        "decode_ns": 141124152043,
+        "finish": 1
+      },
+      {
+        "turn": 9,
+        "job_id": 13,
+        "output_tokens": 6902,
+        "reasoning_tokens": 6193,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 5916385532,
+        "decode_ns": 174978600986,
+        "finish": 1
+      },
+      {
+        "turn": 10,
+        "job_id": 14,
+        "output_tokens": 1319,
+        "reasoning_tokens": 957,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2247698443,
+        "decode_ns": 30891784778,
+        "finish": 1
+      },
+      {
+        "turn": 11,
+        "job_id": 15,
+        "output_tokens": 3332,
+        "reasoning_tokens": 1623,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1120847255,
+        "decode_ns": 82111976196,
+        "finish": 1
+      },
+      {
+        "turn": 12,
+        "job_id": 16,
+        "output_tokens": 1408,
+        "reasoning_tokens": 246,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3789547961,
+        "decode_ns": 32103377492,
+        "finish": 1
+      },
+      {
+        "turn": 13,
+        "job_id": 17,
+        "output_tokens": 9552,
+        "reasoning_tokens": 8191,
+        "forced_reasoning_tokens": 3,
+        "prefill_ns": 3118627183,
+        "decode_ns": 236733138529,
+        "finish": 1
+      },
+      {
+        "turn": 14,
+        "job_id": 18,
+        "output_tokens": 7580,
+        "reasoning_tokens": 6293,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 4323934000,
+        "decode_ns": 184364543742,
+        "finish": 1
+      },
+      {
+        "turn": 15,
+        "job_id": 19,
+        "output_tokens": 2138,
+        "reasoning_tokens": 507,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3974927116,
+        "decode_ns": 46224839746,
+        "finish": 1
+      },
+      {
+        "turn": 16,
+        "job_id": 20,
+        "output_tokens": 460,
+        "reasoning_tokens": 248,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3470957357,
+        "decode_ns": 10441059916,
+        "finish": 1
+      },
+      {
+        "turn": 17,
+        "job_id": 21,
+        "output_tokens": 1651,
+        "reasoning_tokens": 715,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 908883092,
+        "decode_ns": 38395059359,
+        "finish": 1
+      },
+      {
+        "turn": 18,
+        "job_id": 22,
+        "output_tokens": 680,
+        "reasoning_tokens": 23,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2367011409,
+        "decode_ns": 15165379146,
+        "finish": 1
+      },
+      {
+        "turn": 19,
+        "job_id": 23,
+        "output_tokens": 566,
+        "reasoning_tokens": 218,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 2104180970,
+        "decode_ns": 12467786382,
+        "finish": 1
+      },
+      {
+        "turn": 20,
+        "job_id": 24,
+        "output_tokens": 137,
+        "reasoning_tokens": 44,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 922855727,
+        "decode_ns": 3773897647,
+        "finish": 1
+      }
+    ],
+    "original_external_exit": 1,
+    "receipts": {
+      "plan_sha256": "da8d89f58125eaef7cd8ab8c959efb5976565ef2d8d125bb76ec40ef08000258",
+      "strong_sha256": "93e9024cfc837c63e17d8da3aa43a116ed09a2a8416b320d93b6f3406da49444",
+      "release_sha256": "8a25788996c7bdbf1095b2096d9a9a1b4d63e8048c10626c9273f63cbbbcc91b",
+      "external_passed": true,
+      "artifact_hashes_verified": 408
+    },
+    "warning_detail": "Harbor forwarded missing command-terminating newlines for commands 1 and 3 in one reply."
+  },
+  "first_physical_ids": {
+    "prompt": {
+      "control_length": 1993,
+      "candidate_length": 1996,
+      "shared_prefix": 1975,
+      "identical": false
+    },
+    "output": {
+      "control_length": 346,
+      "candidate_length": 339,
+      "shared_prefix": 10,
+      "identical": false
+    }
+  },
+  "original_Harbor_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "published_gufo": {
+    "passed": true,
+    "wall_seconds": 7339.84,
+    "transcript_sha256": "b2e20bc4c62d68d6387f3ab66b60c588b1f37540002c6e91b3ce8ca61edbf4bc"
+  },
+  "wall_difference_seconds": -3136.731029,
+  "notes": [
+    "Single trial per setting. The machine rebooted between the two trials.",
+    "The selected-medium control ran after other tasks. The budgeted repeat ran as a single task.",
+    "Gufo uses a different quantization and its published first prompt length matches xhigh."
+  ],
+  "post_release": {
+    "first_external_exit": 1,
+    "ports_initially_free": {
+      "19880": false,
+      "8000": false
+    },
+    "later_external_exit": 0,
+    "ports_later_free": {
+      "19880": true,
+      "8000": true
+    },
+    "archive_sha256": "9dd12afe469599ef0400c0e2840336efdaf703eb6b6fa0982a12271bc63b6b26"
+  }
+}

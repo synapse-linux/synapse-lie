@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "source_members": 593,
+  "archive_bytes": 3135839,
+  "archive_sha256": "89cbd5a7c22820b337512fe80e915df1f1438818c2f0db0ce425dc764f500b10",
+  "manifest_sha256": "7474c397f62c01496d4a3e0d2ede58af563a2ba6414c9ad2d758a4467809216b",
+  "model_payload_included": false,
+  "GPU_used": false,
+  "new_numerical_compilation": false,
+  "imported_numerical_objects": 2,
+  "imported_numerical_test_executables": 6,
+  "imported_compiler_bitcode_modules": 4,
+  "original_failure_preserved": true,
+  "planned_actual_CTests": 15,
+  "reused_input_provenance": {
+    "original_scope_failed": true,
+    "compiled_objects_verified": true,
+    "original_plan_sha256": "77655f90106890f2d05f0009604289e9459df1b160ceade92f2bcdb6b7200b57",
+    "original_strong_sha256": "395055f83101a41cfa576f421b6af7fef640462fd2f1d79aee443950d5ff310a",
+    "original_release_sha256": "31983debda10c07dfaecc68127768bad636b3ccf36d2dcd4c865840a90546baa",
+    "only_source_change": "Ninja audit stamp outside exclusively created audit directory",
+    "numerical_kernel_and_CPU_test_source_unchanged": true,
+    "imports": {
+      "inputs/control.o": {
+        "sha256": "041ce987b120740051abfa1ac4f976113d945c4fcb26ce097ad98f5036d9066c",
+        "bytes": 151168,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe.hip.o"
+      },
+      "inputs/candidate.o": {
+        "sha256": "7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8",
+        "bytes": 151632,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_hint_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-weight-cache-hint-probe.hip.o"
+      },
+      "inputs/numerical-tests/q8-weight-hint-entry-normal": {
+        "sha256": "9c624563819806deaddd4b50709f699530e7e70697daf6df47650aae35b3972f",
+        "bytes": 15832,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-entry-normal"
+      },
+      "inputs/numerical-tests/q8-weight-hint-entry-sanitized": {
+        "sha256": "de66184b52df6eeb3166d1340e8a191e1fd9e5ae55eaf39a59bb20c03bc13f20",
+        "bytes": 3428104,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-entry-sanitized"
+      },
+      "inputs/numerical-tests/q8-weight-hint-loads-0-normal": {
+        "sha256": "b2d367d9acc169f0caf1e36832bf5114b2403347c89cedbc1d32633a98d7d0aa",
+        "bytes": 7632,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-loads-0-normal"
+      },
+      "inputs/numerical-tests/q8-weight-hint-loads-0-sanitized": {
+        "sha256": "fe1ca8d8c1f0605d1518d289d90ab4b823478c88fe0bf9c726be0689e7a6ecab",
+        "bytes": 3370304,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-loads-0-sanitized"
+      },
+      "inputs/numerical-tests/q8-weight-hint-loads-1-normal": {
+        "sha256": "c66471bc926b9b393a01843ad3641861d2a01ef14b986d031c184f8f0e5b17a9",
+        "bytes": 7648,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-loads-1-normal"
+      },
+      "inputs/numerical-tests/q8-weight-hint-loads-1-sanitized": {
+        "sha256": "e9511a60f139a684dcd3dd57d20496d725634f5adf7e508de7ba007f256856fa",
+        "bytes": 3369920,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/q8-weight-hint-loads-1-sanitized"
+      },
+      "inputs/original-numerical-compile-commands.json": {
+        "sha256": "b6a1e5e3f936a217b67eb972619c0aa29e99c2e106d88055c171f451abe17146",
+        "bytes": 20177,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/compile_commands.json"
+      },
+      "inputs/bitcode/module-000.bc": {
+        "sha256": "187100a9d8c407cb193eff2cffec4e2c27a85dcaa47129ec21a04b12074d34c2",
+        "bytes": 115684,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe-hip-amdgcn-amd-amdhsa-gfx1151.bc"
+      },
+      "inputs/bitcode/module-001.bc": {
+        "sha256": "647f7df2931de7abbc0d433c77c231f736e8f9dd3ad44562500d9a1ab4949486",
+        "bytes": 149708,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe-host-x86_64-pc-linux-gnu.bc"
+      },
+      "inputs/bitcode/module-002.bc": {
+        "sha256": "a3c4c4d853818a9ae675de89f2fdbd425da1f1aa31fbd35d4298a31c37d803db",
+        "bytes": 118040,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_hint_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-weight-cache-hint-probe-hip-amdgcn-amd-amdhsa-gfx1151.bc"
+      },
+      "inputs/bitcode/module-003.bc": {
+        "sha256": "de09573fc0eadff942b03a749fd46ad54866e31f86ad42aa671101995dd16415",
+        "bytes": 150188,
+        "original_scope": "lie-q8-weight-cache-hint-build-20261107-r858",
+        "original_path": "workspace/build/numerical/CMakeFiles/q8_weight_hint_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-weight-cache-hint-probe-host-x86_64-pc-linux-gnu.bc"
+      }
+    },
+    "actual_original_numerical_HIP_units": 2,
+    "new_numerical_compilation": false,
+    "GPU_used": false
+  }
+}

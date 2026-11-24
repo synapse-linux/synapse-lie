@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-deferred-surface.json",
+    "third_party/gufo/qwen-hc-mix-parallel.json"
+  ],
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "source_sha256": {
+    "tools/qualification/hc-deferred-surface-probe.h": "c6359c0f3c7026893bffa6415f6e7e90f618999f39c047383fc4d47af1b9a5e3",
+    "tools/qualification/hc-deferred-surface-probe.hip": "1a4e6a3b53b93d74d8243f44cf8196afabe4d0bf02bef227da17f9206a8eda69",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "d8c3ce0fcf28ab6cfaca8bca88e227c3d7898660e9c26859d6e2718291e3079e",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "3147bc41f2175f68b2d692382abe199a33539de06283e2d03c3fe5e50eb0f368",
+    "tools/qualification/hc-mix-fixture.hpp": "a5a2fb651b74a08d387f4168fbeaa4a80cde8325167dc748de2c01dd9201f7b5",
+    "tools/qualification/hc-mix-parallel-gpu.cpp": "f60af1ea4f2d9d23db529c8223855aa7ef6eb579db28f49821180f70969a473e",
+    "tools/qualification/hc-deferred-surface-gpu.cpp": "067d4eabfc8dd0b4a0777b60efb7a52de471c1e7d58de567b8a8b6a5ae4c4d0e",
+    "tools/qualification/hc-deferred-surface-graph.h": "c28f03fd46ba06688484860be0ac5f6e6b3c670cc1982577d67bd0ca13e7c76a",
+    "tools/qualification/test-hc-deferred-surface-graph.c": "feff58bff2e990e32b8871a821b700e14f8fb308fe001b2eca6463c36675be74",
+    "tools/qualification/review-hc-deferred-surface.py": "44c2c789b7cd0cc1b0bd5a614a5c6273fe7df84f48394f5cc69c8f2a595a8d43",
+    "tools/qualification/test-hc-deferred-surface-review.py": "136efe3b44eb30459ae232077ed00b38b000f022846091d57d691eeb622174f9",
+    "tools/qualification/hc_deferred_surface_component/CMakeLists.txt": "31aa3c15ab03fea3bcd1de3520a33cdc0d9f922b12428769d8f4195c2d12a5c2",
+    "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "original_oracle_unchanged": true,
+  "numerical_objects_recompiled": false,
+  "fixture": {
+    "path": "build/q2-hc-deferred-surface-qualifier-r529/lie-hc-deferred-surface-qualify",
+    "sha256": "ebc28a14f36aa18f6949a860a090e17abd8736578b7f3afd75aed5f1c267cd09"
+  },
+  "GPU_used": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-surface-qualifier-2026-10-28.json",
+  "qualification_record_sha256": "ad3d463239e1c743c8096faaa1e88a293507aa3d1d3f41c608333c541cca1878"
+}

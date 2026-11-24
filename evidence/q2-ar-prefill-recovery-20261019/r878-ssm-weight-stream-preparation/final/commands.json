@@ -1,0 +1,317 @@
+[
+  {
+    "name": "compose-CLI",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/CLI-generated"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "compose-CLI-identical-reconfigure",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/CLI-generated"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "compose-CLI-refuse-stale-source",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/CLI-generated"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "name": "qwen_f16_projection-normal",
+    "argv": [
+      "clang",
+      "-std=c17",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_f16_projection-normal.o"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "qwen_ssm_component-normal",
+    "argv": [
+      "clang",
+      "-std=c17",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_ssm_component-normal.o"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "entry-build-normal",
+    "argv": [
+      "clang++",
+      "-std=c++20",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/test-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_f16_projection-normal.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_ssm_component-normal.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/entry-normal"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "entry-execute-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/entry-normal"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "qwen_f16_projection-sanitized",
+    "argv": [
+      "clang",
+      "-std=c17",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_f16_projection-sanitized.o"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "qwen_ssm_component-sanitized",
+    "argv": [
+      "clang",
+      "-std=c17",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_ssm_component-sanitized.o"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "entry-build-sanitized",
+    "argv": [
+      "clang++",
+      "-std=c++20",
+      "-O1",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/test-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_f16_projection-sanitized.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/qwen_ssm_component-sanitized.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/entry-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "entry-execute-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/entry-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "compiler-version",
+    "argv": [
+      "clang++",
+      "--version"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "load-assembly",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/loads.s"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "load-IR",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-S",
+      "-emit-llvm",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/final/loads.ll"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "refuse-aux-1",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-fsyntax-only",
+      "-DLIE_SSM_STREAM_TEST_AUX=1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "name": "refuse-aux-4",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-fsyntax-only",
+      "-DLIE_SSM_STREAM_TEST_AUX=4",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "name": "refuse-aux-6",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-fsyntax-only",
+      "-DLIE_SSM_STREAM_TEST_AUX=6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "name": "refuse-other-target",
+    "argv": [
+      "clang++",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-mno-wavefrontsize64",
+      "-mno-cumode",
+      "-nogpulib",
+      "-ffreestanding",
+      "-std=c++20",
+      "-O3",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-mcpu=gfx1100",
+      "-fsyntax-only",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  }
+]

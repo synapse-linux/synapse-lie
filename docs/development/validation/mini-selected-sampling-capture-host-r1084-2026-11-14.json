@@ -1,0 +1,117 @@
+{
+  "schema": "synapse-lie.selected-sampling-diagnostic-HOST.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "SYNTHETIC-HOST-C17-NOT-INFERENCE",
+  "source_tree_parent_commit": "75e082b3ad089c0354636ab0f1be9c2fc80a541c",
+  "scope": "One explicit selected-token diagnostic block; original R1081 server/task unchanged.",
+  "API": {
+    "additive": true,
+    "public_structure_ABIs_unchanged": true,
+    "callback_ABI_unchanged": true,
+    "wire_version_unchanged": true,
+    "full_mode_golden_files": 16,
+    "byte_identical": true,
+    "selected_full_inference_coverage": false,
+    "selected_token_limit": 16,
+    "source_callback_limit": 4194304,
+    "selected_rows_limited_separately": true,
+    "typed_close_separate": true,
+    "default_enabled": false
+  },
+  "controls": [
+    "selected/full raw rows, NaN payloads, RNG and borrowed histories agree",
+    "interleaved selected/nonselected jobs and immutable selection copy",
+    "proposal, verification and deferred flags preserved",
+    "valid empty selection is not inference evidence",
+    "source cap, selected byte/record cap, invalid and missed callbacks fail",
+    "wrong close API refuses without consuming writer or modifying result",
+    "policy/trace short write, EINTR, fsync/close failures remain real failures",
+    "private exclusive creation, symlink/hardlink/FIFO/duplicate JSON refusals",
+    "single policy read binds the same bytes for selection and close checks",
+    "actual synthetic core/HTTP output/counts equal off/full/selected",
+    "full incomplete exit remains nonzero, real selected failure remains nonzero",
+    "final I/O requires successful actual server exit and hash-bound close log",
+    "CLI duplicate/invalid/overflow/excess selection and HTTP configuration rejected"
+  ],
+  "preserved_intermediate_failures": [
+    {
+      "actual_exit_code": 2,
+      "cause": "C17 help string exceeded portable literal size; split into a separate puts."
+    },
+    {
+      "actual_exit_code": 8,
+      "cause": "Sandbox denied private loopback socket before fixture startup; native run passed."
+    }
+  ],
+  "checks": [
+    {
+      "phase": "normal",
+      "actual_exit_code": 0,
+      "focused_CTests": 4,
+      "ASan_UBSan_default_LSan": false,
+      "peak_HOST_C": 89.375
+    },
+    {
+      "phase": "sanitized",
+      "actual_exit_code": 0,
+      "focused_CTests": 4,
+      "ASan_UBSan_default_LSan": true,
+      "peak_HOST_C": 89.375
+    }
+  ],
+  "source_sha256": {
+    "src/sampling_trace.c": "1efb62144d79e7ae9a31af2ee627326eb76b634c3d7643a9890f551cd1076ce4",
+    "include/lie/sampling_trace.h": "c477ddc977bf756ad00a8ebb0cfb1c766151be6bfe8d458ba5c18e9b61d756bb",
+    "src/server.c": "322679badc9f0da42f9cf7e323b0647d2adeb0cf9306c98fd8a4fd7b6ebf825e",
+    "src/http/server_options.c": "ca485d5a22f4ca6758380e03d3b80c459c5ae4d604d39239c0d0cb005222684f",
+    "src/http/server_options.h": "baf54a8ba4ef116184e83dc8d50fb748cf1bf9448c658e4a49318d1dd8e20708",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "tests/test_sampling_trace.c": "33054bd24f6a6b2357612286078a666fb75ab7ad96424e98549318f45d3ce3ac",
+    "tests/test_sampling_trace.py": "1dad02e21ec41aff9ff5dcac24797321182a9827a7f02a7aae19fb20a24962c3",
+    "tests/test_sampling_trace_http.py": "bfe2c9b7f771078b827b16f2b64fd76cc5bdbdbf03ba5065a91a076b80a189e8"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-selected-sampling-capture-20261114-r1084/DESIGN.md": "878b5e9f8c16c57b379ac0f08a0d64211ecb4236d891332682abde9b1495a6b3",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/check.py": "a456eea49a25333213fb8a3a961b4081073d247b6d67fefe8e2353e8c7f00161",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/record.py": "4fc454c3359855fd6ed68d8270e8e538ccaa70acf2587b9fa4a8cbf1047717e6",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/full-wire-golden.json": "f8eee859743a3fab8a3f37725347308990742347f3231f162512aff893e439d4",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-normal-commands.json": "fcf8ad851b8300a5b11a08af04fe049dcd28c60964d1b3ca047956a66b523611",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-normal-native-thermal/result.json": "78761515713176ffe6846c0f8727c0f134332aae0f468a6dcc8f8cab7b2438db",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-normal-native-thermal/plan.json": "9e8f2066e79f75bcc533171f72edd6866f5fd291b0b2435b2a68db6508658547",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-normal-native-thermal/command.log": "12d1c149497cc9ae3c84cf5b99351f9055d0ff0a247410980102ebb207684205",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-sanitized-commands.json": "4059d7a64031239c781bf938cc9efc406dcccfa76584a4588cdddc110094a359",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-sanitized-native-thermal/result.json": "2db6ca7789e0ba4a9b2901ba7e8a02c97e85136a3b8f0a786f87476a4b29fcea",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-sanitized-native-thermal/plan.json": "6aa6441aba72ffe2228ebc462b92d5079235de8bfccd719286a51e2d9f4ce322",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/final-sanitized-native-thermal/command.log": "76b047c4875dde051184cfc59a54a26f8b59fd31936b7abf7bb1edfce431edc9",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-commands.json": "0e8ee1fa53451f76e543e4545a5bfb4502ef218a19aea851d9d4477b77d2e6fb",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-native-thermal/result.json": "44852b1ce08e9681bdb897decbc3afddb3ce584c7d80e89a59a2e796c8ee3ce0",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-native-thermal/command.log": "55b9872c6bb19dcdb7396eea90f79a5d6a51291a244b2b0e3214a1083411be82",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/before-help-split-commands.json": "d9c02875aa8c8d8ebbddc0ec1eb71a9b649066db4552d97460ae365e0e0456bb",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-thermal/result.json": "cb0a02deec8818e294eef43c747c684c01958c26b4a92c3703a086a45cf980ed",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-thermal/command.log": "ec1d98100dc528a3ad89fb86395e30b414471a445881ce126df647fb73d461d7",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/sandbox-loopback-refusal-commands.json": "a178d34cb08596b795b4e9b5b51230588d34ebf1b81859837297ed5189d3807f",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-final-thermal/result.json": "699c780fd0a4b5b12b2c51c8400366c4a506b4393349e6d9819292fd2ed5684a",
+    "evidence/mini-selected-sampling-capture-20261114-r1084/normal-final-thermal/command.log": "8e544c688765b9a468973ff28b43d72fb98405ab1651012f7cad31ec11f8d0ac"
+  },
+  "original_weights_or_GPU_qualified": false,
+  "original_harness_changed": false,
+  "generation_policy_changed": false,
+  "EOS_masked": false,
+  "numerical_source_changed": false,
+  "terminal_semantics_proven": false,
+  "quality_fix_proven": false,
+  "original_task_retried": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "pending": [
+    "coherent real-provider C17 linkage with retained numerical archives",
+    "fresh bounded model equivalence/capture after R1081 retirement",
+    "actual original terminal physical witness and conditional-law audit"
+  ],
+  "future_grant": false
+}

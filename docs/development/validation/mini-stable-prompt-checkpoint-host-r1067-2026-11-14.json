@@ -1,0 +1,171 @@
+{
+  "schema": "synapse-lie.stable-input-cache-frontier-HOST.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "C17 core policy and synthetic executor qualification; NOT-INFERENCE",
+  "baseline_regression_ctest_exit": 8,
+  "baseline_regression": "A changed final token reuses zero tokens despite an earlier exact prefix.",
+  "checks": [
+    {
+      "phase": "normal",
+      "passed": 7,
+      "total": 7,
+      "actual_exit_code": 0,
+      "peak_host_C": 89.0
+    },
+    {
+      "phase": "ASan/UBSan/native default LeakSanitizer",
+      "passed": 7,
+      "total": 7,
+      "actual_exit_code": 0,
+      "peak_host_C": 88.75
+    }
+  ],
+  "production_change": {
+    "scope": "Progressive serving cache; text/chat input without images or an explicit protocol-owned cache text key",
+    "frontier": "Existing trim/alignment policy, with a trimmed unaligned fallback if alignment falls below the minimum",
+    "capture": "Capture at the completed live frontier; stop prepared lookahead there; do not rewind or evaluate prompt tokens again",
+    "retention": "Protect the longest matching state up to that frontier from later input/continued/finish captures in RAM and SSD",
+    "unchanged": [
+      "Original weights and numerical kernels",
+      "Physical-token/corpus-walk full-prompt checkpoint",
+      "Explicit protocol-owned visible keys",
+      "Images and explicit temporary checkpoints",
+      "Legacy policy",
+      "Cache-off execution and existing exact physical-token/scope matching"
+    ],
+    "deployed_to_active_Mini": false,
+    "public_executor_ABI_or_wire_format_change": false
+  },
+  "regressions": [
+    "Changed tail with a real synthetic tokenizer merge",
+    "RAM single-record pressure",
+    "Independent RAM-disabled SSD restart with bounded quota",
+    "Short-prompt unaligned fallback",
+    "Text and framed-message input",
+    "Visible-key isolation",
+    "Disabled-cache input/call accounting",
+    "Native and KVC synthetic state",
+    "Temporary prompt checkpoints and reactive preparation"
+  ],
+  "HOST_fixture_binding_correction": "The synthetic bench executor explicitly refuses the optional sampling observer API; no production or original benchmark parser is changed.",
+  "failed_attempts_retained": [
+    {
+      "attempt": "baseline-thermal",
+      "exit": 1,
+      "reason": "CMake missing from PATH; no build/test started."
+    },
+    {
+      "attempt": "baseline-v2-thermal",
+      "exit": 8,
+      "reason": "New fixture incorrectly assumed mode-zero synthetic output for text."
+    },
+    {
+      "attempt": "baseline-v3-thermal",
+      "exit": 8,
+      "reason": "Expected pre-fix regression: cached=0, expected=4."
+    },
+    {
+      "attempt": "normal-thermal",
+      "exit": 2,
+      "reason": "Core-only build does not declare protocol checkpoint target."
+    },
+    {
+      "attempt": "normal-v2-thermal",
+      "exit": 2,
+      "reason": "Reconfiguration preserves core-only target exclusion."
+    },
+    {
+      "attempt": "normal-v3-thermal",
+      "exit": 2,
+      "reason": "Protocol synthetic bench fixture missing optional observer symbol."
+    },
+    {
+      "attempt": "normal-v4-thermal",
+      "exit": 8,
+      "reason": "Old complete-prompt assertion and missing synthetic chat framing."
+    },
+    {
+      "attempt": "normal-v5-thermal",
+      "exit": 8,
+      "reason": "Missing synthetic chat framing."
+    },
+    {
+      "attempt": "sanitized-thermal",
+      "exit": 8,
+      "reason": "LeakSanitizer cannot run under sandbox ptrace; native rerun passes without suppression."
+    }
+  ],
+  "source_sha256": {
+    "src/worker_internal.h": "2bc7f949a1650e6854304c08464724c491e9feef54ca91f7d7fee51ee0cc371e",
+    "src/core_cache.c": "d2fdfea4ca96b3b330858e149c196e3bfc687c98b4d7331137571c3588ba0d75",
+    "src/core_preparation.c": "98bd8079f0c24f158ed7334947a47bb80e3a3ad09f09eda68520b5edd300449d",
+    "src/core_prefill_execute.c": "9a42850279d62b599b47253c1c599def140cc5afde2c68863343d03ff074618b",
+    "tests/test_prompt_retention.c": "894d6f0c899a20c75ad9f093b9b61602580d7729d94bc152b417e1233186511e",
+    "tests/test_cache_policy.c": "962ba1a6bbee05d474e1ce4d721285919e029995f5d1494b2d060411461a83e9",
+    "tests/bench_executor.c": "c108dc464c4bed232f2279c97a6cd71d5b3b91e479ea26487a93ccd4a01c922b"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/run-checks.py": "9c001d60b9bb0cbd2c03e2867653517766c63284d96eb867db3f5bdc35d7155a",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-commands.json": "3385cfb46dbbd1ea1450f71820c037e26a64cfe331ac3c0c14966e7b4e9eed8c",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v3-commands.json": "e4e1f26dfebe7a381a88141c3657480713d957b3784b2c15b5dbc0bcb2b1feb5",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-commands.json": "5c012f10449e2b20c135a1c3c154f3a0a255023fe86a4f16b5f1c7a7f74917bc",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v2-commands.json": "ad8ba34585eab6d47d116f885465acd3e5003a4966ecb7f0bce79bac18b6784a",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v3-commands.json": "6c32531c9249072605ffb2ed3daf3d810312fab474946c56e99ef6d274356ff3",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v4-commands.json": "3c2767f38397d3254a82007ed719fadc3d47a24e1baa69e98c88bf2e9477147b",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v5-commands.json": "f620147dff958b98a92f3bbe1f8e6704dbfee66430162e3dcd7539c80c0dc46d",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v6-commands.json": "8869a16bfc9ff8ea66f686233d8c65c649f5022657f034ff6bd566a43f4f63f2",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-commands.json": "5814aca49527ee1ce1c9673bcc19e2773cbe5cc7f3d4be78848fbde9142162c3",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-native-commands.json": "eda957ec89d66b2ecfa8d0c86e51cb8df7bcb73508e4a3342aac5e500154482d",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/write-report.py": "5529a65ee950a8f9ee5fdb6f68279d697109d8553cf95efefcf32878d33f3b70",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-thermal/plan.json": "e01064cd5dd565f26e26d9a809e05e91daa663e17fa58d5f31645ae68f7bf835",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-thermal/command.log": "b6fa48b99e0786ce4516d1b88f6d2621bec70bfc1edb2b46cb3784d61a3bde7f",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-thermal/result.json": "9742c4650dbaaf3873f4ce18bc92b84686c39a609e64c5c0399a6b875114cdf1",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v2-thermal/plan.json": "e01064cd5dd565f26e26d9a809e05e91daa663e17fa58d5f31645ae68f7bf835",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v2-thermal/command.log": "41977139e37508a989200125547e86389699edbd381bc42512942d23d23ccd90",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v2-thermal/result.json": "1910952945d666e472704b48f8ebffd4e7fb253eaaf01f606980bff55368163c",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v3-thermal/plan.json": "9db54cd48a0e057ce6c02812fedad4f3b2ebb9d1403a402ef7a1adf8beeb3da3",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v3-thermal/command.log": "bf305a01b24a7f209c62344a07b676fcea5c38c578d4136ead8502c2ab1a63a1",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/baseline-v3-thermal/result.json": "d4e58ea6a20b4aa809ee347928b9ee113634b5d305c12f5b572f6a284b55634c",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-thermal/plan.json": "6a82d977cbc7322a6d48069d49a0f1f8db885e06e5bb8d3ab7a3f6c3e4444799",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-thermal/command.log": "1dfb9a48547813ea68ba5e433219ad5c5135a66289e9449783ef6d27e5ab9e5c",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-thermal/result.json": "c7fc6283af93ca200ebaa0879cb9a82f2f3e54c2f4442c611626125bb1598f6d",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v2-thermal/plan.json": "2fbfb035a4693ae2fa79795304c0a14f68e38a2de34c4a9504d3a2dc6e64b2d0",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v2-thermal/command.log": "0b911d35443a7bafa7b42fbdf4a70ff8da850aa1757aa8c46c8b2474f0d3eeda",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v2-thermal/result.json": "c4c6afe1a02c50f7467a613b4caaccd4023c9a735ca7edfe73f8fe7f40ff1aec",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v3-thermal/plan.json": "b946caa1a235db29890b50084e244e5e5ca4e65821b14bfee70306d6b879b9c6",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v3-thermal/command.log": "c55bb8bf2ee6e3613713eda964b8aa23e9ce9934ccf9d6a34aeae7a9d8ca4ba7",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v3-thermal/result.json": "6243b5c9e52393fe4413e024682f3ed553be72f61ac5308d0880f286c0255864",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v4-thermal/plan.json": "734366f7256974931e9e3989f5a18f683b3796cb33b0fa0649ae6b2a367489d9",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v4-thermal/command.log": "3565f94ce2399333cf0b685e48b9d729c09148b5bce900a5d3e4502b6fe40e07",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v4-thermal/result.json": "9791682a75a14b434378665839237d5f6daf5f6f929113de09ce2b1d4c29acc2",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v5-thermal/plan.json": "5e8c4f0a7980ef361600cbf5824b8b0b61176e5ed8af4ada1659101b19a5bb0e",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v5-thermal/command.log": "6f20bf41fcd85f710767f1d03d9d4ecffe3e31dfd6581a7141910e3693bd2f85",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v5-thermal/result.json": "685c0fe69560dceb5b91fd9d5084fbd09a1a2718e557fcb5a6109bd69fbfbe89",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v6-thermal/plan.json": "e96aea726e4e394e1021f5e0cfdcd164c071400e1fb367256a179c0f4b315be8",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v6-thermal/command.log": "9b7e41a3fdaa413a450afc0a71fa897bf3636257809707beb0d6727d1240518e",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/normal-v6-thermal/result.json": "3ba9f621e5d8773ac8469216a1b1597592bc1870942577efb4edbeb8fef86386",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-thermal/plan.json": "327ceca4ee5a7edd2bb20ec18527d4fd0146305a2555de8d73ab19f81ca80ffb",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-thermal/command.log": "5643451415d3cdd24020d39aa1b72798b1c654496a80cc50d8e6262ddee7c4a6",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-thermal/result.json": "ca8a7cc5a7b6d4f6e27c55d4c8fe92e49153347b7366425a5841871bf7c5b755",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-native-thermal/plan.json": "22d8573f70774266cd2b5d5d1f16dab211791234cb45273c498255728dfbf685",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-native-thermal/command.log": "120bcbc928f2c5bdb867248878457dec619e720556cced13e7e57a41a461a2f5",
+    "evidence/mini-stable-prompt-checkpoint-20261114-r1067/sanitized-native-thermal/result.json": "de8a2283e08824818d036b64ceaadcdaf849b06443a5a02d03d8f05409b3a2db"
+  },
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "original_task_harness_changed": false,
+  "active_task_packets_read": false,
+  "quality_fix_proven": false,
+  "performance_improvement_measured": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "No original-weight numerical equivalence, changed generation, Mini quality or speed result is claimed.",
+    "The new serving prefill partition and state reuse require a separate original-weight qualification after the active test releases."
+  ]
+}

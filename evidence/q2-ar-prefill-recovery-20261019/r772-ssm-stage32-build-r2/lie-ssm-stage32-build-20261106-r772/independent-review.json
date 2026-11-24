@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "plan_sha256": "b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767",
+  "model_inference": false,
+  "actual_CTests": 8,
+  "original_inputs_verified": 125,
+  "numerical_translation_units_compiled": 1,
+  "native_numerical_sources_recompiled": 0,
+  "actual_complete_images_reverified": true,
+  "actual_GPU_numerics": false,
+  "performance_assessed": false,
+  "binary": {
+    "path": "client-build/lie-ssm-stage32-qualify",
+    "bytes": 4191208,
+    "sha256": "bdedb2e51c793209fce2e4d27f1f5d4353b2f6d04eb3a45ce414e0fc896946b3",
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-stage32",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "function_symbols": {
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_124DenseF16SsmStage32KernelILi256ELi128ELi1ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+    "candidate_boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_124SsmStage32BoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "future_grant": false
+}

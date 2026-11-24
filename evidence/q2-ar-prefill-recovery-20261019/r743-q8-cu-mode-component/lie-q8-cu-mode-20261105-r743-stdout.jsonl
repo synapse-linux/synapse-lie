@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-q8-cu-mode-20261105-r743", "plan_sha256": "eb9c090d5ef393357a4a708ab762f31aaa80b3978f841fdd4ca228e968e57861"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-20261105-r743", "error": null}

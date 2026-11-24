@@ -1,0 +1,11 @@
+{
+  "image_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+  "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+  "metadata_VGPR_count": 138,
+  "max_explicit_VGPR_index": 137,
+  "encoded_VGPR_field": 30,
+  "descriptor_reserved_VGPR": 248,
+  "descriptor_hex": "00c6000000000000200000000000000040100000000000000000000000000000000000000000000000000000d00100001e00afe0840100000804000000000000",
+  "physical_occupancy_measured": false,
+  "descriptor_modified": false
+}

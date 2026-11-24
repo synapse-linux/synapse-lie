@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "accepted_full_function_metadata_exact": true,
+  "static_shared_call_chain_bound": true,
+  "host_call_chain_evidence": "Actual normal-source object;18 CTests including real compiler handle address;three normal frontend links and all38 unrelated images exact.",
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "789fd59154e1b0f6a522c6ae15f66480b524fd782309dccb2372d04acac86421",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_attention_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_attention_kernel": "void lie::qwen_hip::attention::WmmaTaggedUniformKeysKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_dense_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_early_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_early_kernel": "void lie::qwen_hip::attention::WmmaTaggedUniformKeysKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+    },
+    "candidate": {
+      "bytes": 261896,
+      "sha256": "ee89b4c712cae4ddb08c9fff7e7c51f33ccf8be00d95d4872b67875279b49d5c"
+    }
+  },
+  "actual_model_launch_verified": false,
+  "model_performance_assessed": false,
+  "binary_sha256_by_arm": {
+    "OFF": "be8402bb348ce016494a765a4c3269476310a727d9c663e1fe8a3e68eb4e6896",
+    "ON": "32bb4c2ee0f41af9b21ce90b53b65b0f7213f4c99e838911cf3c3abb4a88912c"
+  },
+  "normal_model_execution_verified": false,
+  "all38_unrelated_GPU_images_exact": true
+}

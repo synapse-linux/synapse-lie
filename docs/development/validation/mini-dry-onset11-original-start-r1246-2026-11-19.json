@@ -1,0 +1,56 @@
+{
+  "schema": "lie.mini.compensated-dry.original-start.v1",
+  "label": "halo-q2-mini-dry-onset11-20261119-r1246",
+  "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+  "actual_admission": {
+    "at": "2026-11-19T01:28:26.558188+00:00",
+    "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+    "supervisor_pid": 1365944,
+    "supervisor_start_ticks": 62144773
+  },
+  "attempts_per_task": 1,
+  "original_tasks": [
+    "headless-terminal",
+    "sparql-university"
+  ],
+  "actual_mtp": true,
+  "original_doctor_exit": 0,
+  "selected_profile": "original-Q2-ROCm10-medium-MTP-DRY-onset11-compensated",
+  "parameters": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "baseline": "R1094 medium",
+  "task_order_difference": [
+    1,
+    2
+  ],
+  "baseline_task_order": [
+    9,
+    12
+  ],
+  "reference_dataset": "60739af26cf4714792e215675a0e033eff042c12",
+  "ROCm": "localhost/ds4-rocm10-gfx1151:10.0.0-4",
+  "CPU_limit_C": 100.0,
+  "host": "127.0.0.1 for server and management",
+  "wall_time_definition": "Native Harbor trial from started_at to finished_at, including environment and verifier.",
+  "candidate_qualification": {
+    "path": "docs/development/validation/mini-headless-paired-stop-r1245-2026-11-19.json",
+    "scope": "conditional saved-row qualification",
+    "sha256": "4c5462ec061d63f3e99afccd8f1d6aeb8ef7502f1596be6a10fa64d6e00b2f3a"
+  },
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "frozen_scope_checks": 41,
+  "effective_scope": "Two original task-level trials with the same runtime, model and harness as R1094. Single stochastic trial per task. The two-task result is separate from full Core-19.",
+  "local_evidence_path": "evidence/halo-q2-mini-dry-onset11-20261119-r1246",
+  "qualified_collector_live": true,
+  "comparison_source_sha256": "b26bb2b9c6e98d594881d72497810378a81ca2bd894865393e2dea72fbae3057",
+  "comparison_control": "Prior wall times, parser rejections, terminal waits and token-loop counts replayed exactly for both tasks."
+}

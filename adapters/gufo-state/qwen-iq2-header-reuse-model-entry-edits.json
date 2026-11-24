@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private shared C17 IQ2 header-reuse model comparison; exact R671 object GPU-qualified by R673, equal module residency, original phase/context fallback, no normal admission.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_vector.h\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"lie/hip_qwen_iq2_header_reuse_model.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        return feature\n          ? lie_hip_qwen_iq2_feature_wide128(&request,&binding,stream_)\n          : lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);",
+      "new": "        if (feature) {\n          static const bool header_reuse=lie_qwen_iq2_commit_enabled(false,\n              std::getenv(\"LIE_DIAG_IQ2_HEADER_REUSE\"));\n          return lie_qwen_iq2_header_reuse_model_submit(&feature_choice,iq2_scope,\n              &binding,header_reuse,stream_);\n        }\n        return lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);"
+    }
+  ]
+}

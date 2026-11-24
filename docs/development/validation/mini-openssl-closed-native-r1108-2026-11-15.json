@@ -1,0 +1,867 @@
+{
+  "schema": "synapse-lie.closed-openssl-failure-native-audit-preliminary.v1",
+  "report_date": "2026-11-15",
+  "report_timezone": "Europe/Rome",
+  "observed_at": "2026-11-15T00:23:50.783806+00:00",
+  "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "original_suite_completed": 17,
+  "original_suite_passed": 14,
+  "original_suite_failed": 3,
+  "original_suite_still_active": true,
+  "task": {
+    "task": "openssl-selfsigned-cert",
+    "passed": false,
+    "reward_one": false,
+    "exception_type": null,
+    "original_wall_seconds": 274.411448,
+    "native_phase_seconds": {
+      "environment_setup": 7.562287,
+      "agent_setup": 28.623831,
+      "agent_execution": 204.845761,
+      "verifier": 11.738281
+    },
+    "phase_rates": {
+      "prefill": 1159.3115577943404,
+      "decode": 43.36239254431466
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 3794,
+      "mtp_accepted_tokens": 3123
+    },
+    "reasoning_tokens": 1469,
+    "scheduler_deltas": {
+      "completed": 8,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0
+    },
+    "literal_loop_episodes": 0,
+    "native": {
+      "agent_steps": 8,
+      "parser_rejections": 1,
+      "empty_rejected_finals": 0,
+      "empty_terminal_waits": 0,
+      "zero_usage_steps": 0,
+      "longest_action_run": 2,
+      "longest_observation_run": 1,
+      "longest_roundtrip_run": 1,
+      "trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa"
+    },
+    "receipt_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+    "before_sha256": "cc29229d60d44ba70e70d76d853eefc68a7f4fd0ae2ae842e2432daa613ee5e0",
+    "after_sha256": "f2ee9d23afc0ddb9974f0c37421f3bdeb4d6b9aa12e7fde160e17396f74a6f09"
+  },
+  "original_verifier": {
+    "schema": "synapse-lie.closed-openssl-verifier-assertion.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "original_CTRF_sha256": "449837f0c3d5ae68bfcdbb165357649b2ec7eb3e24df2aca047a13041cb98320",
+    "native_summary": {
+      "tests": 6,
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1794702154.7349415,
+      "stop": 1794702154.8599367
+    },
+    "failed_test_name": "test_outputs.py::test_python_verification_script",
+    "failed_test_lines_in_native_trace": [
+      146
+    ],
+    "native_missing_modules": [
+      "cryptography"
+    ],
+    "native_cannot_import_symbols": [],
+    "native_exception_class_markers": [
+      "AssertionError",
+      "ModuleNotFoundError"
+    ],
+    "native_process_return_codes": [
+      1
+    ],
+    "native_test_timings": [
+      {
+        "name": "test_outputs.py::test_directory_structure",
+        "status": "passed",
+        "duration": 0.0002861739485524595,
+        "start": 1794702154.7541058,
+        "stop": 1794702154.754548,
+        "retries": 0
+      },
+      {
+        "name": "test_outputs.py::test_key_file",
+        "status": "passed",
+        "duration": 0.004648397036362439,
+        "start": 1794702154.7546816,
+        "stop": 1794702154.7595277,
+        "retries": 0
+      },
+      {
+        "name": "test_outputs.py::test_certificate_file",
+        "status": "passed",
+        "duration": 0.04431921703508124,
+        "start": 1794702154.7597995,
+        "stop": 1794702154.8042347,
+        "retries": 0
+      },
+      {
+        "name": "test_outputs.py::test_combined_pem_file",
+        "status": "passed",
+        "duration": 0.019667763961479068,
+        "start": 1794702154.8043745,
+        "stop": 1794702154.824236,
+        "retries": 0
+      },
+      {
+        "name": "test_outputs.py::test_verification_file",
+        "status": "passed",
+        "duration": 0.0006409140187315643,
+        "start": 1794702154.8245223,
+        "stop": 1794702154.8252993,
+        "retries": 0
+      },
+      {
+        "name": "test_outputs.py::test_python_verification_script",
+        "status": "failed",
+        "duration": 0.027334148064255714,
+        "start": 1794702154.825417,
+        "stop": 1794702154.859811,
+        "retries": 0
+      }
+    ],
+    "static_test_definitions": [
+      {
+        "file_name": "test_outputs.py",
+        "file_sha256": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d",
+        "function": "test_python_verification_script",
+        "source_start_line": 139,
+        "source_end_line": 160,
+        "assertions": [
+          {
+            "line": 142,
+            "line_in_native_trace": false,
+            "literal_redacted_assertion": "assert os.path.exists(script_path), '<redacted-test-literal>'",
+            "message_keywords": [
+              "script",
+              "python"
+            ]
+          },
+          {
+            "line": 146,
+            "line_in_native_trace": true,
+            "literal_redacted_assertion": "assert process.returncode == 0, f'<redacted-test-literal>{process.stderr}'",
+            "message_keywords": [
+              "script"
+            ]
+          },
+          {
+            "line": 149,
+            "line_in_native_trace": false,
+            "literal_redacted_assertion": "assert '<redacted-test-literal>' in process.stdout, '<redacted-test-literal>'",
+            "message_keywords": [
+              "script"
+            ]
+          },
+          {
+            "line": 152,
+            "line_in_native_trace": false,
+            "literal_redacted_assertion": "assert '<redacted-test-literal>' in process.stdout, '<redacted-test-literal>'",
+            "message_keywords": [
+              "script"
+            ]
+          },
+          {
+            "line": 158,
+            "line_in_native_trace": false,
+            "literal_redacted_assertion": "assert expiration_pattern.search(process.stdout), '<redacted-test-literal>'",
+            "message_keywords": [
+              "script"
+            ]
+          }
+        ]
+      }
+    ],
+    "original_test_executed_or_modified": false,
+    "active_task_packets_read": false,
+    "raw_agent_commands_or_native_trace_text_exported": false
+  },
+  "dependency_boundary": {
+    "schema": "synapse-lie.closed-openssl-dependency-boundary.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "original_native_receipt_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+    "original_trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa",
+    "original_failed_test_source_sha256": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d",
+    "generated_script_basenames_in_original_verifier": [
+      "check_cert.py"
+    ],
+    "generated_script_interpreters_in_original_verifier": [
+      "python"
+    ],
+    "task_Dockerfile_mentions_cryptography": false,
+    "original_test_driver_mentions_cryptography": false,
+    "original_test_driver_uses_uv": true,
+    "original_source_sha256": {
+      "environment/Dockerfile": "f590b523038be43afcaf5291d7b9e8ed1333c48d9994e77b8dee2f2c352f0f40",
+      "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+      "tests/test_outputs.py": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d"
+    },
+    "native_verifier_missing_modules": [
+      "cryptography"
+    ],
+    "native_verifier_script_return_codes": [
+      1
+    ],
+    "rows": [
+      {
+        "native_reply_ordinal": 1,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 12,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 2,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 5,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 3,
+        "native_parser_rejected": true,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 4,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 8,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 5,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 4,
+        "accepted_calls_mentioning_cryptography": 2,
+        "accepted_calls_with_shell_pip_install_pattern": 1,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [
+          "cryptography"
+        ],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 6,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 4,
+        "accepted_calls_mentioning_cryptography": 2,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 1,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 7,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      },
+      {
+        "native_reply_ordinal": 8,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false
+      }
+    ],
+    "only_completed_task_read": true,
+    "active_task_packets_read": false,
+    "native_command_text_or_solution_code_exported": false,
+    "script_or_commands_executed_by_this_reader": false,
+    "dependencies_installed_or_test_harness_modified": false,
+    "command_keyword_patterns_are_not_complete_shell_semantics": true,
+    "format_rejection_caused_dependency_failure_proven": false,
+    "new_GPU_or_model_work": false
+  },
+  "environment_context": {
+    "schema": "synapse-lie.closed-openssl-environment-context.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "original_native_receipt_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+    "original_trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa",
+    "original_failed_test_source_sha256": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d",
+    "generated_script_basenames_in_original_verifier": [
+      "check_cert.py"
+    ],
+    "generated_script_interpreters_in_original_verifier": [
+      "python"
+    ],
+    "task_Dockerfile_mentions_cryptography": false,
+    "original_test_driver_mentions_cryptography": false,
+    "original_test_driver_uses_uv": true,
+    "original_test_driver_declared_python_versions": [],
+    "original_test_driver_declared_with_packages": [],
+    "original_source_sha256": {
+      "environment/Dockerfile": "f590b523038be43afcaf5291d7b9e8ed1333c48d9994e77b8dee2f2c352f0f40",
+      "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+      "tests/test_outputs.py": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d"
+    },
+    "native_verifier_missing_modules": [
+      "cryptography"
+    ],
+    "native_verifier_script_return_codes": [
+      1
+    ],
+    "rows": [
+      {
+        "native_reply_ordinal": 1,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 12,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 2,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 5,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 3,
+        "native_parser_rejected": true,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 4,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 8,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 5,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 4,
+        "accepted_calls_mentioning_cryptography": 2,
+        "accepted_calls_with_shell_pip_install_pattern": 1,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [
+          "cryptography"
+        ],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 1,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 6,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 4,
+        "accepted_calls_mentioning_cryptography": 2,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 1,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 1,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 7,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      },
+      {
+        "native_reply_ordinal": 8,
+        "native_parser_rejected": false,
+        "accepted_terminal_calls": 0,
+        "accepted_calls_mentioning_cryptography": 0,
+        "accepted_calls_with_shell_pip_install_pattern": 0,
+        "accepted_calls_with_python_script_invocation_pattern": 0,
+        "rejected_response_mentions_cryptography": false,
+        "rejected_response_mentions_pip_install": false,
+        "native_observation_missing_module_markers": [],
+        "native_observation_mentions_successful_install": false,
+        "native_observation_dependency_markers": {
+          "externally_managed_python": false,
+          "pip_module_missing": false,
+          "pip_command_missing": false,
+          "venv_ensurepip_missing": false,
+          "package_download_failure": false,
+          "package_already_present": false
+        },
+        "native_observation_python_versions": [],
+        "accepted_call_environment_patterns": {
+          "venv_creation": 0,
+          "venv_activation": 0,
+          "pip_break_system_packages": 0,
+          "uv_pip_install": 0,
+          "pip_user_install": 0,
+          "explicit_python_cryptography_import": 0,
+          "PYTHONPATH_assignment": 0,
+          "VIRTUAL_ENV_assignment": 0
+        }
+      }
+    ],
+    "only_completed_task_read": true,
+    "active_task_packets_read": false,
+    "native_command_text_or_solution_code_exported": false,
+    "script_or_commands_executed_by_this_reader": false,
+    "dependencies_installed_or_test_harness_modified": false,
+    "command_keyword_patterns_are_not_complete_shell_semantics": true,
+    "format_rejection_caused_dependency_failure_proven": false,
+    "new_GPU_or_model_work": false
+  },
+  "malformed_response_diagnostic": {
+    "schema": "synapse-lie.closed-openssl-driver-format.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "original_verifier_driver_sha256": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+    "original_native_trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa",
+    "driver_uv_venv_line_count": 0,
+    "driver_venv_activation_line_count": 0,
+    "driver_uv_pip_install_line_count": 0,
+    "driver_flag_literal_counts": {
+      "--isolated": 0,
+      "--no-project": 0,
+      "--system": 0,
+      "--python": 0,
+      "--with": 0
+    },
+    "driver_mentions_cryptography": false,
+    "rejected_response_diagnostic": [
+      {
+        "native_reply_ordinal": 3,
+        "native_category": "NO_JSON_OBJECT",
+        "diagnostic_JSON_error": "Invalid control character at",
+        "diagnostic_character_offset": 429,
+        "diagnostic_line": 4,
+        "diagnostic_column": 13,
+        "stripped_answer_characters": 435,
+        "error_offset_at_EOF": false,
+        "message_sha256": "f10175b4de639f4104a86ec0d9c33be62b56da05ed626af99ffa842ba480a3db",
+        "original_parser_or_message_repaired": false
+      }
+    ],
+    "actual_grader_interpreter_or_package_inventory_captured": false,
+    "verifier_package_environment_mismatch_proven": false,
+    "original_task_or_test_script_executed_or_modified": false,
+    "active_task_packets_read": false,
+    "raw_driver_agent_command_or_message_text_exported": false,
+    "new_GPU_or_model_work": false
+  },
+  "physical_native_boundary_summary": {
+    "original_turns": 8,
+    "all_physical_native_boundaries_match": true,
+    "parser_rejections": 1,
+    "private_input_files_verified": 20,
+    "canonical_decoder_binary_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "canonical_metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688"
+  },
+  "physical_case_counts": {
+    "accepted_warning_turns": 0,
+    "accepted_commands": 33,
+    "completion_markers": 2,
+    "rejected_reply_decode_seconds_by_category": {
+      "NO_JSON_OBJECT": 6.41683151
+    },
+    "total_observed_reply_decode_seconds": 103.96105324199999
+  },
+  "nonempty_command_feedback_cycles": {
+    "schema": "synapse-lie.native-command-feedback-cycles.v1",
+    "native_turns": 8,
+    "eligible_nonempty_bash_turns": 5,
+    "excluded_native_turns_are_barriers": 3,
+    "periods": {
+      "native_full_roundtrip": {
+        "schema": "lie.native-fingerprint-periods.v1",
+        "agent_turns": 8,
+        "max_period": 32,
+        "minimum_complete_cycles": 3,
+        "strongest_observed_period": null,
+        "per_period_longest": [],
+        "raw_text_exported": false,
+        "unproductive_loop_cause_proven": false,
+        "task_verdict_inferred": false,
+        "agent_or_model_modified": false
+      },
+      "nonempty_bash_full_args": {
+        "schema": "lie.native-fingerprint-periods.v1",
+        "agent_turns": 8,
+        "max_period": 32,
+        "minimum_complete_cycles": 3,
+        "strongest_observed_period": null,
+        "per_period_longest": [],
+        "raw_text_exported": false,
+        "unproductive_loop_cause_proven": false,
+        "task_verdict_inferred": false,
+        "agent_or_model_modified": false
+      },
+      "nonempty_bash_without_duration": {
+        "schema": "lie.native-fingerprint-periods.v1",
+        "agent_turns": 8,
+        "max_period": 32,
+        "minimum_complete_cycles": 3,
+        "strongest_observed_period": null,
+        "per_period_longest": [],
+        "raw_text_exported": false,
+        "unproductive_loop_cause_proven": false,
+        "task_verdict_inferred": false,
+        "agent_or_model_modified": false
+      },
+      "nonempty_bash_feedback_without_duration": {
+        "schema": "lie.native-fingerprint-periods.v1",
+        "agent_turns": 8,
+        "max_period": 32,
+        "minimum_complete_cycles": 3,
+        "strongest_observed_period": null,
+        "per_period_longest": [],
+        "raw_text_exported": false,
+        "unproductive_loop_cause_proven": false,
+        "task_verdict_inferred": false,
+        "agent_or_model_modified": false
+      }
+    },
+    "repeated_nonempty_action_feedback_groups": [],
+    "baseline_full_roundtrip_distinct": 8,
+    "command_bytes_whitespace_order_and_other_arguments_preserved": true,
+    "only_duration_omitted_in_declared_projection": true,
+    "raw_command_feedback_or_reasoning_exported": false,
+    "commands_executed": false,
+    "agent_or_model_modified": false,
+    "unproductive_or_semantic_loop_proven": false,
+    "quality_verdict_changed": false,
+    "new_GPU_work": false,
+    "new_model_forward": false
+  },
+  "HOST_checks": [
+    {
+      "name": "HOST-completed",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.25,
+      "result_sha256": "de3f47ae4d01940661e716961b26bf00ee6549c3d7408d2b062a1083c497bf89"
+    },
+    {
+      "name": "HOST-analysis",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.375,
+      "result_sha256": "7eeb68dc698bd9f16637b3010b247824c846f28818e18582f4b203124eee76fa"
+    },
+    {
+      "name": "HOST-verifier",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.75,
+      "result_sha256": "4a67ac12ccee0dc591b27d28fd99de52cdcdfee5a67681c470362d0287d25177"
+    },
+    {
+      "name": "HOST-dependency",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.5,
+      "result_sha256": "63824cde806e780caca9dd32c212a26e4bf6a6d19f5d97b3aa780e79556f1ece"
+    },
+    {
+      "name": "HOST-environment",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 88.25,
+      "result_sha256": "4d5413ac2dc39fc48a5568bdc1300224484e654bac7e4b53974fc31240c04bcc"
+    },
+    {
+      "name": "HOST-driver",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 94.25,
+      "result_sha256": "4616b8ac5e5fc01ea5b6f1f3ecae6a602499404d25b8e291965844dc46694e07"
+    },
+    {
+      "name": "HOST-private-copy",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.875,
+      "result_sha256": "8807ac0899c68b599817e3735b958620f3f2b7ef729b7c84f935cd32e37e4fd5"
+    },
+    {
+      "name": "HOST-physical-audit",
+      "actual_exit_code": 0,
+      "peak_CPU_C": 85.25,
+      "result_sha256": "df48698cfb2f5123d0d766f16253520b318575e34ec5891bc9bb9f2313fd37b2"
+    }
+  ],
+  "original_native_reward_rewritten": false,
+  "original_harness_or_solution_modified": false,
+  "dependencies_installed_by_this_audit": false,
+  "original_task_retried": false,
+  "active_task_interactions_read": false,
+  "raw_commands_messages_or_solution_code_exported": false,
+  "actual_GPU_or_model_calls": 0,
+  "final_original_inventory_reconciled": false,
+  "numerical_equivalence_or_quality_fix_claimed": false,
+  "future_grant": false,
+  "stable_anomaly_register": {
+    "closed": 3,
+    "open": 5
+  },
+  "local_publication_failure_preserved": {
+    "actual_exit_code": 1,
+    "exec_chunk": "063d15",
+    "error_type": "KeyError",
+    "missing_field": "verifier_package_environment_mismatch_proven",
+    "reason": "The field is owned by driver-format.json, not environment-context.json.",
+    "source_sha256": "85a23b09a68937d66cbe781464f15a227719b44ba37063fdeaa36143000edc3e",
+    "public_report_written": false,
+    "original_task_or_GPU_work_changed": false
+  },
+  "limits": [
+    "This is the original failed reward, not a retried task, repaired solution or rescore. Five native verifier tests pass and the Python-script execution test fails.",
+    "The verifier records ModuleNotFoundError: cryptography and child exit1. Neither the actual grader interpreter/package inventory nor the complete package-install outcome was captured.",
+    "An accepted turn contains a pip-install shell pattern and a missing-module observation; a later turn contains a script-invocation pattern. These lexical observations do not prove command exit, complete shell semantics, installation success or environment equivalence.",
+    "The rejected third reply mentions neither cryptography nor pip install. A direct lost-install command or broader causal link from that rejection to the later dependency failure is not established.",
+    "The separate diagnostic JSON error is at character429 of435 after lstrip, before EOF; the original NO_JSON_OBJECT classification remains unchanged. This is not a repaired parser or a pure EOF diagnosis.",
+    "All eight physical/native boundaries match. The malformed response is generated content, not output-channel/HTTP/native projection truncation in these inspected replies; no general neural correctness follows.",
+    "Eight turns cannot test three cycles of every configured period. No exact bounded nonempty cycle is observed, without proving semantic-loop freedom.",
+    "The 20 private input hashes, native/verifier hashes and early metadata must reconcile against final original collection after full retirement.",
+    "The pre-existing three headless terminal frontiers remain separate from these earlier syntax and dependency faults; their numerical comparison cannot by itself close all anomaly items."
+  ],
+  "source_sha256": {
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-analysis/result.json": "7eeb68dc698bd9f16637b3010b247824c846f28818e18582f4b203124eee76fa",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-completed/result.json": "de3f47ae4d01940661e716961b26bf00ee6549c3d7408d2b062a1083c497bf89",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-dependency/result.json": "63824cde806e780caca9dd32c212a26e4bf6a6d19f5d97b3aa780e79556f1ece",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-driver/result.json": "4616b8ac5e5fc01ea5b6f1f3ecae6a602499404d25b8e291965844dc46694e07",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-environment/result.json": "4d5413ac2dc39fc48a5568bdc1300224484e654bac7e4b53974fc31240c04bcc",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-physical-audit/result.json": "df48698cfb2f5123d0d766f16253520b318575e34ec5891bc9bb9f2313fd37b2",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-private-copy/result.json": "8807ac0899c68b599817e3735b958620f3f2b7ef729b7c84f935cd32e37e4fd5",
+    "evidence/mini-openssl-closed-native-20261115-r1108/HOST-verifier/result.json": "4a67ac12ccee0dc591b27d28fd99de52cdcdfee5a67681c470362d0287d25177",
+    "evidence/mini-openssl-closed-native-20261115-r1108/analyze-openssl.py": "5b0125dd138e55271711475ffbc65f3a488938ce451eea54c5587e69c91e5659",
+    "evidence/mini-openssl-closed-native-20261115-r1108/audit.py": "a80ed0b44385e1607758b8a13f73a2014bd7809483f4c797e12931a64963d069",
+    "evidence/mini-openssl-closed-native-20261115-r1108/completed-live-20261115T002350827876Z.exit.json": "69a8376b24a81b91f51143d732c8d0317b0e7e4391c2ce9f52f5edbaea5441ed",
+    "evidence/mini-openssl-closed-native-20261115-r1108/completed-live-20261115T002350827876Z.json": "5b7501023bd055c6a6197a58eefc4a6be4829f7bad3b593dcfee1fee970f2bce",
+    "evidence/mini-openssl-closed-native-20261115-r1108/completed-live-20261115T002350827876Z.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-openssl-closed-native-20261115-r1108/completed-native.py": "5546cd8648f924e1951dc3fe61ff30cf4e0c2fb8d69ef8da8d36c14fa0dfb172",
+    "evidence/mini-openssl-closed-native-20261115-r1108/dependency-boundary.exit.json": "dc47621ab0e0731f87cd24644d0fc0d6fbc6b7ec7d29682d497897cd4fb4b051",
+    "evidence/mini-openssl-closed-native-20261115-r1108/dependency-boundary.json": "55860b543bbd3ca521fa5687ee076ba35dcdf75a3c0c2fda9fc3c481709750e6",
+    "evidence/mini-openssl-closed-native-20261115-r1108/driver-format.exit.json": "2bda0650d330d629be00e693f708f5e869f19647c6f46077695e637202c4747e",
+    "evidence/mini-openssl-closed-native-20261115-r1108/driver-format.json": "a9401af18f7156c349b66f0cfed1dd61ff001c779f70ff5e77aee78e51feedd8",
+    "evidence/mini-openssl-closed-native-20261115-r1108/environment-context-method-binding.json": "4ef6864e52a3e6299fb410d39c4902536276524e6e4fd6504f03738e1cc89931",
+    "evidence/mini-openssl-closed-native-20261115-r1108/environment-context.exit.json": "28e958c43df8607c615dfaf05f7266d382340b8e8ff9d5be8ebc4935d603a178",
+    "evidence/mini-openssl-closed-native-20261115-r1108/environment-context.json": "584146fbb74e3b0ed1edacd2bed02ecefe06c90a2aa0b24299af7f54dba1821d",
+    "evidence/mini-openssl-closed-native-20261115-r1108/openssl-analysis.exit.json": "edf792bde4e7e533d004d1b43dd6ea4fb67b85a1cfb2425e59eb2b1e48ac2a03",
+    "evidence/mini-openssl-closed-native-20261115-r1108/openssl-analysis.json": "22a647c8e62f879023be3e9e350f13ad5a480d4424535f065f1406a76f4d1e44",
+    "evidence/mini-openssl-closed-native-20261115-r1108/physical-boundary-result.json": "9ecc3beba931de45ff448dfdc1abdeff31164e2801dca379fafd5e575fe1d9b5",
+    "evidence/mini-openssl-closed-native-20261115-r1108/physical-method-binding.json": "1e4d4d155e088482e073c796c6e05448beddd880fc83fa7ccebbfd4af7b7d23c",
+    "evidence/mini-openssl-closed-native-20261115-r1108/private-input-index.json": "65fde75afeb99372eda10a09846d25654c28c3fdaad4ad70b04968232601b5b1",
+    "evidence/mini-openssl-closed-native-20261115-r1108/publication-failed/actual-exit.json": "f9fad2d8e103ae1275052233f8e21bccb484999db43a230903ad82418eb8cb94",
+    "evidence/mini-openssl-closed-native-20261115-r1108/publication-failed/publish.py": "85a23b09a68937d66cbe781464f15a227719b44ba37063fdeaa36143000edc3e",
+    "evidence/mini-openssl-closed-native-20261115-r1108/publication-failed/stderr": "435a328ad3faed38c62c2b4daef8948c9e72e410df822d3be6adbdfad84806cb",
+    "evidence/mini-openssl-closed-native-20261115-r1108/publish.py": "c5529efd11c4c52c65dd2edb20abab1ee109226246420d62645f80c13765bbbe",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-closed.py": "a1e3064f3e015f874ffbdcd0aff317a106da2a928d2c18c09341a0750e4eacf3",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-dependency-boundary.py": "f754717e09077a19933be88ecd0d1244cde69e0d77648f9cb36a658d732dc2f0",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-driver-and-format.py": "f12ce3112d3bdff8b68999b96cbc2e117b6f8c0c4ea0e132cc613a685c386d35",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-environment-context.py": "1f9f739d95e23b1bd2593c875bbe63e18c6b7c74e83d5f5257002170ce7f81d6",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-exit.json": "bcca3a2d39300cec789805f95d3cf5e617af6b218adba69b15069d42a0022531",
+    "evidence/mini-openssl-closed-native-20261115-r1108/read-verifier-test.py": "a0c904cd4d7f1bcecc25e10485db387079d63080f7424b17eecd781268bf10f4",
+    "evidence/mini-openssl-closed-native-20261115-r1108/source-bindings.json": "119d5eb3f1e1de2b6c81fe18a5f35d84f4f6b9cba7b4c9f068b19bb736d510c5",
+    "evidence/mini-openssl-closed-native-20261115-r1108/verified-private-input-hashes.json": "b530f56b41352ac5c060be41d775c58134e2f18968740eab497fe5ad1cd4ce0a",
+    "evidence/mini-openssl-closed-native-20261115-r1108/verifier-method-binding.json": "62c67d3ed1f10c9310673acd32d869f34ec73ddc3279c2e426deb7bcef9006d8",
+    "evidence/mini-openssl-closed-native-20261115-r1108/verifier-test.exit.json": "acb2e029233b4b7b237e809ed3e544199faeb5f63c4a458de3e2ba0f7749df6a",
+    "evidence/mini-openssl-closed-native-20261115-r1108/verifier-test.json": "5b2c5a457606bdfeabf20bc5a473b31e9c009dc1acd5dd7b0e3e8aee54eeff73",
+    "evidence/mini-openssl-closed-native-20261115-r1108/window-plan.json": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "actual_CPU_unittest_cases": 4,
+  "synthetic_receipt_controls_only": true,
+  "GPU_used": false,
+  "future_grant": false,
+  "source_sha256": {
+    "predecessor.py": "1cc44a11f42f9ddb3ab81db5b166c737e742feb9d589ddf08676b3cd30e2d15d",
+    "test-predecessor.py": "f03c683de9423baa188c3a078af6c0cba14a99db99ee4e96260fda097a46d7bb"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/test-q8-generic-cu-review.py",
+    "--checker",
+    "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+    "--generator",
+    "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-normal",
+    "--sanitized-checker",
+    "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+    "--sanitized-generator",
+    "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/cpu-review-final.json"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 80.375
+  },
+  "elapsed_s": 11.83784621398081
+}

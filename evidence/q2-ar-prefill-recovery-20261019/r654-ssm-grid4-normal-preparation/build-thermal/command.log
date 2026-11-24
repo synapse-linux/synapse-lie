@@ -1,0 +1,16 @@
+{"completed": "compile-normal-HIP", "actual_exit_code": 0}
+{"completed": "copy-core", "actual_exit_code": 0}
+{"completed": "compile-C17-core", "actual_exit_code": 0}
+{"completed": "bind-normal-core", "actual_exit_code": 0}
+{"completed": "copy-matrix", "actual_exit_code": 0}
+{"completed": "compile-C17-matrix", "actual_exit_code": 0}
+{"completed": "bind-normal-matrix", "actual_exit_code": 0}
+{"completed": "copy-model", "actual_exit_code": 0}
+{"completed": "bind-normal-model", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/ssm-grid4-normal-r654/synapse-lie-bench", "sha256": "4254184f12603242e7eed57b681599d727806259672b72665e1c54f36aa30359"}, "server": {"path": "build/ssm-grid4-normal-r654/synapse-lie-server", "sha256": "3c63437d380072ff9826103a2043232ca3d5a851f865dd91908ec6b204192c63"}, "captured": {"path": "build/ssm-grid4-normal-r654/synapse-lie-bench-captured", "sha256": "a03dda7bf1aeaf8b42cf60e0a2d69360241668e8babb719e4ea718078aba4d9c"}}, "normal_GPU_gate_pending": true}

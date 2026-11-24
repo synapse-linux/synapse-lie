@@ -1,0 +1,170 @@
+{
+  "license": "MIT",
+  "upstream_repository": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_shared_body": "kernels/hip/qwen_flash/iq2_paired_owner.inc",
+  "parent_source_record": "evidence/q2-ar-prefill-recovery-20261019/r582-iq2-weight-address-preparation/parent-source.raw.json",
+  "private_reader": "tools/qualification/iq2-weight-address-probe.hip",
+  "C17_address_owner": "include/lie/qwen_iq2_weight_address.h",
+  "typed_GPU_helper": "kernels/hip/qwen_flash/iq2_weight_buffer.hpp",
+  "algorithm": "Unchanged original IQ2_XXS code/sign/scale decode, paired ordered K16 WMMA, F32 SwiGLU and stage/output ownership. Private addressing only; no codebook or precision change.",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "b2f7cb8d82faa622230036545866a291a5933ea1e296f60c481fbf082f8ee333",
+    "include/lie/qwen_iq2_weight_address.h": "d59168ad063ea8c4a7e10653bb2319d2a03f07e61bdb59a22ddcbff71be32575",
+    "kernels/hip/qwen_flash/iq2_weight_buffer.hpp": "c51b9383f27c31219b6a9359f9a608cc5b1a1a4d6adbc23dcaa25a9105454495",
+    "tools/qualification/iq2-weight-address-probe.hip": "a5987e1b9701ad0628de915463f6b2e812190cb5ebe745e340bb9528d03264c6",
+    "tools/qualification/iq2-weight-address-probe.h": "09fa3477380831161881b0caae863cf11b96200d0af2edb7ab4ce977f43e0405",
+    "tools/qualification/test-iq2-weight-address.c": "cd413e41358fba6ecf3a1ef6c7269208e198f90b79daf6f38f8f838860f031e8",
+    "tools/qualification/iq2_weight_address/CMakeLists.txt": "01bfd365f318b684a7c52dd5c0a2ea2d9d62712dde0a4dab881a4ac3ef7ba4bf",
+    "evidence/q2-ar-prefill-recovery-20261019/r582-iq2-weight-address-preparation/build.py": "37b7a54eb9e72641ec15e811f0c277668385f2f944beb0b2e25fad4efe45fa1a"
+  },
+  "receipt": "docs/development/validation/qwen-iq2-weight-address-preparation-2026-10-29.json",
+  "receipt_sha256": "e7240b4c0f219bd2793fcee847b3b4441bbdd5b6a135872bfda8d5589cf12e73",
+  "GPU_qualified": false,
+  "model_selected": false,
+  "future_grant": false,
+  "qualifier_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-weight-address-qualifier-2026-10-29.json",
+    "sha256": "3205a416706e9bd529b019a231a20de12655e0a17db41ecffe8d99fb2d1c7972",
+    "numerical_objects_recompiled": false,
+    "same_feature_clients": {
+      "global32": {
+        "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-1-qualify",
+        "sha256": "0627d6bc91f9c71894d2ded241542749c8a71cba1e5d0fbf60faf84d4e019bd6"
+      },
+      "buffer32": {
+        "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-2-qualify",
+        "sha256": "bff2f7f17f7a8b45f93b561c0925157fc8ab9aba7c4264d9ee3ce74eaf623951"
+      }
+    },
+    "raw_transport": {
+      "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-transport",
+      "sha256": "cb7b7c064ddcb7e53d64664b37c2144b89fe12801bf744b710cab2fa9de5ee58"
+    },
+    "source_sha256": {
+      "tools/qualification/iq2-weight-address-probe.h": "09fa3477380831161881b0caae863cf11b96200d0af2edb7ab4ce977f43e0405",
+      "tools/qualification/iq2-weight-address-probe.hip": "a5987e1b9701ad0628de915463f6b2e812190cb5ebe745e340bb9528d03264c6",
+      "tools/qualification/test-iq2-weight-address.c": "cd413e41358fba6ecf3a1ef6c7269208e198f90b79daf6f38f8f838860f031e8",
+      "tools/qualification/iq2-weight-qualification.h": "8e5effe93ade19e427bfc72950aea7091cca57342e49e632e726ade185c54c8c",
+      "tools/qualification/iq2-weight-address-gpu.cpp": "af6730355c274755f85386660eaffb0d3ef36330d2744ba83c9884e47dd92b0c",
+      "tools/qualification/review-iq2-weight-address.py": "7ad12c76e1f6a8879d701b2833e49f3b5f0a34d6958ecf3e2f56ca4a19a9bcef",
+      "tools/qualification/iq2-weight-raw-probe.hip": "6dcc587c90efe11046460a0bfce739bafc3080ddf5b06dddf637b9f243cb9986",
+      "tools/qualification/iq2-weight-byte-transport.cpp": "3386b2a543436eab68eedd003c12eb0d81fb28c275bdde61f2e301bbee08773f",
+      "tools/qualification/test-iq2-weight-address-review.py": "b21d5a0c11596748924a953c147fbc088a66041070c960b86159c86c4f90d05c",
+      "tools/qualification/review-iq2-weight-raw.py": "5197aefc7b917dc4dc394a026bf7471c30198354b62f4db4715f21a6cb2d7273",
+      "tools/qualification/test-iq2-weight-raw-review.py": "715dbad2a68d9870dc8990e3406de16fcd9d926a37bdbe211617abc77bf0eca1",
+      "tools/qualification/iq2-real-route-gpu.hpp": "7fdbecf8c59bcfe18affc7870d86c9d013a217980b96a9c37097a3e8c44e88b4",
+      "tools/qualification/iq2-feature-wide-real-graph.hpp": "adfff6b689e82a90629ab4e7a3254011b14ab6cdc77844329b50ffeede9847ab",
+      "tools/qualification/review-iq2-feature-wide.py": "47fcd71dc955d63cfe46d9118f97a313dab4d08920effceb343ed6dd44730fd1",
+      "tools/qualification/iq2-same-feature-qualifier.cmake": "59c3a775b5afdb56b5507372b77820340dcf800f73cdb4720e4c2dce1c54427c",
+      "tools/qualification/iq2_weight_address_component/CMakeLists.txt": "467646d6a77cb52a35ccc64220382abd3ee1d0be25cf0bc49614cac85455bad4",
+      "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build.py": "05c15b6caece72cf3a854ccb6df21dcf74d83622eb489970b0aefae2927b1c98",
+      "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/correct-interpreter-and-finish.py": "1786558b7bcd1a6c8fb151a08a55a4ca7336e37ec840cf6f9803c96255a424b1",
+      "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/audit-linked.py": "66ecb2c539afdee6bdbb5b871ce07da262eda72c361f9a635850181a18311661",
+      "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/check-source-contracts.py": "2779b5c594279b292ba0f9c951741a5a3c986dda26811a22ac801958f8f88f8e",
+      "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publish.py": "88fba0bb2df4a9c34c2b4f7cce6ebbd5e36168603f0721e8bf3ea32c1f78b635"
+    },
+    "GPU_qualified": false,
+    "model_selected": false
+  },
+  "GPU_component_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-weight-address-decision-2026-10-30.json",
+    "sha256": "19ea707b4f18fedeb971ba0f7214bbee6b2ef44b2ea2fed40f7c15b93411669c",
+    "numerics_graphs_loaded_images_and_full_CPU_replay": true,
+    "global32_small_component_positive_retained": true,
+    "global32_opposed_order_guard_preserved": true,
+    "buffer32_component_negative_private_OFF": true,
+    "original_formats_values_and_arithmetic_preserved": true,
+    "normal_default_changed": false,
+    "model_performance_assessed": false
+  },
+  "model_diagnostic_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json",
+    "sha256": "b7d3942c052d1b8cd5d09815ae3b283fd3d5968743cc56d605052f79e10ee193",
+    "model_entry": "kernels/hip/qwen_flash/iq2_weight_global32.hip",
+    "shared_enqueue": "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc",
+    "qualified_function_full_metadata_tables_exact": true,
+    "source_sha256": {
+      "CMakeLists.txt": "d00b20e44ddf08b9bcac4adc7e007012fdb04e6d76ddf82772efcd4870d267c1",
+      "cmake/qwen-iq2-weight-delivery.cmake": "37765f01c137b2dab32e87a319dce0c93ea2ba2f74ee331acea3621e72a9e864",
+      "cmake/provider/Source.cmake": "1c8adbb1639bd41a10e6648eaa8291d26b35fd1df1ae79eb032388233e9f2874",
+      "cmake/provider/Build.cmake": "ba62cb3c494674d0f07cdf9427fe36e1b2c82fd5353b42453e25897d95bbf5fc",
+      "cmake/gufo-runtime/CMakeLists.txt": "e5b8b0e375fb6f0b34d3b1ff0d0cc0d5bd31032111a4aa2dc3d78cdd1e661ec4",
+      "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+      "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc": "6cc27a0e1594b114d48a3e52c8b07b140ad1ec33e05eb880d3d98313388f319b",
+      "kernels/hip/qwen_flash/iq2_weight_global32.hip": "50e2a1e335c7d08d76c3903b05ccb2b7c1af57c9176201103f9d5d68a02ebc63",
+      "kernels/hip/qwen_flash/iq2_paired_owner.inc": "cadfe3df2c753f2dec76b1023dab039694a60326b24a7c3e7c1bffb30b66bfb5",
+      "include/lie/qwen_iq2_commit.h": "b992e743a164ea2fd624cf0ce0c3ef33e968087c0331ce4dcdf4418986593302",
+      "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64",
+      "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "9a39d4d22dd623d24fda9e8331ca991f701e3232042a30fff14a1379639f7a54",
+      "tests/test_iq2_global32_model_entry.cpp": "334d42b513ad0c3936a9044e43509657110c8bf75b2eabbb669e4cc2c6403934",
+      "tests/qwen_iq2_weight_global32_recipe.cmake": "a2f0d76da4ab7e95b52a554855b448ace26670f5a0772b4c58113fb2168807b2",
+      "tools/qualification/iq2_global32_model/CMakeLists.txt": "bc3ed07f5524e51936bee7e2f21b21ea23d5eea8e5286553cf1995762615fb54"
+    },
+    "GPU_model_qualified": false,
+    "model_selected": false
+  },
+  "GPU_model_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json",
+    "sha256": "cc77062b2010f9e606e61799240127f5f61e1ce2f399c921ba51866ddbbca73e",
+    "actual_early_global32_and_native_tails_late_fallback_verified": true,
+    "full_outputs_and_selected_whole_images_passed": true,
+    "accepted_for_normal_prefill_delivery": true,
+    "automatic_normal_delivery_accepted": false,
+    "model_selected": false
+  },
+  "normal_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json",
+    "sha256": "ae78cc162650f18434e8e3e66a2c28e6359f41d26ec659bdef6a21d2531682a6",
+    "GPU_used": false,
+    "normal_source_prepared": true,
+    "actual_automatic_caller_gate_pending": true,
+    "selected_normal_changed": false,
+    "qualified_numerical_source_and_function_preserved": true,
+    "normal_environment_override": false,
+    "model_selected": false
+  },
+  "normal_GPU_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json",
+    "sha256": "c2ab833ff9dae782d83d9f61a4d235b2fba9813c491b9cf3111658492db4261c",
+    "GPU_used": true,
+    "automatic_normal_functional_gate_passed": true,
+    "automatic_normal_delivery_accepted": false,
+    "selected_normal_changed": false,
+    "PP_small_positive_retained": true,
+    "AR_guard_pending": true,
+    "actual_automatic_early_and_native_fallbacks_verified": true,
+    "model_selected": false
+  },
+  "composition_control_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json",
+    "sha256": "58e80f76ce59877430f506cec8646600a99a987b2a74047f3168220413ed712b",
+    "GPU_used": false,
+    "matched_composition_prepared": true,
+    "model_gate_pending": true,
+    "selected_normal_changed": false,
+    "production_numerical_source_unchanged": true,
+    "model_selected": false
+  },
+  "composition_matched_model_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition8k-2026-10-30.json",
+    "sha256": "1145e301cf6e632e422d3aee738506dd9ee2003d9f335f11ce27135eab2be0d3",
+    "GPU_used": true,
+    "matched_composition_qualified": true,
+    "normal_admission_accepted": false,
+    "PP_negative_both_orders": true,
+    "R591_AR_loss_not_reproduced": true,
+    "selected_normal_changed": false,
+    "no_precision_change": true
+  },
+  "normal_policy_hold": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json",
+    "sha256": "47a1a93a6edb893b1a27706d15a4db71be60b2b3895cfcae34b3aad275bfc0d2",
+    "GPU_used": false,
+    "automatic_global32_normal_policy": false,
+    "qualified_native_binding_restored": true,
+    "selected_normal_changed": false,
+    "no_algorithm_or_precision_change": true
+  }
+}

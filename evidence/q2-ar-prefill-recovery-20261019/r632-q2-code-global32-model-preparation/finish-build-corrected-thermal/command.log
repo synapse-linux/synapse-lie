@@ -1,0 +1,6 @@
+masked-bench 0
+link-server 0
+masked-server 0
+link-captured 0
+masked-captured 0
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/q2-code-global32-model-r632/synapse-lie-bench", "sha256": "02415111ace29f0c28e58a21c7d62292e5a354712252f7ce023618b1bbb06a92"}, "server": {"path": "build/q2-code-global32-model-r632/synapse-lie-server", "sha256": "ef8778f928ba79d52c8520ef79bf40bc53744936c5dce26922e8e17aa7ada02e"}, "captured": {"path": "build/q2-code-global32-model-r632/synapse-lie-bench-captured", "sha256": "a499c5933850d8bfe9bca276dc7c25d03042eb1a1337c3bfde5b4578bf524cfc"}}}

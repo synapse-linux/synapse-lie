@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unique_CTests_passed": 58,
+  "normal_and_sanitized": true,
+  "actual_12_argument_enqueue_verified": true,
+  "normal_ignores_private_environment": true,
+  "sticky_failure_verified": true,
+  "normal_C17_scope_and_shape_contracts_retained": true,
+  "model_inference": false,
+  "selected_normal_changed": false,
+  "actual_normal_GPU_gate_pending": true,
+  "private_header_compile_refusals": [
+    {
+      "case": "not-private",
+      "actual_exit_code": 1,
+      "expected_refusal": true,
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-global32-composition-control.hpp",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1",
+        "-DLIE_IQ2_GLOBAL32_COMPOSITION_ARM=1",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/empty.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/not-private.o"
+      ]
+    },
+    {
+      "case": "wrong-entry",
+      "actual_exit_code": 1,
+      "expected_refusal": true,
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-global32-composition-control.hpp",
+        "-DLIE_IQ2_PRIVATE_MODEL_COMPOSITION_QUALIFICATION=1",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=0",
+        "-DLIE_IQ2_GLOBAL32_COMPOSITION_ARM=1",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/empty.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/wrong-entry.o"
+      ]
+    },
+    {
+      "case": "private-env",
+      "actual_exit_code": 1,
+      "expected_refusal": true,
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-global32-composition-control.hpp",
+        "-DLIE_IQ2_PRIVATE_MODEL_COMPOSITION_QUALIFICATION=1",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1",
+        "-DLIE_IQ2_GLOBAL32_COMPOSITION_ARM=1",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=1",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/empty.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/private-env.o"
+      ]
+    },
+    {
+      "case": "invalid-arm",
+      "actual_exit_code": 1,
+      "expected_refusal": true,
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-global32-composition-control.hpp",
+        "-DLIE_IQ2_PRIVATE_MODEL_COMPOSITION_QUALIFICATION=1",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1",
+        "-DLIE_IQ2_GLOBAL32_COMPOSITION_ARM=2",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/empty.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/invalid-arm.o"
+      ]
+    },
+    {
+      "case": "missing-arm",
+      "actual_exit_code": 1,
+      "expected_refusal": true,
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-global32-composition-control.hpp",
+        "-DLIE_IQ2_PRIVATE_MODEL_COMPOSITION_QUALIFICATION=1",
+        "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/empty.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-composition-r592/header-refusals/missing-arm.o"
+      ]
+    }
+  ],
+  "composition_OFF_ON_entry_contract_verified": true
+}

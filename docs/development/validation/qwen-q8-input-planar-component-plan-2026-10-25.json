@@ -1,0 +1,184 @@
+{
+  "schema": "synapse-lie.qwen-q8-input-planar-component-plan.v1",
+  "run": "lie-q2-q8-input-planar-20261025-r366",
+  "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+  "plan_path": "evidence/q2-ar-prefill-recovery-20261019/r366-q8-input-planar-component/window-plan.json",
+  "source_commit": "9612fe182552ac341202ffc35e2c97a3507afc5b",
+  "status": "frozen-not-admitted",
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "CPU_limit_C": 100,
+  "per_command_seconds": 900,
+  "whole_seconds": 1800,
+  "model_inference": false,
+  "source_and_qualifier_records": [
+    "qwen-q8-input-planar-preparation-2026-10-25.json",
+    "qwen-q8-input-planar-qualifier-2026-10-25.json"
+  ],
+  "operation": {
+    "K": 2560,
+    "LDS_bytes": 2560,
+    "M": [
+      16384,
+      13312
+    ],
+    "activation": "Q8_1",
+    "candidate_threads": 64,
+    "lossless_code_scale_planes": true,
+    "native_threads": 64,
+    "prefill": false,
+    "rows": 1,
+    "storage": "Q8_0",
+    "wave_size": 32
+  },
+  "qualification": {
+    "FP64_witnesses": 76,
+    "actual_graph_argument_values": 49,
+    "actual_graph_edges": 9,
+    "actual_graph_nodes": 14,
+    "actual_loaded_HSA_images": true,
+    "changed_input_graphs": 3,
+    "encoded_operand_cases": 19,
+    "full_array_pairs": 103,
+    "full_records": 108,
+    "invalid_refusals": 8,
+    "packing_cases": 5
+  },
+  "comparison": {
+    "actual_diagnostic_and_timing_graph_argument_and_edge_bindings": true,
+    "banks": 3,
+    "calls_per_timing_arm": 96,
+    "discard_slow_samples": false,
+    "measured_pairs": 12,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds": 14,
+    "timed_array_checks": 168,
+    "timing_scope": "HIP event same captured graph route, three distinct matrices/arm, full outputs and packing outside both steady-state timers"
+  },
+  "method_checks": {
+    "passed": true,
+    "plan_kind": "frozen",
+    "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+    "actual_stage_members": 5,
+    "actual_executable_preflight": true,
+    "negative_controls": [
+      "scope-schema",
+      "scope-label",
+      "scope-label",
+      "scope-whole_seconds",
+      "scope-per_command_seconds",
+      "scope-future_grant",
+      "scope-leases",
+      "scope-lease_policy",
+      "scope-cases",
+      "scope-operation_contract",
+      "scope-cpu_limit_mc",
+      "scope-cpu_limit_mc",
+      "scope-case_seconds",
+      "scope-fixed_environment",
+      "scope-installed_files",
+      "preflight-identity",
+      "preflight-identity",
+      "preflight-identity",
+      "preflight-identity",
+      "preflight-identity",
+      "archive-unknown",
+      "archive-traversal",
+      "archive-missing",
+      "archive-duplicate",
+      "archive-symlink",
+      "archive-hardlink",
+      "archive-zero",
+      "archive-wrong-size",
+      "archive-wrong-hash"
+    ],
+    "protected_keeper_functions_unchanged": [
+      "abort_signal",
+      "digest",
+      "event",
+      "group_members",
+      "kfd",
+      "now",
+      "observe",
+      "owned_kfd_snapshot",
+      "precheck",
+      "proc_group",
+      "proc_start",
+      "receive_plan",
+      "retire_group",
+      "run_command",
+      "save",
+      "sha_file",
+      "stage_bundle",
+      "stat",
+      "thermal"
+    ],
+    "CPU_only": true,
+    "GPU_used": false,
+    "admission": false
+  },
+  "predecessor_release": {
+    "at": "2026-10-25T12:58:27.602139+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-hc-q8-register-even-normal8k-20261025-r362",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-q8-register-even-normal8k-20261025-r362/release.json",
+    "receipt_sha256": "376bb3ed08299c642920ffffa1eb79507227a55fffcf2c8637ed40e0b4d18ec7",
+    "strong_closure_sha256": "dbd6260b140f9aeabc2b898978049a10f4ae4985a64f1beb612461cd3eac765d"
+  },
+  "remote_live": {
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "registry_sha256": "914d5c8837f70383ac5299850cab332313241cb4888d67d99544473746c83a04",
+    "tail": {
+      "at": "2026-10-25T12:58:27.602139+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-hc-q8-register-even-normal8k-20261025-r362",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-q8-register-even-normal8k-20261025-r362/release.json",
+      "receipt_sha256": "376bb3ed08299c642920ffffa1eb79507227a55fffcf2c8637ed40e0b4d18ec7",
+      "strong_closure_sha256": "dbd6260b140f9aeabc2b898978049a10f4ae4985a64f1beb612461cd3eac765d"
+    },
+    "strong_sha256": "dbd6260b140f9aeabc2b898978049a10f4ae4985a64f1beb612461cd3eac765d",
+    "release_sha256": "376bb3ed08299c642920ffffa1eb79507227a55fffcf2c8637ed40e0b4d18ec7",
+    "kfd": [],
+    "model_stat": {
+      "device": 52,
+      "inode": 3116203,
+      "bytes": 147207127040,
+      "mtime_ns": 1789830972390000000,
+      "ctime_ns": 1790245042601989314
+    },
+    "memory_available_kib": 127897024,
+    "disk_free_bytes": 513049108480,
+    "numpy_version": "2.5.2"
+  },
+  "stage_sha256": {
+    "core-case.py": "b035fb366c02ef1dcc337341fa3b890d4997f43e4ab38bbf4d982bc544935762",
+    "expected-candidate.hsaco": "e5e0e1f2d4e0983f0490aaec7f0a3b1b961213c213ef61a52aaea30ab33ec0cb",
+    "expected-parent.hsaco": "66be6b686ada9f250939e1f6b060b59a8deb56979c3732c81f2845c20dd3897c",
+    "fixture": "bbc9101e4007dadb3359c683336e7d68e7f0b588024aa65d3b16b276ad8617fd",
+    "review.py": "f45b3bb3804779de528b9f7d39785b3fe66419fadcf13246eee2d61f10c39d69"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 58736,
+      "sha256": "e5e0e1f2d4e0983f0490aaec7f0a3b1b961213c213ef61a52aaea30ab33ec0cb"
+    },
+    "parent": {
+      "bytes": 1252504,
+      "sha256": "66be6b686ada9f250939e1f6b060b59a8deb56979c3732c81f2845c20dd3897c"
+    }
+  },
+  "normal_default_changed": false,
+  "remaining": [
+    "Runtime fresh live admission before stage",
+    "Actual GPU execution and independent full-array review",
+    "Strong closure/release, collection/hash, exact CPU replay and two external scans"
+  ]
+}

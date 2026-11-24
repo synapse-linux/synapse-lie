@@ -1,0 +1,18 @@
+{
+  "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+  "source_sha256": {
+    "collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+    "replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+    "check-first-measured-pair.py": "50c878639675c48beca2155d5b8fdfea38df16fcbf43c3736d58084842b44a55",
+    "analyze-result.py": "db51ab94d8fb5f983dd5be9521ea2629be7a25ccc19bc206f620ec5624073dca",
+    "per-call-attribution.py": "56c9b40863dfd1e448ef8cdcd5e293b2240bc2de335205ece5f0aeb28671ed06",
+    "publish-result.py": "4416f77d43744f2e39925f7ec57b41df279de0e3e376c6ba9ed091fd40ec1ac2",
+    "verify-result.py": "c2d855b03a8cc1d07a1d78a0fb90eaa76eafa3da3ad43e0c8986e78dc2fde893",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "finish-closed.py": "48ec1c22b4ae2844ebb8cc57afd0f03cc9838a6912419bf7892cbafca964c532",
+    "thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670"
+  },
+  "GPU_used": false,
+  "new_admission": false,
+  "artifact_promotion": false
+}

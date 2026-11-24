@@ -1,0 +1,170 @@
+{
+  "schema": "lie.qwen.ssm-grid4-fixed.component.r651.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "actual_fixture_exit_code": 0,
+  "frozen_independent_review_exit_code": 0,
+  "actual_driver_exit_code": 0,
+  "exact_saved_full_array_CPU_replay": true,
+  "full_array_pairs": 22,
+  "private_full_array_pairs": 10,
+  "native_tail_control_cases": 6,
+  "FP64_witness_pairs": 44,
+  "one_bit_negative_controls": 22,
+  "graph_replays": 3,
+  "timed_complete_array_comparisons": 48,
+  "exact_bits": true,
+  "guards": true,
+  "compared_bytes_per_arm": 2400316160,
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.7508974,
+        "candidate_ms": 13.2143898
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.0755682,
+        "candidate_ms": 13.7536974
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.2735643,
+        "candidate_ms": 13.7738571
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.2057247,
+        "candidate_ms": 13.8945732
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.2203646,
+        "candidate_ms": 13.7612171
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.1286869,
+        "candidate_ms": 13.8642969
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.2668839,
+        "candidate_ms": 13.8653727
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.2560043,
+        "candidate_ms": 13.8318548
+      }
+    ],
+    "native_ms_per_call": 4.741734927777778,
+    "candidate_ms_per_call": 4.610620655555556,
+    "latency_delta_pct": -2.7651118044185963,
+    "improving_pairs": 6,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10
+    }
+  },
+  "order_strata": [
+    {
+      "first": 0,
+      "native_ms": 4.751201422222222,
+      "candidate_ms": 4.600049655555555,
+      "latency_delta_pct": -3.181337797208572,
+      "pairs": 3
+    },
+    {
+      "first": 1,
+      "native_ms": 4.732268433333333,
+      "candidate_ms": 4.621191655555555,
+      "latency_delta_pct": -2.3472205633004894,
+      "pairs": 3
+    }
+  ],
+  "retained_component_benefit_for_model_followup": true,
+  "minimum_gain_threshold": null,
+  "context_cutoff_fitted": false,
+  "selected_normal": "R648",
+  "normal_default_changed": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "operator_performance_assessed": true,
+  "quality_assessed": false,
+  "MTP_paused": true,
+  "hardware_cache_bank_occupancy_or_bandwidth_cause_assessed": false,
+  "artifact_hashes_verified": 32,
+  "local_artifact_hashes_verified": 31,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "raw_arrays_bytes": {
+    "numerical": 1462789143
+  },
+  "loaded_codeobjects": {
+    "parent": {
+      "expected_sha256": "5513bbb5d8015c3f215436870f3645da3fb170a5a5ffcab5974aec1ab6a42491",
+      "actual_storage_sha256": "5513bbb5d8015c3f215436870f3645da3fb170a5a5ffcab5974aec1ab6a42491",
+      "actual_storage_bytes": 2219904
+    },
+    "candidate": {
+      "expected_sha256": "5513bbb5d8015c3f215436870f3645da3fb170a5a5ffcab5974aec1ab6a42491",
+      "actual_storage_sha256": "5513bbb5d8015c3f215436870f3645da3fb170a5a5ffcab5974aec1ab6a42491",
+      "actual_storage_bytes": 2219904
+    }
+  },
+  "observed_temperature_maxima_mC": {
+    "amdgpu/temp1_input": 64000,
+    "k10temp/temp1_input": 72375
+  },
+  "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
+  "strong_sha256": "c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8",
+  "release_sha256": "474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030",
+  "released_at": "2026-10-31T09:47:06.255656+00:00",
+  "driver_elapsed_s": 35.42076176602859,
+  "external_scans": 2,
+  "external_scans_precede_CPU_replay": true,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "waived_actions_claimed": false,
+  "future_grant": false,
+  "goal_complete": false
+}

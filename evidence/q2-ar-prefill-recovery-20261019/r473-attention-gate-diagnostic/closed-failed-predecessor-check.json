@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "label": "lie-attention-fixed-shape-20261027-r471",
+  "workload_passed": false,
+  "retirement_passed": true,
+  "strong_sha256": "da667c21bb8073a0fa877fa60644462a9c8eb23491061a8f6627f9d309f0af32",
+  "release_sha256": "202a558c63086a9c6ed461ffb9162d9d0ba7259824b4397d6a346d00461b45e5"
+}

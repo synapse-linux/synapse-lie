@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1 -DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1 -DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650 -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/ssm_grid4_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm_grid4_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-grid4-fixed-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-entry.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-grid4-fixed-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm-grid4-fixed-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-map.c.o"
+}
+]

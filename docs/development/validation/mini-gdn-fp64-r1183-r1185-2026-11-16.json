@@ -1,0 +1,227 @@
+{
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "early_failures_preserved": [
+      "Sandbox LeakSanitizer ptrace limitation, exit1; successful unrestricted sanitizer run0 without overrides",
+      "Missing required zero callback in initial owner fixture, corrected before target",
+      "rocblas_dgmm misspelling caused local link1; ddgmm binding corrected before target",
+      "Initial HSACO bundle cannot be directly disassembled; final exact gfx1151 ELF extracted before admission"
+    ],
+    "final_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "format_cases_per_mode": 253963,
+    "max_HOST_C": 95.5,
+    "normal_sanitized_CTests": 4,
+    "synthetic_module_cases_per_mode": 17
+  },
+  "R1185": {
+    "GPU_process_wall_seconds": 1.6695248309988528,
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "admission": {
+      "at": "2026-11-16T02:05:10.212186+00:00",
+      "future_grant": false,
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "51064776c43cffba406106a885ed07e00bef3c05140ec88690d62f394f43c478",
+      "supervisor_pid": 1331800,
+      "supervisor_start_ticks": 36445132
+    },
+    "artifact_hashes_verified": 56,
+    "binary_sha256": "ae5baa54b42a67683ea7860dde6281559a2c5802fa02f760ba913268282cb54c",
+    "external_exit": 0,
+    "local_replay_matches": true,
+    "plan_sha256": "51064776c43cffba406106a885ed07e00bef3c05140ec88690d62f394f43c478",
+    "release_sha256": "f145ff20d0cb3d9118c48ef9c892d59b69f44a15aa0a657bddf56fb94d6dc37a",
+    "staged_hashes_verified": 18,
+    "strong_sha256": "1d1b05ba15f18e63f8fc0012936ec3bc0ada28c27da722dc6bdbad60d41198b2",
+    "wall_is_not_throughput": true
+  },
+  "date": "2026-11-16",
+  "failed_rocBLAS_R1184": {
+    "diagnostic": "hipErrorInvalidImage:200 at synthetic gate; no real operand accuracy result",
+    "external_exit": 0,
+    "failure_preserved": true,
+    "plan_sha256": "050049adba4a3dfee7d5b4bdc7c3ed400e956b86328914ba45f8ef19c0274e8d",
+    "release_sha256": "c9c4b2cafdef1e059efc2a0de7f660867973e62088a4f80b49786b611f8fd9d5",
+    "review_exit": 1,
+    "strong_sha256": "e37506c222e1ac0edcd09cb8481d3d54836db6a7dab21fff21369bd8240af56f",
+    "workload_exit": 1
+  },
+  "future_grant": false,
+  "goal_turn": "progress",
+  "immutable_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "independent_GPU_oracle": {
+    "CPU_neural_forward": false,
+    "ISA": {
+      "CPU_forward": false,
+      "FMA": 0,
+      "FP64_add": 13,
+      "FP64_multiply": 13,
+      "GPU_used": false,
+      "code_sha256": "827cc71f6ab91fa27fd500a82a5545658361b2fc5f135f1d5953c4fa39d88186",
+      "remote_build": false
+    },
+    "activation": "Shared original F32 SiLU; full nonlinear accuracy not independently qualified",
+    "activation_independent": false,
+    "code_object_sha256": "827cc71f6ab91fa27fd500a82a5545658361b2fc5f135f1d5953c4fa39d88186",
+    "compiler": "/usr/bin/clang++ 23.1.4",
+    "options": [
+      "--cuda-device-only",
+      "--offload-arch=gfx1151",
+      "-nogpuinc",
+      "-nogpulib",
+      "-std=c++20",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-mcode-object-version=5"
+    ],
+    "remote_build": false,
+    "source": "tools/qualification/ssm-fp64-reference.hip",
+    "standard": "C++20 device only; C17 owner and frontend",
+    "target": "gfx1151"
+  },
+  "interpretation": [
+    "The native first GDN projection and four-tap convolution satisfy the predeclared local FP32 forward-error bounds against independent FP64 GPU arithmetic on actual captured operands.",
+    "Weight/input representation axes are observed differences, not quality-loss percentages, promotions or full-graph accuracy gates.",
+    "This provides no full-model proof, independent SiLU proof, Terminal Bench repair, t/s or new task score. Original failures stay failed."
+  ],
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "next_required": [
+    "Inspect the first GDN recurrent-state/normalization/gating transition on the already identified original prefix; first compare source/runtime bindings and retained reference graph evidence.",
+    "Do not repeat unchanged cache, MTP-verifier, first-HC or first-projection controls; do not promote global F32 or change sampling merely to force a task result.",
+    "A new GPU scope must pin actual R1185 release and fresh live boot/registry/KFD/model/CPU/ports guards."
+  ],
+  "numerical_review": {
+    "CPU_neural_forward": false,
+    "absolute_bound": 1e-12,
+    "activation_independently_verified": false,
+    "convolution_native_vs_rounded_FP64_shared_SiLU": {
+      "RMS": 1.6259748986418466e-06,
+      "elements": 10240,
+      "max_absolute": 3.3855438232421875e-05,
+      "maximum_bound_fraction": 0.016531902577008557,
+      "outside_predeclared_bound": 0,
+      "relative_L2": 8.111825855224461e-06
+    },
+    "full_graph_or_quality_claim": false,
+    "future_grant": false,
+    "negative_controls": {
+      "nonfinite": true,
+      "wrong_channel": true,
+      "wrong_convolution_channel": true,
+      "wrong_row": true,
+      "wrong_scale": true
+    },
+    "passed": true,
+    "performance_claim": false,
+    "plan_sha256": "51064776c43cffba406106a885ed07e00bef3c05140ec88690d62f394f43c478",
+    "raw_native_vs_rounded_FP64": {
+      "RMS": 1.6445436226150436e-05,
+      "elements": 49152,
+      "max_absolute": 0.00023022011191642378,
+      "maximum_bound_fraction": 0.0390888121825821,
+      "outside_predeclared_bound": 0,
+      "relative_L2": 7.301366886592827e-06
+    },
+    "raw_relative_L1_bound": 0.00015261117752683834,
+    "representation_axes": {
+      "input_representation": {
+        "RMS": 0.00015854954740237952,
+        "elements": 65536,
+        "max_absolute": 0.0023500351453122903,
+        "maximum_bound_fraction": 0.0,
+        "outside_predeclared_bound": 0,
+        "relative_L2": 7.16057486931349e-05
+      },
+      "weight_representation": {
+        "RMS": 0.0001613481643158429,
+        "elements": 65536,
+        "max_absolute": 0.0021159291136427782,
+        "maximum_bound_fraction": 0.0,
+        "outside_predeclared_bound": 0,
+        "relative_L2": 7.286849302683642e-05
+      }
+    }
+  },
+  "original_Mini_Harbor_parser_verifier_rewards_changed": false,
+  "original_operands": {
+    "K": 2560,
+    "M": 16384,
+    "channels": 10240,
+    "native_activated_convolution_values": 10240,
+    "native_raw_values": 49152,
+    "origin": "R1182 original regex10 EMPTY_FINAL first GDN capture",
+    "original_GGUF_payload_access": false,
+    "rows": 4,
+    "weight_format": "original encoded Q8_0, not requantized"
+  },
+  "original_suite": {
+    "earlier_baseline": "17/19",
+    "high_R1118": "16/19; actual failed source receipt retained",
+    "medium_R1094": "16/19",
+    "new_task_attempts": 0
+  },
+  "peer_ACK_claimed": false,
+  "production_behavior_changed": false,
+  "schema": "synapse-lie.mini-gdn-independent-fp64.v1",
+  "source_sha256": {
+    "tests/ssm_fp64_oracle/CMakeLists.txt": "297a0ec45ee968819cddd15e2eca3c9e2fb9bca16da3b83f6174ac1bebf75508",
+    "tests/ssm_fp64_oracle/check_format.py": "ef355e361eca471da0255abea18419e4a211f5b3b8c7ea33612f526e6ca80251",
+    "tools/qualification/ssm-fp64-reference.c": "0e575f03581d700e21cb599e078d773b10057b2dfa92bc255ddbdf05cd74488b",
+    "tools/qualification/ssm-fp64-reference.hip": "c1190bb6db728e6e4aaccfebed53e6954a98fbfa0ac42758816acbbc62a4ea19",
+    "tools/qualification/ssm_fp64_format.h": "8ce6de31365f9e53263e88be7476ccdd6ae12aa64697942b782a5ee310b1d536",
+    "tools/qualification/ssm_fp64_oracle.c": "b64c39b040b00e34bc4950f593dd48d871e8e72b881581c755aad8f97955b889",
+    "tools/qualification/ssm_fp64_oracle.h": "cd4af47dd9f56dd7aeed3ba9a6dc61be507b9b734a07d1cfe0a4b6a7d964e105",
+    "tools/qualification/ssm_fp64_review.py": "811e365ac5661cfc1d44de641dded9dc9119087c45eb66d11c083af245a8cfe6",
+    "tools/qualification/test-ssm-fp64-format.c": "1c346a21788f340479e3fd3793a66596b087f439307ba623cf9cb1fb2785dcf4",
+    "tools/qualification/test-ssm-fp64-oracle.c": "853ea35f4772d581d09846f8376ca0ea0cdbe0f7338b96194d07683284bc2a69"
+  },
+  "stable_anomalies": {
+    "closed": 3,
+    "open": 5
+  }
+}

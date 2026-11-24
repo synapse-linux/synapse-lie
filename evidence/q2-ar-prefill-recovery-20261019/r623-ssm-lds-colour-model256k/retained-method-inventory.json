@@ -1,0 +1,312 @@
+{
+  "raw_bytes_unchanged": true,
+  "CPU_method_qualified": true,
+  "actual_GPU_admitted": true,
+  "model_run_complete": false,
+  "model_performance_assessed": false,
+  "live_launcher_logs_excluded": true,
+  "immutable_artifacts": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/binding.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/binding.json",
+      "sha256": "7d63ba5182cb7ab86e51589ff7dc3e4d41930df39bf8a3aae49bd576c08e9998",
+      "bytes": 2051
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/collect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/collect.py",
+      "sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "bytes": 5599
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/core-case.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/core-case.py",
+      "sha256": "a61da8460fd30ecca05107a9240c0947f773a7b97d80ceed9a9592854e76e5b2",
+      "bytes": 4188
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/created-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/drive-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/external-check.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/external-check.py",
+      "sha256": "484c17c25d7c8c353ccbaff54c5db442e81575913898c38b8b826b49dd91e244",
+      "bytes": 3463
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-checks.json",
+      "sha256": "0a20f3d12f6335929747dcb02ff92cf4b6ee8b85f33b0033d40536e849fd96c8",
+      "bytes": 863
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-live.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-live.json",
+      "sha256": "1bede18c66b5cc0dc6518a87aed0a1fa835c91137924fbd2ad73bc52a5b25fc9",
+      "bytes": 1902
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-lookup.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-lookup.json",
+      "sha256": "fc865c5ab1e42e1ebde9ead0a2bcc1e0015b0d213ceff179f75b2ff8c708cda3",
+      "bytes": 1894
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-plan.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-plan.py",
+      "sha256": "07b6c8f8ce2d81e5f519355e707b671254ed6e3ec610ac37fed9807c4d58ef64",
+      "bytes": 9547
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/command.log",
+      "sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275",
+      "bytes": 83
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/plan.json",
+      "sha256": "e6aa8f14299bd0f2c7a51cfe8c7dfa71bb62d745d07fe868cff88217098475af",
+      "bytes": 987
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/result.json",
+      "sha256": "b3355cf4d175f64c1f8f8e52c3a5d8c819d574ae0bdad94e09272d89538c57f2",
+      "bytes": 481
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-tests-thermal/temperatures.jsonl",
+      "sha256": "44ea8c0145892cd921ea400940779e9c82b611f8823af7cb5c4141ef52d7072e",
+      "bytes": 1829
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/command.log",
+      "sha256": "85261b0e3f8421bf51d55514c4dc6e8d92c7163a6bbfb5d145a1522b7c97e6ee",
+      "bytes": 358
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/plan.json",
+      "sha256": "17d832e3f786330536c71906397ebc6f6ffd87cb2d5168df8fd39c2103e1f81f",
+      "bytes": 992
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/result.json",
+      "sha256": "7a4cd3cdb7106660f30f893fe6ea524726f6ba8905eda4c3c1ba6f137ed8cdb9",
+      "bytes": 482
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/freeze-thermal/temperatures.jsonl",
+      "sha256": "8ec2568075c20bb61591ad2f974abc3d3aa718c59e595ad164ed5ce5ff25112c",
+      "bytes": 7298
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T165425315401Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T165425315401Z.json",
+      "sha256": "740c34f59d7c98b7fce4c7ee092f549abec91845e6f653d3e1e6fd83e7831b59",
+      "bytes": 1241
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170318063499Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170318063499Z.json",
+      "sha256": "c61560a782366ddb9d9d5dc735cd20eaa043dd979c3caceb886b6512cb27fe37",
+      "bytes": 1247
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
+      "sha256": "6f774dc5e0d69bcad1b939b34b704ee18711a5143ab611b33ffdc7a008044326",
+      "bytes": 1341
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/launch-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-checks.json",
+      "sha256": "f5a2d00669463fb75842d1af3b6f980b3f135c1688965f6e0f5b36b9500c1bd2",
+      "bytes": 9482
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-draft.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-draft.json",
+      "sha256": "1556fda277c617c49cd7a28bd62c74b9358c8d6d80030cd508e3e6d66a985598",
+      "bytes": 47302
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-result.json",
+      "sha256": "fb34eabadd24c2d7d9e8c748426379d6b9cbba3cc195e62fc1d903963ffc163a",
+      "bytes": 2463
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/command.log",
+      "sha256": "dd6e85afe859bd72f10f79b6e1b01ab22767faccb551ab75feed93b1df45424e",
+      "bytes": 137
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/plan.json",
+      "sha256": "55b8d731cce30da7ec5573c8a6a25f544e2bad6981f5f13751ab34509d83ab12",
+      "bytes": 987
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/result.json",
+      "sha256": "1899c05511dc24e883c3b3ee7dbbeaadee76c3493cae0af7e8a21cc52f5920e6",
+      "bytes": 480
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/method-thermal/temperatures.jsonl",
+      "sha256": "ea9344fa80ebf0e026300adb90edf612035a8ee6fc4449cf3495f87e9031cad0",
+      "bytes": 44958
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163215925781Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163215925781Z.json",
+      "sha256": "d1fa0b6f33ff49f4c45be3996c2fd62400b8ea447843a380f2bf0537cf075a90",
+      "bytes": 371
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163325181516Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163325181516Z.json",
+      "sha256": "8c7c00ed36749fff550752a1540e3d44528e60372994bc44e3d80c7f4690fa47",
+      "bytes": 2050
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163746339859Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163746339859Z.json",
+      "sha256": "0285416bbfa60280e7b9dd03d413411c541868b6ea87aaadcee0988003b657bd",
+      "bytes": 2163
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T164413331519Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T164413331519Z.json",
+      "sha256": "f4b225eab107e78688fa593c2eb713611008688e7da6432af21483999a31c754",
+      "bytes": 1200
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe-frontier.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe-frontier.py",
+      "sha256": "b8c6ab777144fb513ca613326a9ae8f8f506d985479451e61a3ad7cf2c4b01f6",
+      "bytes": 3020
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe.py",
+      "sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127",
+      "bytes": 2276
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/prepare-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/prepare-method.py",
+      "sha256": "48dc3c008da872fd0bbb0aabb2997555ee1fb39b9e5d392458c8837855c9a169",
+      "bytes": 9479
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/profile-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/profile-review.py",
+      "sha256": "9d3e6eeac68573423730f83a943dbf0b81f4077b28a8bc7690ec36ac68da95c3",
+      "bytes": 6400
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/publish-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/publish-method.py",
+      "sha256": "487169da0c9672f1b8f89dce465e3780e7a79583838cf62ee08727551728d534",
+      "bytes": 4920
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/replay.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/replay.py.raw.json",
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "bytes": 3778
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/retain-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/retain-method.py",
+      "sha256": "584d6ca773397768bbb3f477fcf09cbd0f5731a8e6425852f6a8ebccefcd792b",
+      "bytes": 2499
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/review.py",
+      "sha256": "bbbb436adf6f0be4310bc49293c94c278a857051efb77ad94f48c5a6b55e5776",
+      "bytes": 12611
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/storage-inspect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/test-freeze.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/test-freeze.py",
+      "sha256": "8bc5251de682fb8fc388754e9274804059950deb98051fba9bd6067e1cfc333b",
+      "bytes": 3845
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/test-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/test-method.py",
+      "sha256": "b63a81d46ec4e865b36632067d2c3b75f6e95c4fe5c4b9341c0eb42edb219276",
+      "bytes": 14271
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/walk-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-plan.json",
+      "sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
+      "bytes": 50459
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-plan.sha256",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-plan.sha256",
+      "sha256": "7a382b2fb7928302bcb09d9115fc0a896198c90f5496d94f892d177fd05ab3f0",
+      "bytes": 65
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-runner.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window-runner.py",
+      "sha256": "d473e9112326ae9fd794db405e7139fffd02cd0c9d6d438e685fd3ce568f342f",
+      "bytes": 60860
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window_progress.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810
+    }
+  ],
+  "large_metadata_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/reference-frontiers.json",
+      "bytes": 220184,
+      "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+      "retained_locally": true
+    }
+  ]
+}

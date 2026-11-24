@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "classification": "OFFLINE-REVIEW-NOT-ADMISSION",
+  "actual_base_all_row_review_exit_code": 0,
+  "actual_combined_review_exit_code": 1,
+  "expected_combined_review_exit_code": 1,
+  "both_missing_independent_cases_refused": true,
+  "earlier_qualified_R941_files_unmodified": true,
+  "original_base_reviewer_sha256": "c01f23d7c47256dfa8f2e70452cd251bd57955e872dfe613780c491bde386760",
+  "base_edit": "Only change its output filename; preserve the original full all-row review and its actual result.",
+  "draft_sources_sha256": {
+    "review.py": "e624c55e1a6980276cdc89014e2ae668467cc0e8aac0939635bf58dcbf391721",
+    "review_base.py": "b1a412966f75e7bbbdafa7059f113c5b6b93289c066226cc7182de96cb034569",
+    "mtp_independent_review.py": "9de20b1f4d351537944f58046b37008af374dfdbd3666ef7ceaa7de38b525fd2"
+  },
+  "connection_result_sha256": "58ef43a41b071e934b160dd9caf9a41176a780956a3f94b23836bc808513631a",
+  "reader_sha256": "46cfd4c5d617b005eac1b617822250b5aecc55b2da9a0763ca88c06db4abe19c",
+  "new_frozen_GPU_plan": false,
+  "new_GPU_scope_admitted": false,
+  "original_model_forward": false,
+  "GPU_used": false,
+  "future_grant": false,
+  "schema": "synapse-lie.independent-review-window-hook-r966.v1",
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "additional_check_joined_with_preserved_original_full_capture_reviewer": true,
+  "old_valid_all_row_review_cannot_satisfy_independent_prefix_scope": true,
+  "new_GPU_window_not_frozen_staged_or_admitted": true,
+  "old_all_row_qualification_unchanged": true,
+  "retained_failed_projection": {
+    "actual_exit_code": 1,
+    "proof_sha256": "46c225ef3917df3c0b73740d48d827ed59e34fd74e7987477856629e019c070b",
+    "reason": "The additional reader refused symlinked case inputs before its scope check; a separate private projection copies the exact case bytes instead."
+  },
+  "connection_proof_sha256": "d5903e9350b78db6ff4d634aeb5077ec26a7471137e6173f53851771cea22e5c",
+  "thermal_sha256": "1c2c4988ca42b7b3052f3e85cf8379f32a8c123c6452809d5b4ed51c7470d88e",
+  "CPU_peak_c": 92.625,
+  "original_benchmark_modified": false,
+  "production_runtime_changed": false,
+  "actual_original_weight_independent_state_result": false,
+  "limits": [
+    "The hook runs offline on already-closed original R941 arrays. Original all-row review passes0; the combined independent review correctly refuses1.",
+    "This proves the new extra check cannot silently be bypassed by a successful historical base review. It is not a new model comparison or GPU admission.",
+    "The prepared reviewer must still be pinned with resolved generation controls in the next fresh numerical window after the active original suite closes."
+  ]
+}

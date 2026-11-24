@@ -1,0 +1,4 @@
+{"event": "admitted", "label": "lie-attention-uniform-keys-model-build-20261106-r779", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 0}
+{"event": "review_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

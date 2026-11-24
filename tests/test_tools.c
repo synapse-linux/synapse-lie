@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char *defs="[{\"type\":\"function\",\"function\":{\"name\":\"edit\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"edits\":{\"type\":\"array\"},\"flag\":{\"type\":\"boolean\"},\"offset\":{\"type\":\"integer\"},\"value\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"path\"],\"additionalProperties\":false}}}]";
+static const char *defs="[{\"type\":\"function\",\"function\":{\"name\":\"edit\",\"strict\":true,\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"edits\":{\"type\":\"array\"},\"flag\":{\"type\":\"boolean\"},\"offset\":{\"type\":\"integer\"},\"value\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"path\"],\"additionalProperties\":false}}}]";
 static bool parse(const char *messages, const char *extra, lie_chat_request *r) {
     char body[16384],error[256];
     int n=snprintf(body,sizeof(body),"{\"model\":\"m\",\"messages\":%s,\"tools\":%s%s}",messages,defs,extra?extra:"");

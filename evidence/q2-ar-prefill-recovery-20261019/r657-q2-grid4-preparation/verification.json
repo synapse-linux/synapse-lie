@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "source_tests_and_actual_binaries_bound": true,
+  "private100byte_typed_frame_verified": true,
+  "all42_native_functions_and_metadata_exact": true,
+  "real_initial_failures_preserved": true,
+  "GPU_numerics_and_timing_explicitly_pending": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}

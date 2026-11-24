@@ -1,0 +1,125 @@
+{
+  "schema": "lie.qwen.ssm-q8-tile128-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_GPU_qualified": false,
+  "operator_performance_assessed": false,
+  "model_performance_assessed": false,
+  "actual_local_CPU_CTests": 4,
+  "ASan_UBSan_LSan": true,
+  "invalid_HIP_envelopes_refused": 4,
+  "actual_entry_checks": {
+    "GPU_used": false,
+    "matched_entries": 2,
+    "valid_shape_alignment_arms": 128,
+    "pre_enqueue_refusals": 2560,
+    "sticky_failure_checks": 256,
+    "explicit_kernel_arguments": 12,
+    "kernarg_bytes": 160
+  },
+  "source_and_output_coordinate_checks": {
+    "GPU_used": false,
+    "original_offset_checks": 2621440,
+    "aligned_phase_word_checks": 41943040,
+    "full_or_tail_output_maps": 32,
+    "missing_lane_refused": 2,
+    "candidate_compute_panels_bytes": 32768,
+    "required_convolution_scratch_bytes": 36864
+  },
+  "exact_native_functions": 25,
+  "exact_native_metadata": true,
+  "full_argument_bytes": 160,
+  "object": {
+    "path": "build/q2-ssm-q8-tile128-r607/CMakeFiles/ssm_q8_tile128.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-probe.hip.o",
+    "sha256": "713a3b2f3de4943aec56c2d5a95eea5477848c1404ad5add6f1901770675ffa4"
+  },
+  "parent_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/selected-static-images/co01.hsaco",
+    "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512"
+  },
+  "candidate_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/candidate-images/co00.hsaco",
+    "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+  },
+  "resources": {
+    "parent": {
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "used_VGPR": 211,
+      "descriptor_reserved_VGPR": 248,
+      "LDS": 49152,
+      "scratch": 0,
+      "static_packets": 3868
+    },
+    "candidate": {
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8Tile128KernelILi128ELi128ELi2ELi4ELi2ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "used_VGPR": 132,
+      "descriptor_reserved_VGPR": 224,
+      "LDS": 36864,
+      "scratch": 0,
+      "static_packets": 2032
+    },
+    "historical_geometry": {
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi128ELi128ELi2ELi4ELi2ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "used_VGPR": 133,
+      "descriptor_reserved_VGPR": 224,
+      "LDS": 36864,
+      "scratch": 0,
+      "static_packets": 2029
+    }
+  },
+  "original_weight_payload_changed": false,
+  "new_precision_narrowing": false,
+  "legacy_preprocessor_modes_preserved": 7,
+  "arithmetic_contract": "Original Q8_0 scales/codes,existing F16 reconstruction,ordered K16 WMMA/F32 accumulation,fused convolution/history/tail",
+  "instruction_payload_budget": {
+    "original_Q8_storage": 44564480,
+    "weight_instruction_payload_both": 713031680,
+    "parent_activation_instruction_payload": 671088640,
+    "candidate_activation_instruction_payload": 1342177280,
+    "physical_DRAM_traffic_measured": false
+  },
+  "historical_shape_scope": {
+    "shape_already_tested": "r6-ssm-tile-normal/REPORT.md",
+    "old_body": "native global weight loads",
+    "current_control": "R584 buffer-mode2",
+    "changed_factor": "Tile aspect on the current accepted buffer-mode2 source;not an unchanged historical retry"
+  },
+  "CPU_peak_C": 79.5,
+  "local_CPU_limit_C": 98,
+  "GPU_visibility_masked": true,
+  "selected_builds": {
+    "synapse-lie-bench": {
+      "path": "build/q2-ssm-q8-buffer-normal-r584/synapse-lie-bench",
+      "sha256": "1d0d4cfff0362e82be99e324d24f76a21f42aa970030bdeb0f07a03fb0cc91fa"
+    },
+    "synapse-lie-server": {
+      "path": "build/q2-ssm-q8-buffer-normal-r584/synapse-lie-server",
+      "sha256": "87def2913dde715582d35ec41b7f9cf7ecc9b89b05eba87c84781202fab41e05"
+    }
+  },
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "ff4efcb9604e3a6f0b73b05280c2a7336fc6f9e0bd82dc54ecdab7eab033c3d1",
+    "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "tools/qualification/ssm-q8-tile128-probe.hip": "2c211ca7a06208e6dac3ec2208db305b1d841bb15a802e821dfb9dc5d419a52d",
+    "tools/qualification/ssm-q8-tile128-probe.h": "1a6f71d7418ab065dec108dad921560176d66ed1cd10d5181e4c7a51676c2efc",
+    "tools/qualification/ssm-q8-tile128-entry.inc": "cc9a31d26266637d76b117fd9189fbd652b70f16ce13d38ad9fe707dacf7610f",
+    "tools/qualification/test-ssm-q8-tile128-entry.cpp": "e4ec4d430ff28d954f3dc4687bf014cf6774bd9eca7da3555b4f1efe410c6856",
+    "tools/qualification/test-ssm-q8-tile128-ownership.cpp": "ed1133b056286d0b5e2e377238171cdd736288bdeda37394c0568592edac5072",
+    "tools/qualification/ssm_q8_tile128/CMakeLists.txt": "6705a139ad7840c5d9069ef1d111a87d0b9cf7fd422d79217bf2510b98640ac7",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a"
+  },
+  "ISA_audit_sha256": "5513462f89f2d1665cb94a820930d83eb96a795f508214a4ac5ae3cc520adefb",
+  "build_result_sha256": "534b6c8d39a2714ccbdbbb3a46b11146fb129ec52f1b379f437d835db8aa9712",
+  "guard_tests_sha256": "498ceea769aa6075ac2b0505ae457e6abee8bbc93c27f31ee484c6518f78a1c5",
+  "previous_goal_turn_classification": "no progress:status-only explanation of retained R601/R605/R606 tests;no executed experiment or state change",
+  "current_goal_turn_classification": "progress:implement and compile current-buffer128x128 kernel,actual normal/sanitizer/negative compile tests,full native ELF preservation and used/reserved resource audit",
+  "next": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
+  "goal_complete": false,
+  "goal_achieved": false,
+  "future_grant": false
+}

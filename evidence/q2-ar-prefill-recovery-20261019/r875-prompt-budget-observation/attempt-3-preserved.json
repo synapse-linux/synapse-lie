@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "failed_command": "normal-core-41",
+  "failure": "Missing LIE_CACHE_UTILITY compile definition in direct fixture recipe",
+  "driver_sha256": "659e7a7dabadeaf998e64d3bdcc6bc4191376cf01add1267bc34727fb24ef50a",
+  "result_sha256": "e4879612a5107fe633b86a0c2f1ad765ccd37fcc5242d85ae2ecdd99e2859bf0",
+  "original_failure_relabelled": false,
+  "compile_database_not_reused": "Retained database contains only 35 libuv entries and no core target"
+}

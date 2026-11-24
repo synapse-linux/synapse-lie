@@ -1,0 +1,293 @@
+{
+  "schema": "lie.mini.native-terminal-cycles.v1",
+  "summary": {
+    "old_off": {
+      "receipts": 19,
+      "trajectories": 19,
+      "turns": 2817,
+      "input_cycles": [
+        [
+          "break-filter-js-from-html",
+          1,
+          293
+        ],
+        [
+          "regex-log",
+          1,
+          3
+        ],
+        [
+          "mailman",
+          22,
+          4
+        ]
+      ],
+      "input_action_cycles": [
+        [
+          "break-filter-js-from-html",
+          1,
+          458
+        ],
+        [
+          "regex-log",
+          1,
+          3
+        ],
+        [
+          "mailman",
+          2,
+          183
+        ]
+      ],
+      "poll_cycles": [
+        [
+          "fix-ocaml-gc",
+          1,
+          3
+        ]
+      ],
+      "feedback_checked": 0,
+      "feedback_matched": 0,
+      "positive_evidence": [
+        {
+          "task": "break-filter-js-from-html",
+          "trajectory_sha256": "eeac330ac70baf42175ec6416dd9dd46ee0a5e1bc576165aae01ddc9bbeb314e",
+          "input": {
+            "period_turns": 1,
+            "start_agent_index": 23,
+            "end_agent_index_exclusive": 316,
+            "span_turns": 293,
+            "complete_cycles": 293,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "e5aec55803b50f58248934a5bbdb6f760e11c12d40009e16a002be574678c702"
+          },
+          "poll": null,
+          "model_completions": {
+            "first_loop_job": 28,
+            "last_loop_job": 320,
+            "independent_logged_stop_completions_in_span": 293,
+            "all_output_counts_match_native": true,
+            "first_invalid_job_ordinal_zero_based": 482,
+            "server_log_sha256": "8aed5e972467444bedf16a536f94a37e57a7df3dc8453f64b4140c8efa7731ef"
+          },
+          "poll_feedback": null
+        },
+        {
+          "task": "fix-ocaml-gc",
+          "trajectory_sha256": "8f77bd9dcdf42b60387eb41eb0980a53d67e8941c99b98bdd61ebdfe25e17d68",
+          "input": null,
+          "poll": {
+            "period_turns": 1,
+            "start_agent_index": 37,
+            "end_agent_index_exclusive": 40,
+            "span_turns": 3,
+            "complete_cycles": 3,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "adfc9639dbd29cc600599448a0aaf3e8f81cdc853c64d61f32d4ad2619d2f2b8"
+          },
+          "model_completions": null,
+          "poll_feedback": null
+        },
+        {
+          "task": "regex-log",
+          "trajectory_sha256": "e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6",
+          "input": {
+            "period_turns": 1,
+            "start_agent_index": 3,
+            "end_agent_index_exclusive": 6,
+            "span_turns": 3,
+            "complete_cycles": 3,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "3174151ee4b5b90b0469df3ae4a2ff83ab5c26c628b2fa1b571af0149daa2361"
+          },
+          "poll": null,
+          "model_completions": {
+            "first_loop_job": 143,
+            "last_loop_job": 145,
+            "independent_logged_stop_completions_in_span": 3,
+            "all_output_counts_match_native": true,
+            "first_invalid_job_ordinal_zero_based": null,
+            "server_log_sha256": "b1fded5959ea47d485d3d99cbb744655e6abf59c9039648b908ea8888735d27f"
+          },
+          "poll_feedback": null
+        },
+        {
+          "task": "mailman",
+          "trajectory_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc",
+          "input": {
+            "period_turns": 22,
+            "start_agent_index": 111,
+            "end_agent_index_exclusive": 199,
+            "span_turns": 88,
+            "complete_cycles": 4,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "c1494b61070f9ef34a3327ce9e914130654f02b9c2f95e1d6559c8f9bed93653"
+          },
+          "poll": null,
+          "model_completions": {
+            "first_loop_job": 772,
+            "last_loop_job": 859,
+            "independent_logged_stop_completions_in_span": 88,
+            "all_output_counts_match_native": true,
+            "first_invalid_job_ordinal_zero_based": 459,
+            "server_log_sha256": "b1fded5959ea47d485d3d99cbb744655e6abf59c9039648b908ea8888735d27f"
+          },
+          "poll_feedback": null
+        }
+      ]
+    },
+    "old_on": {
+      "receipts": 19,
+      "trajectories": 19,
+      "turns": 455,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [],
+      "feedback_checked": 0,
+      "feedback_matched": 0,
+      "positive_evidence": []
+    },
+    "r959": {
+      "receipts": 19,
+      "trajectories": 19,
+      "turns": 519,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [],
+      "feedback_checked": 500,
+      "feedback_matched": 500,
+      "positive_evidence": [],
+      "failed_requests": 0,
+      "output_validation_errors": 0,
+      "trailing_requests_without_native_turn": []
+    },
+    "full_medium": {
+      "receipts": 19,
+      "trajectories": 19,
+      "turns": 401,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [
+        [
+          "headless-terminal",
+          1,
+          4
+        ]
+      ],
+      "feedback_checked": 382,
+      "feedback_matched": 382,
+      "positive_evidence": [
+        {
+          "task": "headless-terminal",
+          "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+          "input": null,
+          "poll": {
+            "period_turns": 1,
+            "start_agent_index": 114,
+            "end_agent_index_exclusive": 118,
+            "span_turns": 4,
+            "complete_cycles": 4,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "94941794ef2e61559baa938f2d238e275d76cdcaa73613ea66f61565135ab1c4"
+          },
+          "model_completions": null,
+          "poll_feedback": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "failed_requests": 0,
+      "output_validation_errors": 0,
+      "trailing_requests_without_native_turn": []
+    },
+    "full_high": {
+      "receipts": 19,
+      "trajectories": 19,
+      "turns": 546,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [],
+      "feedback_checked": 527,
+      "feedback_matched": 527,
+      "positive_evidence": [],
+      "failed_requests": 0,
+      "output_validation_errors": 0,
+      "trailing_requests_without_native_turn": [
+        {
+          "task": "headless-terminal",
+          "job_id": 225,
+          "output_tokens": 170,
+          "native_turn": false
+        }
+      ]
+    },
+    "selected_medium": {
+      "receipts": 17,
+      "trajectories": 15,
+      "turns": 230,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [
+        [
+          "configure-git-webserver",
+          1,
+          6
+        ]
+      ],
+      "feedback_checked": 215,
+      "feedback_matched": 215,
+      "positive_evidence": [
+        {
+          "task": "configure-git-webserver",
+          "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2",
+          "input": null,
+          "poll": {
+            "period_turns": 1,
+            "start_agent_index": 2,
+            "end_agent_index_exclusive": 8,
+            "span_turns": 6,
+            "complete_cycles": 6,
+            "partial_final_cycle_turns": 0,
+            "pattern_sha256": "8098af6359e4bc4678a88eb6426950a161f3d2b7b0ce4ac851825cd0e0dcf85e"
+          },
+          "model_completions": null,
+          "poll_feedback": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "failed_requests": 0,
+      "output_validation_errors": 0,
+      "trailing_requests_without_native_turn": []
+    },
+    "separate_repeat": {
+      "receipts": 1,
+      "trajectories": 1,
+      "turns": 15,
+      "input_cycles": [],
+      "input_action_cycles": [],
+      "poll_cycles": [],
+      "feedback_checked": 14,
+      "feedback_matched": 14,
+      "positive_evidence": [],
+      "failed_requests": 0,
+      "output_validation_errors": 0,
+      "trailing_requests_without_native_turn": []
+    }
+  },
+  "inputs_sha256": "fc242ce6df859cbb787dc7f0cc74def1f221c274b5b92fdf59734084d806336b",
+  "checker_sha256": "463b533d6cdb20b484fa67452a26e9f786f1d9dc373f15be359787ca35555a70",
+  "replay_sha256": "c1540f665415a1a72b82b832548d3a552cfc911ff34cdd11c3bc5f29b2cb1c2c",
+  "historical_source_index_sha256": "a585d74633809c587489ccd48a29935ab38d00a99b8ce64e5e22aa437489ccdc",
+  "selected_source_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "method": "Native consecutive periods 1 through 32 repeated at least three times. Input comparisons retain tool order, literal keys including whitespace, other arguments and feedback. Only the duration on nonempty bash input is omitted. Poll comparisons require exclusively empty keys and preserve their duration. Absent observations and ineligible turns interrupt a cycle. Native-to-HTTP comparisons match the next user message by ordered job ID, physical prompt count and output count.",
+  "limits": "No new scored attempt. Semantic repetitions with changed commands, periods outside the measured range and numerical causes are unqualified. The no-thinking source predates physical request witnesses. The comparison pins native trajectories and independently matches distinct completed server jobs and output lengths for each of its three historical command cycles."
+}

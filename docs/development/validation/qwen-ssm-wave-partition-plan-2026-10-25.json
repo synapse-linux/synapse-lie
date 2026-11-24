@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.ssm-wave-partition-plan.v1",
+  "state": "closed-verified-negative-instance-unselected",
+  "run": "lie-q2-ssm-wave-partition-20261025-r337",
+  "plan_sha256": "ff864350988a4beabbe1feee0ad6434f159e5eebcf3eba8cb7cf03c7f2369aa6",
+  "source_commit": "9858fbb334991b940d9bdb2b3002f8ed9f7220f7",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r337-ssm-wave-partition",
+  "operation_contract": {
+    "blocks_k32": 2,
+    "candidate_wave_rows": 4,
+    "candidate_wave_tokens": 2,
+    "channels": 10240,
+    "k": 2560,
+    "m": 16384,
+    "native_wave_rows": 8,
+    "native_wave_tokens": 1,
+    "taps": 4,
+    "threads": 256,
+    "tile_m": 256,
+    "tile_n": 128,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "banks": 3,
+    "calls_per_timing_arm": 3,
+    "discard_slow_samples": false,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds": 8,
+    "rows": 2048,
+    "timed_array_checks": 48,
+    "timing_scope": "HIP events enclose complete projection plus original convolution boundary, same captured graph route and3weight/output banks; all full arrays/witnesses/archival/capture outside both timing arms"
+  },
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmWavePartitionKernelILi256ELi128ELi2ELi4ELi2ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "whole_seconds": 1800,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "withdrawn_before_stage_plan_sha256": "794e8318129c6819b5d468658b6886a1f00293d095c86b2d77e2e3e2fc1d016c",
+  "strong_sha256": "2adf0d2eac3953f34e219364705ec370311cc15cca1a127bf9dfc1b595520825",
+  "release_sha256": "7e9ab9c6052d3acf7bb3f30c109ea07a547079e7a1f439364cba353caabe9b5c",
+  "artifact_hashes_verified": 27,
+  "full_array_CPU_replay": true,
+  "external_passed": true,
+  "normal_model_selected": false
+}

@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "state": "GLOBAL32_SMALL_COMPONENT_POSITIVE_RETAINED_MODEL_GUARDS_PENDING",
+  "qualification_receipt": "docs/development/validation/qwen-iq2-weight-address-component-2026-10-30.json",
+  "qualification_sha256": "c9c4a90b46a49fbfaa22f418c966c2ca0ac98234b454a9bd5cb2c93b2ebdba8c",
+  "original_publication_decisions": {
+    "global32": "MIXED_COMPONENT_RETAINED_PRIVATE_ONLY",
+    "buffer32": "COMPONENT_REGRESSION_PRIVATE_OFF"
+  },
+  "publication_kept_exact": true,
+  "frozen_numerical_or_timing_review_changed": false,
+  "global32": {
+    "component_positive_retained": true,
+    "gather_latency_delta_percent": {
+      "gather0": -0.14979771158818433,
+      "gather1": -0.06170336480031402
+    },
+    "faster_pairs": 9,
+    "total_measured_pairs": 12,
+    "unfavorable_order_strata_retained": [
+      {
+        "gather": "gather1",
+        "order": "AB",
+        "latency_delta_percent": 0.04774239568938743
+      }
+    ],
+    "all_pairs_faster": false,
+    "all_order_strata_faster": false,
+    "unchanged_tail_profile_drift_retained": true,
+    "causal_resource_explanation_established": false,
+    "model_integration_warranted": true,
+    "model_throughput_assessed": false,
+    "supported_source_axis": "Original IQ2_XXS paired BN128 prefill address arithmetic,unchanged BN64tails;no format/value/rounding change"
+  },
+  "buffer32": {
+    "component_regression_retained": true,
+    "private_OFF": true,
+    "gather_latency_delta_percent": {
+      "gather0": 1.4927675255442585,
+      "gather1": 1.629171027181009
+    },
+    "faster_pairs": 0,
+    "total_measured_pairs": 12,
+    "model_integration_warranted": false
+  },
+  "decision_basis": "Both complete gather means improve for global32 and9/12pairs improve. Retain this small positive for an actual shared-model diagnostic gate;the one opposed order stratum remains a guard,not an arbitrary minimum-gain veto. No automatic default or stable all-order/model gain is claimed.",
+  "minimum_gain_cutoff": null,
+  "post_hoc_context_fit": false,
+  "unchanged_component_retry_required": false,
+  "required_next_gate": "Bind exact qualified global32body and fallback through current shared C17model caller;verify CPU/sanitizer/ISA/objects/call chain,then separately frozen actual-model images/launches/native output and matched PP2048/TG128 with all overhead.",
+  "normal_selected_artifact_changed": false,
+  "selected_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "new_precision_narrowing": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+  "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+  "initial_gzip_transfer_exit1_retained": true,
+  "resume_zstd_transfer_exit0": true,
+  "full_array_CPU_replay_unchanged": true,
+  "no_extra_GPU_work_for_transport_recovery": true,
+  "future_grant": false,
+  "broader_targets_open": true
+}

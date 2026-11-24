@@ -1,0 +1,66 @@
+[
+  {
+    "argv": [
+      "/usr/bin/clang++",
+      "-std=c++20",
+      "-O3",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-DLIE_Q8_CU_MODE_QUALIFICATION=1",
+      "-DLIE_Q8_CU_MODE_SYMBOL=\"mul_mat_vec_q8_k_weight_hint_expected\"",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/dispatch-source.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/normal"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.0534432599961292,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/normal"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.0010491639841347933,
+    "stdout_sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/clang++",
+      "-std=c++20",
+      "-O3",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-DLIE_Q8_CU_MODE_QUALIFICATION=1",
+      "-DLIE_Q8_CU_MODE_SYMBOL=\"mul_mat_vec_q8_k_weight_hint_expected\"",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/dispatch-source.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/sanitized",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.09291972199571319,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/sanitized"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.0040597479965072125,
+    "stdout_sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

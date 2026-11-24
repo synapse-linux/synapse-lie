@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "actual_GPU_launch_proven": false,
+  "synthetic_full_protocol_records": 35,
+  "focused_CTests": 2,
+  "frozen_independent_run_reviewer_ready": true,
+  "actual_counter_GPU_qualification_complete": false,
+  "actual_model_overlap_assessed": false,
+  "model_hook_implemented": false,
+  "R423_R424_sources_and_binary_unchanged": true,
+  "frozen_R421_scope_sources_unchanged": 21,
+  "frozen_R421_model_sources_unchanged": 77,
+  "source_sha256": {
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/test-attention-mask-union-run-review.py": "3212f21802024798b12ae9522c1e91119850fd63afe9f73b4f9b91260ef5e62f"
+  },
+  "normal_default_changed": false,
+  "future_grant": false,
+  "MTP_optimization_paused": true
+}

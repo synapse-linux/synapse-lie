@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "actual_CPU_unittest_cases": 3,
+  "ancestor_mutation_refusals": [
+    "wrong_canonical_ancestor",
+    "stale_immediate_predecessor",
+    "first_review_green",
+    "tail_review_failed",
+    "missing_task",
+    "repeated_task",
+    "full_process_claim",
+    "all_reviews_green",
+    "quality_promoted",
+    "timeout_hidden",
+    "different_boot"
+  ],
+  "actual_R891_collected_hashes_replayed": 308,
+  "actual_R888_collected_hashes_replayed": 109,
+  "synthetic_R893_completion_is_not_actual_evidence": true,
+  "actual_freezer_test_exit_code": 75,
+  "remote_contact": false,
+  "GPU_used": false,
+  "current_Mini_qualified": false,
+  "future_grant": false,
+  "source_sha256": {
+    "freeze-build.py": "a46c703f8e4ed3484e4ebfb7ab68f877cbd00511cee1c22b51d00fe006d206d9",
+    "mini-predecessor.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af",
+    "mini_executor_outcomes.py": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a",
+    "predecessor.py": "09f0a97a55b71544de3233b37e19d4d9aae49e74e7e3f5b1959ba3d059c6367a",
+    "test-bridge.py": "49c61d5b5422db5967aeba0351dba4cbb06209d31c4302ed757e6b3f9c9ab90c"
+  }
+}

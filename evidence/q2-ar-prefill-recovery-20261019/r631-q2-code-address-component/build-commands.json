@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2_code_address_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-component-r631",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_Q2_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hip.o",
+      "-DLIE_Q2_GLOBAL32_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_global32.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip.o",
+      "-DLIE_Q2_BUFFER128_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_buffer128.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-component-r631",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  }
+]

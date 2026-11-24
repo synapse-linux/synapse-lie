@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "HIP_compilation_executed": false,
+  "no_new_model_or_performance_evidence": true,
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_q8_buffer_model",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-host-r654"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-host-r654",
+        "-j",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-host-r654",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "composition",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-compose.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "SSM-HC-binding",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_ssm_lds_build_binding.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "retained-HC-binding",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_hc_up_panel_build_binding.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "include/lie/qwen_f16_projection.h": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14",
+    "include/lie/qwen_ssm_component.h": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad",
+    "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115",
+    "tools/qualification/ssm-grid4-fixed-probe.hip": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "cmake/qwen-ssm-delivery.cmake": "3b85c7ef1b5ef428b493778a285324683fdf32fd655568935f452b413c1bbe49",
+    "cmake/gufo-runtime/CMakeLists.txt": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
+    "cmake/qwen-matrix.cmake": "ecfa21f7268bde626069d3f1ee61a485ae79420339920d3af7db2bdc7a5cbead",
+    "tests/test_ssm_q8_model_entry.cpp": "8d0d9a9f43e57b6ce743c441084668fc9d1dfbeef0e8788f461007e6ecbb95e3",
+    "tests/test_ssm_lds_build_binding.py": "f603f54c90d17f941a3ac52f33a616b290a032f7348b6a9e2a56d00853873266",
+    "tools/qualification/ssm_q8_buffer_model/CMakeLists.txt": "67994bb125194f01d1aaa1a0454ec9d6a833764fe4685e0a804c92569ad80b06"
+  },
+  "normal_GPU_caller_qualification_pending": true,
+  "normal_R648_selected": true,
+  "MTP_paused": true,
+  "future_grant": false
+}

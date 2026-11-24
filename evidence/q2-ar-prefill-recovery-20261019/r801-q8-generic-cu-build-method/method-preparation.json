@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "exact_reused_lifecycle_helper_source": true,
+  "unchanged_controller_function_AST": [
+    "helpers",
+    "stage",
+    "main"
+  ],
+  "exact_reused_case_and_launcher": true,
+  "external_verifier_change": "Label only",
+  "build_review_replaced_for_actual_Q8_artifacts": true,
+  "installed_SDK_tool_files": 13,
+  "package_sha256": "db334769a75a8a2e2d75f0b32e1174cf7d056ed37c5eee3d230cd79f353aeed2",
+  "fixture_only": true,
+  "actual_admission_plan_frozen": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false
+}

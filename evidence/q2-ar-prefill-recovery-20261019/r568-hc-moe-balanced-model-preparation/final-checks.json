@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_CTests": 51,
+  "actual_original_model_launch_verified": false,
+  "every_archive_member_stream_verified": 28,
+  "receipt_sha256": "d7ab1a300e0abcf749710d34a3be67cd57bf4a5cf765ace2252a05bfcc8b92fd",
+  "model_gate_pending": true,
+  "preserved_actual_reporter_failures": [
+    1,
+    1
+  ],
+  "normal_default_unchanged": true
+}

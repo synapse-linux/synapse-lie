@@ -1,0 +1,213 @@
+{
+  "schema": "lie.mini.terminal-nucleus-summary.v1",
+  "method": "C17 dense sampler on each measured full-vocabulary row after its source history penalties. An independent top-20 FP64 softmax and cumulative-mass filter agreed on every retained token and probability within 1e-12. The original 0.95 profile matched the independently qualified sampler bit for bit.",
+  "settings": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p_values": [
+      0.5,
+      0.75,
+      0.85,
+      0.9,
+      0.95,
+      0.975,
+      0.99,
+      1.0
+    ],
+    "baseline_top_p": 0.95
+  },
+  "profiles": "The three reconstructed empty replies and the two natural SQLite replay endings used the selected medium profile. The 18 scored scheduler endings used the earlier medium DRY profile. Only top_p varied within a row.",
+  "reconstructed_positions": {
+    "earlier": [
+      {
+        "task": "cython",
+        "scope": "halo-q2-cython-empty-target-20261119-r1253",
+        "strong": "7aafa737681fdca7f845ca7db7da51f8f6e0f60d53d53b82fa1aa5e8a208cb35",
+        "row_sha256": "30d6738559780570875306cf6864fd5f7b15f6f8ba34b4c30e7669cdd8b78466",
+        "end_turn_rank_in_top20": null,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": null,
+        "p_end_turn": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "task": "nginx",
+        "scope": "halo-q2-nginx-restored-target-20261119-r1259",
+        "strong": "acb474d3c1c2a16d4930217d719bfc017eee12e48c3d5bec28b8859e270e7439",
+        "row_sha256": "027637e03256a82b8108bfce2e94fbceefc137a15e38a4dbcded4328c60c95f4",
+        "end_turn_rank_in_top20": null,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": null,
+        "p_end_turn": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "task": "sqlite",
+        "scope": "halo-q2-sqlite-restored-stop-20261120-r1272",
+        "strong": "ea26bbd33193c06a0f50888e99fae5084578559f5a4603165ceb4a1e1e232742",
+        "row_sha256": "c5c59cfec9178aa39c354f56f589f5b0df26bc4f8f771aee6244712b6ed84b21",
+        "end_turn_rank_in_top20": 2,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": 0.9985421831524106,
+        "p_end_turn": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0008953199843669895
+        ]
+      }
+    ],
+    "terminal": [
+      {
+        "task": "cython",
+        "scope": "halo-q2-cython-empty-target-20261119-r1253",
+        "strong": "7aafa737681fdca7f845ca7db7da51f8f6e0f60d53d53b82fa1aa5e8a208cb35",
+        "row_sha256": "870739f008aa36e92eaf05c10f04b9b3dfb30b6841082a1c2278a43e22847a3a",
+        "end_turn_rank_in_top20": 1,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": 0.0,
+        "p_end_turn": [
+          1.0,
+          1.0,
+          1.0,
+          0.9304750382382505,
+          0.8740871254506588,
+          0.8740871254506588,
+          0.8740871254506588,
+          0.8713271865556407
+        ]
+      },
+      {
+        "task": "nginx",
+        "scope": "halo-q2-nginx-restored-target-20261119-r1259",
+        "strong": "acb474d3c1c2a16d4930217d719bfc017eee12e48c3d5bec28b8859e270e7439",
+        "row_sha256": "ca8c43f69b261fe4adc80fc5ad0b24b176a509283a83cd2575ffd893914a957d",
+        "end_turn_rank_in_top20": 2,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": 0.5580797558892974,
+        "p_end_turn": [
+          0.0,
+          0.4190674100478268,
+          0.4190674100478268,
+          0.4190674100478268,
+          0.4190674100478268,
+          0.40950100171237724,
+          0.4062801890260292,
+          0.40258205847929013
+        ]
+      },
+      {
+        "task": "sqlite",
+        "scope": "halo-q2-sqlite-restored-stop-20261120-r1272",
+        "strong": "ea26bbd33193c06a0f50888e99fae5084578559f5a4603165ceb4a1e1e232742",
+        "row_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+        "end_turn_rank_in_top20": 2,
+        "end_reasoning_rank_in_top20": null,
+        "top20_mass_before_stop": 0.8723835837362971,
+        "p_end_turn": [
+          0.0,
+          0.0,
+          0.0,
+          0.12023267419464705,
+          0.12023267419464705,
+          0.12023267419464705,
+          0.12023267419464705,
+          0.11922358118961482
+        ]
+      }
+    ]
+  },
+  "visible_answer_controls": {
+    "counts": {
+      "scheduler_scored": 18,
+      "sqlite_replay": 2
+    },
+    "strong_sha256": {
+      "sqlite_replay": "7c6f86ac96911d256d938cb87d23087d6319622896939abbec4db585f6e42c0c",
+      "scheduler_scored": "65a9a1a800f894b0e40363518a4e83073f69e84217ee3135a720dc9268cbd9e5"
+    },
+    "bounds": [
+      {
+        "top_p": 0.5,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.75,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.85,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.9,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.95,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.975,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 0.99,
+        "minimum_end_turn": 1.0,
+        "maximum_end_turn": 1.0,
+        "p_one": 20
+      },
+      {
+        "top_p": 1.0,
+        "minimum_end_turn": 0.9987176677162847,
+        "maximum_end_turn": 0.9999999418730423,
+        "p_one": 0
+      }
+    ]
+  },
+  "counts": {
+    "distinct_positions": 26,
+    "full_distribution_comparisons": 208,
+    "new_trials": 0
+  },
+  "analysis_sha256": {
+    "analyze.py": "2abf6d7de1043303e585d6faf0bbe3edf348dfe664224e38019a85e2c36f96e8",
+    "nucleus.c": "4b1bcedf45e4d7b72a5cd8f294b828fdedf997f204fdba6684400e652f75c58a",
+    "reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872"
+  },
+  "private_full_report_sha256": "d7d69238ce3f3235a8e6316f08b33c6b74f6db2e1b4dae1c17d64c96da9a27a6",
+  "decision": "Retain top_p 0.95. The 0.85 setting eliminates stop at the SQLite incident but makes it certain at the Cython incident. The Cython end-of-turn token ranks first and survives every nucleus threshold.",
+  "limits": "Only the next token at each saved prefix is evaluated. A remaining valid continuation need not produce a complete answer. The rate over requests and the task reward require free generation."
+}

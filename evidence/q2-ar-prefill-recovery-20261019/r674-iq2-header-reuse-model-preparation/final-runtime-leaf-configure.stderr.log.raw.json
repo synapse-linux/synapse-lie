@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/final-runtime-leaf-configure.stderr.log",
+  "sha256": "3a7f3c5d38b5ffce0c217061fbb4900dda2ff16f135dae1998555a19a19e36c9",
+  "utf8": "CMake Warning (unused-cli):\n  Manually-specified variables were not used by the project:\n\n    LIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256\n\n\n",
+  "unchanged_frozen_source": true
+}

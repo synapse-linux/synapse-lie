@@ -1,0 +1,190 @@
+{
+  "schema": "synapse-lie.mini-original-DRY-mtp-law.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "passed": true,
+  "classification": "CPU-ORIGINAL-ALGORITHM-AND-SAVED-ROW-REFERENCE-NOT-GENERATION-QUALITY",
+  "DRY_reference": {
+    "project": "ggml-org/llama.cpp",
+    "commit": "f2918cabbffe8abf8e2a90c1c089085fa116c2cf",
+    "source_path": "src/llama-sampler.cpp",
+    "source_sha256": "d0c147129ded606691b0b3e78562bec36f53459446aa7a5bac23bb93a01c86f6",
+    "public_header_sha256": "4a1c7bb59123de3fa844f1edb3e4ffbed2dda22a017b212c44f919bf68795205",
+    "MIT_license_sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "source_and_internal_header_Git_blobs_match_pinned_tree": true,
+    "unchanged_extracted_parts": {
+      "ring_buffer": "dcef6ab98848f9ca539ae3bf280d92339b1b963d5443643e563a3a95840bfbd3",
+      "dry_context": "a4aaf3489a865d7a8df50ec9b9cd2854d814427abc928c88ebb1978a8ca7bd6b",
+      "accept": "7981e021a4de142ddcd8a6680139a4becec56c37f05f28929e643e1fe43409b6",
+      "apply": "3a81ec3e7763fe2ff28eed9eceb921609886b90a9541903b25ddf5cf38e2a942",
+      "reset": "7b510e07cd51e22934818df08edbf2f746b155d0728a70663fa8d22e191b351c"
+    },
+    "tokenized_breaker_records_supplied": true,
+    "breaker_tokenizer_executed": false
+  },
+  "MTP_reference": {
+    "project": "gufo-org/gufo",
+    "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "unchanged_original_distribution_draw_proposal_verification": true,
+    "source_and_recursive_project_headers": {
+      "src/core/json_schema_regex.cpp": "9e029cbe29725123a1632ea46fdd1f0188799b7f1766c62cfa19bf99ad494013",
+      "src/core/json_schema_regex.hpp": "d9f617167495e705caf2f502f2f61ba55ee18815f20f818ccd8351e9043cda62",
+      "src/core/json_schema_lexeme.cpp": "466bf0fa9bf60a4a82211eabf871edb51f3910de73102da520296d4f13dbea18",
+      "src/core/json_schema_lexeme.hpp": "c0d98f31ecdfe84886815c774fe09f326ccc77b100d5b692420fe540ac14357a",
+      "src/core/json.hpp": "abe26aa93f76be30d07aeef1a4aa5875ae6312689f499a5b53f8a6e7fae5368d",
+      "src/core/json_constraint.cpp": "06b4df6bc771936a84a64299ceca0cd7102935f316cdf0d0f73a33b0e1c4209d",
+      "src/core/json_constraint.hpp": "25ea44ca2011e3aabfe5966563c9f61e1f692ad1695d85e552f80a17b6f352f1",
+      "src/core/sampling.cpp": "16fd66465127d137240eb5b5ab984cbacab0788909000adc99926d40dae89248",
+      "src/core/sampling.hpp": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027",
+      "src/models/qwen38_flash_next/mtp_sampling.hpp": "b66164b9667ebd2132d75dd9c6f3e4f97917bb754a00f2ab3a0811c845719ea5"
+    }
+  },
+  "current_C17_sources": {
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "include/lie/sampling.h": "76784dcea7de94a805ae2a88025a963d4df9144b6de14cffbbb7b405ba3aaa03",
+    "include/lie/sampling_distribution.h": "0112caee8b7852db73a5019d39124a5a3f8533bfbac33624f88dba4b580eeeca",
+    "include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138"
+  },
+  "current_sources_equal_retained_R924": true,
+  "current_dense_target_and_compact_proposal_routes_separately_matched": true,
+  "modes": {
+    "recorded-no-DRY": {
+      "rows": 148,
+      "adjusted_rows_changed": 0,
+      "proposals": 63,
+      "verifications": 63,
+      "accepted": 63,
+      "rejected": 0,
+      "ordinary_draws": 22,
+      "FP64_rows_equal": 148,
+      "forced_rejection_controls": 189
+    },
+    "counterfactual-target-only-DRY-law-control": {
+      "rows": 148,
+      "adjusted_rows_changed": 119,
+      "proposals": 63,
+      "verifications": 63,
+      "accepted": 24,
+      "rejected": 39,
+      "ordinary_draws": 22,
+      "FP64_rows_equal": 148,
+      "forced_rejection_controls": 189
+    },
+    "counterfactual-DRY-both-p-q": {
+      "rows": 148,
+      "adjusted_rows_changed": 119,
+      "proposals": 63,
+      "verifications": 63,
+      "accepted": 24,
+      "rejected": 39,
+      "ordinary_draws": 22,
+      "FP64_rows_equal": 148,
+      "forced_rejection_controls": 189
+    }
+  },
+  "synthetic_DRY_cases": 600,
+  "intended_history_mapping_double_application_defects_detected": 3,
+  "referenced_saved_blobs_hash_verified": 611,
+  "default_breaker_records": 1914,
+  "breaker_records_sha256": "0c29586c0e38eea8a618ec58db2fd6215bdc9a830e6237be368f0990a6a48112",
+  "proposal_verification_q_and_history_join_verified": true,
+  "maximum_analytical_accept_plus_residual_law_abs_error": 1.1102230246251565e-16,
+  "final_library_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+  "final_library_needed": [
+    "libjson-c.so.5",
+    "libicui18n.so.78",
+    "libicuuc.so.78",
+    "libicudata.so.78",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "no_GPU_library_link": true,
+  "bridge_source_sha256": "5eefe6d24844b705e997db14f31f7f2539836e3db728f5b9d60f6dac8327da39",
+  "replay_source_sha256": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+  "replay_result_sha256": "bcfd8b7c810ef870bab21c81714554d9e5a6ab54880ec125c480a52c89c3947f",
+  "thermal": {
+    "build-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 12.041098675108515,
+      "peak_C": 92.0,
+      "result_sha256": "0b1cb830eed06aaf3447c12ca2c8441fef9435d880e0881baa8faef05ffb7efc"
+    },
+    "synthetic-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.0704518230631948,
+      "peak_C": 88.375,
+      "result_sha256": "e76e24105aa0c95cce273e9a563cd1d7a98ca58a0664b512f205f7455734f9fe"
+    },
+    "rebuild-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.1831493759527802,
+      "peak_C": 90.5,
+      "result_sha256": "41286afaa0b2fc05d71482e5566e7c26fef523e3d77c24b78aa3cb709d8009c5"
+    },
+    "rebuild-v3-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 2.119682541000657,
+      "peak_C": 87.75,
+      "result_sha256": "80d75c6300807eb15b2318af7fbe6762bac1798cc967eaecba27020a5d56f696"
+    },
+    "replay-v3-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 2.27106812200509,
+      "peak_C": 88.25,
+      "result_sha256": "163f13ce3c265cdee10693f0b6f9e68bbe2ee13bb88b6b38169bd56b27cbf759"
+    },
+    "replay-v4-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 3.2731186350574717,
+      "peak_C": 89.125,
+      "result_sha256": "8718f346d092f8fa6a79cb48bf59014a56cf3d6d038689054c1963cad6de8ec5"
+    }
+  },
+  "retained_fixture_failures": {
+    "replay-thermal": {
+      "actual_exit_code": 1,
+      "result_sha256": "f4ed0b75ef521b7e1e95dc882da432452df3c4c710c68bd8976c205a7a3619f6"
+    },
+    "replay-v2-thermal": {
+      "actual_exit_code": 1,
+      "result_sha256": "c97325e1f561c1d971c63df789f0a326cb05a9bbaabdacba5e8bfce251f5f319"
+    }
+  },
+  "fixture_failure_cause": "Full target row initially used compact/ranked normalization; corrected to actual dense route, without relaxing bitwise checks.",
+  "initial_failure_difference": {
+    "ordered_indices_equal": true,
+    "different_FP64_probabilities": 11,
+    "maximum_probability_abs_error": 1.1102230246251565e-16
+  },
+  "obsolete_source_URL_failure_retained": true,
+  "initial_proof_recorder_dependency_name_guard_false_positive_retained": true,
+  "actual_current_DRY_generation_replayed": false,
+  "actual_DRY_acceptance_rate_measured": false,
+  "counterfactual_modes_are_pointwise_not_trajectories": true,
+  "default_breaker_tokenization_independently_qualified": false,
+  "state_clone_history_transport_or_GPU_logits_qualified": false,
+  "sanitizers_run_for_this_reference": false,
+  "production_code_changed": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "model_tensor_access": false,
+  "original_harness_modified": false,
+  "active_original_suite_changed": false,
+  "qualified_R967_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "Both recorded arms are saved no-DRY captures; only that mode replays their recorded decisions and RNG.",
+    "Counterfactual DRY modes reuse historical logits/prefixes; their acceptance counts are not a current production acceptance rate or a generation quality result.",
+    "The target-only mode deliberately leaves stored proposal q unchanged; the both-p-q mode recomputes q at the matched saved prefix.",
+    "All supplied default breaker records are reused; their tokenizer compilation is not independently qualified here.",
+    "This validates CPU transform/distribution/law math on the supplied rows, not independent whole-session recurrent/KV/predictor state or actual failing generation.",
+    "The preserved failed comparisons were reference-fixture route mistakes, not evidence of a production defect.",
+    "No runtime change or anomaly closure follows from this passing reference."
+  ]
+}

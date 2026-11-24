@@ -1,0 +1,48 @@
+{
+  "source_commit": "78b73ce3c48b258e3be907f459b62eca764ddc1e",
+  "sha256": "af72c21e0ec2eaecff8990487749cc77b095d936c2e3566e172e42009ba850c8",
+  "fields": {
+    "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. R658 private Q2 is not admitted.",
+    "latest_completed_block": "R658 complete Q2 grid traversal GPU test:33full pairs/1056FP64/3graphs/38hashes/replay;uniform+2.397271%latency,skew-2.051434%;private routing-dependent follow-up.",
+    "latest_release": {
+      "label": "lie-q2-grid4-20261031-r658",
+      "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+      "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+      "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+      "released_at": "2026-10-31T13:57:15.709142+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 38,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_remote_window": {
+      "label": "lie-q2-grid4-20261031-r658",
+      "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+      "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+      "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+      "released_at": "2026-10-31T13:57:15.709142+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 38,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "next": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+    "next_CPU_action": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+    "r658": {
+      "receipt": "docs/development/validation/qwen-q2-grid4-component-r658-2026-10-31.json",
+      "receipt_sha256": "445c9f2d9cbf69b77c88327e0331fdfb680c63fe543f39a458ec1ae287e25fa0",
+      "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+      "scope_is_receipt_not_whole_goal": true
+    },
+    "r659": null,
+    "r660": null
+  }
+}

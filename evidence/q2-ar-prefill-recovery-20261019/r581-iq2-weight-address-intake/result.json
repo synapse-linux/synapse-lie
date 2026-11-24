@@ -1,0 +1,583 @@
+{
+  "schema": "synapse-lie.iq2-original-weight-address-intake.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "kernel_implemented": false,
+  "new_build": false,
+  "normal_default_changed": false,
+  "active_R580_unchanged": true,
+  "original_formats_preserved": true,
+  "new_precision_narrowing": false,
+  "model_payload_read": false,
+  "exact_IQ2_module_in_both_actual_R580_binaries": [
+    {
+      "binary": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured",
+      "binary_sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f",
+      "fatbin_sha256": "d865d57ee7bfb78e93d414f44778828c81914aad23f6fde18227a52a4b33ef3d",
+      "module_sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+      "module": {
+        "offset": 6115328,
+        "bytes": 131304
+      },
+      "function_full_bytes_reused_from_verified_R520": true
+    },
+    {
+      "binary": "build/q2-ssm-q8-buffer-model-r579/synapse-lie-bench-captured",
+      "binary_sha256": "5e79228f75bab7e7bb97ac3242e0aeec8ba12a09fbced43753e4a39fb7d0d9ec",
+      "fatbin_sha256": "a902198a0f4a99b5e2bda22cfc9ba7ac16229a4ee2a7579b8155f8eb83b088e4",
+      "module_sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+      "module": {
+        "offset": 6258688,
+        "bytes": 131304
+      },
+      "function_full_bytes_reused_from_verified_R520": true
+    }
+  ],
+  "reached_symbol": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "native_resources": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 56,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 64,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 72,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 80,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 88,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 34944,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 96,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 36,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 232,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "full_assembly_path": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/routed-isa/0.asm",
+  "full_assembly_sha256": "cc8a531d08bd146a9903d31fca8be9e4e8ab6b11699ba2c46ad8e36ac6b3ae60",
+  "global_load_sites": [
+    {
+      "instruction": "global_load_b32 v3, v[2:3], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000027A4: DC520000 037C0002"
+    },
+    {
+      "instruction": "global_load_b32 v4, v[4:5], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000285C: DC520000 047C0004"
+    },
+    {
+      "instruction": "global_load_b32 v5, v[7:8], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000028FC: DC520000 057C0007"
+    },
+    {
+      "instruction": "global_load_b32 v7, v[7:8], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000299C: DC520000 077C0007"
+    },
+    {
+      "instruction": "global_load_d16_b16 v195, v[186:187], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AA4: DC820000 C37C00BA"
+    },
+    {
+      "instruction": "global_load_b64 v[190:191], v[7:8], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AAC: DC560002 BE7C0007"
+    },
+    {
+      "instruction": "global_load_b64 v[192:193], v[9:10], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AB8: DC560002 C07C0009"
+    },
+    {
+      "instruction": "global_load_d16_b16 v177, v[188:189], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AC0: DC820000 B17C00BC"
+    },
+    {
+      "instruction": "global_load_b128 v[165:168], v[178:179], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AD0: DC5E0000 A57C00B2"
+    },
+    {
+      "instruction": "global_load_b128 v[161:164], v[180:181], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AF8: DC5E0000 A17C00B4"
+    },
+    {
+      "instruction": "global_load_b128 v[173:176], v[182:183], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002B28: DC5E0000 AD7C00B6"
+    },
+    {
+      "instruction": "global_load_b128 v[169:172], v[184:185], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002B64: DC5E0000 A97C00B8"
+    },
+    {
+      "instruction": "global_load_b64 v[131:132], v133, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "000000003000: DC560000 83120085"
+    },
+    {
+      "instruction": "global_load_b64 v[129:130], v[129:130], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003008: DC560000 817C0081"
+    },
+    {
+      "instruction": "global_load_b64 v[135:136], v135, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "0000000030B4: DC560000 87120087"
+    },
+    {
+      "instruction": "global_load_b64 v[133:134], v[133:134], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000030BC: DC560000 857C0085"
+    },
+    {
+      "instruction": "global_load_b64 v[137:138], v[137:138], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000030CC: DC560000 897C0089"
+    },
+    {
+      "instruction": "global_load_b64 v[139:140], v[139:140], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000030D4: DC560000 8B7C008B"
+    },
+    {
+      "instruction": "global_load_b64 v[141:142], v[141:142], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000030F4: DC560000 8D7C008D"
+    },
+    {
+      "instruction": "global_load_b64 v[143:144], v[143:144], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000030FC: DC560000 8F7C008F"
+    },
+    {
+      "instruction": "global_load_b64 v[145:146], v[145:146], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003104: DC560000 917C0091"
+    },
+    {
+      "instruction": "global_load_b64 v[147:148], v[147:148], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000312C: DC560000 937C0093"
+    },
+    {
+      "instruction": "global_load_b64 v[149:150], v149, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "000000003138: DC560000 95120095"
+    },
+    {
+      "instruction": "global_load_b64 v[151:152], v151, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "000000003140: DC560000 97120097"
+    },
+    {
+      "instruction": "global_load_b64 v[153:154], v155, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "00000000315C: DC560000 9912009B"
+    },
+    {
+      "instruction": "global_load_b64 v[155:156], v157, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "000000003164: DC560000 9B12009D"
+    },
+    {
+      "instruction": "global_load_b64 v[157:158], v158, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "00000000316C: DC560000 9D12009E"
+    },
+    {
+      "instruction": "global_load_b64 v[159:160], v159, s[18:19]",
+      "address_kind": "scalar-base/vector32-offset",
+      "encoding_and_PC": "000000003174: DC560000 9F12009F"
+    },
+    {
+      "instruction": "global_load_b64 v[190:191], v[133:134], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003394: DC560002 BE7C0085"
+    },
+    {
+      "instruction": "global_load_d16_b16 v195, v[129:130], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000339C: DC820000 C37C0081"
+    },
+    {
+      "instruction": "global_load_b64 v[192:193], v[135:136], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000033A8: DC560002 C07C0087"
+    },
+    {
+      "instruction": "global_load_d16_b16 v177, v[131:132], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000033B0: DC820000 B17C0083"
+    },
+    {
+      "instruction": "global_load_b128 v[165:168], v[129:130], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000033DC: DC5E0080 A57C0081"
+    },
+    {
+      "instruction": "global_load_b128 v[161:164], v[129:130], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003410: DC5E0080 A17C0081"
+    },
+    {
+      "instruction": "global_load_b128 v[173:176], v[129:130], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000344C: DC5E0080 AD7C0081"
+    },
+    {
+      "instruction": "global_load_b128 v[169:172], v[129:130], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003480: DC5E0080 A97C0081"
+    },
+    {
+      "instruction": "global_load_b32 v117, v[117:118], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000043FC: DC520000 757C0075"
+    },
+    {
+      "instruction": "global_load_b32 v117, v[117:118], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004494: DC520000 757C0075"
+    },
+    {
+      "instruction": "global_load_b32 v117, v[120:121], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000452C: DC520000 757C0078"
+    },
+    {
+      "instruction": "global_load_b32 v120, v[120:121], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000045C4: DC520000 787C0078"
+    },
+    {
+      "instruction": "global_load_b32 v97, v[97:98], off offset:64",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000047B4: DC520040 617C0061"
+    },
+    {
+      "instruction": "global_load_b32 v97, v[97:98], off offset:64",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004854: DC520040 617C0061"
+    },
+    {
+      "instruction": "global_load_b32 v97, v[97:98], off offset:64",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000048F4: DC520040 617C0061"
+    },
+    {
+      "instruction": "global_load_b32 v97, v[97:98], off offset:64",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004994: DC520040 617C0061"
+    },
+    {
+      "instruction": "global_load_b32 v81, v[81:82], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004B7C: DC520080 517C0051"
+    },
+    {
+      "instruction": "global_load_b32 v81, v[81:82], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004C1C: DC520080 517C0051"
+    },
+    {
+      "instruction": "global_load_b32 v81, v[81:82], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004CBC: DC520080 517C0051"
+    },
+    {
+      "instruction": "global_load_b32 v81, v[81:82], off offset:128",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004D5C: DC520080 517C0051"
+    },
+    {
+      "instruction": "global_load_b32 v65, v[65:66], off offset:192",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004F44: DC5200C0 417C0041"
+    },
+    {
+      "instruction": "global_load_b32 v65, v[65:66], off offset:192",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000004FE4: DC5200C0 417C0041"
+    },
+    {
+      "instruction": "global_load_b32 v65, v[65:66], off offset:192",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005084: DC5200C0 417C0041"
+    },
+    {
+      "instruction": "global_load_b32 v65, v[65:66], off offset:192",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005124: DC5200C0 417C0041"
+    },
+    {
+      "instruction": "global_load_b32 v49, v[49:50], off offset:256",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000530C: DC520100 317C0031"
+    },
+    {
+      "instruction": "global_load_b32 v49, v[49:50], off offset:256",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000053AC: DC520100 317C0031"
+    },
+    {
+      "instruction": "global_load_b32 v49, v[49:50], off offset:256",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000544C: DC520100 317C0031"
+    },
+    {
+      "instruction": "global_load_b32 v49, v[49:50], off offset:256",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000054EC: DC520100 317C0031"
+    },
+    {
+      "instruction": "global_load_b32 v33, v[33:34], off offset:320",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000056D8: DC520140 217C0021"
+    },
+    {
+      "instruction": "global_load_b32 v33, v[33:34], off offset:320",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005778: DC520140 217C0021"
+    },
+    {
+      "instruction": "global_load_b32 v33, v[33:34], off offset:320",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005818: DC520140 217C0021"
+    },
+    {
+      "instruction": "global_load_b32 v33, v[33:34], off offset:320",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000058B8: DC520140 217C0021"
+    },
+    {
+      "instruction": "global_load_b32 v17, v[17:18], off offset:384",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005AA4: DC520180 117C0011"
+    },
+    {
+      "instruction": "global_load_b32 v17, v[17:18], off offset:384",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005B44: DC520180 117C0011"
+    },
+    {
+      "instruction": "global_load_b32 v17, v[17:18], off offset:384",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005BE4: DC520180 117C0011"
+    },
+    {
+      "instruction": "global_load_b32 v17, v[17:18], off offset:384",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005C84: DC520180 117C0011"
+    },
+    {
+      "instruction": "global_load_b32 v1, v[1:2], off offset:448",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005E70: DC5201C0 017C0001"
+    },
+    {
+      "instruction": "global_load_b32 v0, v[0:1], off offset:448",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005F10: DC5201C0 007C0000"
+    },
+    {
+      "instruction": "global_load_b32 v0, v[0:1], off offset:448",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000005FB0: DC5201C0 007C0000"
+    },
+    {
+      "instruction": "global_load_b32 v0, v[0:1], off offset:448",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000006050: DC5201C0 007C0000"
+    }
+  ],
+  "global_load_address_kind_counts": {
+    "vector64-address": 60,
+    "scalar-base/vector32-offset": 8
+  },
+  "original_weight_load_candidates": [
+    {
+      "instruction": "global_load_d16_b16 v195, v[186:187], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AA4: DC820000 C37C00BA"
+    },
+    {
+      "instruction": "global_load_b64 v[190:191], v[7:8], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AAC: DC560002 BE7C0007"
+    },
+    {
+      "instruction": "global_load_b64 v[192:193], v[9:10], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AB8: DC560002 C07C0009"
+    },
+    {
+      "instruction": "global_load_d16_b16 v177, v[188:189], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000002AC0: DC820000 B17C00BC"
+    },
+    {
+      "instruction": "global_load_b64 v[190:191], v[133:134], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "000000003394: DC560002 BE7C0085"
+    },
+    {
+      "instruction": "global_load_d16_b16 v195, v[129:130], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "00000000339C: DC820000 C37C0081"
+    },
+    {
+      "instruction": "global_load_b64 v[192:193], v[135:136], off offset:2",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000033A8: DC560002 C07C0087"
+    },
+    {
+      "instruction": "global_load_d16_b16 v177, v[131:132], off",
+      "address_kind": "vector64-address",
+      "encoding_and_PC": "0000000033B0: DC820000 B17C0083"
+    }
+  ],
+  "weight_site_source_correspondence": true,
+  "compiler_SSA_provenance_of_each_site_established": false,
+  "whole_function_carry_instruction_sites": {
+    "v_add_co_u32": 87,
+    "v_add_co_ci_u32_e64": 87
+  },
+  "weight_site_dynamic_cost_measured": false,
+  "occupancy_measured": false,
+  "DRAM_bandwidth_measured": false,
+  "relative_expert_envelope": {
+    "M": 640,
+    "K": 2560,
+    "row_bytes": 660,
+    "expert_bytes": 422400,
+    "coordinates": 51200,
+    "encoded_code_bytes_covered_once": 409600,
+    "original_scale_bytes_covered_eight_times": 12800,
+    "maximum_end": 422400,
+    "relative_offset_fits_u32": true,
+    "uniform_expert_base_requires_u64": true,
+    "separate_expert_base_checks": 256000,
+    "expert_ids_checked": [
+      0,
+      1,
+      2,
+      255,
+      65535
+    ],
+    "actual_expert_count_or_tensor_span_not_inferred": true
+  },
+  "proposal": "Private original-IQ2 paired-weight reader with one uniform64bit expert base/resource per gate/up and bounded32bit relative offsets. Preserve original66byte blocks, every scale/code bit, tables, activation gathers, WMMA/K order, LDS, masks, epilogue and native BN64 fallback. Do not rewrite already-scalar-base table reads.",
+  "counter_cost": "Two buffer resources add scalar setup/registers; actual allocation, instruction schedule and complete mixed-route latency can regress. Static carry/site counts do not predict a speedup.",
+  "current_rank_evidence": {
+    "source": "R570 closed selected-equivalent control profile; actual R580 results still pending",
+    "routed_full256K_milliseconds": 47825.176789,
+    "routed_full256K_share_percent": 24.988071255098244,
+    "attribution_sha256": "ca5f4ef16df8a3d5c8d5ac3904715e477fbdb0c2282c79e1d293866ce24dda01"
+  },
+  "excluded_unchanged_retries": [
+    "R523wave-owned epilogue:complete mixed latency +1.113/+1.118%",
+    "R536rounded-half operand staging:previous qualification retained",
+    "R390feature-wide BN64:previous six-pair regression retained"
+  ],
+  "next": "Audit exact weight-address dataflow and add a separate private compiler/bounded-byte/actual-ABI gate before considering numerical GPU qualification. Never modify, restart or add GPU work to active R580; no future admission granted.",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r581-iq2-weight-address-intake/audit.py": "5bd0e507fded792e753927b82d79d2e95ff72c8a202d161b5bb85fedb9b71966",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "3f002f4eac76943021a98668643d2222da40b18b4902c358f96c9c0fd09caf83",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/routed-static-isa.json": "c04439534f57caeb807e884d046f6c731d3d9e80ed8cc474811afbeb9bb6ff66"
+  },
+  "future_grant": false
+}

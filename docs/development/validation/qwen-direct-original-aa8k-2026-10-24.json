@@ -1,0 +1,261 @@
+{
+  "passed": true,
+  "plan_sha256": "d5bd48e7812ceac28e57a4d0848d44d71b930e37c1ec5cea672a68484c2e64aa",
+  "binary_sha256": "a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c",
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "new_implementation": false,
+  "AA_only": true,
+  "matched_AB_implementation_effect": false,
+  "historical_single_run_comparisons_are_descriptive": true,
+  "all_samples_retained": true,
+  "raw_cases": 6,
+  "measured_cases": 4,
+  "declared_process_warmups": 2,
+  "physical_points": 24,
+  "all_native_output_vectors_and_prefixes_match": true,
+  "model_quality_assessed": false,
+  "protocol": {
+    "PP": 2048,
+    "TG": 128,
+    "capacity": 262273,
+    "chunk": 2048,
+    "users": 1,
+    "cache": "off",
+    "mtp": false,
+    "yarn": "2"
+  },
+  "original_direct_storage": true,
+  "persistent_payload_copy_created": false,
+  "source_receipt_crosscheck_count": 13,
+  "performance_aggregation": "sum of new physical tokens / sum of core_sync_elapsed; declared warmups separate",
+  "attribution": "Same binary and numerical image. Repetition establishes current distribution; page-cache/storage warmth is not isolated causally by A/A. No read-wait counter is interpreted as nonoverlapping I/O cost.",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 112,
+    "strong_sha256": "26a1a795e7d5259176679054f5d1f839c308cea26a24e7560377d30480aeaee2",
+    "release_sha256": "16114e5d9fc0bb3da8411fbb934c59b25ae3f213f3af405ed5dd9e08f5aec114",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "9cf2bda374a44f8344ec0cc8b68d45aa81fb818e8610aae9df7a02c431f81089",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 953989,
+      "archive_sha256": "074be3d9f25633f3afa780458d327d1a1bf2636abd7360be2d5b92a044559a09",
+      "transfer_seconds": 5.271589713986032,
+      "extraction_seconds": 0.03027116699377075,
+      "verification_seconds": 1.9359636059962213,
+      "frozen_workload_changed": false
+    }
+  },
+  "rows": [
+    {
+      "context": 2048,
+      "samples": [
+        {
+          "case": "control-warmup",
+          "warmup": true,
+          "pp_tps": 1658.3923241149325,
+          "tg_tps": 27.584994648992698
+        },
+        {
+          "case": "candidate-warmup",
+          "warmup": true,
+          "pp_tps": 1649.3338776156604,
+          "tg_tps": 27.732283177864662
+        },
+        {
+          "case": "control-a",
+          "warmup": false,
+          "pp_tps": 1657.616202260788,
+          "tg_tps": 27.706985995637268
+        },
+        {
+          "case": "candidate-a",
+          "warmup": false,
+          "pp_tps": 1653.9617837221601,
+          "tg_tps": 27.70175780603851
+        },
+        {
+          "case": "candidate-b",
+          "warmup": false,
+          "pp_tps": 1659.185082740048,
+          "tg_tps": 27.776074516097253
+        },
+        {
+          "case": "control-b",
+          "warmup": false,
+          "pp_tps": 1654.9279481219394,
+          "tg_tps": 27.793523695593688
+        }
+      ],
+      "measured_n": 4,
+      "pp_tps": 1656.4201366923714,
+      "tg_tps": 27.744525727371336,
+      "pp_min": 1653.9617837221601,
+      "pp_max": 1659.185082740048,
+      "pp_arithmetic_mean": 1656.422754211234,
+      "pp_stdev": 2.404551111314339,
+      "prior_copied_single_pp": 1659.6914029450525,
+      "prior_original_single_pp": 1444.1702065355128,
+      "historical_copied_single_delta_percent": -0.19710087350433003,
+      "original_previous_single_delta_percent": 14.697016265557439
+    },
+    {
+      "context": 4096,
+      "samples": [
+        {
+          "case": "control-warmup",
+          "warmup": true,
+          "pp_tps": 1560.9771386094687,
+          "tg_tps": 27.807783637569848
+        },
+        {
+          "case": "candidate-warmup",
+          "warmup": true,
+          "pp_tps": 1551.4833613860035,
+          "tg_tps": 27.718818617427942
+        },
+        {
+          "case": "control-a",
+          "warmup": false,
+          "pp_tps": 1558.6124218817918,
+          "tg_tps": 27.716294165458137
+        },
+        {
+          "case": "candidate-a",
+          "warmup": false,
+          "pp_tps": 1557.282271523824,
+          "tg_tps": 27.684313157437607
+        },
+        {
+          "case": "candidate-b",
+          "warmup": false,
+          "pp_tps": 1560.9915349631826,
+          "tg_tps": 27.780186744388036
+        },
+        {
+          "case": "control-b",
+          "warmup": false,
+          "pp_tps": 1558.2449778376858,
+          "tg_tps": 27.74464735128377
+        }
+      ],
+      "measured_n": 4,
+      "pp_tps": 1558.7816077128775,
+      "tg_tps": 27.73131527398682,
+      "pp_min": 1557.282271523824,
+      "pp_max": 1560.9915349631826,
+      "pp_arithmetic_mean": 1558.782801551621,
+      "pp_stdev": 1.5756879161000739,
+      "prior_copied_single_pp": 1563.7016781116522,
+      "prior_original_single_pp": 1345.5947032630336,
+      "historical_copied_single_delta_percent": -0.31464252214119526,
+      "original_previous_single_delta_percent": 15.843322207858801
+    },
+    {
+      "context": 6144,
+      "samples": [
+        {
+          "case": "control-warmup",
+          "warmup": true,
+          "pp_tps": 1537.0196484599057,
+          "tg_tps": 27.819760168520894
+        },
+        {
+          "case": "candidate-warmup",
+          "warmup": true,
+          "pp_tps": 1523.5869225454824,
+          "tg_tps": 27.746034014737965
+        },
+        {
+          "case": "control-a",
+          "warmup": false,
+          "pp_tps": 1535.416865180336,
+          "tg_tps": 27.72236262185098
+        },
+        {
+          "case": "candidate-a",
+          "warmup": false,
+          "pp_tps": 1535.6966926086504,
+          "tg_tps": 27.724394720472972
+        },
+        {
+          "case": "candidate-b",
+          "warmup": false,
+          "pp_tps": 1535.0313602896938,
+          "tg_tps": 27.788651402293006
+        },
+        {
+          "case": "control-b",
+          "warmup": false,
+          "pp_tps": 1531.3324496907044,
+          "tg_tps": 27.802651551519986
+        }
+      ],
+      "measured_n": 4,
+      "pp_tps": 1534.3672994157728,
+      "tg_tps": 27.75946713505499,
+      "pp_min": 1531.3324496907044,
+      "pp_max": 1535.6966926086504,
+      "pp_arithmetic_mean": 1534.3693419423462,
+      "pp_stdev": 2.0428858318380296,
+      "prior_copied_single_pp": 1539.9611427199247,
+      "prior_original_single_pp": 1403.4515903183942,
+      "historical_copied_single_delta_percent": -0.3632457436083092,
+      "original_previous_single_delta_percent": 9.328124318679087
+    },
+    {
+      "context": 8192,
+      "samples": [
+        {
+          "case": "control-warmup",
+          "warmup": true,
+          "pp_tps": 1519.3054963178286,
+          "tg_tps": 27.780661992873704
+        },
+        {
+          "case": "candidate-warmup",
+          "warmup": true,
+          "pp_tps": 1511.208017784386,
+          "tg_tps": 27.729457423003364
+        },
+        {
+          "case": "control-a",
+          "warmup": false,
+          "pp_tps": 1514.9571814995095,
+          "tg_tps": 27.6844211573831
+        },
+        {
+          "case": "candidate-a",
+          "warmup": false,
+          "pp_tps": 1515.2231645091906,
+          "tg_tps": 27.743104003275462
+        },
+        {
+          "case": "candidate-b",
+          "warmup": false,
+          "pp_tps": 1519.3013170635431,
+          "tg_tps": 27.73160568942558
+        },
+        {
+          "case": "control-b",
+          "warmup": false,
+          "pp_tps": 1516.5774623899601,
+          "tg_tps": 27.78880203818914
+        }
+      ],
+      "measured_n": 4,
+      "pp_tps": 1516.512827418012,
+      "tg_tps": 27.73693351796163,
+      "pp_min": 1514.9571814995095,
+      "pp_max": 1519.3013170635431,
+      "pp_arithmetic_mean": 1516.5147813655508,
+      "pp_stdev": 1.9885590724049698,
+      "prior_copied_single_pp": 1520.1495714354692,
+      "prior_original_single_pp": 1373.3948811129103,
+      "historical_copied_single_delta_percent": -0.23923593347614514,
+      "original_previous_single_delta_percent": 10.42074266281874
+    }
+  ]
+}

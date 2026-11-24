@@ -1,0 +1,12 @@
+{
+  "retain_for_full_context": true,
+  "normal_default_changed": false,
+  "reason": "Matched original-model PP improves in both order pairs;retain the small benefit for full-context qualification before normal delivery.",
+  "next": "Run the exact private comparison through256K with all signed context/order samples before any context-specific or normal-default decision.",
+  "arbitrary_gain_floor": null,
+  "posthoc_context_cutoff": false,
+  "ordinary_AR_dispatch_changed": false,
+  "causal_AR_gain_claimed": false,
+  "selected": "R648",
+  "MTP_paused": true
+}

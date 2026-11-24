@@ -1,0 +1,294 @@
+{
+  "task": "build-cython-ext",
+  "trials_per_profile": 1,
+  "stage_plan_sha256": "a88cb559c002623c92c38942b1fd440c5bab9ac3cd50658355a9955bf073a2d0",
+  "server_sha256": "26f7c5156d7bc0f398bec437ae52513b82143d5961c87dd0578f66b08a7d4823",
+  "control_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "task_files_sha256": {
+    "instruction.md": "7e52874e45f88505bd21540229719de6639a401477557d814489981d472f0e34",
+    "tests/test_outputs.py": "6549f1a8e04b6163ec08877e6f6b9868bf94563f3a3c72ac1fba9c512c31689e",
+    "tests/test.sh": "0156c9c4085258b696ce424cf1ce96cba44d1263c5d73bdf54083fd80237f915"
+  },
+  "original_operational_review_passed": true,
+  "original_external_exit": 1,
+  "stock_source": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "historical_selected_medium": {
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+    "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+    "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+    "wall_seconds": 2600.083839,
+    "original_phase_seconds": {
+      "agent_execution": 2527.844023,
+      "environment_setup": 7.621386,
+      "agent_setup": 28.996085,
+      "verifier": 13.685407
+    },
+    "core_seconds": {
+      "prefill": 77.319263017,
+      "decode": 1305.706364664
+    },
+    "core_rates": {
+      "prefill": 1164.2764879976585,
+      "decode": 41.301782283857825
+    },
+    "recorded_terminal_commands": 126,
+    "terminal_wait_seconds_requested": 889.7,
+    "waits_at_60_second_cap": 11,
+    "generated_tokens": 53928,
+    "reasoning_tokens": 39670,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier_tests": {
+      "test_outputs.py::test_numpy_version": "passed",
+      "test_outputs.py::test_repo_cloned": "passed",
+      "test_outputs.py::test_pyknotid_core_import": "passed",
+      "test_outputs.py::test_chelpers_cython_extension": "passed",
+      "test_outputs.py::test_ccomplexity_cython_extension": "passed",
+      "test_outputs.py::test_cinvariants_cython_extension": "passed",
+      "test_outputs.py::test_chelpers": "passed",
+      "test_outputs.py::test_ccomplexity": "passed",
+      "test_outputs.py::test_cinvariants_python_vs_cython": "passed",
+      "test_outputs.py::test_example_usage": "passed",
+      "test_outputs.py::test_pyknotid_repository_tests": "passed"
+    },
+    "agent_calls": 40,
+    "native_rejections": {
+      "EMPTY_FINAL": 1
+    },
+    "native_warnings": 0,
+    "repeat_episodes": 0,
+    "empty_replies": 1,
+    "forced_turns": [],
+    "original_external_exit": 1,
+    "receipts": {
+      "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "release_sha256": "148678adae4384293c5cdb9ff796a6d93a8545cf46e29dec505d3e23f74c6285",
+      "external_passed": true,
+      "artifact_hashes_verified": 536
+    }
+  },
+  "historical_medium_budget8192": {
+    "scope": "halo-q2-mini-cython-budget8192-20261121-r1293",
+    "receipt_sha256": "3232db63d23edd324897064e14f7142f0eccf1c79a8ac273d6e34b2ee247386c",
+    "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+    "wall_seconds": 2072.355467,
+    "original_phase_seconds": {
+      "agent_execution": 2002.776131,
+      "environment_setup": 7.592864,
+      "agent_setup": 27.101788,
+      "verifier": 13.053424
+    },
+    "core_seconds": {
+      "prefill": 74.085397981,
+      "decode": 872.518046425
+    },
+    "core_rates": {
+      "prefill": 1171.067475702166,
+      "decode": 41.45129163595913
+    },
+    "recorded_terminal_commands": 79,
+    "terminal_wait_seconds_requested": 884.2,
+    "waits_at_60_second_cap": 10,
+    "generated_tokens": 36167,
+    "reasoning_tokens": 22125,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier_tests": {
+      "test_outputs.py::test_numpy_version": "passed",
+      "test_outputs.py::test_repo_cloned": "passed",
+      "test_outputs.py::test_pyknotid_core_import": "passed",
+      "test_outputs.py::test_chelpers_cython_extension": "passed",
+      "test_outputs.py::test_ccomplexity_cython_extension": "passed",
+      "test_outputs.py::test_cinvariants_cython_extension": "passed",
+      "test_outputs.py::test_chelpers": "passed",
+      "test_outputs.py::test_ccomplexity": "passed",
+      "test_outputs.py::test_cinvariants_python_vs_cython": "passed",
+      "test_outputs.py::test_example_usage": "passed",
+      "test_outputs.py::test_pyknotid_repository_tests": "passed"
+    },
+    "agent_calls": 35,
+    "native_rejections": {
+      "NO_JSON_OBJECT": 1,
+      "MISSING_FIELDS": 1
+    },
+    "native_warnings": 0,
+    "repeat_episodes": 0,
+    "empty_replies": 0,
+    "forced_turns": [
+      6
+    ],
+    "original_external_exit": 1,
+    "receipts": {
+      "plan_sha256": "14d659f470ab47c16ad2535e121a87c0fde6629e75a935c0df5f37981123349f",
+      "strong_sha256": "1827423a30d0b10314e456bc9b76731a1a5a0e9796a2f18d7af44042903246ae",
+      "release_sha256": "bd83f9792c8cfc278df7a56aaa69742be651f335892acf74bb2d0acacb804496",
+      "external_passed": true,
+      "artifact_hashes_verified": 468
+    }
+  },
+  "guarded_medium": {
+    "scope": "halo-q2-mini-cython-answer-20261121-r1330",
+    "receipt_sha256": "346b9b4bd531e1487deaf575e75a12a46f1e4be3290c0d87b0a069fd1fc3a0e7",
+    "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+    "wall_seconds": 1465.420374,
+    "original_phase_seconds": {
+      "agent_execution": 1399.186879,
+      "environment_setup": 7.506406,
+      "agent_setup": 24.715004,
+      "verifier": 12.376687
+    },
+    "core_seconds": {
+      "prefill": 61.918808037,
+      "decode": 626.588248351
+    },
+    "core_rates": {
+      "prefill": 1179.6415712064945,
+      "decode": 40.29440396695194
+    },
+    "recorded_terminal_commands": 79,
+    "terminal_wait_seconds_requested": 533.4,
+    "waits_at_60_second_cap": 4,
+    "generated_tokens": 25248,
+    "reasoning_tokens": 15681,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier_tests": {
+      "test_outputs.py::test_numpy_version": "passed",
+      "test_outputs.py::test_repo_cloned": "passed",
+      "test_outputs.py::test_pyknotid_core_import": "passed",
+      "test_outputs.py::test_chelpers_cython_extension": "passed",
+      "test_outputs.py::test_ccomplexity_cython_extension": "passed",
+      "test_outputs.py::test_cinvariants_cython_extension": "passed",
+      "test_outputs.py::test_chelpers": "passed",
+      "test_outputs.py::test_ccomplexity": "passed",
+      "test_outputs.py::test_cinvariants_python_vs_cython": "passed",
+      "test_outputs.py::test_example_usage": "passed",
+      "test_outputs.py::test_pyknotid_repository_tests": "passed"
+    },
+    "agent_calls": 33,
+    "native_rejections": {
+      "NO_JSON_OBJECT": 1
+    },
+    "native_warnings": 0,
+    "repeat_episodes": 0,
+    "empty_replies": 0,
+    "forced_turns": [],
+    "original_external_exit": 1,
+    "receipts": {
+      "plan_sha256": "a88cb559c002623c92c38942b1fd440c5bab9ac3cd50658355a9955bf073a2d0",
+      "strong_sha256": "1785d789e38e91bf829b712d366cdf533f5aafb36b97e5302ddf3f3539e66fe2",
+      "release_sha256": "b2a0d6d917648c370dc592e6726072d57788228dcd39ac52b436b1fa6a881166",
+      "external_passed": true,
+      "artifact_hashes_verified": 464
+    },
+    "turn_evidence": {
+      "first_draws_bound_to_output_ids": 33,
+      "all_source_events": 311,
+      "entropy_seeded": true,
+      "physical_parser_rejections": [
+        {
+          "turn": 27,
+          "native_error": "NO_JSON_OBJECT",
+          "output_tokens": 300,
+          "reasoning_tokens": 102,
+          "answer_bytes": 627,
+          "exact_physical_answer_matches_harbor": true,
+          "output_ids_sha256": "2c9809da857b5d016628fb8bac810b63a4872b71ecc544c2f0c5573b40631e9c",
+          "parser_input_sha256": "11fecae0d88648b06d5c49c587d9a55f3593ceda7a7d95e777e4b520d19f4665",
+          "zero_executed_commands": true,
+          "finish": "natural_stop",
+          "stop_token_id": 248046,
+          "first_json_error": "unescaped_line_feed_in_string",
+          "answer_byte_offset": 594,
+          "closers_missing_after_newline_escape": "]}",
+          "host_grammar_after_newline_escape": "incomplete",
+          "host_grammar_after_newline_escape_and_closers": "complete",
+          "host_grammar_probe_sha256": "f106b79256dca43ff3dd28cff96f6d5f6efb4123d2eb590fe1e51b343f0ebff3",
+          "offline_stock_parser_accepts_newline_escape_and_closers": true,
+          "offline_diagnostic_executed_commands": 0,
+          "next_native_turn": 28,
+          "next_parser_accepted": true,
+          "next_native_commands": 2,
+          "same_keystrokes_as_following_turn": false
+        }
+      ],
+      "native_confirmation": [
+        {
+          "first_turn": 32,
+          "followup_turn": 33,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 393,
+          "followup_decode_s": 9.34409209,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ],
+      "exact_message_action_observation_roundtrips": {
+        "total": 33,
+        "distinct": 33,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "918df2cde0d9de92bac92b479a40654a4e7450ccecac6f5f26add5d6bd87f38c",
+            "count": 1
+          },
+          {
+            "sha256": "280bf0c11d5290cb794755ba6537b82fead7a81c549d0767c8ba8feaddf073d3",
+            "count": 1
+          },
+          {
+            "sha256": "af369acb43e94ead86fc0c1b68b962d810f255ec82873c36039d8a742c0b9db6",
+            "count": 1
+          },
+          {
+            "sha256": "42f65f35c6b92c82aedffe314ab2f3e1475e0691d8ec221ebc67363f811235cd",
+            "count": 1
+          },
+          {
+            "sha256": "efe532d7aa225b684634fc02be3a1b1809fb7e98fc5edf2168093818c69020a1",
+            "count": 1
+          }
+        ]
+      },
+      "failed_model_requests": 0,
+      "native_terminal_pytest_summaries": {
+        "21": [
+          "1 failed, 15 passed"
+        ],
+        "30": [
+          "18 passed"
+        ]
+      }
+    }
+  },
+  "published_gufo_q4_seconds": 5646.987,
+  "published_gufo_q4_reward_one": true,
+  "trajectory_sha256": "156b926b83ba62888ca10607ba056364a9c8f1ad5c56db683f104810900cbabb",
+  "evidence_collection": 464,
+  "external_checks": {
+    "original_exit": 1,
+    "original_ports_bindable": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_exit": 0,
+    "fresh_ports_bindable": {
+      "19880": true,
+      "8000": true
+    },
+    "fresh_empty_pid_group_kfd_scans": 2,
+    "keeper_absent": true,
+    "release_sha256": "b2a0d6d917648c370dc592e6726072d57788228dcd39ac52b436b1fa6a881166",
+    "original_receipts_rewritten": false
+  }
+}

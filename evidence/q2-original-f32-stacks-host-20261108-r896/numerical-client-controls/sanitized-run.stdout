@@ -1,0 +1,1 @@
+F32 stack oracle: asymmetric full outputs, small/large row paths, NaN, changed input, underflow and complete K coverage verified; CPU fixture only

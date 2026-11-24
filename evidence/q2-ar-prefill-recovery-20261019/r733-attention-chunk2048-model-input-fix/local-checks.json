@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_checks": 16,
+  "normal_and_ASan_UBSan_LSan": true,
+  "source_sha256": {
+    "tools/qualification/attention-chunk2048-model.h": "c058fef995a34c0de5b8a66cb6d2459b7031bd0b9436ceae21125f2395fa7ec9",
+    "tools/qualification/attention-chunk2048-model-submit.c": "00f566085be14b59f02b40c30e370b48691f15d04f1f668b398ece3a13e0cedf",
+    "tools/qualification/attention-chunk2048-model-residency.hip": "93fdc6fef5d8a9863287ba661a0e67d0f85bf88c26c8173609324dabb120f887",
+    "tools/qualification/test-attention-chunk2048-model.c": "42177f042135da25bf60fe57da4b1eaa9b66b6377184705d800c233dc6df2c37",
+    "tools/qualification/test-attention-chunk2048-residency.cpp": "7b7f671b92feb119300d88320891ea0c59b250d2b676393a6061e4137de0c773",
+    "src/models/qwen_attention_model.c": "850ede729328fe1c8e9f84033769e46d7a6c87ce7e8a1ef0a283f0a4bc0175de",
+    "src/models/qwen_attention_tagged_submit.c": "8f0edc13caafbbefaa603097eb66d965748da9753fd5e1eccb114f01240878e2",
+    "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "src/dispatch.c": "b9ec9e4847ebf583fbe14042d65a24e5804c6fe01cab22352b6bd8eca64da9ac",
+    "kernels/hip/qwen_flash/attention_tagged_residency.hip": "75f3a0a378fc1683d84d8d756a9aab6eae30614038d69d35f496bdbb9f69748b"
+  },
+  "remote_only_CMake_linked_interceptor_configuration_pending": true,
+  "parent_local_checks_sha256": "65423f14f361d7a3c206f880fa6f9522e8b204bfdbcabd0d003ffc81e061827a",
+  "parent_local_checks_path": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/local-checks.json",
+  "changed_remote_only_CMake_sha256": "8cf09393611cc35fdbe949a577b39f2d1fadcbb27d8270cace40f3af7fe7bd3d",
+  "prior_checks_reused": true,
+  "local_tests_executed_in_this_scope": false
+}

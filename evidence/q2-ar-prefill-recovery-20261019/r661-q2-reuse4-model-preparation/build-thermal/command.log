@@ -1,0 +1,13 @@
+{"completed": "compile-shared-executor", "actual_exit_code": 0}
+{"completed": "compile-C17-submit", "actual_exit_code": 0}
+{"completed": "compile-host-only-residency", "actual_exit_code": 0}
+{"completed": "retain-qualified-Q2", "actual_exit_code": 0}
+{"completed": "copy-model", "actual_exit_code": 0}
+{"completed": "add-private-caller", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/q2-reuse4-model-r661/synapse-lie-bench", "sha256": "f27f352f0df8c4e0f5eefe12e6b1d226c007e7d2eb951fdec862dedb717c7f0c"}, "server": {"path": "build/q2-reuse4-model-r661/synapse-lie-server", "sha256": "e3364b37edf134241ebb74b0c21e5bc9afab5f46a096310de5bb60d13a986f1b"}, "captured": {"path": "build/q2-reuse4-model-r661/synapse-lie-bench-captured", "sha256": "acd25d85ef86e534aff27d0b3b72e96410e0b32f2428df8d9fa2f8c0d6d48232"}}, "model_GPU_gate": "pending"}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "large_inputs_preserved_locally": true,
+  "omitted": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/contract.json",
+      "bytes": 1584918,
+      "sha256": "fef3cc4ba80e4a056a8308d99fb74986e68b5198036e739d3be7fde9f191663f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/package/workspace.tar.gz",
+      "bytes": 14600805,
+      "sha256": "34247e3c738bee47016709642f8dbdb44eb5fab002940389b00538020a17750f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/package/workspace-inputs.json",
+      "bytes": 1126438,
+      "sha256": "c239bb23e44d1fdbafc1e57d4d285d2013256d9a0e5d6d0a2abc72020937abc1"
+    }
+  ],
+  "no_binary_model_or_archive_staged": true,
+  "actual_GPU_plan_frozen": false,
+  "remote_access": false,
+  "future_grant": false
+}

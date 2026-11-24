@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Text guard check selected a call inside an inactive weight-panel preprocessor branch; feature64 active function call is distinct",
+  "test_source_sha256": "e028a212ffa817dc20497985193cc4a3198d075bc90656975283b8be36c30c4e",
+  "production_or_kernel_changed": false
+}

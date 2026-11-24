@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.selected-sampling-original-weight-start.v1",
+  "date": "2026-11-14",
+  "run_label": "halo-q2-selected-sampling-equivalence-20261114-r1087",
+  "plan_sha256": "b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea",
+  "state": "ADMITTED_NOT_QUALIFIED",
+  "admission": {
+    "at": "2026-11-14T14:31:37.118443+00:00",
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea",
+    "supervisor_pid": 800852,
+    "supervisor_start_ticks": 23643846
+  },
+  "keeper": {
+    "pid": 800852,
+    "start_ticks": 23643846
+  },
+  "server_modes": 8,
+  "derived_calls": 16,
+  "original_task_attempts": 0,
+  "physical_prompt_tokens": 32707,
+  "context_tokens": 262144,
+  "chunk_tokens": 2048,
+  "max_output_tokens": 8,
+  "seed": 42,
+  "roles": [
+    "prior-qualified full capture",
+    "candidate disabled",
+    "candidate full capture",
+    "candidate selected capture"
+  ],
+  "modes": [
+    "AR",
+    "MTP"
+  ],
+  "cache": "automatic RAM; cold and complete exact repeat; resident prefix off",
+  "thinking": "medium without numeric reasoning cap",
+  "ROCm": "10.0",
+  "CPU_limit_C": 100,
+  "whole_window_seconds": 3600,
+  "HOST_controls": 54,
+  "HOST_one_control_batch": true,
+  "keeper_functions_unchanged": 28,
+  "selected_full_inference_coverage": false,
+  "quality_fix_proven": false,
+  "throughput_claimed": false,
+  "original_harness_changed": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/window-plan.json": "b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/HOST-controls.json": "9244bbdc68e4aff0e95f86adb9696e8453d6a3fffc42ac8fbda9daeff8037ab7",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/HOST-final-controls-thermal/result.json": "340b08d3c955019a5467c2472b761ee327717972f583448f48ccaebdd1b4aed3",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collection-method-qualification.json": "c6af540de0f1475baf235a0e6e0f88b3ef9e05d4be79bc37c813bf006ed77b4f",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/observer-source-binding.json": "d539426c2b7d1a0b845fdc4b60cc8e7ce9f8a61d51f274b9a695f4e56c655aa1",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/start-observation.json": "d61067981fd52582be89fb7bbbc6b495ebe4a757f340f52cdff4ee926607f8d6"
+  },
+  "future_grant": false,
+  "record_scope": "Historical admission; use the separately collected final result.",
+  "final_result_record": "mini-selected-sampling-original-result-r1087-2026-11-14.json"
+}

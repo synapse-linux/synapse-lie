@@ -1,0 +1,50 @@
+[
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/output_q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output_q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/output_q8_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output_q8_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/output-q8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/output-q8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/output-q8-offset-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-offset-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/output-q8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-entry.cpp.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/output-q8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o"
+  },
+  {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596",
+    "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O2 -g -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/output-q8-offset-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output-q8-offset-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-q8-address-offset.c.o"
+  }
+]

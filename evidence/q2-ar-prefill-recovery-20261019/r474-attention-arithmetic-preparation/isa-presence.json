@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "static_instruction_presence_only": true,
+  "GPU_runtime_capture_verified_by": "r475",
+  "image_sha256": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+  "functions": [
+    {
+      "symbol": "_ZN12_GLOBAL__N_114OriginalDecodeEPKhP6__half",
+      "WMMA_instructions": 0,
+      "F32_FMA_instructions": 0,
+      "vector_opcode_counts": {
+        "v_add_co_ci_u32_e64": 2,
+        "v_add_co_u32": 2,
+        "v_add_nc_u32_e32": 1,
+        "v_and_b32_e32": 1,
+        "v_cmp_gt_u32_e32": 1,
+        "v_lshlrev_b32_e32": 1,
+        "v_mul_u32_u24_e32": 4,
+        "v_perm_b32": 16,
+        "v_pk_add_f16": 16,
+        "v_pk_fma_f16": 16,
+        "v_xor_b32_e32": 8
+      },
+      "text_sha256": "1f6aa3d8dd19b7e1fc0c48c99aaed69a2a890a751564596f5dc91e883fab0db2"
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_19WmmaChainEPK6__halfS2_Pf",
+      "WMMA_instructions": 5,
+      "F32_FMA_instructions": 0,
+      "vector_opcode_counts": {
+        "v_add_co_ci_u32_e64": 12,
+        "v_add_co_u32": 12,
+        "v_and_b32_e32": 2,
+        "v_lshl_or_b32": 1,
+        "v_lshlrev_b32_e32": 1,
+        "v_lshrrev_b32_e32": 1,
+        "v_mov_b32_e32": 8,
+        "v_mul_u32_u24_e32": 1,
+        "v_or_b32_e32": 4,
+        "v_wmma_f32_16x16x16_f16": 5
+      },
+      "text_sha256": "cebce39513b79a46cb2cd215bf326e556eca96e9d0ae30a2a447b6e2574f69b9"
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_111ScalarChainEPK6__halfS2_Pf",
+      "WMMA_instructions": 0,
+      "F32_FMA_instructions": 10,
+      "vector_opcode_counts": {
+        "v_add_co_ci_u32_e64": 2,
+        "v_add_co_u32": 2,
+        "v_add_nc_u32_e32": 2,
+        "v_and_b32_e32": 1,
+        "v_fma_mix_f32": 10,
+        "v_lshlrev_b32_e32": 1,
+        "v_lshlrev_b64": 2,
+        "v_lshrrev_b32_e32": 1,
+        "v_mov_b32_e32": 2,
+        "v_mul_u32_u24_e32": 2
+      },
+      "text_sha256": "6ab184e9e1b1e38cb7173f5f235fa3c6f88d1fa8e3ca7dc5bd8c3010083db613"
+    }
+  ],
+  "performance_assessed": false,
+  "initial_mnemonic_coverage_error_preserved": true,
+  "initial_missing_v_fma_mix_f32_count_not_used": true
+}

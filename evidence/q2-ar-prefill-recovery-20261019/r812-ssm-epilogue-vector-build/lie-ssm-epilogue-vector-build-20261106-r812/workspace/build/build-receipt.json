@@ -1,0 +1,1291 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "GPU_masked": true,
+  "model_inference": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "actual_private_HIP_compilations": 2,
+  "selected_native_compilations": 0,
+  "actual_CTests": 4,
+  "source_manifest_sha256": "26706066ac5e684bb19498fbc9087f280e13f75e07101ae86dd52269b0a2eef1",
+  "contract": {
+    "native_object_sha256": "a96d86160d8928cb31452f97c82ccb9cedc9aeea592dd9638785e6ae255cfdee",
+    "native_image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "schema": "lie.ssm-epilogue-vector-build.v1",
+    "native_symbols": {
+      "projection": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+    },
+    "native_function_sha256": {
+      "projection": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+      "boundary": "5d0e63bee77ea0438e5cab9a7cffe4a607f6981b6490f2e78719cf390c6a1b07"
+    },
+    "preparation_verification_sha256": "d19447dfb9c13ae00e63b4a86d2dd02ae851491e420844c6656baf97f30e6afe",
+    "future_grant": false
+  },
+  "actual_compile_commands": [
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1 -DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/kernels/hip/qwen_flash -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/ssm_epilogue_vector_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm_epilogue_vector_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1 -DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1 -DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/kernels/hip/qwen_flash -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/sentinel -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/ssm_epilogue_vector_sentinel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm_epilogue_vector_sentinel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-probe.hip.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-epilogue-vector-entry-normal.dir/candidate/test-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate/test-entry.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate/test-entry.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-normal.dir/candidate/test-entry.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-epilogue-vector-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/ssm-epilogue-vector-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/candidate/test-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate/test-entry.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate/test-entry.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/candidate/test-entry.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_f16_projection.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/candidate -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private/CMakeFiles/ssm-epilogue-vector-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/src/models/qwen_ssm_component.c.o"
+    }
+  ],
+  "journal": [
+    {
+      "name": "configure",
+      "argv": [
+        "/usr/bin/cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm_epilogue_vector",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "CTest",
+      "argv": [
+        "/usr/bin/ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private-tests.xml"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "static-audit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-audit.py",
+        "--native-object",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/inputs/native.o",
+        "--sentinel-object",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/sentinel.o",
+        "--candidate-object",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/candidate.o",
+        "--contract",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/input-contract.json",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/numerical-images"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "static_audit": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "extraction_sentinel_function_and_metadata_exact": true,
+    "unchanged_boundary_function": true,
+    "candidate_full_ABI_and_numerical_controls_exact": true,
+    "roles": {
+      "native": {
+        "object_sha256": "a96d86160d8928cb31452f97c82ccb9cedc9aeea592dd9638785e6ae255cfdee",
+        "image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+        "kernels": {
+          "projection": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "write_only",
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 48,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 56,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 64,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 72,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 80,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 72,
+                  ".value_kind": "by_value"
+                }
+              ],
+              ".group_segment_fixed_size": 49152,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 160,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 256,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 23,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 211,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              "address": 323328,
+              "byte_size": 19936,
+              "code_sha256": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+              "instruction_packets": 3551,
+              "instructions": {
+                "s_load_b256": 1,
+                "s_and_b32": 28,
+                "s_lshl_b32": 3,
+                "s_lshr_b32": 1,
+                "v_lshrrev_b32_e32": 2,
+                "s_or_b32": 134,
+                "v_cmp_gt_u32_e64": 6,
+                "v_or_b32_e32": 33,
+                "v_dual_mov_b32": 37,
+                "s_waitcnt": 253,
+                "v_cmp_gt_i32_e32": 1,
+                "v_mad_u64_u32": 9,
+                "s_mov_b32": 16,
+                "v_and_b32_e32": 6,
+                "v_cndmask_b32_e32": 1,
+                "s_delay_alu": 576,
+                "v_mul_u32_u24_e32": 5,
+                "v_mov_b32_e32": 127,
+                "v_mad_u32_u24": 4,
+                "s_clause": 36,
+                "buffer_load_u16": 4,
+                "buffer_load_b128": 8,
+                "v_lshlrev_b32_e32": 63,
+                "v_cmp_ne_u64_e64": 1,
+                "s_and_saveexec_b32": 101,
+                "s_cbranch_execz": 70,
+                "v_add_co_u32": 76,
+                "v_add_co_ci_u32_e64": 76,
+                "global_load_b128": 136,
+                "v_bfe_u32": 3,
+                "v_add3_u32": 1,
+                "v_lshl_add_u32": 5,
+                "v_sub_nc_u32_e32": 1,
+                "v_mov_b16_e64": 2,
+                "v_xor_b32_e32": 23,
+                "s_branch": 10,
+                "s_add_i32": 1,
+                "ds_load_b128": 232,
+                "v_add_nc_u32_e32": 28,
+                "v_wmma_f32_16x16x16_f16": 64,
+                "s_barrier": 2,
+                "buffer_gl0_inv": 2,
+                "s_cbranch_vccnz": 2,
+                "v_perm_b32": 32,
+                "v_pk_add_f16": 32,
+                "v_pk_fma_f16": 32,
+                "ds_store_b128": 12,
+                "s_or_not1_b32": 1,
+                "s_cmpk_gt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_subrev_nc_u32_e32": 1,
+                "s_load_b128": 1,
+                "v_and_or_b32": 1,
+                "ds_store_2addr_b32": 64,
+                "v_cmpx_gt_u64_e64": 8,
+                "v_lshlrev_b64": 8,
+                "v_cmp_lt_u32_e32": 4,
+                "v_cmp_le_u64_e64": 8,
+                "s_xor_b32": 4,
+                "global_store_b128": 64,
+                "s_cbranch_execnz": 56,
+                "v_lshl_or_b32": 24,
+                "v_mul_f32_e32": 247,
+                "v_dual_mul_f32": 80,
+                "v_dual_fmac_f32": 75,
+                "v_fmac_f32_e32": 255,
+                "v_exp_f32_e32": 128,
+                "v_rcp_f32_e32": 128,
+                "v_add_f32_e32": 62,
+                "v_cmp_lt_u32_e64": 8,
+                "v_cmp_gt_u32_e32": 4,
+                "v_dual_add_f32": 17,
+                "s_nop": 1,
+                "s_sendmsg": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          },
+          "boundary": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 36,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 48,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_x"
+                },
+                {
+                  ".offset": 52,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_y"
+                },
+                {
+                  ".offset": 56,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_z"
+                },
+                {
+                  ".offset": 60,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_x"
+                },
+                {
+                  ".offset": 62,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_y"
+                },
+                {
+                  ".offset": 64,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_z"
+                },
+                {
+                  ".offset": 66,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_x"
+                },
+                {
+                  ".offset": 68,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_y"
+                },
+                {
+                  ".offset": 70,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_z"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_x"
+                },
+                {
+                  ".offset": 96,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_y"
+                },
+                {
+                  ".offset": 104,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_z"
+                },
+                {
+                  ".offset": 112,
+                  ".size": 2,
+                  ".value_kind": "hidden_grid_dims"
+                }
+              ],
+              ".group_segment_fixed_size": 0,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 304,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 1024,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 14,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 15,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+              "address": 68352,
+              "byte_size": 784,
+              "code_sha256": "5d0e63bee77ea0438e5cab9a7cffe4a607f6981b6490f2e78719cf390c6a1b07",
+              "instruction_packets": 157,
+              "instructions": {
+                "s_clause": 1,
+                "s_load_b32": 1,
+                "s_load_b128": 1,
+                "s_waitcnt": 5,
+                "s_and_b32": 2,
+                "s_delay_alu": 27,
+                "v_mad_u64_u32": 1,
+                "s_lshl_b32": 1,
+                "s_add_i32": 11,
+                "s_cmp_lt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_cmp_gt_u32_e32": 1,
+                "s_and_saveexec_b32": 1,
+                "s_cbranch_execz": 3,
+                "s_load_b256": 1,
+                "v_dual_mov_b32": 1,
+                "s_cmp_gt_i32": 1,
+                "v_lshlrev_b64": 2,
+                "v_mov_b32_e32": 1,
+                "v_add_co_u32": 12,
+                "v_add_co_ci_u32_e64": 12,
+                "global_load_b128": 1,
+                "s_mov_b32": 2,
+                "s_cbranch_scc0": 1,
+                "s_mul_hi_u32": 9,
+                "s_mul_i32": 13,
+                "s_lshl_b64": 9,
+                "s_and_not1_b32": 2,
+                "s_cbranch_vccz": 2,
+                "s_branch": 4,
+                "s_ashr_i32": 4,
+                "global_load_b32": 4,
+                "s_cmp_lt_i32": 3,
+                "s_cbranch_scc1": 3,
+                "v_mul_f32_e32": 3,
+                "v_fmac_f32_e32": 3,
+                "s_add_u32": 1,
+                "s_addc_u32": 1,
+                "v_exp_f32_e32": 1,
+                "v_add_f32_e32": 1,
+                "v_rcp_f32_e32": 1,
+                "global_store_b32": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          }
+        }
+      },
+      "sentinel": {
+        "object_sha256": "e867ecd684f7d930b62c445dc622bff782c4e5cad3386732dd83953fd558cddd",
+        "image_sha256": "6e60bbb882b35655d4df9368f87f6d99f7c62b136349d2495878cb4d9870ac47",
+        "kernels": {
+          "projection": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "write_only",
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 48,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 56,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 64,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 72,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 80,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 72,
+                  ".value_kind": "by_value"
+                }
+              ],
+              ".group_segment_fixed_size": 49152,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 160,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 256,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 23,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 211,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              "address": 10240,
+              "byte_size": 19936,
+              "code_sha256": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+              "instruction_packets": 3551,
+              "instructions": {
+                "s_load_b256": 1,
+                "s_and_b32": 28,
+                "s_lshl_b32": 3,
+                "s_lshr_b32": 1,
+                "v_lshrrev_b32_e32": 2,
+                "s_or_b32": 134,
+                "v_cmp_gt_u32_e64": 6,
+                "v_or_b32_e32": 33,
+                "v_dual_mov_b32": 37,
+                "s_waitcnt": 253,
+                "v_cmp_gt_i32_e32": 1,
+                "v_mad_u64_u32": 9,
+                "s_mov_b32": 16,
+                "v_and_b32_e32": 6,
+                "v_cndmask_b32_e32": 1,
+                "s_delay_alu": 576,
+                "v_mul_u32_u24_e32": 5,
+                "v_mov_b32_e32": 127,
+                "v_mad_u32_u24": 4,
+                "s_clause": 36,
+                "buffer_load_u16": 4,
+                "buffer_load_b128": 8,
+                "v_lshlrev_b32_e32": 63,
+                "v_cmp_ne_u64_e64": 1,
+                "s_and_saveexec_b32": 101,
+                "s_cbranch_execz": 70,
+                "v_add_co_u32": 76,
+                "v_add_co_ci_u32_e64": 76,
+                "global_load_b128": 136,
+                "v_bfe_u32": 3,
+                "v_add3_u32": 1,
+                "v_lshl_add_u32": 5,
+                "v_sub_nc_u32_e32": 1,
+                "v_mov_b16_e64": 2,
+                "v_xor_b32_e32": 23,
+                "s_branch": 10,
+                "s_add_i32": 1,
+                "ds_load_b128": 232,
+                "v_add_nc_u32_e32": 28,
+                "v_wmma_f32_16x16x16_f16": 64,
+                "s_barrier": 2,
+                "buffer_gl0_inv": 2,
+                "s_cbranch_vccnz": 2,
+                "v_perm_b32": 32,
+                "v_pk_add_f16": 32,
+                "v_pk_fma_f16": 32,
+                "ds_store_b128": 12,
+                "s_or_not1_b32": 1,
+                "s_cmpk_gt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_subrev_nc_u32_e32": 1,
+                "s_load_b128": 1,
+                "v_and_or_b32": 1,
+                "ds_store_2addr_b32": 64,
+                "v_cmpx_gt_u64_e64": 8,
+                "v_lshlrev_b64": 8,
+                "v_cmp_lt_u32_e32": 4,
+                "v_cmp_le_u64_e64": 8,
+                "s_xor_b32": 4,
+                "global_store_b128": 64,
+                "s_cbranch_execnz": 56,
+                "v_lshl_or_b32": 24,
+                "v_mul_f32_e32": 247,
+                "v_dual_mul_f32": 80,
+                "v_dual_fmac_f32": 75,
+                "v_fmac_f32_e32": 255,
+                "v_exp_f32_e32": 128,
+                "v_rcp_f32_e32": 128,
+                "v_add_f32_e32": 62,
+                "v_cmp_lt_u32_e64": 8,
+                "v_cmp_gt_u32_e32": 4,
+                "v_dual_add_f32": 17,
+                "s_nop": 1,
+                "s_sendmsg": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          },
+          "boundary": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 36,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 48,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_x"
+                },
+                {
+                  ".offset": 52,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_y"
+                },
+                {
+                  ".offset": 56,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_z"
+                },
+                {
+                  ".offset": 60,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_x"
+                },
+                {
+                  ".offset": 62,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_y"
+                },
+                {
+                  ".offset": 64,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_z"
+                },
+                {
+                  ".offset": 66,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_x"
+                },
+                {
+                  ".offset": 68,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_y"
+                },
+                {
+                  ".offset": 70,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_z"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_x"
+                },
+                {
+                  ".offset": 96,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_y"
+                },
+                {
+                  ".offset": 104,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_z"
+                },
+                {
+                  ".offset": 112,
+                  ".size": 2,
+                  ".value_kind": "hidden_grid_dims"
+                }
+              ],
+              ".group_segment_fixed_size": 0,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 304,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 1024,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 14,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 15,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj",
+              "address": 9216,
+              "byte_size": 784,
+              "code_sha256": "5d0e63bee77ea0438e5cab9a7cffe4a607f6981b6490f2e78719cf390c6a1b07",
+              "instruction_packets": 157,
+              "instructions": {
+                "s_clause": 1,
+                "s_load_b32": 1,
+                "s_load_b128": 1,
+                "s_waitcnt": 5,
+                "s_and_b32": 2,
+                "s_delay_alu": 27,
+                "v_mad_u64_u32": 1,
+                "s_lshl_b32": 1,
+                "s_add_i32": 11,
+                "s_cmp_lt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_cmp_gt_u32_e32": 1,
+                "s_and_saveexec_b32": 1,
+                "s_cbranch_execz": 3,
+                "s_load_b256": 1,
+                "v_dual_mov_b32": 1,
+                "s_cmp_gt_i32": 1,
+                "v_lshlrev_b64": 2,
+                "v_mov_b32_e32": 1,
+                "v_add_co_u32": 12,
+                "v_add_co_ci_u32_e64": 12,
+                "global_load_b128": 1,
+                "s_mov_b32": 2,
+                "s_cbranch_scc0": 1,
+                "s_mul_hi_u32": 9,
+                "s_mul_i32": 13,
+                "s_lshl_b64": 9,
+                "s_and_not1_b32": 2,
+                "s_cbranch_vccz": 2,
+                "s_branch": 4,
+                "s_ashr_i32": 4,
+                "global_load_b32": 4,
+                "s_cmp_lt_i32": 3,
+                "s_cbranch_scc1": 3,
+                "v_mul_f32_e32": 3,
+                "v_fmac_f32_e32": 3,
+                "s_add_u32": 1,
+                "s_addc_u32": 1,
+                "v_exp_f32_e32": 1,
+                "v_add_f32_e32": 1,
+                "v_rcp_f32_e32": 1,
+                "global_store_b32": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          }
+        }
+      },
+      "candidate": {
+        "object_sha256": "d283b6962804157ff8b3ac74ae378235b273e50b9d6ddb8aeadb6a3ad8050e03",
+        "image_sha256": "aba07adb390fdec0b601dd49358f5b40f9cdf414d4a913238f2057c28c8c22dc",
+        "kernels": {
+          "projection": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "read_only",
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".actual_access": "write_only",
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 8,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 48,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 56,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 64,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 72,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 80,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 72,
+                  ".value_kind": "by_value"
+                }
+              ],
+              ".group_segment_fixed_size": 49152,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 160,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 256,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 24,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 211,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+              "address": 10240,
+              "byte_size": 10316,
+              "code_sha256": "fc36ae2e9260c6dde9033f69c70dd7ca3f8dbac5d222668a7b70b9d4dd8b09c6",
+              "instruction_packets": 1719,
+              "instructions": {
+                "s_load_b256": 1,
+                "s_lshl_b32": 18,
+                "s_and_b32": 32,
+                "s_lshr_b32": 1,
+                "v_lshrrev_b32_e32": 2,
+                "s_or_b32": 42,
+                "v_cmp_gt_u32_e64": 10,
+                "v_or_b32_e32": 31,
+                "v_dual_mov_b32": 38,
+                "v_lshl_or_b32": 1,
+                "s_waitcnt": 99,
+                "v_cmp_gt_i32_e32": 1,
+                "v_mad_u64_u32": 9,
+                "s_mov_b32": 16,
+                "v_and_b32_e32": 6,
+                "v_cndmask_b32_e32": 1,
+                "s_delay_alu": 202,
+                "v_mul_u32_u24_e32": 5,
+                "v_mov_b32_e32": 126,
+                "v_mad_u32_u24": 4,
+                "v_add_nc_u32_e32": 20,
+                "s_clause": 12,
+                "buffer_load_u16": 4,
+                "buffer_load_b128": 8,
+                "v_lshlrev_b32_e32": 26,
+                "v_cmp_ne_u64_e64": 1,
+                "s_and_saveexec_b32": 21,
+                "s_cbranch_execz": 30,
+                "v_add_co_u32": 62,
+                "v_add_co_ci_u32_e64": 62,
+                "global_load_b128": 40,
+                "v_bfe_u32": 3,
+                "v_add3_u32": 17,
+                "v_lshl_add_u32": 3,
+                "v_sub_nc_u32_e32": 1,
+                "v_mov_b16_e64": 2,
+                "v_xor_b32_e32": 23,
+                "s_branch": 18,
+                "s_add_i32": 1,
+                "ds_load_b128": 112,
+                "v_wmma_f32_16x16x16_f16": 64,
+                "s_barrier": 2,
+                "buffer_gl0_inv": 2,
+                "s_cbranch_vccnz": 2,
+                "v_perm_b32": 32,
+                "v_pk_add_f16": 32,
+                "v_pk_fma_f16": 32,
+                "ds_store_b128": 12,
+                "s_or_not1_b32": 1,
+                "s_cmpk_gt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_subrev_nc_u32_e32": 1,
+                "s_load_b128": 1,
+                "v_and_or_b32": 1,
+                "ds_store_2addr_b32": 64,
+                "v_cmpx_gt_u64_e64": 8,
+                "v_lshlrev_b64": 8,
+                "v_cmp_gt_u64_e64": 8,
+                "s_mov_b64": 8,
+                "v_cmp_lt_u32_e32": 4,
+                "s_add_u32": 8,
+                "s_addc_u32": 8,
+                "s_cmpk_lg_i32": 8,
+                "s_cbranch_scc0": 8,
+                "s_xor_b32": 8,
+                "global_store_b128": 16,
+                "v_mul_f32_e32": 62,
+                "v_fmac_f32_e32": 79,
+                "v_dual_mul_f32": 24,
+                "v_exp_f32_e32": 32,
+                "v_dual_fmac_f32": 3,
+                "v_rcp_f32_e32": 32,
+                "v_add_f32_e32": 29,
+                "v_cmp_gt_u32_e32": 4,
+                "s_nop": 1,
+                "s_sendmsg": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          },
+          "boundary": {
+            "full_metadata": {
+              ".args": [
+                {
+                  ".address_space": "global",
+                  ".offset": 0,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 8,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 16,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".address_space": "global",
+                  ".offset": 24,
+                  ".size": 8,
+                  ".value_kind": "global_buffer"
+                },
+                {
+                  ".offset": 32,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 36,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 40,
+                  ".size": 4,
+                  ".value_kind": "by_value"
+                },
+                {
+                  ".offset": 48,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_x"
+                },
+                {
+                  ".offset": 52,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_y"
+                },
+                {
+                  ".offset": 56,
+                  ".size": 4,
+                  ".value_kind": "hidden_block_count_z"
+                },
+                {
+                  ".offset": 60,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_x"
+                },
+                {
+                  ".offset": 62,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_y"
+                },
+                {
+                  ".offset": 64,
+                  ".size": 2,
+                  ".value_kind": "hidden_group_size_z"
+                },
+                {
+                  ".offset": 66,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_x"
+                },
+                {
+                  ".offset": 68,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_y"
+                },
+                {
+                  ".offset": 70,
+                  ".size": 2,
+                  ".value_kind": "hidden_remainder_z"
+                },
+                {
+                  ".offset": 88,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_x"
+                },
+                {
+                  ".offset": 96,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_y"
+                },
+                {
+                  ".offset": 104,
+                  ".size": 8,
+                  ".value_kind": "hidden_global_offset_z"
+                },
+                {
+                  ".offset": 112,
+                  ".size": 2,
+                  ".value_kind": "hidden_grid_dims"
+                }
+              ],
+              ".group_segment_fixed_size": 0,
+              ".kernarg_segment_align": 8,
+              ".kernarg_segment_size": 304,
+              ".language": "OpenCL C",
+              ".language_version": [
+                2,
+                0
+              ],
+              ".max_flat_workgroup_size": 1024,
+              ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj",
+              ".private_segment_fixed_size": 0,
+              ".sgpr_count": 14,
+              ".sgpr_spill_count": 0,
+              ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj.kd",
+              ".uniform_work_group_size": 1,
+              ".uses_dynamic_stack": false,
+              ".vgpr_count": 15,
+              ".vgpr_spill_count": 0,
+              ".wavefront_size": 32,
+              ".workgroup_processor_mode": 1
+            },
+            "ISA": {
+              "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj",
+              "address": 9216,
+              "byte_size": 784,
+              "code_sha256": "5d0e63bee77ea0438e5cab9a7cffe4a607f6981b6490f2e78719cf390c6a1b07",
+              "instruction_packets": 157,
+              "instructions": {
+                "s_clause": 1,
+                "s_load_b32": 1,
+                "s_load_b128": 1,
+                "s_waitcnt": 5,
+                "s_and_b32": 2,
+                "s_delay_alu": 27,
+                "v_mad_u64_u32": 1,
+                "s_lshl_b32": 1,
+                "s_add_i32": 11,
+                "s_cmp_lt_u32": 1,
+                "s_cselect_b32": 1,
+                "v_cmp_gt_u32_e32": 1,
+                "s_and_saveexec_b32": 1,
+                "s_cbranch_execz": 3,
+                "s_load_b256": 1,
+                "v_dual_mov_b32": 1,
+                "s_cmp_gt_i32": 1,
+                "v_lshlrev_b64": 2,
+                "v_mov_b32_e32": 1,
+                "v_add_co_u32": 12,
+                "v_add_co_ci_u32_e64": 12,
+                "global_load_b128": 1,
+                "s_mov_b32": 2,
+                "s_cbranch_scc0": 1,
+                "s_mul_hi_u32": 9,
+                "s_mul_i32": 13,
+                "s_lshl_b64": 9,
+                "s_and_not1_b32": 2,
+                "s_cbranch_vccz": 2,
+                "s_branch": 4,
+                "s_ashr_i32": 4,
+                "global_load_b32": 4,
+                "s_cmp_lt_i32": 3,
+                "s_cbranch_scc1": 3,
+                "v_mul_f32_e32": 3,
+                "v_fmac_f32_e32": 3,
+                "s_add_u32": 1,
+                "s_addc_u32": 1,
+                "v_exp_f32_e32": 1,
+                "v_add_f32_e32": 1,
+                "v_rcp_f32_e32": 1,
+                "global_store_b32": 1,
+                "s_endpgm": 1
+              },
+              "excluded_padding_packets": 0,
+              "excluded_padding": {},
+              "full_function_byte_coverage": true,
+              "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+            }
+          }
+        }
+      }
+    },
+    "numerical_GPU_qualified": false,
+    "performance_measured": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "sentinel_linked": false,
+  "client_linked": false,
+  "future_grant": false
+}

@@ -1,0 +1,14 @@
+{
+  "label": "lie-original-f32-final-qualification-20261109-r906",
+  "plan_sha256": "d294135c9281ecf8260b79bd8a4f6fd9b611c518380f1cf7c8b911b8f84afcaa",
+  "actual_workload_exit_code": 1,
+  "full_qualification_passed": false,
+  "external_retirement_passed": true,
+  "artifact_hashes_verified": 56,
+  "strong_sha256": "a0a3283098af8832e8c47fad3db9497510d5a4da1949f982b15e44ddfa4c229c",
+  "release_sha256": "0a1379f2d2eb948d673a57d42e0c856655a8028f87d065a0f2dd4fd5b24aefdc",
+  "failure_preserved": true,
+  "performance_result_available": false,
+  "candidate_promoted": false,
+  "future_grant": false
+}

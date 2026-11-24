@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
+  "runner_source_sha256": "9bb48ea50d0a8720a56f40373b02c9f25edbb005dd50e6c4845dcaf691973b7a",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/lie-q8-generic-cu-operator-20261106-r806-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

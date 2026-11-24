@@ -1,0 +1,15 @@
+{
+  "schema": "lie.original-F32-client-relocatable-link-initial-failure.v1",
+  "initial_source_sha256": "af74be7c0229e34ed8db48f219fbdd8f8082aacaa9812f3e69a382fcd190f02f",
+  "initial_thermal_result_sha256": "839cb812c00d1f10eb41b37e2d0e41482c7dcb332d8e48bb60d87e9266c16e4e",
+  "initial_actual_exit_code": 1,
+  "initial_failure_before_linker_command": true,
+  "reason": "Recipe object path is repository-relative; initial observer incorrectly based it at evidence directory.",
+  "correction_is_one_observer_path_base_only": true,
+  "corrected_source_sha256": "cdbca1b764308f4241f576b58717620eddafe741c26c22a29605a10c386095f4",
+  "corrected_audit_sha256": "ab95216d98d9eb9c50826ef183c4fb28c389a79d8f8fadc12616614a940017f3",
+  "corrected_actual_exit_code": 0,
+  "original_recipe_or_client_object_changed": false,
+  "GPU_used": false,
+  "future_grant": false
+}

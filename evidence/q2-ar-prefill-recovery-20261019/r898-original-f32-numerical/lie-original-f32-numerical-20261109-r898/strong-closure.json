@@ -1,0 +1,58 @@
+{
+  "GPU_masked": false,
+  "artifact_hashes": {
+    "00-router-1-decode.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "00-router-1-decode.stderr": "1954003f58ea07cbb4fe5784324972c39f59c61a7909ca68293ee1d2a01d3527",
+    "admission.json": "b15c36dd8a3a4b25c9b74313c155d452da94d3728824cf180d982865c82dc435",
+    "case-result.json": "985b8db625b473a2f66a9a3783e0d39afb6cd44992a9519de3ea97ed88b71054",
+    "catalog.py": "afb988df3c7e8db3b60d7730ac39330dd067ca93bb8563d23b66ce32296b20e1",
+    "core-case.py": "a5261dff14aa2c8f1d757e9300931e098c3cc0bacef77f8360a15746fa08e91c",
+    "extract.py": "13d31c0ce456d3eaab3603614a3640f2c28c5239967204f7c8e049ddf5a67f7a",
+    "extraction-plan.json": "1c0be4f907a583718076c00c5d327ee81f604f14879b9cc21169eb9a62629bf8",
+    "fixture.log": "57a2da443191fcebfaeae94238b25eea05b8a6300880e93c83cd054604e36bc2",
+    "fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture.observations.json": "fa3574cc0d29b5b986bf91364aca7e9afd686f8ec667d1b1232ecf45238e3e95",
+    "fixture.usage.json": "8402c687424b80e3c5655ff3125f8e207f496c6bc37a699a3151b4afbf7e8c77",
+    "inputs/alpha-beta.original-f32.bin": "4b241395c26579178e0bfcd6983a032a452d96f8ca5f5572e93e9b010ed5e4bc",
+    "inputs/inputs.json": "31a517ede4e57c7816164b87cf7e139811eb295e0d8054fb74f6175048f40fb4",
+    "inputs/router.original-f32.bin": "b27c458619c72da76089cb1adcba563d9945809f81ca089d6d342bdee68e29cc",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "plan.json": "71850051477c9d4b8f8281727cc91400ca0a720b771e5b8fd96513618e8f7b94",
+    "review.py": "8ed54d0ff92e2dee2a3d25ef81931134b00f068bc3fb699c268e0376c371ceb1",
+    "window-runner.py": "9b8e94504c3a0f7b8994809c9ab2d27020fd42fc4107a9c3054c58a1e230ef6a"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "role": "fixture"
+    }
+  ],
+  "error": "AssertionError('fixture failed')",
+  "future_grant": false,
+  "label": "lie-original-f32-numerical-20261109-r898",
+  "model_inference": false,
+  "owned_identities": [
+    {
+      "pid": 2761522,
+      "process_group": 2761522,
+      "start_ticks": 160768152
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "71850051477c9d4b8f8281727cc91400ca0a720b771e5b8fd96513618e8f7b94",
+  "scans": [
+    {
+      "groups": {
+        "2761522": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "2761522": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-09T06:41:53.628414+00:00"
+}

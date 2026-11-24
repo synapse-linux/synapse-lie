@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.mini-context-loop-retirement.v1",
+  "passed_saved_target_review": true,
+  "plan_sha256": "5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d",
+  "strong_sha256": "4c98f8573595f8e4ff23b401a1d9a1b0884ca5cfb9ade1901ca15f84aecad3bf",
+  "release_sha256": "90378ffdbea55dc87fff8d593930fc8b95e4adf61d008746e7eb817e1ec939e7",
+  "artifact_hashes_verified": 342,
+  "collected_inventory_hashes_verified": 342,
+  "external_retirement_passed": true,
+  "original_full_suite_complete": false,
+  "original_task_receipts": 0,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "retirement_reason": "Intentionally retire the incomplete suite after the persistent original-model loop has a complete physical capture.",
+  "original_controller_exit": 1,
+  "original_collection_exit": 0,
+  "original_summary_exit": 1,
+  "source_target_artifact_sha256": {
+    "request": "7d0fb6a6b3285ce6838bd8b0a56359e2283f86c81f2bed4f7bd21fbb33209729",
+    "prompt": "f8c4f967222f97778481c4bd2567276b3a77805fc27060bb62dd4b9a34024e15",
+    "output": "edef988608d33e8b8ef38d2ca9f8d33ae90a0de19c86f137f6bf52fa0627c19e",
+    "witness": "91b1ec1b38127303e49327688dabc171614a2a456f351a0592445f7e67b18f27"
+  },
+  "target": {
+    "prompt_tokens": 5028,
+    "output_tokens": 257116,
+    "reasoning_tokens": 257116,
+    "finish_enum": 2,
+    "matches_actual_context_remainder": true,
+    "period_tokens": 4,
+    "repeat_start": 5466,
+    "repeat_end": 257116,
+    "complete_repetitions": 62912,
+    "periodic_suffix_reaches_output_end": true
+  },
+  "complete_witnesses": 11,
+  "partial_witnesses": 1,
+  "leases": [],
+  "ports": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

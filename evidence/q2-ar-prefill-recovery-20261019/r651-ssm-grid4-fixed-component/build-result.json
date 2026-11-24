@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm_grid4_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip.o",
+    "sha256": "ab41bb027ec97797e3b2d9dea01f7668915fee00b50b5809866047501c2d87d9"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r650-ssm-grid4-fixed-preparation/images-final/co00.hsaco",
+    "sha256": "5513bbb5d8015c3f215436870f3645da3fb170a5a5ffcab5974aec1ab6a42491",
+    "bytes": 2219904
+  },
+  "binary": {
+    "path": "build/q2-ssm-grid4-fixed-qualifier-r651/lie-ssm-grid4-fixed-qualify",
+    "sha256": "dcb937951dd5c9daa4e07436a9aee0e56c0d4195cd74a168c94daef2b3964a69",
+    "bytes": 2434264,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-grid4-fixed",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmLdsColourKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "CPU_CTests": 16,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "b2c56e26c27adad3ffa5da36f37cc3dcd402655002a5adad4f94a6fc98bd057e",
+    "tools/qualification/ssm-grid4-fixed-probe.h": "6faaaa579efc461aa5cac42a0dd4511a45533180a29ab73a29906858461d0597",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5",
+    "tools/qualification/test-ssm-grid4-fixed-review.py": "a24820721260d89ae492c61e5a600c01f5714a05d063caf3f88e752223ece417",
+    "tools/qualification/review-ssm-register-b.py": "ec6a1ffb13aebf5c75a0dd66aea565ff4e896b5776d4a92ed62be7aa4c208096",
+    "tools/qualification/review-ssm-wave16.py": "d60a4a409cdfea6ce67c448ce5bd3e207387da8bee29df2e2ffd0836354499ef",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/ssm_full_tokens_component/CMakeLists.txt": "dc955a9eb933ed1b5f3f9ea8e59ac9af8f6ada185ff0ab593fb64dada138f3e9",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

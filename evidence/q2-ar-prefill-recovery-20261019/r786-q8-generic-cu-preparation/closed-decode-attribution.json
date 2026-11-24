@@ -1,0 +1,728 @@
+{
+  "passed": true,
+  "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "source_sha256": "f94e16b6a3f6bb416e87d7c35e64b0e0ed7cd933e9ddbe6d27320e7ff5787433",
+  "inspector_sha256": "b405dd2d2df6d29e706dfe1ab5d33eef7b133350577bcf308a08bf0eee19736b",
+  "family_rule_sha256": "d0411e9f4c5964db576dc518f6a3683ea03e88d401eb6aacfbcb242e9c98ee5b",
+  "family_aliases_sha256": "cbc2620e9b287364812b8b2cd968e346086745d23ebbde9b495b80b93dc4fa73",
+  "families": [
+    {
+      "arm": "control",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 18903373,
+      "calls": 303,
+      "ms_per_diagnostic_step": 18.903373,
+      "share_percent": 50.56423360573408
+    },
+    {
+      "arm": "control",
+      "family": "HC projection and mixing",
+      "kernel_ns": 7094579,
+      "calls": 290,
+      "ms_per_diagnostic_step": 7.094579,
+      "share_percent": 18.977139682443728
+    },
+    {
+      "arm": "control",
+      "family": "routed experts and preparation",
+      "kernel_ns": 4783831,
+      "calls": 96,
+      "ms_per_diagnostic_step": 4.783831,
+      "share_percent": 12.796168610456583
+    },
+    {
+      "arm": "control",
+      "family": "attention and indexer",
+      "kernel_ns": 4064646,
+      "calls": 96,
+      "ms_per_diagnostic_step": 4.064646,
+      "share_percent": 10.872435827648992
+    },
+    {
+      "arm": "control",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 1334721,
+      "calls": 149,
+      "ms_per_diagnostic_step": 1.334721,
+      "share_percent": 3.57021704234895
+    },
+    {
+      "arm": "control",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 448184,
+      "calls": 314,
+      "ms_per_diagnostic_step": 0.448184,
+      "share_percent": 1.1988379256100128
+    },
+    {
+      "arm": "control",
+      "family": "expert router",
+      "kernel_ns": 286912,
+      "calls": 48,
+      "ms_per_diagnostic_step": 0.286912,
+      "share_percent": 0.7674548554000589
+    },
+    {
+      "arm": "control",
+      "family": "expert counts and combine",
+      "kernel_ns": 174872,
+      "calls": 48,
+      "ms_per_diagnostic_step": 0.174872,
+      "share_percent": 0.467761423270965
+    },
+    {
+      "arm": "control",
+      "family": "activation and casts",
+      "kernel_ns": 147355,
+      "calls": 109,
+      "ms_per_diagnostic_step": 0.147355,
+      "share_percent": 0.39415678053715314
+    },
+    {
+      "arm": "control",
+      "family": "normalization",
+      "kernel_ns": 131157,
+      "calls": 18,
+      "ms_per_diagnostic_step": 0.131157,
+      "share_percent": 0.35082909208992835
+    },
+    {
+      "arm": "control",
+      "family": "runtime buffer operations",
+      "kernel_ns": 7720,
+      "calls": 1,
+      "ms_per_diagnostic_step": 0.00772,
+      "share_percent": 0.02065006511992686
+    },
+    {
+      "arm": "control",
+      "family": "embedding",
+      "kernel_ns": 7520,
+      "calls": 1,
+      "ms_per_diagnostic_step": 0.00752,
+      "share_percent": 0.02011508933961787
+    },
+    {
+      "arm": "candidate",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 18799098,
+      "calls": 303,
+      "ms_per_diagnostic_step": 18.799098,
+      "share_percent": 50.62751915973245
+    },
+    {
+      "arm": "candidate",
+      "family": "HC projection and mixing",
+      "kernel_ns": 7039531,
+      "calls": 290,
+      "ms_per_diagnostic_step": 7.039531,
+      "share_percent": 18.958036740806953
+    },
+    {
+      "arm": "candidate",
+      "family": "routed experts and preparation",
+      "kernel_ns": 4789635,
+      "calls": 96,
+      "ms_per_diagnostic_step": 4.789635,
+      "share_percent": 12.898881517114551
+    },
+    {
+      "arm": "candidate",
+      "family": "attention and indexer",
+      "kernel_ns": 4077651,
+      "calls": 96,
+      "ms_per_diagnostic_step": 4.077651,
+      "share_percent": 10.981449967929429
+    },
+    {
+      "arm": "candidate",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 1258048,
+      "calls": 149,
+      "ms_per_diagnostic_step": 1.258048,
+      "share_percent": 3.388026873622505
+    },
+    {
+      "arm": "candidate",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 453986,
+      "calls": 314,
+      "ms_per_diagnostic_step": 0.453986,
+      "share_percent": 1.2226216871283024
+    },
+    {
+      "arm": "candidate",
+      "family": "expert router",
+      "kernel_ns": 285754,
+      "calls": 48,
+      "ms_per_diagnostic_step": 0.285754,
+      "share_percent": 0.7695590559701421
+    },
+    {
+      "arm": "candidate",
+      "family": "expert counts and combine",
+      "kernel_ns": 168475,
+      "calls": 48,
+      "ms_per_diagnostic_step": 0.168475,
+      "share_percent": 0.45371705017102015
+    },
+    {
+      "arm": "candidate",
+      "family": "normalization",
+      "kernel_ns": 124397,
+      "calls": 18,
+      "ms_per_diagnostic_step": 0.124397,
+      "share_percent": 0.3350113660194355
+    },
+    {
+      "arm": "candidate",
+      "family": "activation and casts",
+      "kernel_ns": 121438,
+      "calls": 109,
+      "ms_per_diagnostic_step": 0.121438,
+      "share_percent": 0.32704253532374744
+    },
+    {
+      "arm": "candidate",
+      "family": "embedding",
+      "kernel_ns": 7160,
+      "calls": 1,
+      "ms_per_diagnostic_step": 0.00716,
+      "share_percent": 0.019282469679326335
+    },
+    {
+      "arm": "candidate",
+      "family": "runtime buffer operations",
+      "kernel_ns": 7000,
+      "calls": 1,
+      "ms_per_diagnostic_step": 0.007,
+      "share_percent": 0.018851576502134686
+    }
+  ],
+  "kernels": [
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 8700529,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 4476161,
+      "calls": 122
+    },
+    {
+      "arm": "candidate",
+      "name": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 3208353,
+      "calls": 97
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 2963437,
+      "calls": 97
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 2855244,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "routed experts and preparation",
+      "kernel_ns": 2545734,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "routed experts and preparation",
+      "kernel_ns": 2243901,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 2222663,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 1883428,
+      "calls": 84
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 926255,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 922454,
+      "calls": 36
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 883736,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 867741,
+      "calls": 96
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 779379,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 370628,
+      "calls": 266
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "family": "expert router",
+      "kernel_ns": 285754,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "family": "expert counts and combine",
+      "kernel_ns": 168475,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "family": "normalization",
+      "kernel_ns": 124397,
+      "calls": 18
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 116677,
+      "calls": 36
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "family": "activation and casts",
+      "kernel_ns": 99958,
+      "calls": 97
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 97598,
+      "calls": 36
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 83358,
+      "calls": 48
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 68080,
+      "calls": 36
+    },
+    {
+      "arm": "candidate",
+      "name": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 52997,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 34519,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 25039,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 24599,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "family": "activation and casts",
+      "kernel_ns": 21480,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 18440,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 12759,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 12200,
+      "calls": 12
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 9800,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 7560,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "family": "embedding",
+      "kernel_ns": 7160,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "__amd_rocclr_copyBuffer",
+      "family": "runtime buffer operations",
+      "kernel_ns": 7000,
+      "calls": 1
+    },
+    {
+      "arm": "candidate",
+      "name": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 4680,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 8723042,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 4531560,
+      "calls": 122
+    },
+    {
+      "arm": "control",
+      "name": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 3219596,
+      "calls": 97
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 2975001,
+      "calls": 97
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 2865043,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "routed experts and preparation",
+      "kernel_ns": 2535173,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "routed experts and preparation",
+      "kernel_ns": 2248658,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 2225179,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 1910110,
+      "calls": 84
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 964653,
+      "calls": 36
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 908815,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "family": "HC projection and mixing",
+      "kernel_ns": 899982,
+      "calls": 96
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 and small dense projection",
+      "kernel_ns": 873618,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 779737,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 372746,
+      "calls": 266
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "family": "expert router",
+      "kernel_ns": 286912,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "family": "expert counts and combine",
+      "kernel_ns": 174872,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 135476,
+      "calls": 36
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "family": "normalization",
+      "kernel_ns": 131157,
+      "calls": 18
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "family": "activation and casts",
+      "kernel_ns": 128276,
+      "calls": 97
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 106436,
+      "calls": 36
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation quantization",
+      "kernel_ns": 75438,
+      "calls": 48
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 73718,
+      "calls": 36
+    },
+    {
+      "arm": "control",
+      "name": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 54319,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 34998,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "family": "attention and indexer",
+      "kernel_ns": 25199,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 24239,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "family": "activation and casts",
+      "kernel_ns": 19079,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 18919,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 13759,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "family": "attention and indexer",
+      "kernel_ns": 12160,
+      "calls": 12
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 9560,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 8040,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "__amd_rocclr_copyBuffer",
+      "family": "runtime buffer operations",
+      "kernel_ns": 7720,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "family": "embedding",
+      "kernel_ns": 7520,
+      "calls": 1
+    },
+    {
+      "arm": "control",
+      "name": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "family": "GDN and PLE recurrent state",
+      "kernel_ns": 4160,
+      "calls": 1
+    }
+  ],
+  "negative_controls": [
+    "divisor",
+    "missing_count",
+    "zero_count",
+    "float_time",
+    "negative_time",
+    "wrong_total",
+    "wrong_span",
+    "unknown_family",
+    "missing_step_marker"
+  ],
+  "unknown_names": 0,
+  "unknown_duration_ns": 0,
+  "diagnostic_steps_per_arm": 1,
+  "new_GPU_work": false,
+  "live_walk_samples_read": false,
+  "model_throughput_measured": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "next_variant_selected": false,
+  "future_grant": false
+}

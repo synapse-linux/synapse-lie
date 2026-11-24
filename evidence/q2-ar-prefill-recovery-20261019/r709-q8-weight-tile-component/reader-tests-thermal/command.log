@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-tile-review.py", line 137, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-tile-review.py", line 88, in main
+    checked=reader.arrays(p);assert checked['passed'] and checked['full_rows_FP64_checked']==286720
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q8-weight-tile.py", line 138, in arrays
+    elif ordinal<69:assert kind==1 and m==13312 and ref==ordinal-63
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

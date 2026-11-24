@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "receipt_sha256": "1b407c798d286b52866ff43267ac0be938506d16969809616e7a7c06f9a7e95e",
+  "source_files": 6,
+  "archive_members_verified": 3,
+  "raw_logs_verified": true,
+  "selected_product_unchanged": true
+}

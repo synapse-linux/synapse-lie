@@ -1,0 +1,7 @@
+{
+  "src/models/qwen38_flash_next/engine.cpp" : "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+  "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp" : "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade",
+  "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp" : "b701dc80839cb4e743be689cf2c4c0631a1871a011b23f810c1a661265977cc9",
+  "src/models/qwen38_flash_next/kernels/rocm/executor.cpp" : "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7",
+  "src/models/qwen38_flash_next/kernels/rocm/executor.hpp" : "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11"
+}

@@ -1,0 +1,15 @@
+{"completed": "configure-public-runtime", "actual_exit_code": 0}
+{"completed": "build-public-target-host-imports", "actual_exit_code": 0}
+{"completed": "copy-core", "actual_exit_code": 0}
+{"completed": "bind-core", "actual_exit_code": 0}
+{"completed": "copy-matrix", "actual_exit_code": 0}
+{"completed": "bind-matrix", "actual_exit_code": 0}
+{"completed": "copy-model", "actual_exit_code": 0}
+{"completed": "bind-model", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/output-complete-tile-model-r684/synapse-lie-bench", "sha256": "ee04d2ff2b6de017cf5f8a16b100bde454bea7cd8dc308aeec48bb48bd9047f0"}, "server": {"path": "build/output-complete-tile-model-r684/synapse-lie-server", "sha256": "0d54791bafaaa36573b10ee839792305e123da959d93dd3e2f109777b7ebb373"}, "captured": {"path": "build/output-complete-tile-model-r684/synapse-lie-bench-captured", "sha256": "97b767a3e13c461280ee62cda3b0ab64d133c7af7b5b6fe5a472821728a16f19"}}, "all_images_exact": true, "model_gate": "pending"}

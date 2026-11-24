@@ -1,0 +1,16 @@
+{
+  "canonical_sha256": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad",
+  "vector_source_sha256": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+  "reverse_projection_exact": true,
+  "physical_threads": 32,
+  "logical_rows": 2,
+  "logical_lanes_per_row": 32,
+  "original_K8_products_and_ten_FMAs_preserved": true,
+  "native_butterfly_graph_mapping": "logical16/8/4/2 via physical8/4/2/1,then original even+odd",
+  "original_Q8_bytes_unchanged": true,
+  "new_precision_narrowing": false,
+  "mirror_required": false,
+  "intended_LDS_bytes": 0,
+  "GPU_numerics_verified": false,
+  "emitted_resources_and_performance_verified": false
+}

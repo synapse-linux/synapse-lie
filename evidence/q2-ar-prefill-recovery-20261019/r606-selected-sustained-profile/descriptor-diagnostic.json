@@ -1,0 +1,38 @@
+[
+  {
+    "name": "projection::(anonymous namespace)::DenseF16SsmQ8Address",
+    "metadata_vgpr": 211,
+    "rsrc1_hex": "0xe0af001e",
+    "wave32_descriptor_vgpr_granule8": 248,
+    "resource_words": [
+      "0x3f0",
+      "0xe0af001e",
+      "0x184"
+    ],
+    "largest_named_vgpr": 210
+  },
+  {
+    "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorage",
+    "metadata_vgpr": 96,
+    "rsrc1_hex": "0xe0af000b",
+    "wave32_descriptor_vgpr_granule8": 96,
+    "resource_words": [
+      "0x3f0",
+      "0xe0af000b",
+      "0x184"
+    ],
+    "largest_named_vgpr": 95
+  },
+  {
+    "name": "void lie::qwen_hip::routed::RoutedIq2FeatureWide",
+    "metadata_vgpr": 232,
+    "rsrc1_hex": "0xe0af001c",
+    "wave32_descriptor_vgpr_granule8": 232,
+    "resource_words": [
+      "0x3f0",
+      "0xe0af001c",
+      "0x184"
+    ],
+    "largest_named_vgpr": 231
+  }
+]

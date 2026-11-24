@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_f16_projection.h"
+#include "lie/qwen_ssm_q8_address.h"
 #include <limits.h>
 bool lie_qwen_f16_projection_plan_make(lie_qwen_f16_projection_kind kind,
     size_t n,size_t m,size_t k,lie_qwen_f16_projection_plan *out) {
@@ -51,6 +52,14 @@ bool lie_qwen_f16_ssm_variant_plan_make(bool tile128,size_t n,size_t m,size_t k,
     if(tile128){p.route=LIE_QWEN_F16_CONV_TILE128;p.grid_y=(uint32_t)(m/128);}
     *out=p;return true;
 }
+bool lie_qwen_f16_ssm_wave16_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out||n>8192||!lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_WAVE16;p.threads=512;
+    *out=p;return true;
+}
 
 bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t n,size_t m,
     size_t k,lie_qwen_f16_projection_plan *out) {
@@ -83,4 +92,50 @@ bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule schedule,
         p.grid_x=(uint32_t)(n/64+(n%64!=0));
     }
     *out=p;return true;
+}
+
+/* The64 feature tiles divide into complete groups; token tiles can be ragged. */
+bool lie_qwen_f16_ssm_group4_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out || n>8192 || !lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_GROUP4;
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_input_late_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out || n>8192 || !lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_INPUT_LATE;
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_feature_reuse_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out || n>8192 || !lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_FEATURE_REUSE;p.threads=512;p.grid_y=32;
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_full_tokens_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out || n!=2048 || !lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_FULL_TOKENS;
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_buffer_select(const lie_qwen_f16_projection_plan *p,
+    size_t rows,const void *weights,bool qualified) {
+    return qualified && p && rows==2048 && p->route==LIE_QWEN_F16_CONV &&
+        p->grid_x==16 && p->grid_y==64 && p->threads==256 &&
+        !p->inject_parts && !p->inject_threads &&
+        p->boundary_grid_x==40 && p->boundary_grid_y==64 &&
+        lie_ssm_q8_source_span(weights,LIE_SSM_Q8_BYTES);
 }

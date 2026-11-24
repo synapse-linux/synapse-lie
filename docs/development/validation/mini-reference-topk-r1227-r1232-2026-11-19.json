@@ -1,0 +1,519 @@
+{
+  "GPU_date": "2026-11-18",
+  "HOST": {
+    "GPU_used": false,
+    "Python_methods_per_mode": 4,
+    "compiled_client_source_sha256": "e7465b3228ef7c5a0621b41723ef4f5364f43323474f7b59e41a626b7fa9f14b",
+    "compiled_client_source_snapshot": "evidence/mini-reference-topk-kit-20261118-r1231/reference-topk-repeat.c",
+    "current_source_only_comment_correction": true,
+    "focused_CTests": 4,
+    "lifecycle_cases_per_mode": 7,
+    "result": "evidence/mini-reference-topk-kit-20261118-r1231/result.json",
+    "result_sha256": "e150d19686563525f1566dbceb928d0348c9a887f0d74e14add6a724058e897e",
+    "sanitizers": "ASan/UBSan/default LSan"
+  },
+  "actual": {
+    "collected_hashes_verified": 257,
+    "membership_repeatable": false,
+    "negative_controls_rejected": [
+      "duplicate-ID",
+      "out-of-range",
+      "below-cutoff",
+      "changed-input",
+      "missing-repeat"
+    ],
+    "plan_sha256": "089a47b90bbe3a748288d9900e35af571487ab56c4b4ec85fa41fb37ea95ee49",
+    "release_sha256": "9ae34f069404cc6017af82992b3e9aab577e637c2c8cfd0f2fc2337ca67c6ace",
+    "strong_sha256": "d4053bab82f9136620a83ca1271f5d81532bcd02522d6bae5fb99740e8f4044d",
+    "topk_graph_calls": 192,
+    "valid_selections": true
+  },
+  "cases": [
+    {
+      "case": 0,
+      "cutoff_examples": [
+        {
+          "cutoff": 12.0,
+          "equal": 1,
+          "greater": 4,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 12.0,
+          "equal": 1,
+          "greater": 4,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 12.0,
+          "equal": 1,
+          "greater": 4,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 12.0,
+          "equal": 1,
+          "greater": 4,
+          "selected_equal": 1
+        }
+      ],
+      "distinct_memberships_per_row": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "membership_changed_rows": 0,
+      "raw_order_changed_rows": [
+        0,
+        0
+      ],
+      "shape": [
+        16,
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 1,
+      "cutoff_examples": [
+        {
+          "cutoff": 29134.0,
+          "equal": 1,
+          "greater": 2050,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 29134.0,
+          "equal": 1,
+          "greater": 2050,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 29134.0,
+          "equal": 1,
+          "greater": 2050,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 29134.0,
+          "equal": 1,
+          "greater": 2050,
+          "selected_equal": 1
+        }
+      ],
+      "distinct_memberships_per_row": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "membership_changed_rows": 0,
+      "raw_order_changed_rows": [
+        32,
+        32
+      ],
+      "shape": [
+        31184,
+        32,
+        2051,
+        0
+      ]
+    },
+    {
+      "case": 2,
+      "cutoff_examples": [
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        }
+      ],
+      "distinct_memberships_per_row": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "membership_changed_rows": 0,
+      "raw_order_changed_rows": [
+        32,
+        32
+      ],
+      "shape": [
+        31184,
+        32,
+        2051,
+        1
+      ]
+    },
+    {
+      "case": 3,
+      "cutoff_examples": [
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2049,
+          "selected_equal": 2
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2050,
+          "selected_equal": 1
+        },
+        {
+          "cutoff": 7285.0,
+          "equal": 4,
+          "greater": 2047,
+          "selected_equal": 4
+        }
+      ],
+      "distinct_memberships_per_row": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "membership_changed_rows": 0,
+      "raw_order_changed_rows": [
+        32,
+        32
+      ],
+      "shape": [
+        31184,
+        32,
+        2051,
+        2
+      ]
+    },
+    {
+      "case": 4,
+      "cutoff_examples": [
+        {
+          "cutoff": 0.0,
+          "equal": 31184,
+          "greater": 0,
+          "selected_equal": 2051
+        },
+        {
+          "cutoff": 0.0,
+          "equal": 31184,
+          "greater": 0,
+          "selected_equal": 2051
+        },
+        {
+          "cutoff": 0.0,
+          "equal": 31184,
+          "greater": 0,
+          "selected_equal": 2051
+        },
+        {
+          "cutoff": 0.0,
+          "equal": 31184,
+          "greater": 0,
+          "selected_equal": 2051
+        }
+      ],
+      "distinct_memberships_per_row": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "membership_changed_rows": 32,
+      "raw_order_changed_rows": [
+        32,
+        32
+      ],
+      "shape": [
+        31184,
+        32,
+        2051,
+        3
+      ]
+    },
+    {
+      "case": 5,
+      "cutoff_examples": [
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        },
+        {
+          "cutoff": 7284.0,
+          "equal": 4,
+          "greater": 2048,
+          "selected_equal": 3
+        }
+      ],
+      "distinct_memberships_per_row": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "membership_changed_rows": 0,
+      "raw_order_changed_rows": [
+        32,
+        32
+      ],
+      "shape": [
+        31184,
+        32,
+        2051,
+        4
+      ]
+    }
+  ],
+  "dispatch": {
+    "assembly_sha256": "fef0b2f10b100f2ff6b7b5264eb289ff45e0429384c5b592746fe938f7b06a53",
+    "branch": "ncols >= 1025 selects radix init/histogram/select/reset/gather",
+    "gather_launch": "0x2e8ea8c loads top_k_radix_gather<256>; 0x2e8eaa0 hipLaunchKernel",
+    "kernel_trace_collected": false,
+    "method": "GNU objdump of exact saved library; not REA output",
+    "reference_backend_sha256": "e6b8f4ceedd9cb62ddb54d4bb46168ed5942efdff76a1332ee681ad61fd9ee96",
+    "threshold_instruction": "0x2e8e594 cmp $0x401,%rbp; 0x2e8e59b jl small-row branch"
+  },
+  "failure_boundaries": [
+    {
+      "actual_failure_preserved": true,
+      "collection_hashes_verified": 38,
+      "external_passed": true,
+      "failure": "Pinned HIP library is linked-component style; ggml_backend_load requires absent ggml_backend_init",
+      "future_grant": false,
+      "no_topk_graph_executed": true,
+      "passed": false,
+      "plan_sha256": "e0eaf589f2a4c6fb982b5bdcd5fed7c96ce6874aaef93d8985a7d91c0f279e1b",
+      "release_sha256": "4e3f5c46b6c1a7b3eeedd46231cbd3106d237fadf24817a95e9f95cb55fe0be4",
+      "run": "r1228",
+      "strong_sha256": "38bf4f92c52afc57750d731876d8816044be03098dac1e69b5972e46d218e7de"
+    },
+    {
+      "actual_failure_preserved": true,
+      "collection_hashes_verified": 38,
+      "external_passed": true,
+      "failure": "No captured tensors; GPU-only filter excludes Strix Halo IGPU. Source diagnosis; explicit device type pending corrected client.",
+      "future_grant": false,
+      "no_topk_graph_executed": true,
+      "passed": false,
+      "plan_sha256": "fdb1ce6ea6d81b34946859f504f9cd19f4f9c80d6dd6db6efc78e769610fe926",
+      "release_sha256": "90fcf2521dbed0d1fbd3afc673f86d9c3ecfb6bdd8a902a6bc068808a13c6388",
+      "run": "r1230",
+      "strong_sha256": "f5fc5c723bf960968838784044e21f96427505b8fd9ea0995d98cf16eef85398"
+    }
+  ],
+  "future_grant": false,
+  "goal": "Resolve original Mini anomalies without modifying the harness",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "limits": [
+    "Arbitrary tie membership is allowed by GGML top-k contract.",
+    "Controlled four-cell ties remained stable; all-equal rows varied.",
+    "Actual failed-prefix cutoff scores and membership remain unobserved.",
+    "No throughput or original-task quality claim.",
+    "Raw ordering changes even where membership remains identical; downstream mask depends on membership.",
+    "Pattern 4 permutes tied cells within narrow spans; it does not distribute a cutoff tie over distant workgroups.",
+    "The client uses the original backend; arbitrary tie selection is allowed, so this is not itself an invalid operator result."
+  ],
+  "next_required": [
+    "Capture bounded actual QSA cutoff scores and selected membership at the retained failed prefix; existing R1217 endpoint observer does not include these operands.",
+    "Use original graph operator boundaries rather than a graph-splitting callback; do not mask EOS or modify original Mini/parser/tasks.",
+    "Replay captured fixed rows through the qualified GPU operator to distinguish broad cutoff ties from changed input values; do not repeat unchanged synthetic cases or full-prefix controls.",
+    "A causal production fix and original quality validation remain open; no quality promotion follows."
+  ],
+  "original_scores": {
+    "high": "16/19",
+    "medium": "16/19"
+  },
+  "original_task_retry": false,
+  "peer_ACK_claimed": false,
+  "production_changed": false,
+  "quality_cause_or_fix_proven": false,
+  "recorded_date": "2026-11-19",
+  "schema": "synapse-lie.reference-topk-qualification.v1",
+  "stable_anomalies": {
+    "closed": 3,
+    "open": 5
+  }
+}

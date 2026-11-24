@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.interrupted-local-fixture.v1",
+  "tool_session_id": 80065,
+  "tool_handle": "missing",
+  "fixture_output_complete": false,
+  "actual_exit_code": null,
+  "GPU_used": false,
+  "remote_stage": false,
+  "local_process_scan": "No live matching test-method child; old container PID2 now belongs to another command, not original thermal runner.",
+  "prior_freezer_sha256": "a4aeefa32351c74d11dd8bd5bd5f8eda28b54728aaf85aa9ec9c50972bb9e02b",
+  "retained_directory": "corrected-method-thermal"
+}

@@ -1,0 +1,19 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 1254048,
+      "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+    },
+    "parent": {
+      "bytes": 1254048,
+      "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.q8-k-paired-transport-component.v1",
+  "staged_sha256": {}
+}

@@ -1,0 +1,22 @@
+{
+  "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+  "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+  "admission": {
+    "at": "2026-10-29T17:07:27.026876+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 158579,
+    "supervisor_start_ticks": 69477129
+  },
+  "current_case": "profile-control-262144",
+  "local_exec_session_id": 7602,
+  "local_launcher_pid": 1956716,
+  "local_launcher_start_ticks": 31507865,
+  "verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/observation-20261029T170812906062Z.json",
+  "performance_result_available": false,
+  "future_grant": false
+}

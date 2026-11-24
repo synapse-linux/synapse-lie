@@ -1,0 +1,434 @@
+{
+  "schema": "lie.mini.original-two-task-qualification.v1",
+  "run": "halo-q2-mini-dry-onset11-20261119-r1246",
+  "date_utc": "2026-11-19",
+  "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "original_model_and_server_match_control": true,
+  "ROCm": "localhost/ds4-rocm10-gfx1151:10.0.0-4",
+  "profile": "original-Q2-ROCm10-medium-MTP-DRY-onset11-compensated",
+  "dry": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "original_harbor_unmodified": true,
+  "attempts_per_task": 1,
+  "requested": 2,
+  "passed": 2,
+  "exceptions": 0,
+  "full_medium_core19_reward": "16/19 (R1094)",
+  "full_candidate_suite_measured": false,
+  "reference": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "rows": [
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "reward": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "seconds": 279.453714,
+      "original_phase_seconds": {
+        "agent_execution": 194.477922,
+        "environment_setup": 7.59032,
+        "agent_setup": 28.38263,
+        "verifier": 26.852549
+      },
+      "agent_replies": 7,
+      "parser_rejections": {},
+      "dangling_rejections": 0,
+      "waits": 0,
+      "loop_counts": {
+        "episodes": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      },
+      "pp": 1178.2035396174385,
+      "tg": 39.83990300251204,
+      "trajectory_sha256": "a7bf4237e73cf90df170b161d87a59f534d0913b81a82fd059f4d45159c3d96e",
+      "result_sha256": "4747679897f3c5c0399dcaeb6c4e794750f087ac7b468e4205a6ee89c7c6851b",
+      "task_checksum": "2780a403d561b00752bb52c27a6150bafc35b126d96a716af20d696fca8b55a2",
+      "original_length8_passed": false,
+      "original_length8_seconds": 3912.159976,
+      "original_length8_parser_rejections": {
+        "EMPTY_FINAL": 1,
+        "NO_JSON_OBJECT": 27,
+        "INVALID_JSON": 1
+      },
+      "original_length8_waits": 63,
+      "published_gufo_passed": true,
+      "published_gufo_seconds": 5029.657,
+      "candidate_audit": {
+        "verifier_passed": 7,
+        "verifier_failed": 0,
+        "verifier_log_sha256": "582cea4467e899dfcda5f7f5213b605345e82503cb754e3a5085f7dd09dd046e",
+        "phase_seconds": {
+          "agent_execution": 194.477922,
+          "environment_setup": 7.59032,
+          "agent_setup": 28.38263,
+          "verifier": 26.852549
+        },
+        "agent_replies": 7,
+        "exact_turn_action_repeats": 0,
+        "exact_command_response_message_repeats": 0,
+        "waits": 0,
+        "parser_rejections": {},
+        "literal_repeat_episodes": 0,
+        "scheduler": {
+          "completed": 7,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "test_cancel_command": "passed",
+        "agent_environment_events": [
+          "Turn 4: a temporary test script could not import the generated module. The next agent reply identified its Python import path."
+        ]
+      },
+      "baseline_audit": {
+        "verifier_passed": 6,
+        "verifier_failed": 1,
+        "verifier_log_sha256": "4790e5cbf10bab50e9305bfeedc68b45f4b153232c4d68fc27e8a061a477bcc3",
+        "phase_seconds": {
+          "agent_execution": 3454.789364,
+          "environment_setup": 7.647945,
+          "agent_setup": 24.435435,
+          "verifier": 403.417409
+        },
+        "agent_replies": 135,
+        "exact_turn_action_repeats": 53,
+        "exact_command_response_message_repeats": 0,
+        "waits": 63,
+        "parser_rejections": {
+          "EMPTY_FINAL": 1,
+          "NO_JSON_OBJECT": 27,
+          "INVALID_JSON": 1
+        },
+        "literal_repeat_episodes": 1,
+        "scheduler": {
+          "completed": 135,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "test_cancel_command": "failed"
+      }
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "reward": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "seconds": 501.176145,
+      "original_phase_seconds": {
+        "agent_execution": 412.083505,
+        "environment_setup": 7.585255,
+        "agent_setup": 35.336063,
+        "verifier": 24.431742
+      },
+      "agent_replies": 9,
+      "parser_rejections": {},
+      "dangling_rejections": 0,
+      "waits": 0,
+      "loop_counts": {
+        "episodes": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      },
+      "pp": 1136.8653277732958,
+      "tg": 40.17258308271266,
+      "trajectory_sha256": "d38874dfd149ebaaa7ddc7d1925ce0b7ba0a3c3f8c67b96b92fd99f99da9fbba",
+      "result_sha256": "02e31e7fa16343c679fa852c9d590e3f3e20524d54572a8bd2309e84023ce48c",
+      "task_checksum": "3aa530fbb63fdddef815ec5485ec1c3096e2cc91395684d3178446a794887236",
+      "original_length8_passed": true,
+      "original_length8_seconds": 534.764642,
+      "original_length8_parser_rejections": {},
+      "original_length8_waits": 0,
+      "published_gufo_passed": true,
+      "published_gufo_seconds": 1255.815,
+      "candidate_audit": {
+        "verifier_passed": 3,
+        "verifier_failed": 0,
+        "verifier_log_sha256": "a4e07fd5a1b2fafcfd060f09abb26f7cb36b6cb9fd068ff4742759a6db4fb452",
+        "phase_seconds": {
+          "agent_execution": 412.083505,
+          "environment_setup": 7.585255,
+          "agent_setup": 35.336063,
+          "verifier": 24.431742
+        },
+        "agent_replies": 9,
+        "exact_turn_action_repeats": 1,
+        "exact_command_response_message_repeats": 0,
+        "waits": 0,
+        "parser_rejections": {},
+        "literal_repeat_episodes": 0,
+        "scheduler": {
+          "completed": 9,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "verifier_warnings": 581,
+        "warning_class": "PyparsingDeprecationWarning",
+        "agent_environment_events": [
+          "Turns 5 and 6: pip was absent as both a command and a Python module. The native verifier subsequently passed all three SPARQL checks."
+        ]
+      },
+      "baseline_audit": {
+        "verifier_passed": 3,
+        "verifier_failed": 0,
+        "verifier_log_sha256": "2e4bf8a577cb7817ce7612c365737143201c3de38178e9ff439b29479fca959d",
+        "phase_seconds": {
+          "agent_execution": 452.004802,
+          "environment_setup": 7.675396,
+          "agent_setup": 31.060801,
+          "verifier": 22.203172
+        },
+        "agent_replies": 10,
+        "exact_turn_action_repeats": 2,
+        "exact_command_response_message_repeats": 0,
+        "waits": 0,
+        "parser_rejections": {},
+        "literal_repeat_episodes": 0,
+        "scheduler": {
+          "completed": 10,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "verifier_warnings": 581,
+        "warning_class": "PyparsingDeprecationWarning"
+      }
+    }
+  ],
+  "early_output_divergence": {
+    "rows": [
+      {
+        "task": "headless-terminal",
+        "baseline": {
+          "witness_sha256": "7cf87062d3779cc08b834cae8715910439c2edcd0f40a6061eb3254625aa11f5",
+          "request_sha256": "e441b21a5bb04a288fa46f1f74e0a5685615f8172063cdcae7365fa945fe576f",
+          "cache_reused": 0,
+          "seed": null,
+          "fields": [
+            "messages",
+            "model"
+          ],
+          "prompt_length": 911,
+          "output_length": 269
+        },
+        "candidate": {
+          "witness_sha256": "25584149c96ddc5ae44b7bfce065f705739cee93e43f5c3a770ff254ebc0d856",
+          "request_sha256": "0cc154159242eba1805770f4a9988313a9957b06b9cb77fdfa5bae0b30e445fb",
+          "cache_reused": 0,
+          "seed": null,
+          "fields": [
+            "messages",
+            "model"
+          ],
+          "prompt_length": 911,
+          "output_length": 198
+        },
+        "same_request": false,
+        "same_physical_prompt": false,
+        "different_request_fields": [
+          "messages",
+          "model"
+        ],
+        "common_prompt_tokens": 890,
+        "common_output_tokens": 18,
+        "different_next_output": true,
+        "same_initial_dry_window": false,
+        "messages_equal_allowing_only_container_hostname": true,
+        "emissions_through_first_divergence": {
+          "baseline": {
+            "histories_tested": 19,
+            "any_deduction_at": [],
+            "changed_at": []
+          },
+          "candidate": {
+            "histories_tested": 19,
+            "any_deduction_at": [],
+            "changed_at": []
+          }
+        }
+      },
+      {
+        "task": "sparql-university",
+        "baseline": {
+          "witness_sha256": "bc5beb13f1bee7972ab4b5c021cee89a2cc30e7b5159a354d963eeae829284ee",
+          "request_sha256": "bfc0b0a10335f1301c8c73d5a63226533ed37b6f4dd9c88c4f1482479c6b2dba",
+          "cache_reused": 0,
+          "seed": null,
+          "fields": [
+            "messages",
+            "model"
+          ],
+          "prompt_length": 1060,
+          "output_length": 179
+        },
+        "candidate": {
+          "witness_sha256": "57bf62ae84a09f214daa25cba35a8053608aa6be419775e9e8a0f92d1c8b87ef",
+          "request_sha256": "1b249e105aa90c47e314f50e757a67f796082c06efbc9df75b036bb7cfe89e2f",
+          "cache_reused": 0,
+          "seed": null,
+          "fields": [
+            "messages",
+            "model"
+          ],
+          "prompt_length": 1057,
+          "output_length": 187
+        },
+        "same_request": false,
+        "same_physical_prompt": false,
+        "different_request_fields": [
+          "messages",
+          "model"
+        ],
+        "common_prompt_tokens": 1038,
+        "common_output_tokens": 15,
+        "different_next_output": true,
+        "same_initial_dry_window": false,
+        "messages_equal_allowing_only_container_hostname": true,
+        "emissions_through_first_divergence": {
+          "baseline": {
+            "histories_tested": 16,
+            "any_deduction_at": [],
+            "changed_at": []
+          },
+          "candidate": {
+            "histories_tested": 16,
+            "any_deduction_at": [],
+            "changed_at": []
+          }
+        }
+      }
+    ],
+    "sampled_rng_and_model_logits_recovered": false,
+    "analysis": "Both target DRY profiles replayed on each original physical prompt plus its accepted output prefix. Speculative draft histories are unobserved."
+  },
+  "whole_trajectory_dry_exposure": {
+    "baseline": [
+      {
+        "task": "headless-terminal",
+        "output_positions": 69905,
+        "terminal_positions": 135,
+        "terminal_any_id_changed": 10,
+        "terminal_selected_id_changed": 0,
+        "output_any_id_changed": 201,
+        "output_selected_id_changed": 157,
+        "direct_skip_controls": 158,
+        "requests": 135,
+        "explicit_seed_requests": 0,
+        "requests_with_any_changed_history": 48
+      },
+      {
+        "task": "sparql-university",
+        "output_positions": 13345,
+        "terminal_positions": 10,
+        "terminal_any_id_changed": 0,
+        "terminal_selected_id_changed": 0,
+        "output_any_id_changed": 183,
+        "output_selected_id_changed": 146,
+        "direct_skip_controls": 21,
+        "requests": 10,
+        "explicit_seed_requests": 0,
+        "requests_with_any_changed_history": 5
+      }
+    ],
+    "candidate": [
+      {
+        "task": "headless-terminal",
+        "output_positions": 4917,
+        "terminal_positions": 7,
+        "terminal_any_id_changed": 0,
+        "terminal_selected_id_changed": 0,
+        "output_any_id_changed": 7,
+        "output_selected_id_changed": 4,
+        "direct_skip_controls": 10,
+        "requests": 7,
+        "explicit_seed_requests": 0,
+        "requests_with_any_changed_history": 2
+      },
+      {
+        "task": "sparql-university",
+        "output_positions": 11734,
+        "terminal_positions": 9,
+        "terminal_any_id_changed": 0,
+        "terminal_selected_id_changed": 0,
+        "output_any_id_changed": 188,
+        "output_selected_id_changed": 153,
+        "direct_skip_controls": 19,
+        "requests": 9,
+        "explicit_seed_requests": 0,
+        "requests_with_any_changed_history": 5
+      }
+    ]
+  },
+  "experimental_limits": [
+    "Distinct original trials with unseeded requests and different task order. Only the container hostname differs in the first message text. The public request model aliases differ, but both plans pin the same original model assets and server binary.",
+    "The accepted target histories diverge before either DRY policy makes any target deduction. MTP draft histories, original per-position logits, and RNG draws were not recorded here.",
+    "Each policy was replayed on each fixed history. Changed deductions do not establish the selected output under a different draw or full-trajectory causality."
+  ],
+  "retirement": {
+    "native_review_exit": 0,
+    "release_utc": "2026-11-19T01:42:20.334374+00:00",
+    "strong_sha256": "e877e26d2d65f7a217ca3827c3220c8d3b8adef75508a673a0d5e5960e070401",
+    "release_sha256": "16e51598238d5394caf3626babe975cab9ce59400f752cb2eb23f59a8dba4490",
+    "artifacts_verified": 419,
+    "archive_sha256": "1acbb557d77c92b459408952b3b014ead0ec74528571dc201c1825e8832050d7",
+    "original_external_exit": 1,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "original_external_sha256": "8a18451c8f8849831db8e654389cc2f5ac6900c0f992d65d275e49302d3a0048",
+    "same_checker_fresh_exit": 0,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "first_collection_monitor_failed": true,
+    "same_checker_early_retry_failed": true,
+    "local_summary_original_exit": 1,
+    "local_summary_original_error": "Hard-coded count of 19 in a two-task scope.",
+    "local_summary_recomputed_from_frozen_tasks": true,
+    "future_grant": false
+  },
+  "retained_evidence": "evidence/halo-q2-mini-dry-onset11-20261119-r1246",
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/window-plan.json": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/collection-verification.json": "51406adc054953c5994ba779b104ce5b71e9641435ff3cae7541668ad4c7b5e5",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/original-comparison.json": "5d43727ae74f00667b97ed0f44258a10d53dea767f5fac5b7175c98926ff3640",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/task-summary.json": "f1573109c54217fdc4bad24e29e6ad23a30c78370e4ecce41b1d983abc795c95",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/first-turn.py": "e90b7982a1bf49cf3db5e022bb3852fdad16c7769d65ebfe36441c66065c3043",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/first-turn.json": "cda3c332c811f88baabf6e63b88a67f0fdaffea77380e4cb2eff68d4e856c405",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/trajectory-penalties.py": "e5409d64b9f316c79d568005f2414898adedaef43ab694f7e8aa4e416b2818fa",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/penalties-baseline.json": "0de0c5f6c2836c964a80224edbc6d583516e90b7f6c37fbf3aa8040b57b51c0d",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/penalties-candidate.json": "479807421b3572f2b9321a7e8b771803f3e61a0986803ed0d74058157f78938f",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/monitor-failure.json": "dd882c18f2e042bfd3e4475c24ce5b08ca03780ae24aa19233cc07cc1f281492",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/summary-original-replay.json": "6fc0df6c3966734fe85df7413175fada9fe24567c24faed6bfc379614f8750c9",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/make-summary-retired.py": "d7249c807c3789926bb0a7e00a70f8ac414ae4f556863c2f6ae611abfbfd1889",
+    "evidence/halo-q2-mini-dry-onset11-20261119-r1246/compare-retired.py": "08450ba9c72c66324f0a5165303df871e5e474977b7931a4fbecdd9e4c28c377"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "scope": "C17 host-only diagnostics and actual original-model HCdevice launch proof;notthroughput",
+  "source_commit": "202a24a67a71f394e60dfe8070b25d28c3722dcb",
+  "plan_sha256": "38e8c5f88b3305f9e8e7e3c4efcffe7dac2d53df01dfd0320a666a2485d40efe",
+  "binary_sha256": "50de61f56c60952d53869f94da83effe87ece2cffc74c8eaada18c40bc68ff3b",
+  "parent_binary_sha256": "1bd8af11b1e42725bd73daabe9b19c45c339487f015d5726ede2a11accc7c454",
+  "hip_fatbin_identical": true,
+  "hip_fatbin_sha256": "6b3179513c6c6878eadd68dd4ca49b9e7aa64704ce5d3b5b0a89498cb1d02045",
+  "probe_source_sha256": {
+    "phase-probe.c": "c95b5d6a83d4115f2f3ef97d3745f6df263175b0bc93b72bab15544922be9c99",
+    "row-copy-probe.c": "cfdc5ac260fe846381980730e9f278a4cc550ffa44063351fc2e3325cffefead",
+    "probe-fixture.c": "467b2388553ae5c59c39ec4707edf9599e51b2a4be1cfa1e78fb7a498ff0fcd9",
+    "relink.py": "e96da27f1bc0e9ae3197615673e0cfc0dc8989ad0443b220154e477496c94068"
+  },
+  "CPU_fixture": {
+    "passed": true,
+    "CPU_fixtures": [
+      {
+        "mode": "probe-fixture-normal",
+        "actual_exit_code": 0,
+        "valid_IO_records": 2
+      },
+      {
+        "mode": "probe-fixture-asan",
+        "actual_exit_code": 0,
+        "valid_IO_records": 2
+      }
+    ],
+    "GPU_used": false
+  },
+  "local_thermal": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r149-hc-current-probe-build/relink.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 63.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 89.25
+    },
+    "elapsed_s": 3.044159901328385
+  },
+  "reviewer_fixture": {
+    "passed": true,
+    "negative_controls_rejected": [
+      "missing selected API",
+      "missing host probe",
+      "invalid owned IO observation",
+      "row-copy clock reversal",
+      "wrong output",
+      "wrong physical input",
+      "MTP work leaked",
+      "wrong throughput claim",
+      "profile uses wrong TG",
+      "wrong trace geometry",
+      "duplicate device dispatch",
+      "missing fused launch",
+      "invalid trace timestamp",
+      "prefill/decode identification fails",
+      "remaining half pass not eliminated"
+    ],
+    "synthetic_checker_fixture": true,
+    "GPU_used": false
+  },
+  "runner_fixture": {
+    "passed": true,
+    "exact_scope_validated": true,
+    "negative_controls": [
+      "schema",
+      "label",
+      "label",
+      "whole_seconds",
+      "per_command_seconds",
+      "future_grant",
+      "leases",
+      "lease_policy",
+      "cases",
+      "context",
+      "chunk",
+      "tg"
+    ],
+    "GPU_used": false
+  },
+  "classifier_dry_check": {
+    "passed": true,
+    "retained_trace_names_checked": 68,
+    "new_HC_function_classified": true,
+    "initial_planar_vocabulary_alias_failure_preserved": true,
+    "scope": "Retained R78 trace names plus new HC family; current runtime time-weighted coverage must pass. No new timing or complete device inventory claim.",
+    "GPU_used": false
+  },
+  "initial_classifier_failure": {
+    "passed": false,
+    "unclassified": [
+      "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)"
+    ],
+    "GPU_used": false
+  },
+  "original_model_jobs": 18,
+  "host_diagnostic_walks": 4,
+  "profile_requests": 2,
+  "actual_native_or_fused_down_calls": 96,
+  "removed_SiLU_calls": 96,
+  "removed_half_narrow_calls": 96,
+  "all_other_prefill_counts_unchanged": true,
+  "model_rocprof_launch_proof": true,
+  "complete_chain": [
+    {
+      "case": "profile-control",
+      "calls": {
+        "native": 96,
+        "fused": 0,
+        "silu": 96,
+        "narrow": 96
+      },
+      "total_ns": 82271007
+    },
+    {
+      "case": "profile-candidate",
+      "calls": {
+        "native": 0,
+        "fused": 96,
+        "silu": 0,
+        "narrow": 0
+      },
+      "total_ns": 81582026
+    }
+  ],
+  "profiled_complete_chain_delta_percent": -0.8374529802461228,
+  "host_same_frontier_comparisons": [
+    {
+      "context": 2048,
+      "shortest_case": "control-a",
+      "longest_case": "control-b",
+      "shortest_ms": 1226.435819,
+      "longest_ms": 1230.977687,
+      "delta_ms": 4.541868000000022,
+      "parts_delta_ms": {
+        "submit": -0.04524000000000017,
+        "bind_to_executor": -1.1880600000000001,
+        "before_row_copy": -0.7113030000000009,
+        "row_copy_finish": 0.505058,
+        "after_row_copy": 5.984032999999954,
+        "outside_wrappers": -0.0026199999999999973
+      },
+      "readiness_delta_ms": 0.0,
+      "process_physical_read_MiB_delta": 0.0,
+      "arithmetic_closure_ms": -6.927791673660977e-14
+    },
+    {
+      "context": 4096,
+      "shortest_case": "candidate-a",
+      "longest_case": "control-a",
+      "shortest_ms": 1302.252529,
+      "longest_ms": 1774.380293,
+      "delta_ms": 472.12776399999984,
+      "parts_delta_ms": {
+        "submit": -0.025098999999999982,
+        "bind_to_executor": 0.01793900000000001,
+        "before_row_copy": 0.18129599999999968,
+        "row_copy_finish": 481.946212,
+        "after_row_copy": -9.993993000000046,
+        "outside_wrappers": 0.0014090000000000005
+      },
+      "readiness_delta_ms": 482.215586,
+      "process_physical_read_MiB_delta": 660.359375,
+      "arithmetic_closure_ms": 1.1368683772161603e-13
+    },
+    {
+      "context": 6144,
+      "shortest_case": "control-a",
+      "longest_case": "control-b",
+      "shortest_ms": 1324.373393,
+      "longest_ms": 1329.932356,
+      "delta_ms": 5.558962999999949,
+      "parts_delta_ms": {
+        "submit": 0.651364,
+        "bind_to_executor": -0.189986,
+        "before_row_copy": 0.08678799999999853,
+        "row_copy_finish": 0.125807,
+        "after_row_copy": 4.879680000000008,
+        "outside_wrappers": 0.005310000000000002
+      },
+      "readiness_delta_ms": 0.0,
+      "process_physical_read_MiB_delta": -2.03125,
+      "arithmetic_closure_ms": 5.773159728050814e-14
+    },
+    {
+      "context": 8192,
+      "shortest_case": "candidate-a",
+      "longest_case": "control-a",
+      "shortest_ms": 1342.705591,
+      "longest_ms": 1409.733058,
+      "delta_ms": 67.02746700000012,
+      "parts_delta_ms": {
+        "submit": 0.613435,
+        "bind_to_executor": -0.0019600000000000034,
+        "before_row_copy": 0.012869999999999493,
+        "row_copy_finish": 78.14828200000001,
+        "after_row_copy": -11.747560000000021,
+        "outside_wrappers": 0.0023999999999999994
+      },
+      "readiness_delta_ms": 74.2167,
+      "process_physical_read_MiB_delta": 0.9140625,
+      "arithmetic_closure_ms": -1.2789769243681803e-13
+    }
+  ],
+  "profiled_families": [
+    {
+      "case": "profile-control",
+      "kernel_ns": 1237301405,
+      "span_ns": 1252682522,
+      "gap_ns": 15381117,
+      "families_ns": {
+        "embedding": 553346,
+        "normalization": 4456530,
+        "activation and casts": 2919447,
+        "HC projection and mixing": 289195444,
+        "dense F16 matrix projection": 340501393,
+        "GDN PLE recurrent state": 123666867,
+        "expert router": 2820729,
+        "runtime buffer operations": 325152,
+        "expert combine and counts": 788617,
+        "Q8 dense projection": 42592379,
+        "routed experts and preparation": 377481551,
+        "Q8 activation quantization": 5460863,
+        "attention and indexer": 43474683,
+        "Q8 vocabulary projection": 3064404
+      }
+    },
+    {
+      "case": "profile-candidate",
+      "kernel_ns": 1233382990,
+      "span_ns": 1247780944,
+      "gap_ns": 14397954,
+      "families_ns": {
+        "embedding": 591906,
+        "normalization": 4539007,
+        "activation and casts": 1336566,
+        "HC projection and mixing": 290130195,
+        "dense F16 matrix projection": 338416436,
+        "GDN PLE recurrent state": 123330152,
+        "expert router": 2821696,
+        "runtime buffer operations": 324471,
+        "expert combine and counts": 787863,
+        "Q8 dense projection": 42496833,
+        "routed experts and preparation": 376937698,
+        "Q8 activation quantization": 5434948,
+        "attention and indexer": 43165414,
+        "Q8 vocabulary projection": 3069805
+      }
+    }
+  ],
+  "device_closure": {
+    "kernel_delta_ms": -3.918415,
+    "span_delta_ms": -4.901578,
+    "gap_delta_ms": -0.983163,
+    "overlap_delta_ms": 0.0,
+    "family_delta_ms": {
+      "Q8 dense projection": -0.095546,
+      "HC projection and mixing": 0.934751,
+      "embedding": 0.03856,
+      "normalization": 0.082477,
+      "routed experts and preparation": -0.543853,
+      "expert router": 0.000967,
+      "expert combine and counts": -0.000754,
+      "Q8 vocabulary projection": 0.005401,
+      "runtime buffer operations": -0.000681,
+      "attention and indexer": -0.309269,
+      "dense F16 matrix projection": -2.084957,
+      "Q8 activation quantization": -0.025915,
+      "activation and casts": -1.582881,
+      "GDN PLE recurrent state": -0.336715
+    },
+    "other_kernel_delta_ms": -3.229434,
+    "closure_error_ms": 0.0
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 66,
+    "strong_sha256": "1c700ff8c446ec0301b9240422570085d79057ab32a2e9a3bb31a4177dd03471",
+    "release_sha256": "c0c5a9ac2d3bb2c1db9e4212fde2f65cdb12f9c0b3b6f4bbbf0d10fe341e981f",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "local_review_replay": {
+    "passed": true,
+    "identical_to_frozen_review": true,
+    "original_model_jobs": 18,
+    "host_partitions_close": true,
+    "model_rocprof_launch_proof": true,
+    "correct_96_native_or_fused_calls": true,
+    "removed_SiLU_calls": 96,
+    "removed_narrow_calls": 96,
+    "all_other_prefill_counts_unchanged": true,
+    "all_samples_retained": true,
+    "GPU_used": false
+  },
+  "production_default_changed": false,
+  "MTP_optimization_resumed": false,
+  "throughput_assessed": false,
+  "quality_assessed": false,
+  "limits": [
+    "Single profiled request per mode is device-launch/attribution evidence, not a reliable throughput or kernel-cause conclusion.",
+    "Host partitions close host time; device union/gaps close device span independently, with no cross-clock alignment claim.",
+    "After-copy interval contains host and device work; not isolated GPU duration.",
+    "Owned-process IO counters span executor only, may omit work already started at preparation submit, and are not attributed to a particular file or just the row reader.",
+    "Readiness waits do not distinguish filesystem,CPU decoding,scheduling and contention without further evidence."
+  ],
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r150-hc-launch-readiness"
+}

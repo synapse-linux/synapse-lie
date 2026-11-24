@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "fixture": "build/q2-indexer-query-reuse8-r514/fixture-build/lie-indexer-reuse8-qualify",
+  "fixture_sha256": "5e3f9c888708f82539c44f4c6c049a5dc35ca0b2ebadef8f1e598c4f549c6f8c",
+  "build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "indexer-query-reuse8",
+    "arms": [
+      "native",
+      "reuse-four",
+      "reuse-eight"
+    ],
+    "contexts": [
+      8192,
+      32768,
+      131072,
+      262144
+    ],
+    "numeric_cases": 28,
+    "queries": "F32",
+    "pooled_keys": "F16",
+    "scores": "F32",
+    "unchanged_mark": true,
+    "performance_assessed": false
+  },
+  "loaded_image_roles": {
+    "parent": {
+      "arm": "native",
+      "path": "build/q2-indexer-query-reuse8-r514/expected-parent.hsaco",
+      "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "bytes": 101728
+    },
+    "candidate": {
+      "arm": "selected_four",
+      "path": "build/q2-indexer-query-reuse8-r514/expected-candidate.hsaco",
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "carry": {
+      "arm": "reuse_eight",
+      "path": "build/q2-indexer-query-reuse8-r514/expected-carry.hsaco",
+      "sha256": "17dc35dd6ffe6d2d8f6e51a6934560b11ce1d48b7eb451140160d6569419988c",
+      "bytes": 235208
+    }
+  },
+  "numerical_cases": 28,
+  "all_query_tail_residues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "full_operand_records": 43,
+  "total_archive_records": 211,
+  "timed_full_array_comparisons": 1008,
+  "three_changed_input_replays": true,
+  "three_distinct_weight_banks": true,
+  "complete_joint_graph_argument_values": 51,
+  "complete_joint_graph_edges": 5,
+  "timing_graph_argument_values_per_context": 153,
+  "timing_graph_edges_per_context": 15,
+  "original_full_array_F32_FP64_and_ranking_oracles_exact": true,
+  "source_sha256": {
+    "build/q2-indexer-query-reuse8-r514/method/native-indexer.hip.o": "1f312543c2ff2d54f4038ddbf950ca5c8d782f480e10a18e87fae1023b1d2985",
+    "build/q2-indexer-query-reuse8-r514/method/indexer-query-pair-gpu.cpp": "27777d6b1f88e4c14e8663e759689070d34f57756fb610d58737b671d129ddfc",
+    "build/q2-indexer-query-reuse8-r514/method/probe.hip": "6193aca2e68f0029b33d406de939fd0e4f7ec4575c66728c7f6d9012777afb5c",
+    "build/q2-indexer-query-reuse8-r514/method/review-indexer-query-reuse8.py": "025b83681ab071ebdaf3458e001f75e3bf20c47334920f310f6467d89baf2ac6",
+    "build/q2-indexer-query-reuse8-r514/method/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "build/q2-indexer-query-reuse8-r514/method/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "build/q2-indexer-query-reuse8-r514/method/test-review.py": "ff1d20200d93626120229f44769adc2dd88737042ecc1f8cc42b5689c0e7ef24",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/prepare.py": "c38b040e9b5a30afcf4090f1ec79c0185baa5c2c15fdb5dd571e6897ae8ecb1c",
+    "tools/qualification/indexer-reuse-graph.h": "725328eb609fe266178e1fb705ee19294543d73eab0c31bc47888e33d23b0f6d",
+    "tools/qualification/test-indexer-reuse-graph.c": "1f1591837a09ece37806d3ead1a182689079af1b1dfb10b0348babfba416ec15",
+    "tools/qualification/indexer_reuse8_component/CMakeLists.txt": "b2083a727f1ffdc27389f40e310ac812112b0cef28d3132ca111a7ee21770228",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/finish-build.py": "36e6c0dbc9784b6159aa7f8e7d137210f62dcfd7cce7c60cc5e89761888cb370",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/finalize-qualifier.py": "05b2125ae1f571c89da5f4f67bb0bd71ff3c10746c07d455902751c6eecf8377"
+  },
+  "private_build_receipt_sha256": "087adaea417e445f11b954c56f25e240ffe133703e3d8dc0fa4b712a31184b07",
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "sanitizer_tests_pending": false,
+  "CPU_tests": 7,
+  "ASan_UBSan_LSan": true,
+  "leak_detection_enabled": true,
+  "review_negative_controls": 32,
+  "graph_accepted_nodes": 66,
+  "graph_argument_and_edge_refusals_per_mode": 4666,
+  "initial_build_exit": 1,
+  "initial_stringop_warning_preserved": true,
+  "intermediate_metadata_driver_exit": 1,
+  "metadata_path_failure_preserved": true,
+  "finalization_exit": 0
+}

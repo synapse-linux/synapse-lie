@@ -1,0 +1,1 @@
+{"passed": true, "resources": {"parent": {"VGPR": 242, "SGPR": 33, "LDS": 24576, "scratch": 0, "VGPR_spills": 0, "packets": 3817, "barriers": 26, "WMMA": 16}, "candidate": {"VGPR": 250, "SGPR": 30, "LDS": 24576, "scratch": 0, "VGPR_spills": 0, "packets": 6883, "barriers": 18, "WMMA": 16}}}

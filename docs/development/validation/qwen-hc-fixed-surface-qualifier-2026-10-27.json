@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-qualifier-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "binary": {
+    "path": "build/hc-fixed-surface-component-r454/lie-hc-fixed-surface-qualify",
+    "sha256": "5be30174ba1cd25ff17bdeb204439c2d079a89d57085d30084636024fea8bcfa"
+  },
+  "parent_object": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r454-hc-fixed-surface-qualifier-preparation/selected-native.hip.o",
+    "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+  },
+  "candidate_object": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation/candidate-exact.hip.o",
+    "sha256": "caac9a8ce0bf58a94200a19ecf3e7e9a458c46791c04dee406ffd3ff5400febf"
+  },
+  "complete_linked_modules": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r454-hc-fixed-surface-qualifier-preparation/linked-images/co00.hsaco",
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r454-hc-fixed-surface-qualifier-preparation/linked-images/co01.hsaco",
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+    }
+  },
+  "both_full_modules_and_target_functions_exact": true,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "operator_performance_assessed": false,
+  "source_sha256": {
+    "tools/qualification/hc-down-chain-gpu.cpp": "8fae01bf0b10e68b39906e6b5082b8d2b41319576d343bcfd22983a595b4778a",
+    "tools/qualification/hc-down-graph-inspect.hpp": "5654bd5df88dd00d7fd4045699da12c675ad5de83eb0b9280fd677e20d2eeca8",
+    "tools/qualification/hc-down-tokens-graph.hpp": "0749fd165ede034a4ded65e1a756eb92c46d2686e3ebe51ea7c07fc8e731f529",
+    "tools/qualification/hc-down-fixed-surface-graph.h": "f70ca3cfeda567b0c501d7747db2ad76cc00860718b5058a646972a4189ae7f3",
+    "tools/qualification/hc-down-fixed-surface-graph.hpp": "dc76b9d27e1804eb5e7e443582b96b6c3d4b365b2b7483262e3175107a58fb82",
+    "tools/qualification/test-hc-down-fixed-surface-graph.c": "d64e24450751dad444757ad172fe374776aaf1d2feafeabea15bbc7bd7627ec3",
+    "tools/qualification/review-hc-down-chain.py": "c81cb67c773379c7af4b5f2b93c363f6a065dcaad4f02d265ec0a61a09aa6df9",
+    "tools/qualification/review-hc-down-fixed-surface.py": "1983b1455be8c6bc1ea831cd1f333d0cfdf451ba35c7d656d1b986b87b185a57",
+    "tools/qualification/test-hc-down-fixed-surface-review.py": "9c5f5e1e0499922d51dbc605b4279f80f577d062851498884eb9aae1105e1f2f",
+    "tools/qualification/test-hc-down-tokens-review.py": "1d93186185f5443e54f099127199b4238308026892a196ed23a72408478d9606",
+    "tools/qualification/hc_down_fixed_surface_component/CMakeLists.txt": "947119b29eaa60f5410a307c75b4c207ad3a8f120b48e367f045b708876abc3b",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "CTests": 6,
+  "C17_graph_refusals": 57,
+  "repeated_under_ASan_UBSan": true,
+  "CPU_reader": {
+    "passed": true,
+    "CPU_reader_only": true,
+    "GPU_used": false,
+    "invalid_cases_rejected": 213,
+    "records": 60,
+    "private_candidate_array_pairs": 104,
+    "native_fallback_array_pairs": 16,
+    "graph": {
+      "actual_graphs": 3,
+      "kernel_nodes": 8,
+      "explicit_arguments": 56,
+      "dependency_edges": 5,
+      "distinct_timing_banks": 3
+    }
+  },
+  "old_token_native_and_matched_modes_compiled": true,
+  "expected_GPU_protocol": {
+    "records": 60,
+    "full_array_pairs": 120,
+    "private_candidate_array_pairs": 104,
+    "native_fallback_array_pairs": 16,
+    "FP64_witnesses": 216,
+    "private_candidate_FP64_witnesses": 120,
+    "graph_replays": 3,
+    "graph_explicit_arguments": 56,
+    "device_binding_refusals": 27,
+    "timing_rounds": 14,
+    "warmup_rounds": 2,
+    "calls_per_arm_per_round": 48
+  },
+  "CPU_peak_C": 93.875,
+  "initial_build_exit": 2,
+  "first_retry_precommand_exit": 1,
+  "corrected_failures": [
+    "Correct HIP API spelling without changing the original API.",
+    "Use a distinct extraction directory per attempt; preserve all earlier artifacts/exits."
+  ],
+  "active_R450_inputs_rehashed_unchanged": 14,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r454-hc-fixed-surface-qualifier-preparation",
+  "audit_sha256": "25172c1a93f4e6dddaa6a6e289d5b30d684e062c54292379f28242f9d677fb6c",
+  "audit_source_sha256": "61c4d783a90986cc6fe94cfbacc056332d4b9e78287016c0fdc09876b860c60b",
+  "build_result_sha256": "17c18cc5d86ce537c8d37ed13f155f72217394a0971f541f980afcc8133b05ed",
+  "build_source_sha256": "1cbe086dbca9ca9b195bcff759b514a3e0828a697b217e8a501a38e747374edd",
+  "thermal_result_sha256": {
+    "thermal-build-checked": "9fce6fe20da47ca1febf857518b13a2e674451666c6522645f25e92e5081b4ab",
+    "thermal-audit": "eecb3d642008f01b5e5cd812f658bb52ca43c1d10e9b424f37a413b9eb884027"
+  },
+  "GPU_qualification_pending": true
+}

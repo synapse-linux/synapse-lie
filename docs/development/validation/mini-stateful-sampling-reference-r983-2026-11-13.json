@@ -1,0 +1,173 @@
+{
+  "schema": "synapse-lie.stateful-sampling-original-reference.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "passed": true,
+  "classification": "EXECUTED-SYNTHETIC-CPU-STATE-REFERENCE-NOT-HTTP-OR-MODEL-QUALIFICATION",
+  "original_Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_DRY_pin": "f2918cabbffe8abf8e2a90c1c089085fa116c2cf",
+  "original_sampler_methods_executed_unmodified": true,
+  "original_DRY_algorithm_executed_unmodified": true,
+  "configuration": "T1/top-k20/top-p0.95, neutral repetition/frequency/presence, DRY OFF/ON, synthetic vocabulary16 and window64, no grammar constraint",
+  "modes": {
+    "normal": {
+      "actual_exit_code": 0,
+      "passed": true,
+      "comparisons": 48393,
+      "samples": 2744,
+      "clones": 1060,
+      "reports": 2596,
+      "draw_copies": 206,
+      "history_resets": 96,
+      "MTP_accepts": 512,
+      "MTP_rejects": 512,
+      "GPU_used": false,
+      "model_forward": false,
+      "binary_sha256": "4efb5fe5b4da5a31e0337b28a68f8b248409794fc5e153ccdffa77a2353a8b7a"
+    },
+    "current_C17_and_driver_ASAN_UBSAN_default_LSAN": {
+      "actual_exit_code": 0,
+      "passed": true,
+      "comparisons": 48393,
+      "samples": 2744,
+      "clones": 1060,
+      "reports": 2596,
+      "draw_copies": 206,
+      "history_resets": 96,
+      "MTP_accepts": 512,
+      "MTP_rejects": 512,
+      "GPU_used": false,
+      "model_forward": false,
+      "binary_sha256": "2b8dd42fdabea7f41cefb8ced5d32885ae0b4bdcf370a7ad81e73b432bc049ba",
+      "elapsed_s": 1.0713095520623028,
+      "peak_C": 81.75
+    }
+  },
+  "original_Cpp_sampler_library_instrumented": false,
+  "current_C17_archive_and_driver_instrumented": true,
+  "original_DRY_excerpt_compiled_in_instrumented_driver": true,
+  "source_and_recursive_headers_per_archive": 104,
+  "archive_sha256": {
+    "normal": "38c46b6d6ee98874ecd1577cb9013f4b1887f9f9b80f689ebd97ce9de98cc0b3",
+    "asan_ubsan_default_lsan": "5a0127d19bb78d5b06ffd09bdc391af446e044e944366366ca359e7f1ab3e58b"
+  },
+  "source_bindings_sha256": "57ae0cf4de0807f68700170ddd1ab7d6315c8a03741dd4667d7730d618ee4fa6",
+  "harness_source_sha256": "44368b54daee83ca15985ac986851180dc03b8b281833de6a128906218dcb03d",
+  "normal_build_command_and_failure_record_sha256": "e1c3a31f8554449f3c3115a298342cf0975519879bd02d35b87aa977f067d387",
+  "retained_original_reference_library_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+  "current_caller_sources_match_retained_R924": {
+    "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+    "adapters/gufo_selected_request_sampler.hpp": "e969ebc5d49967602c5a7541e062cdde8280ccafa0d7e05824f7c20fe3042166",
+    "adapters/gufo_request_sampler.hpp": "60b2aa4d6a14ec4b665aa493219b04b9c1ab1cdcdd7733390ff2905b6335cf10",
+    "src/core_admission.c": "e2a3e144506831322c6cae5285e480f6ee5b2c1a0209b8f443fadec1d6517c18",
+    "src/core_sequence_configure.c": "b5c81bdc65113769b64d0fb1ecdcc441fb0fb2c6fe0153b46888d4ad5a860ccb",
+    "src/sequence_policy.c": "773c8c0ffca8401c3a57a3aa60d12296571a7dc2037d8e97f86ad211646b7119"
+  },
+  "caller_configuration_and_persistence_inspection": "The current core configures the provider sequence at admission; the sequence owns its sampler. History initialization is guarded by sampling_started.",
+  "caller_control_flow_executed_in_this_fixture": false,
+  "HTTP_response_chunk_lifetime_executed": false,
+  "checked_states": [
+    "RNG word",
+    "pending presence/value",
+    "exact bounded token history",
+    "clone independence",
+    "draw-state copy and restore",
+    "deferred residual consumption",
+    "history reset without RNG reset",
+    "reporting preserves request state"
+  ],
+  "synthetic_MTP_proposal_controls_only": true,
+  "real_model_acceptance_rate_measured": false,
+  "reporting_math_reference": "LIE zero-bias/temperature projection composed with unchanged original DRY; pristine Gufo has no matching reporting method.",
+  "reporting_comparisons_are_original_Gufo_method_conformance": false,
+  "intentional_C17_mutations": [
+    {
+      "mutation": "clone-loses-pending",
+      "actual_exit_code": 1,
+      "source_sha256": "351306a968456ad2533d4f0d54a8750edd7cd8149a80671c33d437415744e223",
+      "binary_sha256": "95240108c97482406b2e7bd87b1a28a2f633904fc36b6fa6ba48c36d2881935b",
+      "intended_difference_detected": true
+    },
+    {
+      "mutation": "reset-reseeds-RNG",
+      "actual_exit_code": 1,
+      "source_sha256": "487ec69466eb98a956a75a0f481dfa0516951439d23e6391ff6f6226b49a74ad",
+      "binary_sha256": "9cd6f610347d9f8c68342c00b04bacff633758c64afaf7848eda8d12dcdf458e",
+      "intended_difference_detected": true
+    },
+    {
+      "mutation": "draw-copy-loses-pending",
+      "actual_exit_code": 1,
+      "source_sha256": "ef03343d786db583fe85254e17153df67371d98e7887a005016961abb88a5785",
+      "binary_sha256": "9ddb1cafee32b3bb39c3001c64bd94e6e80a79cd5aeba55d76ef6b2bd0a033d6",
+      "intended_difference_detected": true
+    }
+  ],
+  "mutation_command_actual_exit_code": 0,
+  "mutation_thermal_result_sha256": "f2400191985e44c64564765a900c1ab8565596fba6b4186939ec9bcb84cf383d",
+  "retained_failures": [
+    {
+      "stage": "input-path-binding",
+      "actual_exit_code": 1,
+      "cause": "Dependency path retained an unnormalized src/../third_party component."
+    },
+    {
+      "stage": "reference-reporting-boundary",
+      "actual_exit_code": 1,
+      "cause": "Original DRY-only transform was compared to complete LIE reporting; measured one signed-zero difference and zero absolute error. Corrected expected zero-bias projection without relaxing bitwise equality."
+    },
+    {
+      "stage": "sanitizer-under-sandbox",
+      "actual_exit_code": 1,
+      "cause": "Default LeakSanitizer refuses ptrace. The same compiled binary exits0on the host; no sanitizer was disabled."
+    }
+  ],
+  "no_sanitizer_disabled_by_workflow": true,
+  "default_LSAN_host_result_sha256": "94683e858d0746889d3d329614e2396777f7f9f958bdf9666530cf656b08d111",
+  "direct_NEEDED": {
+    "normal": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-dry-reference-20261113-r978/build-v3/reference.so",
+      "libjson-c.so.5",
+      "libicui18n.so.78",
+      "libicuuc.so.78",
+      "libicudata.so.78",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "asan_ubsan_default_lsan": [
+      "libasan.so.8",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-dry-reference-20261113-r978/build-v3/reference.so",
+      "libjson-c.so.5",
+      "libicui18n.so.78",
+      "libicuuc.so.78",
+      "libicudata.so.78",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libubsan.so.1",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ]
+  },
+  "CPU_limit_C": 98,
+  "grammar_sources_real_but_constraints_inactive": true,
+  "production_source_changed": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "model_tensor_access": false,
+  "active_original_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "original_harness_modified": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "This executes request-state and sampler algorithms on synthetic numerical rows; it is not a CPU model forward.",
+    "The real C17 sampling/grammar archive is used; native text profile has no active grammar/mask. No grammar backend is stubbed, but active grammar conformance is not claimed.",
+    "Original Gufo C++ sampling methods are unmodified but their retained shared library is not ASan/UBSan-instrumented; current C17 and the test driver are instrumented.",
+    "The synthetic MTP controls exercise rejection and pending-token transitions; their512/512counts are not a production acceptance rate or a runtime option.",
+    "Static caller/source inspection does not prove the actual current HTTP sequence lifetime or independent GPU recurrent/KV/predictor state.",
+    "Preserved fixture/tooling failures are not classified as production defects. No generation repair or issue closure follows."
+  ]
+}

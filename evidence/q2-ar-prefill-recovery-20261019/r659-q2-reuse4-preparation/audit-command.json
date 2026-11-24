@@ -1,0 +1,15 @@
+[
+  "python3",
+  "-B",
+  "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/audit-q2-private-traversal.py",
+  "--native-object",
+  "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-grid4-r657/CMakeFiles/q2_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hip.o",
+  "--candidate-object",
+  "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/CMakeFiles/q2_reuse4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-reuse4-probe.hip.o",
+  "--binary",
+  "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/lie-q2-reuse4-qualify",
+  "--symbol-tag",
+  "RoutedQ2Reuse4Kernel",
+  "--output",
+  "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation"
+]

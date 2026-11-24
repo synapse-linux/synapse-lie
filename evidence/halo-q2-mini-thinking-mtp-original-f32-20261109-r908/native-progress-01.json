@@ -1,0 +1,53 @@
+{
+  "schema": "lie.original-mini-partial-native-progress.v1",
+  "observed_at": "2026-11-09T10:11:23.772439+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "1ab802f10b889d30b18aad347e575962c73c169e152ef8267d6c5e4815f0270b",
+  "observer_source_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "original_wall_seconds": 1954.37073,
+      "phase_rates": {
+        "prefill": 1284.862476305547,
+        "decode": 36.93880862980304
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 41847,
+        "mtp_accepted_tokens": 29533
+      },
+      "reasoning_tokens": 54888
+    }
+  ],
+  "requested": 19,
+  "completed": 1,
+  "complete": false,
+  "reference_first_task": {
+    "task": "break-filter-js-from-html",
+    "passed": true,
+    "seconds": 4277.194827,
+    "native_receipt_sha256": "5dcbad0c3d8e3d38eabde9355201f0de1d0d1ac5209b0b87f2d6e845b307baa7"
+  },
+  "partial_live_counters": {
+    "executor_failed": 0,
+    "token_repeat_episodes": 2,
+    "reasoning_repeat_episodes": 2,
+    "answer_repeat_episodes": 0,
+    "empty_open": 0,
+    "length_in_reasoning": 1
+  },
+  "current_active_commands": [
+    "runner-02"
+  ],
+  "terminal_collection_review_and_retirement_pending": true,
+  "causal_quality_or_speed_gain_proven": false,
+  "fixed_PP2048_performance_comparison": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

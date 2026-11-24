@@ -5,6 +5,7 @@
 #include "lie/chat.h"
 #include "lie/choices.h"
 #include "lie/cli_options.h"
+#include "lie/reasoning.h"
 #include "lie/events.h"
 #include "lie/model_config.h"
 #include "lie/worker.h"
@@ -376,6 +377,11 @@ static bool sample_impl(lie_core *c,const lie_core_request *r,unsigned users,boo
     number(point,"cache_captures",after.cache.captures-before.cache.captures);number(point,"cache_evictions",after.cache.evictions-before.cache.evictions);
     number(point,"cache_skipped",after.cache.skipped-before.cache.skipped);
     number(point,"cache_retained_bytes",after.cache.retained_bytes);number(point,"cache_budget_bytes",after.cache.budget_bytes);
+    text(point,"cache_budget_status",lie_cache_ram_status_name(after.cache.budget_status));
+    number(point,"cache_desired_bytes",after.cache.desired_bytes);
+    number(point,"cache_largest_state_bytes",after.cache.largest_state_bytes);
+    number(point,"cache_observed_tokens",after.cache.observed_tokens);
+    number(point,"cache_context_tokens",after.cache.context_tokens);
     number(point,"cache_expanded_bytes",after.cache.expanded_bytes);
     number(point,"cache_compressed_captures",after.cache.compressed_captures-before.cache.compressed_captures);
     number(point,"ssd_hits",after.ssd.hits-before.ssd.hits);number(point,"ssd_misses",after.ssd.misses-before.ssd.misses);
@@ -792,7 +798,7 @@ int lie_core_bench_main(int argc,char **argv) {
     const char *walk_restore="auto";
     checkpoint_sample walk_checkpoint={.limit=LIE_CORE_CHECKPOINT_DEFAULT_LIMIT};
     lie_prefill_options prefill;lie_prefill_options_init(&prefill);
-    unsigned cache_mib=(unsigned)(LIE_PREFIX_CACHE_DEFAULT_BYTES/(1024u*1024u));
+    uint64_t cache_bytes=LIE_PREFIX_CACHE_DEFAULT_BYTES;
     bool build_info=false,probe=false,diagnostics=false,config_check=false,embedded_mtp=false;
     bool live_session_cache=true;uint64_t seen=0;
     lie_steering_model_options steering;lie_steering_model_options_init(&steering);
@@ -809,13 +815,30 @@ int lie_core_bench_main(int argc,char **argv) {
         lie_model_config_apply(model_config,&configured,&prefill,&generation_policy,&model_id);
         model=configured.model_path;mtp=configured.mtp_model_path;encoder=configured.vision_model_path;
         context=configured.context;chunk=configured.chunk;users=configured.max_active;
-        rope_profile=configured.rope_profile;cache_mib=(unsigned)(configured.prefix_cache_bytes/(1024u*1024u));
+        rope_profile=configured.rope_profile;cache_bytes=configured.prefix_cache_bytes;
         live_session_cache=configured.live_session_cache;
         policy=configured.cache_policy;mtp_drafts=configured.mtp_draft_tokens;
         if(model_config->profile.max_output_tokens_set)tg=generation_policy.max_output_tokens;
     }
     for(int i=1;i<argc;++i){
-        if(!strcmp(argv[i],"--help")){puts(lie_penalty_cli_help());puts("Usage: synapse-lie-bench --suite core --model FIRST-SHARD --output NEW-JSONL\n  [--config-dir DIR --profile NAME] [--config-check]\n  (--prompt-file UTF8 | --tokens-file JSON-INT-ARRAY | --chat-file OPENAI-CHAT-JSON | --prompt-type KEY) [--prompt-catalog YAML] [--model-id ID] [--context 128..1048576] [--rope-scaling native|yarn2|yarn4]\n  [--mtp] [--model-vision PROJECTOR.gguf --image-file PNG-OR-JPEG] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--users 1..8] [--tg 128] [--warmups 0] [--repetitions 3]\n  [--loop-detection off|report|stop] [--loop-max-period 1..512] [--loop-min-repeats 2..65536] [--loop-min-tokens 2..1048576]\n  [--temperature 0..2 --seed 0..9223372036854775807] [--top-p 0<p<=1] [--top-k 0..2147483647] [--min-p 0..1]\n  [--frequency-penalty -2..2] [--presence-penalty -2..2] [--ignore-eos]\n  [--dir-steering-file LAYER-MAJOR.f32 --dir-steering-ffn -100..100 --dir-steering-attn -100..100] [--dir-steering-plan JSON-FILE]\n  [--timeout-ms 600000] [--progress-ms 0|100..60000] [--diagnostics] [--graphs DIRECTORY] [--kv-live-session-cache on|off] [--kv-cache-ram-mb 0] [--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] [--kv-cache-cold-max-tokens 30000] [--kv-cache-continued-interval-tokens 10000]\n  [--kv-cache-boundary-trim-tokens 32] [--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb N]\n  [--reactive-probe] requires physical tokens, C2, one repetition, no warmup/cache/vision, TG>=16; holds a borrowed output loan while a peer completes, then cancels the held job. Functional gate, not a throughput benchmark.\n  [--prefill-probe live|ram|ssd] functional qualification only: physical tokens longer than the initial chunk, larger explicit capacity, greedy --ignore-eos, TG>=32, one repetition, no warmup/graphs/progress/vision/steering. live uses C2/cache off; ram uses C1/RAM only; ssd uses C1/SSD only. Live changes preserve active/queued choices, borrowed output and peer progress; cancellation during prefill must recover. Cache probes require full-prefix cold/hot reuse across chunk changes; capacity never changes.\nDirect shared reactive core; raw text has no chat template. EOS ends generation by default; --ignore-eos continues to the fixed token budget and records the EOS token without masking it. Only raw-text/token samples allow this flag; vision and reactive probes retain natural EOS. Greedy AR by default; nonzero temperature requires an explicit reproducible seed. Idle live-KV retention is on by default and bounded by --users; --kv-live-session-cache off disables it. Serialized RAM snapshots default to zero and --kv-cache-ram-mb enables them; KV disk persistence is opt-in; --mtp enables an admitted predictor and rejects models without one; a separate predictor path can be set in the model profile; KV reuse requires complete admitted predictor state; vision accepts a prompt file and an image; MTP and vision can be combined.");puts("Reports core-client total/first-token latency and separate per-job executor calls. Progress is optional JSONL on stderr; 0 disables it. Snapshots report completed prefill tokens, cache reuse and confirmed output, with a final observation before job release. Progress applies to regular samples, not --reactive-probe. --diagnostics adds cumulative shared-core pipeline counters, including warmups, to regular samples; disabled by default. Per-job gaps and credit waits overlap. Reports reject comparing enabled and disabled observation modes as matched settings.\nSteering uses fixed initial model-wide scales (defaults FFN 1, attention 0), a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. --dir-steering-plan reads 1..64 changes [{\"position\":0,\"ffn\":1,\"attention\":0}, ...] at strictly increasing retained physical frontiers, splitting prefill/MTP work and recording applied results. Unreached changes fail the sample. Plans require a bank and are excluded from --reactive-probe. Numerical GPU qualification remains pending.\nShared GPU requires coordinated admission. Synthetic builds are NOT-INFERENCE.");puts("--prompt-type KEY selects literal raw text from the bundled bench-data/prompts.yaml; --prompt-catalog YAML overrides it. No padding, Chat framing or generated extension is added. The catalog records mixed third-party licenses. This option applies to --suite core; the physical-ID corpus-walk-core reference is unchanged.");puts("--chat-file uses the server Chat parser and request conversion for non-streaming text/tool Chat and data-URL images with an admitted vision model. JSON n=2..8 uses the server core multi-choice admission with per-choice output witnesses; sampled choices require an explicit seed. --users, if supplied, must equal n. JSON max_tokens supplies --tg when omitted and must fit the configured generation ceiling; Chat sampling belongs in JSON. --model-id must match the Chat model field.");puts("--suite corpus-walk-core uses physical --tokens-file IDs, additive --ctx-start/--ctx-max/--step-incr, --ctx-alloc, --prefill-chunk and --gen-tokens through the production core. Defaults: C1, 2048..131072 step2048, TG128 ignoring EOS, one repetition, context=ctx-max+TG+1. --restore auto uses one temporary prompt checkpoint with a 1 GiB payload limit; oversized or unsupported state replays the old prefix. Capture and restore/replay are outside whole-owner PP/TG intervals and recorded separately (core-corpus-walk-v2). This is independent of --kv-cache-ram-mb and persistent cache policy. --restore replay forces replay. LIE_BENCH_SNAPSHOT_MAX_BYTES, LIE_BENCH_FORCE_SNAPSHOT and LIE_BENCH_DISABLE_SNAPSHOT control the temporary checkpoint only. --restore cold is the explicit full-prefix diagnostic; --restore cache retains the previous RAM-cache-dependent v1 route. --mtp uses the same checkpoint/replay path with complete predictor state. Historical direct corpus-walk-v2 receipts are unchanged.");return 0;}
+        if(!strcmp(argv[i],"--help")){puts(lie_penalty_cli_help());puts("Usage: synapse-lie-bench --suite core --model FIRST-SHARD --output NEW-JSONL\n  [--config-dir DIR --profile NAME] [--config-check] [--reasoning-answer-reserve N] [--require-reasoning-answer] [--require-reasoning-object] [--close-repeated-reasoning-object] [--recover-reasoning-draft-eos] [--recover-reasoning-eos] [--thinking on|off] [--reasoning-effort none|minimal|low|medium|high|xhigh] [--reasoning-budget TOKENS]\n  (--prompt-file UTF8 | --tokens-file JSON-INT-ARRAY | --chat-file OPENAI-CHAT-JSON | --prompt-type KEY) [--prompt-catalog YAML] [--model-id ID] [--context 128..1048576] [--rope-scaling native|yarn2|yarn4]\n  [--mtp] [--model-vision PROJECTOR.gguf --image-file PNG-OR-JPEG] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--users 1..8] [--tg 128] [--warmups 0] [--repetitions 3]\n  [--loop-detection off|report|stop|close-reasoning] [--loop-max-period 1..2048] [--loop-min-repeats 2..65536] [--loop-min-tokens 2..1048576]\n  [--temperature 0..2 --seed 0..9223372036854775807] [--top-p 0<p<=1] [--top-k 0..2147483647] [--min-p 0..1]\n  [--frequency-penalty -2..2] [--presence-penalty -2..2] [--ignore-eos]\n  [--dir-steering-file LAYER-MAJOR.f32 --dir-steering-ffn -100..100 --dir-steering-attn -100..100] [--dir-steering-plan JSON-FILE]\n  [--timeout-ms 600000] [--progress-ms 0|100..60000] [--diagnostics] [--graphs DIRECTORY] [--kv-live-session-cache on|off] [--kv-cache-ram-mb auto|N] [--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] [--kv-cache-cold-max-tokens 30000] [--kv-cache-continued-interval-tokens 10000]\n  [--kv-cache-boundary-trim-tokens 32] [--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb N]\n  [--reactive-probe] requires physical tokens, C2, one repetition, no warmup/cache/vision, TG>=16; holds a borrowed output loan while a peer completes, then cancels the held job. Functional gate, not a throughput benchmark.\n  [--prefill-probe live|ram|ssd] functional qualification only: physical tokens longer than the initial chunk, larger explicit capacity, greedy --ignore-eos, TG>=32, one repetition, no warmup/graphs/progress/vision/steering. live uses C2/cache off; ram uses C1/RAM only; ssd uses C1/SSD only. Live changes preserve active/queued choices, borrowed output and peer progress; cancellation during prefill must recover. Cache probes require full-prefix cold/hot reuse across chunk changes; capacity never changes.\nDirect shared reactive core; raw text has no chat template. EOS ends generation by default; --ignore-eos continues to the fixed token budget and records the EOS token without masking it. Only raw-text/token samples allow this flag; vision and reactive probes retain natural EOS. Greedy AR by default; nonzero temperature requires an explicit reproducible seed. Idle live-KV retention is on by default and bounded by --users; --kv-live-session-cache off disables it. RAM snapshot budgets adapt to complete observed state and host memory by default; --kv-cache-ram-mb 0 explicitly disables snapshots, or N fixes a diagnostic MiB limit; KV disk persistence is opt-in; --mtp enables an admitted predictor and rejects models without one; a separate predictor path can be set in the model profile; KV reuse requires complete admitted predictor state; vision accepts a prompt file and an image; MTP and vision can be combined.");puts("Reports core-client total/first-token latency and separate per-job executor calls. Progress is optional JSONL on stderr; 0 disables it. Snapshots report completed prefill tokens, cache reuse and confirmed output, with a final observation before job release. Progress applies to regular samples, not --reactive-probe. --diagnostics adds cumulative shared-core pipeline counters, including warmups, to regular samples; disabled by default. Per-job gaps and credit waits overlap. Reports reject comparing enabled and disabled observation modes as matched settings.\nSteering uses fixed initial model-wide scales (defaults FFN 1, attention 0), a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. --dir-steering-plan reads 1..64 changes [{\"position\":0,\"ffn\":1,\"attention\":0}, ...] at strictly increasing retained physical frontiers, splitting prefill/MTP work and recording applied results. Unreached changes fail the sample. Plans require a bank and are excluded from --reactive-probe. Numerical GPU qualification remains pending.\nShared GPU requires coordinated admission. Synthetic builds are NOT-INFERENCE.");puts("--prompt-type KEY selects literal raw text from the bundled bench-data/prompts.yaml; --prompt-catalog YAML overrides it. No padding, Chat framing or generated extension is added. The catalog records mixed third-party licenses. This option applies to --suite core; the physical-ID corpus-walk-core reference is unchanged.");puts("--chat-file uses the server Chat parser and request conversion for non-streaming text/tool Chat and data-URL images with an admitted vision model. JSON n=2..8 uses the server core multi-choice admission with per-choice output witnesses; sampled choices require an explicit seed. --users, if supplied, must equal n. JSON max_tokens supplies --tg when omitted and must fit the configured generation ceiling; Chat sampling belongs in JSON. --model-id must match the Chat model field.");puts("--suite corpus-walk-core uses physical --tokens-file IDs, additive --ctx-start/--ctx-max/--step-incr, --ctx-alloc, --prefill-chunk and --gen-tokens through the production core. Defaults: C1, 2048..131072 step2048, TG128 ignoring EOS, one repetition, context=ctx-max+TG+1. --restore auto uses one temporary prompt checkpoint with a 1 GiB payload limit; oversized or unsupported state replays the old prefix. Capture and restore/replay are outside whole-owner PP/TG intervals and recorded separately (core-corpus-walk-v2). This is independent of --kv-cache-ram-mb and persistent cache policy. --restore replay forces replay. LIE_BENCH_SNAPSHOT_MAX_BYTES, LIE_BENCH_FORCE_SNAPSHOT and LIE_BENCH_DISABLE_SNAPSHOT control the temporary checkpoint only. --restore cold is the explicit full-prefix diagnostic; --restore cache retains the previous RAM-cache-dependent v1 route. --mtp uses the same checkpoint/replay path with complete predictor state. Historical direct corpus-walk-v2 receipts are unchanged.");return 0;}
+        if (!strcmp(argv[i], "--recover-reasoning-eos")) {
+            generation_policy.recover_reasoning_eos = true;
+            continue;
+        }
+        if (!strcmp(argv[i], "--recover-reasoning-draft-eos")) {
+            generation_policy.recover_reasoning_draft_eos = true;
+            continue;
+        }
+        if (!strcmp(argv[i], "--close-repeated-reasoning-object")) {
+            generation_policy.close_repeated_reasoning_object = true;
+            continue;
+        }
+        if (!strcmp(argv[i], "--require-reasoning-object")) {
+            generation_policy.require_reasoning_object = true;
+            continue;
+        }
+        if(!strcmp(argv[i],"--require-reasoning-answer")){generation_policy.require_reasoning_answer=true;continue;}
         if(!strcmp(argv[i],"--build-info")){build_info=true;continue;}
         if(!strcmp(argv[i],"--config-check")){config_check=true;continue;}
         if(!strcmp(argv[i],"--config-dir")||!strcmp(argv[i],"--profile")){if(++i==argc)goto usage;continue;}
@@ -846,6 +869,22 @@ int lie_core_bench_main(int argc,char **argv) {
         else if(!strcmp(key,"--prompt-file")){bit=8u;prompt_path=value;}
         else if(!strcmp(key,"--tokens-file")){bit=16u;tokens_path=value;}
         else if(!strcmp(key,"--chat-file")){bit=UINT64_C(1)<<46;chat_path=value;}
+        else if(!strcmp(key,"--reasoning-effort")){
+            bit=UINT64_C(1)<<55;
+            if(lie_reasoning_set_effort(&generation_policy.reasoning,value)!=LIE_OK)goto usage;
+        }
+        else if(!strcmp(key,"--reasoning-answer-reserve")){
+            bit=UINT64_C(1)<<60;
+            if(!lie_cli_uint(value,0,LIE_CORE_MAX_OUTPUT,&generation_policy.reasoning_answer_reserve))goto usage;
+        }
+        else if(!strcmp(key,"--reasoning-budget")){
+            bit=UINT64_C(1)<<56;
+            if(!lie_cli_set_reasoning_budget(&generation_policy.reasoning,value))goto usage;
+        }
+        else if(!strcmp(key,"--thinking")){
+            bit=UINT64_C(1)<<57;
+            if(!lie_cli_set_thinking(&generation_policy.reasoning,value))goto usage;
+        }
         else if(!strcmp(key,"--prompt-type")){bit=UINT64_C(1)<<51;if(!nb_prompt_key_valid(value))goto usage;prompt_type=value;}
         else if(!strcmp(key,"--prompt-catalog")){bit=UINT64_C(1)<<52;if(!*value)goto usage;prompt_catalog=value;}
         else if(!strcmp(key,"--model-id")){bit=UINT64_C(1)<<47;model_id=value;}
@@ -878,7 +917,7 @@ int lie_core_bench_main(int argc,char **argv) {
         else if(!strcmp(key,"--timeout-ms")){bit=2048u;if(!lie_cli_uint(value,1,86400000,&timeout))goto usage;}
         else if(!strcmp(key,"--progress-ms")){bit=134217728u;if(!lie_cli_uint(value,0,60000,&progress_ms)||(progress_ms&&progress_ms<100))goto usage;}
         else if(!strcmp(key,"--graphs")){bit=4096u;graphs=value;}
-        else if(!strcmp(key,"--kv-cache-ram-mb")){bit=8192u;if(!lie_cli_uint(value,0,1048576,&cache_mib))goto usage;}
+        else if(!strcmp(key,"--kv-cache-ram-mb")){bit=8192u;if(!lie_cache_ram_parse_mb(value,&cache_bytes))goto usage;}
         else if(!strcmp(key,"--restore")){bit=UINT64_C(1)<<54;
             if(strcmp(value,"auto")&&strcmp(value,"replay")&&strcmp(value,"cold")&&strcmp(value,"cache"))goto usage;
             walk_restore=value;}
@@ -893,6 +932,12 @@ int lie_core_bench_main(int argc,char **argv) {
         seen|=bit;
     }
     if(prefill.capacity_tokens&&chunk>prefill.capacity_tokens)goto usage;
+    /* Isolated no-cache functional/cold probes keep their declared contract;
+     * an explicit CLI/profile cache request is still validated and may refuse. */
+    if(cache_bytes==LIE_CACHE_RAM_AUTO&&!(seen&8192u)&&
+       !(model_config&&model_config->profile.kv_cache_ram_set)&&
+       (probe||(prefill_probe&&strcmp(prefill_probe,"ram"))||
+        (walk&&!strcmp(walk_restore,"cold"))))cache_bytes=0;
     if(walk){
         walk_auto=strcmp(walk_restore,"cold")&&strcmp(walk_restore,"cache");
         if(walk_auto){
@@ -917,12 +962,12 @@ int lie_core_bench_main(int argc,char **argv) {
             if(getenv("LIE_BENCH_FORCE_SNAPSHOT"))walk_checkpoint.limit=UINT64_MAX;
             if(!strcmp(walk_restore,"replay")||getenv("LIE_BENCH_DISABLE_SNAPSHOT"))walk_checkpoint.limit=0;
         }
-        if(!strcmp(walk_restore,"cold")&&(cache_mib||ssd.directory))goto usage;
-        if(!strcmp(walk_restore,"cache")&&!cache_mib)goto usage;
+        if(!strcmp(walk_restore,"cold")&&(cache_bytes||ssd.directory))goto usage;
+        if(!strcmp(walk_restore,"cache")&&!cache_bytes)goto usage;
         if(tg>=context||walk_start>walk_max||walk_max>context-tg||users!=1||
            warmups||repetitions!=1||!tokens_path||prompt_path||chat_path||prompt_type||prompt_catalog||
            probe||prefill_probe||encoder||image_path||plan_path||steering_supplied||
-           ssd.directory||(!walk_auto&&cache_mib&&!policy.enabled)||progress_ms||
+           ssd.directory||(!walk_auto&&cache_bytes&&!policy.enabled)||progress_ms||
            request.generation.temperature!=0||request.eos_policy!=LIE_EOS_IGNORE)
             goto usage;
         for(unsigned frontier=walk_start;;){
@@ -937,14 +982,14 @@ int lie_core_bench_main(int argc,char **argv) {
     if((prompt_path!=NULL)+(tokens_path!=NULL)+(chat_path!=NULL)+(prompt_type!=NULL)>1)goto usage;
     if(prompt_catalog&&!prompt_type)goto usage;
     if(request.eos_policy==LIE_EOS_IGNORE&&(encoder||image_path||probe||chat_path))goto usage;
-    if(probe&&(users!=2||warmups||repetitions!=1||cache_mib||ssd.directory||encoder||image_path||!tokens_path||tg<16||progress_ms))goto usage;
+    if(probe&&(users!=2||warmups||repetitions!=1||cache_bytes||ssd.directory||encoder||image_path||!tokens_path||tg<16||progress_ms))goto usage;
     if(prefill_probe){
         bool live=!strcmp(prefill_probe,"live"),disk=!strcmp(prefill_probe,"ssd");
         if(probe||warmups||repetitions!=1||encoder||image_path||!tokens_path||plan_path||steering_supplied||graphs||progress_ms||
            !prefill.capacity_tokens||prefill.capacity_tokens<=chunk||tg<32||request.generation.temperature!=0||
            request.generation.penalties.set!=0||request.generation.frequency_penalty!=0||request.generation.presence_penalty!=0||request.eos_policy!=LIE_EOS_IGNORE||
-           users!=(live?2u:1u)||(live&&(cache_mib||ssd.directory))||
-           (!live&&(disk?(cache_mib||!ssd.directory):(!cache_mib||ssd.directory))))goto usage;
+           users!=(live?2u:1u)||(live&&(cache_bytes||ssd.directory))||
+           (!live&&(disk?(cache_bytes||!ssd.directory):(!cache_bytes||ssd.directory))))goto usage;
     }
     if(image_path&&(!encoder||!*image_path||(!prompt_path&&!prompt_type)))goto usage;
     if(encoder&&!image_path&&!chat_path)goto usage;
@@ -953,7 +998,7 @@ int lie_core_bench_main(int argc,char **argv) {
     options.mtp_model_path=mtp;options.mtp_draft_tokens=mtp_drafts;
     options.chunk=chunk;options.max_active=users;options.rope_profile=rope_profile;
     options.live_session_cache=live_session_cache;
-    options.prefix_cache_bytes=(uint64_t)cache_mib*1024u*1024u;
+    options.prefix_cache_bytes=cache_bytes;
     options.ssd=ssd;options.cache_policy=policy;
     if(model_config){
         if(lie_model_config_resolve(model_config,&options,config_error,sizeof(config_error))){
@@ -1009,14 +1054,14 @@ int lie_core_bench_main(int argc,char **argv) {
         fprintf(stderr,"Prompt catalog: %s\n",catalog_error.message);goto usage;}
     json_object *identity=event("identity");text(identity,"schema","synapse-lie.core-bench.v1");
     text(identity,"suite",walk?"corpus-walk-core":"core");
-    if(walk){text(identity,"measurement_contract",walk_auto?"core-corpus-walk-v2":cache_mib?"core-corpus-walk-v1":"core-cold-corpus-walk-v1");
+    if(walk){text(identity,"measurement_contract",walk_auto?"core-corpus-walk-v2":cache_bytes?"core-corpus-walk-v1":"core-cold-corpus-walk-v1");
         if(walk_auto){
             text(identity,"temporary_checkpoint_policy",walk_checkpoint.limit?"snapshot-auto":"replay");
             number(identity,"temporary_checkpoint_max_payload_bytes",walk_checkpoint.limit);
             text(identity,"checkpoint_timing","capture and restore/replay excluded from new-suffix PP and TG; retained in job total and separate counters");
         }
         text(identity,"prefill_measurement",walk_auto?
-            "new physical tokens after temporary core checkpoint restore or untimed prefix replay":cache_mib?
+            "new physical tokens after temporary core checkpoint restore or untimed prefix replay":cache_bytes?
             "new physical tokens after exact core cache restore; per-point timing scope is explicit":
             "complete physical prefix from a fresh sequence at every point; no cross-request KV reuse");
         number(identity,"ctx_start",walk_start);number(identity,"ctx_max",walk_max);
@@ -1025,15 +1070,27 @@ int lie_core_bench_main(int argc,char **argv) {
     text(identity,"ownership",lie_backend_ownership());text(identity,"source_pin",lie_backend_source_pin());
     if(model_config&&model_config->profile.id)text(identity,"model_profile",model_config->profile.id);
     text(identity,"dense_sampling",lie_backend_dense_sampling());
-    text(identity,"loop_detection",loop_options.mode==LIE_LOOP_OFF?"off":loop_options.mode==LIE_LOOP_STOP?"stop":"report");
+    text(identity,"loop_detection",lie_loop_mode_name(loop_options.mode));
     number(identity,"loop_max_period",loop_options.max_period);number(identity,"loop_min_repeats",loop_options.min_repetitions);
     number(identity,"loop_min_tokens",loop_options.min_tokens);
-    const lie_reasoning_options *reasoning=chat_owned&&request.chat.reasoning.mode!=LIE_THINKING_DEFAULT?
-        &request.chat.reasoning:&generation_policy.reasoning;
-    text(identity,"reasoning_mode",reasoning->mode==LIE_THINKING_ON?"on":"off");
-    number(identity,"reasoning_effort",reasoning->effort);
-    number(identity,"reasoning_budget_tokens",reasoning->budget_tokens);
-    json_object_object_add(identity,"reasoning_discard_history",json_object_new_boolean(reasoning->discard_history));
+    lie_reasoning_options reasoning = chat_owned
+        ? lie_core_resolve_reasoning(&request, &generation_policy, NULL)
+        : generation_policy.reasoning;
+    text(identity,"reasoning_mode",reasoning.mode==LIE_THINKING_ON?"on":"off");
+    number(identity,"reasoning_effort",reasoning.effort);
+    json_object_object_add(identity, "recover_reasoning_eos",
+                           json_object_new_boolean(generation_policy.recover_reasoning_eos));
+    json_object_object_add(identity,"recover_reasoning_draft_eos",
+                           json_object_new_boolean(generation_policy.recover_reasoning_draft_eos));
+    json_object_object_add(identity,"close_repeated_reasoning_object",
+                           json_object_new_boolean(generation_policy.close_repeated_reasoning_object));
+    json_object_object_add(identity,"require_reasoning_object",
+                           json_object_new_boolean(generation_policy.require_reasoning_object));
+    json_object_object_add(identity,"require_reasoning_answer",
+                           json_object_new_boolean(generation_policy.require_reasoning_answer));
+    number(identity,"reasoning_budget_tokens",reasoning.budget_tokens);
+    number(identity,"reasoning_answer_reserve",generation_policy.reasoning_answer_reserve);
+    json_object_object_add(identity,"reasoning_discard_history",json_object_new_boolean(reasoning.discard_history));
     text(identity,"eos_policy",request.eos_policy==LIE_EOS_IGNORE?"ignore":"stop");
     json_object *generation=json_object_new_object();
     nb_real(generation,"temperature",request.generation.temperature);nb_real(generation,"top_p",request.generation.top_p);
@@ -1057,7 +1114,10 @@ int lie_core_bench_main(int argc,char **argv) {
     json_object_object_add(identity,"steering",directions);
     json_object_object_add(identity,"synthetic",json_object_new_boolean(lie_backend_is_synthetic()));
     text(identity,"scope","core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP");
-    text(identity,"cache_policy",ssd.directory?(cache_mib?"ram+ssd":"ssd"):(cache_mib?"ram":"off"));number(identity,"prefix_cache_bytes",(uint64_t)cache_mib*1024u*1024u);
+    text(identity,"cache_policy",ssd.directory?(cache_bytes?"ram+ssd":"ssd"):(cache_bytes?"ram":"off"));
+    text(identity,"cache_budget_mode",cache_bytes==LIE_CACHE_RAM_AUTO?"auto":cache_bytes?"explicit":"off");
+    if(cache_bytes==LIE_CACHE_RAM_AUTO)json_object_object_add(identity,"prefix_cache_bytes",NULL);
+    else number(identity,"prefix_cache_bytes",cache_bytes);
     json_object_object_add(identity,"live_session_cache",json_object_new_boolean(live_session_cache));
     text(identity,"cache_retention_policy",LIE_CACHE_UTILITY?"ds4-time-token-byte-utility-v1":"lru");
     json_object_object_add(identity,"checkpoint_compression",json_object_new_boolean(lie_state_compression_enabled()));
@@ -1197,7 +1257,7 @@ int lie_core_bench_main(int argc,char **argv) {
             walk_checkpoint.capture=point+1<walk_points;
             if(!sample_impl(core,&prefix,1,false,point,false,timeout,0,NULL,&walk_w[point],&result,f,error,
                             walk_auto?&walk_checkpoint:NULL))goto done;
-            unsigned expected_prefix=(walk_auto||cache_mib)?depth:0;
+            unsigned expected_prefix=(walk_auto||cache_bytes)?depth:0;
             uint64_t pp_ns=walk_auto?result.checkpoint_prefill_ns:result.prefill_ns;
             uint64_t tg_ns=walk_auto?result.checkpoint_decode_ns:result.decode_ns;
             if(!result.timing_valid||result.cached_tokens+result.checkpoint_replayed_tokens!=expected_prefix||

@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "actual_compiler_IR_sha256": "af6f1d963510c5a7de25fcc906a10eeace2262544e382fb7376f3a66ff0f6d2d",
+  "preoptimization_IR": true,
+  "explicit_saved_IR_pointer_chain_verified": true,
+  "first_kernel_argument_weights": true,
+  "activation_argument_not_hint_target": true,
+  "non_temporal_load_types": [
+    "i32",
+    "i16"
+  ],
+  "alignment": 2,
+  "helper_call_counts": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "source_inverse_two_edits_exact": true,
+  "complete_machine_bytes": 1032,
+  "only_machine_differences": [
+    {
+      "offset": 176,
+      "parent": "DC560002",
+      "candidate": "DC56A002",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 184,
+      "parent": "DC560222",
+      "candidate": "DC56A222",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 192,
+      "parent": "DC560442",
+      "candidate": "DC56A442",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 200,
+      "parent": "DC560662",
+      "candidate": "DC56A662",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 208,
+      "parent": "DC820000",
+      "candidate": "DC82A000",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 216,
+      "parent": "DC8E0220",
+      "candidate": "DC8EA220",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 224,
+      "parent": "DC820440",
+      "candidate": "DC82A440",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 232,
+      "parent": "DC8E0660",
+      "candidate": "DC8EA660",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 240,
+      "parent": "DC820880",
+      "candidate": "DC82A880",
+      "xor": "0000A000"
+    },
+    {
+      "offset": 292,
+      "parent": "DC560882",
+      "candidate": "DC56A882",
+      "xor": "0000A000"
+    }
+  ],
+  "machine_delta_only_cache_bits": true,
+  "numerical_recompiled": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "artifact_hashes": {
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/IR/module-002.ll": "af6f1d963510c5a7de25fcc906a10eeace2262544e382fb7376f3a66ff0f6d2d",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/control-images/co00.hsaco": "a531692dbdb635a827c7893a0d61fa0c77589f8407efe268b0e4d91c5cda0b5f",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/candidate-images/co00.hsaco": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/post-review/IR-weight-domain-excerpt.txt": "eee3590ac89fb214f1daf28a253b383298ce441eb667469fa03105b89c6cb275"
+  },
+  "original_local_record_failure": "Absolute-relative path label mismatch after all proof assertions; original excerpt preserved; record assembled with relative labels."
+}

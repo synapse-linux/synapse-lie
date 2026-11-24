@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "scope": "R614 private SSM original F16 input buffer-address preparation",
+  "passed": true,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "hypothesis": "Only address delivery of original F16 activation vectors changes:flat64bit pointers to typed buffer32bit offsets. Selected A buffer-mode2,all values,tiling,prefetch order,WMMA/F32 math,convolution/history/tails remain.",
+  "object": {
+    "path": "build/q2-ssm-input-buffer-r614/CMakeFiles/ssm_input_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-probe.hip.o",
+    "sha256": "d82f1e3f9a64d899daf4ecf5f9bc5e3585b7eddaf1fbbeb1c5020832dee10606"
+  },
+  "candidate_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/candidate-images-final/co00.hsaco",
+    "sha256": "0e754a5c28f8cc0af860032b0d55433a76d4ea8f34cc88fdad6a5a18fef93c5a"
+  },
+  "parent_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/selected-static-images/co01.hsaco",
+    "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512"
+  },
+  "canonical_projection": {
+    "canonical_body_unchanged": true,
+    "reverse_projection_exact": true,
+    "canonical_sha256": "e087be4cee4d4d0e01545733c721c329b29c7f530f82511c2afcbbb6b0b69853",
+    "generated_sha256": "32b0d0d28b8ebea70c0c58d9bacb8b4698e3d5691c70c4d5fc805e767c0e5b80",
+    "composition": {
+      "canonical_sha256": "e087be4cee4d4d0e01545733c721c329b29c7f530f82511c2afcbbb6b0b69853",
+      "edits": [
+        "Add typed resource and32bit token offsets",
+        "Replace B vector global load only"
+      ],
+      "reverse_projection_exact": true,
+      "no_persistent_source_copy": true
+    }
+  },
+  "CPU_CTests": 5,
+  "CPU_contracts": [
+    {
+      "GPU_used": false,
+      "matched_entries": 2,
+      "valid_shape_alignment_arms": 128,
+      "pre_enqueue_refusals": 6400,
+      "sticky_failure_checks": 256,
+      "explicit_kernel_arguments": 12,
+      "kernarg_bytes": 160
+    },
+    {
+      "GPU_used": false,
+      "coordinate_loads": 6062080,
+      "exact_original_live_vectors": 5918720,
+      "masked_tail_vectors": 143360,
+      "invalid_coordinates_refused": 440,
+      "input_transport_bits": 16,
+      "precision_conversion": false
+    }
+  ],
+  "ASan_UBSan_LSan": true,
+  "wrong_HIP_envelopes_refused": 4,
+  "invalid_HIP_actual_exits": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "native_GPU_functions_unchanged": 25,
+  "full_native_metadata_unchanged": true,
+  "kernarg_bytes": 160,
+  "resources": {
+    "parent": {
+      "used_VGPR": 211,
+      "reserved_VGPR": 248,
+      "SGPR": 23,
+      "LDS": 49152,
+      "scratch": 0,
+      "static_packets": 3868,
+      "operations": {
+        "buffer_load_b128": 8,
+        "global_load_b128": 136,
+        "buffer_load_u16": 4,
+        "s_barrier": 2
+      }
+    },
+    "candidate": {
+      "used_VGPR": 210,
+      "reserved_VGPR": 248,
+      "SGPR": 26,
+      "LDS": 49152,
+      "scratch": 0,
+      "static_packets": 3865,
+      "operations": {
+        "buffer_load_b128": 16,
+        "global_load_b128": 128,
+        "buffer_load_u16": 4,
+        "s_barrier": 2
+      }
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "e087be4cee4d4d0e01545733c721c329b29c7f530f82511c2afcbbb6b0b69853",
+    "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "tools/qualification/ssm-input-buffer-probe.hip": "05a98ea6426880914cec8aec605f9e4ae5e212d573fec5253c2ecb01fb5a6f79",
+    "tools/qualification/ssm-input-buffer-probe.h": "759668bf059671130364a8458236613c2b222c75e0ef5257eb1a63bdf5f687c7",
+    "tools/qualification/ssm-input-buffer-entry.inc": "84d37f164c0063f2be1b6a3333dea6e6523f1f1469712ad0629c9efde1835b1e",
+    "tools/qualification/ssm-input-buffer-offset.h": "f1ba0f0f65ffd6b38e26533890e07eaaf91aaf0ade152ee2f1b483d9aed14652",
+    "tools/qualification/ssm-input-buffer-load.hpp": "67dde492d4afa197d6ce11e48f68f961d2c69eca037078dc968048bae1a64d5d",
+    "tools/qualification/ssm-input-buffer-compose.py": "5c39d457477480c5e88061f65ee65f96e71b30b47fda01b996254011a9ca89aa",
+    "tools/qualification/test-ssm-input-buffer-compose.py": "571d82739f623ba55a5a1d4402743cc6f8fd21e5e1f61d15eae64c31e4fc799e",
+    "tools/qualification/test-ssm-input-buffer-entry.cpp": "a68b0d00015362feb95c19d2dc0417a9fe6af41e9153df3161bb1a3e8448ff5d",
+    "tools/qualification/test-ssm-input-buffer-layout.cpp": "a0cdc6523d76c5dcc35161aebb57de9bdddf7e54d998322ed830fb45d402ea41",
+    "tools/qualification/ssm_input_buffer/CMakeLists.txt": "110cc524c75dafff4c72ad8f62fd52eddfc216fca40d6ce2635d451c238f50c9",
+    "tools/qualification/ssm-input-buffer-audit.py": "f6ed8c8bd972d8988cd849fdfb0185a3d16e6a7808221e5a6cddddecf96ce7ea",
+    "tools/qualification/test-ssm-input-buffer-guards.py": "686f1cf35d356602af9f9b11d4e0f4e65736f618f1e3272bac2c0e75c9918c43",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a"
+  },
+  "instruction_payload_bytes": {
+    "original_Q8_storage": 44564480,
+    "original_F16_input": 10485760,
+    "weight_instruction_payload_both": 713031680,
+    "activation_instruction_payload_both": 671088640,
+    "additional_global_memory": 0,
+    "physical_DRAM_traffic_measured": false
+  },
+  "source_provenance": {
+    "license": "MIT",
+    "canonical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+    "official_Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source_owner": "Single canonical projection body; generated private two-edit include exists only in build directory",
+    "parent": "Selected R584 buffer-mode2 native SSM as saved in R606; R609 coefficient reuse is not enabled here"
+  },
+  "actual_device_and_CPU_coordinate_helpers_shared": true,
+  "GPU_input_coherence_and_graph_replay_unqualified": true,
+  "local_CPU_peak_C": 80.75,
+  "evidence": {
+    "build": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-result.json",
+      "sha256": "18e40d1d5a8d2ba5743f763501e36543ab5b37e7487a411c0b5685f59c450d85"
+    },
+    "audit": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/ISA-audit-final.json",
+      "sha256": "e16404a3f4f8e6d09d821776f61a614c526c7ced5298cad4a0ed5a4d0ce8dadf"
+    },
+    "guards": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-tests-final.json",
+      "sha256": "f464522ca0d43af81996fb80eca3b4ef7497fbbe08676ec28144c5f0e993f8f6"
+    },
+    "CTest": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-CTest.log",
+      "sha256": "2ff77f1cba9190922378df9648ef45ac02cd1deba2a88c8ea9e47fbc1a069df9"
+    },
+    "commands": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-commands.json",
+      "sha256": "aee6da3c5d3f345b27e1369ab55bc2c19740c85a60235615279d95b4195b42af"
+    },
+    "shared_coordinates": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/share-coordinate-helpers.json",
+      "sha256": "d167a7ccae91279fb4ad25da138744aef236e7f24064d3fd0b0815ae70e19b33"
+    }
+  },
+  "thermal_evidence": {
+    "build": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/result.json",
+      "sha256": "dccc918db3f0d789bcf421578fecdb40d9cabe166d88d7e10ac74942b262bb3f"
+    },
+    "final-build": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/result.json",
+      "sha256": "bc879ee1581c59837b13197005b9b2d43883ef1ad2ce9fe3bcb0a6dc2b3bde1b"
+    },
+    "final-audit": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/result.json",
+      "sha256": "04ad25d4c102fb477be972663951bc317c887528fb7a08043418f7a6333f9f0e"
+    },
+    "final-guards": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/result.json",
+      "sha256": "273d18faab6908e857079ceb27ef64334df45b0b09a5bcefbfde1e3d5cbfb941"
+    }
+  },
+  "R612_frozen_sources": {
+    "source_sha256": {
+      "count": 7,
+      "all_exact": true
+    },
+    "analysis_source_sha256": {
+      "count": 17,
+      "all_exact": true
+    }
+  },
+  "R612_observation": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/observation-20261030T120624972243Z.json",
+    "sha256": "1f2fee5ab68f77e7ee7dcedeb3bc9b034a00894a48d25d208ad51526ce6928a4"
+  },
+  "R612_plan": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/window-plan.json",
+    "sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86"
+  },
+  "R612_completed_commands": [
+    "profile-control-262144",
+    "profile-candidate-262144",
+    "control-warmup",
+    "candidate-warmup"
+  ],
+  "R612_current_case": "control-a",
+  "pending": [
+    "Complete and strongly close existing R612 long GPU comparison, collect/hash/exact saved CPU review and publish all samples",
+    "Link the immutable R614 numerical object into the complete SSM qualifier",
+    "Freeze and run separate full-array/FP64/history/tail/changed-input and coefficient/graph/loaded-image GPU gates",
+    "Measure complete-operator time with both orders before any model or normal-default admission"
+  ],
+  "future_grant": false
+}

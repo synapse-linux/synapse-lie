@@ -1,0 +1,117 @@
+{
+  "source_commit": "9496c321f0eb245d36c7dac254813055b52d0cbc",
+  "evidence_directory": "evidence/mini-reasoning-history-server-20261121",
+  "scope": "CPU replay of original medium Mini inputs and GPU-masked server checks",
+  "server_sha256": "ff4f5c6155817bdedc2d9f1a79926f65d5111a0645b5fd4af2fdab9fb90f6049",
+  "original_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "retained_provider_archives_matching_original": 6,
+  "elf": {
+    "original_needed": 21,
+    "same_needed_in_order": true,
+    "original_undefined_dynamic_symbols": 475,
+    "candidate_undefined_dynamic_symbols": 475,
+    "added_imports": [],
+    "removed_imports": []
+  },
+  "masked_server_profile_checks": 3,
+  "tasks_with_recorded_requests": 15,
+  "prompt_counts": {
+    "requests": 230,
+    "physical": 4312167,
+    "discard_physical": 4302063,
+    "identical": 15,
+    "historical_empty_frames": 2526
+  },
+  "removed_physical_prompt_tokens": 10104,
+  "unchanged_inputs_are_first_turns": true,
+  "validation_method": "Native C17 parse, profile resolution, literal spans and tokenization on both settings. Compare every ID against collected original prompts and the independently verified GGUF-template frame removal. Common restore is chunk-aligned and uses only IDs identical in both arms.",
+  "tokenizer_fixture_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+  "release_server_profile_default": "preserve",
+  "empty_turns": {
+    "nginx": {
+      "turn": 3,
+      "request_sha256": "523b4f70ef2cb5b9cbb0347cbe94eda3b32266c858a09bca9f224627b503f077",
+      "original_reasoning_tokens": 40,
+      "matched_prefix_tokens": 1198,
+      "original_cached_tokens": 4096,
+      "common_restore_tokens": 0,
+      "removed_tokens": 8,
+      "arms": {
+        "preserve": {
+          "prompt_tokens": 5843,
+          "prompt_ids_sha256": "31fa7497e0d0f6c7e24f46d74858e31c1f65455283f7b40c108264baf929e51f",
+          "case_sha256": "f399a3862d6345a213a4487a85eb8e04f224dc27e2e2d3d3bc3e31901dd4c033"
+        },
+        "discard": {
+          "prompt_tokens": 5835,
+          "prompt_ids_sha256": "a16a8d80c6b1d1f6e129681e2ad64d5bbb5b9deb3a24c918f4daa48971ed3143",
+          "case_sha256": "61441fca8a22f697397bddf8233ea768080b741219d41feb4134b3f14041e6aa"
+        }
+      }
+    },
+    "sqlite": {
+      "turn": 8,
+      "request_sha256": "aebc2ccfac319b321e5588fa99c2197a475de14939fc603449bb353f3aeee8bb",
+      "original_reasoning_tokens": 192,
+      "matched_prefix_tokens": 802,
+      "original_cached_tokens": 2048,
+      "common_restore_tokens": 0,
+      "removed_tokens": 28,
+      "arms": {
+        "preserve": {
+          "prompt_tokens": 5176,
+          "prompt_ids_sha256": "6ae1f94176b89f9553351d1504733a1582be027bdee2159b6e1163abfdf96603",
+          "case_sha256": "30560dd3b318e84ef2edcec55194b507c6c963ade6fa898bdc50111aa0fda40b"
+        },
+        "discard": {
+          "prompt_tokens": 5148,
+          "prompt_ids_sha256": "6ca11339492cb530c4708f38665d6628089b30e0d1f6c6c3817807a7d327cd0c",
+          "case_sha256": "1c431c7bfaeb9b6ebcf1f0aa5eac791fa32ff95bb6aff664d1f592de5698680b"
+        }
+      }
+    },
+    "cython": {
+      "turn": 36,
+      "request_sha256": "20cf758c110ead27d75e1fcc386f6c5950da3ce7b130a30f9e8583cd77b4bc6a",
+      "original_reasoning_tokens": 62,
+      "matched_prefix_tokens": 1159,
+      "original_cached_tokens": 43008,
+      "common_restore_tokens": 0,
+      "removed_tokens": 140,
+      "arms": {
+        "preserve": {
+          "prompt_tokens": 44664,
+          "prompt_ids_sha256": "2c77292f95981c1285673113b376634242f231f7eebaac1b0f500f50f20881d5",
+          "case_sha256": "a774fa37f979d7e453e61f585a672836eff26b5765930dc71764ce84dac716d4"
+        },
+        "discard": {
+          "prompt_tokens": 44524,
+          "prompt_ids_sha256": "9b3475b5836d37e6441cae87c2a1e9a422ab4f822c82b7ce6ba958d6284a6dca",
+          "case_sha256": "f0336b045a267ef5cc0bf25656ff028078eaeeb543e66541af6900097596bd4d"
+        }
+      }
+    }
+  },
+  "comparison": {
+    "chunk": 2048,
+    "restore_tokens_each_arm": 0,
+    "seed": 42,
+    "paired_input_only_difference": "prompt_ids",
+    "masked_check_input_successes": 6,
+    "diagnostic_client_sha256": "be82616a198609776ca6e4e12de1b9e89a25ef7788e6aa4e845a635c39cf87de"
+  },
+  "original_weight_requests": 0,
+  "scored_trials": 0,
+  "effect_on_empty_replies": null,
+  "measured_timing_effect": null,
+  "local_sha256": {
+    "build.py": "0a9afb21c372fe65f56c4bafa6f73180b331708c0dcdb1b1671ff52997d91ce9",
+    "prompt.c": "3f780c382070fa3beeab9f28f71eb5d232d826e888e4de033e5a354059eaf124",
+    "audit.py": "41d722c7d91e6f100eea6eb3e0272beff396e1fdeb28e70e638566d23afb3877",
+    "prompt-review.json": "414f1df34a71763b847e192c0f991bca8f540386b7b5efdaf861b23c4b6ed8a1",
+    "result.json": "91e00fbd850a4ec21094df68c5ac7721ef937111537a899ad6a7649943341747",
+    "masked-input-review.json": "324d9b3cbf043f52e9a821b1d74dec550dc631fee0927bc0f8eb1d2704e44b4e",
+    "thermal/result.json": "2d91f0e81fb38072d4fac7f31564eaaa066c47e14ea7a993c7fe9a9c46496e78",
+    "thermal-prompt/result.json": "a9200aef7cef4fcd82f85f36d877be96a26847831caa48f363ff8eed3bd19deb"
+  }
+}

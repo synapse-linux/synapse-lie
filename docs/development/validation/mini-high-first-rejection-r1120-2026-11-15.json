@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.mini-high-first-rejection-report.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "scope": "One retired response in the still-active first original task; no task verdict or quality correction",
+  "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "break-filter-js-from-html",
+  "original_reply_ordinal": 5,
+  "reasoning_tokens": 10115,
+  "output_tokens": 10964,
+  "native_finish": "natural_stop",
+  "original_parser_category": "NO_JSON_OBJECT",
+  "original_parser_replayed": true,
+  "physical_generated_answer_equals_native_rejected_message": true,
+  "physical_generated_reasoning_equals_native_reasoning": true,
+  "answer_structure_only": {
+    "answer_bytes": 3042,
+    "reasoning_bytes": 40065,
+    "starts_object": true,
+    "ends_object": true,
+    "starts_markdown_fence": false,
+    "ends_markdown_fence": false,
+    "open_braces": 6,
+    "close_braces": 6,
+    "quoted_required_field_presence": {
+      "analysis": true,
+      "plan": true,
+      "commands": true
+    }
+  },
+  "independent_whole_answer_JSON": {
+    "valid": false,
+    "category": "EXPECTED_COLON_DELIMITER",
+    "error_offset": 3016,
+    "document_characters": 3038,
+    "characters_after_error": 22
+  },
+  "HTTP_or_UTF8_boundary_corruption_observed": false,
+  "actual_selected_terminal_capture_replay_pending": true,
+  "sampler_or_neural_state_cause_proven": false,
+  "quality_fix_proven": false,
+  "provisional_until_final_inventory": true,
+  "actual_HOST_exit_code": 0,
+  "peak_HOST_CPU_C": 87.25,
+  "original_parser_agent_or_task_changed": false,
+  "original_task_retried": false,
+  "new_GPU_or_model_forward": false,
+  "initial_local_classifier_failure": {
+    "actual_exit_code": 1,
+    "reason": "A CPU whitelist omitted the standard expected-colon delimiter category; original output unchanged",
+    "retained": true
+  },
+  "source_sha256": {
+    "evidence/mini-high-first-rejection-20261115-r1120/binding.json": "99e206c3a40f2bac8e8a9626834574c4d8b60955881e0fba8243b10469446357",
+    "evidence/mini-high-first-rejection-20261115-r1120/result.json": "2843493cd7c1f3d148f738f924c3127100cd99ce20b842537535e4b45b9ba087",
+    "evidence/mini-high-first-rejection-20261115-r1120/collect-retired-rejection.py": "a87c30fb6f965e178d0d1d72235c0b465fd36a605a32e9ef19325f5fc4ba85e7",
+    "evidence/mini-high-first-rejection-20261115-r1120/check-physical-boundary.py": "5ae58b0b50869e7908ee0d45a8ca2a217681f96e68b852a22f0b1f9e596c1bc3",
+    "evidence/mini-high-first-rejection-20261115-r1120/HOST-boundary/result.json": "2eda7b5f10a211e95a5c6dce7e8fab27bec03c6491f0147f9ebcf639afc58583",
+    "evidence/mini-high-first-rejection-20261115-r1120/syntax-category.json": "d7ce6b449f8e83dc1e22e4561235b0ca831b7d5e5f1fcfe3f6428bc23312d2f7",
+    "evidence/mini-high-first-rejection-20261115-r1120/independent-whole-answer-json.json": "ccee444dab032fb1616f27f632ac203738b15e5f7dd2c620abe756fd16f583b6",
+    "evidence/mini-high-first-rejection-20261115-r1120/initial-syntax-category-refusal.json": "1ad6acc0908efd78f998b1fc35322451af41b8b37f6d8cdaa71a1108aeb35f22"
+  },
+  "limits": [
+    "The malformed response is already present in physical generation; its existence does not establish why the model selected these tokens.",
+    "High/xhigh has not eliminated all format errors; the entire first task and 19-task suite remain pending.",
+    "Natural-stop metadata is not a replay of the actual selected stop logits/history/RNG; final selected capture and writer closure remain required.",
+    "Copied retired witnesses and the native turn must reconcile with final strong inventory after release.",
+    "No original parser repair, response repair, EOS mask, numeric cap, neural-kernel change, task retry or old-score change is applied."
+  ]
+}

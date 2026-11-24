@@ -129,6 +129,35 @@ static void held_loan_and_cancel(void) {
   info = retired(a); assert(info.output_tokens == 24);
   lie_job_release(a); lie_job_release(b); stop(c);
 }
+
+/* A provider may legitimately publish only its seed token in the first burst.
+ * Hold that token's consumer loan until the owner has selected the next
+ * executor budget. This observes dispatch clipping, not just initial demand.
+ * The synthetic executor does not establish a model-quality consequence. */
+static void short_first_burst(const char *mode) {
+  assert(setenv("LIE_CORE_MTP_CREDIT_BURSTS", mode, 1) == 0);
+  fake_mtp_short_first_burst(true);
+  lie_core *c = create(":fixture:");
+  lie_core_request r = request();
+  lie_job *job = NULL;
+  fake_barrier_arm_phase(FAKE_MTP_SECOND_BURST);
+  assert(lie_core_submit(c, &r, &job) == LIE_OK);
+  lie_flow_event held = next(job);
+  assert(held.end == LIE_FLOW_ACTIVE && held.tokens == 1);
+  fake_barrier_wait();
+  const unsigned expected = LIE_TEST_MTP_CREDIT_WINDOW && strcmp(mode, "2") == 0 ? 8 : 7;
+  assert(fake_mtp_second_burst_limit() == expected);
+  /* Cancelling while this second budget is reserved must preserve the one
+   * already accepted token and release the outstanding consumer loan. */
+  lie_job_cancel(job);
+  assert(lie_flow_release(lie_job_flow(job), held.ticket) == LIE_FLOW_OK);
+  fake_barrier_release();
+  assert(next(job).end == LIE_FLOW_CANCELLED);
+  assert(retired(job).output_tokens == 1);
+  lie_job_release(job);
+  stop(c);
+  fake_mtp_short_first_burst(false);
+}
 int main(void) {
   for (const char **p = (const char *[]) {":fixture:", ":wide-fixture:", NULL}; *p; ++p) {
     size_t legacy = initial("1", *p, 0);
@@ -138,6 +167,8 @@ int main(void) {
   for (unsigned fallback = 0; fallback < 4; ++fallback) initial("2", NULL, fallback);
   for (unsigned fallback = 1; fallback < 4; ++fallback) initial("2", ":fixture:", fallback);
   held_loan_and_cancel();
+  short_first_burst("1");
+  short_first_burst("2");
   assert(unsetenv("LIE_CORE_MTP_CREDIT_BURSTS") == 0);
   return 0;
 }

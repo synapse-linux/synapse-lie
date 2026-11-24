@@ -60,8 +60,24 @@ void lie_model_config_apply(const lie_model_config *config,
         core->cache_policy.enabled = false;
     if (profile->max_output_tokens_set && generation)
         generation->max_output_tokens = profile->max_output_tokens;
+    if (profile->recover_reasoning_eos_set && generation)
+        generation->recover_reasoning_eos = profile->recover_reasoning_eos;
+    if (profile->recover_reasoning_draft_eos_set && generation)
+        generation->recover_reasoning_draft_eos = profile->recover_reasoning_draft_eos;
+    if (profile->close_repeated_reasoning_object_set && generation)
+        generation->close_repeated_reasoning_object = profile->close_repeated_reasoning_object;
+    if (profile->require_reasoning_object_set && generation)
+        generation->require_reasoning_object = profile->require_reasoning_object;
+    if (profile->reasoning_answer_reserve_set && generation)
+        generation->reasoning_answer_reserve = profile->reasoning_answer_reserve;
+    if (profile->require_reasoning_answer_set && generation)
+        generation->require_reasoning_answer = profile->require_reasoning_answer;
     if (profile->thinking_mode_set && generation)
         generation->reasoning.mode = (lie_thinking_mode)profile->thinking_mode;
+    if (profile->reasoning_effort_set && generation)
+        generation->reasoning.effort = profile->reasoning_effort;
+    if (profile->preserve_thinking_set && generation)
+        generation->reasoning.discard_history = !profile->preserve_thinking;
     if (profile->reasoning_budget_set && generation) {
         generation->reasoning.budget_tokens = (uint32_t)profile->reasoning_budget;
         generation->reasoning.budget_set = true;

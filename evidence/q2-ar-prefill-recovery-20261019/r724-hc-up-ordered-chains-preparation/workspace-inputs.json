@@ -1,0 +1,58 @@
+{
+  "fixture.o": {
+    "bytes": 1535240,
+    "sha256": "7289d877a86db966543f932428ab44d7f9609b9a73e0510bc22d1099555ebd0f"
+  },
+  "entry.o": {
+    "bytes": 8896,
+    "sha256": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8"
+  },
+  "capture.o": {
+    "bytes": 717040,
+    "sha256": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45"
+  },
+  "native.o": {
+    "bytes": 26304,
+    "sha256": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280"
+  },
+  "probe.hip": {
+    "bytes": 2890,
+    "sha256": "5d463f823969a47c73627bddc481e6fc6f1edec30aa1a720919ef4ed77fd6e21"
+  },
+  "scalar.hpp": {
+    "bytes": 2490,
+    "sha256": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51"
+  },
+  "hc-up-subwave-map.h": {
+    "bytes": 1918,
+    "sha256": "b93c43157749bd66bdc5d430c39702900e15e906df3d67161d97703da63d0549"
+  },
+  "hc-up-subwave-candidate.inc": {
+    "bytes": 3980,
+    "sha256": "ae8f391263bb50fb94ddec951375614987e217c1bc5ae59d5a185e115a4b77e7"
+  },
+  "hc-up-scalar-parent.inc": {
+    "bytes": 3582,
+    "sha256": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0"
+  },
+  "hip_codeobjects.py": {
+    "bytes": 5098,
+    "sha256": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9"
+  },
+  "amdgpu_function_isa.py": {
+    "bytes": 4427,
+    "sha256": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d"
+  },
+  "audit-ordered.py": {
+    "bytes": 3352,
+    "sha256": "ec927ab34efa0ca408975f91b2e71e527ac401caa45b46010661fced62dc1fac"
+  },
+  "build-ordered.py": {
+    "bytes": 2943,
+    "sha256": "6e8368c9360c3f6652633de22502da7218620d9ee1897b1abda775a3099be47c"
+  },
+  "contract.json": {
+    "bytes": 1892,
+    "sha256": "3e60bfd6b0232348429472ba36eee27cf15299576e74885b85ab7cd078c6b16a"
+  }
+}

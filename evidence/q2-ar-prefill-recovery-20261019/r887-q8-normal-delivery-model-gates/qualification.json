@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "plan_sha256": "04bf6f4ae471bc564d1c08376ac83fa26e4032537bc7000fa39950b387e5e155",
+  "actual_normal_binary_sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+  "actual_AR_hint_GPU_calls": 192,
+  "actual_AR_eager_and_graph_API": true,
+  "exact_graph_node_membership_verified": false,
+  "actual_MTP_hint_calls": 0,
+  "actual_MTP_positive_drafts": true,
+  "complete_bound_images": 39,
+  "host_counts_are_not_GPU_replays": true,
+  "cases": [
+    {
+      "case": "profile-normal-ar-8192",
+      "mtp": false,
+      "host_dispatch_counts": {
+        "ssm.input.stack": 72,
+        "attn.qkv.stack": 24
+      },
+      "output_tokens": 4,
+      "mtp_drafted_tokens": 0,
+      "mtp_accepted_tokens": 0,
+      "cached_tokens": 0,
+      "prefill_calls": 4,
+      "decode_calls": 4,
+      "bound_images": {
+        "parent": {
+          "source_role": "native",
+          "bytes": 1245528,
+          "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+        },
+        "candidate": {
+          "source_role": "hint",
+          "bytes": 57344,
+          "sha256": "b6a92336ff5b537d3b466f81e13761ffa1ae273b330e613466ef4f4d48cb6e50"
+        }
+      },
+      "actual_model_exit_code": 0
+    },
+    {
+      "case": "profile-normal-mtp-8192",
+      "mtp": true,
+      "host_dispatch_counts": {
+        "ssm.input.stack": 72,
+        "attn.qkv.stack": 28
+      },
+      "output_tokens": 4,
+      "mtp_drafted_tokens": 4,
+      "mtp_accepted_tokens": 2,
+      "cached_tokens": 0,
+      "prefill_calls": 4,
+      "decode_calls": 2,
+      "bound_images": {
+        "parent": {
+          "source_role": "native",
+          "bytes": 1245528,
+          "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+        },
+        "candidate": {
+          "source_role": "native",
+          "bytes": 1245528,
+          "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+        }
+      },
+      "actual_model_exit_code": 0
+    }
+  ],
+  "sensor_peaks_mc": {
+    "amdgpu/temp1_input": 80000,
+    "k10temp/temp1_input": 89250
+  },
+  "actual_independent_review_sha256": "350a62228daa1b61f093f900fea7cfc81ca9f4674e555a87b33e72f439e9ed4b",
+  "strong_sha256": "e8b18703f7b65fc8fdd3e7ff93b1856f2b8cdcd9e64918d9b44870d22561af55",
+  "release_sha256": "539737f5010459eaa31a983c8f9b584aa140799140bd051c9dcca5fb8afaf413",
+  "released_at": "2026-11-08T00:54:36.283843+00:00",
+  "external_passed": true,
+  "artifact_hashes_verified": 221,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_artifact_promoted": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

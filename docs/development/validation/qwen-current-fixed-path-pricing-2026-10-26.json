@@ -1,0 +1,228 @@
+{
+  "schema": "synapse-lie.current-fixed-path-logical-pricing.v1",
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "model_read": false,
+  "model_hash": false,
+  "normal_default_changed": false,
+  "stored_catalog_sha256": "ce74537640dadb356db354957d180db43d745b9b756d7afcc2a90675a43277bb",
+  "stored_catalog_header_sha256": "d536904a508ba32bab46c137e02e4e8312f50ccb1955150c91c3a8ebe76a0579",
+  "historical_catalog_identity": "Retained original tensor metadata; no new current-file payload or tensor-header read. Runtime C17shape/storage guards and actual current diagnostic call counts crosschecked.",
+  "source_run": "lie-q2-iq2-feature-context256k-20261026-r396",
+  "source_qualification_still_failed": true,
+  "current_private_binary_sha256": "e32be61d991e3f50384a27ae2f306efd9c05ba6dfaaa07aee75353fa86ab6c98",
+  "HC_family_kernel_ns": 308158385,
+  "HC_matrix_kernel_ns": 173496394,
+  "HC_remaining_combine_norm_prepare_kernel_ns": 134661991,
+  "measured_DRAM_bytes": null,
+  "physical_bandwidth_ceiling": null,
+  "fused_activation_and_epilogue_traffic_priced": false,
+  "performance_gain_claim": false,
+  "MTP_optimization_paused": true,
+  "original_precision_gate_open": true,
+  "next_HC_down_hypothesis": {
+    "status": "source-derived only, not built/selected/admitted/tested",
+    "axis": "Wider token tile with the original F16/K16/SiLU/publication contract",
+    "native": {
+      "BM": 64,
+      "BN": 32,
+      "BK": 256,
+      "WTM": 16,
+      "WTN": 16,
+      "threads": 256,
+      "waves": 8,
+      "NBUF": 1,
+      "CTAs_per_operator": 320,
+      "K_stages": 40,
+      "dynamic_barriers_per_CTA": 81,
+      "total_CTA_barriers_per_operator": 25920,
+      "source_static_LDS_bytes": 50688,
+      "A_prefetch_uint4_per_thread": 8,
+      "B_prefetch_uint4_per_thread": 4,
+      "accumulator_float_values_per_thread_per_chain": 8,
+      "requested_weight_vector_bytes": 419430400,
+      "requested_input_vector_bytes": 209715200,
+      "requested_operand_vector_bytes": 629145600,
+      "unique_weight_bytes": 6553600,
+      "unique_input_bytes": 41943040
+    },
+    "generality_matched_BK128_control": {
+      "BM": 64,
+      "BN": 32,
+      "BK": 128,
+      "WTM": 16,
+      "WTN": 16,
+      "threads": 256,
+      "waves": 8,
+      "NBUF": 1,
+      "CTAs_per_operator": 320,
+      "K_stages": 80,
+      "dynamic_barriers_per_CTA": 161,
+      "total_CTA_barriers_per_operator": 51520,
+      "source_static_LDS_bytes": 26112,
+      "A_prefetch_uint4_per_thread": 4,
+      "B_prefetch_uint4_per_thread": 2,
+      "accumulator_float_values_per_thread_per_chain": 8,
+      "requested_weight_vector_bytes": 419430400,
+      "requested_input_vector_bytes": 209715200,
+      "requested_operand_vector_bytes": 629145600,
+      "unique_weight_bytes": 6553600,
+      "unique_input_bytes": 41943040
+    },
+    "candidate": {
+      "BM": 64,
+      "BN": 64,
+      "BK": 128,
+      "WTM": 16,
+      "WTN": 32,
+      "threads": 256,
+      "waves": 8,
+      "NBUF": 1,
+      "CTAs_per_operator": 160,
+      "K_stages": 80,
+      "dynamic_barriers_per_CTA": 161,
+      "total_CTA_barriers_per_operator": 25760,
+      "source_static_LDS_bytes": 34816,
+      "A_prefetch_uint4_per_thread": 4,
+      "B_prefetch_uint4_per_thread": 4,
+      "accumulator_float_values_per_thread_per_chain": 16,
+      "requested_weight_vector_bytes": 209715200,
+      "requested_input_vector_bytes": 209715200,
+      "requested_operand_vector_bytes": 419430400,
+      "unique_weight_bytes": 6553600,
+      "unique_input_bytes": 41943040
+    },
+    "requested_vector_byte_change_percent": -33.333333333333336,
+    "numerical_invariants": [
+      "Same original F16weight/input bits, no compression or precision change.",
+      "BK128andBK256are multiples32; the original even/oddK16F32chains keep their per-output update order.",
+      "Retain final F32rounding barrier before scale/SiLU/half publication, tail guards and sticky failure."
+    ],
+    "retained_negative_scopes": {
+      "32feature64token_BK256_same_area": "R228+9.576%,no favorable pair; kept as its exact scope, not retested unchanged.",
+      "64feature32token_BK128_one_buffer": "R229+22.279%,no favorable pair; why BK128alone is not a win. Include matched control to isolate wider token ownership."
+    },
+    "risks": [
+      "Larger per-wave accumulator state may increase VGPR/spills.",
+      "Half as many CTAs can change latency hiding; static allocations do not measure occupancy.",
+      "PerCTAbarriers double; totalCTAbarriers are close, no causal latency saving inferred.",
+      "Input/cache/transaction reuse may already suppress physical reads; requested byte savings are not DRAM or speed."
+    ],
+    "required_before_model": [
+      "Finish currentR397lateIQ2curve and envelope decision.",
+      "Admit one priced operator plan; preserve provenance and actual current parent function/ABI/resources.",
+      "Compile and audit actual ISA/resource records; no prospective register/spill/occupancy claim.",
+      "Full asymmetric F32/F16outputs, guards/tails/changed-input graphs and deliberately wrong-output refusals.",
+      "Matched complete-operator native/BK128control/candidate warm+marked trials; only a qualified positive may reach shared model source."
+    ]
+  },
+  "historical_negative_report_sha256": {
+    "HC-DOWN-BALANCED-TILE.md": "27e0b0698f5623467758af4dbbc9d02e6b95a1ab63f16834a245b03365ca6956",
+    "HC-DOWN-STAGE128.md": "b838ebbda9e6557b0f75b00a220554ef4fbfcd435117d7f044cffc6ac215d53a"
+  },
+  "source_sha256": {
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "kernels/hip/qwen_flash/f16_projection.hip": "ad85527ffc807f13ef35ff9719216f784153a097eaf37d37c673fbc3ab870a42",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "dcd0fb3cebdfdfc434a3790d97267df4e8e35a0518cadf7d186291e4779fa5f0",
+    "kernels/hip/qwen_flash/hc_q8_register_even.hpp": "66f617a79aedd15f36d59e6ac6d2aebc1b8ce05894ef6d68a16bb810bc48af94",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "build/q2-iq2-feature-context-r395/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "590c14f5e2f48300d8201f99bc9b87ba93914dae1b9002a2ff08b6d7054afe7e"
+  },
+  "prices": [
+    {
+      "operator": "HC down",
+      "stored_format": "F16",
+      "GGUF_type_code": 1,
+      "tensors": 96,
+      "current_calls_per_2048_chunk": 96,
+      "unique_logical_stored_weight_bytes": 629145600,
+      "GEMM_only_useful_FMAs_per_2048_chunk": 644245094400,
+      "observed_diagnostic_kernel_ns": 87241691,
+      "stored_shapes": [
+        [
+          10240,
+          320
+        ]
+      ]
+    },
+    {
+      "operator": "HC up/mix",
+      "stored_format": "F16",
+      "GGUF_type_code": 1,
+      "tensors": 96,
+      "current_calls_per_2048_chunk": 96,
+      "unique_logical_stored_weight_bytes": 629145600,
+      "GEMM_only_useful_FMAs_per_2048_chunk": 644245094400,
+      "observed_diagnostic_kernel_ns": 86254703,
+      "stored_shapes": [
+        [
+          320,
+          10240
+        ]
+      ]
+    },
+    {
+      "operator": "Q8 SSM input stack",
+      "stored_format": "Q8_0",
+      "GGUF_type_code": 8,
+      "tensors": 72,
+      "current_calls_per_2048_chunk": 36,
+      "unique_logical_stored_weight_bytes": 1604321280,
+      "GEMM_only_useful_FMAs_per_2048_chunk": 3092376453120,
+      "observed_diagnostic_kernel_ns": 153775786,
+      "stored_shapes": [
+        [
+          2560,
+          6144
+        ],
+        [
+          2560,
+          10240
+        ]
+      ]
+    },
+    {
+      "operator": "Q8 attention input stack",
+      "stored_format": "Q8_0",
+      "GGUF_type_code": 8,
+      "tensors": 36,
+      "current_calls_per_2048_chunk": 12,
+      "unique_logical_stored_weight_bytes": 434503680,
+      "GEMM_only_useful_FMAs_per_2048_chunk": 837518622720,
+      "observed_diagnostic_kernel_ns": 47398188,
+      "stored_shapes": [
+        [
+          2560,
+          512
+        ],
+        [
+          2560,
+          12288
+        ]
+      ]
+    }
+  ],
+  "CPU_actual_exit_code": 0,
+  "CPU_elapsed_s": 1.0277014189996407,
+  "CPU_peak_C": 89.625,
+  "local_evidence": "evidence/q2-ar-prefill-recovery-20261019/r397-iq2-feature-context256k/analysis",
+  "evidence_sha256": {
+    "price-fixed-paths.py": "0a41950c6de7da0a4cc6ddd0bdc3015435973b7b1d628ed0b4a935e56f599891",
+    "fixed-path-logical-pricing.json": "10aa7bfedaad35226816115e5dfda65e288912e00bc6b2b378805aeddc2b89e4",
+    "pricing-thermal/result.json": "24f5068f2fe9feec4d65222b6c42bde3f02a7f732e2932d981180b5a3fed3b11",
+    "pricing-thermal/command.log": "9bf7d2285d541b148912140f64b431e3086250015f6a32c5d2d2ebe9185b373c",
+    "current-original-precision-status.json": "9f3e483c0ed9be1b6c7680743c83e3fd7271df53e3e0107e19583a68d664e737"
+  },
+  "publication_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md": "ea4d3d4386e218b6532950a11ffa4ae926be6b16c4f45d86cf372cb20bf7e9fe"
+  },
+  "actual_model_quality_assessed": false,
+  "no_new_quantization": true,
+  "no_new_activation_narrowing": true,
+  "active_R397_frozen_workload_unchanged": true,
+  "next_order": "Finish active full-context IQ2 qualification and decide its supported envelope; retained exact-indexer delivery remains P07, HC hypothesis remains P05 and unbuilt."
+}

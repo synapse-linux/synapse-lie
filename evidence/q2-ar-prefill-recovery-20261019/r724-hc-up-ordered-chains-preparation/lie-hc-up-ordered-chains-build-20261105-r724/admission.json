@@ -1,0 +1,9 @@
+{
+  "GPU_masked": true,
+  "at": "2026-11-05T10:20:27.237883+00:00",
+  "lease_policy": "owner-waived-five-fds",
+  "model_inference": false,
+  "plan_sha256": "b989b4fdd0c25dbd1f8820165dc8e92255505a0da761b1f28d6adfe5701b725e",
+  "supervisor_pid": 251925,
+  "supervisor_start_ticks": 127519663
+}

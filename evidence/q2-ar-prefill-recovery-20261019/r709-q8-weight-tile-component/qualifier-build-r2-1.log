@@ -1,0 +1,5 @@
+[1/5] Building HIP object CMakeFiles/lie-q8-weight-tile-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-tile-gpu.cpp.o
+[2/5] Building HIP object CMakeFiles/lie-q8-weight-tile-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[3/5] Building C object CMakeFiles/lie-q8-weight-tile-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[4/5] Building C object CMakeFiles/lie-q8-weight-tile-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_weight_tile.c.o
+[5/5] Linking HIP executable lie-q8-weight-tile-qualify

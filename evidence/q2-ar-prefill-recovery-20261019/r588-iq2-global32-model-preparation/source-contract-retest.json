@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-global32-model-r588/host",
+    "-R",
+    "^(qwen_iq2_weight_global32_recipe|qwen_iq2_feature_wide_recipe)$",
+    "-V",
+    "--output-on-failure"
+  ],
+  "actual_exit_code": 0,
+  "initial_CTest_exit_code": 8,
+  "initial_timeout_failures_retained": true
+}

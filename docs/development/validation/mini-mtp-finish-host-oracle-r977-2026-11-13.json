@@ -1,0 +1,139 @@
+{
+  "schema": "synapse-lie.mini-mtp-finish-host-oracle.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "classification": "SCRIPTED-CPU-CONTROL-ORACLE-NOT-MODEL-OR-SAMPLING-NUMERICS",
+  "passed": true,
+  "original_reference_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_method_algorithm_unmodified": true,
+  "reference_class_qualification_rename_only": true,
+  "reference_method_body_sha256": "201b990ec6e6b710e2c09df84cb4d325bcca07e46f9f3e0889fc7460681024ec",
+  "retained_selected_adapter_body_sha256": "2353a3b7b7884f6ff59c3cbd3283647f17d8191bcaec5a9ce99a8de073cc0d3e",
+  "retained_selected_body_unmodified": true,
+  "current_core_controller_matches_admitted_R924_source": true,
+  "current_and_retained_R886_and_R924_equal_recipe_and_control_source_files": 263,
+  "recipe_source_drift_count": 0,
+  "missing_recipe_source_count": 0,
+  "recipe_lineage_sha256": "dd045e90761edc9d33d49716d23da54cfd732b84e9f6f83d1c6b1a8e9f967779",
+  "source_bindings_sha256": "2f9227bc63db114faac32bf508ab811f64ec63b6c4110590c2e9222698a144c5",
+  "harness_source_sha256": "aa29afd86e62d51f8f01e8ca653bcd1a96a8bab48f1bc926260c59597c8467ea",
+  "host_build_script_sha256": "97a731aeb4dd02d130965b3012446bfc758df6209be20ab103be18be5e3ff5b5",
+  "active_server_override_read_sha256": "b16581236c652b121a01541bddd3a3b4b5236ddd9e0acb02f7e9d220df86a7ab",
+  "active_server_boot_and_PID_start_verified": true,
+  "selected_override_values": {},
+  "profiles": [
+    "native vector policy, no prompt lookup/point-mass eager correction, no DS4 cycle extension"
+  ],
+  "modes": {
+    "normal": {
+      "actual_exit_code": 0,
+      "comparisons": 10625,
+      "partial_nonterminal_scenarios": 168,
+      "stop_scenarios": 84,
+      "binary_sha256": "24def29ee755a7c2dedbc1f8abe142278ff73c85ae5a2d37014b40554590e5fa",
+      "result_sha256": "d12010c44324d81c0031afed31428e5fa2dc32adcbfdb4f44f2cf7590c036215",
+      "elapsed_s": 1.2513763080351055,
+      "peak_C": 87.5
+    },
+    "asan_ubsan_default_lsan": {
+      "actual_exit_code": 0,
+      "comparisons": 10625,
+      "partial_nonterminal_scenarios": 168,
+      "stop_scenarios": 84,
+      "binary_sha256": "ac1e83f8f8afd8082c1948d24913dc0314ce59fe85fcea3ea0c1fde9c39bb4b4",
+      "result_sha256": "a959c6d2b2e340481119d6ee50e289475f3af962ae26edcf0d91591fa8acb8be",
+      "elapsed_s": 1.2519937510369346,
+      "peak_C": 86.125
+    }
+  },
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "scripted_verification_modes": [
+    "sampled",
+    "GPU-greedy",
+    "deterministic"
+  ],
+  "partial_and_stop_boundary_positions": "Every proposal position of each width2..8; stop handling enabled and disabled",
+  "nonfinite_greedy_boundary_cases": 7,
+  "compared_observables": [
+    "leaf call order and verification-row index",
+    "accepted history",
+    "deferred residual",
+    "kept host prefix",
+    "output/stop/error/exception",
+    "hidden base",
+    "device-position sentinel",
+    "predictor-rewind sentinel",
+    "cycle/drafted/accepted counters",
+    "next-logit row selection",
+    "policy feedback arguments"
+  ],
+  "intended_mutation_controls": [
+    {
+      "mutation": "wrong-kept-prefix",
+      "actual_exit_code": -6,
+      "intended_difference_detected": true,
+      "mutated_source_sha256": "c6d9dd6a5ac3814fb88963509faf29ea7dc5d8f1363cf0a5652d949e5eec52e4"
+    },
+    {
+      "mutation": "wrong-residual-token",
+      "actual_exit_code": -6,
+      "intended_difference_detected": true,
+      "mutated_source_sha256": "88d583abffb97ee90bbe65ea892b6d11aaa0986633d57538c0c241e59bbeb5f9"
+    },
+    {
+      "mutation": "omitted-residual-defer",
+      "actual_exit_code": -6,
+      "intended_difference_detected": true,
+      "mutated_source_sha256": "ed31f53bb8742a15f3c7bbba54e76655e81cf428a0348604fc7e365bdb3226a8"
+    }
+  ],
+  "mutation_result_sha256": "e85f9d846c3494f9852a242439ab00e9d92ddbafe942ae29862db6c9a496f81e",
+  "retained_prequalification_tooling_failures": [
+    {
+      "actual_exit_code": 1,
+      "cause": "fixture enum name collided with stdio rewind"
+    },
+    {
+      "actual_exit_code": 1,
+      "cause": "direct fixture link initially omitted existing MTP cost-table object"
+    }
+  ],
+  "reused_original_probability_law": false,
+  "numerical_leaves_are_scripted": true,
+  "actual_sampling_distribution_or_RNG_qualified": false,
+  "DRY_penalty_math_qualified": false,
+  "independent_adaptive_estimator_math_qualified": false,
+  "GPU_state_or_memory_contents_qualified": false,
+  "allocation_failure_injected": false,
+  "scripted_throw_and_leaf_refusal_paths_compared": true,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "model_tensor_access": false,
+  "original_benchmark_modified": false,
+  "production_code_changed": false,
+  "active_original_suite_changed": false,
+  "qualified_R967_kit_changed": false,
+  "CTest_run": false,
+  "direct_CPU_oracle_commands_executed": true,
+  "LSan_disabled": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "This executes original/retained adapter control methods with scripted numerical leaves and current real C17 host/storage code.",
+    "It checks control equivalence, not correct recurrent/PLE/KV/predictor state or proposal probabilities.",
+    "The adaptive estimator implementation is shared; its feedback parameters, not an independent estimator algorithm, are compared.",
+    "Native profile is covered; opt-in DS4/prompt-copy/eager-correction extensions are outside the original reference.",
+    "Failed tooling attempts are retained; neither is counted as a passed comparison.",
+    "No original-model failure is corrected or rescored by this passing control oracle."
+  ]
+}

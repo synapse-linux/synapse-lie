@@ -1,0 +1,25 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/numerical-build
+      Start  1: hc-next-weights-address-normal
+ 1/10 Test  #1: hc-next-weights-address-normal .......   Passed    0.00 sec
+      Start  2: hc-next-weights-binding-normal
+ 2/10 Test  #2: hc-next-weights-binding-normal .......   Passed    0.00 sec
+      Start  3: hc-next-weights-entry-normal
+ 3/10 Test  #3: hc-next-weights-entry-normal .........   Passed    0.00 sec
+      Start  4: hc-next-weights-graph-normal
+ 4/10 Test  #4: hc-next-weights-graph-normal .........   Passed    0.00 sec
+      Start  5: hc-next-weights-address-sanitized
+ 5/10 Test  #5: hc-next-weights-address-sanitized ....   Passed    0.01 sec
+      Start  6: hc-next-weights-binding-sanitized
+ 6/10 Test  #6: hc-next-weights-binding-sanitized ....   Passed    0.01 sec
+      Start  7: hc-next-weights-entry-sanitized
+ 7/10 Test  #7: hc-next-weights-entry-sanitized ......   Passed    0.01 sec
+      Start  8: hc-next-weights-graph-sanitized
+ 8/10 Test  #8: hc-next-weights-graph-sanitized ......   Passed    0.01 sec
+      Start  9: hc-next-weights-source-composition
+ 9/10 Test  #9: hc-next-weights-source-composition ...   Passed    0.02 sec
+      Start 10: hc-next-weights-audit-controls
+10/10 Test #10: hc-next-weights-audit-controls .......   Passed    0.04 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =   0.10 sec

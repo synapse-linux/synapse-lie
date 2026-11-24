@@ -1,0 +1,109 @@
+{
+  "schema": "synapse-lie.selected-sampling-provider-HOST-readiness.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "COHERENT-C17-HOST-LINK-NOT-INFERENCE",
+  "source_commit": "969f41ccfbba370a1ab73b5c286bd5cfcf699a5e",
+  "binaries": {
+    "control": {
+      "sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+      "bytes": 56947632
+    },
+    "candidate": {
+      "sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+      "bytes": 56965400
+    }
+  },
+  "current_C17_archives_rebuilt": 58,
+  "retained_numerical_archives": 6,
+  "numerical_archives_identical": true,
+  "numerical_objects_recompiled": false,
+  "C17_core_coherent": true,
+  "HOST_masked_no_model_startup": true,
+  "static_ELF_comparisons": [
+    {
+      "role": "control",
+      "binary_sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    },
+    {
+      "role": "candidate",
+      "binary_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    }
+  ],
+  "checks": [
+    {
+      "kind": "thermal",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 88.625
+    },
+    {
+      "kind": "ELF-thermal",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 92.125
+    }
+  ],
+  "target_contact": false,
+  "target_loading_qualified": false,
+  "model_opened": false,
+  "GPU_used": false,
+  "original_model_selected_capture_qualified": false,
+  "quality_fix_proven": false,
+  "prior_model_window": "R1081 fully released and collected; no later GPU admission",
+  "next_gate": "Fresh frozen bounded selected-capture equivalence scope, target-masked preflights and live admission.",
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_sha256": {
+    "src/sampling_trace.c": "1efb62144d79e7ae9a31af2ee627326eb76b634c3d7643a9890f551cd1076ce4",
+    "include/lie/sampling_trace.h": "c477ddc977bf756ad00a8ebb0cfb1c766151be6bfe8d458ba5c18e9b61d756bb",
+    "src/server.c": "322679badc9f0da42f9cf7e323b0647d2adeb0cf9306c98fd8a4fd7b6ebf825e",
+    "src/http/server_options.c": "ca485d5a22f4ca6758380e03d3b80c459c5ae4d604d39239c0d0cb005222684f",
+    "src/http/server_options.h": "baf54a8ba4ef116184e83dc8d50fb748cf1bf9448c658e4a49318d1dd8e20708",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "tests/test_sampling_trace.c": "33054bd24f6a6b2357612286078a666fb75ab7ad96424e98549318f45d3ce3ac",
+    "tests/test_sampling_trace.py": "1dad02e21ec41aff9ff5dcac24797321182a9827a7f02a7aae19fb20a24962c3",
+    "tests/test_sampling_trace_http.py": "bfe2c9b7f771078b827b16f2b64fd76cc5bdbdbf03ba5065a91a076b80a189e8"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/record.py": "530c6b3fbc89e8b7779b2061045ef04b073ae4c76518da8aee007602c3b3af8b",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/build.py": "912443f1a22e437a33aed61352d18bcccb2ef36abb2ce33a16640b3d44e3c869",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/commands.json": "7b2861a313c7da046eb86bb2e61b4e81629e378bcefd659db0de340fa03e2369",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/result.json": "558776e50b5bedbdf6e591027e5a966500786ee9ca185780a2385a02fddf116f",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/candidate-link.map": "1f91fe2d876a743bc7a45a40efafb0e0f0e696a92cf28e0f91f8a86e9562681e",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/elf-audit.py": "1f71a0e276e37d18334a2c9d40d772d8c361be671883467b50dd23ec09e5a050",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/ELF-commands.json": "cf73c887be3baf921eece0092b8aa4794c12f98eaaddcdf70c94b530b168fb8d",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/ELF-interfaces.json": "ee321ad0fbccc178a7bf470a71213cf417164df58b7fb2acc0dacb8d7953e5d1",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/thermal/plan.json": "e6247c83b78dbc35299f7a683573464e264fcccd9f1e8a62e2ed3e60f59019a6",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/thermal/result.json": "1b8aae93235229516e6acb679058e8e343de5447542b1ee3644fb08cef35099e",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/thermal/command.log": "f3261401461f14bf231091c4ecb9e68b46e98c99ef30723610ac7fde1deea840",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/ELF-thermal/plan.json": "1b38527ff9027c8a90e66a27620d67e665b06a9332c804fb29d5332e5d3826bc",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/ELF-thermal/result.json": "1f7b4bef47bc99e660e18483a7887fb3d6c8aa07772308bab67ffcdd0867303e",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/ELF-thermal/command.log": "7046178ae32f9986332bf020d62fb89c540ab9b9199db4e162cd0e3fe471c9e0"
+  },
+  "future_grant": false
+}

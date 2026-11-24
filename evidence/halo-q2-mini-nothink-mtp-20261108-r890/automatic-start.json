@@ -1,0 +1,52 @@
+{
+  "pid": 855255,
+  "start_ticks": 32573692,
+  "label": "halo-q2-mini-nothink-mtp-20261108-r890",
+  "source_sha256": {
+    "prepare-source.py": "e8bea4bab83690db71ef8f2ee96df0d6929cb63c3533d6f8cde53b8810959d13",
+    "freeze.py": "667425a6cf930d2f927a26803d265303718f588e347df78e120ca73729c4edb4",
+    "common.py": "18059ba2e9f86da18854aa60bd44091e8e08d8d23193e974749a669c7a74cbf0",
+    "external-check.py": "5ad0317cdbae20d899173e0508e730cfc7fa253baea6a348657538cc95702f83",
+    "q2_process.py": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65",
+    "review.py": "35bd27f06dca9320a2e1888ccb52c880c986502aeb8bafbfd0040fa931a98759",
+    "session.py": "a433a1fabfd6df3c9b55a38da769bb17626e04667330dad25f31c158d1e61b52",
+    "trial_result.py": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+    "launch-window.py": "42dbca8038c5ddf5a4b12a5ddce151581858740c5f85d38b2d1c75fa71327f42",
+    "read-status.py": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+    "collect.py": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+    "make-summary.py": "045ab0790d6ccb17d54d7fd4ac18fb4a48f6080d52cd86c378793d9c6a90de0b",
+    "test-preparation.py": "f72abf321e64fc9e5721230087e2f15ceb40b105a5936c67c99c4a313eae2f5e",
+    "artifact.py": "f0cb3585077d20cdadc61f2eac1bb7868ae920c29fd615dcfcdc4b78ad8ffd57",
+    "predecessor.py": "4f3cabf583690aa386b473a2d096c9e852c0fa5d47599e8496d583147e909832",
+    "window-runner.py": "62f44db583204e4723c18b0cbefd6182117942089f5990ff88652ffcffa87bda",
+    "start-when-ready.py": "48c3bcc959d35d2a7efbb632182b4c62804d12f147b65e2d6f66b371ddb3587f",
+    "host-controls.json": "17fb43e1079350a0e4a130dceb046b8358f25f4644cda292e35b55bd5fbdd010",
+    "preparation.json": "3076c68d05f26412bd5869b696cb53dcdde1b9d0aa8c9fc1c8c209a6066bd624",
+    "plan-draft.json": "3add2c450f2407c3cef7dc6b5ff26b4f31471d483d55a73ca8c7128ef47ebdc0",
+    "normal-build-binding.json": "f7503cedd462d3621f88c7edbe023af7f761231891c758266d8bdf2185d72e5e"
+  },
+  "prior_plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "prior_collection_watcher": {
+    "pid": 793246,
+    "start_ticks": 32430701,
+    "observed_original_launcher_pid": 775992,
+    "observed_original_launcher_start_ticks": 32381882,
+    "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+    "source_sha256": {
+      "window-plan.json": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+      "window-plan.sha256": "a50d6a34854b7d18d2535341072799d8dd1c89ddba00d858aca778a87df3473b",
+      "collect.py": "c110a33ac3ba61ef99b70479bd5a205a842301f22babe5cdcda1cb24920c1068",
+      "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+      "external-check.py": "58505ba6cb23521ec382d42f4edb578b3da12d11bb9ccd4122a005fd637b09a3"
+    },
+    "new_GPU_work": false,
+    "restart": false,
+    "future_grant": false
+  },
+  "state": "WAITING_FOR_R888_VERIFIED_RETIREMENT",
+  "GPU_admitted": false,
+  "remote_stage": false,
+  "requested_once": true,
+  "no_automatic_retry": true,
+  "future_grant": false
+}

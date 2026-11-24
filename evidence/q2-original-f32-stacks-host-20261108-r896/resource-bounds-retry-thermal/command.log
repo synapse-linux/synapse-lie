@@ -1,0 +1,1 @@
+{"passed": true, "record": "evidence/q2-original-f32-stacks-host-20261108-r896/resource-bounds-audit.json", "source_inputs": 20, "steady_increase_bytes": 146396160, "steady_increase_MiB": 139.6142578125, "requested_before_conversion_reduction_bytes": 146744320, "max_half_cols_source_derived_unchanged": true, "private_GPU_qualified": false}

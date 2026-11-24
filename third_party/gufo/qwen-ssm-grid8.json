@@ -1,0 +1,30 @@
+{
+  "license": "MIT",
+  "upstream_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "canonical_numerical_source": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "canonical_source_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+  "current_parent": "R654 original-Q8 buffer/LDS-colour/group4",
+  "adaptation": "One reversible group4-to8 block-coordinate edit; same numerical body, operands, K16 order and C17 admission.",
+  "private_C17_coordinates": "tools/qualification/ssm-grid8-map.h",
+  "source_sha256": {
+    "tools/qualification/ssm-grid8-compose.py": "6dc8a1936922ae1d1c6613d21de54429d18faaf979f2f6d3eb06ad23cf64bd55",
+    "tools/qualification/test-ssm-grid8-compose.py": "d9c501d250adfcc18ee0a5785ed58f0ec6b8acfc6fc4196f4ab266a1b4744a8d",
+    "tools/qualification/ssm-grid8-map.h": "72a34ee420d1ad2f90f13d4db81562b179e76bdb07b299817161df3603315a08",
+    "tools/qualification/test-ssm-grid8-map.c": "b3f0d38fb56c6f5051e9cfaa7ac4372f83ef7289f79cda6ff79a5c23e7a30ff2",
+    "tools/qualification/ssm-grid8-probe.hip": "1177c56a494c2548c8ede1bea8c145e0b45b0cb1164585b9f3b4e5e3270d811d",
+    "tools/qualification/ssm-grid8-probe.h": "96750cf985342901883fab1162889e4f309139676321ed000e49b76f37644174",
+    "tools/qualification/ssm_grid8/CMakeLists.txt": "59374039ea561f245564410d4b1f09188d3d1ebed751920cc0c62045a1bb96e4",
+    "tools/qualification/ssm-k32-loop-compose.py": "5588e192d0e0e0173b81c416e2a046c005cee657dbb756f5beb8c6505abbcad5",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115",
+    "tools/qualification/ssm-grid4-fixed-probe.hip": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "tools/qualification/ssm-grid4-fixed-entry.inc": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+    "tools/qualification/test-ssm-grid4-fixed-entry.cpp": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3",
+    "tools/qualification/hc-up-panel-view.hip": "f5be8296ae0eff9b53cb60524277ce8d4593848f9b15e564f93ff416fbd92813",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "GPU_qualification": "R697 synthetic complete operator",
+  "original_model_performance": false,
+  "normal_default": false
+}

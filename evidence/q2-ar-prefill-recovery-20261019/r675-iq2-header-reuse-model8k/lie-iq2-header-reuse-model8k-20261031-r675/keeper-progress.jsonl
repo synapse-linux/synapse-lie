@@ -1,0 +1,4 @@
+{"event":"admitted","label":"lie-iq2-header-reuse-model8k-20261031-r675","plan_sha256":"201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21"}
+{"actual_exit_code":0,"case":"profile-control-8192","event":"case_complete","index":0}
+{"actual_exit_code":1,"case":"profile-candidate-8192","event":"case_complete","index":1}
+{"admitted":true,"error":"RuntimeError('case 1/profile-candidate-8192 exited 1')","event":"window_complete","passed":false}

@@ -36,6 +36,7 @@ bool lie_http_output_apply(lie_http_output_state *state, const lie_event *event,
 const char *lie_http_status_reason(int code);
 char *lie_http_response_format(int code, const char *type, const char *body,
                                size_t *bytes);
+/* key is a non-null error identifier; message and parameter may be null. */
 char *lie_http_error_body(int code, const char *key, const char *message,
                           const char *parameter);
 

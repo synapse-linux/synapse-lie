@@ -1,0 +1,81 @@
+{
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r592-iq2-global32-composition-control-preparation/qualified-composition-products.tar.zst",
+    "sha256": "aa818fa04207d425f8a93702535d43c164a6b54afee4605a5593f29bb57cbc44",
+    "bytes": 96196232
+  },
+  "files": {
+    "build/q2-iq2-global32-composition-r592/control/synapse-lie-bench": {
+      "sha256": "a8e9070dc1e0d2d9b086356e2d9da88943ccc5c753485aeeab7c7ba80e6c7145",
+      "bytes": 55731048,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/control/synapse-lie-server": {
+      "sha256": "d53020c088b2aad3f1b872a89ac0cf5cdab46d0ed93ec8bd02132178ec983fd8",
+      "bytes": 55823880,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/control/synapse-lie-bench-captured": {
+      "sha256": "0e1f53be0a851c4f2955e09940676a62d3bfe56878a0e8259df142164c63d358",
+      "bytes": 55748280,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate/synapse-lie-bench": {
+      "sha256": "37da8c5cfb8381aedf4c182f91627b5e035007d1749a651ee5d36c262478ce48",
+      "bytes": 55731048,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate/synapse-lie-server": {
+      "sha256": "8e0986c4cbab8257879f4a5a61b8b2692f039aef58d50f5af5eae3c0a08fef42",
+      "bytes": 55823880,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate/synapse-lie-bench-captured": {
+      "sha256": "fba77c976425fa821853a7a17c082a8f7152ad35709a90f888e6a4cdb671c0fc",
+      "bytes": 55748280,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/control/libgufo_qwen38_flash_next.a": {
+      "sha256": "2dd507b784d3a153f7a926fec6ee59cbdaca771a970b310b7b05bbe4d70799f9",
+      "bytes": 25490652,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate/libgufo_qwen38_flash_next.a": {
+      "sha256": "5f6343a6fdbdcd4b4999a186315774afe300959b498e5b17f7fd61a43c167fdb",
+      "bytes": 25490652,
+      "archive_stream_verified": true
+    },
+    "build/q2-ssm-q8-buffer-model-r579/libgufo_core.a": {
+      "sha256": "6532bba6c1cabe3e8236406de5df7768d9a6f22dc1c471b0b6f0c7536c36b6ff",
+      "bytes": 26568520,
+      "archive_stream_verified": true
+    },
+    "build/q2-ssm-q8-buffer-model-r579/liblie_qwen_matrix.a": {
+      "sha256": "3f57304aba05fa50d52bae10c136e4fbd0bc29e3b8db3cec08271c3f1fc3b32c",
+      "bytes": 282842,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/control-stable-cuid.o": {
+      "sha256": "b69fe83b72a14d33dee06c082284f25ddfcf61e6c7aec99447243be712bb055b",
+      "bytes": 213368,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate-stable-cuid.o": {
+      "sha256": "93f5024d4bdb72b6cc711512113b15b37a417d2b7b29c32639e2ab14f3387cef",
+      "bytes": 213368,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/control.o": {
+      "sha256": "de2882dd7d1e2daa425d846ec10939d8fa2b707298d9e37dd1f2c7682bc5936d",
+      "bytes": 213368,
+      "initial_unmatched_CUID_object": true,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-composition-r592/candidate.o": {
+      "sha256": "610b9071d5ee9ceffcc182a46214277416b5fe0ae11010037504dc768f5efda2",
+      "bytes": 213368,
+      "initial_unmatched_CUID_object": true,
+      "archive_stream_verified": true
+    }
+  }
+}

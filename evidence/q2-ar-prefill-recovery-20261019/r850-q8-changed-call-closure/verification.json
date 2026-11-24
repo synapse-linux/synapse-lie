@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "analysis_sha256": "469539df5737674d1552eed497dd0c34b71b922b9de5877aa6610b9b522e672d",
+  "rows": 488,
+  "cells": 9,
+  "ten_negative_controls": true,
+  "exact_integer_kernel_closure": true,
+  "exact_integer_span_closure": true,
+  "original_reviewer_and_input_pins_match": true,
+  "source_failure_preserved": {
+    "actual_exit_code": 1,
+    "source_sha256": "ef0b7f0911181cfcf06e12c1db3f93a480bdec3514e33276b563c8d099ef5869",
+    "reason": "Python integer shape-map keys versus JSON string keys; corrected by exact JSON-domain comparison"
+  },
+  "output_sha256": {
+    "paired-dispatches.csv": "f358b21b1c17cd944e48b43d2402505f61c376a874c2c5ee857e768d4aa4ab36",
+    "shape-route-cells.csv": "1e7108a645b417e1f76d61a6a387e778f92193c4020535aa40aa0c08412b015d",
+    "analysis.json": "469539df5737674d1552eed497dd0c34b71b922b9de5877aa6610b9b522e672d"
+  },
+  "GPU_started": false,
+  "Mini_changed": false,
+  "goal_complete": false,
+  "future_grant": false
+}

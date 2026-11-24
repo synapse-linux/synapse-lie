@@ -1,0 +1,55 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_fixed_shape_gpu",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-gate-diagnostic-r472",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_C_COMPILER=clang",
+      "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_NUMERICAL=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-r459/candidate.o",
+      "-DLIE_NUMERICAL_SHA256=8a02a72625e70fb3f0a913f621754637827ca418cc83e98cf97c67fceafd361f",
+      "-DLIE_CORE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-r467/libgufo_core.a",
+      "-DLIE_CORE_SHA256=c0244d8e471a69cbec169d6c0c1832f440e15c30a6682c7e05f4bd988ab38911",
+      "-DLIE_SYMBOLS=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r472-attention-gate-diagnostic-preparation"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.31469439101056196
+  },
+  {
+    "name": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-gate-diagnostic-r472",
+      "--target",
+      "lie-attention-fixed-shape",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 1.3670665780082345
+  },
+  {
+    "name": "masked-preflight",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-gate-diagnostic-r472/lie-attention-fixed-shape",
+      "--build-info"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.015617030003340915
+  },
+  {
+    "name": "half-converter",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-gate-diagnostic-r472/lie-attention-fixed-shape",
+      "--check-half-converter"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.01561868202406913
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 34,
+  "exact_CPU_replay": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
+  "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
+  "actual_current_route_capture": true,
+  "metadata_events": 48,
+  "quality_assessed": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "error": null
+}

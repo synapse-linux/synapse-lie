@@ -1,0 +1,11 @@
+{
+  "CPU_only": true,
+  "GPU_relaunch_allowed": false,
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component",
+  "source_sha256": {
+    "collect.py": "fb542e87c37c2310fb2ea0fa28b415e3989f0b2de78a4a07b95527882d4802fe",
+    "replay.py": "d157d58da2780dd7b8d4491c8c0ec93a12e753450ee6e7f616a66ca6a487f7a7",
+    "replay-source.py": "2af6cd8ad7bf8a61997f2e97631f4e108f30d3a3ebab3ac10587696e88558a46"
+  },
+  "adaptation": "One comparison with33pairs/1056FP64/3graph replays/2images/1edge;every source/hash/full-array gate retained."
+}

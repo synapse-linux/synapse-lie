@@ -1,0 +1,126 @@
+[
+  {
+    "label": "canonical-provider-source",
+    "argv": [
+      "/usr/bin/cmake",
+      "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+      "-DQ8_NATIVE_SIGNATURE=ON",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DOUTPUT_EXECUTOR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/canonical-executor.cpp",
+      "-DOUTPUT_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/canonical-executor.hpp",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/tests/qwen_q8_k_cooperative_recipe.cmake"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-public-runtime",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/vendor-selected",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DENGINE_ENABLE_HIP=ON",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-public-attention-only",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/runtime",
+      "--parallel",
+      "2",
+      "--target",
+      "lie_attention_tagged_bound_object"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-host-contracts",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/tools/qualification/attention_tagged_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/contracts",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-host-contracts",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/contracts",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest-host-contracts",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/contracts",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/host-contracts.xml"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-linked-key",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/normal-key-contract",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/linked-key",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_BOUND_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/runtime/lie-attention-tagged/attention-qk-tagged-qualified.o",
+      "-DLIE_BOUND_SHA256=060eb44193cdd4153309d9e2833eab2d210e1e21b8c50d1ac2b75728ad50ab5b"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-linked-key",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/linked-key",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r783/workspace",
+    "actual_exit_code": 1
+  }
+]

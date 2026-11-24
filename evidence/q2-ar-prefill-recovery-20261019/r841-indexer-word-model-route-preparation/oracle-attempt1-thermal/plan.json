@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/test-indexer-word-model-trace.py",
+    "--root",
+    ".",
+    "--small",
+    "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/lie-q8-compatible-model256k-20261106-r822/0-profile-control-8192-profile/cachyos-x8664/719751_kernel_trace.csv",
+    "--large",
+    "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/0-profile-control-262144-profile/cachyos-x8664/278506_kernel_trace.csv",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r841-indexer-word-model-route-preparation/oracle-attempt1"
+  ],
+  "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+  "sensors": [
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp1_input",
+      "limit_c": 82.85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp2_input",
+      "limit_c": 85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon5/temp1_input",
+      "limit_c": null,
+      "policy": "observe-only"
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon6/temp1_input",
+      "limit_c": 98.0,
+      "policy": "operating-ceiling"
+    }
+  ],
+  "timeout_s": 300.0,
+  "pid": 2,
+  "scope": "Owned child process group only; no power/fan/clock changes"
+}

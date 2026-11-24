@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md",
+  "receipt": "docs/development/validation/qwen-ssm-grid4-fixed-component-r651-2026-10-31.json",
+  "receipt_sha256": "109309b9b15839264ae02e4b7824978ffce5e7c814f6433a12cf5376ebc99e83",
+  "all8timing_rounds_published": true
+}

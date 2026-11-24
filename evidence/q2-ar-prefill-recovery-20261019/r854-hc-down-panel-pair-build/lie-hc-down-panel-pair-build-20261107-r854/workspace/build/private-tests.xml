@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-07T10:14:47"
+	>
+	<testcase name="hc-down-panel-pair-entry-normal" classname="hc-down-panel-pair-entry-normal" time="0.00213506" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_four_argument_entries":4,"pre_enqueue_refusals":164,"borrowed_default_and_private_streams":true,"launch_error_preserved_no_retry":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-panel-pair-graph-normal" classname="hc-down-panel-pair-graph-normal" time="0.0022236" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"native_tiles":320,"output_coordinates":655360,"refusals":59,"unwritten_plans_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-panel-pair-entry-sanitized" classname="hc-down-panel-pair-entry-sanitized" time="0.00624827" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_four_argument_entries":4,"pre_enqueue_refusals":164,"borrowed_default_and_private_streams":true,"launch_error_preserved_no_retry":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-panel-pair-graph-sanitized" classname="hc-down-panel-pair-graph-sanitized" time="0.0077759" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"native_tiles":320,"output_coordinates":655360,"refusals":59,"unwritten_plans_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-panel-pair-composition" classname="hc-down-panel-pair-composition" time="0.0501462" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_compiled": false, "GPU_used": false, "composition": {"schema": "lie.hc-down-panel-pair-composition.v1", "native_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d", "candidate_sha256": "416add1c564c1dff0c9d8afb3c2cc5702fc0e4b5e1226b465fff35c4f1f111c8", "edits": ["pair-origin", "second-panel-load-bank", "independent-two-chain-states", "initialize-both-states", "retained-B-two-panel-WMMA", "unchanged-per-panel-epilogues"], "inverse_native_exact": true, "retained_K16_chains_per_panel": 2, "native_BK": 256, "native_BN": 32, "panels_per_group": [2, 2, 1], "original_F32_and_F16_publications": true, "native_source_changed": false, "GPU_compiled": false, "GPU_used": false}, "protocol_compositions": [{"schema": "lie.hc-down-panel-pair-fixture-composition.v1", "kind": "fixture", "source_sha256": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd", "output_sha256": "8c710e0de07358c08c3f6833c027d992d938f21f19d180b189f3c30633df3fb9", "inverse_n...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="hc-down-panel-pair-audit-controls" classname="hc-down-panel-pair-audit-controls" time="0.0677705" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "negative_control_count": 55}
+</system-out>
+	</testcase>
+</testsuite>

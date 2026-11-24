@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_vector.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_vector-plain.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_q8_planar-plain.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-generic-cu-entry.cpp",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_vector-plain.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_q8_planar-plain.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/entry-plain"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/entry-plain"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-c",
+        "src/models/qwen_vector.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_vector-sanitized.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_q8_planar-sanitized.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-generic-cu-entry.cpp",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_vector-sanitized.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/qwen_q8_planar-sanitized.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/entry-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/host-build/entry-sanitized"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-compose.py": "8dc5043c51e717832ec354e74b2f29239a3abb770635cf2268a1e4387ee64648",
+    "tools/qualification/q8-generic-cu-entry.inc": "410879e89b1b8434e26bd91acf3185e5f4edca33bfb85f1d043f410c04c8d948",
+    "tools/qualification/q8-generic-cu-probe.h": "37295615901021032e50bb08ec764230b3547198fdb210c662ef045092c6a084",
+    "tools/qualification/q8-generic-cu-probe.hip": "1a816b012a171cbf69870dfe2f83deabb931cd55caac7f0a6a94ef6f5ce376df",
+    "tools/qualification/test-q8-generic-cu-compose.py": "67ecdd9c6c725afa8a4f2de1843253a426a62d1710c3924f5bdb08d4e4b55615",
+    "tools/qualification/test-q8-generic-cu-entry.cpp": "bdb38000497d22638374778e66934d4ccd3d750141c88540ba3d23152ef8f3a0",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt": "6c360b897036202b80ca5601755cf3d293d36d9521ee85d9e108935d7997631b",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  },
+  "C17_and_CXX20": true,
+  "ASan_UBSan_LSan_enabled": true,
+  "GPU_compilation": false,
+  "GPU_used": false,
+  "GPU_numerics": false,
+  "performance_measured": false,
+  "CMake_or_CTest_available_locally": false
+}

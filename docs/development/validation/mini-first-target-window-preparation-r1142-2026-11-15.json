@@ -1,0 +1,78 @@
+{
+  "GPU_used": false,
+  "admitted": false,
+  "anomaly_register": {
+    "closed": 3,
+    "open": 5,
+    "stable_ids_unchanged": true
+  },
+  "classification": "HOST-LOCAL-RECIPE-PREPARATION-NOT-INFERENCE",
+  "copied_helpers_and_reader_bundle": 7,
+  "final_HOST_check_exit_code": 0,
+  "frozen": false,
+  "future_grant": false,
+  "keeper_functions_unchanged": 29,
+  "max_observed_HOST_cpu_c": 90.125,
+  "model_payload_access": false,
+  "numerical_comparison_executed": false,
+  "original_task_attempts": 0,
+  "output_tokens_per_request": 1,
+  "passed": true,
+  "pending": [
+    "Actual R1118 final source/collection and release receipts",
+    "Fresh boot/registry/KFD/model/memory/CPU/ports gates",
+    "Bind predecessor fields and qualified local controls; freeze and seal",
+    "Prepare exact transport/collection mapping for this bounded scope"
+  ],
+  "planned_derived_requests": 4,
+  "planned_servers": 2,
+  "private_preparation_directory": "evidence/mini-first-target-window-preparation-20261115-r1142",
+  "private_recipe_sha256": "901dd8425039c9bf7aa3fb298df57172327d166a525f546b41010a6f0ea15c1b",
+  "quality_evaluated": false,
+  "quality_fix": false,
+  "refusal_controls": 6,
+  "retained_HOST_failures": [
+    {
+      "actual_exit_code": 1,
+      "category": "Local check module search path"
+    },
+    {
+      "actual_exit_code": 1,
+      "category": "Local check private-data path translation"
+    }
+  ],
+  "schema": "synapse-lie.mini-first-target-window-preparation.v1",
+  "source_inspection": {
+    "all_kernel_paths_proven": false,
+    "cause_proven": false,
+    "classification": "RETAINED-SOURCE-ONLY-NOT-A-GPU-DISPATCH-TRACE",
+    "cross_mode_neural_equivalence_proven": false,
+    "engine_source_sha256": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+    "executor_source_sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "explicit_modes": [
+      "decode",
+      "verify",
+      "prefill",
+      "correction"
+    ],
+    "observations": [
+      "The speculative callback explicitly requests verify mode.",
+      "Only prefill mode sets the scoped prefill policy.",
+      "Inspected ordinary-prefill fusion guards additionally exclude MTP sessions and speculative verification.",
+      "The graph key distinguishes verify and correction; prefill is excluded from that graph path."
+    ]
+  },
+  "source_sha256": {
+    "evidence/mini-first-target-window-preparation-20261115-r1142/HOST-check-data-paths-corrected/result.json": "4f8f9bbe258db13643eded1320d87420c176ab794b6cb5a2f38919c6f973d050",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/HOST-check-import-corrected/result.json": "a0c3f4b6ec1de9965c8c1fff32d71d026413fa96483716f582ed924ab4d4a21b",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/HOST-check/result.json": "5ce2f0d34cb1e90af14ab50b9d3450f6f8e4ef1c3ce0f7139f51d4fc587d1031",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/HOST-prepare/result.json": "6aba2b2e788abf01522e42f239461abc861148b919a2a70ccea6ad75c8d27c79",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/check-before-import-fix.py": "927b754a34a024d2231259dac4283ed7551d0cdd8da2fc6cf3497bdd0e7d9dbc",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/check-before-local-mapping-fix.py": "f1f3c282a895d25f6f1b62241cc8abb20c496c30225bbcf775d110df2d4e2602",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/check.py": "909a6d55b2dbd2feb6022fc042ecf9472063eb1fd3bfa95994f5b45945fd08ad",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/checks.json": "608e381c8381ecc16c9d792a9638653ac20af4a0c03368fd19e49cb7d9b0984b",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/prepare.py": "fc863914f030f37ffd75540eaea8d4560e871e2f64b19ee9e807076adc4f36d1",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/prepared.json": "211d74e9a2c6d48b94c4952cb9db3dbe593e91376266845cd350a4c1bb7813a1"
+  },
+  "target_contact": false
+}

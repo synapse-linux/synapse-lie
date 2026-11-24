@@ -1,0 +1,33 @@
+{
+  "schema": "lie.original-mini-active-mteb-source-binding.v1",
+  "actual_read_exit_code": 0,
+  "read_only": true,
+  "observation_sha256": "b2e71e7d886162572be7a723ffe60ce775e3127f5f67174a6407ed29fb0eb510",
+  "source_pins": {
+    "audit_source_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "periodicity_source_sha256": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "observer_source_sha256": "1e1f711cddf2907baf0a11eb2a5215e6359033d7a5d59efd1bcae90e67726b6c",
+    "sent_source_sha256": "db623bd591f518c1d47da6fe308f8f37d720b4e1b909b5eeda246f1de9a92444"
+  },
+  "previous_qualified_audit_sha256": "e1738a322edbad72c77d2914d2f6dbbc7e219d878b355d79b2ead7aeb3aadfcb",
+  "same_plan_keeper_server_and_original_runner_checked": true,
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "original_task": "mteb-retrieve",
+  "original_task_index": 18,
+  "thermal_result_sha256": "050fe486d74c86e496d3b2eefe08bf01f44740f06bf42cd6c2795e73fe77f60c",
+  "peak_local_cpu_c": 50.5,
+  "agent_turns": 8,
+  "distinct_tool_calls": 19,
+  "all_saved_roundtrips_distinct": true,
+  "observed_periodic_recurrence": null,
+  "positive_traceback_marker_occurrences": 3,
+  "markers_are_not_distinct_exceptions": true,
+  "partial_observation_not_complete_task_counts": true,
+  "semantic_loops_excluded": false,
+  "native_verdict_inferred": false,
+  "raw_private_text_exported": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "harness_changed": false,
+  "future_grant": false
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_normal_model_delivery_verified": true,
+  "all4_contexts_and24samples_verified": true,
+  "actual_collected_hashes": 148,
+  "exact_retained_files": 160,
+  "links_checked": 494,
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "small_positive_admitted": true,
+  "AR_dispatch_unchanged": true,
+  "normal_full256K_rerun_claimed": false,
+  "scope_closed": true,
+  "waived_checks_claimed": false,
+  "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+  "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6"
+}

@@ -1,0 +1,330 @@
+{
+  "source_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "stock_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "counts": {
+    "trajectories": 15,
+    "genuine_followup_requests": 15,
+    "confirmed": 15,
+    "commands_on_followups": 3,
+    "confirmations_followed_by_reward_one": 13,
+    "confirmations_followed_by_reward_zero": 2,
+    "followup_output_tokens": 6819,
+    "followup_decode_s": 172.32884448500002
+  },
+  "tasks": [
+    {
+      "task": "fix-ocaml-gc",
+      "receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+      "reward": null,
+      "agent_replies": 0,
+      "confirmations": []
+    },
+    {
+      "task": "pypi-server",
+      "receipt_sha256": "6bc3bbab01802d61036da24840460eba9e13cee948084b2fcbbca08717cd99fc",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 9,
+      "confirmations": [
+        {
+          "first_turn": 8,
+          "followup_turn": 9,
+          "confirmed": true,
+          "followup_commands": 1,
+          "followup_tokens": 400,
+          "followup_decode_s": 9.310174526,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "nginx-request-logging",
+      "receipt_sha256": "11f88c8f8a74089388c8d33d56766f4ee601c1caeba8edabc445986b4ef6c5b4",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 5,
+      "confirmations": [
+        {
+          "first_turn": 4,
+          "followup_turn": 5,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 570,
+          "followup_decode_s": 12.898511843,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "fix-git",
+      "receipt_sha256": "22ebfa3d80155403534b59a434a60ac36c35373f5fd7d446303b6ce9b94c79d3",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 11,
+      "confirmations": [
+        {
+          "first_turn": 10,
+          "followup_turn": 11,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 203,
+          "followup_decode_s": 4.95435684,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "cobol-modernization",
+      "receipt_sha256": "56c2acb57a5066942821aa5145689686d69dbc1fac1ff9dd33750d5b4fec4243",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 13,
+      "confirmations": [
+        {
+          "first_turn": 12,
+          "followup_turn": 13,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 239,
+          "followup_decode_s": 6.368228533,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "regex-log",
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 5,
+      "confirmations": [
+        {
+          "first_turn": 4,
+          "followup_turn": 5,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 339,
+          "followup_decode_s": 9.036220674,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "headless-terminal",
+      "receipt_sha256": "4747679897f3c5c0399dcaeb6c4e794750f087ac7b468e4205a6ee89c7c6851b",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 7,
+      "confirmations": [
+        {
+          "first_turn": 6,
+          "followup_turn": 7,
+          "confirmed": true,
+          "followup_commands": 2,
+          "followup_tokens": 305,
+          "followup_decode_s": 8.140089738,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "mailman",
+      "receipt_sha256": "729e82ccf3b1a246581151eda48c0375e9db5790948e39654d9c848e2236e0aa",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 30,
+      "confirmations": [
+        {
+          "first_turn": 29,
+          "followup_turn": 30,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 336,
+          "followup_decode_s": 9.864286888,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "receipt_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 17,
+      "confirmations": [
+        {
+          "first_turn": 16,
+          "followup_turn": 17,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 234,
+          "followup_decode_s": 6.399370584,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "sparql-university",
+      "receipt_sha256": "02e31e7fa16343c679fa852c9d590e3f3e20524d54572a8bd2309e84023ce48c",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 9,
+      "confirmations": [
+        {
+          "first_turn": 8,
+          "followup_turn": 9,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 1593,
+          "followup_decode_s": 39.195782016,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 32,
+      "confirmations": [
+        {
+          "first_turn": 31,
+          "followup_turn": 32,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 390,
+          "followup_decode_s": 9.085979834,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "configure-git-webserver",
+      "receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+      "reward": {
+        "reward": 0.0
+      },
+      "agent_replies": 14,
+      "confirmations": [
+        {
+          "first_turn": 13,
+          "followup_turn": 14,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 372,
+          "followup_decode_s": 9.191019654,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "build-cython-ext",
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 40,
+      "confirmations": [
+        {
+          "first_turn": 39,
+          "followup_turn": 40,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 392,
+          "followup_decode_s": 9.347662718,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "extract-elf",
+      "receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 9,
+      "confirmations": [
+        {
+          "first_turn": 8,
+          "followup_turn": 9,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 388,
+          "followup_decode_s": 10.676078333,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "receipt_sha256": "fca5d9ddb853d78fb5e336a7b1a9e0d3c89394a5bdf14e86956c4d3e1fc98206",
+      "reward": {
+        "reward": 1.0
+      },
+      "agent_replies": 4,
+      "confirmations": [
+        {
+          "first_turn": 3,
+          "followup_turn": 4,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 423,
+          "followup_decode_s": 9.68810095,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    },
+    {
+      "task": "overfull-hbox",
+      "receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+      "reward": null,
+      "agent_replies": 0,
+      "confirmations": []
+    },
+    {
+      "task": "mteb-retrieve",
+      "receipt_sha256": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+      "reward": {
+        "reward": 0.0
+      },
+      "agent_replies": 25,
+      "confirmations": [
+        {
+          "first_turn": 24,
+          "followup_turn": 25,
+          "confirmed": true,
+          "followup_commands": 0,
+          "followup_tokens": 635,
+          "followup_decode_s": 18.172981354,
+          "request_equals_native_observation": true,
+          "physical_final_user_contains_question": true
+        }
+      ]
+    }
+  ]
+}

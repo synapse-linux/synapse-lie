@@ -1,0 +1,9 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:6:2: error: "IQ2 header reuse requires explicit numerical qualification"
+    6 | #error "IQ2 header reuse requires explicit numerical qualification"
+      |  ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:14:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_feature_wide.hip:30:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_paired_owner.inc:6:2: error: "IQ2 header reuse is an isolated numerical qualifier only"
+    6 | #error "IQ2 header reuse is an isolated numerical qualifier only"
+      |  ^
+2 errors generated when compiling for host.

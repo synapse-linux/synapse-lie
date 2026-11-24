@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "CPU_fixture_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "malformed_payloads_rejected": [
+    "magic",
+    "shape",
+    "truncated",
+    "trailing",
+    "scale",
+    "decoded_weight",
+    "input_grid",
+    "WMMA_NaN",
+    "scalar_control"
+  ],
+  "finite_WMMA_error_reported_not_qualified": true,
+  "positive_values_checked": 40960,
+  "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-attention-wmma-arithmetic.py"
+}

@@ -1,0 +1,5 @@
+arm,VGPR,SGPR,LDS,scratch,VGPR_spills,SGPR_spills,threads,kernarg_bytes,packets,barriers,WMMA
+parent,242,33,24576,0,0,0,512,344,3817,26,16
+legacy,162,33,18432,0,0,0,512,344,3326,26,8
+matched,114,34,18432,0,0,0,512,344,1820,14,4
+local,181,34,18432,0,0,0,256,344,1703,10,8

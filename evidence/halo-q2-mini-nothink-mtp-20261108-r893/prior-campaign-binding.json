@@ -1,0 +1,76 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r891",
+  "registry_tail": {
+    "at": "2026-11-08T05:40:35.413946+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r891/release.json",
+    "receipt_sha256": "83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14",
+    "strong_closure_sha256": "ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd"
+  },
+  "strong_sha256": "ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd",
+  "release_sha256": "83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14",
+  "external_sha256": "eaa6b48430ba7ed611adc9516c553556399e4ba402abbe0c15de3a824ea91c6d",
+  "supervisor_pid": 1705220,
+  "supervisor_start_ticks": 150669674,
+  "owned_identities": [
+    {
+      "pid": 1705224,
+      "process_group": 1705224,
+      "start_ticks": 150669687
+    },
+    {
+      "pid": 1927280,
+      "process_group": 1927280,
+      "start_ticks": 151760270
+    },
+    {
+      "pid": 1927281,
+      "process_group": 1927281,
+      "start_ticks": 151760372
+    }
+  ],
+  "original_operational_passed": false,
+  "original_review_stays_failed": true,
+  "completed_original_tasks": 1,
+  "remaining_tasks": [
+    "fix-ocaml-gc",
+    "pypi-server",
+    "nginx-request-logging",
+    "git-leak-recovery",
+    "fix-git",
+    "cobol-modernization",
+    "regex-log",
+    "headless-terminal",
+    "mailman",
+    "sqlite-with-gcov",
+    "sparql-university",
+    "llm-inference-batching-scheduler",
+    "configure-git-webserver",
+    "build-cython-ext",
+    "extract-elf",
+    "openssl-selfsigned-cert",
+    "overfull-hbox",
+    "mteb-retrieve"
+  ],
+  "collection_sha256": "d66008d621da865da1a75702e4209a344338bf1ddc37f9f8c40dcec41b261262",
+  "summary_sha256": "d09e6cdbb75af8ceb9f305ea288f9d0083918193d81653fd129e9733bd6b3b56",
+  "future_grant": false
+}

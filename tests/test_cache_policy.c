@@ -110,7 +110,7 @@ static void newline_boundary_controls(void){
             if(step){
                 assert_prompt(job,canonical,5);
                 lie_job_info info;lie_job_snapshot(job,&info);
-                unsigned reused=step==1?3:5;
+                unsigned reused=step==1?3:5; /* Stable prefix, then full repeat. */
                 if(info.cached_tokens!=reused||info.prefill_tokens!=5-reused)
                     fprintf(stderr,"newline disk=%u step=%u cached=%u pp=%u expected=%u\n",
                             disk,step,info.cached_tokens,info.prefill_tokens,reused);
@@ -197,15 +197,26 @@ static void checkpoint_policy(void){
         .boundary_trim_tokens=2,.boundary_align_tokens=4,.continued_interval_tokens=4};
     lie_job j={0};j.tokens=12;j.prefill.chunk_tokens=4;j.request.kind=LIE_INPUT_MESSAGES;
     fake_chat_anchor(5);lie_core_cache_checkpoint_targets(&w,&j);
-    assert(j.checkpoint==5&&j.next_continued==4);
+    assert(j.checkpoint==5&&j.next_continued==4&&j.prompt_cache_frontier==8);
     j.fed=4;j.position=4;lie_core_cache_checkpoint_targets(&w,&j);
-    assert(!j.checkpoint&&j.next_continued==8);
+    assert(!j.checkpoint&&j.next_continued==8&&j.prompt_cache_frontier==8);
     j.fed=j.position=0;j.request.image_count=1;lie_core_cache_checkpoint_targets(&w,&j);
-    assert(!j.checkpoint);
+    assert(!j.checkpoint&&j.prompt_cache_frontier==12);
     j.request.image_count=0;w.options.cache_policy.cold_max_tokens=0;
     lie_core_cache_checkpoint_targets(&w,&j);assert(!j.checkpoint&&j.next_continued==4);
+    assert(j.prompt_cache_frontier==8); /* Not gated by cold_max_tokens. */
+    j.request.kind=LIE_INPUT_TOKENS;lie_core_cache_checkpoint_targets(&w,&j);
+    assert(j.prompt_cache_frontier==12); /* Corpus-walk geometry unchanged. */
+    j.request.kind=LIE_INPUT_MESSAGES;j.request.cache.text_bytes=1;
+    lie_core_cache_checkpoint_targets(&w,&j);assert(j.prompt_cache_frontier==12);
+    j.request.cache.text_bytes=0;j.fed=j.position=10;
+    lie_core_cache_checkpoint_targets(&w,&j);assert(j.prompt_cache_frontier==8);
+    /* Restored progress beyond the stable frontier is never rewound. */
+    assert(j.fed==10&&j.position==10);
+    j.explicit_checkpoint=true;lie_core_cache_checkpoint_targets(&w,&j);
+    assert(!j.prompt_cache_frontier&&!j.next_continued);j.explicit_checkpoint=false;
     w.options.prefix_cache_bytes=0;lie_core_cache_checkpoint_targets(&w,&j);
-    assert(!j.checkpoint&&!j.next_continued);fake_chat_anchor(0);
+    assert(!j.checkpoint&&!j.next_continued&&!j.prompt_cache_frontier);fake_chat_anchor(0);
 }
 static void retention_policy(void){
     lie_retention p={.created=100,.touched=100,.hits=10,.reason=LIE_CACHE_COLD};

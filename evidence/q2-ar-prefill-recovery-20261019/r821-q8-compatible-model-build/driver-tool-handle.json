@@ -1,0 +1,8 @@
+{
+  "session_id": 19900,
+  "driver_child_pid": 3219740,
+  "driver_child_start_ticks": 21971580,
+  "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
+  "one_launch_only": true,
+  "observation_timeout_is_not_a_restart": true
+}

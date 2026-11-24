@@ -1,0 +1,143 @@
+Start testing: Nov 05 17:25 CET
+----------------------------------------------------------
+1/8 Testing: q8-subwave-reader
+1/8 Test: q8-subwave-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/test-q8-subwave-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-subwave-reader" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-reader" end time: Nov 05 17:25 CET
+"q8-subwave-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: q8-original-array-reader
+2/8 Test: q8-original-array-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/test-q8-k-row-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-original-array-reader" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.309s
+
+OK
+<end of output>
+Test time =   1.35 sec
+----------------------------------------------------------
+Test Passed.
+"q8-original-array-reader" end time: Nov 05 17:25 CET
+"q8-original-array-reader" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/8 Testing: q8-cu-mode-reader
+3/8 Test: q8-cu-mode-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/test-q8-cu-mode-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-cu-mode-reader" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-mode-reader" end time: Nov 05 17:25 CET
+"q8-cu-mode-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: q8-subwave-client-CLI
+4/8 Test: q8-subwave-client-CLI
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/test-q8-subwave-qualifier-cli.py" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build/lie-q8-cu-mode-qualify" "--cu-mode"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-subwave-client-CLI" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "GPU_used": false, "exact_identity": true, "invalid_CLI_exit_code": 2}
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-client-CLI" end time: Nov 05 17:25 CET
+"q8-subwave-client-CLI" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: q8-subwave-graph-normal
+5/8 Test: q8-subwave-graph-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build/q8-subwave-graph-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-subwave-graph-normal" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-graph-normal" end time: Nov 05 17:25 CET
+"q8-subwave-graph-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: q8-subwave-graph-sanitized
+6/8 Test: q8-subwave-graph-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build/q8-subwave-graph-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-subwave-graph-sanitized" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-graph-sanitized" end time: Nov 05 17:25 CET
+"q8-subwave-graph-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: q8-cu-mode-entry-normal
+7/8 Test: q8-cu-mode-entry-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build/q8-cu-mode-entry-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-cu-mode-entry-normal" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-mode-entry-normal" end time: Nov 05 17:25 CET
+"q8-cu-mode-entry-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: q8-cu-mode-entry-sanitized
+8/8 Test: q8-cu-mode-entry-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build/q8-cu-mode-entry-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+"q8-cu-mode-entry-sanitized" start time: Nov 05 17:25 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-mode-entry-sanitized" end time: Nov 05 17:25 CET
+"q8-cu-mode-entry-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 17:25 CET

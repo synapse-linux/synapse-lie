@@ -1,0 +1,6 @@
+{
+  "first_contract_check_passed": true,
+  "source_exact_sha256": "2eff4f9f67a07d255adc88e6f8e98c6b0289afd22446388a58dd5395918fbf14",
+  "thermal_record": "../build-binding-thermal/result.json",
+  "later_change": "Require exact collected file set and strong future_grant=false in the post-build intake; final check follows separately."
+}

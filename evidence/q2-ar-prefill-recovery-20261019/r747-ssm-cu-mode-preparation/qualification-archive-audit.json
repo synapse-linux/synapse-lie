@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "roots": [
+    "lie_hip_qwen_f16_ssm",
+    "lie_qwen_ssm_lds_layout_plan",
+    "lie_qwen_f16_ssm_schedule_plan_make"
+  ],
+  "archives": {
+    "libgufo_qwen38_flash_next.a": {
+      "path": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "bytes": 26269620,
+      "sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d"
+    },
+    "liblie_qwen_matrix.a": {
+      "path": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "bytes": 319422,
+      "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf"
+    }
+  },
+  "selected_native_members": [
+    {
+      "archive": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "member": "activations.hip.o",
+      "bytes": 152176,
+      "sha256": "f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "member": "f16_projection.hip.o",
+      "bytes": 2476048,
+      "sha256": "a96d86160d8928cb31452f97c82ccb9cedc9aeea592dd9638785e6ae255cfdee"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "member": "hc.hip.o",
+      "bytes": 1297016,
+      "sha256": "976afb74a92324572d123bd20aa9e10e39be5074e94ca0b56390588dc99cc933"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "member": "q8_stage.hip.o",
+      "bytes": 132592,
+      "sha256": "cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_f16_projection.c.o",
+      "bytes": 5720,
+      "sha256": "7be75440c600c650379061769a2ca65f7a355e2cbbb8cd3fd562b0ec96c3e0d8"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_hc.c.o",
+      "bytes": 8184,
+      "sha256": "049afba2043e7dca9c4e27b167ac29d966f3ca7f3cf720a0d3f02c24253042a9"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_q8_planar.c.o",
+      "bytes": 2624,
+      "sha256": "c253963ca4b26330a9c67bdb0b489b6e3c72066f29139f50e5a51e0d4666c1bb"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_ssm_component.c.o",
+      "bytes": 3360,
+      "sha256": "4b8ef813267a980bf522434821ac27406f16e0c0e3f47368521a13970a2c467c"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_ssm_operand.c.o",
+      "bytes": 5440,
+      "sha256": "255928aa0ca70c84ebdce3e6e620c902581cd92d5e95835bf59e7ad8aaabd255"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_stage.c.o",
+      "bytes": 2152,
+      "sha256": "6e509cb7aa26777e81a8efe661d0a83e908240095263153a4803be046d173d8f"
+    },
+    {
+      "archive": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "member": "qwen_token_ops.c.o",
+      "bytes": 3704,
+      "sha256": "4ee17f8768bfcf3ac78e291f1d0e650ec5a08f409e7a7515deca3affb39276bc"
+    }
+  ],
+  "unresolved_LIE_symbols": [],
+  "external_runtime_symbols": [
+    "__hipPopCallConfiguration",
+    "__hipPushCallConfiguration",
+    "__hipRegisterFatBinary",
+    "__hipRegisterFunction",
+    "__hipUnregisterFatBinary",
+    "__stack_chk_fail",
+    "atexit",
+    "hipGetLastError",
+    "hipLaunchKernel"
+  ],
+  "actual_link_completed": false,
+  "HIP_compiled": false,
+  "GPU_tested": false,
+  "source_or_numerics_recompiled": false,
+  "static_archive_dependency_audit_only": true
+}

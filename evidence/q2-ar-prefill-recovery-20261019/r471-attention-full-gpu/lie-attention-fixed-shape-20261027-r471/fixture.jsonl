@@ -1,0 +1,3 @@
+{"graph":true,"rows":1024,"arm":0,"symbol":"_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb1ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE","arguments":12,"argument_bytes":160,"descriptor_bytes":72,"grid":[8,52,1],"block":[256,1,1]}
+{"graph":true,"rows":1024,"arm":1,"symbol":"_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_125AttentionFixedShapeKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb1ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmS8_PS6_PvPKfS9_NS2_25AttentionProjectionOutputE","arguments":12,"argument_bytes":160,"descriptor_bytes":72,"grid":[8,52,1],"block":[256,1,1]}
+{"passed":false,"synthetic":true,"model_inference":false,"cases":7}

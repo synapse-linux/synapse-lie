@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "error": "AssertionError('Previous postprocessing failed; no Mini admission attempted')",
+  "restart_attempted": false
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "synapse-lie.original-task-published-timing-comparison.v1",
+  "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+  "official_data_git_blob": "e483a43d8fb83e80298481a98456cd00e948d7a2",
+  "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+  "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+  "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+  "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+  "reference_quant": "UD-Q4_K_XL",
+  "reference_context": 133760,
+  "reference_profile": "mtp-7",
+  "reference_backend": "rocm",
+  "reference_backend_version": "10.0",
+  "reference_sampling_or_thinking_controls_recorded": false,
+  "reference_run_metadata_sha256": "82279d1fa478042a147da991469266fd7ed734b9978e0d2f6d77efadd0958a0c",
+  "LIE_quant": "original-antirez-Q2",
+  "LIE_context": 262144,
+  "LIE_controls": "medium thinking; embedded MTP; ROCm10; native RoPE; one original attempt per task",
+  "completed_LIE_tasks": 19,
+  "full_LIE_suite_complete": true,
+  "LIE_completed_wall_sum_s": 38364.188545,
+  "Gufo_same_tasks_published_wall_sum_s": 49715.371,
+  "rows": [
+    {
+      "task": "break-filter-js-from-html",
+      "LIE_passed": true,
+      "LIE_wall_s": 3349.251443,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1043.912
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "LIE_passed": true,
+      "LIE_wall_s": 1823.545724,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 4073.976
+    },
+    {
+      "task": "pypi-server",
+      "LIE_passed": true,
+      "LIE_wall_s": 378.987416,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 991.903
+    },
+    {
+      "task": "nginx-request-logging",
+      "LIE_passed": true,
+      "LIE_wall_s": 224.152452,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 375.858
+    },
+    {
+      "task": "git-leak-recovery",
+      "LIE_passed": true,
+      "LIE_wall_s": 229.147641,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 347.466
+    },
+    {
+      "task": "fix-git",
+      "LIE_passed": true,
+      "LIE_wall_s": 295.97371,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 303.541
+    },
+    {
+      "task": "cobol-modernization",
+      "LIE_passed": true,
+      "LIE_wall_s": 704.592687,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 8722.055
+    },
+    {
+      "task": "regex-log",
+      "LIE_passed": true,
+      "LIE_wall_s": 8257.636095,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1003.946
+    },
+    {
+      "task": "headless-terminal",
+      "LIE_passed": true,
+      "LIE_wall_s": 379.890242,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 5029.657
+    },
+    {
+      "task": "mailman",
+      "LIE_passed": false,
+      "LIE_wall_s": 5878.956584,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 3983.871
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "LIE_passed": true,
+      "LIE_wall_s": 542.498319,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 938.278
+    },
+    {
+      "task": "sparql-university",
+      "LIE_passed": true,
+      "LIE_wall_s": 2148.372173,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1255.815
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "LIE_passed": true,
+      "LIE_wall_s": 3021.402977,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 7339.84
+    },
+    {
+      "task": "configure-git-webserver",
+      "LIE_passed": true,
+      "LIE_wall_s": 484.502419,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1473.76
+    },
+    {
+      "task": "build-cython-ext",
+      "LIE_passed": true,
+      "LIE_wall_s": 5287.122362,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 5646.987
+    },
+    {
+      "task": "extract-elf",
+      "LIE_passed": true,
+      "LIE_wall_s": 2388.722917,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 3603.616
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "LIE_passed": false,
+      "LIE_wall_s": 608.085206,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 643.87
+    },
+    {
+      "task": "overfull-hbox",
+      "LIE_passed": true,
+      "LIE_wall_s": 830.481082,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 890.271
+    },
+    {
+      "task": "mteb-retrieve",
+      "LIE_passed": true,
+      "LIE_wall_s": 1530.867096,
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 2046.749
+    }
+  ],
+  "private_LIE_counts_sha256": "68e70cd83943b45b7f5b4b9b95658205bb192d7211ee1e728670bf4e2f3ec7fa",
+  "comparison_source_sha256": "ce6bf8d07041ca4d6df2b18b454ef6fd370861249abbb84080e9dcde8ee5f3d8",
+  "paired_same_weights_or_controls": false,
+  "causal_engine_speedup_claim": false,
+  "GPU_kernel_throughput_benchmark": false,
+  "original_tasks_retried": false,
+  "raw_interaction_or_logical_identifiers_exported": false,
+  "limits": [
+    "Published task durations and original LIE trial wall times include agent/environment work; these are not PP/TG kernel measurements.",
+    "Reference weights/quantization and context differ. Its sampling and thinking controls are not recorded in the public run metadata, so task timing differences are descriptive rather than an isolated engine comparison.",
+    "Only actually completed LIE tasks are included. Failed tasks remain failed and no incomplete full-suite score is inferred."
+  ]
+}

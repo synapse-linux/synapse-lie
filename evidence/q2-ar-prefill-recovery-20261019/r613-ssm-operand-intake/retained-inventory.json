@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "path": "argument-source-lines.json",
+      "sha256": "d60f315789ef36c14f6c0f7fa956b9f05b6ea505995e371f90dc031caab78637",
+      "retained": "argument-source-lines.json"
+    },
+    {
+      "path": "audit-thermal/command.log",
+      "sha256": "03b7ac25e3f62c72c325f7de9881ca6ec3e2b71f9757c6dbb83ecf700923cb95",
+      "retained": "audit-thermal/command.log.raw.json"
+    },
+    {
+      "path": "audit-thermal/plan.json",
+      "sha256": "74d939dd393e7327e46bac542e9ed7db4a51b4a6cc866c6e231b5590f7f11d43",
+      "retained": "audit-thermal/plan.json"
+    },
+    {
+      "path": "audit-thermal/result.json",
+      "sha256": "485166856511e6a911a099e0d09f2a927af89b4fa058416f310bb79a20f3907f",
+      "retained": "audit-thermal/result.json"
+    },
+    {
+      "path": "audit-thermal/temperatures.jsonl",
+      "sha256": "38bf984741ba7c79841b9bba774745df02ac9dd477eafcce56697b92edfb2dcf",
+      "retained": "audit-thermal/temperatures.jsonl"
+    },
+    {
+      "path": "audit.py",
+      "sha256": "8917b0ba885f41a556d216f9244d0518c88d49507e4b262dc14322067906b4ea",
+      "retained": "audit.py"
+    },
+    {
+      "path": "final-audit-thermal/command.log",
+      "sha256": "03b7ac25e3f62c72c325f7de9881ca6ec3e2b71f9757c6dbb83ecf700923cb95",
+      "retained": "final-audit-thermal/command.log.raw.json"
+    },
+    {
+      "path": "final-audit-thermal/plan.json",
+      "sha256": "82155b9da61c02cc4b3c927de187f2fe9ebb3b3dbc0126782e007dea91358074",
+      "retained": "final-audit-thermal/plan.json"
+    },
+    {
+      "path": "final-audit-thermal/result.json",
+      "sha256": "2ccfbf822cb61f98f6d34759487f81b5dab68bef184bfc1053c97a8cca76b9d8",
+      "retained": "final-audit-thermal/result.json"
+    },
+    {
+      "path": "final-audit-thermal/temperatures.jsonl",
+      "sha256": "c55f5cdc9e74272620d32d7db026e8553e15e150b91de6b0385dcc385f4e6c3f",
+      "retained": "final-audit-thermal/temperatures.jsonl"
+    },
+    {
+      "path": "result.json",
+      "sha256": "22d677c9972c7e2f1661955120ea8a7666684f447755e102546aae907b48c14d",
+      "retained": "result.json"
+    }
+  ],
+  "raw_bytes_not_trimmed": true,
+  "GPU_used": false,
+  "frozen_R612_sources_unchanged": true
+}

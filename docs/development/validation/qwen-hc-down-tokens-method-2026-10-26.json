@@ -1,0 +1,346 @@
+{
+  "schema": "synapse-lie.hc-down-tokens-method-preparation.v1",
+  "experiment": "R405",
+  "passed": true,
+  "source_commit": "b897cf87b251405c55b94852f5e98b49578f2229",
+  "GPU_used": false,
+  "model_inference": false,
+  "GPU_admission": false,
+  "plan_frozen": false,
+  "predecessor_pending": "lie-q2-indexer-carry-qualified256k-20261026-r403",
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "production_default_changed": false,
+  "selected_runtime": "build/q2-iq2-feature-normal-r393",
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "operator_contract": {
+    "K": 10240,
+    "M": 320,
+    "accumulation": "two ordered K16 F32 chains",
+    "activation": "F16",
+    "candidate": [
+      64,
+      64,
+      16,
+      32,
+      128,
+      1
+    ],
+    "matched": [
+      64,
+      32,
+      16,
+      16,
+      128,
+      1
+    ],
+    "native": [
+      64,
+      32,
+      16,
+      16,
+      256,
+      1
+    ],
+    "output": "original F32 and RN F16",
+    "prefill": true,
+    "rows": 2048,
+    "storage": "F16",
+    "threads": 256,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "acceptance": "Full numerical/native and matched graph/module gates before timing eligibility. Retain every signed timing pair/order stratum; no model promotion or speed claim from static resource counts.",
+    "delta": "Wider token reuse (64 instead of32) with BK128; native BK256 plus matched32-token BK128 references",
+    "same": "Original operands/order/rounding/tails/SiLU/publications and deterministic immutable banks",
+    "timing": "Each fixture:2 warmups plus12 balanced pairs,3 distinct banks times16 graph replays;48 calls per round"
+  },
+  "qualification": {
+    "FP64_witnesses_per_reference": 216,
+    "actual_graphs_per_reference": 3,
+    "changed_graph_inputs": true,
+    "complete_F32_and_F16_exact": true,
+    "complete_records_per_reference": 60,
+    "dependency_edges_per_reference": 5,
+    "encoded_operand_cases_per_reference": 18,
+    "explicit_arguments_per_reference": 80,
+    "invalid_bindings_per_reference": 18,
+    "kernel_nodes_per_reference": 8,
+    "numerical_cases_per_reference": 15,
+    "three_distinct_timing_operand_banks": true,
+    "timed_complete_arrays_per_reference": 168
+  },
+  "binaries": {
+    "native": {
+      "path": "build/q2-hc-down-tokens-component-r405/lie-hc-down-tokens-native-qualify-captured",
+      "sha256": "e742d70c5fe0e077648803f2560178cbbc8fd197c223cfd38bc9c74daa1b20f1",
+      "bytes": 235152,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "hc-down-tokens64",
+        "reference": "native-BK256",
+        "parent_kernels": 1,
+        "candidate_kernels": 1,
+        "performance_assessed": false
+      },
+      "complete_GPU_images_unchanged": true
+    },
+    "matched": {
+      "path": "build/q2-hc-down-tokens-component-r405/lie-hc-down-tokens-matched-qualify-captured",
+      "sha256": "67c0dfd128c836f52146c40f76875e56446fc8453de90300b9c46878a27916bc",
+      "bytes": 235152,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "hc-down-tokens64",
+        "reference": "matched-BK128",
+        "parent_kernels": 1,
+        "candidate_kernels": 1,
+        "performance_assessed": false
+      },
+      "complete_GPU_images_unchanged": true
+    }
+  },
+  "expected_images": {
+    "native": {
+      "parent": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r404-hc-down-wide-token-preparation/graph-abi-code-native/co00.hsaco",
+        "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+        "bytes": 61544
+      },
+      "candidate": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r404-hc-down-wide-token-preparation/graph-abi-code-candidate/co00.hsaco",
+        "sha256": "1aef9ff405938a24079d249b06973834d2aaab361af450c3df5e8166c5d2df32",
+        "bytes": 9928
+      }
+    },
+    "matched": {
+      "parent": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r404-hc-down-wide-token-preparation/graph-abi-code-matched/co00.hsaco",
+        "sha256": "0bd1f487500cf88b430f2fc8d92d8c2828d282959e52fcd4b84d7b38c7ef23c3",
+        "bytes": 8200
+      },
+      "candidate": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r404-hc-down-wide-token-preparation/graph-abi-code-candidate/co00.hsaco",
+        "sha256": "1aef9ff405938a24079d249b06973834d2aaab361af450c3df5e8166c5d2df32",
+        "bytes": 9928
+      }
+    }
+  },
+  "numerical_objects_recompiled": false,
+  "all_complete_GPU_images_unchanged": true,
+  "actual_loaded_images_observed": false,
+  "capture_after_measured_main": true,
+  "method_checks": {
+    "negative_controls": [
+      "draft-is-not-admission",
+      "scope-schema",
+      "scope-label",
+      "scope-whole_seconds",
+      "scope-per_command_seconds",
+      "scope-cpu_limit_mc",
+      "scope-cpu_limit_mc",
+      "scope-future_grant",
+      "scope-leases",
+      "scope-lease_policy",
+      "scope-cases",
+      "scope-case_seconds",
+      "scope-operation_contract",
+      "scope-installed_files",
+      "scope-fixed_environment",
+      "scope-model_inference",
+      "scope-production_default_changed",
+      "scope-ports",
+      "scope-min_disk_free_bytes",
+      "scope-min_memory_available_kib",
+      "scope-runtime_min_memory_available_kib",
+      "scope-components",
+      "component-sha",
+      "existing-scope",
+      "preflight-native-operator",
+      "preflight-native-target",
+      "preflight-native-model_inference",
+      "preflight-native-reference",
+      "preflight-matched-operator",
+      "preflight-matched-target",
+      "preflight-matched-model_inference",
+      "preflight-matched-reference",
+      "archive-unknown",
+      "archive-traversal",
+      "archive-missing",
+      "archive-duplicate",
+      "archive-symlink",
+      "archive-hardlink",
+      "archive-zero",
+      "archive-size",
+      "archive-hash",
+      "loaded-native-passed",
+      "loaded-native-memory_objects_observed",
+      "loaded-native-targets",
+      "loaded-native-one-bit",
+      "loaded-native-short",
+      "loaded-matched-passed",
+      "loaded-matched-memory_objects_observed",
+      "loaded-matched-targets",
+      "loaded-matched-one-bit",
+      "loaded-matched-short"
+    ],
+    "staged_files": 11,
+    "masked_preflights": {
+      "native": {
+        "actual_exit_code": 0,
+        "info": {
+          "synthetic": true,
+          "model_inference": false,
+          "target": "gfx1151",
+          "operator": "hc-down-tokens64",
+          "reference": "native-BK256",
+          "parent_kernels": 1,
+          "candidate_kernels": 1,
+          "performance_assessed": false
+        }
+      },
+      "matched": {
+        "actual_exit_code": 0,
+        "info": {
+          "synthetic": true,
+          "model_inference": false,
+          "target": "gfx1151",
+          "operator": "hc-down-tokens64",
+          "reference": "matched-BK128",
+          "parent_kernels": 1,
+          "candidate_kernels": 1,
+          "performance_assessed": false
+        }
+      }
+    },
+    "unchanged_owned_helpers": [
+      "abort_signal",
+      "digest",
+      "event",
+      "group_members",
+      "kfd",
+      "now",
+      "observe",
+      "owned_kfd_snapshot",
+      "precheck",
+      "proc_group",
+      "proc_start",
+      "receive_plan",
+      "retire_group",
+      "run_command",
+      "save",
+      "sha_file",
+      "stat",
+      "thermal"
+    ],
+    "retirement_finally_unchanged": true,
+    "actual_nonzero_child_exit_preserved": true,
+    "synthetic_image_reports_explicit": true
+  },
+  "original_F16_operands_and_F32_order_preserved": true,
+  "additional_precision_reduction": false,
+  "thermal": {
+    "capture-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/make-captured.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 77.625
+      },
+      "elapsed_s": 1.1160270740001579
+    },
+    "method-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/test-method.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 57.25
+      },
+      "elapsed_s": 1.0322833539976273
+    },
+    "method-exit-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/test-method.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 50.125
+      },
+      "elapsed_s": 1.1281718690006528
+    }
+  },
+  "raw_arrays_exist": false,
+  "raw_arrays_replayed": false,
+  "planned_remote_raw_array_retention_and_CPU_replay": true,
+  "raw_array_statement": "Planned retention/replay, not yet executed. No raw outputs exist for this GPU window.",
+  "local_artifact_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/make-captured.py": "827caf3aceeca622df99d6f180b239ce6661ba340f52bb267e8566dde8d2b328",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/window-runner.py": "089d284f71b8ecb0c610cf5b17feed4988a05b6285288cf712d800af0746032d",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/external-check.py": "9cd24f57230fa417794a233f9424aeca165bbb8a57b13f172a903ecd9a4470ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/core-case.py": "118c43126bfa77ca23f9ec8cfb33da85b4a08853fa82adc61dffd65829a2611e",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/review.py": "7b7e2c4852720d27ba75753d1f3b496d51b43e17a4b002f1040780f1e69aac6f",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/prepare-method.py": "22cf48c365d845d6d0aa808e350ba8012bd6f7908317f08186e0d1a2465c6578",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/review-hc-down-chain.py": "5c2641327c51bf88ab724c7b879fa2669d2e4a0e545ca740ef0871fa4d52daf4",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/review-hc-down-tokens.py": "39d7d35875e9cb03f2e2c77e7d76d12fd01199f8db8a4fd107cb14939bf64e73",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/test-method.py": "0cce24942514df03dea2e12154a0f915556577897cf0062c1db4ff5f4c8011c2",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/freeze-plan.py": "e1e2dbd32983fc255bd3e6a0b19cf48a066750fe760b2141fe0dd9e917ba9aa1",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/collect.py": "f8f9e5235bec925f6e97f08c0040da9553ce7af2a7dc630ed8b0c61e8cba1a28",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/capture-build.json": "20acdc1179e9d2a27c9189d6a38bd25d17f60393716cc88e48e88f7092e9c2bd",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/method-draft.json": "cdfaeafa90919aa4f61e64a15a59857aa24038310f38e3702b92062b21726c78",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/method-checks.json": "e2275ae97104370418d42a02ea82b12f7aa931c8bda136b7b03627d1a76840a6",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/component-native.json": "b2434d97088fa3a16a6b9169ab99329c275a41c89717d11daef91951dce8d020",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/component-matched.json": "212a1280454f8a7004667f789150ba7ff82a93d6ae79bd590346516b7696f372",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/capture-thermal/result.json": "86c1a00644b7838572b8c8bfab008d4b5cb24c20ba1bd6f20929f7f76ea35b46",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/method-thermal/result.json": "5efd5f5210fbd73ee0b9d3a62f6916bb8c3e09c97ae41fbd14d84ec005a229f6",
+    "evidence/q2-ar-prefill-recovery-20261019/r405-hc-down-tokens-component/method-exit-thermal/result.json": "e90a66ba152986e072b221b6f32440655f73294071744dc4dfb2095586973d44"
+  },
+  "remaining": [
+    "Close R403 and verify collection/exact CPU replay/external retirement.",
+    "Freeze against the fresh release and pass live target gates before stage.",
+    "Execute both numerical/graph/module and complete-operator timing fixtures.",
+    "Review both complete archives and all signed pairs/order strata; no automatic model promotion.",
+    "If qualified against native, connect shared model dispatch and measure PP2048/TG128 corpus walks."
+  ]
+}

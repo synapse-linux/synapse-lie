@@ -1,0 +1,99 @@
+{
+  "actual_exit_code": 0,
+  "reader_sha256": "1128d03e5fa9d61a7188f7392b376ab5b961b21cc32d412e654a820afe4eb9e1",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "observed_at": "2026-11-07T19:26:52.423090+00:00",
+    "metrics": [
+      {
+        "method": "POST",
+        "status": "2xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 516.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 2403.5255686110017
+          },
+          {
+            "statistic": "MAX",
+            "value": 5.500925402
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "status": "4xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 587.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 36.24189798000001
+          },
+          {
+            "statistic": "MAX",
+            "value": 0.069014521
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "status": "5xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 0.0
+          },
+          {
+            "statistic": "MAX",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "metric": "llm.requests.rejected",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "metric": "llm.responses.tool_errors",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      }
+    ],
+    "scheduler": {
+      "completed": 516,
+      "cancelled": 0,
+      "failed": 587,
+      "active": 1,
+      "queued": 0
+    },
+    "latest_finish": "invalid",
+    "phase_failures": {
+      "prefill": 0,
+      "decode": 0
+    },
+    "read_only": true,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "raw_text_transferred": false
+  }
+}

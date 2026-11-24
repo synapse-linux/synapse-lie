@@ -1,0 +1,19 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip15hc_down_rowpair22HcDownRowPairF16KernelEPK6__halfPKfPf",
+    "native": "_ZN3lie8qwen_hip5small12_GLOBAL__N_118HcDownF16VecKernelEPK6__halfPKfPf"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+    },
+    "parent": {
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.hc-down-rowpair-component.v1",
+  "staged_sha256": {}
+}

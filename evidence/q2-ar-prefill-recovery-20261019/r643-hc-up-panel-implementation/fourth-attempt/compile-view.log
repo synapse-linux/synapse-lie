@@ -1,0 +1,153 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:121:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc:19:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:21:21: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmLdsColourKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   21 |     LIE_SSM_PROJECT(DenseF16SsmLdsColourKernel<>);
+      |                     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:13:23: note: expanded from macro 'LIE_SSM_PROJECT'
+   13 |   hipLaunchKernelGGL((Kernel),dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                       ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:54:12: note: in instantiation of function template specialization 'LieSsmQ8BufferEnqueue<true>' requested here
+   54 |     return LieSsmQ8BufferEnqueue<true>(w,input,conv_w,history,qkv,convolved,
+      |            ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:116:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_address_kernel.inc:17:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:25:21: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   25 |     LIE_SSM_PROJECT(DenseF16SsmQ8AddressKernel<2>);
+      |                     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:13:23: note: expanded from macro 'LIE_SSM_PROJECT'
+   13 |   hipLaunchKernelGGL((Kernel),dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                       ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:67:12: note: in instantiation of function template specialization 'LieSsmQ8BufferEnqueue<false>' requested here
+   67 |     return LieSsmQ8BufferEnqueue<>(w,input,conv_w,history,qkv,convolved,
+      |            ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:500:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<128, 128, 2, 4, 2, 1, false, true, false, false, false, false, false, false>' requested here
+  500 |     hipLaunchKernelGGL((DenseF16GEMMKernel<128, 128, 2, 4, 2, 1, false, true>),
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:70:41: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<false, false, false>' requested here
+   70 |   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+      |                                         ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:507:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<128, 256, 2, 4, 2, 1, false, true, false, false, false, false, false, false>' requested here
+  507 |     hipLaunchKernelGGL((DenseF16GEMMKernel<128, 256, 2, 4, 2, 1, false, true>),
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:70:41: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<false, false, false>' requested here
+   70 |   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+      |                                         ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:512:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+  512 |     hipLaunchKernelGGL((DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true>),
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:70:41: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<false, false, false>' requested here
+   70 |   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+      |                                         ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:517:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true, false, false, false, true, false, false>' requested here
+  517 |     hipLaunchKernelGGL((DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true,
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:70:41: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<false, false, false>' requested here
+   70 |   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+      |                                         ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:523:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+  523 |     hipLaunchKernelGGL((DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true>),
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/ssm_q8_model_entry.inc:70:41: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<false, false, false>' requested here
+   70 |   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+      |                                         ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/attention_fixed_surface.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:110:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection_body.inc:1205:61: error: comparison of integers of different signs: 'const int' and 'unsigned int' [-Werror,-Wsign-compare]
+ 1205 |                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+      |                                                       ~~~~~ ^  ~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:490:25: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, true, false>' requested here
+  490 |     hipLaunchKernelGGL((DenseF16GEMMKernel<256,128,2,8,1,1,false,true,
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/f16_projection.hip:716:34: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGemmOwned<true, false, false>' requested here
+  716 |   lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned<true>(io->operand,
+      |                                  ^
+8 errors generated when compiling for gfx1151.

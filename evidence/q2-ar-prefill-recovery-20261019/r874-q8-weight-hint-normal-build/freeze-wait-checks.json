@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "remote_access": false,
+  "new_GPU_work": false,
+  "actual_waiting_path_exit_code": 75,
+  "remote_calls_before_collection": 0,
+  "no_frozen_plan_created": true,
+  "remote_probe_syntax_checked_not_executed": true,
+  "source_sha256": {
+    "freeze-build.py": "48f7378c636aca64dd3a7de32771976c3d81d481016a45829f09e264ce702207",
+    "predecessor.py": "8de1cd85abeafc9344e01f5f2e605edc8d3db6e52f386c2f4890eb7650b2e4c8",
+    "test-freeze-wait.py": "bbfe557ca9be9c065272b44205de32281020fe3191f61a2c8d8eb47edf182d89"
+  },
+  "future_grant": false
+}

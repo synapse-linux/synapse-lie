@@ -1,0 +1,47 @@
+{
+  "schema": "lie.original-F32-parent-startup-stack-census.v1",
+  "observed_at": "2026-11-08T11:30:16.281612+00:00",
+  "passed": true,
+  "source_and_saved_trace_only": true,
+  "resource_audit_sha256": "beb0de6a059139eb4f982787d6c2e1d055ff237d131c66f13dc6195b91be1697",
+  "launch_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/kernels/hip/qwen_flash/activations.hip": "150f4249cd57f300eef7efa7293a2ef6041e278f79e9989c9a1c720fd11c9565",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51"
+  },
+  "traces": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/0-profile-normal-ar-8192-profile/cachyos-x8664/1703791_kernel_trace.csv",
+      "sha256": "73192921e8db4dc90c9c67e8abf5c900aa650ffae2e3038dd7beeef5a9665cf5",
+      "embedded_MTP": false,
+      "first_embed_start_ns": "1500421259769725",
+      "observed_startup_conversion_calls": 84,
+      "observed_global_grid_counts": {
+        "245760": 36,
+        "1313280": 48
+      },
+      "source_derived_expected_element_count": 71884800,
+      "global_grid_span_equals_expected_elements": true,
+      "kernel_count_argument_directly_observed": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/1-profile-normal-mtp-8192-profile/cachyos-x8664/1703855_kernel_trace.csv",
+      "sha256": "9b322dad200679a2a9b20c0f875b12ff3e2f0fb5bdba613f5317ecebc50245ba",
+      "embedded_MTP": true,
+      "first_embed_start_ns": "1500438814802863",
+      "observed_startup_conversion_calls": 85,
+      "observed_global_grid_counts": {
+        "245760": 36,
+        "1313280": 49
+      },
+      "source_derived_expected_element_count": 73198080,
+      "global_grid_span_equals_expected_elements": true,
+      "kernel_count_argument_directly_observed": false
+    }
+  ],
+  "source_geometry_and_trace_grids_agree": true,
+  "new_model_payload_read": false,
+  "predictor_values_or_private_GPU_route_qualified": false,
+  "new_model_or_GPU_run": false,
+  "live_controller_or_default_changed": false,
+  "future_grant": false
+}

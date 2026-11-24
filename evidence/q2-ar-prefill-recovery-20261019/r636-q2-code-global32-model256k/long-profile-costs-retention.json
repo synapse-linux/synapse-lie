@@ -1,0 +1,27 @@
+{
+  "schema": "lie.qwen.r636-long-profile-cost-intake-retention.v1",
+  "GPU_used": false,
+  "whole_scope_verification_pending": true,
+  "files_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-attempts.json": "0207a404550932999155cd2770b115043eea949f291387304ef80ba43a253d3f",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt1-exit.json": "f36179244c2537fc11d3bbe731c71c142201cbd7d3f3644d1029a47553af3d2f",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt2-exit.json": "718b6a318c9bd09d71d18015a7740266943fcc0ecf7a06316be4593262d0d263",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input.json": "fc5fe704806e58587da19e12b748f4c032832fc8043dd6ea85af1bdb6f8cedd6",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs.json": "14f64c08b64dbc76a1268b68a7e0f25d7c880e9294a589ca6ed3ac76fa38db99",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs.py": "ae4e6bc4d573d07ffcaa09840462e17b6e8e2b309a3ffd499cff618934c24f73",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-thermal/command.log": "8b796e94db70e2fd3d954fe99b4b05c9da453b29bafbea8e96868b740985616a",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-thermal/plan.json": "2673e1522d76e9df30cf119939ef186b5ac2882a706d9cd1abf05f8b7bccd8d8",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-thermal/result.json": "a6287d0b5fd3162c57c6c4dc2a4f9e30591f6b671128a37ff0066e8504105d16",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-thermal/temperatures.jsonl": "f3ecd2b3ba07f545e78b32c6be82f727a33cbe4211d2efc310fb78275b7e9ce1",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt1.stderr.raw.json": "234ff1e45178bcc39e7e489bbd16e937a0c72c15855d3ec5c472fa4dc30f0af8"
+  },
+  "raw_file_wrappers": {
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt1.stderr": {
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs-input-attempt1.stderr.raw.json",
+      "raw_sha256": "e6b96713d431665894be48542e261282437a308c71f8f8d59e762c82ce845ab4"
+    }
+  },
+  "initial_cached_check_exit": 2,
+  "cached_check_failure": "Exact SSH stderr includes CRLF; preserved in a base64 wrapper, not trimmed or rewritten"
+}

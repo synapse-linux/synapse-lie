@@ -1,0 +1,16 @@
+-- The CXX compiler identification is GNU 16.2.1
+-- The HIP compiler identification is Clang 22.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/rocm/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Found Python3: /home/paperboy/.local/bin/python3.11 (found version "3.11.15") found components: Interpreter
+-- Configuring done (1.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-kernel-r716

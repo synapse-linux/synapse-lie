@@ -1,0 +1,62 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "8f9abde973f9bbfb1a6a1762ce874fdeeb6156d4",
+  "parent_provenance": [
+    "third_party/gufo/qwen-vector-port.json",
+    "third_party/gufo/qwen-q8-k-cooperative.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "origin": "Private lossless original-half scale publication over the selected two-wave Q8 K-product body; original weights/products/FMA/butterfly retained",
+  "files": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "0f34f500445dccf619ee5b0709c4a82458013d1070c89297cc9cfc82414b8f05",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_compact_scales.hpp": "2f4626209b72bfecc759c6a17cd5bedc41a9569d799bb49a62636fb9231ad644",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "b9e28add38eb98385cf4df87b5d2e1850320e0bf9dda9abdea1a5059b9deab99",
+    "tools/qualification/q8-compact-scales-binding.h": "95df7d8b009983e49ff4867f86437dd3b9e20e83fad0d9f0b3ea5bc79c5ca344",
+    "tools/qualification/q8-compact-scales-probe.hip": "1266d82571687da3965571ed1bc1c070610c5e91d36889a47174ee28bbe548e3",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8_compact_scales/CMakeLists.txt": "b6b76251324dbf5e910f745a0e82f9ad049c53d6cbd1e5f58b9db6fd570b011e",
+    "tests/test_qwen_q8_compact_scale_transport.c": "7afd69d16cadf21f7c03495eb3f68b4b7ea6b6d4286f792614cbebe987d78d10",
+    "tests/test_qwen_q8_compact_scale_binding.cpp": "25ec808fc19b750ac92112b23b51068eb78883973019c5228a2bf3cb80d889e4",
+    "tests/test_qwen_vector.c": "f9a127ec1ad411b601b39a488f987b72bc75388a61f70d81d619b024d2935cd7",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd"
+  },
+  "parent_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL31mul_mat_vec_q8_k_compact_scalesEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "variant": "q8.k.compact.scales.v1",
+  "target": "gfx1151/wave32",
+  "phase": "ordinary singleton non-MTP decode",
+  "shape": {
+    "m": [
+      16384,
+      13312
+    ],
+    "k": 2560,
+    "threads": 64,
+    "wave": 32
+  },
+  "candidate_CPU_static_qualified": true,
+  "actual_candidate_GPU_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "model_caller_integrated": false,
+  "performance_measured": false,
+  "default_enabled": false,
+  "compiled_images": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/native-images/co00.hsaco",
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    },
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/rebuilt-images/co00.hsaco",
+      "sha256": "2d0822c24d969f67ff12dbc551863e99a83fe986ee53fa6669e06dd82985ba6a"
+    },
+    "combined": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/combined-images/co00.hsaco",
+      "sha256": "66635ccf7bb438c604496044723b3bf1fc1d7640d5d74d2f3d3b6aa40d30fd43"
+    }
+  },
+  "numerical_body_sha256": "fc462b70a6f673fc478ecc9491574dcd4ee381e5da6435f1bd6e727f972b5cb4",
+  "fallback_reason": "Private preparation only; complete numerical/graph/image and measured shape-specific benefit gates pending"
+}

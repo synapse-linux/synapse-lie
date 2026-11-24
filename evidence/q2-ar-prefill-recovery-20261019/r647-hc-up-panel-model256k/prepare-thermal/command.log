@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_used": false, "numerical_or_core_rebuild": false, "actual_previous_8K_reference_prefixes_exact": true, "full_frontiers": 128, "target_calls_per_profile": 12032, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"], "whole_seconds": 12000}

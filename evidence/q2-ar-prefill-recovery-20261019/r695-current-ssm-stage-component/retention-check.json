@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/build.log",
+      "sha256": "588f9b929bf7954f364fc22e0c149ff69d41d9f182579d5840bb33247e5f800d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/build.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/qualifier-CTest-r2.log",
+      "sha256": "cf307e859d400b31014ccac1da109f8c5e3488a44a9e5382693e1da1d57ec129",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/qualifier-CTest-r2.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/qualifier-build.log",
+      "sha256": "6a3a798a21c826f9d6d6691a21309e591e2c8550bd465df0a27ecb7ac190af26",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/qualifier-build.log.raw.json"
+    }
+  ],
+  "excluded_build_and_binary_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/eight-marker-refusal/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/images-r3/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/images-r4/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/initial-spilling-instrument/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/expected-numerical.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/arrays.bin.gz.coefficients.bin",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/arrays.bin.gz.stages.bin",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695/numerical/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/metadata.tar.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/qualifier-images/co00.hsaco"
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "raw_arrays_and_GPU_objects_not_staged": true,
+  "files": 201,
+  "new_GPU_work": false
+}

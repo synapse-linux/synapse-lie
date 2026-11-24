@@ -1,0 +1,81 @@
+[
+  {
+    "label": "compose",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prepare-q2-panel-row-qualifier.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/source"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/source",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_Q2_CONTROL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-native-decode-r561-hip2/control.o",
+      "-DLIE_Q2_CONTROL_SHA256=47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941",
+      "-DLIE_Q2_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/candidate.o",
+      "-DLIE_Q2_CANDIDATE_SHA256=45e862bcaeb5b7695a4d66bbf92bf6cd04186dca66b1aa8a4a3aa0dd4162aec1",
+      "-DLIE_Q2_PACK_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-weight-panel-r549/candidate.o",
+      "-DLIE_Q2_PACK_SHA256=675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+      "-V",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "reader",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-panel-native-review.py"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "masked-preflight",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked/lie-q2-panel-native-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  }
+]

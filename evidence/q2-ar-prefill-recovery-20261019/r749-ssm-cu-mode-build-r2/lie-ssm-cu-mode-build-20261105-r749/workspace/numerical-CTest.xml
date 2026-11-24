@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="4"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-05T20:30:20"
+	>
+	<testcase name="ssm-cu-mode-entry-normal" classname="ssm-cu-mode-entry-normal" time="0.00221822" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-cu-mode-entry-sanitized" classname="ssm-cu-mode-entry-sanitized" time="0.0068376" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-cu-mode-composition" classname="ssm-cu-mode-composition" time="0.0249339" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "full_numerical_source_reverse_projection_exact": true, "complete_native_entry_preserved": true, "negative_source_controls": 10}
+</system-out>
+	</testcase>
+	<testcase name="ssm-cu-mode-audit-controls" classname="ssm-cu-mode-audit-controls" time="0.0417503" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

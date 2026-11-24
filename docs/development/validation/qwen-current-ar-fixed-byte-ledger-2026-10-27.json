@@ -1,0 +1,80 @@
+{
+  "schema": "synapse-lie.current-ar-fixed-byte-ledger.v1",
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_model_read": false,
+  "new_model_hash": false,
+  "new_profile": false,
+  "new_throughput": false,
+  "normal_default_changed": false,
+  "selected_binary_sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28",
+  "source_run": "lie-q2-indexer-query-reuse4-model256k-20261026-r421",
+  "source_strong_sha256": "2b69e7de74f1ba1e82d9d12bc397c14231b317e7d6bd2c25ca803e1a79b64955",
+  "catalog_sha256": "ce74537640dadb356db354957d180db43d745b9b756d7afcc2a90675a43277bb",
+  "catalog_header_sha256": "d536904a508ba32bab46c137e02e4e8312f50ccb1955150c91c3a8ebe76a0579",
+  "stage_receipt_sha256": "72758e8a507de095ddc732fca94648ee9baa28bee3acf86eaa4cfb0cd03ac755",
+  "source_kernel_csv_sha256": "a9e275075f542e59da140bd5059a258f86aaad2d379e8c20b70e475f2cfbeb43",
+  "current_source_sha256": {
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "be7fad270ae43d9f1cb3b6bdaf39732f22d178d9de7f8d281ec13318c2b2dce6"
+  },
+  "aggregates": {
+    "8192": {
+      "priced_kernel_ns": 22851767,
+      "all_kernel_ns": 33996293,
+      "priced_share_percent": 67.21840819527,
+      "unpriced_kernel_ns": 11144526,
+      "traced_step_count": 1,
+      "gap_ns": 8895771,
+      "overlap_ns": 0
+    },
+    "16384": {
+      "priced_kernel_ns": 22981980,
+      "all_kernel_ns": 34542829,
+      "priced_share_percent": 66.53184080551132,
+      "unpriced_kernel_ns": 11560849,
+      "traced_step_count": 1,
+      "gap_ns": 19405575,
+      "overlap_ns": 0
+    },
+    "262144": {
+      "priced_kernel_ns": 22930516,
+      "all_kernel_ns": 37281115,
+      "priced_share_percent": 61.50705524767701,
+      "unpriced_kernel_ns": 14350599,
+      "traced_step_count": 1,
+      "gap_ns": 19509002,
+      "overlap_ns": 0
+    }
+  },
+  "unique_logical_stored_weight_bytes_per_priced_step": 5045452800,
+  "measured_DRAM_bytes": null,
+  "measured_DRAM_ceiling": null,
+  "bandwidth_bound_verdict": null,
+  "occupancy_measured": false,
+  "numerical_or_model_quality_assessed": false,
+  "tensor_pointer_identity_captured": false,
+  "limitations": [
+    "One recorded cold diagnostic AR step per depth, not the sustained TG128 benchmark.",
+    "Original retained tensor descriptors, actual selected-build symbols/counts/grids and full ELF metadata are crosschecked; device operand pointers were not captured.",
+    "Unique stored weight bytes omit input/output/KV traffic, cache hits, repeated per-lane loads and padding traffic.",
+    "Logical bytes divided by kernel duration are a local read-cost proxy, not physical DRAM bandwidth or an upper throughput limit.",
+    "Vocabulary is a large contiguous logical read reference only; no cache-residency or DRAM-counter evidence establishes a physical ceiling.",
+    "Unpriced kernels and gaps remain visible; no cause or gain follows from their count alone.",
+    "No new quantization or narrowing is proposed; no kernel or dispatch changed."
+  ],
+  "next": "Prioritize measured milliseconds, but distinguish weight-delivery/operand-reuse changes from scalar-ABI savings; sustained speed and DRAM classification remain separate gates.",
+  "analysis_path": "evidence/q2-ar-prefill-recovery-20261019/r458-current-ar-fixed-byte-ledger/analysis.json",
+  "analysis_sha256": "a940753881b08d914ac6225c51ea4e8aae55bc3fd97654f895f3f72a308c99cd",
+  "script_sha256": "64667dab67029cebe98f86e5a381392cb1e41634f59e1e59bca571a5f6427390",
+  "CPU_result_sha256": "dc3682b21f3291ebb93c223a495a6c51cae67eb2b7d5ec2cd93eec50db49eed0",
+  "CPU_exit_code": 0,
+  "CPU_peak_C": 80.875,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-BYTE-LEDGER-R458.md",
+  "report_sha256": "0d02e24ff44a754b369ece85f92da3c191f1ee7c28ff36dd1ef92d293af37e12",
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "MTP_optimization_paused": true
+}

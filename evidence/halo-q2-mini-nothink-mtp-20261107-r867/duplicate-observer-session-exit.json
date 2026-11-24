@@ -1,0 +1,9 @@
+{
+  "unified_exec_session_id": 34593,
+  "actual_exit_code": 130,
+  "verified_duplicate_pid": 4055243,
+  "verified_start_ticks": 27490387,
+  "termination_requested_by_owner_agent": true,
+  "remote_server_or_task_stopped": false,
+  "future_grant": false
+}

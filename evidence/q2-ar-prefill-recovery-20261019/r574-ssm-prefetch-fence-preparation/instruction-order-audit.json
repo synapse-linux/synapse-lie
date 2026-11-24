@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "full_function_instructions_compared": 3877,
+  "original_to_matched_ABI_only_difference": [
+    [
+      621,
+      "s_load_b128 s[4:7], s[0:1], 0x48",
+      "s_load_b128 s[4:7], s[0:1], 0x30"
+    ]
+  ],
+  "matched_delta": {
+    "instruction": "s_add_i32 s5, s5, 2",
+    "old_instruction_index": 244,
+    "new_instruction_index": 259,
+    "crossed_instructions": [
+      "ds_load_b128 v[196:199], v183",
+      "ds_load_b128 v[200:203], v184",
+      "ds_load_b128 v[204:207], v191 offset:32768",
+      "ds_load_b128 v[208:211], v192 offset:32768",
+      "ds_load_b128 v[212:215], v187",
+      "ds_load_b128 v[216:219], v188",
+      "v_add_co_u32 v161, vcc_lo, 0x44, v161",
+      "s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_1) | instid1(VALU_DEP_1)",
+      "v_add_co_ci_u32_e64 v162, null, 0, v162, vcc_lo",
+      "v_add_co_u32 v163, vcc_lo, 0x44, v163",
+      "v_add_co_ci_u32_e64 v164, null, 0, v164, vcc_lo",
+      "v_add_co_u32 v165, vcc_lo, 0x80, v165",
+      "s_waitcnt lgkmcnt(2)",
+      "v_wmma_f32_16x16x16_f16 v[121:128], v[196:203], v[204:211], v[121:128]",
+      "v_add_co_ci_u32_e64 v166, null, 0, v166, vcc_lo"
+    ]
+  },
+  "all_other_instructions_and_relative_order_exact": true,
+  "global_and_LDS_load_order_changed": false,
+  "useful_operand_work_removed": false,
+  "actual_prefetch_reordering_hypothesis_realized": false,
+  "scalar_scheduling_performance_measured": false,
+  "numerical_GPU_qualified": false,
+  "initial_code_hash_gate_was_insufficient_to_prove_an_operand_change": true,
+  "prioritize_GPU_window_for_this_prefetch_hypothesis": false
+}

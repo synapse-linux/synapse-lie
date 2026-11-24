@@ -1,0 +1,129 @@
+{
+  "schema": "synapse-lie.iq2-live-epilogue128-plan.v1",
+  "run": "lie-q2-iq2-live-epilogue128-20261025-r340",
+  "plan_sha256": "e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb",
+  "status": "closed-verified-negative",
+  "operation_contract": {
+    "k": 2560,
+    "m": 640,
+    "packed": false,
+    "pair": true,
+    "storage_type": 16,
+    "threads": 256,
+    "tile_rows": 128,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 64,
+    "conditioning_calls_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs_per_distribution": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_distribution": 8,
+    "rows": 2048,
+    "timing_scope": "Complete projection/SwiGLU eager stream-sync wall mean; strict per-width mixed descriptor domain; full arrays/FP64/graph/image capture outside timers; synthetic component is not model throughput"
+  },
+  "previous_registry_event": {
+    "at": "2026-10-25T03:37:38.180191+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-iq2-live-epilogue64-20261025-r339b",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-live-epilogue64-20261025-r339b/release.json",
+    "receipt_sha256": "fb322057d89b945b0e73fde04c5efa139611c9177c3e58abeaebadef24d51c71",
+    "strong_closure_sha256": "9dd1481e361105dd479449c0757ddb0d531bfc998003d8e19d62cd1caa2a4524"
+  },
+  "method_rejections": 29,
+  "adapter_rejections": 12,
+  "whole_image_rejections": 8,
+  "role_image_binding_sha256": "c5014a62b5d486bf83e5807d89d6e5cb0c75a0f7a084ea633b9b5637fe49c304",
+  "model_inference": false,
+  "production_default_changed": false,
+  "future_grant": false,
+  "closure": {
+    "run": "lie-q2-iq2-live-epilogue128-20261025-r340",
+    "plan_sha256": "e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb",
+    "tile_rows": 128,
+    "verification": {
+      "passed": true,
+      "local_artifact_hashes_verified": 27,
+      "artifact_hashes_verified": 28,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": true,
+      "actual_launch_exit": 0,
+      "external_passed": true,
+      "strong_sha256": "cd11b96505400689e13448678031b0753966322115354659a7d2d95c211498dd",
+      "release_sha256": "9dc79419b1e1b2bd42bf98f94ae0c29c067252b0b76238aa09ddbfd1cb9b9232",
+      "quality_assessed": false,
+      "performance_assessed": true,
+      "error": null
+    },
+    "admission": {
+      "at": "2026-10-25T03:42:40.761421+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb",
+      "preflight_exits": {
+        "fixture": 0
+      },
+      "supervisor_pid": 72344,
+      "supervisor_start_ticks": 30092188
+    },
+    "released_at": "2026-10-25T03:42:59.838020+00:00",
+    "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r340-iq2-live-epilogue128",
+    "review_sha256": "e0bb66c01c3f60be40e59a7c962209ce35fa95313a4053e44aaab77b7da43a52",
+    "independent_replay_sha256": "880ce05c9455b95347a5ab509db6792e5b0015b018b44975cdfeb848f18b4682",
+    "external_check_sha256": "a8bfa6115ce62ef31493bb85d6a9e449f612779143eecef2864e16a2435857e9",
+    "timing": {
+      "6": {
+        "native_ms": 3.86992228125,
+        "candidate_ms": 3.9333529479166667,
+        "latency_delta_pct": 1.6390682307495297,
+        "favorable_pairs": 0
+      },
+      "7": {
+        "native_ms": 3.1936437812516663,
+        "candidate_ms": 3.2437636536450003,
+        "latency_delta_pct": 1.5693632673613678,
+        "favorable_pairs": 0
+      }
+    },
+    "qualified_counts": {
+      "cases": 30,
+      "full_array_pairs": 30,
+      "unique_archived_full_pairs": 14,
+      "explicit_exact_full_array_references": 16,
+      "fp64_witnesses": 960,
+      "graph_replays": 3,
+      "refusals": 110,
+      "complete_compared_bytes_per_arm": 832828400,
+      "unique_archived_bytes_per_arm": 95914864
+    },
+    "actual_loaded_codeobjects": {
+      "parent": {
+        "expected_codeobject_sha256": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+        "expected_codeobject_bytes": 130184,
+        "actual_storage_sha256": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+        "actual_storage_bytes": 130184,
+        "actual_storage_suffix_bytes": 0
+      },
+      "candidate": {
+        "expected_codeobject_sha256": "a08b546601cf7e0e9c6b5c4e0b2cd7d80fc15c164d0170806b2bd9713102b67f",
+        "expected_codeobject_bytes": 133888,
+        "actual_storage_sha256": "a08b546601cf7e0e9c6b5c4e0b2cd7d80fc15c164d0170806b2bd9713102b67f",
+        "actual_storage_bytes": 133888,
+        "actual_storage_suffix_bytes": 0
+      }
+    },
+    "exact_captured_projection_symbols": true,
+    "graph_changed_inputs_independently_checked": true,
+    "method_rejections": 29,
+    "adapter_rejections": 12,
+    "whole_image_rejections": 8,
+    "normal_admission": false,
+    "decision": "Private/OFF; complete operator regresses in both measured cohorts"
+  },
+  "qualification_result_record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json"
+}

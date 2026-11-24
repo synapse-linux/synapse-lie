@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "label": "lie-indexer-word-operator-20261107-r838",
+  "state": "CLOSED_GPU_NUMERICS_GRAPH_IMAGES_COMPLETE_OPERATOR_MEASURED",
+  "plan_sha256": "00790050920c245b676327600a81ff7cbbb2ea1a010bc1128dbfbc5bfb141a01",
+  "strong_sha256": "4f4f23fc00c8921ff2a9f8a8a8b7dc0d2f9bb4c204ab3ce9eb1e14c2518ff837",
+  "release_sha256": "1f04e927f14059c81c9fd1b2809cb9be9820c387c22984eeeceab22dbb4b69c5",
+  "released_at": "2026-11-06T23:22:45.478254+00:00",
+  "artifact_hashes_verified": 34,
+  "numerical_GPU_qualified": true,
+  "encoded_operand_records": 39,
+  "full_array_comparisons": 78,
+  "timed_full_array_comparisons": 672,
+  "mask_rows_checked": 11522,
+  "ranked_live_scores": 437419029,
+  "F32_FP64_witnesses": 452,
+  "FP64_max_abs": 6.7860799788377335e-06,
+  "actual_loaded_codeobjects": {
+    "parent": {
+      "expected_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "loaded_storage_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "loaded_bytes": 101728
+    },
+    "candidate": {
+      "expected_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "loaded_storage_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "loaded_bytes": 57704
+    },
+    "carry": {
+      "expected_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "loaded_storage_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "loaded_bytes": 200800
+    }
+  },
+  "changed_input_graph_replays": 3,
+  "timing": [
+    {
+      "context": 8192,
+      "control_ms_per_operator": 0.22760169381944445,
+      "candidate_ms_per_operator": 0.22948191562499998,
+      "latency_delta_percent": 0.8261018510025142,
+      "favorable_pairs": 5,
+      "measured_pairs": 12,
+      "AB_latency_delta_percent": 0.25203769484565264,
+      "BA_latency_delta_percent": 1.4040956656362846,
+      "positive_both_orders": false
+    },
+    {
+      "context": 32768,
+      "control_ms_per_operator": 0.556947727986111,
+      "candidate_ms_per_operator": 0.5601787533333333,
+      "latency_delta_percent": 0.580130806692658,
+      "favorable_pairs": 6,
+      "measured_pairs": 12,
+      "AB_latency_delta_percent": 3.826778758360394,
+      "BA_latency_delta_percent": -2.5761410845495214,
+      "positive_both_orders": false
+    },
+    {
+      "context": 131072,
+      "control_ms_per_operator": 2.1435932055555558,
+      "candidate_ms_per_operator": 2.1466831368055552,
+      "latency_delta_percent": 0.14414727766403068,
+      "favorable_pairs": 6,
+      "measured_pairs": 12,
+      "AB_latency_delta_percent": 1.7573115080562474,
+      "BA_latency_delta_percent": -1.4424103405099253,
+      "positive_both_orders": false
+    },
+    {
+      "context": 262144,
+      "control_ms_per_operator": 4.489827365972222,
+      "candidate_ms_per_operator": 4.460592588888889,
+      "latency_delta_percent": -0.6511336561601411,
+      "favorable_pairs": 10,
+      "measured_pairs": 12,
+      "AB_latency_delta_percent": -0.05320609248585795,
+      "BA_latency_delta_percent": -1.2451399729051404,
+      "positive_both_orders": true
+    }
+  ],
+  "timing_pairs": 56,
+  "measured_pairs": 48,
+  "warmup_pairs": 8,
+  "positive_both_orders_contexts": [
+    262144
+  ],
+  "minimum_gain_threshold": null,
+  "numerical_objects_rebuilt": false,
+  "operator_performance_assessed": true,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "normal_selected": "R757",
+  "MTP_optimization_paused": true,
+  "observed_peak_c": {
+    "amdgpu/temp1_input": 64.0,
+    "k10temp/temp1_input": 75.625
+  },
+  "external_retirement_passed": true,
+  "keeper": null,
+  "server": null,
+  "active_commands": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "GPU_used": true,
+  "normal_artifact_promoted": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "lie.original-mini-preliminary-native-task-pair.v1",
+  "scope": "One original task pair; not complete ON retirement or final comparison",
+  "task": "break-filter-js-from-html",
+  "same_scored_setup_checked": true,
+  "reference_report_sha256": "0a43583b10f803b69f76c4449786e4c35dd3121e553d98bbc0b9f1a251bed1d8",
+  "actual_ON_task_read_sha256": "893af5662c3bf64c29f6463d0e7db097d055f3f6ff01dc4774225b2d78f532c3",
+  "comparison_setup_reader_sha256": "a93a746f11a5c867d3164565d7324106a3e559ad1af809d9bb034a86bac4d1d3",
+  "off": {
+    "native_passed": false,
+    "exception_type": "AgentTimeoutError",
+    "reward": 0.0,
+    "task_wall_seconds": 10872.239108,
+    "CLI_wall_seconds": 10877.057595293969,
+    "native_result_sha256": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+    "reasoning_tokens": 0
+  },
+  "on": {
+    "native_passed": true,
+    "exception_type": null,
+    "reward": 1.0,
+    "task_wall_seconds": 4277.194827,
+    "CLI_wall_seconds": 4282.3765113840345,
+    "native_result_sha256": "5dcbad0c3d8e3d38eabde9355201f0de1d0d1ac5209b0b87f2d6e845b307baa7",
+    "reasoning_tokens": 148274
+  },
+  "observed_fail_to_pass": true,
+  "original_OFF_failed_review_preserved": true,
+  "original_task_retried": false,
+  "ON_distinct_tasks_in_this_pair": 1,
+  "required_ON_tasks": 19,
+  "full_suite_or_causal_quality_gain_established": false,
+  "kernel_throughput_gain_claimed": false,
+  "final_comparison_published": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

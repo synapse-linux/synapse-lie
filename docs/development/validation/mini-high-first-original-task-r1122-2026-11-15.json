@@ -1,0 +1,114 @@
+{
+  "schema": "synapse-lie.mini-high-first-original-task-checkpoint.v1",
+  "date": "2026-11-15",
+  "task": "break-filter-js-from-html",
+  "completed_original_tasks": 1,
+  "planned_original_tasks": 19,
+  "remaining_original_tasks": 18,
+  "whole_suite_complete": false,
+  "original_first_task_passed": true,
+  "original_command_exit_code": 0,
+  "original_command_identity_absent": true,
+  "original_exception_type": null,
+  "rows": [
+    {
+      "profile": "LIE medium R1094",
+      "passed": true,
+      "original_wall_seconds": 1034.756615,
+      "original_replies": 14,
+      "reasoning_tokens": 19633,
+      "generated_tokens": 22407,
+      "parser_rejections": 0,
+      "empty_terminal_waits": 0,
+      "phase_rates": {
+        "prefill": 1136.6010437600553,
+        "decode": 34.95215765486592
+      }
+    },
+    {
+      "profile": "LIE high/xhigh R1118",
+      "passed": true,
+      "original_wall_seconds": 3458.824122,
+      "original_replies": 17,
+      "reasoning_tokens": 82637,
+      "generated_tokens": 92250,
+      "parser_rejections": 1,
+      "empty_terminal_waits": 1,
+      "phase_rates": {
+        "prefill": 1169.3668714994376,
+        "decode": 33.5375769368259
+      }
+    },
+    {
+      "profile": "Gufo retained published reference",
+      "passed": true,
+      "original_wall_seconds": 1043.912
+    }
+  ],
+  "observed_high_to_medium_wall_ratio": 3.34264509340682,
+  "observed_high_to_medium_reasoning_token_ratio": 4.209086741710386,
+  "actual_high_task_phase_seconds": {
+    "environment_setup": 7.589603,
+    "agent_setup": 23.644671,
+    "agent_execution": 3389.898563,
+    "verifier": 15.886969
+  },
+  "high_scheduler_deltas": {
+    "completed": 17,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0
+  },
+  "nonempty_command_feedback_cycle": null,
+  "semantic_loop_freedom_proven": false,
+  "high_quality_or_speed_promotion": false,
+  "causal_engine_speedup_claim": false,
+  "fixed_input_GPU_throughput_benchmark": false,
+  "provisional_until_final_inventory": true,
+  "original_task_agent_parser_or_receipt_changed": false,
+  "new_GPU_or_model_forward": false,
+  "original_medium_full_result": {
+    "passes": 16,
+    "failures": 3,
+    "exceptions": 0,
+    "unchanged": true
+  },
+  "published_Gufo_reference": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_backend": "rocm",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "source_sha256": {
+    "evidence/mini-high-first-completed-task-20261115-r1122/read-completed-first.py": "af2c5b7c69502c0b4a95c13ed23432d4a8d741da1a204faa83b2cc7d11050f97",
+    "evidence/mini-high-first-completed-task-20261115-r1122/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-first-completed-task-20261115-r1122/result.json": "96843d9feba2632656b4cc9868e38addb922ca22312901f43397abffb59547d4",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/collection-verification.json": "c68c2979860b2d4945b5b053ba92006385cc9dacfd3b776b022e1719ba461c7d",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/strong-closure.json": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/task-metrics/break-filter-js-from-html-audit.json": "36ab22e0716a99b756d22a682d32373b47b46f05effec510d3338a9c0d622ce6",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "docs/development/validation/mini-published-gufo-times-r1003-2026-11-13.json": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761"
+  },
+  "native_first_task_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-01-break-filter-js-from-html/break-filter-js-from-html__paMJ4hq/result.json": "3ab80d33bc911009d2dffb4f01885757a20499d3d4fcd34010931143c2a4f96b",
+    "q2/break-filter-js-from-html-before.json": "36561e8229a420befb7300d31375499fe0bb2ef5adc3302bc14bd61ddb703401",
+    "q2/break-filter-js-from-html-after.json": "22f94aecfb2409a5fad0a30868b3ba5d0e2955abd9e8b99940f2f09488455ad3",
+    "q2/task-metrics/break-filter-js-from-html-audit.json": "e296a612592824668e567cdd0ace9aa812c90d1311e6f1305841285a1d91694b",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-01-break-filter-js-from-html/break-filter-js-from-html__paMJ4hq/agent/trajectory.json": "20ab1540186b90623839ddb5203ff055d78347d81f452e8c2d039a771ef9a73a"
+  },
+  "limits": [
+    "This is one original completed task, not the complete high suite or a quality improvement over medium: all three displayed runs pass this task.",
+    "The high first task is slower and has more generated reasoning in this one attempt; runtime/observation costs and unpaired random generation prevent an isolated causal throughput claim.",
+    "Gufo is the retained published reference at the recorded commit/date, not a newly run or latest claimed result. Weights, quantization, context and unrecorded sampling/thinking differ.",
+    "The per-task original receipt is complete, but copied scalar artifacts must still reconcile with final R1118 strong inventory.",
+    "The original parser records one rejection and one empty terminal wait in the high task; exact command/feedback periods do not establish semantic loop freedom."
+  ]
+}

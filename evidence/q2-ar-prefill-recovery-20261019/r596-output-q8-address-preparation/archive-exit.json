@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "tar",
+    "-I",
+    "zstd -T1 -3",
+    "-cf",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r596-output-q8-address-preparation/qualified-numerical-objects.tar.zst",
+    "-C",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "build/q2-output-q8-address-r596/CMakeFiles/output_q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip.o",
+    "build/q2-output-q8-address-r596/CMakeFiles/output_q8_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip.o"
+  ],
+  "actual_exit_code": 0
+}

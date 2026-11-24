@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "original_model_verified": false,
+  "normal_model_verification_pending": true,
+  "normal_tests": 64,
+  "sanitized_tests": 64,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "main_CMake_focused_tests": 19,
+  "provider_inventory_and_refusal_test": true,
+  "shared_bench_server_cold_owner": true,
+  "source_sha256": {
+    "adapters/gufo_ngram.hpp": "9c4338833a24cbd5ae777718444800980c97cdcadee8ac66d227fedb61ed1def",
+    "include/lie/row_backing.h": "a279ab7fc6960147d819d85d52e1d4d0448597fc266c6bf77e104a5958178569",
+    "src/row_backing.c": "9130c37bc04147819c9c1534a8824d81cc942d7f075776dea8623690e1ad3d28",
+    "include/lie/qwen_row_backing.h": "39ce26706836b5c0590ed7d3420aacde5732515ee01c499840b0c9fa2b549853",
+    "src/models/qwen_row_backing.c": "996d607fb9d8e28d10cfe85bcc6ce8f6cce0ff5cf9ac9416cb03c26b4aacbca5",
+    "src/models/qwen_row_storage.c": "85d66043cffef898ce5296140585e37e8e75254c22b122200f3b5314ba8950fb",
+    "src/artifact_sha256.c": "c5c947147fc8d324833b46240c0ee2b2744c8b63f7bde738a39f0e8f2e8c739a",
+    "src/artifact_sha256.h": "466ac24a0e71fd1554023a778b8e3e57dddf350ad537c6b641a783a47f43f0a4",
+    "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+    "include/lie/weight_decode.h": "ff634406e7cf077b857403dda5cfe331140684e96bbb3a7ef39bc2d722f52d00",
+    "CMakeLists.txt": "2786873a0a5723decc9d47d8d7efb57dd299b91af7a5e807e06326cc902ef792",
+    "cmake/provider/Build.cmake": "1527d6fc4f720b105d44e1391eecd32c843ca3daeb84c65400e80517cefeb771",
+    "cmake/provider/Verify.cmake": "328d95db1d89fef54eb4a0ad5138e8f5a196269973f85e5530fc9312c169ca21"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-shared-row-storage-r310/synapse-lie-bench",
+      "sha256": "970a6faf8ccffa6a85040bce4195c9ef24d61bbd74e2761c6140cd6ecff3cc43"
+    },
+    "server": {
+      "path": "build/q2-shared-row-storage-r310/synapse-lie-server",
+      "sha256": "89d11a2878df87aea24a8deda9132af5b361ead6cf76b6ee8aa6cf673a2201fe"
+    }
+  },
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "complete_numerical_module_unchanged": true,
+  "raw_evidence": "evidence/q2-ar-prefill-recovery-20261019/r310-shared-row-storage",
+  "receipts_sha256": {
+    "host-checks.json": "befe50cdb8feedf452696dd361564ed68508b7a7eaf4724ce683fb35d0cabc4a",
+    "main-checks.json": "77da9c84d973179ce1a14e6cdddbe463db67911c21f8787535ef1e62d014e846",
+    "product-build-receipt.json": "fa860587177fba6e95f96eb9d7b1331a35638c6a0c432b0b56f4c411fe388154",
+    "captured-build-receipt.json": "84ac33503627f90dc860106c729495ba0f207cb1c25695063a129628851e3749",
+    "provider-r3-thermal/result.json": "e0b5c140d3329c4a08a47b02b66dfb3f8411ac80af05649d5c721408afcfedfe"
+  },
+  "preserved_preliminary_failures": [
+    "Provider fixture lacked pre-existing resource-slot and dispatch manifests; synthetic fixture updated, verifier unchanged",
+    "First provider command used wrong relative thermal-run path, no test executed"
+  ],
+  "GPU_used": false
+}

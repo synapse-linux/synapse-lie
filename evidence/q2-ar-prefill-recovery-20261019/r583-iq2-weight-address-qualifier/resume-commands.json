@@ -1,0 +1,80 @@
+[
+  {
+    "label": "correct-interpreter-configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2_weight_address_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DLIE_REAL_ROUTE_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-feature-wide-qualifier-r388b/iq2-real-route-data.h",
+      "-DLIE_IQ2_ROUTED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/routed.hip.o",
+      "-DLIE_IQ2_ROUTED_OBJECT_SHA256=be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+      "-DLIE_IQ2_WIDE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-r582/control.o",
+      "-DLIE_IQ2_WIDE_OBJECT_SHA256=3e676c77aff8da7a4d8ce419fc7dd0d528727420256c53152d34f284d47b60e1",
+      "-DLIE_IQ2_GLOBAL32_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-r582/global32.o",
+      "-DLIE_IQ2_GLOBAL32_OBJECT_SHA256=023d54c6efe0be5d2f6b1a15f3cc76acf50d981f69b0ccdafab02047d157c01a",
+      "-DLIE_IQ2_BUFFER32_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-r582/buffer32.o",
+      "-DLIE_IQ2_BUFFER32_OBJECT_SHA256=609fccd6bb7b322fe370cdd0a0b0509b170e2f3c5bd1f5fee4f5eb4e3c5ed2a4",
+      "-DLIE_IQ2_NATIVE64_SYMBOL=_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "-DLIE_IQ2_CONTROL_SYMBOL=_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+      "-DLIE_IQ2_GLOBAL32_SYMBOL=_ZN3lie8qwen_hip6routed29RoutedIq2WeightGlobal32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+      "-DLIE_IQ2_BUFFER32_SYMBOL=_ZN3lie8qwen_hip6routed29RoutedIq2WeightBuffer32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "raw-reader-retest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build",
+      "-R",
+      "^test-iq2-weight-raw-review.py$",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-tests",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build",
+      "-R",
+      "sanitized",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-build-info-global32",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-1-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-build-info-buffer32",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-2-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-build-info-raw",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-transport",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

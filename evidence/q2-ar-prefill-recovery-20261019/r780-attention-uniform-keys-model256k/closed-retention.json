@@ -1,0 +1,535 @@
+{
+  "passed": true,
+  "scope": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
+  "exact_original_text_preserved": true,
+  "archive_sha256": "9df469a90dbc4b309d62f9843121acf84b416cd53291186dc8f35473957060da",
+  "source_artifact_hashes_verified": 147,
+  "independent_publication_passed": true,
+  "raw_samples_images_and_archives_omitted_but_retained": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/collected.tar.zst",
+      "bytes": 12712499,
+      "sha256": "9df469a90dbc4b309d62f9843121acf84b416cd53291186dc8f35473957060da",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-case-review.json",
+      "bytes": 11756776,
+      "sha256": "aa55bd181488e0e0a4d38079036c3cbb5450ef26fe1bbef2774bb4a752f3213b",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-profile/cachyos-x8664/273966_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144-profile/cachyos-x8664/273966_kernel_trace.csv",
+      "bytes": 68160052,
+      "sha256": "1cbce6609079b4144b7ff1781028f853df76c050163316ff49d82c0dd435bdec",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/0-profile-control-262144.jsonl",
+      "bytes": 1320143,
+      "sha256": "ba65719b90255e8a57c2a7f9bdb758ceed8b02d4e31572d990c62777402c5469",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-case-review.json",
+      "bytes": 11756681,
+      "sha256": "29c8a02a36600d41262c3528dc9f12cc12aa90e65de26543fc9e9446e43671cc",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-profile/cachyos-x8664/274061_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144-profile/cachyos-x8664/274061_kernel_trace.csv",
+      "bytes": 68176451,
+      "sha256": "d45a373bc7964f41aa1bc35513abc3fc00c747bea997c0e3f8efb0248d317310",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/1-profile-candidate-262144.jsonl",
+      "bytes": 1320143,
+      "sha256": "6b0cdff4c84b3f478e30764875c21483d7a44910ab176f230c61cd2a3598e2d4",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup-case-review.json",
+      "bytes": 377308,
+      "sha256": "0b87af3d853a7a847a27eb10f06837f421a1c7c8223c3803df40d180a23bfdee",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/2-control-warmup.jsonl",
+      "bytes": 84007732,
+      "sha256": "ca5972d24577b64bf2a4a8a4f0c9f6e2f20cedd344ab487e7c46100280e5638d",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup-case-review.json",
+      "bytes": 377307,
+      "sha256": "71ef489100bc2488989b52ebcbbbedd9f8337a6cc362d59840de85fae943dfa5",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/3-candidate-warmup.jsonl",
+      "bytes": 84007737,
+      "sha256": "7394ba9f07b864eba6c28b6b9f80e9db5423e5e17998e24d800a87cdceac67f3",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a-case-review.json",
+      "bytes": 377302,
+      "sha256": "3e6d593ac1a9d0762f161150ea342e998e2aa356e930151bfe1e645ce196af49",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/4-control-a.jsonl",
+      "bytes": 84007720,
+      "sha256": "f5dece98fafc4c3ca0e5b90efa1730146d78246b028311f0ef4a2657a3083441",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a-case-review.json",
+      "bytes": 377301,
+      "sha256": "6f99cf393b2baced2729aa1d4d04ea8f5c6b3517c88b0e6873f4ce32b2fb296a",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/5-candidate-a.jsonl",
+      "bytes": 84007724,
+      "sha256": "9ec14d199eaece7a3e918c634906b8a42960deafe4d522fa894d40fb01ba3546",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b-case-review.json",
+      "bytes": 377299,
+      "sha256": "ceeed00c984ca71193ff5a14dce8c0f8cc777991c962a5fbf78750874a5deb83",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/6-candidate-b.jsonl",
+      "bytes": 84007739,
+      "sha256": "81af01f363c40282cdbefc05efe082e5d4b8b8b1de3576d306039feeae3a0038",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b-case-review.json",
+      "bytes": 377295,
+      "sha256": "441670a743ee23e097c58ccf261fd92681464feb14cc2071216d2ccf082baddd",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b-images/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b-images/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b-images/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/7-control-b.jsonl",
+      "bytes": 84007734,
+      "sha256": "e6b6f31d1693f11ac271e15058848127789e23721632ee95fb5ca3ad177c5f87",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-0-profile-control-262144.observations.json",
+      "bytes": 290399,
+      "sha256": "04733d17570ec3f863781d03c4b8c81fc74bcbb999378a4be169bda9197a85ec",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-1-profile-candidate-262144.observations.json",
+      "bytes": 299994,
+      "sha256": "4f905a1e970b6834253e7f93c2ab7bd91941c6e41ea49bfc1f7eab499c04f0ed",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-2-control-warmup.observations.json",
+      "bytes": 1227874,
+      "sha256": "20b6e3041f266537d917150d0608d264f8fc60daffbad3df73830e834c13093a",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-3-candidate-warmup.observations.json",
+      "bytes": 1231463,
+      "sha256": "5e9e961d941b9f7d2671d4b91924de7dc61b1f8024cafbe7252f22843bde2cce",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-4-control-a.observations.json",
+      "bytes": 1230048,
+      "sha256": "41fa55352e6793beca03c2b6404c74f281b656be5c7f3f369b5560f3230e6145",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-5-candidate-a.observations.json",
+      "bytes": 1228126,
+      "sha256": "97f0635814f4afefd2b635598f511cdf7f1c10caab525a20cf406eb6a424c783",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-6-candidate-b.observations.json",
+      "bytes": 1228171,
+      "sha256": "6e4fb0ce245a416ec9743817c298b2295b18893bf2dacfd38b184efeb6b3ccf7",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/case-7-control-b.observations.json",
+      "bytes": 1228164,
+      "sha256": "0265da9a7ffbdfebea66c56445db7a07d7a1cd7fe91616fb03563ec57583cfc1",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/expected-candidate.hsaco",
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/independent-review.json",
+      "bytes": 28288925,
+      "sha256": "b7c842be6d9a87f7ea0edc8705e08977c31b5ba39c7c56a16e8f210161d2d883",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/independent-review.observations.json",
+      "bytes": 22571,
+      "sha256": "f1b5d5b3e692bcdedb54dd96c8711c911e064a4c6f55dcbf43767bc1aeffc243",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/reference-frontiers.json",
+      "bytes": 220184,
+      "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780/tokens.json",
+      "bytes": 1294594,
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/lie-q2-attention-uniform-keys-model256k-20261106-r780-stdout.jsonl",
+      "bytes": 889,
+      "sha256": "8bdf24006d43ad6d71bb5bc0b50917f9d09e7775a300d1197794fc9998fe1ecf",
+      "retained_locally": true,
+      "raw_sample_or_profiler_data": true
+    }
+  ],
+  "lossless_text_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-decode-intake-thermal/command.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-decode-intake-thermal/command.log.raw.json",
+      "sha256": "3eaff34a43de5caa8c0429cc9c91da57c0ed19189cc4de0836aeaadfb0d8745b"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-decode-intake-size-refusal/closed-decode-source.json",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-decode-intake-size-refusal/closed-decode-source.json.raw.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-pair-readonly-transport-timeout/first-measured-pair-proof.json",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-pair-readonly-transport-timeout/first-measured-pair-proof.json.raw.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-pair-readonly-transport-timeout/first-measured-pair-proof.stderr",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-pair-readonly-transport-timeout/first-measured-pair-proof.stderr.raw.json",
+      "sha256": "e6b96713d431665894be48542e261282437a308c71f8f8d59e762c82ce845ab4"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-27.json",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-27.json.raw.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/replay.py",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/replay.py.raw.json",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465"
+    }
+  ],
+  "raw_deleted": false,
+  "numerical_or_workload_source_changed": false,
+  "new_GPU_work": false
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "lie.qwen.ssm-input-buffer-component.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "run": "lie-ssm-input-buffer-20261030-r615-r2",
+  "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
+  "actual_fixture_exit": 0,
+  "frozen_independent_review_exit": 0,
+  "actual_driver_exit": 0,
+  "immutable_numerical_object": {
+    "path": "build/q2-ssm-input-buffer-r614/CMakeFiles/ssm_input_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-probe.hip.o",
+    "sha256": "d82f1e3f9a64d899daf4ecf5f9bc5e3585b7eddaf1fbbeb1c5020832dee10606"
+  },
+  "numerical_object_recompiled": false,
+  "binary": {
+    "path": "build/q2-ssm-input-buffer-qualifier-r615/lie-ssm-input-buffer-qualify",
+    "sha256": "6af363cbbeba400135cad0e8ca6671f7bbe46f87deb014b6d00abaa61bed48e9",
+    "bytes": 2308936,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-input-buffer",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "loaded_complete_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/candidate-images-final/co00.hsaco",
+    "sha256": "0e754a5c28f8cc0af860032b0d55433a76d4ea8f34cc88fdad6a5a18fef93c5a",
+    "bytes": 2090712
+  },
+  "complete_output_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "full_output_exact_bits": true,
+  "compared_bytes": 2400316160,
+  "changed_input_graph_replays": 3,
+  "changed_coefficient_proof": {
+    "graph_replays": 3,
+    "coefficient_values": 122880,
+    "exact_bits": true,
+    "sha256": [
+      "159a9205c38f561bed7491823fc8f805d7382eb096b28fe6e72fd97067ddf4e9",
+      "6a97065e46494ccfd73a3b916859c34be5eb6fea68076de57584f94f5b530159",
+      "7929dcba4a39a60164d45ed11a3ad83adfe514ae069f4269fd482013751257ce"
+    ]
+  },
+  "actual_input_buffer_graph_coherence_passed": true,
+  "timed_complete_output_pairs": 48,
+  "negative_array_controls": 22,
+  "graph_contract": {
+    "nodes": 4,
+    "argument_values": 38,
+    "dependency_edges": 3,
+    "exact_function_symbols": true,
+    "timing_nodes": 12,
+    "timing_argument_values": 114,
+    "timing_edges": 10
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.1099386,
+        "candidate_ms": 14.1004591
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.5278482,
+        "candidate_ms": 14.5458488
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5337687,
+        "candidate_ms": 14.6306067
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4093723,
+        "candidate_ms": 14.6447258
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.4654512,
+        "candidate_ms": 14.6803646
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4285307,
+        "candidate_ms": 14.6539259
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5274487,
+        "candidate_ms": 14.6669254
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.7025652,
+        "candidate_ms": 14.8788815
+      }
+    ],
+    "native_ms_per_call": 4.837063155555556,
+    "candidate_ms_per_call": 4.897523883333333,
+    "latency_delta_pct": 1.2499470408678937,
+    "improving_pairs": 0,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10
+    }
+  },
+  "order_strata": [
+    {
+      "first": "parent",
+      "pairs": 3,
+      "parent_ms_per_call": 4.836296511111112,
+      "candidate_ms_per_call": 4.886432966666667,
+      "latency_delta_percent": 1.0366704241638214
+    },
+    {
+      "first": "candidate",
+      "pairs": 3,
+      "parent_ms_per_call": 4.8378298,
+      "candidate_ms_per_call": 4.9086148,
+      "latency_delta_percent": 1.4631560622492268
+    }
+  ],
+  "decision": "Numerical gate passes;complete-operator latency+1.249947%,all six measured pairs and both order strata regress. This concrete candidate stays private OFF;no unchanged model retry.",
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "task_quality_assessed": false,
+  "new_precision_narrowing": false,
+  "CPU_CTests": 11,
+  "ASan_UBSan_LSan": true,
+  "method_negative_controls": 60,
+  "fresh_state_negative_controls": 20,
+  "prior_attempt": {
+    "previous_run": "lie-ssm-input-buffer-20261030-r615",
+    "previous_plan_sha256": "49fd60e8bd15300372746c59fe485307d6585550c3fe0f0d3df06d710d915ce1",
+    "actual_exit_code": 255,
+    "failure": "SSH TCP connection timeout before remote execution",
+    "remote_attempt_directory_absent": true,
+    "remote_admission_absent": true,
+    "registry_and_boot_unchanged": true,
+    "KFD_empty": true,
+    "readback_sha256": "5928de601dc91340190d2ca7a192acad3aedb47c24562aecec31ac014e4f1d43",
+    "identical_immutable_binary_and_numerical_object": true,
+    "new_scope": "lie-ssm-input-buffer-20261030-r615-r2",
+    "future_grant": false
+  },
+  "artifact_hashes_verified": 34,
+  "local_artifact_hashes_verified": 33,
+  "exact_saved_CPU_replay_remote": true,
+  "raw_full_arrays_retained_remote": true,
+  "raw_full_arrays_collected_locally": false,
+  "external_two_scans_passed": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
+  "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
+  "released_at": "2026-10-30T13:17:33.244850+00:00",
+  "CPU_peak_C": 74.875,
+  "GPU_peak_C": 62.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open."
+}

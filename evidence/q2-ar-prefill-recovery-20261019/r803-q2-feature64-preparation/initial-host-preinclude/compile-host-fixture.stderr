@@ -1,0 +1,16 @@
+In file included from /usr/include/c++/16/bits/chrono_io.h:40,
+                 from /usr/include/c++/16/chrono:3695,
+                 from tools/qualification/q2-probe-common.hpp:14,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:4:
+/usr/include/c++/16/format:4550:30: error: expected an identifier for the attribute name [-Wtemplate-body]
+ 4550 |       [[__gnu__::__noinline__]]
+      |                              ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:5:
+tools/qualification/q2-full-array-proof.hpp: In function 'std::array<double, 2> q2_full_array_proof(gzFile, std::ofstream&, uint16_t*, uint16_t*, size_t, unsigned int, unsigned int, const std::vector<int>&, const std::vector<unsigned char>&, const std::vector<short unsigned int>&, const std::vector<float>&, unsigned int)':
+tools/qualification/q2-full-array-proof.hpp:14:7: error: this 'for' clause does not guard... [-Werror=misleading-indentation]
+   14 |       for(unsigned k=0;k<K;++k)expected+=double(decode(w,k))*double(value(hx[size_t(slot)*K+k]));expected*=inv[slot];witness<<"{\"case\":"<<cases<<",\"slot\":"<<slot<<",\"row\":"<<row<<",\"offset\":"<<offset<<",\"inverse\":"<<inv[slot]<<",\"output_bits\":"<<va[offset+size_t(slot)*M+row]<<",\"weights\":[";
+      |       ^~~
+tools/qualification/q2-full-array-proof.hpp:14:98: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+   14 |       for(unsigned k=0;k<K;++k)expected+=double(decode(w,k))*double(value(hx[size_t(slot)*K+k]));expected*=inv[slot];witness<<"{\"case\":"<<cases<<",\"slot\":"<<slot<<",\"row\":"<<row<<",\"offset\":"<<offset<<",\"inverse\":"<<inv[slot]<<",\"output_bits\":"<<va[offset+size_t(slot)*M+row]<<",\"weights\":[";
+      |                                                                                                  ^~~~~~~~
+cc1plus: all warnings being treated as errors

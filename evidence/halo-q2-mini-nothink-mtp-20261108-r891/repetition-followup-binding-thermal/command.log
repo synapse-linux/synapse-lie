@@ -1,0 +1,1 @@
+{"passed": true, "agent_steps": 383, "same_actions": 360, "same_feedback_through_end": false, "reported_observed_tokens": 207641, "task_verdict_inferred": false, "root_cause_isolated": false}

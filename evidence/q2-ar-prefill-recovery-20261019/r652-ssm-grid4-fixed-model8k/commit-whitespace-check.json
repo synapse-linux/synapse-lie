@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 2,
+  "message": "replay.py:64: new blank line at EOF.",
+  "resolution": "Preserve exact original bytes in a lossless JSON text wrapper;original frozen file is unchanged locally."
+}

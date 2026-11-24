@@ -1,0 +1,114 @@
+{
+  "state": "CLOSED_REVIEW_FAILED_SAFELY_RELEASED",
+  "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+  "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "model_commands": [
+    {
+      "case": "0-profile-control-262144",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.1971983909607
+    },
+    {
+      "case": "1-profile-candidate-262144",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.10026124096476
+    },
+    {
+      "case": "2-control-warmup",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 863.5618751430884
+    },
+    {
+      "case": "3-candidate-warmup",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 864.4456458769273
+    },
+    {
+      "case": "4-control-a",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.0082836330403
+    },
+    {
+      "case": "5-candidate-a",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 864.5555144050159
+    },
+    {
+      "case": "6-candidate-b",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 864.3074578118976
+    },
+    {
+      "case": "7-control-b",
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 864.9636574960314
+    }
+  ],
+  "final_review_exit_code": 1,
+  "original_review_failure": {
+    "passed": false,
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "error": "AssertionError()",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/review.py\", line 143, in <module>\n    try:out.update(check(r,want))\n                   ~~~~~^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/review.py\", line 118, in check\n    assert p['cases']==[s['name']for s in expected_specs()]and p['candidate_is_normal_default']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "actual_driver_exit_code": 1,
+  "collection": {
+    "passed": false,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
+    "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false,
+    "external_checker_sha256": "deec79c3b2a19d6ad0d59a11a76fc36019e000214e35b8160c2c46555bf0ba9a",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 12619422,
+      "archive_sha256": "d198054a4c0c088b5d4719df8d0fd2d47df8ea420e19ab5ddb4c290ef09a3909",
+      "transfer_seconds": 3.998217129992554,
+      "extraction_seconds": 0.21624007300124504,
+      "verification_seconds": 1.4397462909983005,
+      "frozen_workload_changed": false
+    }
+  },
+  "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
+  "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
+  "released_at": "2026-11-06T05:48:32.703381+00:00",
+  "external_two_scan_retirement_passed": true,
+  "owned_GPU_work_remaining": false,
+  "normal_artifact_promoted": false,
+  "corrected_offline_analysis_pending": true,
+  "future_grant": false
+}

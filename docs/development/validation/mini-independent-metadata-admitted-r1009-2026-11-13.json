@@ -1,0 +1,109 @@
+{
+  "schema": "synapse-lie.independent-qwen4exp-metadata-admission.v1",
+  "date": "2026-11-13",
+  "classification": "EXECUTED-INDEPENDENT-METADATA-ADMISSION-NOT-MODEL-LOAD-OR-NUMERICAL-QUALIFICATION",
+  "upstream_repository": "https://github.com/holden093/llama.cpp-qwen3.8-flash-next",
+  "upstream_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "upstream_tree": "cbf3af2f4e6f635d095bb5b704c1e889ba887e84",
+  "upstream_Git_blobs_reverified_after_build": 3624,
+  "MIT_license_retained": true,
+  "license_sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+  "source_archive_verification_sha256": "c0f024e0d96568fd6366560c066e487916f912bd7351d1979529ce08c79a4e4d",
+  "metadata_client_sha256": "52b2022a501bdb89d8c9b62521cc1d857ffce6a00aad754f6dfdaf1f17ab589a",
+  "metadata_binary_sha256": "3c329ab2b2f037ed28daa95a050e7ec8bcd7e53e778a9acc92955ef51e073b58",
+  "libraries_sha256": {
+    "libggml-base.so.0.25.1": "c38a210e9638cb318a006d10451ce1ae1721f55da330d3a6b9d1e84a1c0bbecc",
+    "libggml-cpu.so.0.25.1": "fa96adfbce4646c68b6138419edeef0a78da47814a752a793c9a31820e23b3f9",
+    "libggml.so.0.25.1": "b53a5f9a4187a0287f664239f3970f9ebef4f8cfe9bc4a0742a3daf4dc8a5c39",
+    "libllama.so.0.5.0": "675f0ccdfb08a0c4f92439b728f91b80ebc1c58c10ff6199de60bb843ee146a3"
+  },
+  "original_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "original_catalog_tensor_descriptors": 1256,
+  "architecture": "qwen4exp",
+  "metadata_result": {
+    "metadata_admitted": true,
+    "vocabulary": 248320,
+    "layers": 48,
+    "no_alloc": true,
+    "context_created": false,
+    "model_forward": false,
+    "original_tensor_payload_present": false,
+    "GPU_work": false
+  },
+  "metadata_only_fixtures": [
+    {
+      "category": "original-metadata",
+      "logical_bytes": 147207127040,
+      "allocated_bytes": 11026432,
+      "removed_after_qualification": true
+    },
+    {
+      "category": "invalid-shape",
+      "logical_bytes": 147207127040,
+      "allocated_bytes": 11026432,
+      "removed_after_qualification": true
+    }
+  ],
+  "negative_control": "A smaller block-valid routed-down width512 replaces768; the actual original loader rejects its tensor shape, expected640 or legal block padding. No GGUF-offset rejection substitutes for the shape check.",
+  "negative_shape_control_sha256": "7682d25a1b291dee408406270af758b31ce41234218cdc9dcf7d3b418db080c9",
+  "CPU_backend_only": true,
+  "model_context_created": false,
+  "model_forward_performed": false,
+  "original_model_file_opened": false,
+  "original_tensor_payload_loaded": false,
+  "memory_fit_or_GPU_support_qualified": false,
+  "reference_target_main_model_only": true,
+  "reference_MTP_arithmetic_qualified": false,
+  "new_production_dependency": false,
+  "production_runtime_or_original_benchmark_changed": false,
+  "source_build_dep_installed": false,
+  "existing_cached_CMake_used": true,
+  "failed_preparations_preserved": {
+    "source_selection_exit": 1,
+    "dependent_missing_index_exit": 1,
+    "initial_client_API_compile_exit": 1,
+    "initial_unbuilt_client_spawn_exit": 125,
+    "initial_library_flag_link_exit": 1
+  },
+  "actual_checks": {
+    "configure-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.1790003950009122,
+      "peak_C": 82.5,
+      "result_sha256": "5373d5be405ac96d6a3e38848cf3674ba5ce1a11ccbe57a324cd6897154a998e"
+    },
+    "build-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 65.4809360280633,
+      "peak_C": 94.375,
+      "result_sha256": "8aa28cc0670d457c01ef1326a6967b0cb0a643960ada153626ad29c4eacb1932"
+    },
+    "client-linked-build-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.2160041480092332,
+      "peak_C": 89.875,
+      "result_sha256": "0e824845729ec467ecf571d4d4ef5545c3353c0f8192703f3200e29163a01a09"
+    },
+    "metadata-linked-admission-thermal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.1076411780668423,
+      "peak_C": 89.375,
+      "result_sha256": "aa6538d67cc408c604e76d418fea6989343e4eab25ddf78a1cfc6b0937cb8ad3"
+    },
+    "invalid-shape-admission-thermal": {
+      "actual_exit_code": 1,
+      "elapsed_s": 1.2156877520028502,
+      "peak_C": 92.125,
+      "result_sha256": "e8292f5dc5c581d7eda44e5c2b4e3f6250aa7e5cc716a2dd9ffd132fc17bb39c"
+    }
+  },
+  "no_GPU_scope_frozen_or_admitted": true,
+  "future_grant": false,
+  "limits": [
+    "The unmodified independently fetched fork admits the exact original tensor/metadata catalog with no_alloc/vocab_only=false. Only metadata and dummy zero-size tensor buffers are involved; the fixtures contain no tensor values.",
+    "Positive admission and a source-bound negative tensor-shape control prove more than a tokenizer-only open, but do not establish actual model weight loading, GPU placement, memory fit, numerical correctness or quality.",
+    "All GPU backends are disabled in this local metadata build. The C17 client has no context/encode/decode entrypoint reference. No CPU model forward or dependency installation occurs.",
+    "Sparse metadata fixtures are removed after qualification to prevent accidental use as models or oversized archival. The canonical original catalog, construction manifests, actual exits and private logs remain retained.",
+    "A later independent numerical comparison must use unchanged original weights on an admitted GPU and reject CPU neural forward/fallback. No such plan/build/admission is claimed here."
+  ]
+}

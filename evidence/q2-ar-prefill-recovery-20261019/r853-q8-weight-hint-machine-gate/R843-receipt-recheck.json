@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/lie-indexer-word-model256k-20261107-r843/strong-closure.json",
+      "sha256": "202c77d74acec181caafdb163a25ba4ebb7adc84169ea9be5371379df8ca520e",
+      "bytes": 13735
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/lie-indexer-word-model256k-20261107-r843/release.json",
+      "sha256": "270d5bd7966e34016ee7a9aadcbbc4f57ad4c0a9a4c046c4bd1c421e14c0a3a0",
+      "bytes": 322
+    }
+  ],
+  "verified_review_sha256": "3cf9c5cf9fad95b01992b2ee5f67fbca6752f017aedd4fd443f8c446f4dc5c34",
+  "historical_R843_closed": true,
+  "current_remote_availability_claim": false,
+  "read_only": true,
+  "GPU_work": false
+}

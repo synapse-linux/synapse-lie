@@ -1,0 +1,413 @@
+{
+  "date": "2026-11-19",
+  "historical_native_task_setup": [
+    {
+      "case": {
+        "task": "fix-ocaml-gc",
+        "trial": "fix-ocaml-gc__DSR8RfF",
+        "receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+        "times": [
+          "2026-11-19T06:31:35.300539Z",
+          "2026-11-19T06:31:42.945554Z",
+          "2026-11-19T06:33:50.010558Z",
+          "2026-11-19T06:34:11.642935Z"
+        ]
+      },
+      "docker_network": "fix-ocaml-gc__dsr8rff__env_default",
+      "bridge": "br-bc572124c737",
+      "joined": {
+        "utc": "2026-11-19T06:31:41.015524+00:00",
+        "seconds_from_setup_start": -1.93003,
+        "message_sha256": "091da67c2dfd6dfc3473c3cda959ce6067cd56ccf2ff68ae2fb4acc6a158ff08"
+      },
+      "activated": {
+        "utc": "2026-11-19T06:31:40.837856+00:00",
+        "seconds_from_setup_start": -2.107698,
+        "message_sha256": "af59413338b456eec64340b3e1829796aabd6ea1b259664ccdc575ef4a15298f"
+      },
+      "published_local_hostname_renamed": {
+        "utc": "2026-11-19T06:31:41.104400+00:00",
+        "seconds_from_setup_start": -1.841154,
+        "message_sha256": "ad33bbabfbd7aff4ad9ddef0154fd64a1b346d8576b578f144c12d768fc1c0b5"
+      },
+      "local_hostname_address_conflicts": [
+        {
+          "utc": "2026-11-19T06:31:41.104271+00:00",
+          "seconds_from_setup_start": -1.841283,
+          "message_sha256": "0a1b9c03e84a32605e0410995a70eb3b8668cdea19451d6ea019325347885599"
+        }
+      ],
+      "warnings_during_agent_setup": {
+        "resolver_query_timeout": [],
+        "kernel_memory_kill": [],
+        "physical_link_down": []
+      },
+      "sampled_journal_records": 56
+    },
+    {
+      "case": {
+        "task": "overfull-hbox",
+        "trial": "overfull-hbox__psjECy7",
+        "receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+        "times": [
+          "2026-11-19T08:00:23.310524Z",
+          "2026-11-19T08:00:30.848378Z",
+          "2026-11-19T08:02:37.925544Z",
+          "2026-11-19T08:02:59.647009Z"
+        ]
+      },
+      "docker_network": "overfull-hbox__psjecy7__env_default",
+      "bridge": "br-3244799e7b36",
+      "joined": {
+        "utc": "2026-11-19T08:00:28.923929+00:00",
+        "seconds_from_setup_start": -1.924449,
+        "message_sha256": "0f785676b8341517485436547280f53c4d18669c8f67f708809d535dbb9f270d"
+      },
+      "activated": {
+        "utc": "2026-11-19T08:00:28.833123+00:00",
+        "seconds_from_setup_start": -2.015255,
+        "message_sha256": "66ceff1019423413e80de09eb98bf083ab1492d5bab03f3d7c09029da0b7c287"
+      },
+      "published_local_hostname_renamed": {
+        "utc": "2026-11-19T08:00:29.020044+00:00",
+        "seconds_from_setup_start": -1.828334,
+        "message_sha256": "8404a8373574b0103659c73fdc2668cf13a04384aa04796b7e2a991d8ec83227"
+      },
+      "local_hostname_address_conflicts": [
+        {
+          "utc": "2026-11-19T08:00:29.019998+00:00",
+          "seconds_from_setup_start": -1.82838,
+          "message_sha256": "0a1b9c03e84a32605e0410995a70eb3b8668cdea19451d6ea019325347885599"
+        }
+      ],
+      "warnings_during_agent_setup": {
+        "resolver_query_timeout": [],
+        "kernel_memory_kill": [],
+        "physical_link_down": []
+      },
+      "sampled_journal_records": 55
+    },
+    {
+      "case": {
+        "task": "extract-elf",
+        "trial": "extract-elf__efJkack",
+        "receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+        "times": [
+          "2026-11-19T07:51:57.102358Z",
+          "2026-11-19T07:52:04.733342Z",
+          "2026-11-19T07:52:59.111531Z",
+          "2026-11-19T08:00:18.439230Z"
+        ]
+      },
+      "docker_network": "extract-elf__efjkack__env_default",
+      "bridge": "br-030c26427847",
+      "joined": {
+        "utc": "2026-11-19T07:52:02.811826+00:00",
+        "seconds_from_setup_start": -1.921516,
+        "message_sha256": "b87709a4b8351393291156b3621413fc6393b5e6c0f71885a453fb223f6da0c6"
+      },
+      "activated": {
+        "utc": "2026-11-19T07:52:02.668116+00:00",
+        "seconds_from_setup_start": -2.065226,
+        "message_sha256": "341e34703c311bfaece96e3f85b939dd6e12d3d7b558773bf7e917e68ccea182"
+      },
+      "published_local_hostname_renamed": {
+        "utc": "2026-11-19T07:52:02.848256+00:00",
+        "seconds_from_setup_start": -1.885086,
+        "message_sha256": "204e13f4bb29050a68970e595e8015f508476ed766fda30b464919c36ae11241"
+      },
+      "local_hostname_address_conflicts": [
+        {
+          "utc": "2026-11-19T07:52:02.848091+00:00",
+          "seconds_from_setup_start": -1.885251,
+          "message_sha256": "0a1b9c03e84a32605e0410995a70eb3b8668cdea19451d6ea019325347885599"
+        }
+      ],
+      "warnings_during_agent_setup": {
+        "resolver_query_timeout": [],
+        "kernel_memory_kill": [],
+        "physical_link_down": []
+      },
+      "sampled_journal_records": 45
+    }
+  ],
+  "original_apt_receipts_sha256": "6e9e8f605d5704a13696518a89558806a69cd54423265e007e5e4c7ef84937e8",
+  "comparison": {
+    "clock": "Docker container start through exit in seconds, including the small index and dpkg checks",
+    "rows": [
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:15.278974+00:00",
+        "task": "overfull-hbox",
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "bridge": "default",
+        "cid_sha256": "0e07e956be4366eed2aeab31f47f76b94cc7549b7a00b03a09ed986e2bc64ea1",
+        "cpus": 2,
+        "memory_mib": 4096,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "0",
+        "initial_bytes": "0",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "dpkg_sha256_after": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "34.0 MB in 6s (5725 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 6.444835,
+        "attach_seconds": 6.532909624998865,
+        "transcript_sha256": "f834dab4ce05cf89ff4c93bd65ad2baeb8750534504651497210e42e418228d5"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:21.658994+00:00",
+        "task": "overfull-hbox",
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "bridge": "private",
+        "cid_sha256": "06ceb4ea10cc19e9b9efc86e52159222d039fe6c0755f9e57d9fb527664763fb",
+        "cpus": 2,
+        "memory_mib": 4096,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "1",
+        "initial_bytes": "0",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "dpkg_sha256_after": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "34.0 MB in 6s (6017 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 6.138572,
+        "attach_seconds": 6.2968797800022,
+        "transcript_sha256": "f6560a1a7695a87805768666a85faf189a333fe5e28f383cd639fa86fe31f77c"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:25.152856+00:00",
+        "task": "fix-ocaml-gc",
+        "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+        "bridge": "private",
+        "cid_sha256": "411e9c1c9c2e287c008ba4124cd20a7729be24504b20276b57b063527a3e1afc",
+        "cpus": 1,
+        "memory_mib": 2048,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "1",
+        "initial_bytes": "55821407",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "dpkg_sha256_after": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "12.2 MB in 3s (4845 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 3.315191,
+        "attach_seconds": 3.417811753002752,
+        "transcript_sha256": "719e681b9186094de1a65efabf15b4f52ecd4b623dbf6048cd2d716e42c09451"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:29.320547+00:00",
+        "task": "fix-ocaml-gc",
+        "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+        "bridge": "default",
+        "cid_sha256": "fe05cdd4ce577ddd388240b070f0d62e3ae734b3cb7fd86976f99294f5853fcf",
+        "cpus": 1,
+        "memory_mib": 2048,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "0",
+        "initial_bytes": "55821407",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "dpkg_sha256_after": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "12.2 MB in 3s (3606 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 3.966506,
+        "attach_seconds": 4.064531079999142,
+        "transcript_sha256": "3de731adc0402fc9a8ed0e34d9170328b9190ea62656474217dc1150d796b792"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:37.497888+00:00",
+        "task": "overfull-hbox",
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "bridge": "private",
+        "cid_sha256": "83db57d873a4b7ff4794e336c41f78553a0953cd41c06b213bda55e9c4574d7d",
+        "cpus": 2,
+        "memory_mib": 4096,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "1",
+        "initial_bytes": "0",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "dpkg_sha256_after": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "34.0 MB in 7s (4698 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 7.985205,
+        "attach_seconds": 8.084721762999834,
+        "transcript_sha256": "f634a392aef0b649eb83c68c5be0c821f6a46e01456b489493d7c66c6f965351"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:43.389325+00:00",
+        "task": "overfull-hbox",
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "bridge": "default",
+        "cid_sha256": "f3d32dd111cc9c1306879d1c333b3ce628b473db0a13ad0a784bebdc42f695fd",
+        "cpus": 2,
+        "memory_mib": 4096,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "0",
+        "initial_bytes": "0",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "dpkg_sha256_after": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "34.0 MB in 5s (6636 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 5.680271,
+        "attach_seconds": 5.782737962999818,
+        "transcript_sha256": "ec3a4fb4d1d9cc5ac46359efb4a85b2abb0100d6a76fd85a47e6a825de34037d"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:48.160529+00:00",
+        "task": "fix-ocaml-gc",
+        "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+        "bridge": "default",
+        "cid_sha256": "4292e1d9e17e6c2afd778c1042ce967bb03b63ba6df8cf4a35343ab431fe1e14",
+        "cpus": 1,
+        "memory_mib": 2048,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "0",
+        "initial_bytes": "55821407",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "dpkg_sha256_after": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "12.2 MB in 4s (3068 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 4.588381,
+        "attach_seconds": 4.68080353500045,
+        "transcript_sha256": "0161d43b5839e45f89aecad83391aa57630ba98d97ac0948bcc914a50678e296"
+      },
+      {
+        "event": "trial",
+        "at": "2026-11-19T22:05:52.650299+00:00",
+        "task": "fix-ocaml-gc",
+        "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+        "bridge": "private",
+        "cid_sha256": "63c323e928c60acf0d2ff030ac2d439046f2c867935ef5b91da5f834b068d996",
+        "cpus": 1,
+        "memory_mib": 2048,
+        "exit": 0,
+        "attach_exit": 0,
+        "apt_exit": "0",
+        "embedded_dns": "1",
+        "initial_bytes": "55821407",
+        "final_bytes": "55442968",
+        "dpkg_sha256_before": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "dpkg_sha256_after": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+        "warned": 0,
+        "ignored": 0,
+        "fetched": [
+          "12.2 MB in 4s (3468 kB/s)"
+        ],
+        "repository_hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "container_seconds": 4.300178,
+        "attach_seconds": 4.395198329999403,
+        "transcript_sha256": "65e4c79ae1be8eaee77da6411a8c0d1d49fe0ca9a43791b0031f2bc8e1335375"
+      }
+    ],
+    "times_by_task": {
+      "overfull-hbox": {
+        "default": [
+          6.444835,
+          5.680271
+        ],
+        "private": [
+          6.138572,
+          7.985205
+        ]
+      },
+      "fix-ocaml-gc": {
+        "default": [
+          3.966506,
+          4.588381
+        ],
+        "private": [
+          3.315191,
+          4.300178
+        ]
+      }
+    },
+    "removals_checked": 8,
+    "private_bridge_removed": true,
+    "model_calls": 0,
+    "packages_installed": 0
+  },
+  "source_sha256": {
+    "history-remote.py": "343de4efce93573fcae7b996eb4cfde9394d08edfdaa17b5ada1759d1c2e0f12",
+    "history.jsonl": "c514ab6b1a4dc5248d09470ef88f222473f5fa21fe0d2e29217b33513cca9e2b",
+    "compare.py": "e4338aabe8131dd27a3898abd3df93a9e63ad74ac0180ddf3a69ee8f3a52203b",
+    "paired.jsonl": "eb882e3afc2cc5868cf9cb6df4922323ac9ea07d48ba50ed7aaad4bfaa110102"
+  },
+  "scope": "Host journal filters cover NetworkManager, systemd-resolved, the kernel and dockerd on the original boot. The package-index probes ran on the next boot. Service-port and mirror conditions of the historical timeouts were not replayed."
+}

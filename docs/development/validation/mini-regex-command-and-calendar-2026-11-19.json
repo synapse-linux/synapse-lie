@@ -1,0 +1,315 @@
+{
+  "schema": "lie.mini.regex-visible-command-audit.v1",
+  "server_binary_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "method": "Re-render archived HTTP messages with the original GGUF template and independently tokenize. Decode actual output IDs, replay original Harbor parser, compare keystrokes, durations and subsequent feedback. Run published regexes on 25 original log lines and an independent 396-line calendar grid with a fixed IPv4. No agent commands executed.",
+  "profile_results": {
+    "earlier_medium": {
+      "pattern_sha256": "113517bcaeece8117791f4619aab84e257da21107bc51ce63f4f193352bade1a",
+      "original_matches": 9,
+      "original_expected": 9,
+      "probe_cases": 396,
+      "expected_valid": 366,
+      "valid_detected": 366,
+      "false_positives": [],
+      "false_negatives": [],
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "official_reward": 1.0,
+      "wall_seconds": 803.254708,
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "receipt_sha256": "be68b1c2c85e63aaf562281eef0a80b8957932e340fc449da16ed0880dfcd745",
+      "dry": {
+        "allowed_length": 8,
+        "base": 1.75,
+        "multiplier": 1,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      }
+    },
+    "previous": {
+      "pattern_sha256": "2596700367aabe4bafd697f372f114a835a2370692d5a995e11f740f81a8357e",
+      "original_matches": 9,
+      "original_expected": 9,
+      "probe_cases": 396,
+      "expected_valid": 366,
+      "valid_detected": 358,
+      "false_positives": [],
+      "false_negatives": [
+        "2024-04-10",
+        "2024-04-20",
+        "2024-06-10",
+        "2024-06-20",
+        "2024-09-10",
+        "2024-09-20",
+        "2024-11-10",
+        "2024-11-20"
+      ],
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "official_reward": 1.0,
+      "wall_seconds": 1510.378665,
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "dry": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      }
+    },
+    "repeat": {
+      "pattern_sha256": "d3eb47a3c0ddd788d9fc610d10c1d6121ebc6cc254f23dcdbf0ebf0ef4854500",
+      "original_matches": 8,
+      "original_expected": 9,
+      "probe_cases": 396,
+      "expected_valid": 366,
+      "valid_detected": 348,
+      "false_positives": [],
+      "false_negatives": [
+        "2024-01-30",
+        "2024-01-31",
+        "2024-03-30",
+        "2024-03-31",
+        "2024-04-30",
+        "2024-05-30",
+        "2024-05-31",
+        "2024-06-30",
+        "2024-07-30",
+        "2024-07-31",
+        "2024-08-30",
+        "2024-08-31",
+        "2024-09-30",
+        "2024-10-30",
+        "2024-10-31",
+        "2024-11-30",
+        "2024-12-30",
+        "2024-12-31"
+      ],
+      "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+      "official_reward": 0.0,
+      "wall_seconds": 1412.756453,
+      "strong_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "receipt_sha256": "1b94b832dcb68f45766edcc04dcb66f924024a11c229008492d4548fcf475809",
+      "dry": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      }
+    },
+    "gufo": {
+      "pattern_sha256": "eb0ea014dbe00dd0e8c041df9b78b4aa5551d067558d40eae1941c55f83a509e",
+      "original_matches": 9,
+      "original_expected": 9,
+      "probe_cases": 396,
+      "expected_valid": 366,
+      "valid_detected": 366,
+      "false_positives": [],
+      "false_negatives": [],
+      "official_reward": 1.0,
+      "wall_seconds": 1003.946,
+      "public_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908"
+    }
+  },
+  "delivery": {
+    "previous": {
+      "input_turns": 5,
+      "physical_prompt_ids": 35656,
+      "rendered_input_bytes": 79721,
+      "physical_output_ids": 56049,
+      "emitted_commands_checked": 8,
+      "first_write_attempt": 1,
+      "history_transitions_checked": 4,
+      "errors": [],
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+      "instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c"
+    },
+    "repeat": {
+      "input_turns": 15,
+      "physical_prompt_ids": 251297,
+      "rendered_input_bytes": 538724,
+      "physical_output_ids": 48725,
+      "emitted_commands_checked": 15,
+      "first_write_attempt": 2,
+      "history_transitions_checked": 14,
+      "errors": [
+        {
+          "turn": 5,
+          "commands": 0,
+          "parser_error": "INVALID_JSON"
+        },
+        {
+          "turn": 7,
+          "commands": 0,
+          "parser_error": "MISSING_FIELDS"
+        }
+      ],
+      "receipt_sha256": "1b94b832dcb68f45766edcc04dcb66f924024a11c229008492d4548fcf475809",
+      "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+      "instruction_sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c"
+    }
+  },
+  "first_request_text_diff": "only the terminal container hostname between the two selected runs",
+  "dry_decision_replay": {
+    "repeat": {
+      "turn": 2,
+      "output_ids_sha256": "73d0816d8bc1031d754930767141288cf7d7ec22c9e77dcc80a272828c84b896",
+      "expression": "day = r'(?:0[1-9]|[12][0-9])'",
+      "first_position": 4421,
+      "last_position": 4440,
+      "scored_positions": 20,
+      "positions_with_any_earlier": 0,
+      "positions_with_any_selected": 0,
+      "emitted_penalized_earlier": 0,
+      "emitted_penalized_selected": 0,
+      "decision": {
+        "output_position": 4439,
+        "decision_candidates": [],
+        "changed_candidates": 0,
+        "penalized_earlier": 0,
+        "penalized_selected": 0,
+        "emitted_earlier": 0.0,
+        "emitted_selected": 0.0,
+        "prefix_file": "repeat-day-decision.ids.json",
+        "prompt_ids": 2677,
+        "preceding_generated_ids": 4438,
+        "prefix_sha256": "1e6e736e83a630dbf7b13d9d63ea526fcbda872202ea926231cdeded11e4a6b9",
+        "prefix_ids": 7115,
+        "emitted_id": 2387,
+        "focus_byte": ")",
+        "token_text": "])"
+      }
+    },
+    "earlier_medium": {
+      "turn": 2,
+      "output_ids_sha256": "59b554e111cca0bab3e33884f0d7c5f06e9eb85a8b5e38f48227d1623e590d18",
+      "expression": "(?:0[469]|11)-(?:0[1-9]|[12][0-9]|[3][0])",
+      "first_position": 4598,
+      "last_position": 4626,
+      "scored_positions": 29,
+      "positions_with_any_earlier": 5,
+      "positions_with_any_selected": 2,
+      "emitted_penalized_earlier": 4,
+      "emitted_penalized_selected": 1,
+      "decision": {
+        "output_position": 4619,
+        "decision_candidates": [
+          {
+            "id": 15,
+            "earlier": -1.75,
+            "selected": 0.0,
+            "ascii_digit": "0"
+          }
+        ],
+        "changed_candidates": 1,
+        "penalized_earlier": 1,
+        "penalized_selected": 0,
+        "emitted_earlier": -1.75,
+        "emitted_selected": 0.0,
+        "prefix_file": "earlier_medium-day-decision.ids.json",
+        "prompt_ids": 4396,
+        "preceding_generated_ids": 4618,
+        "prefix_sha256": "d3393f2efc8372b7df67401f09bec8f0fbee13fb9b18c88ef61d064431e27c83",
+        "prefix_ids": 9014,
+        "emitted_id": 15,
+        "focus_byte": "0",
+        "token_text": "0"
+      }
+    },
+    "previous": {
+      "turn": 2,
+      "output_ids_sha256": "1952c7cb5ac694043e3798ce100307bf9b1e57f4144e66d3848731ef1c0d6df7",
+      "expression": "DAYS_30 = r'0[1-9]|[12][1-9]|30'",
+      "first_position": 1527,
+      "last_position": 1550,
+      "scored_positions": 24,
+      "positions_with_any_earlier": 5,
+      "positions_with_any_selected": 2,
+      "emitted_penalized_earlier": 4,
+      "emitted_penalized_selected": 1,
+      "decision": {
+        "output_position": 1544,
+        "decision_candidates": [
+          {
+            "id": 15,
+            "earlier": -9.37890625,
+            "selected": -9.37890625,
+            "ascii_digit": "0"
+          }
+        ],
+        "changed_candidates": 0,
+        "penalized_earlier": 1,
+        "penalized_selected": 1,
+        "emitted_earlier": 0.0,
+        "emitted_selected": 0.0,
+        "prefix_file": "previous-day-decision.ids.json",
+        "prompt_ids": 3928,
+        "preceding_generated_ids": 1543,
+        "prefix_sha256": "ec3604bed5360bab37a513e0f37daf061832349f5b33f8b7017be0354d61511c",
+        "prefix_ids": 5471,
+        "emitted_id": 16,
+        "focus_byte": "1",
+        "token_text": "1"
+      }
+    }
+  },
+  "candidate_cold_inputs": {
+    "earlier_medium": {
+      "filename": "earlier_medium.case.json",
+      "case_sha256": "995b4449eac8a4600630c4da1e0ca7c9303955ae9b12325295a72824ec18b9bf",
+      "physical_ids": 9014,
+      "recorded_next_id": 15,
+      "compare_ids": [
+        15,
+        16
+      ]
+    },
+    "previous": {
+      "filename": "previous.case.json",
+      "case_sha256": "b9774308acb576817f99384fc657bb6a9c02546912e76633d389ae0020f9abfb",
+      "physical_ids": 5471,
+      "recorded_next_id": 16,
+      "compare_ids": [
+        15,
+        16
+      ]
+    }
+  },
+  "raw_model_scores_measured": false,
+  "scored_attempts_added": 0,
+  "paired_first_attempts": {
+    "tasks": 15,
+    "earlier_passes": 12,
+    "selected_passes": 13,
+    "gains": [
+      "headless-terminal",
+      "mailman",
+      "openssl-selfsigned-cert"
+    ],
+    "losses": [
+      "configure-git-webserver",
+      "mteb-retrieve"
+    ],
+    "source_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b"
+  },
+  "archive_audit_sha256": {
+    "response-audit.py": "18b22a218efe85c314f515ab33bcf84790257e855cbfafd20a6d250d761e5948",
+    "check-inputs.py": "6dc13fae5ae85d9bd245a7bd71522e2726e3795c0dab9bd83a71e248404bfeba",
+    "calendar-audit.py": "14e4ece4b47f9e51d816efdb7837bfd06f550d4bda64ebc4291c009c5a7a9951",
+    "day-policy.py": "c377d01f774ec83cdbfb537629363c9c85e19064a7551453db6c2f1b8bac6ef4",
+    "publish.py": "02c1f9b4d5309490018a950ecb8b8c8fc8574f0dfbd116ae36dbb920ad2aa14f"
+  }
+}

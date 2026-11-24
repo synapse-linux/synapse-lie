@@ -55,9 +55,11 @@ bool lie_tool_reply(const lie_tool_policy *p, const char *text, size_t bytes,
     return false;
   }
   for (size_t i = 0; i < n; ++i) {
-    json_object *fn = field(json_object_array_get_idx(p->tools, i), "function"),
+    json_object *tool = json_object_array_get_idx(p->tools, i),
+                *fn = field(tool, "function"),
                 *params = field(fn, "parameters");
     tools[i].name = json_object_get_string(field(fn, "name"));
+    tools[i].definition_json = json_object_to_json_string_ext(tool, JSON_C_TO_STRING_PLAIN);
     tools[i].parameters_json =
         params ? json_object_to_json_string_ext(params, JSON_C_TO_STRING_PLAIN)
                : "{}";

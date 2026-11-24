@@ -1,0 +1,584 @@
+{
+  "schema": "synapse-lie.iq2-real-mixed-paired-qualified.v1",
+  "status": "component_qualified_negative_no_product_promotion",
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired",
+  "plan_sha256": "6cf13aad2b982db64f541a91e6828889974e52c58ef07d10d13ec9771fb62b93",
+  "source_commit": "89f9ad568ee71b7edebb5862c6b058b6c7698666",
+  "model_inference": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "paired_BN64_selected": false,
+  "method": {
+    "actual_route_ordinals": 48,
+    "preceding_wide_and_tail_kernels_per_pass": 96,
+    "distinct_synthetic_weight_banks": 48,
+    "synthetic_weight_bank_bytes": 20761807872,
+    "output_bank_bytes": 5036372736,
+    "gather_mode": "explicit synthetic strided, valid top10; real gather locality unknown",
+    "all_numerical_objects_reused_unchanged": true,
+    "all_three_complete_images_and_actual_graph_bindings_verified": true
+  },
+  "numerics": {
+    "full_pairs": 435,
+    "unique_archived_full_pairs": 51,
+    "explicit_exact_references": 384,
+    "complete_compared_bytes_per_arm": 22821063960,
+    "unique_archived_bytes_per_arm": 2675573016,
+    "encoded_FP64_witnesses": 1632,
+    "guards": true,
+    "all_required_stores": true
+  },
+  "timing": {
+    "scope": "Complete48mixed operators/96kernels, eager stream-sync wall; synthetic operands and separate48weight/output banks",
+    "native_ms": 227.51106899983333,
+    "candidate_ms": 234.81442738916667,
+    "latency_delta_percent": 3.2101112360993334,
+    "favorable_pairs": 0,
+    "measured_pairs": 6,
+    "all_conditioning_and_warm_pairs_retained": true,
+    "samples": [
+      {
+        "timing": true,
+        "sample": 0,
+        "warmup": true,
+        "order": "AB",
+        "native_ms": 226.105039,
+        "candidate_ms": 233.859962333,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 51,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 1,
+        "warmup": true,
+        "order": "BA",
+        "native_ms": 226.867536,
+        "candidate_ms": 233.984639333,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 99,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 2,
+        "warmup": false,
+        "order": "AB",
+        "native_ms": 226.918381333,
+        "candidate_ms": 234.385385667,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 147,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 3,
+        "warmup": false,
+        "order": "BA",
+        "native_ms": 227.307631333,
+        "candidate_ms": 234.512388667,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 195,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 4,
+        "warmup": false,
+        "order": "AB",
+        "native_ms": 227.435404667,
+        "candidate_ms": 234.854203667,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 243,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 5,
+        "warmup": false,
+        "order": "BA",
+        "native_ms": 227.699488333,
+        "candidate_ms": 234.799081667,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 291,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 6,
+        "warmup": false,
+        "order": "AB",
+        "native_ms": 227.683058333,
+        "candidate_ms": 235.247263667,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 339,
+        "verified_ordinals": 48
+      },
+      {
+        "timing": true,
+        "sample": 7,
+        "warmup": false,
+        "order": "BA",
+        "native_ms": 228.02245,
+        "candidate_ms": 235.088241,
+        "repeats": 3,
+        "conditioning_passes": 2,
+        "route": "eager48wide-before-tail-distinct-banks",
+        "reference_first_case": 387,
+        "verified_ordinals": 48
+      }
+    ]
+  },
+  "profile": {
+    "passed": true,
+    "source": "Single profiled pass/arm; descriptive attribution, not unprofiled throughput",
+    "calls_per_arm": 96,
+    "ordinals": 48,
+    "all_real_grids_and_order_verified": true,
+    "parent_ns": {
+      "wide": 150944185,
+      "tail": 86591247,
+      "total": 237535432,
+      "span": 239102664,
+      "gap": 1567232
+    },
+    "candidate_ns": {
+      "wide": 148864522,
+      "tail": 90994292,
+      "total": 239858814,
+      "span": 240101400,
+      "gap": 242586
+    },
+    "delta_ns": {
+      "wide": -2079663,
+      "tail": 4403045,
+      "total": 2323382,
+      "span": 998736,
+      "gap": -1324646
+    },
+    "nonoperator_dispatches": 192,
+    "nonoperator_ns": 893360,
+    "path": "profile-trace/cachyos-x8664/75123_kernel_trace.csv",
+    "sha256": "efd1b1c6cf8859be266e23cf535e7310fc2fdb45f6bfe616629dff3050fb4724"
+  },
+  "resources": {
+    "case-0-fixture": {
+      "scope": "Whole command sampled observations; not event/arm-aligned clocks",
+      "samples": 123,
+      "CPU_peak_C": 74.375,
+      "GPU_peak_C": 76.0,
+      "GPU_clock_min_MHz": 608.0,
+      "GPU_clock_max_MHz": 2569.0,
+      "memory_available_min_KiB": 98647368
+    },
+    "case-1-profile": {
+      "scope": "Whole command sampled observations; not event/arm-aligned clocks",
+      "samples": 44,
+      "CPU_peak_C": 84.875,
+      "GPU_peak_C": 52.0,
+      "GPU_clock_min_MHz": 780.0,
+      "GPU_clock_max_MHz": 1427.0,
+      "memory_available_min_KiB": 100985240
+    },
+    "independent-review": {
+      "scope": "Whole command sampled observations; not event/arm-aligned clocks",
+      "samples": 181,
+      "CPU_peak_C": 82.625,
+      "GPU_peak_C": 42.0,
+      "GPU_clock_min_MHz": 603.0,
+      "GPU_clock_max_MHz": 879.0,
+      "memory_available_min_KiB": 127095968
+    }
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 60,
+    "strong_sha256": "98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627",
+    "release_sha256": "d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "model_inference": false,
+    "external_checker_sha256": "e228304f2dd8238a3c91fc04d5650a1689a83a9e5fe18864304735b780204100",
+    "collection_transport": {
+      "method": "metadata archive plus resumable SHA256 evidence ranges",
+      "original_collector_exit_code": 1,
+      "original_transfer_timeout_seconds": 900,
+      "original_partial_archive_preserved": true,
+      "numerical_archive_bytes": 2857707802,
+      "numerical_archive_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+      "whole_numerical_archive_verified": true,
+      "workload_and_frozen_reviewer_unchanged": true,
+      "range_passes": [
+        {
+          "passed": false,
+          "complete": false,
+          "bytes_verified": 859832320,
+          "total_bytes": 2857707802,
+          "new_bytes": 859832320,
+          "seconds": 911.2273063290049,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 142,
+              "frames": 102,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 142,
+              "frames": 106,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 142,
+              "frames": 103,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 142,
+              "frames": 104,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 142,
+              "frames": 99,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 142,
+              "frames": 109,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 142,
+              "frames": 90,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 142,
+              "frames": 107,
+              "error": "EOFError('Incomplete evidence frame')"
+            }
+          ],
+          "whole_sha256": null,
+          "expected_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "GPU_used": false,
+          "workload_rerun": false
+        },
+        {
+          "passed": false,
+          "complete": false,
+          "bytes_verified": 1382023168,
+          "total_bytes": 2857707802,
+          "new_bytes": 522190848,
+          "seconds": 940.7674506689655,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 255,
+              "frames": 61,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 255,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 255,
+              "frames": 62,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 255,
+              "frames": 62,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 255,
+              "frames": 64,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 255,
+              "frames": 63,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 255,
+              "frames": 64,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 255,
+              "frames": 62,
+              "error": "EOFError('Incomplete evidence frame')"
+            }
+          ],
+          "whole_sha256": null,
+          "expected_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "GPU_used": false,
+          "workload_rerun": false
+        },
+        {
+          "passed": false,
+          "complete": false,
+          "bytes_verified": 1877999616,
+          "total_bytes": 2857707802,
+          "new_bytes": 495976448,
+          "seconds": 928.2783375300351,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 142,
+              "frames": 58,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 142,
+              "frames": 59,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 142,
+              "frames": 58,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 142,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 142,
+              "frames": 61,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 142,
+              "frames": 64,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 142,
+              "frames": 53,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 142,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            }
+          ],
+          "whole_sha256": null,
+          "expected_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "GPU_used": false,
+          "workload_rerun": false
+        },
+        {
+          "passed": false,
+          "complete": false,
+          "bytes_verified": 2367684608,
+          "total_bytes": 2857707802,
+          "new_bytes": 489684992,
+          "seconds": 931.7983788520214,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 142,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 142,
+              "frames": 58,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 142,
+              "frames": 59,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 142,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 142,
+              "frames": 56,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 142,
+              "frames": 60,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 142,
+              "frames": 59,
+              "error": "EOFError('Incomplete evidence frame')"
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 142,
+              "frames": 55,
+              "error": "EOFError('Incomplete evidence frame')"
+            }
+          ],
+          "whole_sha256": null,
+          "expected_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "GPU_used": false,
+          "workload_rerun": false
+        },
+        {
+          "passed": true,
+          "complete": true,
+          "bytes_verified": 2857707802,
+          "total_bytes": 2857707802,
+          "new_bytes": 490023194,
+          "seconds": 877.4815478299861,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 0,
+              "frames": 59,
+              "error": null
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 0,
+              "frames": 59,
+              "error": null
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 0,
+              "frames": 59,
+              "error": null
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 0,
+              "frames": 59,
+              "error": null
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 0,
+              "frames": 58,
+              "error": null
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 0,
+              "frames": 58,
+              "error": null
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 0,
+              "frames": 58,
+              "error": null
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 0,
+              "frames": 58,
+              "error": null
+            }
+          ],
+          "whole_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "expected_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+          "GPU_used": false,
+          "workload_rerun": false
+        }
+      ]
+    },
+    "local_exact_CPU_replay_pending": false,
+    "full_array_CPU_replay": true,
+    "independent_replay_passed": true,
+    "qualification_complete": true,
+    "qualification_scope": "synthetic real-route mixed component only",
+    "replay_sha256": "38ad774863fe7dd2f700e5d20a8d6f206eb21059d9648b8efa45f76843325198"
+  },
+  "exact_local_CPU_replay": {
+    "passed": true,
+    "GPU_used": false,
+    "saved_review_exactly_reproduced": true,
+    "frozen_reviewer_changed": false,
+    "artifact_hashes_verified": 60,
+    "reviewer_sha256": "90ac00b2a24d300d76b32a2a110612df1280f84de3eb8cde6de6e449f29cc49a",
+    "strong_sha256": "98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627",
+    "release_sha256": "d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7",
+    "complete_array_gate_reexecuted": true,
+    "encoded_FP64_gate_reexecuted": true,
+    "profile_geometry_and_delta_closure_reexecuted": true,
+    "read_only_path_mapping": "Remote logical paths and gzip reads map only to verified collected files and pinned local binary; frozen assertions/artifact bytes unchanged."
+  },
+  "local_CPU_replay_peak_C": 95.125,
+  "normal_preservation": {
+    "passed": true,
+    "all_frozen_GPU_sources_unchanged": true,
+    "normal_R334_three_binaries_unchanged": true,
+    "historical1570_build_preserved": true,
+    "scope": "Source/binary preservation only; full local archive/replay still pending",
+    "GPU_used": false
+  },
+  "limits": [
+    "Component latency is not PP/TG, real original-weight inference or model task quality.",
+    "Unknown real gather locality/activation values/cache allocation state remain explicit; reproducing counts/maps/order alone does not reproduce them.",
+    "Old synthetic counts, banks and wide-prefix context changed together; this sign agreement with R345 does not identify one sole resource cause.",
+    "Separate single profiled pass is not the warmed unprofiled timing. Wide+tail and kernels+gap deltas close exactly, but do not assign the full model regression to tails alone.",
+    "All warm/slow samples and original collector/range failures remain. No GPU rerun, modified frozen numerical assertion, host tuning or model mutation occurred.",
+    "Normal R334/Historical1570, the small ordinary-AR guard, current-build RAM256K and broader P01/P02/P05/2300PP37AR gates remain."
+  ],
+  "public_artifact_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-TIMINGS.csv": "dd495e098c48711a2a8fc615b76c0297af4cbde5658cc97c1a1135265d4237e1",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-PROFILE.csv": "9e9edb7e44138c72160e31d07a85510acdbd070c3592035b774b813f2a996cfc",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-ARRAY-HASHES.csv": "ac1a3c0b3c2cb2f661d3f7a5277fd3d2020340cd9d8c58f57cbc221ca69ad39b"
+  },
+  "array_retention_scope": "51complete raw pairs,2675573016unique archived bytes per arm, plus384explicit references. The GPU fixture compares22821063960logical bytes per arm across base/graph/timed checks. Local exact replay rereads all51raw pairs and validates every384reference, rather than claiming384duplicate raw outputs were archived."
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all_method_and_frozen_runtime_sources_unchanged": true,
+  "original_method_final_check_restored_exact": true,
+  "original_method_final_check_sha256": "40f6915b8e539a5ca63d8dff765b2ab8f01bc0fa125e80f053013f8bdfa4585a",
+  "independent_result_timing_record": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/result-timing-checks.json",
+  "independent_result_timing_sha256": "a94d2e44cb1e54ed0663d50b0fc64b8d103c71096380c9a269c1217f81066cd5",
+  "result_timing_numerators_and_numeric_scope_unchanged_after_output_name_fix": true,
+  "initial_output_name_collision_fixed": true,
+  "no_GPU_or_frozen_review_retry": true,
+  "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+  "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
+  "receipt_sha256": "ed208b6e777ac74855035488a5837bca4fe20a324b61c64bb513a8e0475b8e70"
+}

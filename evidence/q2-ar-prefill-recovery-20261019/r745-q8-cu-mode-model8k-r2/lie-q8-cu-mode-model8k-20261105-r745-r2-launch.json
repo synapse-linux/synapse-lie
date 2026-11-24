@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+  "runner_source_sha256": "370a7a928f90a4b4a188d54ef34bfa804a3ccea70177e428e8cb3f45868750b4",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/lie-q8-cu-mode-model8k-20261105-r745-r2-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

@@ -1,0 +1,188 @@
+{
+  "scope": "halo-q2-sqlite-restored-stop-20261120-r1272",
+  "plan_sha256": "098f72090a331e13f18c6fcd441ec236c3de05674716a3ef3c02d36a9cad35ba",
+  "strong_sha256": "ea26bbd33193c06a0f50888e99fae5084578559f5a4603165ceb4a1e1e232742",
+  "release_sha256": "bfb06ff1569e7d6b25725346f8c06c9c61faad4a1a4da1a627a812bae29b3a42",
+  "original_scored_plan_sha256": "be53e7bed743142dd41c5fcfb71b7dc6d93d0249f8229500408a9cd4200291de",
+  "original_receipts_sha256": {
+    "output": "3d6d1e53568c135e8e781971bc7b9617d1f247692d32ec089b8be1979ddb5397",
+    "prime": "8d53e2d96284b044688753c87fd9bc14d255941fc2e2ff2208a755bfcf2ea158",
+    "prompt": "a3f0f5fe1da5584e8db31711884e617ec0111501a229c5aef9068af11096a67f",
+    "trial": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+    "witness": "75bad7f53dea46f33764edd1a0e6d4d4346826eabe1e1671f13bf51ef6eddaf6"
+  },
+  "admission": "2026-11-20T15:38:24.848114+00:00",
+  "release": "2026-11-20T15:39:44.289169+00:00",
+  "external_exit": 0,
+  "review_replayed": true,
+  "inventory_hashes": 508,
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "diagnostic_binary_sha256": "f0f94b4d91a33e67fd605e44686487114ced9c717fb40252e76f56d1ed385be1",
+  "token_ids": {
+    "stop": 248046,
+    "reasoning_close": 248069,
+    "period": 13,
+    "newline": 198
+  },
+  "case_wall_seconds": {
+    "earlier": 38.86677921000228,
+    "terminal": 38.74290660300176
+  },
+  "original_entropy_available": false,
+  "original_logits_available": false,
+  "original_saved_RAM_image_available": false,
+  "original_task_retries": 0,
+  "quality_promoted": false,
+  "schema": "lie.mini.sqlite.original-stop-reconstruction.v1",
+  "task": "sqlite-with-gcov",
+  "original_scored_turn": 8,
+  "original_source_run": "halo-q2-mini-dry-onset11-transfer-20261119-r1260",
+  "prior_unseeded_result": "mini-sqlite-live-stop-r1262-2026-11-19.json",
+  "restored_prompt_tokens": 2048,
+  "prompt_tokens": 5176,
+  "decisions": {
+    "earlier": {
+      "generated_history": 191,
+      "restored_prompt_tokens": 2048,
+      "original_observed_next": "period",
+      "full_vocabulary": 248320,
+      "cold_restored_bit_differences": 0,
+      "restored_row_sha256": "c5c59cfec9178aa39c354f56f589f5b0df26bc4f8f771aee6244712b6ed84b21",
+      "cold_row_sha256": "c5c59cfec9178aa39c354f56f589f5b0df26bc4f8f771aee6244712b6ed84b21",
+      "raw": {
+        "stop": {
+          "raw_rank": 2,
+          "raw_probability": 0.0008952249568775313,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        },
+        "reasoning_close": {
+          "raw_rank": 870,
+          "raw_probability": 6.528579442337403e-09,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        },
+        "period": {
+          "raw_rank": 1,
+          "raw_probability": 0.9984361998632629,
+          "logit_deduction": 0.0,
+          "filtered_probability": 1.0
+        },
+        "newline": {
+          "raw_rank": 4,
+          "raw_probability": 9.934202359566135e-05,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        }
+      },
+      "filtered_support": [
+        {
+          "id": 13,
+          "probability": 1.0
+        }
+      ],
+      "nonzero_repetition_deductions_by_profile": {
+        "selected": 0,
+        "older": 0,
+        "off": 0
+      }
+    },
+    "terminal": {
+      "generated_history": 192,
+      "restored_prompt_tokens": 2048,
+      "original_observed_next": "end_of_turn",
+      "full_vocabulary": 248320,
+      "cold_restored_bit_differences": 0,
+      "restored_row_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "cold_row_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "raw": {
+        "stop": {
+          "raw_rank": 2,
+          "raw_probability": 0.11918151366049332,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.12023267419464705
+        },
+        "reasoning_close": {
+          "raw_rank": 568,
+          "raw_probability": 4.154274526226434e-08,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        },
+        "period": {
+          "raw_rank": 98,
+          "raw_probability": 9.40903036243108e-07,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        },
+        "newline": {
+          "raw_rank": 3,
+          "raw_probability": 0.003189240458616741,
+          "logit_deduction": 0.0,
+          "filtered_probability": 0.0
+        }
+      },
+      "filtered_support": [
+        {
+          "id": 5272,
+          "probability": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "probability": 0.12023267419464705
+        }
+      ],
+      "nonzero_repetition_deductions_by_profile": {
+        "selected": 0,
+        "older": 0,
+        "off": 0
+      }
+    }
+  },
+  "pieces": {
+    "13": ".",
+    "198": "newline",
+    "5272": " Use",
+    "248046": "end of turn",
+    "248069": "end of reasoning"
+  },
+  "speculative_verification": {
+    "matching_arms": 9,
+    "unique_seed": 42,
+    "all_target_logit_rows_and_history_identical": true,
+    "proposed": "newline",
+    "target_newline_probability": 0.0,
+    "outcome": "rejected; residual draw yielded end of turn",
+    "sweep": {
+      "samples": 1048576,
+      "ar_stop": 126114,
+      "mtp_stop": 126263,
+      "rejected": 179076,
+      "residual_stop": 126263,
+      "proposed_stop": 0,
+      "target_stop": 0.12023267419464705,
+      "proposal_stop": 0.0,
+      "acceptance_mass": 0.8294627070426941,
+      "rejection_mass": 0.17053729295730585,
+      "conditional_stop_after_rejection": 0.7050227672181204,
+      "reconstructed_stop": 0.12023267419464709,
+      "recorded_seed42_reproduced": true,
+      "library_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+      "experiment_source_sha256": "217e1443344da8c0588b374645c95bdd1efdba51a56aa49e53d3f7c6cc3bdb82",
+      "seed_schedule": "First 1048576 outputs of SplitMix64 on indices 0..1048575. Each seed is an independent starting state for the fixed-row AR draw and for the actual coupled MTP draft and verifier algorithms.",
+      "sample_scope": "CPU draws on recorded target and proposal masses for a single position; no model forward, task or independent production trial."
+    }
+  },
+  "scope_limits": [
+    "Forced original physical IDs up to both positions. The diagnostic rebuilt the original cache prefix length from model input. The original RAM bytes, logits and random state were unavailable.",
+    "The nine MTP arms share seed 42. The fixed-distribution CPU sweep uses independent starting states across AR/MTP pairs. These give no frequency estimate over different model requests.",
+    "The original Mini trial had reward 1 after recovering from one empty reply. This diagnostic did not run an additional scored trial."
+  ],
+  "local_evidence_sha256": {
+    "analysis.json": "161735aa89dbc78874283ab1ea4fec30bd03dfebc5d2b74a2e997872e527c39d",
+    "interpret.py": "fb07c769183381d255a59ca2587e79973e50044e333164a63f4fdf94a335403a",
+    "draw-sweep.c": "217e1443344da8c0588b374645c95bdd1efdba51a56aa49e53d3f7c6cc3bdb82",
+    "sweep.py": "d9204016ab2ef874e50b0e843d1636792d67c2c1966e160ad721e566aca067f7",
+    "sweep.json": "1151c80ba112c9a6bc9886f786f748c74dac3e9267017a94b7b2cc9e4e5ff5d2",
+    "prepared.json": "ff1f2884356ad05fbc21f945d4223f494a9c84054d589dc21fb909dc8cf05bda"
+  }
+}

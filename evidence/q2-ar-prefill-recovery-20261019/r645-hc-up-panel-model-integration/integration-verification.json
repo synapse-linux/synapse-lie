@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "tests": [
+    {
+      "name": "q2-panel-owner-shared-build-contract",
+      "seconds": 0.00805887,
+      "output": "-- Shared C17 Q2 panel owner is bound once; numerical default remains unchanged\n"
+    },
+    {
+      "name": "q2-panel-owner-normal",
+      "seconds": 0.000521748,
+      "output": "CPU-only Q2 panel budget, identity, publication and retirement checks passed\n"
+    },
+    {
+      "name": "q2-panel-owner-sanitized",
+      "seconds": 0.0054827,
+      "output": "CPU-only Q2 panel budget, identity, publication and retirement checks passed\n"
+    },
+    {
+      "name": "q8-planar-owner-normal",
+      "seconds": 0.000232834,
+      "output": "CPU-only planar model owner lifetime/failure contract passed\n"
+    },
+    {
+      "name": "gpu-resources-normal",
+      "seconds": 0.00531761,
+      "output": "Original allocation comparisons: 1088; retained resource/composed close/actual rollback fixtures passed. CPU only.\n"
+    },
+    {
+      "name": "q8-planar-owner-sanitized",
+      "seconds": 0.00485131,
+      "output": "CPU-only planar model owner lifetime/failure contract passed\n"
+    },
+    {
+      "name": "gpu-resources-sanitized",
+      "seconds": 0.0169747,
+      "output": "Original allocation comparisons: 1088; retained resource/composed close/actual rollback fixtures passed. CPU only.\n"
+    },
+    {
+      "name": "q2-panel-model-normal",
+      "seconds": 0.0012242,
+      "output": "LIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"disabled\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"source_shape\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"target\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"memory_headroom\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"source_shape\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"panel\",\"slots\":48,\"pack_calls\":48,\"mirror_bytes\":15854469120,\"preparation_ns\":18676,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_Q2_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"native\",\"slots\":48,\"pack_calls\":48,\"mirror_bytes\":15854469120,\"preparation_ns\":18113,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":1073741824...\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\n"
+    },
+    {
+      "name": "q2-panel-model-sanitized",
+      "seconds": 0.00528935,
+      "output": "LIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"disabled\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"source_shape\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"target\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"memory_headroom\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"native\",\"reason\":\"source_shape\"}\nLIE_Q2_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"panel\",\"slots\":48,\"pack_calls\":48,\"mirror_bytes\":15854469120,\"preparation_ns\":33849,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_Q2_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"native\",\"slots\":48,\"pack_calls\":48,\"mirror_bytes\":15854469120,\"preparation_ns\":32764,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":1073741824...\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\n"
+    },
+    {
+      "name": "hc-up-panel-model-normal",
+      "seconds": 0.000505987,
+      "output": "CPU-only HC mirror type, budget, 96-slot/8-client lifetime and failure tests passed\n"
+    },
+    {
+      "name": "hc-up-panel-model-sanitized",
+      "seconds": 0.00516059,
+      "output": "CPU-only HC mirror type, budget, 96-slot/8-client lifetime and failure tests passed\n"
+    },
+    {
+      "name": "hc-up-panel-adapter-normal",
+      "seconds": 0.00116861,
+      "output": "LIE_HC_UP_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"native\",\"slots\":96,\"pack_calls\":96,\"mirror_bytes\":629145600,\"preparation_ns\":59591,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"panel\",\"slots\":96,\"pack_calls\":96,\"mirror_bytes\":629145600,\"preparation_ns\":57056,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"original_tensor_shape\"}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"memory_headroom\"}\nCPU-only actual HC adapter bodies: enumeration, two consumers, fallback, failure and retirement pass\n"
+    },
+    {
+      "name": "hc-up-panel-adapter-sanitized",
+      "seconds": 0.00595811,
+      "output": "LIE_HC_UP_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"native\",\"slots\":96,\"pack_calls\":96,\"mirror_bytes\":629145600,\"preparation_ns\":169029,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"panel\",\"slots\":96,\"pack_calls\":96,\"mirror_bytes\":629145600,\"preparation_ns\":99642,\"preparation_time_valid\":true,\"future_session_bytes\":8589934592,\"deferred_scratch_bytes\":1073741824,\"reserve_bytes\":13743895347,\"observed_available_bytes\":107374182400}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"original_tensor_shape\"}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"model_scope\"}\nLIE_HC_UP_PANEL_MODEL {\"state\":\"native\",\"reason\":\"memory_headroom\"}\nCPU-only actual HC adapter bodies: enumeration, two consumers, fallback, failure and retirement pass\n"
+    }
+  ],
+  "CPU_CTests": 13,
+  "actual_source_compiles": 16,
+  "recipe_rejections": 28,
+  "actual_model_device_executor_engine_compiled": true,
+  "all_recompiled_objects_byte_exact": true,
+  "no_tensor_adapter_ABI_change": true,
+  "GPU_resource_refresh_additive_only": true,
+  "C17_lifetime_and_budget_shared_with_Q2": true,
+  "format_policy_original_F16_only": true,
+  "prepared_native_control_pays_same_residency_preparation_and_borrow": true,
+  "numerical_GPU_objects_recompiled": false,
+  "all_three_qualified_GPU_images_exact": true,
+  "shared_bench_server_captured_fatbin": true,
+  "model_launch_verified": false,
+  "real_model_tensor_count_and_memory_fit_verified": false,
+  "normal_default_changed": false,
+  "selected_R627_unchanged": true,
+  "MTP_paused": true,
+  "source_sha256": {
+    "include/lie/gpu_weight_mirror_owner.h": "daec6cc5ca0261946912435ae39602f78825f34a185cb3f065e1eae2bab78584",
+    "src/gpu_weight_mirror_owner.c": "984727b8e2c53e43ed49b3a6b8a2c920893d1d5d01a71bdb75f46b68fa6798e9",
+    "include/lie/gpu_weight_mirror_budget.h": "6c577a8111ec107b6d402d574f7fd8b56c8db18a230419976303dab353aeea8b",
+    "src/gpu_weight_mirror_budget.c": "2d8bfca5038b09b62351c7b4c1a354a82bba05617b6e1c52a0e75ea6fe131014",
+    "include/lie/qwen_hc_up_panel_model.h": "b6df2e9232fb2303169b56e357bf21a107a620ed9a424b2bdc352f7bec210f86",
+    "src/models/qwen_hc_up_panel_model.c": "68dc8b4dc392290c5c0ced9eeaa35e5218f49a4d1ca09d581013882cd4822237",
+    "include/lie/qwen_q2_panel_owner.h": "696dd8e35de6c227d60b3c10c106a043c2b5c8fa0f213a999701fde0613178d3",
+    "src/models/qwen_q2_panel_owner.c": "a9af7d21fdaef998326436bee49ee1a7d5dad926f4711349cdf77e7ddad75ef6",
+    "include/lie/qwen_q2_panel_model.h": "f37b62808a73098b6fc073ad20ac042c2625688a6922dd923dfa06d221355615",
+    "src/models/qwen_q2_panel_model.c": "aa04ce76bfc8147f055f90742cd75f11d96a506807214280286e04baf6368258",
+    "adapters/hip/qwen-hc-up-panel-model.inc": "2af3b41e1d5f62b981d2f42049db067f61fa058c6432bf6870fda50fc5c0c168",
+    "adapters/hip/qwen-hc-up-panel-executor.inc": "035bc1f9dcd7a36084a29028c5f33afac3b7d24b0d4b3502b633d2ea5392d19f",
+    "adapters/gufo-state/qwen-hc-up-panel-model-candidate-edits.json": "4a130087311b45002fad357fec981fedb3d2d201c98f0ffafd4caca1a1b55cb8",
+    "CMakeLists.txt": "36cec829d25510020d2f3178b55fb3d451cac1e69c1124b8c2fda277fd0c2437",
+    "cmake/qwen-matrix.cmake": "8017078d31c82ab2e4cc7053e64ae93d7db0b29dd6276879a1a0f10c34e48cd7",
+    "tests/test_qwen_hc_up_panel_model.c": "add7bc70a32ff95ac3e7eee55372b7ac15bef3ec5705c02e542419aef7d0b7bc",
+    "tests/test_qwen_hc_up_panel_adapter.cpp": "ea2d739b431539af42c6e4f49203fb01c9aa82c918c0288c07e112c5b99db251",
+    "tests/qwen_q2_panel_owner_build_contract.cmake": "73b33c0b303dabfbdaeadc9ab2a48cb34dfa71075930a38e855ee2d86c999893",
+    "tools/qualification/hc_up_panel_model/CMakeLists.txt": "ca1da2d61a39617544c6b9b4da05a8fdb375e89cb47c8faf3f415b309925d22a",
+    "tools/qualification/q2_panel_owner/CMakeLists.txt": "5f5c133fa1aacb5adc7b96ba23772260b0b1466fdad256fb813372a29c6b29ad",
+    "tools/qualification/q2_panel_model/CMakeLists.txt": "d848f3f63855e1c501d5f393239141736a54f0e98bfbf44961ddb93f67bdda08",
+    "src/gpu_resources.c": "aac57c89e8ff04a7e4c62fc8734807e827a9def9c74b1442c1eef6830d170777",
+    "tools/qualification/hc-up-panel-probe.h": "5cd315e821fb1be0f6b0575502b48bbc1bc0152e2c5a4e57ddc30f0c7a880063",
+    "tools/qualification/hc-up-panel-entry.c": "4683a85476fc95265a0638342222a1eec5fd48873e8af1a33666ca582b0cf010",
+    "kernels/hip/qwen_flash/hc_up_panel_layout.h": "7c2eb799eb3733c78ac26729adcf829ad6d2212a2f96524218b170a25f7b7a79"
+  },
+  "linked_receipt_sha256": "341b3a7bac230afce530b37678a2fc574959cb5670504915ea1d6a5579b33bda",
+  "composition_sha256": "99241482d27f5864d2fb4e4273ed6a9f4ab7163a0304cbf7d0738b07a4ace050",
+  "future_grant": false,
+  "goal_complete": false
+}

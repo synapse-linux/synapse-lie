@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "run": "lie-q2-exact-row-backing-model256k-20261024-r306",
+  "plan_sha256": "8d5a6f690c4efbded04ea0fadb10f20a2d1491f418e95025d7f4b8b8811d32e0",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 103,
+    "strong_sha256": "62b0a1af8b0433a47b73badb407525602e138a3de3f5cc056d43910440534445",
+    "release_sha256": "bc7332fc856efc823643b8fc74db8658234e8762d82d5d5016a44087341d19e4",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "a310006483584daed26e77773a18a6bde484a51677853057fc3ee86c2638bece",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 2558788,
+      "archive_sha256": "3daf57d556ba194ade0dab7698ed199d130f7ca25110f2827450ad3dc115c0ec",
+      "transfer_seconds": 9.136503565008752,
+      "extraction_seconds": 0.2207994439813774,
+      "verification_seconds": 3.377859668020392,
+      "frozen_workload_changed": false
+    }
+  },
+  "exact_replay": {
+    "passed": true,
+    "saved_review_exactly_reproduced": true,
+    "frozen_reviewer_changed": false,
+    "plan_sha256": "8d5a6f690c4efbded04ea0fadb10f20a2d1491f418e95025d7f4b8b8811d32e0",
+    "strong_sha256": "62b0a1af8b0433a47b73badb407525602e138a3de3f5cc056d43910440534445",
+    "reviewer_sha256": "5afdf8e421c2b51dd6f211dcb964824c7c242ab5a4d31cfda2719627ebcf8272",
+    "actual_CPU_replay": true,
+    "new_GPU_work": false,
+    "read_only_path_mapping": "Remote logical names map only to hash-verified collected files and pinned local binaries; no frozen assertions or artifact bytes changed",
+    "artifact_hashes_verified": 103,
+    "saved_artifact_hashes_reverified_after_replay": true,
+    "final_progress_journal_verified": true
+  },
+  "protocol": {
+    "chunk": 2048,
+    "prefill_tokens": 2048,
+    "decode_tokens": 128,
+    "users": 1,
+    "mtp": false,
+    "context_capacity": 262273,
+    "rope": "yarn2",
+    "RAM_cache_MiB": 0,
+    "live_cache": false,
+    "SSD_cache": false,
+    "restore": "snapshot"
+  },
+  "frontier_count": 128,
+  "original_model_frontiers": 768,
+  "measured_frontiers": 512,
+  "separate_warmup_frontiers": 256,
+  "warmups_excluded_from_ABBA": true,
+  "no_points_dropped": true,
+  "bands": [
+    {
+      "first_context": 2048,
+      "last_context": 262144,
+      "PP": {
+        "control_tps": 852.5152436057411,
+        "candidate_tps": 1274.6595304813563,
+        "change_percent": 49.517505996742315,
+        "adjacent_pair_changes_percent": [
+          39.86822758320927,
+          60.12370834526632
+        ],
+        "case_tps": {
+          "control-a": 870.2174293794772,
+          "candidate-a": 1217.1576945932404,
+          "candidate-b": 1337.863853198963,
+          "control-b": 835.5189041176823
+        }
+      },
+      "AR": {
+        "control_tps": 26.539449805148966,
+        "candidate_tps": 26.568848574236355,
+        "change_percent": 0.1107738453631546,
+        "adjacent_pair_changes_percent": [
+          -0.17642445650414285,
+          0.3985229280526026
+        ],
+        "case_tps": {
+          "control-a": 26.59033269365867,
+          "candidate-a": 26.54342084372124,
+          "candidate-b": 26.594325069337565,
+          "control-b": 26.488761282270595
+        }
+      }
+    },
+    {
+      "first_context": 2048,
+      "last_context": 8192,
+      "PP": {
+        "control_tps": 940.9826213033116,
+        "candidate_tps": 1496.4284974229615,
+        "change_percent": 59.02828208987829,
+        "adjacent_pair_changes_percent": [
+          29.748194951259556,
+          90.92919475441967
+        ],
+        "case_tps": {
+          "control-a": 1105.9566682642958,
+          "candidate-a": 1434.958814016013,
+          "candidate-b": 1563.4002585587302,
+          "control-b": 818.8377165522719
+        }
+      },
+      "AR": {
+        "control_tps": 27.48819145473894,
+        "candidate_tps": 27.713331339901863,
+        "change_percent": 0.8190421895657662,
+        "adjacent_pair_changes_percent": [
+          -0.3238600495427235,
+          1.9687797162176723
+        ],
+        "case_tps": {
+          "control-a": 27.720728647560435,
+          "candidate-a": 27.630952282028844,
+          "candidate-b": 27.796203077313734,
+          "control-b": 27.25952311547853
+        }
+      }
+    },
+    {
+      "first_context": 10240,
+      "last_context": 262144,
+      "PP": {
+        "control_tps": 849.9375761531197,
+        "candidate_tps": 1268.5948760099282,
+        "change_percent": 49.257417439017374,
+        "adjacent_pair_changes_percent": [
+          40.14378139855543,
+          59.27727689405147
+        ],
+        "case_tps": {
+          "control-a": 864.2747282953651,
+          "candidate-a": 1211.2272859052155,
+          "candidate-b": 1331.6668691827092,
+          "control-b": 836.0683301162356
+        }
+      },
+      "AR": {
+        "control_tps": 26.509934399346356,
+        "candidate_tps": 26.533501506285262,
+        "change_percent": 0.0888991522343563,
+        "adjacent_pair_changes_percent": [
+          -0.17186145476186798,
+          0.35012718647582375
+        ],
+        "case_tps": {
+          "control-a": 26.55540120243497,
+          "candidate-a": 26.50976270361062,
+          "candidate-b": 26.55728286202521,
+          "control-b": 26.464623022026757
+        }
+      }
+    }
+  ],
+  "same_binary": true,
+  "unchanged_numerical_module": true,
+  "original_model_mutated": false,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "PP_positive_depths": 128,
+  "PP_positive_both_pairs": 118,
+  "AR_minimum_depth_change_percent": -1.9656502074006377,
+  "preparation": {
+    "additional_disk_bytes": 102400491520,
+    "complete_byte_equivalence": true,
+    "copy_seconds": 69.0438,
+    "compare_seconds": 106.2889,
+    "independent_hash_seconds": 46.6288
+  },
+  "artifact_hashes": {
+    "comparison.csv": "d6cd24341ece5ace6831b5a547ceb3c9be5676b48c672c2e0b69bea12c399dde",
+    "all-samples.csv": "0d4713e388e9fe21f7745338eff78e510e51dceb06680d5bbe4a6da197cd1ab4"
+  }
+}

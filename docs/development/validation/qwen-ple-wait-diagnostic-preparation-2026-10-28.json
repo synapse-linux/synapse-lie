@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "diagnostic_only": true,
+  "default_enabled": false,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-ple-wait-diagnostic-r506/synapse-lie-bench",
+      "sha256": "92f20c262c3157dba6cd31645bd5d073824df1101ea6c53b289ddfb68aa8d581"
+    },
+    "server": {
+      "path": "build/q2-ple-wait-diagnostic-r506/synapse-lie-server",
+      "sha256": "18a8b2270cff3a88145f200bb100a95ffe9d293e00632b5164faa57b2d8086e3"
+    },
+    "captured": {
+      "path": "build/q2-ple-wait-diagnostic-r506/synapse-lie-bench-captured",
+      "sha256": "2719d84907a32e5abc14319507c51f4b4d0e5ecf2275a664f8fa91a100adfd41"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/ple-wait-timing.c": "90643cd8d62ce14812cab0c69ba1a8583f431f76f468035c0e8656e5fb0041be",
+    "tools/qualification/review-ple-wait-timing.py": "ae12013336fcc565c21da5f213964e7cf7ae3ae751f1a0acd868f91dbd6fb06e",
+    "tools/qualification/test-ple-wait-timing.py": "91d010e01c9b6e04f788848eebde1df0e690f72d60945042a497fcb381dba940",
+    "tools/qualification/ple_wait_timing/CMakeLists.txt": "36dda9f5be98dcece6036d6e756c695b81925f089cd3bce1b40b13aad69c3722",
+    "tests/test_ple_wait_timing.c": "64af4415a6172e904e4bdcc299ccde684727dc27363dafe4fb2bf5d181fd0923",
+    "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+    "include/lie/row_stage.h": "ccc6f84a6e1a79672c75a5dcf9d6e9b217373d00b1c429343c6c7bda94e145f1"
+  },
+  "all_model_core_matrix_archives_unchanged": true,
+  "all36_GPU_images_identical": true,
+  "hip_fatbin_sha256": "11c9df96c1eb69e3e519766f91f39dd51beb9a6ab2adad6f67240127b93db805",
+  "shared_bench_server_captured": true,
+  "actual_WaitRead_wrapper_calls_verified": true,
+  "actual_upload_wrapper_to_original_HIP_verified": true,
+  "CPU_CTest_count": 3,
+  "CPU_cases_per_mode": 10,
+  "CPU_modes": [
+    "normal",
+    "sanitized",
+    "real-markers"
+  ],
+  "ASan_UBSan_LSan": true,
+  "SDK_C17_ABI_headers_verified": true,
+  "observer_scope": "C17 metadata/wall/thread CPU/ROCTX only; no borrowed float access, allocations, threads, retry or changed original return status.",
+  "timing_scope": "read request/ready and owner wait plus H2D enqueue; memcpy trace required for GPU transfer completion.",
+  "ROCTX_library": {
+    "path": "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0",
+    "sha256": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+  },
+  "new_precision_narrowing": false,
+  "new_weight_quantization": false,
+  "selected_R482_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "schema": "synapse-lie.ple-wait-diagnostic-preparation.v1",
+  "build_receipt_path": "evidence/q2-ar-prefill-recovery-20261019/r506-ple-wait-diagnostic-preparation/build-receipt.json",
+  "build_receipt_sha256": "2c69257bee4078ef861321209abf0556d9b01a6c6b902b3bc55fea6547e58d7f",
+  "CPU_test_exit": 0,
+  "CPU_peak_C": 77.0,
+  "CPU_marker_schema_observed": true,
+  "marker_schema_limit": "CPU mock HIP only; installed profiler still lists agent metadata despite visibility masks. No GPU/kernel/memory-copy/model qualification.",
+  "remaining": "Two bounded actual-model walk traces must correlate owner/read/ROCTX with HIP API and async memory-copy completion. No cause or performance gain established."
+}

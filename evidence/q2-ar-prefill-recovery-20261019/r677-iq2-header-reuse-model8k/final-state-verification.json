@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "closed_model_scope": true,
+  "all_actual_rates_published": true,
+  "normal_selection_unchanged": true,
+  "all_secondary_latest_release_pointers_reconciled": true,
+  "no_owned_GPU_work_remaining": true,
+  "goal_complete": false,
+  "future_grant": false,
+  "source_commit_before_publication": "164a6afabe7fc678310dd1020be64ff2c0b39601"
+}

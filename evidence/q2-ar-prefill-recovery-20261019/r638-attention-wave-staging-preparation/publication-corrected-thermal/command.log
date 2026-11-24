@@ -1,0 +1,1 @@
+{"passed": true, "implemented": true, "GPU_used": false, "CPU_CTests": 5, "full_images": 2, "native_functions_exact": 7, "receipt": "docs/development/validation/qwen-attention-wave-staging-preparation-r638-2026-10-31.json", "receipt_sha256": "88704b8110f2bbbd353d6d94530211c12ba015cf34b693fbe455f5dc4286b749"}

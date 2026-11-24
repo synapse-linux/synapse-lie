@@ -1,0 +1,98 @@
+[
+  {
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-UNDEBUG",
+      "tools/qualification/q8-generic-cu-archive.c",
+      "-lz",
+      "-lm",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-UNDEBUG",
+      "tools/qualification/test-q8-generic-cu-archive.c",
+      "-lz",
+      "-lm",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-UNDEBUG",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "tools/qualification/q8-generic-cu-archive.c",
+      "-lz",
+      "-lm",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-UNDEBUG",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "tools/qualification/test-q8-generic-cu-archive.c",
+      "-lz",
+      "-lm",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

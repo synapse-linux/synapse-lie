@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-20261105-r764/review-hc-down-buffer-window.py'

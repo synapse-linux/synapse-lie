@@ -1,0 +1,11 @@
+{
+  "GPU_used": false,
+  "prior_link_and_masked_preflight_passed": true,
+  "reason": "use memcpy for captured pointer/scalar decoding instead of type-punned host reads",
+  "files": {
+    "qualifier-receipt.json": "2a934b456706242782f5cd0f713eeb36f8ee1342b59b2c6cb6ea086118a98b80",
+    "qualifier-commands.json": "a17ea396083f71c1f95630b5f5a5e9b4c51365659ac7f2260c59500b1387a3d5",
+    "build-qualifier.py": "af5be93712f343fadf3c3d02fa828ccca2f792167be0f42e04819fed63f4dd0a",
+    "hc-up-panel-gpu.cpp": "836bbbdb76e7b49f54027d1069e6c7d20af37efe9910b5f4b946f1640f6ef477"
+  }
+}

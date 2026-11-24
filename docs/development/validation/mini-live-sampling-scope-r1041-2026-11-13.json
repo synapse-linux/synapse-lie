@@ -1,0 +1,499 @@
+{
+  "schema": "synapse-lie.passive-core-sampling-scope-host.v1",
+  "date": "2026-11-13",
+  "parent_commit": "b3818e26672536cebb73d2adff6388128ad0f185",
+  "purpose": "Observe the actual shared-core sampling trajectory without changing its numerical operation",
+  "production_installed": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "neural_quality_qualified": false,
+  "performance_qualified": false,
+  "source_sha256": {
+    "CMakeLists.txt": "de7e0300a6b33b27bbf05aa506219bd86505d93d02e391ed0c6bc412562acac8",
+    "adapters/gufo.cpp": "93a5ae7951aa6f32b823565558fb816152cbb86db4e5923ac16cb10e2f13ecdb",
+    "adapters/gufo_request_sampler.hpp": "3b483ebf34e7e9219fd10e17125ca874ea6b7216532745487daa2d5007a3fecb",
+    "adapters/gufo_sampling_observer.hpp": "13f4850c78828db7e9539701840c4601a41718641ca1b2e5f511c1ef4a0053af",
+    "adapters/gufo_sampling_scope.hpp": "de1bd6b5e180abd9777762c284eb7416991de064c5522b42bb7593721f8a7f3a",
+    "adapters/gufo_selected_request_sampler.hpp": "795a433b22d200fae11e799f559ddfc1644deb683429c66825de42bd14206333",
+    "cmake/provider/Build.cmake": "6d7c2266bf218bc51b49282d7c235da50a6a61ecd94899afbcac52f3eea5f2b4",
+    "cmake/provider/Verify.cmake": "e56fbe6839481734c210b496b1ea981e807403f4b1db94171cb64b676b814f14",
+    "include/lie/core_sampling_observer.h": "cf94d2062426378c6afd80aca59a804781879f120a9ab46980cac103b5aa36c4",
+    "include/lie/request_sampler.h": "850300c6f423a42c50688581386a9e9fef912d8014337da075ef5bab0c5ff7fb",
+    "include/lie/sampling_observer.h": "bf1feb3d0dbd9127dcc1baf3b9e69fba792311145c3e13505c59dc2efeed3fa5",
+    "src/core_decode_dispatch.c": "ed0351b3ca3dfa58ec2918a6124a37f2aa0bd96bb0f8271390ef85bf4b576485",
+    "src/core_sampling_observer.c": "991fecb7f387de444254bfaf958051090feda94e4f6279da28cfdd537a949f72",
+    "src/core_sampling_observer.h": "5571fa3fa7741564ebbee58b4112ac011753cf2bfb2a3a6fb89c5afc02c47c5e",
+    "src/cuda_qwen4exp_executor_optional.c": "9f00a06a3d03f4e505fc315cd00733a26ca209dbf2d8cbc491471c6849f73094",
+    "src/executor_unavailable.c": "f4b32ab2e1ddcf8f61f3378dab4e93e12e47fef395facaa718ca92310ef19d98",
+    "src/models/glm53/capabilities.c": "b299fead753f35cc7de1ce38a7b1ace6bb7717050afc17e9508eb7b80d932b58",
+    "src/request_sampler.c": "2a836b8b4178ad8fa688e9386ce7870255bcca8888f2d3bd8dc3c8e8715c471b",
+    "src/worker_internal.h": "0c6758b2e43ba87e59dbf983af06144cd8e7ba8b833d8159ca2574caac9bb846",
+    "tests/fake_executor.c": "91b9dd8c6fd41a0c1a5f954733a64d3f450dd1243fe19829dd3bdb4e4330da59",
+    "tests/sampling/CMakeLists.txt": "e14d7a46e4fc8d55cc69a0dbd04b69364c399ab2882473f7e53e117a65d2820d",
+    "tests/sampling/observer.cpp": "59a3c4000f0fb7922530d3c735ed18d1587f050ac9fcdb117ed13da7d8f201b1",
+    "tests/test_core_sampling_observer.c": "9f21e4edb853d7c12876f0ccd6244d1911e913f2abacbab3fc2dc13bee9f9eeb",
+    "tests/test_request_sampler.c": "9714d0566c9e26b5abb53cdadeecb6d7ecaf559bcebff63c819e91b59dfa7ac5"
+  },
+  "tests": [
+    {
+      "name": "final-v2-sampling-test-normal",
+      "ctest_count": 4,
+      "actual_exit": 0,
+      "result_sha256": "e6abf4591c8289987080830c889bcb908eb0289e39a9dd450231f1ca1442aaf4",
+      "log_sha256": "d6d2dc0744fca0d6f8c4637172f9caab46cc78241e621ed9c149bca516ed6d5f"
+    },
+    {
+      "name": "final-v2-sampling-test-sanitized",
+      "ctest_count": 4,
+      "actual_exit": 0,
+      "result_sha256": "5c0bef11b6b0a06c50d4d3683079a84f1d92dc38046e380d22679f8dec51ee27",
+      "log_sha256": "e7329d90b7e7ff5129c3e25c30f14368a6c51fb4eabd12a334f5c2f43e944c7d"
+    },
+    {
+      "name": "test-core-normal-v2",
+      "ctest_count": 5,
+      "actual_exit": 0,
+      "result_sha256": "249218e3fd7a3a12377f9b102c32b60ff149272427ca9ddcd25dcfbe532a09cb",
+      "log_sha256": "429d53f0115a7c1c6ce72b457b66dea7178492e1afa3d7e8ebdd57f2f18eef47"
+    },
+    {
+      "name": "final-core-test-sanitized",
+      "ctest_count": 5,
+      "actual_exit": 0,
+      "result_sha256": "edf830884f8e679b9db02ca4900dc082f92ac091f44468578a8ad004f5ef3087",
+      "log_sha256": "d44da0dec4b95264845ac90eeed9e7515fb55bded367b1854b030a66026916b6"
+    }
+  ],
+  "total_distinct_ctests": 9,
+  "total_normal_and_sanitized_tests": 18,
+  "core_synthetic_scope_cases_per_mode": 26,
+  "sanitizers": {
+    "address": true,
+    "undefined": true,
+    "leak_detection": "default; no suppression or disabling",
+    "execution": "host outside ptrace",
+    "all_sampling_C17_dependencies_instrumented": true
+  },
+  "provider_sampling_inventory_entries": 136,
+  "adapter_object": {
+    "actual_exit": 0,
+    "GPU_used": false,
+    "model_loaded": false,
+    "numerical_kernels_compiled": false,
+    "fake_SDK": true,
+    "real_HIP_build": false,
+    "object_sha256": "d92a7b0083fb7a1ec298c57a4c9b7563bd0ac505b48b0909f9221039341676ef",
+    "claim": "Actual selected adapter host object with fake HIP declarations; not real SDK or GPU qualification"
+  },
+  "unsupported_stubs": [
+    {
+      "source": "src/executor_unavailable.c",
+      "actual_exit": 0
+    },
+    {
+      "source": "src/cuda_qwen4exp_executor_optional.c",
+      "actual_exit": 0
+    },
+    {
+      "source": "src/models/glm53/capabilities.c",
+      "actual_exit": 0
+    }
+  ],
+  "qualification": {
+    "clones_and_moved_clones_correlate": true,
+    "root_tags_restored": true,
+    "expired_tags_refuse_correlation": true,
+    "two_thread_TLS_isolation": true,
+    "observer_configuration_copied": true,
+    "throwing_capture_cannot_change_token_or_RNG": true,
+    "unsupported_before_operation_falls_back_once": true,
+    "post_operation_failure_cannot_retry": true,
+    "cap_exhaustion_marks_scope_incomplete": true,
+    "selected_row_and_job_mapping_preserved": true,
+    "single_AR_batch_AR_and_MTP_credits_preserved": true,
+    "cancelled_and_failed_operation_results_preserved": true
+  },
+  "checks": [
+    {
+      "name": "adapter-fake-sdk-object-thermal",
+      "actual_exit": 1,
+      "child_exit": 1,
+      "reason": null,
+      "peak_c": 89.5,
+      "seconds": 2.2477238550782204,
+      "result_sha256": "6059b4ae0acdb8ac083c9b502b39299b6b9a2dd27c0b773fa00fe7b944dfe1e5",
+      "log_sha256": "477e9b181266753a9a7498f6fbbce9d4957c7e8b6f21e7270c4f95f3b1d62a00"
+    },
+    {
+      "name": "adapter-fake-sdk-v2-object-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 87.875,
+      "seconds": 3.271006629918702,
+      "result_sha256": "43e0405ed8ce4f3d766808abbb7e242add0efc08abc454d8eae4c2ce08f087ca",
+      "log_sha256": "b6c6f23b22730a52efa0ab4792722c4865c04e96b6cb4706268be6b9ab9c16f0"
+    },
+    {
+      "name": "adapter-fake-sdk-v3-object-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 88.0,
+      "seconds": 3.392473535030149,
+      "result_sha256": "8fcfc02d5333b73275878a6536d853099f187ae72e96beed9767789f555551d8",
+      "log_sha256": "0fb542ee17638e438c6ec92a18fdc1211969bc39083444ae8744dc02441c3422"
+    },
+    {
+      "name": "adapter-fake-sdk-v4-object-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 90.5,
+      "seconds": 3.384992173057981,
+      "result_sha256": "4ecc54bc1d58a9c3767c481d3236cb2e0dcd4045ec5dec56d13c1956b6b6b5de",
+      "log_sha256": "0fb542ee17638e438c6ec92a18fdc1211969bc39083444ae8744dc02441c3422"
+    },
+    {
+      "name": "adapter-object-thermal",
+      "actual_exit": 1,
+      "child_exit": 1,
+      "reason": null,
+      "peak_c": 86.0,
+      "seconds": 1.1412090520607308,
+      "result_sha256": "0b6d667d6df03efe2647d925b463eaf3cc549fb8ee8fde5205a7917686fe7912",
+      "log_sha256": "ada366e907aa82b4be2079a80cade5512d472986a3d6770c28e5817153cca464"
+    },
+    {
+      "name": "build-core-normal-thermal",
+      "actual_exit": 2,
+      "child_exit": 2,
+      "reason": null,
+      "peak_c": 88.5,
+      "seconds": 4.42499950597994,
+      "result_sha256": "1c24a2306e8c12445665d5c17c882d293a318acbcb7889dd48714a811a5639f0",
+      "log_sha256": "fa7dab1d7bb1d818812e9928f2ecb4f4cab5d5fba996ab774e7aeaa005977c43"
+    },
+    {
+      "name": "build-core-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 87.0,
+      "seconds": 1.150362865999341,
+      "result_sha256": "8de3755ab1e693534cbfb3dedc63822bed081b33f55385c6f29dd86008bf9553",
+      "log_sha256": "ca55e1fbb0696fb5d511480b6c0412005d1eb9de4bf77227e9c8949369d7008f"
+    },
+    {
+      "name": "build-normal-thermal",
+      "actual_exit": 2,
+      "child_exit": 2,
+      "reason": null,
+      "peak_c": 93.125,
+      "seconds": 7.676092555979267,
+      "result_sha256": "721f6acdfe4ccdbfa2482dd4b6d8a468cc97173fc7d7fc530c6f85dde5d99a6a",
+      "log_sha256": "e32e82e8dcf2f838bc5a9a05870c56e8d07e393dd55a4eccd2cb7b9b3a273368"
+    },
+    {
+      "name": "build-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 94.75,
+      "seconds": 20.421108233975247,
+      "result_sha256": "b8ae422a18efbc51c7fdd8c3c077f892c76f4c9b41c1a941cfb51f22245a52e9",
+      "log_sha256": "79c43c1866bef7fd01b27bd9cf2b36cc9912658ba4cce113b1c4b91f6da86233"
+    },
+    {
+      "name": "build-sampling-normal-final-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 90.125,
+      "seconds": 8.499757759040222,
+      "result_sha256": "e842596d0eff1c42f78b2513825d55949229a259966f77e8727f6c6df9434b7f",
+      "log_sha256": "6133d030c8862ccad81907cb2ac53b6b5d00f7f87f840e3a582f695d768dc0f5"
+    },
+    {
+      "name": "build-sampling-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 91.875,
+      "seconds": 21.232480939943343,
+      "result_sha256": "271ac1a524bf35bbd4b650e8c18c29704775b369275d287f98808b7b25769ee2",
+      "log_sha256": "211f40157a94e3a1409e46d606150a30dbba5150b7992d639310a680244b6dee"
+    },
+    {
+      "name": "configure-core-normal-thermal",
+      "actual_exit": 1,
+      "child_exit": 1,
+      "reason": null,
+      "peak_c": 89.875,
+      "seconds": 1.098036149982363,
+      "result_sha256": "60a52a1860673f949cb3c359260e6146458fff41f2d559e95d1f329eea5901d1",
+      "log_sha256": "eb24fdca6b2df38ae23c1ce4e121a05e592fa1d21c872a06acc51b40d350db21"
+    },
+    {
+      "name": "configure-core-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 88.375,
+      "seconds": 2.106034780968912,
+      "result_sha256": "d326c1a23e4326045e4b4516ea4d6bfe5c0bb1b3a15295641716fabf7b971d9c",
+      "log_sha256": "f602f3b8d9c9ddc4e05743b943270e6065edd5b0c4b3426272488f48c5c1acd5"
+    },
+    {
+      "name": "configure-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 94.375,
+      "seconds": 19.912341893999837,
+      "result_sha256": "38c49fcf81a996cba9d3efe139ec85013e75480b5a71958fed539b43980796cd",
+      "log_sha256": "d9e3e56beff0e607904e5a4e8d7b1906910084ed4e2cfcaf7d3a1698494cee59"
+    },
+    {
+      "name": "configure-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 94.0,
+      "seconds": 20.28064580098726,
+      "result_sha256": "ef1823ceefb32bbd0812201e6dc9639caa642e2b2d2bfa03394c4a767806f777",
+      "log_sha256": "bd1f946024ab0b0763a295496f55ec15f61cd79e80fee8c18b2a12adca558f4b"
+    },
+    {
+      "name": "final-core-build-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 91.5,
+      "seconds": 8.594503971980885,
+      "result_sha256": "ab7e85a4a9d7f119c2f1f902e721bb669457ce6826868c45a5f3e70d2c1ef5ed",
+      "log_sha256": "04a87c48c9848c59b9e44e7b0b881081d9df4136c7c1bb76128469dd57df19d7"
+    },
+    {
+      "name": "final-core-config-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 89.875,
+      "seconds": 2.1900091340066865,
+      "result_sha256": "b738155edea22a96b6b7265a8efcea32c8f2320c13ef828cec7a63eda4aaeac0",
+      "log_sha256": "5b6fc997ae7ed2232e914ca6e3e0a773871328db0bcdc2d864cabffb2cf25fb7"
+    },
+    {
+      "name": "final-core-test-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 90.375,
+      "seconds": 3.3407568050315604,
+      "result_sha256": "edf830884f8e679b9db02ca4900dc082f92ac091f44468578a8ad004f5ef3087",
+      "log_sha256": "d44da0dec4b95264845ac90eeed9e7515fb55bded367b1854b030a66026916b6"
+    },
+    {
+      "name": "final-sampling-build-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 92.0,
+      "seconds": 7.51374110695906,
+      "result_sha256": "ab41b5ea6b2b2925677e8e88bbf2380ec080e5913f1721d33537ad6c933447db",
+      "log_sha256": "6133d030c8862ccad81907cb2ac53b6b5d00f7f87f840e3a582f695d768dc0f5"
+    },
+    {
+      "name": "final-sampling-build-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 91.25,
+      "seconds": 6.397804734995589,
+      "result_sha256": "4e63e7fb221df71d4a09d7432ff2d2383628fa70b3e6a4e08bdfde289538e4a2",
+      "log_sha256": "6133d030c8862ccad81907cb2ac53b6b5d00f7f87f840e3a582f695d768dc0f5"
+    },
+    {
+      "name": "final-sampling-test-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 88.625,
+      "seconds": 1.1422726209275424,
+      "result_sha256": "5fb19ae8f1ecf35d8bcb661517bc524244c839610d572b426c619ab6deececb2",
+      "log_sha256": "d6d2dc0744fca0d6f8c4637172f9caab46cc78241e621ed9c149bca516ed6d5f"
+    },
+    {
+      "name": "final-sampling-test-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 88.25,
+      "seconds": 1.067716097109951,
+      "result_sha256": "f535ff909e6e89751595a8f36277b5f65250c1e698feb47b4417c1a39c6a7d3a",
+      "log_sha256": "e7329d90b7e7ff5129c3e25c30f14368a6c51fb4eabd12a334f5c2f43e944c7d"
+    },
+    {
+      "name": "final-v2-sampling-build-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 92.875,
+      "seconds": 6.443489518016577,
+      "result_sha256": "ebcf2597f30da91f5ced3c555215dbabcb8175bfccb01a1ec317f29d4ef6a982",
+      "log_sha256": "6133d030c8862ccad81907cb2ac53b6b5d00f7f87f840e3a582f695d768dc0f5"
+    },
+    {
+      "name": "final-v2-sampling-build-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 91.75,
+      "seconds": 6.439302273094654,
+      "result_sha256": "c4ba196ba8ff110501fbb292bdf7371898decc789cda48e47152dc3cc6b7f881",
+      "log_sha256": "6133d030c8862ccad81907cb2ac53b6b5d00f7f87f840e3a582f695d768dc0f5"
+    },
+    {
+      "name": "final-v2-sampling-test-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 90.125,
+      "seconds": 1.1363166390219703,
+      "result_sha256": "e6abf4591c8289987080830c889bcb908eb0289e39a9dd450231f1ca1442aaf4",
+      "log_sha256": "d6d2dc0744fca0d6f8c4637172f9caab46cc78241e621ed9c149bca516ed6d5f"
+    },
+    {
+      "name": "final-v2-sampling-test-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 88.875,
+      "seconds": 1.1054006880149245,
+      "result_sha256": "5c0bef11b6b0a06c50d4d3683079a84f1d92dc38046e380d22679f8dec51ee27",
+      "log_sha256": "e7329d90b7e7ff5129c3e25c30f14368a6c51fb4eabd12a334f5c2f43e944c7d"
+    },
+    {
+      "name": "public-headers-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 83.125,
+      "seconds": 1.1784523620735854,
+      "result_sha256": "8acf9e765079197c1c2fe09462488010cdfe9216a9c4f877e24ac3c33f8e11b7",
+      "log_sha256": "77b66b7caf58d42382047d03d3cb95e51f74f570918c203e8851ad353383bd4d"
+    },
+    {
+      "name": "test-core-normal-thermal",
+      "actual_exit": 8,
+      "child_exit": 8,
+      "reason": null,
+      "peak_c": 89.75,
+      "seconds": 4.46058647998143,
+      "result_sha256": "cb4a64b5dbcea39421d23cdff95e0b11621e7c0ca6aa629fdc4b40387d3422fc",
+      "log_sha256": "836788045312fef4fee1830cd369e315540c722feeb545e2503a13adcd7db4e2"
+    },
+    {
+      "name": "test-core-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 87.25,
+      "seconds": 3.2020405100192875,
+      "result_sha256": "249218e3fd7a3a12377f9b102c32b60ff149272427ca9ddcd25dcfbe532a09cb",
+      "log_sha256": "429d53f0115a7c1c6ce72b457b66dea7178492e1afa3d7e8ebdd57f2f18eef47"
+    },
+    {
+      "name": "test-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 83.625,
+      "seconds": 1.1763697430724278,
+      "result_sha256": "94d228b3efc240a3bbe0ec17d6b2d017eb3daebaf058f2edb8c1b6c06a80771b",
+      "log_sha256": "d6d2dc0744fca0d6f8c4637172f9caab46cc78241e621ed9c149bca516ed6d5f"
+    },
+    {
+      "name": "test-sampling-normal-final-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 86.875,
+      "seconds": 1.070744814001955,
+      "result_sha256": "3fd53e52caa758ef924a9eee09cdd48d58195da15608f5da2d8a37dfeddb0c9b",
+      "log_sha256": "d6d2dc0744fca0d6f8c4637172f9caab46cc78241e621ed9c149bca516ed6d5f"
+    },
+    {
+      "name": "unsupported-stub-compile-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_c": 87.25,
+      "seconds": 1.141516900039278,
+      "result_sha256": "5ce5cb60c950a95c6880893d055f58ae26b8de2ddcc6e8ed529302280eb5ed3a",
+      "log_sha256": "0e35eb0687bd11b7c3b7f5427162bf55c64292af02800da93aa6c2dbcc10a754"
+    }
+  ],
+  "peak_cpu_c": 94.75,
+  "retained_failures": [
+    "Initial fixed-extent span template deduction build failed; constructor accepts Extent explicitly",
+    "Core configure initially omitted required state-access option",
+    "Initial core build list named targets absent from core-only composition",
+    "Initial synthetic fixture left an idle flow uncancelled before destruction",
+    "Real SDK adapter compile refused missing installed HIP headers",
+    "First fake-SDK compile lacked half declaration and complete product feature flags"
+  ],
+  "remaining": [
+    "Bounded private trace writer and server startup attachment",
+    "Coherent real HIP/provider compile and full link",
+    "Fresh separately admitted original HTTP/MTP trace after current suite closure",
+    "Canonical physical/native and actual RNG/decision reconciliation",
+    "Qualify a numerical or policy correction on unchanged original tasks"
+  ],
+  "stable_anomaly_ids": {
+    "closed": 3,
+    "open": 5,
+    "closed_this_change": []
+  },
+  "original_suite": {
+    "run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+    "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+    "saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+    "unchanged": true,
+    "restarted": false,
+    "new_GPU_scope": false,
+    "checkpoint": {
+      "observed_at": "2026-11-13T19:28:55.279911+00:00",
+      "completed": 8,
+      "passed": 7,
+      "failed": 1,
+      "native_exceptions": 0,
+      "global_thinking_only_stops": 6,
+      "last_completed_task": "regex-log",
+      "last_original_wall_seconds": 3966.511378,
+      "source_sha256": "417d6ae941add435c5966bde6c69fa130d347f177043e7c4205c116731aa3cd9",
+      "source_is_mutable_latest_projection": true
+    },
+    "completed_packet_reconciliation_coverage": 84,
+    "new_regex_packet_reconciled": false,
+    "checkpoint_projection_sha256": "a58ee6d7c0d79916b9afbff484ee2df20f239e18c61e7358ade343e070e17286"
+  },
+  "upstream": {
+    "repository": "gufo-org/gufo",
+    "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "independently_fetched": true,
+    "original_source_modified": false,
+    "sampling_numerical_algorithm_changed": false
+  },
+  "public_headers": [
+    {
+      "standard": "c17",
+      "actual_exit": 0
+    },
+    {
+      "standard": "c++20",
+      "actual_exit": 0
+    }
+  ]
+}

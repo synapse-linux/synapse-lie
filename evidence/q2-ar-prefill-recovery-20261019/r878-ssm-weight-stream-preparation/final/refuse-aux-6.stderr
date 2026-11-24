@@ -1,0 +1,15 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp:7:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-loads.hpp:21:17: error: static assertion failed due to requirement '6U == 0 || 6U == 2': Only native or SLC-only is admitted
+   21 |   static_assert(Aux == 0 || Aux == 2, "Only native or SLC-only is admitted");
+      |                 ^~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp:20:10: note: in instantiation of function template specialization 'lie_ssm_weight_stream_scale<6U>' requested here
+   20 |   return lie_ssm_weight_stream_scale<LIE_SSM_STREAM_TEST_AUX>(resource, offset);
+      |          ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp:7:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-loads.hpp:30:17: error: static assertion failed due to requirement '6U == 0 || 6U == 2': Only native or SLC-only is admitted
+   30 |   static_assert(Aux == 0 || Aux == 2, "Only native or SLC-only is admitted");
+      |                 ^~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp:28:10: note: in instantiation of function template specialization 'lie_ssm_weight_stream_codes<6U>' requested here
+   28 |   return lie_ssm_weight_stream_codes<LIE_SSM_STREAM_TEST_AUX>(resource, offset);
+      |          ^
+2 errors generated.

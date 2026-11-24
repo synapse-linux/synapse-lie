@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+  "runner_source_sha256": "fc41ff1c9241a4dc2e78773a2d6a220e7c5fee853fc0006890f89d28aa413b51",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r695-current-ssm-stage-component/lie-current-ssm-stages-20261031-r695-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

@@ -1,0 +1,9 @@
+{"raw_case":0,"m":16384,"base_offset":32,"packets":328000,"integer_transport_only":true}
+{"raw_case":1,"m":16384,"base_offset":34,"packets":328000,"integer_transport_only":true}
+{"raw_case":2,"m":16384,"base_offset":38,"packets":328000,"integer_transport_only":true}
+{"raw_case":3,"m":16384,"base_offset":46,"packets":328000,"integer_transport_only":true}
+{"raw_case":4,"m":13312,"base_offset":32,"packets":328000,"integer_transport_only":true}
+{"raw_case":5,"m":13312,"base_offset":34,"packets":328000,"integer_transport_only":true}
+{"raw_case":6,"m":13312,"base_offset":38,"packets":328000,"integer_transport_only":true}
+{"raw_case":7,"m":13312,"base_offset":46,"packets":328000,"integer_transport_only":true}
+{"raw_complete":true,"cases":8,"closed":true,"archive_closed":true,"model_inference":false}

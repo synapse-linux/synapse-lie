@@ -1,0 +1,11 @@
+{
+  "GPU_used": false,
+  "prior_link_and_masked_preflight_passed": true,
+  "reason": "bind exact optional injection symbol and launch geometry before freezing a GPU scope",
+  "files": {
+    "qualifier-receipt.json": "f7064c5539061429c77cae0b7678fc398c1a366aa8b804adf62cc32347042573",
+    "qualifier-commands.json": "3f212af6ccdd40cbfc20e736e5240f6c767d30a6aa2ee3944e3efe97ca142b34",
+    "build-qualifier.py": "34a934c9d58a5c1037900064652885af6aba921c19e045e6499d56430974a034",
+    "hc-up-panel-gpu.cpp": "76511408b46c324a7549dec83929c73a6dcf94202f6f5ba002b8ca12dd2676a0"
+  }
+}

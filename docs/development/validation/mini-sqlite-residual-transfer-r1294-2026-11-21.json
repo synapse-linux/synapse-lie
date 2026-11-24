@@ -1,0 +1,186 @@
+{
+  "scope": "halo-q2-sqlite-residual-transfer-20261121-r1294",
+  "plan_sha256": "fe1d043945a5218cb82a0a403ef50cbae2fc94bf82fcab6ec53848bcc12f6311",
+  "strong_sha256": "81fb7b7328cb42d8a3a4ea2f16bc5c68fc8e87c821aef406bcc2f18a849393c1",
+  "release_sha256": "9d2aa28c0428dd3daa5235e35fb3bb0bdd945f0b7e4212065ea50fe9924bc649",
+  "source_strong_sha256": "8a42c736982e17513cb2a7c3359dba9f33fd12efe8d7a717c132c7d380777714",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 448,
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "native-44": {
+      "stop_minus_use": -4.622032165527344,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "b717a8221907ac918e23faf13e3a9ff71095addf2cbbbbd2bcac8be01cf99c70",
+      "changed_downstream_rows": 6,
+      "change_in_stop_margin": 1.326833724975586,
+      "fraction_of_native_reference_margin_gap": 0.33517436566053116
+    },
+    "native-45": {
+      "stop_minus_use": -2.809173583984375,
+      "end_turn_probability": 0.05683046111529469,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9431695388847053
+        },
+        {
+          "id": 248046,
+          "p": 0.05683046111529469
+        }
+      ],
+      "logits_sha256": "b23db2fd90c894cc07091374eed7d26b15a56f5051f6aa2f242d7ee8bb6fd65b",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 3.1396923065185547,
+      "fraction_of_native_reference_margin_gap": 0.7931245320328061
+    },
+    "native-46": {
+      "stop_minus_use": -2.6283416748046875,
+      "end_turn_probability": 0.06733652255446311,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9326634774455368
+        },
+        {
+          "id": 248046,
+          "p": 0.06733652255446311
+        }
+      ],
+      "logits_sha256": "e3d4e4dc127995091565ae5cf9ecd1c0592a585733fb8af0caca126be0e076d9",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": 3.320524215698242,
+      "fraction_of_native_reference_margin_gap": 0.8388048756279313
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "next_block_after_matching_final_input_streams": {
+    "native-44": {
+      "attention": {
+        "next_block": 45,
+        "values": 2560,
+        "original_rms_to_native": 0.08724353681594457,
+        "transferred_rms_to_native": 0.06414885392607253,
+        "signed_projection_on_native_difference": 0.38231803650624846
+      },
+      "ffn": {
+        "next_block": 45,
+        "values": 10240,
+        "original_rms_to_native": 0.1503536414738024,
+        "transferred_rms_to_native": 0.0663267375963106,
+        "signed_projection_on_native_difference": 0.7691873633605257
+      }
+    },
+    "native-45": {
+      "attention": {
+        "next_block": 46,
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.12772212931815236,
+        "signed_projection_on_native_difference": 0.20653406005679087
+      },
+      "ffn": {
+        "next_block": 46,
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.12445871946765366,
+        "signed_projection_on_native_difference": 0.6043428061507095
+      }
+    },
+    "native-46": {
+      "attention": {
+        "next_block": 47,
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.021867974127615295,
+        "signed_projection_on_native_difference": 0.5314594360764822
+      },
+      "ffn": {
+        "next_block": 47,
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.018135770300979445,
+        "signed_projection_on_native_difference": 0.9895206396357213
+      }
+    }
+  },
+  "interpretation": "Each independent reference replay receives all four native residual streams at one block boundary on the final token. Earlier token states stay in the reference. The observed effects need not add."
+}

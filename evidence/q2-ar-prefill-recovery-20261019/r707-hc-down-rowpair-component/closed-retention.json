@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "text_size_limit_bytes": 4194304,
+  "local_raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/qualifier-build-1.log",
+      "sha256": "2e4c696c6199800541ca63af0b36e16077e9494ed44bdd1cc06a3b1895df1bd8",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/qualifier-build-1.log.raw.json"
+    }
+  ],
+  "omitted_from_Git_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/binary-images/co00.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/expected-numerical.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/fixture-numerical",
+      "bytes": 1120472,
+      "sha256": "9cef0de0c6c57d39f7b2b19bdc9b05b9a07a2033ae0e49f70f5b0d7c65283df7",
+      "reason": "non_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/numerical/expected-candidate.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/numerical/expected-parent.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/numerical/loaded-candidate-storage.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/lie-hc-down-rowpair-20261101-r707/numerical/loaded-parent-storage.hsaco",
+      "bytes": 351808,
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/metadata.tar.gz",
+      "bytes": 787352,
+      "sha256": "b1aa366c5495a04e34cc7b80cbabaaf47fe408cd75f8c01958d7e29dc843c735",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    }
+  ],
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/metadata.tar.gz",
+    "bytes": 787352,
+    "sha256": "b1aa366c5495a04e34cc7b80cbabaaf47fe408cd75f8c01958d7e29dc843c735",
+    "retained_locally": true
+  },
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-rowpair-20261101-r707/numerical/arrays.bin.gz"
+  },
+  "raw_arrays_bytes": {
+    "numerical": 180912380
+  },
+  "artifact_hashes_verified": 29,
+  "clean_checkout_without_raw_archive_can_replay_full_array_review": false,
+  "all_eight_warmup_and_measured_pairs_retained": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "getter_object": {
+    "path": "build/output-fixed-r682-r3/CMakeFiles/output_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-fixed-probe.hip.o",
+    "sha256": "d776e43a5e4c57b6d88f669c5b8717c4f6e592fe509143fcb0e0092ceabcb07a"
+  },
+  "getter": "lie_qualify_output_fixed_kernel",
+  "compiler_getter_returns": "data handle address",
+  "stored_handle_value": "distinct relocated launch stub",
+  "no_numeric_rebuild": true
+}

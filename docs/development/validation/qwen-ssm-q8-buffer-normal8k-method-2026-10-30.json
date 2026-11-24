@@ -1,0 +1,100 @@
+{
+  "schema": "synapse-lie.ssm-q8-buffer-normal8k-method.v1",
+  "passed": true,
+  "GPU_used": false,
+  "GPU_admission": false,
+  "model_inference": false,
+  "label": "lie-ssm-q8-buffer-normal8k-20261029-r586",
+  "plan_sha256": "a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e",
+  "preparation_receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+  "full256K_comparison_reused_from": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL256K-R580.md",
+  "method_checks_sha256": "69a3b9d3e0bf062f2fd661da2801cc41da7c30fd4a9b09677f83a6b3c5a326ce",
+  "freeze_checks_sha256": "27c8ee4d74786647eed604fbeac9e65263c3f5afea9b0935714d7909c36166f7",
+  "source_pack_sha256": "472bc21c8abb5d28936df9c4ead89a926290f959318dc662c7bc7887cba24fe6",
+  "negative_controls": 208,
+  "fresh_state_refusals": 19,
+  "unchanged_other_keeper_functions": 23,
+  "sole_main_flow_change": "review bound uses frozen300s instead of inherited600s",
+  "original_stage_retirement_and_full_walk_oracle_preserved": true,
+  "actual_nonzero_child_exit_preserved": true,
+  "all_declared_frontiers_and_complete_output_arrays_exercised": true,
+  "complete_archive_roundtrip": true,
+  "saved_selected_R509_control": true,
+  "automatic_normal_R584_candidate": true,
+  "private_override_OFF_in_both_arms": true,
+  "distinct_executables": true,
+  "complete_model_overhead_included": true,
+  "canonical": {
+    "PP": 2048,
+    "chunk": 2048,
+    "TG": 128,
+    "C": 1,
+    "mode": "AR",
+    "MTP": false,
+    "context_capacity": 262273,
+    "first": 2048,
+    "last": 8192,
+    "step": 2048,
+    "RAM_cache_bytes": 0,
+    "live_cache": false,
+    "SSD_bytes": 0
+  },
+  "diagnostic_profile": {
+    "cases": 2,
+    "context": 8192,
+    "TG": 1,
+    "performance_assessed": false,
+    "projection_calls_per_chunk": 36,
+    "boundary_calls_per_chunk": 36,
+    "projection_calls_per_profile": 144
+  },
+  "unprofiled_full_process_warmups": 2,
+  "unprofiled_measured_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "CPU_limit_C": 100,
+  "model_command_bound_seconds": 300,
+  "profile_bound_seconds": 180,
+  "review_bound_seconds": 300,
+  "whole_bound_seconds": 2400,
+  "local_CPU_peak_C": 64.75,
+  "prior_unstarted_method": {
+    "GPU_started": false,
+    "label": "lie-ssm-q8-buffer-normal8k-20261029-r585",
+    "plan_sha256": "0eb0adfe4284921fa7e607b4fe0d4acfb0faa9529d8f16aa0cd41697460af7db",
+    "reason": "Review deadline was declared300s but the inherited runner used600s; no admission/stage."
+  },
+  "preserved_failures": {
+    "initial_method_exit": 1,
+    "cause": "Checker compared the deliberately corrected main deadline before its normalization.",
+    "premature_dependent_freeze_check_exit": 1,
+    "interrupted_method_actual_exit": null,
+    "source_and_logs_retained": true
+  },
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
+    "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+    "workload_passed": true
+  },
+  "fresh_live_lookup": {
+    "boot": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "registry_sha256": "af7e22dbd53f42f4514f493b0b6b80df18e7faa40d32cb0ddd82f0befe898dca",
+    "KFD_empty": true,
+    "model_stat_unchanged": true,
+    "memory_available_kib": 127869224,
+    "disk_free_bytes": 359023116288,
+    "CPU_mC": [
+      38000
+    ]
+  },
+  "normal_selected_artifact_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

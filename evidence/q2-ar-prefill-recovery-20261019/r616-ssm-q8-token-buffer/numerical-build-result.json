@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "object": {
+    "path": "build/q2-ssm-q8-token-buffer-r616/CMakeFiles/ssm_q8_token_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-token-buffer-probe.hip.o",
+    "sha256": "10baff269492d47b5bf2ca1b4e30b8f1fe248d20084e7cc80a1a103ebcbaf493"
+  },
+  "CPU_CTests": 6,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "commands": [
+    {
+      "label": "final-configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_q8_token_buffer",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-token-buffer-r616",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "final-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-token-buffer-r616",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "final-CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-q8-token-buffer-r616",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

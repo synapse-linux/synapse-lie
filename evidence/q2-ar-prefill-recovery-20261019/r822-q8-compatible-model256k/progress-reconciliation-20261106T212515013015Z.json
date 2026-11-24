@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source_status": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/status-20261106T212332584098Z.json",
+  "status_sha256": "583d79d561a0d16fd4f9d9f3c48e843e6d0cfe295cf178e78ee349d713444033",
+  "previous_CURRENT_sha256": "5843bbb35afc7937ee0e909c3a6a5862dfe5bbf3d80c212580e5a60264cb9d6e",
+  "updated_CURRENT_sha256": "7a0d3cf647d2425822bd3abbbb469062bb7e39e5d183de7289d9b35be8d24a1b",
+  "existing_scope_only": true,
+  "no_workload_restart": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

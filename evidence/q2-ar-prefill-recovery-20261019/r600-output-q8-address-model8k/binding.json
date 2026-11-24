@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "same_binary": true,
+  "same_executable_path": true,
+  "same_GPU_fatbin_both": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_preserved_with_one_added_selector": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "control_binary_sha256": "d3e3c5bbb473c9fba9eda654328aa240d620e94de63ad668606522d446e0eff3",
+  "candidate_binary_sha256": "d3e3c5bbb473c9fba9eda654328aa240d620e94de63ad668606522d446e0eff3",
+  "build_receipt_sha256": "b2277ed16ebc7991dfd3d8104b9e6a9bd315cfc665a1b6ed1b679751a8443261",
+  "shared_fatbin_sha256": "9871530c8380dc48e964cb3a0f82083e6efc3829b6bf0a62181ec2b698ab58ea",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "normal_default_changed": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16OutputQ8AddressKernel<1, 256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2060000,
+      "sha256": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7"
+    },
+    "candidate": {
+      "bytes": 2060000,
+      "sha256": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7"
+    }
+  }
+}

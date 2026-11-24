@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "frozen method;GPU admission not yet claimed",
+  "plan_sha256": "f2d10ec56106ddbe3ee447112e05d4a43c3c6efaf341ae04c3ed423d294f0aa3",
+  "method_refusals": 209,
+  "actual_model_test_complete": false,
+  "normal_selected": "R648",
+  "MTP_paused": true,
+  "leases": [],
+  "ports": [],
+  "future_grant": false,
+  "goal_complete": false
+}

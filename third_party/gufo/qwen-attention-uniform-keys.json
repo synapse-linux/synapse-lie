@@ -1,0 +1,32 @@
+{
+  "schema": "lie.numerical-port-provenance.v1",
+  "license": "MIT",
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "reference": "Current LIE tagged attention over independently fetched pinned Gufo-derived arithmetic;only integer gathered metadata is explicitly wave-uniform.",
+  "source_sha256": {
+    "tools/qualification/attention-uniform-keys-compose.py": "ead4acc203922a4483eaab7b963c298b8ac20422fe3808f09671ec2d2ec1e40e",
+    "tools/qualification/attention-uniform-keys.hip": "10d348de89a74dfc549e1247af7793354e73a143d14f464f4c410dfde71a54d4",
+    "tools/qualification/attention-uniform-keys-fixture-compose.py": "6a253db1d32eea3c0805fe011378a4c33908ea29ddb560aa949469b7e7d21c10",
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384",
+    "kernels/hip/qwen_flash/attention_uniform_keys_normal.hip": "f7ae99b5bf95cd3719b56c7a7a0f599d2f6549195f19c4000827e1330ea09a43",
+    "kernels/hip/qwen_flash/attention_uniform_keys_normal_entry.inc": "41d322fbcf49ef5e1de5c62d3793c1365e22d9e95b6e384cd38c738f79be6039"
+  },
+  "candidate": "WmmaTaggedUniformKeysKernel",
+  "caller": "Existing shared C17 tagged model eligibility/borrow/sticky-error owner; normal source binding uses the qualified uniform-key body and retained enqueue. Normal artifact/default dispatch qualification pending.",
+  "target": "gfx1151/wave32",
+  "no_FP_arithmetic_or_precision_change": true,
+  "actual_GPU_numerics": true,
+  "operator_timing": true,
+  "model_performance": true,
+  "default_enabled": false,
+  "GPU_qualification": "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/result.json",
+  "decision": "RETAIN_FULL_CONTEXT_PP_POSITIVE_NORMAL_ARTIFACT_GATE_PENDING",
+  "model_qualification": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/result.json",
+  "model_prefill_delta_percent": 0.466165599342629,
+  "ordinary_AR_path_changed": false,
+  "qualified_generated_body_sha256": "4736a4662b862ae07f0aa087c286fe7427c684e64b11a27f3a220551ec05c62b",
+  "normal_build_source_integrated": true,
+  "normal_artifact_qualified": false
+}

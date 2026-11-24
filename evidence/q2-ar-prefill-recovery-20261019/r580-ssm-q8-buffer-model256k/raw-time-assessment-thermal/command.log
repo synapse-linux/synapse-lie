@@ -1,0 +1,1 @@
+{"passed": true, "all_raw_rates_checked": true, "paired_signs": {"PP": {"mixed_or_zero": 37, "both_positive": 85, "both_negative": 6}, "AR": {"mixed_or_zero": 125, "both_positive": 2, "both_negative": 1}}, "model_PP_delta_percent": 0.13227235495631984, "model_AR_guard_delta_percent": 0.0358964756126845, "automatic_admission_pending": true}

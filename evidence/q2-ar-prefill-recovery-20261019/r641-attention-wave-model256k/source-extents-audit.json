@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "source_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "compiled_executor_source_sha256": "eac172feafc50d6d33f8319e26db7c1540ce01dfa40d97e05797d722e75fa523",
+  "policy_sha256": "f9ca50e52388eefc0602325fb4836641b674b3b56afa438485ed45bd1ee070d6",
+  "owner_and_loan_formulas": [
+    {
+      "fragment": "const std::size_t T = e->options_.max_batch;",
+      "line": 524
+    },
+    {
+      "fragment": "auto f32 = [&](std::size_t n) { return Alloc<float>(a, n, error_msg); };",
+      "line": 569
+    },
+    {
+      "fragment": "s.q = f32(T * c.AttentionQDim());",
+      "line": 616
+    },
+    {
+      "fragment": "s.attn_gate = f32(T * c.AttentionQDim());",
+      "line": 617
+    },
+    {
+      "fragment": "s.ctx = f32(T * c.AttentionQDim());",
+      "line": 628
+    },
+    {
+      "fragment": "s.mask = Alloc<std::uint32_t>(a, T * e->mask_words_, error_msg);",
+      "line": 625
+    },
+    {
+      "fragment": "at.k_cache =\n          Alloc<__half>(a, static_cast<std::size_t>(max_context) * kv_row,",
+      "line": 803
+    },
+    {
+      "fragment": "at.v_cache =\n          Alloc<__half>(a, static_cast<std::size_t>(max_context) * kv_row,",
+      "line": 806
+    },
+    {
+      "fragment": "const std::size_t kv_row = c.AttentionKvDim();",
+      "line": 789
+    },
+    {
+      "fragment": "c.compress_ratio, mask_words_, options_.max_batch, max_context,",
+      "line": 2468
+    },
+    {
+      "fragment": "static_cast<std::size_t>(n_tokens) * c.AttentionQDim() * sizeof(float);",
+      "line": 2479
+    },
+    {
+      "fragment": "(static_cast<std::size_t>(start_pos) + n_tokens) * kv_row * sizeof(__half);",
+      "line": 2481
+    }
+  ],
+  "conclusion": "Declared active-prefix KV spans use the actually allocated full max_context rows; query/gate/output/mask spans use the same max_batch scratch owner,checked before borrowing.",
+  "no_assumed_compressed_KV_allocation": true,
+  "new_runtime_memory_checker_claimed": false,
+  "numerical_or_performance_result": false
+}

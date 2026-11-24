@@ -1,0 +1,3 @@
+{
+  "source": "import hashlib,sys;n=int.from_bytes(sys.stdin.buffer.read(8),\"big\");assert 0<n<=1048576;raw=sys.stdin.buffer.read(n);assert len(raw)==n and hashlib.sha256(raw).hexdigest()==sys.argv[1];sys.argv=[sys.argv[0],sys.argv[2]];exec(compile(raw,\"frozen-window.py\",\"exec\"),{\"__name__\":\"__main__\"})"
+}

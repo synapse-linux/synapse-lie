@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+  "runner_source_sha256": "631aa83a79f4860f9ca1dff236e4b0b3a1695fdeb92fa100d35376bb71800c86",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/lie-indexer-word-model256k-20261107-r843-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

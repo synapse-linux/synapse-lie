@@ -1,0 +1,24 @@
+{
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+  "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+  "admitted_utc": "2026-11-19T03:11:05.064496+00:00",
+  "owner": {
+    "pid": 1398743,
+    "state": "S",
+    "parent": 1,
+    "group": 1398743,
+    "start_ticks": 62760593
+  },
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "tasks": [
+    "regex-log",
+    "build-cython-ext"
+  ],
+  "attempts_each": 1,
+  "previous_release_sha256": "372919387b0f80d2b29bc78d548eee91f6d08c9f1a45310bbe16bb5af9df5eaf",
+  "original_harbor": true,
+  "medium": true,
+  "MTP": true,
+  "ROCm": 10,
+  "score_available_at_admission": false
+}

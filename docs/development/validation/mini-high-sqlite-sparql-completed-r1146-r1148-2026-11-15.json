@@ -1,0 +1,228 @@
+{
+  "schema": "synapse-lie.original-mini-closed-two-task-comparison.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "cases": [
+    {
+      "task": "sqlite-with-gcov",
+      "high": {
+        "passed": true,
+        "reward": 1.0,
+        "exception": null,
+        "task_wall_seconds": 755.393936,
+        "phase_seconds": {
+          "environment_setup": 7.646133,
+          "agent_setup": 31.892616,
+          "agent_execution": 674.390715,
+          "verifier": 19.269995
+        },
+        "native_replies": 16,
+        "backend_completed_requests": 16,
+        "count_match": true,
+        "native_parser_rejections": 0,
+        "rejected_reply_metadata": [],
+        "empty_terminal_waits": 0,
+        "reasoning_tokens": 6738,
+        "generated_tokens": 10995,
+        "scheduler_deltas": {
+          "completed": 16,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0
+        },
+        "exact_nonempty_command_cycles": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 16,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        }
+      },
+      "medium": {
+        "passed": true,
+        "reward": 1.0,
+        "task_wall_seconds": 396.088149,
+        "native_replies": 13,
+        "native_parser_rejections": 0
+      },
+      "historical_Gufo": {
+        "passed": true,
+        "first_attempt_passed": true,
+        "task_wall_seconds": 938.278,
+        "native_agent_steps": 17,
+        "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-sqlite-with-gcov.json"
+      },
+      "full_original_artifact_sha256": {
+        "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-11-sqlite-with-gcov/sqlite-with-gcov__kgyPdhJ/result.json": "23bc1688a7b94fafcd49447c44c1d3c07da6aa28283ad4adb0178d00b57d47b3",
+        "q2/sqlite-with-gcov-before.json": "b0ea218144646ce41687891bce1e1e91a3a9cac51ce5a080ef39e8296a39f844",
+        "q2/sqlite-with-gcov-after.json": "814f8293967b637a5775800dce76f13fe91ad6a15606221eccf4b4f9bd90b192",
+        "q2/task-metrics/sqlite-with-gcov-audit.json": "9b1a01a993c217444200805063bc968d5c998566240190c5f7c5f699522bcc6f",
+        "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-11-sqlite-with-gcov/sqlite-with-gcov__kgyPdhJ/agent/trajectory.json": "3b09e2dacbd0bab1e22fc607226c0c97865516f5dcc60a337f2d30df7023cb1f"
+      }
+    },
+    {
+      "task": "sparql-university",
+      "high": {
+        "passed": true,
+        "reward": 1.0,
+        "exception": null,
+        "task_wall_seconds": 1386.088207,
+        "phase_seconds": {
+          "environment_setup": 7.648813,
+          "agent_setup": 31.162818,
+          "agent_execution": 1306.163271,
+          "verifier": 19.148128
+        },
+        "native_replies": 13,
+        "backend_completed_requests": 13,
+        "count_match": true,
+        "native_parser_rejections": 1,
+        "rejected_reply_metadata": [
+          {
+            "ordinal": 11,
+            "content_scope": "RAW_REJECTED_RESPONSE",
+            "message_bytes": 728,
+            "reasoning_bytes": 740,
+            "completion_tokens": 369,
+            "message_sha256": "0a95f48e519d1917ac03d71fa33bd7959dc080e888b9929481331e96f5f479e0",
+            "native_parser_rejection_recorded": true,
+            "original_parser_replayed": true,
+            "parser_error_category": "INVALID_JSON",
+            "commands_executed_inferred": false,
+            "private_text_exported": false,
+            "original_parser_rejects": true,
+            "replay_matches_native_rejection": true,
+            "original_parser_warning": false,
+            "parsed_commands": 0
+          }
+        ],
+        "empty_terminal_waits": 0,
+        "reasoning_tokens": 28457,
+        "generated_tokens": 32874,
+        "scheduler_deltas": {
+          "completed": 13,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0
+        },
+        "exact_nonempty_command_cycles": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 13,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        }
+      },
+      "medium": {
+        "passed": true,
+        "reward": 1.0,
+        "task_wall_seconds": 534.764642,
+        "native_replies": 10,
+        "native_parser_rejections": 0
+      },
+      "historical_Gufo": {
+        "passed": true,
+        "first_attempt_passed": true,
+        "task_wall_seconds": 1255.815,
+        "native_agent_steps": 13,
+        "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-sparql-university.json"
+      },
+      "full_original_artifact_sha256": {
+        "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-12-sparql-university/sparql-university__9Rrgtji/result.json": "9ea44e0077e3f4b0f3222acd8d57ae5af25d9d8a93ca9f0f98a181ce0bd63b71",
+        "q2/sparql-university-before.json": "814f8293967b637a5775800dce76f13fe91ad6a15606221eccf4b4f9bd90b192",
+        "q2/sparql-university-after.json": "fb3a1a52658f47622f98f55d8c77edbbc9f6b89863059ae90d956bbf502dd2d4",
+        "q2/task-metrics/sparql-university-audit.json": "874144e3e5a114a0cc45637b5a5c0f3a307c19c05134d8190b6faacc338c837f",
+        "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-12-sparql-university/sparql-university__9Rrgtji/agent/trajectory.json": "00e2e3e84ee7729762dd8f6926cf25e01d5d54709bd390b6219d8df497b1bf41"
+      }
+    }
+  ],
+  "historical_reference": {
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "quantization": "UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "backend": "rocm",
+    "backend_version": "10.0",
+    "inference_profile": "mtp-7",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "stored_snapshot_only": true,
+    "latest_website_claimed": false,
+    "same_model_or_context_claimed": false
+  },
+  "provisional_SPARQL_count_gap": {
+    "observed_at": "2026-11-15T14:53:29.727560+00:00",
+    "native_replies": 7,
+    "backend_completed": 8,
+    "final_native_replies": 13,
+    "final_backend_completed": 13,
+    "numerical_gap_does_not_persist_at_completion": true,
+    "complete_one_to_one_content_coverage_inferred": false
+  },
+  "source_hypotheses": {
+    "overwritten_proposal_q_demonstrated": false,
+    "plain_unadvanced_RNG_copy_demonstrated": false,
+    "runtime_neural_or_RNG_correctness_proven": false
+  },
+  "suite_checkpoint": {
+    "observed_at": "2026-11-15T14:58:23.681011+00:00",
+    "completed": 12,
+    "passed": 11,
+    "failed": 1,
+    "exceptions": 1
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-high-sparql-completed-20261115-r1148/retain-comparison.py": "6d1f2e0b5ef83659aa1ee92c2fd665e53cc984d51ef4c936d691f539256e912b",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/read-completed.py": "282502eecf4bed26a3d991b982785d5d61dc3932e67f97822333237df18acb25",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/coverage-result.json": "48724efb96d37260ca99fd9c0e32ee91f1e9860d6f6fcbd93c361ec0363888e1",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/HOST-read/result.json": "1472b3aea95e17e1a8288eb42e41aadf8087fd2c4d8a119b3e3759293a434142",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/reader-derivation.json": "87cd47046e236dd8387fa93345aa134b8e94af4f243452492991e0f10b8e7408",
+    "evidence/mini-high-sparql-completed-20261115-r1148/read-completed.py": "a9acd1dd9fb4631a027e13fcf377e12fa984f602f3a57aed807deb3ef722efbb",
+    "evidence/mini-high-sparql-completed-20261115-r1148/coverage-result.json": "f49310925e8e2d9e2da9257a7042514bfeff76ead8d001fc438795cc978a9f57",
+    "evidence/mini-high-sparql-completed-20261115-r1148/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-sparql-completed-20261115-r1148/HOST-read/result.json": "b1bac489bb5ddbc95ab50fcbfc7afdf0ada06a1a60f542cf21f1668f460b34de",
+    "evidence/mini-high-sparql-completed-20261115-r1148/reader-derivation.json": "71438e89b4a171536529bace40fe37886af9920c1972b82ac48a341b2df35975",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T145329789793Z.json": "891a96095da5e9ab1de045a4dfe00b362ec5ad07db1d6f0861afcf9246a44f63",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/proposal-ownership-source-inspection.json": "03cc50f1c1d0e4e43acb56b889b6699dde24fa751783e90fd82aab5130bfdd27",
+    "evidence/mini-high-sqlite-completed-20261115-r1146/proposal-RNG-source-inspection.json": "41aefad0b28bb0a8a861177617437b502a1fb169cc375df199084704a69b3970",
+    "evidence/mini-high-sparql-completed-20261115-r1148/suite-checkpoint.json": "cf71b8a8d92f4ea5884f556ce1086be45d2beada8dd050e61b835dc053d820a1"
+  },
+  "original_task_or_parser_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "semantic_loop_freedom_proven": false,
+  "quality_fix_or_high_promotion_claimed": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "future_grant": false,
+  "limits": [
+    "A task PASS does not remove its malformed native responses.",
+    "High, medium and published Gufo trajectories differ; these task clocks are not matched kernel/throughput comparisons.",
+    "Count agreement is scoped to the final recorded counts; it does not prove arbitrary response-content coverage.",
+    "The new SPARQL rejection is replayed from native raw text; its physical/native byte comparison is not claimed here.",
+    "Original closed artifacts remain bound by their hashes; final full-suite retirement/inventory is still pending."
+  ]
+}

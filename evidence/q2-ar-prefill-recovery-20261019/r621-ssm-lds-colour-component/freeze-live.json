@@ -1,0 +1,32 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "f9e006456c9fccee3c8c49f088d4779f625c8248a74cc78165b7ad5100bbf2ec",
+  "tail": {
+    "at": "2026-10-30T15:09:18.462912+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-buffer-stages-20261030-r619",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-buffer-stages-20261030-r619/release.json",
+    "receipt_sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
+    "strong_closure_sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1"
+  },
+  "strong_sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1",
+  "release_sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127853812,
+  "disk_free_bytes": 334968524800,
+  "CPU_mC": [
+    36875
+  ],
+  "numpy_version": "2.5.2",
+  "installed_files": {}
+}

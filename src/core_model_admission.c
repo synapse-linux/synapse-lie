@@ -157,8 +157,9 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
   lie_steering_settings_init(&steering.defaults, false);
   bool provider_prefix_state = lie_backend_prefix_state_supported() != 0;
   steering.prefix_state_supported = provider_prefix_state;
+  bool cache_auto=w->options.prefix_cache_bytes==LIE_CACHE_RAM_AUTO;
   bool cache_requested =
-      w->options.prefix_cache_bytes || w->options.ssd.directory;
+      (w->options.prefix_cache_bytes&&!cache_auto)||w->options.ssd.directory;
 
   lie_status rc = open_model(w, &options, &error);
   if (rc == LIE_OK)
@@ -221,6 +222,17 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
     rc = admit_mtp(w, &model, &mtp, &error);
   if (rc == LIE_OK)
     rc = admit_vision(w, &vision, cache_requested, &error);
+  if(rc==LIE_OK&&cache_auto){
+    bool supported=provider_prefix_state&&
+        (!w->mtp_path||mtp.prefix_state_supported)&&
+        (!w->vision_path||vision.prefix_state_supported)&&
+        (!w->steering_path||steering.prefix_state_supported);
+    if(supported)cache_requested=true;
+    else{
+      w->options.prefix_cache_bytes=0;
+      lie_prefix_cache_auto_unsupported(&w->cache);
+    }
+  }
   if (rc == LIE_OK)
     rc = admit_prefix_state(w, &mtp, cache_requested, provider_prefix_state,
                             &error);
@@ -244,6 +256,7 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
     w->kernel_plan = kernel_plan;
   w->steering_info = steering;
   w->info.ssd = initial_store;
+  w->info.cache = w->cache.info;
   w->info.state = atomic_load(&w->stop)
                       ? LIE_STOPPING
                       : rc == LIE_OK ? LIE_READY : LIE_FAILED;

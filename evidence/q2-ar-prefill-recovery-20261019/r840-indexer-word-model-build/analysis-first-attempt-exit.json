@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "error": "AttributeError: 'str' object has no attribute 'get'", "scope": "Read-only post-collection temperature summary;build/review/collection unchanged", "cause": "Assumed sensors was a list;inspect the retained dictionary schema before summarizing", "new_GPU_work": false}

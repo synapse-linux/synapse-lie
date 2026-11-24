@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-same-binary-admission.v1",
+  "admitted": true,
+  "GPU_started": true,
+  "plan_sha256": "fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1",
+  "admission": {
+    "at": "2026-10-27T09:51:53.911366+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 119731,
+    "supervisor_start_ticks": 49583052
+  },
+  "first_four_cases": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "event": "case_complete",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-16384",
+      "event": "case_complete",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-16384",
+      "event": "case_complete",
+      "index": 3
+    }
+  ],
+  "per_case_review_passed": true,
+  "final_paired_profile_review_pending": true,
+  "unprofiled_PP_TG_assessed": false,
+  "actual_full128frontier_comparison_pending": true,
+  "source_scope_commit": "7958f8287",
+  "foreground_exec_session": 26137,
+  "foreground_terminal": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "observation_sha256": "435b239d5f34ad2e08beeda3c8690aecb72cf3bfe1cbdbc69a6c4af41ed3e902",
+  "progress_snapshot_sha256": "ef8ad41dd90502f576b2d7caed52b82696c84bac26ebd57df01c4573a9a12d6f",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false
+}

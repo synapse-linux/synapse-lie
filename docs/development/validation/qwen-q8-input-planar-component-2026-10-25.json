@@ -1,0 +1,928 @@
+{
+  "schema": "synapse-lie.qwen-q8-input-planar-component-result.v1",
+  "experiment": "R366",
+  "date": "2026-10-25",
+  "source_commit": "9612fe182552ac341202ffc35e2c97a3507afc5b",
+  "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+  "analysis": {
+    "passed": true,
+    "decision": "private-unselected; retain M16384 signal and all slower/order-dependent evidence",
+    "normal_default_changed": false,
+    "model_inference": false,
+    "quality_assessed": false,
+    "performance_scope": "Synthetic complete Q8 encoded dot consumer, both current shapes; packing priced separately, no model PP/TG claim",
+    "timing": {
+      "consumer": {
+        "16384": {
+          "all_pairs": [
+            {
+              "timing_round": 0,
+              "m": 16384,
+              "warmup": true,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 19.2665119,
+              "planar_ms": 18.4707394
+            },
+            {
+              "timing_round": 1,
+              "m": 16384,
+              "warmup": true,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4190598,
+              "planar_ms": 18.3898239
+            },
+            {
+              "timing_round": 2,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.46278,
+              "planar_ms": 18.3790646
+            },
+            {
+              "timing_round": 3,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4077015,
+              "planar_ms": 18.4198208
+            },
+            {
+              "timing_round": 4,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.4408207,
+              "planar_ms": 18.395462
+            },
+            {
+              "timing_round": 5,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4167023,
+              "planar_ms": 18.4262218
+            },
+            {
+              "timing_round": 6,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.4577408,
+              "planar_ms": 18.389822
+            },
+            {
+              "timing_round": 7,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4167423,
+              "planar_ms": 18.4275818
+            },
+            {
+              "timing_round": 8,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.4414997,
+              "planar_ms": 18.3802643
+            },
+            {
+              "timing_round": 9,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4127007,
+              "planar_ms": 18.4200211
+            },
+            {
+              "timing_round": 10,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.4479008,
+              "planar_ms": 18.3839035
+            },
+            {
+              "timing_round": 11,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4133015,
+              "planar_ms": 18.4098606
+            },
+            {
+              "timing_round": 12,
+              "m": 16384,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 18.4457016,
+              "planar_ms": 18.3871403
+            },
+            {
+              "timing_round": 13,
+              "m": 16384,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 18.4181824,
+              "planar_ms": 18.4199429
+            }
+          ],
+          "native_ms_per_call": 0.19199806796875,
+          "planar_ms_per_call": 0.19170061258680557,
+          "latency_delta_percent": -0.15492623706653275,
+          "improving_pairs": 7,
+          "measured_pairs": 12
+        },
+        "13312": {
+          "all_pairs": [
+            {
+              "timing_round": 0,
+              "m": 13312,
+              "warmup": true,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.237462,
+              "planar_ms": 15.290741
+            },
+            {
+              "timing_round": 1,
+              "m": 13312,
+              "warmup": true,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0231075,
+              "planar_ms": 15.2737818
+            },
+            {
+              "timing_round": 2,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0322247,
+              "planar_ms": 15.2667007
+            },
+            {
+              "timing_round": 3,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0359859,
+              "planar_ms": 15.2097816
+            },
+            {
+              "timing_round": 4,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0413446,
+              "planar_ms": 15.2470608
+            },
+            {
+              "timing_round": 5,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0249462,
+              "planar_ms": 15.211421
+            },
+            {
+              "timing_round": 6,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0251455,
+              "planar_ms": 15.210742
+            },
+            {
+              "timing_round": 7,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0284672,
+              "planar_ms": 15.2482204
+            },
+            {
+              "timing_round": 8,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0330648,
+              "planar_ms": 15.2467012
+            },
+            {
+              "timing_round": 9,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0357857,
+              "planar_ms": 15.2701797
+            },
+            {
+              "timing_round": 10,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0350246,
+              "planar_ms": 15.2028217
+            },
+            {
+              "timing_round": 11,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0307856,
+              "planar_ms": 15.2016621
+            },
+            {
+              "timing_round": 12,
+              "m": 13312,
+              "warmup": false,
+              "first": 0,
+              "calls": 96,
+              "native_ms": 15.0293856,
+              "planar_ms": 15.2595015
+            },
+            {
+              "timing_round": 13,
+              "m": 13312,
+              "warmup": false,
+              "first": 1,
+              "calls": 96,
+              "native_ms": 15.0335855,
+              "planar_ms": 15.243741
+            }
+          ],
+          "native_ms_per_call": 0.15658484887152777,
+          "planar_ms_per_call": 0.15869664383680554,
+          "latency_delta_percent": 1.348658558281346,
+          "improving_pairs": 0,
+          "measured_pairs": 12
+        }
+      },
+      "packing_observations": [
+        {
+          "packing_ms": 0.516467988,
+          "m": 16384,
+          "pattern": 0,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.511427999,
+          "m": 16384,
+          "pattern": 1,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.524347007,
+          "m": 16384,
+          "pattern": 2,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.511907995,
+          "m": 16384,
+          "pattern": 3,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.50050801,
+          "m": 16384,
+          "pattern": 4,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.431309998,
+          "m": 13312,
+          "pattern": 0,
+          "salt": 0,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.433670014,
+          "m": 13312,
+          "pattern": 1,
+          "salt": 0,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.433908999,
+          "m": 13312,
+          "pattern": 2,
+          "salt": 0,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.42919001,
+          "m": 13312,
+          "pattern": 3,
+          "salt": 0,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.436149001,
+          "m": 13312,
+          "pattern": 4,
+          "salt": 0,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.50998801,
+          "m": 16384,
+          "pattern": 0,
+          "salt": 0,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.507067978,
+          "m": 16384,
+          "pattern": 0,
+          "salt": 23,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.518546999,
+          "m": 16384,
+          "pattern": 0,
+          "salt": 24,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.515348017,
+          "m": 16384,
+          "pattern": 0,
+          "salt": 25,
+          "mirror_bytes": 44564480
+        },
+        {
+          "packing_ms": 0.437748998,
+          "m": 13312,
+          "pattern": 0,
+          "salt": 23,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.42978999,
+          "m": 13312,
+          "pattern": 0,
+          "salt": 24,
+          "mirror_bytes": 36208640
+        },
+        {
+          "packing_ms": 0.418989986,
+          "m": 13312,
+          "pattern": 0,
+          "salt": 25,
+          "mirror_bytes": 36208640
+        }
+      ],
+      "packing_not_in_steady_state_timer": true,
+      "model_throughput_claim": false
+    },
+    "order_strata": {
+      "16384": {
+        "0": {
+          "pairs": 6,
+          "latency_delta_percent": -0.34399199072372433,
+          "improving_pairs": 6
+        },
+        "1": {
+          "pairs": 6,
+          "latency_delta_percent": 0.03450077920617023,
+          "improving_pairs": 1
+        }
+      },
+      "13312": {
+        "0": {
+          "pairs": 6,
+          "latency_delta_percent": 1.3718296778873595,
+          "improving_pairs": 0
+        },
+        "1": {
+          "pairs": 6,
+          "latency_delta_percent": 1.3254857343731885,
+          "improving_pairs": 0
+        }
+      }
+    },
+    "current_call_weighted_component": {
+      "native_ms": 8.790948633333333,
+      "planar_ms": 8.805581779166667,
+      "latency_delta_percent": 0.16645695980805897,
+      "model_measurement": false
+    },
+    "GPU_numerics": {
+      "passed": true,
+      "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+      "full_output_pairs": 103,
+      "packing_cases": 5,
+      "packed_blocks_checked": 23003905,
+      "encoded_operand_cases": 19,
+      "fp64_witnesses": 76,
+      "fp64_max_abs": 0.47426700592041016,
+      "negative_output_controls": 19,
+      "timed_complete_arrays": 168,
+      "compared_bytes_per_arm": 6763392,
+      "changed_graph_inputs_independently_checked": true,
+      "graph_contract": {
+        "graphs": 5,
+        "nodes": 14,
+        "edges": 9,
+        "explicit_pointer_arguments": 49,
+        "both_consumers_threads": 64
+      },
+      "timing": {
+        "consumer": {
+          "16384": {
+            "all_pairs": [
+              {
+                "timing_round": 0,
+                "m": 16384,
+                "warmup": true,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 19.2665119,
+                "planar_ms": 18.4707394
+              },
+              {
+                "timing_round": 1,
+                "m": 16384,
+                "warmup": true,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4190598,
+                "planar_ms": 18.3898239
+              },
+              {
+                "timing_round": 2,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.46278,
+                "planar_ms": 18.3790646
+              },
+              {
+                "timing_round": 3,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4077015,
+                "planar_ms": 18.4198208
+              },
+              {
+                "timing_round": 4,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.4408207,
+                "planar_ms": 18.395462
+              },
+              {
+                "timing_round": 5,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4167023,
+                "planar_ms": 18.4262218
+              },
+              {
+                "timing_round": 6,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.4577408,
+                "planar_ms": 18.389822
+              },
+              {
+                "timing_round": 7,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4167423,
+                "planar_ms": 18.4275818
+              },
+              {
+                "timing_round": 8,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.4414997,
+                "planar_ms": 18.3802643
+              },
+              {
+                "timing_round": 9,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4127007,
+                "planar_ms": 18.4200211
+              },
+              {
+                "timing_round": 10,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.4479008,
+                "planar_ms": 18.3839035
+              },
+              {
+                "timing_round": 11,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4133015,
+                "planar_ms": 18.4098606
+              },
+              {
+                "timing_round": 12,
+                "m": 16384,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 18.4457016,
+                "planar_ms": 18.3871403
+              },
+              {
+                "timing_round": 13,
+                "m": 16384,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 18.4181824,
+                "planar_ms": 18.4199429
+              }
+            ],
+            "native_ms_per_call": 0.19199806796875,
+            "planar_ms_per_call": 0.19170061258680557,
+            "latency_delta_percent": -0.15492623706653275,
+            "improving_pairs": 7,
+            "measured_pairs": 12
+          },
+          "13312": {
+            "all_pairs": [
+              {
+                "timing_round": 0,
+                "m": 13312,
+                "warmup": true,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.237462,
+                "planar_ms": 15.290741
+              },
+              {
+                "timing_round": 1,
+                "m": 13312,
+                "warmup": true,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0231075,
+                "planar_ms": 15.2737818
+              },
+              {
+                "timing_round": 2,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0322247,
+                "planar_ms": 15.2667007
+              },
+              {
+                "timing_round": 3,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0359859,
+                "planar_ms": 15.2097816
+              },
+              {
+                "timing_round": 4,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0413446,
+                "planar_ms": 15.2470608
+              },
+              {
+                "timing_round": 5,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0249462,
+                "planar_ms": 15.211421
+              },
+              {
+                "timing_round": 6,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0251455,
+                "planar_ms": 15.210742
+              },
+              {
+                "timing_round": 7,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0284672,
+                "planar_ms": 15.2482204
+              },
+              {
+                "timing_round": 8,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0330648,
+                "planar_ms": 15.2467012
+              },
+              {
+                "timing_round": 9,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0357857,
+                "planar_ms": 15.2701797
+              },
+              {
+                "timing_round": 10,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0350246,
+                "planar_ms": 15.2028217
+              },
+              {
+                "timing_round": 11,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0307856,
+                "planar_ms": 15.2016621
+              },
+              {
+                "timing_round": 12,
+                "m": 13312,
+                "warmup": false,
+                "first": 0,
+                "calls": 96,
+                "native_ms": 15.0293856,
+                "planar_ms": 15.2595015
+              },
+              {
+                "timing_round": 13,
+                "m": 13312,
+                "warmup": false,
+                "first": 1,
+                "calls": 96,
+                "native_ms": 15.0335855,
+                "planar_ms": 15.243741
+              }
+            ],
+            "native_ms_per_call": 0.15658484887152777,
+            "planar_ms_per_call": 0.15869664383680554,
+            "latency_delta_percent": 1.348658558281346,
+            "improving_pairs": 0,
+            "measured_pairs": 12
+          }
+        },
+        "packing_observations": [
+          {
+            "packing_ms": 0.516467988,
+            "m": 16384,
+            "pattern": 0,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.511427999,
+            "m": 16384,
+            "pattern": 1,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.524347007,
+            "m": 16384,
+            "pattern": 2,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.511907995,
+            "m": 16384,
+            "pattern": 3,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.50050801,
+            "m": 16384,
+            "pattern": 4,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.431309998,
+            "m": 13312,
+            "pattern": 0,
+            "salt": 0,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.433670014,
+            "m": 13312,
+            "pattern": 1,
+            "salt": 0,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.433908999,
+            "m": 13312,
+            "pattern": 2,
+            "salt": 0,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.42919001,
+            "m": 13312,
+            "pattern": 3,
+            "salt": 0,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.436149001,
+            "m": 13312,
+            "pattern": 4,
+            "salt": 0,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.50998801,
+            "m": 16384,
+            "pattern": 0,
+            "salt": 0,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.507067978,
+            "m": 16384,
+            "pattern": 0,
+            "salt": 23,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.518546999,
+            "m": 16384,
+            "pattern": 0,
+            "salt": 24,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.515348017,
+            "m": 16384,
+            "pattern": 0,
+            "salt": 25,
+            "mirror_bytes": 44564480
+          },
+          {
+            "packing_ms": 0.437748998,
+            "m": 13312,
+            "pattern": 0,
+            "salt": 23,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.42978999,
+            "m": 13312,
+            "pattern": 0,
+            "salt": 24,
+            "mirror_bytes": 36208640
+          },
+          {
+            "packing_ms": 0.418989986,
+            "m": 13312,
+            "pattern": 0,
+            "salt": 25,
+            "mirror_bytes": 36208640
+          }
+        ],
+        "packing_not_in_steady_state_timer": true,
+        "model_throughput_claim": false
+      },
+      "model_inference": false,
+      "quality_assessed": false,
+      "actual_loaded_codeobjects": {
+        "parent": {
+          "expected_codeobject_sha256": "66be6b686ada9f250939e1f6b060b59a8deb56979c3732c81f2845c20dd3897c",
+          "expected_codeobject_bytes": 1252504,
+          "actual_storage_sha256": "66be6b686ada9f250939e1f6b060b59a8deb56979c3732c81f2845c20dd3897c",
+          "actual_storage_bytes": 1252504,
+          "actual_storage_suffix_bytes": 0
+        },
+        "candidate": {
+          "expected_codeobject_sha256": "e5e0e1f2d4e0983f0490aaec7f0a3b1b961213c213ef61a52aaea30ab33ec0cb",
+          "expected_codeobject_bytes": 58736,
+          "actual_storage_sha256": "e5e0e1f2d4e0983f0490aaec7f0a3b1b961213c213ef61a52aaea30ab33ec0cb",
+          "actual_storage_bytes": 58736,
+          "actual_storage_suffix_bytes": 0
+        }
+      }
+    },
+    "verification": {
+      "passed": true,
+      "local_artifact_hashes_verified": 25,
+      "artifact_hashes_verified": 26,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": true,
+      "actual_launch_exit": 0,
+      "external_passed": true,
+      "strong_sha256": "c03e61c340a48a0e49cfe32b4e186c6acba006bd012c742830719a2e68a6367f",
+      "release_sha256": "0f7e1023d01d7c60db54f1ade06a9bf1f71ec5de42110baec5ef69c0298a2ff1",
+      "quality_assessed": false,
+      "performance_assessed": true,
+      "error": null
+    },
+    "raw_arrays_remote": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-input-planar-20261025-r366/arrays.bin.gz",
+      "bytes": 1421487454,
+      "copied_locally": false,
+      "independent_replay": true
+    },
+    "standing_lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "future_grant": false
+  },
+  "admission": {
+    "at": "2026-10-25T15:27:19.507546+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 83681,
+    "supervisor_start_ticks": 34320443
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445",
+    "released_at": "2026-10-25T15:27:34.616665+00:00",
+    "strong_closure_sha256": "c03e61c340a48a0e49cfe32b4e186c6acba006bd012c742830719a2e68a6367f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r366-q8-input-planar-component",
+  "public_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.md": "71b5584546a30f0063f72d5ba4317d2664db5d710b5a3f3a39fc7d6a8d8203e7",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.csv": "62885cbb93608a2ab46af60f4e37c0d8ad5c49778065e84ee29461fddd972eb1",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-PACKING.csv": "4c8ec93021d15a51587b8b403feaf84c2e5a0cbfd293a794d0471930e01bfcbd"
+  }
+}

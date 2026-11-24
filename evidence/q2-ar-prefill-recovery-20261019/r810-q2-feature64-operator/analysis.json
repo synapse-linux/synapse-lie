@@ -1,0 +1,94 @@
+{
+  "schema": "lie.q2-feature64-operator-result.v1",
+  "passed": true,
+  "plan_sha256": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
+  "full_array_pairs": 33,
+  "compared_bytes_per_arm": 1903382658,
+  "fp64_witnesses": 1056,
+  "graph_replays": 3,
+  "graph_dependency_edges": 1,
+  "borrowed_arguments_per_arm": 12,
+  "exact_native_and_candidate_loaded_images": {
+    "parent": {
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "complete_storage_bytes": 2173616,
+      "full_storage_exact": true
+    },
+    "candidate": {
+      "sha256": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d",
+      "complete_storage_bytes": 107632,
+      "full_storage_exact": true
+    }
+  },
+  "local_full_array_replay_identical": true,
+  "artifact_hashes_verified": 37,
+  "all_timing_rows_retained": 16,
+  "cells": [
+    {
+      "pattern": 7,
+      "distribution": "balanced_512_experts_20480_rows",
+      "native_ms": 2.9275958541666665,
+      "candidate_ms": 2.997253,
+      "latency_delta_percent": 2.3793292962276613,
+      "measured_pairs": 6,
+      "favorable_pairs": 0,
+      "median_paired_delta_percent": 2.412635646075789,
+      "native_min_ms": 2.9148245,
+      "native_max_ms": 2.94150125,
+      "candidate_min_ms": 2.98076775,
+      "candidate_max_ms": 3.008873375,
+      "native_CV_percent": 0.38344567378161565,
+      "AB_delta_percent": 3.1024093097980154,
+      "BA_delta_percent": 1.6616829459199733,
+      "both_order_strata_faster": false,
+      "decision": "retain_native_for_this_measured_distribution"
+    },
+    {
+      "pattern": 8,
+      "distribution": "skewed_512_experts_15476_rows",
+      "native_ms": 2.9380716875000004,
+      "candidate_ms": 3.015012541666666,
+      "latency_delta_percent": 2.6187534665682355,
+      "measured_pairs": 6,
+      "favorable_pairs": 0,
+      "median_paired_delta_percent": 2.691956008188856,
+      "native_min_ms": 2.929681625,
+      "native_max_ms": 2.944821375,
+      "candidate_min_ms": 2.9809965,
+      "candidate_max_ms": 3.05030225,
+      "native_CV_percent": 0.16923108242496815,
+      "AB_delta_percent": 1.6195947700986313,
+      "BA_delta_percent": 3.617076938877384,
+      "both_order_strata_faster": false,
+      "decision": "retain_native_for_this_measured_distribution"
+    }
+  ],
+  "selective_positive_followup": [],
+  "no_minimum_gain_threshold_applied": true,
+  "timing_route": "eager_stream_sync_wall_conditioned2",
+  "timing_scope": "One complete Q2 routed consumer over fixed original-format synthetic weights/activation distributions; no model PP/TG or physical bandwidth",
+  "geometry_and_source_changed": true,
+  "original_numeric_expressions_preserved": true,
+  "arithmetic_changed": false,
+  "new_precision_narrowing": false,
+  "native_control_exact": true,
+  "actual_GPU_qualification": true,
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false,
+  "normal_artifact_promoted": false,
+  "production_dispatch_changed": false,
+  "quality_assessed": false,
+  "thermal_peaks_mc": {
+    "amdgpu/temp1_input": 52000,
+    "k10temp/temp1_input": 70125
+  },
+  "strong_sha256": "0a986f9e88b2dc0c6031cf317199a77669f9ba3488dd502bc4141441ca66e1a2",
+  "release_sha256": "2f0997fba254ed4f8b83fe38dbad258c3fed291064b14a5e7382c4e7648964fd",
+  "external_retirement_passed": true,
+  "future_grant": false,
+  "input_sha256": {
+    "window-plan.json": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
+    "verification.json": "672167dc0a9338b30314fe521e8d6f23800e8dcaedd0c70cca0650d305104fa9",
+    "local-full-array-replay.json": "4fbdb7ce6bee1164d0729d0ff469de601ea24bbfddaa6b7cdf9665164913ecbf"
+  }
+}

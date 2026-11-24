@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "src/models/qwen38_flash_next/kernels/rocm/q2_down_half_storage.inc::RoutedQ2HalfStorageKernel;license in third_party/gufo-NOTICE",
+  "retained_source": "kernels/hip/qwen_flash/routed.hpp",
+  "candidate": "RoutedQ2CompactCodeStageKernel via tools/qualification/q2-compact-code-stage-probe.hip",
+  "change": "Private lossless raw-code LDS transport;original decoded values/WMMA/epilogue retained",
+  "tensor_format": "Original Q2_K type10;M2560/logicalK640/storedK768",
+  "runtime_caller": "Private lie_qualify_q2_compact_code_stage only;no normal model caller yet",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "c14d77800c79aa2ca351d710380685259b99f37962a1d90d62f5f3a48c488b8f",
+    "tools/qualification/q2-compact-code-stage-map.h": "780f0d8f4bcf1c6b928517065c1ddf3831b80e17fecff67346b5ae7e086099ad",
+    "tools/qualification/q2-compact-code-stage-probe.h": "9daff3ed06659af4b855d01ecd2136e188d71a17b3c2db776e7383727bae6558",
+    "tools/qualification/q2-compact-code-stage-probe.hip": "84a2bae18c76ae1092a32ad08744a79a6c98f249ad7b385f30968a5cd25328c4",
+    "tools/qualification/test-q2-compact-code-stage.c": "84cfc6611ed39570dfd08ad275e646b642254927dd0f104f79fc5ebe3134f5c1",
+    "tools/qualification/test-q2-compact-code-binding.cpp": "915cace226ffcc988f3ead9cf3ae59ebac81778fb2d4f06c77744ac480a02c6f",
+    "tools/qualification/q2_compact_code_stage/CMakeLists.txt": "8250d9db5e8801c91dea7db1d19e9e362f6fe5afa23c4fc40dbbc99d6a32d118",
+    "tools/qualification/q2-wave-gpu.cpp": "21698c380aa38fbebf78f3a911a288cd2f8a80d71bdbc2c40b2428d49c776a99",
+    "tools/qualification/review-q2-code-reuse.py": "1bf8ae13a6cb7b8276132784e990c75b053792ccf863c300df0854b9445098d6",
+    "tools/qualification/review-q2-compact-code-stage.py": "fe21b97f4a3cc1524f35f009459d611c0c59bfda4cc2fa8626f3e5d90c0b36e1",
+    "tools/qualification/test-q2-palette-stage-review.py": "a6c619dd53498a7cffcf58883a075e940089522876b8ab8a69d77f9cb954b8d0",
+    "tools/qualification/test-q2-compact-code-stage-review.py": "2ba8fe65ee3aff9f1687e71c31898871a7eb13031d6f1e9e0d9dbc8dbc8ca004"
+  },
+  "GPU_numerical_or_performance_qualification": false
+}

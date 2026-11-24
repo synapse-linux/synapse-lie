@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_GPU_fixture_exit": 0,
+  "frozen_review_exit": 0,
+  "actual_driver_exit": 0,
+  "artifact_hashes_verified": 32,
+  "local_artifact_hashes_verified": 31,
+  "exact_remote_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "all_small_retained_files_rehashed": 91,
+  "large_local_files": 11,
+  "measured_pairs": 6,
+  "improving_pairs": 0,
+  "normal_default_changed": false,
+  "goal_complete": false
+}

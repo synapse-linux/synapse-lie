@@ -1,0 +1,293 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Normal Q8 delivery canonical comparison through256K: R888
+
+## Final completed result, 2026-11-08
+
+**Normal ordinary-AR delivery improves at all128contexts in both order pairs.**
+Pointwise AR gains span+0.187530%to+0.412705%.
+The token/time aggregate across this heterogeneous curve is26.634725433to26.712520779tok/s (+0.292082%).
+Its two order strata are+0.239169%and+0.345065%.
+Retain the small AR benefit for the measured ordinary/non-MTP envelope;
+no minimum gain floor discards it. This is the net normal-build result,
+including host observability, not the private numerical-leaf comparison.
+
+**Prefill is not qualified as an improvement or as uniformly unchanged.**
+The2K guard is1710.733712to1706.874896tok/s (-0.225565%),
+with paired deltas-0.210955%/-0.240111%.
+Across all128depth cells,PP has30positive-both,28negative-both and70mixed/tied cells.
+The pooled PP+0.006951% has opposite order-stratum signs (-0.092185%/+0.106023%).
+It cannot hide the2K regression or establish a prefill gain. The numerical
+prefill dispatch is unchanged;this run does not isolate the guard cause.
+Investigate the normal host path before declaring broad non-regression or
+fitting a context selector. Normal release/default promotion remains open.
+
+All768original samples,512measured and256warmup,are retained. Model/case/
+final-review/driver/collection exit0;109artifact hashes and independent
+two-scan retirement pass. Every measured output-ID stream matches as a
+diagnostic,not a task-quality gate. Original precision/storage are unchanged.
+Release:2026-11-08T02:34:46.345103+00:00. Strong`896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1`;
+release`300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4`. No GPU/model work is repeated.
+
+The initial local publication and queued Mini freeze both fail before
+new target work because the retirement reader requests a profiler-collection
+field instead of the actual canonical-walk field. Original exits1/sources
+are retained. The corrected shared reader rehashes all109actual artifacts
+and refuses four malformed-schema/completeness controls. CPU-only recovery
+reproduces every final-review rate,exit0;all numerical aggregation functions
+remain exact. R890 never stages;the requested Mini uses fresh R891 admission.
+
+### All128matched context cells
+
+PP is2048new physical tokens/chunk2048;AR is128generated tokens,C1,noMTP.
+Checkpoint capture/restore are excluded from these phase rates and retained
+separately. Every arm,raw ns,observed two-sample range and both order pairs
+are in [the complete CSV](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/complete-comparison/all128-contexts.csv).
+
+| Context | Control PP | Candidate PP | PP delta% | PP pair A% | PP pair B% | Control AR | Candidate AR | AR delta% | AR pair A% | AR pair B% |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|2048|1710.734|1706.875|-0.225565|-0.210955|-0.240111|27.800979|27.883998|+0.298619|+0.260439|+0.336848|
+|4096|1602.377|1602.457|+0.005014|-0.127821|+0.137918|27.781631|27.896287|+0.412705|+0.296660|+0.528832|
+|6144|1574.877|1578.794|+0.248724|+0.158631|+0.338669|27.835571|27.926358|+0.326155|+0.284838|+0.367513|
+|8192|1566.929|1573.141|+0.396494|+0.137427|+0.655922|27.807069|27.901104|+0.338168|+0.308063|+0.368308|
+|10240|1558.009|1560.729|+0.174574|-0.146031|+0.495511|27.783382|27.875986|+0.333309|+0.319944|+0.346700|
+|12288|1545.068|1547.722|+0.171765|-0.088068|+0.432673|27.758684|27.866559|+0.388617|+0.315523|+0.461721|
+|14336|1542.970|1537.815|-0.334128|-0.534691|-0.132681|27.782701|27.880838|+0.353230|+0.293457|+0.413090|
+|16384|1534.271|1531.434|-0.184900|-0.322408|-0.046953|27.758281|27.851096|+0.334369|+0.299826|+0.368951|
+|18432|1532.230|1531.158|-0.069925|-0.083609|-0.056228|27.726836|27.801437|+0.269057|+0.246365|+0.291790|
+|20480|1526.296|1527.356|+0.069418|+0.028205|+0.110548|27.704618|27.812297|+0.388669|+0.310823|+0.466539|
+|22528|1515.409|1518.368|+0.195217|-0.061845|+0.452525|27.711434|27.803238|+0.331284|+0.278694|+0.383944|
+|24576|1509.572|1517.121|+0.500095|+0.487443|+0.512741|27.692195|27.778175|+0.310483|+0.217760|+0.403381|
+|26624|1510.286|1513.154|+0.189891|-0.029344|+0.409211|27.653715|27.705575|+0.187530|+0.018919|+0.356825|
+|28672|1504.574|1504.291|-0.018859|-0.280977|+0.243545|27.634143|27.741288|+0.387726|+0.277173|+0.498409|
+|30720|1503.931|1500.607|-0.221003|-0.378882|-0.062944|27.635575|27.724836|+0.322993|+0.294204|+0.351807|
+|32768|1496.171|1496.301|+0.008682|+0.110870|-0.092995|27.610557|27.698296|+0.317772|+0.304121|+0.331433|
+|34816|1497.349|1495.492|-0.124055|-0.366853|+0.119432|27.564158|27.644874|+0.292829|+0.292919|+0.292739|
+|36864|1493.899|1495.384|+0.099373|+0.134449|+0.064353|27.566713|27.664717|+0.355515|+0.290719|+0.420394|
+|38912|1489.731|1486.699|-0.203533|-0.111763|-0.295269|27.555495|27.648392|+0.337126|+0.289387|+0.384926|
+|40960|1482.512|1484.953|+0.164684|+0.040082|+0.288963|27.533863|27.622475|+0.321830|+0.287713|+0.355996|
+|43008|1484.289|1485.627|+0.090131|+0.032259|+0.147969|27.485184|27.557938|+0.264704|+0.251331|+0.278090|
+|45056|1480.165|1482.616|+0.165583|+0.081130|+0.249980|27.499757|27.582239|+0.299935|+0.238473|+0.361478|
+|47104|1481.565|1478.999|-0.173144|-0.367316|+0.020618|27.489281|27.584446|+0.346188|+0.295007|+0.397431|
+|49152|1475.440|1473.561|-0.127339|-0.344891|+0.090773|27.445586|27.535882|+0.329002|+0.261919|+0.396208|
+|51200|1479.948|1478.919|-0.069517|-0.266035|+0.127560|27.441999|27.526229|+0.306935|+0.229305|+0.384652|
+|53248|1470.566|1474.469|+0.265386|+0.277642|+0.253104|27.416679|27.510179|+0.341032|+0.267222|+0.414972|
+|55296|1472.283|1468.615|-0.249173|-0.402837|-0.095364|27.404172|27.492744|+0.323205|+0.271523|+0.374966|
+|57344|1464.859|1464.910|+0.003466|-0.123949|+0.130799|27.374759|27.452295|+0.283239|+0.217574|+0.349024|
+|59392|1466.243|1465.097|-0.078136|-0.145428|-0.011050|27.367087|27.454259|+0.318531|+0.265914|+0.371207|
+|61440|1461.974|1464.915|+0.201162|-0.144158|+0.545997|27.349742|27.446491|+0.353747|+0.323785|+0.383743|
+|63488|1460.183|1460.447|+0.018119|-0.253654|+0.289292|27.321043|27.405230|+0.308138|+0.249837|+0.366521|
+|65536|1456.213|1457.151|+0.064442|+0.055777|+0.073098|27.285645|27.360074|+0.272779|+0.234187|+0.311437|
+|67584|1448.247|1447.883|-0.025098|-0.040138|-0.010077|27.271119|27.369925|+0.362313|+0.292894|+0.431811|
+|69632|1446.406|1446.265|-0.009755|+0.150036|-0.169032|27.276808|27.363554|+0.318020|+0.272229|+0.363859|
+|71680|1441.991|1440.998|-0.068827|-0.536615|+0.401446|27.254222|27.333943|+0.292510|+0.207698|+0.377458|
+|73728|1440.998|1442.257|+0.087417|-0.162803|+0.338537|27.239626|27.327101|+0.321133|+0.267607|+0.374722|
+|75776|1438.218|1439.818|+0.111254|-0.346608|+0.570409|27.220874|27.313294|+0.339518|+0.301583|+0.377502|
+|77824|1437.248|1437.306|+0.004059|-0.213249|+0.220698|27.204473|27.289992|+0.314357|+0.275788|+0.352976|
+|79872|1431.752|1433.033|+0.089463|-0.085839|+0.264178|27.187532|27.278008|+0.332786|+0.286570|+0.379057|
+|81920|1431.488|1429.847|-0.114609|-0.339034|+0.110453|27.157876|27.247470|+0.329898|+0.266435|+0.393427|
+|83968|1431.163|1432.074|+0.063634|+0.038439|+0.088789|27.146865|27.237539|+0.334014|+0.296857|+0.371213|
+|86016|1431.108|1430.225|-0.061701|-0.255415|+0.132189|27.112458|27.203972|+0.337533|+0.286416|+0.388702|
+|88064|1430.496|1427.819|-0.187122|-0.482608|+0.109191|27.068702|27.157732|+0.328903|+0.301559|+0.356280|
+|90112|1424.167|1423.435|-0.051458|-0.191810|+0.088938|27.034415|27.116037|+0.301918|+0.284666|+0.319178|
+|92160|1424.453|1425.428|+0.068443|-0.084897|+0.221778|27.017169|27.099458|+0.304578|+0.246618|+0.362598|
+|94208|1421.334|1419.783|-0.109166|-0.321389|+0.102735|26.996257|27.079730|+0.309204|+0.275126|+0.343317|
+|96256|1420.071|1421.191|+0.078909|+0.093965|+0.063935|26.981993|27.064432|+0.305532|+0.236779|+0.374394|
+|98304|1419.680|1417.506|-0.153116|-0.108754|-0.197376|26.935148|27.028836|+0.347829|+0.339459|+0.356209|
+|100352|1417.349|1416.177|-0.082723|-0.150887|-0.014562|26.959229|27.039586|+0.298067|+0.262045|+0.334126|
+|102400|1417.836|1418.563|+0.051299|-0.078932|+0.181729|26.905804|26.978286|+0.269390|+0.219957|+0.318886|
+|104448|1409.329|1410.790|+0.103656|-0.227922|+0.436873|26.909419|26.997066|+0.325712|+0.274691|+0.376795|
+|106496|1410.837|1408.907|-0.136832|-0.246967|-0.026482|26.899961|26.977594|+0.288598|+0.235323|+0.341947|
+|108544|1409.770|1409.641|-0.009127|-0.223731|+0.205636|26.879997|26.964808|+0.315517|+0.273816|+0.357278|
+|110592|1406.381|1406.509|+0.009115|-0.148102|+0.165707|26.860553|26.934415|+0.274983|+0.228179|+0.321846|
+|112640|1403.573|1403.424|-0.010631|-0.023440|+0.002141|26.846807|26.917649|+0.263876|+0.223042|+0.304759|
+|114688|1399.274|1402.950|+0.262665|+0.061779|+0.463611|26.817711|26.900109|+0.307254|+0.265859|+0.348701|
+|116736|1401.742|1403.917|+0.155221|+0.242485|+0.068020|26.777786|26.862989|+0.318185|+0.287559|+0.348848|
+|118784|1401.619|1403.416|+0.128210|-0.035728|+0.292627|26.772723|26.858013|+0.318574|+0.266961|+0.370238|
+|120832|1399.214|1397.563|-0.117973|-0.005604|-0.230120|26.767711|26.843424|+0.282853|+0.250922|+0.314815|
+|122880|1397.923|1395.483|-0.174543|-0.255927|-0.093067|26.735136|26.814431|+0.296592|+0.253278|+0.339953|
+|124928|1395.048|1395.033|-0.001070|+0.165329|-0.167009|26.728465|26.809130|+0.301796|+0.256273|+0.347381|
+|126976|1392.543|1390.763|-0.127864|-0.311822|+0.056695|26.702674|26.780522|+0.291537|+0.236665|+0.346471|
+|129024|1387.636|1392.418|+0.344584|+0.000412|+0.688368|26.693410|26.767722|+0.278389|+0.266247|+0.290539|
+|131072|1387.793|1388.043|+0.017987|-0.282704|+0.320739|26.653353|26.735865|+0.309575|+0.249751|+0.369473|
+|133120|1386.356|1389.069|+0.195683|-0.006138|+0.397630|26.646950|26.725569|+0.295038|+0.260209|+0.329913|
+|135168|1385.553|1386.023|+0.033901|-0.294097|+0.363063|26.622522|26.696714|+0.278682|+0.234403|+0.323011|
+|137216|1383.745|1382.906|-0.060696|-0.205460|+0.083924|26.608500|26.681349|+0.273779|+0.271863|+0.275697|
+|139264|1382.689|1379.682|-0.217473|-0.160361|-0.274319|26.572793|26.653811|+0.304891|+0.229736|+0.380131|
+|141312|1381.282|1378.712|-0.186036|-0.327660|-0.044250|26.565843|26.640658|+0.281620|+0.233574|+0.329725|
+|143360|1376.580|1376.464|-0.008441|-0.377929|+0.361493|26.535235|26.618324|+0.313126|+0.259418|+0.366895|
+|145408|1372.370|1371.424|-0.068944|-0.321278|+0.183961|26.528678|26.597326|+0.258769|+0.205503|+0.312098|
+|147456|1370.940|1372.929|+0.145114|+0.220058|+0.070431|26.494638|26.569813|+0.283740|+0.247687|+0.319829|
+|149504|1371.741|1374.576|+0.206666|+0.331428|+0.082051|26.484951|26.547686|+0.236871|+0.164479|+0.309351|
+|151552|1374.068|1374.636|+0.041267|-0.123660|+0.206168|26.443823|26.515349|+0.270480|+0.206270|+0.334782|
+|153600|1369.403|1366.522|-0.210377|-0.287345|-0.133609|26.426285|26.497310|+0.268767|+0.223488|+0.314094|
+|155648|1369.590|1365.953|-0.265567|-0.466487|-0.064730|26.386732|26.464465|+0.294589|+0.213369|+0.375979|
+|157696|1370.356|1368.145|-0.161378|-0.303536|-0.019185|26.384641|26.451322|+0.252725|+0.209902|+0.295604|
+|159744|1367.088|1366.212|-0.064083|-0.261789|+0.134252|26.359135|26.432342|+0.277730|+0.200280|+0.355306|
+|161792|1360.607|1361.358|+0.055233|-0.157083|+0.267703|26.329442|26.415200|+0.325712|+0.258977|+0.392550|
+|163840|1361.004|1362.617|+0.118521|+0.131509|+0.105563|26.307630|26.388553|+0.307603|+0.239155|+0.376128|
+|165888|1361.046|1359.287|-0.129229|-0.301150|+0.042502|26.302540|26.375496|+0.277374|+0.242983|+0.311814|
+|167936|1362.176|1360.238|-0.142278|-0.471017|+0.186333|26.273124|26.348550|+0.287086|+0.231089|+0.343153|
+|169984|1356.574|1360.976|+0.324538|+0.262267|+0.386617|26.259496|26.335544|+0.289604|+0.223250|+0.356065|
+|172032|1355.166|1356.703|+0.113484|+0.086424|+0.140506|26.218816|26.290087|+0.271833|+0.250401|+0.293288|
+|174080|1358.165|1356.456|-0.125828|-0.223069|-0.028549|26.232975|26.299017|+0.251753|+0.189248|+0.314347|
+|176128|1354.676|1356.155|+0.109182|-0.219148|+0.437864|26.208765|26.275107|+0.253130|+0.216071|+0.290232|
+|178176|1351.569|1350.061|-0.111590|-0.248089|+0.024947|26.191633|26.263819|+0.275604|+0.265688|+0.285531|
+|180224|1349.704|1350.881|+0.087197|+0.008243|+0.166091|26.178233|26.250235|+0.275042|+0.208765|+0.341416|
+|182272|1348.183|1349.142|+0.071171|-0.114122|+0.256126|26.166540|26.233714|+0.256719|+0.199099|+0.314414|
+|184320|1348.821|1348.295|-0.038990|+0.015011|-0.092896|26.139791|26.209381|+0.266222|+0.216589|+0.315893|
+|186368|1345.423|1344.201|-0.090857|-0.247485|+0.065647|26.126151|26.197838|+0.274389|+0.216321|+0.332539|
+|188416|1346.339|1345.886|-0.033637|-0.102532|+0.035127|26.104820|26.178303|+0.281493|+0.217894|+0.345180|
+|190464|1348.702|1347.883|-0.060689|-0.229578|+0.108214|26.089285|26.161629|+0.277294|+0.210355|+0.344342|
+|192512|1343.192|1343.974|+0.058275|+0.143782|-0.026933|26.065470|26.140600|+0.288236|+0.244851|+0.331673|
+|194560|1340.650|1341.253|+0.044972|+0.068886|+0.021085|26.056098|26.130493|+0.285518|+0.239856|+0.331234|
+|196608|1338.562|1339.656|+0.081714|-0.050895|+0.214261|26.036109|26.102912|+0.256580|+0.183106|+0.330149|
+|198656|1340.511|1338.429|-0.155298|-0.271130|-0.039647|26.014648|26.094259|+0.306024|+0.244773|+0.367386|
+|200704|1336.881|1337.055|+0.012996|-0.041951|+0.067777|25.997475|26.081413|+0.322869|+0.225155|+0.420749|
+|202752|1333.866|1332.858|-0.075544|-0.181317|+0.029970|25.984117|26.056227|+0.277515|+0.232618|+0.322457|
+|204800|1334.626|1336.216|+0.119130|+0.042649|+0.195511|25.957867|26.024292|+0.255894|+0.204662|+0.307190|
+|206848|1333.814|1333.671|-0.010676|+0.158771|-0.179675|25.941730|26.023698|+0.315970|+0.233251|+0.398801|
+|208896|1331.895|1331.440|-0.034182|+0.007339|-0.075513|25.915233|25.990422|+0.290135|+0.196953|+0.383502|
+|210944|1329.101|1328.912|-0.014229|+0.300100|-0.326968|25.910556|25.981239|+0.272796|+0.208516|+0.337157|
+|212992|1327.356|1327.779|+0.031922|-0.047017|+0.110789|25.880711|25.948902|+0.263485|+0.207449|+0.319589|
+|215040|1327.189|1324.111|-0.231919|-0.251375|-0.212559|25.878061|25.947085|+0.266729|+0.237598|+0.295893|
+|217088|1324.870|1324.682|-0.014191|-0.194066|+0.165746|25.848183|25.921725|+0.284514|+0.235732|+0.333354|
+|219136|1322.880|1322.620|-0.019700|+0.004369|-0.043706|25.841216|25.905566|+0.249023|+0.188558|+0.309581|
+|221184|1320.581|1319.512|-0.080950|-0.119697|-0.042327|25.828823|25.889587|+0.235254|+0.178855|+0.291728|
+|223232|1321.457|1321.219|-0.018002|-0.021225|-0.014780|25.802947|25.881733|+0.305334|+0.254928|+0.355808|
+|225280|1319.989|1318.925|-0.080632|-0.025310|-0.135759|25.788081|25.858111|+0.271561|+0.205866|+0.337357|
+|227328|1316.913|1315.829|-0.082317|-0.118077|-0.046624|25.769629|25.842924|+0.284423|+0.251984|+0.316896|
+|229376|1314.515|1315.511|+0.075764|-0.003746|+0.155289|25.759339|25.825861|+0.258245|+0.180002|+0.336642|
+|231424|1311.737|1313.528|+0.136553|+0.005038|+0.267917|25.747403|25.816775|+0.269432|+0.216089|+0.322833|
+|233472|1310.868|1313.225|+0.179860|+0.085176|+0.274457|25.725777|25.786227|+0.234979|+0.153889|+0.316184|
+|235520|1308.390|1309.039|+0.049642|-0.038220|+0.137611|25.700933|25.758469|+0.223864|+0.196357|+0.251408|
+|237568|1308.053|1307.724|-0.025149|-0.090527|+0.040205|25.662549|25.733488|+0.276428|+0.195571|+0.357416|
+|239616|1306.993|1309.596|+0.199124|+0.250623|+0.147766|25.659014|25.723309|+0.250576|+0.175727|+0.325553|
+|241664|1306.077|1306.788|+0.054409|+0.194868|-0.085576|25.630148|25.695366|+0.254458|+0.187933|+0.321098|
+|243712|1303.583|1304.600|+0.078043|-0.075674|+0.231899|25.608846|25.667394|+0.228622|+0.187851|+0.269462|
+|245760|1300.495|1299.067|-0.109813|-0.079143|-0.140374|25.584434|25.652949|+0.267802|+0.185762|+0.349993|
+|247808|1296.669|1298.771|+0.162127|+0.110009|+0.214179|25.579845|25.636007|+0.219555|+0.157509|+0.281704|
+|249856|1296.759|1296.774|+0.001142|-0.035397|+0.037618|25.553012|25.606746|+0.210283|+0.180385|+0.240209|
+|251904|1294.310|1292.566|-0.134770|-0.251531|-0.018247|25.536593|25.607443|+0.277446|+0.224273|+0.330684|
+|253952|1290.634|1292.496|+0.144250|+0.256429|+0.032228|25.514202|25.573407|+0.232049|+0.192165|+0.271975|
+|256000|1292.743|1292.223|-0.040200|+0.146247|-0.226018|25.507714|25.555756|+0.188342|+0.105492|+0.271305|
+|258048|1291.601|1290.159|-0.111628|+0.041242|-0.263864|25.479274|25.542806|+0.249349|+0.195828|+0.302940|
+|260096|1288.158|1288.835|+0.052594|+0.039486|+0.065681|25.486722|25.544125|+0.225227|+0.184504|+0.266003|
+|262144|1285.656|1286.876|+0.094957|+0.086580|+0.103315|25.463246|25.525709|+0.245308|+0.193279|+0.297399|
+
+## Frozen scope and chronological observations (historical)
+
+Admitted2026-11-08T01:07:55.242536UTC on .157. Both masked preflights exit0.
+At01:12:01UTC the exact keeper1704085/start150123079 is verified live;the
+control process warmup has completed its75776-token frontier. CPU77.375C/GPU56C
+at that snapshot. No measured ABBA result,completed scope or promotion yet.
+Warmup points are not reported as measured improvement.
+
+At2026-11-08T01:53:12.881240UTC the same keeper1704085/start150123079 is
+verified live. Both complete128-frontier warmups pass model/case review0,
+followed by complete measured control-a with model/case review0. Whole-process
+elapsed times are884.774206s,862.880255s and863.751690s respectively;these
+include process loading and the entire walk,not isolated PP/TG. One KFD client
+is active for the next frozen case. No final review or release exists yet.
+Completed measured coverage is128of512frontiers;no paired speedup is claimed.
+The requested R890 Mini controller is verified live and waits for actual final
+R888 collection/retirement,with no Mini admission,stage or failure.
+
+At02:10:13.073479UTC the same keeper remains live and candidate-a also passes
+all128frontiers,model0 and independent case review0,elapsed862.392955s for its
+whole process. Both first-order arms are complete,256of512reviewed measured
+frontiers. Candidate-b/control-b and final review/retirement remain unfinished;
+there is no complete two-order result or promotion yet.
+
+## Unchanged canonical protocol
+
+Original Qwen3.8-Flash-Next Q2,shared reactive core,corpus-walk-v2,C1 AR,
+2048new physical tokens/chunk2048/TG128 at every2048-token frontier through
+262144. Identical physical IDs,context capacity262273,Yarn2,greedy/ignore-EOS,
+cacheRAM0/live cacheOFF and the retained snapshot/restore policy. New-suffix
+PP and TG exclude checkpoint capture/restore;those durations remain separate
+in every original job. No benchmark/harness modification or profiler.
+
+Six separate processes:control warmup,candidate warmup,then measured ABBA
+control-a/candidate-a/candidate-b/control-b. Both predeclared warmups traverse
+all128frontiers.768total frontier samples,512measured and256warmup are planned;
+these counts are requirements,not yet completed work. All slow samples,paired
+orders,PP guards,spread and output-ID diagnostics remain;no output-ID veto or
+minimum-gain threshold is introduced.
+
+## Actual builds and scope of the comparison
+
+| Arm | Qualified normal build | Captured client SHA256 |
+|---|---|---|
+| Control | R790,native CU and three MTP view fixes | `5198bcc559688e551ecd238d4b977e45975a694cfdb9909551d4cc118be70f4a` |
+| Candidate | R886,normal qualified hint delivery | `bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6` |
+
+The five actual frontend/main object hash-and-size pins match between qualified
+build plans. All38original GPU images are exact in both artifacts;the added
+native-CU versus hint module differs. Actual normal R887 AR192hint calls and
+MTP exclusion/complete-loaded-image proof are already closed. No numerical
+build occurs in this window. Both frontends retain the same HSA capture-only
+main wrapper;it changes neither numerical dispatch nor the measured phase.
+
+This is the net normal-build upgrade,including host-observability integration.
+It must not be described as an isolated numerical-leaf effect:the older R870
+private symmetric comparison remains the separate isolated evidence. There is
+no private hint environment toggle in either new arm. The actual full target
+code-object bytes are checked for each completed process.
+
+## Preparation and live admission
+
+72CPU scope/transport/failure refusals pass;the exact18owned lifecycle helper
+bodies remain unchanged. Main changes only the obsolete private preflight
+setting. Actual child exit7 propagates unchanged. The unchanged canonical walk
+reader replays a complete saved128-frontier warmup against the new protocol.
+This replay is CPU method evidence,not a new model or throughput sample.
+
+Fresh boot/registry/KFD/model metadata/SDK/resource/thermal checks pass against
+R887 stronge8b18703/release539737f5. Runtime repeats checks before staging and
+admission. Plan
+`a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d`.
+CPU100C,1500s/process,whole12000s;stop first failure. Keeper owns collection
+inputs,independent review,two retirement scans,strong closure and release;
+complete hash collection and external verification follow terminal execution.
+Owner-waived leases=[]/ports=[]remain;no lock acquisition or future grant.
+
+- [x] Qualified normal inputs,exact frontend object pins/38original GPU images.
+- [x] Actual R887 AR/MTP route and complete loaded-image proof.
+- [x] CPU method/canonical replay,fresh live gates and actual R888 admission.
+- [x] Two complete process warmups,each model and independent case review0.
+- [x] Four complete unprofiled ABBA walks and all512measured frontiers.
+  All four measured walks pass;the earlier timestamped observations below remain historical.
+- [x] Complete independent review,collection/hash,strong closure and external
+ release verification;publish every context and both order pairs.
+- [x] Assess the complete result:retain AR gain;keep broad promotion open for PP guards.
+
+## Complete numeric export prepared on CPU
+
+A separate local publisher waits for the original collector's actual result
+and complete verified receipts. It has no SSH,model restart or GPU execution.
+It rechecks the full inventory/retirement chain,then independently recomputes
+all128context cells from raw phase nanoseconds and checks every rate against
+the original final review. Warmups and checkpoint capture/restore never enter
+PP/AR aggregates. Each original arm's ns/tps,both order deltas,observed sample
+range and checkpoint/whole-job counters remain in the CSV. Output-ID equality
+is retained only as a boolean diagnostic;no token values are exported.
+
+Six actual CPU unit cases pass,including an exact768-frontier replay of the
+completed private R870 data and an asymmetric arithmetic witness that rejects
+averaging rates. Partial/reordered arms,invalid ns,wrong phase flags and
+producer/recomputed disagreement refuse publication. Actual early invocation
+returns75 with no output table because R888 collection is not complete.
+Local peak75.75C<98C. This method evidence is not a new R888 performance result.
+
+Local publisher895109/start32744622 waits for the already live original
+collector793246/start32430701. On completion it writes
+`complete-comparison/all128-contexts.csv` and `comparison.json` once under the
+R888 evidence directory,with source/receipt/CSV hashes. It changes no frozen
+benchmark input,normal default,task score,ownership or future grant. Promotion
+and the documentation of actual rates remain separate from table generation.
+
+Evidence:`evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/`.
+`inflight-state.json` records a timestamped verified-live observation and the
+original handle;it must be revalidated,not treated as perpetual liveness.
+A timeout observing that handle does not authorize a restart. No new kernel,
+model conversion,quality narrowing,tuning,installation or deployment is used.

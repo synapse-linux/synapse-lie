@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "f7e9da416",
+  "upstream": "Official Gufo IQ2 paired fixed-bounds WMMA family; original ggml IQ2 grid/sign representation",
+  "derived_from": [
+    "kernels/hip/qwen_flash/routed.hpp",
+    "tools/prepare-q2-half-wave.py"
+  ],
+  "adaptation": "Within-wave replica sharing for IQ2. Decode opposite K16 halves and exchange already-rounded half bits; retain compact I8 high-byte LDS and original half scaling/accumulation. This is not the older expanded-F16 LDS or register-only producer-stage trial.",
+  "candidate": "kernels/hip/qwen_flash/iq2_halfwave.hip",
+  "private_template_flag": "kHalfWaveDecode=false by default; opt-in true restricted to BN128 fixed IQ2 bounds",
+  "compiled_gate": "LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC=1,standalone gfx1151 qualifier only",
+  "C17_eligibility": "lie_qwen_routed_iq2_halfwave_eligible plus unchanged plan/binding validators",
+  "default_enabled": false,
+  "model_selector": false,
+  "GPU_qualified": true,
+  "performance_claim": false,
+  "qualification": "docs/development/validation/qwen-iq2-halfwave-build-2026-10-21.json",
+  "oracle": {
+    "SPDX-License-Identifier": "MIT",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source": ".deps/gufo-f783fedb/src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp",
+    "source_sha256": "81aaeb908d8a4fc82b1161325732aa736a272d6854d7eeac372bcf3076cf3b9c",
+    "oracle_header": "tools/qualification/iq2_oracle_grid.hpp",
+    "oracle_header_sha256": "35beda7d97bc2c7279bc667d3ceb01469e669af0918e4c66f511d571b1f9c444",
+    "source_grid_entries": 256,
+    "not_model_data": true,
+    "verified_against_pinned_source_inventory": true,
+    "source_inventory": "third_party/gufo-source.json",
+    "source_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
+  },
+  "GPU_qualification": "docs/development/validation/qwen-iq2-halfwave-2026-10-21.json",
+  "measured_component_latency_delta_pct": {
+    "6": 0.989409805014807,
+    "7": 1.3103618687214436
+  },
+  "decision": "Synthetic numerical qualification passed; component regressed in both distributions, no model/default promotion."
+}

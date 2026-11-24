@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "local_artifact_hashes_verified": 31,
+  "artifact_hashes_verified": 32,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "full_array_CPU_replay": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+  "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+  "quality_assessed": false,
+  "performance_assessed": false,
+  "operator_performance_assessed": true,
+  "error": null
+}

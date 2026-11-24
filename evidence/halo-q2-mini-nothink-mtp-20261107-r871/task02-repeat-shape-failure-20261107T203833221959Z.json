@@ -1,0 +1,13 @@
+{
+  "actual_exit_code": 1,
+  "source_sha256": "5efa1d22b2c4aa4d61df8354987df8f720849428e83dacb75bd56f7ef33a0829",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "error_type": "AssertionError",
+    "reader_lines": [
+      25
+    ],
+    "raw_error_exported": false
+  }
+}

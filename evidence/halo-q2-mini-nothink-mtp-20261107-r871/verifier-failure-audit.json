@@ -1,0 +1,331 @@
+{
+  "schema": "lie.saved-mini-verifier-audit.v1",
+  "passed": true,
+  "original_run": "halo-q2-mini-nothink-mtp-20261107-r871",
+  "original_plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "original_strong_sha256": "ac884f2bcf9a5191199e48aad0b936dbe7fee47d604b5554db64fb76db7fc62d",
+  "original_release_sha256": "a196b60bb134a049cd2db194c66470da730e1a93865846d8b0e92f83b359ec62",
+  "audit_source_sha256": "c905c5ee7e2314103e51da254a92ee7a89e8b21614a2a1830bfea95bd9c4c251",
+  "task_summary_sha256": "70054d9343af883c19d7388f3ec5ecd8a17a25e0c681cb1747318e4f6bd0ca2e",
+  "verified_input_sha256": {
+    "independent-review.json": "8974aee2e2fcb8700b77f6d3aa0f476b1e6d8c5d8432a6439b1cc1279542f9cf",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-01-break-filter-js-from-html/break-filter-js-from-html__Y33Pet5/result.json": "964a86cdcf91126ae7e4a4929fd331e3fb62df903699e056fb2d5cc511e4708b",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-01-break-filter-js-from-html/break-filter-js-from-html__Y33Pet5/verifier/ctrf.json": "9851c2a5f7ce12a045d86e2c4cb0f0b2ed0e1ef0ce24d5555d2fbdc014405900",
+    "q2/break-filter-js-from-html-before.json": "7c868ae46cc643fa78c49af98a74d9136bc15fc032aa27b3cba06c55ec0567d5",
+    "q2/break-filter-js-from-html-after.json": "353ad03e0524e6765c60ea64d559fe78c9eda0c790ac23fe08f3ee24793a1d03",
+    "q2/task-metrics/break-filter-js-from-html-audit.json": "fc77bbbd649ec364fdfd80590210e42302ae2cadb20377894eb1a6dc3c2ceb89",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-12-sparql-university/sparql-university__8tahNb4/result.json": "7026009ca906c5e9b14f60197ddf11ee288299ba2cc53dcd3c54dd4e555844da",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-12-sparql-university/sparql-university__8tahNb4/verifier/ctrf.json": "02faf741b3b6a69fd02485d0f0cef079949dd33bafee36199beef608fea0c023",
+    "q2/sparql-university-before.json": "d7bea3b436eeb1247e8e780f2cfdd239e30f86117f32c17a13f0673e6479b51b",
+    "q2/sparql-university-after.json": "338815ca2651f52515576a85ca5ac4161bdc40969f10a537ba3fb09168264841",
+    "q2/task-metrics/sparql-university-audit.json": "1cd5304d01a85948f336a6956458cfd8254fcbc00e4abbbfdc90851bcd6d92bf",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-14-configure-git-webserver/configure-git-webserver__DqcuWdP/result.json": "6add060bb86bea1b6e92e9cebb7a688a0b64bf97e51d9c8f2b333da7d4609d88",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-14-configure-git-webserver/configure-git-webserver__DqcuWdP/verifier/ctrf.json": "bdcc3b1a3c2bab26688913f444b2972a42eccd9a605171b9a21145006f6c52c0",
+    "q2/configure-git-webserver-before.json": "2e50a4baf03c38e021b85a4f5e0e7cb8c8b3d512eda620fc9f8238351707c987",
+    "q2/configure-git-webserver-after.json": "0d6d8a37dd66047720f69dd0ab8cc4981b85b91e128926872c2c31498050feeb",
+    "q2/task-metrics/configure-git-webserver-audit.json": "ef39c3a1a9e362cee7175e7349574fb881083568b20897ec02a27bce41270c92",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-16-extract-elf/extract-elf__Zwb4f85/result.json": "0abb52a5dea1ca4df5b50499f2107420f4775bdb99ef7a69aea8ca0005111942",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-16-extract-elf/extract-elf__Zwb4f85/verifier/ctrf.json": "eccea4468667bd9a44c487e35983b6c9ed352c6ad3a60d6ed23ec9210c5ef754",
+    "q2/extract-elf-before.json": "63b473d27caec528148514a73ee23bb6addad2b2c824f529b6a3809a783e63fa",
+    "q2/extract-elf-after.json": "243d53f4f53653b8c2537dad6bfb42a106e723757e1168575de5f5540c0734a0",
+    "q2/task-metrics/extract-elf-audit.json": "1fabd636495e3f29f0aec82b0434033acccb8998d6d25edea3dc1bcdd17ee461",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-18-overfull-hbox/overfull-hbox__bDmG2Q7/result.json": "1864422decb8ad6c4d68a87c7f36475dbd0502cf04c5f788b4ff22020a39e6a3",
+    "q2/benchmark/jobs/lie-q2-mini-mtp-r871-18-overfull-hbox/overfull-hbox__bDmG2Q7/verifier/ctrf.json": "3a4131afce99423f2ec8ebe52e9accbe0551568a0d5ac7d9279ca7d0a9f44275",
+    "q2/overfull-hbox-before.json": "77866c0c2248d476b891fb922519519f14cb3e706043fcb82277855af54e27db",
+    "q2/overfull-hbox-after.json": "47356508cea52f125fb95990cfe155f8f5adab97b8cfb4f415438d00c761069c",
+    "q2/task-metrics/overfull-hbox-audit.json": "30aacb8a9326bb9b030f743280ba95392b9b60db75c99acdf85d3e9da26cb1e9"
+  },
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "original_reward": 0,
+      "original_harness_exception": null,
+      "original_CLI_exit": 0,
+      "native_verifier_summary": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1794074940.2522104,
+        "stop": 1794074946.578863
+      },
+      "failed_native_tests": [
+        {
+          "name_sha256": "3d4420987c8d389cb122fd031a068396648f1b455f33e5db18e44e2e4f0d684f",
+          "message_sha256": "ef1fdc817a9ea7c7c61e900d73c789a63224cd66716086467027fbce073c8d63",
+          "trace_sha256": "57824a971d44a2219031292582ae45cb6cd2f724c5f7550bd0d354305e887b96",
+          "closed_tag_occurrences_in_saved_trace": {
+            "assertion": 3,
+            "file_missing": 0,
+            "connection_error": 0,
+            "timeout": 0,
+            "JSON_decode_error": 0,
+            "runtime_error": 0,
+            "tmux_absent": 0
+          }
+        }
+      ],
+      "scheduler_deltas": {
+        "completed": 13,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "completed_phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "loop_detector_deltas": {
+        "episodes": 0,
+        "answer_episodes": 0,
+        "reasoning_episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2832,
+        "mtp_accepted_tokens": 2156
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "sparql-university",
+      "original_reward": 0,
+      "original_harness_exception": null,
+      "original_CLI_exit": 0,
+      "native_verifier_summary": {
+        "tests": 3,
+        "passed": 2,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1794091534.8877501,
+        "stop": 1794091535.156025
+      },
+      "failed_native_tests": [
+        {
+          "name_sha256": "47ae71c6a3c88ada68e56dddfe7d502396a47f348bf88bafb9b631c1b6b3fd87",
+          "message_sha256": "ef1fdc817a9ea7c7c61e900d73c789a63224cd66716086467027fbce073c8d63",
+          "trace_sha256": "5e4a16fa5222e39f831d4c686fa490c676130ef44d7f5c04f558ca0431a6bca5",
+          "closed_tag_occurrences_in_saved_trace": {
+            "assertion": 3,
+            "file_missing": 0,
+            "connection_error": 0,
+            "timeout": 0,
+            "JSON_decode_error": 0,
+            "runtime_error": 0,
+            "tmux_absent": 0
+          }
+        }
+      ],
+      "scheduler_deltas": {
+        "completed": 15,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "completed_phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "loop_detector_deltas": {
+        "episodes": 0,
+        "answer_episodes": 0,
+        "reasoning_episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 3749,
+        "mtp_accepted_tokens": 2977
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "configure-git-webserver",
+      "original_reward": 0,
+      "original_harness_exception": null,
+      "original_CLI_exit": 0,
+      "native_verifier_summary": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1794093127.996877,
+        "stop": 1794093128.0449698
+      },
+      "failed_native_tests": [
+        {
+          "name_sha256": "ad4eb28d49e80c5ec6a41334481ead0acc87055b21c34b5b4bb53872cbe3ea49",
+          "message_sha256": "ef1fdc817a9ea7c7c61e900d73c789a63224cd66716086467027fbce073c8d63",
+          "trace_sha256": "29d33e949d165eac588c27c25fb7cadac5bf47143858379abcf5efaaa525357b",
+          "closed_tag_occurrences_in_saved_trace": {
+            "assertion": 3,
+            "file_missing": 0,
+            "connection_error": 0,
+            "timeout": 0,
+            "JSON_decode_error": 0,
+            "runtime_error": 0,
+            "tmux_absent": 0
+          }
+        }
+      ],
+      "scheduler_deltas": {
+        "completed": 8,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "completed_phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "loop_detector_deltas": {
+        "episodes": 0,
+        "answer_episodes": 0,
+        "reasoning_episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2036,
+        "mtp_accepted_tokens": 1629
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "extract-elf",
+      "original_reward": 0,
+      "original_harness_exception": null,
+      "original_CLI_exit": 0,
+      "native_verifier_summary": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1794094533.046377,
+        "stop": 1794094533.3087716
+      },
+      "failed_native_tests": [
+        {
+          "name_sha256": "8e24533a2e2ca3c566c94092a73ca283c55765e79d56d868f8cf67717db0684a",
+          "message_sha256": "ef1fdc817a9ea7c7c61e900d73c789a63224cd66716086467027fbce073c8d63",
+          "trace_sha256": "a21a894c93993640e685ce9caef337213e72f3cdec0f54cc8bc94f72ca19c8b9",
+          "closed_tag_occurrences_in_saved_trace": {
+            "assertion": 3,
+            "file_missing": 0,
+            "connection_error": 0,
+            "timeout": 0,
+            "JSON_decode_error": 0,
+            "runtime_error": 0,
+            "tmux_absent": 0
+          }
+        }
+      ],
+      "scheduler_deltas": {
+        "completed": 19,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "completed_phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "loop_detector_deltas": {
+        "episodes": 0,
+        "answer_episodes": 0,
+        "reasoning_episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 7347,
+        "mtp_accepted_tokens": 5672
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "overfull-hbox",
+      "original_reward": 0,
+      "original_harness_exception": null,
+      "original_CLI_exit": 0,
+      "native_verifier_summary": {
+        "tests": 4,
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1794094907.599576,
+        "stop": 1794094925.2430372
+      },
+      "failed_native_tests": [
+        {
+          "name_sha256": "99ec45e51657017c3ab335a08fe76acbf40f62c6583f00dca75d9adab535d880",
+          "message_sha256": "ef1fdc817a9ea7c7c61e900d73c789a63224cd66716086467027fbce073c8d63",
+          "trace_sha256": "1ca1875b4174a70dda0f9beb2f296156ad24cf7c9aac4a751b13fbb039100466",
+          "closed_tag_occurrences_in_saved_trace": {
+            "assertion": 3,
+            "file_missing": 0,
+            "connection_error": 0,
+            "timeout": 0,
+            "JSON_decode_error": 0,
+            "runtime_error": 0,
+            "tmux_absent": 0
+          }
+        }
+      ],
+      "scheduler_deltas": {
+        "completed": 8,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "completed_phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "loop_detector_deltas": {
+        "episodes": 0,
+        "answer_episodes": 0,
+        "reasoning_episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1257,
+        "mtp_accepted_tokens": 989
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "native_verifier_totals": {
+    "tests": 11,
+    "passed": 6,
+    "failed": 5,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "all_five_have_native_assertion_marker": true,
+  "all_five_have_zero_failed_scheduler_requests": true,
+  "all_five_have_zero_recorded_repetition_episodes": true,
+  "all_five_have_zero_completed_phase_failures": true,
+  "engine_root_cause_proven": false,
+  "GPU_numerical_equivalence_proven": false,
+  "new_task_started": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "current_R890_result": false,
+  "quality_verdicts_changed": false,
+  "future_grant": false,
+  "interpretation": "Native task outcomes and recorded counters only. Trace-tag occurrences are text markers, not distinct exceptions. No marker is not proof of absence. Failed assertions do not identify a kernel/model/server cause."
+}

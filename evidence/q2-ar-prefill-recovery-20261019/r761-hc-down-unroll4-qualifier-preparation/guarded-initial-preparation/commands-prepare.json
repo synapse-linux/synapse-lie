@@ -1,0 +1,110 @@
+[
+  {
+    "name": "composition",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-unroll4-fixture-compose.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compose-fixture",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py",
+      "fixture",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-chain-gpu.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-buffer-fixture-body.inc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compose-reader-base",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py",
+      "reader-base",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-hc-down-chain.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4-base.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compose-reader",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py",
+      "reader",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-hc-down-buffer.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compose-gpu",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py",
+      "gpu",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-buffer-gpu.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-gpu.cpp"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "link-normal",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-buffer-graph.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-normal.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-normal.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-normal.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "link-sanitized",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-buffer-graph.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-sanitized.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-sanitized.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-sanitized.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "graph-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-normal"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -1,0 +1,340 @@
+{
+  "schema": "synapse-lie.original-Mini-sparql-repetition-and-breaker-scope.v1",
+  "date": "2026-11-13",
+  "parent_commit": "be4c6c7d7",
+  "original_run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+  "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+  "completed_task": {
+    "task": "sparql-university",
+    "task_index": 11,
+    "passed": true,
+    "reward": {
+      "reward": 1.0
+    },
+    "exception_type": null,
+    "wall_seconds": 6704.876845,
+    "original_task_receipt_sha256": "a0e24610f8aa4e0bf7766c25b78d7931000c0d793de13fd0f2867949bf856765",
+    "physical_outputs": 21,
+    "native_primary_turns": 20,
+    "exact_native_turn_matches": 20,
+    "separately_verified_length_recovery_outputs": 1,
+    "all_physical_outputs_accounted": true,
+    "original_parser_rejections": 5,
+    "rejection_categories": {
+      "NO_JSON_OBJECT": 1,
+      "EMPTY_FINAL": 2,
+      "INVALID_JSON": 2
+    },
+    "warning_turns": 3,
+    "accepted_warning_turns": 0,
+    "rejected_warning_turns": 3,
+    "warning_categories": {
+      "NO_BALANCED_JSON_OBJECT": 3
+    },
+    "tool_calls_on_rejected_turns": 0,
+    "original_duration_caps": 0,
+    "exact_nonempty_command_feedback_three_cycle_found": false,
+    "semantic_progress_proven": false,
+    "original_reward_not_rescored": true
+  },
+  "long_response": {
+    "physical_capture_ordinal": 13,
+    "prompt_tokens": 16356,
+    "output_tokens": 245788,
+    "reasoning_tokens": 245788,
+    "answer_bytes": 0,
+    "finish": "LENGTH",
+    "output_limit": 245788,
+    "reasoning_limit": 0,
+    "forced_reasoning_tokens": 0,
+    "terminal_token_present": false,
+    "reported_cached_tokens": 10240,
+    "reported_live_cached_tokens": 0,
+    "recorded_decode_seconds": 5116.746178867,
+    "recorded_decode_percent_of_native_task_wall": 76.3137981077563,
+    "witness_sha256": "9779a4148ec621716eccfc8d84514706db44f1f5a1850d78bb374b5c44680739",
+    "original_body_sha256": "27d8f82d538381b5bae6f7ab314914aca12f86d120c89551ced3994b743a0d28",
+    "cached_counter_not_a_cache_correctness_proof": true
+  },
+  "exact_token_repetition": {
+    "start": 1946,
+    "end": 245788,
+    "period_tokens": 39,
+    "complete_repetitions": 6252,
+    "positions": 243842,
+    "distinct_token_ID_count": 4,
+    "token_ID_counts_descending": [
+      81281,
+      81281,
+      75028,
+      6252
+    ]
+  },
+  "recovery": {
+    "kind": "ORIGINAL_OUTPUT_LENGTH_RECOVERY",
+    "original_agent_source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "source_branch": "Terminus2._query_llm/except OutputLengthExceededError",
+    "extra_physical_output_has_no_native_primary_step": true,
+    "exact_following_history_prefix_empty_assistant_and_original_error_control_message_verified": true,
+    "all_later_native_turns_match_their_correct_physical_outputs": true,
+    "original_client_recovery_not_a_server_retry_or_missing_response": true,
+    "recovery_proof_sha256": "5802e0bcdb4a176d76572144ef7653fcfd0df0c62d813700816c40ab6a38819a"
+  },
+  "task_phase_totals": {
+    "prefill_seconds": 78.215981047,
+    "decode_seconds": 6374.960618167,
+    "cache_restore_seconds": 0.105734998,
+    "cache_capture_seconds": 8.589455156,
+    "all_witness_phase_sums_match_native_task_audit": true,
+    "diagnostic_rates_are_not_a_matched_kernel_performance_comparison": true
+  },
+  "saved_history_DRY": {
+    "physical_tokens": 245788,
+    "selected_start": 1946,
+    "selected_positions": 243842,
+    "exact_accepted_history_after_first64_positions_used": true,
+    "control_and_no_quote_chosen_penalties_all_zero": true,
+    "normal_and_sanitized_annotations_identical": true,
+    "actual_original_sampler_state_observed": false,
+    "actual_logits_or_RNG_recovered": false
+  },
+  "breaker_ablation": {
+    "fixed_parameters": {
+      "multiplier": 1,
+      "base": 1.75,
+      "allowed_length": 2,
+      "penalty_last_n": 64
+    },
+    "only_breaker_sets_change": true,
+    "configurations": [
+      {
+        "name": "no_quote_baseline",
+        "compiled_breaker_records": 1064,
+        "positive_positions": 0,
+        "zero_positions": 243842,
+        "single_token_exempt_positions": 81280,
+        "minimum_penalty": 0,
+        "maximum_penalty": 0
+      },
+      {
+        "name": "without_newline",
+        "compiled_breaker_records": 864,
+        "positive_positions": 243835,
+        "zero_positions": 7,
+        "single_token_exempt_positions": 0,
+        "minimum_penalty": 0,
+        "maximum_penalty": 104774504
+      },
+      {
+        "name": "without_colon",
+        "compiled_breaker_records": 625,
+        "positive_positions": 0,
+        "zero_positions": 243842,
+        "single_token_exempt_positions": 81280,
+        "minimum_penalty": 0,
+        "maximum_penalty": 0
+      },
+      {
+        "name": "without_asterisk",
+        "compiled_breaker_records": 653,
+        "positive_positions": 0,
+        "zero_positions": 243842,
+        "single_token_exempt_positions": 81280,
+        "minimum_penalty": 0,
+        "maximum_penalty": 0
+      },
+      {
+        "name": "without_breakers",
+        "compiled_breaker_records": 0,
+        "positive_positions": 243835,
+        "zero_positions": 7,
+        "single_token_exempt_positions": 0,
+        "minimum_penalty": 0,
+        "maximum_penalty": 104774504
+      },
+      {
+        "name": "original_with_quote",
+        "compiled_breaker_records": 1914,
+        "positive_positions": 0,
+        "zero_positions": 243842,
+        "single_token_exempt_positions": 81280,
+        "minimum_penalty": 0,
+        "maximum_penalty": 0
+      }
+    ],
+    "normal_and_ASan_UBSan_default_LSan_results_identical": true,
+    "negative_controls_per_mode": 22,
+    "removed_newline_positive_chosen_penalties": 243835,
+    "removed_newline_zero_chosen_penalties": 7,
+    "removed_colon_or_asterisk_positive_chosen_penalties": 0,
+    "interpretation": "The newline breaker makes the fixed periodic history exempt or too short for DRY deductions. Removing it restores deductions; this does not observe original live state, logits, selection probabilities, RNG or a counterfactual generation.",
+    "candidate": {
+      "sequence_breakers": [
+        ":",
+        "*"
+      ],
+      "sole_delta_from_R1035": "Remove newline from the already no-quote breaker set.",
+      "CLI": [
+        "--dry-sequence-breaker",
+        ":",
+        "--dry-sequence-breaker",
+        "*"
+      ],
+      "parser_contract": "The first explicit breaker replaces defaults.",
+      "actual_generation_tested": false,
+      "task_quality_tested": false,
+      "production_default_promoted": false
+    }
+  },
+  "checked_host_commands": {
+    "packet-audit-thermal": {
+      "actual_exit_code": 1,
+      "seconds": 1.1011773239588365,
+      "peak_C": 83.125,
+      "receipt_sha256": "8402418c2b1fa9f0ae08a85db0c5f01cf51c45518b4f88c956007cab3c896339"
+    },
+    "recovery-replay-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1797487190924585,
+      "peak_C": 92.25,
+      "receipt_sha256": "d88e8c16c56ef022f8e85e7a0ef64865161658a9f584cb280d43b226653d3a4b"
+    },
+    "long-dry-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 4.396076107979752,
+      "peak_C": 93.25,
+      "receipt_sha256": "b36cf0d5875ccdfa0ddcddc790dc40916066fbda13c65ac7113a4d1e5b3fb744"
+    },
+    "breaker-configure-normal-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1075923739699647,
+      "peak_C": 92.75,
+      "receipt_sha256": "6dbcbeed10f36b3f8df867cb744ffcf9bf9dc2d7c1135bb16a0cd70fc44b774a"
+    },
+    "breaker-build-normal-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.178299483959563,
+      "peak_C": 92.375,
+      "receipt_sha256": "b3b8477d2e05e82253087d8a61a46a95ce39f76856ed8d438d69621a122cecf5"
+    },
+    "breaker-configure-sanitized-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1079319630516693,
+      "peak_C": 92.5,
+      "receipt_sha256": "29b575dc6f91686f4832f64aac6f0705f3512f4c5e06c467cc907f3d4c127dcf"
+    },
+    "breaker-build-sanitized-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.212716319016181,
+      "peak_C": 92.875,
+      "receipt_sha256": "d71fc6197ab02dd9943d0139f8fffd658d9f5b555c70915213fd7165fc573ad3"
+    },
+    "breaker-qualification-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 8.72434367495589,
+      "peak_C": 91.375,
+      "receipt_sha256": "6c164be43946854200b60034a13bc9a202df09c389330183d1c287c0d6080a06"
+    }
+  },
+  "retained_refusal": {
+    "actual_exit_code": 1,
+    "reason": "The generic equal-count join correctly refused 21 physical outputs versus 20 native primary steps. The separate recovery-aware join keeps all outputs and proves the original length branch before matching the remaining turns; no equal-count assertion is weakened.",
+    "source_and_failed_receipt_preserved": true
+  },
+  "cumulative_completed_packet_coverage": {
+    "completed_tasks": 12,
+    "physical_outputs_accounted": 203,
+    "exact_native_turn_matches": 202,
+    "explicit_length_recovery_outputs": 1,
+    "original_parser_rejections": 19,
+    "warning_turns": 23,
+    "accepted_warning_turns": 10,
+    "rejected_warning_turns": 13,
+    "native_empty_final_stop_rejections": 8,
+    "additional_physical_empty_length_response": 1,
+    "six_regex_and_two_sparql_stops_accounted_at_checkpoint": true
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-13T22:41:51.692282+00:00",
+    "completed_tasks": 12,
+    "passes": 11,
+    "failures": 1,
+    "exceptions": 0,
+    "active_command_names": [
+      "runner-13"
+    ],
+    "keeper_and_server_live": true,
+    "full_suite_complete": false,
+    "original_suite_or_server_changed": false
+  },
+  "source_sha256": {
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "include/lie/dry.h": "a1ad45d33eff54ada4641b864935e56cc6386501637918d67c1ac46584385ad7",
+    "src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd",
+    "include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "src/models/byte_bpe.c": "81616dc2252cdceb154357e155ec9fea7afd4c8534f8f94039833506512495cf",
+    "src/models/qwen35_split.c": "6b584bbc8ce95a4a8f58b47beacf56ef0349af8028f765a962be6756d94fe146",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/reasoning.c": "e06f31edc98119b33029c985750a7784b436e6f5bd3c145ebf26e8f49daa89c3",
+    "src/reasoning_format.c": "66e789c5ae910effea91b8c839eed6ae3302560ab9f084c2c5841d93e89399e1",
+    "tools/qualification/dry-history.c": "6432fa7b1c5f0b3c42c6f4a43deffa59dcfc8903a039ef824cc44eaa7357df63",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2"
+  },
+  "receipt_sha256": {
+    "evidence/mini-sparql-generation-audit-20261113-r1046/metadata-read.exit.json": "8ed96c8e3c0ba71eb56cd3816014fb3a6d72a5f389985712ab9ffbabb1d6fd3a",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/recovery-proof.json": "895f2610896bd195519c0eb96b77c2b7935a1928abcd911f9c48c4a4075d8fd2",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/classification.json": "f8c8fc05343b48ebb63bc5894a13b71df2d82660062f537f73618e96c83e435e",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/warning-categories.json": "ec179cd7273ad36f71eac0bca2036734564b1700e24ec555adfe1a6288fcb44d",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/long-dry-summary.json": "0d705a87b8cafdce32f2a013b5f3003b9822d35da266162b3c8e43f4b63a904d",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/long-dry-checks.json": "e12fbbdbcd26d73f1235323024c37a2202e3263b8b602bf9600edabeb54a8b53",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/breaker-build-checks.json": "6b976c7d0e5ef4fcce97f549bb45bfff1ac70e58121eed752a3921f6086cb96c",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/breaker-scope-summary.json": "d3960fc70d067f9960d944aa5947f1bf9b0068e798bbc62cebab2bdac91bab60",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/breaker-qualification-checks.json": "d68fe204a81ba79106c484822c446d5fee2964d2bfea4ec84d09dc3d89212026",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/suite-observation.json": "08407a24c02a12136a2fc067ffc88c91155efdeec78387f20c4c358a7986baff",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/latest-suite-observation.json": "8bce0f3f0ca2fadd3bc0ab54dd4c825e183cc46bb371a03805d4caefea1d334c",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/audit-checks.json": "b1e86ead7c6e72c9c14b021f58566a2e83c401e2b0aae052d146a268c9af4bb3"
+  },
+  "method_sha256": {
+    "evidence/mini-sparql-generation-audit-20261113-r1046/read-metadata.py": "44e720b2a2144c674725410467a2ba97f8590eb5e0f110d372fb59dc71f8544a",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/read-metadata-remote.py": "d35197e564bae41e0e97009dfe1f625688f25ff2aeb72f7d90e0a587c6a78d55",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/replay.py": "4fad3e094cde01a8e6bc436dcabdf6904861da20939a2e13a0de6fb65103ea48",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/run-audit.py": "fd7b31cdb3e1fb18d31ab64cf7a2c01264c3346768c7cb556d6276f420c36bd1",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/replay-with-recovery.py": "c4e003767777c89869f935765afbcc871a39279f360f192a1e9b857c615547ba",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/classify.py": "666c260e036fd9e2e03004e44bc5d1a7f0fbf2af03074f59c795764e090c3c96",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/warning_projection.py": "c21beef54e07378070e37659b017d73b242a50f8645f68b110c90b75b33f8ed5",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/project-long-dry.py": "e43e496a795ff56cf308cdc3e5d20c2f0b2b9e8ce744b1b10163bff13f768d23",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/breaker-scope.c": "4ef3386eebff4bbbd2ddf2459131fea916bf0013e1cfabad8a0392010df94e6a",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/CMakeLists.txt": "abd6197c8b326b75e1aeb14533496532390060d9c1bafc8bb5ea348f698e4b6f",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/build-breaker-scope.py": "5682f6fc7ed26b5060da5c430405b90588a3f90d3514401b48791347d8a53d88",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/qualify-breaker-scope.py": "4150623d770d1bac8a25e969e099e92ec5030a4554b1e2f60ace7f1b8feb8237",
+    "evidence/mini-sparql-generation-audit-20261113-r1046/record.py": "dfa1e7dbb4e0777d8132194d8ae340a979eb70d8582f377e4e14bc1dc61cf61a"
+  },
+  "new_GPU_work": false,
+  "new_neural_forward": false,
+  "new_inference_scope_admitted": false,
+  "active_unretired_physical_packet_read": false,
+  "original_task_or_verifier_files_read": false,
+  "original_Mini_Harbor_parser_verifier_modified": false,
+  "task_retried_or_rescored": false,
+  "production_runtime_or_sampling_policy_changed": false,
+  "raw_request_reasoning_command_token_ID_or_hidden_test_content_published": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "The 39-token cycle is directly verified in the recorded physical IDs. It is not inferred from similar prose or from repeated terminal polls.",
+    "The DRY ablation reconstructs fixed accepted history only. Positive deductions do not establish actual live controls/state, original logits, token probabilities, RNG decisions or a successful alternative trajectory.",
+    "Removing newline may penalize valid repetitive formatting; actual generation and original-task quality are required before adoption.",
+    "Two genuine empty-final STOPs and three malformed-answer rejections remain despite task PASS; the separate LENGTH output is not hidden or counted as a primary parser rejection.",
+    "The cached-token counter narrows this example but neither proves nor blames cache or MTP correctness.",
+    "The original suite remains active and unchanged. Its active task is not inspected as a completed packet, and no overlapping GPU run is started."
+  ],
+  "next": "After verified R1035 strong closure/release, qualify the matched target loader and actual normal-HTTP/MTP capture, and test the isolated newline-breaker ablation. Verify actual histories/probabilities and then original task quality; do not promote a penalty-only result.",
+  "future_grant": false
+}

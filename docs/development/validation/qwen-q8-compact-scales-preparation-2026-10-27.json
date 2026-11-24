@@ -1,0 +1,305 @@
+{
+  "schema": "synapse-lie.q8-compact-scales-preparation.v1",
+  "passed": true,
+  "date": "2026-10-27",
+  "state": "PRIVATE_CPU_ISA_PREPARATION_COMPLETE_GPU_UNQUALIFIED",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "0f34f500445dccf619ee5b0709c4a82458013d1070c89297cc9cfc82414b8f05",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_compact_scales.hpp": "2f4626209b72bfecc759c6a17cd5bedc41a9569d799bb49a62636fb9231ad644",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "b9e28add38eb98385cf4df87b5d2e1850320e0bf9dda9abdea1a5059b9deab99",
+    "tools/qualification/q8-compact-scales-binding.h": "95df7d8b009983e49ff4867f86437dd3b9e20e83fad0d9f0b3ea5bc79c5ca344",
+    "tools/qualification/q8-compact-scales-probe.hip": "1266d82571687da3965571ed1bc1c070610c5e91d36889a47174ee28bbe548e3",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8_compact_scales/CMakeLists.txt": "b6b76251324dbf5e910f745a0e82f9ad049c53d6cbd1e5f58b9db6fd570b011e",
+    "tests/test_qwen_q8_compact_scale_transport.c": "7afd69d16cadf21f7c03495eb3f68b4b7ea6b6d4286f792614cbebe987d78d10",
+    "tests/test_qwen_q8_compact_scale_binding.cpp": "25ec808fc19b750ac92112b23b51068eb78883973019c5228a2bf3cb80d889e4",
+    "tests/test_qwen_vector.c": "f9a127ec1ad411b601b39a488f987b72bc75388a61f70d81d619b024d2935cd7",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "third_party/gufo/qwen-q8-compact-scales.json": "bb3b5cb298de00031ad9d82c3b3f92860516c4d4e583a0a00b502a1b44a40a49"
+  },
+  "intake": {
+    "passed": true,
+    "GPU_used": false,
+    "model_payload_accessed": false,
+    "current_trace": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r432-attention-native-tile-work/CURRENT-KERNELS.csv",
+      "sha256": "a9e275075f542e59da140bd5059a258f86aaad2d379e8c20b70e475f2cfbeb43"
+    },
+    "source_base_commit": "8f9abde973f9bbfb1a6a1762ce874fdeeb6156d4",
+    "current_shared_body": {
+      "path": "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+      "sha256": "d8b689a49ca2c133e1ecbf1fee84b2ccbd954560c207a370602ec005d70532bf"
+    },
+    "actual_caller": "Executor::Dense(Q8Input) -> lie_hip_qwen_q8_vector_k_cooperative",
+    "phase": "ordinary single-row non-MTP decode only",
+    "shape": {
+      "m": [
+        16384,
+        13312
+      ],
+      "k": 2560,
+      "threads": 64,
+      "wave": 32
+    },
+    "tensor_catalog_receipt": "docs/development/validation/qwen-current-fixed-path-pricing-2026-10-26.json",
+    "tensor_catalog_status": "Retained original tensor metadata crosschecked with exact C17 current guards and actual48selected calls; not a fresh model read",
+    "prices": [
+      {
+        "depth": 8192,
+        "m": 16384,
+        "k": 2560,
+        "calls": 36,
+        "weight_bytes_per_operator": 44564480,
+        "weight_bytes_per_step": 1604321280,
+        "kernel_ns": 6908822,
+        "logical_weight_GBps": 232.21343378075161,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 8192,
+        "m": 13312,
+        "k": 2560,
+        "calls": 12,
+        "weight_bytes_per_operator": 36208640,
+        "weight_bytes_per_step": 434503680,
+        "kernel_ns": 1870272,
+        "logical_weight_GBps": 232.32111692844677,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 8192,
+        "role": "vocabulary_contiguous_read_proxy",
+        "m": 248320,
+        "k": 2560,
+        "calls": 1,
+        "weight_bytes_per_operator": 675430400,
+        "weight_bytes_per_step": 675430400,
+        "kernel_ns": 2869246,
+        "logical_weight_GBps": 235.40344745623065,
+        "physical_DRAM_ceiling": false,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 16384,
+        "m": 16384,
+        "k": 2560,
+        "calls": 36,
+        "weight_bytes_per_operator": 44564480,
+        "weight_bytes_per_step": 1604321280,
+        "kernel_ns": 6932823,
+        "logical_weight_GBps": 231.40952538381552,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 16384,
+        "m": 13312,
+        "k": 2560,
+        "calls": 12,
+        "weight_bytes_per_operator": 36208640,
+        "weight_bytes_per_step": 434503680,
+        "kernel_ns": 1878513,
+        "logical_weight_GBps": 231.30192870637575,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 16384,
+        "role": "vocabulary_contiguous_read_proxy",
+        "m": 248320,
+        "k": 2560,
+        "calls": 1,
+        "weight_bytes_per_operator": 675430400,
+        "weight_bytes_per_step": 675430400,
+        "kernel_ns": 2925406,
+        "logical_weight_GBps": 230.8843285342274,
+        "physical_DRAM_ceiling": false,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 262144,
+        "m": 16384,
+        "k": 2560,
+        "calls": 36,
+        "weight_bytes_per_operator": 44564480,
+        "weight_bytes_per_step": 1604321280,
+        "kernel_ns": 6950620,
+        "logical_weight_GBps": 230.81700337523847,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 262144,
+        "m": 13312,
+        "k": 2560,
+        "calls": 12,
+        "weight_bytes_per_operator": 36208640,
+        "weight_bytes_per_step": 434503680,
+        "kernel_ns": 1870152,
+        "logical_weight_GBps": 232.3360240237157,
+        "current_single_cold_diagnostic_step": true
+      },
+      {
+        "depth": 262144,
+        "role": "vocabulary_contiguous_read_proxy",
+        "m": 248320,
+        "k": 2560,
+        "calls": 1,
+        "weight_bytes_per_operator": 675430400,
+        "weight_bytes_per_step": 675430400,
+        "kernel_ns": 2867127,
+        "logical_weight_GBps": 235.5774264620995,
+        "physical_DRAM_ceiling": false,
+        "current_single_cold_diagnostic_step": true
+      }
+    ],
+    "one_axis": "Publish each original half activation-scale once per K32 block rather than four duplicate widened F32 entries; same products/ordered lane FMA/butterfly",
+    "source_LDS_bytes_per_row": {
+      "native_allocation": 2560,
+      "candidate_allocation": 1440,
+      "native_products_write": 1280,
+      "candidate_products_write": 1280,
+      "native_scales_write": 1280,
+      "candidate_scales_write": 160,
+      "native_products_read": 1280,
+      "candidate_products_read": 1280,
+      "native_scale_lane_read_requests": 1280,
+      "candidate_scale_lane_read_requests": 640,
+      "native_total_requests": 5120,
+      "candidate_total_requests": 3360
+    },
+    "unique_scale_bits_per_row": 1280,
+    "duplicate_lanes_per_scale": 4,
+    "global_weight_representation_changed": false,
+    "global_unique_weight_bytes_changed": false,
+    "F32_products_or_FMA_order_changed": false,
+    "new_quantization": false,
+    "physical_DRAM_traffic_measured": false,
+    "physical_bandwidth_ceiling_measured": false,
+    "physical_bandwidth_verdict": "unverified: actual trace gives only logical bytes/duration for one cold step",
+    "historical_negative_scopes": {
+      "R366": "Planar input weights; same two-wave operator, M16384 noisy-0.155%,M13312+1.349%; extra mirrors not selected",
+      "R377": "Two sequential output owners/shared input; +2.296/+2.598%,0/12",
+      "R386": "Two parallel output owners/four waves; +1.477/+1.939%,0/12"
+    },
+    "differences": "This keeps one output/two waves, original global loads, no mirror and no extra output reducer. Only scale transport representation and unique writer change.",
+    "risk": "Conditional scale writer, half LDS bank access and consumer conversion may offset request savings; static counts alone do not establish speed",
+    "actual_candidate_implemented": false,
+    "actual_candidate_launch_verified": false,
+    "performance_measured": false,
+    "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+    "MTP_optimization_paused": true
+  },
+  "original_GPU_function_bodies_and_full_metadata_exact": 96,
+  "added_numerical_functions": 1,
+  "parent_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL31mul_mat_vec_q8_k_compact_scalesEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "parent_metadata": {
+    ".vgpr_count": 36,
+    ".sgpr_count": 11,
+    ".group_segment_fixed_size": 2560,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 24,
+    ".wavefront_size": 32
+  },
+  "candidate_metadata": {
+    ".vgpr_count": 34,
+    ".sgpr_count": 11,
+    ".group_segment_fixed_size": 1440,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 24,
+    ".wavefront_size": 32
+  },
+  "static_instruction_packets": [
+    175,
+    218
+  ],
+  "static_LDS_bytes": [
+    2560,
+    1440
+  ],
+  "static_barriers": [
+    1,
+    1
+  ],
+  "objects": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/selected-vector.hip.o",
+      "sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa"
+    },
+    "rebuilt": {
+      "path": "build/q2-q8-compact-scales-r437/CMakeFiles/q8_scales_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+      "sha256": "78109246723fc8d12d73fa5e0a491d537779a0af0609afc5148247faf2a32eb3"
+    },
+    "combined": {
+      "path": "build/q2-q8-compact-scales-r437/CMakeFiles/q8_scales_compact.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-compact-scales-probe.hip.o",
+      "sha256": "3605a5e478062d70e66eb8c7223cf13aacadbed752dc541157dd55cb2e10bcc3"
+    }
+  },
+  "images": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/native-images/co00.hsaco",
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    },
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/rebuilt-images/co00.hsaco",
+      "sha256": "2d0822c24d969f67ff12dbc551863e99a83fe986ee53fa6669e06dd82985ba6a"
+    },
+    "combined": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation/combined-images/co00.hsaco",
+      "sha256": "66635ccf7bb438c604496044723b3bf1fc1d7640d5d74d2f3d3b6aa40d30fd43"
+    }
+  },
+  "CPU_CTests": 6,
+  "ASan_UBSan_LSan": true,
+  "CPU_per_mode": {
+    "half_bit_patterns_per_block": 65536,
+    "exact_scale_reads": 20971520,
+    "unique_writes": 5242880,
+    "actual_entry_shapes": 2,
+    "pointer_arguments": 3,
+    "pre_enqueue_refusals": 40,
+    "sticky_error": true
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r437-q8-compact-scale-preparation",
+  "evidence_sha256": {
+    "intake.py": "fa24fc669b2286a23853833fae65769f8224a4284c7aeb08081ed59a9248d98f",
+    "intake.json": "b2ec25fba2315a8bff21647da006d721a6b86c3bfaaadb65b1d6f64933ba4c3d",
+    "initial-search-error.json": "2987d17866bfdeae9d13bfa660b61a7c58c4fc5c29ad50d2077e33aa24636916",
+    "run.py": "61c503edc3873556b496e6602babe380ec17703369102c9d979b818a22bc1a0b",
+    "commands.json": "66f214e7075885857162ecaeb1704ffd1df7cc1352055f125510e77f4bb1adf8",
+    "audit-ISA.py": "668d25e412010cc7ba6193da10ba2da51222a7b92d43a34759673e885eea53dc",
+    "ISA-audit.json": "fa50c56f35e8fa6c53cd1f8fb6be67436683c1e030c4f36ec8b1eb512ee79ff6",
+    "final-CTest-LastTest.log": "b1d7d3ccfc6fcb2c5d13d95c561cae9ef67b48bceedd2eeaf41e17bf4f1c4810",
+    "thermal-intake/result.json": "70e6838cf40eddf32e5aeb458cdf886f338f1cb44fd79ae3930d49957a15b01b",
+    "thermal-build/result.json": "82aa9cdb9d02ff29d33822f2b9d755ff3e684cb6a269a22cab0a5bbc8bf582ba",
+    "thermal-ctest/result.json": "1dad6d388e0bbf42f69bc0f32f213f4536134314104ec8f11e648243bb74d03d",
+    "thermal-static/result.json": "e234537c7ac8f15511c09c11d74a40cd4e32b7f626cf92013990f7e9c72c5223"
+  },
+  "failures_retained": [
+    "Initial nonexistent q8_vec source glob before actual source resolution; no absence inference",
+    "Initial sandbox CTest8: LSan startup prevented by ptrace; identical escalated tests pass"
+  ],
+  "local_CPU_peak_C": 80.25,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_launch_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "model_or_activation_quantization_changed": false,
+  "new_precision_conversion": false,
+  "original_precision_and_task_quality_assessed": false,
+  "normal_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "report_sha256": "010d3e522a328494086dfa1b119b7de3291ea24d3c106e378f22f88d728f538d",
+  "remaining": [
+    "Full original-operand GPU outputs/FP64/changed-input graphs/actual arguments/loaded image gate",
+    "Matched complete-operator timing for both actual shapes with equal per-arm conditioning",
+    "Shared model caller and PP2048/TG128 corpus-walk/AR confirmation before any normal delivery"
+  ]
+}

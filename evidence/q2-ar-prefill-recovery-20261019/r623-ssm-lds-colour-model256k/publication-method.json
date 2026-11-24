@@ -1,0 +1,9 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/publish-result.py",
+  "source_sha256": "014582efdc8aa971eaff840fdd35b783b90d056b63d199eb4f0d207ffebf3268",
+  "derived_source_sha256": "2b5ebc19a2036ac319148baf57fd1c025dd88a759aff14f84e0514d15657bcf4",
+  "same_complete128_context_and768_sample_publication": true,
+  "numerical_or_performance_method_changed": false,
+  "actual_execution_pending_closed_review": true,
+  "next_deliverable_is_complete_curve_admission_assessment_and_R626": true
+}

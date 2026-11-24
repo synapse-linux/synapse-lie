@@ -1,0 +1,62 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Materialized HC norm/next-injection specialization; automatic gfx1151 ordinary-AR prefill after R102 attribution and R103 confirmation; MTP/native unsupported fallbacks retained",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_hc_state.h\"",
+      "new": "#include \"lie/qwen_hc_state.h\"\n#include \"lie/qwen_hc.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_hc_pair.h\"",
+      "new": "#include \"lie/hip_qwen_hc_pair.h\"\n#include \"lie/hip_qwen_hc.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  void Combine(float* res, const float* gamma, std::uint32_t n_tokens) const;",
+      "new": "  void Combine(float* res, const float* gamma, std::uint32_t n_tokens) const;\n  lie_qwen_hc_projection_request HcProjection(const DeviceMixer& m,\n      float* inject, std::uint32_t rows, bool exact_verify_pair) const;\n  void CombinePrepared(float* res, const float* gamma, std::uint32_t rows,\n      const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket) const;\n  bool HcMixPrepared(const DeviceMixer& m, const float* res, bool normed,\n      float* mixed, float* inject, std::uint32_t rows, std::string* error,\n      bool produce_q8, bool exact_verify_pair,\n      lie_qwen_hc_inject_ticket* ticket) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "void Executor::Combine(float* res, const float* gamma,\n                       std::uint32_t n_tokens) const {\n  const Config& c = config();",
+      "new": "void Executor::Combine(float* res, const float* gamma,\n                       std::uint32_t n_tokens) const {\n  CombinePrepared(res, gamma, n_tokens, nullptr, nullptr);\n}\n\nvoid Executor::CombinePrepared(float* res, const float* gamma,\n                       std::uint32_t n_tokens, const DeviceMixer* next,\n                       lie_qwen_hc_inject_ticket* ticket) const {\n  lie_qwen_hc_inject_clear(ticket);\n  const Config& c = config();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (produce_half &&\n      HcCombineF32Half(res, s_.block_out, s_.inject, hc_state_.inject_parts, gamma,",
+      "new": "  // One adjacent producer/consumer handoff, no retained cross-request state.\n  // Deferred/MoE paths above keep their existing consumers unchanged.\n  if (produce_half && ticket && next && n_tokens == 2048 &&\n      c.hc_low_rank == 320 && hc_state_.inject_parts == 3 &&\n      gamma == next->norm.f32()) {\n    // The selector is never read by scalar decode, short verification, batch\n    // or deferred MoE. Automatic only for the qualified gfx1151 build.\n    static const bool next_inject_enabled = [] {\n      const char* p = std::getenv(\"LIE_QWEN_HC_NEXT_INJECT\");\n#if defined(LIE_HC_NEXT_INJECT_GFX1151) && LIE_HC_NEXT_INJECT_GFX1151\n      return !p || std::strcmp(p, \"1\") == 0;\n#else\n      return p && std::strcmp(p, \"1\") == 0;\n#endif\n    }();\n    if (next_inject_enabled) {\n      const auto request = HcProjection(*next, s_.inject, n_tokens, false);\n      lie_qwen_hc_projection_route route{};\n      if (lie_qwen_hc_projection_route_make(&request, &route) &&\n          route.fused_raw_projection && request.inject.storage_type == 0 &&\n          lie_hip_qwen_hc_combine_next_inject(res, s_.block_out, s_.inject,\n            gamma, s_.xn, norm_half, next->inject.f32(), s_.inject, n_tokens,\n            c.hidden_size, c.hc_count, hc_state_.inject_parts, c.rms_eps, stream_)) {\n        (void)lie_qwen_hc_inject_publish(ticket, res, gamma, s_.xn,\n            next->inject.f32(), s_.inject, n_tokens);\n        publish_half();\n        return;\n      }\n    }\n  }\n  if (produce_half &&\n      HcCombineF32Half(res, s_.block_out, s_.inject, hc_state_.inject_parts, gamma,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool has_inject = !m.inject.empty();\n  const lie_qwen_hc_binding inject_binding = has_inject\n      ? lie_qwen_hc_binding{static_cast<std::uint32_t>(m.inject.type),\n                            m.inject.rows, m.inject.cols}\n      : lie_qwen_hc_binding{};\n  const lie_qwen_hc_projection_request projection_request{\n      n_tokens, static_cast<std::uint32_t>(options_.max_batch),\n      model_->max_half_cols(), c.hidden_size, c.hc_count, c.hc_low_rank,\n      c.HcDim(),\n      {static_cast<std::uint32_t>(m.down.type), m.down.rows, m.down.cols},\n      {static_cast<std::uint32_t>(m.up.type), m.up.rows, m.up.cols},\n      inject_binding,\n      hc_state_.xn_half, MatrixRows(n_tokens), inject != nullptr,\n      has_inject, exact_verify_pair};\n",
+      "new": "  const bool has_inject = !m.inject.empty();\n  const auto projection_request = HcProjection(m, inject, n_tokens, exact_verify_pair);\n  const auto inject_binding = projection_request.inject;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::HcMix(const DeviceMixer& m, const float* res, bool normed,\n                     float* mixed, float* inject, std::uint32_t n_tokens,\n                     std::string* error_msg, bool produce_q8,\n                     bool exact_verify_pair) const {\n  const Config& c = config();",
+      "new": "lie_qwen_hc_projection_request Executor::HcProjection(const DeviceMixer& m,\n    float* inject, std::uint32_t n_tokens, bool exact_verify_pair) const {\n  const Config& c = config();\n  const bool has_inject = !m.inject.empty();\n  const lie_qwen_hc_binding inject_binding = has_inject\n      ? lie_qwen_hc_binding{static_cast<std::uint32_t>(m.inject.type),\n                            m.inject.rows, m.inject.cols}\n      : lie_qwen_hc_binding{};\n  return lie_qwen_hc_projection_request{\n      n_tokens, static_cast<std::uint32_t>(options_.max_batch),\n      model_->max_half_cols(), c.hidden_size, c.hc_count, c.hc_low_rank,\n      c.HcDim(),\n      {static_cast<std::uint32_t>(m.down.type), m.down.rows, m.down.cols},\n      {static_cast<std::uint32_t>(m.up.type), m.up.rows, m.up.cols},\n      inject_binding,\n      hc_state_.xn_half, MatrixRows(n_tokens), inject != nullptr,\n      has_inject, exact_verify_pair};\n}\n\nbool Executor::HcMix(const DeviceMixer& m, const float* res, bool normed,\n                     float* mixed, float* inject, std::uint32_t n_tokens,\n                     std::string* error_msg, bool produce_q8,\n                     bool exact_verify_pair) const {\n  return HcMixPrepared(m, res, normed, mixed, inject, n_tokens, error_msg,\n                      produce_q8, exact_verify_pair, nullptr);\n}\n\nbool Executor::HcMixPrepared(const DeviceMixer& m, const float* res, bool normed,\n                     float* mixed, float* inject, std::uint32_t n_tokens,\n                     std::string* error_msg, bool produce_q8,\n                     bool exact_verify_pair, lie_qwen_hc_inject_ticket* ticket) const {\n  const Config& c = config();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool fused_inject = epilogue_route.fused_inject;",
+      "new": "  const bool reused_inject = lie_qwen_hc_inject_take(ticket, res,\n      m.norm.f32(), s_.xn, has_inject ? m.inject.f32() : nullptr, inject,\n      n_tokens, normed && !consume_deferred && epilogue_route.fused_inject &&\n        epilogue_route.inject_parts == 3 &&\n        (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_RAW_Q8 ||\n         epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_RAW_F16));\n  const bool fused_inject = epilogue_route.fused_inject && !reused_inject;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (epilogue_route.needs_inject_projection) {",
+      "new": "  if (epilogue_route.needs_inject_projection && !reused_inject) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Combine(s_.res, l.hc_ffn.norm.f32(), n);",
+      "new": "    lie_qwen_hc_inject_ticket next_inject{};\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMix(l.hc_ffn, s_.res, true, s_.mixed, s_.inject, n, error_msg,\n               true, speculative && n >= 2 && n <= 8 && MtpVectorExactPair())) return false;",
+      "new": "    if (!HcMixPrepared(l.hc_ffn, s_.res, true, s_.mixed, s_.inject, n, error_msg,\n               true, speculative && n >= 2 && n <= 8 && MtpVectorExactPair(),\n               &next_inject)) return false;"
+    }
+  ]
+}

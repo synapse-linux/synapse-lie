@@ -1,0 +1,43 @@
+[
+  {
+    "label": "build-diagnostic",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+      "--parallel",
+      "2",
+      "--target",
+      "hc-balanced-delivery-diagnostic-plain",
+      "hc-balanced-delivery-diagnostic-sanitized"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest-policy",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+      "--output-on-failure",
+      "-R",
+      "^hc-balanced-delivery-(build-policy|diagnostic-(plain|sanitized)-.*)$",
+      "--timeout",
+      "120"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "patch-check",
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective.patch"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  }
+]

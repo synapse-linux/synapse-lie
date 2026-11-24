@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "original_model_exit": 0,
+  "frozen_case_wrapper_exit": 1,
+  "frozen_independent_review_not_run": true,
+  "frozen_failure_preserved": true,
+  "corrections": [
+    "Offline metadata key uses exact ten-byte C17 prefix, not appended NUL",
+    "Full256byte C17 receipt cross-checked against independent Python",
+    "Model exit0 assessed separately from preserved metadata-check exit1"
+  ],
+  "plan_sha256": "8e75694a4a68c261f6adb5739775d350fd513d90e20946149216a923f02809cd",
+  "original_plan_unchanged": true,
+  "strong_sha256": "a1a10775f253f85db9e7dd8f242d376bb0cea26ffb85c613c3ad7bd897d3ecdc",
+  "release_sha256": "90cc61995f9e13a3cbc538ee60c667d0ce881cc958ac3e5d6b7b92415e72df94",
+  "artifact_hashes_verified": 29,
+  "original_model_frontiers": 128,
+  "quality_assessed": false,
+  "new_GPU_work": false,
+  "corrected_inspector_sha256": "3e8c9d9133c189a8038d06656c6b5354d172bc1fa5fee1df5d02bf3f5e98b896",
+  "corrected_reviewer_sha256": "e7a0f704055d84b8fba3f28bdcb52d0a5b50caec35eb4b0781e85763ac718dbc",
+  "CPU_format_proof_sha256": "b0482f8b0be853f9d4c30745c36ac7380166d87381b99064ba719ea2077c200b",
+  "PP_tps": 1209.1552988922833,
+  "AR_tps": 25.573824874005126,
+  "normal_reuse_still_pending": true,
+  "source_model_unchanged": true,
+  "normal_source_commit": "a7b1931d1",
+  "raw_evidence": "evidence/q2-ar-prefill-recovery-20261019/r312-normal-row-storage-model256k",
+  "CPU_format_proof": {
+    "passed": true,
+    "GPU_used": false,
+    "model_access": false,
+    "actual_C17_source_cross_checked": true,
+    "full_receipt_cases": [
+      {
+        "key": "rows-4cbb051c07c27cc13469481db3a3cb4df02a60564573a920c1aa16f15825a9ab",
+        "receipt_sha256": "19b4b738aa95f8cdee3c7081377a7aebcad6e30a8372d9400bc578345fde88da",
+        "full256byte_comparison": true
+      },
+      {
+        "key": "rows-4909f554e7da436d04f20e58b9191c3cdc805fcee18c5dae8130278271d7f901",
+        "receipt_sha256": "655d203d3885be93c6a3812a007aa0cf3c23612c17fc2b08bdee512be150e79b",
+        "full256byte_comparison": true
+      },
+      {
+        "key": "rows-1f5b93d17dd7424849a004722c8d515e86cbd79be2e117702128b343d7d07e1e",
+        "receipt_sha256": "e1af75b677e740a145c7efce3c8924ea29d4af0da812b5578ce563756bf6f370",
+        "full256byte_comparison": true
+      }
+    ],
+    "old_checker_reproduced_as_wrong": true,
+    "actual_key": "rows-4cbb051c07c27cc13469481db3a3cb4df02a60564573a920c1aa16f15825a9ab",
+    "source_sha256": {
+      "src/row_backing.c": "9130c37bc04147819c9c1534a8824d81cc942d7f075776dea8623690e1ad3d28",
+      "src/artifact_sha256.c": "c5c947147fc8d324833b46240c0ee2b2744c8b63f7bde738a39f0e8f2e8c739a",
+      "evidence/q2-ar-prefill-recovery-20261019/r312-normal-row-storage-model256k/post-run-recovery/receipt-format.c": "f6a7391d3282b77fbf4cdacdc0de9cbd68cfa6075c5a4fa85bdc7b8817316424",
+      "evidence/q2-ar-prefill-recovery-20261019/r312-normal-row-storage-model256k/post-run-recovery/storage-inspect-corrected.py": "3e8c9d9133c189a8038d06656c6b5354d172bc1fa5fee1df5d02bf3f5e98b896"
+    }
+  },
+  "creation_policy": {
+    "automatic_storage_selected": true,
+    "records": [
+      {
+        "status": 0,
+        "selected": 1,
+        "reused": 0,
+        "bytes": 102400491520,
+        "copy_ns": 42073808918,
+        "verify_ns": 18683210770,
+        "scratch_bytes": 2100768,
+        "reader_status": 0,
+        "close_status": 0
+      }
+    ],
+    "normal_reader_unchanged": true,
+    "storage": {
+      "copy_ownership_lock_available": true,
+      "data_stat": {
+        "bytes": 102400491520,
+        "ctime_ns": 1792851490679483372,
+        "device": 52,
+        "inode": 5295202,
+        "mtime_ns": 1792851471981120762
+      },
+      "passed": true,
+      "path": "/home/paperboy/.cache/synapse-lie/encoded-rows-v1/rows-4cbb051c07c27cc13469481db3a3cb4df02a60564573a920c1aa16f15825a9ab",
+      "receipt_sha256": "efa1d5c6e29002049ec3422e68164d191e65c49e524f7219e677367d2f351219",
+      "source_bytes": 102400491520,
+      "source_offset": 44806635520,
+      "source_stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      },
+      "unencoded_coverage_bytes": 102400491520
+    }
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "schema": "lie.mini.task-decision-histories.v1",
+  "fixed_histories": {
+    "earlier": {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "tasks": [
+        {
+          "task": "configure-git-webserver",
+          "turns": 10,
+          "totals": {
+            "draws": 5120,
+            "different_row": 39,
+            "earlier_active": 50,
+            "selected_active": 11,
+            "different_emitted": 39
+          },
+          "channels": {
+            "reasoning": {
+              "draws": 1587,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "reasoning_close": {
+              "draws": 10,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "answer": {
+              "draws": 3513,
+              "different_row": 39,
+              "earlier_active": 50,
+              "selected_active": 11,
+              "different_emitted": 39
+            },
+            "terminal": {
+              "draws": 10,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            }
+          },
+          "affected_turns": [
+            {
+              "turn": 1,
+              "row_changes": 3,
+              "first_row_change": 543,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 3,
+              "row_changes": 7,
+              "first_row_change": 464,
+              "emitted_changes": 7
+            },
+            {
+              "turn": 4,
+              "row_changes": 3,
+              "first_row_change": 474,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 6,
+              "row_changes": 6,
+              "first_row_change": 274,
+              "emitted_changes": 6
+            },
+            {
+              "turn": 7,
+              "row_changes": 3,
+              "first_row_change": 384,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 8,
+              "row_changes": 11,
+              "first_row_change": 538,
+              "emitted_changes": 11
+            },
+            {
+              "turn": 9,
+              "row_changes": 6,
+              "first_row_change": 299,
+              "emitted_changes": 6
+            }
+          ],
+          "unclosed_reasoning_turns": [],
+          "decisions": [
+            {
+              "span": "observes-account",
+              "turn": 2,
+              "first": 47,
+              "last": 48,
+              "draws_in_turn": 371,
+              "active_rows_in_turn": 0,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 0
+            }
+          ]
+        },
+        {
+          "task": "mteb-retrieve",
+          "turns": 20,
+          "totals": {
+            "draws": 8609,
+            "different_row": 12,
+            "earlier_active": 12,
+            "selected_active": 0,
+            "different_emitted": 6
+          },
+          "channels": {
+            "reasoning": {
+              "draws": 4190,
+              "different_row": 4,
+              "earlier_active": 4,
+              "selected_active": 0,
+              "different_emitted": 2
+            },
+            "reasoning_close": {
+              "draws": 19,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "answer": {
+              "draws": 4380,
+              "different_row": 8,
+              "earlier_active": 8,
+              "selected_active": 0,
+              "different_emitted": 4
+            },
+            "terminal": {
+              "draws": 20,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            }
+          },
+          "affected_turns": [
+            {
+              "turn": 3,
+              "row_changes": 3,
+              "first_row_change": 79,
+              "emitted_changes": 1
+            },
+            {
+              "turn": 5,
+              "row_changes": 2,
+              "first_row_change": 556,
+              "emitted_changes": 1
+            },
+            {
+              "turn": 11,
+              "row_changes": 3,
+              "first_row_change": 83,
+              "emitted_changes": 2
+            },
+            {
+              "turn": 12,
+              "row_changes": 2,
+              "first_row_change": 467,
+              "emitted_changes": 1
+            },
+            {
+              "turn": 16,
+              "row_changes": 2,
+              "first_row_change": 1016,
+              "emitted_changes": 1
+            }
+          ],
+          "unclosed_reasoning_turns": [
+            4
+          ],
+          "decisions": [
+            {
+              "span": "written-role",
+              "turn": 16,
+              "first": 946,
+              "last": 952,
+              "draws_in_turn": 1173,
+              "active_rows_in_turn": 2,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 2
+            }
+          ]
+        }
+      ]
+    },
+    "selected": {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "tasks": [
+        {
+          "task": "configure-git-webserver",
+          "turns": 14,
+          "totals": {
+            "draws": 3610,
+            "different_row": 13,
+            "earlier_active": 17,
+            "selected_active": 4,
+            "different_emitted": 12
+          },
+          "channels": {
+            "reasoning": {
+              "draws": 1436,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "reasoning_close": {
+              "draws": 14,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "answer": {
+              "draws": 2146,
+              "different_row": 13,
+              "earlier_active": 17,
+              "selected_active": 4,
+              "different_emitted": 12
+            },
+            "terminal": {
+              "draws": 14,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            }
+          },
+          "affected_turns": [
+            {
+              "turn": 2,
+              "row_changes": 3,
+              "first_row_change": 60,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 10,
+              "row_changes": 10,
+              "first_row_change": 463,
+              "emitted_changes": 9
+            }
+          ],
+          "unclosed_reasoning_turns": [],
+          "decisions": [
+            {
+              "span": "interprets-login",
+              "turn": 1,
+              "first": 283,
+              "last": 284,
+              "draws_in_turn": 561,
+              "active_rows_in_turn": 0,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 0
+            }
+          ]
+        },
+        {
+          "task": "mteb-retrieve",
+          "turns": 25,
+          "totals": {
+            "draws": 17148,
+            "different_row": 28,
+            "earlier_active": 32,
+            "selected_active": 4,
+            "different_emitted": 21
+          },
+          "channels": {
+            "reasoning": {
+              "draws": 11051,
+              "different_row": 6,
+              "earlier_active": 7,
+              "selected_active": 1,
+              "different_emitted": 4
+            },
+            "reasoning_close": {
+              "draws": 25,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            },
+            "answer": {
+              "draws": 6047,
+              "different_row": 22,
+              "earlier_active": 25,
+              "selected_active": 3,
+              "different_emitted": 17
+            },
+            "terminal": {
+              "draws": 25,
+              "different_row": 0,
+              "earlier_active": 0,
+              "selected_active": 0,
+              "different_emitted": 0
+            }
+          },
+          "affected_turns": [
+            {
+              "turn": 1,
+              "row_changes": 3,
+              "first_row_change": 386,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 2,
+              "row_changes": 3,
+              "first_row_change": 641,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 6,
+              "row_changes": 3,
+              "first_row_change": 590,
+              "emitted_changes": 2
+            },
+            {
+              "turn": 10,
+              "row_changes": 5,
+              "first_row_change": 17,
+              "emitted_changes": 5
+            },
+            {
+              "turn": 15,
+              "row_changes": 2,
+              "first_row_change": 423,
+              "emitted_changes": 2
+            },
+            {
+              "turn": 17,
+              "row_changes": 5,
+              "first_row_change": 572,
+              "emitted_changes": 2
+            },
+            {
+              "turn": 19,
+              "row_changes": 4,
+              "first_row_change": 552,
+              "emitted_changes": 3
+            },
+            {
+              "turn": 21,
+              "row_changes": 1,
+              "first_row_change": 157,
+              "emitted_changes": 0
+            },
+            {
+              "turn": 22,
+              "row_changes": 2,
+              "first_row_change": 96,
+              "emitted_changes": 1
+            }
+          ],
+          "unclosed_reasoning_turns": [],
+          "decisions": [
+            {
+              "span": "default-ranking",
+              "turn": 19,
+              "first": 366,
+              "last": 367,
+              "draws_in_turn": 653,
+              "active_rows_in_turn": 4,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 4
+            },
+            {
+              "span": "role-ranking",
+              "turn": 19,
+              "first": 395,
+              "last": 401,
+              "draws_in_turn": 653,
+              "active_rows_in_turn": 4,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 4
+            },
+            {
+              "span": "written-default",
+              "turn": 23,
+              "first": 1807,
+              "last": 1808,
+              "draws_in_turn": 1938,
+              "active_rows_in_turn": 0,
+              "active_rows_through_span": 0,
+              "changed_rows_before_span": 0,
+              "changed_emitted_before_span": 0,
+              "changed_rows_after_span": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "includes_terminal_draw": true,
+  "new_inference": false,
+  "records_counterfactual_probabilities": false
+}

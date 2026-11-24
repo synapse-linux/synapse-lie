@@ -1,0 +1,7 @@
+[1/7] Building C object CMakeFiles/hc-register-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[2/7] Building C object CMakeFiles/hc-register-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[3/7] Building C object CMakeFiles/hc-register-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[4/7] Linking C executable hc-register-binding-normal
+[5/7] Linking C executable hc-register-map-sanitized
+[6/7] Building C object CMakeFiles/hc-register-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[7/7] Linking C executable hc-register-binding-sanitized

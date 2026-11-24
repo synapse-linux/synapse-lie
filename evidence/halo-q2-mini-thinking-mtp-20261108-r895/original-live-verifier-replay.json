@@ -1,0 +1,146 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "e4eaa08e0bc5a1490e40c66c433b03af5e040f853aadfb50ec41a365f6eefc0d",
+  "classifier_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+  "sent_source_sha256": "1d583dfb21d8f95360da11d287e826f73b117446efe55dd1b169772fc281639c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "observation": {
+    "observed_at": "2026-11-08T12:07:53.365143+00:00",
+    "classifier_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "actual_plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "tasks": [
+      {
+        "task": "sqlite-with-gcov",
+        "native_receipt_sha256": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+        "script_sha256": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+        "stdout_sha256": "711bed3773dfaee56b55c7e18861f6139d7e1f8359feb119d6ce4ad9771f5867",
+        "CTRF_sha256": null,
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+        "comparison_eligible": false,
+        "infrastructure_failure_observed": true,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": true,
+          "public_archive_download_failed": true,
+          "installed_uv_environment_missing": true,
+          "uvx_command_not_found": true,
+          "pytest_session_header_observed": false,
+          "CTRF_present": false,
+          "verifier_bootstrap_failure_observed": true
+        },
+        "native_CTRF_summary": null
+      },
+      {
+        "task": "sparql-university",
+        "native_receipt_sha256": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+        "script_sha256": "45902b57bd0f1dd6959216bc9943ab27bb349edc7ff557035a1ecc8732e4cc6b",
+        "stdout_sha256": "ab140bb4d5f174e5926d8dd1b034fb82e42ae4d084e428ffcd5d8465cabb17d8",
+        "CTRF_sha256": null,
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+        "comparison_eligible": false,
+        "infrastructure_failure_observed": true,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": true,
+          "public_archive_download_failed": true,
+          "installed_uv_environment_missing": true,
+          "uvx_command_not_found": true,
+          "pytest_session_header_observed": false,
+          "CTRF_present": false,
+          "verifier_bootstrap_failure_observed": true
+        },
+        "native_CTRF_summary": null
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "native_receipt_sha256": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+        "script_sha256": "005f980332355e2fe143d4ff4aac11828adf070594bbe7055399c238f06953ca",
+        "stdout_sha256": "99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588",
+        "CTRF_sha256": null,
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+        "comparison_eligible": false,
+        "infrastructure_failure_observed": true,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": true,
+          "public_archive_download_failed": true,
+          "installed_uv_environment_missing": true,
+          "uvx_command_not_found": true,
+          "pytest_session_header_observed": false,
+          "CTRF_present": false,
+          "verifier_bootstrap_failure_observed": true
+        },
+        "native_CTRF_summary": null
+      },
+      {
+        "task": "configure-git-webserver",
+        "native_receipt_sha256": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+        "script_sha256": "afafc3ffdaf911f7a93003c0746f217188099c174e5d3eb7dada17133df15895",
+        "stdout_sha256": "48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b",
+        "CTRF_sha256": null,
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+        "comparison_eligible": false,
+        "infrastructure_failure_observed": true,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": true,
+          "public_archive_download_failed": true,
+          "installed_uv_environment_missing": true,
+          "uvx_command_not_found": true,
+          "pytest_session_header_observed": false,
+          "CTRF_present": false,
+          "verifier_bootstrap_failure_observed": true
+        },
+        "native_CTRF_summary": null
+      },
+      {
+        "task": "extract-elf",
+        "native_receipt_sha256": "2cd4d3900e99568b838a8d2e5d6ab61ea57e63a2c1c902cf20573964410beceb",
+        "script_sha256": "84ee50194effb4c72b9cbd0306cccaf0f855f3634227cd8359928722a53bbdaf",
+        "stdout_sha256": "b60f120e60d598acbb9532199d225b160a8760e5f7b58a3f03fa9466d781712e",
+        "CTRF_sha256": "0d6043626929b0226821a6ec51b602b218a6f5297ecbbd6ca58182ff4f4d5bbf",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "NATIVE_VERIFIER_REPORT",
+        "comparison_eligible": true,
+        "infrastructure_failure_observed": false,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": false,
+          "public_archive_download_failed": false,
+          "installed_uv_environment_missing": false,
+          "uvx_command_not_found": false,
+          "pytest_session_header_observed": true,
+          "CTRF_present": true,
+          "verifier_bootstrap_failure_observed": false
+        },
+        "native_CTRF_summary": {
+          "tests": 2,
+          "passed": 1,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        }
+      }
+    ],
+    "timing_or_quality_gain_claimed": false,
+    "live_read_is_not_final_collection": true,
+    "native_rewards_unchanged": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "harness_or_runtime_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false
+  }
+}

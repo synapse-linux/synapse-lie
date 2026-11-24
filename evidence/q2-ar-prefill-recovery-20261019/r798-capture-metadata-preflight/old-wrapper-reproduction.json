@@ -1,0 +1,12 @@
+{
+  "actual_exit_code": -6,
+  "stdout": "",
+  "stderr": "Owned host fixture directory: /tmp/lie-loaded-image-test-EENsG3\nLoaded-image qualification failed: Cannot read expected code image\ninitial-host-check: tools/qualification/test-loaded-hip-code.cpp:167: int main(): Assertion `extension_queries==queries_before' failed.\n",
+  "old_wrapper_defect_reproduced": true,
+  "real_GPU_API": false,
+  "real_HSA_loader": false,
+  "source_sha256": {
+    "initial-capture-loaded-main.cpp": "ee54d9171128dedf5946964053ba75546a94f81f0ec2cc791689115c007ee08f",
+    "initial-test-loaded-hip-code.cpp": "166524bfc14a8b2e9fde0829a3290374b9c602b6d25bbd5726d716cda7bd8870"
+  }
+}

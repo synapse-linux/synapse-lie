@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-24.stderr",
+  "sha256": "e6b96713d431665894be48542e261282437a308c71f8f8d59e762c82ce845ab4",
+  "utf8": "ssh: connect to host 192.168.5.157 port 22: Connection timed out\r\n",
+  "unchanged_frozen_source": true
+}

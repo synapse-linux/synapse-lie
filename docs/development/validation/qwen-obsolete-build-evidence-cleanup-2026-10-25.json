@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.obsolete-build-evidence-cleanup-summary.v1",
+  "date": "2026-10-25",
+  "completed": true,
+  "scope": "Generated build/evidence transport archives in refactor-core-integration only",
+  "removed_archives": 279,
+  "removed_logical_bytes": 11700196353,
+  "removed_allocated_bytes_reported_by_stat": 11700768768,
+  "retired_build_archives": 3,
+  "superseded_partial_transfers": 3,
+  "retained_payload_files_verified_after_cleanup": 14761,
+  "archive_member_SHA256_checked_before_removal": true,
+  "retained_payload_identity_check_after_removal": true,
+  "result_and_failure_metadata_retained": true,
+  "initial_free_bytes": 3764822016,
+  "final_observed_free_bytes": 21374828544,
+  "free_space_note": "Observed free-space difference includes Btrfs delayed accounting and concurrent filesystem activity; removed file bytes are reported separately.",
+  "build_directory_empty_before_cleanup": true,
+  "protected_preexisting_status": [
+    {
+      "path": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+      "exists_before_cleanup": false
+    },
+    {
+      "path": "build/q2-hc-q8-register-even-normal-r361/synapse-lie-bench",
+      "exists_before_cleanup": false
+    },
+    {
+      "path": "build/q2-hc-half-only-model-r370/synapse-lie-bench",
+      "exists_before_cleanup": false
+    }
+  ],
+  "protected_missing_artifacts_removed_by_this_cleanup": false,
+  "R371_frozen": false,
+  "R371_GPU_started": false,
+  "sources_modified": false,
+  "other_worktrees_modified": false,
+  "GPU_used": false,
+  "evidence_directory": "evidence/maintenance/build-evidence-cleanup-20261025-r1",
+  "sha256": {
+    "cleanup.py": "b4be3c8bc0b5ab7e1b7dba365a17f3376a2affdc155a19ab667d7a0e3c7f297c",
+    "finish.py": "8558b9f3eefcec0e0a12252e5d8bf8c7085b4c43d1d68cb734f75520600e568e",
+    "inventory.json": "e7965be81860a46c089f3cd42e524eaf54dc4c17a5793aefaac547417d0ac11d",
+    "result.json": "6d66b31affd714485fb8c957a19bc3e72975bce0852e8a0b9f65072402c50c55",
+    "supplement.json": "17c7bdaed197e2a07f1ee1ed9d153fb856005e03b7da5e43863e9b489db0a5fc"
+  },
+  "next_before_R371": "Restore or rebuild and hash-verify missing local R361/R370 artifacts and dependencies before freezing or admitting R371."
+}

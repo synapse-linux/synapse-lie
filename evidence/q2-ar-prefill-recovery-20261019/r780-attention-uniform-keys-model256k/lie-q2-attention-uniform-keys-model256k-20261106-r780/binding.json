@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all39_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "static_shared_call_chain_bound": true,
+  "host_call_chain_evidence": "Exact R757executor/archive preservation,shared C17phase/view tests,three actual linked clients and actual saved-object-address interception. Actual model execution pending.",
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "53e284fda541062728234cf8fd74e2adf76922c5ef794c3429adafad9071345f",
+  "binary_sha256": "dd1b3849e47daea5238ea4ce0988486c8c5c8b983a6b21cfde860b04f45061e7",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_attention_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_attention_kernel": "void lie::qwen_hip::attention::WmmaTaggedUniformKeysKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_dense_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_early_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_early_kernel": "void lie::qwen_hip::attention::WmmaTaggedUniformKeysKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "candidate": {
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+    },
+    "parent": {
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+    }
+  },
+  "actual_model_launch_verified": false,
+  "model_performance_assessed": false
+}

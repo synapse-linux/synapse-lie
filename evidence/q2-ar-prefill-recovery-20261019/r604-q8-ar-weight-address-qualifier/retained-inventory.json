@@ -1,0 +1,289 @@
+{
+  "small_files": [
+    {
+      "path": "CPU-raw-protocol.json",
+      "bytes": 647,
+      "sha256": "361b33b640ff31d38e44c46725fff03563ad79d7d254dcb444a88c18074d9106"
+    },
+    {
+      "path": "CTest-corrected-thermal/command.log",
+      "bytes": 671,
+      "sha256": "e4ac38242f5984f9fe6bc313aeeeed809ffdf25442a0a2d57c336132968c8489"
+    },
+    {
+      "path": "CTest-corrected-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "716de98a64b4050f6aeb603e6f32a97429a115d0f17441217aa8e1a73fff7ca0"
+    },
+    {
+      "path": "CTest-corrected-thermal/result.json",
+      "bytes": 468,
+      "sha256": "1e19a6c0e86110b63faf33685ed36d0979af5d2918a475bbc58a3b95673b67e9"
+    },
+    {
+      "path": "CTest-corrected-thermal/temperatures.jsonl",
+      "bytes": 2438,
+      "sha256": "c186e8409f12d042b6daff4ae835f9a3fd4e688b64715f75c579847e54b6f98e"
+    },
+    {
+      "path": "CTest-thermal/command.log",
+      "bytes": 1098,
+      "sha256": "191a645a89ac536386ebcdfe0e13ae25d84c970b24a26fd6d6e716d57bb0f179"
+    },
+    {
+      "path": "CTest-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "716de98a64b4050f6aeb603e6f32a97429a115d0f17441217aa8e1a73fff7ca0"
+    },
+    {
+      "path": "CTest-thermal/result.json",
+      "bytes": 466,
+      "sha256": "11feb16297f4b4e08dac8a3b877579b860af88fb6e2326f92a4d65d4877b71f5"
+    },
+    {
+      "path": "CTest-thermal/temperatures.jsonl",
+      "bytes": 3650,
+      "sha256": "d4dee691f4a0deb154dde8f6c169ce333df4c4043dd040031d8a0882f4c53ddb"
+    },
+    {
+      "path": "actual-CTest.log",
+      "bytes": 3947,
+      "sha256": "78c20b2acbcfcef240f6bb21d00b0ede28fbe827211b6e346b3b42ac49662537"
+    },
+    {
+      "path": "audit-thermal/command.log",
+      "bytes": 116,
+      "sha256": "f44f6e41998f6e385650d718d9e392b5a5cadc49853db0b4cc90dbd8b00b527a"
+    },
+    {
+      "path": "audit-thermal/plan.json",
+      "bytes": 945,
+      "sha256": "e5f6c08c905e08b594222c40c28a86ad5638d1d1b62cb3b27d8c521ddf8bf480"
+    },
+    {
+      "path": "audit-thermal/result.json",
+      "bytes": 439,
+      "sha256": "0bc94950709a18aa052fe5baf049a13780fbc56da2588dee448f95f8b98df9ce"
+    },
+    {
+      "path": "audit-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "sha256": "83706049401689929a27dc4f5700b84dbba0a031bea2eae0dbd4ad640126788d"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 4887,
+      "sha256": "70d4b4964df48f925507fb1d286937887041d1955d145d701f8256d3a49a1553"
+    },
+    {
+      "path": "build-0.log",
+      "bytes": 971,
+      "sha256": "9a9409483cc18686d294d5acabed688c91e81e1969d8251c60100385a5747df9"
+    },
+    {
+      "path": "build-1.log",
+      "bytes": 940,
+      "sha256": "7865d1097ae20367e58ca6145344f0dd85433dc32a67494b9cc9f1aad2dba1f6"
+    },
+    {
+      "path": "build-commands.json",
+      "bytes": 1469,
+      "sha256": "3bd5e32f192a5c48a2e340846216629bf15a2deebeda14935fee0bd731fc2e3c"
+    },
+    {
+      "path": "build-result.json",
+      "bytes": 4967,
+      "sha256": "5cd033067b2393bdbc8d1f917f8c5f2f0370d7ee4bafefe40bfac792018eecf6"
+    },
+    {
+      "path": "build-thermal/command.log",
+      "bytes": 129,
+      "sha256": "578dbf43af5578fa1b86bf22f174dbf6837492eb2f8db2b87cf5a50936bf3958"
+    },
+    {
+      "path": "build-thermal/plan.json",
+      "bytes": 946,
+      "sha256": "45c34763e92217bc12e4d5d6aca82711ae1d0f9212f212c8be193a739a97faed"
+    },
+    {
+      "path": "build-thermal/result.json",
+      "bytes": 437,
+      "sha256": "3f1220900603798b82616430b09ccb21f7fa7f925f3093768b1a4a4c754f78cb"
+    },
+    {
+      "path": "build-thermal/temperatures.jsonl",
+      "bytes": 3650,
+      "sha256": "4394b0a93e321aa00e73557bfd7157baca8dc8bad600cf53f18f797b0f35098e"
+    },
+    {
+      "path": "build.py",
+      "bytes": 1525,
+      "sha256": "38b8e52c3c899768cf35e509f761bdaab622d11b4178aa3c043b0e19a371feb2"
+    },
+    {
+      "path": "capture-build-thermal/command.log",
+      "bytes": 129,
+      "sha256": "578dbf43af5578fa1b86bf22f174dbf6837492eb2f8db2b87cf5a50936bf3958"
+    },
+    {
+      "path": "capture-build-thermal/plan.json",
+      "bytes": 945,
+      "sha256": "7d91dc663a73bbd6f726c1904476258202623093f52248cd5057d8f9624f18b5"
+    },
+    {
+      "path": "capture-build-thermal/result.json",
+      "bytes": 440,
+      "sha256": "4e83af6e5022c2bde9b4118c06ebf5aca51c97d732c2ed52dd1030ff004efcd6"
+    },
+    {
+      "path": "capture-build-thermal/temperatures.jsonl",
+      "bytes": 3042,
+      "sha256": "bda1de4fb340312019ee5c4759378632bc10a37d6541b43229ea591a96c784ea"
+    },
+    {
+      "path": "check-raw-protocol.py",
+      "bytes": 2992,
+      "sha256": "a02e7473abfa4734e7ebdaaefd60b3aac7a783937fa6a0d7917322d6d90ae6f7"
+    },
+    {
+      "path": "initial-build.py",
+      "bytes": 1485,
+      "sha256": "4b887b8ed3b9b3196bd8a876d600f246d2005970b7442965d6b0a31b868c8165"
+    },
+    {
+      "path": "initial-check-raw-protocol.py",
+      "bytes": 2991,
+      "sha256": "bede4217632c236f87584e01ef683f22dc188ac61aa32c96b9282eefaa17a59a"
+    },
+    {
+      "path": "lie-q8-ar-weight-address-qualify-build-info.json",
+      "bytes": 270,
+      "sha256": "e444758f159b1149bf4db5b5b4f1636a814a6ab01eb46f30c7db2a127b69f06e"
+    },
+    {
+      "path": "lie-q8-ar-weight-raw-build-info.json",
+      "bytes": 158,
+      "sha256": "fd7cd80e86209f802cf182036515b99d253e10fcb49cce08c773836aaca5a40c"
+    },
+    {
+      "path": "protocol-corrected-thermal/command.log",
+      "bytes": 575,
+      "sha256": "fba5bb894f504b1ad6f845def6af9c397033980078c2b4a56539fd6cb138e6b2"
+    },
+    {
+      "path": "protocol-corrected-thermal/plan.json",
+      "bytes": 958,
+      "sha256": "48ab02fa33e93924653fd08338891468976701418410f28789d11f1c61a1385b"
+    },
+    {
+      "path": "protocol-corrected-thermal/result.json",
+      "bytes": 451,
+      "sha256": "874ef3cff1d28c36a8af3211ad7baaab3e8d7646e3eee2d5d0da50e3af7756c2"
+    },
+    {
+      "path": "protocol-corrected-thermal/temperatures.jsonl",
+      "bytes": 3649,
+      "sha256": "96c4381e0c683de07312c17e476306ed7eb470aaa07356520aae4ac11582615d"
+    },
+    {
+      "path": "protocol-thermal/command.log",
+      "bytes": 352,
+      "sha256": "dad0565385608d3516b63334833c09ab5389a70661225604eb7d467670f97f7a"
+    },
+    {
+      "path": "protocol-thermal/plan.json",
+      "bytes": 958,
+      "sha256": "48ab02fa33e93924653fd08338891468976701418410f28789d11f1c61a1385b"
+    },
+    {
+      "path": "protocol-thermal/result.json",
+      "bytes": 453,
+      "sha256": "1432288433424e520b3137e9956941b5d9546ae5abd38444bac18d8e6d810b13"
+    },
+    {
+      "path": "protocol-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "07901c0809c922858806f53b2b569aac48780a27349fab043eb40477a3b80a47"
+    },
+    {
+      "path": "python-configure-thermal/command.log",
+      "bytes": 129,
+      "sha256": "578dbf43af5578fa1b86bf22f174dbf6837492eb2f8db2b87cf5a50936bf3958"
+    },
+    {
+      "path": "python-configure-thermal/plan.json",
+      "bytes": 945,
+      "sha256": "7d91dc663a73bbd6f726c1904476258202623093f52248cd5057d8f9624f18b5"
+    },
+    {
+      "path": "python-configure-thermal/result.json",
+      "bytes": 440,
+      "sha256": "aa5d21ab478ce38a740bf1d505ca2de2fff4e23339fa1c841a6b2463c6e7f98a"
+    },
+    {
+      "path": "python-configure-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "175852f5ae4882427ce1aa8da6b484ecad5b98a45f75fcca80ddc5a5eb2e3946"
+    },
+    {
+      "path": "rebuild-thermal/command.log",
+      "bytes": 129,
+      "sha256": "578dbf43af5578fa1b86bf22f174dbf6837492eb2f8db2b87cf5a50936bf3958"
+    },
+    {
+      "path": "rebuild-thermal/plan.json",
+      "bytes": 946,
+      "sha256": "45c34763e92217bc12e4d5d6aca82711ae1d0f9212f212c8be193a739a97faed"
+    },
+    {
+      "path": "rebuild-thermal/result.json",
+      "bytes": 438,
+      "sha256": "51099093219be5b16e1cf28613f160a5c15daa01088408dd4b3db01aee887fd5"
+    },
+    {
+      "path": "rebuild-thermal/temperatures.jsonl",
+      "bytes": 2440,
+      "sha256": "d908189393adae57560932399812d769a2fa201f77816a5d64aecac1a38f992b"
+    }
+  ],
+  "large_local_artifacts": [
+    {
+      "path": "CPU-only-bad-magic.gz",
+      "bytes": 47,
+      "sha256": "c7590566ca2c151623013280790d0f00e4899a1aeb14a6a9a99eca274b366a1a"
+    },
+    {
+      "path": "CPU-only-raw-archive.bin.gz",
+      "bytes": 370598840,
+      "sha256": "f9e3b2ffc28ecac1fac4238b4dfc6292d06b3854c6d58003fdd9410703473385"
+    },
+    {
+      "path": "CPU-only-short-header.gz",
+      "bytes": 52,
+      "sha256": "34a23aace74c81f2fe7c68736d771bc585946abd206356142b919891812c15ed"
+    },
+    {
+      "path": "CPU-only-wrong-count.gz",
+      "bytes": 73,
+      "sha256": "f010d2c1c1d6f3047f9813a54f91a91f4f32e3264902de5c6904f8446cbc7422"
+    },
+    {
+      "path": "CPU-only-wrong-ordinal.gz",
+      "bytes": 76,
+      "sha256": "9168fe482a9a22c282952c4ee364baa3fcc526f0e9b21df0ceb3d56e608700cf"
+    },
+    {
+      "path": "lie-q8-ar-weight-address-qualify-images/co00.hsaco",
+      "bytes": 1254896,
+      "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab"
+    },
+    {
+      "path": "lie-q8-ar-weight-raw-images/co00.hsaco",
+      "bytes": 4552,
+      "sha256": "7993e493a3aceb83f721d460f4cd817349df643204314a47b6ac413cc534b757"
+    }
+  ],
+  "exact_raw_transports": [],
+  "remote_raw_arrays": "CPU synthetic archive remains local;not GPU evidence",
+  "no_artifact_bytes_deleted_or_modified": true
+}

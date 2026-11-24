@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "inherited_sources": [
+    {
+      "source": "Aristo94/GSQHalo.cpp",
+      "pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+      "file": "ggml/src/ggml-cuda/mmb.cu",
+      "boundary": "Existing HC fragment loaders and two ordered K16 chains; full ggml MIT notice remains in included hc_down_f16.hip."
+    },
+    {
+      "source": "gufo-org/gufo",
+      "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "boundary": "Existing scalar SiLU and F32-to-F16 publication helpers; inherited notices retained."
+    }
+  ],
+  "local_parent_commit": "a065804db",
+  "reference_file": "kernels/hip/qwen_flash/hc_down_f16.hip",
+  "reference_function": "HcDownSiluHalfKernel<64,32,16,16,256,1>",
+  "candidate_file": "kernels/hip/qwen_flash/hc_down_fixed_surface.hip",
+  "candidate_function": "HcDownFixedSurfaceKernel",
+  "shared_body": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+  "axis": "Bind six already-fixed caller scalars; retain four original pointers, original arithmetic/transport/outputs and all native stage barriers.",
+  "scope": "Private gfx1151 original-F16 HC ordinary-prefill numerical shape2048x320x10240 only; model semantic gate and integration still required.",
+  "format_differences": "None; original F16 operands, native F32 accumulation/SiLU and F32 plus RN-F16 outputs.",
+  "actual_model_caller_integrated": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "default_enabled": false,
+  "preparation_receipt": "docs/development/validation/qwen-hc-fixed-surface-preparation-2026-10-27.json",
+  "qualifier_preparation_receipt": "docs/development/validation/qwen-hc-fixed-surface-qualifier-2026-10-27.json",
+  "future_grant": false
+}

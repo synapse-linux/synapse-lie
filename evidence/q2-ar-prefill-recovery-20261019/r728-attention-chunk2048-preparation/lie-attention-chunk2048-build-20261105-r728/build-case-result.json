@@ -1,0 +1,12 @@
+{
+  "actual_exit_code": 1,
+  "timed_out": false,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/build-chunk.py"
+  ],
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

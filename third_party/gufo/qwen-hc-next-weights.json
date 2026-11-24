@@ -1,0 +1,41 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-moe-issue-fence.json",
+    "third_party/gufo/qwen-hc-moe-next.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "reference_function": "HcMoeHalfIssueFenceKernel",
+  "candidate_function": "HcMoeNextWeightsBufferKernel",
+  "canonical_body": "kernels/hip/qwen_flash/hc_moe_half_body.inc",
+  "canonical_body_sha256": "a2e2e9f564e245111880a663e86c9d83b8da1da4f16554090041bc9c2f5b77c2",
+  "private_composition": "Only add typed resource and replace coefficient Load4; reverse projection exact.",
+  "arithmetic": "Original F32 coefficient values and arithmetic source, F16 result remains existing contract; no new precision conversion or quantization.",
+  "source_sha256": {
+    "tools/qualification/hc-next-weights-address.h": "7126e312998e018946320601b8a2e338544819b6f1546882296cb81428828992",
+    "tools/qualification/hc-next-weights-buffer.hpp": "6290d5fb8858f375305c942d5eccda6b2bbc998f8a4edea07b1cb7c14d4c2ea9",
+    "tools/qualification/hc-next-weights-probe.h": "85e27390b48f5c52a7f7d05945b5f8bfecd858e6d6ab318802e74d8d0b5f6d7e",
+    "tools/qualification/hc-next-weights-probe.hip": "70da414829be1877be7969bf806e154785a1b2186b5c0ed4e392d689c37d4049",
+    "tools/qualification/hc-next-weights-compose.py": "9522d9d02d40b4d939739977fd4283aa9bc0ccc088b6df2a6466150c625fb38b",
+    "tools/qualification/hc-next-weights-audit.py": "85ad1e739dfaecf65dd095bb18ab0a407a6f0ec4bfb03eac0c3ef89fd6d04a4b",
+    "tools/qualification/hc-next-weights-gpu.cpp": "6e625bf67479f7a4b894e62a67b0272afa5942c77fdc7b7507df79e09da2cc93",
+    "tools/qualification/test-hc-next-weights-address.c": "6e7310c8e9e23c9bc7f2544451ed8c6171e7ae9bfda56a925c71af95afa0f821",
+    "tools/qualification/test-hc-next-weights-compose.py": "d66df0566c327bb86fab0dc736b6c133f421f36aad13ee4912b18f4a88903d6e",
+    "tools/qualification/test-hc-next-weights-audit.py": "8677790fcf02a606841e213e8690ad1a764907ef11675828b2d4c055dbf5d015",
+    "tools/qualification/test-hc-next-weights-review.py": "11c1495f4827f57a4533b423b650ba96e83d3d139df660108ada88b5090b8fea",
+    "tools/qualification/prepare-hc-next-weights.py": "5091c955623441bd775ba2e22ffd9a38fa6b8ace2a8798719638500af11a1fda",
+    "tools/qualification/hc_next_weights/CMakeLists.txt": "d5d68f0e807a5997620649afb88b4abe6790459ed01d6e214725230361958f97",
+    "tools/qualification/hc_next_weights_gpu/CMakeLists.txt": "c8e91a0dc48d508e295d30dc305bf969b7e54cd8ceaaa30e37b07cf842cf2d1f"
+  },
+  "preparation_receipt": "docs/development/validation/qwen-hc-next-weights-preparation-r765-2026-11-06.json",
+  "preparation_receipt_sha256": "75fb2da0fdd031643c68521edd85740de074ec06560510d096d80cde9bf204ec",
+  "GPU_numerics_qualified": true,
+  "operator_performance_measured": true,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "SPDX-License-Identifier": "MIT",
+  "component_result": "docs/development/validation/qwen-hc-next-weights-component-r769-2026-11-06.json",
+  "component_result_sha256": "ac8577488d7f02c239348d161d32f6ec061214fdcdcb2b3d41baad9f7a68a3e5",
+  "component_latency_change_percent": 0.8864915788930672,
+  "decision": "RETAIN_NEGATIVE_PRIVATE_OFF"
+}

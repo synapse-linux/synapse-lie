@@ -1,0 +1,18 @@
+[
+  {
+    "name": "test-hc-next-weights-review.py",
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-hc-moe-wave-scale-review.py",
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-hc-moe-register-even-review.py",
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-hc-moe-next-review.py",
+    "actual_exit_code": 0
+  }
+]

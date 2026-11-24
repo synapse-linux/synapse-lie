@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-defaults.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-defaults.py", line 94, in main
+    rows = [json.loads(line) for line in run('run-parser-' + label, [str(exe)])['stdout'].splitlines()]
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-defaults.py", line 33, in run
+    assert result.returncode == 0, (name, result.returncode, result.stderr[-3000:])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('run-parser-sanitized', 1, '==42==LeakSanitizer has encountered a fatal error.\n==42==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==42==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n==42==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)\n')

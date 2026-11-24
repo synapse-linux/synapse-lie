@@ -1,0 +1,24 @@
+{
+  "actual_exit_code": 1,
+  "reason": "gridDim.y adds hidden_block_count and other implicit HSA arguments:96->352 bytes. First12 user arguments remain exact. Refuse that ABI overhead before numerical GPU qualification; use one explicit uint32 descriptor count instead.",
+  "metadata": "initial-candidate-metadata.json",
+  "source_versions": [
+    {
+      "source": "tools/qualification/q2-grid4-compose.py",
+      "preserved": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/implicit-count-q2-grid4-compose.py",
+      "sha256": "2cf4f42c35cd5faa67c9b8467736c974ccf96ff359a011f7e1a008d659b71ace"
+    },
+    {
+      "source": "tools/qualification/q2-grid4-probe.hip",
+      "preserved": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/implicit-count-q2-grid4-probe.hip",
+      "sha256": "0d40c126c9a1ebdf152c6737e1b0c7f1d05c5e10873d4b164651a93a917e370f"
+    },
+    {
+      "source": "tools/qualification/test-q2-grid4-compose.py",
+      "preserved": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/implicit-count-test-q2-grid4-compose.py",
+      "sha256": "1ac3d043f9fd615214a758bc2fb9c9ff423f39c5eccf0070bd2d6e2e0a712c07"
+    }
+  ],
+  "initial_client_sha256": "d44a92efc87742bbc56ada055412fb19250c3b52c8aeb8a59c7b7fedb04884de",
+  "GPU_used": false
+}

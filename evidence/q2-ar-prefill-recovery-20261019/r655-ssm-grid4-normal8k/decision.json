@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "state": "NORMAL_PREFILL_DELIVERED",
+  "retain_PP_candidate": true,
+  "eligible_for_normal_selection": true,
+  "normal_selected_artifact_changed": true,
+  "selected": "R654",
+  "selected_build": "build/ssm-grid4-normal-r654",
+  "normal_delivery_GPU_verified": true,
+  "measured_normal_through": 8192,
+  "accepted_same_body_model_envelope_through": 262144,
+  "fresh_normal_256K_curve": false,
+  "frozen_decision_protocol": "Keep every signed sample. Retain PP only with positive aggregate and both order pairs;no arbitrary gain floor or fitted context cutoff. Do not promote normal artifact if the aggregate AR guard is negative in both orders;investigate that cost separately even with unchanged dispatch.",
+  "PP_orders_positive": true,
+  "AR_negative_in_both_orders": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1613.9057058154024,
+      "candidate_tps": 1615.980464107595,
+      "delta_percent": 0.12855511227927163
+    },
+    "AR": {
+      "control_tps": 27.762393914891078,
+      "candidate_tps": 27.756571638080942,
+      "delta_percent": -0.020971811105285898
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.20846495913446894,
+      "b": 0.048678308457228425
+    },
+    "AR": {
+      "a": -0.08184638938538713,
+      "b": 0.03988869509463644
+    }
+  },
+  "negative_PP_context_means": [
+    2048
+  ],
+  "ordinary_AR_dispatch_changed": false,
+  "ordinary_AR_noninferiority_proven": false,
+  "causal_AR_gain_claimed": false,
+  "arbitrary_gain_floor": null,
+  "posthoc_context_cutoff": false,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}

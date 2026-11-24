@@ -1,0 +1,61 @@
+{
+  "schema": "lie.original-f32-stack-inputs.v1",
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "model_identity": {
+    "st_dev": 52,
+    "st_ino": 3116203,
+    "st_size": 147207127040,
+    "st_mtime_ns": 1789830972390000000,
+    "st_ctime_ns": 1790245042601989314,
+    "st_atime_ns": 1790234493243992223
+  },
+  "payload_bytes": 6236160,
+  "catalog_reader_sha256": "afb988df3c7e8db3b60d7730ac39330dd067ca93bb8563d23b66ce32296b20e1",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "tensors": [
+    {
+      "bytes": 5242880,
+      "name": "blk.0.ffn_gate_inp.weight",
+      "offset": 2048861056,
+      "shape": [
+        2560,
+        512
+      ],
+      "type": 0,
+      "sha256": "c367d894cf8ce1f3681d71f4b6fbb4c419cbae8c41fb2593232b40bd49bd7455"
+    },
+    {
+      "bytes": 10240,
+      "name": "blk.0.ffn_gate_inp_shexp.weight",
+      "offset": 2822165376,
+      "shape": [
+        2560
+      ],
+      "type": 0,
+      "sha256": "ba7149360e4a67d47eeaaf89846e7f6313568a91aa169b8e7bde36f2934d04ab"
+    },
+    {
+      "bytes": 491520,
+      "name": "blk.0.ssm_alpha.weight",
+      "offset": 2047713280,
+      "shape": [
+        2560,
+        48
+      ],
+      "type": 0,
+      "sha256": "3177daafc8955dbf7cd57c31bc376cd8e3af530bae8a339e870cb990cc888bdb"
+    },
+    {
+      "bytes": 491520,
+      "name": "blk.0.ssm_beta.weight",
+      "offset": 2048204800,
+      "shape": [
+        2560,
+        48
+      ],
+      "type": 0,
+      "sha256": "9d8237ffbd8a955f0c77cebca4250a18027e1292257f72b9444716371d2756ff"
+    }
+  ],
+  "catalog_bytes": 11025350
+}

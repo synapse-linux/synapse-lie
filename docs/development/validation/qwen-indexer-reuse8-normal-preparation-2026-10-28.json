@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.indexer-reuse8-normal-preparation.v1",
+  "passed": true,
+  "at": "2026-10-28T10:11:55.107027+00:00",
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_model_qualification_pending": true,
+  "normal_promoted": false,
+  "C17_phase_context_span_contract_unchanged": true,
+  "normal_enqueue_ignores_private_environment": true,
+  "private_comparison_retained": true,
+  "shared_bench_server_captured": true,
+  "complete_four_eight_instruction_bodies_and_metadata_exact": true,
+  "other35_GPU_images_byte_exact": true,
+  "core_matrix_archives_byte_exact_R517": true,
+  "score_arguments": 9,
+  "mark_arguments": 8,
+  "distinct_CPU_CTests": 24,
+  "ASan_UBSan_LSan": true,
+  "valid_binding_cases_per_mode": 18414,
+  "actual_CMake_configurations": 32,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-indexer-reuse8-normal-r519/synapse-lie-bench",
+      "sha256": "f868dd91d63f582f36e6c54d5c903d8577b73056a7574a0fb7f8084385b9bd28"
+    },
+    "server": {
+      "path": "build/q2-indexer-reuse8-normal-r519/synapse-lie-server",
+      "sha256": "2618fc9f2a806c156c92318cd9b528435a637e85c1404a5939de6ede95932f6b"
+    },
+    "captured": {
+      "path": "build/q2-indexer-reuse8-normal-r519/synapse-lie-bench-captured",
+      "sha256": "1b51d7382d8cf54ef3c3f11c4acdc6f2bf19e3173b56ce5e383df34cb5e2d650"
+    }
+  },
+  "hip_fatbin_sha256": "57073160be60b5a6ac6b8ada57e91370767c82a5c1d699c6f6c17004a453a29a",
+  "normal_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/normal-images/co00.hsaco",
+    "sha256": "484df7a63287a60ee67c5f6324e4b4864a5d9d70207de6709e2dd5885e4f0603"
+  },
+  "proof_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/build-receipt.json": "bca872ae4ae789e4be22951a5985ce36bfa559dc27e682fd4b8ffc36b2fcaf84",
+    "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/CPU-checks.json": "789eda3b0fdbf7472629b68c8ee1b30f486fe5ae0e9261531d5ca074e364acdb",
+    "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/CPU-thermal/result.json": "bc62eabb42ef0baaf52c2d6436c28f93682a45099d39d62332ce8db8bddf084b",
+    "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/build-thermal/result.json": "4443d31160a7254ba5bd101deceec550827c8fdd75df0bb8479417c7c4012ec2",
+    "evidence/q2-ar-prefill-recovery-20261019/r519-indexer-reuse8-normal-preparation/ctest.xml": "a84456a161f25e781fdc006d79d2f54ecd18aca1e1c7fe51d2b4c013d2035371"
+  },
+  "source_sha256": {
+    "include/lie/qwen_indexer_reuse.h": "5fdfae1a0834c5cab58e696fb599dd20f849fbac2b360a76223781af57414765",
+    "src/models/qwen_indexer_reuse.c": "a668456f712a6e713405816198a7525655936190f5b449b1aa825fe61cca921d",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "kernels/hip/qwen_flash/indexer_reuse_compare.hip": "1e08d3ac03af0fd42508aaf046e4aafa3544d4b0cdf9b6df1bb97cfab9bd7a79",
+    "kernels/hip/qwen_flash/indexer_reuse_model_entry.inc": "1b1cbd8eca1c96f39ccabfde51c13e9dc231a7d5c298d80df06683473a32db0b",
+    "cmake/gufo-runtime/CMakeLists.txt": "e6d2db2569b4f1fd72473381ac2cc1b3a9bb55d3e1ad7f000f25ca63bb5f9cf4",
+    "cmake/qwen-matrix.cmake": "7922f0460422650d15be3c6bbd3c354199638c4ffa82032768a02d256643ad80"
+  },
+  "remaining": [
+    "Fresh bounded normal model delivery comparison and actual image/launch verification",
+    "Delivery decision with all paired/negative observations retained"
+  ],
+  "future_grant": false
+}

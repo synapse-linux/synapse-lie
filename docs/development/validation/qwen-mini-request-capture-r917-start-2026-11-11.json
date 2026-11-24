@@ -1,0 +1,63 @@
+{
+  "schema": "lie.mini-request-capture-start.v1",
+  "recorded_at": "2026-11-11T22:03:51.446919+00:00",
+  "state": "ADMITTED_ORIGINAL_TASK_RUNNING",
+  "label": "halo-q2-mini-request-capture-rocm10-20261111-r917",
+  "plan_sha256": "080e5dee00f53819a168c501c225b12fa0ce94c54072cc0643a6c06df04f6d47",
+  "admitted_at": "2026-11-11T22:01:31.434836+00:00",
+  "source_server_sha256": "8e3d4eadba6bf52b293d930b7d033cf78eb74ed41772941df715a0699fd65129",
+  "task": "break-filter-js-from-html",
+  "attempts": 1,
+  "concurrency": 1,
+  "thinking_effort": "medium",
+  "reasoning_budget": 0,
+  "MTP": "embedded",
+  "context": 262144,
+  "prefill_chunk": 2048,
+  "output_cap": 16384,
+  "RAM_KV": "auto",
+  "live_KV": true,
+  "ROCm_image": "sha256:2ad84d2e8dab570675dd62cfeeef72106387f898a3840cbac0f2f58084010876",
+  "cpu_limit_mc": 100000,
+  "whole_seconds": 18000,
+  "agent_timeout_seconds": 10800,
+  "capture": {
+    "private": true,
+    "raw_requests": true,
+    "physical_prompt_and_output_ID_files": true,
+    "raw_API_response_body_capture_claimed": false,
+    "first_live_check_request_files": 6,
+    "first_live_check_completed_captures": 5,
+    "first_live_check_complete_and_private": true
+  },
+  "source_pins": {
+    "runner": "315468964b6efce7aaf023d976d44a7b62abf1b54519251ff42979c5abf40f09",
+    "capture_review": "86e89aa0fc358dcb1e49e23aa9f0bedae5b20dd1d882b478b70039c916c5f795",
+    "original_parser": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "host_controls": "3741f698016252a2aa1a3b44822554c5dbc28d9fd33d061e444674d3b4b5c083"
+  },
+  "CPU_negative_controls": 10,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "service": {
+    "name": "synapse-comfyui.service",
+    "stopped_with_explicit_owner_permission": true,
+    "enablement_changed": false
+  },
+  "earlier_local_error": {
+    "thermal_wrapper_exit": 2,
+    "reason": "Local CPU wrapper rejects100C; no SSH launch or stage",
+    "recovered_local_controller_ceiling_c": 98,
+    "remote_frozen_ceiling_c": 100,
+    "frozen_scope_changed": false
+  },
+  "native_verdict": null,
+  "task_completed": false,
+  "model_quality_claim": false,
+  "performance_claim": false,
+  "Mini_Harbor_parser_verifier_modified": false,
+  "model_hash_or_conversion": false,
+  "remote_build_or_install": false,
+  "future_grant": false
+}

@@ -1,0 +1,14 @@
+{
+  "actual_CTest_exit_code": 8,
+  "GPU_used": false,
+  "reason": "view source anchor has no trailing space before newline",
+  "files": {
+    "build.py": "5d53985210a000766e70ac29f3ae4e3a1b4fb7db8aab950ac10be348a0325401",
+    "actual-commands.json": "be689f37a2247e1ad94d320623b9948bec03b38dea483c8c008fdec77e00db5f",
+    "configure.log": "7be428014caeb9ecf83ef57f9bed90de5385d92d2a8aa315220ca663bbd178c0",
+    "build-CPU.log": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+    "CPU-CTest.log": "a40927c481062df9c502b20fcfbd2ae5db934fdc7131e337313740abd07d920c",
+    "ctest.xml": "da22268584b1981c11b8da736c0df9a8a59afb3a401869f74d72147e703506ba",
+    "hc-up-panel-compose.py": "497abffd3a1cb1857d152122cb16d1b3034b39b30607dc1964742b33d536696f"
+  }
+}

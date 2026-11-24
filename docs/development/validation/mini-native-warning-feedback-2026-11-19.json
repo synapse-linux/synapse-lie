@@ -1,0 +1,210 @@
+{
+  "native_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "source": "evidence/mini-sqlite-live-stop-20261119-r1262/parser-warning-replay.json",
+  "source_sha256": "62faec5967af5f4e7fb2bf37416a3db3404ee5cbfcccf1096f1b011ee6ce2c27",
+  "plan_sha256": {
+    "1094": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "1246": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+    "1247": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+    "1250": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+    "1257": "560b2c8afd1ccff14f4828e84308e8550e9f6467c4ad14840096cc988078f436",
+    "1260": "be53e7bed743142dd41c5fcfb71b7dc6d93d0249f8229500408a9cd4200291de"
+  },
+  "method": "Replayed the frozen native parser on archived rejected replies. Compared its errors and warnings to the repair feedback in each saved trajectory. Counted accepted turns with warnings separately.",
+  "historical_full": {
+    "replies": 401,
+    "rejections": 32,
+    "warning_only": 26,
+    "rejections_also_carrying_warnings": 31,
+    "tasks": 19,
+    "turns_with_warnings": 57
+  },
+  "matched_previous": {
+    "replies": 262,
+    "rejections": 31,
+    "warning_only": 22,
+    "rejections_also_carrying_warnings": 30,
+    "tasks": 10,
+    "turns_with_warnings": 52
+  },
+  "matched_selected": {
+    "replies": 137,
+    "rejections": 3,
+    "warning_only": 5,
+    "rejections_also_carrying_warnings": 3,
+    "tasks": 10,
+    "turns_with_warnings": 8
+  },
+  "matched_tasks": [
+    {
+      "task": "headless-terminal",
+      "previous": {
+        "replies": 135,
+        "rejections": 29,
+        "warning_only": 19,
+        "rejections_also_carrying_warnings": 28,
+        "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393"
+      },
+      "selected": {
+        "replies": 7,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "a7bf4237e73cf90df170b161d87a59f534d0913b81a82fd059f4d45159c3d96e"
+      }
+    },
+    {
+      "task": "sparql-university",
+      "previous": {
+        "replies": 10,
+        "rejections": 0,
+        "warning_only": 1,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "5baeef921018fe3a456770c5f5f5b1268de30c8867bd33c8243eb87492765810"
+      },
+      "selected": {
+        "replies": 9,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "d38874dfd149ebaaa7ddc7d1925ce0b7ba0a3c3f8c67b96b92fd99f99da9fbba"
+      }
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "previous": {
+        "replies": 8,
+        "rejections": 1,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 1,
+        "trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa"
+      },
+      "selected": {
+        "replies": 4,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "db5faa0404c817e8359638d845753e67d8987f9439b71785bb4f79af671c853b"
+      }
+    },
+    {
+      "task": "mailman",
+      "previous": {
+        "replies": 27,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "385904483f3a81aac8e8c0a8eddf43af47250bf376cd4664e8b52c27294f4270"
+      },
+      "selected": {
+        "replies": 30,
+        "rejections": 0,
+        "warning_only": 1,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "47a04b3a7ad829d96e25cec6b8e917b86ae0a55f5480cd0f8a3d2f5246e495c2"
+      }
+    },
+    {
+      "task": "regex-log",
+      "previous": {
+        "replies": 4,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "91952e30029d067107810578973650d9176dff13da469b066d765b005cd60907"
+      },
+      "selected": {
+        "replies": 5,
+        "rejections": 0,
+        "warning_only": 2,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "1191833a75b9b4d693b45b38850b60311a2b33ec0a54ffe0523ca2b9f287edd2"
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "previous": {
+        "replies": 34,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "157ff4328420f1399c06a013d47a8dc2ed36906bb2d2d07f53b552b71589b791"
+      },
+      "selected": {
+        "replies": 40,
+        "rejections": 1,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 1,
+        "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c"
+      }
+    },
+    {
+      "task": "fix-git",
+      "previous": {
+        "replies": 10,
+        "rejections": 0,
+        "warning_only": 2,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "b20c1e605b679f862ed905b0100b291dd5bd0d470892a5cd3725bc0bc47af3ea"
+      },
+      "selected": {
+        "replies": 11,
+        "rejections": 0,
+        "warning_only": 2,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "1ed0cabb9b872c409022f482d8e156aa58cb2dd67d67734866f0e55422c60c8d"
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "previous": {
+        "replies": 11,
+        "rejections": 1,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 1,
+        "trajectory_sha256": "ae04cdd9da0e3318e52edeaafc568b3fe52410383d704a8078a87bce48b5aed6"
+      },
+      "selected": {
+        "replies": 5,
+        "rejections": 1,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 1,
+        "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900"
+      }
+    },
+    {
+      "task": "pypi-server",
+      "previous": {
+        "replies": 10,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "7a6aea0c7cb3131fa03f57a75a25990557bb229ba1f1eb15555ffa459b6bc274"
+      },
+      "selected": {
+        "replies": 9,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "d205561f81ff43c3a165be8247a9a15636ba90964c4104f77f450b3662c1e2a4"
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "previous": {
+        "replies": 13,
+        "rejections": 0,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 0,
+        "trajectory_sha256": "36293f5e029f3d2bfeb05cc3f7ceaaf2d620be1ed32a7f288488bb10d894808e"
+      },
+      "selected": {
+        "replies": 17,
+        "rejections": 1,
+        "warning_only": 0,
+        "rejections_also_carrying_warnings": 1,
+        "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f"
+      }
+    }
+  ]
+}

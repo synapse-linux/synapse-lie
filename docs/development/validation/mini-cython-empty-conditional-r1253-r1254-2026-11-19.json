@@ -1,0 +1,431 @@
+{
+  "schema": "lie.mini.cython-empty-conditional-analysis.v1",
+  "task": "build-cython-ext",
+  "original_turn": 36,
+  "original_run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+  "original_plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+  "original_witness_sha256": "74a52dfecafb0dbec78eb96dd7766e8eb95a3ee360a84d338e8d20836881f9de",
+  "original_context": {
+    "original_turn": 36,
+    "cached_tokens": 43008,
+    "live_cached_tokens": 0,
+    "prefill_tokens": 1656,
+    "original_prompt_tokens": 44664,
+    "original_reasoning_tokens": 62,
+    "original_terminal_id": 248046,
+    "response_format_explicit": false,
+    "request_seed_explicit": false,
+    "matches_among_previous_prompt_ids": [
+      {
+        "earlier_original_turn": 33,
+        "prompt_tokens": 43009,
+        "common_prompt_tokens": 43008,
+        "verified_common_full_chunks": 21
+      },
+      {
+        "earlier_original_turn": 34,
+        "prompt_tokens": 43790,
+        "common_prompt_tokens": 43789,
+        "verified_common_full_chunks": 21
+      },
+      {
+        "earlier_original_turn": 35,
+        "prompt_tokens": 44175,
+        "common_prompt_tokens": 44174,
+        "verified_common_full_chunks": 21
+      }
+    ],
+    "original_snapshot_producer_proven": false,
+    "source_strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b"
+  },
+  "token_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "original_trials": {
+    "1094": {
+      "turns": 34,
+      "emitted_close_token": 34,
+      "emitted_close_and_nonblank_answer": 34,
+      "close_after_separate_newline_token": 34,
+      "close_immediately_after_period_and_up_to_three_newline_tokens": 32
+    },
+    "1118": {
+      "turns": 68,
+      "emitted_close_token": 65,
+      "emitted_close_and_nonblank_answer": 65,
+      "close_after_separate_newline_token": 57,
+      "close_immediately_after_period_and_up_to_three_newline_tokens": 53,
+      "no_close_and_blank_answer": 3,
+      "no_close_and_blank_answer_natural_stop": 3
+    },
+    "1250": {
+      "turns": 40,
+      "emitted_close_token": 39,
+      "emitted_close_and_nonblank_answer": 39,
+      "close_after_separate_newline_token": 39,
+      "close_immediately_after_period_and_up_to_three_newline_tokens": 36,
+      "no_close_and_blank_answer": 1,
+      "no_close_and_blank_answer_natural_stop": 1
+    }
+  },
+  "new_original_task_attempts": 0,
+  "cold_measurements": {
+    "positions": [
+      {
+        "role": "earlier",
+        "forced_output_tokens": 61,
+        "input_tokens": 44725,
+        "row_sha256": "30d6738559780570875306cf6864fd5f7b15f6f8ba34b4c30e7669cdd8b78466",
+        "distributions": [
+          {
+            "policy": "selected",
+            "nonzero_dry_deductions": 0,
+            "support": 1,
+            "seed42_selected_token": 13,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 21,
+              "raw_probability": 1.2859782612018851e-05,
+              "sampled_probability": 0.0
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 1250,
+              "raw_probability": 3.5721631562601674e-09,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 1,
+              "raw_probability": 0.9901989989517856,
+              "sampled_probability": 1.0
+            },
+            "top_tokens": [
+              {
+                "id": 13,
+                "gguf_piece": ".",
+                "probability": 1.0
+              }
+            ]
+          },
+          {
+            "policy": "previous",
+            "nonzero_dry_deductions": 0,
+            "support": 1,
+            "seed42_selected_token": 13,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 21,
+              "raw_probability": 1.2859782612018851e-05,
+              "sampled_probability": 0.0
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 1250,
+              "raw_probability": 3.5721631562601674e-09,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 1,
+              "raw_probability": 0.9901989989517856,
+              "sampled_probability": 1.0
+            },
+            "top_tokens": [
+              {
+                "id": 13,
+                "gguf_piece": ".",
+                "probability": 1.0
+              }
+            ]
+          },
+          {
+            "policy": "disabled",
+            "nonzero_dry_deductions": 0,
+            "support": 1,
+            "seed42_selected_token": 13,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 21,
+              "raw_probability": 1.2859782612018851e-05,
+              "sampled_probability": 0.0
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 1250,
+              "raw_probability": 3.5721631562601674e-09,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 1,
+              "raw_probability": 0.9901989989517856,
+              "sampled_probability": 1.0
+            },
+            "top_tokens": [
+              {
+                "id": 13,
+                "gguf_piece": ".",
+                "probability": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "terminal",
+        "forced_output_tokens": 62,
+        "input_tokens": 44726,
+        "row_sha256": "870739f008aa36e92eaf05c10f04b9b3dfb30b6841082a1c2278a43e22847a3a",
+        "distributions": [
+          {
+            "policy": "selected",
+            "nonzero_dry_deductions": 0,
+            "support": 3,
+            "seed42_selected_token": 248046,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 1,
+              "raw_probability": 0.8712643219359203,
+              "sampled_probability": 0.8740871254506588
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 21,
+              "raw_probability": 3.660991247733809e-06,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 201,
+              "raw_probability": 4.070556012246334e-08,
+              "sampled_probability": 0.0
+            },
+            "top_tokens": [
+              {
+                "id": 248046,
+                "gguf_piece": "<|im_end|>",
+                "probability": 0.8740871254506588
+              },
+              {
+                "id": 198,
+                "gguf_piece": "\u010a",
+                "probability": 0.06531166498400358
+              },
+              {
+                "id": 271,
+                "gguf_piece": "\u010a\u010a",
+                "probability": 0.06060120956533757
+              }
+            ]
+          },
+          {
+            "policy": "previous",
+            "nonzero_dry_deductions": 0,
+            "support": 3,
+            "seed42_selected_token": 248046,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 1,
+              "raw_probability": 0.8712643219359203,
+              "sampled_probability": 0.8740871254506588
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 21,
+              "raw_probability": 3.660991247733809e-06,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 201,
+              "raw_probability": 4.070556012246334e-08,
+              "sampled_probability": 0.0
+            },
+            "top_tokens": [
+              {
+                "id": 248046,
+                "gguf_piece": "<|im_end|>",
+                "probability": 0.8740871254506588
+              },
+              {
+                "id": 198,
+                "gguf_piece": "\u010a",
+                "probability": 0.06531166498400358
+              },
+              {
+                "id": 271,
+                "gguf_piece": "\u010a\u010a",
+                "probability": 0.06060120956533757
+              }
+            ]
+          },
+          {
+            "policy": "disabled",
+            "nonzero_dry_deductions": 0,
+            "support": 3,
+            "seed42_selected_token": 248046,
+            "stop": {
+              "id": 248046,
+              "raw_rank": 1,
+              "raw_probability": 0.8712643219359203,
+              "sampled_probability": 0.8740871254506588
+            },
+            "reasoning_close": {
+              "id": 248069,
+              "raw_rank": 21,
+              "raw_probability": 3.660991247733809e-06,
+              "sampled_probability": 0.0
+            },
+            "recorded_last_reasoning_token": {
+              "id": 13,
+              "raw_rank": 201,
+              "raw_probability": 4.070556012246334e-08,
+              "sampled_probability": 0.0
+            },
+            "top_tokens": [
+              {
+                "id": 248046,
+                "gguf_piece": "<|im_end|>",
+                "probability": 0.8740871254506588
+              },
+              {
+                "id": 198,
+                "gguf_piece": "\u010a",
+                "probability": 0.06531166498400358
+              },
+              {
+                "id": 271,
+                "gguf_piece": "\u010a\u010a",
+                "probability": 0.06060120956533757
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "seed": 42,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "independent_same_position_rebuild_bit_identical": true,
+    "matched_verification_events": 9,
+    "verification": {
+      "proposal_id": 271,
+      "observed_token": 248046,
+      "observed_accepted": false,
+      "proposal_probability": 0.3179938793182373,
+      "target_probability_of_proposal": 0.06060120956533757,
+      "acceptance_probability": 0.19057350945012994,
+      "residual_stop_probability": 1.0,
+      "causal_row_and_history_identical": true,
+      "independent_and_production_replay_match": true
+    }
+  },
+  "conditional_continuations": {
+    "rows": [
+      {
+        "role": "one-newline",
+        "appended_id": 198,
+        "parent_conditional_probability": 0.06531166498400358,
+        "appended_token_observed_on_original_turn": false,
+        "emitted_seed42": 248069,
+        "dry_adjustments": 0,
+        "raw_rank_close": 1,
+        "raw_rank_stop": 7,
+        "close_probability": 1.0,
+        "stop_probability": 0.0,
+        "support": 1,
+        "row_sha256": "3b1e3d13294103dda8dafd93c743d833f348b4552381a42b5751dfa5e588cb67",
+        "top_tokens": [
+          {
+            "id": 248069,
+            "gguf_piece": "</think>",
+            "probability": 1.0
+          }
+        ]
+      },
+      {
+        "role": "two-newlines",
+        "appended_id": 271,
+        "parent_conditional_probability": 0.06060120956533757,
+        "appended_token_observed_on_original_turn": false,
+        "emitted_seed42": 50821,
+        "dry_adjustments": 0,
+        "raw_rank_close": 20,
+        "raw_rank_stop": 78,
+        "close_probability": 0.0,
+        "stop_probability": 0.0,
+        "support": 4,
+        "row_sha256": "0a900a19c8dbb4ae4bc5881a02fa9df09858f5455b6396f68a0f4c8a8e10c28b",
+        "top_tokens": [
+          {
+            "id": 50821,
+            "gguf_piece": "Actually",
+            "probability": 0.5090595787098976
+          },
+          {
+            "id": 13784,
+            "gguf_piece": "Wait",
+            "probability": 0.40991951166865975
+          },
+          {
+            "id": 21765,
+            "gguf_piece": "Looking",
+            "probability": 0.042735412328153845
+          },
+          {
+            "id": 760,
+            "gguf_piece": "The",
+            "probability": 0.03828549729328879
+          }
+        ]
+      }
+    ],
+    "probability_close_by_two": 0.06531166498400358,
+    "probability_stop_by_two": 0.8740871254506588,
+    "probability_other_by_two": 0.060601209565337655
+  },
+  "receipt_chain": [
+    {
+      "run": "halo-q2-cython-empty-target-20261119-r1253",
+      "plan_sha256": "990ffe726d7889a25b1e9063ed0b860da41602cf706de2dec42335eed3634273",
+      "strong_sha256": "7aafa737681fdca7f845ca7db7da51f8f6e0f60d53d53b82fa1aa5e8a208cb35",
+      "release_sha256": "9b7533017cbeddd20898c863eb82e5053080f7998f183ab3e23b253ec23e913f",
+      "external_sha256": "9d86ba3d3e9b6087da974e23082875dcd0fbce7b3123fd26ed634e6efa254fc5",
+      "admitted_at": "2026-11-19T04:30:08.031591+00:00",
+      "released_at": "2026-11-19T04:33:17.212676+00:00",
+      "verified_artifacts": 302,
+      "independent_review_exit": 0,
+      "external_verifier_exit": 0
+    },
+    {
+      "run": "halo-q2-cython-newline-targets-20261119-r1254",
+      "plan_sha256": "8e64a3cfb7df67aae7fa31ffbc12b5ffb1317b3f4bbca9bdac44d1cf32b76c34",
+      "strong_sha256": "874af6d56723533388b4ab62e1558353a36f5fba2357fd9507693d75770cf6dc",
+      "release_sha256": "b3637f65f9d41a295fc1a657782b49e968e7130ff5510348fa47d230d01f4890",
+      "external_sha256": "86d7715e00443948c784fb52b963027e055886fda707269afbaa89bd5349e9e4",
+      "admitted_at": "2026-11-19T04:38:11.385195+00:00",
+      "released_at": "2026-11-19T04:41:23.694963+00:00",
+      "verified_artifacts": 548,
+      "independent_review_exit": 0,
+      "external_verifier_exit": 0
+    }
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/mini-cython-empty-target-20261119-r1253/result.json": "0d8fe04673928e834e1ceefd17f92f40b20732d34332acacb958874681c02675",
+    "evidence/mini-cython-empty-target-20261119-r1253/verify-local.py": "89334a0dab76fddd73a12413c694280063a0665623418396365df8c68bcf93be",
+    "evidence/mini-cython-empty-target-20261119-r1253/analyze.py": "559f91574e1c5851a3e93ece14f79f33ee84fb0eceee67031a9366d65cd8ff4d",
+    "evidence/mini-cython-empty-target-20261119-r1253/original-context.py": "804d9c0723b9cd1dd8dfdb0427c128975faa6a1658151fa95c94c34cd3924a5c",
+    "evidence/mini-cython-empty-target-20261119-r1253/sibling-turns.py": "274067c166d458e9ef9d57de51aaba26cddc368020fffa79fffc17996a99f898",
+    "evidence/mini-cython-empty-target-20261119-r1253/sibling-turns.json": "a7e006c47325d4dbdc966b269d532182e0448125edd6f3f794549a35e028294b",
+    "evidence/mini-cython-newline-targets-20261119-r1254/result.json": "8cde675128d572d46ffbc0bda0ee05a9a5cacd1e994ae6e30adec145c3a8e161",
+    "evidence/mini-cython-newline-targets-20261119-r1254/verify-local.py": "0200aec639ed6e77a78382d12e0d47be77f252da84d568b7c62c099056c30b20",
+    "evidence/mini-cython-newline-targets-20261119-r1254/prepare.py": "e6e001e0845e060b301134f2529ccc3bfcf5e4113df0c4d44c9bcc889f482632"
+  },
+  "scope": [
+    "Original Q2 weights, embedded MTP, ROCm 10, chunk 2048, 262144-token capacity, one sequence.",
+    "The original live request restored 43008 tokens. Its final target logits, sampling state and draft decisions were not archived.",
+    "Every probability refers to an observed cold target with the original physical IDs, or to a specified conditional continuation. The conditional paths did not occur in the original trial.",
+    "The nine verification events share a common prefix and seed. They do not represent independent trial attempts or an empirical failure rate.",
+    "There is no change to model sampling, the production runtime, Harbor or task scoring. TB-A02 remains open."
+  ]
+}

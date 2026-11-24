@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "error": "Freeze refused missing successful actual-export-check.json after local export validation failed",
+  "SSH_started": false,
+  "stage": false,
+  "GPU_used": false
+}

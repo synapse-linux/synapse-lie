@@ -1,0 +1,9 @@
+{
+  "scope": "Post-run metadata inspection only",
+  "actual_exit_code": 1,
+  "error": "TypeError: object of type 'int' has no len()",
+  "cause": "The retained negative_controls field is an integer count,not a list",
+  "frozen_reviewer_changed": false,
+  "actual_GPU_run_repeated": false,
+  "correct_count": 22
+}

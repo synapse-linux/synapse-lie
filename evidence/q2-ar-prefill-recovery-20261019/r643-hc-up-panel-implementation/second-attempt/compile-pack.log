@@ -1,0 +1,9 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-pack.hip:3:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-probe.h:69:9: error: non-constant-expression cannot be narrowed from type 'int' to 'size_t' (aka 'unsigned long') in initializer list [-Wc++11-narrowing]
+   69 |         b->inject?4*10240*4:0,b->inject?n*12*4:0};
+      |         ^~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-probe.h:69:9: note: insert an explicit cast to silence this issue
+   69 |         b->inject?4*10240*4:0,b->inject?n*12*4:0};
+      |         ^~~~~~~~~~~~~~~~~~~~~
+      |         static_cast<size_t>( )
+1 error generated when compiling for gfx1151.

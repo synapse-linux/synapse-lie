@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "source_and_incremental_build_complete": true,
+  "CPU_CTests": 65,
+  "composition_tests": 4,
+  "SSM_HC_CMake_cases": 12,
+  "HC_CMake_cases": 10,
+  "actual_normal_GPU_launch_and_model_gate_pending": true,
+  "selected_normal": "R648",
+  "MTP_paused": true,
+  "numerical_bodies_and_prior_GPU_functions_preserved": true,
+  "canonical_numeric_body_not_duplicated": true,
+  "no_session_KV_reactive_metrics_or_public_ABI_change": true,
+  "lossless_saved_text_wrappers": [
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases/run-pawhdl66/duplicate-native-source/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases/run-pawhdl66/invalid-diagnostic-mix/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases/run-pawhdl66/invalid-diagnostic-target/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases/run-pawhdl66/missing-native-source/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases/invalid-both-comparisons/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases/invalid-layout-attention/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases/invalid-layout-device/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases/invalid-layout-unoptimized/configure.log"
+  ],
+  "raw_GPU_code_objects_archives_and_executables_not_committed": true,
+  "GPU_stage_job_FD_lease_waiter_or_reservation_created": false,
+  "future_grant": false,
+  "goal_complete": false
+}

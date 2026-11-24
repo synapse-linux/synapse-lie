@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.partial-native-empty-final.v1",
+  "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+  "snapshot": {
+    "observed_at": "2026-11-12T19:42:27.329015+00:00",
+    "original_task": "cobol-modernization",
+    "observation_only": true,
+    "new_GPU_work": false,
+    "task_verdict_pending": true,
+    "native_result_file_present": true,
+    "native_session_completion_recorded": false,
+    "empty_terminal_waits": 0,
+    "zero_usage_steps": 0,
+    "exact_action_list_longest_run": 1,
+    "exact_observation_longest_run": 1,
+    "exact_roundtrip_longest_run": 1,
+    "action_projection_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "recorded_agent_steps": 12,
+    "native_parser_rejections": 1,
+    "empty_rejected_finals": 1,
+    "recorded_tool_call_steps": 11,
+    "trajectory_snapshot_sha256": "8f40a121f48a936938c9d0086d1117e98f938a4fcea346feabec33dde766775f"
+  },
+  "source_snapshot_sha256": "9c2ec6f0e72889d57d0c8c0bab7626967cbd66bc8888a14695a80c77045f211a",
+  "source_reader_sha256": "30c9daaf39e8296f90221c165bc5e6f413cbdc6fafdb8e286c491453e573ed1e",
+  "task_outcome_known": false,
+  "completed_task_score_changed": false,
+  "physical_boundary_reconstruction_pending": true,
+  "root_cause_proven": false,
+  "active_workload_changed": false
+}

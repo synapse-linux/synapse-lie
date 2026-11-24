@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 48,
+  "exact_CPU_replay": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
+  "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
+  "actual_current_output_loan_capture": true,
+  "metadata_events": 72,
+  "quality_assessed": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "error": null
+}

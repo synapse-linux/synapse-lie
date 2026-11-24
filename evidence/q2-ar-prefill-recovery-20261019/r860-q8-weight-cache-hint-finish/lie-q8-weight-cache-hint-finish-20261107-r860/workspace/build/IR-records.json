@@ -1,0 +1,26 @@
+[
+  {
+    "bitcode": "inputs/bitcode/module-000.bc",
+    "bitcode_sha256": "187100a9d8c407cb193eff2cffec4e2c27a85dcaa47129ec21a04b12074d34c2",
+    "IR": "build/IR/module-000.ll",
+    "IR_sha256": "2ea4d4f402ef88c26a8e9438f9628ab55d47a430d3397cb709e7562e70715e3c"
+  },
+  {
+    "bitcode": "inputs/bitcode/module-001.bc",
+    "bitcode_sha256": "647f7df2931de7abbc0d433c77c231f736e8f9dd3ad44562500d9a1ab4949486",
+    "IR": "build/IR/module-001.ll",
+    "IR_sha256": "b1e2299ba6b455b397a34d2d38917a3c6e7b549f7df4ebfb80ede5c3d3a9fc7a"
+  },
+  {
+    "bitcode": "inputs/bitcode/module-002.bc",
+    "bitcode_sha256": "a3c4c4d853818a9ae675de89f2fdbd425da1f1aa31fbd35d4298a31c37d803db",
+    "IR": "build/IR/module-002.ll",
+    "IR_sha256": "af6f1d963510c5a7de25fcc906a10eeace2262544e382fb7376f3a66ff0f6d2d"
+  },
+  {
+    "bitcode": "inputs/bitcode/module-003.bc",
+    "bitcode_sha256": "de09573fc0eadff942b03a749fd46ad54866e31f86ad42aa671101995dd16415",
+    "IR": "build/IR/module-003.ll",
+    "IR_sha256": "7eaf27d922d14447a8c751a7051bb8aa0cf127ed45fb0dcad650ee9c9351deca"
+  }
+]

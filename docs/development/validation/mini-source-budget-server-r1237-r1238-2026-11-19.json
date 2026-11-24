@@ -1,0 +1,166 @@
+{
+  "GPU_date": "2026-11-18",
+  "HOST": {
+    "ELF": {
+      "dynamic": {
+        "count": 21,
+        "equal": true
+      },
+      "imports": {
+        "count": 475,
+        "equal": true
+      },
+      "versions": {
+        "count": 41,
+        "equal": true
+      }
+    },
+    "GPU_used": false,
+    "build_result_sha256": "c6f9053aa832a45be3e42bf1310218e3327eb5aee8da0b41e9d6e788f6f0e9a8",
+    "coherent_C17_archives": 59,
+    "existing_normal_sanitized_CTests_reused": 8,
+    "original_model_server_requalified": false,
+    "passed": true,
+    "peak_C": 93.0,
+    "quality_fix_proven": false,
+    "source_changes": [
+      "include/lie/core_sampling_observer.h",
+      "include/lie/sampling_trace.h",
+      "src/http/server_options.c",
+      "src/sampling_trace.c"
+    ],
+    "unchanged_numerical_archives": 6
+  },
+  "HOST_large_callback_boundary_R1180": 4687635,
+  "date": "2026-11-19",
+  "diagnostic_only_no_deployment": true,
+  "evidence_sha256": {
+    "evidence/mini-source-budget-provider-20261119-r1237/HOST-build/result.json": "3c4b56238f8174c09942dcf0d051011f9394e32ceb026c35f2565fb00cb818d7",
+    "evidence/mini-source-budget-provider-20261119-r1237/build-result/result.json": "c6f9053aa832a45be3e42bf1310218e3327eb5aee8da0b41e9d6e788f6f0e9a8",
+    "evidence/mini-source-budget-provider-20261119-r1237/build-result/source-delta.json": "a63cff2f9e2fe0994bfd93a4703478b810be473b2ce4b11ae3dd1c3c55e109f1",
+    "evidence/mini-source-budget-provider-20261119-r1237/build.py": "d8a77efff87b8d5865b575348996c26e1b3c089453e0bf650b2666c327bb37c6",
+    "evidence/mini-source-budget-provider-20261119-r1237/validation.json": "250c6e5820c11753f61c6d0e08ac7c623d9918a8df5263fd3af5c2f5c49afa2c",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collect-port-reconciled.py": "054b0ded38f626ab40176ee18a3e7fa35465ba56d55e8bdda03a9865e3835a73",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/collection-manifest.json": "f27eaf784fc99f862ca9c62f65929e1e85ab1a47404a63edc65621e3ad143e94",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/external-check-delayed-exit.json": "f9b31327404735ecec236f95bf9bcc044b1ca555233404073558ce355434c6fe",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/external-check-delayed.json": "4ee3c6e5e50e24aaa66e0aea5aff79fc3ed244e369c39547ec3d71a65152aacd",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/external-check.json": "607b589f60ae7cda3dd6059211bfdd12537a454c1f25e9e2969db282c1faf710",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/independent-review.json": "8aa8a270e1caba8032678f2960bc5c3ee7177017825c1852784ab73e77f24b92",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/release.json": "3d80e053301660f5801f472c1b564bacec009277141d8205a05d394e002f6540",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z/strong-closure.json": "8a03a5c9d9d8a4becdf40bee1f9b40a6c53b0e5d65071d6d16a866b36c02cf3e",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/prepare.py": "13f861021d087f348f0308f5d914fd30ab7af0229545baa993af980060456951",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/result.json": "2fe9d57a47ca971f6ba33fc28c46349fe54e62741b86cc2a7d11607bd31f81e6",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/verify-local.py": "9c70950a9e5ca5d2d6112d1b9289ccbc64c0960f0aa7d677f5ef6c657ca8b2a1",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/window-controller.py": "cb451511696dc17d0aab61560c18195cb426f6bb79f0bc4b6751501ed9ac533a",
+    "evidence/mini-source-budget-server-gpu-20261119-r1238/window-plan.json": "8c23aafd02593a29403c86b6c7609ce818b19a75a61400929cf8a16c91f5be74"
+  },
+  "full_GPU_4M_boundary_not_exercised": true,
+  "future_grant": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "next": [
+    "Do not rerun the now-qualified source-budget integration or unchanged top-k/SGEMM/first-block tests.",
+    "The first external port bind failed after owned retirement; the same checker later passed. Retain both and do not claim an observed TIME_WAIT cause.",
+    "Any later scope must bind the delayed external receipt separately, preserve original exit1, and repeat fresh ownership/ports/registry gates.",
+    "Five original generation/semantic/verifier anomalies remain open. Whole F32 reference remains unqualified as an accuracy oracle."
+  ],
+  "original_failed_high_trace_preserved": true,
+  "original_tasks_or_harness_patched": false,
+  "peer_ACK_claimed": false,
+  "production_numerical_or_sampling_algorithm_changed": false,
+  "remote_build": false,
+  "schema": "synapse-lie.source-budget-original-server-qualification.v1",
+  "serialized_record_ceiling_unchanged": 4194304,
+  "server": {
+    "classification": "ORIGINAL-WEIGHT-DIAGNOSTIC-NOT-TASK-QUALITY",
+    "collected": "evidence/mini-source-budget-server-gpu-20261119-r1238/collected-port-reconciled-20261118T234806596328Z",
+    "collected_hashes_verified": 79,
+    "delayed_external_exit_code": 0,
+    "delayed_external_exit_sha256": "f9b31327404735ecec236f95bf9bcc044b1ca555233404073558ce355434c6fe",
+    "delayed_external_sha256": "4ee3c6e5e50e24aaa66e0aea5aff79fc3ed244e369c39547ec3d71a65152aacd",
+    "failed_external_receipt_preserved": true,
+    "future_grant": false,
+    "local_review_matches_remote": true,
+    "negative_controls_rejected": [
+      "failed-server",
+      "changed-output",
+      "old-source-ceiling",
+      "wrong-record-budget",
+      "failed-close",
+      "MTP-disabled",
+      "missing-request-witness",
+      "missing-anchor"
+    ],
+    "original_external_exit_code": 1,
+    "original_port_check_failed": true,
+    "original_task_or_harness_changed": false,
+    "passed": true,
+    "plan_sha256": "8c23aafd02593a29403c86b6c7609ce818b19a75a61400929cf8a16c91f5be74",
+    "port_failure_cause_not_observed": true,
+    "production_numerical_archives_changed": false,
+    "quality_cause_or_fix_proven": false,
+    "release_sha256": "3d80e053301660f5801f472c1b564bacec009277141d8205a05d394e002f6540",
+    "retirement_complete": true,
+    "server_review": {
+      "cases": [
+        {
+          "MTP_drafted_delta": 7,
+          "name": "untraced",
+          "output_sha256": "7ecab387791f17a89f1a2dfc7f60fd45e7a568f04bee3a9e50bf4b567e802920",
+          "output_tokens": 8,
+          "prompt_tokens": 16,
+          "server_exit": 0
+        },
+        {
+          "MTP_drafted_delta": 7,
+          "name": "selected",
+          "output_sha256": "7ecab387791f17a89f1a2dfc7f60fd45e7a568f04bee3a9e50bf4b567e802920",
+          "output_tokens": 8,
+          "prompt_tokens": 16,
+          "server_exit": 0
+        }
+      ],
+      "four_million_GPU_callbacks_exercised": false,
+      "initial_target_anchors": 1,
+      "large_callback_boundary_covered_by_HOST_R1180": true,
+      "model_inference": true,
+      "original_task_attempts": 0,
+      "passed": true,
+      "physical_output_identical": true,
+      "quality_claimed": false,
+      "record_budget": 1,
+      "selected": {
+        "dropped": 0,
+        "final_io_receipt_checked": true,
+        "framing_valid": true,
+        "full_inference_coverage": false,
+        "qualified_inference": false,
+        "schema": "synapse-lie.sampling-selection-counts.v1",
+        "selected_decisions": 0,
+        "selection_complete": true,
+        "source_coverage_valid": true,
+        "source_events": 9,
+        "terminal_semantics_checked": false
+      },
+      "source_budget": 16777216,
+      "throughput_claimed": false
+    },
+    "stable_issues": {
+      "closed": 3,
+      "open": 5
+    },
+    "strong_sha256": "8a03a5c9d9d8a4becdf40bee1f9b40a6c53b0e5d65071d6d16a866b36c02cf3e"
+  },
+  "source_budget_integration_complete": true,
+  "source_callback_ceiling": 16777216,
+  "source_correction_commit": "718f17c8910046505c5110724631452c4733085a",
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "unchanged_Mini_results": {
+    "high": "16/19",
+    "medium": "16/19"
+  }
+}

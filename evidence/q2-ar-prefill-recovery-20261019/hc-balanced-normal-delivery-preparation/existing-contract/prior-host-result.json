@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "patch_applied": false,
+  "canonical_source_changed": false,
+  "normal_default_changed": false,
+  "state": "PROSPECTIVE_NORMAL_ENTRY_HOST_QUALIFIED_MODEL_DECISION_AND_GPU_DELIVERY_PENDING",
+  "initial_CTest_exit": 8,
+  "initial_CTests_passed": 31,
+  "initial_CTests_failed": 1,
+  "initial_diagnostic_tests_missing_required_define": 10,
+  "initial_valid_tests_retained": 21,
+  "focused_recheck_exit": 0,
+  "focused_cases_rechecked": 11,
+  "accepted_distinct_CTests": 32,
+  "full_suite_rerun": false,
+  "CXX_objects_rebuilt": true,
+  "rebuilt_targets": [
+    "hc-balanced-delivery-diagnostic-plain",
+    "hc-balanced-delivery-diagnostic-sanitized"
+  ],
+  "retained_host_binary_sha256": {
+    "hc-balanced-delivery-parent-plain": "b14355aa40477f9375e6954717faa799fd52e2a3db5f501b141b7dffcc7f3582",
+    "hc-balanced-delivery-parent-sanitized": "3b498ef0c7761030180d7ce000a8fba7a39346c36db9709878b9a418b0e785a4",
+    "hc-balanced-delivery-automatic-plain": "40e6317f4b4e5a5285a31cdba89c09b62b85d73dcb52b3f61cb9a0a9bbec6f51",
+    "hc-balanced-delivery-automatic-sanitized": "2deeb33bf2fc3a19ac78b0057670dcb9b79ba335927039508c2915792a6a8b2c"
+  },
+  "before_recheck_binary_hashes_saved": false,
+  "unaffected_targets_not_rebuilt_verified_by_log": true,
+  "unaffected_original_compile_commands_exact": {
+    "CMakeFiles/hc-balanced-delivery-parent-plain.dir/prospective/prospective-entry-test.cpp.o": "/usr/bin/c++ -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=0 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c++20 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/hc-balanced-delivery-parent-plain.dir/prospective/prospective-entry-test.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp",
+    "CMakeFiles/hc-balanced-delivery-parent-plain.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o": "/usr/bin/cc -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=0 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c17 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/hc-balanced-delivery-parent-plain.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c",
+    "CMakeFiles/hc-balanced-delivery-automatic-plain.dir/prospective/prospective-entry-test.cpp.o": "/usr/bin/c++ -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c++20 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/hc-balanced-delivery-automatic-plain.dir/prospective/prospective-entry-test.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp",
+    "CMakeFiles/hc-balanced-delivery-automatic-plain.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o": "/usr/bin/cc -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c17 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/hc-balanced-delivery-automatic-plain.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c",
+    "CMakeFiles/hc-balanced-delivery-parent-sanitized.dir/prospective/prospective-entry-test.cpp.o": "/usr/bin/c++ -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=0 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c++20 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-balanced-delivery-parent-sanitized.dir/prospective/prospective-entry-test.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp",
+    "CMakeFiles/hc-balanced-delivery-parent-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o": "/usr/bin/cc -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=0 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c17 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-balanced-delivery-parent-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c",
+    "CMakeFiles/hc-balanced-delivery-automatic-sanitized.dir/prospective/prospective-entry-test.cpp.o": "/usr/bin/c++ -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c++20 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-balanced-delivery-automatic-sanitized.dir/prospective/prospective-entry-test.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp",
+    "CMakeFiles/hc-balanced-delivery-automatic-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o": "/usr/bin/cc -DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1 -DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1 -DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective -g -std=c17 -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-balanced-delivery-automatic-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c"
+  },
+  "actual_compile_scope": {
+    "CMakeFiles/hc-balanced-delivery-parent-plain.dir/prospective/prospective-entry-test.cpp.o": "parent",
+    "CMakeFiles/hc-balanced-delivery-automatic-plain.dir/prospective/prospective-entry-test.cpp.o": "automatic",
+    "CMakeFiles/hc-balanced-delivery-diagnostic-plain.dir/prospective/prospective-entry-test.cpp.o": "diagnostic",
+    "CMakeFiles/hc-balanced-delivery-parent-sanitized.dir/prospective/prospective-entry-test.cpp.o": "parent",
+    "CMakeFiles/hc-balanced-delivery-automatic-sanitized.dir/prospective/prospective-entry-test.cpp.o": "automatic",
+    "CMakeFiles/hc-balanced-delivery-diagnostic-sanitized.dir/prospective/prospective-entry-test.cpp.o": "diagnostic"
+  },
+  "reporter_replayed_without_rerunning_tests": true,
+  "original_reporter_exit": 1,
+  "original_reporter_failure_retained": true,
+  "normal_and_ASan_UBSan_LSan": true,
+  "actual_16_argument_entry": true,
+  "process_static_and_normal_override_checks": true,
+  "source_definition_configurations": 6,
+  "build_policy_cases": 64,
+  "actual_compiler_conflict_refusals": 3,
+  "C17": true,
+  "CXX_standard": 20,
+  "max_jobs": 2,
+  "original_C17_and_numerical_source_sha256": {
+    "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "include/lie/qwen_hc_moe_next.h": "f06a29a87a01b462b5b5c000862336c85d146296da44eeda6c4e9ecc60d6bf2a",
+    "kernels/hip/qwen_flash/hc_moe_balanced.hpp": "28b61a114a8ece644393cfd85858179b7da706f0a1e50b9b904d48cb87f0805b",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "a2e2e9f564e245111880a663e86c9d83b8da1da4f16554090041bc9c2f5b77c2",
+    "kernels/hip/qwen_flash/hc_moe_balanced_map.h": "1b744a98ba6f5fae340f18e0faf9372e112c00f29bda7b870a88d708a11859c5",
+    "kernels/hip/qwen_flash/hc_moe_balanced_prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da"
+  },
+  "R568_build_receipt_sha256": "dbf6ea93bd9768481edf6e030c7faf288f1b7eaad8d6958f243ccb6f068094b4",
+  "actual_GPU_launch_verified": false,
+  "GPU_images_compiled": false,
+  "performance_assessed": false,
+  "original_CTest_log_sha256": "767642a72824cdfaab68e80b065b2329c0f7bbb3aa319fea84e484232c902da2",
+  "corrected_policy_source_sha256": "d81955f82cce43abc8699cd5df4834ccbdb2175c9979982a5b1c017a6d8fb522",
+  "source_proof_sha256": "35b420acfceae472b8d7848ee6f4ce5472425712f480a12daec10d7d3df49e87",
+  "original_commands": [
+    {
+      "label": "prepare",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/qualification/prepare-hc-balanced-delivery.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/hc_balanced_delivery",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+        "-DLIE_PROSPECTIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+        "--output-on-failure",
+        "--timeout",
+        "120",
+        "-j",
+        "1"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 8
+    }
+  ],
+  "recheck_commands": [
+    {
+      "label": "build-diagnostic",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+        "--parallel",
+        "2",
+        "--target",
+        "hc-balanced-delivery-diagnostic-plain",
+        "hc-balanced-delivery-diagnostic-sanitized"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest-policy",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+        "--output-on-failure",
+        "-R",
+        "^hc-balanced-delivery-(build-policy|diagnostic-(plain|sanitized)-.*)$",
+        "--timeout",
+        "120"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "patch-check",
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective.patch"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "actual_exit_code": 0
+    }
+  ],
+  "future_grant": false
+}

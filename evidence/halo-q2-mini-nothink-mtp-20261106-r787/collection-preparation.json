@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "real_current_task_data_read": false,
+  "actual_collection_executed": false,
+  "both_actual_remote_script_bodies_compile": [
+    "metadata",
+    "main"
+  ],
+  "archive_refusals": [
+    "absolute",
+    "foreign",
+    "traversal",
+    "duplicate",
+    "total",
+    "root_file",
+    "symlink",
+    "hardlink",
+    "device",
+    "oversize",
+    "negative",
+    "directory_payload",
+    "existing_evidence_not_overwritten"
+  ],
+  "counter_refusals": [
+    "backwards",
+    "bool",
+    "float",
+    "negative",
+    "zero_time"
+  ],
+  "actual_small_archive_roundtrip": true,
+  "source_sha256": {
+    "collect.py": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+    "make-summary.py": "045ab0790d6ccb17d54d7fd4ac18fb4a48f6080d52cd86c378793d9c6a90de0b",
+    "test-collection-preparation.py": "005e9cbd8298eafa4fa58d44154e31497c64e4355393242244a41373744afc92"
+  },
+  "collection_source_scope": "Local companion only; frozen Mini/Harbor/server/keeper files unchanged"
+}

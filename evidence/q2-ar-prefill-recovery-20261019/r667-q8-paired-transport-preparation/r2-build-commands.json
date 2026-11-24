@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_k_paired_transport",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+      "--output-on-failure",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

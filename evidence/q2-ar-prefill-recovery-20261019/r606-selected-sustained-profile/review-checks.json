@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "synthetic_trace_depths": [
+    2048,
+    8192
+  ],
+  "synthetic_steps_per_trace": 128,
+  "negative_controls": [
+    "duplicate",
+    "bad-time",
+    "bad-embed",
+    "missing-router",
+    "missing-gdn",
+    "unknown",
+    "only127steps"
+  ],
+  "dry_actual_selected_trace_sha256": "891ae0d0ac75642b9c17806a4f0725a2c7695ac2769749932eb72890ceec47a7",
+  "dry_actual_rows_classified": 9767,
+  "dry_actual_family_counts": {
+    "runtime buffer operations": 2530,
+    "activation and casts": 305,
+    "one-time model preparation": 1,
+    "embedding": 5,
+    "normalization": 78,
+    "HC projection and mixing": 1458,
+    "dense Q8/F16 matrix projection": 872,
+    "GDN and PLE recurrent state": 1177,
+    "expert router": 240,
+    "expert counts and combine": 244,
+    "Q8 and small dense projection": 631,
+    "routed experts and preparation": 1248,
+    "Q8 activation quantization": 414,
+    "attention and indexer": 564
+  },
+  "no_original_model_run": true
+}

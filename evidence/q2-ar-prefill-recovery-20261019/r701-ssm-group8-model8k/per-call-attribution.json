@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "traces": [
+    {
+      "path": "0-profile-control-8192-profile/cachyos-x8664/199293_kernel_trace.csv",
+      "sha256": "9a9a6659f4082699b4ff6a096df21fb33f1bf63ddeeb42321d7e6988a96cb8a5"
+    },
+    {
+      "path": "1-profile-candidate-8192-profile/cachyos-x8664/199355_kernel_trace.csv",
+      "sha256": "5cdd97753b0e875941cd712eb5f6bf828110d4534cde7ee2cf690ab8736a8366"
+    }
+  ],
+  "source_review_sha256": "fd77ab7bd4e5f353b61a79ce9cab947f5da2ed0c28bb63c0529fa127a84a1331",
+  "chunks": [
+    {
+      "context": 2048,
+      "control_target_ns": 145382159,
+      "candidate_target_ns": 145944839,
+      "delta_ns": 562680,
+      "first_dispatch_delta_ns": 145156,
+      "remaining35_delta_ns": 417524,
+      "faster_calls": 13,
+      "calls": 36
+    },
+    {
+      "context": 4096,
+      "control_target_ns": 145195333,
+      "candidate_target_ns": 145115176,
+      "delta_ns": -80157,
+      "first_dispatch_delta_ns": -110757,
+      "remaining35_delta_ns": 30600,
+      "faster_calls": 20,
+      "calls": 36
+    },
+    {
+      "context": 6144,
+      "control_target_ns": 145601899,
+      "candidate_target_ns": 145653603,
+      "delta_ns": 51704,
+      "first_dispatch_delta_ns": -127196,
+      "remaining35_delta_ns": 178900,
+      "faster_calls": 13,
+      "calls": 36
+    },
+    {
+      "context": 8192,
+      "control_target_ns": 145691877,
+      "candidate_target_ns": 145683241,
+      "delta_ns": -8636,
+      "first_dispatch_delta_ns": -152156,
+      "remaining35_delta_ns": 143520,
+      "faster_calls": 18,
+      "calls": 36
+    }
+  ],
+  "actual_target_dispatches_per_arm": 144,
+  "full_normalized_prefill_sequence_equal": true,
+  "observed_target_resources_by_arm": [
+    [
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "49152",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ]
+    ]
+  ],
+  "target_delta_ns": 525591,
+  "other_kernel_delta_ns": 961721,
+  "signed_interval_deltas_ns": {
+    "kernel_ns": 1487312,
+    "union_ns": 1487312,
+    "span_ns": -519330,
+    "gap_ns": -2006642,
+    "overlap_ns": 0
+  },
+  "closure_residual_ns": 0,
+  "regression_not_confined_to_first_dispatch": true,
+  "ordinal_pairing_is_not_observed_tensor_pointer_identity": true,
+  "synthetic_graph_event_and_model_kernel_intervals_have_different_timing_scope": true,
+  "physical_DRAM_or_cache_cause_measured": false,
+  "CPU_or_GPU_resource_cause_proven": false,
+  "actual_model_performance_measured_elsewhere": "analysis.json",
+  "next": "Classify model throughput separately from profiled intervals. Retain every context/order sample; no hardware cause or fitted context selector."
+}

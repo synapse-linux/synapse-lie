@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/test-indexer-word-model-trace.py",
+    "--root",
+    ".",
+    "--small",
+    "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/lie-q8-compatible-model256k-20261106-r822/0-profile-control-8192-profile/cachyos-x8664/719751_kernel_trace.csv",
+    "--large",
+    "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/0-profile-control-262144-profile/cachyos-x8664/278506_kernel_trace.csv",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r841-indexer-word-model-route-preparation/oracle-attempt1"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 72.125
+  },
+  "elapsed_s": 14.03913930701674
+}

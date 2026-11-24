@@ -1,0 +1,2 @@
+{"passed": true, "GPU_used": false, "profiler_used": false, "model_processes": 6, "measured_frontiers": 512, "warmup_frontiers": 256, "staged_files": 10}
+{"passed": true, "GPU_used": false, "negative_controls": 85, "staged_files": 10}

@@ -1,0 +1,88 @@
+{
+  "schema": "lie.mini-captured-boundaries.v1",
+  "source_sha256": "ef1ab38e75f78414af6405d785fd48ab07b88b4a7876d2101fe0be394e319c48",
+  "source_plan_sha256": "080e5dee00f53819a168c501c225b12fa0ce94c54072cc0643a6c06df04f6d47",
+  "strong_sha256": "aff6b33350215b1ca74a0842fd6b3e2fe6c35be6e81a4bbcebeb5ab991a4140d",
+  "release_sha256": "fd1c45257a7e269fedc706fe290d37b5dd49c7855798c2541d81df003bb0232c",
+  "artifact_hashes_verified": 444,
+  "native_task": "break-filter-js-from-html",
+  "native_verdict": "PASS",
+  "native_wall_seconds": 4125.030831,
+  "scored_core_requests": 29,
+  "unscored_admission_requests": 4,
+  "native_primary_agent_steps": 20,
+  "native_parser_rejections": 6,
+  "native_parser_categories": {
+    "EMPTY_FINAL": 5,
+    "INVALID_JSON": 1
+  },
+  "original_parser_companion_now_pinned_on_remote": true,
+  "natural_answerless_stops": 5,
+  "reasoning_LENGTHs": 9,
+  "exact_repetition_responses": 8,
+  "exact_repetition_episodes": 9,
+  "canonical_detector_source_sha256": "28ecd9d70c4385b4381bd2508b327acdf9af0d0d3089e5fd8e216932f019c7ef",
+  "detector_helper_sha256": "95d78347f1a061e71e45edcf99f722d72d1cbfd13f66f9c00a952c261c77051a",
+  "physical_capture_count": 33,
+  "matched_diagnostic_selection": {
+    "warmup_ordinal": 4,
+    "target_ordinal": 5,
+    "why": "First scored success followed by first observed reasoning LENGTH; both cache counters zero. Reuse exact captured bytes and physical prompt IDs, not inferred histories."
+  },
+  "original_benchmark_changed": false,
+  "GPU_used": false,
+  "numerical_cause_proven": false,
+  "raw_prompt_response_token_or_job_ID_exported": false,
+  "recorded_at": "2026-11-12T01:31:30.343773+00:00",
+  "private_audit_sha256": "2069757e031e0cd19f7d65dd5efaa5ab3090d87e183396cc81a04de5a903af2b",
+  "serving_defaults": {
+    "schema": "lie.mini-serving-default-difference.v1",
+    "recorded_at": "2026-11-12T01:26:36.656811+00:00",
+    "upstream_repository": "https://github.com/gufo-org/gufo",
+    "upstream_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "upstream_file_sha256": {
+      "src/cli/serve/serve.cpp": "8021c1267902dde5bbd3b2128a9862e4938d6c1055d9afea6fcfa9302a3b2fc8",
+      "src/cli/serve/text_generation_backend.hpp": "69fa78b3415b58fa6144dbadfa8772001d635af433739e71c9d22102592136b7",
+      "src/cli/serve/text_generation_scheduler.cpp": "cabba2b648b50779aed55b80fc6f73fc344d54221347edc8819aebfae89a14de",
+      "src/core/text_sampling_defaults.hpp": "f900b8c6fba112234da5f35708b1868404f5ccccf708737f8535a58c29a50b29",
+      "src/cli/serve/openai_chat.cpp": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f"
+    },
+    "LIE_source_sha256": {
+      "src/chat.c": "39ab49861e2ee658d9b8d07f01864da9a5851e08ccb1d89fab4ecd2ef816a463",
+      "src/core_input.c": "34802d61c36a8ec416b513b002a97d940b856c9906e4a98e023cacc6b272e073",
+      "src/core_submit.c": "f7cf20c2a939cf8a6c7475dc47eb78ffad3cc3c035da5312d1e1b4289705480c",
+      "src/core_prompt.c": "822957f7245457110103fc45722475cb9ed2dcfedbc4627d5558b1c2ceb33bea",
+      "include/lie/core.h": "99ebf0ceffbdac9ebc82090263220d6024651fcf7090c29adb28ec7d39725330",
+      "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c"
+    },
+    "original_Mini_request_numeric_controls_present": false,
+    "LIE_qualified_server": {
+      "temperature": 0,
+      "top_k": 0,
+      "top_p": 1,
+      "max_output_tokens": 16384,
+      "reasoning_budget": 0,
+      "effort": "medium"
+    },
+    "pinned_Gufo_default": {
+      "thinking_Qwen_temperature": 1,
+      "thinking_Qwen_top_k": 20,
+      "thinking_Qwen_top_p": 0.95,
+      "explicit_values_override_preset_including_zero": true,
+      "max_tokens": "until EOS or remaining context when omitted"
+    },
+    "published_Gufo_run_actual_sampling_recorded": false,
+    "published_Gufo_run_actual_output_cap_recorded": false,
+    "causality": {
+      "cap_is_actual_cause_of_nine_length_terminations": true,
+      "default_difference_proves_generation_loop_cause": false,
+      "MTP_only_cause_proven": false
+    },
+    "constraints": {
+      "no_benchmark_patch": true,
+      "no_product_default_changed": true,
+      "no_GPU_work": true
+    }
+  },
+  "goal_complete": false
+}

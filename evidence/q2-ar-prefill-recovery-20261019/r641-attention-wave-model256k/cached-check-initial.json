@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 2,
+  "reason": "Inherited frozen replay.py contains a blank line at EOF",
+  "raw_source_changed": false,
+  "raw_source_retained_locally": true,
+  "exact_source_wrapper": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay.py.raw.json"
+}

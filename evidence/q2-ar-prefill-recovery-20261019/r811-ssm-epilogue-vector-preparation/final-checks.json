@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "verification_sha256": "d19447dfb9c13ae00e63b4a86d2dd02ae851491e420844c6656baf97f30e6afe",
+  "all_recorded_source_and_evidence_hashes_match": true,
+  "publication_wrappers_terminal_and_checked": {
+    "publish-thermal/plan.json": "ee63fb4dca27f006c6da99a6ca04420a9ec55929927a533928b574bce70d8875",
+    "publish-thermal/temperatures.jsonl": "d96c324029791f052785b32ea63300e1403ddcf3d150c7cae0a5aaf0b9ed156f",
+    "publish-thermal/command.log": "36856601b34a91130a3ac1ef1d20d341ee76ce725dd6af9ec4c08cb4f384216b",
+    "publish-thermal/result.json": "7986becb564eb00ff30f61d38bb023e69cb392b329b272a622ac73c8328fe44e",
+    "publish-r2-thermal/plan.json": "ee63fb4dca27f006c6da99a6ca04420a9ec55929927a533928b574bce70d8875",
+    "publish-r2-thermal/temperatures.jsonl": "4d1976c3d27a7d398062a540137ddbb9bc3c10cafefa58cf2e6f20740ed968b8",
+    "publish-r2-thermal/command.log": "36856601b34a91130a3ac1ef1d20d341ee76ce725dd6af9ec4c08cb4f384216b",
+    "publish-r2-thermal/result.json": "71da9ea5960e7350236d80f10ec91fb774fc16604f3e0f8fd813e4fdfdd0ec4d"
+  },
+  "latest_actual_R810_release_unchanged": true,
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "goal_complete": false
+}

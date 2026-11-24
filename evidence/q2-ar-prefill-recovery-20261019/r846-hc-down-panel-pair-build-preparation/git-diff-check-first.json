@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "actual_exit_code": 2,
+  "reason": "Two original llvm-readelf output files retain a blank final line. Preserve raw files and use lossless JSON envelopes in Git; no evidence bytes trimmed."
+}

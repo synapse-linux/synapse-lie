@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 29,
+  "raw_arrays_collected_locally": true,
+  "raw_arrays_retained_remote": true,
+  "strong_sha256": "ffd679b7024172bd480c032a577fade1ec8dbe826cb7b30e094e042775c18659",
+  "release_sha256": "8ded86dd932a19ba063e253f7e684386a46026e7d760e3d42898864584747abb",
+  "external_passed": true,
+  "model_inference": false,
+  "quality_assessed": false,
+  "future_grant": false,
+  "archive_sha256": "ef8f725e9fecb2dc94ba01f8e5d477d918194442162725def01b9308dcb171cb",
+  "archive_bytes": 199052956
+}

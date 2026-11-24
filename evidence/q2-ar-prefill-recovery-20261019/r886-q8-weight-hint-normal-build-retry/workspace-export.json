@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "files": 7185,
+  "input_bytes": 72233030,
+  "changed_input_names": [
+    "contract.json",
+    "tests/qwen_attention_tagged_model_recipe.cmake",
+    "tests/qwen_mtp_view_reference.cmake",
+    "tests/qwen_mtp_view_reference_edits.json"
+  ],
+  "parent_package_sha256": "34247e3c738bee47016709642f8dbdb44eb5fab002940389b00538020a17750f",
+  "parent_plan_sha256": "d1f2c90be16abed3d5baa44796921adc0e51eb5451502eeff2e4f8b961e4edca",
+  "package_sha256": "0ce5aed2a8daf2ec8b456db58a41d4f5db849fef8c2c75454e26f5ee9fd183b0",
+  "manifest_sha256": "b0a68091e6400736bc6c425ba054c1f523dbe5720501951469b33e7cfe618d90",
+  "runtime_and_numerical_sources_exact_to_failed_R874": true,
+  "all_other_input_bytes_exact": true,
+  "exact_18_lifecycle_helpers": true,
+  "source_commit": "5e8af07f8d6dbed5721e2df55c3a8ed8a3ecf7bd",
+  "remote_access": false,
+  "actual_build": false,
+  "GPU_used": false,
+  "future_grant": false
+}

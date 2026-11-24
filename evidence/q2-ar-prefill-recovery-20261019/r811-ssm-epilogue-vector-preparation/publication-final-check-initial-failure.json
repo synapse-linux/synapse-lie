@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "actual_exit_code": 1,
+  "refused_input": "publish-thermal/temperatures.jsonl",
+  "reason": "Outer publication thermal wrapper was still writing at child hash capture; immutable-input assumption refused",
+  "original_verification_retained": "verification-before-publication-log-finalized.json",
+  "GPU_used": false
+}

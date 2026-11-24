@@ -1,0 +1,84 @@
+{
+  "schema": "synapse-lie.qwen-hc-half-only-four-arm-plan.v1",
+  "date": "2026-10-25",
+  "status": "frozen_not_admitted",
+  "run": "lie-q2-hc-half-only-four-arm8k-20261025-r374",
+  "plan_sha256": "30c64b0a90d1984a8dedaae9f19730ae4bf06f3241e6869b00609bf271e4048a",
+  "source_commit": "869183a1ee0dae6852fc707843f5de8390fcd25e",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r374-hc-half-only-four-arm8k",
+  "GPU_started": false,
+  "ordinary_AR_only": true,
+  "MTP_optimization_paused": true,
+  "phase_geometry": {
+    "physical_step": 2048,
+    "prefill_chunk": 2048,
+    "generation_tokens": 128,
+    "users": 1,
+    "depths": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "capacity": 262273,
+    "RAM_cache_bytes": 0,
+    "live_cache": false,
+    "SSD_cache_bytes": 0
+  },
+  "arms": [
+    "historical_R361",
+    "recovered_normal_R372",
+    "recovered_private_R373_OFF",
+    "same_R373_ON"
+  ],
+  "contrasts": [
+    "rebuild",
+    "diagnostic",
+    "delivery",
+    "total"
+  ],
+  "fresh_processes": 39,
+  "diagnostic_profiles": 3,
+  "declared_process_warmups": 4,
+  "measured_walks": 32,
+  "measured_walks_per_arm": 8,
+  "measured_frontiers": 128,
+  "warmup_frontiers": 16,
+  "diagnostic_frontiers": 3,
+  "all_frontiers": 147,
+  "order": "Two complete four-treatment Williams squares; within-block directed adjacency and positions balanced.",
+  "CPU_method": {
+    "passed": true,
+    "GPU_used": false,
+    "negative_controls": 80,
+    "actual_stage_files": 17,
+    "masked_preflights": 3,
+    "trace_delta_and_span_closure_checked": true,
+    "thermal_exit_code": 0,
+    "peak_local_CPU_C": 69.375
+  },
+  "bounds": {
+    "admitted_window_seconds": 6000,
+    "per_case_seconds": 240,
+    "CPU_limit_C": 100
+  },
+  "ownership": {
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "user_authorized_waivers": true,
+    "future_grant": false,
+    "live_boot_registry_KFD_model_storage_memory_CPU_gates_required": true
+  },
+  "predecessor": {
+    "label": "lie-q2-hc-down-half-only-20261025-r369",
+    "strong_sha256": "476ac9ac8339600b4ee4450e0845112391cd1e58358d9eedef0aea3ee6820826",
+    "release_sha256": "f452988479f6805ea1cabef883380ecd85fac7c33e0c43f7583aaab4e4a6cde2",
+    "registry_sha256": "fcfff7bb91807c03f374089466ce5493a2ea891ab1b429930c24e6552bfe1d8d"
+  },
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "no_new_model_hash_copy_or_remote_build": true,
+  "historical_binary_sha256": "4822c2511b2b94a1c4a8a1eadc89f621f56ffe0911d9762d1b8672fee43d3e35",
+  "recovered_normal_binary_sha256": "5afedfea26269b222ccced2e5e53f1766c3359e54a19baf6fa3306f8aa601785",
+  "private_binary_sha256": "63b3ed755c9ac5faeb3c7c7d0613c58962c219adf35510c0efd6f596cdf169aa"
+}

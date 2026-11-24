@@ -1,0 +1,7 @@
+{
+  "license": "MIT",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r851-q8-weight-cache-hint-preparation/attempt4/failed-inputs/q8-weight-cache-hint-host-adapter.c.exact",
+  "sha256": "2379a7796e9e8d7849a793439554a961e0d905b14bed8894d07e7bdb438f2724",
+  "size": 429,
+  "base64": "LyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IE1JVCAqLwovKiBDb21waWxlIGFjdHVhbCBoaW50ZWQgcmVhZGVycyBzZXBhcmF0ZWx5IGZyb20gdGhlIHN5bnRoZXRpYyBwcm9kdWNlci4gKi8KI2luY2x1ZGUgInE4LXdlaWdodC1jYWNoZS1oaW50LWxvYWRzLmgiCiNpZmRlZiBfX2NwbHVzcGx1cwpleHRlcm4gIkMiIHsKI2VuZGlmCnVpbnQxNl90IGxpZV9xdWFsaWZ5X3E4X2hpbnRfc2NhbGVfcmVhZChjb25zdCB2b2lkICpwKSB7CiAgICByZXR1cm4gbGllX3E4X2hpbnRfc2NhbGVfYml0cyhwKTsKfQp1aW50MzJfdCBsaWVfcXVhbGlmeV9xOF9oaW50X3dvcmRfcmVhZChjb25zdCB2b2lkICpwLHVuc2lnbmVkIHdvcmQpIHsKICAgIHJldHVybiBsaWVfcThfaGludF93b3JkX2JpdHMocCx3b3JkKTsKfQojaWZkZWYgX19jcGx1c3BsdXMKfQojZW5kaWYK"
+}

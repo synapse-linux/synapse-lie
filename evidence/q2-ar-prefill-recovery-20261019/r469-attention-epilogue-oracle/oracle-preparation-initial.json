@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "numerical_kernel_changed": false,
+  "normal_default_changed": false,
+  "actual_CTest_exit_code": 0,
+  "tests": 4,
+  "languages": [
+    "C17",
+    "C++20"
+  ],
+  "modes": [
+    "normal",
+    "ASan+UBSan+LSan"
+  ],
+  "source_sha256": {
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/attention-fixed-shape-oracle.h": "99bcb028330eca58eaa85407974ce4389138b61852a1a5b237566d101c26cf65",
+    "tools/qualification/test-attention-fixed-shape-oracle.c": "0913d0bbe49e85edf78ce776c10a0f82dae68141b01bed5b326dcb3cd2d48788",
+    "tools/qualification/test-attention-fixed-shape-oracle.cpp": "96da9a145ddef123d7424f153a958ed87027114dc2eebba2414e762abf80f84d",
+    "tools/qualification/attention_fixed_shape_oracle/CMakeLists.txt": "a353bb5b78faca4e06e6341d1b9cfd15b5676e5234213c57a76f26966a886d6e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5",
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_device_rope.h": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9"
+  },
+  "model_caller_connected": false,
+  "actual_graph_observed": false,
+  "numerical_GPU_fixture_complete": false,
+  "future_grant": false,
+  "builder_sha256": "9796ed3648f7d984b7afc3aabf2bed5b62265fa41025e46f0820e9d62a812c30",
+  "synthetic_data_only": true
+}

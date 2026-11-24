@@ -1,0 +1,199 @@
+{
+  "schema": "synapse-lie.exact-row-backing-cold-review-fix.v1",
+  "run": "lie-q2-exact-row-backing-model32k-20261024-r304",
+  "plan_sha256": "6063c6f036d108c7c5ceff47b46869ad7b27d228829cdee711dff68127acb922",
+  "original_scope_passed": false,
+  "original_model_command_exit_codes": [
+    0,
+    0
+  ],
+  "original_case_review_exit_codes": [
+    0,
+    1
+  ],
+  "measured_ABBA_commands_started": 0,
+  "warmup_frontiers": 32,
+  "performance_assessed": false,
+  "failure": "Frozen reviewer compared requested8MiB/readers0 with normalized5MiB/readers32. Actual constructor log is correct; the model and production reader remain unchanged.",
+  "requested": {
+    "cache_bytes": 8388608,
+    "readers": 0
+  },
+  "normalized": {
+    "cache_slots": 16384,
+    "cache_payload_bytes": 5242880,
+    "runtime_owned_bytes": 5703936
+  },
+  "verification": {
+    "passed": false,
+    "artifact_hashes_verified": 41,
+    "strong_sha256": "a2512785079302d356e09a1096e0115f19cb77a67e989570cc93dec528f442c9",
+    "release_sha256": "2e11b0ebe5855606d5f18d90e9f13e01997e68eaaff60eb031a091b4bba8d6a5",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false,
+    "external_checker_sha256": "3fbeb5c96a861d1e4103964c564da7d7ebe3e8df2aca1fc6515308fa538a7298",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 938621,
+      "archive_sha256": "0b54584a460ad28f0e89912b57331c289590e51cb29f8b68282457bd6b73e1e9",
+      "transfer_seconds": 6.986051151005086,
+      "extraction_seconds": 0.011137493973365054,
+      "verification_seconds": 2.1984425300033763,
+      "frozen_workload_changed": false
+    }
+  },
+  "external": {
+    "BPF_retirement_scans": [],
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "owned_link_ids": [],
+    "owned_program_ids": [],
+    "passed": true,
+    "ports_free": {},
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-10-24T11:49:34.190695+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-exact-row-backing-model32k-20261024-r304",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-exact-row-backing-model32k-20261024-r304/release.json",
+      "receipt_sha256": "2e11b0ebe5855606d5f18d90e9f13e01997e68eaaff60eb031a091b4bba8d6a5",
+      "strong_closure_sha256": "a2512785079302d356e09a1096e0115f19cb77a67e989570cc93dec528f442c9"
+    },
+    "release_sha256": "2e11b0ebe5855606d5f18d90e9f13e01997e68eaaff60eb031a091b4bba8d6a5",
+    "scans": [
+      {
+        "groups": {
+          "56073": [],
+          "56148": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "56073": [],
+          "56148": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "corrected_CPU_replay": {
+    "passed": true,
+    "GPU_used": false,
+    "new_model_work": false,
+    "results": [
+      {
+        "case": "control-warmup",
+        "points": 16,
+        "binding": {
+          "private_backing_selected": false,
+          "records": [],
+          "normal_reader_unchanged": true
+        },
+        "runtime_owned_bytes": [
+          5703936
+        ],
+        "output_ids_checked": 2048,
+        "numerical_images": true
+      },
+      {
+        "case": "candidate-warmup",
+        "points": 16,
+        "binding": {
+          "private_backing_selected": true,
+          "records": [
+            {
+              "status": 0,
+              "source_device": 52,
+              "source_inode": 3116203,
+              "source_offset": 44806635520,
+              "backing_device": 52,
+              "backing_inode": 5294883,
+              "backing_bytes": 102400491520,
+              "rows": 320001536,
+              "elements": 160,
+              "io_policy": 1,
+              "cache_bytes": 8388608,
+              "readers": 0
+            }
+          ],
+          "normal_reader_unchanged": true
+        },
+        "runtime_owned_bytes": [
+          5703936
+        ],
+        "output_ids_checked": 2048,
+        "numerical_images": true
+      }
+    ],
+    "frozen_R304_failure_preserved": true,
+    "original_model_exit_codes": [
+      0,
+      0
+    ],
+    "original_checker_exit_codes": [
+      0,
+      1
+    ],
+    "private_replay_only_changes": [
+      "command paths",
+      "model-success checker status"
+    ],
+    "corrected_reviewer_sha256": "d26987a7cf1b56728133bddb8bd35e257a01e42ef63dd4d45a67689846957aa7",
+    "performance_assessed": false,
+    "warmups_not_relabelled_as_measured_ABBA": true
+  },
+  "original_artifact_hashes": {
+    "0-control-warmup-case-review.json": "4931f4853066cf604596e6e6e6ca5842ad109f9826306a03cc950d0ba97951bb",
+    "0-control-warmup-command.json": "60b86a62cf8810838287d09644be50797c4c2032c211663689602bd25135a0b5",
+    "0-control-warmup-exit.json": "28fd0e8246c00e6f782099281422dd4ac1bff97ea80cff15400931ae12ab1e5f",
+    "0-control-warmup-images/expected-candidate.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "0-control-warmup-images/expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "0-control-warmup-images/loaded-candidate-storage.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "0-control-warmup-images/loaded-codeobjects.json": "6e59f925fdb65ae119d2953b72fa9d02d0c7d5d61380433f05c13ae6d3bd88a3",
+    "0-control-warmup-images/loaded-parent-storage.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "0-control-warmup.jsonl": "c52ad53f7c079e690d2682d0874582cf44987260eed2dced599cd60033be2d47",
+    "0-control-warmup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "1-candidate-warmup-command.json": "8a3c7271f292abcc0e0744155950d1d5f0d7361c442f8c8546e2d02209eec18a",
+    "1-candidate-warmup-exit.json": "2a2bc12cfa248fc000cc3cbf0823d3339acd93c6472a52a58e8f5e0ffada222c",
+    "1-candidate-warmup-images/expected-candidate.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "1-candidate-warmup-images/expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "1-candidate-warmup-images/loaded-candidate-storage.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "1-candidate-warmup-images/loaded-codeobjects.json": "6e59f925fdb65ae119d2953b72fa9d02d0c7d5d61380433f05c13ae6d3bd88a3",
+    "1-candidate-warmup-images/loaded-parent-storage.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "1-candidate-warmup.jsonl": "ea45ab4273a30a01dd34e7d423c48b347a204baec5997fd6cc9250233d899459",
+    "1-candidate-warmup.log": "6e115c0d637db359f92fcedb1115423bce1769dd69de84313b355916641f5d70",
+    "admission.json": "97b299dbc8423b2332b7f931e80a66a8375dd51ce29a59067c502c640039ef18",
+    "binding.json": "74694ceda4e5619eaf9fbaa15cf8bafc576357236193222fcc50ca2db47075f1",
+    "case-0-control-warmup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-control-warmup.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-control-warmup.observations.json": "ce0ab98f17ed1114737e5434d1d262428b141e66100e603b2e4d48427b6ff222",
+    "case-0-control-warmup.usage.json": "e9337079c72eb3a79a447f9fcda29df016ea688147dd90ecebd374c515597cd9",
+    "case-1-candidate-warmup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-candidate-warmup.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-candidate-warmup.observations.json": "6027cfde5b4f16f962145717f753ad2ad12dc6a8f589be77a24bd685c67cd27c",
+    "case-1-candidate-warmup.usage.json": "87107d750596f8fc571a6fbe77d28233acabeb1e68613811b415c4151c40919c",
+    "core-case.py": "c9cdc309dccc12b146d46c17c73dd6e0717bc0cc763213cc7466069c411a9189",
+    "expected-candidate.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "keeper-progress.jsonl": "5527977a30b2a9d0f4fdef975e3ec9bcc8ff0f41cf4ebe509749aaec8930e845",
+    "plan.json": "6063c6f036d108c7c5ceff47b46869ad7b27d228829cdee711dff68127acb922",
+    "qwen-candidate": "4cc77d13a590ba15d252aa0e3b2d804c30d8401f1c23a668abfa3d347ef54c5f",
+    "qwen-candidate-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "qwen-control": "4cc77d13a590ba15d252aa0e3b2d804c30d8401f1c23a668abfa3d347ef54c5f",
+    "qwen-control-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "review.py": "8a1568367cc6c5c0215944940e0dca54fce75c64392b422e88a7cdfb79ea639f",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "successor_plan_sha256": "15b66ab221e7757938f994f0735e35686694bed578ab2116aced023f059ef8a9",
+  "successor_scope": "Same executable and32KABBA; corrected cold-options checker only.",
+  "normal_default_changed": false,
+  "post8K_decline_resolved": false
+}

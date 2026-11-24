@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_weight_tile_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-qualifier-r709",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_VECTOR_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708/CMakeFiles/q8_weight_tile.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-tile-probe.hip.o",
+      "-DLIE_VECTOR_OBJECT_SHA256=7644c764690b8ce14611ef5c93042134f3432a56a6247bb83e140cc3d154eb82",
+      "-DLIE_Q8_WEIGHT_TILE_NATIVE_SYMBOL=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-DLIE_Q8_WEIGHT_TILE_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-qualifier-r709",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 1
+  }
+]

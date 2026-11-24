@@ -1,0 +1,157 @@
+{
+  "schema": "lie.qwen.q2-code-global32-model256k-preparation.v1",
+  "passed": true,
+  "preparation_only": true,
+  "GPU_admitted": true,
+  "GPU_scope_complete": false,
+  "performance_comparison_complete": false,
+  "label": "lie-q2-code-global32-model256k-20261030-r636",
+  "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+  "source_commit": "84b88900275fb7d2bbb85bdc23b0ef02e526ac89",
+  "binary_rebuilt": false,
+  "same_binary": true,
+  "source_sha256": {
+    "adapters/gufo-state/qwen-q2-code-address-model-entry-edits.json": "51e3476fece8e453923bec5bde724721048f326794abcb6d48f091d0ce833465",
+    "cmake/gufo-runtime/CMakeLists.txt": "cc046cb2cb86a885c668cdd5e9064097064f9983f1cf4aacf697d88f52943e65",
+    "cmake/provider/Build.cmake": "5d99e326863a5f31a4629da327acec80ab11bdbff4ce5e988f7d3734c973559e",
+    "cmake/provider/Source.cmake": "1c577832fc3225b2e944135fd9eb6090704b34c665129bc6ce40800c2c496df0",
+    "cmake/qwen-matrix.cmake": "949253f536edb00efe23923d3a9c1a4ac506b84a6fc168327fccc01066527877",
+    "include/lie/hip_qwen_q2_code_address.h": "443f34fadafdc3588676423a6bc6ba358a2544542b59fdb3b0990287d0c3ee34",
+    "include/lie/qwen_routed.h": "cef564896ed55a16f699840c5dabb16b3bf1f11d68625fa5f78090568f9abdfa",
+    "kernels/hip/qwen_flash/q2_code_address.hip": "75dbb8ae02f36b6366aea676c95ac26358d3b2c598f25c97b3535a82180ba685",
+    "kernels/hip/qwen_flash/q2_code_model_entry.hpp": "46d8cc03a92461573fe7d51e7842fa4add51bb627f4382041d2153a1952adbc9",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23",
+    "tests/qwen_q2_code_model_recipe.cmake": "129f242759d9cd6982d4ad4b93d09be18d616a2d2547937e45679fe3ab2af971",
+    "tests/test_qwen_q2_code_model.cpp": "d87d94d85eff33c627b3a3e1c3eae40a83c1be3e7764c88a2470a29d13251286",
+    "tools/qualification/q2_code_model/CMakeLists.txt": "e38d0c844301e2665a5ea7b236d52a9572052996c341c188cafc1734024734c6"
+  },
+  "prior_short_model_qualification": {
+    "all_context_noninferiority_proven": false,
+    "receipt": "docs/development/validation/qwen-q2-code-global32-model8k-r635-2026-10-30.json",
+    "sha256": "e72cfcb7c7864a6a3603c2367cae2d7279482cfcb05cc1b3b98bc3637bdffe94",
+    "small_PP_positive_in_both_orders_retained": true
+  },
+  "frontiers_per_walk": 128,
+  "planned_walk_samples": 768,
+  "planned_profile_Q2_calls_per_arm": 6144,
+  "expected_bench_event_counts": {
+    "complete": 1,
+    "core_ready": 1,
+    "identity": 1,
+    "input": 128,
+    "job": 128,
+    "kernel_dispatch": 1,
+    "sample": 128,
+    "walk_point": 128
+  },
+  "scope_negative_controls": 49,
+  "streaming_negative_controls": 6,
+  "live_negative_controls": 19,
+  "CPU_full_reference_reader_replayed": true,
+  "CPU_reference_native_trace_replayed": true,
+  "CPU_checks_are_not_new_model_performance": true,
+  "admission": {
+    "at": "2026-10-30T21:43:58.428130+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 179058,
+    "supervisor_start_ticks": 79780153
+  },
+  "actual_completed_cases": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "event": "case_complete",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "event": "case_complete",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "event": "case_complete",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "event": "case_complete",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "event": "case_complete",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "event": "case_complete",
+      "index": 6
+    }
+  ],
+  "local_driver": {
+    "pid": 3710449,
+    "start_ticks": 41811102,
+    "tool_session": 24343
+  },
+  "maximum_seconds": 12000,
+  "CPU_limit_C": 100,
+  "normal_default_changed": false,
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "MTP_paused": true,
+  "future_grant": false,
+  "observation_scope": "Checkpoint only: first7commands exit0,including both candidate walks. Control-b and full review/replay/closure remain.",
+  "measured_progress_observation": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/measured-progress-observation.json",
+    "sha256": "a2a6dcb114e04d07179993556d165a51d524aba17736d2a27c87ef20d3b783f5"
+  },
+  "publication_CPU_controls": {
+    "passed": true,
+    "historical_samples": 768,
+    "context_cells": 128,
+    "corruption_controls_refused": 13,
+    "new_GPU_result": false,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/publication-CPU-controls.json",
+    "receipt_sha256": "dc958194f78eddf6471f74441e25d7eb6295a6c21f167fb5deb48f99892cd428"
+  },
+  "raw_publication_CPU_controls": {
+    "passed": true,
+    "historical_raw_frontiers": 768,
+    "historical_complete_output_tokens": 98304,
+    "corruption_controls_refused": 6,
+    "new_GPU_result": false,
+    "final_publication_gate_executed": false,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-CPU-controls.json",
+    "receipt_sha256": "667c4812650e3da5f9f9c0982ec498c547a0bc928b4a748cfe2a59d305843c9d",
+    "initial_CPU_reader_exit": 1,
+    "corrected_CPU_reader_exit": 0,
+    "correction": "Protocol digest is the int32 token-buffer SHA256, not compact JSON bytes; full physical IDs remain checked",
+    "frozen_GPU_inputs_changed": false
+  },
+  "completed_long_profile_cost_intake": {
+    "passed": true,
+    "GPU_used": false,
+    "scope": "Means across128 prefill chunks in the full256K diagnostic, not an isolated256K frontier or throughput",
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs.json",
+    "receipt_sha256": "14f64c08b64dbc76a1268b68a7e0f25d7c880e9294a589ca6ed3ac76fa38db99",
+    "full_scope_verification_pending": true,
+    "all57names_per_arm_classified": true,
+    "unknown_family_refused": true
+  }
+}

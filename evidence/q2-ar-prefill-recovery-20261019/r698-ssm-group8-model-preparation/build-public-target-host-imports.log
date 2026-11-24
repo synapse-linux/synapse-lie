@@ -1,0 +1,4 @@
+[1/4] Generating lie-ssm-group8/f16_projection.hip.o
+[2/4] Generating lie-ssm-group8/ssm-group8-qualified.o
+[3/4] Building C object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_group8_submit.c.o
+[4/4] Building HIP object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/ssm_group8_residency.hip.o

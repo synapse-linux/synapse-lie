@@ -1,0 +1,51 @@
+{
+  "GPU_masked": true,
+  "artifact_hashes": {
+    "admission.json": "02b403a5dc1e89ecb1f3046084df7639e6f353605cab3a6d8902ee777dfbde44",
+    "build-case.py": "ee84913f5d19da7578243c167c6741324f911928d0f359d9c6f403589cad952e",
+    "build-controller.py": "f94ead5f369459c71649520155c2bdefc61c1e93c34ba86dd749835243401be3",
+    "build-review.py": "a3b6d8b769b1382529cb3c527ed7c4ab6702c35fcdb08a16f2a7cae73123d211",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.log.stderr": "bd5650f54573cbeb3741d18ac7c3d9a4848246087b6306c6de1f4ac8e71270c2",
+    "build.observations.json": "a137cf1a7927cd5a56f073608e4a1b2ab7508ac02bdddbcea4cc9516d0075cb6",
+    "build.usage.json": "09e7ceb3d0c24ea90cc3dff1667e6450e116db809f897257ad36d2235355cfe6",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "plan.json": "5d2b67ff6ede26a65707f495776db0d4720fc66874704f790156b655f512add9",
+    "workspace-inputs.json": "d321cb63293f89186607748d8542e2609f6744b48add332534919b6b8204136e",
+    "workspace.tar.gz": "1a992330589ba7b0b48362c2abfdea338f1961f6d1d30d18819eeb8bbbe15208"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "role": "build"
+    }
+  ],
+  "error": "AssertionError('build failed')",
+  "future_grant": false,
+  "label": "lie-q8-cu-normal-build-20261105-r752",
+  "model_inference": false,
+  "owned_identities": [
+    {
+      "pid": 262926,
+      "process_group": 262926,
+      "start_ticks": 131056357
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "5d2b67ff6ede26a65707f495776db0d4720fc66874704f790156b655f512add9",
+  "scans": [
+    {
+      "groups": {
+        "262926": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "262926": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T20:09:54.688885+00:00"
+}

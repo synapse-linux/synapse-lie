@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_VECTOR_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o",
+      "-DLIE_Q8_AR_WEIGHT_ADDRESS_SYMBOL=_ZN3lie8qwen_hip6vectorL30mul_mat_vec_q8_k_weight_bufferEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.10283917101332918
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 2.162862387020141
+  }
+]

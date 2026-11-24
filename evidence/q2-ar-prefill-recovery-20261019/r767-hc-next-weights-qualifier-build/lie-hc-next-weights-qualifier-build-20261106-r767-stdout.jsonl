@@ -1,0 +1,3 @@
+{"event": "admitted", "label": "lie-hc-next-weights-qualifier-build-20261106-r767", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

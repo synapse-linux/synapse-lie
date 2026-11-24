@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "record": "R286",
+  "date": "2026-10-24",
+  "parent_commit": "407729c28",
+  "roadmap_item": "R02",
+  "hypothesis": "Submit the existing current-request eight-row batch together instead of sequential pread; performance remains unmeasured.",
+  "scope": {
+    "normal_default_changed": false,
+    "model_inference": false,
+    "GPU_access": false,
+    "MTP_optimization": "paused",
+    "current_request_only": true,
+    "private_macro": "LIE_ROW_ASYNC_BATCH_DIAGNOSTIC=1",
+    "private_environment": "LIE_DIAG_ROW_ASYNC_BATCH=1",
+    "shape": "buffered BF16/160 elements",
+    "single_row_dispatch": "existing pread",
+    "userspace_readers": 32,
+    "logical_operations_per_ring": 8,
+    "maximum_logical_operations": 256,
+    "registered_bounded_fallback_workers_per_ring": 1,
+    "actual_32_ring_accounted_bytes": 349184,
+    "resource_exclusions": [
+      "kernel metadata",
+      "kernel worker stacks"
+    ],
+    "peak_kernel_worker_concurrency_measured": false
+  },
+  "CPU_qualification": {
+    "normal": {
+      "tests_passed": 22,
+      "thermal": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "ctest",
+          "--test-dir",
+          "build/q2-row-async-r286",
+          "--output-on-failure",
+          "--parallel",
+          "1"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 57.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 80.125
+        },
+        "elapsed_s": 1.0490949809900485
+      },
+      "log_sha256": "5253c8102899734ae41abbd1b2c7d1075c2e9fdea095024abfa9b241155496db"
+    },
+    "sanitizers": {
+      "tests_passed": 22,
+      "thermal": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "ctest",
+          "--test-dir",
+          "build/q2-row-async-r286-asan",
+          "--output-on-failure",
+          "--parallel",
+          "1"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 34.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 34.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 56.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 76.75
+        },
+        "elapsed_s": 1.0407240460044704
+      },
+      "log_sha256": "0ccd5f0a6accdf947eb107a6ff3278b45b98047427af9bd0f78623f085606a5a"
+    }
+  },
+  "private_target_qualification": {
+    "scope": "lie-q2-row-async-private-20261024-r286-r2",
+    "gpu_model_access": false,
+    "rows": [
+      {
+        "case": "kernel",
+        "identity": {
+          "pid": 46841,
+          "start": 20788296,
+          "pgid": 46841
+        },
+        "exit_code": 0,
+        "reason": null,
+        "stdout": "fixture bytes=983053 encoded_extents=8 extents=8 resident_pages_before=0/241\nPASS kernel (real kernel, private synthetic file)\n",
+        "stderr": "private FIEMAP extents=8 encoded=8 last_flags=9\n"
+      },
+      {
+        "case": "reader-kernel",
+        "identity": {
+          "pid": 46843,
+          "start": 20788301,
+          "pgid": 46843
+        },
+        "exit_code": 0,
+        "reason": null,
+        "stdout": "fixture bytes=983053 encoded_extents=8 extents=8 resident_pages_before=0/241\nreader rings=32 width=8 extra_owned=349184 bytes\nPASS reader-kernel (real kernel, private synthetic file)\n",
+        "stderr": "private FIEMAP extents=8 encoded=8 last_flags=9\n"
+      },
+      {
+        "case": "kernel-eof",
+        "identity": {
+          "pid": 46903,
+          "start": 20788306,
+          "pgid": 46903
+        },
+        "exit_code": 0,
+        "reason": null,
+        "stdout": "fixture bytes=983053 encoded_extents=8 extents=8 resident_pages_before=0/241\nPASS kernel-eof (real kernel, private synthetic file)\n",
+        "stderr": "private FIEMAP extents=8 encoded=8 last_flags=9\n"
+      },
+      {
+        "case": "kernel-poison",
+        "identity": {
+          "pid": 46904,
+          "start": 20788312,
+          "pgid": 46904
+        },
+        "exit_code": 0,
+        "reason": null,
+        "stdout": "fixture bytes=983053 encoded_extents=8 extents=8 resident_pages_before=0/241\nPASS kernel-poison (real kernel, private synthetic file)\n",
+        "stderr": "private FIEMAP extents=8 encoded=8 last_flags=9\n"
+      }
+    ],
+    "retirement_scans": [
+      {
+        "owned_processes": {},
+        "kfd_clients": []
+      },
+      {
+        "owned_processes": {},
+        "kfd_clients": []
+      }
+    ],
+    "peak_cpu_c": {
+      "/sys/class/hwmon/hwmon3/temp1_input": 37.0
+    },
+    "elapsed_s": 0.4279441699909512,
+    "plan_sha256": "abd145d692200eb31507c222e56189575ef01eb553c4ca573541ce101fa69d58",
+    "passed": true
+  },
+  "preserved_private_failure": {
+    "scope": "lie-q2-row-async-private-20261024-r286-r1",
+    "gpu_model_access": false,
+    "rows": [
+      {
+        "case": "kernel",
+        "identity": {
+          "pid": 46816,
+          "start": 20781522,
+          "pgid": 46816
+        },
+        "exit_code": -6,
+        "reason": null,
+        "stdout": "",
+        "stderr": "test-row-async: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-row-async.c:232: make_file: Assertion `encoded && (map->fm_extents[map->fm_mapped_extents-1].fe_flags&FIEMAP_EXTENT_LAST)' failed.\n"
+      }
+    ],
+    "retirement_scans": [
+      {
+        "owned_processes": {},
+        "kfd_clients": []
+      },
+      {
+        "owned_processes": {},
+        "kfd_clients": []
+      }
+    ],
+    "peak_cpu_c": {
+      "/sys/class/hwmon/hwmon3/temp1_input": 36.25
+    },
+    "elapsed_s": 0.32038766201003455,
+    "plan_sha256": "3c2832c3bc31770f0ac1b6afeaebfc5fd928d6603cedf97e9950291c9020a46a",
+    "passed": false
+  },
+  "preserved_local_failures": [
+    "Initial enum comparison -Werror was corrected with unsigned casts.",
+    "Sandbox denied io_uring; real-kernel tests failed rather than silently skipping. The same bounded tests passed unsandboxed.",
+    "Initial conversion extraction changed independent store ordering in three disabled variants; the correction preserved the common conversion text and all six complete objects now match."
+  ],
+  "disabled_complete_object_pairs": [
+    {
+      "variant": "normal",
+      "parent_sha256": "ba5e9b986ee1b091f1c2398bdc96fda08250899788cb2d897ed5eaa71961ef16",
+      "current_sha256": "ba5e9b986ee1b091f1c2398bdc96fda08250899788cb2d897ed5eaa71961ef16",
+      "identical": true
+    },
+    {
+      "variant": "random",
+      "parent_sha256": "5667734862d400ddb109476e5bd1deb04f7820468b2ceeeece59868307dfca0b",
+      "current_sha256": "5667734862d400ddb109476e5bd1deb04f7820468b2ceeeece59868307dfca0b",
+      "identical": true
+    },
+    {
+      "variant": "cache-first",
+      "parent_sha256": "e2246fdb2f0730ef98f1dcb26c5fa762eb91518c8d139ef7ab3e3bd31fd1362a",
+      "current_sha256": "e2246fdb2f0730ef98f1dcb26c5fa762eb91518c8d139ef7ab3e3bd31fd1362a",
+      "identical": true
+    },
+    {
+      "variant": "service",
+      "parent_sha256": "ee2c8371eb626546f4426b3dff960149f363996933c3c000811068a6b657d5f5",
+      "current_sha256": "ee2c8371eb626546f4426b3dff960149f363996933c3c000811068a6b657d5f5",
+      "identical": true
+    },
+    {
+      "variant": "phase",
+      "parent_sha256": "365f6f422b1dd870d565e194cab0edbd12c802829de1af9879c1bf47367ff48c",
+      "current_sha256": "365f6f422b1dd870d565e194cab0edbd12c802829de1af9879c1bf47367ff48c",
+      "identical": true
+    },
+    {
+      "variant": "retention",
+      "parent_sha256": "b558676bf1bc643a3c01579d55a35dd7586ab1a99e9f5853d7283a85b6bef407",
+      "current_sha256": "b558676bf1bc643a3c01579d55a35dd7586ab1a99e9f5853d7283a85b6bef407",
+      "identical": true
+    }
+  ],
+  "source_sha256": {
+    "src/row_reader.c": "1f813a51d311d8f7dd1b5c2a9869837c2d1f75a3de34ad138ff1dd2cfd65b682",
+    "src/row_async_batch.c": "437ad70c1759c8e240e6b493b5e60906cb93fccb867c2d825cc0881d0f3f8e07",
+    "src/row_async_batch.h": "efc4f5dd0d2449c763176e5bc7c52411944681fc1c148ed6a3d2440d8d76b5ef",
+    "include/lie/row_async_diagnostic.h": "a8675ad75bc99daac00571f133217361317cb6348897ef54d2e6c47720c2949a",
+    "tools/qualification/test-row-async.c": "43cf79f952f38f98d1d3139f930a5bee3d586e0a18dc16e6d7203f48c5794439",
+    "tools/qualification/row-async/CMakeLists.txt": "4ffc719b6734c13838df9474a4e363b4664031f760b1605be405357f843d03d5"
+  },
+  "fixture_binary_sha256": {
+    "normal": "8551365ebf5ee05ba5c46bf7b04fb48369788061a9fb2076ac6119fbc33c3df4",
+    "sanitizers": "03bfc18e527ed3bfa29173dfe7a1a51ef721cf9a5b2761ef8015ab006aa7572a"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r286-row-async-batch",
+  "evidence_sha256": {
+    "implementation-scope.json": "f2fa2b579a1e9b70fdbad12ddd80de0a36504deb1e4d7387822375ada559de43",
+    "private-plan.json": "abd145d692200eb31507c222e56189575ef01eb553c4ca573541ce101fa69d58",
+    "private-plan.json.r1": "3c2832c3bc31770f0ac1b6afeaebfc5fd928d6603cedf97e9950291c9020a46a",
+    "run-private-remote.py": "1f22c4b68df833e7c6f77482968ed981af56e7d9b5507620a9d722a04abcfbbc",
+    "private-remote.stdout": "f897502f7191cd22b492b70f20957d98cf81f7c93354e4cf00f7fe9915401adc",
+    "private-remote.stdout.r1": "787d14a70b1af4dffd307784b2d8cf534065df0044e1146206fa46773093e3f1",
+    "parent-object-comparison.json": "413ae2296b3e583866e46b37521003add86a098ac33c805cc280d2631da58a5d",
+    "parent-object-comparison-first.json": "ab845c971dfd7cd27b2484978f645b029d3d387119e11c764b63c2a02dcacaee",
+    "test-normal/command.log": "69a08b00085364d3f1a285bcbbd6db6c0f1cc1b6ed94e6c98f32beba53371279",
+    "build-normal/command.log": "4bc318781f4fee1dff59abe2cad2da616bc102931e055c28888185211755aafd",
+    "test-normal-fixture-r2/result.json": "4def22b0751708df2f975cd66da2cacee6ba5bedba7f3e70027f411e9e0a928a",
+    "test-normal-fixture-r2/command.log": "5253c8102899734ae41abbd1b2c7d1075c2e9fdea095024abfa9b241155496db",
+    "test-sanitizers-fixture-r2/result.json": "bfefe68a507123b673b3a8c674f4205f9b34394bcb41cb9d0260184227edf577",
+    "test-sanitizers-fixture-r2/command.log": "0ccd5f0a6accdf947eb107a6ff3278b45b98047427af9bd0f78623f085606a5a"
+  },
+  "primary_sources": [
+    "https://raw.githubusercontent.com/torvalds/linux/v7.2/fs/btrfs/file.c",
+    "https://man7.org/linux/man-pages/man2/io_uring_setup.2.html",
+    "https://man7.org/linux/man-pages/man2/io_uring_enter.2.html",
+    "https://raw.githubusercontent.com/axboe/liburing/master/man/io_uring_register_iowq_max_workers.3",
+    "https://raw.githubusercontent.com/axboe/liburing/master/man/io_uring_register_sync_cancel.3"
+  ],
+  "provenance": "First-party MIT C17 using installed Linux UAPI; no liburing dependency or copied kernel implementation.",
+  "remaining": [
+    "Actual model-client bench/server binding and runtime selection",
+    "Matched PP2048/TG128 comparison through128K including complete service/resource costs",
+    "Later256K and interference assessment if warranted by the first comparison"
+  ],
+  "family_closed": false,
+  "performance_assessed": false
+}

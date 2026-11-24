@@ -1,0 +1,90 @@
+{
+  "task": "regex-log",
+  "method": "CPU replay of archived, hash-verified HTTP requests through LIE's profile loader, reasoning resolver, Qwen chat renderer and tokenizer. Compared every physical prompt ID to the original. Effort comes solely from YAML in the replay.",
+  "source_sha256": "c2380e893eb3ef7ce1a90ba13037b7cf48bf5273b61aa90b0e1aeddbc94777d6",
+  "tokenizer_metadata_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+  "trials": [
+    {
+      "scope": "halo-q2-mini-regex-bracket-20261120-r1270",
+      "receipt_sha256": "b53fc24a373d8b93eeadae406983bc7eed4f1b3264e5a0e9c0d1381ae4b56d7a",
+      "plan_sha256": "77aa333583c9be924f9ec41d1a43e74bf829c02238b2b083ac731befe7bbcd2c",
+      "reasoning_budget": 0,
+      "prompts": [
+        {
+          "turn": 1,
+          "original_ids": 1000,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 2,
+          "original_ids": 3603,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 3,
+          "original_ids": 5592,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 4,
+          "original_ids": 6802,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 5,
+          "original_ids": 7151,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-regex-budget8192-20261120-r1280",
+      "receipt_sha256": "87cafc6811f5581564686045d128b569780f05700b8582b7e1b784021732bc65",
+      "plan_sha256": "a2ef9f88c7ec2971ff76ce1b8549603f68bff70e522ba673a504d5ad918d8a87",
+      "reasoning_budget": 8192,
+      "prompts": [
+        {
+          "turn": 1,
+          "original_ids": 1000,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 2,
+          "original_ids": 3692,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 3,
+          "original_ids": 6600,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        },
+        {
+          "turn": 4,
+          "original_ids": 6857,
+          "medium_exact": true,
+          "xhigh_extra_ids": 42,
+          "xhigh_exact": false
+        }
+      ]
+    }
+  ],
+  "requests": 9,
+  "physical_ids": 42297,
+  "new_scored_tasks": 0
+}

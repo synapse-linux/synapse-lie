@@ -1,0 +1,112 @@
+{
+  "schema": "synapse-lie.independent-prefix-review-cpu-r966.v1",
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "passed": true,
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "source_sha256": {
+    "tools/qualification/mtp_independent_review.py": "9de20b1f4d351537944f58046b37008af374dfdbd3666ef7ceaa7de38b525fd2",
+    "tests/test_mtp_independent_review.py": "39bca3b16e13bd4cc5d54a05effc4740467d1494cd57afce20643d186354e4ff",
+    "tests/mtp-frontier/CMakeLists.txt": "f38ba9e95d0f0354b37215564d5966327590257c193b163cbf93c9af455b8a6a"
+  },
+  "unchanged_C17_writer_and_synthetic_fixture_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "6db82c0a8f39b4b75f5ae761393e0d14a32a6d51792b21f876f3a924470cac04",
+    "tests/mtp-frontier/observer.c": "a6c5a0f70fb9aad780da91ab4934ca25a8fc997ab795aece4e37ec26eb06f706",
+    "tests/mtp-frontier/contract.py": "0d68f9de72bc45f3bcbdd53423377d8b085dd142958de1a7abb177f3b5d1b0ad"
+  },
+  "checks": {
+    "build-normal": {
+      "actual_exit_code": 0,
+      "proof_sha256": "e88b374a8cf91cb0fd2327c692243cf6af07744094d367e8b173eca5ab59f6fb",
+      "CPU_peak_c": 88.375,
+      "elapsed_seconds": 3.0959699120139703
+    },
+    "build-sanitized": {
+      "actual_exit_code": 0,
+      "proof_sha256": "01f6bc416e8e22d8cc7cfb7ebdbfe7a3dfe94746235cace9cfc3dab8be7eba52",
+      "CPU_peak_c": 88.375,
+      "elapsed_seconds": 3.0995953280944377
+    },
+    "test-normal": {
+      "actual_exit_code": 0,
+      "proof_sha256": "5eb1c045bf2585a79bf2de329b3f969adec39bfb0a98ba070526a532d7a27c0c",
+      "CPU_peak_c": 85.5,
+      "elapsed_seconds": 2.1948891839710996
+    },
+    "test-sanitized-native": {
+      "actual_exit_code": 0,
+      "proof_sha256": "4c1691b79788fb0652266fbec3267f0b6de481eb3d2036f84fbf2c4e2d9d7d40",
+      "CPU_peak_c": 88.75,
+      "elapsed_seconds": 3.2394841680070385
+    },
+    "test-final-normal": {
+      "actual_exit_code": 0,
+      "proof_sha256": "a41ea70e64e719f2abee22b9accac9afb3421363a9502ad859b8a47759991201",
+      "CPU_peak_c": 86.0,
+      "elapsed_seconds": 1.109651320031844
+    },
+    "test-final-sanitized": {
+      "actual_exit_code": 0,
+      "proof_sha256": "d6bcb6330e08834c05e0f634bc64edf26272987c42b3173b0fb2dd68b049fe05",
+      "CPU_peak_c": 88.125,
+      "elapsed_seconds": 1.215509250992909
+    }
+  },
+  "unittest_methods_per_mode": 13,
+  "actual_synthetic_C17_writer_cases_per_mode": 4,
+  "synthetic_writer_cases": [
+    "cold-prefix",
+    "warm-prefix-with-DRY",
+    "natural-terminal-no-first-forward",
+    "detected-independent-row-difference"
+  ],
+  "checks_recompute_before_warmup_after_warmup_and_actual_first_forward": true,
+  "real_numerical_differences_reported_not_quality_vetoed": true,
+  "missing_or_falsely_skipped_first_forward_refused": true,
+  "requested_warmup_cannot_be_silently_omitted": true,
+  "artifact_hashes_sizes_finite_rows_and_difference_annotations_checked": true,
+  "expected_resolved_generation_controls_compared_without_second_penalty_CLI_parser": true,
+  "CLI_refusal_private_data_redacted_and_existing_result_preserved": true,
+  "historical_all_row_only_captures_refused_for_independent_scope": [
+    {
+      "case": "cold",
+      "expected_scope_refusal": true,
+      "case_sha256": "e9d23e49c732980ef719070dc2ef8fc834fffc2d5a8a476c77ae812e7228d2bc",
+      "capture_sha256": "0796baecde9af480566da1177d32869afe0b37fac74106cd8d9648cd53b09d83"
+    },
+    {
+      "case": "primed",
+      "expected_scope_refusal": true,
+      "case_sha256": "fd2b08326f9e67f4a20d0ee8d3cc8d126665a71388d3814d0fa767df53e5c72f",
+      "capture_sha256": "abb47beed9c14d91503a82f7f5fcf08bf1b0be934f98fca95c96e552a8fcb51d"
+    }
+  ],
+  "normal_CTest_passed": true,
+  "ASan_UBSan_C17_writer_CTest_passed": true,
+  "default_LeakSanitizer_enabled": true,
+  "sandbox_ptrace_LSan_failure": {
+    "actual_exit_code": 8,
+    "result_sha256": "2e75276d832cf93a8a096882e9ffad3b6b761dbdffd6170ef895e11b5e392118",
+    "log_sha256": "01b3b6edafd247d62cd437538ab2d9cff6892111385973d5d332abba00451e56",
+    "reason": "LeakSanitizer refuses the ptrace sandbox; separate native run passes without disabling it"
+  },
+  "original_failed_sanitizer_run_preserved": true,
+  "reader_is_additional_to_full_capture_operational_and_resource_review": true,
+  "full_future_GPU_window_reviewer_not_yet_staged_or_executed": true,
+  "production_runtime_changed": false,
+  "numerical_kernel_changed": false,
+  "EOS_policy_changed": false,
+  "original_benchmark_modified": false,
+  "active_original_suite_changed": false,
+  "original_model_forward": false,
+  "GPU_used": false,
+  "original_weight_independent_prefix_result_available": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false,
+  "remaining": "After the active complete original suite closes, bind this additional check into a fresh admitted real-provider numerical window using the retained native failure cases.",
+  "limits": [
+    "These13Python test methods and four C17 writer cases per mode use only synthetic CPU data, not model inference.",
+    "The new reader recomputes the independent comparisons; it explicitly does not replace the existing full artifact/causal-row/process-retirement reviewer.",
+    "No numerical difference, quality improvement or cause is established for the original model by these control fixtures."
+  ]
+}

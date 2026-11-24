@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_query_group_qualification",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_ATTN_WAVE_STAGING_FIXTURE=ON",
+        "-DLIE_PARENT_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/retained-native-attention.hip.o",
+        "-DLIE_QUERY_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-r638/CMakeFiles/attention_wave_staging.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-wave-staging.hip.o",
+        "-DPython3_EXECUTABLE=/usr/bin/python3"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638",
+        "--output-on-failure",
+        "--stop-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/qualifier-ctest.xml"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-qualifier-r638/lie-attention-wave-staging-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "CPU_CTests": 3,
+  "build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "attention-wave-owned-k",
+    "records": 23,
+    "graph_replays": 3,
+    "timed_cases": 8,
+    "timing_samples_per_case": 12,
+    "exactness_class": "exact-to-parent",
+    "parent_queries_per_CTA": 4,
+    "candidate_queries_per_CTA": 4,
+    "pair_abs": 0,
+    "pair_rel": 0,
+    "FP64_abs": 0.001,
+    "FP64_rel": 0.001,
+    "model_performance_assessed": false
+  },
+  "actual_candidate_GPU_launch_verified": false,
+  "binary": {
+    "path": "build/attention-wave-staging-qualifier-r638/lie-attention-wave-staging-qualify",
+    "sha256": "781abf31aeebca1eefe1c4a5a5c22403331d20232cd12c805082a93816c0e154"
+  },
+  "frozen_binary": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/lie-attention-wave-staging-qualify.frozen",
+    "sha256": "781abf31aeebca1eefe1c4a5a5c22403331d20232cd12c805082a93816c0e154"
+  },
+  "expected_images": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/expected-parent.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/expected-candidate.hsaco",
+      "sha256": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51",
+      "bytes": 228144
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/attention-query-group-gpu.cpp": "739c1c29356f908f933cd2fb8ee4070746cf597b0c162450b54b4e197de99a4d",
+    "tools/qualification/review-attention-query-group.py": "eb91333ea53452e12a4868a7a6d4d3ee6a07e81d86f1db9b7e582f29288938bc",
+    "tools/qualification/test-attention-query-group-review.py": "32a2df6cda3956004d915d1900aa4ad4ff691903e093cee3147feb00f3f64718",
+    "tools/qualification/attention_query_group_qualification/CMakeLists.txt": "e0e34d2b1ea3675aca769144a5bb29c79bed01fedc453382628e476eef39ac4b",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "exact_native_object_retained": true,
+  "shared_fixture_no_duplicated_attention_body": true,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "build_source_sha256": "3160e01776a30e4d9e7d3be859b1256f414f7f2cb5e6e48ea30fad02f84adbc6"
+}

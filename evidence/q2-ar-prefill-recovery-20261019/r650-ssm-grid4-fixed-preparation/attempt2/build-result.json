@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "object": {
+    "path": "build/q2-ssm-grid4-fixed-r650/CMakeFiles/ssm_grid4_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid4-fixed-probe.hip.o",
+    "sha256": "ab41bb027ec97797e3b2d9dea01f7668915fee00b50b5809866047501c2d87d9"
+  },
+  "CPU_CTests": 5,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_grid4_fixed",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+        "--parallel",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-grid4-fixed-r650",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

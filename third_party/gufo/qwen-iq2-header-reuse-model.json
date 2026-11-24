@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "lie.qwen.private-model-provenance.v1",
+  "upstream": {
+    "project": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "license": "MIT",
+    "notice": "third_party/gufo-NOTICE"
+  },
+  "reference": "kernels/hip/qwen_flash/iq2_feature_wide.hip: RoutedIq2FeatureWideKernel<128>",
+  "candidate": "tools/qualification/iq2-feature-header-reuse-probe.hip: RoutedIq2FeatureHeaderReuseKernel<128>",
+  "qualified_numerical_object": {
+    "path": "build/iq2-feature-header-reuse-r671/candidate.o",
+    "sha256": "dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115"
+  },
+  "GPU_numerical_qualification": "R673",
+  "model_owner": "src/models/qwen_iq2_header_reuse_submit.c",
+  "runtime_caller": "shared ROCm Executor::MoeExperts gate_up lambda, selected feature-wide branch; common to bench/server/captured clients",
+  "arithmetic_change": false,
+  "new_weight_format": false,
+  "weight_mirror": false,
+  "borrowed_bindings": true,
+  "retry_after_failure": false,
+  "equal_residency_both_arms": true,
+  "normal_default": false,
+  "model_launch_verified": false,
+  "model_PP_TG_qualified": false,
+  "scope": "Existing gfx1151 optimized ordinary C1 prefill, physical2K..8K, chunk2048; no phase/context expansion.",
+  "other_paths": "Original native64 tails, decode, MTP, vision and unsupported feature shapes unchanged.",
+  "source_build_tests": "evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/integration-tests.json",
+  "future_grant": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "lie.qwen-reasoning-frame-source-review.v1",
+  "retained_normal_build_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "retained_reference_source_sha256": {
+    "workspace/vendor-selected/src/models/qwen/chat_template.cpp": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+    "workspace/.deps/gufo-f783fedb/src/models/qwen/chat_template.cpp": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+    "workspace/vendor-selected/src/models/qwen/chat_template.hpp": "051fc21499d96eef752f31d07d959049d85fd3c5cb97a2bf6b5ae8f8d20eef0e",
+    "workspace/.deps/gufo-f783fedb/src/models/qwen/chat_template.hpp": "051fc21499d96eef752f31d07d959049d85fd3c5cb97a2bf6b5ae8f8d20eef0e",
+    "workspace/vendor-selected/src/models/qwen/reference/chat_template.jinja": "514d5304fcac63bda60e6faf860d5657010cf43cbc4c633c8bf678ee184e7a37",
+    "workspace/.deps/gufo-f783fedb/src/models/qwen/reference/chat_template.jinja": "514d5304fcac63bda60e6faf860d5657010cf43cbc4c633c8bf678ee184e7a37"
+  },
+  "current_LIE_source_sha256": {
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "adapters/gufo_chat.hpp": "bf99c6bc3e76cf8317833357b709ef210f113627d8376f48eba29cd4ea96cd2a",
+    "tests/test_qwen_chat_oracle.cpp": "150f61dd83bcbc7333060f24d68c1f55ee5f444b29197efb7ba4c5389e82a6af"
+  },
+  "current_C_renderer_identical_to_retained_R886": true,
+  "Gufo_reference_and_selected_frame_sources_identical": true,
+  "history_frame_source_strings_match": true,
+  "empty_reasoning_history_frame_has_two_newlines_in_both": true,
+  "history_preservation_condition_has_same_inverted_flag": true,
+  "Gufo_preserve_thinking_source_default": true,
+  "LIE_default_discard_history": 0,
+  "ON_and_OFF_generation_prefix_source_strings_match": true,
+  "existing_differential_test_source_covers_both_modes_efforts_and_discard": true,
+  "existing_test_rerun": false,
+  "scope": "Limited source review of reasoning frames/defaults/generation prefixes; not full template or actual-model token equivalence",
+  "actual_per_request_resolved_options_proven": false,
+  "original_GGUF_template_or_BPE_read": false,
+  "cache_or_answerless_STOP_primary_cause_established": false,
+  "production_source_changed": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "future_grant": false,
+  "generation_policy_initializer_source_binding_sha256": "ff2cfafcf310878e37eaded9e64e65266239e25b5921ffae2afbd1422981bcc8"
+}

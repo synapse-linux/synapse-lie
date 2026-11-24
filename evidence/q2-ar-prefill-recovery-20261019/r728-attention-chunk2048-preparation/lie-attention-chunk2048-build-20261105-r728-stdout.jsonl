@@ -1,0 +1,3 @@
+{"event": "admitted", "label": "lie-attention-chunk2048-build-20261105-r728", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

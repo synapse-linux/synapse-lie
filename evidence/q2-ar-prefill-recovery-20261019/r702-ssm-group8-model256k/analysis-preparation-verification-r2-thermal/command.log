@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "arithmetic_comparisons": 1288, "live_original_launcher": 2821121, "live_CPU_completion_worker": 2922158, "final_model_PP_TG_available": false}

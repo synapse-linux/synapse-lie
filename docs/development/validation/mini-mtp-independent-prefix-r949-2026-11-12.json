@@ -1,0 +1,81 @@
+{
+  "schema": "synapse-lie.independent-prefix-oracle-cpu.v1",
+  "date": "2026-11-12",
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "passed": true,
+  "coverage_gap": "Earlier R941 causal-row oracles restore the common post-MTP state. R920 compares a different input/policy. Neither is an independent whole-prefix reconstruction of the R938 stochastic warmup frontier.",
+  "optional_case_control": "independent_prefix_oracle",
+  "case_control_default": false,
+  "legacy_case_behavior_retained": true,
+  "oracle": {
+    "prompt_and_initial_forced_prefix": "Same SHA-bound physical case as the MTP arm.",
+    "generated_prefix": "Only IDs actually emitted by bounded adaptive warmup; no rejected proposals or fabricated tokens.",
+    "fresh_sequence": true,
+    "state_restore_used_in_independent_oracle": false,
+    "API_path": "Ordinary forced singleton target decode; the existing restored-state arms remain separate.",
+    "before_and_after_warmup_full_vocab_rows": true,
+    "differences_retained_as_evidence_not_task_quality_veto": true,
+    "maximum_new_forced_warmup_tokens": 256
+  },
+  "contracts_per_mode": 18,
+  "normal_CTest_passed": true,
+  "sanitized_CTest_passed": true,
+  "ASan": true,
+  "UBSan": true,
+  "LeakSanitizer_disabled": false,
+  "GPU_libraries_linked_into_fixture": false,
+  "negative_control": "A deliberate second-sequence row mutation before any state restore must be detected. A hidden common-state restore would disable this mutation and fail its expected difference check.",
+  "commands": {
+    "build-normal": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 3.1223760369466618,
+      "peak_c": 87.75,
+      "thermal_result_sha256": "01ca5e7ac7ef37295986413b4bbc9ca140cdc6d4b7aff665a74a2a13280cf82b"
+    },
+    "build-sanitized": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 3.113003978971392,
+      "peak_c": 87.875,
+      "thermal_result_sha256": "0e46d2a7cfa000243e2a055b6634d5a62ffd006ee288c21f97a01363a6b28348"
+    },
+    "test-normal": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 2.224792064051144,
+      "peak_c": 90.375,
+      "thermal_result_sha256": "0b565dc382ac4b1cb46bf33f71a58de8e074d85658cd13272b1b72ebbc780bc5"
+    },
+    "test-sanitized-native": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 2.2207161949481815,
+      "peak_c": 92.625,
+      "thermal_result_sha256": "a8b4a6b2e9a7aca55e8b1593518e0b95a96d4824ec48d5ed3f7b293f616f5973"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "66b85d47977ef6e1d4a83329cd019e3f2cadfb934d1608fd4c9f05e958ee1335",
+    "tests/mtp-frontier/contract.py": "a7a081271da8fea76939cdfa256262ce51643cd41f49044fe24749e0eb0bf929",
+    "tests/mtp-frontier/observer.c": "3318d3aedbd060e7f2d65951e2f43f1334c8be89f2807835111d1781155fb353",
+    "tests/mtp-frontier/CMakeLists.txt": "84b93a5119a85425e371ddd73e98410f28360a7f8b54f1e6f2bf7859edce894e"
+  },
+  "fixture_binary_sha256": {
+    "normal": "7459259be3792a7e052ea10ded443b2f49ac65fd7f588a3815e583154826d4b3",
+    "sanitized": "4e40f823108d2c5b045bdc9d7d33794faac88eec25efbb8375c5eac8d8529f29"
+  },
+  "production_runtime_changed": false,
+  "numerical_kernel_changed": false,
+  "sampler_algorithm_or_default_changed": false,
+  "active_R945_changed": false,
+  "original_benchmark_modified": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "original_weight_comparison_executed": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "future_grant": false,
+  "remaining": "Original-weight use requires a new frozen numerical scope after the currently active R945 suite releases; no new GPU admission or reservation exists.",
+  "limits": [
+    "Synthetic contract checks prove writer, control, ownership and diagnostic sensitivity only.",
+    "No prefix-state bug or neural equivalence is claimed before original-weight evidence.",
+    "This comparison does not recreate the entropy-seeded original HTTP/cache state."
+  ]
+}

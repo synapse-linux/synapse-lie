@@ -1,0 +1,131 @@
+{
+  "schema": "synapse-lie.qwen-iq2-wide-current256k-plan.v1",
+  "state": "complete-verified-released",
+  "qualification_complete": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r323-iq2-wide-current256k",
+  "frozen_plan_sha256": "1084dbdc24d4c3646c3820e6655a85dfa9b45c05b37006ca69a56ba3433697c5",
+  "frozen_run": "lie-q2-iq2-wide-current256k-20261024-r323",
+  "source_commit": "b2ed979448bca0a6aea9966e402790f0776453e2",
+  "current_normal_default_changed": false,
+  "scope": {
+    "CPU_rejection_controls": 46,
+    "complete_six_case128_frontier_stage_fixture": true,
+    "launch": "R322 already proves48native BN128 calls become48qualified new calls at2K; all other prefill/decode counts/grids and exact loaded images pass. Same saved binary/options here; actual HSA image bytes captured after every complete walk. No per-frontier long-context dispatch-count claim.",
+    "limits": "Goals2300PP/37AR remain open. No physical bandwidth ceiling/occupancy claim, no global cache flush or future token preload; MTP optimization paused.",
+    "method_fixture_sha256": "ee2722540f1669753ec45e967ec67a4873edbdbf680fd561b34900be5fd8f356",
+    "numerics": "R251 complete30pairs/960FP64/3graphs/110refusals, all hashes/replay/external checks; exact product kernel body/ABI/resources; native model output128IDs at every measured frontier.",
+    "promotion": "No default promotion in this window. Measure full128K/256K envelope before a phase/shape policy, keep every small positive and negative cell and both pairs. No posthoc context cutoff or task-quality claim.",
+    "scope": "Six unprofiled full256K walks,768frontiers:256 predeclared warmup and512measured; every2K frontier from2K to256K. Canonical PP2048/TG128/C1AR/chunk2048/capacity262273/YARN2/RAM0/liveOFF/SSD0; snapshots outside PP/TG but in total remain. No new profiled job."
+  },
+  "cases": [
+    "control-warmup",
+    "candidate-warmup",
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "case_seconds": {
+    "candidate-a": 1500,
+    "candidate-b": 1500,
+    "candidate-warmup": 1500,
+    "control-a": 1500,
+    "control-b": 1500,
+    "control-warmup": 1500
+  },
+  "whole_seconds": 10000,
+  "CPU_limit_C": 100,
+  "CPU_protocol_fixture_passed": true,
+  "CPU_fixture_frontiers": 768,
+  "CPU_fixture_is_not_model_evidence": true,
+  "CPU_negative_controls": 46,
+  "method_fixture_sha256": "ee2722540f1669753ec45e967ec67a4873edbdbf680fd561b34900be5fd8f356",
+  "actual_stage_roundtrip": true,
+  "masked_preflights": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "actual_admission": {
+    "at": "2026-10-24T20:15:16.374251+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "1084dbdc24d4c3646c3820e6655a85dfa9b45c05b37006ca69a56ba3433697c5",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 64453,
+    "supervisor_start_ticks": 27401998
+  },
+  "parent_binary_sha256": "a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c",
+  "candidate_binary_sha256": "a826681fe4fbfb6c728ce4910b1ea5aa7fc47ca7fcd33d39ad718718b10a89be",
+  "previous_release_sha256": "6efec027175469ca54c710f37dba1c6fa67d3208773d568b21af6056a6db1a9b",
+  "no_new_build": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "final_measurement_available": true,
+  "artifact_hashes_verified": 112,
+  "strong_sha256": "d88aace806dd0d61972b9b624c783ae748a474bcae466cb8c5777151cf6c3def",
+  "release_sha256": "19aa4fef54870d0dc09e7c9c7e2d92237ef8a90adbbec352e8c86a711e7956f2",
+  "exact_independent_CPU_replay": true,
+  "external_passed": true,
+  "initial_admission_observation_UTC": "2026-10-24T20:19:35Z",
+  "initial_cases_observation": {
+    "control-warmup": {
+      "completed_frontiers": 38,
+      "last_context": 77824
+    },
+    "candidate-warmup": {
+      "completed_frontiers": 0,
+      "last_context": null
+    },
+    "control-a": {
+      "completed_frontiers": 0,
+      "last_context": null
+    },
+    "candidate-a": {
+      "completed_frontiers": 0,
+      "last_context": null
+    },
+    "candidate-b": {
+      "completed_frontiers": 0,
+      "last_context": null
+    },
+    "control-b": {
+      "completed_frontiers": 0,
+      "last_context": null
+    }
+  },
+  "complete_cases": {
+    "control-warmup": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-warmup": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "control-a": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-a": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-b": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "control-b": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    }
+  }
+}

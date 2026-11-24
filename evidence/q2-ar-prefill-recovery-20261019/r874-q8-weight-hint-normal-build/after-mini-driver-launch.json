@@ -1,0 +1,16 @@
+{
+  "pid": 385915,
+  "start_ticks": 30285327,
+  "group": 385915,
+  "source_sha256": "527b76557b8c027764b15bb586e4e4e49557e647694f043ad02bd30fa846c01f",
+  "inputs_sha256": "8912907f849a2738ed1ec3e0808f61c48a909e406d73c820dc9e7b3313455594",
+  "original_Mini_collector": {
+    "pid": 314306,
+    "start_ticks": 29841016
+  },
+  "GPU_masked": true,
+  "model_request": false,
+  "remote_waiter": false,
+  "reservation": false,
+  "future_grant": false
+}

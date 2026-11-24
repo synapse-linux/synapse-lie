@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "source_composition": {
+    "passed": true,
+    "GPU_used": false,
+    "original_source": "kernels/hip/qwen_flash/hc_moe_half_body.inc",
+    "original_sha256": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "original_expert_stage_sha256": "6012a41e6ffe8c112b98cfc197dd2c45844c9ed92cf4999ebc57c08dd8cd46ad",
+    "exact_reversible_single_stage_replacement": true,
+    "later_residual_norm_half_injection_and_barriers_unchanged": true,
+    "original_expert_shared_FMA_order_per_value": true,
+    "precision_changed": false,
+    "original_C17_entry_and_16_argument_ABI_retained": true,
+    "outputs": {
+      "hc-moe-balanced-body.inc": "9cfac750706277b7af247f785c203d84796ed7e4fcf287c9801eca9a0a2d30b1",
+      "actual-balanced-entry.inc": "fce1197ca410dde05a1b863f328c7fdfdb792726dada9dfb0190953b5254e75d",
+      "actual-balanced-entry.cpp": "f43f26534765b84074be87391f4cd00d7ac857113b8e4da4cad70245f73654c2",
+      "actual-balanced-graph.cpp": "5e3872b2ef9eb39dcad605141921eab826a6cc1231ecefa590ccdcda8567ac12",
+      "hc-moe-wave-scale-graph.inc": "bec57fa20148da92452ea27ab037e9c3182d4f82e4bd6812355290208da0d70a"
+    }
+  },
+  "actual_CTests": 8,
+  "candidate": {
+    "path": "build/q2-hc-moe-balanced-r566/candidate.o",
+    "sha256": "fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8"
+  },
+  "selected_parent": {
+    "path": "build/q2-hc-moe-issue-fence-r500/candidate.o",
+    "sha256": "5fec27c8f3bd00c8f49b528cdac4909d93c56ccda38cd5c4fa030a7041da8df4"
+  },
+  "selected_parent_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/candidate-images/co00.hsaco",
+    "sha256": "c2090104a1d0fb3e0dd9d0d8312a82f2f263ef296c2465cded835ff7457165b2"
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "tools/qualification/hc_moe_balanced",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/host",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DPython3_EXECUTABLE=/usr/bin/python3"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-host",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/host",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/host",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "compile-candidate",
+      "argv": [
+        "/opt/rocm/lib/llvm/bin/clang++",
+        "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+        "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=1",
+        "-DENGINE_ENABLE_HIP=1",
+        "-DHIPBLASLT_USE_ROCROLLER",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-DLIE_C17_ROW_READER=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_LONG_CONTEXT_WMMA=1",
+        "-DLIE_QWEN_Q2_FORMATS=1",
+        "-DLIE_QWEN_Q2_OPTIMIZED=1",
+        "-DLIE_VISION_WEIGHT_DECODE=1",
+        "-DQFN_ROCM_BUILD=1",
+        "-DUSE_PROF_API=1",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-D__HIP_ROCclr__=1",
+        "-DLIE_HC_WAVE_SCALE_GFX1151=1",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-model-r220/provider-source",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-isystem",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-model-r220/provider-source/src/models/qwen38_flash_next/kernels/rocm/mmq",
+        "-include",
+        "chrono",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-std=c++20",
+        "--offload-arch=gfx1151",
+        "-O3",
+        "-ffast-math",
+        "-fno-finite-math-only",
+        "-Wno-unused-command-line-argument",
+        "-DWITH_GZFILEOP",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/candidate.o",
+        "-x",
+        "hip",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-moe-balanced-probe.hip",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/host"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/hc-moe-balanced-map.h": "cce3b094a86b5dca16551695bfd4e18c58431a78fa5e367d74f4483d8dcf442e",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da",
+    "tools/qualification/hc-moe-balanced-probe.h": "9df9dabc4681cc06fa54eb66f853618c7024ad4b99364c5153c296cd724dddf8",
+    "tools/qualification/hc-moe-balanced-probe.hip": "0a130bb7840fc15d5ede6aadbdd020728d746e39b9acfb9f3ec0721dcc3a83d9",
+    "tools/qualification/prepare-hc-moe-balanced.py": "6279769a5f7cab73c7e92807f75f3d43aa65e72a8286ce5255230965d8906af1",
+    "tools/qualification/test-hc-moe-balanced-map.c": "8afe1d70e764533ff62d090b4a829779bb4e2ef2f13f07ad24e7b3071a548ee1",
+    "tools/qualification/hc_moe_balanced/CMakeLists.txt": "5a63b0c23bf028ead5159f13153ec4687e99094ee010c7a7d883e632053999bc",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+    "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6"
+  },
+  "GPU_numerics_qualified": false,
+  "performance_measured": false,
+  "future_grant": false
+}

@@ -1,0 +1,1 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-colour-model-r622/libgufo_qwen38_flash_next.a:executor.cpp.o:                 U lie_hip_qwen_hc_down_fixed_surface

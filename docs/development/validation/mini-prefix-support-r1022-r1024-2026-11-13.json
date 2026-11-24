@@ -1,0 +1,114 @@
+{
+  "schema": "synapse-lie.mini-accepted-prefix-support.v1",
+  "date": "2026-11-13",
+  "production_runtime_changed": false,
+  "numerical_GPU_units_recompiled": false,
+  "model_weights_or_precision_changed": false,
+  "original_Mini_retried": false,
+  "original_Mini_result": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "stable_anomaly_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "diagnostic_sources": {
+    "tools/qualification/mtp-frontier-capture.c": "ac2d09ef26879bc0d6c0586e65775f6d2f3636f29dbcb4c1d3d503e03872cb88",
+    "tools/qualification/prefix_support_trace.c": "1fa162cefd607ccd0abef746d2323a61dea8e0a886eaac638bfd90b773226629",
+    "tools/qualification/prefix_support_trace.h": "8a10510eb3d671459782ec97a64d3d65e8477c6e9376879713bd2b5bc443b60f",
+    "tools/qualification/test-prefix-support-trace.c": "806e07435d6a32f66f2192f55af332e110870b9f8cb520fe7aee6ea0cd62eb36",
+    "tools/qualification/test-prefix-support-client.c": "bb12fc3c770ce0931c44ae88ef8668b96df33d691c91374091a4b80be0316275"
+  },
+  "CPU_qualification": {
+    "focused_normal_and_ASan_UBSan_CTests": 4,
+    "default_LeakSanitizer_retained": true,
+    "new_C_sources_sanitized": true,
+    "third_party_numerical_archives_sanitized": false,
+    "saved_target_distributions_matching_original_FP64": 74,
+    "saved_DRY_adjusted_rows": 15,
+    "qualified_link_inputs_verified": 135,
+    "default_preprocessed_C_tokens_unchanged": true,
+    "declared_EOS_matches_original_metadata": true,
+    "checks_sha256": {
+      "dense-qualified/result.json": "0eaa04fdbcf2c7fc21f6c48c964cbe83548edfd9cace2b5f34323c65ed711bc8",
+      "client-qualified/result.json": "602766d9a6e8cc7efae3b84bd83e7741df959595667552accad077e97ff0e8aa",
+      "law-equivalence.json": "efeaac34c913520576325778c79eb08183723c8b85f1dc6a97a5e1cd3865445d",
+      "clients-final.json": "8e8b2e5acd42761c4adbafbe174d18c2167144012ecc4dbebda7def8e9f7c61e",
+      "declared-eos-binding.json": "b48bbf18472704b59fa100d19e7fc244261c0d5a0eaac8d57424556b5cccb498"
+    }
+  },
+  "failed_attempt": {
+    "plan_sha256": "00f563f24515032512050fbbbb85149a70f40103390057e26613094c5d09abdc",
+    "workload_actual_exit": 1,
+    "workload_wall_seconds": 11.736324713012436,
+    "operational_passed": false,
+    "collected_hashes": 24,
+    "external_passed": true,
+    "strong_sha256": "ffe290d2cd51291a5cd2eaeee5e3ba54429ead3edb4f752c10f842aad9f2dda9",
+    "release_sha256": "c10427391dbaaaf860b786447c44111da93986832bc868e4436929884eac9b39"
+  },
+  "successful_attempt": {
+    "plan_sha256": "c1da9f3cfb0a07f013bda8c58d685564f9db6bf82ff73814d91e5f039c6b5e44",
+    "workload_actual_exit": 0,
+    "workload_wall_seconds": 96.22949719999451,
+    "operational_passed": true,
+    "collected_hashes": 77,
+    "external_passed": true,
+    "strong_sha256": "ab76fb83830e1ba18ac39115749f87cd51ab5008fc45eca23f219bdf4a80809d",
+    "release_sha256": "cbc8aa256f3c756e6534bbd2690594264cf113f27b6933c352902b6bae057928"
+  },
+  "geometry": {
+    "prompt_tokens": 4633,
+    "accepted_prefix_tokens": 963,
+    "context": 262144,
+    "chunk": 2048,
+    "RoPE": "native",
+    "KV": "F16",
+    "original_case_sha256": "fdf9262cafa8d1a38f3e1f9571352219996633ee22b7efe9cfbd79d8d14731d1"
+  },
+  "measured": {
+    "accepted_target_support_rows": 963,
+    "excluded_accepted_tokens": 0,
+    "DRY_adjusted_rows": 79,
+    "singleton_support_rows": 301,
+    "accepted_rank_one_rows": 715,
+    "maximum_accepted_rank": 12,
+    "minimum_accepted_token_probability": 0.009117475199107009,
+    "declared_EOS_in_support_before_final_rows": 0,
+    "declared_EOS_at_final_frontier_probability": 1,
+    "final_logits_bit_invariant_to_observation": true,
+    "final_logits_sha256": "6e61669805d3f648a963c4f11fa173c1d39afa6a5ebe000d6112b05df87205c8",
+    "compiled_default_breakers": 1914,
+    "recognized_stop_tokens": 2,
+    "CPU_peak_C": 76.25
+  },
+  "independent_review_sha256": "d4c8079df7dbb329557ffe176e3b482cffebadf5f8a38d9f8e48ffc9e98ba8e4",
+  "capture_manifest_sha256": "4267b692a96b404e427f00725ccfdeaafc17aa85e154a9363a87c9d1b4d68d98",
+  "scope_qualification_sha256": "7063780d9880acc0c774f96717c7dbe1ab0bdcea3b27f553301ee027b65ee7cd",
+  "retained_failures": [
+    "Sandbox default-LSan refuses ptrace; outside-ptrace retry passes without disabling leaks.",
+    "Initial host helper compilation missed its include directory.",
+    "Default-source token check detects added unguarded braces; exact default source restored.",
+    "Initial observer used ranked-proposal normalization; original FP64 comparison refuses, corrected to dense target path before GPU.",
+    "SSH read-only preflight first timed out.",
+    "Local launcher metadata and argv-size refusals occurred before SSH; immutable input inventories retained and re-frozen.",
+    "R1023 assumes one stop token and exits before target forward; original metadata and synthetic callbacks qualify correct declared EOS binding for R1024."
+  ],
+  "limits": {
+    "support_membership_is_not_original_entropy_or_acceptance_probability_replay": true,
+    "original_HTTP_cache_MTP_state_replayed": false,
+    "MTP_selection_bias_excluded": false,
+    "independent_full_arithmetic_equivalence_proven": false,
+    "quality_fix_proven": false,
+    "performance_result": false,
+    "per_transition_full_vocabulary_rows_retained": false,
+    "existing_final_and_post_frontier_raw_rows_retained": true,
+    "raw_interactions_or_token_IDs_exported": false
+  },
+  "conclusion": "Every original accepted token in this complete short case has positive reconstructed target-law support. The observed EOS appears only at the final frontier. This finds no impossible acceptance in the reconstruction, but does not prove the original HTTP/cache/entropy/MTP trajectory or identify a quality fix. Continue matched layer0 operands and the live trajectory gap under TB-A01/A02.",
+  "current_model_or_device_scope_active": false,
+  "future_grant": false,
+  "final_EOS_probability_source_sha256": "ae01ae23ebc952677e49e73459f1a2a636696ac5da32bfc511e76330ec23d74f"
+}

@@ -26,5 +26,18 @@
     "batch.cpp": "10d3f546c1e570212beab74495d641dddb4e82950cffcf82f4835956153dad34",
     "lie_q2_deferred_norm_state.h": "db1aa6a041da3dcd36d17a7b7487ae143635abb26ece9120c9d1704bae739039"
   },
-  "state_scope": "C17 borrowed HC phase flags/deferred identities and exact eligibility; upstream model/scratch allocation/root lifetime not retired"
+  "state_scope": "C17 borrowed HC phase flags/deferred identities and exact eligibility; upstream model/scratch allocation/root lifetime not retired",
+  "register_even_private": {
+    "source": "kernels/hip/qwen_flash/hc_moe_register_even.hpp",
+    "derived_from": "R324/R325 shared hc_moe_half_body.inc; source pin and MIT provenance retained",
+    "component_qualified": true,
+    "model_qualified": true,
+    "default_enabled": false,
+    "one_definition_for_fixture_and_model": true,
+    "new_arithmetic": false,
+    "model_build_qualification": "docs/development/validation/qwen-hc-register-even-model-build-2026-10-25.json",
+    "model_qualification": "docs/development/validation/qwen-hc-register-even-model8k-2026-10-25.json",
+    "long_context_model_qualified": false,
+    "ordinary_AR_guard_unresolved": true
+  }
 }

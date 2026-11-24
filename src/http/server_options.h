@@ -4,16 +4,27 @@
 
 #include "lie/model_config.h"
 #include "lie/records.h"
+#include "lie/sampling_trace.h"
 #include "lie/worker.h"
 #include <stdbool.h>
 
+typedef enum {
+  LIE_SAMPLING_ANCHORS_OFF,
+  LIE_SAMPLING_ANCHORS_WITH_TRACE,
+  LIE_SAMPLING_ANCHORS_ONLY
+} lie_sampling_anchor_mode;
+
 typedef struct {
   int port, management_port, timeout_ms;
-  const char *host, *management_host, *model_id, *debug_request_dir;
+  const char *host, *management_host, *model_id, *debug_request_dir, *debug_sampling_dir;
   const char *service_instance;
   bool advertise_api;
   bool debug_timings, diagnostics, debug_pipeline, debug_loops;
   bool debug_completions;
+  lie_sampling_anchor_mode sampling_anchors;
+  lie_sampling_trace_options sampling_trace;
+  uint32_t sampling_tokens[LIE_SAMPLING_SELECTION_MAX_TOKENS];
+  size_t sampling_token_count;
   lie_loop_options loop_options;
   lie_worker_options options;
   lie_generation_policy generation_policy;

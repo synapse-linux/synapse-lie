@@ -1,0 +1,34 @@
+[1/26] Building HIP object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[2/26] Building C object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[3/26] Building C object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[4/26] Building C object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_operand.c.o
+[5/26] Building C object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[6/26] Building C object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[7/26] Building C object CMakeFiles/ssm-graph-compact-q8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-compact-q8-graph.c.o
+[8/26] Building C object CMakeFiles/ssm-graph-compact-q8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[9/26] Building C object CMakeFiles/ssm-graph-scale-register-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[10/26] Building C object CMakeFiles/ssm-graph-scale-register-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[11/26] Building C object CMakeFiles/ssm-graph-full-tokens-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[12/26] Building C object CMakeFiles/ssm-graph-full-tokens-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[13/26] Building HIP object CMakeFiles/lie-ssm-grid4-fixed-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:514:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  514 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:514:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  514 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[14/26] Building C object CMakeFiles/ssm-graph-compact-q8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[15/26] Building C object CMakeFiles/ssm-graph-compact-q8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-compact-q8-graph.c.o
+[16/26] Building C object CMakeFiles/ssm-graph-scale-register-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[17/26] Building C object CMakeFiles/ssm-graph-scale-register-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[18/26] Building C object CMakeFiles/ssm-graph-full-tokens-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[19/26] Linking HIP executable lie-ssm-grid4-fixed-qualify
+[20/26] Linking C executable ssm-graph-compact-q8-normal
+[21/26] Linking C executable ssm-graph-scale-register-normal
+[22/26] Linking C executable ssm-graph-full-tokens-normal
+[23/26] Linking C executable ssm-graph-compact-q8-sanitized
+[24/26] Linking C executable ssm-graph-scale-register-sanitized
+[25/26] Building C object CMakeFiles/ssm-graph-full-tokens-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[26/26] Linking C executable ssm-graph-full-tokens-sanitized

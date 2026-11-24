@@ -1,0 +1,2142 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "932834783aacb72e8ba451da7b0ab5bbce8fd16bf91845164ee06952bf79adc9",
+  "sent_source_sha256": "2c6d13f975180bdd56cb83856f3c9c6a64610a331f687377ccdbc900c27daef2",
+  "read_only": true,
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-09T05:05:59.073463+00:00",
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "task": "mteb-retrieve",
+    "frozen_plan_index": 18,
+    "session_state": "RUNNER-19",
+    "public_sources": {
+      "agents/terminus_2/terminus_2.py": {
+        "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "methods": [
+          {
+            "name": "_summarize",
+            "first_line": 741,
+            "last_line": 955,
+            "selected_public_source": [
+              {
+                "line": 741,
+                "text": "    async def _summarize("
+              },
+              {
+                "line": 742,
+                "text": "        self, chat: Chat, original_instruction: str, session: TmuxSession"
+              },
+              {
+                "line": 743,
+                "text": "    ) -> tuple[str, list[SubagentTrajectoryRef] | None]:"
+              },
+              {
+                "line": 744,
+                "text": "        \"\"\"Create a summary of the agent's work to pass to a new agent instance."
+              },
+              {
+                "line": 745,
+                "text": ""
+              },
+              {
+                "line": 746,
+                "text": "        This method implements a three-step context summarization process using separate"
+              },
+              {
+                "line": 747,
+                "text": "        subagents to compress conversation history while preserving critical information:"
+              },
+              {
+                "line": 748,
+                "text": ""
+              },
+              {
+                "line": 749,
+                "text": "        **Step 1: Summary Generation (SUBAGENT 1)**"
+              },
+              {
+                "line": 750,
+                "text": "        - Message history: Unwound chat.messages (limited context after token freeing)"
+              },
+              {
+                "line": 751,
+                "text": "        - Prompt: Generate comprehensive summary of all work completed so far"
+              },
+              {
+                "line": 752,
+                "text": "        - Response: summary_response.content (detailed narrative of progress)"
+              },
+              {
+                "line": 753,
+                "text": ""
+              },
+              {
+                "line": 754,
+                "text": "        **Step 2: Question Asking (SUBAGENT 2)**"
+              },
+              {
+                "line": 755,
+                "text": "        - Message history: [] (fresh start, no conversation context)"
+              },
+              {
+                "line": 756,
+                "text": "        - Prompt: Given the original task, summary from Step 1, and current terminal screen,"
+              },
+              {
+                "line": 757,
+                "text": "        generate questions about information missing from the summary."
+              },
+              {
+                "line": 758,
+                "text": "        - Response: model_questions (list of clarifying questions)"
+              },
+              {
+                "line": 760,
+                "text": "        **Step 3: Answer Providing (SUBAGENT 3)**"
+              },
+              {
+                "line": 761,
+                "text": "        - Message history: chat.messages + [summary_prompt, summary_response] (extended context)"
+              },
+              {
+                "line": 762,
+                "text": "        - Prompt: Given the questions from Step 2, answer the questions based on full conversation history."
+              },
+              {
+                "line": 765,
+                "text": "        **Final handoff:**"
+              },
+              {
+                "line": 766,
+                "text": "        - Chat history replaced with: [system, question_prompt (which includes summary from step 1), model_questions]"
+              },
+              {
+                "line": 767,
+                "text": "        - Result: Compressed context that preserves critical task-specific information, allowing"
+              },
+              {
+                "line": 768,
+                "text": "        the main agent to continue working on the task without losing context."
+              },
+              {
+                "line": 769,
+                "text": ""
+              },
+              {
+                "line": 770,
+                "text": "        **Why three steps?** This question-answer approach ensures the summarization doesn't"
+              },
+              {
+                "line": 771,
+                "text": "        lose important details - the questions subagent identifies gaps, and the answers"
+              },
+              {
+                "line": 772,
+                "text": "        subagent (with full context) fills them in."
+              },
+              {
+                "line": 773,
+                "text": ""
+              },
+              {
+                "line": 780,
+                "text": "            tuple: (handoff_prompt, subagent_trajectory_refs)"
+              },
+              {
+                "line": 781,
+                "text": "                - handoff_prompt: The prompt to continue with (includes answers + instructions)"
+              },
+              {
+                "line": 782,
+                "text": "                - subagent_trajectory_refs: List of 3 SubagentTrajectoryRef objects, or None if summarization failed"
+              },
+              {
+                "line": 783,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 786,
+                "text": ""
+              },
+              {
+                "line": 787,
+                "text": "        # Increment summarization count"
+              },
+              {
+                "line": 788,
+                "text": "        self._summarization_count += 1"
+              },
+              {
+                "line": 789,
+                "text": "        subagent_trajectory_refs = []"
+              },
+              {
+                "line": 790,
+                "text": ""
+              },
+              {
+                "line": 791,
+                "text": "        # ===== SUBAGENT 1: Summary Generation ====="
+              },
+              {
+                "line": 792,
+                "text": "        summary_session_id = ("
+              },
+              {
+                "line": 793,
+                "text": "            f\"{self._session_id}-summarization-{self._summarization_count}-summary\""
+              },
+              {
+                "line": 794,
+                "text": "        )"
+              },
+              {
+                "line": 802,
+                "text": "        steps_to_include = 1 + (len(chat.messages) - 1) // 2"
+              },
+              {
+                "line": 803,
+                "text": "        summary_steps, step_id_counter = self._prepare_copied_trajectory_steps("
+              },
+              {
+                "line": 804,
+                "text": "            steps_to_include"
+              },
+              {
+                "line": 806,
+                "text": ""
+              },
+              {
+                "line": 807,
+                "text": "        summary_prompt = f\"\"\"You are about to hand off your work to another AI agent."
+              },
+              {
+                "line": 808,
+                "text": "            Please provide a comprehensive summary of what you have"
+              },
+              {
+                "line": 809,
+                "text": "            accomplished so far on this task:"
+              },
+              {
+                "line": 812,
+                "text": ""
+              },
+              {
+                "line": 813,
+                "text": "Based on the conversation history, please provide a detailed summary covering:"
+              },
+              {
+                "line": 814,
+                "text": "1. **Major Actions Completed** - List each significant command you executed"
+              },
+              {
+                "line": 815,
+                "text": "            and what you learned from it."
+              },
+              {
+                "line": 816,
+                "text": "2. **Important Information Learned** - A summary of crucial findings, file"
+              },
+              {
+                "line": 817,
+                "text": "            locations, configurations, error messages, or system state discovered."
+              },
+              {
+                "line": 818,
+                "text": "3. **Challenging Problems Addressed** - Any significant issues you"
+              },
+              {
+                "line": 823,
+                "text": "Be comprehensive and detailed. The next agent needs to understand everything"
+              },
+              {
+                "line": 824,
+                "text": "            that has happened so far in order to continue.\"\"\""
+              },
+              {
+                "line": 825,
+                "text": ""
+              },
+              {
+                "line": 826,
+                "text": "        summary_response, summary_trajectory_ref = await self._run_subagent("
+              },
+              {
+                "line": 827,
+                "text": "            prompt=summary_prompt,"
+              },
+              {
+                "line": 828,
+                "text": "            message_history=chat.messages,"
+              },
+              {
+                "line": 829,
+                "text": "            steps=summary_steps,"
+              },
+              {
+                "line": 830,
+                "text": "            session_id=summary_session_id,"
+              },
+              {
+                "line": 831,
+                "text": "            agent_name=\"terminus-2-summarization-summary\","
+              },
+              {
+                "line": 832,
+                "text": "            filename_suffix=\"summary\","
+              },
+              {
+                "line": 833,
+                "text": "            summary_text=f\"Context summarization {self._summarization_count}: Step 1 - Summary generation\","
+              },
+              {
+                "line": 834,
+                "text": "            subagent_name_for_logging=\"summary generation LLM call\","
+              },
+              {
+                "line": 835,
+                "text": "        )"
+              },
+              {
+                "line": 836,
+                "text": "        subagent_trajectory_refs.append(summary_trajectory_ref)"
+              },
+              {
+                "line": 837,
+                "text": ""
+              },
+              {
+                "line": 840,
+                "text": "        questions_session_id = ("
+              },
+              {
+                "line": 841,
+                "text": "            f\"{self._session_id}-summarization-{self._summarization_count}-questions\""
+              },
+              {
+                "line": 842,
+                "text": "        )"
+              },
+              {
+                "line": 848,
+                "text": ""
+              },
+              {
+                "line": 849,
+                "text": "**Summary from Previous Agent:**"
+              },
+              {
+                "line": 850,
+                "text": "{summary_response.content}"
+              },
+              {
+                "line": 851,
+                "text": ""
+              },
+              {
+                "line": 855,
+                "text": "Please begin by asking several questions (at least five, more if necessary)"
+              },
+              {
+                "line": 856,
+                "text": "about the current state of the solution that are not answered in the summary"
+              },
+              {
+                "line": 857,
+                "text": "from the prior agent. After you ask these questions you will be on your own,"
+              },
+              {
+                "line": 864,
+                "text": "            session_id=questions_session_id,"
+              },
+              {
+                "line": 865,
+                "text": "            agent_name=\"terminus-2-summarization-questions\","
+              },
+              {
+                "line": 866,
+                "text": "            filename_suffix=\"questions\","
+              },
+              {
+                "line": 867,
+                "text": "            summary_text=f\"Context summarization {self._summarization_count}: Step 2 - Question asking\","
+              },
+              {
+                "line": 868,
+                "text": "            subagent_name_for_logging=\"questions subagent\","
+              },
+              {
+                "line": 870,
+                "text": "        model_questions = questions_response.content"
+              },
+              {
+                "line": 871,
+                "text": "        subagent_trajectory_refs.append(questions_trajectory_ref)"
+              },
+              {
+                "line": 872,
+                "text": ""
+              },
+              {
+                "line": 874,
+                "text": "        answers_session_id = ("
+              },
+              {
+                "line": 875,
+                "text": "            f\"{self._session_id}-summarization-{self._summarization_count}-answers\""
+              },
+              {
+                "line": 876,
+                "text": "        )"
+              },
+              {
+                "line": 877,
+                "text": ""
+              },
+              {
+                "line": 878,
+                "text": "        # Reuse the actual trajectory steps (same as summary subagent)"
+              },
+              {
+                "line": 879,
+                "text": "        # At this point, chat.messages has the same unwound history as in summary subagent"
+              },
+              {
+                "line": 880,
+                "text": "        answers_steps, step_id_counter = self._prepare_copied_trajectory_steps("
+              },
+              {
+                "line": 883,
+                "text": ""
+              },
+              {
+                "line": 884,
+                "text": "        # Add the summary prompt and response steps that are part of the message history"
+              },
+              {
+                "line": 885,
+                "text": "        # Mark these as copied context since they were already part of the summary subagent trajectory"
+              },
+              {
+                "line": 886,
+                "text": "        answers_steps.append("
+              },
+              {
+                "line": 887,
+                "text": "            Step("
+              },
+              {
+                "line": 890,
+                "text": "                source=\"user\","
+              },
+              {
+                "line": 891,
+                "text": "                message=summary_prompt,"
+              },
+              {
+                "line": 892,
+                "text": "                is_copied_context=True,"
+              },
+              {
+                "line": 893,
+                "text": "            )"
+              },
+              {
+                "line": 896,
+                "text": ""
+              },
+              {
+                "line": 897,
+                "text": "        answers_steps.append("
+              },
+              {
+                "line": 898,
+                "text": "            Step("
+              },
+              {
+                "line": 901,
+                "text": "                source=\"agent\","
+              },
+              {
+                "line": 902,
+                "text": "                model_name=summary_response.model_name or self._model_name,"
+              },
+              {
+                "line": 903,
+                "text": "                message=summary_response.content,"
+              },
+              {
+                "line": 904,
+                "text": "                reasoning_content=summary_response.reasoning_content,"
+              },
+              {
+                "line": 905,
+                "text": "                is_copied_context=True,"
+              },
+              {
+                "line": 906,
+                "text": "                extra={"
+              },
+              {
+                "line": 907,
+                "text": "                    \"note\": \"Copied from summary subagent - metrics already recorded there\""
+              },
+              {
+                "line": 908,
+                "text": "                },"
+              },
+              {
+                "line": 917,
+                "text": ""
+              },
+              {
+                "line": 918,
+                "text": "        # The answer subagent should see: unwound chat history + summary prompt + summary response"
+              },
+              {
+                "line": 919,
+                "text": "        answers_message_history = chat.messages + ["
+              },
+              {
+                "line": 920,
+                "text": "            {\"role\": \"user\", \"content\": summary_prompt},"
+              },
+              {
+                "line": 921,
+                "text": "            {\"role\": \"assistant\", \"content\": summary_response.content},"
+              },
+              {
+                "line": 922,
+                "text": "        ]"
+              },
+              {
+                "line": 928,
+                "text": "            session_id=answers_session_id,"
+              },
+              {
+                "line": 929,
+                "text": "            agent_name=\"terminus-2-summarization-answers\","
+              },
+              {
+                "line": 930,
+                "text": "            filename_suffix=\"answers\","
+              },
+              {
+                "line": 931,
+                "text": "            summary_text=f\"Context summarization {self._summarization_count}: Step 3 - Answer providing\","
+              },
+              {
+                "line": 932,
+                "text": "            subagent_name_for_logging=\"answers subagent\","
+              },
+              {
+                "line": 933,
+                "text": "        )"
+              },
+              {
+                "line": 934,
+                "text": "        subagent_trajectory_refs.append(answers_trajectory_ref)"
+              },
+              {
+                "line": 935,
+                "text": ""
+              },
+              {
+                "line": 936,
+                "text": "        # Update chat history with the handoff context"
+              },
+              {
+                "line": 937,
+                "text": "        # Note: We only include questions, not answers. The answers will be provided"
+              },
+              {
+                "line": 949,
+                "text": "            + \"\\n\\n\""
+              },
+              {
+                "line": 950,
+                "text": "            + \"Continue working on this task from where the previous agent left off.\""
+              },
+              {
+                "line": 951,
+                "text": "            \" You can no longer ask questions. Please follow the spec to interact with \""
+              }
+            ]
+          },
+          {
+            "name": "_check_proactive_summarization",
+            "first_line": 957,
+            "last_line": 981,
+            "selected_public_source": [
+              {
+                "line": 957,
+                "text": "    async def _check_proactive_summarization("
+              },
+              {
+                "line": 958,
+                "text": "        self, chat: Chat, original_instruction: str, session: TmuxSession"
+              },
+              {
+                "line": 959,
+                "text": "    ) -> tuple[str, list[SubagentTrajectoryRef] | None] | None:"
+              },
+              {
+                "line": 960,
+                "text": "        \"\"\"Check if we should proactively summarize due to token usage."
+              },
+              {
+                "line": 961,
+                "text": ""
+              },
+              {
+                "line": 962,
+                "text": "        Returns:"
+              },
+              {
+                "line": 963,
+                "text": "            tuple: (summary_prompt, subagent_trajectory_ref) if summarization occurred, None otherwise"
+              },
+              {
+                "line": 964,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 965,
+                "text": "        context_limit = self._llm.get_model_context_limit()"
+              },
+              {
+                "line": 966,
+                "text": "        current_tokens = self._count_total_tokens(chat)"
+              },
+              {
+                "line": 967,
+                "text": "        free_tokens = context_limit - current_tokens"
+              },
+              {
+                "line": 968,
+                "text": ""
+              },
+              {
+                "line": 969,
+                "text": "        if free_tokens < self._proactive_summarization_threshold:"
+              },
+              {
+                "line": 970,
+                "text": "            self.logger.debug("
+              },
+              {
+                "line": 971,
+                "text": "                f\"Proactively summarizing. Free tokens: approximately {free_tokens}\""
+              },
+              {
+                "line": 972,
+                "text": "            )"
+              },
+              {
+                "line": 973,
+                "text": "            try:"
+              },
+              {
+                "line": 974,
+                "text": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+              },
+              {
+                "line": 975,
+                "text": "                    chat, original_instruction, session"
+              },
+              {
+                "line": 976,
+                "text": "                )"
+              },
+              {
+                "line": 977,
+                "text": "                return (summary_prompt, subagent_trajectory_refs)"
+              },
+              {
+                "line": 978,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 979,
+                "text": "                self.logger.error(f\"Error in proactively summarizing: {e}\")"
+              },
+              {
+                "line": 980,
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "_query_llm",
+            "first_line": 995,
+            "last_line": 1155,
+            "selected_public_source": [
+              {
+                "line": 1009,
+                "text": "            request_time_ms = (end_time - start_time) * 1000"
+              },
+              {
+                "line": 1010,
+                "text": "            self._api_request_times.append(request_time_ms)"
+              },
+              {
+                "line": 1011,
+                "text": ""
+              },
+              {
+                "line": 1013,
+                "text": ""
+              },
+              {
+                "line": 1014,
+                "text": "        except ContextLengthExceededError:"
+              },
+              {
+                "line": 1015,
+                "text": "            # First, we check whether we want to summarize or not"
+              },
+              {
+                "line": 1016,
+                "text": "            if not self._enable_summarize:"
+              },
+              {
+                "line": 1017,
+                "text": "                self.logger.debug(\"Context length exceeded and summarization is OFF.\")"
+              },
+              {
+                "line": 1018,
+                "text": "                raise"
+              },
+              {
+                "line": 1019,
+                "text": ""
+              },
+              {
+                "line": 1020,
+                "text": "            self.logger.debug(\"Context length exceeded. Using fallback summarization.\")"
+              },
+              {
+                "line": 1021,
+                "text": ""
+              },
+              {
+                "line": 1022,
+                "text": "            if session is None:"
+              },
+              {
+                "line": 1023,
+                "text": "                raise RuntimeError(\"Cannot handle context length error without session\")"
+              },
+              {
+                "line": 1024,
+                "text": ""
+              },
+              {
+                "line": 1026,
+                "text": ""
+              },
+              {
+                "line": 1027,
+                "text": "            summary_prompt = None"
+              },
+              {
+                "line": 1028,
+                "text": "            # Fallback 1: Try full summary"
+              },
+              {
+                "line": 1029,
+                "text": "            try:"
+              },
+              {
+                "line": 1030,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Attempting full summary\")"
+              },
+              {
+                "line": 1031,
+                "text": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+              },
+              {
+                "line": 1032,
+                "text": "                    chat, original_instruction, session"
+              },
+              {
+                "line": 1036,
+                "text": "                # Store handoff prompt to add as a user step"
+              },
+              {
+                "line": 1037,
+                "text": "                self._pending_handoff_prompt = summary_prompt"
+              },
+              {
+                "line": 1038,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Full summary succeeded\")"
+              },
+              {
+                "line": 1039,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 1040,
+                "text": "                self.logger.debug(f\"SUMMARIZATION: Full summary failed: {e}\")"
+              },
+              {
+                "line": 1041,
+                "text": ""
+              },
+              {
+                "line": 1042,
+                "text": "            # Fallback 2: Try short summary"
+              },
+              {
+                "line": 1043,
+                "text": "            if summary_prompt is None:"
+              },
+              {
+                "line": 1044,
+                "text": "                try:"
+              },
+              {
+                "line": 1045,
+                "text": "                    self.logger.debug(\"SUMMARIZATION: Attempting short summary\")"
+              },
+              {
+                "line": 1046,
+                "text": "                    current_screen = await session.capture_pane(capture_entire=False)"
+              },
+              {
+                "line": 1048,
+                "text": ""
+              },
+              {
+                "line": 1049,
+                "text": "                    short_prompt = f\"Briefly continue this task: {original_instruction}\\n\\nCurrent state: {limited_screen}\\n\\nNext steps (2-3 sentences):\""
+              },
+              {
+                "line": 1050,
+                "text": ""
+              },
+              {
+                "line": 1054,
+                "text": "                    )"
+              },
+              {
+                "line": 1055,
+                "text": "                    summary_prompt = f\"{original_instruction}\\n\\nSummary: {short_llm_response.content}\""
+              },
+              {
+                "line": 1056,
+                "text": "                    self.logger.debug(\"SUMMARIZATION: Short summary succeeded\")"
+              },
+              {
+                "line": 1057,
+                "text": "                except Exception as e:"
+              },
+              {
+                "line": 1058,
+                "text": "                    self.logger.error(f\"SUMMARIZATION: Short summary failed: {e}\")"
+              },
+              {
+                "line": 1059,
+                "text": ""
+              },
+              {
+                "line": 1060,
+                "text": "            # Fallback 3: Ultimate fallback (no LLM calls)"
+              },
+              {
+                "line": 1061,
+                "text": "            if summary_prompt is None:"
+              },
+              {
+                "line": 1062,
+                "text": "                self.logger.debug(\"SUMMARIZATION: Using ultimate fallback\")"
+              },
+              {
+                "line": 1063,
+                "text": "                current_screen = await session.capture_pane(capture_entire=False)"
+              },
+              {
+                "line": 1064,
+                "text": "                limited_screen = current_screen[-1000:] if current_screen else \"\""
+              },
+              {
+                "line": 1065,
+                "text": "                summary_prompt = ("
+              },
+              {
+                "line": 1066,
+                "text": "                    f\"{original_instruction}\\n\\nCurrent state: {limited_screen}\""
+              },
+              {
+                "line": 1071,
+                "text": "                llm_response = await chat.chat("
+              },
+              {
+                "line": 1072,
+                "text": "                    summary_prompt,"
+              },
+              {
+                "line": 1073,
+                "text": "                    **self._llm_call_kwargs,"
+              },
+              {
+                "line": 1076,
+                "text": "                request_time_ms = (end_time - start_time) * 1000"
+              },
+              {
+                "line": 1077,
+                "text": "                self._api_request_times.append(request_time_ms)"
+              },
+              {
+                "line": 1078,
+                "text": ""
+              },
+              {
+                "line": 1079,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 1080,
+                "text": "                self.logger.error(f\"Even fallback chat failed: {e}\")"
+              },
+              {
+                "line": 1081,
+                "text": "                llm_response = LLMResponse("
+              },
+              {
+                "line": 1082,
+                "text": "                    content=\"Technical difficulties. Please continue with the task.\""
+              },
+              {
+                "line": 1083,
+                "text": "                )"
+              },
+              {
+                "line": 1086,
+                "text": ""
+              },
+              {
+                "line": 1087,
+                "text": "        except OutputLengthExceededError as e:"
+              },
+              {
+                "line": 1088,
+                "text": "            self.logger.debug(f\"Output length exceeded: {e}\")"
+              },
+              {
+                "line": 1094,
+                "text": "            # Try to salvage a valid response from the truncated output"
+              },
+              {
+                "line": 1095,
+                "text": "            # Only available for XML parser"
+              },
+              {
+                "line": 1096,
+                "text": "            salvaged_response = None"
+              },
+              {
+                "line": 1098,
+                "text": ""
+              },
+              {
+                "line": 1099,
+                "text": "            if hasattr(self._parser, \"salvage_truncated_response\"):"
+              },
+              {
+                "line": 1100,
+                "text": "                salvaged_response, has_multiple_blocks = ("
+              },
+              {
+                "line": 1101,
+                "text": "                    self._parser.salvage_truncated_response(truncated_response)"
+              },
+              {
+                "line": 1102,
+                "text": "                )"
+              },
+              {
+                "line": 1112,
+                "text": "            # If we get here, we couldn't salvage a valid response"
+              },
+              {
+                "line": 1113,
+                "text": "            # Try to parse the truncated response to get warnings"
+              },
+              {
+                "line": 1114,
+                "text": "            warnings_text = \"\""
+              },
+              {
+                "line": 1115,
+                "text": "            try:"
+              },
+              {
+                "line": 1116,
+                "text": "                parse_result = self._parser.parse_response(truncated_response)"
+              },
+              {
+                "line": 1117,
+                "text": "                if parse_result.warning:"
+              },
+              {
+                "line": 1118,
+                "text": "                    warnings_text = ("
+              },
+              {
+                "line": 1119,
+                "text": "                        f\"\\n\\nParser warnings from your truncated response:\\n\""
+              },
+              {
+                "line": 1120,
+                "text": "                        f\"{parse_result.warning}\""
+              },
+              {
+                "line": 1121,
+                "text": "                    )"
+              },
+              {
+                "line": 1122,
+                "text": "            except Exception as parse_error:"
+              },
+              {
+                "line": 1123,
+                "text": "                self.logger.debug(f\"Failed to parse truncated response: {parse_error}\")"
+              },
+              {
+                "line": 1124,
+                "text": ""
+              },
+              {
+                "line": 1131,
+                "text": ""
+              },
+              {
+                "line": 1132,
+                "text": "            error_msg = ("
+              },
+              {
+                "line": 1133,
+                "text": "                \"ERROR!! NONE of the actions you just requested were performed \""
+              },
+              {
+                "line": 1134,
+                "text": "                f\"because you exceeded {limit_str}. \""
+              },
+              {
+                "line": 1135,
+                "text": "                f\"Your outputs must be less than {limit_str}. Re-issue this request, \""
+              },
+              {
+                "line": 1136,
+                "text": "                f\"breaking it into chunks each of which is less than {limit_str}.\""
+              },
+              {
+                "line": 1137,
+                "text": "            )"
+              },
+              {
+                "line": 1139,
+                "text": "            if warnings_text:"
+              },
+              {
+                "line": 1140,
+                "text": "                error_msg += warnings_text"
+              },
+              {
+                "line": 1141,
+                "text": ""
+              },
+              {
+                "line": 1142,
+                "text": "            chat.messages.append({\"role\": \"user\", \"content\": prompt})"
+              },
+              {
+                "line": 1143,
+                "text": "            chat.messages.append({\"role\": \"assistant\", \"content\": truncated_response})"
+              },
+              {
+                "line": 1144,
+                "text": "            chat.reset_response_chain()"
+              },
+              {
+                "line": 1147,
+                "text": "                chat=chat,"
+              },
+              {
+                "line": 1148,
+                "text": "                prompt=error_msg,"
+              },
+              {
+                "line": 1149,
+                "text": "                original_instruction=original_instruction,"
+              },
+              {
+                "line": 1153,
+                "text": "        except Exception as e:"
+              },
+              {
+                "line": 1154,
+                "text": "            self.logger.error(f\"Unknown Error in LLM interaction: {e}\")"
+              },
+              {
+                "line": 1155,
+                "text": "            raise e"
+              }
+            ]
+          },
+          {
+            "name": "_handle_llm_interaction",
+            "first_line": 1157,
+            "last_line": 1197,
+            "selected_public_source": [
+              {
+                "line": 1167,
+                "text": ""
+              },
+              {
+                "line": 1168,
+                "text": "        result = self._parser.parse_response(llm_response.content)"
+              },
+              {
+                "line": 1169,
+                "text": ""
+              },
+              {
+                "line": 1170,
+                "text": "        feedback = \"\""
+              },
+              {
+                "line": 1171,
+                "text": "        if result.error:"
+              },
+              {
+                "line": 1172,
+                "text": "            feedback += f\"ERROR: {result.error}\""
+              },
+              {
+                "line": 1173,
+                "text": "            if result.warning:"
+              },
+              {
+                "line": 1178,
+                "text": "        if result.warning:"
+              },
+              {
+                "line": 1179,
+                "text": "            self.logger.debug(f\"Parser warnings: {result.warning}\")"
+              },
+              {
+                "line": 1180,
+                "text": ""
+              },
+              {
+                "line": 1181,
+                "text": "        commands = []"
+              },
+              {
+                "line": 1182,
+                "text": "        for parsed_cmd in result.commands:"
+              },
+              {
+                "line": 1183,
+                "text": "            commands.append("
+              },
+              {
+                "line": 1184,
+                "text": "                Command("
+              },
+              {
+                "line": 1185,
+                "text": "                    keystrokes=parsed_cmd.keystrokes,"
+              },
+              {
+                "line": 1186,
+                "text": "                    duration_sec=min(parsed_cmd.duration, 60),"
+              },
+              {
+                "line": 1187,
+                "text": "                )"
+              }
+            ]
+          },
+          {
+            "name": "_run_agent_loop",
+            "first_line": 1231,
+            "last_line": 1540,
+            "selected_public_source": [
+              {
+                "line": 1236,
+                "text": "    ) -> None:"
+              },
+              {
+                "line": 1237,
+                "text": "        if self._context is None:"
+              },
+              {
+                "line": 1238,
+                "text": "            raise RuntimeError(\"Agent context is not set. This should never happen.\")"
+              },
+              {
+                "line": 1239,
+                "text": ""
+              },
+              {
+                "line": 1241,
+                "text": ""
+              },
+              {
+                "line": 1242,
+                "text": "        self._context.n_input_tokens = 0"
+              },
+              {
+                "line": 1243,
+                "text": "        self._context.n_output_tokens = 0"
+              },
+              {
+                "line": 1244,
+                "text": "        self._context.n_cache_tokens = 0"
+              },
+              {
+                "line": 1245,
+                "text": "        self._context.cost_usd = None"
+              },
+              {
+                "line": 1246,
+                "text": ""
+              },
+              {
+                "line": 1247,
+                "text": "        if self._session is None:"
+              },
+              {
+                "line": 1248,
+                "text": "            raise RuntimeError(\"Session is not set. This should never happen.\")"
+              },
+              {
+                "line": 1249,
+                "text": ""
+              },
+              {
+                "line": 1256,
+                "text": "            if not await self._session.is_session_alive():"
+              },
+              {
+                "line": 1257,
+                "text": "                self.logger.debug(\"Session has ended, breaking out of agent loop\")"
+              },
+              {
+                "line": 1258,
+                "text": "                return"
+              },
+              {
+                "line": 1259,
+                "text": ""
+              },
+              {
+                "line": 1260,
+                "text": "            if original_instruction and self._enable_summarize:"
+              },
+              {
+                "line": 1261,
+                "text": "                proactive_summary_result = await self._check_proactive_summarization("
+              },
+              {
+                "line": 1262,
+                "text": "                    chat,"
+              },
+              {
+                "line": 1265,
+                "text": "                )"
+              },
+              {
+                "line": 1266,
+                "text": "                if proactive_summary_result:"
+              },
+              {
+                "line": 1267,
+                "text": "                    prompt, subagent_refs = proactive_summary_result"
+              },
+              {
+                "line": 1268,
+                "text": "                    # Store subagent_refs to add a system step later"
+              },
+              {
+                "line": 1293,
+                "text": "            if self._pending_subagent_refs:"
+              },
+              {
+                "line": 1294,
+                "text": "                self._trajectory_steps.append("
+              },
+              {
+                "line": 1295,
+                "text": "                    Step("
+              },
+              {
+                "line": 1298,
+                "text": "                        source=\"system\","
+              },
+              {
+                "line": 1299,
+                "text": "                        message=\"Performed context summarization and handoff to continue task.\","
+              },
+              {
+                "line": 1300,
+                "text": "                        observation=Observation("
+              },
+              {
+                "line": 1307,
+                "text": "                        extra={"
+              },
+              {
+                "line": 1308,
+                "text": "                            \"context_management\": {"
+              },
+              {
+                "line": 1309,
+                "text": "                                \"type\": \"compaction\","
+              },
+              {
+                "line": 1321,
+                "text": "                if self._linear_history:"
+              },
+              {
+                "line": 1322,
+                "text": "                    self._split_trajectory_on_summarization("
+              },
+              {
+                "line": 1323,
+                "text": "                        self._pending_handoff_prompt"
+              },
+              {
+                "line": 1326,
+                "text": "                    # For non-linear mode, add the handoff prompt as a user step"
+              },
+              {
+                "line": 1327,
+                "text": "                    self._trajectory_steps.append("
+              },
+              {
+                "line": 1328,
+                "text": "                        Step("
+              },
+              {
+                "line": 1337,
+                "text": "            # Create message content from analysis and plan, or use raw response if raw_content is enabled"
+              },
+              {
+                "line": 1338,
+                "text": "            if self._save_raw_content_in_trajectory:"
+              },
+              {
+                "line": 1339,
+                "text": "                # Use the raw LLM response content for SFT data export"
+              },
+              {
+                "line": 1341,
+                "text": "            else:"
+              },
+              {
+                "line": 1342,
+                "text": "                # Parse into structured format (analysis + plan)"
+              },
+              {
+                "line": 1343,
+                "text": "                message_parts = []"
+              },
+              {
+                "line": 1344,
+                "text": "                if analysis:"
+              },
+              {
+                "line": 1345,
+                "text": "                    message_parts.append(f\"Analysis: {analysis}\")"
+              },
+              {
+                "line": 1346,
+                "text": "                if plan:"
+              },
+              {
+                "line": 1347,
+                "text": "                    message_parts.append(f\"Plan: {plan}\")"
+              },
+              {
+                "line": 1348,
+                "text": "                message_content = \"\\n\".join(message_parts) if message_parts else \"\""
+              },
+              {
+                "line": 1349,
+                "text": ""
+              },
+              {
+                "line": 1350,
+                "text": "            self._context.n_input_tokens = chat.total_input_tokens"
+              },
+              {
+                "line": 1351,
+                "text": "            self._context.n_output_tokens = chat.total_output_tokens"
+              },
+              {
+                "line": 1352,
+                "text": "            self._context.n_cache_tokens = chat.total_cache_tokens"
+              },
+              {
+                "line": 1353,
+                "text": "            self._context.cost_usd = chat.total_cost if chat.total_cost > 0 else None"
+              },
+              {
+                "line": 1354,
+                "text": ""
+              },
+              {
+                "line": 1355,
+                "text": "            if feedback and \"ERROR:\" in feedback:"
+              },
+              {
+                "line": 1356,
+                "text": "                prompt = ("
+              },
+              {
+                "line": 1357,
+                "text": "                    f\"Previous response had parsing errors:\\n{feedback}\\n\\n\""
+              },
+              {
+                "line": 1358,
+                "text": "                    f\"Please fix these issues and provide a proper \""
+              },
+              {
+                "line": 1359,
+                "text": "                    f\"{self._get_error_response_type()}.\""
+              },
+              {
+                "line": 1360,
+                "text": "                )"
+              },
+              {
+                "line": 1361,
+                "text": "                # For error cases, we still want to record the step"
+              },
+              {
+                "line": 1362,
+                "text": "                # Use the raw response as the message since parsing failed"
+              },
+              {
+                "line": 1367,
+                "text": "                    self._last_response_model_name = llm_response.model_name"
+              },
+              {
+                "line": 1368,
+                "text": "                self._trajectory_steps.append("
+              },
+              {
+                "line": 1369,
+                "text": "                    Step("
+              },
+              {
+                "line": 1396,
+                "text": "                )"
+              },
+              {
+                "line": 1397,
+                "text": "                continue"
+              },
+              {
+                "line": 1398,
+                "text": ""
+              },
+              {
+                "line": 1431,
+                "text": "            # Note: Although Terminus 2 doesn't offer native tool calling (it uses text-based command parsing),"
+              },
+              {
+                "line": 1432,
+                "text": "            # we represent parsed commands as tool calls for better trajectory analysis and compatibility with tooling."
+              },
+              {
+                "line": 1433,
+                "text": "            # However, when raw_content mode is enabled, we skip tool_calls generation to preserve the raw LLM response."
+              },
+              {
+                "line": 1436,
+                "text": ""
+              },
+              {
+                "line": 1437,
+                "text": "            if not self._save_raw_content_in_trajectory:"
+              },
+              {
+                "line": 1438,
+                "text": "                # Only create tool_calls when NOT in raw_content mode"
+              },
+              {
+                "line": 1443,
+                "text": "                        tool_call_id = f\"call_{episode}_{i + 1}\""
+              },
+              {
+                "line": 1444,
+                "text": "                        tool_calls_list.append("
+              },
+              {
+                "line": 1445,
+                "text": "                            ToolCall("
+              },
+              {
+                "line": 1456,
+                "text": "                    # single-command observations can be linked precisely."
+              },
+              {
+                "line": 1457,
+                "text": "                    observation_results.append("
+              },
+              {
+                "line": 1458,
+                "text": "                        ObservationResult("
+              },
+              {
+                "line": 1468,
+                "text": "                    task_complete_call_id = f\"call_{episode}_task_complete\""
+              },
+              {
+                "line": 1469,
+                "text": "                    tool_calls_list.append("
+              },
+              {
+                "line": 1470,
+                "text": "                        ToolCall("
+              },
+              {
+                "line": 1477,
+                "text": "                    if not commands:"
+              },
+              {
+                "line": 1478,
+                "text": "                        observation_results.append("
+              },
+              {
+                "line": 1479,
+                "text": "                            ObservationResult("
+              },
+              {
+                "line": 1484,
+                "text": "                    # No commands and no task completion, just the observation"
+              },
+              {
+                "line": 1485,
+                "text": "                    observation_results.append("
+              },
+              {
+                "line": 1486,
+                "text": "                        ObservationResult("
+              },
+              {
+                "line": 1493,
+                "text": "                # In raw_content mode, just add observation without tool_calls"
+              },
+              {
+                "line": 1494,
+                "text": "                observation_results.append("
+              },
+              {
+                "line": 1495,
+                "text": "                    ObservationResult("
+              },
+              {
+                "line": 1502,
+                "text": "                self._last_response_model_name = llm_response.model_name"
+              },
+              {
+                "line": 1503,
+                "text": "            self._trajectory_steps.append("
+              },
+              {
+                "line": 1504,
+                "text": "                Step("
+              },
+              {
+                "line": 1535,
+                "text": "                else:"
+              },
+              {
+                "line": 1536,
+                "text": "                    # First completion attempt - ask for confirmation and continue"
+              },
+              {
+                "line": 1537,
+                "text": "                    prompt = observation"
+              },
+              {
+                "line": 1538,
+                "text": "                    continue"
+              },
+              {
+                "line": 1539,
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "_prepare_copied_trajectory_steps",
+            "first_line": 1667,
+            "last_line": 1681,
+            "selected_public_source": []
+          },
+          {
+            "name": "_save_subagent_trajectory",
+            "first_line": 1735,
+            "last_line": 1800,
+            "selected_public_source": [
+              {
+                "line": 1735,
+                "text": "    def _save_subagent_trajectory("
+              },
+              {
+                "line": 1736,
+                "text": "        self,"
+              },
+              {
+                "line": 1741,
+                "text": "        filename_suffix: str,"
+              },
+              {
+                "line": 1742,
+                "text": "        summary_text: str,"
+              },
+              {
+                "line": 1743,
+                "text": "    ) -> SubagentTrajectoryRef:"
+              },
+              {
+                "line": 1744,
+                "text": "        \"\"\"Save a subagent trajectory to disk and return its reference."
+              },
+              {
+                "line": 1745,
+                "text": ""
+              },
+              {
+                "line": 1747,
+                "text": "            session_id: Session ID for the subagent"
+              },
+              {
+                "line": 1748,
+                "text": "            agent_name: Name of the subagent (e.g., \"terminus-2-summarization-summary\")"
+              },
+              {
+                "line": 1749,
+                "text": "            steps: List of trajectory steps"
+              },
+              {
+                "line": 1750,
+                "text": "            usage_info: Usage information from LLM response"
+              },
+              {
+                "line": 1751,
+                "text": "            filename_suffix: Suffix for trajectory filename (e.g., \"summary\", \"questions\", \"answers\")"
+              },
+              {
+                "line": 1752,
+                "text": "            summary_text: Human-readable summary for the trajectory ref extra field"
+              },
+              {
+                "line": 1753,
+                "text": ""
+              },
+              {
+                "line": 1768,
+                "text": "                    \"parent_session_id\": self._session_id,"
+              },
+              {
+                "line": 1769,
+                "text": "                    \"summarization_index\": self._summarization_count,"
+              },
+              {
+                "line": 1770,
+                "text": "                },"
+              },
+              {
+                "line": 1782,
+                "text": "            self.logs_dir"
+              },
+              {
+                "line": 1783,
+                "text": "            / f\"trajectory.summarization-{self._summarization_count}-{filename_suffix}.json\""
+              },
+              {
+                "line": 1784,
+                "text": "        )"
+              },
+              {
+                "line": 1788,
+                "text": "            self.logger.debug("
+              },
+              {
+                "line": 1789,
+                "text": "                f\"{filename_suffix.capitalize()} subagent trajectory saved to {trajectory_path}\""
+              },
+              {
+                "line": 1790,
+                "text": "            )"
+              },
+              {
+                "line": 1791,
+                "text": "        except Exception as save_error:"
+              },
+              {
+                "line": 1792,
+                "text": "            self.logger.error("
+              },
+              {
+                "line": 1793,
+                "text": "                f\"Failed to save {filename_suffix} subagent trajectory: {save_error}\""
+              },
+              {
+                "line": 1794,
+                "text": "            )"
+              },
+              {
+                "line": 1798,
+                "text": "            trajectory_path=str(trajectory_path.name),"
+              },
+              {
+                "line": 1799,
+                "text": "            extra={\"summary\": summary_text},"
+              },
+              {
+                "line": 1800,
+                "text": "        )"
+              }
+            ]
+          },
+          {
+            "name": "_split_trajectory_on_summarization",
+            "first_line": 1862,
+            "last_line": 1887,
+            "selected_public_source": [
+              {
+                "line": 1862,
+                "text": "    def _split_trajectory_on_summarization(self, handoff_prompt: str) -> None:"
+              },
+              {
+                "line": 1863,
+                "text": "        \"\"\"Split trajectory on summarization when linear_history is enabled."
+              },
+              {
+                "line": 1864,
+                "text": ""
+              },
+              {
+                "line": 1865,
+                "text": "        Saves current trajectory segment and resets for continuation with full linear history."
+              },
+              {
+                "line": 1866,
+                "text": ""
+              },
+              {
+                "line": 1869,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 1870,
+                "text": "        # Save current trajectory segment before creating a continuation"
+              },
+              {
+                "line": 1871,
+                "text": "        # When _summarization_count is 1, dump to trajectory.json (continuation_index = 0)"
+              },
+              {
+                "line": 1872,
+                "text": "        # When _summarization_count is 2, dump to trajectory.cont-1.json (continuation_index = 1)"
+              },
+              {
+                "line": 1873,
+                "text": "        self._dump_trajectory_with_continuation_index(self._summarization_count - 1)"
+              },
+              {
+                "line": 1874,
+                "text": ""
+              },
+              {
+                "line": 1876,
+                "text": "        self._session_id = ("
+              },
+              {
+                "line": 1877,
+                "text": "            f\"{self._session_id.split('-cont-')[0]}-cont-{self._summarization_count}\""
+              },
+              {
+                "line": 1878,
+                "text": "        )"
+              },
+              {
+                "line": 1879,
+                "text": ""
+              },
+              {
+                "line": 1880,
+                "text": "        # After dumping the trajectory till the summarization stage, reset trajectory by"
+              },
+              {
+                "line": 1881,
+                "text": "        # converting from chat messages (excluding the last response which will be added"
+              },
+              {
+                "line": 1882,
+                "text": "        # by the normal agent loop flow). Mark all these steps as copied context since they"
+              },
+              {
+                "line": 1883,
+                "text": "        # were already present in the previous trajectory segment."
+              }
+            ]
+          },
+          {
+            "name": "_dump_trajectory_with_continuation_index",
+            "first_line": 1889,
+            "last_line": 1955,
+            "selected_public_source": [
+              {
+                "line": 1896,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 1897,
+                "text": "        if not self._context:"
+              },
+              {
+                "line": 1898,
+                "text": "            self.logger.debug(\"No context available, skipping trajectory dump\")"
+              },
+              {
+                "line": 1899,
+                "text": "            return"
+              },
+              {
+                "line": 1902,
+                "text": "        final_metrics = FinalMetrics("
+              },
+              {
+                "line": 1903,
+                "text": "            total_prompt_tokens=self._context.n_input_tokens,"
+              },
+              {
+                "line": 1904,
+                "text": "            total_completion_tokens=self._context.n_output_tokens,"
+              },
+              {
+                "line": 1905,
+                "text": "            total_cached_tokens=self._context.n_cache_tokens or 0,"
+              },
+              {
+                "line": 1906,
+                "text": "            total_cost_usd=self._context.cost_usd if self._context.cost_usd else None,"
+              },
+              {
+                "line": 1907,
+                "text": "        )"
+              },
+              {
+                "line": 1909,
+                "text": "        agent_extra: dict[str, Any] = {"
+              },
+              {
+                "line": 1910,
+                "text": "            \"parser\": self._parser_name,"
+              },
+              {
+                "line": 1911,
+                "text": "        }"
+              },
+              {
+                "line": 1918,
+                "text": ""
+              },
+              {
+                "line": 1919,
+                "text": "        # Determine if this trajectory will be continued"
+              },
+              {
+                "line": 1920,
+                "text": "        # In linear_history mode, when saving during summarization (i.e., continuation_index < _summarization_count),"
+              },
+              {
+                "line": 1921,
+                "text": "        # this trajectory will have a continuation"
+              },
+              {
+                "line": 1922,
+                "text": "        continued_trajectory_ref = None"
+              },
+              {
+                "line": 1923,
+                "text": "        if self._linear_history and continuation_index < self._summarization_count:"
+              },
+              {
+                "line": 1924,
+                "text": "            # This trajectory segment will be continued in the next file"
+              },
+              {
+                "line": 1925,
+                "text": "            next_continuation_index = continuation_index + 1"
+              },
+              {
+                "line": 1926,
+                "text": "            continued_trajectory_ref = f\"trajectory.cont-{next_continuation_index}.json\""
+              },
+              {
+                "line": 1927,
+                "text": ""
+              },
+              {
+                "line": 1937,
+                "text": "            final_metrics=final_metrics,"
+              },
+              {
+                "line": 1938,
+                "text": "            continued_trajectory_ref=continued_trajectory_ref,"
+              },
+              {
+                "line": 1939,
+                "text": "        )"
+              },
+              {
+                "line": 1954,
+                "text": "        except Exception as e:"
+              },
+              {
+                "line": 1955,
+                "text": "            self.logger.error(f\"Failed to dump trajectory: {e}\")"
+              }
+            ]
+          },
+          {
+            "name": "_dump_trajectory",
+            "first_line": 1957,
+            "last_line": 1959,
+            "selected_public_source": [
+              {
+                "line": 1958,
+                "text": "        \"\"\"Dump trajectory data to JSON file following ATIF format.\"\"\""
+              },
+              {
+                "line": 1959,
+                "text": "        self._dump_trajectory_with_continuation_index(self._summarization_count)"
+              }
+            ]
+          }
+        ],
+        "log_literals": [
+          {
+            "line": 590,
+            "level": "debug",
+            "public_prefix": "Unwound messages. Remaining messages:"
+          },
+          {
+            "line": 276,
+            "level": "warning",
+            "public_prefix": "The 'episodes' parameter is deprecated and will be removed in a future version. Please use 'max_turns' instead."
+          },
+          {
+            "line": 352,
+            "level": "warning",
+            "public_prefix": "Model info is required when using hosted_vllm models. Please set `model_info` in your Terminus 2 configuration with `max_input_tokens`, `max_output_tokens`, and cost fields. Falling back to LiteLLM defaults, which may cause context or pricing issues."
+          },
+          {
+            "line": 970,
+            "level": "debug",
+            "public_prefix": "Proactively summarizing. Free tokens: approximately"
+          },
+          {
+            "line": 1179,
+            "level": "debug",
+            "public_prefix": "Parser warnings:"
+          },
+          {
+            "line": 1723,
+            "level": "debug",
+            "public_prefix": "Failed to get token usage for"
+          },
+          {
+            "line": 1898,
+            "level": "debug",
+            "public_prefix": "No context available, skipping trajectory dump"
+          },
+          {
+            "line": 1953,
+            "level": "debug",
+            "public_prefix": "Trajectory dumped to"
+          },
+          {
+            "line": 296,
+            "level": "warning",
+            "public_prefix": "max_turns (f.k.a. max_episodes) artificially limited to"
+          },
+          {
+            "line": 1020,
+            "level": "debug",
+            "public_prefix": "Context length exceeded. Using fallback summarization."
+          },
+          {
+            "line": 1088,
+            "level": "debug",
+            "public_prefix": "Output length exceeded:"
+          },
+          {
+            "line": 1154,
+            "level": "error",
+            "public_prefix": "Unknown Error in LLM interaction:"
+          },
+          {
+            "line": 1257,
+            "level": "debug",
+            "public_prefix": "Session has ended, breaking out of agent loop"
+          },
+          {
+            "line": 1792,
+            "level": "error",
+            "public_prefix": "Failed to save"
+          },
+          {
+            "line": 1955,
+            "level": "error",
+            "public_prefix": "Failed to dump trajectory:"
+          },
+          {
+            "line": 979,
+            "level": "error",
+            "public_prefix": "Error in proactively summarizing:"
+          },
+          {
+            "line": 1017,
+            "level": "debug",
+            "public_prefix": "Context length exceeded and summarization is OFF."
+          },
+          {
+            "line": 1030,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Attempting full summary"
+          },
+          {
+            "line": 1038,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Full summary succeeded"
+          },
+          {
+            "line": 1062,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Using ultimate fallback"
+          },
+          {
+            "line": 1105,
+            "level": "debug",
+            "public_prefix": "Output exceeded length but found valid response. Using truncated version."
+          },
+          {
+            "line": 1040,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Full summary failed:"
+          },
+          {
+            "line": 1045,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Attempting short summary"
+          },
+          {
+            "line": 1056,
+            "level": "debug",
+            "public_prefix": "SUMMARIZATION: Short summary succeeded"
+          },
+          {
+            "line": 1080,
+            "level": "error",
+            "public_prefix": "Even fallback chat failed:"
+          },
+          {
+            "line": 1123,
+            "level": "debug",
+            "public_prefix": "Failed to parse truncated response:"
+          },
+          {
+            "line": 1058,
+            "level": "error",
+            "public_prefix": "SUMMARIZATION: Short summary failed:"
+          }
+        ]
+      },
+      "llms/chat.py": {
+        "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "methods": [],
+        "log_literals": []
+      },
+      "llms/lite_llm.py": {
+        "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "methods": [],
+        "log_literals": [
+          {
+            "line": 109,
+            "level": "debug",
+            "public_prefix": "Registered custom model '"
+          },
+          {
+            "line": 175,
+            "level": "debug",
+            "public_prefix": "Failed to retrieve model info for '"
+          },
+          {
+            "line": 201,
+            "level": "debug",
+            "public_prefix": "Failed to retrieve model info for '"
+          },
+          {
+            "line": 482,
+            "level": "debug",
+            "public_prefix": "Error extracting token IDs:"
+          },
+          {
+            "line": 542,
+            "level": "debug",
+            "public_prefix": "Error extracting provider extra fields:"
+          },
+          {
+            "line": 113,
+            "level": "warning",
+            "public_prefix": "Failed to register custom model '"
+          },
+          {
+            "line": 344,
+            "level": "warning",
+            "public_prefix": "max_thinking_tokens="
+          }
+        ]
+      }
+    },
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false,
+    "native_log": {
+      "sha256": "010a0029f82d7d4e2e0ed8f906078395a4858555b2d1d143ed0d601ac3dcf06e",
+      "bytes": 7050,
+      "mtime_ns": 1794200695308800719,
+      "public_source_category_counts": [
+        {
+          "source": "agents/terminus_2/terminus_2.py",
+          "line": 1953,
+          "level": "debug",
+          "public_prefix": "Trajectory dumped to",
+          "count": 30
+        }
+      ],
+      "counts_are_literal_occurrences_not_distinct_failures": true
+    },
+    "saved_trajectory": {
+      "sha256": "b7957782d812adcfe97fdf77a3f58fe3741dcaaf5913eb293dc71db408bf93f4",
+      "agent_steps": 30,
+      "last_agent_timestamp": "2026-11-09T05:04:55.306711+00:00"
+    }
+  }
+}

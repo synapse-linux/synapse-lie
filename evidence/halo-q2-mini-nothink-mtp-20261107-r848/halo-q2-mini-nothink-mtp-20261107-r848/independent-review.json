@@ -1,0 +1,323 @@
+{
+  "passed": true,
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "complete": true,
+  "attempted": 19,
+  "requested": 19,
+  "reward_one": 12,
+  "exceptions": 2,
+  "all_tasks_passed": false,
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "rewards": {},
+      "exception_info": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 946, in acompletion\n    headers, response = await self.make_openai_chat_completion_request(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 338, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 479, in make_openai_chat_completion_request\n    raw_response = await openai_aclient.chat.completions.with_raw_response.create(**data, timeout=timeout)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_legacy_response.py\", line 386, in wrapped\n    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 2907, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1992, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1777, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.BadRequestError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request', 'message': 'context_budget_exceeded'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 649, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 714, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 1006, in acompletion\n    raise OpenAIError(\nlitellm.llms.openai.common_utils.OpenAIError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request', 'message': 'context_budget_exceeded'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 354, in run\n    await self._run()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 450, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1607, in run\n    await self._run_agent_loop(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1286, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1164, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1155, in _query_llm\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1004, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 406, in call\n    self._handle_litellm_error(e)\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 641, in _handle_litellm_error\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 404, in call\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 370, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 114, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 83, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 2160, in wrapper_async\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 1972, in wrapper_async\n    result = await original_function(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 702, in acompletion\n    raise exception_type(\n          ^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2700, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2461, in exception_type\n    _map_openai_exception(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 369, in _map_openai_exception\n    raise BadRequestError(\nlitellm.exceptions.BadRequestError: litellm.BadRequestError: OpenAIException - context_budget_exceeded\n",
+        "occurred_at": "2026-11-07T05:57:17.450786"
+      },
+      "runner_exit": 0,
+      "original_task_seconds": 7411.0307,
+      "command_seconds": 7416.303395263152,
+      "prefill_tps": 756.584928437587,
+      "decode_tps": 51.877409169222624,
+      "mtp_drafted_tokens": 92847,
+      "mtp_accepted_tokens": 91647,
+      "result_sha256": "8a5d8089d544a77e6676d61e9c50fbedb4d0132c35a1489abdf2b080d5b72202"
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 1545.588259,
+      "command_seconds": 1550.251705383882,
+      "prefill_tps": 857.0092875256115,
+      "decode_tps": 43.934457121214635,
+      "mtp_drafted_tokens": 5338,
+      "mtp_accepted_tokens": 4176,
+      "result_sha256": "a34dbf9d254744dc00aca77171aee593705c6a9804d5f16b1c058df960df774f"
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 246.072999,
+      "command_seconds": 251.11454022908583,
+      "prefill_tps": 671.6132710699453,
+      "decode_tps": 48.00799110597749,
+      "mtp_drafted_tokens": 1775,
+      "mtp_accepted_tokens": 1472,
+      "result_sha256": "8b45fb2c9c315ab703d32434f5fb6afa20c12db243f448f1802b79b8cbaf2eea"
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 263.582442,
+      "command_seconds": 269.10960780619644,
+      "prefill_tps": 934.9319968798669,
+      "decode_tps": 47.761570543419076,
+      "mtp_drafted_tokens": 2350,
+      "mtp_accepted_tokens": 1972,
+      "result_sha256": "4f56c6b39c6ca3ed231ea34573a6c57b4c55aae81a0f3b66d538025be8686e85"
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 159.568669,
+      "command_seconds": 165.0464133010246,
+      "prefill_tps": 750.209176857302,
+      "decode_tps": 45.6504062922388,
+      "mtp_drafted_tokens": 1251,
+      "mtp_accepted_tokens": 999,
+      "result_sha256": "ad2061e53a3289fb8bae8a75201a9fb322090a3811f50a5b546123e12359ff45"
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 199.778592,
+      "command_seconds": 205.05295280716382,
+      "prefill_tps": 795.7211491659754,
+      "decode_tps": 44.86120203314798,
+      "mtp_drafted_tokens": 1945,
+      "mtp_accepted_tokens": 1515,
+      "result_sha256": "8dc0321785a9f6a59b513f07b90ffd4fee0d616315f5d3bf3f7e759504babeba"
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 895.191032,
+      "command_seconds": 900.3142632578965,
+      "prefill_tps": 1047.337569878311,
+      "decode_tps": 48.16310639329287,
+      "mtp_drafted_tokens": 15872,
+      "mtp_accepted_tokens": 13747,
+      "result_sha256": "5f754d94148ac785627bb532b3e8510d917be25c8ca228103a7b32fc26a2a416"
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 480.572098,
+      "command_seconds": 486.10309722297825,
+      "prefill_tps": 1155.0107545804733,
+      "decode_tps": 50.68231678318838,
+      "mtp_drafted_tokens": 12363,
+      "mtp_accepted_tokens": 11149,
+      "result_sha256": "a5bc850b7b564f3106d5714f4bbf088d7e525f1f26394193e25a3f90136c2a79"
+    },
+    {
+      "task": "headless-terminal",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 219.335046,
+      "command_seconds": 225.0856257060077,
+      "prefill_tps": 722.6915141249491,
+      "decode_tps": 44.23758782460779,
+      "mtp_drafted_tokens": 2253,
+      "mtp_accepted_tokens": 1737,
+      "result_sha256": "5daf4cd37c079af10aab9c94ca69523781d38a856a7373649f57d9aa46c80485"
+    },
+    {
+      "task": "mailman",
+      "passed": false,
+      "rewards": {},
+      "exception_info": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 946, in acompletion\n    headers, response = await self.make_openai_chat_completion_request(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 338, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 479, in make_openai_chat_completion_request\n    raw_response = await openai_aclient.chat.completions.with_raw_response.create(**data, timeout=timeout)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_legacy_response.py\", line 386, in wrapped\n    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 2907, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1992, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1777, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.BadRequestError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request', 'message': 'context_budget_exceeded'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 649, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 714, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 1006, in acompletion\n    raise OpenAIError(\nlitellm.llms.openai.common_utils.OpenAIError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request', 'message': 'context_budget_exceeded'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 354, in run\n    await self._run()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 450, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1607, in run\n    await self._run_agent_loop(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1286, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1164, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1155, in _query_llm\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1004, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 406, in call\n    self._handle_litellm_error(e)\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 641, in _handle_litellm_error\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 404, in call\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 370, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 114, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 83, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 2160, in wrapper_async\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 1972, in wrapper_async\n    result = await original_function(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 702, in acompletion\n    raise exception_type(\n          ^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2700, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2461, in exception_type\n    _map_openai_exception(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 369, in _map_openai_exception\n    raise BadRequestError(\nlitellm.exceptions.BadRequestError: litellm.BadRequestError: OpenAIException - context_budget_exceeded\n",
+        "occurred_at": "2026-11-07T08:05:27.291055"
+      },
+      "runner_exit": 0,
+      "original_task_seconds": 3632.146483,
+      "command_seconds": 3637.2470659909304,
+      "prefill_tps": 822.2173389584129,
+      "decode_tps": 51.270817324688124,
+      "mtp_drafted_tokens": 50256,
+      "mtp_accepted_tokens": 49224,
+      "result_sha256": "2830b4840ec8a029b6abc9fbed4c7da30fdbcb52f6ddeceb1de4d314dd8f3d92"
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 321.186248,
+      "command_seconds": 326.1231249598786,
+      "prefill_tps": 1006.1768343121812,
+      "decode_tps": 45.37952307943515,
+      "mtp_drafted_tokens": 1812,
+      "mtp_accepted_tokens": 1420,
+      "result_sha256": "da8eb57464481b1cdd83318a8e0eb3b35f65ec962c55ab609d6c7313f8d92059"
+    },
+    {
+      "task": "sparql-university",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 345.245374,
+      "command_seconds": 351.132703387877,
+      "prefill_tps": 946.9092418175877,
+      "decode_tps": 45.940356469380774,
+      "mtp_drafted_tokens": 3810,
+      "mtp_accepted_tokens": 3097,
+      "result_sha256": "2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 1060.362298,
+      "command_seconds": 1065.3316875980236,
+      "prefill_tps": 1029.309402119094,
+      "decode_tps": 44.21020022595288,
+      "mtp_drafted_tokens": 18997,
+      "mtp_accepted_tokens": 15503,
+      "result_sha256": "58ef202fe1282ad8a543285b2b8bce6dfb8298dbc5787b325760f0a1a267e5f5"
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 262.357497,
+      "command_seconds": 268.074677121127,
+      "prefill_tps": 884.1917242955069,
+      "decode_tps": 45.613617682374745,
+      "mtp_drafted_tokens": 2392,
+      "mtp_accepted_tokens": 1927,
+      "result_sha256": "63144b8d5f923473c73d504730ec47438c67935b8596f3f04938d460b8e11fda"
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 2026.813321,
+      "command_seconds": 2032.0179177541286,
+      "prefill_tps": 859.7491058935431,
+      "decode_tps": 44.07937212383745,
+      "mtp_drafted_tokens": 8190,
+      "mtp_accepted_tokens": 6436,
+      "result_sha256": "6280804c27f0ce91744b802d0bb7c0ecdcdf717f0d8315a42c2ccb3e3a98c13b"
+    },
+    {
+      "task": "extract-elf",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 1710.314272,
+      "command_seconds": 1715.1260299468413,
+      "prefill_tps": 625.5162540281711,
+      "decode_tps": 52.45333373530127,
+      "mtp_drafted_tokens": 25152,
+      "mtp_accepted_tokens": 23090,
+      "result_sha256": "e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f"
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 131.984872,
+      "command_seconds": 137.04146280908026,
+      "prefill_tps": 876.9983941471297,
+      "decode_tps": 46.971784082161186,
+      "mtp_drafted_tokens": 1133,
+      "mtp_accepted_tokens": 932,
+      "result_sha256": "d4ec2c149fb076c217417aa4a9c28f9b5426b9b68e86a61b203511c7f6f6c1e3"
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 317.559835,
+      "command_seconds": 323.10327491001226,
+      "prefill_tps": 843.2636009436043,
+      "decode_tps": 44.50330441177327,
+      "mtp_drafted_tokens": 2552,
+      "mtp_accepted_tokens": 2009,
+      "result_sha256": "bbf061761dc0c3ddf3cfb6af6dcbd52c9079d9edc1099ecea7d6adb88d4a69a8"
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_info": null,
+      "runner_exit": 0,
+      "original_task_seconds": 790.32941,
+      "command_seconds": 795.2269383920357,
+      "prefill_tps": 811.3000217550167,
+      "decode_tps": 46.32593529941776,
+      "mtp_drafted_tokens": 1969,
+      "mtp_accepted_tokens": 1616,
+      "result_sha256": "23989527db6632aa10582e49d5f4ca8ba4ddf09e41ead7d54f923e17ec39c9fa"
+    }
+  ],
+  "scope": "Evidence review success is separate from original reward; no harness patches, retries or score changes."
+}

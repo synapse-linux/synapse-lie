@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/review-sparql-terminal.py",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/sparql-terminal-20261107T071823934369Z"
+  ],
+  "actual_exit_code": 0,
+  "reviewer_sha256": "af7b3b3ba99092724398de0def3fa2f9a7227817d827abf418192212bc787a39",
+  "stdout_sha256": "5039196f26dccbe2934d12d9ab5732cfe9ecf689a9783e45c8929cf4d16c6209",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Offline original-artifact reconciliation only; no generated solution, SPARQL engine or GPU execution."
+}

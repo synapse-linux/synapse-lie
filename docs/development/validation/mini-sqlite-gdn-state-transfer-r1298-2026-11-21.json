@@ -1,0 +1,247 @@
+{
+  "scope": "halo-q2-sqlite-gdn-state-transfer-20261121-r1298",
+  "plan_sha256": "19a0a3cc8f5c7fbd0b5e959223133b6f2cdb39f235fd68d27f83588d0b47eab9",
+  "strong_sha256": "81af8cc0ca63128cc091bb4bc477e0331b63106be69407c667f7bc18795b136c",
+  "release_sha256": "e5ccba2f17288f461e7ac4c4754066ece8504d94429cce6be86915b29a2efbb2",
+  "source_strong_sha256": "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 446,
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "state-only": {
+      "stop_minus_use": -5.516256332397461,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "523ce7aecc7deceac3e9eaee70113998006aebf516ded8bbcc6202b94adf8780",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 0.43260955810546875,
+      "fraction_of_native_reference_margin_gap": 0.10928244548453214
+    },
+    "conv-only": {
+      "stop_minus_use": -5.545427322387695,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "5eb234b26a55c3fba1ae2c6ed6cbda5bd777999384a639fa7225b3541dcc9b83",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 0.4034385681152344,
+      "fraction_of_native_reference_margin_gap": 0.10191349798069446
+    },
+    "state-and-conv": {
+      "stop_minus_use": -5.088521957397461,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "410bd072e86c062f69027a159988de1554925dd2f7d781c18849b3a8eaf29759",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 0.8603439331054688,
+      "fraction_of_native_reference_margin_gap": 0.2173333603152256
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "block46_and_47_differences": {
+    "reference-self": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.13422787128743344,
+        "signed_projection_on_native_difference": 0.0
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.20900145135359782,
+        "signed_projection_on_native_difference": 0.0
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.03161256259924967,
+        "signed_projection_on_native_difference": 0.0
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.21592647105437404,
+        "signed_projection_on_native_difference": 0.0
+      }
+    },
+    "state-only": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.1063583140490379,
+        "signed_projection_on_native_difference": 0.3182811622820272
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.18623396451181357,
+        "signed_projection_on_native_difference": 0.15584757350752257
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.031044715678205125,
+        "signed_projection_on_native_difference": 0.034917895484621014
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.19302903887892306,
+        "signed_projection_on_native_difference": 0.15160620973682667
+      }
+    },
+    "conv-only": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.10509526629861889,
+        "signed_projection_on_native_difference": 0.4797077818232931
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.17799372440044586,
+        "signed_projection_on_native_difference": 0.2519837610279512
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.02887214530733778,
+        "signed_projection_on_native_difference": 0.14221408716186076
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.18378630966086232,
+        "signed_projection_on_native_difference": 0.24741042894465426
+      }
+    },
+    "state-and-conv": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.07845833212038524,
+        "signed_projection_on_native_difference": 0.7992795820349899
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.15601444259472438,
+        "signed_projection_on_native_difference": 0.4088076017834849
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.028163514995423432,
+        "signed_projection_on_native_difference": 0.1693005402005988
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.16170655953508736,
+        "signed_projection_on_native_difference": 0.40064587376239175
+      }
+    }
+  },
+  "interaction_stop_margin": 0.024295806884765625,
+  "source_cache_artifacts": {
+    "capture/lie-earlier/gdn46-conv.f32": "3ed07767ccb46a473ec731d406f7cc19b728b01d3423b20af14342fca9fc535f",
+    "capture/lie-earlier/gdn46-state.f32": "03fdb0be0018d9a6aee9378b0dbad9d9640b7aec6916f1d8c4110137d334145b",
+    "capture/reference-earlier/gdn46-conv.f32": "b89fa41140430e57712ae0360e3cb001fa86d36aa3df2b3bbe2b9a5d29c6f795",
+    "capture/reference-earlier/gdn46-state.f32": "0d4e2bba07f228cde6778fd842258cab894164a4b05b2fc03624eadeba26c889"
+  },
+  "transferred_cache_artifacts": {
+    "lie-conv.f32": "23c278c430b88485b3cba4a40d22ad6015aa762344419738e78ceedf68f9c88a",
+    "lie-state.f32": "03fdb0be0018d9a6aee9378b0dbad9d9640b7aec6916f1d8c4110137d334145b",
+    "reference-conv.f32": "b89fa41140430e57712ae0360e3cb001fa86d36aa3df2b3bbe2b9a5d29c6f795",
+    "reference-state.f32": "0d4e2bba07f228cde6778fd842258cab894164a4b05b2fc03624eadeba26c889"
+  },
+  "interpretation": "Four independent replays of one saved SQLite prefix. Only the specified layer 46 history buffers are replaced after position 5366. The final token uses original reference weights and arithmetic. The self-control must reproduce the original vocabulary and every saved activation. No end-to-end quality or timing claim."
+}

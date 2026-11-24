@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "target": "gfx1151",
+  "CXX_standard": 20,
+  "same_header_as_C17_fixture": true,
+  "no_unresolved_device_symbols": true,
+  "source_sha256": "49318c77627d8b3380ae50a286f039d91085c476deb44eeeb8be489738ade038",
+  "header_sha256": "7c2eb799eb3733c78ac26729adcf829ad6d2212a2f96524218b170a25f7b7a79",
+  "actual_code_object_sha256": "6994cd2a3945d99692028192940bb111630412d401e644b776ed1291a94b8c2a",
+  "commands": [
+    {
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "-x",
+        "hip",
+        "-std=c++20",
+        "-O2",
+        "--offload-device-only",
+        "--offload-arch=gfx1151",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-probe.hip",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/rocm/llvm/bin/clang-offload-bundler",
+        "--unbundle",
+        "--type=o",
+        "--targets=hipv4-amdgcn-amd-amdhsa--gfx1151",
+        "--input=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.o",
+        "--output=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/rocm/llvm/bin/llvm-objdump",
+        "--disassemble",
+        "--mcpu=gfx1151",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/rocm/llvm/bin/llvm-nm",
+        "--undefined-only",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "numerical_operator_implemented": false,
+  "model_caller_connected": false
+}

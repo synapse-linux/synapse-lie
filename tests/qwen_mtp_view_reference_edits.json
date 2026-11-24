@@ -1,0 +1,18 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "purpose": "Test-only exact historical projection of the three qualified R788/R790 MTP views; never compiler input.",
+  "edits": [
+    {
+      "old": "    auto kv = l.attn_qkv;\n",
+      "new": "    auto kv = lie_gufo::unbound_matrix_view(l.attn_qkv);\n"
+    },
+    {
+      "old": "DeviceTensor Executor::DraftPrefix() const noexcept {\n  DeviceTensor view = model_->output();\n  view.rows = LIE_QWEN_MTP_DRAFT_PREFIX;\n  view.lie_matrix_plan[0] = view.lie_matrix_plan[1] = UINT16_MAX;\n  return view;\n}",
+      "new": "DeviceTensor Executor::DraftPrefix() const noexcept {\n  DeviceTensor view = lie_gufo::unbound_matrix_view(model_->output());\n  view.rows = LIE_QWEN_MTP_DRAFT_PREFIX;\n  return view;\n}"
+    },
+    {
+      "old": "DeviceTensor Executor::DraftTable(const Session& session) const noexcept {\n  DeviceTensor view = model_->output();\n  view.data = session.mtp_.draft_rows;\n  view.rows = LIE_QWEN_MTP_DRAFT_TABLE;\n  view.lie_matrix_plan[0] = view.lie_matrix_plan[1] = UINT16_MAX;\n  return view;\n}",
+      "new": "DeviceTensor Executor::DraftTable(const Session& session) const noexcept {\n  DeviceTensor view = lie_gufo::unbound_matrix_view(model_->output());\n  view.data = session.mtp_.draft_rows;\n  view.rows = LIE_QWEN_MTP_DRAFT_TABLE;\n  return view;\n}"
+    }
+  ]
+}

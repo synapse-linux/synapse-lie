@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "retained_raw_text_records_verified": 251,
+  "archive_sha256": "b14282af843b19836a2d2013439f6005ec9406ae5d578c6c7d37bea49eababf8",
+  "raw_result_and_published_receipt_unchanged": true,
+  "frozen_sources_unchanged": true,
+  "links_verified": 6,
+  "normal_selected_unchanged": true,
+  "full_R636_scope_retired": true,
+  "goal_complete": false
+}

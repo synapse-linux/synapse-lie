@@ -1,0 +1,260 @@
+{
+  "schema": "synapse-lie.hc-view-parallel-preparation.v1",
+  "date": "2026-10-27",
+  "passed": true,
+  "status": "PRIVATE_SOURCE_CPU_ISA_COMPLETE_GPU_UNQUALIFIED",
+  "source_sha256": {
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_hc_q8_norm_view.h": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "360d88dd84fa68b17a909c004619765194a1dd3bf5e6f736a2c9e3e95e961f65",
+    "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": "99b816830d49285a0b0efdaef1fe71b45683644144627419098480392778b46e",
+    "kernels/hip/qwen_flash/hc_q8_view_parallel.hpp": "556b6ecb25c0592dff7a2aa37e7551ce00efea8bc4e0436f1080d3b52cdd592f",
+    "kernels/hip/qwen_flash/hc_q8_view_parallel_entry.inc": "5166d83116c1b67cce714a626ca9b15663d7c78990cab968534f6211038a7a77",
+    "tests/test_qwen_hc_view_parallel_binding.cpp": "604f48610a501b8622755198e089eb385619d34f7b988fd20898f145c9eccb85",
+    "tests/test_qwen_hc_view_parallel_publication.c": "966ae4c4c5d3feb9599c5245889020239535223702f51461cd919d606a5711a2",
+    "tools/qualification/hc_view_parallel/CMakeLists.txt": "6ce2108ce74e1761016f498b0c7e13376e632ca78a2ac32bca3d34272cf7fddb",
+    "tools/qualification/test-hc-q8-norm-view-binding.c": "6b74f087fcdac09dcbf2ee37e67b131d0bddfcc98b2a2f3bf2f307f1cf2e2a0b",
+    "tools/qualification/test-hc-q8-register-even-graph.c": "eb26427d75e9666ede5bc2e961c57b677a83ea168fc4b2ae57218a0d520a5579",
+    "tools/qualification/hc-q8-register-even-graph.h": "3b539eff2982db14529d49c3bfefdebda6f785863f1befe5dd357a29c0672836",
+    "third_party/gufo/qwen-hc-view-parallel.json": "866133e2487e6d841f88409519b6315d2efee22726ebe13d98776043bdb6d593"
+  },
+  "intake": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "source_base_commit": "022e8f5f664c54f9b00f65a543901d45c54cbf02",
+    "actual_parent_trace": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r432-attention-native-tile-work/CURRENT-KERNELS.csv",
+      "sha256": "a9e275075f542e59da140bd5059a258f86aaad2d379e8c20b70e475f2cfbeb43",
+      "rows": [
+        {
+          "profile_depth": "8192",
+          "phase": "prefill_chunk",
+          "frontier": "8192",
+          "family": "HC projection and mixing",
+          "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)",
+          "geometry": "8192x40x1x512x1x1",
+          "share_percent": "3.362445628086177",
+          "calls": "48",
+          "kernel_ns": "44213591",
+          "union_ns": "44213591",
+          "span_ns": "1292302354",
+          "gap_ns": "1248088763",
+          "overlap_ns": "0",
+          "mean_ns": "921116.4791666666",
+          "p95_ns": "935096",
+          "dispatches_per_token": "0.0234375",
+          "token_divisor": "2048",
+          "busy_percent": "3.4213039125981504"
+        },
+        {
+          "profile_depth": "16384",
+          "phase": "prefill_chunk",
+          "frontier": "16384",
+          "family": "HC projection and mixing",
+          "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)",
+          "geometry": "8192x40x1x512x1x1",
+          "share_percent": "3.2785032060156007",
+          "calls": "48",
+          "kernel_ns": "44592780",
+          "union_ns": "44592780",
+          "span_ns": "1337671289",
+          "gap_ns": "1293078509",
+          "overlap_ns": "0",
+          "mean_ns": "929016.25",
+          "p95_ns": "952016",
+          "dispatches_per_token": "0.0234375",
+          "token_divisor": "2048",
+          "busy_percent": "3.3336127019169357"
+        },
+        {
+          "profile_depth": "262144",
+          "phase": "prefill_chunk",
+          "frontier": "262144",
+          "family": "HC projection and mixing",
+          "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)",
+          "geometry": "8192x40x1x512x1x1",
+          "share_percent": "2.738620243451395",
+          "calls": "48",
+          "kernel_ns": "46254942",
+          "union_ns": "46254942",
+          "span_ns": "1665089072",
+          "gap_ns": "1618834130",
+          "overlap_ns": "0",
+          "mean_ns": "963644.625",
+          "p95_ns": "989495",
+          "dispatches_per_token": "0.0234375",
+          "token_divisor": "2048",
+          "busy_percent": "2.7779259847307434"
+        }
+      ]
+    },
+    "retained_current_host_source": {
+      "path": "build/q2-iq2-feature-context-r395/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "e58b4d5963e828b73491ca141db732128bfaead98dcefac26a0a2f79d14ef731",
+      "old_parallel_excludes_current_view": true,
+      "current_caller": "Executor::HcMixPrepared -> lie_hip_qwen_hc_q8_norm_view_mix",
+      "candidate_model_caller_added": false
+    },
+    "shape": {
+      "rows": 2048,
+      "m": 10240,
+      "k": 320,
+      "hidden": 2560,
+      "streams": 4,
+      "BM": 256,
+      "BN": 128,
+      "BK": 1,
+      "threads": 512,
+      "wave": 32,
+      "CTAs": 640
+    },
+    "useful_FMAs": 6710886400,
+    "source_read_requests_bytes": {
+      "weights": 104857600,
+      "low_half": 52428800,
+      "residual": 83886080,
+      "gamma": 83886080,
+      "scale": 20971520
+    },
+    "source_read_requests_total_bytes": 346030080,
+    "unique_logical_read_bytes": {
+      "weights": 6553600,
+      "low_half": 1310720,
+      "residual": 83886080,
+      "gamma": 40960,
+      "scale": 32768
+    },
+    "unique_logical_read_total_bytes": 91824128,
+    "source_write_bytes": {
+      "mixed_F32": 20971520,
+      "mixed_F16": 10485760,
+      "mixed_Q8": 5898240
+    },
+    "source_write_total_bytes": 37355520,
+    "global_requests_changed": false,
+    "new_precision_conversion": false,
+    "native_dynamic_CTA_barriers": 44,
+    "private_dynamic_CTA_barriers": 36,
+    "dynamic_barriers_removed_per_operator": 5120,
+    "physical_DRAM_traffic_measured": false,
+    "achieved_bandwidth_verdict": "unverified",
+    "performance_measured": false,
+    "axis": "Independent low/high accumulator LDS publication; native rounded add moves to the consumer",
+    "historical_scope": "R204 raw/deferred full operators positive; R207 model mixed with older readiness reader. Neither covers current normalized-view consumer."
+  },
+  "original_GPU_function_bodies_and_metadata_exact": 23,
+  "added_numerical_functions": 1,
+  "parent_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+  "candidate_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126HcQ8NormViewParallelKernelILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+  "parent_metadata": {
+    ".vgpr_count": 256,
+    ".sgpr_count": 25,
+    ".group_segment_fixed_size": 24576,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 328,
+    ".wavefront_size": 32
+  },
+  "candidate_metadata": {
+    ".vgpr_count": 252,
+    ".sgpr_count": 25,
+    ".group_segment_fixed_size": 33280,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 328,
+    ".wavefront_size": 32
+  },
+  "instruction_packets": [
+    3701,
+    3171
+  ],
+  "static_barriers": [
+    28,
+    20
+  ],
+  "objects": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/selected-f16_projection.hip.o",
+      "sha256": "4746ab82d6d6c22d8744d6a2515845e786066f2128a17f636a72e02853eb4532"
+    },
+    "rebuilt": {
+      "path": "build/q2-hc-view-parallel-r435/CMakeFiles/hc_view_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection.hip.o",
+      "sha256": "150a62601908ee0680a3772efcb4beab5dff14a02fea00668a67ccb68ae6d306"
+    },
+    "combined": {
+      "path": "build/q2-hc-view-parallel-r435/CMakeFiles/hc_view_parallel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection.hip.o",
+      "sha256": "f3c6c124cd5bd2227d6a64c37fa16ff519dc98e78dd95ad76e8d84f352b72d73"
+    }
+  },
+  "images": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/native-images-final/co00.hsaco",
+      "sha256": "5a6cf0ca23d5c7ac0e395f846a16a80dc5ba2176fdb5d0cbd605488c5bfc4d1e"
+    },
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/rebuilt-images-final/co00.hsaco",
+      "sha256": "75f5614b603c1318f64a8fd828d9a70c53ae787f49cf90196e23664b3acf29ad"
+    },
+    "combined": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/combined-images-final/co00.hsaco",
+      "sha256": "61b5687e1ab83d86bddeb2e04255f2232247417b0414f3268b47abe2b11a8dcd"
+    }
+  },
+  "CPU_CTests": 8,
+  "ASan_UBSan_LSan": true,
+  "CPU_per_mode": {
+    "actual_entry_row_geometries": 1954,
+    "arguments": 9,
+    "pre_enqueue_refusals": 309,
+    "chain_publications": 262144,
+    "delayed_add_reads": 131072,
+    "grid_tail_checks": 693200,
+    "wrong_plane_controls": 32,
+    "graph_ABI_nodes": 5862,
+    "graph_refusals": 90
+  },
+  "evidence_sha256": {
+    "run.py": "cabd5caf47b737ebf807c7e83a168459805aba436fd44a20633d7097ba26c82c",
+    "audit-ISA.py": "f380ca1e2ca526cba79ec73b0cfcb38be88d363e32cd88d3f2f1258b3f214cb4",
+    "intake.py": "30ef8739ff585f061e9d45aaf107c54d5c945c9800a4f67e834b8ec8a783b6ea",
+    "intake.json": "245f024a196f0082efb7fadef786d10fc6bf1244c3181eaf723f630a150c66a5",
+    "commands.json": "e45ba6cea86141de2c8b1fc226d48e10c63b68d8acfdad98320b61b9bebb448f",
+    "commands-retry.json": "9ac155debd003e0fff02bbbd59854d924d6f8559ddabe411a67f13dfcff2e9c8",
+    "ISA-audit.json": "dadb9d9506034cd85518dcfd94eadce9ab4ad0d9e0a93462051f63cb200e338d",
+    "ISA-audit-final.json": "742fc4229bf29357b3f5e2bd7f7fcbbfa51907c9ace72a95108e65943068408d",
+    "final-CTest-LastTest.log": "33c64652e56c0a5f4fcfb167def29b58b2d6d09135a5f1a95a51bb5f75444eb5",
+    "thermal-build/result.json": "455db0a1b6dc0d5d4118dacea92147cc4a947f6cd3859a26c24f53f6ef80da84",
+    "thermal-build-retry/result.json": "d8038e071b04225cf3d2d078e01ab61867eb4b50e9fd345487518af4e32eaee3",
+    "thermal-ctest/result.json": "d34d93e586e5d824cbf2f9e330f838974498201d203849cdb4913733899f1de4",
+    "thermal-static/result.json": "3c4b558549626f3cb47059b18d3a14c0ade4bb67d97095d27aa116007d7a3df2",
+    "thermal-static-final/result.json": "901d4cb55aeae726af842f8f8629d65c70ee10331301f0fad6ab9fc0c9ed0eec",
+    "thermal-intake/result.json": "5075153b00318275a62f6af04ccac90254164bdf64ac9da9d41149e8b1fce2e3"
+  },
+  "failed_attempts_retained": [
+    "Non-template wrapper discarded-branch static assertions, actual build exit1",
+    "Sandbox LeakSanitizer startup under ptrace, CTest exit8; unchanged escalated eight tests pass",
+    "Static checker incorrectly expected historical26/18barriers; exact current functions have28/20, original failed audit retained"
+  ],
+  "peak_C": 80.125,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_launch_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "original_precision_or_task_quality_assessed": false,
+  "production_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation",
+  "report_sha256": "29886b4750553ece3924967860937303c940562dfbb8be9939d37ce8913bbc40",
+  "remaining": [
+    "Complete current producer/down/mix GPU numerical/graph/loaded-image fixture and independent reader",
+    "Balanced steady complete-operator timing with equal per-arm conditioning",
+    "Shared model caller and matched PP2048/TG128 corpus-walk/AR guards before normal admission"
+  ]
+}

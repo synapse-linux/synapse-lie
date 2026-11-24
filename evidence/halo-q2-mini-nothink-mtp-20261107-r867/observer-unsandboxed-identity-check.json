@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "read_only": true,
+  "rows": [
+    {
+      "record": "completion-monitor-launch.json",
+      "pid": 4053995,
+      "expected_start_ticks": 27477571,
+      "visible": true,
+      "state": "S",
+      "actual_start_ticks": 27477571,
+      "process_group": 4053995,
+      "live": true,
+      "expected_observer_script_in_argv": true
+    },
+    {
+      "record": "completion-driver-resume-1.json",
+      "pid": 4055243,
+      "expected_start_ticks": 27490387,
+      "visible": true,
+      "state": "S",
+      "actual_start_ticks": 27490387,
+      "process_group": 4055243,
+      "live": true,
+      "expected_observer_script_in_argv": false
+    }
+  ],
+  "workload_changed": false
+}

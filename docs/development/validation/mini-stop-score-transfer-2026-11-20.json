@@ -1,0 +1,161 @@
+{
+  "source_plan_sha256": "ce401b7b9ca8ff5776b5875ba120f2bdab0a04ca50881f46fb203b0df3ea6fe1",
+  "source_report_sha256": "dd9d2ab48de43020cf9dd333215a573e62d41f945d1f34ece24ee9d464c4834a",
+  "script_sha256": "a97527c510a55bd3059365b199d6d24e56514be8b9f5a33b9b7f122eb290ae2a",
+  "sampler_loader_sha256": "d0be535bb5a6e55816c976b93fd358469eda1afd5b3246ae1f3968e4db32857e",
+  "common_settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_distributions_reproduced": 10,
+  "denominator": "raw logsumexp of all tokens except end of turn and the named continuation",
+  "method": "Transfer the donor score relative to its denominator into the recipient row. Keep every other score and the original sampler/history.",
+  "sqlite": {
+    "competitor_id": 5272,
+    "lie_probability": 0.12023267419464705,
+    "comparisons": {
+      "f32-a": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 4.263150289577535,
+        "lie_minus_reference_competitor_log_odds": 0.3045130520287067,
+        "reference_into_lie": {
+          "stop_only": 0.0,
+          "competitor_only": 0.15634022757118665,
+          "both": 0.0
+        },
+        "lie_into_reference": {
+          "stop_only": 0.15634022757118665,
+          "competitor_only": 0.0,
+          "both": 0.12023267419464705
+        }
+      },
+      "f32-b": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 4.263150289577535,
+        "lie_minus_reference_competitor_log_odds": 0.3045130520287067,
+        "reference_into_lie": {
+          "stop_only": 0.0,
+          "competitor_only": 0.15634022757118665,
+          "both": 0.0
+        },
+        "lie_into_reference": {
+          "stop_only": 0.15634022757118665,
+          "competitor_only": 0.0,
+          "both": 0.12023267419464705
+        }
+      },
+      "auto-a": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 5.528543872279602,
+        "lie_minus_reference_competitor_log_odds": 0.4333099550432742,
+        "reference_into_lie": {
+          "stop_only": 0.0,
+          "competitor_only": 0.1740891810119335,
+          "both": 0.0
+        },
+        "lie_into_reference": {
+          "stop_only": 0.1740891810119335,
+          "competitor_only": 0.0,
+          "both": 0.12023267419464705
+        }
+      },
+      "auto-b": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 5.838330854343752,
+        "lie_minus_reference_competitor_log_odds": 0.6286703242534202,
+        "reference_into_lie": {
+          "stop_only": 0.0,
+          "competitor_only": 0.20398705469829484,
+          "both": 0.0
+        },
+        "lie_into_reference": {
+          "stop_only": 0.20398705469829484,
+          "competitor_only": 0.0,
+          "both": 0.12023267419464705
+        }
+      }
+    }
+  },
+  "nginx": {
+    "competitor_id": 198,
+    "lie_probability": 0.4190674100478268,
+    "comparisons": {
+      "f32-a": {
+        "reference_probability": 0.24220953598393052,
+        "lie_minus_reference_stop_log_odds": 0.8081198435251409,
+        "lie_minus_reference_competitor_log_odds": 0.022662232441156505,
+        "reference_into_lie": {
+          "stop_only": 0.23887061142098417,
+          "competitor_only": 0.424594645241362,
+          "both": 0.24291477363069164
+        },
+        "lie_into_reference": {
+          "stop_only": 0.424594645241362,
+          "competitor_only": 0.2381886276112429,
+          "both": 0.4190674100478268
+        }
+      },
+      "f32-b": {
+        "reference_probability": 0.021753174901803875,
+        "lie_minus_reference_stop_log_odds": 3.8469801687664713,
+        "lie_minus_reference_competitor_log_odds": 0.4251223349041666,
+        "reference_into_lie": {
+          "stop_only": 0.0,
+          "competitor_only": 0.5246101669255896,
+          "both": 0.02170730601561424
+        },
+        "lie_into_reference": {
+          "stop_only": 0.5246101669255896,
+          "competitor_only": 0.014854120340327032,
+          "both": 0.4190674100478268
+        }
+      },
+      "auto-a": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 3.2877690369820733,
+        "lie_minus_reference_competitor_log_odds": -0.3646243040823798,
+        "reference_into_lie": {
+          "stop_only": 0.025617457514728253,
+          "competitor_only": 0.33376018566209403,
+          "both": 0.018360972907673075
+        },
+        "lie_into_reference": {
+          "stop_only": 0.33376018566209403,
+          "competitor_only": 0.02540969448873515,
+          "both": 0.4190674100478268
+        }
+      },
+      "auto-b": {
+        "reference_probability": 0.0,
+        "lie_minus_reference_stop_log_odds": 3.2877690369820733,
+        "lie_minus_reference_competitor_log_odds": -0.3646243040823798,
+        "reference_into_lie": {
+          "stop_only": 0.025617457514728253,
+          "competitor_only": 0.33376018566209403,
+          "both": 0.018360972907673075
+        },
+        "lie_into_reference": {
+          "stop_only": 0.33376018566209403,
+          "competitor_only": 0.02540969448873515,
+          "both": 0.4190674100478268
+        }
+      }
+    }
+  },
+  "new_task_attempts": 0,
+  "new_model_forwards": 0
+}

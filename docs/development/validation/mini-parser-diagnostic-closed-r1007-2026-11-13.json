@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.original-mini-parser-diagnostic-closure.v1",
+  "date": "2026-11-13",
+  "closed_issue": "TB-A07",
+  "closure_scope": "Diagnostic/native parser classification and inspected physical-to-native transport boundary; not generated JSON correctness or whole-model numerics.",
+  "actual_failure_class": "Accepted ATIF prose is not the raw JSON response; strict diagnostic JSON also differs from original parser normalization.",
+  "correction": "Source-bound original parser evaluation of raw physical content; normalized accepted prose is never reparsed. Native rejection, parser warning, command decoding and execution/verifier outcome remain distinct.",
+  "current_full_suite_proof_sha256": "916500621cf18b9a060b615514f283f23c646487227bad8deb2f6a2c8e42bdae",
+  "original_turns": 519,
+  "original_rejections": 40,
+  "every_inspected_boundary_matches": true,
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "regression_cases": 10,
+  "regression_actual_exit_code": 0,
+  "regression_peak_C": 86.125,
+  "regression_sources_sha256": {
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tools/qualification/test-mini-parser-evidence.py": "9704674714bc0d8e958650621c1d9bd44fc0c024034ccfea12875649c1c2496e",
+    "tools/qualification/test-mini-physical-boundary.py": "76e68d0f45f5ece30b0a3cd05bc6615f3698403bc67b7142386c4543427ff9e4"
+  },
+  "regression_result_sha256": "75da97377da5560e7bc88440b6c769c62434398abcf63ac1a325defb16782ab9",
+  "explicit_test_loader_sha256": "a9c72e72688ac29e66166e1be5f2aa3274f1b386f5028e6775549204b54c37ac",
+  "initial_hyphenated_discovery_ran_zero_tests": true,
+  "initial_zero_test_run_not_counted_as_verification": true,
+  "initial_zero_test_result_sha256": "7129d20b92c1068647c285f34f2bef287d1ffd6e494cfbd8b4aafd2f86ef3420",
+  "regressions_cover": [
+    "Accepted normalized prose bypasses raw-JSON reparsing.",
+    "Raw rejected replies replay original parser categories without input mutation or text export.",
+    "Empty replies, parser disagreement, invalid shapes and impossible rejection-with-call joins remain explicit.",
+    "Command bytes/order/duration caps, completion-only markers and reasoning/answer mutations are checked.",
+    "Unknown calls, corrupt command/completion/text fields and invalid UTF8 refuse instead of being repaired."
+  ],
+  "original_harness_or_reward_modified": false,
+  "commands_executed_by_audit": false,
+  "generation_errors_fixed": false,
+  "production_code_changed_in_closure": false,
+  "remaining_generation_issues": [
+    "TB-A01",
+    "TB-A02"
+  ],
+  "new_GPU_work": false,
+  "future_grant": false
+}

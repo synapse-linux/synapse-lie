@@ -1,0 +1,7 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log",
+  "bytes": 156,
+  "sha256": "d2d6f409e3eb11b1518e6a80f8b736d48609673f2b7c258bd3598d2650bf63f5",
+  "encoding": "base64",
+  "data": "dGVzdC1wb3N0cHJvY2Vzcy5weSAwCnRlc3QtcHVibGljYXRpb24ucHkgMAp0ZXN0LXJhdy1wdWJsaWNhdGlvbi5weSAwCnsicGFzc2VkIjogdHJ1ZSwgImFjdHVhbF90ZXN0cyI6IDMsICJHUFVfdXNlZCI6IGZhbHNlLCAicGVyZm9ybWFuY2VfYXNzZXNzZWQiOiBmYWxzZX0K"
+}

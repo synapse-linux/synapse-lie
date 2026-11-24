@@ -1,0 +1,2 @@
+{"passed": true, "CPU_only": true, "actual_saved_R869_trace_replays": 2, "synthetic_future_normal_host_contracts": 2, "actual_normal_model_verified": false, "new_GPU_work": false}
+{"rejected_controls": 45}

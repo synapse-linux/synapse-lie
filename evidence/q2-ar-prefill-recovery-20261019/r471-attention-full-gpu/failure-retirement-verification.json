@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "failure_retirement_verified": true,
+  "workload_passed": false,
+  "actual_workload_exit": 1,
+  "actual_driver_exit": 1,
+  "artifact_hashes_verified": 19,
+  "strong_sha256": "da667c21bb8073a0fa877fa60644462a9c8eb23491061a8f6627f9d309f0af32",
+  "release_sha256": "202a558c63086a9c6ed461ffb9162d9d0ba7259824b4397d6a346d00461b45e5",
+  "external_passed": true,
+  "external_scans": 2,
+  "corrected_external_source_sha256": "ed0c370363e977d8c095af8934161a700e3a01080d59f8483ed66d34c964cf6d",
+  "original_wrong_label_checker_and_exit1_preserved": true,
+  "frozen_workload_changed": false,
+  "independent_review_not_run": true,
+  "normal_default_changed": false,
+  "GPU_new_work": false,
+  "future_grant": false
+}

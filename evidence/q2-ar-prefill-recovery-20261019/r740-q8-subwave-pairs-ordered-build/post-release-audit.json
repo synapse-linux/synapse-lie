@@ -1,0 +1,267 @@
+{
+  "passed": true,
+  "frozen_window_passed": false,
+  "frozen_review_exit_code": 1,
+  "frozen_review_error": "Stale build-directory pathname; actual client-build/CTest5 passed",
+  "actual_CTests": [
+    {
+      "name": "q8-subwave-reader",
+      "passed": true
+    },
+    {
+      "name": "q8-original-array-reader",
+      "passed": true
+    },
+    {
+      "name": "q8-subwave-client-CLI",
+      "passed": true
+    },
+    {
+      "name": "q8-subwave-graph-normal",
+      "passed": true
+    },
+    {
+      "name": "q8-subwave-graph-sanitized",
+      "passed": true
+    }
+  ],
+  "artifact_hashes_verified": 682,
+  "compile_and_link_passed": true,
+  "selected_native_image_exact": true,
+  "native_control_recompiled": false,
+  "corrected_candidate_compiled": true,
+  "new_GPU_work": false,
+  "new_HIP_compilation": false,
+  "GPU_numerics_verified": false,
+  "operator_performance_measured": false,
+  "default_changed": false,
+  "objects": {
+    "parent": {
+      "symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "address": 142336,
+      "byte_size": 1036,
+      "code_sha256": "396525e3ce4a093d1dd4bf4cdd4d9647f2b676f72d795e660ca5625d67b14dd3",
+      "instruction_packets": 175,
+      "instructions": {
+        "s_load_b128": 1,
+        "v_lshrrev_b32_e32": 1,
+        "v_bfe_u32": 1,
+        "v_lshlrev_b32_e32": 2,
+        "s_mul_i32": 2,
+        "s_mul_hi_u32": 1,
+        "v_lshl_or_b32": 1,
+        "v_and_b32_e32": 2,
+        "s_waitcnt": 26,
+        "s_add_u32": 2,
+        "s_delay_alu": 9,
+        "v_mad_u64_u32": 2,
+        "s_addc_u32": 2,
+        "v_add_co_u32": 2,
+        "v_add_co_ci_u32_e64": 2,
+        "s_clause": 3,
+        "global_load_b32": 5,
+        "global_load_b64": 10,
+        "global_load_d16_b16": 3,
+        "global_load_d16_hi_b16": 2,
+        "v_cmp_gt_u32_e32": 1,
+        "v_mov_b32_e32": 3,
+        "v_cvt_f32_f16_e32": 10,
+        "v_dot4_i32_i8": 10,
+        "v_cvt_f32_i32_e32": 5,
+        "v_dual_mul_f32": 2,
+        "v_or_b32_e32": 3,
+        "v_mul_f32_e32": 3,
+        "ds_store_b32": 10,
+        "s_barrier": 1,
+        "buffer_gl0_inv": 1,
+        "s_and_saveexec_b32": 1,
+        "s_cbranch_execz": 2,
+        "ds_load_b32": 20,
+        "s_mov_b32": 2,
+        "v_cmp_eq_u32_e32": 1,
+        "v_fmac_f32_e32": 9,
+        "v_permlanex16_b32": 1,
+        "v_add_f32_e32": 2,
+        "v_add_f32_dpp": 3,
+        "v_mov_b32_dpp": 1,
+        "s_and_b32": 1,
+        "s_load_b64": 1,
+        "s_lshl_b64": 1,
+        "global_store_b32": 1,
+        "s_endpgm": 1
+      },
+      "excluded_padding_packets": 0,
+      "excluded_padding": {},
+      "full_function_byte_coverage": true,
+      "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment",
+      "full_metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          }
+        ],
+        ".group_segment_fixed_size": 2560,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 24,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 64,
+        ".name": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 11,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 36,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "exact_packet_addresses_and_encoded_words": true,
+      "LLVM23_dot4_name_aliases": 10
+    },
+    "candidate": {
+      "symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "address": 6144,
+      "byte_size": 1416,
+      "code_sha256": "764ce50678f33a014af1960b870f6a57b0462b217767cbc84d887631a1a2177c",
+      "instruction_packets": 231,
+      "instructions": {
+        "s_load_b128": 1,
+        "v_lshrrev_b32_e32": 1,
+        "v_bfe_u32": 1,
+        "v_lshlrev_b32_e32": 1,
+        "s_delay_alu": 24,
+        "v_lshl_or_b32": 1,
+        "s_mov_b32": 1,
+        "v_mul_lo_u32": 1,
+        "s_waitcnt": 11,
+        "v_mad_i64_i32": 1,
+        "v_mad_u64_u32": 2,
+        "v_and_b32_e32": 2,
+        "v_add_co_u32": 3,
+        "v_add_co_ci_u32_e64": 3,
+        "global_load_b128": 20,
+        "s_clause": 11,
+        "global_load_b32": 10,
+        "global_load_d16_b16": 5,
+        "global_load_d16_hi_b16": 5,
+        "v_dot4_i32_i8": 40,
+        "v_cvt_f32_f16_e32": 11,
+        "v_cvt_f32_i32_e32": 20,
+        "v_mul_f32_e32": 22,
+        "v_fma_mix_f32": 18,
+        "v_add_f32_dpp": 8,
+        "v_cmpx_eq_u32_e32": 1,
+        "s_cbranch_execz": 1,
+        "s_load_b64": 1,
+        "v_ashrrev_i32_e32": 1,
+        "v_add_f32_e32": 1,
+        "v_lshlrev_b64": 1,
+        "global_store_b32": 1,
+        "s_endpgm": 1
+      },
+      "excluded_padding_packets": 0,
+      "excluded_padding": {},
+      "full_function_byte_coverage": true,
+      "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment",
+      "full_metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          }
+        ],
+        ".group_segment_fixed_size": 0,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 24,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 32,
+        ".name": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 10,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 91,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "image_sha256": "499d928969d8c74f6b808bc748d421d97f488b18175b885c24e66a8fedb1b8c3",
+      "exact_packet_addresses_and_encoded_words": true,
+      "LLVM23_dot4_name_aliases": 40
+    }
+  },
+  "linked_images": {
+    "parent": {
+      "expected_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "expected_image_bytes": 1245528,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r740-q8-subwave-pairs-ordered-build/post-release-linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "function_sha256": "396525e3ce4a093d1dd4bf4cdd4d9647f2b676f72d795e660ca5625d67b14dd3",
+      "function_bytes": 1036
+    },
+    "candidate": {
+      "expected_image_sha256": "499d928969d8c74f6b808bc748d421d97f488b18175b885c24e66a8fedb1b8c3",
+      "expected_image_bytes": 71712,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r740-q8-subwave-pairs-ordered-build/post-release-linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "function_sha256": "764ce50678f33a014af1960b870f6a57b0462b217767cbc84d887631a1a2177c",
+      "function_bytes": 1416
+    }
+  },
+  "strong_sha256": "f06089bc38f3a5a94e52cf67353f6a6ca68ac479f2239d77af5775b58ad39f76",
+  "release_sha256": "9e0056fcaeef12d2a37e97ba4bd0857b57727711ab53d60e51017cbfa2f08527",
+  "external_retirement_passed": true,
+  "future_grant": false
+}

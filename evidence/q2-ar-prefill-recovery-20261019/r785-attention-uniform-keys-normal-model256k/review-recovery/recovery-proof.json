@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "separate corrected CPU review, not original frozen-review success",
+  "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "original_review_exit_code": 1,
+  "original_driver_exit_code": 1,
+  "original_review_failure_reproduced": true,
+  "original_receipts_unchanged": true,
+  "original_reviewer_sha256": "edc57e027741afc69fcf49d99a556c7ecde23feb6af4c38288c483042d7c815e",
+  "corrected_reviewer_sha256": "ec4c72344669bfbd2cf88b07c93466d1492d600078c5f9f6e173f51f1e2e7a44",
+  "correction": {
+    "before": "and p['candidate_is_normal_default']is False",
+    "after": "and p['candidate_is_normal_default']is True",
+    "Boolean_AST_nodes_changed": 1
+  },
+  "unchanged_walk_reviewer_sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+  "unchanged_trace_reviewer_sha256": "5e33d7110e13a05d18735828508c4643699ddc915864fc175ef291f73f568916",
+  "artifact_hashes_verified_before_and_after": 148,
+  "corrected_review_sha256": "ffe67614cab40d9a477f1447c43563efe3b6ee08db895a30ab54e57d48ef4cdd",
+  "rates_sha256": "95e124a2cd68d6c7c6bb0c22e498d31d502ca015292ce9ac449cde49dd57f478",
+  "all128_rate_cells_independently_recomputed": true,
+  "all768_full_output_streams_verified": true,
+  "refusals": [
+    "missing_condition",
+    "duplicated_condition",
+    "already_changed"
+  ],
+  "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
+  "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
+  "external_retirement_passed": true,
+  "policy_source_sha256": "8e883df474231f8d63941c64267efc3d792af0acb66aafb23681a3a4029b2658",
+  "decision": {
+    "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+    "retain_PP_positive": false,
+    "AR_guard_negative_both_orders": false,
+    "retain_for_normal_delivery": false,
+    "normal_artifact_promoted": false,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_selector": false,
+    "all_signed_samples_retained": true
+  },
+  "source_sha256": "f9d944a039461652d52c9c103761efef8fae3ad3bc436f6fddc22f7ee24e28e0",
+  "GPU_used": false,
+  "no_GPU_rerun": true,
+  "selected_normal_changed": false,
+  "quality_assessed": false,
+  "future_grant": false
+}

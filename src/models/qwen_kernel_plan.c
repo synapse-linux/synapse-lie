@@ -28,6 +28,24 @@ static uint64_t routes(uint32_t type) {
     return mask|(UINT64_C(1)<<(type==LIE_GGUF_F32?LIE_QWEN_DENSE_F32_BLAS:
         type==LIE_GGUF_F16?LIE_QWEN_DENSE_F16_BLASLT:LIE_QWEN_DENSE_BF16_BLASLT));
 }
+/* These role names are bound by the shared model owner, not supplied by clients.
+ * The fused epilogue remains an F16 storage policy, with its own actual route. */
+static bool hc_down_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==0&&type==LIE_GGUF_F16&&entry->k==10240&&entry->m==320&&
+        (!strcmp(entry->name,"hc.attn.down")||!strcmp(entry->name,"hc.ffn.down"));
+}
+static bool q8_input_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==1&&entry->storage_type==LIE_GGUF_Q8_0&&
+        type==LIE_GGUF_Q8_0&&entry->k==2560&&
+        ((entry->m==16384&&!strcmp(entry->name,"ssm.input.stack"))||
+         (entry->m==13312&&!strcmp(entry->name,"attn.qkv.stack")));
+}
+static bool q8_generic_cu_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==1&&entry->storage_type==LIE_GGUF_Q8_0&&type==LIE_GGUF_Q8_0&&
+        ((entry->k==2560&&entry->m==512&&!strcmp(entry->name,"indexer.q"))||
+         (entry->k==2560&&entry->m==128&&!strcmp(entry->name,"indexer.k"))||
+         (entry->k==640&&entry->m==2560&&!strcmp(entry->name,"shared.down")));
+}
 void lie_qwen_matrix_observer_init(lie_qwen_matrix_observer *o,uint64_t half) {
     memset(o,0,sizeof(*o));lie_kernel_plan_info_init(&o->plan);
     snprintf(o->plan.provider,sizeof(o->plan.provider),"qwen-dense");o->max_half_cols=half;
@@ -55,6 +73,11 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *o,const char 
         *entry=(lie_kernel_plan_entry){.role=role_id,.phase=phase,.storage_type=source_type,
             .k=k,.m=m,.experts=1,.selected_variant=policy(type),.requested=true,.compiled=true};
         snprintf(entry->name,sizeof(entry->name),"%s",role);o->device_type[index]=type;o->allowed_routes[index]=routes(type);
+        if(hc_down_binding(entry,type)&&o->max_half_cols>=k)
+            o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_HC_DOWN_SILU_HALF;
+        if(q8_input_binding(entry,type))
+            o->allowed_routes[index]|=(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_COOPERATIVE)|
+                (UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_CU_MODE);
         const uint32_t facts[]={role_id,phase,source_type,type,k,m,entry->selected_variant};
         for(size_t f=0;f<sizeof(facts)/sizeof(*facts);++f)hash=word(hash,facts[f]);
         indices[phase]=(uint16_t)index;
@@ -89,16 +112,80 @@ lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *o,
     if(!o->plan.fingerprint)o->plan.fingerprint=1;
     return LIE_OK;
 }
+lie_status lie_qwen_matrix_observer_bind_generic_cu(lie_qwen_matrix_observer *o,lie_error *e) {
+    if(!o||o->failed)return invalid(e,"Invalid generic Q8 CU observer binding");
+    unsigned count=0;
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Generic Q8 CU must be bound before dispatch");
+        count+=q8_generic_cu_binding(&o->plan.entries[i],o->device_type[i]);
+    }
+    if(!count) {
+        if(e)snprintf(e->message,sizeof(e->message),"No eligible original Q8 CU model roles");
+        return LIE_UNSUPPORTED;
+    }
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(!q8_generic_cu_binding(entry,o->device_type[i])||
+           entry->selected_variant==LIE_QWEN_POLICY_Q8_GENERIC_CU)continue;
+        entry->selected_variant=LIE_QWEN_POLICY_Q8_GENERIC_CU;
+        o->allowed_routes[i]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE;
+        o->plan.fingerprint=word(word(o->plan.fingerprint,i),entry->selected_variant);
+    }
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
+lie_status lie_qwen_matrix_observer_bind_q8_weight_hint(lie_qwen_matrix_observer *o,lie_error *e) {
+    if(!o||o->failed)return invalid(e,"Invalid Q8 weight-hint observer binding");
+    unsigned count=0;
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Q8 weight hints must be bound before dispatch");
+        count+=q8_input_binding(&o->plan.entries[i],o->device_type[i]);
+    }
+    if(!count) {
+        if(e)snprintf(e->message,sizeof(e->message),"No eligible original Q8 weight-hint roles");
+        return LIE_UNSUPPORTED;
+    }
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(!q8_input_binding(entry,o->device_type[i])||
+           entry->selected_variant==LIE_QWEN_POLICY_Q8_WEIGHT_HINT)continue;
+        entry->selected_variant=LIE_QWEN_POLICY_Q8_WEIGHT_HINT;
+        o->allowed_routes[i]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT;
+        o->plan.fingerprint=word(word(o->plan.fingerprint,i),entry->selected_variant);
+    }
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
 void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     const lie_qwen_dense_request *r,lie_qwen_dense_route route) {
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_PLANAR||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
        r->max_half_cols!=o->max_half_cols||entry->dispatch_count==UINT64_MAX){o->failed=true;return;}
+    if(route==LIE_QWEN_DENSE_HC_DOWN_SILU_HALF&&
+       (!hc_down_binding(entry,r->storage_type)||!r->prefill||r->rows!=2048)){
+        o->failed=true;return;
+    }
+    if((route==LIE_QWEN_DENSE_Q8_K_COOPERATIVE||route==LIE_QWEN_DENSE_Q8_K_CU_MODE)&&
+       (!q8_input_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
+        o->failed=true;return;
+    }
+    if(route==LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE&&
+       (entry->selected_variant!=LIE_QWEN_POLICY_Q8_GENERIC_CU||
+        !q8_generic_cu_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
+        o->failed=true;return;
+    }
+    if(route==LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT&&
+       (entry->selected_variant!=LIE_QWEN_POLICY_Q8_WEIGHT_HINT||
+        !q8_input_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
+        o->failed=true;return;
+    }
     const bool planar=entry->selected_variant==LIE_QWEN_POLICY_Q8_PLANAR&&r->rows==1&&!r->prefill;
     if((route==LIE_QWEN_DENSE_Q8_PLANAR)!=planar){o->failed=true;return;}
     ++entry->dispatch_count;entry->observed_route_mask|=UINT64_C(1)<<route;

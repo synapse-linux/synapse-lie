@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_scope": false,
+  "numerical_source_unchanged": true,
+  "R852_qualifier_source_pins_unchanged": true,
+  "source_composition": {
+    "passed": true,
+    "source_sha256": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "candidate_sha256": "4bc0c57cfb9389b5436641b433d839f56a7f966f3038145dbf756ef0470092dc",
+    "edits": 2,
+    "inverse_exact": true,
+    "only_axis": "Original Q8 weight code/scale non-temporal load hint",
+    "activation_loads_unchanged": true,
+    "original_codes_and_scale_bits_preserved": true,
+    "arithmetic_barrier_and_reduction_source_unchanged": true,
+    "intended_M": [
+      16384,
+      13312
+    ],
+    "intended_K": 2560,
+    "intended_threads": 64,
+    "intended_LDS_bytes": 2560,
+    "new_precision_narrowing": false,
+    "new_mirror_bytes": 0,
+    "actual_HIP_kernel_compiled": false,
+    "launch_verified": false,
+    "performance_measured": false
+  },
+  "actual_saved_native_complete_function_checked": true,
+  "real_native_function_bytes": 1032,
+  "real_native_instruction_packets": 175,
+  "real_native_used_VGPR": 36,
+  "real_native_reserved_VGPR": 40,
+  "actual_machine_auditor_negative_controls": 61,
+  "cost_record_negative_controls": 11,
+  "model_matrix_groups": {
+    "16384": 36,
+    "13312": 12
+  },
+  "observed_calls_by_m": {
+    "13312": 48,
+    "16384": 144
+  },
+  "priced_stages": [
+    {
+      "role": "selected-CU",
+      "observed_dispatches": 192,
+      "observed_forwards": 4,
+      "distinct_weight_bytes_per_forward": 2038824960,
+      "distinct_weight_bytes_over_observed_dispatches": 8155299840,
+      "observed_profile_ns": 34839656,
+      "profile_ms_per_forward": 8.709914,
+      "distinct_weight_surface_GB_per_profile_second": 234.0809518899957
+    },
+    {
+      "role": "vocabulary-proxy",
+      "observed_dispatches": 4,
+      "observed_forwards": 4,
+      "distinct_weight_bytes_per_forward": 675430400,
+      "distinct_weight_bytes_over_observed_dispatches": 2701721600,
+      "observed_profile_ns": 11434306,
+      "profile_ms_per_forward": 2.8585765,
+      "distinct_weight_surface_GB_per_profile_second": 236.28207955952902
+    }
+  ],
+  "unchanged_six_declared_CPU_CTest_recipes": true,
+  "actual_CMake_CTest_or_HIP_build_run": false,
+  "actual_candidate_machine_code_checked": false,
+  "source_and_recipe_preparation_only": true,
+  "actual_GPU_numerical_or_speed_result": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "normal_default_changed": false,
+  "source_sha256": {
+    "tools/qualification/q8_weight_cache_hint/CMakeLists.txt": "8e7155155a6824905691f8ae9e0a35c61f050ac1a4df441a1e92e9767b7051cb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r853-q8-weight-hint-machine-gate/review.py": "6e06bafe125ed1c8a56d47a784a4712fbf3f9ae249e9f464c940f81d04a9da23",
+    "tools/qualification/q8-weight-cache-hint-audit.py": "c28c4a7e4b5044321b552e86f7e32d00576eb7967c51d028a83a5e0bce7e3d10",
+    "tools/qualification/test-q8-weight-cache-hint-audit.py": "c79edad961423e465ada03134de8be9c7825f1f653eb1e4032ff0cdc2280a986",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/source-pins-after-check.json": "7fc5a1f0ed3b24fd050493bc93684952a7ebe42fa59879a53e73e926bce79d92"
+  },
+  "evidence_sha256": {
+    "final/result.json": "72a7dd3c2c5091afe20e59db4a115561bc4280cb49cb374d3073ef55a54d02a0",
+    "final-thermal/result.json": "592dcd57665e95d98011baceff06070fda7d4702351c132b8a32993fef7aac0d",
+    "priced-saved-Q8.json": "31edf146b84b1197436e6faebcd4851cb6f5e9c82eb9e1dfccf28b6abbdaad9f",
+    "native-machine-output-bytes.json": "54c95ac05291e9e975694db9eeadbad44e7461056c87266a4d4e89d01a41bee7"
+  },
+  "future_grant": false
+}

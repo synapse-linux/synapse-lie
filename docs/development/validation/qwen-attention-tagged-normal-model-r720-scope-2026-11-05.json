@@ -1,0 +1,203 @@
+{
+  "schema": "lie.qwen.attention-tagged-normal-model-checkpoint.v1",
+  "scope_complete": false,
+  "at": "2026-11-05T08:58:42.247947+00:00",
+  "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee",
+  "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+  "completed_cases": 6,
+  "total_cases": 8,
+  "profiled_case_exits": {
+    "0-profile-control-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.24727284093387
+    },
+    "1-profile-candidate-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.2804973879829
+    }
+  },
+  "observation": {
+    "supervisor_pid": 250050,
+    "supervisor_start_ticks": 126611805,
+    "supervisor_live": true,
+    "KFD": [
+      {
+        "pid": 250944,
+        "group": 250943,
+        "start_ticks": 127004510
+      }
+    ],
+    "progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+        "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee"
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
+      }
+    ],
+    "case_exits": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 205.24727284093387
+      },
+      "1-profile-candidate-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 212.2804973879829
+      },
+      "2-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 885.2837400329299
+      },
+      "3-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 871.2872245579492
+      },
+      "4-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.690978012979
+      },
+      "5-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 865.0058136919979
+      }
+    },
+    "released": false
+  },
+  "normal_artifact_promoted": false,
+  "PP_TG_result_available": false,
+  "CPU_method_controls": 172,
+  "unchanged_owned_helpers": 22,
+  "future_grant": false,
+  "completed_case_exits": {
+    "0-profile-control-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.24727284093387
+    },
+    "1-profile-candidate-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.2804973879829
+    },
+    "2-control-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 885.2837400329299
+    },
+    "3-candidate-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 871.2872245579492
+    },
+    "4-control-a-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 867.690978012979
+    },
+    "5-candidate-a-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.0058136919979
+    }
+  },
+  "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r720-attention-tagged-normal-model256k/observation-20261105T085842247964Z.json",
+  "observation_sha256": "6e94cc50022eddd64ccd72653cdc1b7cb789a35d38a517beb43a1003e6977828",
+  "completed_diagnostic_pair_check": {
+    "passed": true,
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "active_throughput_samples_read": false,
+    "control_review_sha256": "81551089e51b43696d2a095dcdede97c2170af1c11a177bd2d7c2637228bd9be",
+    "candidate_review_sha256": "bae17832f122d83612bc2c24567d4d55afa786ddae80b53b9391bef1f79f5858",
+    "normalized_prefill_counts_equal": true,
+    "unrelated_kernel_geometry_equal": true,
+    "ordinary_decode_counts_equal": true,
+    "signed_diagnostic_ledger_closure_ns": 0,
+    "hardware_cause_claimed": false
+  }
+}

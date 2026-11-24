@@ -1,0 +1,26 @@
+{
+  "schema": "lie.original-Mini-final-core-completion-projection.v1",
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/terminal-task01-counter-deltas-20261107T125317555519Z.json",
+  "source_sha256": "7b0f16ff0abb458b04a43fd498837c9dd7321be3432566e1190598e43531a675",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "original_task": "break-filter-js-from-html",
+  "before_task_last_completion": {
+    "finish": "length",
+    "job_id": 4,
+    "output_tokens": 128,
+    "reasoning_tokens": 0
+  },
+  "after_task_last_completion": {
+    "finish": "stop",
+    "job_id": 516,
+    "output_tokens": 60,
+    "reasoning_tokens": 0
+  },
+  "scope": "The single last core completion in each saved snapshot; not per-response stop reasons.",
+  "exact_response_to_core_job_mapping_verified": false,
+  "all_failed_turn_finish_reasons_known": false,
+  "specific_stop_trigger_known": false,
+  "new_remote_call": false,
+  "new_model_request": false,
+  "raw_interaction_transferred": false
+}

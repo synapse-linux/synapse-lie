@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"ssm-q8-tile128","full_kernel_ABI":true,"performance_assessed":false}

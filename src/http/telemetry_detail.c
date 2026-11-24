@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: MIT */
+#include "prompt_budget_wire.h"
+#include "token_loop_wire.h"
 #include "telemetry_detail.h"
 #include "telemetry_state.h"
 #include <stdio.h>
@@ -129,9 +131,6 @@ static json_object *completions_json(const lie_completion_info *i){
     }
     json_object_object_add(j,"last",last);return j;
 }
-static const char *loop_mode_name(lie_loop_mode mode){
-    return mode==LIE_LOOP_OFF?"off":mode==LIE_LOOP_STOP?"stop":"report";
-}
 static void loop_values(const lie_loop_info *i,uint64_t v[6]){
     v[0]=i->observed_tokens;v[1]=i->detected_jobs;v[2]=i->episodes;
     v[3]=i->stopped_jobs;v[4]=i->reasoning_episodes;v[5]=i->answer_episodes;
@@ -150,37 +149,12 @@ static void publish_loops(lie_http_telemetry_view *s,const lie_loop_info *i){
             (unsigned long long)i->last_job_id,i->last.reasoning?"reasoning":"answer",
             i->last.period_tokens,i->last.repetitions,(unsigned long long)last[2],
             (unsigned long long)i->last.start_offset,(unsigned long long)i->last.end_offset,
-            (unsigned long long)i->last.detected_at,i->last.stopped?"cancelled":loop_mode_name(i->last_mode),
+            (unsigned long long)i->last.detected_at,i->last.stopped?"cancelled":
+                i->last_mode==LIE_LOOP_CLOSE_REASONING?"observed":lie_loop_mode_name(i->last_mode),
             (unsigned long long)i->episodes);
         fflush(stdout);
     }
     s->telemetry->loops_seen=*i;
-}
-static json_object *loops_json(const lie_loop_info *i){
-    json_object *j=json_object_new_object(),*policy=json_object_new_object(),*last=NULL;
-    json_object_object_add(j,"scope",json_object_new_string("exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict"));
-    json_object_object_add(policy,"mode",json_object_new_string(loop_mode_name(i->policy.mode)));
-    json_object_object_add(policy,"max_period",json_object_new_int64(i->policy.max_period));
-    json_object_object_add(policy,"min_repetitions",json_object_new_int64(i->policy.min_repetitions));
-    json_object_object_add(policy,"min_tokens",json_object_new_int64(i->policy.min_tokens));
-    json_object_object_add(j,"policy",policy);
-#define LOOP_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(i->name))
-    LOOP_FIELD(observed_tokens);LOOP_FIELD(detected_jobs);LOOP_FIELD(episodes);
-    LOOP_FIELD(stopped_jobs);LOOP_FIELD(reasoning_episodes);LOOP_FIELD(answer_episodes);
-#undef LOOP_FIELD
-    if(i->episodes){
-        last=json_object_new_object();
-        json_object_object_add(last,"job_id",json_object_new_uint64(i->last_job_id));
-        json_object_object_add(last,"mode",json_object_new_string(loop_mode_name(i->last_mode)));
-        json_object_object_add(last,"phase",json_object_new_string(i->last.reasoning?"reasoning":"answer"));
-#define LOOP_LAST(name) json_object_object_add(last,#name,json_object_new_uint64(i->last.name))
-        LOOP_LAST(start_offset);LOOP_LAST(detected_at);LOOP_LAST(end_offset);
-        LOOP_LAST(period_tokens);LOOP_LAST(repetitions);
-#undef LOOP_LAST
-        json_object_object_add(last,"active_suffix",json_object_new_boolean(i->last.active));
-        json_object_object_add(last,"stopped",json_object_new_boolean(i->last.stopped));
-    }
-    json_object_object_add(j,"last",last);return j;
 }
 static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
     values[0]=d->owner_other_ns;values[1]=d->poll_active_ns;values[2]=d->poll_idle_ns;
@@ -287,12 +261,16 @@ void lie_http_telemetry_detail_json(lie_http_telemetry_view *s, json_object *j) 
     }else json_object_object_add(j,"diagnostics",NULL);
     lie_loop_info loops;lie_loop_info_init(&loops);
     if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK){
-        publish_loops(s,&loops);json_object_object_add(j,"token_loops",loops_json(&loops));
+        publish_loops(s,&loops);json_object_object_add(j,"token_loops",lie_http_loop_info_json(&loops));
     }else json_object_object_add(j,"token_loops",NULL);
     lie_completion_info completions;lie_completion_info_init(&completions);
     if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK){
         publish_completions(s,&completions);json_object_object_add(j,"completions",completions_json(&completions));
     }else json_object_object_add(j,"completions",NULL);
+    lie_prompt_budget_info budget;lie_prompt_budget_info_init(&budget);
+    if(s->worker&&lie_core_prompt_budget_snapshot(s->worker,&budget,NULL)==LIE_OK)
+        json_object_object_add(j,"prompt_budget",lie_http_prompt_budget_json(&budget));
+    else json_object_object_add(j,"prompt_budget",NULL);
     lie_preparation_info preparation;lie_preparation_info_init(&preparation);
     if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK){
         publish_preparation(s,&preparation,false);

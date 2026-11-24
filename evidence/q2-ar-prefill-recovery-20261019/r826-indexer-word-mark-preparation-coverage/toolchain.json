@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "tools": {
+    "cc": {
+      "path": "/usr/bin/gcc",
+      "sha256": "585673b6f1d2b1f58bf33174ddea5ac9be0cfbf043f1bf6b41c160f2e0943a45",
+      "actual_exit_code": 0,
+      "version": "gcc (GCC) 16.2.1 20260810"
+    },
+    "c++": {
+      "path": "/usr/bin/c++",
+      "sha256": "5156405e2923375537c94c59a92df79234487dcca4d97e3517b98c6adf41eaf8",
+      "actual_exit_code": 0,
+      "version": "c++ (GCC) 16.2.1 20260810"
+    },
+    "llvm-readelf": {
+      "path": "/usr/bin/llvm-readobj",
+      "sha256": "ec6aa834e023e4397243c23ff6ab125f3a856425d32674c9f4f94181c1cf8ccc",
+      "actual_exit_code": 0,
+      "version": "LLVM (http://llvm.org/):"
+    },
+    "llvm-objdump": {
+      "path": "/usr/bin/llvm-objdump",
+      "sha256": "aedf9e1a0b7db6453c1cbf58e01c71b90caf7225f5a713ea2183d6121725482f",
+      "actual_exit_code": 0,
+      "version": "LLVM (http://llvm.org/):"
+    },
+    "python3": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "d9dad2d9dee7b8fa6c69901b706e4f17c6a122da10bb60ce15a8f2ad9c06cc55",
+      "actual_exit_code": 0,
+      "version": "Python 3.14.9"
+    }
+  },
+  "all_R822_frozen_sources_still_exact": true,
+  "ctest_available": false,
+  "GPU_used": false
+}

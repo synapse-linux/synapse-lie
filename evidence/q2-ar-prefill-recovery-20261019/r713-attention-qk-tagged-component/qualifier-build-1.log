@@ -1,0 +1,12 @@
+[1/12] Building HIP object CMakeFiles/lie-attention-qk-tagged-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-gpu.cpp.o
+[2/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[3/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[4/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[5/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[6/12] Building HIP object CMakeFiles/lie-attention-qk-tagged-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-gpu.cpp.o
+[7/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[8/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[9/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[10/12] Building C object CMakeFiles/lie-attention-qk-tagged-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[11/12] Linking HIP executable lie-attention-qk-tagged-qualify
+[12/12] Linking HIP executable lie-attention-qk-tagged-qualify-sanitized

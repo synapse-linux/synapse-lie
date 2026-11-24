@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md",
+  "receipt": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+  "receipt_sha256": "4bf62e40cde5c0d4b7f1f7ac4e699231adc4c5fddff90dca3268ef8123e4f2e7",
+  "all24samples_published": true
+}

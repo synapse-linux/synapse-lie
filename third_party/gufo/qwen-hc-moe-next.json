@@ -1,0 +1,81 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "800ff61c",
+  "origin": "Local fusion of the owned deferred half-MoE producer and original F32 injection, derived from the pinned MIT HC port; native reduction and compiled rounding orders retained. No new donor import.",
+  "parent_provenance": "third_party/gufo/qwen-hc-port.json",
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "target": "gfx1151/wave32",
+  "numerical_contract": "Exact complete parent residual, scales, half projection and next injection; no new F16/BF16 reduction",
+  "reference_functions": [
+    "HcCombineMoeHalfDeferredNormKernel",
+    "HcInjectDeferredNormKernel"
+  ],
+  "candidate_function": "lie::qwen_hip::hc::HcMoeHalfNextInjectKernel",
+  "actual_model_callers": [
+    "Executor::ForwardBody",
+    "Executor::CombinePrepared",
+    "Executor::HcMixPrepared"
+  ],
+  "ownership": "C17 borrowed one-use deferred injection ticket; existing stream and scratch owner; one forward, adjacent layers, no persistent ABI change",
+  "files": {
+    "include/lie/qwen_hc_moe_next.h": "9f1d324532d92b4692320de7ee84b24864f75fed8c1c3fb2c0bfdb9570d43616",
+    "include/lie/qwen_hc_state.h": "9b8a42a58034abcad81545c95a57eae11ce46cdc9ff119e21cddc997feef1d6d",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "include/lie/hip_qwen_hc.h": "c3593e1812cfc3c8272195923b4f8924c3a691038735deb42aaad584e7e9fc3f",
+    "kernels/hip/qwen_flash/hc.hip": "39f835fde95e75f2134f8ba251a7b3bd83e7fb06b3365ec577ddb60cd9fa3315",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "5f36fb7357e7de7b4d8892220f3c6a1ded864fccb1c26d1f413eae325ec14a8f",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "aaea744cfec417b786e818bdb13cabe2efa76401cd9a4172cbb0e42021526090",
+    "adapters/gufo-state/qwen-hc-moe-next-candidate-edits.json": "345fd9ead25636a858d8bc45329813b0d45a7596ba76ddd84ad79295289d3155"
+  },
+  "selection": "Automatic on optimized gfx1151 ordinary2048-row prefill, hidden2560, streams4, parts3, original F16 down/up and F32 injection; adjacent non-PLE/non-steered consumer. Native fallback on decode/MTP/speculation/batch/other shapes/targets. Internal LIE_DIAG_HC_MOE_NEXT=0 disables only for diagnostics.",
+  "component_qualification_record": "docs/development/validation/qwen-hc-moe-next-qualification-2026-10-21.json",
+  "integration_record": "docs/development/validation/qwen-hc-moe-next-model-preparation-2026-10-21.json",
+  "built": true,
+  "component_launch_verified": true,
+  "actual_model_launch_verified": true,
+  "default_enabled": true,
+  "model_qualification_record": "docs/development/validation/qwen-hc-moe-next-model-2026-10-21.json",
+  "normal_default_launch_verified": true,
+  "product_preparation_record": "docs/development/validation/qwen-hc-moe-next-product-preparation-2026-10-21.json",
+  "confirmation_record": "docs/development/validation/qwen-hc-moe-next-warm-confirmation-2026-10-21.json",
+  "static_selection": {
+    "role": "hc.moe.next.inject",
+    "phase": "ordinary-prefill",
+    "storage_type": "F16 expert output; F32 residual/scales/next-injection weights",
+    "k": 10240,
+    "m": 4,
+    "experts": "runtime model fan-out, validated 1..32",
+    "rows": 2048,
+    "selected_variant": "hc.moe.next.exact.v1",
+    "fallback_reason": "selected",
+    "fallback_enum": [
+      "selected",
+      "profile-disabled",
+      "unsupported-target",
+      "unsupported-shape",
+      "ineligible-phase",
+      "nonadjacent-consumer",
+      "steering-or-PLE",
+      "unsupported-storage",
+      "invalid-binding"
+    ],
+    "requested": true,
+    "compiled": true,
+    "name": "hc.moe.next.exact.v1",
+    "target": "gfx1151/wave32",
+    "reference": "R201 exact retained product",
+    "kernel_symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfNextInjectKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "kernel_body_sha256": "5e6258da61149f7f510704e1471c0ca7ef167fb5e38a8eef7498d932676619cb",
+    "module_sha256": "febe2799fe83cf73a93d0e4dd612ee3ea7f52ae00184ffbc8f902907d1cf2cd7",
+    "scope": "static qualification selection, not a new entry in the runtime dense matrix observer",
+    "launch_verified": true,
+    "expert_envelope": {
+      "min": 1,
+      "max": 32
+    },
+    "launch_scope": "R202 normal product2K/TG1:46fused producers,0native injections,1native final combine,0decode fused calls",
+    "fingerprint_sha256": "761498a81bc4bbad5e4b5ee4422abff93effc48648104ae55d13d0e7095ab476"
+  },
+  "normal_default_qualification_record": "docs/development/validation/qwen-hc-moe-next-product-delivery-2026-10-21.json"
+}

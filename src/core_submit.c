@@ -80,6 +80,13 @@ static int submit(lie_core *w, const lie_core_request *request,
     goto prepare_failed;
   if (checkpoint && !lie_core_checkpoint_admit(w, j, checkpoint))
     goto prepare_failed;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TEMPERATURE)
+    j->request.generation.temperature = policy.temperature;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TOP_K)
+    j->request.generation.top_k = policy.top_k;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TOP_P)
+    j->request.generation.top_p = policy.top_p;
+  j->request.sampling_inherit = 0; /* This admitted request is fully resolved. */
   if (!lie_penalty_options_resolve(&policy.penalties, &request->generation.penalties,
                                    &j->request.generation.penalties)) goto prepare_failed;
   if (!(request->generation.penalties.set & LIE_PENALTY_FREQUENCY) &&
@@ -105,21 +112,26 @@ static int submit(lie_core *w, const lie_core_request *request,
     }
   }
   if (j->request.kind == LIE_INPUT_MESSAGES) {
-    if (j->request.chat.reasoning.mode == LIE_THINKING_DEFAULT) {
-      j->request.chat.reasoning.mode = policy.reasoning.mode;
-      if (!j->request.chat.reasoning.discard_history)
-        j->request.chat.reasoning.discard_history =
-            policy.reasoning.discard_history;
+    j->request.chat.reasoning = lie_core_resolve_reasoning(
+        &j->request, &policy, &j->reasoning_budget_inherited);
+    if (j->reasoning_budget_inherited)
+      j->reasoning_answer_reserve = policy.reasoning_answer_reserve;
+    bool object = policy.require_reasoning_object || policy.close_repeated_reasoning_object;
+    bool plain_thinking = j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+        j->request.format == LIE_FORMAT_TEXT && !j->request.chat.tool_count &&
+        j->request.eos_policy == LIE_EOS_STOP;
+    j->require_reasoning_answer = plain_thinking && (policy.require_reasoning_answer || object);
+    j->require_reasoning_object = j->require_reasoning_answer && object;
+    j->close_repeated_reasoning_object = j->require_reasoning_object && policy.close_repeated_reasoning_object;
+    /* A required answer masks EOS in reasoning. Recovery observes a naturally
+     * selected terminal only on plain unconstrained thinking requests. */
+    j->recover_reasoning_eos = plain_thinking && !j->require_reasoning_answer &&
+        (policy.recover_reasoning_eos || policy.recover_reasoning_draft_eos);
+    bool needs_terminal_draft = j->recover_reasoning_eos && !policy.recover_reasoning_eos;
+    if (j->close_repeated_reasoning_object || needs_terminal_draft) {
+      j->reasoning_draft = lie_reasoning_draft_create();
+      if (!j->reasoning_draft) goto prepare_failed;
     }
-    if (j->request.chat.reasoning.effort == LIE_REASONING_DEFAULT)
-      j->request.chat.reasoning.effort = policy.reasoning.effort;
-    if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
-        !j->request.chat.reasoning.budget_set &&
-        !j->request.chat.reasoning.budget_tokens) {
-      j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
-      j->reasoning_budget_inherited=policy.reasoning.budget_tokens!=0;
-    }
-    j->request.chat.reasoning.budget_set = 1;
     if (j->request.chat.reasoning.budget_tokens &&
         j->request.chat.reasoning.mode != LIE_THINKING_ON)
       goto prepare_failed;

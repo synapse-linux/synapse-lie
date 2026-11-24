@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "native_control_copy_required_exact": true,
+  "archive_sha256": "485f6a7994468812a966cca680cdc1c6cee1be51f5f2bc83f9cc4df53586188d",
+  "manifest_sha256": "63ca503d6fe88c5af14bdb239103b2d3f49bc3c0b4f51440558c259b08ae2ea0",
+  "input_files": 125,
+  "source_changes": [
+    "ssm-stage32-audit.py",
+    "test-ssm-stage32-audit.py"
+  ],
+  "numerical_source_changed": false
+}

@@ -130,6 +130,16 @@ IDs rather than presenting a partial capture as complete. The files are replay
 evidence, not an exact-session checkpoint. The shared core still owns all token
 and timing observations.
 
+To capture how an unseeded request started, add
+`--debug-sampling-dir /absolute/path/request-debug --debug-sampling-initial-only`.
+The server writes one first-target record per observed job into
+`sampling-initial-targets.jsonl`. With one active job, only its first decode
+batch runs under the sampling observer. Join its job ID to the request witness to
+locate the physical input. Check the server's exit code and final capture status
+before using the file. The initial draw alone cannot reproduce later draws
+without matching the model, sampler settings and generation path.
+[Capture fields and bounds](../development/SAMPLING-TRACE.md#optional-first-target-anchors).
+
 ## Token-loop diagnostics
 
 The shared core checks consecutive **generated token IDs** for exact periodic
@@ -143,7 +153,8 @@ sampling, emitting extra tokens or stopping a request. Add these server options:
 
 These are the default thresholds: a period of 1–256 tokens, at least four
 copies and at least 128 consecutive tokens in the repeated span. The maximum
-configurable period is 512. A log line shows job ID, reasoning/answer phase,
+configurable period is 2,048. Each detector allocates eight bytes of history
+per configured period at admission. A log line shows job ID, reasoning/answer phase,
 period, repetitions, span, output offsets and action. `--debug-pipeline` also
 prints these observations. `/actuator/llm.token_loops` and Prometheus use the
 same core data. Output offsets are zero-based; end/detection positions are
@@ -159,6 +170,14 @@ A natural finish reached in the same burst takes precedence over cancellation.
 Repetitive code/data can be legitimate, so automatic stop is opt-in. This
 detector does not recognize paraphrases, changing loops or periods above its
 configured bound. GPU observation cost and behavior remain unqualified.
+
+For a thinking request,
+`--loop-detection close-reasoning` lets the model continue into its answer
+when an exact token loop is still active at the end of a committed reasoning
+burst. The core accepts the model's complete closing sequence one token at a
+time if the output budget also leaves room for at least one answer token.
+Visible-answer repetitions are reported. An explicit reasoning budget can
+close reasoning earlier. Server and core bench share this policy.
 
 Direct core clients use `lie_core_set_loop_policy`, `lie_core_loop_snapshot`
 and `lie_job_loop_snapshot`; admitted jobs retain their copied policy. No HTTP
@@ -360,15 +379,25 @@ including the model's answer separator after `</think>`. Qwen uses the same
 `\n</think>\n\n` text as its chat renderer. Post-close separator tokens count
 as output, not reasoning, so reasoning usage can finish below the cap.
 This does not guarantee a complete/valid answer or prevent an
-earlier natural EOS. CPU contracts are checked; model quality/performance with
-this option still needs GPU qualification. `reasoning_effort` remains a separate
-template control, not a numeric cap.
+earlier natural EOS. Four original Mini tasks have matched Q2 runs with this cap
+set to 8,192 and with the cap disabled. Both settings passed all four tasks.
+Elapsed time and the number of rejected replies varied by task.
+[Measured outcomes](../Q2-TERMINAL-BENCH-ANOMALIES.md#medium-reasoning-on-the-four-original-tasks-with-long-replies).
 
 Chat accepts `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`,
 `xhigh`) and boolean `chat_template_kwargs.enable_thinking` and
 `.preserve_thinking`. `none` selects OFF. Include returned assistant
 `reasoning_content` beside content/tool calls in subsequent history. Streaming
-publishes `delta.reasoning_content`.
+publishes `delta.reasoning_content`. Both the server and core bench inherit
+`generation.preserve_thinking` from the model profile when the request omits
+this option. An explicit Chat `chat_template_kwargs.preserve_thinking` or
+Responses `reasoning.preserve_thinking` overrides the profile even when the
+request inherits its thinking mode.
+
+Qwen3.8-Flash-Next has three distinct thinking prompts. LIE maps `minimal`
+and `low` to the low prompt, `medium` to the medium prompt, and `high` and
+`xhigh` to the xhigh prompt. Use low, medium and xhigh when comparing all
+three. The reasoning token budget is a separate setting.
 
 ```sh
 curl --fail http://127.0.0.1:8000/v1/chat/completions \

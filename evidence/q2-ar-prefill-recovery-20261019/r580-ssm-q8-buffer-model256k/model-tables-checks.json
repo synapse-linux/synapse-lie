@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_inference": false,
+  "input": "hash-verified saved R508 full-context reviewer",
+  "actual_current_model_evidence": false,
+  "all128cells_and768samples_exercised": true,
+  "negative_controls": [
+    "missing-last-frontier",
+    "wrong-last-context",
+    "zero-last-PP",
+    "negative-last-AR",
+    "wrong-arm",
+    "warmup-counted",
+    "wrong-saved-rate",
+    "wrong-saved-signs",
+    "missing-measured-run",
+    "duplicate-run",
+    "short-scope-substitution",
+    "profile-TG-as-throughput"
+  ],
+  "source_sha256": "5c9cb8985c0448592228aedf196de65116ceb5e79f8b014073c5aa6abd0ecc77",
+  "historical_review_sha256": "c1d866c73ee1c78ed3abf627afed2013a6aae9f0bb3d53a8ac2f2efd5bb40b10",
+  "reused_exact_qualified_source": true,
+  "reused_check_record": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/model-tables-checks.json",
+  "reused_check_record_sha256": "67f73ff6b4c43e7784184a4e0e38d71d752f4209e7c57e2300db81643adc60da"
+}

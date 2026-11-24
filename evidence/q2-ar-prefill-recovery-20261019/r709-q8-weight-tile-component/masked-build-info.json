@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"q8-weight-eight-block-tiles","control_threads":64,"candidate_threads":64}

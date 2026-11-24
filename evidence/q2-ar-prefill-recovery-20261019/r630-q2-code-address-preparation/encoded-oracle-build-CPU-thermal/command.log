@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/q2-code-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_code_address.c.o
+[2/4] Linking C executable q2-code-address-normal
+[3/4] Building C object CMakeFiles/q2-code-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_code_address.c.o
+[4/4] Linking C executable q2-code-address-sanitized

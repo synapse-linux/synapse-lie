@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/numerical-build",
+  "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/numerical-build -O3 -DNDEBUG -std=gnu++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -mcumode -o CMakeFiles/q8_cu_mode.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/q8-cu-mode-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/q8-cu-mode-probe.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/q8-cu-mode-probe.hip",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/numerical-build/CMakeFiles/q8_cu_mode.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/tools/qualification/q8-cu-mode-probe.hip.o"
+}
+]

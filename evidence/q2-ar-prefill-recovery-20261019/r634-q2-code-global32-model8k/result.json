@@ -1,0 +1,35 @@
+{
+  "schema": "lie.qwen.q2-code-global32-model-review-failure.v1",
+  "passed": false,
+  "GPU_used": true,
+  "model_inference": true,
+  "actual_driver_exit": 1,
+  "actual_model_command_exits": [
+    0,
+    0,
+    0
+  ],
+  "actual_case_gate_exits": [
+    0,
+    0,
+    1
+  ],
+  "independent_full_review_not_reached": true,
+  "frozen_failure_preserved": true,
+  "error": "RuntimeError('case 2/control-warmup exited 1')",
+  "cause": "Method preparation replaced bench-event counts with Q2 dispatch counts; current corrected contract keeps distinct fields.",
+  "corrected_offline_diagnosis_sha256": "8d5a93ebaf4fd3afd3ca974277bef20a5bfab576b8acd39d8ba8e6a1fb475240",
+  "full_warmup_outputs_match": true,
+  "both_profile_dispatches_and_loaded_images_pass": true,
+  "performance_comparison_complete": false,
+  "ABBA_not_started": true,
+  "artifact_hashes_verified": 66,
+  "independent_external_closure_passed": true,
+  "strong_sha256": "96e428418cf55862048845a1726478e05d5d1861ed5d57abde17f54959e8b9c7",
+  "release_sha256": "f249d3be187414582b1c31ceb6931baa80ca3c6d8976629a178d7f4a51b4fedf",
+  "released_at": "2026-10-30T21:19:43.938013+00:00",
+  "normal_default_changed": false,
+  "replacement": "R635",
+  "MTP_paused": true,
+  "future_grant": false
+}

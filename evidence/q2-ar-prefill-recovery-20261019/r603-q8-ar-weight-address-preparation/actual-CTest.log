@@ -1,0 +1,99 @@
+Start testing: Oct 30 07:38 CET
+----------------------------------------------------------
+1/6 Testing: q8-ar-weight-address-normal
+1/6 Test: q8-ar-weight-address-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-address-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-address-normal" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"block_offsets":9502720,"code_words":19005440,"two_shapes":true,"independent_64bit_oracle":true}
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-address-normal" end time: Oct 30 07:38 CET
+"q8-ar-weight-address-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: q8-ar-weight-binding-normal
+2/6 Test: q8-ar-weight-binding-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-binding-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-binding-normal" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-binding-normal" end time: Oct 30 07:38 CET
+"q8-ar-weight-binding-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: q8-ar-weight-original-normal
+3/6 Test: q8-ar-weight-original-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-original-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-original-normal" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+Qwen vector policy passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-original-normal" end time: Oct 30 07:38 CET
+"q8-ar-weight-original-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/6 Testing: q8-ar-weight-address-sanitized
+4/6 Test: q8-ar-weight-address-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-address-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-address-sanitized" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"block_offsets":9502720,"code_words":19005440,"two_shapes":true,"independent_64bit_oracle":true}
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-address-sanitized" end time: Oct 30 07:38 CET
+"q8-ar-weight-address-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: q8-ar-weight-binding-sanitized
+5/6 Test: q8-ar-weight-binding-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-binding-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-binding-sanitized" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-binding-sanitized" end time: Oct 30 07:38 CET
+"q8-ar-weight-binding-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: q8-ar-weight-original-sanitized
+6/6 Test: q8-ar-weight-original-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603/q8-ar-weight-original-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603
+"q8-ar-weight-original-sanitized" start time: Oct 30 07:38 CET
+Output:
+----------------------------------------------------------
+Qwen vector policy passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-original-sanitized" end time: Oct 30 07:38 CET
+"q8-ar-weight-original-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 30 07:38 CET

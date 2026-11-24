@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "saved_review_exactly_reproduced": true,
+  "frozen_reviewer_changed": false,
+  "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+  "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+  "reviewer_sha256": "7852b339f96768b5b5e0af658926fd5466608c7e02bd1043bd1ce02c3426475e",
+  "actual_CPU_replay": true,
+  "new_GPU_work": false,
+  "read_only_path_mapping": "Remote logical names map only to hash-verified collected files and pinned local binaries; no frozen assertions or artifact bytes changed",
+  "artifact_hashes_verified": 148,
+  "saved_artifact_hashes_reverified_after_replay": true,
+  "final_progress_journal_verified": true
+}

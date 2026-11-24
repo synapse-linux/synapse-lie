@@ -1,0 +1,561 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "groups": [
+    {
+      "layer": 0,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.0.attn_qkv.weight",
+        "blk.0.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 1,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.1.attn_qkv.weight",
+        "blk.1.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 2,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.2.attn_qkv.weight",
+        "blk.2.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 3,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.3.attn_q.weight",
+        "blk.3.attn_k.weight",
+        "blk.3.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 4,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.4.attn_qkv.weight",
+        "blk.4.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 5,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.5.attn_qkv.weight",
+        "blk.5.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 6,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.6.attn_qkv.weight",
+        "blk.6.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 7,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.7.attn_q.weight",
+        "blk.7.attn_k.weight",
+        "blk.7.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 8,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.8.attn_qkv.weight",
+        "blk.8.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 9,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.9.attn_qkv.weight",
+        "blk.9.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 10,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.10.attn_qkv.weight",
+        "blk.10.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 11,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.11.attn_q.weight",
+        "blk.11.attn_k.weight",
+        "blk.11.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 12,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.12.attn_qkv.weight",
+        "blk.12.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 13,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.13.attn_qkv.weight",
+        "blk.13.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 14,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.14.attn_qkv.weight",
+        "blk.14.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 15,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.15.attn_q.weight",
+        "blk.15.attn_k.weight",
+        "blk.15.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 16,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.16.attn_qkv.weight",
+        "blk.16.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 17,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.17.attn_qkv.weight",
+        "blk.17.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 18,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.18.attn_qkv.weight",
+        "blk.18.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 19,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.19.attn_q.weight",
+        "blk.19.attn_k.weight",
+        "blk.19.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 20,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.20.attn_qkv.weight",
+        "blk.20.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 21,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.21.attn_qkv.weight",
+        "blk.21.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 22,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.22.attn_qkv.weight",
+        "blk.22.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 23,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.23.attn_q.weight",
+        "blk.23.attn_k.weight",
+        "blk.23.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 24,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.24.attn_qkv.weight",
+        "blk.24.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 25,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.25.attn_qkv.weight",
+        "blk.25.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 26,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.26.attn_qkv.weight",
+        "blk.26.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 27,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.27.attn_q.weight",
+        "blk.27.attn_k.weight",
+        "blk.27.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 28,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.28.attn_qkv.weight",
+        "blk.28.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 29,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.29.attn_qkv.weight",
+        "blk.29.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 30,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.30.attn_qkv.weight",
+        "blk.30.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 31,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.31.attn_q.weight",
+        "blk.31.attn_k.weight",
+        "blk.31.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 32,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.32.attn_qkv.weight",
+        "blk.32.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 33,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.33.attn_qkv.weight",
+        "blk.33.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 34,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.34.attn_qkv.weight",
+        "blk.34.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 35,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.35.attn_q.weight",
+        "blk.35.attn_k.weight",
+        "blk.35.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 36,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.36.attn_qkv.weight",
+        "blk.36.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 37,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.37.attn_qkv.weight",
+        "blk.37.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 38,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.38.attn_qkv.weight",
+        "blk.38.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 39,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.39.attn_q.weight",
+        "blk.39.attn_k.weight",
+        "blk.39.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 40,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.40.attn_qkv.weight",
+        "blk.40.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 41,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.41.attn_qkv.weight",
+        "blk.41.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 42,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.42.attn_qkv.weight",
+        "blk.42.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 43,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.43.attn_q.weight",
+        "blk.43.attn_k.weight",
+        "blk.43.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    },
+    {
+      "layer": 44,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.44.attn_qkv.weight",
+        "blk.44.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 45,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.45.attn_qkv.weight",
+        "blk.45.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 46,
+      "m": 16384,
+      "k": 2560,
+      "tensor_names": [
+        "blk.46.attn_qkv.weight",
+        "blk.46.attn_gate.weight"
+      ],
+      "distinct_weight_bytes": 44564480
+    },
+    {
+      "layer": 47,
+      "m": 13312,
+      "k": 2560,
+      "tensor_names": [
+        "blk.47.attn_q.weight",
+        "blk.47.attn_k.weight",
+        "blk.47.attn_v.weight"
+      ],
+      "distinct_weight_bytes": 36208640
+    }
+  ],
+  "count_by_m": {
+    "16384": 36,
+    "13312": 12
+  },
+  "observed_calls_by_m": {
+    "13312": 48,
+    "16384": 144
+  },
+  "priced_stages": [
+    {
+      "role": "selected-CU",
+      "observed_dispatches": 192,
+      "observed_forwards": 4,
+      "distinct_weight_bytes_per_forward": 2038824960,
+      "distinct_weight_bytes_over_observed_dispatches": 8155299840,
+      "observed_profile_ns": 34839656,
+      "profile_ms_per_forward": 8.709914,
+      "distinct_weight_surface_GB_per_profile_second": 234.0809518899957
+    },
+    {
+      "role": "vocabulary-proxy",
+      "observed_dispatches": 4,
+      "observed_forwards": 4,
+      "distinct_weight_bytes_per_forward": 675430400,
+      "distinct_weight_bytes_over_observed_dispatches": 2701721600,
+      "observed_profile_ns": 11434306,
+      "profile_ms_per_forward": 2.8585765,
+      "distinct_weight_surface_GB_per_profile_second": 236.28207955952902
+    }
+  ],
+  "negative_controls": [
+    "tensor-format",
+    "tensor-type_code",
+    "tensor-logical_weight_bytes_per_matrix",
+    "tensor-span_bytes_including_padding",
+    "tensor-shape",
+    "profile-PP_calls",
+    "profile-AR4_calls",
+    "profile-AR4_profile_ns",
+    "profile-AR4_profile_ns",
+    "shape-call-count",
+    "forward-divisor"
+  ],
+  "source_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r849-reached-kernel-depth-audit/attempt3/analysis.json": "c7dce8b07421e29b4ff9ddbe96485833ecfb6685760659d913c1ab49c036e91b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r1-current-profile/ar-weight-inventory.json": "ce74537640dadb356db354957d180db43d745b9b756d7afcc2a90675a43277bb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/source-inputs.json": "28f10ee18ba75e1f30e5228295b7f7f92ba763403aadb7bf33c8dfb113ea5bb7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r853-q8-weight-hint-machine-gate/price-saved-Q8.py": "9009a6024b07d7c16233bea8d0bd792ca8ebe81d369a7a975fcfd31597fc3942",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/q8_planar.hip": "b8b1fc4beac7a241d2d3ae382653600fb40bd063b58b42ede71cf79ec36a8963"
+  },
+  "scope": "Distinct original tensor weight surfaces divided by saved kernel time, not measured DRAM traffic.",
+  "weight_addresses_joined_to_each_tensor_at_runtime": false,
+  "activation_duplicate_scale_and_cache_transaction_bytes_not_counted": true,
+  "measured_hardware_bandwidth_ceiling": false,
+  "bandwidth_bound_classification_proven": false,
+  "new_performance_measured": false,
+  "predicted_gain": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

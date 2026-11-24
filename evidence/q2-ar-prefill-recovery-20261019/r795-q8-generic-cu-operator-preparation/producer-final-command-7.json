@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cc",
+    "-std=c17",
+    "-g",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic-errors",
+    "-UNDEBUG",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-pie",
+    "-Iinclude",
+    "-Itools/qualification",
+    "tools/qualification/test-q8-generic-operator-data.c",
+    "src/models/qwen_vector.c",
+    "-no-pie",
+    "-lm",
+    "-o",
+    "/tmp/lie-r795-data-q7r7equ7/test-q8-generic-operator-data-sanitized"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

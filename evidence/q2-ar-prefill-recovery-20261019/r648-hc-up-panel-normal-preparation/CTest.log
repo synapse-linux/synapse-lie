@@ -1,0 +1,59 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/host-contracts
+    Start 1: hc-up-panel-model-normal
+1/7 Test #1: hc-up-panel-model-normal ............   Passed    0.00 sec
+    Start 2: hc-up-panel-model-sanitized
+2/7 Test #2: hc-up-panel-model-sanitized .........Subprocess aborted***Exception:   0.00 sec
+==222==LeakSanitizer has encountered a fatal error.
+==222==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==222==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 3: hc-up-panel-automatic-normal
+3/7 Test #3: hc-up-panel-automatic-normal ........   Passed    0.00 sec
+    Start 4: hc-up-panel-automatic-sanitized
+4/7 Test #4: hc-up-panel-automatic-sanitized .....Subprocess aborted***Exception:   0.00 sec
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":103105,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":101456,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":95575,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":95764,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"original_tensor_shape"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"host_memory_unknown"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+==226==LeakSanitizer has encountered a fatal error.
+==226==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==226==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 5: hc-up-panel-delivery-build-policy
+5/7 Test #5: hc-up-panel-delivery-build-policy ...   Passed    0.01 sec
+    Start 6: hc-up-panel-adapter-normal
+6/7 Test #6: hc-up-panel-adapter-normal ..........   Passed    0.00 sec
+    Start 7: hc-up-panel-adapter-sanitized
+7/7 Test #7: hc-up-panel-adapter-sanitized .......Subprocess aborted***Exception:   0.00 sec
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"native","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":111040,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":103563,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"original_tensor_shape"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"host_memory_unknown"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+==231==LeakSanitizer has encountered a fatal error.
+==231==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==231==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+57% tests passed, 3 tests failed out of 7
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	  2 - hc-up-panel-model-sanitized (Subprocess aborted)
+	  4 - hc-up-panel-automatic-sanitized (Subprocess aborted)
+	  7 - hc-up-panel-adapter-sanitized (Subprocess aborted)
+Errors while running CTest

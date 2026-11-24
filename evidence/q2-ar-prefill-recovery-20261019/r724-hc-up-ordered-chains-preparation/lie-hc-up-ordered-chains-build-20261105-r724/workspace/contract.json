@@ -1,0 +1,35 @@
+{
+  "input_sha256": {
+    "fixture.o": "7289d877a86db966543f932428ab44d7f9609b9a73e0510bc22d1099555ebd0f",
+    "entry.o": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8",
+    "capture.o": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45",
+    "native.o": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280",
+    "probe.hip": "5d463f823969a47c73627bddc481e6fc6f1edec30aa1a720919ef4ed77fd6e21",
+    "scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "hc-up-subwave-map.h": "b93c43157749bd66bdc5d430c39702900e15e906df3d67161d97703da63d0549",
+    "hc-up-subwave-candidate.inc": "ae8f391263bb50fb94ddec951375614987e217c1bc5ae59d5a185e115a4b77e7",
+    "hc-up-scalar-parent.inc": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+    "hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "audit-ordered.py": "ec927ab34efa0ca408975f91b2e71e527ac401caa45b46010661fced62dc1fac",
+    "build-ordered.py": "6e8368c9360c3f6652633de22502da7218620d9ee1897b1abda775a3099be47c"
+  },
+  "candidate_symbols": [
+    "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+    "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+  ],
+  "native_image_sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+  "prior_candidate_image_sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+  "expected_build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "hc-up-subwave",
+    "hidden": 2560,
+    "rank": 320,
+    "streams": 4,
+    "rows": 1,
+    "banks": 16,
+    "timing_rounds": 14
+  }
+}

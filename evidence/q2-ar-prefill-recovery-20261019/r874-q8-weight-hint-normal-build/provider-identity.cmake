@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+set(LIE_QWEN_Q2_FORMATS ON)
+set(LIE_QWEN_Q2_OPTIMIZED ON)
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
+set(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE ON)
+set(LIE_QWEN_MTP_NATIVE_CANDIDATE ON)
+include("${REPOSITORY}/cmake/provider/Source.cmake")
+lie_qwen_numerical_identity(ON identity)
+file(WRITE "${OUTPUT}" "${identity}\n")

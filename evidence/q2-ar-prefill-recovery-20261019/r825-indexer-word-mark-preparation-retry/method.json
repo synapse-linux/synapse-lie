@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "original_source_sha256": "240b890923b7bda5190ea38c50a7db5495ed73a66cb0cb2652f56ea97c286848",
+  "corrected_source_sha256": "5ae7a326fc56b4be5617f388072bf7db3c5d5657eefd2f24a6733dd82c36e021",
+  "delta": "Reuse successful native LLVM notes;replace optional YAML dependency with restricted shared note reader.",
+  "numerical_or_header_changes": false,
+  "original_failure_preserved": true,
+  "GPU_used": false
+}

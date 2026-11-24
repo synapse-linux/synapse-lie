@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "native_control_copy_required_exact": true,
+  "archive_sha256": "5ad0e56846a0943113007d565bca06d4e209ae83ce374769cb13915f18df431f",
+  "manifest_sha256": "4775c6d2043d9f6b855a45ed7aa7c74609522c4405764072c08a5e081af42ce6",
+  "input_files": 544,
+  "normal_default_changed": false,
+  "numerical_recompile_planned": false,
+  "existing_link_inputs": 105
+}

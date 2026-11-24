@@ -1,0 +1,514 @@
+{
+  "passed": true,
+  "frozen_remote_review_passed": false,
+  "actual_remote_runner_exit": 1,
+  "model_command_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "corrected_offline_review_passed": true,
+  "corrected_offline_only": true,
+  "original_failure_preserved": true,
+  "checker_correction": "One equality constant: row_bytes5120->320; per-head BF16 row160elements*2bytes.2560F32 values per token are16heads*160 and belong to the combined staging output, not one encoded table row.",
+  "geometry_evidence": {
+    "adapters/gufo_ngram.hpp": "d123961b4a0197fc87f1c63f0d584b121244cb5c410705f4e50ee8118fb4edc9",
+    "src/models/qwen_gguf_catalog.c": "b8ad02974fe907cf1dcf2f7bbc15c68f64af06c04ac54563de4ecfa431c949aa",
+    "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+    "src/weight_decode.c": "ee8a89495a58f856c68f19e835f4b06f328581d05b438d9ab779cfb2015cee7a"
+  },
+  "numeric_witnesses": "Same original physical IDs and all128output IDs at every2/4/6/8K frontier, all32jobs",
+  "samples_excluded": 0,
+  "aggregation": "Total equal token counts / summed phase time within one fixed context; contexts never pooled.",
+  "cells": [
+    {
+      "context": 2048,
+      "direct_PP": 1633.7117491561712,
+      "buffered_PP": 1660.1882498278508,
+      "PP_delta_pct": 1.6206347714249336,
+      "direct_AR": 28.035731043771353,
+      "buffered_AR": 28.037361331724487,
+      "AR_delta_pct": 0.0058150363569486885,
+      "adjacent_PP_pair_delta_pct": [
+        1.4693568125075274,
+        1.700409069606179,
+        1.5253104676167695,
+        1.787240059847739
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1637.787446531318,
+        1633.39334493326,
+        1634.3294449470388,
+        1629.358827340205
+      ],
+      "buffered_PP_samples": [
+        1661.8523879513189,
+        1661.1677135128489,
+        1659.258043046159,
+        1658.4793810210945
+      ],
+      "direct_AR_samples": [
+        27.901426935430273,
+        28.092268775871663,
+        28.068899953312034,
+        28.081201596301177
+      ],
+      "buffered_AR_samples": [
+        27.991472411050975,
+        28.012285078248524,
+        28.064222450806678,
+        28.08165865080291
+      ]
+    },
+    {
+      "context": 4096,
+      "direct_PP": 1539.2963639112586,
+      "buffered_PP": 1562.6171530698728,
+      "PP_delta_pct": 1.515029185111394,
+      "direct_AR": 28.052206016687443,
+      "buffered_AR": 28.051786851000138,
+      "AR_delta_pct": -0.001494234311039122,
+      "adjacent_PP_pair_delta_pct": [
+        1.4012622865698043,
+        1.3495223898078557,
+        1.6783826109288302,
+        1.6306245207206693
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1544.3580196577366,
+        1540.7936126990621,
+        1536.336733517084,
+        1535.7291219545532
+      ],
+      "buffered_PP_samples": [
+        1565.9985261568168,
+        1561.5869674831654,
+        1562.1223420977467,
+        1560.7710975889925
+      ],
+      "direct_AR_samples": [
+        27.99571739012689,
+        28.07810722064226,
+        28.04920336295021,
+        28.085974889651208
+      ],
+      "buffered_AR_samples": [
+        28.041796765149634,
+        28.00985527545644,
+        28.061936048013195,
+        28.09369182397941
+      ]
+    },
+    {
+      "context": 6144,
+      "direct_PP": 1488.1770453043025,
+      "buffered_PP": 1537.323479669828,
+      "PP_delta_pct": 3.3024588385232034,
+      "direct_AR": 28.075356447020283,
+      "buffered_AR": 28.07009892449296,
+      "AR_delta_pct": -0.018726467595320262,
+      "adjacent_PP_pair_delta_pct": [
+        1.177561968655949,
+        1.7144491250232319,
+        8.709591154694674,
+        1.5980833405895067
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1523.892511322021,
+        1511.8217068149056,
+        1412.3786862395798,
+        1510.2115119358962
+      ],
+      "buffered_PP_samples": [
+        1541.8372899785452,
+        1537.741120839305,
+        1535.391095367095,
+        1534.3459505158087
+      ],
+      "direct_AR_samples": [
+        28.031978302688152,
+        28.101030814130894,
+        28.073082159999053,
+        28.095439634236957
+      ],
+      "buffered_AR_samples": [
+        28.065953568292464,
+        28.04097977309184,
+        28.06970355979485,
+        28.103830138811837
+      ]
+    },
+    {
+      "context": 8192,
+      "direct_PP": 1495.7575612107669,
+      "buffered_PP": 1495.9785110049913,
+      "PP_delta_pct": 0.014771765154608651,
+      "direct_AR": 28.059795641756782,
+      "buffered_AR": 28.060618618028514,
+      "AR_delta_pct": 0.0029329375104358846,
+      "adjacent_PP_pair_delta_pct": [
+        -4.5534164337766025,
+        1.714952110186374,
+        1.7639515360326596,
+        1.4071776284147575
+      ],
+      "positive_PP_pairs": 3,
+      "direct_PP_samples": [
+        1501.1231545638684,
+        1495.5671186132238,
+        1493.1316890094236,
+        1493.2363603864535
+      ],
+      "buffered_PP_samples": [
+        1432.7707661527315,
+        1521.2153784731347,
+        1519.4698083726958,
+        1514.2488483891664
+      ],
+      "direct_AR_samples": [
+        28.032704896549173,
+        28.08223488633118,
+        28.063252978747514,
+        28.061034396644658
+      ],
+      "buffered_AR_samples": [
+        28.079871331957285,
+        28.021777956635532,
+        28.047913274705696,
+        28.093022076478686
+      ]
+    }
+  ],
+  "decision": {
+    "retain_measured_positive_PP": [
+      2048,
+      4096,
+      6144
+    ],
+    "eight_K": "Retain small positive, inconclusive:3/4 improving pairs and one buffered tail1432.771PP; focused confirmation required. Do not discard the tail or reject the smaller gain solely for magnitude.",
+    "ordinary_AR": "Ranges overlap, mean changes within +/-0.02%; no established AR gain or regression.",
+    "production_default_changed": false,
+    "next": "Confirm original-reference8K envelope and default automatic RAM mode; attribute the I/O saving separately. Keep positive2/4/6K results and all existing numerical kernels."
+  },
+  "quality_assessed": false,
+  "source_changed": false,
+  "hip_fatbin_identical": true,
+  "GPU_used_for_offline_correction": false,
+  "retirement_verification": {
+    "passed": false,
+    "artifact_hashes_verified": 77,
+    "strong_sha256": "c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b",
+    "release_sha256": "03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false
+  },
+  "source_commit": "64ab0d7564d3f4726f050e89f9fb6d7bc7ea896e",
+  "parent_binary_sha256": "8ed7cc1192ec393e3cf305641ddcfbb4b2e118f490a83002854240850dcdc574",
+  "candidate_binary_sha256": "951c82a69c6ac12868c7df32fa3bde6507d4aef86f37953332386a006ab5de4b",
+  "hip_fatbin_sha256": "13309161e5775bbec634fce58971eb4c0cd3d4ebc5418db6f40ccf9e7b2e5911",
+  "normal_SAN_CTest_executions": 10,
+  "original_reviewer_fixture_negatives": 12,
+  "corrected_reviewer_fixture_negatives": 13,
+  "evidence": {
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/window-plan.json": "0cb80419fed42e19d7c81c684c5ee9c7f240efe5806fa484537f0422181295b6",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/build-receipt.json": "2e090676549d999019614106f48d1f79179eb1aa38c184550fc6e2b53aad0111",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/review.py": "e0981eed730df53c4216b31ee5aca8c4a330df69965330dfc89913cb9b75c0e1",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-review.py": "c6a12fad9d7d2490d0a73ed286919e2f1e46c255885818f9bb1b3b0945727715",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/reviewer-fixture.json": "6c9158db79d2a7a730cc4a7eaeeb0040b3e60de6e6b84df975df68486ca89da1",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-reviewer-fixture.json": "3e1ce0b8a492771d6f14614ad638e860572800051f82eff2a2e210cf6a44d3d6",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/functional-initial-result.json": "0829813de0b4e62621bc8d380798a01132da2dd54e50ac5f88c8f7934dea7a65",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/functional-result.json": "83f530d867364d03c84fd4884ae27f95c599936d991e7bdb878ac9d175c07128",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/verification.json": "e687a4f713c70bae21c88f1e0f2e2034dcdadf0fd964c37fc2d13c8c84e3d68b",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-verification.json": "7b404c77901ee3194691ae0f90ceb3d5bccf7b2db2e921c025ed0a378cedd19c",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/external-check.json": "8b9239c7f7e05264f4b62e709b442657af6fbdd0efa571474f8245452fe72760",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/offline-corrected/independent-review.json": "71f669c0c8bc821c24a1832d0b99b94ecd1b21414ee931279e712fe77a877e26",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/strong-closure.json": "c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/release.json": "03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/independent-review.json": "1885f09ee1a94fbc6bc1c52845f02ff92a4f0d3896a6a540176c3ebdc9ca6203"
+  },
+  "R135_confirmation": {
+    "plan_sha256": "035e87ac48505cc9c382968cf97fa426f86e01d8d3b28c37c158c8f8602cd994",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 77,
+      "strong_sha256": "187d20520b44a8385f6512bfc59bf912769c36f9eab96a0a1e7b7ac5db3cff7c",
+      "release_sha256": "7996d2456867904797fdd49559f169fb60dd5c944906175c846ef31103bc9373",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "checker_negative_controls": 18,
+    "points": [
+      {
+        "contract": "historical",
+        "context": 2048,
+        "direct_PP": 1636.8069200494583,
+        "buffered_PP": 1659.7415080080448,
+        "PP_delta_pct": 1.4011785799325382,
+        "adjacent_PP_pair_delta_pct": [
+          1.361214437049174,
+          1.4409681073159764
+        ],
+        "direct_PP_samples": [
+          1641.0452336329977,
+          1632.590442582937
+        ],
+        "buffered_PP_samples": [
+          1663.3833782717172,
+          1656.1155501836458
+        ],
+        "direct_AR": 28.078187361556445,
+        "buffered_AR": 28.084424413139505,
+        "AR_delta_pct": 0.022213156080019836
+      },
+      {
+        "contract": "historical",
+        "context": 4096,
+        "direct_PP": 1543.2608658634258,
+        "buffered_PP": 1564.3787685103011,
+        "PP_delta_pct": 1.36839487827356,
+        "adjacent_PP_pair_delta_pct": [
+          1.1410190867475523,
+          1.5951095120186665
+        ],
+        "direct_PP_samples": [
+          1548.9856110733108,
+          1537.5782798989408
+        ],
+        "buffered_PP_samples": [
+          1566.6598325466305,
+          1562.1043372963418
+        ],
+        "direct_AR": 28.079212545343687,
+        "buffered_AR": 28.091150490794305,
+        "AR_delta_pct": 0.04251524301595033
+      },
+      {
+        "contract": "historical",
+        "context": 6144,
+        "direct_PP": 1516.1315235538832,
+        "buffered_PP": 1538.7449706152568,
+        "PP_delta_pct": 1.4915227808446785,
+        "adjacent_PP_pair_delta_pct": [
+          1.2399515528430216,
+          1.7421567809383198
+        ],
+        "direct_PP_samples": [
+          1522.7407365591519,
+          1509.5794350760143
+        ],
+        "buffered_PP_samples": [
+          1541.6219839678902,
+          1535.8786755678416
+        ],
+        "direct_AR": 28.08487308414148,
+        "buffered_AR": 28.087187956132265,
+        "AR_delta_pct": 0.008242415708448192
+      },
+      {
+        "contract": "historical",
+        "context": 8192,
+        "direct_PP": 1499.1144815668165,
+        "buffered_PP": 1518.0740446619386,
+        "PP_delta_pct": 1.2647174934436123,
+        "adjacent_PP_pair_delta_pct": [
+          1.2265598342013018,
+          1.3028080132257092
+        ],
+        "direct_PP_samples": [
+          1501.001266787902,
+          1497.2324338356136
+        ],
+        "buffered_PP_samples": [
+          1519.411945437175,
+          1516.7384979602384
+        ],
+        "direct_AR": 28.07467931286853,
+        "buffered_AR": 28.088129737625597,
+        "AR_delta_pct": 0.047909451100669465
+      },
+      {
+        "contract": "auto",
+        "context": 2048,
+        "direct_PP": 1631.3483200484327,
+        "buffered_PP": 1661.1519106652618,
+        "PP_delta_pct": 1.8269299235827319,
+        "adjacent_PP_pair_delta_pct": [
+          2.04323251336036,
+          1.6113347637571218
+        ],
+        "direct_PP_samples": [
+          1630.56111526737,
+          1632.1362852924817
+        ],
+        "buffered_PP_samples": [
+          1663.8772701247244,
+          1658.4354646492936
+        ],
+        "direct_AR": 28.011136703619893,
+        "buffered_AR": 28.060734149214692,
+        "AR_delta_pct": 0.1770633092101237
+      },
+      {
+        "contract": "auto",
+        "context": 4096,
+        "direct_PP": 1538.4353104046202,
+        "buffered_PP": 1564.4591750226502,
+        "PP_delta_pct": 1.6915800386293478,
+        "adjacent_PP_pair_delta_pct": [
+          1.6220139658162713,
+          1.7610543096448383
+        ],
+        "direct_PP_samples": [
+          1540.50558060257,
+          1536.370597169967
+        ],
+        "buffered_PP_samples": [
+          1565.4927962641227,
+          1563.426917783545
+        ],
+        "direct_AR": 28.064513127657058,
+        "buffered_AR": 28.06632538194071,
+        "AR_delta_pct": 0.0064574584829335535
+      },
+      {
+        "contract": "auto",
+        "context": 6144,
+        "direct_PP": 1513.141410762056,
+        "buffered_PP": 1534.0913964320382,
+        "PP_delta_pct": 1.3845358749009051,
+        "adjacent_PP_pair_delta_pct": [
+          1.4589400613028047,
+          1.310428262904817
+        ],
+        "direct_PP_samples": [
+          1515.0572914735046,
+          1511.2303694228096
+        ],
+        "buffered_PP_samples": [
+          1537.1610692505008,
+          1531.033959301327
+        ],
+        "direct_AR": 28.07620909597304,
+        "buffered_AR": 28.065545294487908,
+        "AR_delta_pct": -0.037981628676009294
+      },
+      {
+        "contract": "auto",
+        "context": 8192,
+        "direct_PP": 1495.9908548092183,
+        "buffered_PP": 1519.0423924122556,
+        "PP_delta_pct": 1.5408876016141937,
+        "adjacent_PP_pair_delta_pct": [
+          1.4464119330487746,
+          1.6354178934705699
+        ],
+        "direct_PP_samples": [
+          1496.9514273535287,
+          1495.031514245976
+        ],
+        "buffered_PP_samples": [
+          1518.603511430714,
+          1519.4815271429786
+        ],
+        "direct_AR": 28.07855559435003,
+        "buffered_AR": 28.058647297225942,
+        "AR_delta_pct": -0.07090214116317606
+      }
+    ],
+    "source_level_I_O_analysis": {
+      "source_sha256": {
+        "src/row_reader.c": "293060e6d5e74625c01a54fc114bf8152fc07fc1a740d982c85a629e32e77eec",
+        "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+        "adapters/gufo_ngram.hpp": "d123961b4a0197fc87f1c63f0d584b121244cb5c410705f4e50ee8118fb4edc9",
+        "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+        "src/models/qwen_ngram.c": "3f67f745f605ab334fa2b08e20f953c2a963bc4d8b6d16d352f065cd7b5226b1"
+      },
+      "encoded_row_bytes": 320,
+      "requested_bytes_buffered_per_miss": 320,
+      "direct_requested_bytes_for_64_consecutive_aligned_rows": [
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096
+      ],
+      "mean_direct_requested_bytes": 4352.0,
+      "scope": "Source-level requested pread spans assuming page-aligned table start; not physical disk traffic, not actual filesystem/cache accounting or measured bandwidth. Direct reads span aligned4096-byte boundaries; buffered reads request320encoded bytes. No model or GPU access.",
+      "underlying_filesystem_latency_measured": false
+    },
+    "same_binary_as_R134": true,
+    "original_R134_tail_preserved": true,
+    "all16_PP_pairs_improve": true,
+    "excluded_samples": 0,
+    "MTP_and_long_context_qualified": false
+  }
+}

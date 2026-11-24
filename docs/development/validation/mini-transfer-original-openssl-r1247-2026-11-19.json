@@ -1,0 +1,142 @@
+{
+  "schema": "lie.mini.transfer.original-first-task.v1",
+  "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+  "label": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+  "admission": {
+    "at": "2026-11-19T01:54:37.510592+00:00",
+    "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+    "supervisor_pid": 1377642,
+    "supervisor_start_ticks": 62301838
+  },
+  "two_planned": [
+    "openssl-selfsigned-cert",
+    "mailman"
+  ],
+  "ROCm_image": "localhost/ds4-rocm10-gfx1151:10.0.0-4",
+  "MTP": "embedded",
+  "thinking": "medium",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "dry": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "attempts_per_task": 1,
+  "unchanged_original_harness": true,
+  "first_task": {
+    "task": "openssl-selfsigned-cert",
+    "passed": true,
+    "reward_one": true,
+    "exception_type": null,
+    "original_wall_seconds": 165.06957,
+    "native_phase_seconds": {
+      "environment_setup": 7.606769,
+      "agent_setup": 25.614152,
+      "agent_execution": 98.280123,
+      "verifier": 12.072157
+    },
+    "phase_rates": {
+      "prefill": 1167.6533504408176,
+      "decode": 43.57242562441501
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 2040,
+      "mtp_accepted_tokens": 1701
+    },
+    "reasoning_tokens": 732,
+    "scheduler_deltas": {
+      "completed": 4,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0
+    },
+    "literal_loop_episodes": 0,
+    "native": {
+      "agent_steps": 4,
+      "parser_rejections": 0,
+      "empty_rejected_finals": 0,
+      "empty_terminal_waits": 0,
+      "zero_usage_steps": 0,
+      "longest_action_run": 2,
+      "longest_observation_run": 1,
+      "longest_roundtrip_run": 1,
+      "trajectory_sha256": "db5faa0404c817e8359638d845753e67d8987f9439b71785bb4f79af671c853b"
+    },
+    "receipt_sha256": "fca5d9ddb853d78fb5e336a7b1a9e0d3c89394a5bdf14e86956c4d3e1fc98206",
+    "before_sha256": "266608153d9c3845cbb71f08866d820e7886b4d37fcdab75bf8793521b1f4907",
+    "after_sha256": "02812e7b9145081c929b0950ae434e089f33065605fd26d59a8050fac2ebe601"
+  },
+  "first_task_source_check": {
+    "receipt_sha256": "fca5d9ddb853d78fb5e336a7b1a9e0d3c89394a5bdf14e86956c4d3e1fc98206",
+    "trajectory_sha256": "db5faa0404c817e8359638d845753e67d8987f9439b71785bb4f79af671c853b",
+    "verifier_report_sha256": "9d85d7fc5bf49d49edd08a50669f36b409aad3fb618899f992564df550483119",
+    "native_assertions": {
+      "test_directory_structure": "passed",
+      "test_key_file": "passed",
+      "test_certificate_file": "passed",
+      "test_combined_pem_file": "passed",
+      "test_verification_file": "passed",
+      "test_python_verification_script": "passed"
+    },
+    "pytest_counts": {
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "captured_complete_heredocs": [
+      {
+        "turn": 2,
+        "offered_source_sha256": "7aceee21cda0a43b4b80c95d0604f1fa1be92ab02f902633285c18d594381be2",
+        "static_import_modules": [
+          "datetime",
+          "os",
+          "subprocess",
+          "sys"
+        ],
+        "literal_openssl_command": true
+      }
+    ],
+    "final_file_bytes_independently_captured": false,
+    "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+    "GPU_work": false,
+    "collector_exit": 0
+  },
+  "earlier_medium": {
+    "passed": false,
+    "seconds": 274.411448,
+    "parser_rejections": {
+      "NO_JSON_OBJECT": 1
+    },
+    "run": "R1094"
+  },
+  "gufo": {
+    "passed": true,
+    "seconds": 643.87,
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "full_suite_score_eligible": false,
+  "closure_pending_at_checkpoint": true,
+  "comparison_limits": [
+    "One unseeded original task attempt per profile. The generated programs differ. The static imports describe a script offered to the shell. The native verifier executed the resulting program."
+  ],
+  "frozen_scope_cpu_negative_controls": 41,
+  "live_observation_utc": "2026-11-19T01:59:25.156878+00:00"
+}

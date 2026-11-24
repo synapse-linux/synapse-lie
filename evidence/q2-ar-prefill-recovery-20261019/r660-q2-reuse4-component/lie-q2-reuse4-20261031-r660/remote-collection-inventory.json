@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "actual_all_artifact_hashes_verified": true,
+  "artifact_hashes_verified": 40,
+  "raw_archives": [
+    {
+      "name": "native-reuse4/arrays.bin.gz",
+      "sha256": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+      "bytes": 2038240371,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/arrays.bin.gz"
+    }
+  ],
+  "raw_arrays_copied_locally": false,
+  "files": [
+    {
+      "name": "admission.json",
+      "sha256": "3f1592dfac75f4d2c714c79414c550ee3a57c67603b5057e300e7c7c0ca1c809",
+      "bytes": 286,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/admission.json"
+    },
+    {
+      "name": "case-0-native-reuse4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/case-0-native-reuse4.log"
+    },
+    {
+      "name": "case-0-native-reuse4.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/case-0-native-reuse4.log.stderr"
+    },
+    {
+      "name": "case-0-native-reuse4.observations.json",
+      "sha256": "9f131a5359e5e37129743e63931c917b90c2a28d8402dde2cce5e0c75de8f725",
+      "bytes": 20370,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/case-0-native-reuse4.observations.json"
+    },
+    {
+      "name": "case-0-native-reuse4.usage.json",
+      "sha256": "de723ae6da30036c333af87dea90ba3d0b4f45210a388486621aaf30660f083b",
+      "bytes": 236,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/case-0-native-reuse4.usage.json"
+    },
+    {
+      "name": "component.json",
+      "sha256": "22122bf441ea7461122623195afb3edf783818877854fb7a3e6d52efa9b7eccb",
+      "bytes": 3604,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/component.json"
+    },
+    {
+      "name": "core-case.py",
+      "sha256": "963bff02c7584ea2fee79d9c0a1e5776d917f16c5ac09b24ca318e273ff9cacd",
+      "bytes": 1755,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/core-case.py"
+    },
+    {
+      "name": "expected-candidate.hsaco",
+      "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+      "bytes": 107640,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/expected-candidate.hsaco"
+    },
+    {
+      "name": "expected-parent.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/expected-parent.hsaco"
+    },
+    {
+      "name": "fixture",
+      "sha256": "51c9965c0553c6062136bebceafcd4718529bb078bdb70b4557f0dc3c7992bf1",
+      "bytes": 2532488,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/fixture"
+    },
+    {
+      "name": "fixture-preflight.log",
+      "sha256": "fc703f9e66f16e805db4cf605199607c232247fab5d47296c5ca95df2ffd9e42",
+      "bytes": 163,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/fixture-preflight.log"
+    },
+    {
+      "name": "independent-review.json",
+      "sha256": "ad4ec2444b5cc5bdd9a3804a4a02baccb8ada5c04830b067972371612204502a",
+      "bytes": 19013,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/independent-review.json"
+    },
+    {
+      "name": "independent-review.log",
+      "sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/independent-review.log"
+    },
+    {
+      "name": "independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/independent-review.log.stderr"
+    },
+    {
+      "name": "independent-review.observations.json",
+      "sha256": "f5b7394cc40fc105adf759adfc28d77e8bc50b355d1bb6bfb38c04499bc27e14",
+      "bytes": 9570,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/independent-review.observations.json"
+    },
+    {
+      "name": "independent-review.usage.json",
+      "sha256": "c056a6514aac04d7432b59e41106b1d99b850241c83c852e4e7ef930176bfca1",
+      "bytes": 242,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/independent-review.usage.json"
+    },
+    {
+      "name": "native-reuse4/arrays.bin.gz",
+      "sha256": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+      "bytes": 2038240371,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/arrays.bin.gz"
+    },
+    {
+      "name": "native-reuse4/arrays.bin.gz.witness.jsonl",
+      "sha256": "65807ee9ae65215cd85dcd2c44954cab2c9b4603431561462354869500939651",
+      "bytes": 5008281,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/arrays.bin.gz.witness.jsonl"
+    },
+    {
+      "name": "native-reuse4/expected-candidate.hsaco",
+      "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+      "bytes": 107640,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/expected-candidate.hsaco"
+    },
+    {
+      "name": "native-reuse4/expected-parent.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/expected-parent.hsaco"
+    },
+    {
+      "name": "native-reuse4/fixture",
+      "sha256": "51c9965c0553c6062136bebceafcd4718529bb078bdb70b4557f0dc3c7992bf1",
+      "bytes": 2532488,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/fixture"
+    },
+    {
+      "name": "native-reuse4/fixture-exit.json",
+      "sha256": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+      "bytes": 97,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/fixture-exit.json"
+    },
+    {
+      "name": "native-reuse4/fixture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/fixture.stderr.log"
+    },
+    {
+      "name": "native-reuse4/fixture.stdout.jsonl",
+      "sha256": "e200fdcf4867fba299dfe794cc0e953b7d3b4c0909e0abfc8b17125da7fd6a09",
+      "bytes": 21963,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/fixture.stdout.jsonl"
+    },
+    {
+      "name": "native-reuse4/loaded-candidate-storage.hsaco",
+      "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+      "bytes": 107640,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/loaded-candidate-storage.hsaco"
+    },
+    {
+      "name": "native-reuse4/loaded-codeobjects.json",
+      "sha256": "0f52f716f9453da076b6f76453949befb8181e7db6d3f2d08e57c8a226c1fb75",
+      "bytes": 219,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/loaded-codeobjects.json"
+    },
+    {
+      "name": "native-reuse4/loaded-parent-storage.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/loaded-parent-storage.hsaco"
+    },
+    {
+      "name": "native-reuse4/plan.json",
+      "sha256": "22122bf441ea7461122623195afb3edf783818877854fb7a3e6d52efa9b7eccb",
+      "bytes": 3604,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/plan.json"
+    },
+    {
+      "name": "native-reuse4/q2-array-oracle.py",
+      "sha256": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "bytes": 2036,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/q2-array-oracle.py"
+    },
+    {
+      "name": "native-reuse4/review-attention-mask-union-run.py",
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "bytes": 8144,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/review-attention-mask-union-run.py"
+    },
+    {
+      "name": "native-reuse4/review-q2-code-reuse.py",
+      "sha256": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+      "bytes": 13858,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/review-q2-code-reuse.py"
+    },
+    {
+      "name": "native-reuse4/review-q2-grid4.py",
+      "sha256": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+      "bytes": 3862,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/review-q2-grid4.py"
+    },
+    {
+      "name": "native-reuse4/review-q2-reuse4.py",
+      "sha256": "bce5f3bb52a40783a3012da8c86569d2d0e034701819c2a931d425809adb5e2d",
+      "bytes": 4463,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/native-reuse4/review-q2-reuse4.py"
+    },
+    {
+      "name": "plan.json",
+      "sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
+      "bytes": 17591,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/plan.json"
+    },
+    {
+      "name": "q2-array-oracle.py",
+      "sha256": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "bytes": 2036,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/q2-array-oracle.py"
+    },
+    {
+      "name": "review-attention-mask-union-run.py",
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "bytes": 8144,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/review-attention-mask-union-run.py"
+    },
+    {
+      "name": "review-q2-code-reuse.py",
+      "sha256": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+      "bytes": 13858,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/review-q2-code-reuse.py"
+    },
+    {
+      "name": "review-q2-grid4.py",
+      "sha256": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+      "bytes": 3862,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/review-q2-grid4.py"
+    },
+    {
+      "name": "review-q2-reuse4-window.py",
+      "sha256": "e78a3ff03cdb7f49a100f3046f298bda44abd2df9c0dfa7fe19ff0bb36a6fa4f",
+      "bytes": 2743,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/review-q2-reuse4-window.py"
+    },
+    {
+      "name": "review-q2-reuse4.py",
+      "sha256": "bce5f3bb52a40783a3012da8c86569d2d0e034701819c2a931d425809adb5e2d",
+      "bytes": 4463,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-20261031-r660/review-q2-reuse4.py"
+    }
+  ],
+  "strong_sha256": "28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462",
+  "release_sha256": "9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424"
+}

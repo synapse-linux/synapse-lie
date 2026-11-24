@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_hc_moe_next.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdio.h>
+
+int main(void) {
+  assert(lie_qwen_hc_moe_register_even_enabled(true,NULL));
+  assert(!lie_qwen_hc_moe_register_even_enabled(false,NULL));
+  for(unsigned d=0;d<2;++d) {
+    assert(lie_qwen_hc_moe_register_even_enabled(d,"1"));
+    const char *invalid[]={"","0","true","01","10"," 1","1 ","off"};
+    for(unsigned i=0;i<sizeof(invalid)/sizeof(invalid[0]);++i)
+      assert(!lie_qwen_hc_moe_register_even_enabled(d,invalid[i]));
+  }
+  for(uint32_t prefix=0;prefix<262144;prefix+=2048)
+    assert(lie_qwen_hc_moe_register_even_context_allowed(prefix,2048,262273));
+  assert(lie_qwen_hc_moe_register_even_context_allowed(260096,2048,262144));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(260096,2048,262143));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(260097,2048,262273));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(262144,2048,264192));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(UINT32_MAX,2048,UINT32_MAX));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(UINT32_MAX-1024,2048,UINT32_MAX));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(2048,2048,0));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(8192,2048,4096));
+  const uint32_t rows[]={0,1,2,4,8,16,128,2047,2049,4096};
+  for(unsigned i=0;i<sizeof(rows)/sizeof(rows[0]);++i)
+    assert(!lie_qwen_hc_moe_register_even_context_allowed(8192,rows[i],262273));
+  lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
+                                .used=10,.parts=3,.gate_stride=513};
+  assert(lie_qwen_hc_moe_register_even_shape(&b));
+  assert(!lie_qwen_hc_moe_next_plan(&b)); /* Shape never validates null spans. */
+  assert(!lie_qwen_hc_moe_register_even_shape(NULL));
+  for(unsigned i=0;i<LIE_QWEN_HMN_BUFFERS;++i)
+    b.buffer[i]=(lie_qwen_hc_moe_next_buffer){
+        (void*)(uintptr_t)(0x100000000ull*(i+1)),1ull<<30};
+  assert(lie_qwen_hc_moe_next_plan(&b));
+  b.buffer[LIE_QWEN_HMN_NEXT]=b.buffer[LIE_QWEN_HMN_INJECT];
+  assert(lie_qwen_hc_moe_next_plan(&b));
+  for(unsigned n=0;n<=8193;++n) {
+    lie_qwen_hc_moe_next_binding q=b;q.rows=n;
+    assert(lie_qwen_hc_moe_register_even_shape(&q)==(n==2048));
+  }
+#define BAD(field,value) do { lie_qwen_hc_moe_next_binding q=b; q.field=value; \
+  assert(!lie_qwen_hc_moe_register_even_shape(&q)); } while(0)
+  BAD(rows,UINT32_MAX); BAD(hidden,0); BAD(hidden,2559); BAD(hidden,2561);
+  BAD(streams,0); BAD(streams,3); BAD(streams,5); BAD(used,0); BAD(used,1);
+  BAD(used,9); BAD(used,11); BAD(used,32); BAD(parts,0); BAD(parts,2);
+  BAD(parts,4); BAD(gate_stride,0); BAD(gate_stride,257);
+  BAD(gate_stride,512); BAD(gate_stride,514); BAD(gate_stride,4096);
+#undef BAD
+  b.buffer[LIE_QWEN_HMN_NEXT].data=(char*)b.buffer[LIE_QWEN_HMN_INJECT].data+16;
+  assert(lie_qwen_hc_moe_register_even_shape(&b));
+  assert(!lie_qwen_hc_moe_next_plan(&b)); /* Partial overlap never enqueues. */
+  puts("HC model context/shape and borrowed-binding isolation pass; no GPU work");
+}

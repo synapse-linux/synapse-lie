@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T05:10:00"
+	>
+	<testcase name="hc-up-panel-entry-normal" classname="hc-up-panel-entry-normal" time="0.00143223" status="run">
+		<properties/>
+		<system-out>PASS: 409600 vector coordinates, 42 accepted consumer dispatches, 2997 no-enqueue consumer refusals; pack refusals and launch-failure propagation; no GPU
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-entry-sanitized" classname="hc-up-panel-entry-sanitized" time="0.00651115" status="run">
+		<properties/>
+		<system-out>PASS: 409600 vector coordinates, 42 accepted consumer dispatches, 2997 no-enqueue consumer refusals; pack refusals and launch-failure propagation; no GPU
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-composition" classname="hc-up-panel-composition" time="0.0276602" status="run">
+		<properties/>
+		<system-out>.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

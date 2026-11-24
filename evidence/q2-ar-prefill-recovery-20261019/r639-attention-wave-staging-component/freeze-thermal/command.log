@@ -1,0 +1,1 @@
+{"label": "lie-q2-attention-wave-staging-20261031-r639", "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56", "GPU_started": false, "predecessor_release_verified": true, "cases": ["fixture"]}

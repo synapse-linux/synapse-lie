@@ -1,0 +1,6 @@
+[1/6] Building HIP object CMakeFiles/lie-output-fixed-0-qualify.dir/output-fixed-gpu.cpp.o
+[2/6] Building HIP object CMakeFiles/lie-output-fixed-1-qualify.dir/output-fixed-gpu.cpp.o
+[3/6] Linking HIP executable lie-output-fixed-0-qualify
+[4/6] Linking HIP executable lie-output-fixed-1-qualify
+[5/6] Building HIP object CMakeFiles/lie-output-fixed-2-qualify.dir/output-fixed-gpu.cpp.o
+[6/6] Linking HIP executable lie-output-fixed-2-qualify

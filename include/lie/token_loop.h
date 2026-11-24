@@ -4,8 +4,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 #define LIE_TOKEN_LOOP_ABI 1u
-#define LIE_TOKEN_LOOP_MAX_PERIOD 512u
-typedef enum { LIE_LOOP_OFF, LIE_LOOP_REPORT, LIE_LOOP_STOP } lie_loop_mode;
+#define LIE_TOKEN_LOOP_INFO_ABI 2u
+#define LIE_TOKEN_LOOP_MAX_PERIOD 2048u
+typedef enum {
+  LIE_LOOP_OFF, LIE_LOOP_REPORT, LIE_LOOP_STOP, LIE_LOOP_CLOSE_REASONING
+} lie_loop_mode;
 typedef struct {
   uint32_t abi_version, struct_bytes;
   lie_loop_mode mode;
@@ -31,6 +34,9 @@ typedef struct {
   uint64_t last_job_id;
   lie_loop_mode last_mode;
   lie_loop_report last;
+  /* Lifetime of last_job_id, independent of the historical suffix in last.
+   * False before the first hit. Retirement never erases repetition evidence. */
+  bool last_job_retired;
 } lie_loop_info;
 typedef struct lie_loop_detector lie_loop_detector;
 #ifdef __cplusplus
@@ -40,6 +46,7 @@ void lie_loop_options_init(lie_loop_options *);
 void lie_loop_report_init(lie_loop_report *);
 void lie_loop_info_init(lie_loop_info *);
 bool lie_loop_options_valid(const lie_loop_options *);
+const char *lie_loop_mode_name(lie_loop_mode);
 /* Parse a shared server/bench loop CLI option. Returns 1 when applied, 0 for
  * an unrelated name, and -1 for a recognized option with an invalid value. */
 int lie_loop_option_set(lie_loop_options *, const char *name, const char *value);

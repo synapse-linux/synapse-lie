@@ -1,0 +1,111 @@
+{
+  "scope": "Qualification of the C diagnostic on archived original target logits. The three SQLite positions include two conditional continuations. No new model forward or task run.",
+  "test_exit": {
+    "trace_normal": 0,
+    "client_normal": 0,
+    "trace_asan_ubsan_lsan": 0,
+    "client_asan_ubsan_lsan": 0
+  },
+  "sanitizer_environment": "LeakSanitizer refused the sandbox's ptrace environment. Both binaries passed outside that environment with leak checking enabled.",
+  "rows": [
+    {
+      "task": "scheduler",
+      "profile": "selected",
+      "support": 17,
+      "probability": 0.046803931012705795,
+      "reference": 0.046803931012705795,
+      "token": 2257
+    },
+    {
+      "task": "scheduler",
+      "profile": "selected",
+      "support": 17,
+      "probability": 0.056167609215542286,
+      "reference": 0.056167609215542286,
+      "token": 8544
+    },
+    {
+      "task": "scheduler",
+      "profile": "bracket",
+      "support": 1,
+      "probability": 1.0,
+      "reference": 1.0,
+      "token": 2257
+    },
+    {
+      "task": "scheduler",
+      "profile": "bracket",
+      "support": 1,
+      "probability": 0.0,
+      "reference": 0.0,
+      "token": 8544
+    },
+    {
+      "task": "regex",
+      "profile": "selected",
+      "support": 1,
+      "probability": 0.0,
+      "reference": 0.0,
+      "token": 18261
+    },
+    {
+      "task": "regex",
+      "profile": "selected",
+      "support": 1,
+      "probability": 1.0,
+      "reference": 1.0,
+      "token": 13
+    },
+    {
+      "task": "regex",
+      "profile": "bracket",
+      "support": 1,
+      "probability": 0.0,
+      "reference": 0.0,
+      "token": 18261
+    },
+    {
+      "task": "regex",
+      "profile": "bracket",
+      "support": 1,
+      "probability": 1.0,
+      "reference": 1.0,
+      "token": 13
+    },
+    {
+      "task": "sqlite",
+      "conditional_prefix": 192,
+      "profile": "selected",
+      "support": 2,
+      "probability": 0.12023267419464705,
+      "reference": 0.12023267419464705,
+      "token": 248046
+    },
+    {
+      "task": "sqlite",
+      "conditional_prefix": 193,
+      "profile": "selected",
+      "support": 1,
+      "probability": 0.0,
+      "reference": 0,
+      "token": 248046
+    },
+    {
+      "task": "sqlite",
+      "conditional_prefix": 194,
+      "profile": "selected",
+      "support": 1,
+      "probability": 0.0,
+      "reference": 0,
+      "token": 248046
+    }
+  ],
+  "max_probability_difference": 0.0,
+  "source_sha256": {
+    "evidence/mini-budget-profile-replay-20261121/replay.py": "3b6d9f3203e9d575d9b5416d28bc7a83c14fe0b6609eec5046cee498e89e3035",
+    "evidence/mini-budget-profile-replay-20261121/bridge.c": "7283790ed24d98e12b2fb393ba5203302f279c82f61e9436ed74455b5a0c9411",
+    "evidence/mini-budget-profile-replay-20261121/c-replay.json": "3d86b8f8f8cd6c3c5daa3e77c58456b08a022fa4b7ddc7091c4cf35a5c754d20",
+    "docs/development/validation/mini-json-bracket-transfer-r1273-2026-11-20.json": "3aa3bdc5a4175af14a7fabfd3ccfd9d01a7c3025d7496cd3cdd290dce8cabeae",
+    "docs/development/validation/mini-stop-prefix-delivery-2026-11-21.json": "e2acabfe7b7164da1a728ae666188d3704fe750f58a15d5dc15f939c70ed326b"
+  }
+}

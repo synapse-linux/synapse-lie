@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-q8-token-buffer-20261030-r616", "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-q8-token-buffer-20261030-r616", "error": null}

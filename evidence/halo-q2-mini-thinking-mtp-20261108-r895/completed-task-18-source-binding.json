@@ -1,0 +1,18 @@
+{
+  "reference_source_sha256": "7860e2b10123d509f5f20b44a3d18bbc391867ba36bb6e55d4028e9e3a970578",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "task": "overfull-hbox",
+  "original_task_number": 18,
+  "configuration_only_changes": {
+    "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "job=p['evaluation']['jobs'][0];task=job['task'];assert task=='fix-ocaml-gc'": "job=p['evaluation']['jobs'][17];task=job['task'];assert task=='overfull-hbox'",
+    "stored=session['task_results'][0]": "stored=session['task_results'][17]",
+    "row['name']=='runner-01'": "row['name']=='runner-18'",
+    "completed-task-1-phase-timing-qualified-audit.json": "completed-task-18-phase-timing-qualified-audit.json"
+  },
+  "transformed_source_sha256": "551e428f02a1bdebe2fe4fd3cdd1df68500df934335035108321cb965172e945",
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "future_grant": false
+}

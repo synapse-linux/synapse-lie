@@ -1,0 +1,15 @@
+{
+  "schema": "lie.private-build-input-delta.v1",
+  "admission": false,
+  "required_extra_source": "src/models/qwen_q8_cu_submit.c",
+  "required_extra_header": "tools/qualification/q8-cu-mode-probe.h",
+  "link_wrap_symbol": "lie_hip_qwen_q8_cu_mode_enqueue",
+  "expected_C17_units": 10,
+  "expected_host_only_HIP_units": 2,
+  "expected_CTests": 31,
+  "new_numerical_compilation": false,
+  "reuse_candidate_object_sha256": "7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8",
+  "old_frozen_R863_recipe_must_not_be_reused_unchanged": true,
+  "current_model_link_verified": false,
+  "current_model_runtime_verified": false
+}

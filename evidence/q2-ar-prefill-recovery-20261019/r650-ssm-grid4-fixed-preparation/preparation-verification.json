@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_work": false,
+  "actual_HIP_build_verified": true,
+  "all5CPU_CTests_and_final_audit_exit0": true,
+  "all_real_failures_preserved": true,
+  "source_and_composition_fingerprints_exact": true,
+  "native26functions_and_ABI_verified": true,
+  "numerical_GPU_and_operator_model_gates_open": true,
+  "selected_R648_unchanged": true,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}

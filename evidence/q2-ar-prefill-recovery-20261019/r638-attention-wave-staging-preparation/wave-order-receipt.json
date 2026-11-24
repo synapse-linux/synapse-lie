@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "source_sha256": "e83a52b795bef8c1d007811360c7c699462ab0668cb4ca164f68ed13d4b4e814",
+  "shared_body_sha256": "d40ca0176794fe1b421541d77fdf63d23c8e30956647f584664e73c439fa4d35",
+  "installed_wave_sync_header_sha256": "119571e114342f7ea237f25604e8c08ceca821b1200149964ef7ce5e3f8c4a21",
+  "compiler_IR_sha256": "976587da460e3425c08a7c78381b6015464540a7d9cb412a0f068f911112b532",
+  "variants": [
+    {
+      "symbol": "_ZN3lie8qwen_hip9attention29WmmaWaveOwnedKAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "release_fences": 1,
+      "acquire_fences": 1,
+      "wave_barrier_intrinsics": 1,
+      "retained_block_barrier_intrinsics": 6
+    },
+    {
+      "symbol": "_ZN3lie8qwen_hip9attention29WmmaWaveOwnedKAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "release_fences": 1,
+      "acquire_fences": 1,
+      "wave_barrier_intrinsics": 1,
+      "retained_block_barrier_intrinsics": 6
+    }
+  ],
+  "actual_GPU_memory_order_qualified": false,
+  "scope": "Compiled wavefront release/barrier/acquire ordering, not runtime correctness or speed",
+  "checker_sha256": "1a68ac5dfb26446533f0d1c7d796348f6e21fea652fd76e7cd3855d033095576"
+}

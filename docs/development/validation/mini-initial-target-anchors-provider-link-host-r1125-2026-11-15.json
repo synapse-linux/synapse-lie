@@ -1,0 +1,115 @@
+{
+  "schema": "synapse-lie.initial-target-anchor-real-provider-HOST-readiness.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "classification": "C17-PROVIDER-HOST-LINK-NOT-INFERENCE",
+  "source_commit": "45508f9168f8f0aa899133e1acfa434b5b47416b",
+  "current_C17_archives_rebuilt": 59,
+  "retained_numerical_archives": 6,
+  "numerical_archives_identical": true,
+  "numerical_objects_recompiled": false,
+  "default_off": true,
+  "binaries": {
+    "control": {
+      "path": "evidence/mini-selected-sampling-provider-link-20261114-r1086/synapse-lie-server-candidate",
+      "sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+      "bytes": 56965400
+    },
+    "candidate": {
+      "path": "evidence/mini-initial-anchor-provider-link-20261115-r1125/attempt-2/synapse-lie-server-candidate",
+      "sha256": "60948118213fca3a52be4cbbbad77e6458035ae352a6b4525389bcda8083a9dc",
+      "bytes": 56996480
+    }
+  },
+  "HOST_masked_no_model_startup": true,
+  "static_ELF_comparisons": [
+    {
+      "role": "control",
+      "binary_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    },
+    {
+      "role": "candidate",
+      "binary_sha256": "60948118213fca3a52be4cbbbad77e6458035ae352a6b4525389bcda8083a9dc",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    }
+  ],
+  "build_identity": "mini-stable-cache-r1070 retained intentionally to isolate diagnostic delta",
+  "source_lifetime_qualification": "R1124:13normal plus13ASan/UBSan/default-LSan HOST CTests; no later product source change",
+  "source_snapshot_members": 585,
+  "checks": [
+    {
+      "kind": "initial-pre-link-refusal",
+      "actual_exit_code": 1,
+      "peak_HOST_C": 93.5,
+      "cause": "New link validator counted the explicitly unavailable-provider stub as an HTTP object; refused before candidate link"
+    },
+    {
+      "kind": "current-C17-provider-build",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 89.125
+    },
+    {
+      "kind": "static-ELF-comparison",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 88.125
+    }
+  ],
+  "unavailable_provider_object_replaced_by_qualified_adapter": true,
+  "current_admitted_server_or_scope_changed": false,
+  "target_contact": false,
+  "target_loading_qualified": false,
+  "model_opened": false,
+  "GPU_used": false,
+  "original_model_initial_anchor_equivalence_qualified": false,
+  "actual_neural_or_full_entropy_replay_qualified": false,
+  "quality_fix_proven": false,
+  "performance_qualified": false,
+  "next_gate": "After active R1118 fully closes and collects: fresh frozen source-bound target preflights and bounded off/on AR/MTP capture equivalence, with initial-anchor/prompt/condition/final-I/O inventory binding.",
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/build.py": "9bfbeb27e95713f246a482ff2a504a4c7f80f125fb0eaa3caaa062798eaa5005",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/build-v2.py": "5ac985be205dda0c2b0d79986f1f8f5a4e30e4bd53b5d8a3df8bda59948c7f43",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/attempt-2/commands.json": "4c5bb65d0201a30de87f890cf87c891534349cf469aca2a505d929bf9eccc8fa",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/attempt-2/result.json": "0f40928c9d9ca3bef11f8cefe892b9d909bfbddf18b0bd073d7dd8f3b2ce0210",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/attempt-2/candidate-link.map": "05e77eb2ffe5d4b3836bd30d39f7e37b74dfe63809513eae2658ec541013ae8e",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/elf-audit.py": "56f96a548680693b7ebcdac6e4f16c08d80f7944309acf90fb0aa34c937db623",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/ELF-commands.json": "32c67c005cfe664fa8d1b6bc39f02ef0ac42e6bdc50c468a718c3c915d39a3a7",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/ELF-interfaces.json": "b1cc954f990be4d71b36336e3b014e3775d2778c52e217c3ea20aea206762d59",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/qualified-source-manifest.json": "39e1282362ac23823d6566b9e6496744042eb3be9ac8bddf586a1e060e161b98",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build/plan.json": "b73714d557379f6ab3341e97930c9711aa102f80b7c2e3f5b50d32ec5367243c",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build/result.json": "87f2908c66ee33bdba1e48bb73808ce7c51d3ef1bc0ab0a67ea1f1dd4609489c",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build/command.log": "3c9b47a01afc418d4130766db6467720ce17d975489f02fce5a2475802b32294",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build-v2/plan.json": "b47b3c6990640f4b856fff93f8fd1ff1d4b71cc2a9f6b3f94f968d7e72ec45b3",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build-v2/result.json": "66dcc7ef23edc785b124a51a58b11e45625c60aa81b9e2212a90244492f903f3",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-build-v2/command.log": "d88ab5fa514a8b7773d22b5c29b9964304aebfedad4b64d069dd106958840b8d",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-ELF/plan.json": "b6b517ba490555df8a7b7009b679a6ec362ece4d1a6a09e34830870b5c7a322c",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-ELF/result.json": "31bf17995c49cf8c31bc49b095a795c476eb10268cb22200c13fc11e5f7f7718",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/HOST-ELF/command.log": "65142ba4ed09aa2159bdf2c08f430868e2996acf07a3b25f7ad709f1a205a0d0"
+  },
+  "future_grant": false
+}

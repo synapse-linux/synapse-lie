@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "original_R571_objects_unchanged": true,
+  "object": {
+    "path": "build/q2-tile32-component-r572/CMakeFiles/q2_tile32_map.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-device-map.hip.o",
+    "sha256": "a5ca8cd70a8df7ac7cac2cbcf003d20322cc185b54fc2ba5b119c2d60098b7cc"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/map-images/co00.hsaco",
+    "sha256": "93a131371a58fa93ada2921ed4c1835b729c6502d4a8e936e5054b569b4674f6",
+    "bytes": 42856
+  },
+  "metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 24,
+        ".size": 4,
+        ".value_kind": "by_value"
+      }
+    ],
+    ".group_segment_fixed_size": 0,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 28,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 32,
+    ".name": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 24,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 25,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "ISA": {
+    "symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+    "address": 5888,
+    "byte_size": 4216,
+    "code_sha256": "59201fb1bded9a8b53e3d04299f5d6f4dfd29e9ea5e148aeda233d6ce1809726",
+    "instruction_packets": 829,
+    "instructions": {
+      "s_load_b64": 3,
+      "s_mov_b32": 50,
+      "s_waitcnt": 43,
+      "s_load_b32": 3,
+      "s_cmp_lg_u32": 2,
+      "s_cbranch_scc1": 1,
+      "s_cmpk_lt_u32": 1,
+      "s_cselect_b32": 2,
+      "v_lshlrev_b32_e32": 7,
+      "global_load_b64": 1,
+      "v_add_co_u32": 17,
+      "s_delay_alu": 118,
+      "v_add_co_ci_u32_e64": 17,
+      "v_cmp_ge_u32_e32": 16,
+      "v_cmp_gt_u32_e64": 16,
+      "v_sub_nc_u32_e32": 17,
+      "s_and_b32": 66,
+      "s_and_saveexec_b32": 19,
+      "v_and_b32_e32": 16,
+      "v_cmp_gt_u32_e32": 16,
+      "v_cmp_eq_u32_e64": 16,
+      "s_or_b32": 67,
+      "global_load_b32": 15,
+      "v_add_nc_u32_e32": 82,
+      "v_lshrrev_b32_e32": 16,
+      "v_cndmask_b32_e64": 25,
+      "v_add3_u32": 7,
+      "v_mbcnt_lo_u32_b32": 1,
+      "v_cmp_gt_i32_e32": 2,
+      "v_cndmask_b32_e32": 2,
+      "v_cmp_gt_i32_e64": 3,
+      "ds_bpermute_b32": 6,
+      "v_cmp_eq_u32_e32": 18,
+      "v_cmp_lt_u32_e64": 4,
+      "v_dual_mov_b32": 8,
+      "v_cmp_ne_u32_e64": 2,
+      "s_xor_b32": 3,
+      "s_cbranch_execnz": 19,
+      "s_or_saveexec_b32": 2,
+      "v_mov_b32_e32": 14,
+      "s_endpgm": 2,
+      "s_cbranch_execz": 18,
+      "v_cmpx_ne_u32_e32": 16,
+      "v_lshlrev_b64": 16,
+      "global_store_b32": 17,
+      "s_and_not1_b32": 17
+    },
+    "excluded_padding_packets": 0,
+    "excluded_padding": {},
+    "full_function_byte_coverage": true,
+    "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+  },
+  "graph_symbols": {
+    "parent": {
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    "candidate": {
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi32ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 32, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    "preparation": {
+      "symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+      "display_name": "(anonymous namespace)::Q2Tile32MapKernel(int const*, int*, unsigned int*, unsigned int)"
+    }
+  },
+  "graph_header": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/q2-tile32-symbols.h",
+    "sha256": "c4dc80768aaf073b39f5d7e58d5d07528d9be619c2b492e441b5dd2da52569dc"
+  },
+  "commands": [
+    {
+      "label": "configure-map",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/q2_tile32_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DLIE_Q2_TILE32_MAP_OBJECT=ON",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-map",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest-graph",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

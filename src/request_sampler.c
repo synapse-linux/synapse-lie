@@ -11,6 +11,7 @@ struct lie_request_sampler {
   const lie_grammar_program *program;
   const lie_grammar_vocabulary *vocabulary;
   lie_sampling_draw_state draw;
+  uint64_t diagnostic_tag;
 };
 static lie_request_sampler_result ok(void) {
   return (lie_request_sampler_result){LIE_REQUEST_SAMPLER_OK, 0};
@@ -87,6 +88,7 @@ lie_request_sampler_result lie_request_sampler_clone(const lie_request_sampler *
   if (!s) return fail(LIE_REQUEST_SAMPLER_RESOURCE, 0);
   s->policy = source->policy; s->program = source->program;
   s->vocabulary = source->vocabulary; s->draw = source->draw;
+  s->diagnostic_tag = source->diagnostic_tag;
   lie_request_sampler_result result = history_result(
       lie_sampling_history_storage_init(&s->history, NULL));
   if (result.domain != LIE_REQUEST_SAMPLER_OK) goto failed;
@@ -184,6 +186,14 @@ lie_dry_state *lie_request_sampler_dry(const lie_request_sampler *s) {
 }
 lie_sampling_draw_state *lie_request_sampler_draw(lie_request_sampler *s) {
   return s ? &s->draw : NULL;
+}
+uint64_t lie_request_sampler_diagnostic_tag(const lie_request_sampler *s) {
+  return s ? s->diagnostic_tag : 0;
+}
+bool lie_request_sampler_set_diagnostic_tag(lie_request_sampler *s, uint64_t tag) {
+  if (!s) return false;
+  s->diagnostic_tag = tag;
+  return true;
 }
 void lie_request_sampler_prepare_report(lie_request_sampler *s) {
   if (s) lie_dry_prepare(s->dry);

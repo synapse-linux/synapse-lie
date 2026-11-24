@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
+  "runner_source_sha256": "97c152e4a427c22c3d301aad81ceccca516b01944758845d89c04d54b897d183",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r810-q2-feature64-operator/lie-q2-feature64-operator-20261106-r810-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

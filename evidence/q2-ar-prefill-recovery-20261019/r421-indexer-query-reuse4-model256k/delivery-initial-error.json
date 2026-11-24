@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "scope": "Post-retirement local delivery publication only",
+  "initial_source_sha256": "a1992e8186cb18791fdfb21a88ac0e65501b9191a1fa665f40f52683c4a1ec7e",
+  "error": "FileNotFoundError for assumed build/BUILD-RECEIPT.json; authoritative R420 receipt is evidence/r420.../build-receipt.json",
+  "model_or_GPU_rerun": false,
+  "frozen_runtime_or_reviewer_changed": false,
+  "delivery_files_written_before_failure": false
+}

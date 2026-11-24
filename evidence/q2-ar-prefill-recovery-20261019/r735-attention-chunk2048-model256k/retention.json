@@ -1,0 +1,848 @@
+{
+  "passed": true,
+  "original_frozen_bytes_preserved": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/lie-attention-chunk2048-model-build-20261105-r731/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/lie-attention-chunk2048-model-build-20261105-r731/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/lie-attention-chunk2048-model-build-20261105-r731/workspace/build-host-contract.stdout",
+      "sha256": "147da1b3ebc19a2706b364248a613015e879cd574d332b19824d0a96b509ccac",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/lie-attention-chunk2048-model-build-20261105-r731/workspace/build-host-contract.stdout.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/lie-attention-chunk2048-model-build-20261105-r732/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/lie-attention-chunk2048-model-build-20261105-r732/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r734-attention-chunk2048-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r734-attention-chunk2048-model256k/replay.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/replay.py.raw.json"
+    }
+  ],
+  "binaries_archives_omitted_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/collected.tar.zst",
+      "bytes": 1543118,
+      "sha256": "68e1fe12a8d9e0cafd92e3b422a88f0c9393ded08b3a55c749f488d25cb84f89",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/lie-attention-chunk2048-model-build-20261105-r731/workspace.tar.gz",
+      "bytes": 585135,
+      "sha256": "a72f7b40c29957a4b853b2f46302b7a52304f677b368a6ecf7b01be329ed7666",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/workspace.tar.gz",
+      "bytes": 585135,
+      "sha256": "a72f7b40c29957a4b853b2f46302b7a52304f677b368a6ecf7b01be329ed7666",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/collected.tar.zst",
+      "bytes": 1416409,
+      "sha256": "d32704a9da755cc1332a2a137aab179bd9744c0d8e2a40f8022a09dbad318e01",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/lie-attention-chunk2048-model-build-20261105-r732/workspace.tar.gz",
+      "bytes": 694718,
+      "sha256": "288ad155850fab3fa7d93d8e41a27fc56f563fd01fff47e2bdb672bcd100cdd1",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/workspace.tar.gz",
+      "bytes": 694718,
+      "sha256": "288ad155850fab3fa7d93d8e41a27fc56f563fd01fff47e2bdb672bcd100cdd1",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/collected.tar.zst",
+      "bytes": 31485971,
+      "sha256": "e872e29b47044e9e11a04d19f1db1c80fb7ed0c87bc66bcbeb2aa479ed085c1e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/workspace.tar.gz",
+      "bytes": 694811,
+      "sha256": "d29eb819cae862626d5d5f297df7bbbec9fe401f602f4028d138e612c15341fe",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co00.hsaco",
+      "bytes": 343904,
+      "sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co01.hsaco",
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co02.hsaco",
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co03.hsaco",
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co04.hsaco",
+      "bytes": 141640,
+      "sha256": "1d378103b1c29ad748d679f83d59eb9c036efd10d562bbfec6405f47ff1d86cf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co05.hsaco",
+      "bytes": 1206560,
+      "sha256": "149ba408c9751c64e0b63ddb516800c54b67ca40829a006461cfb23b912bc231",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co06.hsaco",
+      "bytes": 58736,
+      "sha256": "8e32e5ae90b858242bd6f525063f85f7e642839970c4997dc948ad09caf1fbc2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co07.hsaco",
+      "bytes": 130144,
+      "sha256": "19abfb3ca21992ba405fc805f340f187d086c612280efeae4ecf043318185c24",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co08.hsaco",
+      "bytes": 39608,
+      "sha256": "160cf1934120f22ec0ad25d1c4e78fc07df8d3eeb7557022fd5fcdb27aeab1f8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co09.hsaco",
+      "bytes": 131304,
+      "sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co10.hsaco",
+      "bytes": 200800,
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co11.hsaco",
+      "bytes": 49864,
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co12.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co13.hsaco",
+      "bytes": 13296,
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co14.hsaco",
+      "bytes": 66080,
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co15.hsaco",
+      "bytes": 59168,
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co16.hsaco",
+      "bytes": 381944,
+      "sha256": "07a96c74d3e352ea615c6d742fa88ef3c58cef0d8d3f6e60fe585c8631a3a2f2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co17.hsaco",
+      "bytes": 153680,
+      "sha256": "8bb5fe5647552b74468c770d47efe79a94c7efccfb07569af4a8a763c9bb072a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co18.hsaco",
+      "bytes": 61544,
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co19.hsaco",
+      "bytes": 89200,
+      "sha256": "4c8fd27bf3edc6dff626abcfdd7eee434ddebfc9284c40db769b6298ea81f015",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co20.hsaco",
+      "bytes": 101728,
+      "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co21.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co22.hsaco",
+      "bytes": 247352,
+      "sha256": "0998ffcb681be31ca5cdac6f5c20c4013390c5652559b445a7891e7d20c52ddf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co23.hsaco",
+      "bytes": 2173616,
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co24.hsaco",
+      "bytes": 50136,
+      "sha256": "bb79865f3c5f8eb839cd5ac704cbd1720a692c8d46c7ae0d2881c1514223e18f",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co25.hsaco",
+      "bytes": 96192,
+      "sha256": "4992d2893f904c67cb3d974109e27554e818c9a8c71174fa60edcd5d7b351319",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co26.hsaco",
+      "bytes": 52136,
+      "sha256": "4a4229539ff40ea7d1be6171d023fef8d72facb47e97196428f9b5c35dcc4627",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co27.hsaco",
+      "bytes": 1350640,
+      "sha256": "2f2debc89277cedebe0c84cf4dc6bb811398f58015dd70f1961f6fef470f51af",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co28.hsaco",
+      "bytes": 102144,
+      "sha256": "884df336253148d5ef879c5d01997ce846b04c8ab7093d18d932fb5f4d8a56d3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co29.hsaco",
+      "bytes": 45048,
+      "sha256": "cadb58513e882dbf094a6a622a3bdd66625114c9f24d21dab7c7aa91634772ef",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co30.hsaco",
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co31.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co32.hsaco",
+      "bytes": 16322272,
+      "sha256": "a527090de686ba7d4ff5145d7c5942562a0dd73aa79da8182f385d6b3d72cbbd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co33.hsaco",
+      "bytes": 69552,
+      "sha256": "eff15ceca96ed8abac351e8f4af9b11a3cc5b56b9ec289ead16e11d4eaed6821",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co34.hsaco",
+      "bytes": 87088,
+      "sha256": "b68ad22de5c607be6949a26faa675ab234b9ba5f4c0e73a6345ed672f42c16f6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co35.hsaco",
+      "bytes": 39832,
+      "sha256": "a82fa397616b2f91c171136bdcfa3d0f77ee802c33a6b482e9d5cd817ad35f50",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co36.hsaco",
+      "bytes": 1972600,
+      "sha256": "a9f59262569e05af8eababebd42e650635e0d7ffca5c66d17ca252c7d3e0c2b1",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co37.hsaco",
+      "bytes": 181528,
+      "sha256": "f71207012298dc730949ef0d7be77d2e062c8d3f658c054bf4d7f444809590bd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-bench/co38.hsaco",
+      "bytes": 2094056,
+      "sha256": "376e7bd0cbb04940964f9e71664b1219982987213ac3d07bdf40693fa0fd7a3b",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co00.hsaco",
+      "bytes": 343904,
+      "sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co01.hsaco",
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co02.hsaco",
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co03.hsaco",
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co04.hsaco",
+      "bytes": 141640,
+      "sha256": "1d378103b1c29ad748d679f83d59eb9c036efd10d562bbfec6405f47ff1d86cf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co05.hsaco",
+      "bytes": 1206560,
+      "sha256": "149ba408c9751c64e0b63ddb516800c54b67ca40829a006461cfb23b912bc231",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co06.hsaco",
+      "bytes": 58736,
+      "sha256": "8e32e5ae90b858242bd6f525063f85f7e642839970c4997dc948ad09caf1fbc2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co07.hsaco",
+      "bytes": 130144,
+      "sha256": "19abfb3ca21992ba405fc805f340f187d086c612280efeae4ecf043318185c24",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co08.hsaco",
+      "bytes": 39608,
+      "sha256": "160cf1934120f22ec0ad25d1c4e78fc07df8d3eeb7557022fd5fcdb27aeab1f8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co09.hsaco",
+      "bytes": 131304,
+      "sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co10.hsaco",
+      "bytes": 200800,
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co11.hsaco",
+      "bytes": 49864,
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co12.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co13.hsaco",
+      "bytes": 13296,
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co14.hsaco",
+      "bytes": 66080,
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co15.hsaco",
+      "bytes": 59168,
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co16.hsaco",
+      "bytes": 381944,
+      "sha256": "07a96c74d3e352ea615c6d742fa88ef3c58cef0d8d3f6e60fe585c8631a3a2f2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co17.hsaco",
+      "bytes": 153680,
+      "sha256": "8bb5fe5647552b74468c770d47efe79a94c7efccfb07569af4a8a763c9bb072a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co18.hsaco",
+      "bytes": 61544,
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co19.hsaco",
+      "bytes": 89200,
+      "sha256": "4c8fd27bf3edc6dff626abcfdd7eee434ddebfc9284c40db769b6298ea81f015",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co20.hsaco",
+      "bytes": 101728,
+      "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co21.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co22.hsaco",
+      "bytes": 247352,
+      "sha256": "0998ffcb681be31ca5cdac6f5c20c4013390c5652559b445a7891e7d20c52ddf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co23.hsaco",
+      "bytes": 2173616,
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co24.hsaco",
+      "bytes": 50136,
+      "sha256": "bb79865f3c5f8eb839cd5ac704cbd1720a692c8d46c7ae0d2881c1514223e18f",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co25.hsaco",
+      "bytes": 96192,
+      "sha256": "4992d2893f904c67cb3d974109e27554e818c9a8c71174fa60edcd5d7b351319",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co26.hsaco",
+      "bytes": 52136,
+      "sha256": "4a4229539ff40ea7d1be6171d023fef8d72facb47e97196428f9b5c35dcc4627",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co27.hsaco",
+      "bytes": 1350640,
+      "sha256": "2f2debc89277cedebe0c84cf4dc6bb811398f58015dd70f1961f6fef470f51af",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co28.hsaco",
+      "bytes": 102144,
+      "sha256": "884df336253148d5ef879c5d01997ce846b04c8ab7093d18d932fb5f4d8a56d3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co29.hsaco",
+      "bytes": 45048,
+      "sha256": "cadb58513e882dbf094a6a622a3bdd66625114c9f24d21dab7c7aa91634772ef",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co30.hsaco",
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co31.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co32.hsaco",
+      "bytes": 16322272,
+      "sha256": "a527090de686ba7d4ff5145d7c5942562a0dd73aa79da8182f385d6b3d72cbbd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co33.hsaco",
+      "bytes": 69552,
+      "sha256": "eff15ceca96ed8abac351e8f4af9b11a3cc5b56b9ec289ead16e11d4eaed6821",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co34.hsaco",
+      "bytes": 87088,
+      "sha256": "b68ad22de5c607be6949a26faa675ab234b9ba5f4c0e73a6345ed672f42c16f6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co35.hsaco",
+      "bytes": 39832,
+      "sha256": "a82fa397616b2f91c171136bdcfa3d0f77ee802c33a6b482e9d5cd817ad35f50",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co36.hsaco",
+      "bytes": 1972600,
+      "sha256": "a9f59262569e05af8eababebd42e650635e0d7ffca5c66d17ca252c7d3e0c2b1",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co37.hsaco",
+      "bytes": 181528,
+      "sha256": "f71207012298dc730949ef0d7be77d2e062c8d3f658c054bf4d7f444809590bd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-captured/co38.hsaco",
+      "bytes": 2094056,
+      "sha256": "376e7bd0cbb04940964f9e71664b1219982987213ac3d07bdf40693fa0fd7a3b",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co00.hsaco",
+      "bytes": 343904,
+      "sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co01.hsaco",
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co02.hsaco",
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co03.hsaco",
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co04.hsaco",
+      "bytes": 141640,
+      "sha256": "1d378103b1c29ad748d679f83d59eb9c036efd10d562bbfec6405f47ff1d86cf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co05.hsaco",
+      "bytes": 1206560,
+      "sha256": "149ba408c9751c64e0b63ddb516800c54b67ca40829a006461cfb23b912bc231",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co06.hsaco",
+      "bytes": 58736,
+      "sha256": "8e32e5ae90b858242bd6f525063f85f7e642839970c4997dc948ad09caf1fbc2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co07.hsaco",
+      "bytes": 130144,
+      "sha256": "19abfb3ca21992ba405fc805f340f187d086c612280efeae4ecf043318185c24",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co08.hsaco",
+      "bytes": 39608,
+      "sha256": "160cf1934120f22ec0ad25d1c4e78fc07df8d3eeb7557022fd5fcdb27aeab1f8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co09.hsaco",
+      "bytes": 131304,
+      "sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co10.hsaco",
+      "bytes": 200800,
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co11.hsaco",
+      "bytes": 49864,
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co12.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co13.hsaco",
+      "bytes": 13296,
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co14.hsaco",
+      "bytes": 66080,
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co15.hsaco",
+      "bytes": 59168,
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co16.hsaco",
+      "bytes": 381944,
+      "sha256": "07a96c74d3e352ea615c6d742fa88ef3c58cef0d8d3f6e60fe585c8631a3a2f2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co17.hsaco",
+      "bytes": 153680,
+      "sha256": "8bb5fe5647552b74468c770d47efe79a94c7efccfb07569af4a8a763c9bb072a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co18.hsaco",
+      "bytes": 61544,
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co19.hsaco",
+      "bytes": 89200,
+      "sha256": "4c8fd27bf3edc6dff626abcfdd7eee434ddebfc9284c40db769b6298ea81f015",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co20.hsaco",
+      "bytes": 101728,
+      "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co21.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co22.hsaco",
+      "bytes": 247352,
+      "sha256": "0998ffcb681be31ca5cdac6f5c20c4013390c5652559b445a7891e7d20c52ddf",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co23.hsaco",
+      "bytes": 2173616,
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co24.hsaco",
+      "bytes": 50136,
+      "sha256": "bb79865f3c5f8eb839cd5ac704cbd1720a692c8d46c7ae0d2881c1514223e18f",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co25.hsaco",
+      "bytes": 96192,
+      "sha256": "4992d2893f904c67cb3d974109e27554e818c9a8c71174fa60edcd5d7b351319",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co26.hsaco",
+      "bytes": 52136,
+      "sha256": "4a4229539ff40ea7d1be6171d023fef8d72facb47e97196428f9b5c35dcc4627",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co27.hsaco",
+      "bytes": 1350640,
+      "sha256": "2f2debc89277cedebe0c84cf4dc6bb811398f58015dd70f1961f6fef470f51af",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co28.hsaco",
+      "bytes": 102144,
+      "sha256": "884df336253148d5ef879c5d01997ce846b04c8ab7093d18d932fb5f4d8a56d3",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co29.hsaco",
+      "bytes": 45048,
+      "sha256": "cadb58513e882dbf094a6a622a3bdd66625114c9f24d21dab7c7aa91634772ef",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co30.hsaco",
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co31.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co32.hsaco",
+      "bytes": 16322272,
+      "sha256": "a527090de686ba7d4ff5145d7c5942562a0dd73aa79da8182f385d6b3d72cbbd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co33.hsaco",
+      "bytes": 69552,
+      "sha256": "eff15ceca96ed8abac351e8f4af9b11a3cc5b56b9ec289ead16e11d4eaed6821",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co34.hsaco",
+      "bytes": 87088,
+      "sha256": "b68ad22de5c607be6949a26faa675ab234b9ba5f4c0e73a6345ed672f42c16f6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co35.hsaco",
+      "bytes": 39832,
+      "sha256": "a82fa397616b2f91c171136bdcfa3d0f77ee802c33a6b482e9d5cd817ad35f50",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co36.hsaco",
+      "bytes": 1972600,
+      "sha256": "a9f59262569e05af8eababebd42e650635e0d7ffca5c66d17ca252c7d3e0c2b1",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co37.hsaco",
+      "bytes": 181528,
+      "sha256": "f71207012298dc730949ef0d7be77d2e062c8d3f658c054bf4d7f444809590bd",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/postreview-images-server/co38.hsaco",
+      "bytes": 2094056,
+      "sha256": "376e7bd0cbb04940964f9e71664b1219982987213ac3d07bdf40693fa0fd7a3b",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/workspace.tar.gz",
+      "bytes": 694811,
+      "sha256": "d29eb819cae862626d5d5f297df7bbbec9fe401f602f4028d138e612c15341fe",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r734-attention-chunk2048-model256k/expected-candidate.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r734-attention-chunk2048-model256k/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/expected-candidate.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    }
+  ],
+  "original_build_gate_failures_retained": {
+    "R731": "Actual missing linked dependencies",
+    "R732": "Missing exported C17 source",
+    "R733": "Frozen reviewer CTest spacing,actual18tests/link0"
+  },
+  "build_artifact_hashes": {
+    "R731": 608,
+    "R732": 572,
+    "R733": 797
+  },
+  "R733_independent_post_release_audit_passed": true,
+  "active_scope_inputs_committed_but_live_transcripts_excluded": true,
+  "live_GPU_window": "lie-q2-attention-chunk2048-model256k-20261105-r735",
+  "new_GPU_work": false,
+  "future_grant": false
+}

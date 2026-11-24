@@ -1,0 +1,12 @@
+[
+  {
+    "name": "qualification-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-weight-stream-qualification.py"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 0
+  }
+]

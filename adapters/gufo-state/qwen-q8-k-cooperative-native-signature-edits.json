@@ -1,0 +1,22 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Preserve native attention signature/defaults while carrying explicit ordinary Q8 input semantics. No arithmetic change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool project_output = true, bool indexer_ready = false) const;",
+      "new": "bool project_output = true, bool indexer_ready = false,\n                 bool ordinary_input_decode = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool projections_ready, bool project_output, bool indexer_ready) const {",
+      "new": "bool projections_ready, bool project_output, bool indexer_ready,\n                         bool ordinary_input_decode) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "session.max_context_, sparse, error_msg)) {\n      return false;\n    }\n\n    // DS4 attention edits",
+      "new": "session.max_context_, sparse, error_msg, false, false, true, false,\n                          ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase)) {\n      return false;\n    }\n\n    // DS4 attention edits"
+    }
+  ]
+}

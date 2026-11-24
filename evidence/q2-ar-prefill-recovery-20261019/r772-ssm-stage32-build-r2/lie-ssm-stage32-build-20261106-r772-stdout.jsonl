@@ -1,0 +1,4 @@
+{"event": "admitted", "label": "lie-ssm-stage32-build-20261106-r772", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 0}
+{"event": "review_complete", "actual_exit_code": 0}
+{"event": "released", "passed": true, "future_grant": false}

@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "Q2 code-address component requires gfx1151")
+endif()
+project(lie_q2_code_address_component LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+find_package(ZLIB REQUIRED)
+foreach(role IN ITEMS NATIVE GLOBAL32 BUFFER128)
+  if(NOT IS_ABSOLUTE "${LIE_Q2_${role}_OBJECT}" OR NOT EXISTS "${LIE_Q2_${role}_OBJECT}")
+    message(FATAL_ERROR "Pin the actual unchanged R630 numerical objects")
+  endif()
+  set_source_files_properties("${LIE_Q2_${role}_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+endforeach()
+foreach(role IN ITEMS global32 buffer128)
+  if(role STREQUAL global32)
+    set(parent "${LIE_Q2_NATIVE_OBJECT}")
+    set(candidate "${LIE_Q2_GLOBAL32_OBJECT}")
+  else()
+    set(parent "${LIE_Q2_GLOBAL32_OBJECT}")
+    set(candidate "${LIE_Q2_BUFFER128_OBJECT}")
+  endif()
+  set(source "${CMAKE_CURRENT_BINARY_DIR}/q2-code-${role}-component.cpp")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/q2-code-address-compose.py"
+    --source "${LIE_ROOT}/tools/qualification/q2-wave-gpu.cpp" --role "${role}" --output "${source}"
+    COMMAND_ERROR_IS_FATAL ANY)
+  set_source_files_properties("${source}" PROPERTIES LANGUAGE HIP
+    COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off;-include;array")
+  add_executable(lie-q2-code-${role}-component "${source}" "${parent}" "${candidate}"
+    "${LIE_ROOT}/src/models/qwen_routed.c" "${LIE_ROOT}/tools/qualification/capture-loaded-main.cpp")
+  target_include_directories(lie-q2-code-${role}-component PRIVATE "${LIE_ROOT}/include"
+    "${LIE_ROOT}/tools/qualification" /opt/rocm/include)
+  target_compile_definitions(lie-q2-code-${role}-component PRIVATE
+    LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC=1 LIE_Q2_CANDIDATE_CODE_ADDRESS=1 LIE_Q2_TIMING_CONDITIONED=1)
+  target_link_directories(lie-q2-code-${role}-component PRIVATE /opt/rocm/lib)
+  target_link_libraries(lie-q2-code-${role}-component PRIVATE ZLIB::ZLIB hsa-runtime64)
+  target_link_options(lie-q2-code-${role}-component PRIVATE -Wl,--wrap=main -no-pie)
+endforeach()

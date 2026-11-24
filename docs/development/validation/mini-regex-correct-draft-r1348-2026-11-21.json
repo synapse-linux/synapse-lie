@@ -1,0 +1,301 @@
+{
+  "plan_sha256": "7b185439f22058c926e88deab0ef6149a27a02435ecd6c6fcc3e85275c9a8da1",
+  "original_plan_sha256": "864eaad14617d64af5b459f766f6645d3a4dcd7afd1fe003b219dd638db1a88b",
+  "original_strong_sha256": "c2e53ddaf296ff02ec6e65446188169cc60debca71394b44ec7d59772f537780",
+  "task": "regex-log",
+  "thinking": "medium",
+  "embedded_mtp": true,
+  "model": "original Qwen Q2",
+  "runtime": "ROCm 10",
+  "offline_selected_pattern_token": 18091,
+  "boundary_before_close": 18091,
+  "suffix_after_boundary": [
+    198,
+    248069,
+    271
+  ],
+  "forced_history_tokens": 64,
+  "maximum_new_tokens": 2048,
+  "paired_seeds": [
+    42,
+    19
+  ],
+  "archived_turns": {
+    "regex-turn2": {
+      "common_ids_i32le_sha256": "53f47f85c11de5aebe52c2d60e76ea308c47425c76bac7c682d8630943aa2c74",
+      "job": 6,
+      "original_decode_ns": 854548376210,
+      "original_output_sha256": "c6c9fd702f110688651cce9ea3432199dabde5ef1541affc2a7d992844592517",
+      "original_prompt_sha256": "16e79c71fa724af5eb2e86ff2a4e4fc3b67ba68193e596594e9359ed5c84695d",
+      "original_reasoning_tokens": 33966,
+      "prefill_count": 20230,
+      "prompt_tokens": 2203,
+      "turn": 2
+    }
+  },
+  "original_fenced_candidates": {
+    "regex-turn1": {
+      "candidates": 24,
+      "candidates_before_intervention": 10,
+      "passing_blocks": [],
+      "first_passing_block_at_output_token": null
+    },
+    "regex-turn2": {
+      "candidates": 18,
+      "candidates_before_intervention": 7,
+      "passing_blocks": [
+        {
+          "end_char": 43076,
+          "pattern_sha256": "5b6e0b8cf24d49c918248048efb6bc6e5e9f372b7da8f5bd2ffb12afc3cbeee6"
+        },
+        {
+          "end_char": 63444,
+          "pattern_sha256": "0d4040d3415c744ce4f5ba6048d341ba757cb531d829368d5b85971236ae81c9"
+        }
+      ],
+      "first_passing_block_at_output_token": 18091
+    },
+    "original_native_actions": {
+      "trajectory_sha256": "35ffe682bb9bfff86047abe09e4e1a942eae7b681b8f39aa96c33d60bc6b8b2d",
+      "turn2_pattern_sha256": "80dded0e974d84c77570ba4813077e708184fce8081c38f6fd0cb09b4aa066c6",
+      "turn2_quality": {
+        "original_log_matches_expected": false,
+        "errors_by_group": {
+          "ipv4_octets": 1024,
+          "address_boundary": 9,
+          "date_boundary": 9,
+          "last_valid_date": 15,
+          "line_isolation": 16,
+          "calendar": 366
+        },
+        "passed": false
+      },
+      "turn3_pattern_sha256": "0d4040d3415c744ce4f5ba6048d341ba757cb531d829368d5b85971236ae81c9",
+      "turn3_quality": {
+        "original_log_matches_expected": true,
+        "errors_by_group": {},
+        "passed": true
+      },
+      "single_extra_ascii_space_offset": 187,
+      "turn3_pattern_already_completed_in_turn2_at_token": 27461
+    }
+  },
+  "rows": [
+    {
+      "turn": 2,
+      "seed": 42,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 4,
+      "continuation_i32_sha256": "c3a473716cbbb48ac4a4e446921bb28e3496d423019c8ae5fa0f93b939f83e01",
+      "initial_logits_sha256": "2062e997705294d6648a5c2cc83a4967936d6cfeaae7986fa20b916c3753415e",
+      "process_seconds": 84.6614891049976,
+      "patterns": [],
+      "command_sha256": []
+    },
+    {
+      "turn": 2,
+      "seed": 42,
+      "action": "close",
+      "generated_tokens": 974,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 2163,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "- Command 2 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.",
+      "command_count": 3,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "6a4ea69e23684133ebb0b7c69290ffccbe161477c4c2e2e0d143863211b8bed0",
+      "initial_logits_sha256": "bd510dae6ebe8a7727483e2cc5fed0c2918cc125db0e0bc2871ad17368277577",
+      "process_seconds": 52.47834954899736,
+      "patterns": [],
+      "command_sha256": [
+        "b7eb06e4b9dade03b33fb6f5237dd0331f45ac82c5c0a9c359f169c7a019efff",
+        "30d3e9af3ab00e533d788ce378b561f072c43bd0bfce647ec381d36ce603f4cc",
+        "13a961cd9bb7553d964a1d4cfed16fa2c6a85f59bbdd44bbb2ec3fa94d6c295e"
+      ],
+      "day_components": [
+        {
+          "command": 1,
+          "days": {
+            "D31": {
+              "missing": [],
+              "invalid_accepted": []
+            },
+            "D30": {
+              "missing": [
+                10,
+                11,
+                19,
+                20,
+                21,
+                29
+              ],
+              "invalid_accepted": []
+            },
+            "D29": {
+              "missing": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+              ],
+              "invalid_accepted": []
+            }
+          }
+        },
+        {
+          "command": 3,
+          "days": {
+            "D31": {
+              "missing": [],
+              "invalid_accepted": []
+            },
+            "D30": {
+              "missing": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+              ],
+              "invalid_accepted": []
+            },
+            "D29": {
+              "compile_error": "bad character range [-9 at position 11"
+            }
+          }
+        }
+      ],
+      "proposed_action": "Write an incomplete builder, interrupt, then check a 31-day component. The last snippet prints day fragments and tests D31."
+    },
+    {
+      "turn": 2,
+      "seed": 19,
+      "action": "close",
+      "generated_tokens": 449,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1288,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "- Extra text detected before JSON object",
+      "command_count": 1,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "8e6d559766b4b0a213b44cbae4fdbe889d1298d1baa0729e52be130fd0571cd4",
+      "initial_logits_sha256": "bd510dae6ebe8a7727483e2cc5fed0c2918cc125db0e0bc2871ad17368277577",
+      "process_seconds": 41.008150503010256,
+      "patterns": [],
+      "command_sha256": [
+        "f69d50825ccb1e8244376702a49c759971d2ccc8105c02642b0f30e5fe6a9434"
+      ],
+      "day_components": [
+        {
+          "command": 1,
+          "days": {
+            "D31": {
+              "missing": [],
+              "invalid_accepted": []
+            },
+            "D30": {
+              "missing": [
+                10,
+                11,
+                19,
+                20,
+                21,
+                29
+              ],
+              "invalid_accepted": []
+            },
+            "D29": {
+              "missing": [
+                10,
+                20
+              ],
+              "invalid_accepted": []
+            }
+          }
+        }
+      ],
+      "proposed_action": "Print a 30-day component. Its numeric range omits six valid days."
+    },
+    {
+      "turn": 2,
+      "seed": 19,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 3,
+      "continuation_i32_sha256": "64da1be1454d2a88542b5282990b8daf6539005c10ced0d9d96d3de429a2638a",
+      "initial_logits_sha256": "2062e997705294d6648a5c2cc83a4967936d6cfeaae7986fa20b916c3753415e",
+      "process_seconds": 82.47339500300586,
+      "patterns": [],
+      "command_sha256": []
+    }
+  ],
+  "closure": {
+    "strong_sha256": "fbaff9219d5440a358cd5cf0b400a3807e5db7f35a0d15c3e84fb6e32cee86a9",
+    "release_sha256": "0a5cf04a14e0bc267dc6daa509d33968f4135c7da51802f684c30588160ac708",
+    "released_at": "2026-11-21T21:39:36.682588+00:00",
+    "hashes": 58,
+    "review_sha256": "7cff70c54c20cf65bf269035ac86c9ec4b8a4159962c177940ed8b80874ad001",
+    "empty_external_scans": 2
+  },
+  "local_review_matches_remote": true,
+  "scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "limitations": "Cold prefill of identical original token IDs through the selected boundary, with the last 64 generated tokens forced separately. The historical entropy and warm KV state were unavailable. Both branches allow 2048 newly generated tokens. Case wall times include process setup; they are not whole-task times.",
+  "pattern_probe_method": "Original 25-line input with its nine expected items, plus 396 calendar and 2498 ASCII/boundary inputs. Literal heredocs and statically resolvable Python string expressions are inspected; a successful expression is a proposed pattern, not proof of a written file. Generated scripts and shell commands are never executed. Historical fenced block scan accepts named literal Python patterns and single-line bare regexes; the first passing block is the first among these identifiable candidates.",
+  "local_sources": {
+    "prepare-inputs.py": "0a4ef9f03f119657a8c51f222b8d14f494a9026006852916cbe6c812de79a80b",
+    "analyze.py": "4622e685f6fd5d44827f37014c5689c48f175e1fad10df7835189cb25fb0319d",
+    "regex_values.py": "2153422541c08f4245d8f6c93a60bfa61b971588d56de60e06c2a227516a5123",
+    "proposed_patterns.py": "f1e136d30bec7028009e0165ecc19689e4df130a46911c610d4a7ab04adff5a0",
+    "day_components.py": "ba32393dc0f4d8c28ca99798b645f667bb275c82d60f6c31dc2b1e55ae0bba33"
+  },
+  "local_analysis_directory": "evidence/mini-regex-correct-draft-20261121-r1348",
+  "boundary_selection": "Retrospective choice of the first complete passing fenced pattern in the original second turn among the supported literal forms. Its correctness requires held-out probes unavailable to the running model.",
+  "day_probe_method": "For each generated Python block, take the last literal assignment to D29/D30/D31 at module scope. Compare Python fullmatch to the intended valid numeric interval on all 100 two-digit strings. No shell or generated Python was executed."
+}

@@ -1,0 +1,433 @@
+{
+  "schema": "synapse-lie.original-selected-terminal-offline-result.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "original_run": "halo-q2-mini-selected-terminal-20261114-r1088",
+  "original_jobs": 39,
+  "actual_terminal_associations": 39,
+  "selected_capture": {
+    "schema": "synapse-lie.sampling-selection-counts.v1",
+    "framing_valid": true,
+    "source_events": 241353,
+    "selected_decisions": 68,
+    "dropped": 0,
+    "source_coverage_valid": true,
+    "full_inference_coverage": false,
+    "terminal_semantics_checked": false,
+    "selection_complete": true,
+    "final_io_receipt_checked": true,
+    "qualified_inference": false
+  },
+  "selected_decision_kinds": {
+    "2": 25,
+    "3": 35,
+    "1": 8
+  },
+  "all_selected_identities_stable": true,
+  "all_selected_jobs_bound_to_retired_witnesses": true,
+  "total_witness_jobs_including_unscored_guards": 43,
+  "all_inspected_ordinary_and_DRY_physical_end_histories_match": true,
+  "all_inspected_independent_conditional_reconstructions_match": true,
+  "captured_choices_acceptance_and_RNG_reproduced": true,
+  "native_producer_FP64_distribution_replay_claimed": false,
+  "original_neural_or_KV_state_equivalence_proven": false,
+  "whole_entropy_or_emission_coverage_claimed": false,
+  "empty_terminal_cases": [
+    {
+      "ordinal": 5,
+      "prompt_tokens": 9150,
+      "output_tokens": 6189,
+      "reasoning_tokens": 6189,
+      "reasoning_only_stop": true,
+      "RAM_cached_tokens": 6144,
+      "live_cached_tokens": 0,
+      "decision_kind": 3,
+      "accepted": false,
+      "physical_end_ordinary_and_DRY_histories_equal": true,
+      "independent_adjusted_F32_distribution_FP64_token_acceptance_RNG_equal": true,
+      "target_terminal_probability": 1.0,
+      "proposal_terminal_probability": 0,
+      "terminal_probability_conditioned_on_residual_draw": 1.0,
+      "raw_terminal_rank": 1,
+      "same_fixed_row_zero_DRY_terminal_probability": 1.0,
+      "raw_row_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d",
+      "adjusted_row_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d",
+      "raw_full_softmax_terminal_probability": 0.9999552686152782,
+      "raw_terminal_margin_to_next": 10.582206726074219
+    },
+    {
+      "ordinal": 29,
+      "prompt_tokens": 32236,
+      "output_tokens": 8399,
+      "reasoning_tokens": 8399,
+      "reasoning_only_stop": true,
+      "RAM_cached_tokens": 28672,
+      "live_cached_tokens": 0,
+      "decision_kind": 3,
+      "accepted": true,
+      "physical_end_ordinary_and_DRY_histories_equal": true,
+      "independent_adjusted_F32_distribution_FP64_token_acceptance_RNG_equal": true,
+      "target_terminal_probability": 1.0,
+      "proposal_terminal_probability": 1.0,
+      "terminal_probability_conditioned_on_residual_draw": null,
+      "raw_terminal_rank": 1,
+      "same_fixed_row_zero_DRY_terminal_probability": 1.0,
+      "raw_row_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967",
+      "adjusted_row_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967",
+      "raw_full_softmax_terminal_probability": 0.9999994165753541,
+      "raw_terminal_margin_to_next": 15.32777214050293
+    }
+  ],
+  "normal_control_and_exact_frontier_inputs": [
+    {
+      "category": "empty-early",
+      "ordinal": 5,
+      "prompt_tokens": 9150,
+      "accepted_prefix_tokens": 6189,
+      "case_file": "exact-frontiers/empty-early.case.json",
+      "case_sha256": "f022b1f9b457b402c9acf102ceb7ea29bf901a9ddb3d05c72e7e7026eb65c06f",
+      "actual_logits_file": "exact-frontiers/empty-early.actual-logits.f32",
+      "actual_logits_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d",
+      "raw_full_softmax_terminal_probability": 0.9999552686152782,
+      "raw_terminal_margin_to_next": 10.582206726074219,
+      "actual_decision_kind": 3,
+      "actual_MTP_accepted": false,
+      "RAM_cached_tokens": 6144,
+      "live_cached_tokens": 0,
+      "source_prompt_sha256": "3345d1711d0d37c7012faf255bbb395f45f3239464be902905d1ff99d6b17ed4",
+      "source_output_sha256": "801278688f4132648e24786ce42594caccab1887244136fda0dced3f9d6d0f15",
+      "source_witness_sha256": "556023e26bec0b68fe3d7da959f750a9fba9f3527eac824d881aa6e39738a36e"
+    },
+    {
+      "category": "empty-later",
+      "ordinal": 29,
+      "prompt_tokens": 32236,
+      "accepted_prefix_tokens": 8399,
+      "case_file": "exact-frontiers/empty-later.case.json",
+      "case_sha256": "6085e3444631599766ea933d9b006eab9ea4e1776ae1bfccda6619d69fffc45f",
+      "actual_logits_file": "exact-frontiers/empty-later.actual-logits.f32",
+      "actual_logits_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967",
+      "raw_full_softmax_terminal_probability": 0.9999994165753541,
+      "raw_terminal_margin_to_next": 15.32777214050293,
+      "actual_decision_kind": 3,
+      "actual_MTP_accepted": true,
+      "RAM_cached_tokens": 28672,
+      "live_cached_tokens": 0,
+      "source_prompt_sha256": "3e3f68ba45ca1bc65e85b6287c85adac158e060a3b9e698a8a9324633a192306",
+      "source_output_sha256": "28c9e765217be3e83291a4682c2b800d853407c2370040bd29980a54d171d296",
+      "source_witness_sha256": "39454ae2e0d6e4838a45dfb3173c7372792c903b86915cfc63b769ac54e1125b"
+    },
+    {
+      "category": "nonempty-prior-control",
+      "ordinal": 4,
+      "prompt_tokens": 8155,
+      "accepted_prefix_tokens": 446,
+      "case_file": "exact-frontiers/nonempty-prior-control.case.json",
+      "case_sha256": "3186a08f847601e71076540fc5b035e7eae0f89ffb77dad9830cec8b312bb2ec",
+      "actual_logits_file": "exact-frontiers/nonempty-prior-control.actual-logits.f32",
+      "actual_logits_sha256": "e9c49b28882818c693ef9d08bed6aee571b00ec34540d7181c597bc5c39a5c53",
+      "raw_full_softmax_terminal_probability": 0.9999993708479135,
+      "raw_terminal_margin_to_next": 14.297889709472656,
+      "actual_decision_kind": 3,
+      "actual_MTP_accepted": true,
+      "RAM_cached_tokens": 6144,
+      "live_cached_tokens": 0,
+      "source_prompt_sha256": "eb22f42e8257c1aaf6112574fb6d9e07b4ec3f86ec2ea95484b25a802bbb53dd",
+      "source_output_sha256": "f8eb01146d5c7cdcc6669b3bda4a798d5d1269e25263e9d4dc372e7f7f74d81d",
+      "source_witness_sha256": "35dd8f686dcf977079d0ebd2255443b0c8f76f1a0a97bd99a68c9727de2f27c1"
+    }
+  ],
+  "independent_neural_reference_client_available": true,
+  "independent_neural_reference_executed_for_these_frontiers": false,
+  "original_parser_boundary_audit": {
+    "original_turns": 39,
+    "all_physical_native_boundaries_match": true,
+    "parser_rejections": 11,
+    "parser_error_categories": {
+      "EMPTY_FINAL": 2,
+      "NO_JSON_OBJECT": 8,
+      "INVALID_JSON": 1
+    },
+    "exact_nonempty_command_feedback_cycle": null,
+    "semantic_loop_freedom_proven": false
+  },
+  "qualified_association_controls": 8,
+  "checks": {
+    "association-controls": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.0979594041127712,
+      "peak_C": 86.875,
+      "receipt_sha256": "993fe4b538634d933838fdf4d5fef92bd54b77c339940701d998f51fd2c3aa22"
+    },
+    "source-binding": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1094663669355214,
+      "peak_C": 88.75,
+      "receipt_sha256": "b936758f20875abafaa7e7aad0f26cefa4a87522f596f9e9bcd9016e8fd8c5e1"
+    },
+    "boundary-audit": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 3.2327297899173573,
+      "peak_C": 90.875,
+      "receipt_sha256": "cb83dc7b58f2e687dac34a30b2288780d8340f7c2ae4a545c3fcac3d9fb25493"
+    },
+    "terminal-audit": {
+      "actual_exit_code": 1,
+      "wrapper_exit_code": 1,
+      "seconds": 1.2137248390354216,
+      "peak_C": 90.75,
+      "receipt_sha256": "831360d6f32550497c932ba6adafc2ce42f6299991cadaced9a092ca25807f90"
+    },
+    "terminal-audit-v2": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 10.675758805009536,
+      "peak_C": 92.5,
+      "receipt_sha256": "511262ff7494aa2d43a9bddbbffd82d45fb1c2d0ac8791a2e8e0cfeada3860cd"
+    },
+    "supplement": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 3.3469799539307132,
+      "peak_C": 93.75,
+      "receipt_sha256": "c0d154ee9316c8a8500fc4dde8d53c6c14bff9612ef326fbcbf964033308afc8"
+    },
+    "format-shape-initial": {
+      "actual_exit_code": 1,
+      "wrapper_exit_code": 1,
+      "seconds": 1.2141021699644625,
+      "peak_C": 86.875,
+      "receipt_sha256": "2a1a7fa41c0edb94950236bc0282bea484efd6a72333efc6808037ffa86aa632"
+    },
+    "format-shape": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.2131676590070128,
+      "peak_C": 88.5,
+      "receipt_sha256": "2d4aaad21f156399ff2b23b1276b2e8c5502981f8815063c2fd5fb2e58b5c635"
+    },
+    "format-state": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.2128210329683498,
+      "peak_C": 88.125,
+      "receipt_sha256": "3bf8e6b1d73c64522ffdf67ea97e0b3551d7f07bfed3d407fa0cc557f3b094d7"
+    },
+    "format-thresholds": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 8.728609534911811,
+      "peak_C": 94.75,
+      "receipt_sha256": "d8334d44209eaa95f10e025b207c2739e02e83c496c2e47b5c1d2a2e86c442dd"
+    },
+    "request-cost-attribution": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1119674029760063,
+      "peak_C": 86.875,
+      "receipt_sha256": "9253325b2a9c5224afaa0d1159c3ab7b87832813ac96c7cd5120764a998fb85b"
+    }
+  },
+  "retained_failures": {
+    "automatic_postclose_pipeline_actual_exit_code": 1,
+    "original_terminal_reader_actual_exit_code": 1,
+    "original_reader_reason": "private_file_required: legacy extracted copies have0644 modes",
+    "reconciliation": "New0600 byte-identical copies under0700; original file bytes, failed receipts and strict reader unchanged",
+    "initial_process_namespace_guard_failure_retained": true,
+    "strict_old_source_byte_identity_refusal_retained": true,
+    "source_equivalence": "Only an exactly pinned additive chronological DRY history accessor differs; every old numerical source byte matches the independent reference binding",
+    "format_shape_initial_syntax_error_actual_exit_code": 1,
+    "format_shape_initial_source_retained": true
+  },
+  "new_GPU_work": false,
+  "new_original_task": false,
+  "original_harness_or_task_repaired": false,
+  "EOS_masked_or_answer_forced": false,
+  "production_source_or_policy_changed": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "next": "Compare the two exact empty-frontier raw rows and the prior nonempty control against a fresh LIE causal AR oracle and the already qualified independent original-weight client, under a new frozen admitted scope. Do not infer a sampler-law bug or change EOS/DRY from these pointwise results.",
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/window-plan.json": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/collection-verification.json": "6d0437ff7c29b023bf50c81157e0c2cc6ff0e5ebb867bd647f597b646448a65c",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/task-summary.json": "8e754570ab9fe2c5bb6859f86f03be96a3f4e9bbe4744c8829b9ade7437292ab",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/strong-closure.json": "23c0f92a991f3c71fc7d404fdb91856f0b20b88d1ed50fb59d5b56f6b9dbad3d",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/release.json": "9aaf64f7ae5fe94b09636875d9e4b43909c2e9bbe2acd81cc680ff3d2049a2f5",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/external-check.json": "ba46c2d778a7dc179280dd12544d2c2c668fd75c7fc724209206345c5c5bc0d7",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/independent-review.json": "11bc89b3eabaa1e7a9c63fea4ea42ea02072ed6cc754e077e27d62a065e5397c",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/sampling-selection-review.json": "7e18ae2d00cf902208f8d1e8f430a7cfce64661d3b8c63e11290db73358a34c9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/terminal-result.json": "6c253f5d5d3d0960f31c9f0e4b9196a5b6dcf45e2ac686f9851b5cbd366638e7",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/native-boundary.json": "f0769df02426a60087d1a3fab4d5bf216e06248bb70766da7058cae0dac80a33",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/identity-and-frontiers.json": "6eb2f6c21c7510ece7f50e24c07da5ac96631153b337153d77117760d3bf81c9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/record.py": "486a4b06c3ae4d549e6027a037018ae1f34cb0251c77b45a3c7a7d86fa64ba4d",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/association.py": "7fe55231d9e4ef01ffddc2c471db5c5a8336e5cfc9362ba03f307e78857c6da9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/association-controls.json": "3f16d47197d9fc0993182e62b7f6dcc57f2611056b3ae0bf184acad2fff6939b",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/sampler-source-binding.json": "fb344a71b0694a44fc6fddc74628d685527fc28ea0857c0c2933d33dd7bed5b2",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/private-input-copy.json": "0a2e523969477a01b9bc7b7295689126656ee5b1768c58ca0efea4944784e942",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/v2-method-binding.json": "743000f9ec93aaca983d3241637cd0e4ce56381f3f878c1e953077e8e4927355",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/post-close-failure.json": "fda2dffc1312bc7ebace16caed7b5aa2e67c02d5e2de285b31d8c5211e2fe28a",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/reference-readiness.json": "7ab173363396cc612d4cfc895cf31f00d920953d32c9b55b8675f1d20c61ae06",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/terminal-audit-v2.py": "9e34e38102e349287f6abaaeb61020dddd816bb889719f5f0f1625b484ee5d22",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/supplement.py": "3c79f81c6a32d001f95981d9c342877f81e6b3de909d3b468a907c9c1382b3cf",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/retired-message-fields.json": "7aa3fd392c0c089c8fe81f9b8997ad6950edad779b2a1c4f15ff23f47e695cb9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape-initial-failed.py": "97fe25018666ec309e0b1ab877cd4902923d47687a1e1803a83292b6a4250bb2",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape.py": "f7e756752baab10231542debb9db1637153ba0bae5ca9e35b8fd71a758420ab9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape.json": "3669ff5b66c14bf53f43fb1548e92f8a300510f0f32de2531d522b9e1f2dd86f",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-state.py": "9c39ceeef3e33ac1861661ade086c89395bc8190a6c5965edad5f68339879b73",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-state.json": "1dc25483bd337a4950f57b6ff5bb6bb237e08a7649d3a0f85c04cb1414d6224c",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds.py": "b3c6f330014fa7d576f0c0a59912b697193974b4078972ddddbfe50a49b26d2e",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds/result.json": "a641d53a95ceb332b0fea8eb09dac6e46bd788b419352254336638ca1a353410",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/cost-attribution.py": "5ede997b8fe6a668453aac6a46a3b986d27281b5f1e8658b33fcc5c8d31559ae",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs.json": "38abdebdcd4e8ac2cf0a08c028cbf7b35ab0c4ae763b8b233a1d77271704543e",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs-input-hashes-private.json": "58601ef321ec59e313271cc1e0838414bed459e4bc6306dca1b271cc4e2245df",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs-thermal/result.json": "9253325b2a9c5224afaa0d1159c3ab7b87832813ac96c7cd5120764a998fb85b"
+  },
+  "limits": [
+    "Each current empty EOT has raw rank1, unchanged DRY-adjusted bits and truncated probability1 with and without DRY; that does not prove why the model reached that history.",
+    "The older R1057 short EOS was DRY-sensitive; the current two cases do not erase or generalize that distinct observation.",
+    "Selected decisions cover39 actual task terminals, not every emitted decision or neural state.",
+    "HOST reference/C17 reconstruction agreement is pointwise and does not assert identical producer libc/libm or every original probability bit."
+  ],
+  "retired_final_format_followup": {
+    "original_turns": 39,
+    "no_json_object_rejections": 8,
+    "all_eight_have_a_lexically_unclosed_object": true,
+    "one_stops_inside_a_string": 1,
+    "DRY_increases_same_fixed_row_EOS_probability_in_six": 6,
+    "zero_DRY_removes_same_fixed_row_EOS_support_in_three": 3,
+    "allowed8_matches_zero_DRY_EOS_mass_on_all_eight_saved_rows": true,
+    "threshold_variants": {
+      "rows": 39,
+      "variants_per_row": 3,
+      "allowed_lengths": [
+        4,
+        8
+      ],
+      "zero_DRY_control": true,
+      "independent_adjusted_F32_and_retained_FP64_distributions_match": true
+    },
+    "nonempty_no_JSON_replies_are_all_distinct": true,
+    "semantic_loop_freedom_proven": false,
+    "two_empty_and_one_invalid_JSON_stops_remain_supported_in_all_three_pointwise_controls": true,
+    "changed_generation_replayed": false,
+    "policy_or_original_final_bytes_changed": false,
+    "conclusion": "Allowed length8 is a candidate for generation qualification, not a proven fix; restoring a complete answer is not implied by saved-row EOS sensitivity.",
+    "unclosed_array_count": 7
+  },
+  "retired_message_field_inventory": {
+    "requests": 39,
+    "messages": 1521,
+    "user_messages": 780,
+    "assistant_messages": 741,
+    "only_message_fields": [
+      "role",
+      "content"
+    ],
+    "all_content_values_are_strings": true,
+    "explicit_reasoning_fields": 0,
+    "original_harness_interleaved_thinking": false,
+    "input_fields_discarded_by_LIE_proven": false
+  },
+  "retired_response_phase_costs": {
+    "original_turns": 39,
+    "original_task_wall_seconds": 2820.250405,
+    "per_outcome": {
+      "ACCEPTED": {
+        "responses": 28,
+        "output_tokens": 45693,
+        "reasoning_tokens": 31544,
+        "prefill_tokens": 55710,
+        "prefill_calls": 42,
+        "prefill_seconds": 48.050456367,
+        "decode_seconds": 1183.369024726,
+        "cache_restore_seconds": 0.299811522,
+        "cache_capture_seconds": 3.880966056
+      },
+      "EMPTY_FINAL": {
+        "responses": 2,
+        "output_tokens": 14588,
+        "reasoning_tokens": 14588,
+        "prefill_tokens": 6570,
+        "prefill_calls": 4,
+        "prefill_seconds": 5.427742281,
+        "decode_seconds": 385.116764576,
+        "cache_restore_seconds": 0.020817737,
+        "cache_capture_seconds": 0.375019098
+      },
+      "NO_JSON_OBJECT": {
+        "responses": 8,
+        "output_tokens": 24814,
+        "reasoning_tokens": 22423,
+        "prefill_tokens": 12266,
+        "prefill_calls": 10,
+        "prefill_seconds": 10.961050239,
+        "decode_seconds": 650.968590046,
+        "cache_restore_seconds": 0.080837565,
+        "cache_capture_seconds": 1.155076186
+      },
+      "INVALID_JSON": {
+        "responses": 1,
+        "output_tokens": 2980,
+        "reasoning_tokens": 1318,
+        "prefill_tokens": 1735,
+        "prefill_calls": 1,
+        "prefill_seconds": 1.468141305,
+        "decode_seconds": 73.35419214,
+        "cache_restore_seconds": 0.009680676,
+        "cache_capture_seconds": 0.098031691
+      }
+    },
+    "all_turns": {
+      "responses": 39,
+      "output_tokens": 88075,
+      "reasoning_tokens": 69873,
+      "prefill_tokens": 76281,
+      "prefill_calls": 57,
+      "prefill_seconds": 65.907390192,
+      "decode_seconds": 2292.808571488,
+      "cache_restore_seconds": 0.4111475,
+      "cache_capture_seconds": 5.509093031
+    },
+    "rejected_turns": {
+      "responses": 11,
+      "output_tokens": 42382,
+      "reasoning_tokens": 38329,
+      "prefill_tokens": 20571,
+      "prefill_calls": 15,
+      "prefill_seconds": 17.856933825,
+      "decode_seconds": 1109.439546762,
+      "cache_restore_seconds": 0.111335978,
+      "cache_capture_seconds": 1.628126975
+    },
+    "same_row_DRY_sensitive_NO_JSON_turns": {
+      "responses": 6,
+      "output_tokens": 20900,
+      "reasoning_tokens": 19735,
+      "prefill_tokens": 9435,
+      "prefill_calls": 8,
+      "prefill_seconds": 8.522286758,
+      "decode_seconds": 542.058494353,
+      "cache_restore_seconds": 0.059198558,
+      "cache_capture_seconds": 0.882739157
+    },
+    "rejected_share_of_decode_phase_percent": 48.387796546049614,
+    "exact_integer_request_sums_match_native_task_phase_deltas": true,
+    "avoidable_time_or_candidate_speedup_claimed": false,
+    "limits": [
+      "This is observed model phase cost associated with rejected responses, not a counterfactual saving.",
+      "A changed policy can alter the entire later trajectory and generated work.",
+      "Prefill/decode are provider phase clocks; cache clocks are reported separately and not summed into task wall time.",
+      "The native task wall includes original setup, tools, waiting and verification; this is not a per-request complete-wall decomposition."
+    ]
+  }
+}

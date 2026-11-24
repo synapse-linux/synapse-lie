@@ -1,0 +1,133 @@
+{
+  "schema": "synapse-lie.dry-mtp-law-cpu.v1",
+  "passed": true,
+  "synthetic_NOT_INFERENCE": true,
+  "GPU_used": false,
+  "production_algorithms_changed": false,
+  "live_server_changed": false,
+  "synthetic_vocabulary": 10,
+  "compact_input_candidates": 4,
+  "profiles": 2,
+  "new_accept_correction_transitions": 512,
+  "contracts": [
+    "DRY penalty lookup uses global model IDs while compact results retain row positions.",
+    "AR and full-target probability support agree on the controlled DRY fixtures within stated FP64 tolerance.",
+    "A cloned speculative history cannot mutate the committed DRY state.",
+    "A target token absent from proposal support stays reachable in residual correction.",
+    "Quantized proposal and acceptance/residual mass recover the target law.",
+    "The omitted-global-ID negative control changes the unprotected decision."
+  ],
+  "normal_focused_tests": 4,
+  "sanitized_focused_tests": 4,
+  "ASan_UBSan_linkage_verified": true,
+  "LeakSanitizer_not_disabled": true,
+  "commands": {
+    "law-build-thermal": {
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "build/mini-mtp-frontier-r936/core",
+        "--target",
+        "test-sampling-distribution",
+        "test-sampling",
+        "test-dry",
+        "test-request-sampler",
+        "--parallel",
+        "1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 94.375
+      },
+      "elapsed_s": 1.2173391479300335
+    },
+    "law-tests-thermal": {
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "build/mini-mtp-frontier-r936/core",
+        "--output-on-failure",
+        "-R",
+        "^(c17-sampling-distribution-contract|c17-dense-sampling-contract|c17-dry-penalties|c17-request-sampler.*)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 72.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 86.5
+      },
+      "elapsed_s": 1.1776244100183249
+    },
+    "law-asan-build-thermal": {
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "build/mini-mtp-frontier-r936-asan/core",
+        "--target",
+        "test-sampling-distribution",
+        "test-sampling",
+        "test-dry",
+        "test-request-sampler",
+        "--parallel",
+        "1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 72.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 85.5
+      },
+      "elapsed_s": 1.1813890960766003
+    },
+    "law-asan-tests-thermal": {
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "build/mini-mtp-frontier-r936-asan/core",
+        "--output-on-failure",
+        "-R",
+        "^(c17-sampling-distribution-contract|c17-dense-sampling-contract|c17-dry-penalties|c17-request-sampler.*)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 82.75
+      },
+      "elapsed_s": 1.1778419259935617
+    }
+  },
+  "source_sha256": {
+    "tests/test_sampling_distribution.c": "69b0b106941bf2eb4c9416a7ec08e3d480b0c02ea84625e43fbab8b30d4a77c3",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "src/request_sampler.c": "d40c27093cd56a685f893299f98bab88bf756678615b11e8b2201cc3bf9dc759",
+    "adapters/gufo_selected_request_sampler.hpp": "e969ebc5d49967602c5a7541e062cdde8280ccafa0d7e05824f7c20fe3042166",
+    "adapters/gufo_distribution.hpp": "e4f43e531e289346dda664749c055383c91afa7fc4ad8efd36b1597364d249d5"
+  },
+  "qualified_serving_source_manifest_sha256": "3a33659b6e382d7a6130dde1dd13656f4b73000b5f3ad85d6e7c59ddf0f68768",
+  "qualified_sampling_source_hashes_match": true,
+  "test_binary_sha256": {
+    "normal": "fcc8a525166d2470b0e8460668f6c9426934ef18acc0fda08359ac278edc8c13",
+    "asan_ubsan": "560b0bf511a18493a28ae1d0752e971c3adcc14b564ca5035fd9c8ff898b7329"
+  },
+  "limits": [
+    "CPU invariants only; no original-model quality or GPU/state/cache equivalence claim.",
+    "No complete scope of stochastic model correctness is inferred from these fixed fixtures."
+  ]
+}

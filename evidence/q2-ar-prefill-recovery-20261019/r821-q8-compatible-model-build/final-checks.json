@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "analysis_sha256": "166ec429966d27e8e9c5a524733c171ceb5dab8ccc2beb4a4f1e224457fd3250",
+  "latest_release": {
+    "label": "lie-q8-compatible-model-build-20261106-r821",
+    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
+    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
+    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
+    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
+    "released_at": "2026-11-06T20:13:08.062155+00:00",
+    "artifact_hashes_verified": 7735,
+    "external_retirement_passed": true,
+    "actual_GPU_qualification": false,
+    "model_inference": false,
+    "model_performance_measured": false,
+    "normal_artifact_promoted": false,
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+  },
+  "latest_operator_scope_retained": "R814",
+  "goal_achieved": false,
+  "new_model_performance": false
+}

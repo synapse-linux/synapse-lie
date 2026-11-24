@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.mailman-native-verifier-package-error-join.v1",
+  "date": "2026-11-13",
+  "classification": "SAME-PACKAGE-DEPENDENCY-ERROR-OBSERVED-IN-AGENT-FEEDBACK-BEFORE-VERIFIER",
+  "original_task": "mailman",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "original_receipt_sha256": "0071da78aa27c5a432726add87680235e1bbe308e03e373f5efc729f2ea82b6b",
+  "native_trajectory_sha256": "25a5e0a86da623a5d5c91661df1bb814226853fb110c45bacc0debe4b2446c4b",
+  "original_result": "FAIL",
+  "original_reward": 0.0,
+  "original_exception_type": null,
+  "native_package_error_turns": [
+    {
+      "native_turn_ordinal": 46,
+      "failed_package_hashes": [
+        "909979b789fd007a76442b7a98e7d7e2416ac8cab88e6d203e4e7282e68593d7"
+      ],
+      "dependency_hashes": [
+        "2d1ad930161ae624a65f9f88c0de64b52f58713a2b18d07b03247cc2a4ce4ac7"
+      ]
+    },
+    {
+      "native_turn_ordinal": 47,
+      "failed_package_hashes": [
+        "909979b789fd007a76442b7a98e7d7e2416ac8cab88e6d203e4e7282e68593d7"
+      ],
+      "dependency_hashes": [
+        "2d1ad930161ae624a65f9f88c0de64b52f58713a2b18d07b03247cc2a4ce4ac7"
+      ]
+    }
+  ],
+  "native_failed_package_count": 1,
+  "native_dependency_count": 1,
+  "verifier_failed_package_count": 2,
+  "verifier_dependency_count": 2,
+  "shared_failed_package_count": 1,
+  "shared_dependency_count": 1,
+  "shared_failed_package_hashes": [
+    "909979b789fd007a76442b7a98e7d7e2416ac8cab88e6d203e4e7282e68593d7"
+  ],
+  "shared_dependency_hashes": [
+    "2d1ad930161ae624a65f9f88c0de64b52f58713a2b18d07b03247cc2a4ce4ac7"
+  ],
+  "verifier_file_inventory": [
+    {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 1077,
+      "sha256": "53a00850f9b6405760332da8a78c45006615919ed1d220734a09607e1b56b292"
+    }
+  ],
+  "verifier_files_unchanged_from_R982": true,
+  "prior_bootstrap_proof_sha256": "309636854098ecc1763680601d40f3635857884d98f718536ed5d2bafdc7c4e9",
+  "projection_reader_sha256": "d0cda94db0e327a9be80287c6684604ee28582cd3738589b2a703c4f014fb631",
+  "private_projection_sha256": "e56a17adc0ecb1590a2d103ed9610838bfaa7fee122e502fe01cc9fd8bef9e91",
+  "actual_projection_exit_code": 0,
+  "raw_native_text_exported": false,
+  "raw_verifier_exported": false,
+  "commands_executed": false,
+  "container_exec": false,
+  "filesystem_mutation": false,
+  "clean_package_state_before_agent_proven": false,
+  "agent_package_mutation_cause_proven": false,
+  "original_artifact_assertions_evaluated": false,
+  "task_retried": false,
+  "original_benchmark_modified": false,
+  "dependencies_installed": false,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "production_code_changed": false,
+  "active_suite_changed": false,
+  "post_suite_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "The same package subject and dependency are identified by normalized SHA256 fingerprints, not by task solution text. This projection exports no raw native or verifier output.",
+    "Two native feedback turns already report dpkg configuration/dependency failure; the same package/dependency appears in the later original APT verifier diagnostics.",
+    "This establishes that the observed package inconsistency predates verification. It does not establish a clean baseline, successful execution of any recorded command, the originating package mutation, or an image/setup/agent causal attribution.",
+    "The original mailman FAIL/reward0 and absence of artifact assertion results are preserved. No harness repair, dependency install, rescore or task retry is performed.",
+    "No numerical GPU, sampling, MTP, template or general generation cause is established. The original full suite and its qualified independent-state handoff continue."
+  ],
+  "package_dependency_error_visible_before_verifier": true
+}

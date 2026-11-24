@@ -1,0 +1,83 @@
+{
+  "schema": "synapse-lie.prefix-restore-first-forward-cpu.v1",
+  "date": "2026-11-12",
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "passed": true,
+  "previous_source_qualification": "mini-mtp-independent-prefix-r949-2026-11-12.json",
+  "method_extension": "After the restored singleton arm emits a real seed and performs its target forward, rebuild the complete prefix on a fresh sequence and force only that confirmed seed. Compare actual resulting full-vocabulary rows, not only cached logits stored in the snapshot.",
+  "independently_rebuilt_prefix_inherits_no_snapshot": true,
+  "existing_restored_state_causal_rows_retained": true,
+  "natural_terminal_control": "When the singleton arm emits no seed and stops naturally, do not force continuation; report restored_state_first_forward_checked=false and omit after_confirmed_seed.",
+  "negative_control": "A deliberate independent-sequence row mutation is detectable only before any restore into that sequence. The contract checks before/after warmup and after the confirmed seed.",
+  "contracts_per_mode": 19,
+  "normal_CTest_passed": true,
+  "sanitized_CTest_passed": true,
+  "ASan": true,
+  "UBSan": true,
+  "LeakSanitizer_disabled": false,
+  "commands": {
+    "build-normal": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 1.1289689369732514,
+      "peak_c": 88.375,
+      "proof_sha256": "55f0711bd01195167a8ae505912bcf939211c9831328c8f0a1b617ad4227b2af"
+    },
+    "build-sanitized": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 1.1242422768846154,
+      "peak_c": 88.375,
+      "proof_sha256": "ff96fcd542a8afe2c6f82f90ffe59a8c95cda78b424f761ee2caf40d1ff2d4fd"
+    },
+    "test-normal": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 2.2598290919559076,
+      "peak_c": 84.375,
+      "proof_sha256": "64d80fd0b966b17440ae8742e9906c96da7293420a613ac8bdba9fffe56f655d"
+    },
+    "test-sanitized-native": {
+      "actual_exit_code": 0,
+      "elapsed_seconds": 2.224977441946976,
+      "peak_c": 85.125,
+      "proof_sha256": "507832d5d89ae2d63cc3cb30677771e43e948416dbb451abbdb229a10ed3bc95"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "00646f41b66862ddbf9e9f45377bcf4827da4fbb9d773539348f44c8569cb62e",
+    "tests/mtp-frontier/observer.c": "d41d94ab7652c8774594f586b5b4cbae84c4518f0608fb09cbb80ef0c08e5823",
+    "tests/mtp-frontier/contract.py": "5d289e02dfc5fdd00c4b3327214fa0ebbaed0b327b4b6d24a90a41af333c973b"
+  },
+  "binary_sha256": {
+    "normal": "385e91bb4dcdb7a1a71fddaa65fdf8f2b4c59a1f8ae80d786779b27c4cc5aa17",
+    "sanitized": "d7ae1f6e82696a66471a4c6428fbe0cfb9c2aa800f3c03c2d51bc155c6dad4cb"
+  },
+  "real_provider_link_preparation": {
+    "local_matching_qualified_inputs": 41,
+    "known_qualified_inputs": 78,
+    "missing_qualified_inputs": 37,
+    "system_input_without_historical_pin": [
+      "/usr/lib/libuv.so"
+    ],
+    "matching_provider_archives_sha256": {
+      "liblie_gufo.a": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884",
+      "libgufo_qwen38_flash_next.a": "bceafe8b34602910196e53fe97f425280f3c56754a99f03ee5dc9dc1db558265",
+      "libgufo_qwen38_flash_next_mmq.a": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608",
+      "libgufo_core.a": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654"
+    },
+    "interface_headers_match": true,
+    "real_provider_binary_linked": false,
+    "new_GPU_scope_admitted": false,
+    "local_map_sha256": "e422ed0e3d1dea11b032b7ba6d4d61f192f9ed04710a85cef7bbbc4dcec391f8",
+    "remaining": "Use exact qualified archives and pin target system dependencies before any original-weight attempt; defer additional target-host work until R945 release."
+  },
+  "production_runtime_changed": false,
+  "numerical_kernel_changed": false,
+  "EOS_policy_changed": false,
+  "active_R945_changed": false,
+  "original_benchmark_modified": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "original_weight_comparison_executed": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "future_grant": false
+}

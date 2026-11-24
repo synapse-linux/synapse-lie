@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_started": false,
+  "preparation_sha256": "f66f140884b29e390c57a9fd443c26fb241782a3557b799f4d785bacff3aedd2",
+  "source_sha256": "e253e9ec5fc0539ea7a79c422b809fa025b5f37848f97edda3f57931d28273f0",
+  "previous_CURRENT_sha256": "84880e176a89f512608e4df13c4e106ffca6dafd138ff399211e420e71eb7d66",
+  "updated_CURRENT_sha256": "5f6e89aa18d477c75fa18cc1bb41a58581d07da300352eb8fc31fad8f57b4db6",
+  "selected_rates_release_and_R843_inputs_preserved": true,
+  "future_grant": false
+}

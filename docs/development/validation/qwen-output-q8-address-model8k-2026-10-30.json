@@ -1,0 +1,262 @@
+{
+  "passed": true,
+  "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+  "private_shared_model_functional_gate_passed": true,
+  "composition_matched_model_gate_passed": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1605.5883402188845,
+      "candidate_tps": 1608.6603439252387,
+      "delta_percent": 0.19133196407838948
+    },
+    "AR": {
+      "control_tps": 27.742682939183364,
+      "candidate_tps": 27.73306104176233,
+      "delta_percent": -0.034682649266937204
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": -0.0073555108883738285,
+      "b": 0.39026391672967176
+    },
+    "AR": {
+      "a": 0.20321109781435975,
+      "b": -0.2719870473281927
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1700.1360114205077,
+        "AR": 27.7529018755365
+      },
+      "candidate": {
+        "PP": 1705.00913777086,
+        "AR": 27.740804784397998
+      },
+      "PP_delta_percent": 0.28663155874693036,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.04358856307262737,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1594.7136500828492,
+        "AR": 27.733169852768125
+      },
+      "candidate": {
+        "PP": 1598.4405401797123,
+        "AR": 27.72454440231275
+      },
+      "PP_delta_percent": 0.23370277771621595,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.0311015671889181,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1570.1818209405094,
+        "AR": 27.759417432216974
+      },
+      "candidate": {
+        "PP": 1570.8941220955282,
+        "AR": 27.7530193321182
+      },
+      "PP_delta_percent": 0.045364246708201605,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.023048394709279663,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1564.5299056954161,
+        "AR": 27.72527064580154
+      },
+      "candidate": {
+        "PP": 1567.7813575915673,
+        "AR": 27.71390801547591
+      },
+      "PP_delta_percent": 0.20782293034571353,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.04098293744646542,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1607.7901224814045,
+      "AR": 27.7111865711534
+    },
+    "candidate-a": {
+      "PP": 1607.6718613038831,
+      "AR": 27.767498777602032
+    },
+    "candidate-b": {
+      "PP": 1609.6500428383738,
+      "AR": 27.698708620673937
+    },
+    "control-b": {
+      "PP": 1603.3925801545101,
+      "AR": 27.774250985847868
+    }
+  },
+  "all_candidate_whole_curve_PP_samples_above_all_controls": false,
+  "all_cell_PP_noninferiority_proven": false,
+  "all_samples_preserved": true,
+  "excluded_samples": 0,
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "ordinary_AR_dispatch_changed": false,
+  "profile_operator_delta_ns": -8092593,
+  "profile_span_delta_ns": -1845552,
+  "profile_kernel_delta_ns": -3465077,
+  "profile_timing_is_not_throughput": true,
+  "causal_resource_explanation_established": false,
+  "CPU_peak_C": 85.375,
+  "GPU_peak_C": 77.0,
+  "selected_normal_changed": false,
+  "selection_decision_pending": true,
+  "quality_assessed": false,
+  "future_grant": false,
+  "schema": "lie.qwen.output-q8-address.model8k.v1",
+  "label": "lie-output-q8-address-model8k-20261030-r600",
+  "decision": {
+    "small_PP_positive_retained": true,
+    "arbitrary_gain_floor": null,
+    "all_four_context_PP_means_positive": true,
+    "favorable_PP_pairs": 7,
+    "PP_pairs": 8,
+    "PP_whole_curve_order_pairs": {
+      "a": -0.0073555108883738285,
+      "b": 0.39026391672967176
+    },
+    "ordinary_AR_dispatch_changed": false,
+    "all_full_output_IDs_equal": true,
+    "ordinary_AR_pair_changes": {
+      "a": 0.20321109781435975,
+      "b": -0.2719870473281927
+    },
+    "strict_AR_noninferiority_proven": false,
+    "causal_AR_regression_established": false,
+    "unchanged_2K_to_8K_retry_planned": false,
+    "context_cutoff_fitted_post_hoc": false,
+    "normal_default_promoted": false,
+    "selected_normal": "R584",
+    "reason": "Retain measured +0.191332% PP, all context means positive and7/8 favorable pairs; whole-curve AB pair is -0.007356%. AR mean is -0.034683% with opposite pair signs. Long-context and normal-delivery/AR acceptance remain open.",
+    "next": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry."
+  },
+  "actual_GPU_launch_verified": true,
+  "actual_buffer32_calls": 144,
+  "operator_numerical_lineage": "R598; exact complete27-function module reused by R599",
+  "source_sha256": {
+    "cmake/qwen-matrix.cmake": "0028612681e31c573551356b6a6e37228edbd0cecea0cc219997093ecb0e8e4e",
+    "include/lie/qwen_output_q8_address.h": "6aa6303c57c35772d71377d524dce2fb8c623f5eaa2bf3408b9aed7b5956e6bc",
+    "src/models/qwen_output_q8_address.c": "77a83030fad9e99df8956e276a0e4ec4373561badb5d4222639d2af5ede0aea7",
+    "tools/qualification/output-q8-address.h": "9c87d749c6c7b0269078a6d2a8c426e5ce6d68158e4511c68959c305f20e0d72",
+    "tools/qualification/output-q8-model-entry.cpp": "0f85b7948ef949f180f58425179d538cdeceab7b60a6ead5c6daac99043d185e",
+    "tools/qualification/output_q8_address_model/CMakeLists.txt": "95dcab906bd19a2e0be903d01ecd00961bceca609693bac0738df32f9c2c7e19",
+    "tools/qualification/test-output-q8-model-entry.cpp": "3e0c76a2e27fda445bbd4805ce645ac128b0778e598862c6f4df67d26f4e4bab"
+  },
+  "source_commit": "139950c18bbd6891ac32539a01d47248b4bb630d",
+  "private_products_same_binary": true,
+  "private_products_same_executable_path": true,
+  "admission": {
+    "at": "2026-10-30T05:12:46.266531+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 166795,
+    "supervisor_start_ticks": 73833413
+  },
+  "released_at": "2026-10-30T05:17:00.087568+00:00",
+  "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+  "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+  "artifact_hashes_verified": 148,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 256.6071167210466,
+    "identity": {
+      "pid": 3117880,
+      "start_ticks": 35864342
+    },
+    "heartbeats": 13,
+    "future_grant": false
+  },
+  "method_negative_controls": 205,
+  "invalid_fresh_states_rejected": 21,
+  "preflight_actual_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "command_actual_exits": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "frozen_review_actual_exit_code": 0,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "normal_default_changed": false,
+  "no_model_payload_hash": true,
+  "no_new_precision_narrowing": true,
+  "task_quality_assessed": false,
+  "ordinary_AR_noninferiority_proven": false,
+  "reference_frontier_IDs_reused": true,
+  "reference_timings_reused": false,
+  "initial_local_prepare_exit_code": 1,
+  "initial_local_method_exit_code": 1,
+  "initial_errors": "Local else300 syntax typo before execution; malformed depth-refusal fixture became a no-op after16K-to8K adaptation. Both corrected before SSH/admission; raw sources and actual exits retained."
+}

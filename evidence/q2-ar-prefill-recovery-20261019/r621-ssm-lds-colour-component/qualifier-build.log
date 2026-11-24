@@ -1,0 +1,21 @@
+[1/13] Building HIP object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[2/13] Building C object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[3/13] Building C object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[4/13] Building C object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_operand.c.o
+[5/13] Building C object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[6/13] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[7/13] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[8/13] Building HIP object CMakeFiles/lie-ssm-lds-colour-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:504:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  504 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:504:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  504 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[9/13] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[10/13] Linking HIP executable lie-ssm-lds-colour-qualify
+[11/13] Linking C executable ssm-tap-cache-graph-normal
+[12/13] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[13/13] Linking C executable ssm-tap-cache-graph-sanitized

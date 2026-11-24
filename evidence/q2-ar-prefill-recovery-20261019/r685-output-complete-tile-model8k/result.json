@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "decision": "RETAIN_NORMAL_MODEL_PP_REGRESSION",
+  "normal_promotion": false,
+  "retain_for_unchanged_full_context_retry": false,
+  "isolated_component_positive_retained": true,
+  "model_counterevidence_retained": true,
+  "selected_normal_build": "build/ssm-grid4-normal-r654",
+  "selected_normal_changed": false,
+  "actual_model_test": true,
+  "same_binary_OFF_ON": true,
+  "actual_target_launches_per_profile": 144,
+  "actual_private_launches_OFF_ON": [
+    0,
+    144
+  ],
+  "native_AR_dispatch_unchanged": true,
+  "all_other_prefill_counts_and_geometry_equal": true,
+  "all_normalized_prefill_sequences_equal": true,
+  "loaded_selected_complete_images_verified": true,
+  "complete_runtime_module_census_claimed": false,
+  "shared_C17_model_entry_verified": true,
+  "shared_bench_server_captured_fatbin": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1617.5795292280775,
+      "candidate_tps": 1614.7671600050223,
+      "delta_percent": -0.17386280997245818
+    },
+    "AR": {
+      "control_tps": 27.774431712939478,
+      "candidate_tps": 27.7596278208945,
+      "delta_percent": -0.0533004318431507
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1714.7018675011027,
+        "AR": 27.757979107022145
+      },
+      "candidate": {
+        "PP": 1712.7959827393888,
+        "AR": 27.72876279373663
+      },
+      "PP_delta_percent": -0.11114962885596658,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.10525374766249262,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1608.036470047292,
+        "AR": 27.783517687929233
+      },
+      "candidate": {
+        "PP": 1605.2219991025477,
+        "AR": 27.766683803537205
+      },
+      "PP_delta_percent": -0.17502531796815823,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.060589463800475585,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1579.6469652473684,
+        "AR": 27.77683834436879
+      },
+      "candidate": {
+        "PP": 1575.348342989018,
+        "AR": 27.77314516231756
+      },
+      "PP_delta_percent": -0.27212550354105414,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.013295905046650791,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1575.5240250219986,
+        "AR": 27.77940553459173
+      },
+      "candidate": {
+        "PP": 1573.4413342440782,
+        "AR": 27.769966100777154
+      },
+      "PP_delta_percent": -0.13219035348517316,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.03397997053184998,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "order_pair_delta_percent": {
+    "PP": {
+      "a": -0.11462977120491047,
+      "b": -0.23301331207761233
+    },
+    "AR": {
+      "a": 0.07546207338091637,
+      "b": -0.18180573813104672
+    }
+  },
+  "context_order_sign_counts": {
+    "PP": {
+      "both_positive": 0,
+      "both_negative": 4,
+      "opposed": 0,
+      "includes_tie": 0
+    },
+    "AR": {
+      "both_positive": 0,
+      "both_negative": 0,
+      "opposed": 4,
+      "includes_tie": 0
+    }
+  },
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "all24_unprofiled_samples_preserved": true,
+  "excluded_samples": 0,
+  "minimum_gain_threshold": null,
+  "post_hoc_context_fitting": false,
+  "quality_assessed": false,
+  "full_context_tested": false,
+  "MTP_optimization_paused": true,
+  "signed_profile_target_delta_ns": 7155984,
+  "signed_other_kernel_delta_ns": 8702420,
+  "signed_profile_interval_deltas_ns": {
+    "kernel_ns": 15858404,
+    "union_ns": 15858404,
+    "span_ns": 16764236,
+    "gap_ns": 905832,
+    "overlap_ns": 0
+  },
+  "signed_profile_closure_residual_ns": 0,
+  "regression_not_confined_to_first_dispatch": true,
+  "ordinal_pairing_is_not_observed_tensor_identity": true,
+  "hardware_cache_or_bandwidth_cause_proven": false,
+  "synthetic_event_and_model_kernel_intervals_have_different_timing_scope": true,
+  "artifact_hashes_verified": 147,
+  "exact_CPU_replay": true,
+  "external_retirement_passed": true,
+  "plan_sha256": "b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc",
+  "strong_sha256": "5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c",
+  "release_sha256": "01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6",
+  "released_at": "2026-10-31T20:38:58.881961+00:00",
+  "CPU_peak_C": 78.125,
+  "GPU_peak_C": 79.0,
+  "driver_elapsed_s": 265.4306229010108,
+  "waived_leases": [],
+  "waived_ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Keep normal R654. Reconcile actual producer/operand/stream conditions with the isolated fixture before another trial of this exact leaf; no cold-start-only explanation, fitted context cutoff or unchanged full-context retry. The larger current Q8/SSM/Q2 families remain open."
+}

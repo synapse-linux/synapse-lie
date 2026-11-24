@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "model_inference": false,
+  "CPU_CTests": 14,
+  "source_delta": "HIP function lookup uses saved handle address instead of stored launch stub",
+  "actual_linked_interceptor_passed": true,
+  "actual_old_key_mutant_rejected": true,
+  "all_other_archive_members_exact": true,
+  "all38_GPU_images_and_same_fatbin_exact": true,
+  "numerical_GPU_objects_recompiled": false,
+  "normal_default_changed": false,
+  "model_GPU_fix_verified": false,
+  "source_sha256": {
+    "include/lie/hip_qwen_ssm_group8_model.h": "4a4c2f79f460b5da504877e1dcfceca6df1c1cf9ac0295a16e3f368cf581cede",
+    "src/models/qwen_ssm_group8_submit.c": "fe1b1cf6b938d4ba36b81e8a926915643e3e7454a44415b56fd904c25b2c8d09",
+    "kernels/hip/qwen_flash/ssm_group8_residency.hip": "e36b711f257337d4ca9cbe0a4187af65645982018c24aac210c797625eb4368c",
+    "cmake/qwen-ssm-group8-model.cmake": "bfe933e1f4740dc02fa7237d571435d275bcc495e19abd0f66e4b5c6ba1b8687",
+    "cmake/gufo-runtime/CMakeLists.txt": "c34602c589aa5dc81ab1a01600da87140ae40330d892c66d71be325b848dbda6",
+    "tests/test_qwen_ssm_group8_model.c": "915532ebe9d8eb14ad00ef1b8d0877c25c1d029e343767d1a17758e8c19cbe5f",
+    "tests/test_qwen_ssm_group8_residency.cpp": "84e9bc48a088ae20bb666acef4e6ebc93f71f64da923678e3f2c0c1e5a5d5c65",
+    "tools/qualification/ssm_group8_model/CMakeLists.txt": "438e6d07fc33e37b7c10021ee0748042e2f621845cdbeb460134c58d374133bf",
+    "tools/qualification/test-ssm-group8-linked-residency.cpp": "70771d80ac81a7d591b00e40c565b0088b3698b59e83eee70999b1f820f6a237"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/ssm-group8-model-r700/synapse-lie-bench",
+      "sha256": "c9dee666b9768944b2444433f54379c71733924fcf6234ebecad78a65c7540b3"
+    },
+    "server": {
+      "path": "build/ssm-group8-model-r700/synapse-lie-server",
+      "sha256": "42ea52bb557d6909915e56352233d29f9864841d48a435efc32deb6602ecd795"
+    },
+    "captured": {
+      "path": "build/ssm-group8-model-r700/synapse-lie-bench-captured",
+      "sha256": "ee8e61fe45cc963911c682a86a08e32a890adf8d62942e92f423f860c7e74eb0"
+    }
+  },
+  "shared_fatbin_sha256": "bb7aeaf064f08ff639203509693bd14690df18017aff22cf2fa2b7ca9de21871",
+  "predecessor_failure_strong_sha256": "e7a74ffb774055d1162375278ed399e7a47700090e7e624e6bf333f8b34e9ed7",
+  "predecessor_failure_release_sha256": "5e303560b6c1c7ecd7c5cdca4baf1b5a1d55183a1c77d7bab1c2b25eef0ad787",
+  "schema": "lie.ssm-group8-host-fix.v1",
+  "actual_old_key_mutant_exit": -6,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-HOST-FIX-R700.md",
+  "build_receipt_sha256": "a2925e76c5ab99f03c283c88e4f5e0840a93c21763feef72dd7b03f1eab0d980",
+  "normal_selected": "R654",
+  "new_model_PP_TG": false
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-cc"
+	tests="1"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="40"
+	timestamp="2026-10-31T02:18:11"
+	>
+	<testcase name="attention_wave_source_recipe" classname="attention_wave_source_recipe" time="40.3218" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference;source-contract"/>
+		</properties>
+		<system-out>-- Attention shared provider composition PASS; 8 invalid envelopes refused; CPU only
+</system-out>
+	</testcase>
+</testsuite>

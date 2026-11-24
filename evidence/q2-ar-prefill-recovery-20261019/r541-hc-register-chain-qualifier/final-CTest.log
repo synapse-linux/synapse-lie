@@ -1,0 +1,29 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541
+    Start 1: hc-register-chain-normal
+1/5 Test #1: hc-register-chain-normal .........   Passed    0.00 sec
+    Start 2: hc-register-chain-sanitized
+2/5 Test #2: hc-register-chain-sanitized ......   Passed    0.01 sec
+    Start 3: hc-register-chain-reader
+3/5 Test #3: hc-register-chain-reader .........***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_register_chain/../test-hc-register-chain-review.py", line 7, in <module>
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_register_chain/../review-hc-register-chain.py", line 6, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+    Start 4: hc-mix-parallel-reader
+4/5 Test #4: hc-mix-parallel-reader ...........   Passed    0.02 sec
+    Start 5: hc-q8-register-even-reader
+5/5 Test #5: hc-q8-register-even-reader .......   Passed    0.10 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =   0.16 sec
+
+The following tests FAILED:
+	  3 - hc-register-chain-reader (Failed)
+Errors while running CTest

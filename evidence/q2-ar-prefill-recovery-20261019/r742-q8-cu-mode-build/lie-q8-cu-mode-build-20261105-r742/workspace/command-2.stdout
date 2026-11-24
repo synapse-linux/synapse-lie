@@ -1,0 +1,21 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-build-20261105-r742/workspace/client-build
+    Start 1: q8-subwave-reader
+1/8 Test #1: q8-subwave-reader ................   Passed    0.05 sec
+    Start 2: q8-original-array-reader
+2/8 Test #2: q8-original-array-reader .........   Passed    1.35 sec
+    Start 3: q8-cu-mode-reader
+3/8 Test #3: q8-cu-mode-reader ................   Passed    0.05 sec
+    Start 4: q8-subwave-client-CLI
+4/8 Test #4: q8-subwave-client-CLI ............   Passed    0.04 sec
+    Start 5: q8-subwave-graph-normal
+5/8 Test #5: q8-subwave-graph-normal ..........   Passed    0.00 sec
+    Start 6: q8-subwave-graph-sanitized
+6/8 Test #6: q8-subwave-graph-sanitized .......   Passed    0.01 sec
+    Start 7: q8-cu-mode-entry-normal
+7/8 Test #7: q8-cu-mode-entry-normal ..........   Passed    0.00 sec
+    Start 8: q8-cu-mode-entry-sanitized
+8/8 Test #8: q8-cu-mode-entry-sanitized .......   Passed    0.00 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   1.50 sec

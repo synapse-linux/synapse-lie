@@ -1,0 +1,254 @@
+[
+  {
+    "label": "compile-automatic-normal",
+    "argv": [
+      "/usr/bin/cc",
+      "-O2",
+      "-g",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "tests/test_qwen_q8_cu_automatic.c",
+      "src/models/qwen_q8_cu_submit.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-unset-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-0-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-1-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-normal-invalid-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-normal",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-matrix-normal",
+    "argv": [
+      "/usr/bin/cc",
+      "-O2",
+      "-g",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "tests/test_qwen_matrix.c",
+      "src/models/qwen_matrix.c",
+      "src/models/qwen_dense.c",
+      "src/models/qwen_kernel_plan.c",
+      "src/models/qwen_q8_planar.c",
+      "src/gguf.c",
+      "src/gguf_geometry.c",
+      "src/file_mapping.c",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/matrix-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "matrix-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/matrix-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-automatic-sanitized",
+    "argv": [
+      "/usr/bin/cc",
+      "-O2",
+      "-g",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tests/test_qwen_q8_cu_automatic.c",
+      "src/models/qwen_q8_cu_submit.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-unset-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-0-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-1-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "automatic-sanitized-invalid-failed",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/automatic-sanitized",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-matrix-sanitized",
+    "argv": [
+      "/usr/bin/cc",
+      "-O2",
+      "-g",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "tests/test_qwen_matrix.c",
+      "src/models/qwen_matrix.c",
+      "src/models/qwen_dense.c",
+      "src/models/qwen_kernel_plan.c",
+      "src/models/qwen_q8_planar.c",
+      "src/gguf.c",
+      "src/gguf_geometry.c",
+      "src/file_mapping.c",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/matrix-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "matrix-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r751-q8-cu-normal-preparation/host-build/matrix-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

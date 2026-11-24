@@ -1,0 +1,24 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:11:24: error: unknown type name '__half'
+   11 |     const void*, const __half*, const std::int32_t*, const std::int32_t*,
+      |                        ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:12:69: error: unknown type name '__half'
+   12 |     const std::int32_t*, const std::int32_t*, const float*, float*, __half*,
+      |                                                                     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:15:24: error: unknown type name '__half'
+   15 |     const void*, const __half*, const std::int32_t*, const std::int32_t*,
+      |                        ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:16:69: error: unknown type name '__half'
+   16 |     const std::int32_t*, const std::int32_t*, const float*, float*, __half*,
+      |                                                                     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:14:33: error: explicit instantiation of 'RoutedIq2FeatureHeaderReuseKernel' does not refer to a function template, variable template, member function, member class, or static data member
+   14 | extern template __global__ void RoutedIq2FeatureHeaderReuseKernel<128>(
+      |                                 ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:21:46: error: reinterpret_cast cannot resolve overloaded function 'RoutedIq2FeatureHeaderReuseKernel' to type 'const void *'
+   21 |     return hipFuncGetAttributes(&attributes, reinterpret_cast<const void*>(
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |         lie::qwen_hip::routed::RoutedIq2FeatureHeaderReuseKernel<128>)) == hipSuccess;
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip:10:17: note: candidate function template
+   10 | __global__ void RoutedIq2FeatureHeaderReuseKernel(
+      |                 ^
+6 errors generated when compiling for host.

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "exact_numerical_source_body_preserved": true,
+  "unique_CTests_passed": 27,
+  "whole_shared_product_fatbin": "8388bc1da85e9c98e268d1373b701f4578f97987e0d1301c5a2b0fdb21de80cc",
+  "all_qualified_function_metadata_tables_verified": true,
+  "initial_failures_preserved": true,
+  "selected_normal_R584_unchanged": true,
+  "model_GPU_gate_pending": true,
+  "archive_stream_verified_files": 7,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

@@ -1,0 +1,131 @@
+{
+  "task": "regex-log",
+  "original_turn": 5,
+  "original_task_attempts_added": 0,
+  "backend": "Independent reference",
+  "prompt_tokens": 13305,
+  "singleton_forced_tokens": 255,
+  "position_zero_based": 13559,
+  "case_sha256": "0a49d5a0355b0011dd0ea2d4e2180dd7dc235286e704950e53f1ba70176eda3d",
+  "capture": {
+    "residual": "l_last-47",
+    "mixed": "result_norm",
+    "raw_activations_or_logits_written": false
+  },
+  "plan_sha256": "1b1b1e72c30bde7a782efa4755272434c4b39ea6342c2f25b0192e3f855953be",
+  "reference_binary_sha256": "c0ea5ab14fbe0795711e52d86fe634ae5eae8364da4b57e365f154bf0f0ad843",
+  "model_runs": {
+    "auto-a": {
+      "head_residual": {
+        "elements": 10240,
+        "sha256": "9b036fdfb8223ada4c8ef03389f05730f3efeec9897497fa3988445ff785766a",
+        "mean": 0.011878498142065297,
+        "rms": 0.7355639937021369
+      },
+      "head_mixed": {
+        "elements": 2560,
+        "sha256": "81128b3f9a86e97423ea916a6f910d2083dd0d94fea5f61e15d6f810d871e892",
+        "mean": 0.03069944432745615,
+        "rms": 2.283017005496257
+      },
+      "logits_sha256": "1114a66afbc6aacef159ced5146a91b860373480a7aa9e42d7e81e2c7e9630d9",
+      "apostrophe_margin": 0.9062690734863281,
+      "apostrophe_rank": 1,
+      "combined_rank": 2,
+      "head_trace_position": 13559
+    },
+    "f32-a": {
+      "head_residual": {
+        "elements": 10240,
+        "sha256": "0725119915de29f954fd653540afa7fff0f4ba14dd96e7806aecd07334d92200",
+        "mean": 0.012332756216768815,
+        "rms": 0.7354086944723037
+      },
+      "head_mixed": {
+        "elements": 2560,
+        "sha256": "2f42495c13abd83fa6411e613bb5310298a159bba2f2f5e814a6ccf3d0cfc8ad",
+        "mean": 0.033177958847227275,
+        "rms": 2.310955706115527
+      },
+      "logits_sha256": "d7f6895aa1cfcd1358ba1b3a444233d3694f794f0d1f46c7072054d1b3baf34f",
+      "apostrophe_margin": 1.4622230529785156,
+      "apostrophe_rank": 1,
+      "combined_rank": 2,
+      "head_trace_position": 13559
+    },
+    "f32-b": {
+      "head_residual": {
+        "elements": 10240,
+        "sha256": "baf0d91785d2bb5871a38ce1a4554410cf78ac41c6888ae340873741abdc6a93",
+        "mean": 0.012432272187258953,
+        "rms": 0.7368933835237623
+      },
+      "head_mixed": {
+        "elements": 2560,
+        "sha256": "3d725d94207792bd624abfc7ad7f604a4c06243fd54293cd7b5ce04b8d54c51d",
+        "mean": 0.032367888966109606,
+        "rms": 2.307491495454815
+      },
+      "logits_sha256": "0ec5eb126259ffd5791c0223977811f95b2880c51823b370b246ed938617f2ec",
+      "apostrophe_margin": 1.5425987243652344,
+      "apostrophe_rank": 1,
+      "combined_rank": 2,
+      "head_trace_position": 13559
+    },
+    "auto-b": {
+      "head_residual": {
+        "elements": 10240,
+        "sha256": "df64afd6d31c029a91d499374968768d49a838085ce80f60febcd9be6cdf1289",
+        "mean": 0.011317993307609697,
+        "rms": 0.7309266222008541
+      },
+      "head_mixed": {
+        "elements": 2560,
+        "sha256": "7b835d5fce3b7a3d749763009c0f258d8ca346e91f96be6101164ceafacf56e9",
+        "mean": 0.027756370908900863,
+        "rms": 2.297010266711945
+      },
+      "logits_sha256": "6ec41b9402d17800607ee90188de5df888b2ee895efeccde0c10576ceadd030e",
+      "apostrophe_margin": 0.5658721923828125,
+      "apostrophe_rank": 1,
+      "combined_rank": 2,
+      "head_trace_position": 13559
+    }
+  },
+  "within_mode": {
+    "auto": {
+      "head_residual": {
+        "same_f32_bytes": false,
+        "rms_difference_lower_bound": 0.004637371501282739
+      },
+      "head_mixed": {
+        "same_f32_bytes": false,
+        "rms_difference_lower_bound": 0.013993261215688335
+      },
+      "logit_margin_change": -0.3403968811035156
+    },
+    "f32": {
+      "head_residual": {
+        "same_f32_bytes": false,
+        "rms_difference_lower_bound": 0.0014846890514585986
+      },
+      "head_mixed": {
+        "same_f32_bytes": false,
+        "rms_difference_lower_bound": 0.003464210660711675
+      },
+      "logit_margin_change": 0.08037567138671875
+    }
+  },
+  "rms_difference_lower_bound_definition": "max(abs(mean(a) - mean(b)), abs(rms(a) - rms(b)))",
+  "receipt_sha256": {
+    "independent-review.json": "fff17781c5089aa132c0407c0a1f267e5fefb1bbb5229f1d9a398918f41e50b6",
+    "strong-closure.json": "f596e8dba447af5ddeda4d39b10d71791529114e31c8ceee3e28e9b3e6eccd2b",
+    "release.json": "72838d3e503d43dc9fd399aaba78195a4b30b768b957a0c583c1c4710206bd0f",
+    "external-check.json": "d6cff5ae83d64eeaf69a8d40cbaae496f63d6a409869250c17ec07cea24d91df"
+  },
+  "independent_review_replay_byte_identical": true,
+  "verified_artifact_count": 58,
+  "external_exit": 0,
+  "interpretation": "Both pairs of independent reference processes differ at the input to the final mixer. The earliest divergent operation and the corresponding LIE residual row remain unmeasured.",
+  "limits": "Four reference forwards with a graph observer. No quality, speed or BLAS precision preference is established."
+}

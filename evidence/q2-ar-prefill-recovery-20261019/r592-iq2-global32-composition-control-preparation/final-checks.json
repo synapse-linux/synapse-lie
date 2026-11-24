@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CTests": 58,
+  "compile_refusals": 5,
+  "same_37images_six_products": true,
+  "unrelated_host_functions_and_addresses_exact_all_clients": true,
+  "initial_CUID_assertion1_retained": true,
+  "production_source_unchanged": true,
+  "model_comparison_pending": true,
+  "selected_normal_R584_retained": true,
+  "archived_product_streams_verified": 14,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

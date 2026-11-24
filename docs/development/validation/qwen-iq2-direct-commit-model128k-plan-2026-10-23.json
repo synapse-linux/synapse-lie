@@ -1,0 +1,133 @@
+{
+  "status": "frozen_not_admitted",
+  "plan_sha256": "7a73f7685a1160781140ebba09230879e7a7ec4691cee2d684560ded1a1f6d43",
+  "label": "lie-q2-iq2-direct-commit-model128k-20261023-r253",
+  "source_commit": "d62bf46deeaf54034ef1591f284db58aeb112804",
+  "case_order": [
+    "profile-control-ar",
+    "profile-candidate-ar",
+    "control-warmup",
+    "candidate-warmup",
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "planned_original_model_jobs": 386,
+  "planned_measured_jobs": 256,
+  "planned_warmup_jobs": 128,
+  "planned_diagnostic_jobs": 2,
+  "whole_seconds": 8400,
+  "per_command_seconds": 1200,
+  "cpu_limit_mc": 100000,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "scope": {
+    "launch": "Selected native IQ2wide48calls becomes48RoutedIq2DirectCommitKernel calls; native BN64and allotherprefill/decodecounts and geometries identical. Newentry absent in AR. Candidate diagnostic only post-main HSA wrapper records actual loaded native/candidate images matching frozen fullcode bytes; same numericalfatbin as unwrapped throughputcandidate. Profiles not throughput.",
+    "limits": "Observed filepage history/readiness variability retained; no cacheeviction/futureinputprewarm, no guessed bandwidth/occupancy ceiling. Sixfullwalks384jobs plus2diagnostic jobs=386. Goals2300PP/37AR and all16families remain open; MTPoptimization paused.",
+    "numerics": "R25130fullarraypairs/960FP64/3graphs/110refusals and12favorable complete component pairs qualified. Current linked exactsamebody/metadata, all1237native deviceoccurrences unchanged. One C17policy/borrowed-binding owner shared bybench/server; decoded values/rounding/K16/SwiGLU unchanged. No task-quality gate.",
+    "promotion": "No minimum gain threshold. Retain reproducible positive phase/shape/context envelopes only after AR/resource/correctness guards, keep native fallback elsewhere. This window is not automatic promotion.",
+    "scope": "First two separate2K/TG1original-model traces with immediate actual-launch/loaded-image review before long walks. Then two full128K process warmups and four unprofiledABBA C1AR PP2048/chunk2048/TG128corpuswalks,64depths2K..128K,ctx262273/YARN2,RAM0/liveOFF/SSD0 and exact original carried-prefix snapshots. Retained normalR223 versus same-source R252 selected IQ2wide producer; unchanged rest. Keep all slow samples and native output128IDs."
+  },
+  "staged_sha256": {
+    "binding.json": "b28920ec1d0584e20cbf3c1754ef518ae1bdb5369eb7d1ddc965746dd27b9244",
+    "core-case.py": "54e54983ed178fb1ec77dddd486049393f6385889caa262ab8e220073356dc26",
+    "expected-candidate.hsaco": "988e791f62b63aa601c9908cbdf9795a62625e1bdae4e5f2f360643568f4ba15",
+    "expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814",
+    "qwen-bench": "bb205765964d5a3f1697d23f2e6466290677e0e43269e8ebebc3f1c53c42c56e",
+    "qwen-captured": "d067cbc9ba7c5875c7c4759b4a164e8710b1af3b42c4509f1a29a960273af492",
+    "qwen-reference": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+    "review.py": "398de4559e9cc372c2f63860e710011032ea8d0f52349094c1acc6938ac7d511",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e"
+  },
+  "source_sha256": {
+    "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "3994049df0c92238bffe5737e5e64647d117397f06f75be7480b9b0c9a5bdae8",
+    "cmake/gufo-runtime/CMakeLists.txt": "8cf6995cd69bdf06b689780f7478a6e23bb2e45d54fded10deac0b0bcd828339",
+    "cmake/provider/Source.cmake": "d9e1a3da9c049fab33e0e25d38c935b572b4ff8660a22fb9f3be03da71a156b5",
+    "cmake/qwen-matrix.cmake": "ee802e653f293b9440dff2de10f37c4a86e4929d93744f4ce6b169de8d64ce76",
+    "include/lie/qwen_iq2_commit.h": "04ba844644b9dc85df0355a2634fe577afbd84d6fbc776eb7e3348fb4d733f44",
+    "kernels/hip/qwen_flash/iq2_direct_commit.hip": "ebd4ba1b856430e184e11d118ff6d08df027738c288d20738ed028b6d491cdc1",
+    "kernels/hip/qwen_flash/routed.hpp": "287664fd8798dfef4333af6fea892ff8e3311b12fc75652a424b656c3dc8ba0a",
+    "src/models/qwen_iq2_commit.c": "68a44f9a469b806a6f7dee72854e1f7a1267204210e489172dce20d78583f650",
+    "tests/qwen_iq2_commit_recipe.cmake": "519a41b6670fd8b6e0f9cd73d9939ed038f990305deb666dd56b5c3ed282acef",
+    "tests/test_qwen_iq2_commit.c": "4dfcb705562cf02a9c00539798c826e58282ab9eea8c02999a99757eb2efcb08",
+    "tools/qualification/capture-loaded-hip-code.hpp": "44f79046062c61fa9b6fc1d02ee7bf3b762a1e7c05a9e4b13c35904bf88aad25",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612"
+  },
+  "registered_image_expected": {
+    "candidate": {
+      "bytes": 130184,
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/expected-candidate.hsaco",
+      "sha256": "988e791f62b63aa601c9908cbdf9795a62625e1bdae4e5f2f360643568f4ba15",
+      "symbol": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    },
+    "parent": {
+      "bytes": 2173352,
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/expected-parent.hsaco",
+      "sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    }
+  },
+  "reviewer_CPU_fixture": {
+    "passed": true,
+    "CPU_fixture_only": true,
+    "GPU_used": false,
+    "retained_trace_sha256": "b9dc10c1e53bc528fb354add44d426c61e1a90d33b1f5d8e56032007d7e358c0",
+    "positive_native_and_renamed_candidate_trace": true,
+    "positive_complete64depth_native_walk": true,
+    "positive_loaded_image_fixture": true,
+    "negative_controls": [
+      "candidate never launched",
+      "wrong workgroup",
+      "wrong grid",
+      "invalid interval",
+      "duplicate dispatch",
+      "missing wide work",
+      "new kernel in decode",
+      "wrong chunk",
+      "MTP contamination",
+      "wrong cache",
+      "wrong selector",
+      "warmup relabelled",
+      "post-model failure hidden",
+      "model failure hidden",
+      "corrupt physical prefix",
+      "wrong output sequence",
+      "zero PP time",
+      "missing completion",
+      "wrong loaded image"
+    ],
+    "not_new_model_or_performance_evidence": true
+  },
+  "runner_CPU_fixture": {
+    "passed": true,
+    "actual_frozen_plan_sha256": "7a73f7685a1160781140ebba09230879e7a7ec4691cee2d684560ded1a1f6d43",
+    "actual_stage_roundtrip_and_executable_preflights": true,
+    "negative_controls": [
+      "schema",
+      "label",
+      "label",
+      "whole_seconds",
+      "per_command_seconds",
+      "future_grant",
+      "leases",
+      "lease_policy",
+      "cases",
+      "tg",
+      "cpu_limit_mc",
+      "cpu_limit_mc",
+      "walk_ctx_max",
+      "profile_tg",
+      "bad-stage-unexpected",
+      "bad-stage-../escape",
+      "bad-stage-qwen-bench"
+    ],
+    "GPU_used": false
+  },
+  "physical_input_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+  "output_witness_sha256": "618e1a9eb88b66c2106275971927fd5a5c7cefffc50693eeb6deb274a3bc1152",
+  "normal_default_changed": false,
+  "GPU_used": false
+}

@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-11-09T14:22:02.801105+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "53553b5f4a59da492c44e82a7cf5515730010ca1bd2f366d2ff7c5a711030c0c",
+  "completed_original_tasks": 8,
+  "current_task": "headless-terminal",
+  "active_commands": [
+    "runner-09"
+  ],
+  "ready": true,
+  "counters": {
+    "completed_requests": 169,
+    "failed_requests": 0,
+    "reasoning_repeat_episodes": 3,
+    "answer_repeat_episodes": 1,
+    "empty_open": 2,
+    "length_in_reasoning": 4
+  },
+  "new_native_verdict": false,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

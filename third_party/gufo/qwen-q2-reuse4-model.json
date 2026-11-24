@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "kernels/hip/qwen_flash/routed.hpp:RoutedQ2HalfStorageKernel",
+  "numerical_instance": "tools/qualification/q2-reuse4-probe.hip:RoutedQ2Reuse4Kernel",
+  "qualified_numerical_evidence": "docs/development/validation/qwen-q2-reuse4-component-r660-2026-10-31.json",
+  "model_submit_owner": "src/models/qwen_q2_reuse4_submit.c",
+  "actual_caller_recipe": "adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json",
+  "adaptation": "Original Q2_K numerical body; per-physical-group coordinate traversal selected from current low16 expert-ID equality. Original reconstruction, reduction, inverse and RN-half output retained.",
+  "scope": "Private gfx1151 ordinary2048-row prefill model comparison; no decode, MTP or normal promotion",
+  "lifetime": "Borrowed existing routed weights, activations, descriptors, inverse and output on the original ordered stream; no allocation or retained context; no native retry after a failed accepted submission.",
+  "precision_change": false,
+  "new_weight_mirror": false,
+  "normal_model_admission": false
+}

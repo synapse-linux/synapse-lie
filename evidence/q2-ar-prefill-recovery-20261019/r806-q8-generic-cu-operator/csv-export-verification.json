@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "transformation": "CRLF to LF only for derived CSV exports",
+  "original_frozen_GPU_transcript_or_arrays_changed": false,
+  "source_SHA256": "368595bff6679945cb421adc6f519b510a147929ce78ea8c29aca0b27d6ab5a6",
+  "files": [
+    {
+      "path": "timing-cells.csv",
+      "original_path": "csv-original-crlf/timing-cells.csv",
+      "original_sha256": "e401c495d12a769944115869a1ce94a99e0f69f27d0cc152b5e6e0f0bd2d39b3",
+      "LF_sha256": "3e1b1a85e9983eeef05a5fa09d208338da1466d4717f598cc1781f05fe661791",
+      "records_including_header": 13,
+      "all_fields_and_order_identical": true
+    },
+    {
+      "path": "timing-rounds.csv",
+      "original_path": "csv-original-crlf/timing-rounds.csv",
+      "original_sha256": "d8ebbb324cdc0c0fc1f7612c59df7989b89cc810856640cc19e7b0e117175ddb",
+      "LF_sha256": "5363941e24e1fd7d824b43e0786f31181b8da5d5c28e844520fa6cb3ba113303",
+      "records_including_header": 169,
+      "all_fields_and_order_identical": true
+    }
+  ],
+  "GPU_used": false,
+  "model_inference": false
+}

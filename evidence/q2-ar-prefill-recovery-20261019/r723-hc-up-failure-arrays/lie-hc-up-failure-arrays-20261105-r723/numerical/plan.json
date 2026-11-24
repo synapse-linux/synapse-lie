@@ -1,0 +1,25 @@
+{
+  "graph_symbols": [
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ],
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ]
+  ],
+  "loaded_images": {
+    "candidate": {
+      "bytes": 73248,
+      "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+    },
+    "parent": {
+      "bytes": 13296,
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "schema": "synapse-lie.hc-up-subwave-component.v1"
+}

@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "actual_build_exit_code": 1,
+  "actual_HIP_compile_exit_code": 0,
+  "exact_function_metadata_descriptor_checks_passed_before_failure": true,
+  "actual_CTests": 16,
+  "new_frontend_links": 0,
+  "failed_command": "build-linked-key",
+  "reason": "Standalone linked-key project omitted canonical C17 qwen_dense.c dependency of qwen_attention.c",
+  "missing_symbol": "lie_qwen_dense_route_make",
+  "production_source_changed": false,
+  "numerical_source_changed": false,
+  "qualified_object_sha256": "060eb44193cdd4153309d9e2833eab2d210e1e21b8c50d1ac2b75728ad50ab5b",
+  "external_retirement_passed": true,
+  "artifact_hashes_verified": 7226,
+  "frozen_window_preserved": true,
+  "fresh_successor_required": true
+}

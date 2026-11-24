@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "CPU_CTests": 7,
+  "complete_packet_coordinates": 39321600,
+  "original_raw_half_patterns": 65536,
+  "actual_entry_pre_enqueue_refusals_per_mode": 164,
+  "canonical_C17_binding_refusals_per_mode": 8212,
+  "composition_negatives": 20,
+  "architecture_refusals": [
+    {
+      "target": "",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-0",
+        "-DCMAKE_HIP_ARCHITECTURES="
+      ],
+      "actual_exit_code": 1,
+      "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-0.log"
+    },
+    {
+      "target": "gfx1100",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-1",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1100"
+      ],
+      "actual_exit_code": 1,
+      "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-1.log"
+    },
+    {
+      "target": "gfx1151;gfx1100",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-2",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151;gfx1100"
+      ],
+      "actual_exit_code": 1,
+      "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-2.log"
+    }
+  ],
+  "native_control_exact": true,
+  "descriptor_checker_original_exit1_retained": true,
+  "active_R623_frozen_sources_and_inputs_unchanged": true,
+  "source_sha256": {
+    "tools/qualification/hc-down-buffer-compose.py": "7674cdf1b9d6ebbc8de1115e7f876cb58b645489643f69de428bcc1db313b92f",
+    "tools/qualification/hc-down-buffer-entry.inc": "888b497ca1f7328473c775dfa3a178cba3f1ffeb306cba83a886fe8b05bb21a1",
+    "tools/qualification/hc-down-buffer-layout.h": "7e45bf660d43714b593cadce31f621f2426ca1781914fcbfddd1274840d14295",
+    "tools/qualification/hc-down-buffer-probe.h": "d1fcc355c6be8bd1b08d9d41533ea87887b2d3b27ac9ea6dce028768f23c8603",
+    "tools/qualification/hc-down-buffer-probe.hip": "175be8c25d6cf4ffdc6d2a5ba07ea750382e3e9dd9d8e77e38d90344ba909062",
+    "tools/qualification/test-hc-down-buffer-compose.py": "9c113b42bfd3338b2dac6f7fa97b205cba4139b6cd9aa64b885deb6cd1e1fb13",
+    "tools/qualification/test-hc-down-buffer-entry.cpp": "61d89d39182f6bed6f1ef9bf7263aa0bd4fc6c916adcdabeab5795b057735f73",
+    "tools/qualification/test-hc-down-buffer-layout.c": "8c814127f08e440475ebb9bebad93732294ff44e0e4a17b776a868d6b697afce",
+    "tools/qualification/hc_down_buffer/CMakeLists.txt": "4fa1e9110653454446e04c89cbe426907b6c3c74316b678555ecbb30bd0e1c69",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a"
+  },
+  "no_numerical_GPU_or_performance_claim": true,
+  "selected": "R584",
+  "MTP_paused": true
+}

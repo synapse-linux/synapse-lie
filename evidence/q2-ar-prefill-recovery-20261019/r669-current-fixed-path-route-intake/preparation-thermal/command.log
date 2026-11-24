@@ -1,0 +1,1 @@
+{"passed": true, "focused_CTests": 4, "binary": {"path": "build/current-route-capture-r669/synapse-lie-bench-route-captured", "sha256": "f99b4536efad595047b2bde0801c44e4bd4d2fc84df1c50aec9f87504ea31ecd", "bytes": 56146336}, "all_native_GPU_bytes_exact": true, "actual_current_capture": false}

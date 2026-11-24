@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "frozen_sources_unchanged": 9,
+  "publication_sources_match": true,
+  "all_result_copies_match": true,
+  "real_initial_publisher_failure_preserved": true,
+  "publication_continuation_exit_codes": [
+    0,
+    0
+  ],
+  "staged_path_count": 154,
+  "lossless_saved_text_wrappers": [
+    "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/results-thermal/command.log"
+  ],
+  "raw_archive_not_in_commit": true
+}

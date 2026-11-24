@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
+  "component": {
+    "passed": true,
+    "exact_bits": true,
+    "full_array_pairs": 120,
+    "encoded_operand_cases": 18,
+    "half_round_checked_values": 8662720,
+    "negative_controls": 36,
+    "fp64_witnesses": 216,
+    "fp64_max_abs": 7.971531938366638e-05,
+    "timed_complete_arrays": 168,
+    "compared_parent_bytes": 236056320,
+    "guards": true,
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.8470764,
+          "fused_ms": 34.5900002
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.3492088,
+          "fused_ms": 35.1115074
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.3388863,
+          "fused_ms": 34.8240776
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.6156387,
+          "fused_ms": 34.9650307
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.7342415,
+          "fused_ms": 35.0901871
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.413765,
+          "fused_ms": 34.8884315
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.4450836,
+          "fused_ms": 34.6051598
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.3751678,
+          "fused_ms": 35.4555016
+        },
+        {
+          "timing_round": 8,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.6596794,
+          "fused_ms": 34.2837296
+        },
+        {
+          "timing_round": 9,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.8962708,
+          "fused_ms": 35.240345
+        },
+        {
+          "timing_round": 10,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.3124886,
+          "fused_ms": 35.5523376
+        },
+        {
+          "timing_round": 11,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 33.9710579,
+          "fused_ms": 35.0819092
+        },
+        {
+          "timing_round": 12,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.0580101,
+          "fused_ms": 35.0220718
+        },
+        {
+          "timing_round": 13,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.0557938,
+          "fused_ms": 34.187809
+        }
+      ],
+      "parent_ms_per_call": 0.7185348671875,
+      "fused_ms_per_call": 0.7277718585069445,
+      "latency_delta_percent": 1.2855313974671878,
+      "improving_pairs": 2,
+      "measured_pairs": 12,
+      "model_throughput_claim": false
+    },
+    "model_inference": false,
+    "quality_assessed": false,
+    "graph": {
+      "actual_graphs": 3,
+      "kernel_nodes": 8,
+      "explicit_arguments": 32,
+      "dependency_edges": 5,
+      "distinct_timing_banks": 3
+    },
+    "changed_graph_inputs_checked": true,
+    "distinct_timing_operand_contents": 3,
+    "private_candidate_array_pairs": 104,
+    "native_fallback_array_pairs": 16,
+    "private_candidate_FP64_witnesses": 120,
+    "axis": "original-F16-K16-unroll4",
+    "variant_pair": [
+      0,
+      1
+    ],
+    "payload_alignment": 256,
+    "actual_graph_bank_alignment_verified": true,
+    "conditioning": {
+      "idle_ms_per_arm": 500,
+      "graph_replays_per_arm": 64,
+      "complete_calls_per_arm": 192,
+      "excluded_from_events": true
+    }
+  },
+  "complete_array_pairs": 120,
+  "explicit_selected_shape_array_pairs": 104,
+  "separately_labelled_native_fallback_array_pairs": 16,
+  "fp64_witnesses": 216,
+  "timed_complete_arrays": 168,
+  "actual_native_control_and_unroll_module_bound": true,
+  "fallback_module_runtime_capture_claimed": false,
+  "raw_archive": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-20261105-r764/k16-unroll4/arrays.bin.gz",
+    "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+    "bytes": 1065569544
+  },
+  "model_inference": false,
+  "quality_assessed": false,
+  "model_performance_assessed": false,
+  "operator_performance_assessed": true,
+  "normal_default_changed": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.c17-mtp-frontier-link.v1",
+  "passed": true,
+  "source_commit": "9e178315fe31c2628043c6a9c69cac3606ef361e",
+  "plan_sha256": "15c1a06c0d9a54a86970a5f1647e6236040480480f04785c1217861006644b1a",
+  "binary_sha256": "cc636e295e10f76a2045bf901ac18fec97778429a4730996e8d31d6a9436106b",
+  "diagnostic_source_sha256": "e4ad6261c23bf9330147effa85d888423506ecfb287966aa80903a45bc203cf9",
+  "diagnostic_object_sha256": "d8f9f30bbd3f6c41d23052a75c3374ac7d9d6989353a3e4c7932b417cdd5d22f",
+  "collected_hashes_verified": 12,
+  "retained_dependency_hashes_verified": 192,
+  "GPU_used": false,
+  "model_forward": false,
+  "numerical_objects_recompiled": false,
+  "peak_cpu_mc": 45125,
+  "actual_exits": {
+    "compile-C17-diagnostic": 0,
+    "link-saved-numerical-provider": 0,
+    "masked-usage": 2
+  },
+  "preserved_failures": {
+    "first_link_exit": 1,
+    "first_link_reason": "Late references from the unchanged numerical provider required the existing pinned C17 live-memory archives after its group; corrected link order only.",
+    "initial_collection_exit": 255,
+    "second_collection_exit": 1,
+    "second_collection_reason": "Local collector source-string newline escaping; fixed reader only, build unchanged."
+  },
+  "future_grant": false
+}

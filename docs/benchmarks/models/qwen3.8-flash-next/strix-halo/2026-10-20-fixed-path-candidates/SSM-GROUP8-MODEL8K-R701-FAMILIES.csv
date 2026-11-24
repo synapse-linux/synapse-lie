@@ -1,0 +1,59 @@
+arm,phase,family,ms_per_unit,share_percent,calls_per_unit
+OFF,preparation,runtime buffer operations,70.823902,82.45209066352417,1561.0
+OFF,preparation,one-time model preparation,6.530111,7.602254168583884,1.0
+OFF,preparation,HC one-time panel preparation,6.022524,7.011329238415165,96.0
+OFF,preparation,activation and casts,2.520499,2.934325929476775,180.0
+OFF,prefill,routed experts and preparation,376.21239275,29.594761492913264,288.0
+OFF,prefill,HC projection and mixing,302.3880385,23.787365993719973,292.0
+OFF,prefill,dense Q8/F16 matrix projection,297.6735925,23.416503928487757,218.0
+OFF,prefill,GDN and PLE recurrent state,122.61989075,9.645898144149669,257.0
+OFF,prefill,attention and indexer,108.3767585,8.525461630164653,117.0
+OFF,prefill,Q8 and small dense projection,47.75690475,3.7567986407487277,82.0
+OFF,prefill,Q8 activation quantization,5.24814325,0.412845378720961,25.0
+OFF,prefill,normalization,4.99402075,0.3928548230603438,15.0
+OFF,prefill,expert router,2.893102,0.22758597354757218,48.0
+OFF,prefill,activation and casts,1.32674625,0.10436854177863089,4.0
+OFF,prefill,expert counts and combine,0.8187705,0.06440861101839218,49.0
+OFF,prefill,embedding,0.471898,0.037121873250632785,1.0
+OFF,prefill,runtime buffer operations,0.43252975,0.03402496843942523,242.0
+OFF,decode,Q8 and small dense projection,18.847039,55.40813369845925,303.0
+OFF,decode,HC projection and mixing,7.015931,20.626032708223555,290.0
+OFF,decode,routed experts and preparation,4.731764,13.910843625969912,96.0
+OFF,decode,GDN and PLE recurrent state,1.205173,3.5430704374184843,149.0
+OFF,decode,attention and indexer,1.138934,3.348335372241814,96.0
+OFF,decode,Q8 activation quantization,0.42187,1.2402494292800585,314.0
+OFF,decode,expert router,0.281791,0.8284332304412662,48.0
+OFF,decode,expert counts and combine,0.154956,0.4555528730735078,48.0
+OFF,decode,activation and casts,0.135677,0.3988748235627812,109.0
+OFF,decode,normalization,0.071837,0.2111925433218564,18.0
+OFF,decode,embedding,0.00708,0.020814388222207825,1.0
+OFF,decode,runtime buffer operations,0.00288,0.008466869785304877,1.0
+ON,preparation,runtime buffer operations,72.326105,82.82724076185468,1561.0
+ON,preparation,one-time model preparation,6.57263,7.5269200166190195,1.0
+ON,preparation,HC one-time panel preparation,6.064645,6.945179911875224,96.0
+ON,preparation,activation and casts,2.35826,2.7006593096510785,180.0
+ON,prefill,routed experts and preparation,375.808351,29.554332932108558,288.0
+ON,prefill,HC projection and mixing,302.96004825,23.825394266207176,292.0
+ON,prefill,dense Q8/F16 matrix projection,297.6359425,23.406695763412984,218.0
+ON,prefill,GDN and PLE recurrent state,122.62968375,9.643847698601787,257.0
+ON,prefill,attention and indexer,108.445841,8.528401461777278,117.0
+ON,prefill,Q8 and small dense projection,47.82259675,3.7608662560760195,82.0
+ON,prefill,Q8 activation quantization,5.23706275,0.41185326427151164,25.0
+ON,prefill,normalization,4.99725075,0.3929939609317761,15.0
+ON,prefill,expert router,2.86651575,0.22542862766408528,48.0
+ON,prefill,activation and casts,1.36104475,0.1070353268360406,4.0
+ON,prefill,expert counts and combine,0.79998925,0.06291278140492366,49.0
+ON,prefill,runtime buffer operations,0.57298125,0.045060410662230675,242.0
+ON,prefill,embedding,0.4473085,0.03517725004562786,1.0
+ON,decode,Q8 and small dense projection,18.907592,55.74210130971116,303.0
+ON,decode,HC projection and mixing,6.99538,20.62331261748864,290.0
+ON,decode,routed experts and preparation,4.591319,13.535820364814393,96.0
+ON,decode,GDN and PLE recurrent state,1.205812,3.554894492353412,149.0
+ON,decode,attention and indexer,1.150291,3.391211184250695,96.0
+ON,decode,Q8 activation quantization,0.425026,1.2530332974850154,314.0
+ON,decode,expert router,0.280874,0.828053988221441,48.0
+ON,decode,expert counts and combine,0.141317,0.41662135140130235,48.0
+ON,decode,activation and casts,0.140199,0.4133253383889496,109.0
+ON,decode,normalization,0.071519,0.21084754439218029,18.0
+ON,decode,embedding,0.00744,0.021934111638555086,1.0
+ON,decode,runtime buffer operations,0.003,0.008844399854256084,1.0

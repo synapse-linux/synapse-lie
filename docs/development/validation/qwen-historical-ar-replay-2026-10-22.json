@@ -1,0 +1,2214 @@
+{
+  "schema": "synapse-lie.historical-ar-replay-audit.v1",
+  "passed": true,
+  "source_run": "lie-q2-hc-phase-attribution-20261020-r102",
+  "binary_sha256": "65e4e42dd7bb4d581423739f3775eb9d97a7a7e767d9664ce907cebf1155397b",
+  "source_collection": {
+    "passed": true,
+    "artifact_hashes_verified": 74,
+    "strong_sha256": "b895c171b752b6f68531abfda5a434f66d080bb59fc07bac6fe80c55484e295a",
+    "release_sha256": "fcb655a4215c5216a75998b83bdcecf6c9b973d49e871ae5df386d3445ee3529",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "sources": {
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/plan.json": "baffd76ac13d610ad90947bd324cc6caa552429106241e22d80abcd05d97f017",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/independent-review.json": "2428d5294a5e16b985fda5f5dbe1717ebde71d7b9daa69d8c4f5712c8e0dba93",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/2-trace-control-a-command.json": "f934051690a61455b02d8eff6d4678283415176f7a9146841e79d2814188759f",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/2-trace-control-a.jsonl": "4a563fc7241d4765cb235d97996ad6c8e99651367f99c99762c8305cbb72f8f8",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/2-trace-control-a-exit.json": "31a859bf89b23cc6a0c312df178abeb0612e148ec9d5cd4931ad76d5b3667ba6",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/2-trace-control-a-profile/cachyos-x8664/1536837_hip_api_trace.csv": "9a4330c7a35501fe837d56d0f60357a033b123fd4fa8b23316edba46b02b53f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/2-trace-control-a-profile/cachyos-x8664/1536837_kernel_trace.csv": "5b12e7ad44d1b6b27b19079d45b3326589ea7de5cd2bdb17d95e8e409c68ba82",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/3-trace-candidate-a-command.json": "623fbf66882184108bc5835b6727a0cc912f2f4946d0e67ca12f6dbd1a828de6",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/3-trace-candidate-a.jsonl": "4249d606de70006088ac6873d65a1836850a156ccbddce14b6ff27a3f54ba95a",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/3-trace-candidate-a-exit.json": "0b74e6af97f37b27217dd2a39352816deae93c523de6c6166baed7d02299378d",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/3-trace-candidate-a-profile/cachyos-x8664/1536918_hip_api_trace.csv": "4d7a28ad90cf7412eb7f79ecc8e575dc3453577af9b2364892845f5c9fa6e0be",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/3-trace-candidate-a-profile/cachyos-x8664/1536918_kernel_trace.csv": "3886f6ef2a641fc4190d637a1a4e113d5455a63d8e0a32543993a252d68ad035",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/4-trace-candidate-b-command.json": "7d9ab449cafc891e7374f20db6020b1a3b1f078bd036a6de317c36ae341a20f0",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/4-trace-candidate-b.jsonl": "d9b42eb00b20938ef73a296d2a3fd32bf43e21a59ee867f6c7ce04d5e227402c",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/4-trace-candidate-b-exit.json": "4372628e029f415e03f5571bc86dea17e717093037fa8f3aca4894472b44a909",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/4-trace-candidate-b-profile/cachyos-x8664/1536980_hip_api_trace.csv": "f3029ecbc41dee3a44651e11b16d527e64283b32d0f4638136ed7ccefc59e939",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/4-trace-candidate-b-profile/cachyos-x8664/1536980_kernel_trace.csv": "c3437d3ed31482025f7afc12d967834d4490e85099c764426da755a5996a2578",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/5-trace-control-b-command.json": "5ccf485e281792f2ee8d9e15ba8171ef504d9dacf35112deabc0b46f32279a62",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/5-trace-control-b.jsonl": "e0f85fb5ee9dc57a963cde6cc09b87dc0dcd444a3ece5fa495631443b789d881",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/5-trace-control-b-exit.json": "4c4cf516f61364551d38475db225b977628bf36e73115db7269ff435391abbb7",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/5-trace-control-b-profile/cachyos-x8664/1537038_hip_api_trace.csv": "afa8c9159a2d5096729241affa33beb9c771975a56c4f806ade9274864daa5c6",
+    "evidence/q2-ar-prefill-recovery-20261019/r102-hc-phase-attribution/lie-q2-hc-phase-attribution-20261020-r102/5-trace-control-b-profile/cachyos-x8664/1537038_kernel_trace.csv": "bec705f48030d9c88d5439d7a9ea13c40a62dd413b724b8fe83ff27f2d0f505d"
+  },
+  "negative_controls": 7,
+  "GPU_used": false,
+  "new_model_run": false,
+  "current_product_qualified": false,
+  "performance_assessed": false,
+  "current_AR_kernel_layout_differs": true,
+  "protocol": {
+    "PP": 2048,
+    "TG": 128,
+    "C1": true,
+    "MTP": false,
+    "depths": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "prefix_RAM_bytes": 0
+  },
+  "validated_steps": 2048,
+  "replay_steps": 2016,
+  "numerical_dispatches": 3016704,
+  "classified_numerical_duration_pct": 100,
+  "excluded_steps": 0,
+  "summary": [
+    {
+      "context": 2048,
+      "cohort": "first-eager",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.19980825,
+        "span_ns": 42.9869475,
+        "gap_ns": 9.78713925
+      },
+      "span_min_ms": 42.920608,
+      "span_max_ms": 43.074135,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 17.03248425,
+        "HC down, up/mix and combine": 6.75355625,
+        "Routed expert projections": 4.5243325,
+        "Small dense F16-compute projections": 1.826196,
+        "GDN and SSM recurrence": 1.135983,
+        "Attention and indexer": 0.958177,
+        "Routing and expert epilogue": 0.38949125,
+        "Q8 activation preparation": 0.38604325,
+        "Normalization and activations": 0.171715,
+        "PLE and history state": 0.01301,
+        "Embedding and runtime copy": 0.00881975
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 2048,
+      "cohort": "first-graph",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.2861255,
+        "span_ns": 42.98015925,
+        "gap_ns": 9.69403375
+      },
+      "span_min_ms": 42.627521,
+      "span_max_ms": 43.25868,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.96073725,
+        "HC down, up/mix and combine": 6.75001925,
+        "Routed expert projections": 4.48484375,
+        "Small dense F16-compute projections": 1.876925,
+        "GDN and SSM recurrence": 1.1654515,
+        "Attention and indexer": 0.9595875,
+        "Routing and expert epilogue": 0.39824075,
+        "Q8 activation preparation": 0.3965585,
+        "Normalization and activations": 0.2323435,
+        "PLE and history state": 0.04725875,
+        "Embedding and runtime copy": 0.01415975
+      },
+      "preparation_API_counts": {
+        "hipStreamBeginCapture": 8,
+        "hipStreamEndCapture": 8,
+        "hipGraphInstantiate": 8
+      }
+    },
+    {
+      "context": 2048,
+      "cohort": "established-replay",
+      "observed_steps": 504,
+      "mean_ms": {
+        "kernel_ns": 33.017584121031746,
+        "span_ns": 36.35017950595238,
+        "gap_ns": 3.332595384920635
+      },
+      "span_min_ms": 36.205022,
+      "span_max_ms": 36.640889,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.912128378968255,
+        "HC down, up/mix and combine": 6.7032903373015875,
+        "Routed expert projections": 4.46802066468254,
+        "Small dense F16-compute projections": 1.8291149662698412,
+        "GDN and SSM recurrence": 1.132756486111111,
+        "Attention and indexer": 1.0174307857142857,
+        "Routing and expert epilogue": 0.3874998095238095,
+        "Q8 activation preparation": 0.3769058015873016,
+        "Normalization and activations": 0.1698758630952381,
+        "PLE and history state": 0.012572087301587303,
+        "Embedding and runtime copy": 0.007988940476190476
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 4096,
+      "cohort": "first-eager",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.1233365,
+        "span_ns": 36.63292175,
+        "gap_ns": 3.5095852499999998
+      },
+      "span_min_ms": 36.585883,
+      "span_max_ms": 36.66398,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.9857435,
+        "HC down, up/mix and combine": 6.74978775,
+        "Routed expert projections": 4.4358755,
+        "Small dense F16-compute projections": 1.8292835,
+        "GDN and SSM recurrence": 1.13210225,
+        "Attention and indexer": 1.0358765,
+        "Routing and expert epilogue": 0.38868325,
+        "Q8 activation preparation": 0.3762105,
+        "Normalization and activations": 0.16973425,
+        "PLE and history state": 0.0124895,
+        "Embedding and runtime copy": 0.00755
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 4096,
+      "cohort": "first-graph",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.6157665,
+        "span_ns": 45.116577,
+        "gap_ns": 11.5008105
+      },
+      "span_min_ms": 44.690471,
+      "span_max_ms": 45.869515,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 17.05279375,
+        "HC down, up/mix and combine": 6.7929245,
+        "Routed expert projections": 4.52670275,
+        "Small dense F16-compute projections": 1.90221425,
+        "GDN and SSM recurrence": 1.194481,
+        "Attention and indexer": 1.039517,
+        "Routing and expert epilogue": 0.40951275,
+        "Q8 activation preparation": 0.40330925,
+        "Normalization and activations": 0.2325525,
+        "PLE and history state": 0.04748875,
+        "Embedding and runtime copy": 0.01427
+      },
+      "preparation_API_counts": {
+        "hipStreamBeginCapture": 8,
+        "hipStreamEndCapture": 8,
+        "hipGraphInstantiate": 8
+      }
+    },
+    {
+      "context": 4096,
+      "cohort": "established-replay",
+      "observed_steps": 504,
+      "mean_ms": {
+        "kernel_ns": 33.07211556349206,
+        "span_ns": 36.40291744444445,
+        "gap_ns": 3.330801880952381
+      },
+      "span_min_ms": 36.212029,
+      "span_max_ms": 37.183872,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.91206953373016,
+        "HC down, up/mix and combine": 6.7054569087301585,
+        "Routed expert projections": 4.467538424603174,
+        "Small dense F16-compute projections": 1.8305602956349207,
+        "GDN and SSM recurrence": 1.1330742857142857,
+        "Attention and indexer": 1.0682771706349208,
+        "Routing and expert epilogue": 0.3876912023809524,
+        "Q8 activation preparation": 0.37724808928571424,
+        "Normalization and activations": 0.16965689682539684,
+        "PLE and history state": 0.01256955357142857,
+        "Embedding and runtime copy": 0.007973202380952381
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 6144,
+      "cohort": "first-eager",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.10122475,
+        "span_ns": 36.61566675,
+        "gap_ns": 3.514442
+      },
+      "span_min_ms": 36.602373,
+      "span_max_ms": 36.633928,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.995903,
+        "HC down, up/mix and combine": 6.752491,
+        "Routed expert projections": 4.44117725,
+        "Small dense F16-compute projections": 1.828225,
+        "GDN and SSM recurrence": 1.1306035,
+        "Attention and indexer": 0.996726,
+        "Routing and expert epilogue": 0.3890305,
+        "Q8 activation preparation": 0.37618175,
+        "Normalization and activations": 0.17067725,
+        "PLE and history state": 0.0126995,
+        "Embedding and runtime copy": 0.00751
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 6144,
+      "cohort": "first-graph",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.324786,
+        "span_ns": 43.45865125,
+        "gap_ns": 10.13386525
+      },
+      "span_min_ms": 42.646779,
+      "span_max_ms": 44.685926,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.97095375,
+        "HC down, up/mix and combine": 6.751109,
+        "Routed expert projections": 4.4708045,
+        "Small dense F16-compute projections": 1.8758645,
+        "GDN and SSM recurrence": 1.177602,
+        "Attention and indexer": 0.9907275,
+        "Routing and expert epilogue": 0.39903975,
+        "Q8 activation preparation": 0.39596125,
+        "Normalization and activations": 0.23108525,
+        "PLE and history state": 0.04743875,
+        "Embedding and runtime copy": 0.01419975
+      },
+      "preparation_API_counts": {
+        "hipStreamBeginCapture": 8,
+        "hipStreamEndCapture": 8,
+        "hipGraphInstantiate": 8
+      }
+    },
+    {
+      "context": 6144,
+      "cohort": "established-replay",
+      "observed_steps": 504,
+      "mean_ms": {
+        "kernel_ns": 33.0534991765873,
+        "span_ns": 36.39182530753968,
+        "gap_ns": 3.338326130952381
+      },
+      "span_min_ms": 36.188702,
+      "span_max_ms": 37.684204,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.910284218253967,
+        "HC down, up/mix and combine": 6.705552261904762,
+        "Routed expert projections": 4.465767432539683,
+        "Small dense F16-compute projections": 1.8288399007936509,
+        "GDN and SSM recurrence": 1.134062359126984,
+        "Attention and indexer": 1.054009861111111,
+        "Routing and expert epilogue": 0.38756467261904765,
+        "Q8 activation preparation": 0.37692907936507936,
+        "Normalization and activations": 0.16996116666666666,
+        "PLE and history state": 0.01258214484126984,
+        "Embedding and runtime copy": 0.007946079365079364
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 8192,
+      "cohort": "first-eager",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.47382875,
+        "span_ns": 37.14556125,
+        "gap_ns": 3.6717325
+      },
+      "span_min_ms": 36.977143,
+      "span_max_ms": 37.221632,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.98380325,
+        "HC down, up/mix and combine": 6.76954575,
+        "Routed expert projections": 4.5940415,
+        "Small dense F16-compute projections": 1.89234675,
+        "GDN and SSM recurrence": 1.18881075,
+        "Attention and indexer": 1.00519625,
+        "Routing and expert epilogue": 0.4144895,
+        "Q8 activation preparation": 0.40038175,
+        "Normalization and activations": 0.1887945,
+        "Embedding and runtime copy": 0.02385925,
+        "PLE and history state": 0.0125595
+      },
+      "preparation_API_counts": {}
+    },
+    {
+      "context": 8192,
+      "cohort": "first-graph",
+      "observed_steps": 4,
+      "mean_ms": {
+        "kernel_ns": 33.2561435,
+        "span_ns": 42.8325885,
+        "gap_ns": 9.576445
+      },
+      "span_min_ms": 42.641784,
+      "span_max_ms": 43.0393,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.9581125,
+        "HC down, up/mix and combine": 6.7500895,
+        "Routed expert projections": 4.439076,
+        "Small dense F16-compute projections": 1.8625325,
+        "GDN and SSM recurrence": 1.16307125,
+        "Attention and indexer": 0.99822475,
+        "Routing and expert epilogue": 0.39893025,
+        "Q8 activation preparation": 0.392503,
+        "Normalization and activations": 0.2318055,
+        "PLE and history state": 0.04772825,
+        "Embedding and runtime copy": 0.01407
+      },
+      "preparation_API_counts": {
+        "hipStreamBeginCapture": 8,
+        "hipStreamEndCapture": 8,
+        "hipGraphInstantiate": 8
+      }
+    },
+    {
+      "context": 8192,
+      "cohort": "established-replay",
+      "observed_steps": 504,
+      "mean_ms": {
+        "kernel_ns": 33.07381101190476,
+        "span_ns": 36.40611276587302,
+        "gap_ns": 3.332301753968254
+      },
+      "span_min_ms": 36.243221,
+      "span_max_ms": 37.106489,
+      "families_ms_per_step": {
+        "Q8 dense projections and vocabulary": 16.911910430555555,
+        "HC down, up/mix and combine": 6.704455023809524,
+        "Routed expert projections": 4.468513865079364,
+        "Small dense F16-compute projections": 1.8310258333333334,
+        "GDN and SSM recurrence": 1.133050867063492,
+        "Attention and indexer": 1.0700977261904763,
+        "Routing and expert epilogue": 0.3876914900793651,
+        "Q8 activation preparation": 0.3769278650793651,
+        "Normalization and activations": 0.1696133988095238,
+        "PLE and history state": 0.012567382936507936,
+        "Embedding and runtime copy": 0.007957128968253967
+      },
+      "preparation_API_counts": {}
+    }
+  ],
+  "points": [
+    {
+      "case": "2-trace-control-a",
+      "context": 2048,
+      "core_decode_ns": 4687493115,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4224641068,
+      "numerical_union_ns": 4224641068,
+      "numerical_inner_gap_ns": 439532362,
+      "inter_step_span_ns": 23365463,
+      "inter_step_kernel_union_ns": 2213638,
+      "inter_step_gap_ns": 21151825,
+      "post_last_token_span_ns": 164807484,
+      "post_last_kernel_union_ns": 54614543,
+      "post_last_gap_ns": 110192941,
+      "full_embedding_delimited_span_ns": 4852346377,
+      "full_kernel_union_ns": 4281469249,
+      "target_step_window_ns": 4687538893,
+      "outside_target_window_core_ns": -45778
+    },
+    {
+      "case": "2-trace-control-a",
+      "context": 4096,
+      "core_decode_ns": 4688265621,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4229664886,
+      "numerical_union_ns": 4229664886,
+      "numerical_inner_gap_ns": 434263003,
+      "inter_step_span_ns": 24474550,
+      "inter_step_kernel_union_ns": 2188198,
+      "inter_step_gap_ns": 22286352,
+      "post_last_token_span_ns": 165911105,
+      "post_last_kernel_union_ns": 54421949,
+      "post_last_gap_ns": 111489156,
+      "full_embedding_delimited_span_ns": 4854313544,
+      "full_kernel_union_ns": 4286275033,
+      "target_step_window_ns": 4688402439,
+      "outside_target_window_core_ns": -136818
+    },
+    {
+      "case": "2-trace-control-a",
+      "context": 6144,
+      "core_decode_ns": 4682936764,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4226786238,
+      "numerical_union_ns": 4226786238,
+      "numerical_inner_gap_ns": 433058144,
+      "inter_step_span_ns": 23145562,
+      "inter_step_kernel_union_ns": 2208585,
+      "inter_step_gap_ns": 20936977,
+      "post_last_token_span_ns": 168833106,
+      "post_last_kernel_union_ns": 54314474,
+      "post_last_gap_ns": 114518632,
+      "full_embedding_delimited_span_ns": 4851823050,
+      "full_kernel_union_ns": 4283309297,
+      "target_step_window_ns": 4682989944,
+      "outside_target_window_core_ns": -53180
+    },
+    {
+      "case": "2-trace-control-a",
+      "context": 8192,
+      "core_decode_ns": 4685899310,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4229812834,
+      "numerical_union_ns": 4229812834,
+      "numerical_inner_gap_ns": 432873924,
+      "inter_step_span_ns": 23294893,
+      "inter_step_kernel_union_ns": 2213502,
+      "inter_step_gap_ns": 21081391,
+      "post_last_token_span_ns": 23560,
+      "post_last_kernel_union_ns": 12360,
+      "post_last_gap_ns": 11200,
+      "full_embedding_delimited_span_ns": 4686005211,
+      "full_kernel_union_ns": 4232038696,
+      "target_step_window_ns": 4685981651,
+      "outside_target_window_core_ns": -82341
+    },
+    {
+      "case": "3-trace-candidate-a",
+      "context": 2048,
+      "core_decode_ns": 4691859161,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4228784580,
+      "numerical_union_ns": 4228784580,
+      "numerical_inner_gap_ns": 439414739,
+      "inter_step_span_ns": 23718437,
+      "inter_step_kernel_union_ns": 2139984,
+      "inter_step_gap_ns": 21578453,
+      "post_last_token_span_ns": 167102410,
+      "post_last_kernel_union_ns": 54217109,
+      "post_last_gap_ns": 112885301,
+      "full_embedding_delimited_span_ns": 4859020166,
+      "full_kernel_union_ns": 4285141673,
+      "target_step_window_ns": 4691917756,
+      "outside_target_window_core_ns": -58595
+    },
+    {
+      "case": "3-trace-candidate-a",
+      "context": 4096,
+      "core_decode_ns": 4692239929,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4234861842,
+      "numerical_union_ns": 4234861842,
+      "numerical_inner_gap_ns": 434346803,
+      "inter_step_span_ns": 23181169,
+      "inter_step_kernel_union_ns": 2202790,
+      "inter_step_gap_ns": 20978379,
+      "post_last_token_span_ns": 165731832,
+      "post_last_kernel_union_ns": 54586862,
+      "post_last_gap_ns": 111144970,
+      "full_embedding_delimited_span_ns": 4858121646,
+      "full_kernel_union_ns": 4291651494,
+      "target_step_window_ns": 4692389814,
+      "outside_target_window_core_ns": -149885
+    },
+    {
+      "case": "3-trace-candidate-a",
+      "context": 6144,
+      "core_decode_ns": 4692984129,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4234414215,
+      "numerical_union_ns": 4234414215,
+      "numerical_inner_gap_ns": 435137527,
+      "inter_step_span_ns": 23480716,
+      "inter_step_kernel_union_ns": 2258664,
+      "inter_step_gap_ns": 21222052,
+      "post_last_token_span_ns": 170002618,
+      "post_last_kernel_union_ns": 54324519,
+      "post_last_gap_ns": 115678099,
+      "full_embedding_delimited_span_ns": 4863035076,
+      "full_kernel_union_ns": 4290997398,
+      "target_step_window_ns": 4693032458,
+      "outside_target_window_core_ns": -48329
+    },
+    {
+      "case": "3-trace-candidate-a",
+      "context": 8192,
+      "core_decode_ns": 4692489235,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4235836499,
+      "numerical_union_ns": 4235836499,
+      "numerical_inner_gap_ns": 433069314,
+      "inter_step_span_ns": 23608338,
+      "inter_step_kernel_union_ns": 2163299,
+      "inter_step_gap_ns": 21445039,
+      "post_last_token_span_ns": 23719,
+      "post_last_kernel_union_ns": 12800,
+      "post_last_gap_ns": 10919,
+      "full_embedding_delimited_span_ns": 4692537870,
+      "full_kernel_union_ns": 4238012598,
+      "target_step_window_ns": 4692514151,
+      "outside_target_window_core_ns": -24916
+    },
+    {
+      "case": "4-trace-candidate-b",
+      "context": 2048,
+      "core_decode_ns": 4692065765,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4229236792,
+      "numerical_union_ns": 4229236792,
+      "numerical_inner_gap_ns": 439552402,
+      "inter_step_span_ns": 23378149,
+      "inter_step_kernel_union_ns": 2222938,
+      "inter_step_gap_ns": 21155211,
+      "post_last_token_span_ns": 164205770,
+      "post_last_kernel_union_ns": 55123047,
+      "post_last_gap_ns": 109082723,
+      "full_embedding_delimited_span_ns": 4856373113,
+      "full_kernel_union_ns": 4286582777,
+      "target_step_window_ns": 4692167343,
+      "outside_target_window_core_ns": -101578
+    },
+    {
+      "case": "4-trace-candidate-b",
+      "context": 4096,
+      "core_decode_ns": 4694710115,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4236092684,
+      "numerical_union_ns": 4236092684,
+      "numerical_inner_gap_ns": 434561312,
+      "inter_step_span_ns": 24148037,
+      "inter_step_kernel_union_ns": 2148219,
+      "inter_step_gap_ns": 21999818,
+      "post_last_token_span_ns": 167745266,
+      "post_last_kernel_union_ns": 54376902,
+      "post_last_gap_ns": 113368364,
+      "full_embedding_delimited_span_ns": 4862547299,
+      "full_kernel_union_ns": 4292617805,
+      "target_step_window_ns": 4694802033,
+      "outside_target_window_core_ns": -91918
+    },
+    {
+      "case": "4-trace-candidate-b",
+      "context": 6144,
+      "core_decode_ns": 4692178949,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4233485854,
+      "numerical_union_ns": 4233485854,
+      "numerical_inner_gap_ns": 435482980,
+      "inter_step_span_ns": 23319672,
+      "inter_step_kernel_union_ns": 2182181,
+      "inter_step_gap_ns": 21137491,
+      "post_last_token_span_ns": 170163187,
+      "post_last_kernel_union_ns": 54523180,
+      "post_last_gap_ns": 115640007,
+      "full_embedding_delimited_span_ns": 4862451693,
+      "full_kernel_union_ns": 4290191215,
+      "target_step_window_ns": 4692288506,
+      "outside_target_window_core_ns": -109557
+    },
+    {
+      "case": "4-trace-candidate-b",
+      "context": 8192,
+      "core_decode_ns": 4693209935,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4236925780,
+      "numerical_union_ns": 4236925780,
+      "numerical_inner_gap_ns": 433055985,
+      "inter_step_span_ns": 23321600,
+      "inter_step_kernel_union_ns": 2224875,
+      "inter_step_gap_ns": 21096725,
+      "post_last_token_span_ns": 24839,
+      "post_last_kernel_union_ns": 13919,
+      "post_last_gap_ns": 10920,
+      "full_embedding_delimited_span_ns": 4693328204,
+      "full_kernel_union_ns": 4239164574,
+      "target_step_window_ns": 4693303365,
+      "outside_target_window_core_ns": -93430
+    },
+    {
+      "case": "5-trace-control-b",
+      "context": 2048,
+      "core_decode_ns": 4686133650,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4224143692,
+      "numerical_union_ns": 4224143692,
+      "numerical_inner_gap_ns": 439053263,
+      "inter_step_span_ns": 23003670,
+      "inter_step_kernel_union_ns": 2194867,
+      "inter_step_gap_ns": 20808803,
+      "post_last_token_span_ns": 165745197,
+      "post_last_kernel_union_ns": 54498090,
+      "post_last_gap_ns": 111247107,
+      "full_embedding_delimited_span_ns": 4851945822,
+      "full_kernel_union_ns": 4280836649,
+      "target_step_window_ns": 4686200625,
+      "outside_target_window_core_ns": -66975
+    },
+    {
+      "case": "5-trace-control-b",
+      "context": 4096,
+      "core_decode_ns": 4694319718,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4234683244,
+      "numerical_union_ns": 4234683244,
+      "numerical_inner_gap_ns": 435594613,
+      "inter_step_span_ns": 24113457,
+      "inter_step_kernel_union_ns": 2211301,
+      "inter_step_gap_ns": 21902156,
+      "post_last_token_span_ns": 166075509,
+      "post_last_kernel_union_ns": 54807732,
+      "post_last_gap_ns": 111267777,
+      "full_embedding_delimited_span_ns": 4860466823,
+      "full_kernel_union_ns": 4291702277,
+      "target_step_window_ns": 4694391314,
+      "outside_target_window_core_ns": -71596
+    },
+    {
+      "case": "5-trace-control-b",
+      "context": 6144,
+      "core_decode_ns": 4686405105,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4229981321,
+      "numerical_union_ns": 4229981321,
+      "numerical_inner_gap_ns": 433430948,
+      "inter_step_span_ns": 23028460,
+      "inter_step_kernel_union_ns": 2194185,
+      "inter_step_gap_ns": 20834275,
+      "post_last_token_span_ns": 167576752,
+      "post_last_kernel_union_ns": 54699456,
+      "post_last_gap_ns": 112877296,
+      "full_embedding_delimited_span_ns": 4854017481,
+      "full_kernel_union_ns": 4286874962,
+      "target_step_window_ns": 4686440729,
+      "outside_target_window_core_ns": -35624
+    },
+    {
+      "case": "5-trace-control-b",
+      "context": 8192,
+      "core_decode_ns": 4690509584,
+      "steps": 128,
+      "router_calls": 6144,
+      "iq2_calls": 6144,
+      "q2_down_calls": 6144,
+      "numerical_kernel_ns": 4233545526,
+      "numerical_union_ns": 4233545526,
+      "numerical_inner_gap_ns": 433473571,
+      "inter_step_span_ns": 23505562,
+      "inter_step_kernel_union_ns": 2107391,
+      "inter_step_gap_ns": 21398171,
+      "post_last_token_span_ns": 23879,
+      "post_last_kernel_union_ns": 13000,
+      "post_last_gap_ns": 10879,
+      "full_embedding_delimited_span_ns": 4690548538,
+      "full_kernel_union_ns": 4235665917,
+      "target_step_window_ns": 4690524659,
+      "outside_target_window_core_ns": -15075
+    }
+  ],
+  "gap_edges": [
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 96768,
+      "total_ns": 617680960,
+      "max_ns": 22999
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 243936,
+      "total_ns": 473187828,
+      "max_ns": 1100994
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 72576,
+      "total_ns": 464802303,
+      "max_ns": 22560
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "after": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 195552,
+      "total_ns": 383275607,
+      "max_ns": 17919
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "calls": 195552,
+      "total_ns": 382861061,
+      "max_ns": 18119
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 189504,
+      "total_ns": 371725076,
+      "max_ns": 18000
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 96768,
+      "total_ns": 191371808,
+      "max_ns": 18159
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 96768,
+      "total_ns": 190408942,
+      "max_ns": 17959
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "calls": 96768,
+      "total_ns": 189943371,
+      "max_ns": 18519
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "calls": 96768,
+      "total_ns": 189327394,
+      "max_ns": 18320
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 96768,
+      "total_ns": 189192065,
+      "max_ns": 18320
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 96768,
+      "total_ns": 188906627,
+      "max_ns": 17800
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 96768,
+      "total_ns": 188494369,
+      "max_ns": 18120
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 96768,
+      "total_ns": 187714167,
+      "max_ns": 17919
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 96768,
+      "total_ns": 185664514,
+      "max_ns": 18159
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 98784,
+      "total_ns": 185296742,
+      "max_ns": 13320
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 96768,
+      "total_ns": 182112863,
+      "max_ns": 17440
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 96768,
+      "total_ns": 179593539,
+      "max_ns": 18159
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 96768,
+      "total_ns": 173275561,
+      "max_ns": 7480
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "calls": 24192,
+      "total_ns": 157089212,
+      "max_ns": 22839
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 24192,
+      "total_ns": 156545918,
+      "max_ns": 20679
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 72576,
+      "total_ns": 143173670,
+      "max_ns": 18359
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 72576,
+      "total_ns": 142069246,
+      "max_ns": 18080
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 72576,
+      "total_ns": 141806294,
+      "max_ns": 17640
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 72576,
+      "total_ns": 139872416,
+      "max_ns": 18160
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 72576,
+      "total_ns": 129116484,
+      "max_ns": 7440
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "__amd_rocclr_copyBuffer",
+      "calls": 16,
+      "total_ns": 107555369,
+      "max_ns": 8792410
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 26208,
+      "total_ns": 52113257,
+      "max_ns": 17360
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "calls": 24192,
+      "total_ns": 48903362,
+      "max_ns": 17839
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 24192,
+      "total_ns": 48721305,
+      "max_ns": 17720
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "calls": 24192,
+      "total_ns": 47367948,
+      "max_ns": 15760
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "calls": 24192,
+      "total_ns": 47287512,
+      "max_ns": 18000
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "after": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 24192,
+      "total_ns": 47212805,
+      "max_ns": 17439
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 24192,
+      "total_ns": 45233384,
+      "max_ns": 17240
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 24192,
+      "total_ns": 44881620,
+      "max_ns": 7200
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 24192,
+      "total_ns": 43143288,
+      "max_ns": 7120
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "after": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "calls": 24192,
+      "total_ns": 43137332,
+      "max_ns": 3160
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 24192,
+      "total_ns": 43135651,
+      "max_ns": 7080
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 14997687,
+      "max_ns": 3412738
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 768,
+      "total_ns": 13256199,
+      "max_ns": 3030262
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 6048,
+      "total_ns": 12619772,
+      "max_ns": 15280
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 2016,
+      "total_ns": 12180756,
+      "max_ns": 11240
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "__amd_rocclr_copyBuffer",
+      "calls": 2016,
+      "total_ns": 11804575,
+      "max_ns": 196476
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 768,
+      "total_ns": 4994820,
+      "max_ns": 11320
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 2016,
+      "total_ns": 4774768,
+      "max_ns": 18359
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "__amd_rocclr_copyBuffer",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 2016,
+      "total_ns": 4561567,
+      "max_ns": 3170
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 2016,
+      "total_ns": 4385286,
+      "max_ns": 32290
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 768,
+      "total_ns": 4376920,
+      "max_ns": 8290
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 2016,
+      "total_ns": 4298898,
+      "max_ns": 7680
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 2016,
+      "total_ns": 4026536,
+      "max_ns": 17520
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 1936,
+      "total_ns": 3975461,
+      "max_ns": 5920
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 2016,
+      "total_ns": 3939608,
+      "max_ns": 2600
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 1936,
+      "total_ns": 3929455,
+      "max_ns": 5760
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "calls": 2016,
+      "total_ns": 3926489,
+      "max_ns": 16280
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 2016,
+      "total_ns": 3916619,
+      "max_ns": 3160
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 576,
+      "total_ns": 3747553,
+      "max_ns": 10599
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 2016,
+      "total_ns": 3579144,
+      "max_ns": 2360
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "calls": 1552,
+      "total_ns": 3570043,
+      "max_ns": 6720
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "after": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "calls": 2016,
+      "total_ns": 3563550,
+      "max_ns": 3000
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 2016,
+      "total_ns": 3563277,
+      "max_ns": 2040
+    },
+    {
+      "cohort": "established-replay",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 2016,
+      "total_ns": 3562330,
+      "max_ns": 3120
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 1504,
+      "total_ns": 3308957,
+      "max_ns": 5760
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 576,
+      "total_ns": 3233013,
+      "max_ns": 21969
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "after": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 1552,
+      "total_ns": 3220278,
+      "max_ns": 8330
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "after": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 1552,
+      "total_ns": 3197836,
+      "max_ns": 7600
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "calls": 1552,
+      "total_ns": 3187871,
+      "max_ns": 6360
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 1504,
+      "total_ns": 3037936,
+      "max_ns": 5720
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1747300,
+      "max_ns": 5920
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1740926,
+      "max_ns": 6639
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1739822,
+      "max_ns": 6800
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 784,
+      "total_ns": 1718771,
+      "max_ns": 7360
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1675298,
+      "max_ns": 6560
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1655978,
+      "max_ns": 5760
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1628588,
+      "max_ns": 5960
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 768,
+      "total_ns": 1622633,
+      "max_ns": 6640
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1600039,
+      "max_ns": 15240
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 768,
+      "total_ns": 1599214,
+      "max_ns": 5960
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1598686,
+      "max_ns": 5880
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 768,
+      "total_ns": 1588007,
+      "max_ns": 7120
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 768,
+      "total_ns": 1585622,
+      "max_ns": 5800
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 768,
+      "total_ns": 1577675,
+      "max_ns": 5680
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1565087,
+      "max_ns": 5800
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 784,
+      "total_ns": 1555772,
+      "max_ns": 5680
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "after": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1544925,
+      "max_ns": 5600
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "calls": 768,
+      "total_ns": 1537951,
+      "max_ns": 6720
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "calls": 768,
+      "total_ns": 1532713,
+      "max_ns": 5560
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1528240,
+      "max_ns": 5880
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "calls": 768,
+      "total_ns": 1518221,
+      "max_ns": 2760
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1498998,
+      "max_ns": 10119
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1484203,
+      "max_ns": 5640
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 1433210,
+      "max_ns": 10960
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 768,
+      "total_ns": 1427253,
+      "max_ns": 5520
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1319539,
+      "max_ns": 6880
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1306457,
+      "max_ns": 5960
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 1286342,
+      "max_ns": 11340
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 1246575,
+      "max_ns": 7120
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1229970,
+      "max_ns": 10160
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1225314,
+      "max_ns": 6040
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1200061,
+      "max_ns": 5680
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1187689,
+      "max_ns": 5640
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 576,
+      "total_ns": 1187086,
+      "max_ns": 5760
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 576,
+      "total_ns": 1163291,
+      "max_ns": 5720
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "after": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 1116666,
+      "max_ns": 7359
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1102584,
+      "max_ns": 5720
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "after": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "calls": 576,
+      "total_ns": 1080578,
+      "max_ns": 5360
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 208,
+      "total_ns": 493981,
+      "max_ns": 7240
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 208,
+      "total_ns": 464516,
+      "max_ns": 2770
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "calls": 192,
+      "total_ns": 425692,
+      "max_ns": 2839
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 422055,
+      "max_ns": 3009
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "calls": 192,
+      "total_ns": 417850,
+      "max_ns": 2800
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "after": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 405273,
+      "max_ns": 2620
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 404326,
+      "max_ns": 2630
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 401878,
+      "max_ns": 2529
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "calls": 192,
+      "total_ns": 393271,
+      "max_ns": 2520
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 391749,
+      "max_ns": 2360
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "calls": 192,
+      "total_ns": 383667,
+      "max_ns": 2240
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 382501,
+      "max_ns": 2560
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 380953,
+      "max_ns": 2240
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "after": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 379911,
+      "max_ns": 2240
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 374735,
+      "max_ns": 2400
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "after": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 368570,
+      "max_ns": 2390
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 364390,
+      "max_ns": 2040
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 364279,
+      "max_ns": 2480
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 362273,
+      "max_ns": 2040
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "total_ns": 348116,
+      "max_ns": 2280
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 192,
+      "total_ns": 347475,
+      "max_ns": 1920
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "after": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "calls": 192,
+      "total_ns": 347191,
+      "max_ns": 1920
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 48,
+      "total_ns": 176956,
+      "max_ns": 7040
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 156879,
+      "max_ns": 10440
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "calls": 48,
+      "total_ns": 145217,
+      "max_ns": 9299
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "__amd_rocclr_copyBuffer",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 16,
+      "total_ns": 115472,
+      "max_ns": 7440
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 103316,
+      "max_ns": 6720
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 91760,
+      "max_ns": 5840
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "calls": 16,
+      "total_ns": 91557,
+      "max_ns": 5840
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 90560,
+      "max_ns": 5800
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 87158,
+      "max_ns": 5480
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 85639,
+      "max_ns": 5400
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "after": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "calls": 16,
+      "total_ns": 85519,
+      "max_ns": 5480
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 83679,
+      "max_ns": 5280
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "__amd_rocclr_copyBuffer",
+      "calls": 16,
+      "total_ns": 53138,
+      "max_ns": 6720
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 48905,
+      "max_ns": 5599
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "__amd_rocclr_copyBuffer",
+      "after": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "calls": 16,
+      "total_ns": 47886,
+      "max_ns": 5680
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 16,
+      "total_ns": 44929,
+      "max_ns": 2978
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 42880,
+      "max_ns": 5840
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "calls": 16,
+      "total_ns": 40320,
+      "max_ns": 2560
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 38945,
+      "max_ns": 2759
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 37490,
+      "max_ns": 2549
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "calls": 16,
+      "total_ns": 37138,
+      "max_ns": 2580
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 36063,
+      "max_ns": 2520
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 35450,
+      "max_ns": 2520
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 16,
+      "total_ns": 34960,
+      "max_ns": 2480
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 34908,
+      "max_ns": 2380
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 34699,
+      "max_ns": 2461
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 33808,
+      "max_ns": 2449
+    },
+    {
+      "cohort": "first-eager",
+      "kind": "different_launch",
+      "before": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "after": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "calls": 16,
+      "total_ns": 33571,
+      "max_ns": 2319
+    },
+    {
+      "cohort": "first-graph",
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "calls": 16,
+      "total_ns": 32078,
+      "max_ns": 2080
+    }
+  ],
+  "large_replay_gaps": [
+    {
+      "case": "3-trace-candidate-a",
+      "context": 6144,
+      "ordinal": 80,
+      "duration_ns": 1100994,
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "overlapping_API_names": {
+        "hipGraphLaunch": 2
+      },
+      "overlapping_API_union_ns": 1099204
+    },
+    {
+      "case": "4-trace-candidate-b",
+      "context": 6144,
+      "ordinal": 80,
+      "duration_ns": 864380,
+      "kind": "same_graph_launch",
+      "before": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "after": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "overlapping_API_names": {
+        "hipGraphLaunch": 2
+      },
+      "overlapping_API_union_ns": 863240
+    },
+    {
+      "case": "5-trace-control-b",
+      "context": 6144,
+      "ordinal": 7,
+      "duration_ns": 196476,
+      "kind": "different_launch",
+      "before": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "after": "__amd_rocclr_copyBuffer",
+      "overlapping_API_names": {
+        "hipGraphLaunch": 1
+      },
+      "overlapping_API_union_ns": 44669
+    }
+  ],
+  "replay_gap_summary": {
+    "count": 2967552,
+    "total_ns": 6720348676,
+    "mean_ns": 2264.6102497951174,
+    "median_ns": 1920.0,
+    "max_ns": 1100994,
+    "at_least_50us": 3,
+    "at_least_50us_total_ns": 2161850
+  },
+  "limits": [
+    "R102 historical numerical module differs from selected R201/R210; not current TG128 qualification.",
+    "Embedding-to-vocabulary intervals isolate recorded numerical work; they are not whole core decode latency.",
+    "Inter-step and post-last-token kernels and gaps are retained separately, never discarded.",
+    "HIP API and GPU intervals overlap; their durations must not be added as independent causes.",
+    "First graph means graph launch observed; capture/instantiate API counts are supplied separately.",
+    "Trace gaps include instrumentation and unresolved host/device dependencies, not proven removable waits.",
+    "No measured DRAM traffic, bandwidth ceiling, occupancy or speedup follows from this analysis."
+  ],
+  "analysis_source_sha256": "9f612adf674ed872772024dd0f81d14b85b6992bcdbc69b8068729047c74f5d9",
+  "complete_step_csv_sha256": "88c2c3402d236d1fdab79243990e73feec74701bb5a1fae1691d3824433b4eb0"
+}

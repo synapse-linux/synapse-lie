@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/ssm-current-stages-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-binding.c.o
+[2/13] Building CXX object CMakeFiles/ssm-current-stages-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-entry.cpp.o
+[3/13] Building C object CMakeFiles/ssm-current-stages-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-binding.c.o
+[4/13] Building CXX object CMakeFiles/ssm-current-stages-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-entry.cpp.o
+[5/13] Building HIP object CMakeFiles/ssm_current_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-current-stages-probe.hip.o
+[6/13] Linking C executable ssm-current-stages-binding-normal
+[7/13] Linking CXX executable ssm-current-stages-entry-normal
+[8/13] Linking CXX executable ssm-current-stages-mark-normal
+[9/13] Linking CXX executable ssm-current-stages-capture-normal
+[10/13] Linking C executable ssm-current-stages-binding-sanitized
+[11/13] Linking CXX executable ssm-current-stages-entry-sanitized
+[12/13] Linking CXX executable ssm-current-stages-mark-sanitized
+[13/13] Linking CXX executable ssm-current-stages-capture-sanitized

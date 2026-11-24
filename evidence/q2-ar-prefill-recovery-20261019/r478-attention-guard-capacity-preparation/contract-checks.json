@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_exactness_class": "exact-to-parent",
+  "independent_raw_FP64_diagnostic_only": true,
+  "unchanged_regions": [
+    "uint16_t raw_half(",
+    "const Raw& reference(",
+    "void save(",
+    "hipEvent_t start=nullptr"
+  ],
+  "data_header_comment_only": true,
+  "old_failed_binary_preserved": true,
+  "logical_capacity_excludes_three_canary_rows": true,
+  "all_borrowed_spans_and_untouched_guards_preserved": true,
+  "old_failed_window_not_reclassified": true,
+  "new_numerical_GPU_compilations": 0,
+  "numerical_image_unchanged": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+  "retained_R473_pair_diagnostics": {
+    "all_values_checked": 13631488,
+    "native_gate_V_values_checked": 6815744,
+    "untouched_values": 15616,
+    "q_max_FP64_error": 0.00014736673128201705,
+    "k_max_FP64_error": 0.000985772715883293,
+    "gate_max_FP64_error": 1.4901161193847656e-08,
+    "v_max_literal_half_error": 3.0517578125e-05,
+    "gate_literal_different_values": 754330,
+    "v_literal_half_different_values": 5462,
+    "gate_sha256": "3a107a5afc9a7a2951bca77e17bada1e907ce655f665a8dfa9ebf0b73943f0cd",
+    "query_sha256": "74951c2870eb91d9c3a4d32872463adaaf484b8abdff2567354e0674a560c3d5"
+  },
+  "all_seven_actual_cases_still_pending": true,
+  "normal_default_changed": false,
+  "performance_assessed": false
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "published_rates_exact": 4,
+  "retained_unprofiled_samples": 24,
+  "artifact_hashes_verified": 148,
+  "local_new_links_checked": 8,
+  "selected_build": "build/hc-fixed-surface-normal-r467",
+  "all_contrary_AR_points_retained": true,
+  "source_and_precision_unchanged_after_build": true,
+  "new_service_deployment": false,
+  "future_grant": false
+}

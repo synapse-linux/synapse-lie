@@ -1,0 +1,5 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:4:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_qwen_q2_code_address.h:6:2: error: "Q2 code-address entries are private qualification only"
+    6 | #error "Q2 code-address entries are private qualification only"
+      |  ^
+1 error generated when compiling for host.

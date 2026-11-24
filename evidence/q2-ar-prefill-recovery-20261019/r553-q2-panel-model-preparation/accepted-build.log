@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/q2-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_panel_model.cpp.o
+[2/8] Building C object CMakeFiles/q2-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_panel_model.c.o
+[3/8] Building C object CMakeFiles/q2-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_panel_owner.c.o
+[4/8] Building CXX object CMakeFiles/q2-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_panel_model.cpp.o
+[5/8] Building C object CMakeFiles/q2-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[6/8] Linking CXX executable q2-panel-model-normal
+[7/8] Building C object CMakeFiles/q2-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_resources.c.o
+[8/8] Linking CXX executable q2-panel-model-sanitized

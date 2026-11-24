@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.selected-EOS-trace-verification-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "d4baa15f7",
+  "previous_goal_turn_classification": "progress: R1051 actual timeout and physical/native reconciliation committed; R1052 narrows DRY candidate to removing newline while preserving quotes",
+  "implementation": {
+    "file": "tools/qualification/sampling_trace_replay.py",
+    "new_optional_argument": "--terminal-policy",
+    "private_schema": "synapse-lie.trace-terminal-policy.v1",
+    "source_contract": "Selected C17 Qwen cached-vector controller with stop-at-EOS enabled",
+    "selected_final_token_must_equal_retired_terminal_and_supplied_EOS_predicate": true,
+    "head_accepted_verification_and_residual_stop_covered": true,
+    "earlier_or_unreported_EOS_refused": true,
+    "unknown_missing_terminal_stays_incomplete": true,
+    "duplicate_keys_jobs_and_nonprivate_files_refused": true,
+    "tokenizer_predicate_provenance_authenticated_by_standalone_tool": false,
+    "ordinary_mode_still_reports_stop_semantics_unchecked": true,
+    "always_qualified_inference_false": true
+  },
+  "actual_checks": {
+    "focused_CTests_per_build_mode": 3,
+    "build_modes": [
+      "normal",
+      "ASan+UBSan+default-LSan native fixture"
+    ],
+    "final_CTest_combinations": 6,
+    "actual_final_CTest_exits": [
+      0,
+      0
+    ],
+    "positive_terminal_profiles_per_transport": 4,
+    "terminal_policy_refusals_per_transport": 16,
+    "missing_expected_terminal_CLI_exit": 2,
+    "valid_terminal_policy_CLI_exit": 0,
+    "composite_review_positive_HOST_cases": 8,
+    "composite_review_wrong_terminal_refusals": 6,
+    "composite_review_is_manufactured_packets_not_real_HTTP_or_model": true,
+    "runtime_and_input_provenance_in_composite_controls_modeled": true,
+    "sanitizer_preload_or_suppression_added": false,
+    "Python_replay_DSO_explicitly_unsanitized_native_fixture_fully_sanitized": true,
+    "final_peak_C": 88.0,
+    "first_fixture_rng_CTest_failure_preserved": true,
+    "three_integration_fixture_failures_preserved": [
+      "Synthetic request initially lacked required messages array.",
+      "Synthetic LENGTH policy initially declared its emitted token to be EOS; the checker correctly refused it.",
+      "A negative packet reused exclusive report paths; final negative cases use independent directories."
+    ],
+    "synthetic_EOS_accepted_counter_aligned_to_actual_keep_minus_one": true
+  },
+  "prepared_review": {
+    "path": "evidence/mini-selected-eos-verifier-20261114-r1053/review_capture.py",
+    "source_reuses_R1049_input_math_and_physical_witness_checks": true,
+    "now_requires_selected_EOS_semantics_in_addition_to_metadata_membership": true,
+    "real_target_execution": false,
+    "previous_R1050_draft_retained_unfrozen": true,
+    "previous_R1050_stage_entries_now_mismatched": [
+      "sampling_trace_replay.py"
+    ],
+    "fresh_stage_inventory_and_supervisor_qualification_required_before_new_freeze": true
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T02:12:00.265825+00:00",
+    "state": "ADMITTED",
+    "completed": 14,
+    "passes": 11,
+    "failures": 3,
+    "exceptions": 1,
+    "live_commands": [
+      "runner-15"
+    ],
+    "active_output_inspected": false
+  },
+  "source_and_receipt_sha256": {
+    "tools/qualification/sampling_trace_replay.py": "0b38f64da496942f6c28f7f8f38561e87f5a4dad9e00eb7a1edb5db823c153e3",
+    "tests/test_sampling_trace_replay.py": "0a1323afcb30a0587924c2b76dfc383e96960d68215ba4fef43b41582eaed666",
+    "tests/test_sampling_trace_replay.c": "9ff7dde393bf82df1f9b74e2bd904d82cfd007b2b7e78d461e246a04908855d0",
+    "docs/development/C17-SAMPLING.md": "dc0eacd32ed1c21704daa07f753474c65ecb2659362e88989aef2c211cbec586",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "src/models/qwen_session_control.c": "41101b843c8fbbc854ce98a89769c85b161db12055927052e936146d55415e1a",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/review_capture.py": "82da3491521dc88f25f0e49d54afe1e44ac1c0b28cbf58a286b60022e2499998",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/test-review.py": "708755e611b23b8260f8e5e9e0d4fe2925f328351aaec9055bdbfc2dc6f27d52",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/final-run.py": "7ccdd0c3bcafa3b199133ecc99d6b1e3e1268ece195da34241cb2b71b282fd85",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/final-thermal/result.json": "364c6e722db55f99ebcd57d820b241cfeac9d8fbf21b54bd9eb2f05fc2d92d3f",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/final-checks/results.json": "8a49c87156344c679c327824bdf3c26505f54684dc55a3c606d62974c663edcf",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/final-checks/ctest-normal.stdout": "c6eaf3bd87ae39a59cd68df186f085317bcb05c7b91a5bbaa6f3d789c68e7876",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/final-checks/ctest-sanitized.stdout": "36cf199b498df26559588a740b131793942768675430dc4bc2a7cc230335db60",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/review-integration.json": "526231332f0c18cc53fd75e4dd5108ac08cb1939cb7a5c859624c7888198a65e",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/suite-observation.stdout": "7fc9e85c4e4e076914b764e0436bdf9f6a16216ef6b2f752ba105012ec4139bb",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/execution-thermal/result.json": "651de525dfe6e212da58dcd276f7f69c6ae61a1fa24d96e954051210182fb59c",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/ctest-normal.stdout": "4036b4fb62f201c417f1c059fc45b4a6fad1fa751736fcf10e26a948969bac5a",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/fixture-rng-correction.json": "fc9568e4c146959b195a6ee5404560116e35777a0353aa574b7a0645f79ef768",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/review-integration-thermal/command.log": "344a1c6ef0dae60658810e6d13b35ffaeaa3e7c33c5714bdecfe190b48545be9",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/review-integration-v2-thermal/command.log": "e82227208bd4e7d0dd323ab3e7ac9342ddd0ce187095795370e973e36d9c6c44",
+    "evidence/mini-selected-eos-verifier-20261114-r1053/review-integration-v3-thermal/command.log": "8be3e98dfce57dcb4b8464718b69f2d283ee255e4b6a1355bdfe55e2f8b41209"
+  },
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "new_HTTP_model_requests": 0,
+  "production_sampler_or_MTP_algorithm_changed": false,
+  "original_benchmark_Harbor_parser_or_saved_server_changed": false,
+  "generation_policy_changed": false,
+  "new_GPU_plan_frozen_or_admitted": false,
+  "quality_fix_proven": false,
+  "EOS_cause_proven_on_real_capture": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "remaining": [
+    "Finish and verify original R1035 collection, retirement and release before a new GPU stage.",
+    "Refresh the retained draft with current diagnostic sources and prepared reviewer, then qualify and freeze its exact inventory.",
+    "Complete bounded large-trace collection and execute actual target loader/math-runtime and original-body captures.",
+    "Run the checked conditional/EOS/physical reconciliation on real captured data before attributing early STOP.",
+    "Qualify an actual causal correction and the narrower newline-only policy candidate against original task quality."
+  ]
+}

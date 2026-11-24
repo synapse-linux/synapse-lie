@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/corrected-runtime-leaf-configure.stderr.log",
+  "sha256": "379db745ee73be887f62bf8e4820552dcb537e770103cee32dc64e2da2605473",
+  "utf8": "CMake Error at CMakeLists.txt:153 (target_include_directories):\n  Cannot specify include directories for target \"gufo_qwen38_flash_next_mmq\"\n  which is not built by this project.\n\n\n",
+  "unchanged_frozen_source": true
+}

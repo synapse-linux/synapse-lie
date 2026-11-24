@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "only_excluded_path": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/owned-build-helpers.py",
+  "excluded_file_exact_to_original_R883": true,
+  "excluded_file_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+  "full_check_actual_exit_code": 2,
+  "immutable_helper_preserved": true
+}

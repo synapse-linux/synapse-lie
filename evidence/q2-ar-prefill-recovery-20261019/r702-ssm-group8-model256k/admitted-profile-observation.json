@@ -1,0 +1,31 @@
+{
+  "schema": "lie.active-window-observation.v1",
+  "observed_at": "2026-11-01T00:09:10.301685+00:00",
+  "label": "lie-ssm-group8-model256k-20261101-r702",
+  "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+  "verified_local_launcher_PID": 2821121,
+  "verified_local_launcher_start_ticks": 51267998,
+  "live_process_verified": true,
+  "local_tool_session_id": 36268,
+  "observation_scope": "Host PID namespace matching the escalated owned launcher; sandbox PID view is not authoritative",
+  "completed_cases": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "event": "case_complete",
+      "index": 1
+    }
+  ],
+  "terminal": false,
+  "performance_result_available": false,
+  "expected_whole_bound_s": 12000,
+  "observer_uses_GPU": false,
+  "restart_requested": false,
+  "future_grant": false
+}

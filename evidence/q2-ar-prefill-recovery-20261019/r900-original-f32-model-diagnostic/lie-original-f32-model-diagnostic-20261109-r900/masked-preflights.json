@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "ar",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--suite",
+      "core",
+      "--build-info"
+    ],
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  },
+  {
+    "mode": "mtp",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--suite",
+      "core",
+      "--build-info",
+      "--mtp"
+    ],
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  }
+]

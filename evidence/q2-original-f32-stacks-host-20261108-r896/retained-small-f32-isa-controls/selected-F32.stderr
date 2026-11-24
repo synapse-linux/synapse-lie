@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/.codex/skills/kernel-specialization/scripts/isa_audit.py", line 285, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/.codex/skills/kernel-specialization/scripts/isa_audit.py", line 199, in main
+    objs = carve_fatbin(a.target, tmp)
+  File "/home/paperboy/.codex/skills/kernel-specialization/scripts/isa_audit.py", line 62, in carve_fatbin
+    os.unlink(fat)
+    ~~~~~~~~~^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpvvqgnb81.bin'

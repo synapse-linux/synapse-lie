@@ -1,0 +1,88 @@
+{
+  "source_commit": "8b2abb17d86bfc69732fec71f08132bedf8f3efa",
+  "sha256": "e411525a8ea8f145817f32c9fdd47eade9c262b635272d113e0d0bbf1a61dd0b",
+  "fields": {
+    "selected": "R648 automatic original-F16 HC panel accepted by R649;R627 retained;existing SSM/IQ2/defaults preserved",
+    "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+    "selected_normal_build": {
+      "build_root": "build/q2-ssm-lds-layout-normal-r627",
+      "binaries": {
+        "bench": {
+          "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
+          "sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30"
+        },
+        "server": {
+          "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
+          "sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af"
+        },
+        "captured": {
+          "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
+          "sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93"
+        }
+      },
+      "hip_fatbin_sha256": "0318ba0f22744c83609e6da997aa5a62ce21179fd7dd5e43bc708909dade7df8",
+      "preparation": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
+      "qualification": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
+      "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/decision.json",
+      "normal_GPU_delivery_measured_through": 8192,
+      "fresh_normal_256K_curve": false,
+      "accepted_same_body_model_envelope_through": 262144,
+      "full_256K_envelope_evidence": "R623 actual complete same-numerical-body comparison;R627entire candidate function/full metadata exact,not a new normal R627256Krun.",
+      "ordinary_AR_dispatch_changed": false,
+      "all_context_PP_noninferiority_proven": false,
+      "all_context_AR_noninferiority_proven": false,
+      "HTTP_qualification_new": false,
+      "MTP_optimization_paused": true,
+      "root_build_policy": {
+        "cmake/gufo-runtime/CMakeLists.txt": "275adf91cf7341e736e621a7532e1825fec52423e3270d07d08f0a230f261ae6",
+        "cmake/qwen-ssm-delivery.cmake": "00663f0a077126e618d97479d7590db6e76f467567cc0ea466815065abdda0e4",
+        "cmake/qwen-matrix.cmake": "9ffa3539444800a56105f43d9709ff21e3ea28c2bfe85364e42bea29ea3a7a13",
+        "include/lie/qwen_f16_projection.h": "b4c2f30ba2aa2b74a90c8028448b9c0da452bdf294579f77ce0faf142b6ddf81",
+        "include/lie/qwen_ssm_component.h": "94754edd544fe1983d27c24b52210dc9a6f533ff5ce14266fb049a2adc4277d2",
+        "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
+        "include/lie/qwen_ssm_lds_layout.h": "093ee2f2c21d0ce961992b1c465fd8bf3e76cd064377046457389fb4103250b1",
+        "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5",
+        "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+        "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472",
+        "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "5d8c66bf6a76c67b2e04521ca3f8d6f1cb11e1491bd365255459b3cdc7aec4bd",
+        "tests/test_ssm_q8_model_entry.cpp": "d6157324a27da36934cb418abf9b3bd150d47ecfc38e756f5cc86b2e0ef2cce1",
+        "tests/qwen_ssm_buffer_delivery_policy.cmake": "8652a7a71241368f3bf5cf4724fb7837554371d095ddbf20cd0b7e0533cac73a",
+        "tests/test_ssm_lds_build_binding.py": "ad74fd6851e7821f826f496bd27e4f49a8409829f170d4812362a16c9907a62e",
+        "tools/qualification/ssm_q8_buffer_model/CMakeLists.txt": "0404bc4abcce82887a7f31e18df1444517a443c5f0e04a4a7f63d536cbe120b0"
+      }
+    },
+    "latest_completed_block": "R651 complete current SSM GPU operator qualification:fixture/review/driver0,22arraypairs/44FP64/3graphs/32hashes/full exact CPUreplay;latency-2.765112%,6/6pairs and both orders improve;private for model",
+    "latest_release": {
+      "label": "lie-ssm-grid4-fixed-20261031-r651",
+      "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
+      "strong_sha256": "c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8",
+      "release_sha256": "474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030",
+      "released_at": "2026-10-31T09:47:06.255656+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 32,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_remote_window": {
+      "label": "lie-ssm-grid4-fixed-20261031-r651",
+      "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
+      "strong_sha256": "c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8",
+      "release_sha256": "474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030",
+      "released_at": "2026-10-31T09:47:06.255656+00:00",
+      "passed": true,
+      "actual_exit_code": 0,
+      "artifact_hashes_verified": 32,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "next": "Integrate the exact R651-qualified private SSM fixed-grid operator through the actual shared C17 model/core caller while preserving every R648 HC/SSM/default and fallback image,then qualify original-model outputs/launches and canonical PP2048/TG128 C1AR warmups/ABBA against saved R648. Full-context/normal delivery remain;no promotion from component alone,MTPpaused. Any GPU follow-up needs fresh frozen/live admission.",
+    "next_CPU_action": "Integrate the exact R651-qualified private SSM fixed-grid operator through the actual shared C17 model/core caller while preserving every R648 HC/SSM/default and fallback image,then qualify original-model outputs/launches and canonical PP2048/TG128 C1AR warmups/ABBA against saved R648. Full-context/normal delivery remain;no promotion from component alone,MTPpaused. Any GPU follow-up needs fresh frozen/live admission."
+  }
+}

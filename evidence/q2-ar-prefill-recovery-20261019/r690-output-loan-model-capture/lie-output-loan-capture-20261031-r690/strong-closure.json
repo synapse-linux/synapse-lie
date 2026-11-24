@@ -1,0 +1,106 @@
+{
+  "artifact_hashes": {
+    "0-loan-control-case-review.json": "b62f83a2316c1d775d4f335e44c084edf887f5c11ffc11456e24fa8e7904dcdd",
+    "0-loan-control-command.json": "e77c1aa29a163c527f236ded5dfbc2cd8ee23b47d2a925d1e9ff36440cbd34e7",
+    "0-loan-control-exit.json": "7cf4fa90aebe8a1de7f9c8b5742fd19231b126c745cb73c74e9744c38d39f20e",
+    "0-loan-control-images/expected-candidate.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "0-loan-control-images/expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "0-loan-control-images/loaded-candidate-storage.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "0-loan-control-images/loaded-codeobjects.json": "4cf2fe8384bb50f312d9a37b85279c23e8bc1c14966b1a16a3598fa801cc6e82",
+    "0-loan-control-images/loaded-parent-storage.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "0-loan-control-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "0-loan-control.jsonl": "8a0d76f78f9b6a7728d16e7d9a5f84203e10b023f0cff675f8db15db28883dd8",
+    "0-loan-control.log": "740ad516455b5e0589dc6819a91359d97513bb9e2f554088cca22e19b8630391",
+    "1-loan-candidate-case-review.json": "2d92a870a0b113a42b0fe67cd5365f8b81c093bc7c7ff14c8f2ca7f9cb20587a",
+    "1-loan-candidate-command.json": "379d6a6dd305d9822974cd80b39e65100adaf501bf26dba9342664d8a8787baa",
+    "1-loan-candidate-exit.json": "f831a14b81eb9a6fcaef21968ab562f63b639b1ba9d1ca2e01c358e87ad865d5",
+    "1-loan-candidate-images/expected-candidate.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "1-loan-candidate-images/expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "1-loan-candidate-images/loaded-candidate-storage.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "1-loan-candidate-images/loaded-codeobjects.json": "4cf2fe8384bb50f312d9a37b85279c23e8bc1c14966b1a16a3598fa801cc6e82",
+    "1-loan-candidate-images/loaded-parent-storage.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "1-loan-candidate-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "1-loan-candidate.jsonl": "b387373fb7509690840881addb980cd38b258e3c14c4b9006bf5da44641e2ad9",
+    "1-loan-candidate.log": "02d84c6cd4ff127544bd785d61b199689e6e0ff93c744a61902d9db4087cef35",
+    "admission.json": "5eace91632f42ea2a8bb0b98221e5d20554596a001ebe5a2c1f45efb5cdf372f",
+    "binding.json": "29467291415c1017c468ecc13a5ee1384525ed84a7882067f3b7f1a9e54ffdf0",
+    "case-0-loan-control.log": "86d5cfd864088da3515b1195d7a65658937b95b02d7a04f7cd0c1da63b23a0bf",
+    "case-0-loan-control.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-loan-control.observations.json": "964ae417f4d645c620fdaf37eeb1a355ac938c59e9f4716198fb703dad070c57",
+    "case-0-loan-control.usage.json": "69bc038aedef2afa37acaa5d185c5e0c180945fd6b80665583beb6378d5645f0",
+    "case-1-loan-candidate.log": "86d5cfd864088da3515b1195d7a65658937b95b02d7a04f7cd0c1da63b23a0bf",
+    "case-1-loan-candidate.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-loan-candidate.observations.json": "f10b34dcefea6829ac7607a14b4e895d87574e74cbc63a0aba74815227e8fd5e",
+    "case-1-loan-candidate.usage.json": "2452d4b8459d80ed24d0e6a7cdba44a076a2e62e114bf73d13b7e10c3decf3c2",
+    "core-case.py": "39062ce2b8176007e37cd9712b40436afb0552cbfd2c82d278850eb5a47b4b16",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "fixture-bench": "8a205e3fc89423ac83094b9f3d9faf1be47104849912612034da487ea9200022",
+    "fixture-bench-preflight.log": "8ea2cce3e15aad7dc139213e133af4a86d46c31db6d4fe2102db64469c3a5fee",
+    "independent-review.json": "7e6ad99455601087dc4824e19eb20c40dcf88eec155becd7e7f08bb4f955c87c",
+    "independent-review.log": "b16ff6e71030ec995103339b6ca0cbdc9ada36f86501c76e12394c6eb53af94c",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "3dfc14d8f45391e9e67ed6febe0ccfa8c7fbca2b869bcfacd77c4e0ad3f8bfc8",
+    "independent-review.usage.json": "cff3a43b193d9ce1fedfdd31eecec03c37d36327086e57578bfa5f2deaabc072",
+    "loan-review.py": "e0901326e6e47e2a245c162a057d60ed581045630ee6530c55e97d5fd9da92e8",
+    "plan.json": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
+    "review.py": "13eea6eef79ded8387c889c8b14fc2e8312f65fdb6da6f5cf530a2bf9e759a60",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "loan-control",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "loan-candidate",
+      "index": 1
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "7e6ad99455601087dc4824e19eb20c40dcf88eec155becd7e7f08bb4f955c87c",
+  "label": "lie-output-loan-capture-20261031-r690",
+  "owned_identities": [
+    {
+      "pid": 198005,
+      "process_group": 198005,
+      "start_ticks": 88424457
+    },
+    {
+      "pid": 198062,
+      "process_group": 198062,
+      "start_ticks": 88425765
+    },
+    {
+      "pid": 198122,
+      "process_group": 198122,
+      "start_ticks": 88427123
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
+  "scans": [
+    {
+      "groups": {
+        "198005": [],
+        "198062": [],
+        "198122": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "198005": [],
+        "198062": [],
+        "198122": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T21:45:02.429358+00:00"
+}

@@ -1,0 +1,333 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "numerical_shader_modified": false,
+  "normal_default_changed": false,
+  "original_raw_bytes_transported_on_GPU": false,
+  "explicit_kernel_argument_bytes": 16,
+  "HIP_implicit_argument_bytes": 256,
+  "full_metadata_argument_bytes": 272,
+  "first_checker_exit_code": 1,
+  "first_checker_source_and_failure_retained": true,
+  "accepted_compile_and_CPU_checks_reused": true,
+  "actual_GPU_byte_transport_qualified": false,
+  "compiler_only_probe": true,
+  "CPU_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "CPU_offset_checks": {
+    "GPU_used": false,
+    "unique_Q8_blocks": 1310720,
+    "scale_code_loads": 3932160,
+    "byte_extent": 44564480,
+    "offset_refusals": 13,
+    "unaligned_base_phases": 8
+  },
+  "resource_flags": "0x31004000",
+  "buffer_extent_bytes": 44564480,
+  "exact_typed_builtin_calls": [
+    "%14 = tail call ptr addrspace(8) @llvm.amdgcn.make.buffer.rsrc.p8.p1(ptr addrspace(1) readnone %0, i16 0, i64 44564480, i32 822099968), !dbg !1862",
+    "%15 = tail call noundef i16 @llvm.amdgcn.raw.ptr.buffer.load.i16(ptr addrspace(8) readonly %14, i32 range(i32 0, 44564447) %13, i32 0, i32 0), !dbg !1872",
+    "%17 = tail call <4 x i32> @llvm.amdgcn.raw.ptr.buffer.load.v4i32(ptr addrspace(8) readonly %14, i32 range(i32 2, 44564465) %16, i32 0, i32 0), !dbg !1885",
+    "%23 = tail call <4 x i32> @llvm.amdgcn.raw.ptr.buffer.load.v4i32(ptr addrspace(8) readonly %14, i32 range(i32 2, 44564465) %22, i32 0, i32 0), !dbg !1890"
+  ],
+  "no_fabricated_load_alignment": true,
+  "no_CK_dependency": true,
+  "external_code_copied": false,
+  "SDK_reference_sha256": {
+    "/opt/rocm/include/ck/ck.hpp": "dfc941902fffe5466ce52cdd0969d16c71f571d557446724e2d933ec23ff241a",
+    "/opt/rocm/include/ck/utility/amd_buffer_addressing_builtins.hpp": "70ab641399c991fc95deb3d9c3e3fdfbb038194ec0f2dfd4b3b12751d42d7aa4"
+  },
+  "SDK_version": "7.2.4",
+  "compiler_version": "AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm/lib/llvm/bin\n",
+  "object": {
+    "path": "build/q2-ssm-q8-address-r575/CMakeFiles/ssm_q8_address_probe.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-address-compile.hip.o",
+    "sha256": "d1cd48a531d310165e82a621b4feaf2f6fe8e27c2f745c746505501f1d4cd333"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r575-ssm-q8-address-preparation/images/co00.hsaco",
+    "sha256": "cabf31f7c2637d0f8de9885720a2c594edebeff7d00093048285172cc54f34e5",
+    "bytes": 38872
+  },
+  "resources": {
+    "global": {
+      "metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 16,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 20,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 24,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 28,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 30,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 32,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 34,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 36,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 38,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 80,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 0,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 272,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_Z27LieSsmQ8AddressCompileProbeILb0EEvPKhPh",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 4,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_Z27LieSsmQ8AddressCompileProbeILb0EEvPKhPh.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 10,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "ISA": {
+        "symbol": "_Z27LieSsmQ8AddressCompileProbeILb0EEvPKhPh",
+        "address": 7936,
+        "byte_size": 136,
+        "code_sha256": "8fc2222f5a69b959eede8c08c272580e5304f633bed92f0e3ba97c9da299f2fa",
+        "instruction_packets": 22,
+        "instructions": {
+          "s_load_b32": 1,
+          "s_waitcnt": 5,
+          "s_and_b32": 1,
+          "s_delay_alu": 1,
+          "v_mad_u64_u32": 1,
+          "s_mov_b32": 1,
+          "v_cmpx_gt_u32_e32": 1,
+          "s_cbranch_execz": 1,
+          "s_load_b128": 1,
+          "v_mul_lo_u32": 1,
+          "s_clause": 1,
+          "global_load_d16_b16": 1,
+          "global_load_b128": 2,
+          "global_store_b16": 1,
+          "global_store_b128": 2,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      }
+    },
+    "buffer": {
+      "metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 16,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 20,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 24,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 28,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 30,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 32,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 34,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 36,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 38,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 80,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 0,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 272,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_Z27LieSsmQ8AddressCompileProbeILb1EEvPKhPh",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 8,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_Z27LieSsmQ8AddressCompileProbeILb1EEvPKhPh.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 10,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "ISA": {
+        "symbol": "_Z27LieSsmQ8AddressCompileProbeILb1EEvPKhPh",
+        "address": 8192,
+        "byte_size": 164,
+        "code_sha256": "5ebfbdd8d3a08c5fa3247b66a3e6a47045e3b6f78339f1e251d09e67b51a5adb",
+        "instruction_packets": 26,
+        "instructions": {
+          "s_load_b32": 1,
+          "s_waitcnt": 5,
+          "s_and_b32": 2,
+          "s_delay_alu": 1,
+          "v_mad_u64_u32": 1,
+          "s_mov_b32": 4,
+          "v_cmpx_gt_u32_e32": 1,
+          "s_cbranch_execz": 1,
+          "s_load_b128": 1,
+          "v_mul_lo_u32": 1,
+          "s_clause": 1,
+          "buffer_load_u16": 1,
+          "buffer_load_b128": 2,
+          "global_store_b16": 1,
+          "global_store_b128": 2,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      }
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/ssm-q8-address.h": "2e765ce79af2e9929d9a757f13dc738e0b604a3d21150a3db656c99af21ee5ed",
+    "tools/qualification/ssm-q8-buffer-load.hpp": "980f39f66e56dcb021a4181e5836ed20ad5cb5712fd0bb3eb2cbd9de7c36ed25",
+    "tools/qualification/ssm-q8-address-compile.hip": "5d92b8a5740cbe39e7c4044793f1dfcbdfe8da4bc8d882bc589d5db571058f64",
+    "tools/qualification/test-ssm-q8-address.c": "0feffbd88d5ccd4de785be1610d8f97daf8e923528260d59a83c559c68b2a413",
+    "tools/qualification/ssm_q8_address/CMakeLists.txt": "eb56ccda25a109f80941755581a8e58f705ae3813a15d1d92adff457801d9b52",
+    "tools/qualification/ssm-q8-address-prepare.py": "269d72415d9bca964cca2984fc6ae6e72bdb42b24bb8404805d7ba86a4794577"
+  },
+  "next": "Qualify full integer raw-byte transport with true2byte alignment, then bind the isolated Q8-load mechanism to the native numerical SSM body and exact outputs. No timing/default or model claim from compiler support.",
+  "future_grant": false
+}

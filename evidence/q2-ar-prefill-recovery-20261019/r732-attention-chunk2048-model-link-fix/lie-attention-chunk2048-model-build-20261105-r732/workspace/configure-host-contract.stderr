@@ -1,0 +1,15 @@
+CMake Error at CMakeLists.txt:44 (add_executable):
+  Cannot find source file:
+
+    ../attention-query-group-plan.c
+
+
+CMake Error at CMakeLists.txt:44 (add_executable):
+  No SOURCES given to target: chunk_residency_linked_normal
+
+
+CMake Error at CMakeLists.txt:44 (add_executable):
+  No SOURCES given to target: chunk_residency_linked_sanitized
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.

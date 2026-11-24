@@ -1,0 +1,1 @@
+{"label": "hc-owner-configure", "argv": ["cmake", "-G", "Ninja", "-S", "tools/qualification/hc_up_panel_model", "-B", "build/hc-up-panel-model-r645/hc-owner"], "actual_exit_code": 0, "seconds": 0.25301907397806644, "GPU_visible": false}

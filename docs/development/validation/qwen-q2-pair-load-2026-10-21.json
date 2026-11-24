@@ -1,0 +1,1655 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "decision": "Exclude this paired raw-code transport specialization from normal/model selection. Exact numerical/graph qualification passes but complete operator latency increases on both tested routing distributions. This rejects one P03 transport mechanism, not every expert reuse or staging proposal.",
+  "default_enabled": false,
+  "model_selector": false,
+  "model_inference": false,
+  "performance_promoted": false,
+  "plan_sha256": "9b2b50d1e36dbcc38aeb4c3929d28cd93b673acf7c89218d537e83a40cce6caf",
+  "fixture_binary_sha256": "c245c5c147f0989184082ed9d330311ecf441f26a70633d9d9b73b4d811710ce",
+  "selected_parent_archive_sha256": "a72eabe84bffb4a7269b568e3db610945e9430f7379679bc6b189a112fb7db43",
+  "selected_routed_object_sha256": "de1822d88e64053cb3611b08f1dc994c9116d9c16cc59754a4a9e03f8ec4071c",
+  "source_address_proof": {
+    "passed": true,
+    "evidence_level": "CPU source/address proof plus actual earlier current-parent profile; no new GPU run",
+    "current_profile": "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar-profile/cachyos-x8664/1563191_kernel_trace.csv",
+    "current_profile_sha256": "bdaebdd6957cffc6c43a5b13d8b4d07af95a1d8236fd3b446ead25ecb891a4e8",
+    "selected_symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "selected_prefill_calls": 48,
+    "current_prefill_kernel_ns": 146036780,
+    "transport_checks": 655360,
+    "source_load_budget_per_output_row": {
+      "native_code_bytes": 640,
+      "candidate_code_bytes": 320,
+      "unchanged_dm_bytes": 80,
+      "unchanged_scale_bytes": 40,
+      "native_total_bytes": 760,
+      "candidate_total_bytes": 440,
+      "unique_required_original_bytes": 212
+    },
+    "source_budget_is_not_DRAM_traffic": true,
+    "expected_removed": "One of the two raw-code vector load requests per lane per K64 stage",
+    "expected_added": "Four literal DPP quad permutations [1,0,3,2] plus selection of low/high halves before original unpack",
+    "unchanged": "Original Q2_K bytes,logicalK640/physicalK768,row/slot/expert ownership,F32 affine/palette and half rounding,K16 WMMA order,activation staging,barriers and output epilogue",
+    "risks": [
+      "Native lane duplicate addresses may already coalesce at hardware/cache level; logical byte saving is not a bandwidth saving claim.",
+      "Shuffle/select latency,live ranges and compiler allocation can outweigh fewer requested code bytes."
+    ],
+    "distinct_from": [
+      "BK4 stage depth and barrier count",
+      "wave-local register operands without block-shared staging",
+      "WMMA register bank identities",
+      "raw temporal prefetch-depth changes"
+    ],
+    "further_unimplemented_gap": "Q2 compute skips wholly dead16token fragments, but store_live currently suppresses dead activation LDS stores only for IQ2 paired paths. A separate future staging-only P04 variant could extend this to actually identical Q2 consumers; not combined here.",
+    "GPU_used": false,
+    "throughput_claim": false
+  },
+  "GPU_ISA_binding": {
+    "passed": true,
+    "all_parent_GPU_bodies_identical": 42,
+    "all_parent_kernel_ABI_metadata_identical": true,
+    "template_identity_note": "Only append default false paired-load template parameter; canonicalization removes that exact trailing false and no instruction changes are tolerated.",
+    "new_GPU_functions": [
+      "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    ],
+    "resources": {
+      "native": {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "body_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "metadata": {
+          ".args": [
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 24,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 56,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 88,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 18560,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 96,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 38,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 96,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "instructions": {
+          "s_load_b256": 2,
+          "s_mov_b32": 25,
+          "v_lshrrev_b32_e32": 29,
+          "s_lshl_b64": 3,
+          "v_cmp_gt_u32_e32": 13,
+          "v_mov_b32_e32": 60,
+          "s_waitcnt": 148,
+          "s_add_u32": 13,
+          "s_addc_u32": 13,
+          "s_load_b32": 1,
+          "s_and_b32": 58,
+          "s_ashr_i32": 23,
+          "s_lshl_b32": 2,
+          "s_mul_i32": 7,
+          "s_load_b64": 3,
+          "v_add_nc_u32_e32": 24,
+          "s_sub_i32": 2,
+          "s_delay_alu": 343,
+          "v_cmp_gt_i32_e64": 19,
+          "s_and_saveexec_b32": 99,
+          "s_cbranch_execz": 157,
+          "v_ashrrev_i32_e32": 12,
+          "v_lshlrev_b64": 80,
+          "v_add_co_u32": 124,
+          "v_add_co_ci_u32_e64": 124,
+          "global_load_b32": 64,
+          "s_or_b32": 86,
+          "s_load_b128": 1,
+          "v_dual_mov_b32": 52,
+          "v_cmpx_lt_i32_e32": 8,
+          "v_mad_u64_u32": 59,
+          "v_lshlrev_b32_e32": 18,
+          "v_or_b32_e32": 40,
+          "v_cmp_gt_u32_e64": 2,
+          "s_lshr_b32": 2,
+          "s_lshr_b64": 2,
+          "s_mulk_i32": 2,
+          "s_mul_hi_u32": 3,
+          "s_add_i32": 11,
+          "v_min_i32_e32": 1,
+          "v_mul_lo_u32": 2,
+          "v_add3_u32": 1,
+          "s_clause": 3,
+          "global_load_b128": 8,
+          "global_load_d16_b16": 2,
+          "v_cmp_ne_u64_e64": 2,
+          "v_and_b32_e32": 22,
+          "s_cmp_lt_i32": 1,
+          "s_cbranch_scc1": 2,
+          "v_mad_u32_u24": 15,
+          "v_bfe_u32": 5,
+          "v_lshl_or_b32": 40,
+          "v_xor_b32_e32": 5,
+          "v_dual_cndmask_b32": 1,
+          "s_cmp_gt_i32": 3,
+          "s_cselect_b32": 7,
+          "v_cndmask_b32_e64": 23,
+          "v_cmp_lt_i32_e64": 14,
+          "v_mov_b16_e32": 26,
+          "s_branch": 3,
+          "s_barrier": 8,
+          "buffer_gl0_inv": 8,
+          "s_cbranch_vccnz": 20,
+          "v_cvt_f32_f16_e64": 1,
+          "v_cvt_f32_f16_e32": 1,
+          "v_cvt_f32_u32_e32": 1,
+          "v_cvt_f32_ubyte0_e32": 3,
+          "v_mul_f32_e32": 108,
+          "v_dual_mul_f32": 8,
+          "ds_store_b128": 4,
+          "ds_store_2addr_stride64_b64": 1,
+          "s_cmp_ge_i32": 1,
+          "ds_load_2addr_stride64_b64": 2,
+          "ds_load_b128": 28,
+          "s_and_not1_b32": 18,
+          "v_dual_add_f32": 2,
+          "v_fma_mixlo_f16": 6,
+          "v_fma_mixhi_f16": 6,
+          "v_cvt_f16_f32_e32": 88,
+          "v_perm_b32": 64,
+          "v_pack_b32_f16": 8,
+          "v_wmma_f32_16x16x16_f16": 12,
+          "s_cmp_eq_u64": 1,
+          "s_cmp_lg_u64": 2,
+          "s_bitcmp1_b32": 2,
+          "ds_store_2addr_b32": 12,
+          "v_cmp_gt_u64_e64": 2,
+          "v_cmp_le_u64_e64": 2,
+          "v_cmp_lt_i32_e32": 12,
+          "ds_load_b64": 12,
+          "v_exp_f32_e32": 24,
+          "v_add_f32_e32": 24,
+          "v_rcp_f32_e32": 24,
+          "s_xor_b32": 25,
+          "global_store_b16": 36,
+          "s_and_not1_saveexec_b32": 24,
+          "global_store_b32": 24,
+          "s_waitcnt_vscnt": 3,
+          "s_endpgm": 2,
+          "s_or_b64": 1,
+          "v_cmp_gt_i32_e32": 3,
+          "s_cbranch_scc0": 1,
+          "ds_store_b16": 12,
+          "ds_store_b16_d16_hi": 12,
+          "v_lshl_add_u32": 14,
+          "v_and_or_b32": 13,
+          "v_cmp_le_i32_e64": 1,
+          "ds_load_b32": 12,
+          "global_store_d16_hi_b16": 12,
+          "v_cmpx_gt_i32_e64": 2,
+          "v_permlanex16_b32": 6,
+          "global_store_b128": 3
+        }
+      },
+      "paired": {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "body_sha256": "928310c716bebf8e563982524832fc38128630518949beb796fae5e5f28d65cd",
+        "metadata": {
+          ".args": [
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 24,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 56,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 88,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 18560,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 96,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 38,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 97,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "instructions": {
+          "s_load_b256": 2,
+          "s_mov_b32": 25,
+          "v_lshrrev_b32_e32": 29,
+          "s_lshl_b64": 3,
+          "v_cmp_gt_u32_e32": 13,
+          "v_mov_b32_e32": 62,
+          "s_waitcnt": 149,
+          "s_add_u32": 13,
+          "s_addc_u32": 13,
+          "s_load_b32": 1,
+          "s_and_b32": 58,
+          "s_ashr_i32": 23,
+          "s_lshl_b32": 2,
+          "s_mul_i32": 7,
+          "s_load_b64": 3,
+          "v_add_nc_u32_e32": 24,
+          "s_sub_i32": 2,
+          "s_delay_alu": 346,
+          "v_cmp_gt_i32_e64": 19,
+          "s_and_saveexec_b32": 99,
+          "s_cbranch_execz": 157,
+          "v_ashrrev_i32_e32": 12,
+          "v_lshlrev_b64": 80,
+          "v_add_co_u32": 126,
+          "v_add_co_ci_u32_e64": 126,
+          "global_load_b32": 64,
+          "s_or_b32": 86,
+          "s_load_b128": 1,
+          "v_dual_mov_b32": 53,
+          "v_cmpx_lt_i32_e32": 8,
+          "v_mad_u64_u32": 59,
+          "v_lshlrev_b32_e32": 17,
+          "v_or_b32_e32": 40,
+          "v_cmp_gt_u32_e64": 2,
+          "s_lshr_b32": 2,
+          "s_lshr_b64": 2,
+          "s_mulk_i32": 2,
+          "s_mul_hi_u32": 3,
+          "s_add_i32": 11,
+          "v_min_i32_e32": 1,
+          "v_mul_lo_u32": 2,
+          "v_add3_u32": 1,
+          "s_clause": 3,
+          "global_load_b128": 6,
+          "global_load_d16_b16": 2,
+          "v_cmp_ne_u64_e64": 2,
+          "v_mov_b32_dpp": 8,
+          "v_and_b32_e32": 22,
+          "s_cmp_lt_i32": 1,
+          "s_cbranch_scc1": 2,
+          "v_mad_u32_u24": 15,
+          "v_cmp_eq_u32_e64": 1,
+          "v_cndmask_b32_e64": 39,
+          "v_bfe_u32": 5,
+          "v_lshl_or_b32": 40,
+          "v_xor_b32_e32": 5,
+          "v_dual_cndmask_b32": 1,
+          "s_cmp_gt_i32": 3,
+          "v_cmp_lt_i32_e64": 14,
+          "s_cselect_b32": 7,
+          "v_mov_b16_e32": 26,
+          "s_branch": 3,
+          "s_barrier": 8,
+          "buffer_gl0_inv": 8,
+          "s_cbranch_vccnz": 20,
+          "v_cvt_f32_f16_e64": 1,
+          "v_cvt_f32_f16_e32": 1,
+          "v_cvt_f32_ubyte0_e32": 3,
+          "v_cvt_f32_u32_e32": 1,
+          "v_mul_f32_e32": 110,
+          "ds_store_b128": 4,
+          "ds_store_2addr_stride64_b64": 1,
+          "s_cmp_ge_i32": 1,
+          "ds_load_2addr_stride64_b64": 2,
+          "ds_load_b128": 28,
+          "s_and_not1_b32": 18,
+          "v_dual_add_f32": 2,
+          "v_fma_mixlo_f16": 6,
+          "v_fma_mixhi_f16": 6,
+          "v_cvt_f16_f32_e32": 88,
+          "v_perm_b32": 64,
+          "v_pack_b32_f16": 8,
+          "v_wmma_f32_16x16x16_f16": 12,
+          "s_cmp_eq_u64": 1,
+          "s_cmp_lg_u64": 2,
+          "s_bitcmp1_b32": 2,
+          "ds_store_2addr_b32": 12,
+          "v_cmp_gt_u64_e64": 2,
+          "v_cmp_le_u64_e64": 2,
+          "v_cmp_lt_i32_e32": 12,
+          "ds_load_b64": 12,
+          "v_dual_mul_f32": 7,
+          "v_exp_f32_e32": 24,
+          "v_add_f32_e32": 24,
+          "v_rcp_f32_e32": 24,
+          "s_xor_b32": 25,
+          "global_store_b16": 36,
+          "s_and_not1_saveexec_b32": 24,
+          "global_store_b32": 24,
+          "s_waitcnt_vscnt": 3,
+          "s_nop": 2,
+          "s_sendmsg": 2,
+          "s_endpgm": 2,
+          "s_or_b64": 1,
+          "v_cmp_gt_i32_e32": 3,
+          "s_cbranch_scc0": 1,
+          "ds_store_b16": 12,
+          "ds_store_b16_d16_hi": 12,
+          "v_lshl_add_u32": 14,
+          "v_and_or_b32": 13,
+          "v_cmp_le_i32_e64": 1,
+          "ds_load_b32": 12,
+          "global_store_d16_hi_b16": 12,
+          "v_cmpx_gt_i32_e64": 2,
+          "v_permlanex16_b32": 6,
+          "global_store_b128": 3
+        }
+      }
+    },
+    "body_comparisons": [
+      {
+        "name": "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)",
+        "identical": true,
+        "parent_sha256": "de21a6646d761456ce9ce496d457cbce7bf8e462e4ea4191f4191a808c795154",
+        "fixture_sha256": "de21a6646d761456ce9ce496d457cbce7bf8e462e4ea4191f4191a808c795154"
+      },
+      {
+        "name": "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)",
+        "identical": true,
+        "parent_sha256": "90e0dec4b3f97e8ad8c327a35592ccf8b7f8dd4964d6b6c9afd7020306867486",
+        "fixture_sha256": "90e0dec4b3f97e8ad8c327a35592ccf8b7f8dd4964d6b6c9afd7020306867486"
+      },
+      {
+        "name": "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)",
+        "identical": true,
+        "parent_sha256": "94f003450432a9a177bb94eb2be0d6abd1a0e72b884e088886abba65425258f6",
+        "fixture_sha256": "94f003450432a9a177bb94eb2be0d6abd1a0e72b884e088886abba65425258f6"
+      },
+      {
+        "name": "lie::qwen_hip::routed::RoutedQ2WaveStageKernel(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "ae78846cef51b625741c714c6ab9a19e9849639c436559a3e4c2febeaf5272c4",
+        "fixture_sha256": "ae78846cef51b625741c714c6ab9a19e9849639c436559a3e4c2febeaf5272c4"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 16, 2, true, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "2bc8093999f21f0a1037afc59e48d140a63b95d8c5ff5363cfb22f62be70995e",
+        "fixture_sha256": "2bc8093999f21f0a1037afc59e48d140a63b95d8c5ff5363cfb22f62be70995e"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 16, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "ebf1b684c3a976f6e197fdc23c4a83b814862f62b4dc258b4b16fce67a3347b3",
+        "fixture_sha256": "ebf1b684c3a976f6e197fdc23c4a83b814862f62b4dc258b4b16fce67a3347b3"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 16, 2, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "521af85a3fa346e07b56730c34d92d3280e89f46f6fbcef5c6c1bc4f35ba5a05",
+        "fixture_sha256": "521af85a3fa346e07b56730c34d92d3280e89f46f6fbcef5c6c1bc4f35ba5a05"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 16, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "c4e46186724cf8b06db08524ec20d7c9b1e4529976f5bd5de4492b74fe8406d8",
+        "fixture_sha256": "c4e46186724cf8b06db08524ec20d7c9b1e4529976f5bd5de4492b74fe8406d8"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 16, 2, false, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "0377d55b4ef33ef9c12704de56149fa952d1b472bc263bb6815fc5d049d3136e",
+        "fixture_sha256": "0377d55b4ef33ef9c12704de56149fa952d1b472bc263bb6815fc5d049d3136e"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 16, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "4c8b8303a44d6d74b89f6c53b4715f7b754746456d8f3dfb07f83e71b511884b",
+        "fixture_sha256": "4c8b8303a44d6d74b89f6c53b4715f7b754746456d8f3dfb07f83e71b511884b"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)12, 128, 16, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)12)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "d305b6cc34ba8e615a7bc4dd201caf739e2bacff421a3c46f5992c78ac379932",
+        "fixture_sha256": "d305b6cc34ba8e615a7bc4dd201caf739e2bacff421a3c46f5992c78ac379932"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)13, 128, 16, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)13)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "0101e066dc577ac7bd717356710f77386041fc5b467b49c90583940ac98a235c",
+        "fixture_sha256": "0101e066dc577ac7bd717356710f77386041fc5b467b49c90583940ac98a235c"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)7, 128, 16, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)7)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "76320d6ebc6f57bed74589b8ab1bdd62755d0c279e4a93a257122561505b4037",
+        "fixture_sha256": "76320d6ebc6f57bed74589b8ab1bdd62755d0c279e4a93a257122561505b4037"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)8, 128, 16, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)8)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "f85b0e837aa23699104b73cc09bbfedda40f71fcfe9620c24d2143934dab023b",
+        "fixture_sha256": "f85b0e837aa23699104b73cc09bbfedda40f71fcfe9620c24d2143934dab023b"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 48, 2, true, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "ca602aa2b256fd1db081bcd8de984800476186036a039eb68453d7de62c0dd06",
+        "fixture_sha256": "ca602aa2b256fd1db081bcd8de984800476186036a039eb68453d7de62c0dd06"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 48, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "5ac5ba9228b68a1a560f331121f2094a6ddd9aaea88f9719faa2f2d8fa415c91",
+        "fixture_sha256": "5ac5ba9228b68a1a560f331121f2094a6ddd9aaea88f9719faa2f2d8fa415c91"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "8e7dc40922bc1e734519d05c4f38ab55084d2cf0a5ca20772fe77c95dcf8ae5b",
+        "fixture_sha256": "8e7dc40922bc1e734519d05c4f38ab55084d2cf0a5ca20772fe77c95dcf8ae5b"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "64616ede6dd85a6aa3112f99e71e1d04f9ac0d673b1664042305eccddcf48a16",
+        "fixture_sha256": "64616ede6dd85a6aa3112f99e71e1d04f9ac0d673b1664042305eccddcf48a16"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "d7e90d59613096670187d518d908c67c27da66eaeab0f13f585322fd0ea50a58",
+        "fixture_sha256": "d7e90d59613096670187d518d908c67c27da66eaeab0f13f585322fd0ea50a58"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "1052b7c5a0de81582a89a5b944df6f7febe4688bc4e3ae78e954d6699413b5f9",
+        "fixture_sha256": "1052b7c5a0de81582a89a5b944df6f7febe4688bc4e3ae78e954d6699413b5f9"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 4, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "98dfeea1e372552261bcd0ca1f9fb08179246c9240eea1700e9001c87895b3ae",
+        "fixture_sha256": "98dfeea1e372552261bcd0ca1f9fb08179246c9240eea1700e9001c87895b3ae"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "fixture_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)12, 128, 48, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)12)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "469f3280abf0988de1b260342825661acadd0623f2243756d52ff71c4b8ede75",
+        "fixture_sha256": "469f3280abf0988de1b260342825661acadd0623f2243756d52ff71c4b8ede75"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)13, 128, 48, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)13)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "36fef917247fd313d9dd759e13fd5c7f502fafe958982d6635ae43792b57f808",
+        "fixture_sha256": "36fef917247fd313d9dd759e13fd5c7f502fafe958982d6635ae43792b57f808"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)7, 128, 48, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)7)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "941f3874015decadcfd48cd59ffe5d8c86b19fc305bc3f649a4519aaab019e44",
+        "fixture_sha256": "941f3874015decadcfd48cd59ffe5d8c86b19fc305bc3f649a4519aaab019e44"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)8, 128, 48, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)8)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "7bb1993156527a1e5a3f0b76e89e818692a22f11a5ed1dde7633371f31007cc3",
+        "fixture_sha256": "7bb1993156527a1e5a3f0b76e89e818692a22f11a5ed1dde7633371f31007cc3"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917",
+        "fixture_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "cac636d1c0394aea9eaa6e545c89e17d3ca5cccabacaa5ef7e0f5379c9dd6335",
+        "fixture_sha256": "cac636d1c0394aea9eaa6e545c89e17d3ca5cccabacaa5ef7e0f5379c9dd6335"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "62b4fcf53cf8a518aa7ef2f11e0ab4f8cc216ed54f717efdac5c671b0b2b08f5",
+        "fixture_sha256": "62b4fcf53cf8a518aa7ef2f11e0ab4f8cc216ed54f717efdac5c671b0b2b08f5"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 64, 2, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "81aa06e63fe05d7ea69debc851c6f397206a235bdfe68697628d65a6a666cd99",
+        "fixture_sha256": "81aa06e63fe05d7ea69debc851c6f397206a235bdfe68697628d65a6a666cd99"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 64, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "7aad3c934c27b17d129c15098545650eb4292c79049046c717e5744d4e6a2bb0",
+        "fixture_sha256": "7aad3c934c27b17d129c15098545650eb4292c79049046c717e5744d4e6a2bb0"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)10, 128, 64, 2, false, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "e7cdff695cdf268e71080beedcec0180b5c5e42ba6049223ec250c1a468312e4",
+        "fixture_sha256": "e7cdff695cdf268e71080beedcec0180b5c5e42ba6049223ec250c1a468312e4"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 64, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "1ed1f75e018a7bf160b1eeabe84d6bb30f0dc0553fd0d23ce59cc99fc3e5af06",
+        "fixture_sha256": "1ed1f75e018a7bf160b1eeabe84d6bb30f0dc0553fd0d23ce59cc99fc3e5af06"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)7, 128, 64, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)7)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "0e877d7b7e7b4ca129b93d8ef41d13e8ca0df0163c512f287187742bb72fb1ad",
+        "fixture_sha256": "0e877d7b7e7b4ca129b93d8ef41d13e8ca0df0163c512f287187742bb72fb1ad"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)8, 128, 64, 2, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)8)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "7cb4bc6ab5e411f5d539ca38fca840e08595262416cd1bc99a779b661e1cdcb3",
+        "fixture_sha256": "7cb4bc6ab5e411f5d539ca38fca840e08595262416cd1bc99a779b661e1cdcb3"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)12, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)12)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "f02562422d9be2ff2e839a2f5a7e13fe58eb845d4f245fa8a1bfb3eee65f55e3",
+        "fixture_sha256": "f02562422d9be2ff2e839a2f5a7e13fe58eb845d4f245fa8a1bfb3eee65f55e3"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)13, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)13)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "5ab6b610b01d3a1c659b410a02d6dca9f0d9a62ff108a369dcc94bde52623eb3",
+        "fixture_sha256": "5ab6b610b01d3a1c659b410a02d6dca9f0d9a62ff108a369dcc94bde52623eb3"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "bdaeeebcd63e3d51c02e594c1b36578d431dd08175fa41a5f787cf3c45c9641e",
+        "fixture_sha256": "bdaeeebcd63e3d51c02e594c1b36578d431dd08175fa41a5f787cf3c45c9641e"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "02c8f6698d0e0cccb54f0beff32d3a8b6e33bb17e2ec1e1530347148f0d4ba6d",
+        "fixture_sha256": "02c8f6698d0e0cccb54f0beff32d3a8b6e33bb17e2ec1e1530347148f0d4ba6d"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "978e9e4ad13d67d4a12465f82ffa97ca41c6d70dde77cfff58cbb5026a86caa8",
+        "fixture_sha256": "978e9e4ad13d67d4a12465f82ffa97ca41c6d70dde77cfff58cbb5026a86caa8"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)12, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)12)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "121be5bfea49ac4212bb991f1f8337d9f8ce71dbdbae6a022e0441e0a3367ed0",
+        "fixture_sha256": "121be5bfea49ac4212bb991f1f8337d9f8ce71dbdbae6a022e0441e0a3367ed0"
+      },
+      {
+        "name": "void lie::qwen_hip::routed::RoutedF16GEMMKernel<(lie::qwen_hip::routed::WeightType)13, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)13)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "identical": true,
+        "parent_sha256": "88a44da9c4af569560d3c8e67ba0bbceebf7d401ee4771fd81a9c09ab99ffcbb",
+        "fixture_sha256": "88a44da9c4af569560d3c8e67ba0bbceebf7d401ee4771fd81a9c09ab99ffcbb"
+      }
+    ],
+    "GPU_used": false,
+    "model_runtime_selected": false,
+    "throughput_claim": false
+  },
+  "normal_sanitizer_host_test_executions": 4,
+  "reviewer_negative_controls": {
+    "passed": true,
+    "negative_controls": [
+      "mismatch",
+      "short",
+      "guard",
+      "poison",
+      "nan",
+      "inf",
+      "witness_value",
+      "witness_nonfinite",
+      "witness_short",
+      "timing_warmup",
+      "timing_case",
+      "timing_repeats",
+      "timing_route",
+      "timing_native_ms",
+      "timing_candidate_ms",
+      "timing_conditioning_calls"
+    ],
+    "gpu_used": false
+  },
+  "actual_plan_runner_controls": {
+    "passed": true,
+    "exact_scope_validated": true,
+    "actual_frozen_plan": true,
+    "negative_controls": [
+      "schema",
+      "label",
+      "label",
+      "whole_seconds",
+      "per_command_seconds",
+      "future_grant",
+      "leases",
+      "lease_policy",
+      "cases",
+      "operation_contract"
+    ],
+    "GPU_used": false,
+    "actual_stage_inventory_roundtrip": true
+  },
+  "full_numerical_review": {
+    "passed": true,
+    "plan_sha256": "9b2b50d1e36dbcc38aeb4c3929d28cd93b673acf7c89218d537e83a40cce6caf",
+    "model_inference": false,
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "timing": {
+      "7": {
+        "native_ms": 2.8617123541666665,
+        "candidate_ms": 3.0102792916666665,
+        "latency_delta_pct": 5.191539858423777,
+        "improving_pairs": 0,
+        "samples": [
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 0,
+            "warmup": true,
+            "order": "AB",
+            "native_ms": 2.862909125,
+            "candidate_ms": 3.027073875,
+            "repeats": 8,
+            "case": 8,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 1,
+            "warmup": true,
+            "order": "BA",
+            "native_ms": 2.86877275,
+            "candidate_ms": 3.005230625,
+            "repeats": 8,
+            "case": 9,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 2,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.855691875,
+            "candidate_ms": 3.009466875,
+            "repeats": 8,
+            "case": 10,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 3,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.870244,
+            "candidate_ms": 3.0027945,
+            "repeats": 8,
+            "case": 11,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 4,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.857598125,
+            "candidate_ms": 3.025585125,
+            "repeats": 8,
+            "case": 12,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 5,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.87268525,
+            "candidate_ms": 3.0037195,
+            "repeats": 8,
+            "case": 13,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 6,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.8497395,
+            "candidate_ms": 3.014660375,
+            "repeats": 8,
+            "case": 14,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 7,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.864315375,
+            "candidate_ms": 3.005449375,
+            "repeats": 8,
+            "case": 15,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          }
+        ]
+      },
+      "8": {
+        "native_ms": 2.8226464166666667,
+        "candidate_ms": 2.9055758125,
+        "latency_delta_pct": 2.938001562776904,
+        "improving_pairs": 0,
+        "samples": [
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 0,
+            "warmup": true,
+            "order": "AB",
+            "native_ms": 2.819704,
+            "candidate_ms": 2.91247175,
+            "repeats": 8,
+            "case": 20,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 1,
+            "warmup": true,
+            "order": "BA",
+            "native_ms": 2.83388625,
+            "candidate_ms": 2.893747125,
+            "repeats": 8,
+            "case": 21,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 2,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.818949,
+            "candidate_ms": 2.90719925,
+            "repeats": 8,
+            "case": 22,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 3,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.83319875,
+            "candidate_ms": 2.88648475,
+            "repeats": 8,
+            "case": 23,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 4,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.815760375,
+            "candidate_ms": 2.923529,
+            "repeats": 8,
+            "case": 24,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 5,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.8291275,
+            "candidate_ms": 2.889376,
+            "repeats": 8,
+            "case": 25,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 6,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.809922875,
+            "candidate_ms": 2.92087775,
+            "repeats": 8,
+            "case": 26,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 7,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.82892,
+            "candidate_ms": 2.905988125,
+            "repeats": 8,
+            "case": 27,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          }
+        ]
+      }
+    },
+    "cases": 30,
+    "full_array_pairs": 30,
+    "fp64_witnesses": 960,
+    "graph_replays": 3,
+    "compared_bytes": 1902194620,
+    "exact_bits": true,
+    "guards": true,
+    "arrays": [
+      {
+        "case": 0,
+        "sha256": "7a524af271923bc42fc4ff59dc760c6dcbc004b7106183895fa1794c69689b56",
+        "candidate_sha256": "7a524af271923bc42fc4ff59dc760c6dcbc004b7106183895fa1794c69689b56"
+      },
+      {
+        "case": 1,
+        "sha256": "9ad77e552d501fa0648d05d034473f296851aa9184b8f6d75eb1dddaf91d5158",
+        "candidate_sha256": "9ad77e552d501fa0648d05d034473f296851aa9184b8f6d75eb1dddaf91d5158"
+      },
+      {
+        "case": 2,
+        "sha256": "5ff50183cb9f07c044f0442e20d218bf3c0c66b0ceb098d27048965a61094eb0",
+        "candidate_sha256": "5ff50183cb9f07c044f0442e20d218bf3c0c66b0ceb098d27048965a61094eb0"
+      },
+      {
+        "case": 3,
+        "sha256": "6c9b9ffbac45bfefcb1784261237d6878be8ae135eb48c8661093f291a840616",
+        "candidate_sha256": "6c9b9ffbac45bfefcb1784261237d6878be8ae135eb48c8661093f291a840616"
+      },
+      {
+        "case": 4,
+        "sha256": "143b940de90cd254c7f0d86059b47d67173005d0cef295557b9b15144ebf5b5d",
+        "candidate_sha256": "143b940de90cd254c7f0d86059b47d67173005d0cef295557b9b15144ebf5b5d"
+      },
+      {
+        "case": 5,
+        "sha256": "abde3fe8870ae81d92d19e76a870ec031d0d4ea6a13db2d85ebb61ae464b1c02",
+        "candidate_sha256": "abde3fe8870ae81d92d19e76a870ec031d0d4ea6a13db2d85ebb61ae464b1c02"
+      },
+      {
+        "case": 6,
+        "sha256": "56942fc3e6d44dd07e1c810e4fb2a5edb2f293dc7832cee79a0f48cc1fdf3376",
+        "candidate_sha256": "56942fc3e6d44dd07e1c810e4fb2a5edb2f293dc7832cee79a0f48cc1fdf3376"
+      },
+      {
+        "case": 7,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 8,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 9,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 10,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 11,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 12,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 13,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 14,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 15,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 16,
+        "sha256": "6f642c393a266c7b04c0d72537a0d08803e7a092a92e945d14e344cc105b7053",
+        "candidate_sha256": "6f642c393a266c7b04c0d72537a0d08803e7a092a92e945d14e344cc105b7053"
+      },
+      {
+        "case": 17,
+        "sha256": "cc80f7bebeb6d9007715054d7d84afa6ec1f628de6025fbd92d4c24bb8d4934b",
+        "candidate_sha256": "cc80f7bebeb6d9007715054d7d84afa6ec1f628de6025fbd92d4c24bb8d4934b"
+      },
+      {
+        "case": 18,
+        "sha256": "a812e8b06df7ed25308e36a18cc707393034fa411ede0abe4578cfc57e6194a0",
+        "candidate_sha256": "a812e8b06df7ed25308e36a18cc707393034fa411ede0abe4578cfc57e6194a0"
+      },
+      {
+        "case": 19,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 20,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 21,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 22,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 23,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 24,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 25,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 26,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 27,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 28,
+        "sha256": "1c0a14312dcc7699cc8d730015014e6ef0be2d38f6ddc8d890559e814cb427b7",
+        "candidate_sha256": "1c0a14312dcc7699cc8d730015014e6ef0be2d38f6ddc8d890559e814cb427b7"
+      },
+      {
+        "case": 29,
+        "sha256": "1bce1dfe25897b30c57dd902e04f525d8c54afbb8ca643f677dcf4c31cb70eaf",
+        "candidate_sha256": "1bce1dfe25897b30c57dd902e04f525d8c54afbb8ca643f677dcf4c31cb70eaf"
+      }
+    ]
+  },
+  "local_full_review_replay": {
+    "passed": true,
+    "plan_sha256": "9b2b50d1e36dbcc38aeb4c3929d28cd93b673acf7c89218d537e83a40cce6caf",
+    "model_inference": false,
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "timing": {
+      "7": {
+        "native_ms": 2.8617123541666665,
+        "candidate_ms": 3.0102792916666665,
+        "latency_delta_pct": 5.191539858423777,
+        "improving_pairs": 0,
+        "samples": [
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 0,
+            "warmup": true,
+            "order": "AB",
+            "native_ms": 2.862909125,
+            "candidate_ms": 3.027073875,
+            "repeats": 8,
+            "case": 8,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 1,
+            "warmup": true,
+            "order": "BA",
+            "native_ms": 2.86877275,
+            "candidate_ms": 3.005230625,
+            "repeats": 8,
+            "case": 9,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 2,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.855691875,
+            "candidate_ms": 3.009466875,
+            "repeats": 8,
+            "case": 10,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 3,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.870244,
+            "candidate_ms": 3.0027945,
+            "repeats": 8,
+            "case": 11,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 4,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.857598125,
+            "candidate_ms": 3.025585125,
+            "repeats": 8,
+            "case": 12,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 5,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.87268525,
+            "candidate_ms": 3.0037195,
+            "repeats": 8,
+            "case": 13,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 6,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.8497395,
+            "candidate_ms": 3.014660375,
+            "repeats": 8,
+            "case": 14,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 7,
+            "sample": 7,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.864315375,
+            "candidate_ms": 3.005449375,
+            "repeats": 8,
+            "case": 15,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          }
+        ]
+      },
+      "8": {
+        "native_ms": 2.8226464166666667,
+        "candidate_ms": 2.9055758125,
+        "latency_delta_pct": 2.938001562776904,
+        "improving_pairs": 0,
+        "samples": [
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 0,
+            "warmup": true,
+            "order": "AB",
+            "native_ms": 2.819704,
+            "candidate_ms": 2.91247175,
+            "repeats": 8,
+            "case": 20,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 1,
+            "warmup": true,
+            "order": "BA",
+            "native_ms": 2.83388625,
+            "candidate_ms": 2.893747125,
+            "repeats": 8,
+            "case": 21,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 2,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.818949,
+            "candidate_ms": 2.90719925,
+            "repeats": 8,
+            "case": 22,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 3,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.83319875,
+            "candidate_ms": 2.88648475,
+            "repeats": 8,
+            "case": 23,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 4,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.815760375,
+            "candidate_ms": 2.923529,
+            "repeats": 8,
+            "case": 24,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 5,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.8291275,
+            "candidate_ms": 2.889376,
+            "repeats": 8,
+            "case": 25,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 6,
+            "warmup": false,
+            "order": "AB",
+            "native_ms": 2.809922875,
+            "candidate_ms": 2.92087775,
+            "repeats": 8,
+            "case": 26,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          },
+          {
+            "timing": true,
+            "pattern": 8,
+            "sample": 7,
+            "warmup": false,
+            "order": "BA",
+            "native_ms": 2.82892,
+            "candidate_ms": 2.905988125,
+            "repeats": 8,
+            "case": 27,
+            "route": "eager_stream_sync_wall_conditioned2",
+            "conditioning_calls": 2
+          }
+        ]
+      }
+    },
+    "cases": 30,
+    "full_array_pairs": 30,
+    "fp64_witnesses": 960,
+    "graph_replays": 3,
+    "compared_bytes": 1902194620,
+    "exact_bits": true,
+    "guards": true,
+    "arrays": [
+      {
+        "case": 0,
+        "sha256": "7a524af271923bc42fc4ff59dc760c6dcbc004b7106183895fa1794c69689b56",
+        "candidate_sha256": "7a524af271923bc42fc4ff59dc760c6dcbc004b7106183895fa1794c69689b56"
+      },
+      {
+        "case": 1,
+        "sha256": "9ad77e552d501fa0648d05d034473f296851aa9184b8f6d75eb1dddaf91d5158",
+        "candidate_sha256": "9ad77e552d501fa0648d05d034473f296851aa9184b8f6d75eb1dddaf91d5158"
+      },
+      {
+        "case": 2,
+        "sha256": "5ff50183cb9f07c044f0442e20d218bf3c0c66b0ceb098d27048965a61094eb0",
+        "candidate_sha256": "5ff50183cb9f07c044f0442e20d218bf3c0c66b0ceb098d27048965a61094eb0"
+      },
+      {
+        "case": 3,
+        "sha256": "6c9b9ffbac45bfefcb1784261237d6878be8ae135eb48c8661093f291a840616",
+        "candidate_sha256": "6c9b9ffbac45bfefcb1784261237d6878be8ae135eb48c8661093f291a840616"
+      },
+      {
+        "case": 4,
+        "sha256": "143b940de90cd254c7f0d86059b47d67173005d0cef295557b9b15144ebf5b5d",
+        "candidate_sha256": "143b940de90cd254c7f0d86059b47d67173005d0cef295557b9b15144ebf5b5d"
+      },
+      {
+        "case": 5,
+        "sha256": "abde3fe8870ae81d92d19e76a870ec031d0d4ea6a13db2d85ebb61ae464b1c02",
+        "candidate_sha256": "abde3fe8870ae81d92d19e76a870ec031d0d4ea6a13db2d85ebb61ae464b1c02"
+      },
+      {
+        "case": 6,
+        "sha256": "56942fc3e6d44dd07e1c810e4fb2a5edb2f293dc7832cee79a0f48cc1fdf3376",
+        "candidate_sha256": "56942fc3e6d44dd07e1c810e4fb2a5edb2f293dc7832cee79a0f48cc1fdf3376"
+      },
+      {
+        "case": 7,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 8,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 9,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 10,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 11,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 12,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 13,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 14,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 15,
+        "sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3",
+        "candidate_sha256": "038318f9139f26a6c51ff7e05d812bae4177c3f6edec86aaac7db08c4b795ba3"
+      },
+      {
+        "case": 16,
+        "sha256": "6f642c393a266c7b04c0d72537a0d08803e7a092a92e945d14e344cc105b7053",
+        "candidate_sha256": "6f642c393a266c7b04c0d72537a0d08803e7a092a92e945d14e344cc105b7053"
+      },
+      {
+        "case": 17,
+        "sha256": "cc80f7bebeb6d9007715054d7d84afa6ec1f628de6025fbd92d4c24bb8d4934b",
+        "candidate_sha256": "cc80f7bebeb6d9007715054d7d84afa6ec1f628de6025fbd92d4c24bb8d4934b"
+      },
+      {
+        "case": 18,
+        "sha256": "a812e8b06df7ed25308e36a18cc707393034fa411ede0abe4578cfc57e6194a0",
+        "candidate_sha256": "a812e8b06df7ed25308e36a18cc707393034fa411ede0abe4578cfc57e6194a0"
+      },
+      {
+        "case": 19,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 20,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 21,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 22,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 23,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 24,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 25,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 26,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 27,
+        "sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017",
+        "candidate_sha256": "13c4711375e7078a7404f14e17b313caff500f4bfc7c2113a6a914d799a0d017"
+      },
+      {
+        "case": 28,
+        "sha256": "1c0a14312dcc7699cc8d730015014e6ef0be2d38f6ddc8d890559e814cb427b7",
+        "candidate_sha256": "1c0a14312dcc7699cc8d730015014e6ef0be2d38f6ddc8d890559e814cb427b7"
+      },
+      {
+        "case": 29,
+        "sha256": "1bce1dfe25897b30c57dd902e04f525d8c54afbb8ca643f677dcf4c31cb70eaf",
+        "candidate_sha256": "1bce1dfe25897b30c57dd902e04f525d8c54afbb8ca643f677dcf4c31cb70eaf"
+      }
+    ]
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 20,
+    "external_passed": true,
+    "strong_sha256": "5da0d9434942409342728144d90cdcb60500bf89435e84c93aafc4a4e182aeda",
+    "release_sha256": "fd133db698a51b18cde8fbd15f73f132e1cc0726e743c41dbf9d45fad70e24fc",
+    "actual_launch_exit": 0,
+    "error": null,
+    "reused_identical_artifacts": [
+      {
+        "name": "arrays.bin.gz",
+        "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r61-q2-wave-stage/lie-q2-wave-stage-20261019-r61/arrays.bin.gz",
+        "sha256": "0941d0bfdcadd4b1f97e810e0920d49c606f808f1e9edba8083d5a93f070d046",
+        "method": "hardlink identical immutable complete bytes after full SHA match; no inferred or regenerated outputs"
+      }
+    ]
+  },
+  "local_build_and_intake_failures": {
+    "GPU_used": false,
+    "default_changed": false,
+    "failures": [
+      {
+        "stage": "initial separately compiled header instantiation",
+        "exit_code": 1,
+        "record": "build-thermal/result.json",
+        "error": "Four common header-defined kernels emitted twice; link rejected duplicate symbols."
+      },
+      {
+        "stage": "combined recompilation as control",
+        "exit_code": 1,
+        "record": "isa-thermal/result.json",
+        "error": "Full byte-identity gate rejected10unselected IQ2 functions;32/42native bodies identical, all5Q2 controls identical.",
+        "decision": "Do not accept that control image; retain original selected routed object and compile only one candidate instance with common-header emission suppressed."
+      }
+    ],
+    "intermediate": {
+      "form": "general shuffle",
+      "GPU_run": false,
+      "static_resources": "98VGPR/18560LDS/0private",
+      "ISA": "8ds_bpermute in unrolled body; replaced before admission by literalDPP",
+      "preserved_codeobjects": "code-isolated-fixture/"
+    },
+    "final": {
+      "form": "literalDPP quad[1,0,3,2]",
+      "accepted_binding": "isa-and-binding.json",
+      "selected_parent_bodies_identical": 42,
+      "candidate_new_bodies": 1,
+      "static_resources": "97VGPR/18560LDS/0private"
+    }
+  },
+  "pre_admission_failure": {
+    "run": "R169",
+    "launcher_actual_exit_code": 1,
+    "before_stage_or_GPU": true,
+    "error": "Duplicated prefix in runner,also copied into old dummy-scope test. R170 validates the actual frozen plan and corrected prefix; same fixture binary."
+  },
+  "source_capsule_sha256": "d1728a7b106a4928be87d01015f5e2f10747d8ea609f68815ce7c1b4ba6f4ef7",
+  "selected_product_unchanged": "R165 normal Q8 K-product with all earlier accepted prefill optimizations",
+  "no_achieved_bandwidth_or_occupancy_claim": true,
+  "no_original_model_speed_claim": true,
+  "MTP_optimization_paused": true,
+  "quality_assessed": false,
+  "overall_targets_achieved": false
+}

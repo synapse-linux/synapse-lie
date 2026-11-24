@@ -20,12 +20,14 @@ typedef struct {
     size_t image_count;
     unsigned max_tokens; /* Zero for an omitted/null HTTP limit. */
     lie_generation_options generation;
+    uint32_t sampling_inherit;
     lie_reasoning_options reasoning;
     lie_logit_bias bias[LIE_LOGIT_BIAS_MAX];
     lie_output_format format;
     const char *schema_json;
     bool strict;
     bool truncate_oldest;
+    bool reasoning_history_set;
     const char *stop[LIE_STOP_MAX];
     size_t stop_count;
     unsigned choices;

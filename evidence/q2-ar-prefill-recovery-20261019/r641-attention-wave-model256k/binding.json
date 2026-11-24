@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all36_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "host_call_chain_evidence": "Source composition, C17 recording tests, actual linked archive maps; GPU selection pending",
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "5f3fe27f685ea5c1edfc295866a1553f09466294af1c951fc72210d6053135e8",
+  "binary_sha256": "d109a8b8bd5fb0337a6f8c23e4e8a2307ab829e1aac041f5b92be86dae9f0c76",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_attention_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_attention_kernel": "void lie::qwen_hip::attention::WmmaWaveOwnedKAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528"
+    },
+    "candidate": {
+      "bytes": 228144,
+      "sha256": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51"
+    }
+  },
+  "native_dense_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_early_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "actual_model_launch_verified": false,
+  "model_performance_assessed": false
+}

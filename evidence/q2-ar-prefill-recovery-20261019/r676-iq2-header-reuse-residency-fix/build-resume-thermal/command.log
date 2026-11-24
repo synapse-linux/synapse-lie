@@ -1,0 +1,5 @@
+{"completed": "link-CPU-interceptor", "actual_exit_code": 0}
+{"completed": "CPU-two-module-residency", "actual_exit_code": 0}
+{"completed": "link-actual-old-single-module-mutant", "actual_exit_code": 0}
+{"completed": "reject-actual-old-single-module-mutant", "actual_exit_code": -6}
+{"passed": true, "GPU_used": false, "clients_linked": 3, "numerical_rebuild": false, "actual_model_GPU_fix_verified": false}

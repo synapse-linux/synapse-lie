@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-attention-qk-tagged-20261101-r713", "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-qk-tagged-20261101-r713", "error": null}

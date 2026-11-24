@@ -1,0 +1,274 @@
+{
+  "schema": "synapse-lie.row-service-credits-preparation.v1",
+  "passed": true,
+  "scope": "Private C17 service-aware reader qualification; no actual model performance or promotion.",
+  "source_sha256": {
+    "src/row_reader.c": "d7cbae2a84fd6ffa6bc0c5f71a71be33017214964ee6440aac1b4890df73cc6d",
+    "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+    "include/lie/row_service_credits.h": "890dd021be46a08e45bf4d4bc6271e2353035ed2861c17ae147176ab40b0d111",
+    "tools/qualification/row-service-credits-probe.c": "38d8eaa0fa474c06e36dbb85aed61e0468fcac1bb321a9b91c244a3c7eaad20b",
+    "tools/qualification/test-row-service-credits.c": "b120a5ce88ed27bee2d695353c0c681dabb07d8336f1e36a31902a430cc10d66",
+    "tools/qualification/test-row-service-credits-probe.c": "9a95c2e6326fb353e1e07a806a289fa960a37eaafe3534527b3c7b7e8b5c82e9",
+    "CMakeLists.txt": "a07bf021100ee0bd601e6379bcb621f46095d83e35ad8b7cb9a14d3db64f2c14",
+    "tools/qualification/row-dependency-probe.c": "e8a0b4f7d2818f8b885539e2a0e8e686a7b6f636d422fac66353904c4257d371",
+    "tools/qualification/row-service-credits-observe.c": "49e43753b1df6df4e27c4fdb324707a1042bc152f1657a7b58dcfa6ab53838a2"
+  },
+  "build_receipt_sha256": "b4e10101471506dcfe14870615ddf4a1360ea665242557257a61cbdb1d5ea54e",
+  "observed_build_receipt_sha256": "520fe509ca5ebab6e1572698c0666dfc40306d3f5671fe5af25f0effa6888118",
+  "CPU_checks": {
+    "passed": true,
+    "normal": 22,
+    "ASan_UBSan": 22,
+    "GPU_used": false,
+    "scope": "Private synthetic files and owned pthreads. No original model inference or performance claim."
+  },
+  "CPU_peak_C": 85.5,
+  "products": {
+    "bench": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-service-credits-r225d/synapse-lie-bench",
+      "sha256": "8f3f1e5b3008bd3facc3e930e8612bc106f65b8ce09850f547b41bf1ed9657cd"
+    },
+    "server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-service-credits-r225d/synapse-lie-server",
+      "sha256": "e7fb79476af5f8d73915086f928a98da6903898bee476a94aa6ad568af9a3f64"
+    }
+  },
+  "observed_products": {
+    "control": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-service-credits-r225d/synapse-lie-bench-observe-control",
+      "sha256": "7b887c758d7fbca47af4255c25a4829982ac7e2eee410c4ae7289cfa578756df"
+    },
+    "candidate": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-service-credits-r225d/synapse-lie-bench-observe-candidate",
+      "sha256": "da9a38e3721c43720ab4ade071f6a992b6d83aec0a25590f09577e824c7a0b50"
+    }
+  },
+  "retained_selected_control": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-bench",
+    "sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e"
+  },
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "all_numerical_inputs_identical": true,
+  "normal_flag_zero_machine_code_and_relocations_unchanged": true,
+  "normal_ABI": 2,
+  "policy": {
+    "initial_readers": 32,
+    "maximum_readers": 64,
+    "request_rows": 32768,
+    "slow_batch_ns": 1000000,
+    "whole_pool_credit_bound": true
+  },
+  "stack_budget": "Reader-owned budget includes maximum pool storage, excludes pthread stacks as before; 64 resident stacks are additional resource use.",
+  "timing_scope": "An eight-read batch includes read/decode and OS scheduling. Its >=1ms wall time is a candidate discriminator, not isolated SSD service or an optimal threshold.",
+  "per_request_reset": true,
+  "global_issued_bound": 64,
+  "priority": "Choose highest priority and oldest generation before checking global credit eligibility; issued reads are not preempted.",
+  "readiness_observer": "Separate TG1 binaries, never throughput clients; completion-matched cumulative credit and existing readiness/copy/upload observations.",
+  "failures_retained": [
+    "Initial fixture -Wmisleading-indentation compile exit1",
+    "Overbroad clock-failure fixture also disabled completion timestamps; corrected injection interval, rerun passed",
+    "Native relocation comparison initially included irrelevant ELF section file offsets; executable bodies/relocation entries match",
+    "Initial link recipe assumed absolute archive path; corrected filename matching",
+    "Initial model link found old reader embedded in provider archive; replaced both reader members, all other provider members exact"
+  ],
+  "attribution": {
+    "passed": true,
+    "schema": "synapse-lie.selected-normal-attribution.v1",
+    "trace_sha256": "b9dc10c1e53bc528fb354add44d426c61e1a90d33b1f5d8e56032007d7e358c0",
+    "normal_plan_sha256": "3c183ce1b72f0e2349652649257ae7a4fea059707c7c1ac9b1463f68988845df",
+    "observer_scope": "Separate2K/TG1normal trace, kernel sums and interval unions, not TG128throughput or a measured bandwidth ceiling.",
+    "phases": {
+      "prefill": {
+        "kernel_ms": 1249.322737,
+        "union_ms": 1249.322737,
+        "gap_ms": 8.238191,
+        "stages": [
+          {
+            "family": "routed experts and preparation",
+            "ms": 390.702179,
+            "share_pct": 31.27311842080082,
+            "dispatches": 288
+          },
+          {
+            "family": "HC projection and mixing",
+            "ms": 322.380406,
+            "share_pct": 25.804413579643352,
+            "dispatches": 292
+          },
+          {
+            "family": "dense F16 matrix projection",
+            "ms": 306.72912,
+            "share_pct": 24.551631929516383,
+            "dispatches": 218
+          },
+          {
+            "family": "GDN PLE recurrent state",
+            "ms": 123.068349,
+            "share_pct": 9.850805188699612,
+            "dispatches": 257
+          },
+          {
+            "family": "attention and indexer",
+            "ms": 44.001041,
+            "share_pct": 3.5219915316405546,
+            "dispatches": 36
+          },
+          {
+            "family": "Q8 dense projection",
+            "ms": 42.957181,
+            "share_pct": 3.438437461176215,
+            "dispatches": 72
+          },
+          {
+            "family": "Q8 activation quantization",
+            "ms": 5.542938,
+            "share_pct": 0.44367542796109377,
+            "dispatches": 25
+          },
+          {
+            "family": "normalization",
+            "ms": 4.7398,
+            "share_pct": 0.37938955720774653,
+            "dispatches": 6
+          },
+          {
+            "family": "Q8 vocabulary projection",
+            "ms": 3.064962,
+            "share_pct": 0.24532988228165098,
+            "dispatches": 1
+          },
+          {
+            "family": "expert router",
+            "ms": 2.9854,
+            "share_pct": 0.2389614718106263,
+            "dispatches": 48
+          },
+          {
+            "family": "activation and casts",
+            "ms": 1.417204,
+            "share_pct": 0.11343778176991587,
+            "dispatches": 4
+          },
+          {
+            "family": "expert combine and counts",
+            "ms": 0.801221,
+            "share_pct": 0.06413242761625974,
+            "dispatches": 49
+          },
+          {
+            "family": "embedding",
+            "ms": 0.506428,
+            "share_pct": 0.04053620293632741,
+            "dispatches": 1
+          },
+          {
+            "family": "runtime buffer operations",
+            "ms": 0.426508,
+            "share_pct": 0.03413913693944081,
+            "dispatches": 242
+          }
+        ]
+      },
+      "decode": {
+        "kernel_ms": 34.31013,
+        "union_ms": 34.31013,
+        "gap_ms": 9.078687,
+        "stages": [
+          {
+            "family": "Q8 dense projection",
+            "ms": 14.200444,
+            "share_pct": 41.3884878897282,
+            "dispatches": 218
+          },
+          {
+            "family": "HC projection and mixing",
+            "ms": 7.069376,
+            "share_pct": 20.604340467378,
+            "dispatches": 290
+          },
+          {
+            "family": "routed experts and preparation",
+            "ms": 4.799197,
+            "share_pct": 13.98769692799182,
+            "dispatches": 96
+          },
+          {
+            "family": "Q8 vocabulary projection",
+            "ms": 2.872927,
+            "share_pct": 8.37340750384799,
+            "dispatches": 1
+          },
+          {
+            "family": "small dense projection",
+            "ms": 1.884636,
+            "share_pct": 5.492943337725622,
+            "dispatches": 84
+          },
+          {
+            "family": "GDN PLE recurrent state",
+            "ms": 1.221207,
+            "share_pct": 3.559319069907342,
+            "dispatches": 149
+          },
+          {
+            "family": "attention and indexer",
+            "ms": 1.132289,
+            "share_pct": 3.300159457279818,
+            "dispatches": 96
+          },
+          {
+            "family": "Q8 activation quantization",
+            "ms": 0.446587,
+            "share_pct": 1.301618501591221,
+            "dispatches": 314
+          },
+          {
+            "family": "expert router",
+            "ms": 0.289673,
+            "share_pct": 0.8442783516121914,
+            "dispatches": 48
+          },
+          {
+            "family": "expert combine and counts",
+            "ms": 0.157479,
+            "share_pct": 0.4589868939581401,
+            "dispatches": 48
+          },
+          {
+            "family": "activation and casts",
+            "ms": 0.149796,
+            "share_pct": 0.4365940904333501,
+            "dispatches": 109
+          },
+          {
+            "family": "normalization",
+            "ms": 0.071559,
+            "share_pct": 0.2085652254887988,
+            "dispatches": 18
+          },
+          {
+            "family": "embedding",
+            "ms": 0.00772,
+            "share_pct": 0.0225006433959883,
+            "dispatches": 1
+          },
+          {
+            "family": "runtime buffer operations",
+            "ms": 0.00724,
+            "share_pct": 0.021101639661522703,
+            "dispatches": 1
+          }
+        ]
+      }
+    },
+    "classification_note": "Typed HC mixer names and kHcMix template flag precede generic F16 namespace classification. Unknowns are rejected.",
+    "unpriced_stage_bytes": true,
+    "new_GPU_run": false
+  },
+  "production_default_changed": false,
+  "actual_model_launch_verified": false,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "next": "One fresh matched original R223 versus candidate ABBA PP2048/TG128 corpus-walk through128K, separate TG1 readiness observation, fresh live admission and strong closure.",
+  "family": "Existing R02/PLE; no new proposal family or closure of all16families."
+}

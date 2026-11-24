@@ -1,0 +1,39 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "f439c808210b341c041fe224b07238d46dc010105966db43710c0681c0ac127a",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "schema": "lie.Mini-source-literal-fallback-metadata.v1",
+    "observed_at": "2026-11-07T21:35:04.033107+00:00",
+    "task": "fix-ocaml-gc",
+    "native_runner_actual_exit_code": 0,
+    "final_trajectory_sha256": "da1e65462e8f2760138adfdfbb97b51c4d3cf46610636b67ac9a3779cfafddf7",
+    "original_client_source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "source_literal_count": 1,
+    "source_literal_metadata": [
+      {
+        "sha256": "05f1a810db2c59a2272e0605a18c2b0e76fa6bcbfd1b0ca3f5bbc1d5940b0c8b",
+        "bytes": 54
+      }
+    ],
+    "counts": {
+      "agent_turns": 1193,
+      "zero_usage": 895,
+      "parse_error": 895,
+      "source_literal_match": 895,
+      "zero_usage_and_source_literal_match": 895,
+      "parse_error_and_source_literal_match": 895,
+      "parse_error_and_zero_usage_and_source_literal_match": 895,
+      "parse_error_without_source_literal_match": 0
+    },
+    "matched_literal_hash_counts": {
+      "05f1a810db2c59a2272e0605a18c2b0e76fa6bcbfd1b0ca3f5bbc1d5940b0c8b": 895
+    },
+    "rejected_request_physical_count_known": false,
+    "MTP_kernel_cause_proven": false,
+    "new_model_or_GPU_work": false,
+    "raw_text_exported": false,
+    "read_only": true
+  }
+}

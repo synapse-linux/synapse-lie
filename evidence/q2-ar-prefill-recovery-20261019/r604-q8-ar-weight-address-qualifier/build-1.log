@@ -1,0 +1,7 @@
+[ 11%] Building HIP object CMakeFiles/lie-q8-ar-weight-raw.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-raw.cpp.o
+[ 55%] Built target lie-q8-ar-weight-address-qualify
+[ 66%] Building HIP object CMakeFiles/lie-q8-ar-weight-raw.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-raw-probe.hip.o
+[ 77%] Building HIP object CMakeFiles/lie-q8-ar-weight-raw.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[ 88%] Building C object CMakeFiles/lie-q8-ar-weight-raw.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[100%] Linking HIP executable lie-q8-ar-weight-raw
+[100%] Built target lie-q8-ar-weight-raw

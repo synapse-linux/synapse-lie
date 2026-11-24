@@ -1,0 +1,324 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-review-q8-generic-cu.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/fixtures.jsonl"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\": true, \"positive_transcript_rows\": 400, \"mutants_rejected\": 39, \"slow_cells_retained\": 12, \"GPU_used\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/normal-framing.gz"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\":true,\"headers\":594,\"header_defects\":7128,\"output_defects\":18888,\"gzip_cases\":8,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/sanitized-framing.gz"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\":true,\"headers\":594,\"header_defects\":7128,\"output_defects\":18888,\"gzip_cases\":8,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-normal",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/complete.gz",
+        "0"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/complete.gz"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\":true,\"records\":594,\"numerical_pairs\":90,\"full_FP64_rows\":204408,\"timed_pairs\":504,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/complete.gz"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\":true,\"records\":594,\"numerical_pairs\":90,\"full_FP64_rows\":204408,\"timed_pairs\":504,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q8-generic-cu.py",
+        "--archive",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/complete.gz",
+        "--transcript",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/fixtures.jsonl",
+        "--checker",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/end-to-end.json"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"passed\": true, \"GPU_origin_verified\": false, \"output\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/end-to-end.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-1.gz",
+        "1"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-1.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-1.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-2.gz",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-2.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Full-row encoded FP64 witness failed\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-2.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Full-row encoded FP64 witness failed\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-3.gz",
+        "3"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-3.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-3.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-4.gz",
+        "4"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-4.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Encoded operand, guard, padding or fixture mutation differs\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-4.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Encoded operand, guard, padding or fixture mutation differs\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-5.gz",
+        "5"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-5.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Encoded operand, guard, padding or fixture mutation differs\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-5.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Encoded operand, guard, padding or fixture mutation differs\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/generator-sanitized",
+        "--generate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-6.gz",
+        "6"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"CPU_generated_fixture\":true,\"GPU_used\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-6.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/defect-6.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Nonfinite, unequal or guard-corrupted full output\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/empty.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/empty.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-normal",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/short.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Invalid or short archive magic\n"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/checker-sanitized",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/q8-generic-reader-ktfm6xt6/short.gz"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"passed\":false,\"records\":0,\"numerical_pairs\":0,\"full_FP64_rows\":0,\"timed_pairs\":0,\"GPU_origin_verified\":false,\"model_inference\":false}\n",
+      "stderr": "Generic Q8 archive review failed: Invalid or short archive magic\n"
+    }
+  ],
+  "CPU_generated_archive_sha256": "e331b4a439d90593675f972ef2d2011c28ebe18b1af6c522e3ad05e4b68cfe79",
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_GPU_qualification": false
+}

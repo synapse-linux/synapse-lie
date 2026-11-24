@@ -1,0 +1,26 @@
+{
+  "schema": "lie.qwen.ssm-buffer-stage.provenance.v1",
+  "license": "MIT",
+  "upstream": {
+    "project": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e"
+  },
+  "canonical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "reversible_private_instrumentation": true,
+  "numerical_object": {
+    "path": "build/q2-ssm-buffer-stages-r617/CMakeFiles/ssm_buffer_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-probe.hip.o",
+    "sha256": "c559cb678c078ead8e3bfe8960521d68df1c8b3b0850998a9bb9b2bc1d052d87"
+  },
+  "complete_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-delivery/co00.hsaco",
+    "sha256": "c1a22e2cb347d57e130342a29e52b3499a8121aac14e6b271ca7fb1664ec8837",
+    "bytes": 2095144
+  },
+  "exact_native_functions": 25,
+  "numerical_GPU_qualified": false,
+  "actual_GPU_launch_verified": false,
+  "performance_assessed": false,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "source_preparation_receipt": "docs/development/validation/qwen-ssm-buffer-stage-preparation-2026-10-30.json"
+}

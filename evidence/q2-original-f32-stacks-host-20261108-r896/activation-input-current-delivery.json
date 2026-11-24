@@ -1,0 +1,29 @@
+{
+  "schema": "lie.original-F32-current-oracle-delivery.v1",
+  "current_source_sha256": {
+    "tools/qualification/qwen_f32_stack_oracle.h": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1",
+    "tests/test_qwen_f32_stack_oracle.c": "2766cc3bd285bf7217e3922b5ff8a02bc37bd11a08c8520d0a55256883cbc40f",
+    "tools/qualification/qwen_f32_stack_gpu.c": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff"
+  },
+  "source_and_result_sha256": {
+    "qualify-activation-input-oracle.py": "500b3cfc67c4836144179b8fc3a3f24848d63708cc6f73d2d6241641e53e4b75",
+    "activation-input-initial-result.json": "af833a5c0557f6b83523c8fce75c45c85559ee707b350c25a7ce03b6974035ce",
+    "activation-input-corrected-result.json": "04ace99e84042d78c3f90dccdd00067da0c2b8ae45d17e8a4d9c8d14437e74e3",
+    "numerical-client-activation-link-preparation.json": "84dfd30b2539190136981f6c7dd4b8553733d9ddfac174f3b7f95a6509951336",
+    "numerical-client-file-host-controls.json": "0195c7f3064d1c4ecd3274c6bfceab966e92a7dca1d7757015c7b29949137933"
+  },
+  "initial_new_negative_unit_exit_code": 1,
+  "corrected_normal_and_ASan_UBSan_runs_passed": true,
+  "old_half_exact_activation_gap_demonstrated": true,
+  "simulated_F16_input_transform_now_rejected": true,
+  "unchanged_file_helper_results_reused": true,
+  "all37_frozen_runtime_sources_unchanged": true,
+  "original_private_loader_control_sha256": "334d92f45283b57d1bf022b7705ce47b8093eefd862a599920bb63a32f7b8b98",
+  "current_C17_client_object_sha256": "c2a2154f12f64e09f63e9fc4839b3043f6b3ed7233b98618cdf8f029d6d732b4",
+  "current_client_linked": false,
+  "GPU_numerics_or_graphs_or_images_qualified": false,
+  "quality_or_performance_qualified": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

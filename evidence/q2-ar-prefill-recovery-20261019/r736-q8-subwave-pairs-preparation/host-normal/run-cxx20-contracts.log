@@ -1,0 +1,1 @@
+{"CPU_only":true,"GPU_used":false,"model_inference":false,"owned_weight_positions":5120,"exact_symbolic_trees":2,"rejected_wrong_trees":2,"bit_exact_FP32_reductions":8192,"actual_enqueue_recordings":2,"pre_enqueue_refusals":42,"sticky_enqueue_error":true}

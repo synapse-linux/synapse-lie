@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "active_model_results_read": false,
+  "commands": [
+    {
+      "program": "check-postprocessing.py",
+      "sha256": "0f482742d23093fbfea7fe759357d4cda597ead664a0ab3fd7a5e695c18149ac",
+      "actual_exit_code": 0
+    },
+    {
+      "program": "check-publication-guards.py",
+      "sha256": "0afe4e3bce40d1c2b0e188cc7d78ba806c3951f9b138a5eb95f99d51fd557e95",
+      "actual_exit_code": 0
+    },
+    {
+      "program": "check-final-verifier.py",
+      "sha256": "bc6498b3b5bdfa5871bd622fb65a2a72f0aedeed30550633b8ec77a94954fa21",
+      "actual_exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "error": "New CPU test expected original_values_token_buffer_graph_replay_checked; wrapper still emitted original_F16_token_buffer_graph_replay_checked",
+  "corrected_by": "Align the new reviewer field; numerical oracle unchanged"
+}

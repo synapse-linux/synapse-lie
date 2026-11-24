@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "accepted_full_GPU_images_exact": true,
+  "actual_host_call_chain_built": true,
+  "build_receipt_sha256": "341b3a7bac230afce530b37678a2fc574959cb5670504915ea1d6a5579b33bda",
+  "binary_sha256": "c8408f6f5b3c18d953f974d3a8070130cdfb070c9d18ca7e7860bc91a89ff1ea",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_hc_kernels": {
+    "deferred": "lie::qwen_hip::hc::HcMixDeferredNormKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)",
+    "view": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)"
+  },
+  "candidate_hc_kernels": {
+    "deferred": "lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)",
+    "view": "void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)"
+  },
+  "pack_kernel": "lie::qwen_hip::hc_panel::HcUpPanelPackKernel(unsigned short const*, unsigned short*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59"
+    },
+    "candidate": {
+      "bytes": 2173840,
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799"
+    },
+    "carry": {
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6"
+    }
+  }
+}

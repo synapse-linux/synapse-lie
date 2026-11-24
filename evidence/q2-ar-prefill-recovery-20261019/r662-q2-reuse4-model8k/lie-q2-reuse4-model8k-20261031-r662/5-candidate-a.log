@@ -1,0 +1,2 @@
+LIE_QWEN_ROW_STORAGE status=2 selected=0 reused=0 bytes=0 copy_ns=0 verify_ns=0 scratch_bytes=0 reader_status=0 close_status=0
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":22855948,"preparation_time_valid":true,"future_session_bytes":9986313236,"deferred_scratch_bytes":7946240,"reserve_bytes":13414554419,"observed_available_bytes":82434658304}

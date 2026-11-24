@@ -1,0 +1,117 @@
+{
+  "schema": "lie.qwen.attention-tagged-normal-preparation.v1",
+  "SPDX_License_Identifier": "MIT",
+  "passed": true,
+  "CPU_static_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_artifact_promoted": false,
+  "model_PP_TG_measured": false,
+  "host_CTests": 19,
+  "current_host_test_source_hashes_match": true,
+  "masked_build_method_refusals": 48,
+  "complete_frontends": 3,
+  "images_per_frontend": 38,
+  "unchanged_native_images": 37,
+  "both_qualified_functions_and_full_metadata_exact": true,
+  "independent_review": {
+    "passed": true,
+    "plan_sha256": "b1b777c977ec7561a7d9ab3babf0fb29136b63d6d893b6ada38de3c3a07da8a9",
+    "GPU_used": false,
+    "model_inference": false,
+    "original_inputs_unchanged": 10557,
+    "complete_native_images": 37,
+    "complete_automatic_images_per_frontend": 38,
+    "both_qualified_functions_and_full_metadata_exact": true,
+    "automatic_C17_symbol_in_all_frontends": true,
+    "no_diagnostic_environment_switch": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "future_grant": false
+  },
+  "collection": {
+    "passed": true,
+    "collected_hashes": 1246,
+    "remote_workload_passed": true,
+    "strong_sha256": "81e2acb2ac56cec047f225a372447902a9d64edfcf033d98e21271ac00aca1e7",
+    "release_sha256": "b756d0f9dfb23f206dc65dd71b391ee5d4e7ef2780ee4dddf8d0bb3d13664623",
+    "external_release_verified": true
+  },
+  "driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 39.81815309099329,
+    "identity": {
+      "pid": 160703,
+      "start_ticks": 8715236
+    },
+    "heartbeats": 2,
+    "future_grant": false
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-bench",
+      "sha256": "0ca0fd9c24be96caa1abbc8f3e638d601e65f8fac21e7c5ae2a5319894f89318"
+    },
+    "server": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-server",
+      "sha256": "5aad02af0bd2d3a2a26d6964f079733957e71e14e1d6c796817b7e0b3208826e"
+    },
+    "captured": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-bench-captured",
+      "sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4"
+    }
+  },
+  "archives": {
+    "core": {
+      "path": "build/attention-tagged-normal-r718/libgufo_core.a",
+      "sha256": "d23f5888e86b502462ef241daf961ad62763251d585e301eb317b8b48fe34c55",
+      "changed_members": [],
+      "other_existing_members_exact": true
+    },
+    "matrix": {
+      "path": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf",
+      "changed_members": [],
+      "other_existing_members_exact": true
+    },
+    "model": {
+      "path": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+      "changed_members": [
+        "executor.cpp.o",
+        "attention-qk-tagged-qualified.o",
+        "qwen_attention_tagged_submit.c.o",
+        "attention_tagged_residency.hip.o",
+        "attention-query-group-plan.c.o"
+      ],
+      "other_existing_members_exact": true
+    }
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "d8c97d6f4ac26fdc0570b6eaec70039c62772cefe7c555bb1d2a6c0a0f7248d6",
+    "include/lie/hip_qwen_attention_tagged_model.h": "550ec6cd920f92a5bb6fbbc592084902b58f11119861be41c3d9e2e5e26dea09",
+    "src/models/qwen_attention_tagged_submit.c": "8f0edc13caafbbefaa603097eb66d965748da9753fd5e1eccb114f01240878e2",
+    "cmake/qwen-attention-tagged-model.cmake": "fb79c01f2ad9016f0dddf49407dbed870a37adaa94f84b8e143594d0f2b90742",
+    "cmake/provider/Source.cmake": "3ce83c4a989bd95d0cee33c84e2f9a8000419f37ab5c98bde80f27dd5cec1912",
+    "adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json": "a7779c4cbd2d3c0de4068ab048d24bb4fa1d9461f39050eb19e82f199bec349c",
+    "tests/qwen_attention_tagged_model_recipe.cmake": "c7d08808cac30263c2486f2962da608cb6e9d07cca67a97d63c13331ab25033c",
+    "tests/qwen_attention_tagged_default.cmake": "9ac436f0c412bc4759c8a134ac3b59de246ef2d5b4418df7d4a281068b1e1e64",
+    "tests/qwen_attention_wave_model_recipe.cmake": "d31b4450cd1807f89af12ce2c8ab57ccb8edb27dc3f77a11a9de25d7cee35b65",
+    "tools/qualification/attention_tagged_model/CMakeLists.txt": "f7f16f0691db63895f63879511028aaa6e2009e4ec57a222f518df13060c3b3c",
+    "tools/qualification/test-attention-tagged-model.c": "602bbc7e80223a60093a8a03bb98b0785891791d14a023ae429f7d67dd8c582d",
+    "tests/qwen_attention_reference.cmake": "603ff4d9f1ee418723d53a8f3c0cd8ba7bfac519366c0e214b720e61b90a4dd2",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/build-normal.py": "81205d714d494e0c9ae7a42e1ba1de77464383797172e2f894a23e7448a5c203"
+  },
+  "records_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/host-tests.json": "afe49a6cbb0cb0b104a5807b15a232b1164dbf7031f7a6b12bce6372696d2c07",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/masked-build-method-checks.json": "064c229beb95f89b13dfcea2b008af6ad4df7d42acb1875891eef6deb59f494b",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/masked-build-plan.json": "b1b777c977ec7561a7d9ab3babf0fb29136b63d6d893b6ada38de3c3a07da8a9",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/build-receipt.json": "7d8503bad6e8f008dd3caa2cd53c97c6f7d35dae6673b64fbe5d36437d6aa7d2",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/remote-build/independent-review.json": "55e037b12a3bba644efbd02d4ff4771d4138b10e481127e341a877cdb3b01c0b",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/collection-build-verification.json": "031deb1f6c25d1ff8fc940d297eac7c32c12d1e94fb5a0b3d31b7678a9c72834",
+    "evidence/q2-ar-prefill-recovery-20261019/r718-attention-tagged-normal-preparation/external-build-check.json": "1b79cc89c3e35c5fa249dd947172b43d87bbb06e31ce53df56e30990dc49e4da"
+  },
+  "future_grant": false
+}

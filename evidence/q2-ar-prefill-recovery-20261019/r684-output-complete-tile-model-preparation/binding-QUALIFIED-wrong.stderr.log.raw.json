@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/binding-QUALIFIED-wrong.stderr.log",
+  "sha256": "4bc64df3e4c92f0c9fc458e49599bc09de8278aadc384b42548252d80a00b590",
+  "utf8": "CMake Error at cmake/qwen-output-complete-tile-model.cmake:17 (message):\n  Complete-tile retained QUALIFIED object differs\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/object-check.cmake:6 (lie_qwen_output_complete_tile_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/home/paperboy/.local/bin/python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/qualification",
+    "-p",
+    "test-hc-register-chain-review.py",
+    "-v"
+  ],
+  "actual_exit_code": 0,
+  "executed_tests": 0,
+  "qualification": false,
+  "reason": "Hyphenated filenames are not discovered as module names;the CTest runner invokes the script directly"
+}

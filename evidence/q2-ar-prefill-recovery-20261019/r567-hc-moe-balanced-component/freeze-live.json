@@ -1,0 +1,31 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "ce85c4c10cf200a5671d158082dadd00ec678bafb8eec1c94dbd4a3b561c657d",
+  "tail": {
+    "at": "2026-10-29T09:56:14.220822+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-panel-row-20261029-r565",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-panel-row-20261029-r565/release.json",
+    "receipt_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+    "strong_closure_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd"
+  },
+  "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
+  "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 128083868,
+  "disk_free_bytes": 368152494080,
+  "CPU_mC": [
+    39125
+  ],
+  "numpy_version": "2.5.2"
+}

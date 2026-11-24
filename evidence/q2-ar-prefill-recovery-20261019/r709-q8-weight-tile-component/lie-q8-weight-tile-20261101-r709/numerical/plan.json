@@ -1,0 +1,19 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+    },
+    "parent": {
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.q8-weight-tile-component.v1",
+  "staged_sha256": {}
+}

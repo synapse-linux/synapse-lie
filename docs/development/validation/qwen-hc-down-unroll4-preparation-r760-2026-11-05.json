@@ -1,0 +1,47 @@
+{
+  "schema": "lie.hc-down-unroll4-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_C17_CXX20_compilation": true,
+  "actual_normal_entry": true,
+  "actual_ASan_UBSan_LSan_entry": true,
+  "valid_enqueues_per_mode": 4,
+  "pre_enqueue_refusals_per_mode": 164,
+  "source_corruptions_refused": 5,
+  "unchanged_ordered_K16_updates": 640,
+  "ascending_updates_each_chain": 320,
+  "same_original_F16_operands_F32_accumulation_and_dual_publication": true,
+  "canonical_numerical_source_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+  "source_sha256": {
+    "tools/qualification/hc-down-unroll4-compose.py": "4815fa7826c81eaf81fc8009a0f102401a6d4f5158a335bb64748c1726be0d23",
+    "tools/qualification/hc-down-unroll4-probe.h": "1ff7065f98b99b8f071533bffcf6ef9c297d3212fe7d3b2514a1ef94a43189b7",
+    "tools/qualification/hc-down-unroll4-probe.hip": "259dc40ff99830144d1a9f7e7d7b9f91a2e62d0429f257e6036e8fae6d99993d",
+    "tools/qualification/test-hc-down-unroll4-compose.py": "c62b94895d3db6062437e486ef0155c8805ccc3782e94e582314aed4c8185d74",
+    "tools/qualification/test-hc-down-unroll4-entry.cpp": "ef288efeeff00387e823024c6dad545483f4fbccd8dd60e658220ad09db69e92",
+    "tools/qualification/hc_down_unroll4/CMakeLists.txt": "5726d5e5f58d99779a1cfc58b5429049903c4ecfc3f4337167d032ce4c12d235"
+  },
+  "artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-tests.py": "cc0d66fad604bafe50a6e23af14a5c98bde1745baf2122324a34a44040aeb4f6",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/commands-build.json": "53535b3bf888c762cd57b85a373c050f54cf015e7abc4f6d179ee205f995b6ad",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/commands-sanitized.json": "e7c3caf78a7147a9781c211b5caef60897a9b854ac72742800c8da96586d9aaa",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/result-build.json": "6ba0cf325a94a384d0101d49a39f3f5bc975dc5c32afe1b085160c9ed53f3c42",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/result-sanitized.json": "afdc29b6d8aedee2b3bbba9a342355ec1fa290fa922fbc056677bc04ced997c7",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/host-thermal/result.json": "7b4aea505a730316f84e7facb03f0a271efee43879e391a59a561220b23cfbc9",
+    "evidence/q2-ar-prefill-recovery-20261019/r760-hc-down-unroll4-preparation/sanitizer-thermal/result.json": "31190000bccb25816be5fecdf9f0b49a80c2022e622ce1d1187e8ada28e95c3b"
+  },
+  "HIP_compiled": false,
+  "CTest_executed": false,
+  "GPU_numerically_qualified": false,
+  "performance_assessed": false,
+  "pending": [
+    "HIP compilation and exact native/current ISA audit",
+    "complete GPU numerical/graph qualifier",
+    "balanced complete-operator timing",
+    "shared-model qualification if useful"
+  ],
+  "new_remote_GPU_scope": false,
+  "normal_selected": "R718",
+  "MTP_paused": true,
+  "future_grant": false
+}

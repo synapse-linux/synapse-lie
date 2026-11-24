@@ -1,0 +1,60 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_source_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "native_reduction_pin": "a38917ab",
+  "parent_provenance": [
+    "third_party/gufo/qwen-vector-port.json",
+    "kernels/hip/qwen_flash/q8_native_math.hpp"
+  ],
+  "source_notice": "Full MIT notice retained in vector_math.hpp; third_party/gufo/LICENSE and gufo-NOTICE retained.",
+  "origin": "Original selected LIE Q8 vector body extracted into one shared include; fixed M2560/K6144 specialization preserves per-lane contributions and arithmetic/reduction while replacing the generic loop bound with24 uniform groups.",
+  "base_commit": "c05234d01",
+  "variant": "q8.k6144.uniform-loop.v1",
+  "target": "gfx1151/wave32",
+  "regime": "ordinary single-row non-MTP AR",
+  "shape": {
+    "m": 2560,
+    "k": 6144,
+    "rows": 1,
+    "threads": 32
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+    "kernels/hip/qwen_flash/q8_vector_body.inc": "6233f7803280f820ac56900024ef9d59af44d0b2ea14ee424278c76cf712fa66",
+    "kernels/hip/qwen_flash/q8_fixed6144_entry.inc": "3bf068feb9146863e92bc075aed5a33b0fec1dfdf68ce9d2f666fbf544c26f70",
+    "kernels/hip/qwen_flash/q8_native_math.hpp": "21d7bf1fe1eee0855fc85259a59515292d3249a4736f0ccd99c8e3db527e7f52",
+    "kernels/hip/qwen_flash/vector_math.hpp": "3a6f675334cb1b97f480f10b6edb7dac180646007a0fb9644546c808f7d38914",
+    "kernels/hip/qwen_flash/q8_math.hpp": "c43d15a2ecfdc37bed4c6ab27d781d05aa0c3208b4af36fd480a32afd214eca1",
+    "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+    "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+    "include/lie/qwen_q8_fixed6144.h": "6071b17e430b62d41a09a9afa9d687aaddf451932ce1877fd8fabcb569cafcf2",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "tests/test_qwen_q8_fixed6144.cpp": "8e2065a322a29d35e36881920922e3d133fa5a07b42cc64ac7e3b18c0d4f78bf",
+    "tests/qwen_q8_fixed6144_recipe.cmake": "6b6f8dbead43388ce204ddc227ec13f1ac8b720d65af205d1a695fb8d684c198",
+    "tests/qwen_q8_fixed6144_guards.cmake": "2220156c087c4d798148485d359ecd5af6f9897a17bc2ebea3849955347e31c8",
+    "cmake/qwen-q8-fixed6144-model.cmake": "9a8c782486764c188681e4f1be0133f94b4176ca1bd1e843011c592926386dee",
+    "adapters/gufo-state/qwen-q8-fixed6144-model-edits.json": "2e3541330bcdb00092b8c49248c259b97d3e2aa5b8672198e6822b4491cc5333",
+    "cmake/provider/Source.cmake": "fa7d9124e8ab97f0bec6fef591842cfece2fefbfd0d70e9a7227838f0943a634",
+    "cmake/gufo-runtime/CMakeLists.txt": "01324d6d72020d2ce98a5b79517e9d0a846cade293c34754e3bd1e26fe046dea",
+    "cmake/qwen-matrix.cmake": "87ddd862ee562c79df9d53cb153e347aabdb284aa948962f0ffacfac6337afde",
+    "tools/qualification/q8_fixed6144/CMakeLists.txt": "353f61d471dd4aaa6b8e66f1cec43f3cf5997696e95f36693b674d724bb56577"
+  },
+  "symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+    "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_fixed6144ILi1EEEvPKvPKNS_11hip_formats10block_q8_1EPf"
+  },
+  "CPU_static_qualified": true,
+  "provider_source_integrated": true,
+  "provider_caller_compiled": true,
+  "clients_linked": false,
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
+  "operator_performance_measured": true,
+  "model_performance_measured": false,
+  "default_enabled": false,
+  "GPU_qualification_scope": "R705 standalone complete original-format encoded-input matvec, not actual original-model selection",
+  "GPU_qualification": "docs/development/validation/qwen-q8-fixed6144-component-r705-2026-11-01.json",
+  "operator_latency_delta_percent": 0.027374257401212396,
+  "private_option_retained_OFF": true
+}

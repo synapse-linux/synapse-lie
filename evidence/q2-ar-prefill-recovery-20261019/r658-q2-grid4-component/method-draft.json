@@ -1,0 +1,182 @@
+{
+  "MTP_optimization_paused": true,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "87b25cb07d7001082918d243d7bc18a1fc8a4b5a7c5e8519ed8ae1874342556f",
+  "case_seconds": {
+    "native-grid4": 600
+  },
+  "cases": [
+    "native-grid4"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "minimum_gain_threshold": null,
+    "timing_scope": "Complete eager operator plus stream synchronization wall time;two equal conditioning calls,eight calls per arm,two declared warmup and six alternating AB/BA pairs per distribution;no model PP/TG"
+  },
+  "component_specs": [
+    {
+      "binary": "fixture",
+      "case": "native-grid4",
+      "comparison_id": 1,
+      "copies": {
+        "expected-candidate.hsaco": "expected-candidate.hsaco",
+        "expected-parent.hsaco": "expected-parent.hsaco",
+        "fixture": "fixture",
+        "q2-array-oracle.py": "q2-array-oracle.py",
+        "review-attention-mask-union-run.py": "review-attention-mask-union-run.py",
+        "review-q2-code-reuse.py": "review-q2-code-reuse.py",
+        "review-q2-grid4.py": "review-q2-grid4.py"
+      },
+      "directory": "native-grid4",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6routed19RoutedQ2Grid4KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_j",
+        "parent": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      },
+      "plan_file": "component.json",
+      "plan_sha256": "f2fbe68b574700dca2501de828c94560281926a2bcc8a161b0590bd8ffbc1840"
+    }
+  ],
+  "cpu_limit_mc": 100000,
+  "external_checker_sha256": "b11c0079391420b51f6b70a3e20bd8ab6746ecde2180e69b3cff31c9525b38a7",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "hypothesis": "One coordinate-only group4 traversal of the current original Q2 down feature/descriptor grid, including partial groups. Exact R657 numerical objects and current native function;no precision, tile width, code transport, mirror, model or normal-default change.",
+  "installed_files": [],
+  "label": "lie-q2-grid4-20261031-r658",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "candidate": {
+      "bytes": 106912,
+      "sha256": "5f33175da9e0955d3443687399577fc414c45197c53b68717dc02400fb56142e"
+    },
+    "parent": {
+      "bytes": 2174480,
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component.json": "evidence/q2-ar-prefill-recovery-20261019/r658-q2-grid4-component/component.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r658-q2-grid4-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/explicit-candidate-images/co00.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/explicit-original-images/co00.hsaco",
+    "fixture": "build/q2-grid4-component-r658/lie-q2-grid4-component",
+    "q2-array-oracle.py": "tools/qualification/q2-array-oracle.py",
+    "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+    "review-q2-code-reuse.py": "tools/qualification/review-q2-code-reuse.py",
+    "review-q2-grid4-window.py": "tools/qualification/review-q2-grid4-window.py",
+    "review-q2-grid4.py": "tools/qualification/review-q2-grid4.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "operation_contract": {
+    "FP64_witnesses": 1056,
+    "M": 2560,
+    "actual_graphs": 1,
+    "calls_per_timing_arm": 8,
+    "changed_input_graph_replays": 3,
+    "comparisons": 1,
+    "complete_array_pairs": 33,
+    "conditioning_calls": 2,
+    "explicit_graph_arguments": 25,
+    "graph_dependency_edges": 1,
+    "graph_kernel_nodes": 2,
+    "logical_K": 640,
+    "measured_pairs_per_comparison": 12,
+    "physical_K": 768,
+    "threads": 256,
+    "timing_pairs_per_comparison": 16,
+    "warmup_pairs_per_comparison": 4,
+    "wave": 32
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 600,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-ssm-grid4-normal8k-20261031-r655",
+  "predecessor_pending_plan_sha256": "f2d10ec56106ddbe3ee447112e05d4a43c3c6efaf341ae04c3ed423d294f0aa3",
+  "prior_CPU_static_preparation_sha256": "d116148c673cd73f6f33868f85a891d086717aecb4a349aa6246f908241d4d79",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": {
+    "copy_raw_locally": false,
+    "independent_GPU_masked_CPU_replay_of_all_arrays": true,
+    "retain_all_complete_raw_archives_remotely": true
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "9034aa40a5f91354b3dc7e6e1278aafe47186a8ad591d6edcf1ca6f9008de945",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.q2-grid4-window.v1",
+  "source_commit": "8b2abb17d86bfc69732fec71f08132bedf8f3efa",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hip": "85b2a2ffe2248fc8b8942804fd81fe3cb19fc4726cd1f4d16ff815bbd85aebf4",
+    "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-grid4-compose.py": "8a09475698f8815e0423a3419604762334d05629b616e0139be4f8d568f3d22b",
+    "tools/qualification/q2-grid4-entry.inc": "4b107cdd71fc023f2a83f6c35e321e7e4ec58397c9c40b521712943b84b2ebf6",
+    "tools/qualification/q2-grid4-map.h": "a7a869589806a6bd83b0eb1dbd7739f2437d9cfb4774b4c2d609879f8ef8c7e0",
+    "tools/qualification/q2-grid4-probe.h": "9f4d2d15db75a39a231a6e1233dc2ec8d07dc81b1e3334247d4c948d74afdbfb",
+    "tools/qualification/q2-grid4-probe.hip": "bb6259324d89d30a5cbc6f9fc2761523700e03eb9d530069473eb79acb86366d",
+    "tools/qualification/q2_grid4/CMakeLists.txt": "38476ac47f75a66554a473de878a52bed6a1ba639fdaed6d0b862a88f11fc81b",
+    "tools/qualification/q2_grid4_component/CMakeLists.txt": "901b746ccefe28292edec49ac12649dc5613f3d29fc16d3ef636fc2cc03404d9",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-grid4-window.py": "30c8ebdd015b7bda8bc832d4c5d73dd14fe28438532211b7a07b4001c395e387",
+    "tools/qualification/review-q2-grid4.py": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+    "tools/qualification/test-q2-code-reuse-review.py": "e0acfc063a57904047f47479cefaabe15c1d9368b0f8b2384f1b9f9441768cc9",
+    "tools/qualification/test-q2-grid4-review.py": "947704e81a78e4ca29da3192df006d30a8ed00b52b5e6e65177164c341769f95"
+  },
+  "staged_sha256": {
+    "component.json": "f2fbe68b574700dca2501de828c94560281926a2bcc8a161b0590bd8ffbc1840",
+    "core-case.py": "7945a891e364b28f42078ea144f10e8cef0ed49be8a1d4d6f1685fd65c81fdb1",
+    "expected-candidate.hsaco": "5f33175da9e0955d3443687399577fc414c45197c53b68717dc02400fb56142e",
+    "expected-parent.hsaco": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+    "fixture": "4953e73bdbe6f6be8e4f22659690f55d8c073a0892f631303e631e209a03d7d1",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "review-q2-grid4-window.py": "30c8ebdd015b7bda8bc832d4c5d73dd14fe28438532211b7a07b4001c395e387",
+    "review-q2-grid4.py": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11"
+  },
+  "staged_sizes": {
+    "component.json": 3471,
+    "core-case.py": 1754,
+    "expected-candidate.hsaco": 106912,
+    "expected-parent.hsaco": 2174480,
+    "fixture": 3392344,
+    "q2-array-oracle.py": 2036,
+    "review-attention-mask-union-run.py": 8144,
+    "review-q2-code-reuse.py": 13858,
+    "review-q2-grid4-window.py": 2604,
+    "review-q2-grid4.py": 3862
+  },
+  "whole_seconds": 1800
+}

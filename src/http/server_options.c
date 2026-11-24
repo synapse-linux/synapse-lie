@@ -4,7 +4,12 @@
 #include "lie/state.h"
 #include "lie/wire.h"
 #include "lie/penalties.h"
+#include "lie/reasoning.h"
 #include <locale.h>
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,6 +21,17 @@ static int number(const char *s, int maximum) {
     return lie_cli_uint(s, 1, (unsigned)maximum, &value) ? (int)value : -1;
 }
 static int port_number(const char *s) { return number(s,65535); }
+/* Startup parsing runs in the C locale. Invalid input preserves the policy. */
+static bool real_number(const char *text, double maximum, double *out) {
+  if (!text || !*text || isspace((unsigned char)*text)) return false;
+  errno = 0;
+  char *end;
+  double value = strtod(text, &end);
+  if (errno || *end || !isfinite(value) || value < 0 || value > maximum)
+    return false;
+  *out = value;
+  return true;
+}
 int lie_http_server_options_parse(int argc, char **argv,
                                   lie_http_server_options *result) {
   setlocale(LC_ALL, "C");
@@ -24,6 +40,13 @@ int lie_http_server_options_parse(int argc, char **argv,
   const char *debug_request_dir = NULL;
   const char *service_instance = NULL;
   bool advertise_api = false;
+  const char *debug_sampling_dir = NULL;
+  lie_sampling_anchor_mode sampling_anchors = LIE_SAMPLING_ANCHORS_OFF;
+  lie_sampling_trace_options sampling_trace;
+  lie_sampling_trace_options_init(&sampling_trace);
+  unsigned sampling_limits_seen=0;
+  uint32_t sampling_tokens[LIE_SAMPLING_SELECTION_MAX_TOKENS]={0};
+  size_t sampling_token_count=0;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false, embedded_mtp=false;
@@ -87,12 +110,17 @@ int lie_http_server_options_parse(int argc, char **argv,
           "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-          "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
+          "[--max-output-tokens N] [--temperature 0..2] [--top-k N] [--top-p 0..1] [--thinking on|off] "
+          "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
+          "[--reasoning-budget N] [--reasoning-answer-reserve N] [--require-reasoning-answer] [--require-reasoning-object] [--close-repeated-reasoning-object] [--recover-reasoning-draft-eos] [--recover-reasoning-eos] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
-          "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
+          "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
+          "[--debug-sampling-initial-targets | --debug-sampling-initial-only] "
+          "[--loop-detection off|report|stop|close-reasoning] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
-          "[--kv-live-session-cache on|off] [--kv-cache-ram-mb 0] "
+          "[--kv-live-session-cache on|off] [--kv-cache-ram-mb auto|N] "
           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
           "[--kv-cache-cold-max-tokens 30000] "
           "[--kv-cache-continued-interval-tokens 10000]\n  "
@@ -101,7 +129,8 @@ int lie_http_server_options_parse(int argc, char **argv,
           "on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir "
           "ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb "
           "N]\n  [--dir-steering-file LAYER-MAJOR.f32 "
-          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]\n"
+          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]");
+      puts(
           "Steering uses fixed initial model-wide scales (defaults FFN 1, "
           "attention 0), "
           "a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. "
@@ -119,6 +148,14 @@ int lie_http_server_options_parse(int argc, char **argv,
           "and --cache-* aliases remain accepted.\nModel execution on shared "
           "hardware requires the coordination lease.\n--build-info reports "
           "the compiled provider without opening a model.\n"
+          "Sampling limits require --debug-sampling-dir and affect private "
+          "diagnostics only (defaults 2048 MiB and 4096 events). They do not "
+          "reserve disk space or change generation. Reaching a limit makes "
+          "capture incomplete while inference continues.\n"
+          "--request-timeout-ms bounds HTTP receipt and then complete-request "
+          "execution separately (default 600000). Receipt time does not consume "
+          "the execution budget. Receipt expiry returns HTTP 408; timeout logs "
+          "contain phase, elapsed/idle time and byte counts, not request content.\n"
           "--debug-timings prints human-readable prefill/decode rates to "
           "stdout "
           "from the same core snapshot and rate function as the management "
@@ -134,6 +171,17 @@ int lie_http_server_options_parse(int argc, char **argv,
           "--debug-loops or --debug-pipeline prints the shared core observations. "
           "Explicit stop cancels the affected job after a completed decode burst; "
           "it never fabricates an answer or EOS. Repetitions can be legitimate.");
+      puts("Repeatable --debug-sampling-token ID selects only matching decisions "
+           "(1..16 unique uint32 IDs; requires --debug-sampling-dir). The private "
+           "selection sidecar declares partial coverage; full-inference coverage "
+           "is always false. No tokens are masked or forced.");
+      puts("--debug-sampling-initial-targets also records private first-target "
+           "RNG metadata (requires --debug-sampling-dir; off by default). "
+           "It changes no sampling policy. Source coverage and final I/O "
+           "must be checked independently; this is not a complete entropy trace.");
+      puts("--debug-sampling-initial-only records the first target draw per request "
+           "in --debug-sampling-dir. Trace filters and trace limits apply only "
+           "when writing a trace.");
       puts(lie_penalty_cli_help());
       return 0;
     }
@@ -148,6 +196,26 @@ int lie_http_server_options_parse(int argc, char **argv,
       continue;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if (!strcmp(key, "--recover-reasoning-eos")) {
+        generation_policy.recover_reasoning_eos = true;
+        continue;
+    }
+    if (!strcmp(key, "--recover-reasoning-draft-eos")) {
+        generation_policy.recover_reasoning_draft_eos = true;
+        continue;
+    }
+    if (!strcmp(key, "--close-repeated-reasoning-object")) {
+        generation_policy.close_repeated_reasoning_object = true;
+        continue;
+    }
+    if (!strcmp(key, "--require-reasoning-object")) {
+      generation_policy.require_reasoning_object = true;
+      continue;
+    }
+    if (!strcmp(key, "--require-reasoning-answer")) {
+      generation_policy.require_reasoning_answer = true;
+      continue;
+    }
     if(!strcmp(key,"--debug-completions")){debug_completions=true;continue;}
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
     if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
@@ -162,6 +230,44 @@ int lie_http_server_options_parse(int argc, char **argv,
         return 2;
       debug_request_dir = argv[++i];
       continue;
+    }
+    if (!strcmp(key, "--debug-sampling-dir")) {
+      if(debug_sampling_dir || i+1==argc || argv[i+1][0]!='/')return 2;
+      debug_sampling_dir=argv[++i];continue;
+    }
+    if (!strcmp(key, "--debug-sampling-initial-targets") ||
+        !strcmp(key, "--debug-sampling-initial-only")) {
+      lie_sampling_anchor_mode mode = !strcmp(key, "--debug-sampling-initial-only")
+          ? LIE_SAMPLING_ANCHORS_ONLY : LIE_SAMPLING_ANCHORS_WITH_TRACE;
+      if (sampling_anchors != LIE_SAMPLING_ANCHORS_OFF && sampling_anchors != mode)
+        return 2;
+      sampling_anchors = mode;
+      continue;
+    }
+    if (!strcmp(key, "--debug-sampling-token")) {
+      unsigned value;
+      if(sampling_token_count==LIE_SAMPLING_SELECTION_MAX_TOKENS||i+1==argc||
+         !lie_cli_uint(argv[++i],0,UINT32_MAX,&value))return 2;
+      for(size_t j=0;j<sampling_token_count;++j)
+        if(sampling_tokens[j]==value)return 2;
+      sampling_tokens[sampling_token_count++]=value;continue;
+    }
+    if (!strcmp(key, "--debug-sampling-max-mb")) {
+      unsigned value;
+      if((sampling_limits_seen&1u) || i+1==argc ||
+         !lie_cli_uint(argv[++i],1,
+             (unsigned)(LIE_SAMPLING_TRACE_MAX_BYTES/(1024u*1024u)),&value))
+        return 2;
+      sampling_trace.max_bytes=(uint64_t)value*1024u*1024u;
+      sampling_limits_seen|=1u;continue;
+    }
+    if (!strcmp(key, "--debug-sampling-max-events")) {
+      unsigned value;
+      if((sampling_limits_seen&2u) || i+1==argc ||
+         !lie_cli_uint(argv[++i],1,LIE_SAMPLING_TRACE_MAX_EVENTS,&value))
+        return 2;
+      sampling_trace.max_events=value;
+      sampling_limits_seen|=2u;continue;
     }
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
@@ -186,20 +292,24 @@ int lie_http_server_options_parse(int argc, char **argv,
       if (value < 1)
         return 2;
       generation_policy.max_output_tokens = (uint32_t)value;
-    } else if (!strcmp(key, "--reasoning-budget")) {
-      const char *value = argv[++i];
-      int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);
-      if (budget < 0) return 2;
-      generation_policy.reasoning.budget_tokens = (uint32_t)budget;
-      generation_policy.reasoning.budget_set = 1;
-    } else if (!strcmp(key, "--thinking")) {
-      const char *value = argv[++i];
-      if (!strcmp(value, "on"))
-        generation_policy.reasoning.mode = LIE_THINKING_ON;
-      else if (!strcmp(value, "off"))
-        generation_policy.reasoning.mode = LIE_THINKING_OFF;
-      else
+    } else if (!strcmp(key, "--temperature")) {
+      if (!real_number(argv[++i], 2, &generation_policy.temperature)) return 2;
+    } else if (!strcmp(key, "--top-p")) {
+      if (!real_number(argv[++i], 1, &generation_policy.top_p)) return 2;
+    } else if (!strcmp(key, "--top-k")) {
+      unsigned value;
+      if (!lie_cli_uint(argv[++i], 0, INT32_MAX, &value)) return 2;
+      generation_policy.top_k = (int32_t)value;
+    } else if (!strcmp(key, "--reasoning-effort")) {
+      if (lie_reasoning_set_effort(&generation_policy.reasoning, argv[++i]) != LIE_OK)
         return 2;
+    } else if (!strcmp(key, "--reasoning-budget")) {
+      if (!lie_cli_set_reasoning_budget(&generation_policy.reasoning, argv[++i])) return 2;
+    } else if (!strcmp(key, "--reasoning-answer-reserve")) {
+      if (!lie_cli_uint(argv[++i], 0, LIE_CORE_MAX_OUTPUT, &generation_policy.reasoning_answer_reserve))
+        return 2;
+    } else if (!strcmp(key, "--thinking")) {
+      if (!lie_cli_set_thinking(&generation_policy.reasoning, argv[++i])) return 2;
     } else if (!strcmp(key, "--model"))
       options.model_path = argv[++i];
     else if (!strcmp(key, "--model-vision"))
@@ -237,12 +347,10 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.max_active = (uint32_t)port_number(argv[++i]);
     else if (!strcmp(key, "--kv-cache-ram-mb")) {
       const char *v = argv[++i];
-      unsigned mib;
-      if (!lie_cli_uint(v, 0, 1048576, &mib)) {
+      if (!lie_cache_ram_parse_mb(v, &options.prefix_cache_bytes)) {
         fputs("Invalid KV RAM cache budget\n", stderr);
         return 2;
       }
-      options.prefix_cache_bytes = (uint64_t)mib * 1024u * 1024u;
     } else if (!strcmp(key, "--kv-live-session-cache")) {
       const char *value = argv[++i];
       if (!strcmp(value, "on"))
@@ -344,6 +452,16 @@ int lie_http_server_options_parse(int argc, char **argv,
     fputs("Invalid model configuration\n", stderr);
     return 2;
   }
+  if(debug_sampling_dir && !options.model_path) {
+    fputs("Sampling diagnostics require --model\n",stderr);return 2;
+  }
+  if (sampling_anchors == LIE_SAMPLING_ANCHORS_ONLY && (sampling_limits_seen || sampling_token_count)) {
+    fputs("Trace limits and token filters require a sampling trace\n", stderr);
+    return 2;
+  }
+  if((sampling_limits_seen||sampling_token_count||sampling_anchors != LIE_SAMPLING_ANCHORS_OFF) && !debug_sampling_dir) {
+    fputs("Sampling controls require --debug-sampling-dir\n",stderr);return 2;
+  }
   if (config_check) {
     if (!model_config) {
       fputs("--config-check requires --config-dir\n", stderr);
@@ -362,6 +480,10 @@ int lie_http_server_options_parse(int argc, char **argv,
       .debug_request_dir = debug_request_dir,
       .service_instance = service_instance,
       .advertise_api = advertise_api,
+      .debug_sampling_dir = debug_sampling_dir,
+      .sampling_anchors = sampling_anchors,
+      .sampling_trace = sampling_trace,
+      .sampling_token_count = sampling_token_count,
       .debug_timings = debug_timings,
       .diagnostics = diagnostics,
       .debug_pipeline = debug_pipeline,
@@ -375,5 +497,6 @@ int lie_http_server_options_parse(int argc, char **argv,
       .steering = steering,
       .record_options = record_options,
   };
+  memcpy(result->sampling_tokens,sampling_tokens,sizeof(sampling_tokens));
   return -1;
 }

@@ -1,0 +1,26 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.hip:23:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-input-buffer-r614/ssm-input-buffer-body.inc:318:17: error: static assertion failed due to requirement 'AddressMode == 2'
+  318 |   static_assert(AddressMode==2 && kSsmConv && BM==256 && BN==128 && BK==2 &&
+      |                 ^~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:18:27: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmInputBufferKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   18 |     LIE_SSM_INPUT_LAUNCH((DenseF16SsmInputBufferKernel<>));
+      |                           ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:12:22: note: expanded from macro 'LIE_SSM_INPUT_LAUNCH'
+   12 |   hipLaunchKernelGGL(kernel,dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                      ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:35:1: note: in instantiation of function template specialization 'SsmInputBufferEntry<true>' requested here
+   35 | LIE_SSM_INPUT_ENTRY(lie_qualify_ssm_input_buffer_candidate,true)
+      | ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:32:10: note: expanded from macro 'LIE_SSM_INPUT_ENTRY'
+   32 |   return SsmInputBufferEntry<candidate>(w,x,cw,h,q,c,n,m,k,nc,t,s); \
+      |          ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-input-buffer-r614/ssm-input-buffer-body.inc:318:28: note: expression evaluates to '1 == 2'
+  318 |   static_assert(AddressMode==2 && kSsmConv && BM==256 && BN==128 && BK==2 &&
+      |                 ~~~~~~~~~~~^~~
+1 error generated when compiling for host.

@@ -1,0 +1,849 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-driver-result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-driver-result.json",
+      "sha256": "b06d5a5d4c8138c4b4072acf0b603cb1617d5bdc18e9461ce17e776bacbefc3f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-stderr.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-stdout.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/actual-window-stdout.log",
+      "sha256": "ca770de9718aa7601c5f9eab5c2d7ada75b4c271ca817d719ec97618f4ccb7a2",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/command.log",
+      "sha256": "480390008af84144e478f293b9b44729f4ad3eb070e663e48728f336013d4589",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/plan.json",
+      "sha256": "a458c4ec662f08f20796e4c7f239beb282a1420729b1979a12988af6cb125751",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/result.json",
+      "sha256": "99804710ce7e8d76684533552168ccb0c5e55ae9a74c9fde2f1638915946db0a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis-thermal/temperatures.jsonl",
+      "sha256": "a6ce5201fd71dee9af5443fefc3ee0b4c53613743d541c3426218dba4274382a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis.json",
+      "sha256": "38193dddcb15a0ab5bb4142b573eddd5207b68261a08976666dc29d5be64835b",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analyze.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analyze.py",
+      "sha256": "d5ac2858d81784a0edb63a2409b1dc30032507581ef2bf11e0b903f7ada064d0",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/build-result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/build-result.json",
+      "sha256": "0842a4d08df7bbd68dfbc0b2fa69a5fb1199a02a5c6409fc7f32edb962996e6c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collect.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collect.py",
+      "sha256": "bf2e39a6e112717ad56471ccb37b6f42b92bdd494fbd0527c933d62ac7840cf6",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/command.log",
+      "sha256": "419720cad59693a2f4f8a4f0cda037fdd77103923124be430a1498a189ab1684",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/plan.json",
+      "sha256": "a9943676678962070816e83ebaaf93ef61c00c1e6c8c9ffa704d3d813aceca9d",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/result.json",
+      "sha256": "3e91d960c9c197bd1080bf01a8aa339d78e3d37713880e51310a01d139db9c7e",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/collection-thermal/temperatures.jsonl",
+      "sha256": "5fce31210cc77b1bef592e17cbf40a65cfb2ec9858301968dbe1018ba1db818d",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/core-case.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/core-case.py",
+      "sha256": "01224c884758c3c4b0a130334266ce3885dabb6d3912b8c9b99879765fa27235",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/drive-window.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check-exit.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check-exit.json",
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.json",
+      "sha256": "462bb1e9e75d3021cddaa5cecb6433ec830475ae02f87ba7be924c576819e256",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.py",
+      "sha256": "4389709355aac554f9e1f7d48e9601b5e57f8071338e4f8e01c1867b14596d16",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/external-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-checks.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-checks.json",
+      "sha256": "411349aa13aebb6c9e20594ab6bd26893939890a9d8e781555e38be7606d4f87",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-live.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-live.json",
+      "sha256": "d3956855c9b5f3f48d3056a104664b90a3eba3e34d066033a62c3c9aeb6645be",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-lookup.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-lookup.json",
+      "sha256": "bdeaf93702bbe71604176832792d6727af92c3409eb9384cbf6f8560dbd98709",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/command.log",
+      "sha256": "42f8d622eb67d93cbf81347cd05880aacc70da4a75b8b2f736cc63afce8a35a1",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/plan.json",
+      "sha256": "20d3d759a12a4d11242c3b276d8af0159169a9a99e9a48f8bfc5d4d9787f6ab7",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/result.json",
+      "sha256": "7fc6481e04c4d6bb66bed0c1f73842d78c284d9940176a7dfadddaace4fa70a8",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-method-thermal/temperatures.jsonl",
+      "sha256": "0e0c9cfb981d66de30f4d9118a08277fe0bc4c3114419583ad7d3fb95525b162",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-plan.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-plan.py",
+      "sha256": "a4b5e8ec8c90169bbf61dce6f2918d11fd419711594385ab8abac457eff54b10",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/command.log",
+      "sha256": "8287d190e2f40b8b59cc273b2a6bf0a8edef8d271b680e7c2dbf957fa2aea431",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/plan.json",
+      "sha256": "ca9e68703a4f18833786ebfc382c32b4766d113658b646de06d38b57d64b5c20",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/result.json",
+      "sha256": "db3fb37d7d3fa554a95ae2d51e98f4dbd93419f95b484ae5f088737c942f524b",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/freeze-thermal/temperatures.jsonl",
+      "sha256": "492a89bf5e5d6ae09992f875ae38b23262b623e7d83fbaf59423c79abbe34034",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/launch-window.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/admission.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/admission.json",
+      "sha256": "012ae0a41d5b05464e834d53107b88f3062cf81153b5211e780738bd09b4360a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.log.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.observations.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.observations.json",
+      "sha256": "5064388ef48901de627bfcf718cec1cf43746f762ab078c46ecf6ade0fba3edf",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.usage.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-0-gather0.usage.json",
+      "sha256": "c18e35a2fd7cb244c89a8871dfb1fd9e98e976c2dcc86ef339663512400e4423",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.log.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.observations.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.observations.json",
+      "sha256": "22f011cb2615992a326f822064ba041c9781d62792b94c97023ce9aaac783755",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.usage.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/case-1-gather1.usage.json",
+      "sha256": "6eeab06a163b7c4ea4838cabeda89e0256c07c500121896d8f05b45632d908a7",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/core-case.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/core-case.py",
+      "sha256": "01224c884758c3c4b0a130334266ce3885dabb6d3912b8c9b99879765fa27235",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/fixture-numerical-preflight.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/fixture-numerical-preflight.log",
+      "sha256": "ddf0befcf2e9f102c6801f6b831e8ac28250e2ea60c08f7390b49e39d434f5f1",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/arrays.bin.gz.witness.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/arrays.bin.gz.witness.jsonl",
+      "sha256": "af5a86a471233dea2ce6890d5f1a64de76f08169cfc8d4ee8ca0f76b2eaecc06",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/command.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/command.json",
+      "sha256": "41d2760a533ad28784be74708364110eab446f23e55764d051fb672cf848c7fb",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/core-case.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/core-case.py",
+      "sha256": "01224c884758c3c4b0a130334266ce3885dabb6d3912b8c9b99879765fa27235",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture-exit.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture-exit.json",
+      "sha256": "68af90a761ecc70dd30fd8ebdb634313af7f505766f8688eb35f8f8ffb77a6f2",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture.jsonl",
+      "sha256": "b43bd5bab642c3892e759ffb6907a0581b962ed2aca4307dc7ba10df4de88b7f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/loaded-codeobjects.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/loaded-codeobjects.json",
+      "sha256": "578b144c2f113728c4db5eb4f11d1c8f62123d47bed8293492c4952e2fe8fd67",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/oracle-grid.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/oracle-grid.json",
+      "sha256": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/plan.json",
+      "sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/real-routes.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/real-routes.json",
+      "sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-feature-wave-output.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-feature-wave-output.py",
+      "sha256": "a1d35c1ea0d1719e61d97ce394e2a3f4af480eb5a6343f6af141975c904c4a2c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-feature-wide.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-feature-wide.py",
+      "sha256": "5b8ceb504055f1634ecd4988f8b7c85f9d635fcb30c93a846d84018833b4be44",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-halfwave.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-halfwave.py",
+      "sha256": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-real-route.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review-iq2-real-route.py",
+      "sha256": "e9620a96b074641332a2af08aaaab6c3d6446351e3db10aed4620d8e978552cc",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/review.py",
+      "sha256": "1b944ed5364c96d6bac2bc2555a630e74537bcb863e4fa878730998951b65216",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/route-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/route-review.py",
+      "sha256": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/stage-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/stage-review.py",
+      "sha256": "3fbdb5f2d7ef9c8ebc4673c71db7aefe9027f996670352b78f0708a934060b6a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/arrays.bin.gz.witness.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/arrays.bin.gz.witness.jsonl",
+      "sha256": "7f15761cef595694008315235038d14ef9f960ada1521f1d2dbe6477c48c2bd8",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/command.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/command.json",
+      "sha256": "30c2c50d74509be55ffb8dc2291328fb9188854963b492672d2530f640a3cea9",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/core-case.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/core-case.py",
+      "sha256": "01224c884758c3c4b0a130334266ce3885dabb6d3912b8c9b99879765fa27235",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture-exit.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture-exit.json",
+      "sha256": "dd2f4c20cb42c54f8005ed62d5382d2117f4f0e680b8694057fee1c0a9385c47",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture.jsonl",
+      "sha256": "4dcb2e6a24eaded003d9d7683df050bb5bb8411a9e147a12223f8c6da9e76741",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/loaded-codeobjects.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/loaded-codeobjects.json",
+      "sha256": "578b144c2f113728c4db5eb4f11d1c8f62123d47bed8293492c4952e2fe8fd67",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/oracle-grid.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/oracle-grid.json",
+      "sha256": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/plan.json",
+      "sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/real-routes.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/real-routes.json",
+      "sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-feature-wave-output.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-feature-wave-output.py",
+      "sha256": "a1d35c1ea0d1719e61d97ce394e2a3f4af480eb5a6343f6af141975c904c4a2c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-feature-wide.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-feature-wide.py",
+      "sha256": "5b8ceb504055f1634ecd4988f8b7c85f9d635fcb30c93a846d84018833b4be44",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-halfwave.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-halfwave.py",
+      "sha256": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-real-route.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review-iq2-real-route.py",
+      "sha256": "e9620a96b074641332a2af08aaaab6c3d6446351e3db10aed4620d8e978552cc",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/review.py",
+      "sha256": "1b944ed5364c96d6bac2bc2555a630e74537bcb863e4fa878730998951b65216",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/route-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/route-review.py",
+      "sha256": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/stage-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/stage-review.py",
+      "sha256": "3fbdb5f2d7ef9c8ebc4673c71db7aefe9027f996670352b78f0708a934060b6a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.json",
+      "sha256": "c1ecdfaa8745057fdc530130fe27ac232e6af53461128f54f41d5f330e0ba36f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.log",
+      "sha256": "a466e53e9d7284b123c0ff0aa299625997b00210522b6d1387eb7c79fd144b9d",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.log.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.observations.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.observations.json",
+      "sha256": "66acd93a45dfeeb94fcf56fe59ab8b3d915cc090ae79a832702979d0c981e13c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.usage.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/independent-review.usage.json",
+      "sha256": "d072548354a1194df325a9b4fd31c183a03623fae9faac385276b7a0480e8591",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/oracle-grid.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/oracle-grid.json",
+      "sha256": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/plan.json",
+      "sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/real-routes.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/real-routes.json",
+      "sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/release.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/release.json",
+      "sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-feature-wave-output.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-feature-wave-output.py",
+      "sha256": "a1d35c1ea0d1719e61d97ce394e2a3f4af480eb5a6343f6af141975c904c4a2c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-feature-wide.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-feature-wide.py",
+      "sha256": "5b8ceb504055f1634ecd4988f8b7c85f9d635fcb30c93a846d84018833b4be44",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-halfwave.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-halfwave.py",
+      "sha256": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-real-route.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review-iq2-real-route.py",
+      "sha256": "e9620a96b074641332a2af08aaaab6c3d6446351e3db10aed4620d8e978552cc",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/review.py",
+      "sha256": "1b944ed5364c96d6bac2bc2555a630e74537bcb863e4fa878730998951b65216",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/route-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/route-review.py",
+      "sha256": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/stage-review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/stage-review.py",
+      "sha256": "3fbdb5f2d7ef9c8ebc4673c71db7aefe9027f996670352b78f0708a934060b6a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/strong-closure.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/strong-closure.json",
+      "sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-launch.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-launch.json",
+      "sha256": "d6ba2eedad816f87b3e2c8a707c34db44897115820188f65e722986ff83ff05a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-stderr.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-stdout.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673-stdout.jsonl",
+      "sha256": "f4cded23de9dabf68752606c6b80e3ad33e58118a7358b1fcb5f823a8863f14e",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-checks.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-checks.json",
+      "sha256": "809119bfac94711ddc2e2421d1dc490a69b439d2609044920a3bad4bf237b0cb",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-draft.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-draft.json",
+      "sha256": "0cf50da67013113d1127f51cf1bd3df821c8e02a13cc99cbc784c96d30ee9ca5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/command.log",
+      "sha256": "6b114e200cc8557515ffe812659e20e49989b83536747277b50053fcc1401613",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/plan.json",
+      "sha256": "83bf206180b456bbc444bb3106792ace29ffd242a607dc2c3da894b0d235527c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/result.json",
+      "sha256": "f3eb4803c6a3280bb9f66f2d00700f0e6102b41e09bf1d5ccbbfa0f9dace1e5f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/method-thermal/temperatures.jsonl",
+      "sha256": "a1ca761e05cbadc4ad667232c6245e7e443085266de1bfa8aa0899b780bdfe42",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/observed-admission.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/observed-admission.json",
+      "sha256": "aa364e43db7f5ad822f73fe74e7dbe41702b634cba077205fb71d6ca5fe50019",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/observed-review-process.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/observed-review-process.json",
+      "sha256": "1df20319e0e565cd075794a07c66baac920f0c0a8a2a360ec5b1af9a8e335f36",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/command.log",
+      "sha256": "bd3ea86a367aacd95b4f9f0c373c7ae715aba8658743cd7842383f50cfbde72c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/plan.json",
+      "sha256": "8caa8a22ec8320a0e77992441d8f31e085a59c0b337daea52ec5c01a942c42ec",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/result.json",
+      "sha256": "33485d716790f8e40033a6e187d71800c44b34bc8e7b4b532d99e9d2feb0f491",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/preparation-thermal/temperatures.jsonl",
+      "sha256": "3b069216c6ab1468a58836e88f11ea180eab98161185680b0e02f5c3166e4b71",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/prepare-method.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/prepare-method.py",
+      "sha256": "bcdaa313d003282bb351c988148608eb481e8f39c4ee7bbc30da8a5c782042b0",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/command.log",
+      "sha256": "bed0e261020776d32750a4a400c4a46775ffa2845fda79d181869a243312202a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/plan.json",
+      "sha256": "b2af1f869f1c9117f6ef87deb7961fa6791dd12600741b2fc2e801f2ce08a9a9",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/result.json",
+      "sha256": "fcaa640f4873f0231e77511dc86739abebe1d4bd846b640f0f8b504acb6ff8ce",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-thermal/temperatures.jsonl",
+      "sha256": "df574718ba9ddabf5438470ffce06e4aa84e866dfb3462e0672ccb16552b0a0b",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-verification.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publication-verification.json",
+      "sha256": "eddbc04df619f488490b570b02a183f8bc6a87ac6caf5940226f8b2088a2c6ec",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publish.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/publish.py",
+      "sha256": "f9bb620450c4c2c7cc04bfef8216f3a1b0e1f4bdabe42a41ff83def2224a1725",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay-exit.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay-exit.json",
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay.json",
+      "sha256": "47dbd614c2204ac97246d7dc218ce5f4191a59cf09a0339ede8591070b31c631",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay.stderr",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/remote-full-array-replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/replay-source.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/replay-source.py",
+      "sha256": "b4c67b51cee4460479924554eeaac3af481085b4afd9b74a2f57424f43096cbf",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/replay.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/replay.py",
+      "sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/review.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/review.py",
+      "sha256": "1b944ed5364c96d6bac2bc2555a630e74537bcb863e4fa878730998951b65216",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/samples.csv",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/samples.csv",
+      "sha256": "3dc65171993d95ce634cdc825551cb1f3d21cfb2a97f4c0e1c3013c2476f7cc9",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/test-freeze.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/test-freeze.py",
+      "sha256": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/test-method.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/test-method.py",
+      "sha256": "7ad0ce01ab2e683616a82b92b07c0aee5cac7566e6cf1ac0c900a80fca834226",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/command.log",
+      "sha256": "6fa18b58c8f318ef005057f4bf651e6bf4a6ed5d1e995d3294af2feded2ec89f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/plan.json",
+      "sha256": "4885d99f9957a256a4940f2552b8f2ea8680f75b3535f624ee3ea3cd5f0f7f71",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/result.json",
+      "sha256": "9fa0509d68ed35146fff85ed519907a02c2d626608e6b6eb9899a9233c92e196",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification-thermal/temperatures.jsonl",
+      "sha256": "a63f118f38cf38aee708192077891eab7c8ebb46626bb2b2fdadffc090990332",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verification.json",
+      "sha256": "33f58b162c4330a0757732ce02cbc7dde60e0dc04a2a39683c0e6be41724c49f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verify.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/verify.py",
+      "sha256": "14e1f4e7cbc65dd075afede8a466638762f02ec7db0fbc99413d70f606c33ce0",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-plan.json",
+      "sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-plan.sha256",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-plan.sha256",
+      "sha256": "72d4697e4908598ee966cd50fa16f3b8ccd2fa21c33b2572af6994da811e8948",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-runner.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/window-runner.py",
+      "sha256": "ee7d73d821c396f5a31fd21925073a2af25412b4dfddb5d726a620ee46ed54a8",
+      "lossless_wrapper": false
+    }
+  ],
+  "excluded_nontext_or_binary": [
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/loaded-carry-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather0/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/loaded-carry-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/lie-iq2-header-reuse-20261031-r673/gather1/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/metadata.tar.gz"
+  ],
+  "no_binary_artifacts_staged": true
+}

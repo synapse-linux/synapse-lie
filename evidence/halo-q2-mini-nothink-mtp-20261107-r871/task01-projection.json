@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-11-07T18:15:57.146272+00:00",
+  "tasks_complete": 1,
+  "current_task_number": 2,
+  "first_task": "break-filter-js-from-html",
+  "first_task_passed": false,
+  "first_task_reward": {
+    "reward": 0.0
+  },
+  "first_task_exception_type": null,
+  "first_task_wall_seconds": 341.300739,
+  "actual_MTP": true,
+  "reasoning_tokens": 0,
+  "keeper": {
+    "pid": 1329241,
+    "state": "S",
+    "parent": 1,
+    "group": 1329241,
+    "start_ticks": 147575952
+  },
+  "retry": false,
+  "final_score": false,
+  "new_GPU_work": false
+}

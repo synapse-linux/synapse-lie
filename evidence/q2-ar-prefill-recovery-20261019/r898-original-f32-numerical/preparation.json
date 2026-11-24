@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "staged_sources": [
+    "catalog.py",
+    "core-case.py",
+    "extract.py",
+    "owned-helpers.py",
+    "review.py",
+    "window-runner.py"
+  ],
+  "helper_source_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+  "immutable_fixture_source_sha256": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff",
+  "source_execution_cases": 48,
+  "epochs": 144,
+  "model_inference": false,
+  "remote_stage": false,
+  "numerical_GPU_qualification": false,
+  "future_grant": false
+}

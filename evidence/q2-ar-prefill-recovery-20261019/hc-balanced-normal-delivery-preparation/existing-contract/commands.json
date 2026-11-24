@@ -1,0 +1,33 @@
+[
+  {
+    "label": "prepare-contract",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/qualification/prepare-hc-balanced-delivery.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "existing-build-contract",
+    "argv": [
+      "cmake",
+      "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/contract-repository",
+      "-DOUTPUT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/existing-contract",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/contract-repository/tests/qwen_hc_moe_balanced_build_contract.cmake"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "patch-check",
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective.patch"
+    ],
+    "actual_exit_code": 0
+  }
+]

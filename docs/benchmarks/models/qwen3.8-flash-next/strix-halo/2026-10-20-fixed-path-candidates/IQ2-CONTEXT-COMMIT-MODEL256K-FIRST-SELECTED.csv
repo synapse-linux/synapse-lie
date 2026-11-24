@@ -1,0 +1,9 @@
+case,candidate,warmup,profiled,performance_assessed,context,prefill_ns,decode_ns,PP_tps,AR_tps,window_label,retained_prior_diagnostic
+control-warmup,False,True,False,False,65536,2297231475,4697869454,891.507896477868,27.24639355208443,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-warmup,True,True,False,False,65536,2403586330,4698696442,852.0600963810607,27.241598085769677,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+control-a,False,False,False,True,65536,2330211644,4693674538,878.8901236818298,27.270744693461744,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-a,True,False,False,True,65536,2314447694,4689653942,884.8763380176005,27.294124808154127,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-b,True,False,False,True,65536,2265332381,4700878041,904.0615925403134,27.228955714998946,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+control-b,False,False,False,True,65536,2258005695,4702838802,906.9950552095486,27.217603109331495,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+profile-control-ar,False,False,True,False,65536,2546297660,38336624,804.3050237889313,26.084717318875025,lie-q2-iq2-context-commit-model256k-20261023-r261,True
+profile-candidate-ar,True,False,True,False,65536,2573611472,38328134,795.7689116175964,26.090495300397354,lie-q2-iq2-context-commit-model256k-20261023-r261,True

@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from exact audited ELF functions and their parameter metadata. */
+#define LIE_SCM_NATIVE_SYMBOL "@LIE_SSM_NATIVE_SYMBOL@"
+#define LIE_SCM_CANDIDATE_SYMBOL "@LIE_SSM_CANDIDATE_SYMBOL@"
+#define LIE_SCM_BOUNDARY_SYMBOL "@LIE_SSM_BOUNDARY_SYMBOL@"

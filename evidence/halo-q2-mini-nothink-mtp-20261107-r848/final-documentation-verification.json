@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "task_rows": 19,
+  "passes": 12,
+  "failures": 5,
+  "context_errors": 2,
+  "retained_receipt_bindings": 7,
+  "table_rates_match_original_summary": true,
+  "new_GPU_work": false
+}

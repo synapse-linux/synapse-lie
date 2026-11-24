@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "numerical_comparison_passed": false,
+  "actual_saved_rows_explained": 10240,
+  "native_matches_original_separate_12_8_tree_all_rows": true,
+  "candidate_matches_flattened_20_FMA_chain_all_rows": true,
+  "complete_loaded_function_ISA_verified": {
+    "normal": {
+      "loaded_function_sha256": "e34092d5d0a48cde2629cd89ddc12197bfbc9da837be3d2030d5d0d28b99c5e6",
+      "retained_ISA_sha256": "58def92c71d52a867eac855b39306a0c44f48b8c143fc4116b8af9126a4c90ac",
+      "full_function_byte_coverage": true,
+      "prefix_FMA": 76,
+      "prefix_multiply": 4,
+      "prefix_separate_chain_adds": 0,
+      "first_reduction": "shuffle XOR8 then XOR4/XOR2/XOR1; no separate low/high combine"
+    },
+    "witness": {
+      "loaded_function_sha256": "1da9af96d454497c1ae36a3ebd4db479da94e3d35b786a4b64c297dc161cf525",
+      "retained_ISA_sha256": "7f342f4be3b8bcac6cf79ea246d05a1f8701c083ebb30616e4c8377ea7a117a2",
+      "full_function_byte_coverage": true,
+      "prefix_FMA": 76,
+      "prefix_multiply": 4,
+      "prefix_separate_chain_adds": 0,
+      "first_reduction": "shuffle XOR8 then XOR4/XOR2/XOR1; no separate low/high combine"
+    }
+  },
+  "compiler_options_include_fast_math": true,
+  "cause": "Compiler reassociated the separate twelve- and eight-term chains into one twenty-term chain before the16-lane reduction",
+  "no_numeric_tolerance_changed": true,
+  "normal_default_changed": false,
+  "next": "Preserve separate rounded low/high accumulators across their boundary, then re-audit actual machine code and repeat the full unchanged numerical oracle before timing.",
+  "source_sha256": "46ebecb8c5333965c5fef3daa930e83bcec21d1455e9bc771d6468f2fbe9b529",
+  "actual_GPU_arrays_sha256": "b113f5b1fe769d0131904033e0ae956d8eb6b9d6289683527e79d6172b77ea35",
+  "future_grant": false
+}

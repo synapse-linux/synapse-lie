@@ -1,0 +1,164 @@
+{
+  "task": "sqlite-with-gcov",
+  "turn": 8,
+  "intervention_position": 5175,
+  "intervention_block": 17,
+  "slot_one_based": 10,
+  "from_expert": 471,
+  "to_expert": 386,
+  "original_task_retries": 0,
+  "task_quality_measured": false,
+  "windows": [
+    {
+      "scope": "halo-q2-sqlite-gdn-history-20261121-r1296",
+      "plan_sha256": "1cc2fa8de61c0669963762e0dcbe9b83fc590368ed077a2057e996870897ba79",
+      "strong_sha256": "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e",
+      "release_sha256": "d671733bd6480ea86e6b8317c5482c97d4722fc60df93bb584acf956b8518238",
+      "original_review_passed": true,
+      "verified_artifacts": 264,
+      "external_exit": 0
+    },
+    {
+      "scope": "halo-q2-sqlite-router-prefill-20261121-r1309",
+      "plan_sha256": "a75b407dde4c3e17274dba8f9140dd9d7c947a17119793e9b47d6d18d2f4c9b2",
+      "strong_sha256": "9b1f7c479f915b0529451cd768c447b7b436a246661b32728f4383eeb22aacad",
+      "release_sha256": "9da5814a1a3acef3feb9f57a864da978cefa94ec3b424f3b109121a4700ca055",
+      "original_review_passed": true,
+      "verified_artifacts": 253,
+      "external_exit": 0
+    },
+    {
+      "scope": "halo-q2-sqlite-router-fused-20261121-r1310",
+      "plan_sha256": "984faab37473a9ca8b80c906883feeee65855e4f24686e9d37d938fcc2a06c84",
+      "strong_sha256": "8cfa6ac40dae8b36b723478f4082ad038303caa910f35f30b8d44502e8ff180f",
+      "release_sha256": "011a70f16a7a354d4bd7212e50cf1f34e31ed8f6cf592c81ec7be26d29fdf1ba",
+      "original_review_passed": true,
+      "verified_artifacts": 144,
+      "external_exit": 0
+    },
+    {
+      "scope": "halo-q2-sqlite-router-transfer-20261121-r1311",
+      "plan_sha256": "0efe4f9364a83fb76a977f22c0475ff54e8a01fe029918452080a33de43880be",
+      "strong_sha256": "254b949f1f1ea73068102bea741cc4d0f31042e069b6d47f0b34eea965655045",
+      "release_sha256": "6d34d791c7ab75d6eaeebe4e44f5b7324ff25a536bf471593db2e58f9e85d653",
+      "verified_artifacts": 469,
+      "external_exit": 0,
+      "original_strong_passed": false,
+      "original_review_exit": 0,
+      "original_review_bound_to_plan": false,
+      "original_review_reported_sha256": "e2c6a44c84083d1a44e7a56bcbadfc55c515220b43adc4b0b2d871d4c5ba505b",
+      "replayed_review_bound_to_plan": true,
+      "recovered_reviewer_sha256": "ebb7c0513e4dbb3a342f255c642da28b8ef11b53d97812b132c21e168e8eb97d"
+    }
+  ],
+  "checkpoints": {
+    "cold": {
+      "physical_position": 5175,
+      "forced_continuation_tokens": 0,
+      "affected_activation_rows": 61,
+      "first_changed_row": "activation-17-ffn.f32",
+      "original_tenth_weight": 0.0519186407327652,
+      "probabilities": {
+        "self": {
+          "end_turn_probability": 0,
+          "target_token": 2665,
+          "target_probability": 0.037018117560942206,
+          "stop_minus_use_logit": 5.898329973220825,
+          "eligible": 9,
+          "logits_sha256": "fe936947be3c721a0a64dcbf326dce37cc3a4b92ddd099c72a0daa23e12d0773"
+        },
+        "swap": {
+          "end_turn_probability": 0,
+          "target_token": 2665,
+          "target_probability": 0.02382566645023011,
+          "stop_minus_use_logit": 4.417897582054138,
+          "eligible": 6,
+          "logits_sha256": "203c5431ca0c68a345708fe8988e26ab7fe2e713f3ddfb5ec97ff9d388780413"
+        },
+        "native": {
+          "end_turn_probability": 0,
+          "target_token": 2665,
+          "target_probability": 0.36492215460848576,
+          "stop_minus_use_logit": 11.157374858856201,
+          "eligible": 10,
+          "logits_sha256": "d25f38bfccf5d468ff70c5c2d9df01dc9654eef20578c8246f0fd48a8118abbf"
+        }
+      },
+      "sampler_total_variation": 0.3844727077573177,
+      "residual_comparison": {
+        "16": {
+          "max_abs_change": 0.0,
+          "native_distance_before": 0.023851387699892874,
+          "native_distance_after": 0.023851387699892874,
+          "projection_onto_native_gap": 0.0
+        },
+        "17": {
+          "max_abs_change": 0.003383317496627569,
+          "native_distance_before": 0.06210442069393955,
+          "native_distance_after": 0.02696460307131006,
+          "projection_onto_native_gap": 0.8116156940903094
+        },
+        "18": {
+          "max_abs_change": 0.003795148804783821,
+          "native_distance_before": 0.08991621459668613,
+          "native_distance_after": 0.03647891876837151,
+          "projection_onto_native_gap": 0.836394873938909
+        },
+        "46": {
+          "max_abs_change": 0.5802152156829834,
+          "native_distance_before": 19.322696290309345,
+          "native_distance_after": 18.716608097478684,
+          "projection_onto_native_gap": 0.16326574375499756
+        },
+        "47": {
+          "max_abs_change": 0.4451362192630768,
+          "native_distance_before": 20.04132382057233,
+          "native_distance_after": 19.41923861779275,
+          "projection_onto_native_gap": 0.16224342923985266
+        }
+      }
+    },
+    "terminal": {
+      "physical_position": 5367,
+      "forced_continuation_tokens": 192,
+      "affected_activation_rows": 60,
+      "first_changed_row": "activation-18-attention.f32",
+      "original_tenth_weight": 0.0519186407327652,
+      "probabilities": {
+        "self": {
+          "end_turn_probability": 0,
+          "target_token": 248046,
+          "target_probability": 0,
+          "stop_minus_use_logit": -5.94886589050293,
+          "eligible": 1,
+          "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+        },
+        "swap": {
+          "end_turn_probability": 0,
+          "target_token": 248046,
+          "target_probability": 0,
+          "stop_minus_use_logit": -6.7131195068359375,
+          "eligible": 1,
+          "logits_sha256": "a151c309530e5073add8035b6c2bc8ae9aa332739ee2637617a873b6fc926174"
+        },
+        "native": {
+          "end_turn_probability": 0.12023267419464705,
+          "target_token": 248046,
+          "target_probability": 0.12023267419464705,
+          "stop_minus_use_logit": -1.9902286529541016,
+          "eligible": 2,
+          "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16"
+        }
+      },
+      "sampler_total_variation": 0.0,
+      "residual_comparison": {
+        "47": {
+          "max_abs_change": 1.2631000578403473,
+          "native_distance_before": 21.850222580935718,
+          "native_distance_after": 21.045364045896335,
+          "projection_onto_native_gap": 0.26518098729290385
+        }
+      }
+    }
+  }
+}

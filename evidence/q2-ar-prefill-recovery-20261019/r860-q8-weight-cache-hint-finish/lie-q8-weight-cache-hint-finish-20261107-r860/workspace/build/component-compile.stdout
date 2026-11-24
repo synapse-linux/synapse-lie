@@ -1,0 +1,16 @@
+[1/16] Building HIP object CMakeFiles/lie-q8-weight-cache-hint-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/capture-loaded-main.cpp.o
+[2/16] Building C object CMakeFiles/lie-q8-weight-cache-hint-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/src/models/qwen_vector.c.o
+[3/16] Building C object CMakeFiles/q8-subwave-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/test-q8-subwave-pairs-graph.c.o
+[4/16] Building C object CMakeFiles/q8-subwave-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/src/models/qwen_vector.c.o
+[5/16] Building C object CMakeFiles/q8-subwave-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/test-q8-subwave-pairs-graph.c.o
+[6/16] Building HIP object CMakeFiles/lie-q8-weight-cache-hint-qualify.dir/q8-weight-cache-hint-client.cpp.o
+[7/16] Building C object CMakeFiles/q8-subwave-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/src/models/qwen_vector.c.o
+[8/16] Building C object CMakeFiles/q8-weight-hint-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/src/models/qwen_vector.c.o
+[9/16] Building CXX object CMakeFiles/q8-weight-hint-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tests/test_qwen_q8_compact_scale_binding.cpp.o
+[10/16] Building C object CMakeFiles/q8-weight-hint-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/src/models/qwen_vector.c.o
+[11/16] Building CXX object CMakeFiles/q8-weight-hint-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tests/test_qwen_q8_compact_scale_binding.cpp.o
+[12/16] Linking C executable q8-subwave-graph-normal
+[13/16] Linking HIP executable lie-q8-weight-cache-hint-qualify
+[14/16] Linking CXX executable q8-weight-hint-entry-normal
+[15/16] Linking C executable q8-subwave-graph-sanitized
+[16/16] Linking CXX executable q8-weight-hint-entry-sanitized

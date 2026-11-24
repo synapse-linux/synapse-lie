@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "inherited_source": "Aristo94/GSQHalo.cpp",
+  "pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+  "notice": "Full ggml MIT notice retained in hc_down_f16.hip",
+  "adaptation": "First-party omission of only unobserved activated-F32 publication; original arithmetic and RN half output stay exact. The private model/qualifier share hc_down_half_only.hpp and hc_down_f16_body.inc.",
+  "component_qualification": "docs/development/validation/qwen-hc-down-half-only-component-2026-10-25.json",
+  "actual_caller": "Private optimized gfx1151 shared ForwardBody -> C17 phase/context/observer/consumer eligibility -> HcMixPrepared -> validated same-stream numerical enqueue. Other model routes retain native output.",
+  "default_enabled": false,
+  "model_launch_verified": false,
+  "model_performance_assessed": false
+}

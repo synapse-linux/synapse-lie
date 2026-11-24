@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC=1 -DLIE_SSM_CU_MODE_COMPARISON=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/ssm_cu_mode_component/.. -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-ssm-cu-mode-qualify.dir/ssm-cu-mode-gpu.cpp.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/ssm-cu-mode-gpu.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/ssm-cu-mode-gpu.cpp",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/CMakeFiles/lie-ssm-cu-mode-qualify.dir/ssm-cu-mode-gpu.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC=1 -DLIE_SSM_CU_MODE_COMPARISON=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/ssm_cu_mode_component/.. -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-ssm-cu-mode-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/capture-loaded-main.cpp.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/capture-loaded-main.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/capture-loaded-main.cpp",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/CMakeFiles/lie-ssm-cu-mode-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/capture-loaded-main.cpp.o"
+}
+]

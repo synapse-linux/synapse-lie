@@ -1,0 +1,1 @@
+{"passed": true, "target_latency_delta_percent": 4.349156716672042, "other_kernel_delta_ns": 4994411441, "total_kernel_delta_ns": 5920181843, "closure_residual_ns": 0, "cause_identified": false}

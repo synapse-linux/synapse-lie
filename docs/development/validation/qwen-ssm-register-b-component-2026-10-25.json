@@ -1,0 +1,165 @@
+{
+  "schema": "synapse-lie.qwen-ssm-register-b-component.v1",
+  "date": "2026-10-25",
+  "run": "lie-q2-ssm-register-b-20261025-r380",
+  "plan_sha256": "842622f4a42203abe11213ea597b3b02c81e38a29b848cda52af8fc1aa9a1971",
+  "exact_bits": true,
+  "complete_operator": true,
+  "model_inference": false,
+  "model_default_changed": false,
+  "quality_assessed": false,
+  "new_lossy_weight_quantization": false,
+  "new_precision_conversion": false,
+  "full_array_pairs": 22,
+  "compared_parent_bytes": 2400316160,
+  "FP64_witness_pairs": 44,
+  "changed_input_replays": 3,
+  "invalid_binding_refusals": 19,
+  "timed_full_output_pairs_checked": 48,
+  "actual_graph_nodes": 16,
+  "actual_graph_explicit_argument_values": 136,
+  "actual_graph_edges": 13,
+  "actual_loaded_complete_module_verified": true,
+  "performance": {
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 14.428833,
+          "candidate_ms": 32.0919838
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 14.4557924,
+          "candidate_ms": 31.7354317
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 14.0067234,
+          "candidate_ms": 32.1065826
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 14.4757109,
+          "candidate_ms": 31.9513035
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 14.2340374,
+          "candidate_ms": 31.6450329
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 14.5043907,
+          "candidate_ms": 31.9925442
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 14.4131126,
+          "candidate_ms": 32.3665352
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 14.5874681,
+          "candidate_ms": 31.7068329
+        }
+      ],
+      "native_ms_per_call": 4.790080172222222,
+      "candidate_ms_per_call": 10.653823961111112,
+      "latency_delta_pct": 122.41431412553108,
+      "improving_pairs": 0,
+      "model_throughput_claim": false,
+      "captured_graph": {
+        "nodes": 4,
+        "argument_values": 34,
+        "dependency_edges": 3,
+        "exact_function_symbols": true,
+        "timing_nodes": 12,
+        "timing_argument_values": 102,
+        "timing_edges": 10
+      }
+    },
+    "order_strata": [
+      {
+        "first_arm": 0,
+        "latency_delta_percent": 125.34448348599447
+      },
+      {
+        "first_arm": 1,
+        "latency_delta_percent": 119.54559609047921
+      }
+    ]
+  },
+  "selected": false,
+  "decision": "Numerically qualified but complete operator regresses122.4143%; all6measured pairs and both order strata regress. Keep private/unselected, no model route or model benchmark, no unchanged retry. This rejects this direct-B delivery instance, not all SSM algorithms.",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 27,
+    "artifact_hashes_verified": 28,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "eb0304889fbb59ec51bcccec8602d507522946bc047b749ad95cffce2219b866",
+    "release_sha256": "5f811e58d13b281d6dc6e9b9a05bcb0dfbdd48de1ef1ba3b5c6ea0ecb0ca2290",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "admission": {
+    "at": "2026-10-25T20:30:09.583116+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "842622f4a42203abe11213ea597b3b02c81e38a29b848cda52af8fc1aa9a1971",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 88384,
+    "supervisor_start_ticks": 36136329
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "842622f4a42203abe11213ea597b3b02c81e38a29b848cda52af8fc1aa9a1971",
+    "released_at": "2026-10-25T20:30:42.766450+00:00",
+    "strong_closure_sha256": "eb0304889fbb59ec51bcccec8602d507522946bc047b749ad95cffce2219b866"
+  },
+  "raw_arrays": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-ssm-register-b-20261025-r380/arrays.bin.gz",
+    "bytes": 1462789143,
+    "sha256": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+    "retained_and_replayed_remote": true,
+    "collected_locally": false
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r380-ssm-register-b-component",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "MTP": "Optimization paused"
+}

@@ -1,0 +1,21 @@
+{
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "kind": "numerical",
+  "loaded_images": {
+    "candidate": {
+      "bytes": 2060000,
+      "sha256": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7"
+    },
+    "parent": {
+      "bytes": 2060000,
+      "sha256": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.output-q8-address-component.v1",
+  "source_bytes": 16711680,
+  "staged_sha256": {}
+}

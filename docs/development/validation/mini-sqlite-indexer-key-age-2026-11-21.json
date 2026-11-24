@@ -1,0 +1,192 @@
+{
+  "native_source_strong_sha256": "3747a67ccfbaab2a8a6173b31c7bd9925445dfcf8c99df8179993ec18910b484",
+  "position_zero_based": 5367,
+  "group_tokens": 4,
+  "native_vs_reference_original": [
+    {
+      "range": "ram_prefix",
+      "begin_token": 0,
+      "end_token_exclusive": 2048,
+      "pooled_keys": 512,
+      "score_rms": 2.9755383564578866,
+      "squared_error": 4533.160197505076,
+      "selected_left": 145,
+      "selected_right": 135,
+      "left_only": 19,
+      "right_only": 9
+    },
+    {
+      "range": "second_prefill_chunk",
+      "begin_token": 2048,
+      "end_token_exclusive": 4096,
+      "pooled_keys": 512,
+      "score_rms": 3.1412611719071566,
+      "squared_error": 5052.17113606734,
+      "selected_left": 183,
+      "selected_right": 189,
+      "left_only": 3,
+      "right_only": 9
+    },
+    {
+      "range": "last_prefill_chunk",
+      "begin_token": 4096,
+      "end_token_exclusive": 5176,
+      "pooled_keys": 270,
+      "score_rms": 2.769193384868314,
+      "squared_error": 2070.476640755576,
+      "selected_left": 139,
+      "selected_right": 144,
+      "left_only": 3,
+      "right_only": 8
+    },
+    {
+      "range": "reasoning_except_current_pool",
+      "begin_token": 5176,
+      "end_token_exclusive": 5364,
+      "pooled_keys": 47,
+      "score_rms": 4.450305945294913,
+      "squared_error": 930.8454813161807,
+      "selected_left": 44,
+      "selected_right": 43,
+      "left_only": 1,
+      "right_only": 0
+    },
+    {
+      "range": "current_pool",
+      "begin_token": 5364,
+      "end_token_exclusive": 5368,
+      "pooled_keys": 1,
+      "score_rms": 3.710693359375,
+      "squared_error": 13.769245207309723,
+      "selected_left": 1,
+      "selected_right": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "native_vs_reference_with_native_current_input": [
+    {
+      "range": "ram_prefix",
+      "begin_token": 0,
+      "end_token_exclusive": 2048,
+      "pooled_keys": 512,
+      "score_rms": 2.715920558650358,
+      "squared_error": 3776.6269342206324,
+      "selected_left": 145,
+      "selected_right": 138,
+      "left_only": 14,
+      "right_only": 7
+    },
+    {
+      "range": "second_prefill_chunk",
+      "begin_token": 2048,
+      "end_token_exclusive": 4096,
+      "pooled_keys": 512,
+      "score_rms": 2.4318387984056793,
+      "squared_error": 3027.886050012763,
+      "selected_left": 183,
+      "selected_right": 184,
+      "left_only": 4,
+      "right_only": 5
+    },
+    {
+      "range": "last_prefill_chunk",
+      "begin_token": 4096,
+      "end_token_exclusive": 5176,
+      "pooled_keys": 270,
+      "score_rms": 2.4025085578142944,
+      "squared_error": 1558.4527900001485,
+      "selected_left": 139,
+      "selected_right": 145,
+      "left_only": 0,
+      "right_only": 6
+    },
+    {
+      "range": "reasoning_except_current_pool",
+      "begin_token": 5176,
+      "end_token_exclusive": 5364,
+      "pooled_keys": 47,
+      "score_rms": 3.8280495765503955,
+      "squared_error": 688.7362873448001,
+      "selected_left": 44,
+      "selected_right": 44,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "range": "current_pool",
+      "begin_token": 5364,
+      "end_token_exclusive": 5368,
+      "pooled_keys": 1,
+      "score_rms": 1.359222412109375,
+      "squared_error": 1.8474855655804276,
+      "selected_left": 1,
+      "selected_right": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "reference_original_vs_reference_with_native_current_input": [
+    {
+      "range": "ram_prefix",
+      "begin_token": 0,
+      "end_token_exclusive": 2048,
+      "pooled_keys": 512,
+      "score_rms": 1.3601023603237392,
+      "squared_error": 947.1377564458016,
+      "selected_left": 135,
+      "selected_right": 138,
+      "left_only": 4,
+      "right_only": 7
+    },
+    {
+      "range": "second_prefill_chunk",
+      "begin_token": 2048,
+      "end_token_exclusive": 4096,
+      "pooled_keys": 512,
+      "score_rms": 1.7912370842357268,
+      "squared_error": 1642.7675094739498,
+      "selected_left": 189,
+      "selected_right": 184,
+      "left_only": 7,
+      "right_only": 2
+    },
+    {
+      "range": "last_prefill_chunk",
+      "begin_token": 4096,
+      "end_token_exclusive": 5176,
+      "pooled_keys": 270,
+      "score_rms": 1.5543028373023637,
+      "squared_error": 652.2814737124681,
+      "selected_left": 144,
+      "selected_right": 145,
+      "left_only": 2,
+      "right_only": 3
+    },
+    {
+      "range": "reasoning_except_current_pool",
+      "begin_token": 5176,
+      "end_token_exclusive": 5364,
+      "pooled_keys": 47,
+      "score_rms": 1.7017230444558973,
+      "squared_error": 136.10548204151564,
+      "selected_left": 43,
+      "selected_right": 44,
+      "left_only": 0,
+      "right_only": 1
+    },
+    {
+      "range": "current_pool",
+      "begin_token": 5364,
+      "end_token_exclusive": 5368,
+      "pooled_keys": 1,
+      "score_rms": 2.351470947265625,
+      "squared_error": 5.529415615834296,
+      "selected_left": 1,
+      "selected_right": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "scope": "Final-query scores and top-512 memberships grouped by the original position of each pooled key. The pools share the same final query within each engine. These ranges do not date the onset of recurrent-state differences or isolate key-side error."
+}

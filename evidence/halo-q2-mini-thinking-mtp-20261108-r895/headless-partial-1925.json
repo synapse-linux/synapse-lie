@@ -1,0 +1,45 @@
+{
+  "schema": "lie.original-mini-headless-partial-observation.v1",
+  "task": "headless-terminal",
+  "original_task_number": 9,
+  "scope": "Already saved partial interval,not final native verdict",
+  "start": "2026-11-08T19:06:37.319331+00:00",
+  "end": "2026-11-08T19:25:05.779769+00:00",
+  "source_sha256": {
+    "automatic-observe-506.json": "2c686c26b06b48ada0b6ca7058ae76bec74abd4092784677e703d485b315cbf9",
+    "automatic-observe-540.json": "9904f022b359da99ba3d4e153d497759eedfcbcecea2ed820b71424e93f5afbf"
+  },
+  "same_actual_keeper_server_and_plan_checked": true,
+  "scheduler_delta": {
+    "completed": 8,
+    "cancelled": 0,
+    "failed": 0,
+    "output_validation_errors": 0,
+    "generated_tokens": 35329,
+    "reasoning_tokens": 33290,
+    "length_in_reasoning": 0,
+    "reasoning_only_stops": 0
+  },
+  "current_scheduler": {
+    "active": 1,
+    "queued": 0,
+    "output_blocked": 0
+  },
+  "prefill_new_tokens": 25073,
+  "decode_new_tokens": 35329,
+  "reported_cache_reused_tokens": 16384,
+  "last_sampled_completion": {
+    "output_tokens": 11964,
+    "reasoning_tokens": 11638,
+    "reasoning_open": false,
+    "close_seen": true,
+    "has_answer": true
+  },
+  "cache_correctness_qualified": false,
+  "all_request_responses_observed": false,
+  "task_verdict_inferred": false,
+  "raw_private_tokens_exported": false,
+  "new_model_request": false,
+  "production_changed": false,
+  "future_grant": false
+}

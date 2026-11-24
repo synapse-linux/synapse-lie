@@ -1,0 +1,366 @@
+{
+  "schema": "lie.mini.heldout-medium-original.v1",
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1257",
+  "frozen_plan_sha256": "560b2c8afd1ccff14f4828e84308e8550e9f6467c4ad14840096cc988078f436",
+  "profile": "Qwen3.8-Flash-Next Q2, C1, native 262144, prefill chunk 2048, embedded MTP, thinking medium, ROCm 10. DRY allowed 11, multiplier 5.359375, base 1.75, history 64.",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "attempts_per_task": 1,
+  "task_count": 2,
+  "passes": 2,
+  "exceptions": 0,
+  "tasks": [
+    {
+      "task": "fix-git",
+      "passed": true,
+      "original_reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "selected_medium": {
+        "wall_seconds": 244.358959,
+        "agent_seconds": 174.752062,
+        "API_seconds": 108.09789490699768,
+        "agent_outside_API_seconds": 66.65416709300231,
+        "setup_and_other_nonagent_seconds": 69.606897,
+        "prefill_seconds": 16.006933759,
+        "decode_seconds": 89.236178812,
+        "output_tokens": 3463,
+        "reasoning_tokens": 1388,
+        "reply_count": 11,
+        "longest_API_seconds": 16.521498441696167,
+        "nominal_terminal_command_seconds": 10.0,
+        "bash_command_count": 19,
+        "no_input_calls": 0,
+        "forwarded_warning_turns": 2,
+        "parser_rejected": 0,
+        "rejected_empty_or_whitespace": 0,
+        "repeated_token_episodes": 0,
+        "scheduler_failures": 0,
+        "scheduler_cancelled": 0,
+        "output_validation_errors": 0,
+        "reward": 1.0,
+        "exception_type": null,
+        "result_sha256": "22ebfa3d80155403534b59a434a60ac36c35373f5fd7d446303b6ce9b94c79d3",
+        "task_checksum": "e89f54f2fc73ac576f976c1cd09758e4c9ccf152e53c2dcd91da0c178b89abc7"
+      },
+      "previous_medium_seconds": 244.713205,
+      "previous_high_seconds": 300.205138,
+      "gufo_seconds": 303.541,
+      "gufo_pass_at_1": true,
+      "wall_seconds_minus_gufo": -59.182041,
+      "gufo_steps": 9,
+      "gufo_output_tokens": 4289,
+      "prefill_tps": 1140.5057504992453,
+      "decode_tps": 38.80713009121267,
+      "native_parser_rejection_categories": {},
+      "phase_seconds": {
+        "agent_execution": 174.752062,
+        "environment_setup": 7.616683,
+        "agent_setup": 28.395268,
+        "verifier": 11.935239
+      },
+      "exact_roundtrips": {
+        "total": 11,
+        "distinct": 11,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "4236920437ae8c20dd31f348309ac7f6fba2bebccc8399384b3e48693e05835a",
+            "count": 1
+          },
+          {
+            "sha256": "373cff63b38fee8caaaf9b715ff2de9389e121b245fb68b6b5e599953e122dca",
+            "count": 1
+          },
+          {
+            "sha256": "f40bc4af3614835a98325fc2307e9e48990c7af05fa491d9495002ac47d7b943",
+            "count": 1
+          },
+          {
+            "sha256": "8146acd4cd53d78dbe80be8146cc1e51c0c41ab3d6dc39acd3354e9e42f64ef2",
+            "count": 1
+          },
+          {
+            "sha256": "42d5cedbcef9572d2244eb48eeb1fda4d22fae86a9a3a4f42cc443eec89b3b74",
+            "count": 1
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 11,
+        "distinct": 10,
+        "occurrences_beyond_first": 1,
+        "maximum_count": 2,
+        "longest_consecutive": 2,
+        "most_frequent": [
+          {
+            "sha256": "16b3bcb5936998fe3f6d0d177e353a5e75568b45348b09c179b0d5f231e7923c",
+            "count": 2
+          },
+          {
+            "sha256": "7d8713c7fad9dc336f0373032ec9021663503c6dcefa2c7a858b391dabafa2ab",
+            "count": 1
+          },
+          {
+            "sha256": "c927f4763de407fdefac78a6d6b4128dd8879428e1dde42f845e3c0c506b7041",
+            "count": 1
+          },
+          {
+            "sha256": "012f5535fae9ce15b55facd1f069734e83834bed19c8aa8f4eb3eaa6a5d306f2",
+            "count": 1
+          },
+          {
+            "sha256": "2a964cb5e936260cf15363516a25711fe65df565bc6d9ddd6dfbedb1880eeb60",
+            "count": 1
+          }
+        ]
+      },
+      "forwarded_warning_turns": 2,
+      "recognized_warning_categories": {
+        "missing_newline_between_commands": 2
+      },
+      "original_trajectory_sha256": "1ed0cabb9b872c409022f482d8e156aa58cb2dd67d67734866f0e55422c60c8d",
+      "physical_native_review": {
+        "agent_replies": 11,
+        "accepted_turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "original_parser_warning_turns": [
+          2,
+          5
+        ],
+        "incidents": [],
+        "all_physical_native_boundaries_match": true,
+        "mutated_reasoning_control_rejected": true,
+        "trajectory_sha256": "1ed0cabb9b872c409022f482d8e156aa58cb2dd67d67734866f0e55422c60c8d"
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "original_reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "selected_medium": {
+        "wall_seconds": 203.155804,
+        "agent_seconds": 133.776872,
+        "API_seconds": 77.48284864425659,
+        "agent_outside_API_seconds": 56.294023355743406,
+        "setup_and_other_nonagent_seconds": 69.37893199999999,
+        "prefill_seconds": 9.419468675,
+        "decode_seconds": 66.767154639,
+        "output_tokens": 2768,
+        "reasoning_tokens": 1595,
+        "reply_count": 5,
+        "longest_API_seconds": 34.934791803359985,
+        "nominal_terminal_command_seconds": 35.5,
+        "bash_command_count": 8,
+        "no_input_calls": 0,
+        "forwarded_warning_turns": 0,
+        "parser_rejected": 1,
+        "rejected_empty_or_whitespace": 1,
+        "repeated_token_episodes": 0,
+        "scheduler_failures": 0,
+        "scheduler_cancelled": 0,
+        "output_validation_errors": 0,
+        "reward": 1.0,
+        "exception_type": null,
+        "result_sha256": "11f88c8f8a74089388c8d33d56766f4ee601c1caeba8edabc445986b4ef6c5b4",
+        "task_checksum": "285a9a0760b511e2f2487739fefe797df2d9bcd31dc8ce914d2e75662a53aeee"
+      },
+      "previous_medium_seconds": 323.957702,
+      "previous_high_seconds": 503.099784,
+      "gufo_seconds": 375.858,
+      "gufo_pass_at_1": true,
+      "wall_seconds_minus_gufo": -172.70219600000001,
+      "gufo_steps": 8,
+      "gufo_output_tokens": 6344,
+      "prefill_tps": 1195.2903490068668,
+      "decode_tps": 41.45751028280539,
+      "native_parser_rejection_categories": {
+        "EMPTY_FINAL": 1
+      },
+      "phase_seconds": {
+        "agent_execution": 133.776872,
+        "environment_setup": 7.578568,
+        "agent_setup": 25.492443,
+        "verifier": 14.538858
+      },
+      "exact_roundtrips": {
+        "total": 5,
+        "distinct": 5,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "f15fe0d5229fd7eb90c7307810a94cd8e21f5d2c7698bdcbc1458c2e4bcf3fa1",
+            "count": 1
+          },
+          {
+            "sha256": "935a0622479f401799e3707ca18c763efd29c693dcbe90fba88b4ca6d5668350",
+            "count": 1
+          },
+          {
+            "sha256": "7c7b0bac466dfc4841eb219bc12a8e60256edabca9277abdb7fb580aba08fb88",
+            "count": 1
+          },
+          {
+            "sha256": "ee2a4c274117a34513c9c631a56591dbb67c70318b08e3996e1b21ca2c66b843",
+            "count": 1
+          },
+          {
+            "sha256": "ec9f74dbed06b81ce43fdea4553ebfb021db17d83f9959d219f19055306b7d92",
+            "count": 1
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 5,
+        "distinct": 4,
+        "occurrences_beyond_first": 1,
+        "maximum_count": 2,
+        "longest_consecutive": 2,
+        "most_frequent": [
+          {
+            "sha256": "16b3bcb5936998fe3f6d0d177e353a5e75568b45348b09c179b0d5f231e7923c",
+            "count": 2
+          },
+          {
+            "sha256": "7f61eb39ef2079fa7b5bcb784b8230417eb6fd20ee0cfa17b94d34148c20faa7",
+            "count": 1
+          },
+          {
+            "sha256": "c858103b3dee850e03126b91b3f56e454cd454ed0bcac26f4072e8daf9548a49",
+            "count": 1
+          },
+          {
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "count": 1
+          }
+        ]
+      },
+      "forwarded_warning_turns": 0,
+      "recognized_warning_categories": {},
+      "original_trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "physical_native_review": {
+        "agent_replies": 5,
+        "accepted_turns": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "original_parser_warning_turns": [
+          3
+        ],
+        "incidents": [
+          {
+            "turn": 3,
+            "job_id": 18,
+            "parser_category": "EMPTY_FINAL",
+            "visible_bytes": 0,
+            "reasoning_tokens": 40,
+            "reasoning_closed": false,
+            "forced_reasoning_tokens": 0,
+            "terminal_token": 248046,
+            "prompt_tokens": 5843,
+            "cached_prompt_tokens": 4096,
+            "prefill_tokens": 1747,
+            "decode_seconds": 1.284297955,
+            "physical_output_sha256": "8e51736e3fb5d99e80e8290fad03ac0bd81fe999edd7dbc92d4995109302e52b",
+            "witness_sha256": "1caac70c0c9535bcfc81c3a53298b95bba9db23ae5404be68bbaad50c3767573",
+            "physical_feedback": {
+              "observed_on_turn": 3,
+              "checked_input_turn": 4,
+              "captured_prompt_tokens": 5894,
+              "complete_terminal_feedback_in_last_physical_user_message": true,
+              "prompt_ids_sha256": "f4a54bbe326361ce034154794285ebc696e2e4aecbdf07103b015657dc72af01",
+              "request_sha256": "aa6712738842c314eb60fdbd1927eee9a2fb44c3f87551a7bf2cbe46f10e2164"
+            },
+            "checked_positions": 41,
+            "positions_with_any_DRY_deduction_previous_selected": [
+              0,
+              0
+            ],
+            "final_deduction_previous_selected": [
+              0.0,
+              0.0
+            ],
+            "next_turn_accepted": true
+          }
+        ],
+        "all_physical_native_boundaries_match": true,
+        "mutated_reasoning_control_rejected": true,
+        "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900"
+      }
+    }
+  ],
+  "published_gufo": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "admission_utc": "2026-11-19T05:06:04.313379+00:00",
+  "released_utc": "2026-11-19T05:14:24.653855+00:00",
+  "strong_sha256": "945407e83f1b2bc6261161374b7dbec7dce0a2960150070773ba22dc1cd837eb",
+  "release_sha256": "a9e0ff87053d37d65242517ce38b52e45d49b80608da4981c13443e09bf443c4",
+  "native_review_passed": true,
+  "hashes_replayed": 419,
+  "original_external_exit": 1,
+  "final_external_verified": true,
+  "local_role": "Verified native receipts, every artifact SHA256, full-suite reference identity and the unchanged original parser.",
+  "six_previous_distinct_medium_trials": [
+    "headless-terminal",
+    "sparql-university",
+    "openssl-selfsigned-cert",
+    "mailman",
+    "regex-log",
+    "build-cython-ext"
+  ],
+  "historical_full_medium": {
+    "tasks": 19,
+    "passes": 16
+  },
+  "scope": "Two additional scored subset trials. Each wall duration includes setup, agent and verifier. Repetition counts do not establish a semantic loop. The published Q4 Gufo run uses a different context, and its thinking setting was not recorded.",
+  "local_script_sha256": "bb9dc19e24787e64f3870a9a8b38026ac8e8f4b78677b7d7d9ac51cb8bc47a98",
+  "physical_native_review_sources": {
+    "audit_sha256": "f11dca07cd0763107343cb63cf1077bacc6a0a07271c6ea91c2630e4bd121c48",
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "physical_boundary_helper_sha256": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "DRY_note": "Deductions evaluated on the actual accepted histories. Live terminal logits, RNG and unaccepted speculative histories were not retained."
+  },
+  "release_verification": {
+    "initial_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "original_external_sha256": "fcd998030c216c26ec7275a27846ad30a5c517dbae792d5f4bfb03588895c2f2",
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "fresh_external_actual_exit_code": 0,
+    "archived_verification_sha256": "ceb6d344cc678c6b28a67942919098a73311b88a25c0ac9370f26af22a5dbfa2"
+  }
+}

@@ -1,0 +1,11 @@
+test_csv_must_be_exact_projection_of_published_json (__main__.RetirementMethods.test_csv_must_be_exact_projection_of_published_json) ... ok
+test_each_missing_final_file_refuses_before_loading_verifier (__main__.RetirementMethods.test_each_missing_final_file_refuses_before_loading_verifier) ... ok
+test_failed_task_and_timeout_are_preserved_without_requiring_all_pass (__main__.RetirementMethods.test_failed_task_and_timeout_are_preserved_without_requiring_all_pass) ... ok
+test_modified_verifier_source_is_refused_before_import (__main__.RetirementMethods.test_modified_verifier_source_is_refused_before_import) ... ok
+test_refuse_native_row_loss_or_rewritten_failure_time_and_reasoning (__main__.RetirementMethods.test_refuse_native_row_loss_or_rewritten_failure_time_and_reasoning) ... ok
+test_refuse_wrong_counts_scope_receipts_and_quality_promotion (__main__.RetirementMethods.test_refuse_wrong_counts_scope_receipts_and_quality_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

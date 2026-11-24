@@ -1,0 +1,1630 @@
+{
+  "scope": "halo-q2-sqlite-decode-layers-20261120-r1289",
+  "task": "sqlite-with-gcov",
+  "original_task_run": false,
+  "quality_fix_proven": false,
+  "physical_position": 5367,
+  "original_turn": 8,
+  "prompt_count": 5176,
+  "forced_decode_count": 192,
+  "plan_sha256": "04b384afb793b1d193a6266050bf2bd97799c841fcd2d1f70ccb4a65c9d62f6d",
+  "strong_sha256": "8a42c736982e17513cb2a7c3359dba9f33fd12efe8d7a717c132c7d380777714",
+  "release_sha256": "d44808f87f27f8a37d191d7704ca5c7d1045f74af80ae698a1917b01cc8f94db",
+  "independent_review_sha256": "3d871effccb4df59a16b5db1c0ffd286378bee7623d7e0ff13613e5f8f4d0698",
+  "local_replay_identical": true,
+  "external_verification_exit": 0,
+  "strong_artifacts_validated": 241,
+  "captured_rows_per_engine": 96,
+  "local_CTest_passed": 3,
+  "ASan_UBSan_LeakSanitizer_passed": true,
+  "untraced_logits_match_both": true,
+  "LIE_cold_and_restored_logits_previously_identical": true,
+  "real_process_wall_seconds": {
+    "lie": 23.309241178999855,
+    "reference": 27.745576754000012
+  },
+  "metric": "relative_l2 = norm(LIE - reference) / norm(reference). Indices start at zero. At each layer, use the post-projection attention output and the post-FFN four-stream residual.",
+  "scale_control": "OLS through zero with a separate scalar per stream. Fraction is the remaining squared discrepancy on the measured row, not over a task population.",
+  "endpoints": {
+    "lie": {
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "residual_sha256": "f481aed26ab71639f92d6da8f1aaac7550b7cb76dc04f02a0102f1de7c79c274",
+      "logits_match_archive": true,
+      "residual_matches_archive": true,
+      "stop_minus_use": -1.9902286529541016
+    },
+    "reference": {
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "residual_sha256": "252235020c8aabbc68b99b2b9d5234bcd55a761864eb16201878851499da4cd7",
+      "logits_match_archive": true,
+      "residual_matches_archive": true,
+      "stop_minus_use": -5.94886589050293
+    }
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "attention": {
+        "rms": 0.00024650267871438163,
+        "reference_rms": 0.08042148961875016,
+        "relative_l2": 0.003065134454521592,
+        "max_abs": 0.00260356068611145,
+        "opposite_sign": 5,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.000488345268691
+        ],
+        "fraction_squared_error_after_fitting": 0.9746163010156079
+      },
+      "ffn": {
+        "rms": 1.8276975930727073e-05,
+        "reference_rms": 0.009094583331462075,
+        "relative_l2": 0.0020096551171837804,
+        "max_abs": 0.0006136447191238403,
+        "opposite_sign": 9,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          1.000001103983789,
+          1.0004614633063988,
+          1.000507575807184,
+          1.00050118292634
+        ],
+        "fraction_squared_error_after_fitting": 0.9366963267593094
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 1,
+      "attention": {
+        "rms": 0.0009280910393368707,
+        "reference_rms": 0.13519512297875586,
+        "relative_l2": 0.006864826325744814,
+        "max_abs": 0.007983803749084473,
+        "opposite_sign": 10,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9998949663581969
+        ],
+        "fraction_squared_error_after_fitting": 0.9997659019807933
+      },
+      "ffn": {
+        "rms": 1.9532803829737133e-05,
+        "reference_rms": 0.00893552833904785,
+        "relative_l2": 0.0021859707773942898,
+        "max_abs": 0.00046705780550837517,
+        "opposite_sign": 16,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9999688635286799,
+          0.9989107503626389,
+          1.0003106878525294,
+          0.9996601339185951
+        ],
+        "fraction_squared_error_after_fitting": 0.9778168367863019
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 2,
+      "attention": {
+        "rms": 0.0016293442426222246,
+        "reference_rms": 0.13479126168631667,
+        "relative_l2": 0.012087907051526823,
+        "max_abs": 0.006215304136276245,
+        "opposite_sign": 8,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.999168572587197
+        ],
+        "fraction_squared_error_after_fitting": 0.9952690707308102
+      },
+      "ffn": {
+        "rms": 2.8060670500424594e-05,
+        "reference_rms": 0.009717824094314443,
+        "relative_l2": 0.0028875466594257358,
+        "max_abs": 0.0004657786339521408,
+        "opposite_sign": 16,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          1.000009135914856,
+          0.9988962047337255,
+          1.0007188417784179,
+          0.9989511517349507
+        ],
+        "fraction_squared_error_after_fitting": 0.9368957508472091
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 3,
+      "attention": {
+        "rms": 0.0015152559156315782,
+        "reference_rms": 0.07765312588180974,
+        "relative_l2": 0.019513134834235016,
+        "max_abs": 0.005816526710987091,
+        "opposite_sign": 11,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.000187346255712
+        ],
+        "fraction_squared_error_after_fitting": 0.9999078201611652
+      },
+      "ffn": {
+        "rms": 3.8068775197955905e-05,
+        "reference_rms": 0.009767951953928213,
+        "relative_l2": 0.0038973139279873735,
+        "max_abs": 0.0004690093919634819,
+        "opposite_sign": 30,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9999651415802923,
+          0.998818864241394,
+          1.000710267453357,
+          0.9986705969281308
+        ],
+        "fraction_squared_error_after_fitting": 0.9639886268475092
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 4,
+      "attention": {
+        "rms": 0.001670779804784833,
+        "reference_rms": 0.08379392213707923,
+        "relative_l2": 0.019939152651806763,
+        "max_abs": 0.007391985505819321,
+        "opposite_sign": 23,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.001032181545797
+        ],
+        "fraction_squared_error_after_fitting": 0.9973202222080743
+      },
+      "ffn": {
+        "rms": 5.207667713489742e-05,
+        "reference_rms": 0.00996629242388031,
+        "relative_l2": 0.005225280868752767,
+        "max_abs": 0.0004851659759879112,
+        "opposite_sign": 32,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9999335209262449,
+          0.9982383721774759,
+          1.0007059431846874,
+          1.0009532323080663
+        ],
+        "fraction_squared_error_after_fitting": 0.9800819777474187
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 5,
+      "attention": {
+        "rms": 0.0015787994649626117,
+        "reference_rms": 0.08644034829315657,
+        "relative_l2": 0.018264612488698224,
+        "max_abs": 0.011819839477539062,
+        "opposite_sign": 11,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0025925970200094
+        ],
+        "fraction_squared_error_after_fitting": 0.9798512035198463
+      },
+      "ffn": {
+        "rms": 6.0008826746598555e-05,
+        "reference_rms": 0.010207367089355213,
+        "relative_l2": 0.00587897214054141,
+        "max_abs": 0.0005165794864296913,
+        "opposite_sign": 21,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9999536552189766,
+          0.9981037608465201,
+          1.0007134146005678,
+          1.0013865800755763
+        ],
+        "fraction_squared_error_after_fitting": 0.9797728281317902
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 6,
+      "attention": {
+        "rms": 0.0027937816230871786,
+        "reference_rms": 0.2440732221857548,
+        "relative_l2": 0.011446489697099743,
+        "max_abs": 0.017160683870315552,
+        "opposite_sign": 13,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9986093120830856
+        ],
+        "fraction_squared_error_after_fitting": 0.9852390360651213
+      },
+      "ffn": {
+        "rms": 6.458129175770305e-05,
+        "reference_rms": 0.010301256481792285,
+        "relative_l2": 0.006269263547786817,
+        "max_abs": 0.0005007321015000343,
+        "opposite_sign": 30,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9983565515554426,
+          0.9982012939631892,
+          1.0006858115041624,
+          1.0018068267507987
+        ],
+        "fraction_squared_error_after_fitting": 0.9777869456320563
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 7,
+      "attention": {
+        "rms": 0.0033606318176034717,
+        "reference_rms": 0.14589979267233047,
+        "relative_l2": 0.023033835456853308,
+        "max_abs": 0.02160823345184326,
+        "opposite_sign": 17,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0045577548684061
+        ],
+        "fraction_squared_error_after_fitting": 0.9608466066909548
+      },
+      "ffn": {
+        "rms": 9.093718605794753e-05,
+        "reference_rms": 0.010802588052643272,
+        "relative_l2": 0.008418092554746287,
+        "max_abs": 0.0008597271516919136,
+        "opposite_sign": 37,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9997691606528681,
+          0.9985530446631189,
+          1.0005984465722582,
+          1.0030423057651807
+        ],
+        "fraction_squared_error_after_fitting": 0.9670945193560576
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 8,
+      "attention": {
+        "rms": 0.0005967713096164146,
+        "reference_rms": 0.028091463649906508,
+        "relative_l2": 0.021243866715303768,
+        "max_abs": 0.0023071952164173126,
+        "opposite_sign": 16,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9998364842387168
+        ],
+        "fraction_squared_error_after_fitting": 0.9999407549452229
+      },
+      "ffn": {
+        "rms": 0.0001352068900320822,
+        "reference_rms": 0.011160986128847736,
+        "relative_l2": 0.012114242278521764,
+        "max_abs": 0.000853266566991806,
+        "opposite_sign": 85,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9986237934906277,
+          0.9986887650701785,
+          1.0006004656404641,
+          1.0027166659108335
+        ],
+        "fraction_squared_error_after_fitting": 0.9844551461903672
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 9,
+      "attention": {
+        "rms": 0.004480424562427527,
+        "reference_rms": 0.1071758522395041,
+        "relative_l2": 0.0418044220671574,
+        "max_abs": 0.028150349855422974,
+        "opposite_sign": 29,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9942345708749376
+        ],
+        "fraction_squared_error_after_fitting": 0.9809796358345815
+      },
+      "ffn": {
+        "rms": 0.00013144126681797057,
+        "reference_rms": 0.011293421259789,
+        "relative_l2": 0.011638746469679315,
+        "max_abs": 0.0009365535370307043,
+        "opposite_sign": 78,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9967998364435184,
+          0.998775423261262,
+          1.0005988511519381,
+          1.0026520110726185
+        ],
+        "fraction_squared_error_after_fitting": 0.9822981262430264
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 10,
+      "attention": {
+        "rms": 0.003463165421339398,
+        "reference_rms": 0.11190975625979183,
+        "relative_l2": 0.030946054545055626,
+        "max_abs": 0.014942966401576996,
+        "opposite_sign": 31,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9973985762539328
+        ],
+        "fraction_squared_error_after_fitting": 0.992933381808728
+      },
+      "ffn": {
+        "rms": 0.00013120692543209177,
+        "reference_rms": 0.01139689384853417,
+        "relative_l2": 0.011512516232566928,
+        "max_abs": 0.0009603244252502918,
+        "opposite_sign": 66,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9958959596821968,
+          0.9988502316394171,
+          1.0006031315401265,
+          1.002288935229554
+        ],
+        "fraction_squared_error_after_fitting": 0.9835550819712094
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 11,
+      "attention": {
+        "rms": 0.005562115338018999,
+        "reference_rms": 0.1281038511879624,
+        "relative_l2": 0.043418798782699344,
+        "max_abs": 0.05647274851799011,
+        "opposite_sign": 30,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0008520595988701
+        ],
+        "fraction_squared_error_after_fitting": 0.9996148904057306
+      },
+      "ffn": {
+        "rms": 0.0002646723510888493,
+        "reference_rms": 0.012002874471973977,
+        "relative_l2": 0.02205074723615948,
+        "max_abs": 0.002713501453399658,
+        "opposite_sign": 147,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9880902827680699,
+          0.9929072738280859,
+          1.0006034124443246,
+          1.001112956269465
+        ],
+        "fraction_squared_error_after_fitting": 0.9849719050661561
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 12,
+      "attention": {
+        "rms": 0.006188126071482107,
+        "reference_rms": 0.10261618505401111,
+        "relative_l2": 0.06030360676753908,
+        "max_abs": 0.029475495219230652,
+        "opposite_sign": 33,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9941324476085855
+        ],
+        "fraction_squared_error_after_fitting": 0.9905326730412997
+      },
+      "ffn": {
+        "rms": 0.00043995515108031206,
+        "reference_rms": 0.012777136182129677,
+        "relative_l2": 0.03443300163738107,
+        "max_abs": 0.0034078434109687805,
+        "opposite_sign": 188,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9885173486158767,
+          0.9897008460956521,
+          1.0005988295074622,
+          1.0026855750621257
+        ],
+        "fraction_squared_error_after_fitting": 0.990363877790113
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 13,
+      "attention": {
+        "rms": 0.005139761985793718,
+        "reference_rms": 0.07866077026333537,
+        "relative_l2": 0.06534085502324934,
+        "max_abs": 0.020199790596961975,
+        "opposite_sign": 45,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9887008265886361
+        ],
+        "fraction_squared_error_after_fitting": 0.9700963830140913
+      },
+      "ffn": {
+        "rms": 0.00046362479097244677,
+        "reference_rms": 0.013169341236368643,
+        "relative_l2": 0.0352048582120489,
+        "max_abs": 0.003876045346260071,
+        "opposite_sign": 188,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9876814180595549,
+          0.9894055286790309,
+          1.0006003156128425,
+          1.0024424918450052
+        ],
+        "fraction_squared_error_after_fitting": 0.9864726899331366
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 14,
+      "attention": {
+        "rms": 0.00687317534744519,
+        "reference_rms": 0.1027497947072361,
+        "relative_l2": 0.06689235114317119,
+        "max_abs": 0.031155668199062347,
+        "opposite_sign": 48,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9967903089717579
+        ],
+        "fraction_squared_error_after_fitting": 0.997697638391596
+      },
+      "ffn": {
+        "rms": 0.0006503105707851881,
+        "reference_rms": 0.01366670346024938,
+        "relative_l2": 0.047583572196226,
+        "max_abs": 0.0037131458520889282,
+        "opposite_sign": 230,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9947121810667822,
+          0.9933360987681369,
+          1.0005101464027084,
+          1.0034682856319945
+        ],
+        "fraction_squared_error_after_fitting": 0.9958512078848043
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 15,
+      "attention": {
+        "rms": 0.008147205386268258,
+        "reference_rms": 0.08231353953015991,
+        "relative_l2": 0.09897770686052322,
+        "max_abs": 0.035524606704711914,
+        "opposite_sign": 81,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0032238215644138
+        ],
+        "fraction_squared_error_after_fitting": 0.9989391176685339
+      },
+      "ffn": {
+        "rms": 0.0007671246326245119,
+        "reference_rms": 0.01382002400517424,
+        "relative_l2": 0.055508198273555756,
+        "max_abs": 0.004359148442745209,
+        "opposite_sign": 241,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9892404468971265,
+          0.9937042625300672,
+          1.0004635865756384,
+          1.0032294547480594
+        ],
+        "fraction_squared_error_after_fitting": 0.9920758450111388
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 16,
+      "attention": {
+        "rms": 0.007631723517682582,
+        "reference_rms": 0.07065789111233567,
+        "relative_l2": 0.10800950039039889,
+        "max_abs": 0.03819798305630684,
+        "opposite_sign": 80,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9989168666657176
+        ],
+        "fraction_squared_error_after_fitting": 0.9998994366044076
+      },
+      "ffn": {
+        "rms": 0.000962496282661389,
+        "reference_rms": 0.014208494812098314,
+        "relative_l2": 0.06774090397258957,
+        "max_abs": 0.005704108625650406,
+        "opposite_sign": 257,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9864032032116713,
+          0.9903549667818085,
+          1.0004982070936121,
+          1.0030755400290476
+        ],
+        "fraction_squared_error_after_fitting": 0.9902590862615698
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 17,
+      "attention": {
+        "rms": 0.00765745501306164,
+        "reference_rms": 0.05886215027820233,
+        "relative_l2": 0.1300913231485756,
+        "max_abs": 0.02885507047176361,
+        "opposite_sign": 83,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9939859715740624
+        ],
+        "fraction_squared_error_after_fitting": 0.9978628535125237
+      },
+      "ffn": {
+        "rms": 0.0012446001548491918,
+        "reference_rms": 0.01499570146917614,
+        "relative_l2": 0.08299712803749018,
+        "max_abs": 0.007606199476867914,
+        "opposite_sign": 288,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9797837158926515,
+          0.9866819726435572,
+          1.0005483119920926,
+          1.003346649828992
+        ],
+        "fraction_squared_error_after_fitting": 0.9822936978432038
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 18,
+      "attention": {
+        "rms": 0.011008181793659257,
+        "reference_rms": 0.07486438538044311,
+        "relative_l2": 0.14704163719127966,
+        "max_abs": 0.0504569411277771,
+        "opposite_sign": 125,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9898122114721589
+        ],
+        "fraction_squared_error_after_fitting": 0.9951995805809083
+      },
+      "ffn": {
+        "rms": 0.001329263523021385,
+        "reference_rms": 0.01568561530583192,
+        "relative_l2": 0.08474411090058825,
+        "max_abs": 0.00708706583827734,
+        "opposite_sign": 308,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.979083700070209,
+          0.9760693830232017,
+          1.00034603306526,
+          1.004051724243401
+        ],
+        "fraction_squared_error_after_fitting": 0.9767031473127564
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 19,
+      "attention": {
+        "rms": 0.011486626451745384,
+        "reference_rms": 0.06854454002968188,
+        "relative_l2": 0.167579014269719,
+        "max_abs": 0.060679107904434204,
+        "opposite_sign": 128,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9880889686566027
+        ],
+        "fraction_squared_error_after_fitting": 0.9949480450172781
+      },
+      "ffn": {
+        "rms": 0.0015108768195951365,
+        "reference_rms": 0.01576127660227828,
+        "relative_l2": 0.09586005358073219,
+        "max_abs": 0.009862447157502174,
+        "opposite_sign": 326,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9729670768190977,
+          0.9690707260471295,
+          1.0003587106966763,
+          1.0035353063151686
+        ],
+        "fraction_squared_error_after_fitting": 0.9693196055107721
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 20,
+      "attention": {
+        "rms": 0.017487231594733522,
+        "reference_rms": 0.10151897361341715,
+        "relative_l2": 0.17225579586063053,
+        "max_abs": 0.07661442458629608,
+        "opposite_sign": 148,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9544391760457729
+        ],
+        "fraction_squared_error_after_fitting": 0.9300423113587666
+      },
+      "ffn": {
+        "rms": 0.0016547550284072789,
+        "reference_rms": 0.016172418171186177,
+        "relative_l2": 0.10231957960099602,
+        "max_abs": 0.011386522790417075,
+        "opposite_sign": 353,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9611984706670006,
+          0.9623833481868506,
+          1.000287790511722,
+          1.0015986756255466
+        ],
+        "fraction_squared_error_after_fitting": 0.9445112415145414
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 21,
+      "attention": {
+        "rms": 0.002823056615054689,
+        "reference_rms": 0.02738962991097234,
+        "relative_l2": 0.10307027237063057,
+        "max_abs": 0.014361357316374779,
+        "opposite_sign": 95,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9883953468347875
+        ],
+        "fraction_squared_error_after_fitting": 0.9873235548221234
+      },
+      "ffn": {
+        "rms": 0.001750914278812524,
+        "reference_rms": 0.016418713241552696,
+        "relative_l2": 0.1066413824916125,
+        "max_abs": 0.011424961034208536,
+        "opposite_sign": 367,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9611977704989543,
+          0.9555853888449792,
+          1.0003537076231046,
+          1.0001589520740162
+        ],
+        "fraction_squared_error_after_fitting": 0.9418902986775065
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 22,
+      "attention": {
+        "rms": 0.005466894295117383,
+        "reference_rms": 0.1534605682021589,
+        "relative_l2": 0.035624097832842996,
+        "max_abs": 0.034126605838537216,
+        "opposite_sign": 59,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9949143729930675
+        ],
+        "fraction_squared_error_after_fitting": 0.9796201370178174
+      },
+      "ffn": {
+        "rms": 0.001978745270032895,
+        "reference_rms": 0.028007809745561683,
+        "relative_l2": 0.07064976833279372,
+        "max_abs": 0.011414281092584133,
+        "opposite_sign": 421,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9611208637247038,
+          0.957768735295735,
+          1.001113555236803,
+          0.9864322551160979
+        ],
+        "fraction_squared_error_after_fitting": 0.949056107637472
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 23,
+      "attention": {
+        "rms": 0.01309188880563413,
+        "reference_rms": 0.06573639069647122,
+        "relative_l2": 0.19915740226876974,
+        "max_abs": 0.08884647488594055,
+        "opposite_sign": 172,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9469987744241156
+        ],
+        "fraction_squared_error_after_fitting": 0.9291762499453268
+      },
+      "ffn": {
+        "rms": 0.0025021839619652313,
+        "reference_rms": 0.028883569720632416,
+        "relative_l2": 0.086630010977412,
+        "max_abs": 0.012947432696819305,
+        "opposite_sign": 483,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9521804954501931,
+          0.9513919795800988,
+          1.0011415726042037,
+          0.9766411624920921
+        ],
+        "fraction_squared_error_after_fitting": 0.9410251286593037
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 24,
+      "attention": {
+        "rms": 0.003353092198986521,
+        "reference_rms": 0.02517776664986188,
+        "relative_l2": 0.13317671283624022,
+        "max_abs": 0.022402264177799225,
+        "opposite_sign": 130,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9704969373100383
+        ],
+        "fraction_squared_error_after_fitting": 0.9509230435272249
+      },
+      "ffn": {
+        "rms": 0.0028273261299771348,
+        "reference_rms": 0.03099564266868057,
+        "relative_l2": 0.09121689007061616,
+        "max_abs": 0.014783218502998352,
+        "opposite_sign": 494,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9324352680276566,
+          0.9437612180731272,
+          1.0011344212137496,
+          0.977609690705097
+        ],
+        "fraction_squared_error_after_fitting": 0.9041152875192235
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 25,
+      "attention": {
+        "rms": 0.011549382989736665,
+        "reference_rms": 0.05987079687329793,
+        "relative_l2": 0.19290511556373874,
+        "max_abs": 0.046538325026631355,
+        "opposite_sign": 176,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9837331343012204
+        ],
+        "fraction_squared_error_after_fitting": 0.9928891703785852
+      },
+      "ffn": {
+        "rms": 0.0028542331298455643,
+        "reference_rms": 0.030827413154531823,
+        "relative_l2": 0.09258750046712803,
+        "max_abs": 0.015345077961683273,
+        "opposite_sign": 507,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9364019889193969,
+          0.9532604315041681,
+          1.001098662739518,
+          0.9790847450377165
+        ],
+        "fraction_squared_error_after_fitting": 0.9232762716781187
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 26,
+      "attention": {
+        "rms": 0.013595335695121284,
+        "reference_rms": 0.06918819164296383,
+        "relative_l2": 0.19649791925879703,
+        "max_abs": 0.059900254011154175,
+        "opposite_sign": 154,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9719326525128331
+        ],
+        "fraction_squared_error_after_fitting": 0.9795973381822592
+      },
+      "ffn": {
+        "rms": 0.003302815954643717,
+        "reference_rms": 0.031521777433414146,
+        "relative_l2": 0.10477886158610526,
+        "max_abs": 0.01608666288666427,
+        "opposite_sign": 562,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9509154202950815,
+          0.9616253947713971,
+          1.0011248167590363,
+          0.9797026473830006
+        ],
+        "fraction_squared_error_after_fitting": 0.9524814644201609
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 27,
+      "attention": {
+        "rms": 0.015891704028112835,
+        "reference_rms": 0.06363699254863256,
+        "relative_l2": 0.2497243095824823,
+        "max_abs": 0.09371283650398254,
+        "opposite_sign": 220,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.926639063358488
+        ],
+        "fraction_squared_error_after_fitting": 0.9137005370688808
+      },
+      "ffn": {
+        "rms": 0.003929903262223153,
+        "reference_rms": 0.0325724912834394,
+        "relative_l2": 0.12065098822272786,
+        "max_abs": 0.029222115874290466,
+        "opposite_sign": 517,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9282659119227616,
+          0.9534226851521744,
+          1.0011248337989738,
+          0.9778988936700375
+        ],
+        "fraction_squared_error_after_fitting": 0.9188930961525837
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 28,
+      "attention": {
+        "rms": 0.017650593767821444,
+        "reference_rms": 0.07432337368571013,
+        "relative_l2": 0.23748375366355393,
+        "max_abs": 0.06851567327976227,
+        "opposite_sign": 192,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0006933947924954
+        ],
+        "fraction_squared_error_after_fitting": 0.9999914750205277
+      },
+      "ffn": {
+        "rms": 0.0045192837030015405,
+        "reference_rms": 0.03465575968933958,
+        "relative_l2": 0.1304049815532312,
+        "max_abs": 0.04038548469543457,
+        "opposite_sign": 562,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9244311575752796,
+          0.938133723515738,
+          1.0011229294549808,
+          0.9747463756684354
+        ],
+        "fraction_squared_error_after_fitting": 0.8960173770418685
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 29,
+      "attention": {
+        "rms": 0.007613355286538303,
+        "reference_rms": 0.03315638493427084,
+        "relative_l2": 0.22961958312496994,
+        "max_abs": 0.03319623041898012,
+        "opposite_sign": 189,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9537034724055109
+        ],
+        "fraction_squared_error_after_fitting": 0.9593482740740921
+      },
+      "ffn": {
+        "rms": 0.005167651490825205,
+        "reference_rms": 0.03612483981987084,
+        "relative_l2": 0.14304981050691568,
+        "max_abs": 0.03463082015514374,
+        "opposite_sign": 575,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9092724865795995,
+          0.9300975649325051,
+          1.0011229275374909,
+          0.9742848994040715
+        ],
+        "fraction_squared_error_after_fitting": 0.8624692702696091
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 30,
+      "attention": {
+        "rms": 0.015345312132076204,
+        "reference_rms": 0.05978192920114959,
+        "relative_l2": 0.25668813865881596,
+        "max_abs": 0.0670458972454071,
+        "opposite_sign": 229,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9802309274666259
+        ],
+        "fraction_squared_error_after_fitting": 0.9940685484377125
+      },
+      "ffn": {
+        "rms": 0.00753200572534267,
+        "reference_rms": 0.04133942143942291,
+        "relative_l2": 0.18219910833487984,
+        "max_abs": 0.05206356570124626,
+        "opposite_sign": 586,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9049586045187409,
+          0.9194519420423208,
+          1.001070023256693,
+          0.9748013115075284
+        ],
+        "fraction_squared_error_after_fitting": 0.8638747660684523
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 31,
+      "attention": {
+        "rms": 0.015621895420513145,
+        "reference_rms": 0.05389480201749648,
+        "relative_l2": 0.2898590371561553,
+        "max_abs": 0.05994338542222977,
+        "opposite_sign": 228,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.960132051054345
+        ],
+        "fraction_squared_error_after_fitting": 0.9810820489944785
+      },
+      "ffn": {
+        "rms": 0.009326916546368191,
+        "reference_rms": 0.04668333236764573,
+        "relative_l2": 0.199791147575238,
+        "max_abs": 0.06037689745426178,
+        "opposite_sign": 561,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9342176380800211,
+          0.9220932443381691,
+          1.0010524749602405,
+          0.9750126499381072
+        ],
+        "fraction_squared_error_after_fitting": 0.9281300588209948
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 32,
+      "attention": {
+        "rms": 0.017486971725075382,
+        "reference_rms": 0.05915845129725985,
+        "relative_l2": 0.2955954955143553,
+        "max_abs": 0.07926059514284134,
+        "opposite_sign": 264,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9253293172219118
+        ],
+        "fraction_squared_error_after_fitting": 0.9361876671927323
+      },
+      "ffn": {
+        "rms": 0.012319937398158416,
+        "reference_rms": 0.05213642804412523,
+        "relative_l2": 0.23630190752100508,
+        "max_abs": 0.08146025985479355,
+        "opposite_sign": 650,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9233071677188757,
+          0.9250944944816224,
+          1.0009209518077005,
+          0.9751069405197859
+        ],
+        "fraction_squared_error_after_fitting": 0.9260322085640353
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 33,
+      "attention": {
+        "rms": 0.010611703389819009,
+        "reference_rms": 0.029314718671792136,
+        "relative_l2": 0.36199233254215196,
+        "max_abs": 0.03510195389389992,
+        "opposite_sign": 316,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9160297544734132
+        ],
+        "fraction_squared_error_after_fitting": 0.9461913492007367
+      },
+      "ffn": {
+        "rms": 0.013542415384027546,
+        "reference_rms": 0.05408957291347358,
+        "relative_l2": 0.2503701666436003,
+        "max_abs": 0.0831458792090416,
+        "opposite_sign": 710,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9216877369359628,
+          0.9288236029193788,
+          1.0009407033247477,
+          0.9757651392863576
+        ],
+        "fraction_squared_error_after_fitting": 0.9302964695671999
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 34,
+      "attention": {
+        "rms": 0.013445791188181937,
+        "reference_rms": 0.03607090674972481,
+        "relative_l2": 0.3727599996716056,
+        "max_abs": 0.10100576840341091,
+        "opposite_sign": 322,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.968307263474164
+        ],
+        "fraction_squared_error_after_fitting": 0.992771288787042
+      },
+      "ffn": {
+        "rms": 0.016339887145453567,
+        "reference_rms": 0.0596088019586464,
+        "relative_l2": 0.274118697382802,
+        "max_abs": 0.12824183143675327,
+        "opposite_sign": 817,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9295589947207564,
+          0.9452010620009911,
+          1.0009394714603839,
+          0.9732575514430525
+        ],
+        "fraction_squared_error_after_fitting": 0.9531599799273247
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 35,
+      "attention": {
+        "rms": 0.028382149563817172,
+        "reference_rms": 0.06281379198248208,
+        "relative_l2": 0.4518458234734909,
+        "max_abs": 0.16440561413764954,
+        "opposite_sign": 356,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.7847750073496469
+        ],
+        "fraction_squared_error_after_fitting": 0.7731154836456441
+      },
+      "ffn": {
+        "rms": 0.02726234561110498,
+        "reference_rms": 0.07924060718980531,
+        "relative_l2": 0.344045137688097,
+        "max_abs": 0.2136865258216858,
+        "opposite_sign": 856,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8506625021260764,
+          0.9193234146564278,
+          1.00091651396871,
+          0.9732987782956191
+        ],
+        "fraction_squared_error_after_fitting": 0.8573169122094287
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 36,
+      "attention": {
+        "rms": 0.05293638184122041,
+        "reference_rms": 0.1089978786114615,
+        "relative_l2": 0.4856643314125379,
+        "max_abs": 0.23152059316635132,
+        "opposite_sign": 391,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9639640299976492
+        ],
+        "fraction_squared_error_after_fitting": 0.9944944588144052
+      },
+      "ffn": {
+        "rms": 0.05191650908046592,
+        "reference_rms": 0.13079547397382824,
+        "relative_l2": 0.39692894182909,
+        "max_abs": 0.44022369384765625,
+        "opposite_sign": 962,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8969034519073239,
+          0.9034325108242234,
+          1.0004469333969312,
+          0.9768507433549036
+        ],
+        "fraction_squared_error_after_fitting": 0.9364519325643471
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 37,
+      "attention": {
+        "rms": 0.015698796440305664,
+        "reference_rms": 0.07537236348085417,
+        "relative_l2": 0.2082831918133152,
+        "max_abs": 0.07213094830513,
+        "opposite_sign": 173,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9679636401551819
+        ],
+        "fraction_squared_error_after_fitting": 0.9763420081602419
+      },
+      "ffn": {
+        "rms": 0.05471838933483884,
+        "reference_rms": 0.15550534272287148,
+        "relative_l2": 0.35187465830259834,
+        "max_abs": 0.42463819310069084,
+        "opposite_sign": 876,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8960879275269733,
+          0.9551037330550283,
+          1.00057445769833,
+          0.9785161763314593
+        ],
+        "fraction_squared_error_after_fitting": 0.9369609419397625
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 38,
+      "attention": {
+        "rms": 0.009299185922741445,
+        "reference_rms": 0.07010122314440834,
+        "relative_l2": 0.1326536899874792,
+        "max_abs": 0.04156342148780823,
+        "opposite_sign": 135,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9556860289692538
+        ],
+        "fraction_squared_error_after_fitting": 0.8884055313535324
+      },
+      "ffn": {
+        "rms": 0.05565164081937635,
+        "reference_rms": 0.16342382823095228,
+        "relative_l2": 0.34053565763206123,
+        "max_abs": 0.43947267532348633,
+        "opposite_sign": 902,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8936694275741676,
+          0.9651692283784128,
+          1.0044548991160032,
+          0.9603006242299245
+        ],
+        "fraction_squared_error_after_fitting": 0.9354826969669089
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 39,
+      "attention": {
+        "rms": 0.04857982866347757,
+        "reference_rms": 0.16750312894488162,
+        "relative_l2": 0.29002341012664423,
+        "max_abs": 0.3356201648712158,
+        "opposite_sign": 238,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.89036161124185
+        ],
+        "fraction_squared_error_after_fitting": 0.85709113183547
+      },
+      "ffn": {
+        "rms": 0.07128875466544649,
+        "reference_rms": 0.2299105267078889,
+        "relative_l2": 0.310071729582099,
+        "max_abs": 0.5175524577498436,
+        "opposite_sign": 857,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8942695167381014,
+          0.9660896572281472,
+          1.0041297289708722,
+          0.9431736716331677
+        ],
+        "fraction_squared_error_after_fitting": 0.9040542911490622
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 40,
+      "attention": {
+        "rms": 0.02313949804880187,
+        "reference_rms": 0.09829391021275666,
+        "relative_l2": 0.2354113087852192,
+        "max_abs": 0.10036050155758858,
+        "opposite_sign": 207,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9459522071716641
+        ],
+        "fraction_squared_error_after_fitting": 0.9472889966894048
+      },
+      "ffn": {
+        "rms": 0.07601023553918955,
+        "reference_rms": 0.25918885624758703,
+        "relative_l2": 0.2932619736806188,
+        "max_abs": 0.5637553930282593,
+        "opposite_sign": 835,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8983615209523085,
+          0.954580842556609,
+          1.0040533687231723,
+          0.9235645375290473
+        ],
+        "fraction_squared_error_after_fitting": 0.9075218883914953
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 41,
+      "attention": {
+        "rms": 0.024583669025441464,
+        "reference_rms": 0.09567746653044525,
+        "relative_l2": 0.2569431436357982,
+        "max_abs": 0.09772861376404762,
+        "opposite_sign": 231,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9239908273479812
+        ],
+        "fraction_squared_error_after_fitting": 0.9124899475675733
+      },
+      "ffn": {
+        "rms": 0.07990180756619696,
+        "reference_rms": 0.28371373269455213,
+        "relative_l2": 0.2816282694790094,
+        "max_abs": 0.6067275404930115,
+        "opposite_sign": 818,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8928444758577309,
+          0.9401190060031315,
+          1.0041412949406794,
+          0.9169416846080286
+        ],
+        "fraction_squared_error_after_fitting": 0.8885608366825519
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 42,
+      "attention": {
+        "rms": 0.03189436471452015,
+        "reference_rms": 0.1117717497257012,
+        "relative_l2": 0.2853526476304794,
+        "max_abs": 0.14409396052360535,
+        "opposite_sign": 236,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.89063437876473
+        ],
+        "fraction_squared_error_after_fitting": 0.8531081043317857
+      },
+      "ffn": {
+        "rms": 0.08847847274552446,
+        "reference_rms": 0.329956622529233,
+        "relative_l2": 0.26815183179930135,
+        "max_abs": 0.5866246223449707,
+        "opposite_sign": 948,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8991773036139824,
+          0.9346728578896417,
+          1.0021764124920511,
+          0.826532624645605
+        ],
+        "fraction_squared_error_after_fitting": 0.8780409434030295
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 43,
+      "attention": {
+        "rms": 0.010926699737472264,
+        "reference_rms": 0.05133065942201635,
+        "relative_l2": 0.21286887525909454,
+        "max_abs": 0.04066120460629463,
+        "opposite_sign": 188,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          1.0618956230312206
+        ],
+        "fraction_squared_error_after_fitting": 0.9154535169265541
+      },
+      "ffn": {
+        "rms": 0.08895396340307583,
+        "reference_rms": 0.3301592273115112,
+        "relative_l2": 0.26942746421909375,
+        "max_abs": 0.5758895874023438,
+        "opposite_sign": 1005,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.8989117946908157,
+          0.934412612185278,
+          1.0089334743350218,
+          0.8102118454812796
+        ],
+        "fraction_squared_error_after_fitting": 0.876317330473391
+      },
+      "attention_type": "full"
+    },
+    {
+      "layer": 44,
+      "attention": {
+        "rms": 0.07449846415821137,
+        "reference_rms": 0.2830160198425079,
+        "relative_l2": 0.26323055564016523,
+        "max_abs": 0.45322322845458984,
+        "opposite_sign": 246,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9576578706410168
+        ],
+        "fraction_squared_error_after_fitting": 0.9741254510248365
+      },
+      "ffn": {
+        "rms": 0.11814033776208581,
+        "reference_rms": 0.48336918396075257,
+        "relative_l2": 0.24441015621649204,
+        "max_abs": 0.7818813323974609,
+        "opposite_sign": 935,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9260938800313696,
+          0.9350365210314434,
+          0.9920554798645396,
+          0.8112373466615378
+        ],
+        "fraction_squared_error_after_fitting": 0.8976634529019784
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 45,
+      "attention": {
+        "rms": 0.08724353681594457,
+        "reference_rms": 0.325204104155467,
+        "relative_l2": 0.2682731727587206,
+        "max_abs": 0.6733151078224182,
+        "opposite_sign": 250,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9711965281764982
+        ],
+        "fraction_squared_error_after_fitting": 0.9884724985352982
+      },
+      "ffn": {
+        "rms": 0.1503536414738024,
+        "reference_rms": 0.6426051409317305,
+        "relative_l2": 0.2339751612565698,
+        "max_abs": 1.2537623718380928,
+        "opposite_sign": 903,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9271699240157794,
+          0.9565510711210324,
+          0.9865528919463321,
+          0.838075130580539
+        ],
+        "fraction_squared_error_after_fitting": 0.9192174744462578
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 46,
+      "attention": {
+        "rms": 0.13422787128743344,
+        "reference_rms": 0.4827906654683091,
+        "relative_l2": 0.2780249927931639,
+        "max_abs": 0.5056380927562714,
+        "opposite_sign": 234,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.9341181765003423
+        ],
+        "fraction_squared_error_after_fitting": 0.9438482176415449
+      },
+      "ffn": {
+        "rms": 0.20900145135359782,
+        "reference_rms": 0.7992878863785394,
+        "relative_l2": 0.26148457259943464,
+        "max_abs": 1.5596013069152832,
+        "opposite_sign": 943,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9277962577986009,
+          0.933706377057787,
+          0.9889595703987811,
+          0.8297985074892055
+        ],
+        "fraction_squared_error_after_fitting": 0.9233122492529425
+      },
+      "attention_type": "linear"
+    },
+    {
+      "layer": 47,
+      "attention": {
+        "rms": 0.03161256259924967,
+        "reference_rms": 0.16957863148949437,
+        "relative_l2": 0.18641831415656934,
+        "max_abs": 0.12093114852905273,
+        "opposite_sign": 216,
+        "equal_bytes": false,
+        "elements": 2560,
+        "optimal_reference_gain_by_stream": [
+          0.982442627567548
+        ],
+        "fraction_squared_error_after_fitting": 0.9911296268256478
+      },
+      "ffn": {
+        "rms": 0.21592647105437404,
+        "reference_rms": 0.8129168644855068,
+        "relative_l2": 0.26561937694703064,
+        "max_abs": 1.5718234777450562,
+        "opposite_sign": 1053,
+        "equal_bytes": false,
+        "elements": 10240,
+        "optimal_reference_gain_by_stream": [
+          0.9275462229719842,
+          0.9353004250936064,
+          0.9787599204164055,
+          0.8487853901601798
+        ],
+        "fraction_squared_error_after_fitting": 0.9283329115018386
+      },
+      "attention_type": "full"
+    }
+  ]
+}

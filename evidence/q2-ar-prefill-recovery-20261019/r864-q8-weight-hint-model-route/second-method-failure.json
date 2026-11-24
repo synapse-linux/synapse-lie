@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "error": "Draft scope accidentally retained old runner/hash fields; launcher still binds new actual sources. No remote action.", "GPU_used": false}

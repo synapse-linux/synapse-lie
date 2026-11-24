@@ -1,0 +1,109 @@
+{
+  "schema": "synapse-lie.bounded-MTP-continuation-diagnostic.v1",
+  "date": "2026-11-13",
+  "parent_commit": "3fb1c9554",
+  "CPU_validation": {
+    "passed": true,
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "default_LeakSanitizer_retained": true,
+    "commands": [
+      {
+        "mode": "normal",
+        "role": "build",
+        "actual_exit_code": 0,
+        "seconds": 0.41467211896087974
+      },
+      {
+        "mode": "normal",
+        "role": "ctest",
+        "actual_exit_code": 0,
+        "seconds": 2.318070093053393
+      },
+      {
+        "mode": "sanitized",
+        "role": "build",
+        "actual_exit_code": 0,
+        "seconds": 0.46440778707619756
+      },
+      {
+        "mode": "sanitized",
+        "role": "ctest",
+        "actual_exit_code": 0,
+        "seconds": 2.5684694460360333
+      }
+    ],
+    "source_sha256": {
+      "tools/qualification/mtp-frontier-capture.c": "b3006f15f2436d2fb1171901f486264226ddd7dec430d43c1637131ec45001fb",
+      "tests/mtp-frontier/contract.py": "3f4174d53b0532c9659b8f49df493acea620f7631e55dabeaa0f16ee019039ba",
+      "tests/mtp-frontier/observer.c": "0d6889ec10cb4841e4df72bf0b35d9e80751909feadf88a2d07d0cbd9476871c"
+    }
+  },
+  "host_link": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_or_model_work": false,
+    "production_changed": false,
+    "numerical_archives_recompiled": false,
+    "qualified_link_inputs_verified": 135,
+    "diagnostic_source_sha256": "b3006f15f2436d2fb1171901f486264226ddd7dec430d43c1637131ec45001fb",
+    "binary_sha256": "ffe1373d8c823c126cba4d9749c9b8fa93e2b1ff7a46faad6b9d310c71fd08e7",
+    "commands": [
+      {
+        "name": "compile-private-C17",
+        "actual_exit_code": 0,
+        "elapsed_s": 0.2892815889790654
+      },
+      {
+        "name": "link-unchanged-provider",
+        "actual_exit_code": 0,
+        "elapsed_s": 0.35461844806559384
+      },
+      {
+        "name": "masked-usage",
+        "actual_exit_code": 2,
+        "elapsed_s": 0.03418221895117313
+      }
+    ]
+  },
+  "semantics": {
+    "opt_in": "Private case continuation_only=true plus warmup_cycles1..32",
+    "maximum_cycles": 32,
+    "maximum_emitted_tokens": 256,
+    "preserves_natural_EOS": true,
+    "full_acceptance_does_not_end_continuation": true,
+    "existing_frontier_mode_unchanged_when_absent": true,
+    "no_snapshot_or_extra_oracle_arm_in_continuation": true,
+    "production_changed": false,
+    "quality_claimed": false
+  },
+  "validation": {
+    "new_cases_per_normal_or_sanitized_contract": 9,
+    "focused_CTests": 4,
+    "ASan_UBSan_default_LSan": true,
+    "thermal_limit_C": 98,
+    "peak_CPU_C": 88.25,
+    "malformed_mode_refused_before_model": true,
+    "no_quote_breakers_reach_real_options_parser": true
+  },
+  "retained_failure": {
+    "actual_exit_code": 1,
+    "cause": "cmake missing from PATH before tests; used recorded existing executable; no install"
+  },
+  "new_GPU_work": false,
+  "model_payload_access": false,
+  "original_task_retry": false,
+  "candidate_promoted": false,
+  "source_archive_rebuild": false,
+  "original_mini": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "next": "Freeze matched control/no-quote GPU continuations only after fresh live admission. Existing SSH read-only preflight timed out;no admission or stage.",
+  "future_grant": false
+}

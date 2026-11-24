@@ -1,0 +1,73 @@
+{
+  "schema": "lie.original-Mini-interim-task-projection.v1",
+  "observed_at": "2026-11-07T15:02:16.928141+00:00",
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/status-20261107T150217029807Z.json",
+  "source_sha256": "5422caa3683117fbc0e3c7d05ace3e826c6a57851a8a5f1cabb0822746e3e4bb",
+  "source_reader_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "keeper_live": {
+    "pid": 1102428,
+    "state": "S",
+    "parent": 1,
+    "group": 1102428,
+    "start_ticks": 145214081
+  },
+  "server_live": {
+    "pid": 1102433,
+    "state": "S",
+    "parent": 1102432,
+    "group": 1102432,
+    "start_ticks": 145214101
+  },
+  "active_commands": [
+    {
+      "name": "runner-18",
+      "live_identity": {
+        "pid": 1310462,
+        "state": "S",
+        "parent": 1102432,
+        "group": 1102432,
+        "start_ticks": 146473567
+      },
+      "started_at": "2026-11-07T14:59:25.852796+00:00"
+    }
+  ],
+  "terminal_tasks": 17,
+  "passes": 11,
+  "verifier_failures": 5,
+  "exceptions": 1,
+  "tasks": [
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 411.60201,
+      "MTP": {
+        "mtp_drafted_tokens": 6995,
+        "mtp_accepted_tokens": 5477
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 163.245408,
+      "MTP": {
+        "mtp_drafted_tokens": 1708,
+        "mtp_accepted_tokens": 1423
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    }
+  ],
+  "new_remote_call": false,
+  "new_model_request": false,
+  "raw_interaction_transferred": false,
+  "final_collection_verified": false
+}

@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "failed_command": "normal-budget-link",
+  "failure": "Missing transitive CPU helper archives and system link libraries in direct fixture recipe",
+  "all_core_compile_commands_passed": true,
+  "actual_test_execution_started": false,
+  "driver_sha256": "c5585de5556a6f4b124bc1703398754090cade39f227d567e0b0cab7b09fa8fe",
+  "result_sha256": "efe47c7aed5d9ebd6e998e56ebfa660715aacea4fb976578c379014c4d93da38",
+  "original_failure_relabelled": false
+}

@@ -1,0 +1,12 @@
+{
+  "actual_exit_code": 1,
+  "timed_out": false,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build-ssm.py"
+  ],
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

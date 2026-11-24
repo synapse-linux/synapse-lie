@@ -1,0 +1,22 @@
+[
+  {
+    "argv": [
+      "/usr/bin/llvm-readelf",
+      "--notes",
+      "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "88f6203af81f0388bc0416f889a075a18ae5cdbb8c86cd989d846e902d2c9882"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-objdump",
+      "--mcpu=gfx1151",
+      "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-d",
+      "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "0ab73c05fa53e6976b05f7903d484f4a00cf4c8c4431480027273ca25f0bfb07"
+  }
+]

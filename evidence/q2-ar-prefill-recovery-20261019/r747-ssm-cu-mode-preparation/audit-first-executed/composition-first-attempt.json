@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "error": "AssertionError: renamed prefix was sliced at the old identifier length",
+  "source": "compose-first-attempt.py",
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_runtime_changed": false
+}

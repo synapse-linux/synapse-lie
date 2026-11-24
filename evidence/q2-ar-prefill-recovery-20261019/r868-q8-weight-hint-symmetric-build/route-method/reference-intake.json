@@ -1,0 +1,78 @@
+{
+  "schema": "lie.Q8-route-method-reference-intake.v1",
+  "passed": true,
+  "CPU_only": true,
+  "required_build": "R868 symmetric leaf link on qualified R790 parent",
+  "reference_plan_sha256": "7b3735e25b8cb22feb01cb099e2004ce222a0f7382e50bc8c4c0918f616dc7d9",
+  "reference_strong_sha256": "6e9b15d44a9ade0d3ea182a8532e0447cd3e8fd0a701d1951ec07902290ac4d3",
+  "reference_release_sha256": "df43fa40228e366038262ccb1b14d60a0853d609af21273637857949768e8ef1",
+  "reusable_source_and_input": {
+    "core-case.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r864-q8-weight-hint-model-route/core-case.py",
+      "sha256": "a9e9c8d9fafbbcb3b81b7143026c8dec80eb92a68d8d9cfe155dd7f68bccfe9f",
+      "bytes": 4304
+    },
+    "review.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r864-q8-weight-hint-model-route/review.py",
+      "sha256": "3617225ac82fb6ec12ee9c09731270d9b7f9487b43755727c440dd7afed713dc",
+      "bytes": 8938
+    },
+    "q8-weight-hint-model-trace.py": {
+      "path": "tools/qualification/q8-weight-hint-model-trace.py",
+      "sha256": "124d93e9d95f32707a5d18eefaa7295959c74afdcd40623beaaafa0555cf7212",
+      "bytes": 5300
+    },
+    "indexer-word-model-trace.py": {
+      "path": "tools/qualification/indexer-word-model-trace.py",
+      "sha256": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+      "bytes": 10647
+    },
+    "storage-inspect.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201
+    },
+    "reference-census.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r864-q8-weight-hint-model-route/reference-census.json",
+      "sha256": "bc9c2633bafb77048d73358fcea308f24bf588ed6bdf29f3e69e0a489a089027",
+      "bytes": 352106
+    },
+    "tokens.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r317-original-aa8k/tokens.json",
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "bytes": 1294594
+    },
+    "expected-cu.hsaco": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r863-q8-weight-hint-model-build/lie-q8-weight-hint-model-build-20261107-r863/workspace/build/images-captured/co32.hsaco",
+      "sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+      "bytes": 56896
+    },
+    "expected-hint.hsaco": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r863-q8-weight-hint-model-build/lie-q8-weight-hint-model-build-20261107-r863/workspace/build/images-captured/co00.hsaco",
+      "sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+      "bytes": 57144
+    }
+  },
+  "current_host_contract_sha256": "f8becc607c35b09233eb46c320eb4f1fb15a2465a65d778ec33e9e26f5c8b60a",
+  "old_native_and_hint_numerical_images_match_current_contract": true,
+  "case_review_and_trace_sources_require_no_algorithm_change": true,
+  "required_fresh_bindings": [
+    "actual R868 31CTest/10C17/2host-only-HIP receipt",
+    "new captured client hash and its actual masked identity",
+    "actual R868 inventory/strong/release/external retirement",
+    "fresh predecessor/registry/boot/KFD/model/resource check",
+    "regenerated scope/preflight metadata; old freezer has obsolete 8C17/870-inventory bindings"
+  ],
+  "actual_new_link_verified": false,
+  "actual_new_model_route_verified": false,
+  "exact_graph_node_membership_claimed": false,
+  "performance_assessed": false,
+  "ready_for_new_GPU_admission": false,
+  "remote_calls": 0,
+  "stage": false,
+  "model_request": false,
+  "GPU_used": false,
+  "new_run_id_reserved": false,
+  "future_grant": false,
+  "source_sha256": "e110d20879a2468a3c74474be0e19ab3b278d843eb0242ffae52ce64c4c3c6a3"
+}

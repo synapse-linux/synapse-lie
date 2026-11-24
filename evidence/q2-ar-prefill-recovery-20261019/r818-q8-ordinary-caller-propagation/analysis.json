@@ -1,0 +1,112 @@
+{
+  "schema": "lie.q8-ordinary-caller-propagation.v1",
+  "passed": true,
+  "source_composition": {
+    "schema": "lie.q8-generic-cu-model-composition.v1",
+    "passed": true,
+    "parent_executor_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+    "generated_executor_sha256": "b1f1d4ea698740acfb355a42ff38fe5dd267f5a4bd4ce68bef0b8f2d2b877cad",
+    "inverse_exact": true,
+    "native_fallback_call_unchanged": true,
+    "edits": 13,
+    "existing_specialized_routes_take_precedence": true,
+    "ordinary_AR_semantics_forwarded_to": [
+      "indexer.k",
+      "indexer.q",
+      "shared.down"
+    ],
+    "private_executor_header_composition_required": true,
+    "MTP_and_prefill_default_false_preserved": true,
+    "device": "gfx1151",
+    "storage": "original_Q8_0_Q8_1_F32",
+    "eligible": [
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "eager"
+      },
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 512,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 2560,
+        "K": 640,
+        "route": "graph"
+      }
+    ],
+    "per_operation_HIP_capture_query": false,
+    "normal_provider_recipe_changed": false,
+    "normal_model_promoted": false,
+    "HIP_compilation_verified": false,
+    "model_launch_verified": false,
+    "model_performance_measured": false,
+    "future_grant": false
+  },
+  "header_composition": {
+    "schema": "lie.q8-generic-cu-model-header-composition.v1",
+    "passed": true,
+    "parent_header_sha256": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11",
+    "generated_header_sha256": "c0d2d22a06c6d0e195c2fdf8eceb8e3ec5a1ca4ca24d13c835b750bde06e3b48",
+    "inverse_exact": true,
+    "edits": 3,
+    "default_ordinary_decode": false,
+    "public_model_ABI_changed": false,
+    "numerical_code_changed": false,
+    "model_launch_verified": false,
+    "future_grant": false
+  },
+  "actual_local_unit_tests": 9,
+  "source_expression_controls": {
+    "normal": {
+      "passed": true,
+      "actual_compiles": 5,
+      "actual_programs": 5,
+      "leak_detection": false,
+      "verification_sha256": "48e908511ac1f9058219558cfb075ec5fa10a88c5b128936b2e67c8314833ce8"
+    },
+    "sanitized": {
+      "passed": true,
+      "actual_compiles": 5,
+      "actual_programs": 5,
+      "leak_detection": true,
+      "verification_sha256": "ab53820700b06bd75b9e9dc277063a229a15ae9f461ffdc2e3d2bfb5616d624a"
+    }
+  },
+  "actual_source_expression_compiles": 10,
+  "actual_source_expression_programs": 10,
+  "retained_local_unit_fixture_failure": {
+    "exit_code": 1,
+    "failure": "test variable scope NameError",
+    "corrected_final_exit_code": 0
+  },
+  "numeric_leaves_mocked": true,
+  "CPU_model_forward": false,
+  "GPU_used": false,
+  "complete_model_compilation_verified": false,
+  "new_remote_CTests_executed": 0,
+  "next_masked_build_expected_CTests": 12,
+  "model_launch_verified": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "numerical_GPU_source_changed": false,
+  "MTP_optimization_paused": true,
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-model-compose.py": "a0d62359491b72a46c608f734a7b08e10b67398dc3a57ee0fbb970a4e4c2121f",
+    "tools/qualification/test-q8-generic-cu-model-compose.py": "45e2522e53d0919bffe45cf1e9dbe20f57067a14d4b66613d7c3654b0b91f11b",
+    "tools/qualification/check-q8-generic-cu-semantic-seams.py": "6c638c28bca806e95d18a0c02f2b9015b834e7670ce28ebd5ceb553157bb8388",
+    "tools/qualification/q8-generic-cu-model-build.py": "0080c5f4a93372939e9d8b18b6ed458c8aaa7831d545ed5d5609dfad2c8e1daf",
+    "tools/qualification/q8_generic_cu_model/CMakeLists.txt": "5de3d6df36cef64c69663cd9c4cf96d9b81894de815e589f72b5d8176e9a54dd"
+  },
+  "predecessor_label": "lie-q8-selective-model256k-20261106-r817",
+  "predecessor_strong_sha256": "6f68241039d79ba1b22f5f7d3a6e226633fdc4c9a67ffd8e80cd1cd901bd9a54",
+  "predecessor_release_sha256": "b4bc99d6d757c3eeb84101c816e8d6d0f8e11d954b6b23681286cc213b2a6f53",
+  "next_action": "Fresh masked matched model build including CPP/header composition and12actual CTests,then a separately frozen original-model diagnostic/warmup/ABBA comparison.",
+  "future_grant": false
+}

@@ -1,0 +1,277 @@
+{
+  "schema": "synapse-lie.saved-row-default-breaker-screen.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_forward": false,
+  "quality_qualified": false,
+  "default_changed": false,
+  "original_benchmark_modified": false,
+  "source_sha256": {
+    "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/screen.py": "1beeee980994e0cdcd5ffb5288a17fcbf894b8abef0c53f0ea8bf91ad3d5cca5",
+    "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export.c": "61b967f8025a9264a65ce6bd3f4343b5bfec76ef03beeab2b814c66d1d6d5d02",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd",
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/private-default-records.json": "0c29586c0e38eea8a618ec58db2fd6215bdc9a830e6237be368f0990a6a48112",
+    "evidence/mini-dry-saved-row-screen-20261112-r942/liblie-dry-screen.so": "15fbb87a9d688ab93e5be2d98a09f5a9e094bcd55f381add8e9e7983914172a5"
+  },
+  "default_breaker_strings": 4,
+  "actual_compiled_breaker_records": 1914,
+  "rows": [
+    {
+      "case": "cold",
+      "breaker_policy": "disabled",
+      "multiplier": 0.0,
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "breaker_policy": "explicit-none",
+      "multiplier": 1.0,
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "breaker_policy": "standard-defaults",
+      "multiplier": 1.0,
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "breaker_policy": "disabled",
+      "multiplier": 0.0,
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "breaker_policy": "explicit-none",
+      "multiplier": 1.0,
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    },
+    {
+      "case": "primed",
+      "breaker_policy": "standard-defaults",
+      "multiplier": 1.0,
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    }
+  ],
+  "limits": [
+    "Saved logits support only; not model forward or proof of loop escape/JSON/task quality.",
+    "No active R943 configuration is modified; the full original suite continues unchanged."
+  ],
+  "accepted_history_totals": {
+    "eligible_output_tokens": 17813,
+    "tokens_after_reported_reasoning_count": 4462,
+    "selected_token_penalized_none": 703,
+    "selected_token_penalized_defaults": 386,
+    "after_reasoning_selected_token_penalized_none": 269,
+    "after_reasoning_selected_token_penalized_defaults": 86,
+    "protected_after_reasoning_token_penalized_none": 110,
+    "protected_after_reasoning_token_penalized_defaults": 0
+  },
+  "rejected_history_totals": {
+    "eligible_output_tokens": 4350,
+    "tokens_after_reported_reasoning_count": 1781,
+    "selected_token_penalized_none": 178,
+    "selected_token_penalized_defaults": 79,
+    "after_reasoning_selected_token_penalized_none": 97,
+    "after_reasoning_selected_token_penalized_defaults": 34,
+    "protected_after_reasoning_token_penalized_none": 37,
+    "protected_after_reasoning_token_penalized_defaults": 0
+  },
+  "history_source_sha256": {
+    "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/accepted-history.py": "f8df6576cbc7bb749897f8c2f898ed1ad1ecfdeea1be6a8bb1bc03d5ddb49072",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/first-task-physical-20261112T172722750707Z/private-physical.json": "8e47096dbe5fdada9a021f0fac28768676c90b1993f1b27e049a6541ad0bc393",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/first-task-physical-20261112T172722750707Z/audit.json": "ed38a0ace3b2d0bfa7f8c95d1f2c3e46b749d4119186d60383fa637bf018f563",
+    "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/private-default-records.json": "0c29586c0e38eea8a618ec58db2fd6215bdc9a830e6237be368f0990a6a48112",
+    "evidence/mini-dry-saved-row-screen-20261112-r942/liblie-dry-screen.so": "15fbb87a9d688ab93e5be2d98a09f5a9e094bcd55f381add8e9e7983914172a5",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e"
+  },
+  "history_result_sha256": "0afa7a5872286830b2b5935fc6a77b53570c2e615f6423f07d6289505de54052",
+  "physical_output_count": 24,
+  "native_rejected_responses": 9,
+  "cause_or_quality_proven": false,
+  "cpu_commands": {
+    "build-thermal": {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-Iinclude",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export.c",
+        "src/models/qwen_tokenizer.c",
+        "src/models/byte_bpe.c",
+        "src/models/qwen35_split.c",
+        "src/prompt.c",
+        "src/gguf.c",
+        "src/dry.c",
+        "src/penalties.c",
+        "-licuuc",
+        "-lm",
+        "-o",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 70.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 88.375
+      },
+      "elapsed_s": 2.2660341419978067
+    },
+    "build-r2-thermal": {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-Iinclude",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export.c",
+        "src/models/qwen_tokenizer.c",
+        "src/models/byte_bpe.c",
+        "src/models/qwen35_split.c",
+        "src/prompt.c",
+        "src/gguf.c",
+        "src/gguf_geometry.c",
+        "src/file_mapping.c",
+        "src/dry.c",
+        "src/penalties.c",
+        "-licuuc",
+        "-lm",
+        "-o",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 92.875
+      },
+      "elapsed_s": 2.1479689249536023
+    },
+    "export-thermal": {
+      "argv": [
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/export",
+        "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin",
+        "147207127040",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/private-default-records.json"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 92.0
+      },
+      "elapsed_s": 1.2154146389802918
+    },
+    "screen-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/screen.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 93.125
+      },
+      "elapsed_s": 2.2994147749850526
+    },
+    "history-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/default-breakers/accepted-history.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 69.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 84.375
+      },
+      "elapsed_s": 1.0716724620433524
+    }
+  },
+  "first_link_failure_preserved": "Missing canonical file-mapping and GGUF geometry units; resolved by linking those unchanged C17 sources, not stubbing them."
+}

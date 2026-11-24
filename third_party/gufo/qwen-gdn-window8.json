@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "04beefbf865c614c90d7e8e0b87ad183407f47bb",
+  "origin": "Local four-token F32 recurrence at 04beefbf; independent eight-token operand delivery, no imported recurrence algorithm",
+  "target": "gfx1151/wave32",
+  "purpose": "Fixed-path prefill specialization; scalar/decode, snapshot and existing fallbacks retained",
+  "files": {
+    "include/lie/qwen_recurrent.h": "f47f63589ab31169b0d393dee28cc45ee6a75f7c22244c4b42e59915f9672039",
+    "include/lie/hip_qwen_recurrent.h": "24fa16156ff10e4da0844d7645fd153129857182cfe9c2bf730f4b5c83ff9275",
+    "src/models/qwen_recurrent.c": "ef6388854e26940539647beff3eeb0bae2b655e7fac902a9b31979d23c619eb4",
+    "kernels/hip/qwen_flash/recurrent.hip": "ab800ef0d3733aebcca7d1d9e9879176a3b73f7c3d3cc408695789a1effb23e4",
+    "kernels/hip/qwen_flash/recurrent.hpp": "a5ab8db86efe22af78dbd012bec9212c34918db5dbf1428d3333d2abde261eda",
+    "tools/qualification/gdn-window-parent.hpp": "0ea3149bdbe9380ccf8cc9d0d8b0ab910be09d660bfeba1e1635d507c86f1949",
+    "tools/qualification/gdn-window-gpu.cpp": "f09c1ce6bedeeeb311ffb29427955122ba53f121b6020d30d9e105ca8d140819"
+  },
+  "numerical_contract": "Exact complete parent output/state, not tolerance-only",
+  "ownership": "LIE C17 launch/state plans; borrowed device memory and existing stream; no CPU model forward",
+  "third_party_code_imported_this_change": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/q2-fixed-path-implementations-2026-10-20.json",
+  "selection": "Internal diagnostic only; no automatic promotion"
+}

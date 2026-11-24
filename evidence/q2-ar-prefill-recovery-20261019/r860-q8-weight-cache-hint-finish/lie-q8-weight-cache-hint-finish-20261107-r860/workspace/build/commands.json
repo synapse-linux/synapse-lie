@@ -1,0 +1,170 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/q8_weight_cache_hint",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+      "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_HIP_EXTENSIONS=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_HIP_FLAGS=-save-temps=obj",
+      "-DLIE_Q8_HINT_READELF=/opt/rocm/llvm/bin/llvm-readelf",
+      "-DLIE_Q8_HINT_OBJDUMP=/opt/rocm/llvm/bin/llvm-objdump",
+      "-DLIE_Q8_HINT_SELECTED_CONTROL_IMAGE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "numerical-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/q8-weight-cache-hint-audit.py",
+      "--reference",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/selected-cu.hsaco",
+      "--control-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/control.o",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/candidate.o",
+      "--readelf",
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--objdump",
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "numerical-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical-tests.xml"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "IR-000",
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-dis",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/bitcode/module-000.bc",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/IR/module-000.ll"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "IR-001",
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-dis",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/bitcode/module-001.bc",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/IR/module-001.ll"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "IR-002",
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-dis",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/bitcode/module-002.bc",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/IR/module-002.ll"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "IR-003",
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-dis",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/bitcode/module-003.bc",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/IR/module-003.ll"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "component-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/tools/qualification/q8_weight_cache_hint_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/component",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+      "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_HIP_EXTENSIONS=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/control.o",
+      "-DLIE_NATIVE_OBJECT_SHA256=041ce987b120740051abfa1ac4f976113d945c4fcb26ce097ad98f5036d9066c",
+      "-DLIE_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/candidate.o",
+      "-DLIE_CANDIDATE_OBJECT_SHA256=7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8",
+      "-DLIE_Q8_WEIGHT_CACHE_HINT_SYMBOL=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "component-compile",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/component",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "component-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/component",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/component-tests.xml"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/component/lie-q8-weight-cache-hint-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  }
+]

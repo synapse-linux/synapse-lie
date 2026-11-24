@@ -1,0 +1,80 @@
+{
+  "artifact_hashes": {
+    "0-route-capture-case-review.json": "8f7ba6cfac6c6c07a069f54e9359830684f19017ca8a6fd367e379815dc2009d",
+    "0-route-capture-command.json": "e988dd7fe6b6694ef7579b48e1fe7703e35f530782d40fbe91961ef41c3171e0",
+    "0-route-capture-exit.json": "5f39814921f4887cd7a3625169eb40009cf15d87851b72aacee2c85a41abe3c0",
+    "0-route-capture-images/expected-candidate.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "0-route-capture-images/expected-parent.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "0-route-capture-images/loaded-candidate-storage.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "0-route-capture-images/loaded-codeobjects.json": "8bb6f80af71b3c037844bc33ff9dcd738cef342dfc189237c57a5baacd89324f",
+    "0-route-capture-images/loaded-parent-storage.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "0-route-capture-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "0-route-capture.jsonl": "49d2437dd15fe53720d74ecdb135df917ceeaced594a0c0ea0a97aa26ee368a6",
+    "0-route-capture.log": "7e88d45924905f289cbe2a176e015d428e8b79195cc7686a118ad90d0c91eaa3",
+    "admission.json": "3b309506512eb2779d48e00e1584c843d28e2b0ac8d21914a1382e833fed06ac",
+    "binding.json": "340e90517a257579f2118c425c65d9bece52f33ce3df2d97a1fbcb109e0ad1c4",
+    "case-0-route-capture.log": "86d5cfd864088da3515b1195d7a65658937b95b02d7a04f7cd0c1da63b23a0bf",
+    "case-0-route-capture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-route-capture.observations.json": "c49652a885ec211dd10338287b635cfbb252061c96463a1ec8ddcc70036aebc9",
+    "case-0-route-capture.usage.json": "c3138af67c534b71fd16d85c409616cef483047520c8364e1b53bb842a3df6bc",
+    "core-case.py": "eb1a92adb4c68d69e81b9ef76ea1b333d5af8f0482d7d6bd6beafaa57c9c0892",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "expected-parent.hsaco": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641",
+    "fixture-bench": "f99b4536efad595047b2bde0801c44e4bd4d2fc84df1c50aec9f87504ea31ecd",
+    "fixture-bench-preflight.log": "8ea2cce3e15aad7dc139213e133af4a86d46c31db6d4fe2102db64469c3a5fee",
+    "fixture-route-replay": "169375c02d3fcbe9d621c295c35e46ec43a51ccfd566f4ba853312f51a5608ef",
+    "independent-review.json": "a88cb4e8af05ec7b7307352278ce08b649ad5f80a20c77d7c0b49ff79c61b483",
+    "independent-review.log": "d28a1464a2b53ef5ef7bbdd727fb95b4ffe8f0c56672cb28dd5c3a76f1395050",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "14e8309f733d941ad372de8d1053eb1ba9c9b0c84f55d9ae7257facf9e2039c0",
+    "independent-review.usage.json": "5d5c1fd306f5135c0eeeda0e69dc6698868b03449a8555a7ac613697605b2fd3",
+    "plan.json": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
+    "review.py": "9b3622a787350f6f2505f48879f0810a637c74f873a6af7ee33c4ee66dbf3335",
+    "route-review.py": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "route-capture",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "a88cb4e8af05ec7b7307352278ce08b649ad5f80a20c77d7c0b49ff79c61b483",
+  "label": "lie-current-iq2-route-capture-20261031-r670",
+  "owned_identities": [
+    {
+      "pid": 194166,
+      "process_group": 194166,
+      "start_ticks": 86911947
+    },
+    {
+      "pid": 194273,
+      "process_group": 194273,
+      "start_ticks": 86913255
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
+  "scans": [
+    {
+      "groups": {
+        "194166": [],
+        "194273": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "194166": [],
+        "194273": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T17:32:43.717820+00:00"
+}

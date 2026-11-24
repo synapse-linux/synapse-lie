@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "model_exit_code": 0, "model_timed_out": false, "error": "AssertionError()", "independent_case_review_exit": 1, "elapsed_s": 35.23853063699789}

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "CPU_analysis_only": true,
+  "GPU_used_by_analysis": false,
+  "original_GPU_diagnostic_passed": true,
+  "original_model_inference": false,
+  "numerical_qualification_claimed": false,
+  "performance_assessed": false,
+  "collected_hashes_verified": 24,
+  "frozen_review_replay_byte_identical": true,
+  "replay_read_only_remote_path_mapping": true,
+  "retained_argv_modified": false,
+  "saved_native_full_operator_values": 256,
+  "isolated_WMMA_native_identical_values": 256,
+  "isolated_WMMA_native_different_values": 0,
+  "isolated_scalar_literal_values_exact": true,
+  "first_original_R473_witness": {
+    "token": 0,
+    "projection_row": 257,
+    "native_bits": 1027599359,
+    "isolated_WMMA_bits": 1027599359,
+    "scalar_bits": 1027599360
+  },
+  "arithmetic_stage_discriminator": {
+    "step": 0,
+    "k_prefix": 16,
+    "token": 0,
+    "projection_row": 256,
+    "integer_numerator": 240,
+    "actual": 0.0004577635554596782,
+    "expected": 0.000457763671875,
+    "actual_bits": 972029948,
+    "expected_bits": 972029952
+  },
+  "native_error_reproduced_in_isolated_WMMA": true,
+  "scope": "One actual original-format 16x16 tile,all160K16 checkpoints; not all7full cases, not an accuracy tolerance or speed result",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

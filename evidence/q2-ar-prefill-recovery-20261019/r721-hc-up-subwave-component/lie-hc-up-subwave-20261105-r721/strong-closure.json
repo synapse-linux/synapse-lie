@@ -1,0 +1,59 @@
+{
+  "artifact_hashes": {
+    "admission.json": "e2ea8b0d7a32e4fb4a807b812ffe5c29ec8299d2002ed2a37a7dc86a59ab1c7d",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "b6fa4d2c1c622b4f4094e6af4b8787258ccc2bbfd709a430e2272e3e95abd6d7",
+    "case-0-numerical.usage.json": "fc66c80afd7fd0644cb1936833e37c276319d6e0e3d12b7ef8981fa7065ad74b",
+    "core-case.py": "782d65bcbb5ae6024168f091bea43a42f4c9ea7dfc87566b1ff1fee785aeddbd",
+    "expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "fixture-numerical": "227fa5abc5365780708af37ef3f3a74f519c6ea9b02b136dfa90ba93b3b1f400",
+    "fixture-numerical-preflight.log": "53a57c2b68d78f98828500a40c4c0eff21d88fb7e4036598818cb206da4f7a05",
+    "hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5",
+    "numerical/arrays.bin.gz": "6fffa93bf1e30eca66483924c5a9586e17def0fbb4d79b10cb93fb1f9596d2fa",
+    "numerical/expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "numerical/expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "numerical/fixture-exit.json": "942ac67a13d72326154457aa7ad46078da2992e955f8be2fc2951cfce5a773e8",
+    "numerical/fixture.stderr.log": "83556bd2747492005750c0a00bfe4ced17cbaa3c90027418deb290b3ff81ff07",
+    "numerical/fixture.stdout.jsonl": "d50b119d8d7c23dec3a36e12e2612912127c6c09b49eb992ae0e97c3ca062fe0",
+    "numerical/plan.json": "4e097dcacdeadecf532a6db3ee81297b7bfae98a4542d2a6cd8f52a000f85e8c",
+    "plan.json": "88db1cf20363e0b701b6eecc1a9559d0c43b16cd9fee53aeafa8465336e18be9",
+    "review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "review.py": "3ff24ff22592f0c15d20f72ea59ce5701186b9964e6ac44b1a90327787a46c76"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/numerical exited 1')",
+  "future_grant": false,
+  "label": "lie-hc-up-subwave-20261105-r721",
+  "owned_identities": [
+    {
+      "pid": 251326,
+      "process_group": 251326,
+      "start_ticks": 127194130
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "88db1cf20363e0b701b6eecc1a9559d0c43b16cd9fee53aeafa8465336e18be9",
+  "scans": [
+    {
+      "groups": {
+        "251326": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "251326": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T09:26:12.408866+00:00"
+}

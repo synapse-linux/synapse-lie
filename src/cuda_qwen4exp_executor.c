@@ -546,6 +546,10 @@ lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_ou
     memcpy(out,result,n*sizeof(*out));return LIE_OK;
 }
 
+lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    (void)s; (void)position; (void)e;
+    return LIE_UNSUPPORTED;
+}
 lie_status lie_sequence_force_next_token(lie_sequence *q,int32_t t,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
     if(!q->count||q->stopped||t<0||(uint32_t)t>=lie_qwen4exp_gguf_config(q->model->model)->vocabulary)return LIE_INVALID;

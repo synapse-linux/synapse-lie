@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "source_sha256": "49189791e7d68acf1bf619127212d3f6f4026f91326a1d14c3700481bf50486b", "reason": "CPU analysis path variable shadowed by endpoint loop;original trace/model verdicts unchanged", "GPU_work": false}

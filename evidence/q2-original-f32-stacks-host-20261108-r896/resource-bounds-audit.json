@@ -1,0 +1,73 @@
+{
+  "schema": "lie.original-F32-stack-source-resource-audit.v1",
+  "observed_at": "2026-11-08T11:24:48.655712+00:00",
+  "passed": true,
+  "source_and_retained_trace_only": true,
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/strong-closure.json": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "b701dc80839cb4e743be689cf2c4c0631a1871a011b23f810c1a661265977cc9",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/weights.cpp": "7d9445316e6a736e62c5020d96fc17fd04f99a447ceccf6ea49ffb9c46ee2b39",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_gguf_catalog.c": "b8ad02974fe907cf1dcf2f7bbc15c68f64af06c04ac54563de4ecfa431c949aa",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_dense.c": "2980db6595f3bb7b6553932dfa8ca3f4870fa9445cbb15fdcbdf44532e9f1bca",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "docs/development/validation/qwen-original-stack-precision-2026-10-21.json": "7b1ff4689ab8398843bfe541148056c665ab4587b999a09cc73ad636d3104af6",
+    "evidence/q2-ar-prefill-recovery-20261019/r188-original-precision-range/plan.json": "4385db45b09870213711554c55e3b40a07073cbc03bf2cc9001c00fc66e998e0",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/verification.json": "4cb969cc367e5e9b815e3e1774ca3b310a025a58661ecc06412fb17edbef5c0f",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/strong-closure.json": "e8b18703f7b65fc8fdd3e7ff93b1856f2b8cdcd9e64918d9b44870d22561af55",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/plan.json": "04bf6f4ae471bc564d1c08376ac83fa26e4032537bc7000fa39950b387e5e155",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/independent-review.json": "350a62228daa1b61f093f900fea7cfc81ca9f4674e555a87b33e72f439e9ed4b",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/0-profile-normal-ar-8192-profile/cachyos-x8664/1703791_kernel_trace.csv": "73192921e8db4dc90c9c67e8abf5c900aa650ffae2e3038dd7beeef5a9665cf5",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/lie-q8-normal-delivery-model-gates-20261108-r887/1-profile-normal-mtp-8192-profile/cachyos-x8664/1703855_kernel_trace.csv": "9b322dad200679a2a9b20c0f875b12ff3e2f0fb5bdba613f5317ecebc50245ba",
+    "tools/qualification/qwen_original_f32_stacks.py": "0c02f128b5f22214edd76bca62ac03385a3e22ef62937726557d803675ae0d85",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/controls/private-device-model.cpp": "334d92f45283b57d1bf022b7705ce47b8093eefd862a599920bb63a32f7b8b98"
+  },
+  "trunk_tensors": 168,
+  "trunk_F32_elements": 71884800,
+  "trunk_stacks": 84,
+  "predictor_source_derived_tensors": 2,
+  "predictor_source_derived_F32_elements": 1313280,
+  "predictor_has_SSM_stack": false,
+  "total_source_derived_tensors": 170,
+  "total_stacks": 85,
+  "total_F32_elements": 73198080,
+  "requested_stack_allocation_bytes": {
+    "parent_steady": 146744320,
+    "private_steady": 293140480,
+    "steady_increase": 146396160,
+    "steady_increase_MiB": 139.6142578125,
+    "parent_before_conversion": 439884800,
+    "private_before_conversion": 293140480,
+    "before_conversion_reduction": 146744320
+  },
+  "half_staging": {
+    "removed_stack_columns_upper_bound": 2560,
+    "unchanged_copy_columns_lower_bound": 10240,
+    "source_derived_maximum_unchanged": true,
+    "exact_max_half_cols_runtime_value_observed": false,
+    "allocation_formula": "sizeof(uint16_t) * T * max_half_cols",
+    "Q8_half_capacity_predicates_unchanged": true
+  },
+  "actual_parent_profile_HC_calls": {
+    "0-profile-normal-ar-8192-profile/cachyos-x8664/1703791_kernel_trace.csv": {
+      "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)": 384,
+      "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 392
+    },
+    "1-profile-normal-mtp-8192-profile/cachyos-x8664/1703855_kernel_trace.csv": {
+      "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownBk256Kernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int)": 384,
+      "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 14
+    }
+  },
+  "predictor_payload_values_reaudited": false,
+  "private_GPU_build_or_launch_verified": false,
+  "private_total_device_peak_measured": false,
+  "BLAS_workspace_allocator_rounding_and_residency_measured": false,
+  "private_AR_MTP_graph_numeric_and_quality_verified": false,
+  "active_controllers_or_default_modified": false,
+  "new_model_payload_read": false,
+  "new_model_or_GPU_run": false,
+  "future_grant": false
+}

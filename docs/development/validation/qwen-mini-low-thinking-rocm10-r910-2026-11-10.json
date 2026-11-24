@@ -1,0 +1,103 @@
+{
+  "schema": "lie.mini-low-thinking-rocm10-final.v1",
+  "plan_sha256": "090270c2ee32de9560d035fac131a78217ad9e54579cd4bafbdd5729b78df919",
+  "task": "mteb-retrieve",
+  "original_task_attempts": 1,
+  "task_passed": false,
+  "task_wall_seconds": 855.388878,
+  "command_wall_seconds": 860.2508227010258,
+  "original_runner_exit_code": 0,
+  "native_exception": null,
+  "native_checks": [
+    {
+      "name": "test_outputs.py::test_result_exists",
+      "status": "passed"
+    },
+    {
+      "name": "test_outputs.py::test_data_matches",
+      "status": "failed"
+    }
+  ],
+  "thinking": "on",
+  "reasoning_effort": "low",
+  "manual_reasoning_budget": 0,
+  "MTP": "embedded",
+  "reasoning_tokens": 1513,
+  "phase_deltas": {
+    "prefill": {
+      "calls": 26,
+      "tokens": 45463,
+      "duration_ns": 35233337966,
+      "failed_calls": 0,
+      "tokens_per_second": 1290.340416904909
+    },
+    "decode": {
+      "calls": 1457,
+      "tokens": 4375,
+      "duration_ns": 97242122927,
+      "failed_calls": 0,
+      "tokens_per_second": 44.99079070172427
+    }
+  },
+  "MTP_counters": {
+    "mtp_drafted_tokens": 3649,
+    "mtp_accepted_tokens": 2920
+  },
+  "scheduler_deltas": {
+    "completed": 9,
+    "cancelled": 0,
+    "failed": 0,
+    "output_validation_errors": 0
+  },
+  "token_repeat_episode_delta": 0,
+  "collection_hashes_verified": 310,
+  "operational_review_passed": true,
+  "external_retirement_passed": true,
+  "owned_process_group_scans_empty": true,
+  "external_KFD_empty": true,
+  "owned_containers_remaining": 0,
+  "model_metadata_unchanged": true,
+  "lease_policy": "owner-waived-five-fds",
+  "acquired_locks": 0,
+  "port_probes": true,
+  "future_grant": false,
+  "full_Core19_score_replaced": false,
+  "ROCm10_mapped_libraries_verified": true,
+  "strong_sha256": "c6f01b2fecbd96e7fe2a4cc05ec84f920a4b507ee464d6ad5ec8a7855033ebde",
+  "release_sha256": "168b432e52b8b9ad40d2b8500d42c0c7cf66b2f5646b6cc686cb6d7b6563756b",
+  "external_sha256": "971bd8f644c62a6663d40e2ccf8adfeb9ca3002ed74b790e3fbdc36124006f15",
+  "source_evidence_sha256": {
+    "collection-verification.json": "767626899e9fa9441ab10b900a05c88d7ed263b91142a20a0feeb0c7de136f73",
+    "task-summary.json": "e8828332594a4c23d0780bd38b043737f83c255358198278f893f8a43a0800e3",
+    "task-summary.csv": "e240fa4bd34a612f0626c13fcd3fd1e28ae12763982dfe5a4abcbab13d690507",
+    "window-plan.json": "090270c2ee32de9560d035fac131a78217ad9e54579cd4bafbdd5729b78df919"
+  },
+  "CPU_validation": {
+    "GPU_used": false,
+    "root_project_configured": false,
+    "normal_chat_parser_exit": 0,
+    "ASan_UBSan_chat_parser_exit": 0,
+    "local_LeakSanitizer_enabled": false,
+    "actual_remote_focused_CTests": 3,
+    "remote_CTests_passed": true,
+    "API_scope": "Complete current test_chat executable, both Chat Completions and Responses named levels, invalid types/spellings/embedded NUL; linked from current C17 sources, no stale core/provider archives.",
+    "source_sha256": {
+      "src/chat.c": "39ab49861e2ee658d9b8d07f01864da9a5851e08ccb1d89fab4ecd2ef816a463",
+      "src/reasoning_effort.c": "3ecb94bd87b0cf25e456e736d65443ec370c846337d3eca5db0a64e5cad8a8b8",
+      "src/http/server_options.c": "dba36f64c8479aa4f687cc3b23d418b943fb2bf812b815f4e7ef1c9656de20a2",
+      "include/lie/reasoning.h": "366eb93ace074720cd9b599d7d897f9684cffda40dd8b4f743851f59be8b1c0c",
+      "tests/test_chat.c": "f49591e6e8d5e97f61c9c82ba38eb6601df61c4ac71ac14df4d4042107558701",
+      "tests/test_reasoning_effort.c": "4906f430a2166f8f4db3a372bffe2e97956b1daa2bded7750841df9aa499b4c2",
+      "CMakeLists.txt": "5da096a318ba0f085317acd3f78bfd40ed4d172128aac833c1f57a23a1b485a9"
+    },
+    "proof_sha256": {
+      "normal-build-r4-exit.json": "a5e381918c9acf07de740f758d61b075813d818dfd2fbcd2151abcf52cf909f7",
+      "normal-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "sanitized-build-exit.json": "9d918b11c8576b5060cb31e9ee6f3f9d2b8ac47dcd8a54af97d42e6aaaccde3e",
+      "sanitized-exit.json": "1be76a3337a81bfe48c369aacab44fe49cd11cad785f50860d9cc412f5f80669"
+    },
+    "failed_local_direct_build_recipes_preserved": 3,
+    "failed_recipe_reason": "Initial standalone recipe omitted production feature definitions, current dependency sources and the Ryu include directory; corrected recipe runs normal and sanitizer test exits0."
+  },
+  "port_probe_correction": "2026-11-10 audit: the retained freezer/session perform temporary bind availability checks for8000/19880. ports=[] means no port leases or retained locks, not absence of availability probes. Original raw run evidence and reward are unchanged."
+}

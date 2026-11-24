@@ -1,0 +1,9 @@
+{
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r594-iq2-global32-normal-policy-hold/native-policy-object.tar.zst",
+    "sha256": "d9047fcaaef9ec6981299d9916ceed35a0d9750ee3275b8277d6656bdd5f6b9e"
+  },
+  "stream_verified_files": [
+    "build/q2-iq2-global32-policy-hold-r594/native-normal.o"
+  ]
+}

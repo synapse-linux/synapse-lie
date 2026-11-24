@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "reason": "Compact-artifact size check also covered existing multi-megabyte historical coordination/progress documents;no git index mutation occurred", "GPU_work": false}

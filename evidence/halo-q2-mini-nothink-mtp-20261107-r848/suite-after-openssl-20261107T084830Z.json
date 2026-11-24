@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.original-mini-partial-after-openssl.v1",
+  "observed_at": "2026-11-07T08:48:30.426412+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "source_status": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/status-20261107T084830463321Z.json",
+  "source_status_sha256": "63d422059e165eb2d4b116dcf987b9bf16a3e1ed956c93df9d7cbb22166cae5e",
+  "quality_source_scope": "Original-suite session projection; whole raw suite collection remains pending.",
+  "keeper_live": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server_live": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-18",
+      "live_identity": {
+        "pid": 1083197,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 144220959
+      },
+      "started_at": "2026-11-07T08:43:59.763208+00:00"
+    }
+  ],
+  "terminal": 17,
+  "passed": 12,
+  "verifier_failed": 3,
+  "exceptions": 2,
+  "pending": 2,
+  "new_terminal_task": {
+    "task": "openssl-selfsigned-cert",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "original_wall_seconds": 131.984872,
+    "phase_rates": {
+      "prefill": 876.9983941471297,
+      "decode": 46.971784082161186
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 1133,
+      "mtp_accepted_tokens": 932
+    },
+    "reasoning_tokens": 0
+  },
+  "full_suite_complete": false,
+  "released": false,
+  "new_GPU_scope": false
+}

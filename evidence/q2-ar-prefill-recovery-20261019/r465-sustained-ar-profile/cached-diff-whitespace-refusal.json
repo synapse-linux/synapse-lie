@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 2,
+  "files": [
+    "replay.py",
+    "retained-profile-review.py"
+  ],
+  "reason": "One trailing blank EOF copied from old evidence; no commit executed. AST remains identical.",
+  "GPU_used": false
+}

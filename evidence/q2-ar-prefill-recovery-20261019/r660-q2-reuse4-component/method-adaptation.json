@@ -1,0 +1,13 @@
+{
+  "donor": "evidence/q2-ar-prefill-recovery-20261019/r658-q2-grid4-component",
+  "donor_source_sha256": {
+    "window-runner.py": "9034aa40a5f91354b3dc7e6e1278aafe47186a8ad591d6edcf1ca6f9008de945",
+    "freeze-plan.py": "e3515ab253c7682f6e90ee1ca9217dd29d582246db2b4f6d2cff938b08319c44",
+    "test-method.py": "3de828add9aafe420f722b272c53768718f69207f28e72129ef7a22a09daa7bc",
+    "test-freeze.py": "696203b30f771c996745e1b5766b55d247c1f72b41946aa1d135d47570fbe23b"
+  },
+  "ownership_helpers_unchanged": true,
+  "predecessor_scope": "R658 38 artifacts; 37 local rehashes plus all38 fresh remote rehashes",
+  "leases_waived": true,
+  "future_grant": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "lie.original-mini-headless-late-observation.v1",
+  "observed_at": "2026-11-08T19:38:46.916189+00:00",
+  "task": "headless-terminal",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "source_sha256": {
+    "active-periodic-task-audit-20261108T193846964440Z.json": "452e3a65857a5e1446e098d5faa22b2c255f0268086a72efdd8aec4fd207fe5c",
+    "active-periodic-task-audit-20261108T190905592881Z.json": "8b75b43bb262a39bf6398c745fc97be1f24a07f5a10fa0fcfa759b2f9ae7e57e",
+    "automatic-observe-553.json": "4ed01145065a91d91ed8e918ea5a138e197bac18314885f4cc7b42ff7dcec726"
+  },
+  "same_actual_keeper_server_and_plan_checked": true,
+  "agent_turns": 23,
+  "distinct_exact_roundtrips": 23,
+  "exact_periodic_recurrence": null,
+  "terminal_marker_occurrences": {
+    "assertion_marker": 0,
+    "traceback_marker": 1,
+    "syntax_error_marker": 0,
+    "JSON_error_marker": 0,
+    "missing_file_marker": 3,
+    "connection_refused_marker": 0,
+    "timeout_marker": 0,
+    "tmux_absent_marker": 0
+  },
+  "task_counter_deltas": {
+    "scheduler": {
+      "completed": 23,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 43566
+    },
+    "token_loops": {
+      "episodes": 0,
+      "detected_jobs": 0,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0
+    },
+    "completions": {
+      "retired_jobs": 23,
+      "empty_open": 1,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    }
+  },
+  "sampled_answerless_STOP": {
+    "first_observed_at": "2026-11-08T19:32:13.671911+00:00",
+    "retired_total": 158,
+    "fields": {
+      "finish": "stop",
+      "output_tokens": 291,
+      "reasoning_tokens": 291,
+      "reasoning_open": true,
+      "close_seen": false,
+      "has_answer": false,
+      "stop_string": false,
+      "answer_whitespace_only": false
+    },
+    "raw_terminal_token_exported": false
+  },
+  "lower_bound_not_exhaustive_response_coverage": true,
+  "semantic_loops_excluded": false,
+  "primary_precision_or_model_cause_established": false,
+  "native_task_verdict_inferred": false,
+  "new_model_request": false,
+  "production_or_harness_changed": false,
+  "future_grant": false
+}

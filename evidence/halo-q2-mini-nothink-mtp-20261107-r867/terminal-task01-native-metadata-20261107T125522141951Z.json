@@ -1,0 +1,60 @@
+{
+  "actual_exit_code": 0,
+  "reader_source": "# SPDX-License-Identifier: MIT\nimport datetime,hashlib,json,re,time\nfrom pathlib import Path\nroot=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r867')\nraw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\nharbor=Path(p['harbor_original_source_root'])/'agents/terminus_2/terminus_2.py';assert hashlib.sha256(harbor.read_bytes()).hexdigest()==p['harbor_original_sources']['agents/terminus_2/terminus_2.py']\ns=json.loads((root/'q2/session.json').read_bytes());c=next(x for x in s['commands']if x['name']=='runner-01');assert 'actual_exit_code'in c;a=c['identity']\nj=p['evaluation']['jobs'][int(c['name'].split('-')[1])-1];base=root/'q2/benchmark/jobs'/j['job_name'];trials=[x for x in base.glob('*__*')if x.is_dir()];assert len(trials)==1;directory=trials[0]/'agent'\ninventory=[]\nfor file in directory.glob('trajectory*.json'):\n match=re.fullmatch(r'trajectory(?:\\.cont-([1-9][0-9]*))?\\.json',file.name)\n if match:inventory.append(int(match.group(1)or 0))\nparts=[];index=0;total_bytes=0;pending=None\nwhile True:\n assert index<128\n file=directory/('trajectory.json'if index==0 else f'trajectory.cont-{index}.json')\n if not file.exists():pending=index;break\n assert file.is_file()and not file.is_symlink()and file.resolve().is_relative_to(directory.resolve())and file.stat().st_size<=4*1024**2\n for retry in range(3):\n  bits=file.read_bytes()\n  try:t=json.loads(bits);break\n  except json.JSONDecodeError:\n   if retry==2:raise\n   time.sleep(.1)\n total_bytes+=len(bits);assert total_bytes<=32*1024**2\n turns=copied=tail=maximum=warn=parse_error=prefix_warning=nonempty=completion=0;previous=None;last_timestamp=None;last_step=None\n for step in t['steps']:\n  if step.get('is_copied_context'):copied+=1;continue\n  if step.get('source')!='agent':tail=0;previous=None;continue\n  turns+=1;last_step=step['step_id'];last_timestamp=step.get('timestamp')\n  calls=step.get('tool_calls')or[];normalized=[{k:v for k,v in x.items()if k!='tool_call_id'}for x in calls]\n  ident=hashlib.sha256(json.dumps(dict(message=step.get('message'),calls=normalized),sort_keys=True).encode()).hexdigest()\n  tail=tail+1 if ident==previous else 1;maximum=max(maximum,tail);previous=ident\n  results=(step.get('observation')or{}).get('results',[]);contents=[x.get('content')or''for x in results]\n  nonempty+=int(any(contents));warn+=int(any(x.startswith('Previous response had warnings:')for x in contents))\n  parse_error+=int(any(x.startswith('Previous response had parsing errors:')for x in contents))\n  prefix_warning+=int(any(x.startswith('Previous response had warnings:')and 'Extra text detected before JSON object'in x for x in contents))\n  value=(step.get('metrics')or{}).get('completion_tokens')or 0;assert type(value)is int and value>=0;completion+=value\n ref=t.get('continued_trajectory_ref')\n if ref is not None:assert ref==f'trajectory.cont-{index+1}.json'\n parts.append(dict(index=index,file_bytes=len(bits),file_mtime_ns=file.stat().st_mtime_ns,file_sha256=hashlib.sha256(bits).hexdigest(),\n  native_steps=len(t['steps']),copied_context_steps_excluded=copied,new_agent_turns=turns,\n  maximum_exact_repeat_within_segment=maximum,tail_exact_repeat_within_segment=tail,\n  last_new_agent_step=last_step,last_new_agent_timestamp=last_timestamp,\n  warning_turns=warn,json_prefix_warning_turns=prefix_warning,parsing_error_turns=parse_error,\n  turns_with_nonempty_observations=nonempty,recorded_completion_token_sum=completion,next_segment_declared=ref is not None))\n if ref is None:break\n index+=1\nprint(json.dumps(dict(schema='lie.terminal-native-trajectory-metadata-only.v1',observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),task=j['task'],original_terminal_runner=a,\n pinned_Harbor_source_verified=True,present_segment_indices=sorted(inventory),read_segments=parts,\n all_present_segments_covered=sorted(inventory)==[x['index']for x in parts],next_segment_pending=pending,\n new_agent_turns=sum(x['new_agent_turns']for x in parts),warning_turns=sum(x['warning_turns']for x in parts),\n parsing_error_turns=sum(x['parsing_error_turns']for x in parts),\n maximum_exact_repeat_within_segment=max([x['maximum_exact_repeat_within_segment']for x in parts]or[0]),\n scope='Exclude copied continuation context; exact within-segment repeats only. No semantic-loop,quality,root-cause or performance verdict.',\n raw_trajectory_transferred=False,prompt_text_transferred=False,response_text_transferred=False,command_text_transferred=False,raw_log_transferred=False,\n read_only=True,new_GPU_work=False,new_model_request=False,restarted=False)))\n",
+  "reader_source_sha256": "ee7c819d61276a5bcdc05a396cd98b49fd959deace24dde9c93e40653463837d",
+  "stdout": "{\"schema\": \"lie.terminal-native-trajectory-metadata-only.v1\", \"observed_at\": \"2026-11-07T12:55:22.064738+00:00\", \"task\": \"break-filter-js-from-html\", \"original_terminal_runner\": {\"pid\": 1102567, \"state\": \"R\", \"group\": 1102432, \"session\": 1102432, \"start_ticks\": 145216913}, \"pinned_Harbor_source_verified\": true, \"present_segment_indices\": [0], \"read_segments\": [{\"index\": 0, \"file_bytes\": 556073, \"file_mtime_ns\": 1794054751605349947, \"file_sha256\": \"7768dbc26737e88f1ca34cf17125dd471fd2257e7ec86a8bc1ff45a41ca5ab12\", \"native_steps\": 511, \"copied_context_steps_excluded\": 0, \"new_agent_turns\": 510, \"maximum_exact_repeat_within_segment\": 318, \"tail_exact_repeat_within_segment\": 318, \"last_new_agent_step\": 511, \"last_new_agent_timestamp\": \"2026-11-07T12:32:04.873634+00:00\", \"warning_turns\": 0, \"json_prefix_warning_turns\": 0, \"parsing_error_turns\": 417, \"turns_with_nonempty_observations\": 510, \"recorded_completion_token_sum\": 79285, \"next_segment_declared\": false}], \"all_present_segments_covered\": true, \"next_segment_pending\": null, \"new_agent_turns\": 510, \"warning_turns\": 0, \"parsing_error_turns\": 417, \"maximum_exact_repeat_within_segment\": 318, \"scope\": \"Exclude copied continuation context; exact within-segment repeats only. No semantic-loop,quality,root-cause or performance verdict.\", \"raw_trajectory_transferred\": false, \"prompt_text_transferred\": false, \"response_text_transferred\": false, \"command_text_transferred\": false, \"raw_log_transferred\": false, \"read_only\": true, \"new_GPU_work\": false, \"new_model_request\": false, \"restarted\": false}\n",
+  "stderr": "",
+  "observed": {
+    "schema": "lie.terminal-native-trajectory-metadata-only.v1",
+    "observed_at": "2026-11-07T12:55:22.064738+00:00",
+    "task": "break-filter-js-from-html",
+    "original_terminal_runner": {
+      "pid": 1102567,
+      "state": "R",
+      "group": 1102432,
+      "session": 1102432,
+      "start_ticks": 145216913
+    },
+    "pinned_Harbor_source_verified": true,
+    "present_segment_indices": [
+      0
+    ],
+    "read_segments": [
+      {
+        "index": 0,
+        "file_bytes": 556073,
+        "file_mtime_ns": 1794054751605349947,
+        "file_sha256": "7768dbc26737e88f1ca34cf17125dd471fd2257e7ec86a8bc1ff45a41ca5ab12",
+        "native_steps": 511,
+        "copied_context_steps_excluded": 0,
+        "new_agent_turns": 510,
+        "maximum_exact_repeat_within_segment": 318,
+        "tail_exact_repeat_within_segment": 318,
+        "last_new_agent_step": 511,
+        "last_new_agent_timestamp": "2026-11-07T12:32:04.873634+00:00",
+        "warning_turns": 0,
+        "json_prefix_warning_turns": 0,
+        "parsing_error_turns": 417,
+        "turns_with_nonempty_observations": 510,
+        "recorded_completion_token_sum": 79285,
+        "next_segment_declared": false
+      }
+    ],
+    "all_present_segments_covered": true,
+    "next_segment_pending": null,
+    "new_agent_turns": 510,
+    "warning_turns": 0,
+    "parsing_error_turns": 417,
+    "maximum_exact_repeat_within_segment": 318,
+    "scope": "Exclude copied continuation context; exact within-segment repeats only. No semantic-loop,quality,root-cause or performance verdict.",
+    "raw_trajectory_transferred": false,
+    "prompt_text_transferred": false,
+    "response_text_transferred": false,
+    "command_text_transferred": false,
+    "raw_log_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "restarted": false
+  }
+}

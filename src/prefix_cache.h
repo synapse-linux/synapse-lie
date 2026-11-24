@@ -12,10 +12,16 @@ typedef struct {
     lie_prefix_entry *entries;
     unsigned capacity;
     uint64_t clock;
+    uint32_t sessions;
     lie_prefix_cache_info info;
 } lie_prefix_cache;
+/* Linux host/cgroup observation only; false means no automatic admission. */
+bool lie_cache_ram_host_room(uint64_t retained_bytes,uint64_t *room);
 void lie_prefix_cache_init(lie_prefix_cache *,uint64_t budget);
 void lie_prefix_cache_clear(lie_prefix_cache *);
+/* Admission may decline automatic snapshots when the provider cannot export
+ * complete state. Explicit requests still fail at model admission. */
+void lie_prefix_cache_auto_unsupported(lie_prefix_cache *);
 lie_state *lie_prefix_cache_match_text(lie_prefix_cache *,const char *,size_t,uint32_t,const lie_cache_metadata **);
 lie_state *lie_prefix_cache_match_text_scope(lie_prefix_cache *,const char *,size_t,uint32_t,
                                             const unsigned char scope[32],const lie_cache_metadata **);
@@ -39,4 +45,10 @@ lie_status lie_prefix_cache_capture(lie_prefix_cache *,lie_sequence *,const int3
 lie_state *lie_prefix_cache_find_scope(lie_prefix_cache *,const int32_t *,size_t,const unsigned char scope[32]);
 lie_status lie_prefix_cache_restore_scope(lie_prefix_cache *,lie_sequence *,const int32_t *,size_t,uint32_t,uint32_t,const unsigned char scope[32],unsigned *,lie_error *);
 lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *,lie_sequence *,const int32_t *,size_t,const lie_cache_metadata *,size_t,uint32_t,const unsigned char scope[32],lie_error *);
+/* In addition to the longest stable prefix, protect an exact complete-input
+ * checkpoint during later generated captures. Protection is capture-local;
+ * skip the optional capture if the distinct anchors plus it cannot coexist. */
+lie_status lie_prefix_cache_capture_anchors_scope(lie_prefix_cache *,lie_sequence *,
+    const int32_t *,size_t,const lie_cache_metadata *,size_t,uint32_t,
+    size_t complete_tokens,uint32_t complete_flags,const unsigned char scope[32],lie_error *);
 #endif

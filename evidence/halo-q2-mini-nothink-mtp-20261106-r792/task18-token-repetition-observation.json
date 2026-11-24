@@ -1,0 +1,116 @@
+{
+  "schema": "lie.mini.live-token-repetition-observation.v1",
+  "task": "overfull-hbox",
+  "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "observation_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T132749812486Z.json",
+  "observation_sha256": "e0bfd50c4b4ee56e543de784cb3ebc854b7d0e7a8d7f6bacbab8ac54f0834d09",
+  "observed_at": "2026-11-06T13:27:49.715886+00:00",
+  "before": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/q2/overfull-hbox-before.json",
+    "sha256": "01015120766560233c4be573dc91173b0783e55c9dfd2197dbc39b74c9c94f4a",
+    "token_loops": {
+      "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+      "policy": {
+        "mode": "report",
+        "max_period": 256,
+        "min_repetitions": 4,
+        "min_tokens": 128
+      },
+      "observed_tokens": 279965,
+      "detected_jobs": 1,
+      "episodes": 1,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 1,
+      "last": {
+        "job_id": 9,
+        "mode": "report",
+        "phase": "answer",
+        "start_offset": 121,
+        "detected_at": 249,
+        "end_offset": 563,
+        "period_tokens": 14,
+        "repetitions": 31,
+        "active_suffix": true,
+        "stopped": false
+      }
+    },
+    "last_completion": {
+      "finish": "stop",
+      "job_id": 941,
+      "output_tokens": 78,
+      "reasoning_tokens": 0,
+      "pending_close_bytes": 0,
+      "thinking": false,
+      "reasoning_open": false,
+      "close_seen": false,
+      "has_answer": true,
+      "stop_string": false,
+      "answer_whitespace_only": false,
+      "terminal_token": 248046
+    },
+    "scheduler": {
+      "completed": 932,
+      "failed": 9,
+      "generated_tokens": 279965,
+      "reasoning_tokens": 0
+    },
+    "read_only": true,
+    "new_GPU_work": false
+  },
+  "current": {
+    "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+    "policy": {
+      "mode": "report",
+      "max_period": 256,
+      "min_repetitions": 4,
+      "min_tokens": 128
+    },
+    "observed_tokens": 295542,
+    "detected_jobs": 2,
+    "episodes": 2,
+    "stopped_jobs": 0,
+    "reasoning_episodes": 0,
+    "answer_episodes": 2,
+    "last": {
+      "job_id": 960,
+      "mode": "report",
+      "phase": "answer",
+      "start_offset": 211,
+      "detected_at": 339,
+      "end_offset": 11723,
+      "period_tokens": 29,
+      "repetitions": 396,
+      "active_suffix": true,
+      "stopped": false
+    }
+  },
+  "active_commands": [
+    {
+      "name": "runner-18",
+      "live_identity": {
+        "pid": 681825,
+        "state": "S",
+        "parent": 292957,
+        "group": 292957,
+        "start_ticks": 137226587
+      },
+      "started_at": "2026-11-06T13:18:16.049578+00:00"
+    }
+  ],
+  "original_keeper": {
+    "pid": 292953,
+    "state": "S",
+    "parent": 1,
+    "group": 292953,
+    "start_ticks": 134940193
+  },
+  "task_interval_repetition_counter_increased": true,
+  "causal_attribution_proven": false,
+  "original_harness_or_stop_policy_changed": false,
+  "GPU_requests_started": 0,
+  "read_only_source_sha256": "5988141601c92e8fede74b91ed5d0ab7f6a16b89ad65abc9d407abed45676e25",
+  "actual_read_exit_code": 0,
+  "new_GPU_work": false,
+  "quality_assessed": false
+}

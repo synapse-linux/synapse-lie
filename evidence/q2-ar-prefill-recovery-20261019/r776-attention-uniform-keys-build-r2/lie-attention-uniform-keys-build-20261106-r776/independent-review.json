@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "plan_sha256": "0396110373beac00bd602c387ca23125db3c8d0dc8ecb91d4a84d1bfa1c18bf8",
+  "model_inference": false,
+  "actual_CTests": 10,
+  "original_inputs_verified": 550,
+  "actual_complete_images_reverified": true,
+  "actual_GPU_numerics": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

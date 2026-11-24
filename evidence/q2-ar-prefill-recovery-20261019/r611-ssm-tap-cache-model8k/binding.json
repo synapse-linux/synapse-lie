@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "same_binary": true,
+  "same_executable_path": true,
+  "same_GPU_fatbin_both": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_preserved_with_one_added_selector": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "control_binary_sha256": "2ceba49cfac553886c774c669b0a35839614b1f652a17bb7d88bf93b2f4f0fe5",
+  "candidate_binary_sha256": "2ceba49cfac553886c774c669b0a35839614b1f652a17bb7d88bf93b2f4f0fe5",
+  "build_receipt_sha256": "36559ca16ec5eb4c05674d3491a94364b07e5dd939ceacaa04f3ce02ffb64394",
+  "shared_fatbin_sha256": "ff2a4b8d213ea79b2bf83cdfcdc8b04def38d0ab5ff09a8a952fb67f5c57f226",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "normal_default_changed": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmTapCacheKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29"
+    },
+    "candidate": {
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29"
+    }
+  }
+}

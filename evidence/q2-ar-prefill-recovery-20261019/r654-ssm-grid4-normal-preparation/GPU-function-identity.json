@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all_existing_functions_and_metadata_exact": 27,
+  "qualified_grid4_function_and_metadata_exact": true,
+  "old_image_sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+  "new_image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+  "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+}

@@ -1,0 +1,1 @@
+test-stored-stub-mutant: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-tagged-linked-residency.cpp:12: hipError_t __wrap_hipFuncGetAttributes(hipFuncAttributes *, const void *): Assertion `attrs&&function==static_cast<const void*>(wanted)&&function!=*wanted' failed.

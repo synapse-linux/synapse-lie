@@ -1,0 +1,169 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-shared-preparation.v1",
+  "passed": true,
+  "state": "SHARED_SOURCE_CPU_ISA_COMPLETE_MODEL_MODULE_NOT_BUILT",
+  "base_commit": "5978c65bd",
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "model_performance_assessed": false,
+  "model_module_built": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "normal_artifact_sha256": {
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd",
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3",
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a": "fc7bf624d5bacaf3be794f62189c16b78fa2cdf2b42f25b0d764e26e315c42b1"
+  },
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "one_numerical_source": true,
+  "canonical_entry": "lie_hip_qwen_routed_fixed_surface",
+  "qualifier_entry": "lie_qualify_q2_fixed_surface",
+  "actual_R447_function_and_full_metadata_exact": true,
+  "function_sha256": "7f92619f236a36a40d1e364772fd94dc74b3e8a3d7c47d57e5ac8db8caf4b95f",
+  "resources": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 18560,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 56,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip6routed26RoutedQ2FixedSurfaceKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_PS7_PKf",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 29,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2FixedSurfaceKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_PS7_PKf.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 96,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "common_bench_server_session_owner": true,
+  "existing_immutable_scope": "lie_qwen_iq2_prefill_scope",
+  "new_session_signature_parameters": 0,
+  "private_header_equals_normal": true,
+  "common_C17_eligibility": "lie_qwen_routed_fixed_surface_eligible",
+  "eligibility_reuses_existing_ordinary_2048_Q2_gate": true,
+  "normal_sanitizer_CTests": 10,
+  "selector_refusals_per_mode": 216,
+  "entry_refusals_per_mode": 18,
+  "current_provider_contracts": 2,
+  "normal_format_and_conflicting_axis_refusals": true,
+  "actual_enqueue_failure_propagated": true,
+  "AR_MTP_batch_fallbacks_preserved_by_scope": true,
+  "numerical_body_and_metadata_unchanged_from_R447": true,
+  "native_functions_exact": 42,
+  "prior_R433_R444_private_exact": true,
+  "retained_failure_exits": {
+    "initial_sandbox_CTest": 8,
+    "legacy_base_prefix_composition": 1,
+    "legacy_native_signature_collision": 1,
+    "publication_precheck": 1
+  },
+  "failure_resolution": [
+    "Run actual ASan/UBSan/LeakSanitizer outside sandbox ptrace; preserve failures without disabling checks",
+    "Historical per-experiment Boolean session signatures conflict with current indexer/IQ2 signatures; reuse existing immutable scope and one current entry recipe, preserving normal header and null defaults",
+    "Assert exact executed CTest and final composition/ISA exits separately from retained failed aggregate driver"
+  ],
+  "CPU_peak_C": 92.375,
+  "source_sha256": {
+    "CMakeLists.txt": "efedb0123222b58d73232ac1f626699fdbf2ab3df62b1bf5c4eba5ed61799cd9",
+    "cmake/qwen-matrix.cmake": "ffc1208b26254c1924121c9a5910371e4bfcd0ccc2680d6df27048b2c2c7b165",
+    "cmake/provider/Source.cmake": "bb8efc1e6686d3ce4ef0b7802f1af93a2e0837a7d0ea47f525884fe517778e98",
+    "cmake/provider/Build.cmake": "687c4408c6d382338c86525b8b72b5cbda1255e0c79f396dbdbfbb895f71d017",
+    "cmake/gufo-runtime/CMakeLists.txt": "d67c6ad7de6ed4fc4fa1cb9d75a4d13d7c59500e8a66bc475dbde8f81182934b",
+    "include/lie/qwen_routed.h": "2ebe52d88c0a727ae363fee0ba89a104c6bfb09ba48c21abced38f3f7808ac26",
+    "include/lie/hip_qwen_routed.h": "3e550dc8d3a0e6f5922997e546621884c67ba22c0ad12cb3e6e0dc59ab8b2a9b",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "kernels/hip/qwen_flash/routed.hpp": "5f39f30b72786d3da3f5985bc24c7f43851c60ac2586fe1f955e0d521cc05411",
+    "kernels/hip/qwen_flash/q2_fixed_surface.hip": "0b00ae8b8285fa3fcfa2064c254e11fd51cdc5b5acc9225b4cf7b1ac227064a7",
+    "tools/qualification/q2-fixed-surface-probe.hip": "5dfd50a0c970c35f51bdb67ad70ccead81cb584b139c0e3dddf50f23bb44ddaa",
+    "tools/qualification/q2_fixed_surface/CMakeLists.txt": "e9be1b56711a5b03e29ee5eb6653ca37536050725433058b704768a752391f83",
+    "tests/test_qwen_q2_fixed_surface_binding.cpp": "e4950dee3a6083abdef68911f3101ff0ef015d1af6d5ecd8484c03193d2a194f",
+    "tests/test_qwen_q2_fixed_surface_selector.c": "2a7a75a847133b6dee5cc589ac9641f0a42c8a7174681a34bf3c9b46e1faabf2",
+    "adapters/gufo-state/qwen-q2-model-entry-candidate-edits.json": "ec90068c394f685e0896f0e9cc40c55ef7ed518cf981c67ac768cb4a744a61af",
+    "tests/qwen_q2_model_entry_recipe.cmake": "99061ce5dc93b0f19df859060bc8e9ac67d06361c9e7c8a40e816a0d256ecec4",
+    "tests/qwen_q2_fixed_surface_recipe.cmake": "6675ccf45fd329470b75dc1ae75914aadc31d891d6fa476dac1f6729213d8093",
+    "tests/qwen_q2_live_act_recipe.cmake": "d1a952dc9a2e89f579b51d69992c51d3afef166750c0d5706d0632283eb068d0",
+    "third_party/gufo/qwen-q2-fixed-surface.json": "49808d93dd6c35ef731b582234eafdf41fbb2ce72f12ad5fa971fd72eab12cba"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r448-q2-fixed-surface-model-preparation",
+  "evidence_sha256": {
+    "shared-entry-audit.json": "7aedec633ac20df1750068db7c05d7727bf1447d1baa529f850f5087e162aa97",
+    "ISA-audit.json": "b1589bf849dc22ec4d2d7f32f772c9df5f4dff5d510267bd09a48f214e200c70",
+    "commands.json": "f8f485d9467d732612c409045366cb6dcc70e9183c3f8be0dc1d708612dfed1e",
+    "verified-commands.json": "ebe137eb339fc3bbd657be83af62c8e7195a17c20339dc9ed869fe09e2862bd9",
+    "current-profile-commands.json": "6897fc6f1a79d9c5ac2410e46a12582248ff027e70e9d611ab15bdbc0db580bd",
+    "common-bridge-commands.json": "d583bfa36d4ed41d8fb9751de77fa41a5d551fe3ba7412bbe3f1b3666dc744c4",
+    "build-thermal/result.json": "cd6275d39fd6b1926125af4c3f71240e83ec09e1b1519d5f9e1fdaa03f774c99",
+    "verified-thermal/result.json": "e6db80453a91f5028d1dd087fd13cf4528970f9c84e9c724fab26443fb62c0f6",
+    "common-bridge-thermal/result.json": "1d92e22d90200e0b7d75e733ee42afdaaf4120f3e7073047d76a25e730d96cbf",
+    "ISA-thermal/result.json": "8717c08c7f3bc2b6e38b123f3d490139b24236397ba78cee0fbe741b3a4653c6",
+    "publication-precheck-error.json": "72328c1fab5c9b9f0333786e0b1d299fef0d175b1e3e0b3340a84fd2b7e9b310"
+  },
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "new_algorithm": false,
+  "remote_stage": false,
+  "future_grant": false,
+  "remaining": [
+    "Build/relink actual shared model module and bench/server using exact selected R420 inputs; prove intended host/C17/private-module changes only",
+    "Actual model dispatch and original fixed corpus PP2048/chunk2048/TG128/C1AR/noMTP; matched cache/reset/warm ABBA and ordinary-AR guards",
+    "Automatic normal admission only after model qualification, no minimum gain cutoff",
+    "Broader2300PP/37AR/P03/precision/task-quality/serving remain open"
+  ]
+}

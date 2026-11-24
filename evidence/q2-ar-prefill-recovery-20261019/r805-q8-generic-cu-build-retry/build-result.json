@@ -1,0 +1,74 @@
+{
+  "schema": "lie.q8-generic-cu-build-result.v1",
+  "passed": true,
+  "label": "lie-q8-generic-cu-build-20261106-r805",
+  "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+  "actual_HIP_objects": 2,
+  "selected_native_object_recompiled": false,
+  "actual_CTests": 16,
+  "skipped_tests": 0,
+  "actual_build_commands": 13,
+  "independent_build_review_passed": true,
+  "artifact_hashes_verified": 243,
+  "static_instruction_bytes_and_order_exact": true,
+  "static_resources": [
+    {
+      "role": "native",
+      "VGPR": 14,
+      "SGPR": 12,
+      "wave": 32,
+      "static_LDS": 0,
+      "scratch": 0,
+      "WGP_mode": 1,
+      "instruction_bytes": 464,
+      "instruction_packets": 82,
+      "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+      "image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    },
+    {
+      "role": "WGP_sentinel",
+      "VGPR": 14,
+      "SGPR": 12,
+      "wave": 32,
+      "static_LDS": 0,
+      "scratch": 0,
+      "WGP_mode": 1,
+      "instruction_bytes": 464,
+      "instruction_packets": 82,
+      "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+      "image_sha256": "c32192e02f1fe5afa50e07dfead913a057c701ec0c63eaabc5a28fa8f241d7c3"
+    },
+    {
+      "role": "CU_candidate",
+      "VGPR": 14,
+      "SGPR": 12,
+      "wave": 32,
+      "static_LDS": 0,
+      "scratch": 0,
+      "WGP_mode": 0,
+      "instruction_bytes": 464,
+      "instruction_packets": 82,
+      "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+      "image_sha256": "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3"
+    }
+  ],
+  "linked_images": [
+    "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3",
+    "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  ],
+  "sentinel_linked": false,
+  "binary": {
+    "local_path": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/lie-q8-generic-cu-build-20261106-r805/workspace/build/component/lie-q8-generic-cu-qualify",
+    "sha256": "8067d8457693c44b37505054a96bd9a1503677a0906253516ff92fefcf41e9bf",
+    "bytes": 2673432
+  },
+  "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+  "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+  "external_retirement_passed": true,
+  "model_metadata_unchanged": true,
+  "model_inference": false,
+  "GPU_arrays_or_graphs_or_loaded_images_qualified": false,
+  "operator_performance_measured": false,
+  "normal_default_promoted": false,
+  "future_grant": false
+}

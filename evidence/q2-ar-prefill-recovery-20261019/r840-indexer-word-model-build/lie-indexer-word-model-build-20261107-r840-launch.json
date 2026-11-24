@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "dc6a0c6adc427936c3145d998d3891a28e6e3cf480d2fab73c138443a7a7f04a",
+  "runner_source_sha256": "ed3a74bf76b2beb54c0ba71085133950d1e5e8624430fad484c798095eee21ec",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

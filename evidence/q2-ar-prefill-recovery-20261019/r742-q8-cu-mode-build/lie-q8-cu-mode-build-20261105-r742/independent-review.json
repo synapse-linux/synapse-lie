@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "plan_sha256": "28d205f86d94b18052507921e293caa94a7100bc772740be3e74706decaacce4",
+  "model_inference": false,
+  "actual_CTests": 8,
+  "original_inputs_verified": 570,
+  "numerical_objects_recompiled": true,
+  "actual_complete_images_reverified": true,
+  "binary": {
+    "path": "client-build/lie-q8-cu-mode-qualify",
+    "bytes": 1624744,
+    "sha256": "727ab88e52c1fd05bef6cf6840679474faf358f3ec952d1113ad128a89484d31",
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q8-cu-mode",
+      "native_threads": 64,
+      "candidate_threads": 64,
+      "native_output_rows": 1,
+      "candidate_output_rows": 1,
+      "conditioning_replays": 8,
+      "candidate_CU_mode": true
+    }
+  },
+  "graph_symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "actual_GPU_numerics": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "synapse-lie.indexer-float-carry256k-preparation.v1",
+  "date": "2026-10-24",
+  "status": "local-three-arm-fixture-ready",
+  "axis": "Exact F16 key to F32 register carry from R237",
+  "predecessor_static_record": "qwen-indexer-float-carry-static-2026-10-22.json",
+  "comparisons": [
+    "paired vs native",
+    "float-carry vs paired",
+    "float-carry vs native"
+  ],
+  "control_correction": "R237 static ISA comparison used the paired control; its prepared two-arm GPU fixture used native versus carry and could not isolate conversion from pairing. R294 retains all three in one process.",
+  "qualification_cases": 24,
+  "full_operand_records": 39,
+  "graph_replays": 3,
+  "timing_contexts": [
+    8192,
+    32768,
+    131072,
+    262144
+  ],
+  "warmup_rounds": 2,
+  "measured_balanced_rounds": 12,
+  "complete_score_mark_operators_per_sample": 12,
+  "planned_timed_full_array_comparisons": 1008,
+  "checks": {
+    "build_and_masked_preflight": true,
+    "original_native_module_exact": true,
+    "renamed_R237_body_and_resources_exact": true,
+    "selected_model_unchanged": true,
+    "focused_CPU_tests": 10,
+    "new_reviewer_negative_controls": 22,
+    "original_reviewer_negative_controls": 24,
+    "ASan_UBSan_LSan_replay_passed": true,
+    "initial_LSan_sandbox_failure_retained": true,
+    "numerical_GPU_qualified": false,
+    "actual_loaded_GPU_images_verified": false,
+    "performance_assessed": false,
+    "GPU_used": false
+  },
+  "fixture": "build/q2-indexer-carry-r294/lie-indexer-pair-qualify",
+  "fixture_sha256": "78060b10562c3af040dec780aa6113e2724c9f1b0210174224f2794a8f42f5b7",
+  "current_native_binding": {
+    "passed": true,
+    "GPU_used": false,
+    "current_fatbin": "evidence/q2-ar-prefill-recovery-20261019/r267-prefill-boundary-model256k/native.hipfatbin",
+    "current_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "native_image_sha256": "8fe86b326e21cb4be82ca9882f85fca80a6d22c4cedf3e7e4242bfeee4685836",
+    "native_complete_image_bytes": 101728,
+    "matched_offset": 6414336,
+    "entire_native_control_image_identical": true,
+    "auxiliary_lookup_failure": "The first lookup used the R282 HC-only expected image; its 42 symbols do not include the indexer. The full retained native fatbin above is the required selected-module inventory."
+  },
+  "code_resources": {
+    "parent": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 86,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 115,
+      ".vgpr_spill_count": 0
+    },
+    "candidate": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 80,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 180,
+      ".vgpr_spill_count": 0
+    },
+    "carry": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 80,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 164,
+      ".vgpr_spill_count": 0
+    }
+  },
+  "logical_payload_per_operator": [
+    {
+      "context": 8192,
+      "query_rows": 512,
+      "key_width_bytes": 256,
+      "native_logical_key_load_bytes": 260014080,
+      "paired_and_carry_logical_key_load_bytes": 130023424,
+      "unchanged_score_store_bytes": 4062720,
+      "score_allocation_bytes": 134348800,
+      "mask_allocation_bytes": 4198400,
+      "physical_DRAM_traffic_measured": false
+    },
+    {
+      "context": 32768,
+      "query_rows": 512,
+      "key_width_bytes": 256,
+      "native_logical_key_load_bytes": 1065320448,
+      "paired_and_carry_logical_key_load_bytes": 532676608,
+      "unchanged_score_store_bytes": 16645632,
+      "score_allocation_bytes": 134348800,
+      "mask_allocation_bytes": 4198400,
+      "physical_DRAM_traffic_measured": false
+    },
+    {
+      "context": 131072,
+      "query_rows": 512,
+      "key_width_bytes": 256,
+      "native_logical_key_load_bytes": 4286545920,
+      "paired_and_carry_logical_key_load_bytes": 2143289344,
+      "unchanged_score_store_bytes": 66977280,
+      "score_allocation_bytes": 134348800,
+      "mask_allocation_bytes": 4198400,
+      "physical_DRAM_traffic_measured": false
+    },
+    {
+      "context": 262144,
+      "query_rows": 512,
+      "key_width_bytes": 256,
+      "native_logical_key_load_bytes": 8581513216,
+      "paired_and_carry_logical_key_load_bytes": 4290772992,
+      "unchanged_score_store_bytes": 134086144,
+      "score_allocation_bytes": 134348800,
+      "mask_allocation_bytes": 4198400,
+      "physical_DRAM_traffic_measured": false
+    }
+  ],
+  "limits": "Logical key-load/store counts are not physical DRAM bytes or a bandwidth ceiling. Static VGPR reduction is not measured occupancy/speed. No new GPU plan is frozen; finish R293 and bind any later run to its fresh release.",
+  "frozen_R293_changed": false,
+  "production_default_changed": false,
+  "model_selected": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r294-indexer-float-carry256k-preparation",
+  "evidence_sha256": {
+    "build-receipt.json": "8d467791a6a25014a36f3314a8bca4a116df1b3029815cb7bca2958acb0d6fd1",
+    "current-native-binding.json": "0e92256830d40398581c55b9dd58896f52cbcf3be5ab76f63bef025f2b84fe58",
+    "commands.json": "49453593d74aae3b826a8da3f18284d14f1d30780085abc3031dec588bfae910",
+    "focused-tests.log": "3c32faedd0b708da9cbb9a77365d9c51f3aa3b2115df1e0e8eae286f12d49bc0",
+    "focused-sanitizer-replay.log": "4226b1ec04a4ce0f3f5b3e532113073d9c6412f066506c4c413ec0af7d8ba2db",
+    "build-thermal/result.json": "5a40bc69bc8f9da5e5c66b62cc5b75e32aee86c8d5c6d2244e2270f6610136b7",
+    "validation-thermal/result.json": "b3331a07a8d56734cf0967025af43b6394cc754a9391e250daf9648ebf322d20"
+  },
+  "source_sha256": {
+    "tools/qualification/indexer-query-pair-gpu.cpp": "db218cd360a00678dabe9aab1ed664e3e699976e8cfc522b9d6033a6c70e58f7",
+    "tools/qualification/capture-loaded-hip-code.hpp": "2042a44fff62dae871155c8539d72e85ed39e0a2358811e569ec1d548ccff5bd",
+    "tools/qualification/review-indexer-float-carry.py": "d69288d26a04fc04ca835eedf9cc928b2a17b0e5b655ba9b89bb75f3cdaad82b",
+    "tools/qualification/indexer_query_pair/CMakeLists.txt": "73063d50f1b9bb1654a4a8232652bafb229b062d42034431637e8512ebc09450"
+  }
+}

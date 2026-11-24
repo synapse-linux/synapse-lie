@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "source_sha256": "65fcc874b529ee67a2a4eadd1117ba347509a0d4b93090d9e620e26059c5bd3a",
+  "input_sha256": {
+    "tools/qualification/review-q2-code-reuse.py": "1f72d3c7226340e917f5cf78c32623171405bce35751f3b353d879e15f227d80",
+    "tools/qualification/review-q2-feature64.py": "e82194de0158714b0721a7924997f9fe358c9b0749f6f482f5c856d6749df3b0",
+    "tools/qualification/test-q2-feature64-review.py": "caf7fc5880d49855e974676d54218c49af887e57e1fe5fe244e16b0b271fb1d5",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/test-q2-code-reuse-review.py": "e0acfc063a57904047f47479cefaabe15c1d9368b0f8b2384f1b9f9441768cc9",
+    "tools/qualification/test-q2-palette-stage-review.py": "a6c619dd53498a7cffcf58883a075e940089522876b8ab8a69d77f9cb954b8d0",
+    "tools/qualification/test-q2-fixed-surface-review.py": "2527912c91dfd11a2e5ca6c0647fa156d3f8e25967e01ea66ec04cf56935487b",
+    "tools/qualification/test-q2-compact-code-stage-review.py": "2ba8fe65ee3aff9f1687e71c31898871a7eb13031d6f1e9e0d9dbc8dbc8ca004"
+  },
+  "baseline_commit": "9997a62fc1f285b45bec6709ac1cded2db9de653",
+  "baseline_reader_sha256": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+  "unchanged_helper_source": [
+    "module",
+    "number",
+    "timing_check",
+    "argument_check",
+    "fixed_argument_check",
+    "loaded_check",
+    "archive_check",
+    "check"
+  ],
+  "log_AST_only_legal_geometry_extracted": true,
+  "complete_FP64_and_full_array_oracles_byte_identical": true,
+  "numpy": {
+    "version": "2.4.6",
+    "existing_archive": "/home/paperboy/.cache/uv/archive-v0/9ux4cI6xDXwZMFfh",
+    "existing_RECORD_sha256": "792af363e651518e45e6a71e44ba2a26cc2183eee604cfd6168ca0add85dfa61",
+    "dependency_installed": false
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-review.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "c96e6497a040d7b0708cfae80f254a890d691c1216cf75befb15d03f8dd78233",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-palette-stage-review.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "65d3a21d9a25d3449538a550bbf07742cec0a72ecf37d6271c24c8db70978275"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-fixed-surface-review.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "961e6a8ef800622b54a68897f159af84129fed1463c28234e0790b1e1b67e4f5"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-compact-code-stage-review.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "65d3a21d9a25d3449538a550bbf07742cec0a72ecf37d6271c24c8db70978275"
+    }
+  ],
+  "new_reader_refusals": 63,
+  "inherited_complete_reader_refusals": 76,
+  "elapsed_seconds": 0.8319405799848028,
+  "actual_CMake_or_CTest": false,
+  "actual_HIP_compile_or_GPU_launch": false,
+  "model_or_harness_changed": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

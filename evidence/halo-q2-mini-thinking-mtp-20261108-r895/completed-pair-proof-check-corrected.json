@@ -1,0 +1,26 @@
+{
+  "scope": "Local source-layer and retained-progress validation",
+  "actual_exit_code": 0,
+  "checks": [
+    {
+      "number": 2,
+      "whole_reader_sha256": "cc4fdeb23638016565a1f34302c7f95a334b4e70e8140704e81245612ee24db6",
+      "remote_body_sha256": "02330618ea7e9b53d85fde3d23e8c85a0b08798a3c4fb39539a53652d6a35f27",
+      "both_reconstructed": true,
+      "native_receipt_sha256": "d0dad723cf0a960c584339004b2c21924f0637eeefb27ef0947a844ab74c077b",
+      "thermal_exit_code": 0
+    },
+    {
+      "number": 3,
+      "whole_reader_sha256": "9d3832b515add3234827d66d55f552bb3488aa4d0143f695f9971b7ed47e13ea",
+      "remote_body_sha256": "8babeceef45be811caa9e44e3e95a028297fcbb594469259ea478df32940211b",
+      "both_reconstructed": true,
+      "native_receipt_sha256": "67496d996a7808a2710df13fcb085571d42ccacb8d2af132a33cfead888fd5e5",
+      "thermal_exit_code": 0
+    }
+  ],
+  "partial_final_report_created": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "initial_validation_failure_preserved": true
+}

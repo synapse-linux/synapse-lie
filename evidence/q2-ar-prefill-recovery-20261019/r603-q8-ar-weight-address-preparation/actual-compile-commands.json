@@ -1,0 +1,80 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=gnu++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip",
+  "output": "CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c",
+  "output": "CMakeFiles/q8-ar-weight-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/c++ -DLIE_Q8_SCALE_ENTRY=lie_qualify_q8_ar_weight_buffer -DLIE_Q8_SCALE_KERNEL=mul_mat_vec_q8_k_weight_buffer -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=gnu++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp",
+  "output": "CMakeFiles/q8-ar-weight-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc -DLIE_Q8_SCALE_ENTRY=lie_qualify_q8_ar_weight_buffer -DLIE_Q8_SCALE_KERNEL=mul_mat_vec_q8_k_weight_buffer -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-ar-weight-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c",
+  "output": "CMakeFiles/q8-ar-weight-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-ar-weight-address.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/c++ -DLIE_Q8_SCALE_ENTRY=lie_qualify_q8_ar_weight_buffer -DLIE_Q8_SCALE_KERNEL=mul_mat_vec_q8_k_weight_buffer -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=gnu++20 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp",
+  "output": "CMakeFiles/q8-ar-weight-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc -DLIE_Q8_SCALE_ENTRY=lie_qualify_q8_ar_weight_buffer -DLIE_Q8_SCALE_KERNEL=mul_mat_vec_q8_k_weight_buffer -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-r603",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address/.. -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-ar-weight-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+  "output": "CMakeFiles/q8-ar-weight-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o"
+}
+]

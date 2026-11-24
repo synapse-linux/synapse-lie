@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "admitted": false,
+  "method_refusals": 176,
+  "fresh_state_refusals": 19,
+  "unchanged_owner_helpers": 18,
+  "owner_main_flow_preserved": true,
+  "original_full_walk_and_trace_readers_unchanged": true,
+  "same_core_case_and_full12case_protocol": true,
+  "loaded_image_sources_by_arm": {
+    "OFF": {
+      "candidate": "parent",
+      "parent": "parent"
+    },
+    "ON": {
+      "candidate": "candidate",
+      "parent": "candidate"
+    }
+  },
+  "purpose": "Require the actually reached module per arm, not an unused native HC module ON. Logical role aliases name the same selected image; no preload/helper dispatch.",
+  "original_failure_retained": true,
+  "predecessor_failure_diagnosis_sha256": "74ab11e6b3fa43cb97161c4d943536671bb3810e09a444c9e77593dfb4adb1bd",
+  "binary_sha256": "843abbefbb39923191f4a6e6a08f2b66e20883b9bfbcd2bda5c5452974389b8b",
+  "binary_or_kernel_changed_from_R462": false,
+  "no_benchmark_or_timing_change": true,
+  "source_sha256": {
+    "CMakeLists.txt": "32d66d3bdf6377bdd1efb213a7628c2f89f6bc8589cc33446353317b0e6d8023",
+    "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json": "e631701f2685021ccf7ef3ed1396dbec9285ddb2560fa36512e46e66121678e2",
+    "cmake/gufo-runtime/CMakeLists.txt": "95a9cc1155f7861572a1a9d819d74003aea2fa23c6c2cc650dbeb36af03a4260",
+    "cmake/provider/Build.cmake": "c4ab726f1059055afd67fa07011800250ffc02dc3884b8200f5bc5043c109b1e",
+    "cmake/provider/Source.cmake": "f5070cba8ab6aada6d7a83f2bd162df24ee796324f0eea1eb5b3d4792dcb80e7",
+    "cmake/qwen-matrix.cmake": "a9845adfd3a89672485a58edd99aa6755a6d4ffe318dc468ef4cc21aecbff52e",
+    "include/lie/hip_qwen_matrix.h": "71f085ea6ecb4b192f1a71157bfb9282628b2b176d282a32de670ebc9e61672e",
+    "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "88a1fbf241986b91d9e09e9495028913ba8a7ce37acc3218c301d3bcf54de6c3",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96",
+    "tests/qwen_hc_fixed_surface_recipe.cmake": "0ea8d26e1443e8517a9e0a75d0e7e28b5b3ad15882de5b0356845a5cc0f7444b",
+    "tests/test_qwen_hc.c": "9590369134ec1727042b56a6ddd94c59812522e683cd32321b848f3c6796dbf4",
+    "third_party/gufo/qwen-hc-down-chain.json": "45a4d7eea9ec7671c97f7db0d470d0d1c3a179a4ed6f0198178a9f8694d48f85"
+  },
+  "method_checks_sha256": "bb863f7560ac795d1ec0da4e41601739a286099d3109ed8c08bd91511d57485f",
+  "fresh_state_checks_sha256": "60fab51f4e3ad89116e90200d2089383b225a6bb4b72858d81b4db10920336df",
+  "method_source_sha256": {
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "profile-review.py": "701b68cc74f1a66e6d00c3f79858770ea1fed544631491b30e9d54786c172a27",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+    "launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "core-case.py": "d0d91c222e174d7f9316504844cea4a4e7d4a5b22429f80b42c10b9217f12a79",
+    "replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "review.py": "cf8312641956d3f35d120f36e26adbc42159b54521f9077ea0dcd848358ea8a2",
+    "window-runner.py": "8b1365e46ad213a7ce6b7dd4bc497cfd8ccbf11749c7c6c2771e61f7fff49e34",
+    "external-check.py": "363f4719b6e58e35a9ac3401031d073b857364bd69e9fbaf597494a8fa515fec",
+    "test-method.py": "e82b9454cc9cca478d90dc32bc1cb8cf393c8207164f173b2ef8ec36f6e8e74a",
+    "freeze-plan.py": "54b8c6a528f8cf51d9ddf8a075e14a4779b209dd3049780cad9f1c4be45eb0cf",
+    "test-freeze.py": "a269ab333d99fbe260df8e806190e76684d69cda02b103c8aee40b610c5d8f5d"
+  },
+  "model_throughput_assessed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"iq2-weight-byte-transport","experts":11,"source_bytes":4646400,"tuple_bytes":5632000,"alignment_phases":8,"arms":3,"performance_assessed":false}

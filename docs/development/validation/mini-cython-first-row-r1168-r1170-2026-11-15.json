@@ -1,0 +1,343 @@
+{
+  "EOS_mask_or_response_repair": false,
+  "HOST_limit_C": 98,
+  "HOST_peak_C": 94.875,
+  "MTP": true,
+  "Mini_Harbor_tasks_parser_verifier_or_original_scores_changed": false,
+  "actual_derived_one_token_requests": 4,
+  "actual_original_generated_tokens": 0,
+  "actual_original_native_reply": 21,
+  "actual_original_record_offset": 398500909,
+  "actual_original_record_ordinal": 622,
+  "actual_original_task": "build-cython-ext",
+  "actual_record_and_native_step_final_inventory_joined": true,
+  "actual_same_row_draws": {
+    "chosen_tokens_equal": false,
+    "configured_seed_policy_equal": false,
+    "effective_nonseed_controls_histories_and_compiled_breakers_equal": true,
+    "original_stop_filtered_probability": 0.11968013911560368,
+    "original_stop_raw_rank": 3,
+    "recorded_entropy_differs": true,
+    "reference_and_C17_both_reproduce_each_recorded_token_and_RNG": true,
+    "saved_decisions": 2,
+    "scope_reservations": [
+      8,
+      1
+    ]
+  },
+  "actual_servers": 2,
+  "admission": {
+    "at": "2026-11-15T22:21:04.028391+00:00",
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "8dcc1762ff49c6cd74b5efdd3ee6f9f920830ae95d5da282264902c077055b51",
+    "supervisor_pid": 1327645,
+    "supervisor_start_ticks": 35100515
+  },
+  "cache_comparisons": [
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "name": "cold-vs-warm",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    },
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "name": "cold-vs-exact-repeat",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    },
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "name": "warm-vs-exact-repeat",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    }
+  ],
+  "chunk": 2048,
+  "collected_artifacts_verified": 96,
+  "context_tokens": 262144,
+  "counts": [
+    {
+      "cached_tokens": 0,
+      "case": "cold-target",
+      "output_tokens": 1,
+      "prefill_calls": 16,
+      "prefill_tokens": 31184,
+      "prompt_tokens": 31184
+    },
+    {
+      "cached_tokens": 0,
+      "case": "prime",
+      "output_tokens": 1,
+      "prefill_calls": 15,
+      "prefill_tokens": 30703,
+      "prompt_tokens": 30703
+    },
+    {
+      "cached_tokens": 28672,
+      "case": "warm-target",
+      "output_tokens": 1,
+      "prefill_calls": 2,
+      "prefill_tokens": 2512,
+      "prompt_tokens": 31184
+    },
+    {
+      "cached_tokens": 31184,
+      "case": "repeat-target",
+      "output_tokens": 1,
+      "prefill_calls": 0,
+      "prefill_tokens": 0,
+      "prompt_tokens": 31184
+    }
+  ],
+  "date": "2026-11-15",
+  "exact_RAM_prefix": 31184,
+  "fresh_external": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-11-15T22:22:21.738696+00:00",
+      "boot_id": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "halo-q2-cython-zero-token-cache-20261115-r1169",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-cython-zero-token-cache-20261115-r1169/release.json",
+      "receipt_sha256": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+      "strong_closure_sha256": "496e098890f56641d275f400f2451b305988e469c0865c773cac85f94bddcd84"
+    },
+    "release_sha256": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+    "scans": [
+      {
+        "groups": {
+          "1327648": [],
+          "1327651": [],
+          "1327788": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "1327648": [],
+          "1327651": [],
+          "1327788": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "fresh_external_exit_code": 0,
+  "future_grant": false,
+  "independent_neural_accuracy_qualified": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "limitations": [
+    "This original empty decision is reproduced on an unchanged bit-identical row; not a quality correction",
+    "Reference/C17 sampler replay is HOST math on saved data, not a producer libm or independent neural-accuracy qualification",
+    "Original entropy is not restored into either fresh server; only the saved draws are replayed offline",
+    "A same-implementation row match cannot prove original Q2 arithmetic matches an independent backend",
+    "Other original empty answers, malformed JSON and semantic cycles remain open",
+    "Original external port-failure cause is unproved; later checker0 is independent retirement evidence"
+  ],
+  "local_replay_equals_native": true,
+  "new_model_kernel_or_sampling_change": false,
+  "next_required": "Support the actual empty-generated-prefix case in the independent C17 reference client; retain other input gates, then compare independent same-weight logits without changing original Mini",
+  "original_external": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": false,
+    "ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-11-15T22:22:21.738696+00:00",
+      "boot_id": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "halo-q2-cython-zero-token-cache-20261115-r1169",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-cython-zero-token-cache-20261115-r1169/release.json",
+      "receipt_sha256": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+      "strong_closure_sha256": "496e098890f56641d275f400f2451b305988e469c0865c773cac85f94bddcd84"
+    },
+    "release_sha256": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+    "scans": [
+      {
+        "groups": {
+          "1327648": [],
+          "1327651": [],
+          "1327788": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "1327648": [],
+          "1327651": [],
+          "1327788": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "original_external_exit_code": 1,
+  "original_failed_external_bytes_unchanged": true,
+  "original_inputs_joined": 9,
+  "original_review_passed": true,
+  "original_role_exits": [
+    {
+      "actual_exit_code": 0,
+      "role": "preflight"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "workload"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "review"
+    }
+  ],
+  "original_server_exits": [
+    0,
+    0
+  ],
+  "original_source_recorder_failed": true,
+  "original_strong_and_release_passed": true,
+  "original_task_attempts_added": 0,
+  "original_vs_cold": {
+    "current_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+    "original_entropy_restored": false,
+    "original_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+    "quality_fix_claimed": false,
+    "raw_row_bit_equal": true,
+    "raw_row_difference": {
+      "RMS": 0.0,
+      "centered_RMS": 0.0,
+      "different_F32_elements": 0,
+      "max_abs": 0.0,
+      "mean_offset": 0.0
+    }
+  },
+  "peer_ACK_claimed": false,
+  "plan_sha256": "8dcc1762ff49c6cd74b5efdd3ee6f9f920830ae95d5da282264902c077055b51",
+  "prime_tokens": 30703,
+  "quality_fix_claimed": false,
+  "release": {
+    "future_grant": false,
+    "label": "halo-q2-cython-zero-token-cache-20261115-r1169",
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "8dcc1762ff49c6cd74b5efdd3ee6f9f920830ae95d5da282264902c077055b51",
+    "released_at": "2026-11-15T22:22:21.738635+00:00",
+    "strong_closure_sha256": "496e098890f56641d275f400f2451b305988e469c0865c773cac85f94bddcd84"
+  },
+  "release_sha256": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+  "retained_preparation_failures": [
+    "R1168 initial metadata join treated trace header/record subranges as a whole-file digest; exit1 retained, corrected exact ranges match final source",
+    "R1169 first sealer refuses old three-record reader qualification after source correction; exit1 retained, three updated reader/fixture pins composed with actual21normal/21sanitized checks"
+  ],
+  "run": "halo-q2-cython-zero-token-cache-20261115-r1169",
+  "same_case_cache_state_or_sampler_discrepancy_observed": false,
+  "schema": "synapse-lie.actual-Cython-zero-token-original-row-review.v1",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "source_sha256": {
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/HOST-closed-replay/result.json": "c11bb934d01bcd9f675a6d26dacd169a26f0d0b8b8a56527ce912b9452737b76",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/HOST-freeze-current-source/result.json": "7fe81c33cd07ba2d88c6fcd18335b395469d9d4c8d113c2e8b2d7e7bacde577d",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/HOST-freeze/result.json": "dc710efa65e926ffcad43bb02afbbe2b3d761399e6e7a3dd1a8f79d539961e2b",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/HOST-port-reconciled-collection/result.json": "8bc6650496183669f18893f3afd66090759b04b93101d8779fdedc3e35861521",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/HOST-prepare/result.json": "fe70de9a5aa10ccb0ad6aa67442b82a67485ad7481d454bb85e6071a18adc361",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/closed-verification.json": "9f939ddc9e4cd9d5d63bc43d7406577ae0b5da5201c8d2ded68b8fccb9db2aab",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collect-port-reconciled.py": "6a40bd886fdea8b81e74e0c3d1c5f7d9374c0839646083cfb56a5aad42f8d258",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/admission.json": "9f9dcec27958eb487584df7c1cb72f3518c508f74528befba933332286125043",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/collection-manifest.json": "37a15b2777fd28934b358a136fea37fea600fe9bbc1902fbc48148b4310c2cbb",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/external-check.json": "b8c8713e8c3c30ee0e86e26301135902e28fc2e3d68af39d7c1383ff95b84444",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/independent-review.json": "bfb21532e8035b795a2cdf3560fd3be1f1f48d673b0b39ded160a29e936f30d6",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/release.json": "296d78ecf13fc4ee43c8abd3984cd7a2f8259fd1547a1d7a544cab3ee95889e4",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/collected-port-reconciled-20261115T222510614812Z/strong-closure.json": "496e098890f56641d275f400f2451b305988e469c0865c773cac85f94bddcd84",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/freeze-current-source.py": "e042aff8ee97f4d4a053ec5dc3ceaf6e59d9651ebecaecb5bfeb474c194d4c1f",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/freeze.py": "ca1b3b89b03d08f96c4b515481e55e4f9888ac9b51506b5ab70f9dd34b91c574",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/local-replayed-review.json": "bfb21532e8035b795a2cdf3560fd3be1f1f48d673b0b39ded160a29e936f30d6",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/prepare.py": "3af3ecac7d1d6609c4548d03b5a2230db37693e335844ca46279d8645bf0defd",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/prepared.json": "2abb921ab68e6e61641d2cf4c35c9155bb30ec6cd17cfa652a0f1a6c34106abe",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/qualified-parent-composition.json": "c98c6a3fb89d9031a7b3c6cc16f8dab17b82e6c15375ba00d5ca16e89bdaf0ac",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/replay-closed.py": "4625960ed0d32208d2b40cceb2d33d9f3d7d2c6b3da130bd5cda75b7e5423308",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/review_capture.py": "d8c18889ad3cd8c503636cd7d956233eb7dd38a8b859b4b510827ce3ab274daa",
+    "evidence/mini-cython-cold-ram-current-20261115-r1169/window-plan.json": "8dcc1762ff49c6cd74b5efdd3ee6f9f920830ae95d5da282264902c077055b51",
+    "evidence/mini-cython-original-first-row-20261115-r1168/HOST-original-join/result.json": "27b08447bca4b22a2327f177fb7dd2d7cbb8ab56913907e1653bcf5adeacc347",
+    "evidence/mini-cython-original-first-row-20261115-r1168/HOST-original-join2/result.json": "09a90575b07bdb1d2a01bf9b6b8f649e839addfa5a711f8c4461b83d46740293",
+    "evidence/mini-cython-original-first-row-20261115-r1168/original-row-joined.json": "28b0a468b2e94029bccef2c08c05d95a3a525628d59fa8dabe69ea6de43fe063",
+    "evidence/mini-cython-original-first-row-20261115-r1168/prepare-attempt1.py": "2cbf776896b25709ad881744925147781f7c318461e32b58fcba4a9034310de0",
+    "evidence/mini-cython-same-row-draws-20261115-r1170/HOST-replay/result.json": "6213b1a394feaf7a3e6d87389862a732452375b4988f304dcb02ef0d6c06b1dc",
+    "evidence/mini-cython-same-row-draws-20261115-r1170/replay.py": "91613a811b7b7f5138bde574c7e17bebf1e1c417cbdd1f0b26ff2ab5f39301ab",
+    "evidence/mini-cython-same-row-draws-20261115-r1170/result.json": "9153e2791108a0e4965a7629564897903510842e2acc2e106fe6fc6d0cb79ef6"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "strong_sha256": "496e098890f56641d275f400f2451b305988e469c0865c773cac85f94bddcd84",
+  "target_CPU_limit_C": 100,
+  "target_tokens": 31184,
+  "warm_RAM_prefix": 28672,
+  "whole_original_source_coverage_or_final_IO_claimed": false
+}

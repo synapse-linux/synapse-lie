@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-stage32-20261106-r773", "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-20261106-r773", "error": null}

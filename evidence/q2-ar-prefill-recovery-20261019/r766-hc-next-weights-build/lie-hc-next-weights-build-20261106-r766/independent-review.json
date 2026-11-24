@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "plan_sha256": "1f58d08bc4d3c7295a1c513da97a3b4ededa6022e067a769be9d2bd2b75b8752",
+  "model_inference": false,
+  "actual_CTests": 10,
+  "skipped_CTests": 0,
+  "original_inputs_verified": 1253,
+  "native_control_function_metadata_descriptor_exact": true,
+  "complete_private_code_reverified": true,
+  "object": {
+    "path": "candidate.o",
+    "bytes": 846544,
+    "sha256": "ad75ceb0cd598a671cdd43b710d2f3a0e3ec195318e401975c0107a8c16cd6e2"
+  },
+  "actual_GPU_numerics": false,
+  "operator_performance_assessed": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

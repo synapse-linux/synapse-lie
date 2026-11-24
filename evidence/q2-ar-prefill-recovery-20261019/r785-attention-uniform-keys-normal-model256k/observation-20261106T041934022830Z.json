@@ -1,0 +1,93 @@
+{
+  "observed_at": "20261106T041934022830Z",
+  "actual_exit_code": 0,
+  "stdout": "{\"observed_at\": \"2026-11-06T04:19:35.419215+00:00\", \"label\": \"lie-q2-attention-uniform-keys-normal-model256k-20261106-r785\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\", \"admission\": {\"at\": \"2026-11-06T04:15:05.416653+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 278480, \"supervisor_start_ticks\": 133965570}, \"supervisor_live\": {\"pid\": 278480, \"state\": \"S\", \"ppid\": 278477, \"process_group\": 278477, \"start_ticks\": 133965570}, \"owned_KFD_clients\": [{\"identity\": {\"pid\": 278602, \"state\": \"S\", \"ppid\": 278601, \"process_group\": 278601, \"start_ticks\": 133988097}, \"ancestor_chain\": [{\"pid\": 278602, \"state\": \"S\", \"ppid\": 278601, \"process_group\": 278601, \"start_ticks\": 133988097}, {\"pid\": 278601, \"state\": \"S\", \"ppid\": 278480, \"process_group\": 278601, \"start_ticks\": 133988095}, {\"pid\": 278480, \"state\": \"S\", \"ppid\": 278477, \"process_group\": 278477, \"start_ticks\": 133965570}]}], \"keeper_progress\": [{\"event\": \"admitted\", \"label\": \"lie-q2-attention-uniform-keys-normal-model256k-20261106-r785\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-262144\", \"event\": \"case_complete\", \"index\": 0}], \"completed_cases\": {\"0-profile-control-262144-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 205.1971983909607}}, \"CPU_mC\": [78750], \"model_benchmark_complete\": false, \"future_grant\": false}\n",
+  "stderr": "",
+  "read_only": true,
+  "workload_started_or_restarted": false,
+  "observed": {
+    "observed_at": "2026-11-06T04:19:35.419215+00:00",
+    "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "admission": {
+      "at": "2026-11-06T04:15:05.416653+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 278480,
+      "supervisor_start_ticks": 133965570
+    },
+    "supervisor_live": {
+      "pid": 278480,
+      "state": "S",
+      "ppid": 278477,
+      "process_group": 278477,
+      "start_ticks": 133965570
+    },
+    "owned_KFD_clients": [
+      {
+        "identity": {
+          "pid": 278602,
+          "state": "S",
+          "ppid": 278601,
+          "process_group": 278601,
+          "start_ticks": 133988097
+        },
+        "ancestor_chain": [
+          {
+            "pid": 278602,
+            "state": "S",
+            "ppid": 278601,
+            "process_group": 278601,
+            "start_ticks": 133988097
+          },
+          {
+            "pid": 278601,
+            "state": "S",
+            "ppid": 278480,
+            "process_group": 278601,
+            "start_ticks": 133988095
+          },
+          {
+            "pid": 278480,
+            "state": "S",
+            "ppid": 278477,
+            "process_group": 278477,
+            "start_ticks": 133965570
+          }
+        ]
+      }
+    ],
+    "keeper_progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+        "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7"
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      }
+    ],
+    "completed_cases": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 205.1971983909607
+      }
+    },
+    "CPU_mC": [
+      78750
+    ],
+    "model_benchmark_complete": false,
+    "future_grant": false
+  }
+}

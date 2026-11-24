@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 3,
+  "numerical_object_rebuilt": false,
+  "exact_numerical_object": {
+    "path": "build/output-fixed-r682-r3/CMakeFiles/output_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-fixed-probe.hip.o",
+    "sha256": "d776e43a5e4c57b6d88f669c5b8717c4f6e592fe509143fcb0e0092ceabcb07a"
+  },
+  "binary": {
+    "path": "build/output-origin-r686/lie-output-origin-qualify",
+    "sha256": "b5135e028e0feaf0f69045874cc260905b358362585e3de34a34a1315ba59239"
+  },
+  "original_fixture": {
+    "binary": {
+      "path": "build/output-fixed-component-r683/lie-output-fixed-0-qualify",
+      "sha256": "1dc1244fa1f25c4a229b023a59f2382b7df1c69a9832cd352638aad50081d523"
+    },
+    "function_symbols": {
+      "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf"
+    },
+    "exact_linked_images": {
+      "parent": {
+        "expected_image_sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+        "expected_image_bytes": 2035056,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/linked-images-0/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "function_sha256": "7db05dc7e986083adfe4b9c276789c19bc77074acf93d2aa1a4994b5623910da",
+        "function_bytes": 20204
+      },
+      "candidate": {
+        "expected_image_sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+        "expected_image_bytes": 2035056,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/linked-images-0/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf",
+        "function_sha256": "ca193cdbec212d70648e20ab9307f2df88c1019ecb713241f9fab8266da0a632",
+        "function_bytes": 5476
+      }
+    },
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "plain-output-fixed-shape",
+      "m": 2560,
+      "k": 6144,
+      "performance_assessed": false
+    }
+  },
+  "function_symbols": {
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf"
+  },
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+      "expected_image_bytes": 2035056,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r686-output-origin-preparation/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "function_sha256": "7db05dc7e986083adfe4b9c276789c19bc77074acf93d2aa1a4994b5623910da",
+      "function_bytes": 20204
+    },
+    "candidate": {
+      "expected_image_sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+      "expected_image_bytes": 2035056,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r686-output-origin-preparation/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf",
+      "function_sha256": "ca193cdbec212d70648e20ab9307f2df88c1019ecb713241f9fab8266da0a632",
+      "function_bytes": 5476
+    }
+  },
+  "build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "plain-output-fixed-shape",
+    "m": 2560,
+    "k": 6144,
+    "performance_assessed": false
+  },
+  "composition": {
+    "passed": true,
+    "inherited_fixture": {
+      "source_sha256": "81c4a4d964dd53c7fa0fd80fb8e256de11b34307e83e647120e7fe2ebd4f6980",
+      "reverse_projection_exact": true,
+      "reversible_edits": 10,
+      "numerical_oracle_archive_and_complete_output_loops_unchanged": true,
+      "changed_scope": "entry/graph ABI,64 three-bank conditioning replays and equal500ms idle outside events"
+    },
+    "original_fixed_fixture_sha256": "0d250fd746ab07825e0ae4cf94ddcaca6f8c8ef4eae5524c349a7ebc4825e4d3",
+    "reverse_projection_exact": true,
+    "reversible_edits": 2,
+    "changed_scope": "device allocation view only; original owner frees original base",
+    "host_generators_logical_values_guard_counts_and_archives_unchanged": true,
+    "numerical_object_or_timing_protocol_changed": false,
+    "payload_alignment": 256,
+    "original_guard_elements": 16,
+    "raw_weight_numerical_phases": [
+      0,
+      2,
+      14
+    ],
+    "timed_weight_phase": 0,
+    "actual_model_pointer_alignment_observed": false,
+    "physical_memory_transaction_cause_proven": false
+  },
+  "source_sha256": {
+    "tools/qualification/output-origin.h": "931c4e921f5b6045dfb8e1e45bf3e6435f4e614c3dc6176d16b7049cbe2de835",
+    "tools/qualification/output-origin-compose.py": "78b3d548eb84cf135cac31c58394bf8641e5e4fdea10e3655b41c1c6c324a1d0",
+    "tools/qualification/test-output-origin.c": "c10bee8c2391c301167befa4af2a1ccf0fd32bb224a0954c9ec8399f7beb4765",
+    "tools/qualification/test-output-origin-compose.py": "89d641df53a06fd57f7e5f45527866f01ba94ff3d7bca644eab403a438e65a4b",
+    "tools/qualification/output_origin_component/CMakeLists.txt": "f1a694555780fab8cda2e11715fd6f7ea8203e3aaf092d41efb3d31743b96532",
+    "tools/qualification/output-fixed-fixture-compose.py": "e203c11acc0ff8879b654510e04eafaae4e48600efcb9c314964341abd3746ba",
+    "tools/qualification/output-q8-address-gpu.cpp": "81c4a4d964dd53c7fa0fd80fb8e256de11b34307e83e647120e7fe2ebd4f6980",
+    "tools/qualification/plain-output-gpu.cpp": "2c8e989fef1f3d14f1c22f3996bbf9ef38090f3857d0b3303c61879c1c656760"
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output_origin_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-origin-r686",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-fixed-r682-r3/CMakeFiles/output_fixed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-fixed-probe.hip.o",
+        "-DLIE_OUTPUT_NATIVE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "-DLIE_OUTPUT_FULL_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-origin-r686",
+        "-j",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-origin-r686",
+        "-V",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-origin-r686/lie-output-origin-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "hypothesis": "Only the guarded allocation view changes;logical W/X/generator,three banks,48calls/event,500msidle/192conditioning calls and complete oracles remain exact. Test whether the isolated benefit survives payload origins aligned to256 bytes. Actual model pointers are not captured;no hardware or model cause claimed.",
+  "original_prefix_bytes": {
+    "weights": 544,
+    "input": 32,
+    "output": 64
+  },
+  "new_payload_modulo256": 0,
+  "all_numerical_guard_phases_preserved": [
+    0,
+    2,
+    14
+  ],
+  "complete_saved_output_reader_unchanged": true,
+  "model_PP_TG_measured": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

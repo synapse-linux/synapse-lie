@@ -1,0 +1,8 @@
+{
+  "build/hc-down-unroll4-host-r760/qwen_hc-normal.o": "eb7bbff7d04ab4950791fcb7e2f0181d3bcbea86ae317be5f3b8cd8eae383fb6",
+  "build/hc-down-unroll4-host-r760/qwen_hc_state-normal.o": "565c77411bbe18d6ac4ae270f9a1d95fa2d38c0cedb50ff5e5e0e0b490c53bcb",
+  "build/hc-down-unroll4-host-r760/qwen_token_ops-normal.o": "831fc6ebd62c7a6e1dd8641a1e9b7a159fc4ecbe2285eb59eced4e02a8e2ad33",
+  "build/hc-down-unroll4-host-r760/qwen_hc-sanitized.o": "72f43b57ab5ee6f0917d016b5ef1d816bc436a105406b2d992b91c0b3c6c9e2e",
+  "build/hc-down-unroll4-host-r760/qwen_hc_state-sanitized.o": "74fa4f9f834ce13f845aa5388e5da00c5546e99bd4c5a7543aa4ba030ceeef3a",
+  "build/hc-down-unroll4-host-r760/qwen_token_ops-sanitized.o": "d9b049d7c362c9831765d89451b39cdfa27472fb9a0d5ff879989ab0c3f41a73"
+}

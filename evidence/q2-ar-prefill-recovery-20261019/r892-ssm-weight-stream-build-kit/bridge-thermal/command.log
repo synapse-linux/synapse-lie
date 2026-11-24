@@ -1,0 +1,15 @@
+test_actual_complete_canonical_walk_schema_and_failures (__main__.Bridge.test_actual_complete_canonical_walk_schema_and_failures) ... ok
+test_actual_freezer_path_waits_before_any_SSH (__main__.Bridge.test_actual_freezer_path_waits_before_any_SSH) ... ok
+test_actual_lifecycle_and_reviewer_function_bodies_are_preserved (__main__.Bridge.test_actual_lifecycle_and_reviewer_function_bodies_are_preserved) ... ok
+test_current_normal_artifact_and_numerical_capsule_have_separate_authority (__main__.Bridge.test_current_normal_artifact_and_numerical_capsule_have_separate_authority) ... ok
+test_historical_original_task_failures_are_preserved_in_complete_replay (__main__.Bridge.test_historical_original_task_failures_are_preserved_in_complete_replay) ... ok
+test_original_scope_counts_and_failed_commands_cannot_be_hidden (__main__.Bridge.test_original_scope_counts_and_failed_commands_cannot_be_hidden) ... ok
+test_partial_Mini_does_not_open_or_hash_model_payloads (__main__.Bridge.test_partial_Mini_does_not_open_or_hash_model_payloads) ... ok
+test_requested_R891_plan_is_exact_not_only_a_run_label (__main__.Bridge.test_requested_R891_plan_is_exact_not_only_a_run_label) ... ok
+test_two_complete_owned_process_and_container_scans_are_required (__main__.Bridge.test_two_complete_owned_process_and_container_scans_are_required) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.471s
+
+OK
+{"passed": true, "CPU_only": true, "actual_GPU_build": false, "target_access": false, "tests_run": 9, "refused_mutations": 56, "historical_Mini_replayed_label": "halo-q2-mini-nothink-mtp-20261107-r871", "historical_reward_one": 13, "historical_exceptions": 1, "current_R891_qualified": false, "live_retirement_inferred": false, "pending_requested_Mini_blocks_SSM_before_SSH": true, "canonical_actual_replay": "lie-q8-normal-delivery-model256k-20261108-r888", "canonical_refused_mutations": 4, "requested_Mini_plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26", "source_sha256": {"test-bridge.py": "f74648664afacbebdd6c437c88efabd546a2af83c1a71a044b8e940275950eb9", "mini-predecessor.py": "8f940867b439069f2f53b9316668c6d1364dcf5e070dc266b030d2549918614b", "predecessor.py": "09f0a97a55b71544de3233b37e19d4d9aae49e74e7e3f5b1959ba3d059c6367a", "freeze-build.py": "6b6c990a2ab83ffc43cfa3ad0414f870c4c2cdf40e705e8a2267db28c0cdd635", "artifact.py": "f0cb3585077d20cdadc61f2eac1bb7868ae920c29fd615dcfcdc4b78ad8ffd57", "validation-fixture.json": "b8512ae44b9454717b968a71b4449d180cf5bf967e6763bd8130da3a111421d7", "normal-build-binding.json": "f7503cedd462d3621f88c7edbe023af7f761231891c758266d8bdf2185d72e5e"}, "future_grant": false}

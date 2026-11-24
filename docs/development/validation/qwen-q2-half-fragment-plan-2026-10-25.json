@@ -1,0 +1,155 @@
+{
+  "schema": "synapse-lie.qwen-q2-half-fragment-plan.v1",
+  "state": "closed-verified-private-instance-unselected",
+  "run": "lie-q2-half-fragment-20261025-r333",
+  "plan_sha256": "6f1c5bdb359fceeb553eba626f0fb10ede9ecd8270be197e1444f7068429d9af",
+  "source_commit_at_preparation": "163e253b73ce41c6c42654954a9bcf24f44868d8",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r333-q2-half-fragment",
+  "cases": [
+    "fixture"
+  ],
+  "operation_contract": {
+    "experts": 512,
+    "logical_k": 640,
+    "m": 2560,
+    "physical_k": 768,
+    "storage_type": 10,
+    "threads": 256,
+    "tile_rows": 48,
+    "wave_size": 32
+  },
+  "qualification": {
+    "actual_HSA_loaded_images": true,
+    "actual_graph_function_grid": true,
+    "full_array_pairs": 33,
+    "graph_changed_input_replays": 3,
+    "independent_encoded_FP64_witnesses": 1056,
+    "invalid_refusals": 112,
+    "unaligned_output": true,
+    "unpadded_descriptor_cases": 3,
+    "zero_input_full_array": true
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 8,
+    "conditioning_calls_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs_per_pattern": 6,
+    "minimum_gain_threshold": null,
+    "patterns": [
+      7,
+      8
+    ],
+    "predeclared_warmups_per_pattern": 2,
+    "rounds_per_pattern": 8,
+    "timing_scope": "Same-process selected native and private Q2 candidate, alternating AB/BA; complete eager operator enqueue/stream synchronization wall time. Copies, full arrays, FP64, graph and HSA capture are outside the timed intervals."
+  },
+  "predecessor": {
+    "run": "lie-q2-hc-register-even-model256k-20261025-r332",
+    "strong_sha256": "61e4457e08d3f6657fc48213cf3c6e05c4468f062ad202af3c69b52da57a8638",
+    "release_sha256": "ef24afe92613f90a9ddf98d02a5d285723755da31faec3108e4305d3f65ed95a"
+  },
+  "GPU_started": true,
+  "CPU_frozen_stage_controls_passed": true,
+  "CPU_negative_scope_archive_controls": 29,
+  "actual_stage_members": 5,
+  "masked_preflight_passed": true,
+  "per_command_seconds": 900,
+  "whole_seconds": 1800,
+  "CPU_limit_C": 100.0,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "no_model_inference": true,
+  "future_grant": false,
+  "performance_result_complete": true,
+  "actual_admission": {
+    "at": "2026-10-25T01:26:30.689480+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "6f1c5bdb359fceeb553eba626f0fb10ede9ecd8270be197e1444f7068429d9af",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 70586,
+    "supervisor_start_ticks": 29276039
+  },
+  "first_fixture_exit": 0,
+  "independent_review_pending": false,
+  "exact_CPU_replay_passed": true,
+  "retired_and_released": true,
+  "normal_default_changed": false,
+  "model_caller_added": false,
+  "terminal_verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 26,
+    "artifact_hashes_verified": 27,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "a2588923bfdd655a40482dfae465b9b234155ac79362354ecd2b672a46c77a37",
+    "release_sha256": "594136a684bb3d84b2773a8ca9a4779b22603186174186a83776f2669dfa55eb",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "release_at": "2026-10-25T01:27:22.184086+00:00",
+  "admission_read_only_checkpoint": {
+    "UTC": "2026-10-25T01:27:09Z",
+    "run": "lie-q2-half-fragment-20261025-r333",
+    "stage_directory_present": true,
+    "admission": {
+      "at": "2026-10-25T01:26:30.689480+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "6f1c5bdb359fceeb553eba626f0fb10ede9ecd8270be197e1444f7068429d9af",
+      "preflight_exits": {
+        "fixture": 0
+      },
+      "supervisor_pid": 70586,
+      "supervisor_start_ticks": 29276039
+    },
+    "supervisor_live": true,
+    "fixture_records": 55,
+    "array_gzip_bytes": 2038240371,
+    "kfd": [],
+    "fixture-exit.json": {
+      "actual_exit_code": 0
+    }
+  },
+  "terminal_external_verification": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "ports_free": {},
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-10-25T01:27:22.184086+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-half-fragment-20261025-r333",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-half-fragment-20261025-r333/release.json",
+      "receipt_sha256": "594136a684bb3d84b2773a8ca9a4779b22603186174186a83776f2669dfa55eb",
+      "strong_closure_sha256": "a2588923bfdd655a40482dfae465b9b234155ac79362354ecd2b672a46c77a37"
+    },
+    "release_sha256": "594136a684bb3d84b2773a8ca9a4779b22603186174186a83776f2669dfa55eb",
+    "scans": [
+      {
+        "groups": {
+          "70590": [],
+          "70606": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "70590": [],
+          "70606": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  }
+}

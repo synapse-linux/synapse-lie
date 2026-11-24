@@ -1,0 +1,1 @@
+{"label": "lie-ssm-group8-model8k-20261101-r701", "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

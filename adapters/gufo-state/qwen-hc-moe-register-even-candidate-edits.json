@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Shared ordinary PP2048 HC register-even delivery over the R325/R328 exact numerical body and R331/R332 model envelope. C17 owns exact override/context eligibility and borrowed spans; native phase/shape/context fallbacks and sticky enqueue are preserved. Bench/server use one owner.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          if (lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)) {",
+      "new": "#if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)\n          static const bool register_even_enabled = [] {\n#if defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED\n            constexpr bool qualified_default = true;\n#else\n            constexpr bool qualified_default = false;\n#endif\n            return lie_qwen_hc_moe_register_even_enabled(qualified_default,\n                std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\"));\n          }();\n          const bool register_even = register_even_scope && register_even_enabled &&\n              lie_qwen_hc_moe_register_even_shape(&b);\n          const bool enqueued = register_even\n              ? lie_hip_qwen_hc_moe_register_even(&b,c.rms_eps,stream_)\n              : lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_);\n#else\n          const bool enqueued = lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_);\n#endif\n          if (enqueued) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr,\n      lie_qwen_hqv_ticket* q8_view = nullptr) const;",
+      "new": "      const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr,\n      lie_qwen_hqv_ticket* q8_view = nullptr,\n      bool register_even_scope = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "void Executor::CombinePrepared(float* res, const float* gamma,\n                       std::uint32_t n_tokens, const DeviceMixer* next,\n                       lie_qwen_hc_inject_ticket* ticket,\n                       lie_qwen_hc_deferred_inject_ticket* deferred_ticket,\n                       lie_qwen_hqv_ticket* q8_view) const {",
+      "new": "void Executor::CombinePrepared(float* res, const float* gamma,\n                       std::uint32_t n_tokens, const DeviceMixer* next,\n                       lie_qwen_hc_inject_ticket* ticket,\n                       lie_qwen_hc_deferred_inject_ticket* deferred_ticket,\n                       lie_qwen_hqv_ticket* q8_view,\n                       bool register_even_scope) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        prepare_inject ? &deferred_inject : nullptr);",
+      "new": "        prepare_inject ? &deferred_inject : nullptr, nullptr,\n        prefill_phase && !session.mtp_enabled_ && !speculative &&\n        !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n        session.VisionLayout().PrefixLength()==0 &&\n        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_));"
+    }
+  ]
+}

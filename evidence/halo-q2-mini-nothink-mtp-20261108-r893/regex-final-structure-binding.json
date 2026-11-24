@@ -1,0 +1,19 @@
+{
+  "schema": "lie.finished-native-trajectory-binding.v1",
+  "passed": true,
+  "original_native_result_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+  "original_trajectory_sha256": "e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6",
+  "actual_completed_audit_sha256": "961caa288022842e984d28a8019bc3f52a3bf3c76eb8656f8edeed192761807d",
+  "actual_count_audit_sha256": "699f71383a87353a423a6bbe97900c41011b29a74bd74010341a193833335ca6",
+  "actual_warning_source_audit_sha256": "606edfa60ecf7b115499b54c02751d302a1332707ee9f942694360b1063f4164",
+  "unchanged_count_auditor_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "agent_steps": 512,
+  "consecutive_identical_roundtrips": 473,
+  "empty_action_lists": 505,
+  "literal_parser_warning_occurrences": 506,
+  "raw_wire_messages_observed": false,
+  "new_model_request": false,
+  "harness_modified": false,
+  "primary_cause_proven": false,
+  "initial_observer_failure_preserved": true
+}

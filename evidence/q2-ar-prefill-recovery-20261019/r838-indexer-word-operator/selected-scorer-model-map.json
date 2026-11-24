@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "model_inventory_sha256": "05fd7abde455203bf424da83befcfdff10dfe53907ea9743bfc14337ee3f74cc",
+  "selected_scorer_complete_image_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+  "qualified_model_products_with_same_image": {
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-candidate-bench/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-candidate-captured/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-candidate-server/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-control-bench/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-control-captured/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    },
+    "lie-q8-compatible-model-build-20261106-r821/independent-images-control-server/co10.hsaco": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    }
+  },
+  "current_checkout_build_policy_source_sha256": "2d385b74c3ed2bb0bd67cdb07f3e78aa282fe28aa1c15dca81a17ff4b0ba3f4a",
+  "current_checkout_also_contains_reuse8": true,
+  "static_binary_images_are_not_runtime_launch_proof": true,
+  "integration_requirement": "Use actual selected-four R757/R821 baseline;do not substitute the available eight-query source policy. C17 must select word mark only in separately measured ordinary-prefill context scope;decode/MTP remain native. Original-model gate remains open.",
+  "GPU_work_started": false,
+  "model_default_changed": false,
+  "future_grant": false
+}

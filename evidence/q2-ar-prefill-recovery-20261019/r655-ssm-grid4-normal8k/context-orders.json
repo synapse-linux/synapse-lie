@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "source_review_sha256": "512105e476166f538b3c445eb96e914a0bbc134fbe668e50bcc6e229697f235e",
+  "rows": [
+    {
+      "context": 2048,
+      "AB": {
+        "PP_control_ns": 1198983329,
+        "PP_candidate_ns": 1197243783,
+        "PP_delta_percent": 0.1452958891664589,
+        "PP_sign": 1,
+        "AR_control_ns": 4605613527,
+        "AR_candidate_ns": 4615681676,
+        "AR_delta_percent": -0.21812918885526714,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1196981877,
+        "PP_candidate_ns": 1201006432,
+        "PP_delta_percent": -0.3350985384231481,
+        "PP_sign": -1,
+        "AR_control_ns": 4616501716,
+        "AR_candidate_ns": 4610187629,
+        "AR_delta_percent": 0.1369594365375015,
+        "AR_sign": 1
+      }
+    },
+    {
+      "context": 4096,
+      "AB": {
+        "PP_control_ns": 1278362549,
+        "PP_candidate_ns": 1275150984,
+        "PP_delta_percent": 0.2518576262965892,
+        "PP_sign": 1,
+        "AR_control_ns": 4607117038,
+        "AR_candidate_ns": 4611748264,
+        "AR_delta_percent": -0.10042235037311222,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1276488493,
+        "PP_candidate_ns": 1274215036,
+        "PP_delta_percent": 0.17842019877090823,
+        "PP_sign": 1,
+        "AR_control_ns": 4612590748,
+        "AR_candidate_ns": 4613566007,
+        "AR_delta_percent": -0.021138941082023625,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 6144,
+      "AB": {
+        "PP_control_ns": 1300478732,
+        "PP_candidate_ns": 1297856812,
+        "PP_delta_percent": 0.20201920394897924,
+        "PP_sign": 1,
+        "AR_control_ns": 4609175893,
+        "AR_candidate_ns": 4606557993,
+        "AR_delta_percent": 0.0568298500524272,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1299392217,
+        "PP_candidate_ns": 1295565640,
+        "PP_delta_percent": 0.29535956202111074,
+        "PP_sign": 1,
+        "AR_control_ns": 4610880263,
+        "AR_candidate_ns": 4613524982,
+        "AR_delta_percent": -0.05732534255950844,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 8192,
+      "AB": {
+        "PP_control_ns": 1301060957,
+        "PP_candidate_ns": 1298068317,
+        "PP_delta_percent": 0.23054564700541874,
+        "PP_sign": 1,
+        "AR_control_ns": 4606947670,
+        "AR_candidate_ns": 4609961902,
+        "AR_delta_percent": -0.06538518243919318,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1300022139,
+        "PP_candidate_ns": 1299629425,
+        "PP_delta_percent": 0.030217382928214326,
+        "PP_sign": 1,
+        "AR_control_ns": 4615600444,
+        "AR_candidate_ns": 4610935801,
+        "AR_delta_percent": 0.1011647787199369,
+        "AR_sign": 1
+      }
+    }
+  ],
+  "PP_sign_counts": {
+    "both_positive": 3,
+    "both_negative": 0,
+    "opposed": 1,
+    "includes_tie": 0
+  },
+  "AR_sign_counts": {
+    "both_positive": 0,
+    "both_negative": 1,
+    "opposed": 3,
+    "includes_tie": 0
+  },
+  "pure_math_helper": "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/context-orders.py",
+  "pure_math_helper_sha256": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
+  "historical_timings_used": false
+}

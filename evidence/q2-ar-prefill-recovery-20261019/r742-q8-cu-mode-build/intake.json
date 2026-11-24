@@ -1,0 +1,66 @@
+{
+  "schema": "lie.kernel-specialization-intake.v1",
+  "experiment": "R742",
+  "axis": "CU versus WGP execution mode only",
+  "source_commit": "006fc5cdae00acfb7782d6d8561b489b5a7aaa6f",
+  "actual_selected_cost": {
+    "arm": "ON",
+    "phase": "decode",
+    "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+    "short_name": "mul_mat_vec_q8_k_cooperative",
+    "family": "Q8 and small dense projection",
+    "calls": "48",
+    "calls_per_unit": "48.0",
+    "ms_per_unit": "8.849573",
+    "share_percent": "23.794466441421232",
+    "mean_us": "184.36610416666664",
+    "p95_us": "196.395"
+  },
+  "current_trace_reused": true,
+  "phase": "ordinary AR singleton",
+  "target": "gfx1151 wave32",
+  "reached_shapes": [
+    {
+      "m": 16384,
+      "k": 2560,
+      "calls": 36,
+      "weight_bytes": 44564480
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "calls": 12,
+      "weight_bytes": 36208640
+    }
+  ],
+  "total_logical_weight_bytes_per_step": 2038824960,
+  "input_bytes_per_call": 2880,
+  "physical_DRAM_bytes_measured": false,
+  "bandwidth_ceiling_known": false,
+  "rationale": "Keep native two-wave block and canonical arithmetic. Compare compiler CU-mode placement against selected WGP mode;no changed row map,transport,format or precision.",
+  "existing_negative": "R741 two-row/one-wave correct but 5.837/6.330 percent slower,all24pairs negative;not retried",
+  "source_body": "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+  "source_body_sha256": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+  "candidate": "tools/qualification/q8-cu-mode-probe.hip",
+  "runtime_caller": "lie_qualify_q8_cu_mode via actual shared qualification client",
+  "model_caller": false,
+  "upstream_provenance": "Canonical native Gufo/ggml adaptation and MIT notice retained;execution-mode instance first-party",
+  "compiler_flag": "-mcumode",
+  "compiler_reference": "https://llvm.org/docs/AMDGPUUsage.html#target-features",
+  "clang_macro_reference": "https://clang.llvm.org/docs/AMDGPUSupport.html",
+  "host_setting_change": false,
+  "driver_clock_fan_tuning": false,
+  "correctness_class": "exact-to-parent",
+  "static_gate": [
+    "native selected complete image exact",
+    "candidate one function CU_mode0 vs WGP_mode1",
+    "same64threads/2560LDS/3explicitpointerABI",
+    "zero scratch/spills",
+    "unchanged original body and rounding helper"
+  ],
+  "required_GPU_gate": "Same complete103outputpairs/76FP64/guards/changed-input graphs/loaded images before all timing samples",
+  "GPU_work_started": false,
+  "model_optimization_accepted": false,
+  "default_changed": false,
+  "future_grant": false
+}

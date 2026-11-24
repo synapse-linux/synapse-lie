@@ -1,0 +1,50 @@
+{
+  "passed": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-amdgpu-function-isa.py"
+      ],
+      "actual_exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls/01.log",
+      "log_sha256": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-generic-cu-images.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r784-attention-uniform-keys-normal-build-r3/local-audit-images-captured/co02.hsaco"
+      ],
+      "actual_exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls/02.log",
+      "log_sha256": "6a5369de1acff3ea08e7931b16f48f9bf906eda64ea7baf9ad7e66aacdd7272b"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-native-vector-custody.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json"
+      ],
+      "actual_exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls/03.log",
+      "log_sha256": "becf338ad05b479ffc5e74961528c22262a9c4be218e7c3fc1c0f46ccbb40b3f"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-generic-cu-compile.py"
+      ],
+      "actual_exit_code": 2,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls/04.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "GPU_used": false,
+  "new_HIP_compile": false,
+  "actual_CMake_or_CTest_execution": false
+}

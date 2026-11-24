@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 #include "lie/hip_qwen_recurrent.h"
 #include "recurrent.hpp"
+#include <cstdlib>
+#include <cstring>
 using namespace lie::qwen_hip::recurrent;
 namespace {
 static dim3 grid(const lie_qwen_recurrent_step &s) { return dim3(s.grid.x, s.grid.y, s.grid.z); }
@@ -81,11 +83,33 @@ extern "C" bool lie_hip_qwen_gdn_restore(float *state, lie_qwen_rollback_rows sn
 extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, uint32_t kh,
                                  uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
                                  bool convolved, void *queue) {
+    // Diagnostic comparison only. The C17 plan owns eligibility/fallback;
+    // the qualified default stays at four tokens until performance admission.
+    static const uint32_t window = [] {
+        const char *requested = std::getenv("LIE_QWEN_GDN_WINDOW8");
+        return requested && std::strcmp(requested, "1") == 0 ? 8u : 4u;
+    }();
+    return lie_hip_qwen_gdn_window(b, rows, kh, vh, dim, kernel, row_split,
+                                    convolved, window, queue);
+}
+template<bool fused_half>
+static bool gdn_window_owned(const lie_qwen_gdn_bindings *b, uint32_t rows,
+    uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
+    bool convolved, uint32_t window, void *queue) {
     lie_qwen_recurrent_plan p{};
-    if (!b || !lie_qwen_gdn_plan(rows, kh, vh, dim, kernel, row_split, convolved,
-                                 b->state_snapshots.rows[0] != nullptr,
-                                 b->conv_snapshots.rows[0] != nullptr, &p))
-        return false;
+    if (!b) return false;
+    if constexpr (fused_half) {
+        if (!lie_qwen_gdn_fused_half_plan(rows,kh,vh,dim,kernel,row_split,convolved,
+                b->state_snapshots.rows[0] != nullptr,
+                b->conv_snapshots.rows[0] != nullptr,b->out_half && !b->out_q8,&p))
+            return false;
+        if (reinterpret_cast<std::uintptr_t>(b->conv_scratch) % 16 ||
+            reinterpret_cast<std::uintptr_t>(b->state) % 16 ||
+            reinterpret_cast<std::uintptr_t>(b->out_half) % 2)
+            return false;
+    } else if (!lie_qwen_gdn_delivery_plan(rows,kh,vh,dim,kernel,row_split,convolved,
+                b->state_snapshots.rows[0] != nullptr,
+                b->conv_snapshots.rows[0] != nullptr,window,&p)) return false;
     if ((!convolved && !b->conv_w) || !lie_qwen_gdn_bindings_valid(b, rows, p.channels, vh))
         return false;
     auto stream = static_cast<hipStream_t>(queue);
@@ -131,8 +155,13 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
                                vh);
             break;
         case LIE_QWEN_RECURRENT_ROW_SPLIT:
-            hipLaunchKernelGGL(GdnRowSplitKernel, grid(s), dim3(s.grid.threads), 0, stream,
-                               b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            if (p.delivery_window == 8) {
+                hipLaunchKernelGGL((GdnRowSplitKernel<8>), grid(s), dim3(s.grid.threads), 0,
+                    stream, b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            } else {
+                hipLaunchKernelGGL((GdnRowSplitKernel<4>), grid(s), dim3(s.grid.threads), 0,
+                    stream, b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            }
             break;
         case LIE_QWEN_RECURRENT_PREP:
             hipLaunchKernelGGL(GdnPrepKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
@@ -144,6 +173,13 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
                                b->conv_scratch, b->qn, b->kn, b->alpha_beta, b->a, b->dt, b->state,
                                b->raw, b->state_snapshots, rows, kh, vh, nullptr, 0);
             break;
+#if defined(LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC) && LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC
+        case LIE_QWEN_RECURRENT_FUSED_HALF:
+            hipLaunchKernelGGL((GdnFullHeadHalfKernel<4>),grid(s),dim3(s.grid.threads),0,
+                stream,b->conv_scratch,b->qn,b->kn,b->state,b->z,b->z_stride,
+                b->norm_w,static_cast<__half*>(b->out_half),b->eps,rows,kh,vh);
+            break;
+#endif
         case LIE_QWEN_RECURRENT_EPILOGUE:
             hipLaunchKernelGGL(GdnEpilogueKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
                                b->raw, b->z, b->z_stride, b->norm_w, b->out, b->out_q8,
@@ -156,6 +192,18 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
     }
     return true;
 }
+extern "C" bool lie_hip_qwen_gdn_window(const lie_qwen_gdn_bindings *b,uint32_t rows,
+    uint32_t kh,uint32_t vh,uint32_t dim,uint32_t kernel,bool row_split,
+    bool convolved,uint32_t window,void *queue) {
+    return gdn_window_owned<false>(b,rows,kh,vh,dim,kernel,row_split,convolved,window,queue);
+}
+#if defined(LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC) && LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC
+extern "C" bool lie_hip_qwen_gdn_fused_half(const lie_qwen_gdn_bindings *b,uint32_t rows,
+    uint32_t kh,uint32_t vh,uint32_t dim,uint32_t kernel,bool row_split,
+    bool convolved,void *queue) {
+    return gdn_window_owned<true>(b,rows,kh,vh,dim,kernel,row_split,convolved,4,queue);
+}
+#endif
 extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                                        uint32_t max_tokens, uint32_t active,
                                        const lie_qwen_gdn_batch_parameters *b, void *queue) {

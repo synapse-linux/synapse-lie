@@ -1,0 +1,21 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group-review.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group-review.py",
+      "--wave-staging",
+      "--candidate-stem",
+      "WmmaQkTaggedAttentionKernel"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-hint-normal-model-gates.py", line 175, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-hint-normal-model-gates.py", line 85, in main
+    positive = host(normal)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-hint-normal-model-gates.py", line 59, in host
+    return g.host_events(events, mtp=mtp,
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        expected_identity=expected_identity or g.one(events, 'identity'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expected_physical_ids=expected_ids, expected_input_sha256=input_sha)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-hint-normal-model-gates.py", line 177, in host_events
+    checked_plan(ready, dispatched=False, mtp=mtp)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-hint-normal-model-gates.py", line 49, in checked_plan
+    require(value.get('launch_verified') is False and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            value.get('scope') == 'admitted-selection-and-host-dispatch' and
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            value.get('provider') == 'qwen-dense', 'Host plan scope changed')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-hint-normal-model-gates.py", line 27, in require
+    raise ValueError(message)
+ValueError: Host plan scope changed

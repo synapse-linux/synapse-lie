@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT EXISTS "${REPOSITORY}/.deps/gufo-f783fedb")
+  message(STATUS "SKIP optional pinned provider source; NOT-INFERENCE")
+  return()
+endif()
+include("${REPOSITORY}/cmake/provider/Source.cmake")
+set(LIE_QWEN_Q2_OPTIMIZED ON)
+# Current selected executor composition, irrespective of runtime MTP being off.
+set(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE ON)
+set(LIE_QWEN_MTP_NATIVE_CANDIDATE ON)
+set(LIE_QWEN_MTP_GROUPED_GATE_CANDIDATE ON)
+set(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE ON)
+if(Q2_FIXED_CONFLICT_CHILD)
+  set(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC ON)
+  set(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC ON)
+  lie_variant_files(ON ON conflict ignored)
+  message(FATAL_ERROR "Conflicting Q2 diagnostic axes were accepted")
+endif()
+set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+set(header src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
+set(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OFF)
+set(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OFF)
+lie_variant_files(ON ON selected normal)
+string(JSON normal_header GET "${normal}" "${header}")
+if(Q2_MODEL_ENTRY STREQUAL "fixed_surface")
+  set(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC ON)
+  set(capability FIXED_SURFACE)
+elseif(Q2_MODEL_ENTRY STREQUAL "live_act")
+  set(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC ON)
+  set(capability LIVE_ACT)
+else()
+  message(FATAL_ERROR "Unknown private Q2 entry")
+endif()
+lie_variant_files(ON ON selected changed)
+string(JSON code GET "${changed}" "${executor}")
+string(JSON declaration GET "${changed}" "${header}")
+if(NOT declaration STREQUAL normal_header)
+  message(FATAL_ERROR "Private Q2 entry must not change shared session signatures")
+endif()
+foreach(fragment "lie_qwen_routed_${Q2_MODEL_ENTRY}_eligible("
+    "&request, n_tokens, iq2_scope && iq2_scope->ordinary_prefill)"
+    "std::getenv(\"LIE_DIAG_Q2_${capability}\")"
+    "return value && std::strcmp(value, \"1\") == 0;"
+    "return lie_hip_qwen_routed_${Q2_MODEL_ENTRY}(&request, &binding, stream_);"
+    "binding.output_half = reinterpret_cast<__half*>(s_.down_e);"
+    "binding.rows_in = s_.rows_slot;" "binding.rows_out = s_.rows_slot;"
+    "? compact_down()" "return RoutedQ2ScaledHalfGemm("
+    "prefill_phase && !session.mtp_enabled_ && !speculative &&"
+    "!session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&"
+    "session.VisionLayout().PrefixLength()==0 &&")
+  string(FIND "${code}" "${fragment}" found)
+  if(found LESS 0)
+    message(FATAL_ERROR "Q2 shared current caller lost ${fragment}")
+  endif()
+endforeach()
+if(DEFINED OUTPUT_EXECUTOR)
+  file(WRITE "${OUTPUT_EXECUTOR}" "${code}")
+  file(WRITE "${OUTPUT_HEADER}" "${declaration}")
+endif()
+string(JSON normal_code GET "${normal}" "${executor}")
+if(normal_code MATCHES "compact_down\\(\\)|LIE_DIAG_Q2_(LIVE_ACT|FIXED_SURFACE)")
+  message(FATAL_ERROR "Normal composition acquired a private Q2 entry")
+endif()
+set(LIE_QWEN_Q2_OPTIMIZED OFF)
+lie_variant_files(ON ON format format_changed)
+string(JSON format_code GET "${format_changed}" "${executor}")
+if(format_code MATCHES "compact_down\\(\\)|LIE_DIAG_Q2_(LIVE_ACT|FIXED_SURFACE)")
+  message(FATAL_ERROR "Format-only composition acquired a private Q2 entry")
+endif()
+execute_process(COMMAND "${CMAKE_COMMAND}" "-DREPOSITORY=${REPOSITORY}"
+  -DQ2_FIXED_CONFLICT_CHILD=ON -P "${CMAKE_CURRENT_LIST_FILE}"
+  RESULT_VARIABLE conflict_exit OUTPUT_VARIABLE conflict_stdout ERROR_VARIABLE conflict_stderr)
+if(NOT conflict_exit EQUAL 1 OR NOT conflict_stderr MATCHES "Q2 model diagnostics must select one numerical axis")
+  message(FATAL_ERROR "Q2 conflicting-axis refusal failed: ${conflict_exit}: ${conflict_stderr}")
+endif()
+message(STATUS "Q2 ${Q2_MODEL_ENTRY} current immutable-scope/signature/fallback/conflict contract PASS; NOT-INFERENCE")

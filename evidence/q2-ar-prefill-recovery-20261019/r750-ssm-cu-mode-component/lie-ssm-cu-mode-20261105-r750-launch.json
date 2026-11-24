@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279",
+  "runner_source_sha256": "c8b8f865a476477e6d0a5c24827bf9c0bf28dcf9b4a0e57ca6cd70ece05b5438",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/lie-ssm-cu-mode-20261105-r750-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

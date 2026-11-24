@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "scope": "mini-headless-paired-stop-20261119-r1245",
+      "frontier": "earlier",
+      "prompt": 15756,
+      "generated_prefix": 251,
+      "target_sha256": "dbb01d19eb9a38ccc7b67063f826e5fd2870fb9ba947065ee978a5f10d885d4d",
+      "gpu_baseline_draw": 248046,
+      "baseline_stop_probability": 0.7201884198390042,
+      "guarded_draw": 198,
+      "guarded_draw_probability": 1.0,
+      "guarded_support_after_sampling": 1,
+      "guarded_stop_probability": 0,
+      "forbidden_MTP_stop_proposals_rejected": 2
+    },
+    {
+      "scope": "mini-headless-paired-stop-20261119-r1245",
+      "frontier": "terminal",
+      "prompt": 15756,
+      "generated_prefix": 278,
+      "target_sha256": "1089e148b219b6006a326624229cba3e120e106de795ee7ec8fd1b506e3d1208",
+      "gpu_baseline_draw": 248046,
+      "baseline_stop_probability": 1.0,
+      "guarded_draw": 198,
+      "guarded_draw_probability": 1.0,
+      "guarded_support_after_sampling": 1,
+      "guarded_stop_probability": 0,
+      "forbidden_MTP_stop_proposals_rejected": 2
+    },
+    {
+      "scope": "mini-headless-fresh-reference-20261115-r1110",
+      "frontier": "lie-headless-empty-no-penalty",
+      "prompt": 5517,
+      "generated_prefix": 31,
+      "target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "gpu_baseline_draw": 248046,
+      "baseline_stop_probability": 0.8611929164760227,
+      "guarded_draw": 198,
+      "guarded_draw_probability": 1.0,
+      "guarded_support_after_sampling": 1,
+      "guarded_stop_probability": 0,
+      "forbidden_MTP_stop_proposals_rejected": 2
+    },
+    {
+      "scope": "mini-headless-fresh-reference-20261115-r1110",
+      "frontier": "lie-headless-object-no-penalty",
+      "prompt": 7967,
+      "generated_prefix": 981,
+      "target_sha256": "0a815cec1684ce4657e652e4aa15d4bfea9abee39ea82024f20a366e7b0d8bd5",
+      "gpu_baseline_draw": 248046,
+      "baseline_stop_probability": 0.8214383613826926,
+      "guarded_draw": 198,
+      "guarded_draw_probability": 1.0,
+      "guarded_support_after_sampling": 1,
+      "guarded_stop_probability": 0,
+      "forbidden_MTP_stop_proposals_rejected": 2
+    },
+    {
+      "scope": "mini-headless-fresh-reference-20261115-r1110",
+      "frontier": "lie-headless-nested-whitespace",
+      "prompt": 6128,
+      "generated_prefix": 346,
+      "target_sha256": "9280d1d981a70d3ef70c4f17d1134742e7ffb2985b16ad50ef8b6a86833b747b",
+      "gpu_baseline_draw": 406,
+      "baseline_stop_probability": 0.14015352963519923,
+      "guarded_draw": 406,
+      "guarded_draw_probability": 1.0,
+      "guarded_support_after_sampling": 1,
+      "guarded_stop_probability": 0,
+      "forbidden_MTP_stop_proposals_rejected": 2
+    }
+  ],
+  "original_trial_rng_recovered": false,
+  "new_model_generations": 0,
+  "new_scored_tasks": 0,
+  "description": "CPU replay with the original physical histories, five saved GPU target rows, the production JSON object grammar and medium DRY 1/8/64 sampling.",
+  "reproduce": "python3 -B tools/qualification/audit_mini_reasoning_frontiers.py --headless",
+  "text_mode_matches_prior_three_row_report": true,
+  "historical_task": {
+    "scope": "halo-q2-mini-length8-full-20261114-r1094",
+    "receipt_sha256": "96e77083c982770c6053e4a0f4f0ef3ca9a97d552e67dbf37d408a19a121fccf",
+    "task_checksum": "2780a403d561b00752bb52c27a6150bafc35b126d96a716af20d696fca8b55a2",
+    "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+    "native_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "groups": {
+      "accepted": {
+        "output_tokens": 54233,
+        "reasoning_tokens": 35910,
+        "prefill_ns": 125218425448,
+        "decode_ns": 1527818921239,
+        "turns": 106
+      },
+      "EMPTY_FINAL": {
+        "output_tokens": 31,
+        "reasoning_tokens": 31,
+        "prefill_ns": 1222910550,
+        "decode_ns": 1323236835,
+        "turns": 1
+      },
+      "NO_JSON_OBJECT": {
+        "output_tokens": 15003,
+        "reasoning_tokens": 10558,
+        "prefill_ns": 34956418471,
+        "decode_ns": 429671017310,
+        "turns": 27
+      },
+      "INVALID_JSON": {
+        "output_tokens": 638,
+        "reasoning_tokens": 408,
+        "prefill_ns": 1605256472,
+        "decode_ns": 19440090199,
+        "turns": 1
+      }
+    },
+    "accepted_parser_warnings": 19,
+    "empty_wait_calls": 31,
+    "rejected_core_seconds": 488.21892983699996
+  },
+  "limitations": "The first draw is reconstructed at seed 42. It does not recover the original HTTP trial RNG or predict verifier reward. Rejected-turn core seconds exclude Harbor, terminal and service overhead."
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.attention-fixed-surface-model-preparation.v1",
+  "passed": true,
+  "source_commit_before_work": "98a7cfa90",
+  "source_hashes_authoritative": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "normal_default_changed": false,
+  "selected_normal_build": "build/hc-fixed-surface-normal-r467",
+  "cpu_tests_passed": 5,
+  "C17_policy_cases_per_mode": 2611,
+  "executable_enqueue_cases": 240,
+  "ASan_UBSan_LSan_passed": true,
+  "leak_detection_enabled": true,
+  "CPU_only": true,
+  "C17_old_function_bodies_exact": 6,
+  "native_host_bodies_exact": 11,
+  "complete_device_functions_exact_R479": 24,
+  "complete_device_metadata_exact": true,
+  "other_images_unchanged": 35,
+  "shared_family": {
+    "bench": {
+      "path": "build/attention-fixed-surface-model-r480/synapse-lie-bench",
+      "sha256": "344d76e7fc729c848cb58c60cdc0929be8fb459987a3110fda475e9ed5703501"
+    },
+    "server": {
+      "path": "build/attention-fixed-surface-model-r480/synapse-lie-server",
+      "sha256": "86c7ef1ad539208206410a2f33fdefd90b5ce70451f4a80a6a1f77d0d6800312"
+    },
+    "captured": {
+      "path": "build/attention-fixed-surface-model-r480/synapse-lie-bench-captured",
+      "sha256": "11918566e2167aa7b50c9591768f7c3619305a582471e7606817a3b9129f5595"
+    }
+  },
+  "hip_fatbin_sha256": "883a3920d4f0968244511a707c0c27bd98add06cc073cd8ed107f0d12ba38ca5",
+  "candidate_image_sha256": "3927a1e47866524b4b8c11d6e6e1924431b340c53c41af3717fd4e581a5562b3",
+  "actual_static_host_call_chain_verified": true,
+  "actual_runtime_GPU_dispatch_verified": false,
+  "build_receipt_sha256": "635ee878b44526d259a86b6f389ee96015ded4031f12272028b9b8b872d4be37",
+  "CPU_test_receipt_sha256": "1d3d682a8d3e1c00863431a5896809b324fcaa2dab0ec7a6809a5a2c8d8989c2",
+  "build_thermal_receipt_sha256": "d36d0549466509868f5a7ebd56a287dce4d63bfef2d261f1c178130342695f56",
+  "selection": {
+    "ordinary_prefill": true,
+    "exact_rows": 2048,
+    "other_phases_rows_targets_native": true,
+    "private_default_OFF": true
+  },
+  "original_formats_preserved": true,
+  "new_precision_narrowing": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "source_sha256": {
+    "include/lie/qwen_attention.h": "b5f8356e9843c6933e1b75e3481f16df952bca2adfa2239f291b594e9a63e026",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "include/lie/hip_qwen_f16_projection.h": "db7bc53f784e7aef988b06ff1a1fb3a764dfea1b1cae4c67041e58ff152e5076",
+    "kernels/hip/qwen_flash/attention_fixed_surface.hip": "f1b283cf9af08bcee029148c1075da3bd25a99314fc114bb0f582ec44590b7cc",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+    "adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json": "97a7986b0f48bd901581be263c0c2508931d6760859e0f199b1eff72dc07c5e7",
+    "cmake/provider/Source.cmake": "af42cc79c45829ac2b19f9981676859da4708bea74b91543ba5330bd9e998e83",
+    "cmake/provider/Build.cmake": "1321f28be559b852fe084273ab8bb58ec8a7a3142e25aa36c929318509e37e6c",
+    "cmake/gufo-runtime/CMakeLists.txt": "ba77a656ca2cf8123d04a2fc11745ae927ba9c473fc6277ebbcf0d2506e90410",
+    "cmake/qwen-matrix.cmake": "2dd788f1802b64f3aef2aa2342d023c0454d8eaac025e19f868c5273bc796e05",
+    "tests/test_qwen_attention_fixed_surface.c": "96e9b3608c42e368c8b36274308254f5cd1f7acf30aad7a661cd340245163ee1",
+    "tests/test_qwen_attention_fixed_enqueue.cpp": "a3a3da845e06abdcc234d54647dc8b7afdea4293c73293f9f4f3b07559e68fde",
+    "tests/qwen_attention_fixed_surface_recipe.cmake": "2c11ac2dd4ba753cf3b1db64d4ff2ced24fee82b0aeda6b4c61c78773f962ce3",
+    "tests/qwen_attention_fixed_surface_selection.cmake": "50784a0aaa74143a873672e9a6c7ebde059bcd678ac41557a288c336b80d3c82",
+    "tests/qwen_attention_fixed_surface_build_contract.cmake": "db2523a4956fdd2978ee0635f5acf443a64eb0a413fbffd686d65f9ef5ca31da",
+    "tools/qualification/attention_fixed_surface_selection/CMakeLists.txt": "a571000611eaa7504eb09ee10f18dffb7c878c99f0710562cad3d2584436692a",
+    "third_party/gufo/qwen-attention-fixed-surface.json": "fce3acbdd5672b38fe96ad0003c837efb0536fa53b0d10cfef4cf0294825ec21",
+    "docs/QWEN-ATTENTION-FIXED-CONTRACT.md": "3568690231563e69de0be872dfe753ce1428795ba71558cacd71580381e657b7"
+  },
+  "remaining": [
+    "Fresh canonical same-binary OFF/ON C1 AR/noMTP corpus-walk through8K with PP2048/chunk2048/TG128 and warmup/ABBA",
+    "Separate actual loaded-image/symbol/12calls-per-chunk/geometry/closed-timing-ledger traces",
+    "Independent result replay, retirement/release/external checks, then normal selection decision"
+  ]
+}

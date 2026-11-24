@@ -1,0 +1,12 @@
+{
+  "schema": "lie.original-unified-session-terminal.v1",
+  "session_id": 84325,
+  "actual_exit_code": 0,
+  "controller_pid": 4134682,
+  "controller_start_ticks": 27916156,
+  "controller_source_sha256": "f14a054f7feaa1167eb3551fd04544deaf1e79dabcb7ba916f7c55263a846b72",
+  "source": "Terminal result of write_stdin on the original session; not a restarted controller.",
+  "model_inference": false,
+  "numerical_compilation": false,
+  "future_grant": false
+}

@@ -1,0 +1,160 @@
+{
+  "task": "build-cython-ext",
+  "source_scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "source_strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+  "plan_sha256": "304c4cb01cfd428c3401c96098ed104fb0130fc743439a83f80dd43d5e1d91c6",
+  "model": "Original Qwen Q2",
+  "runtime": "ROCm 10",
+  "context": 262144,
+  "source_job": 11,
+  "original_prompt_tokens": 15712,
+  "original_output_tokens": 246432,
+  "first_forced_offset": 245917,
+  "answer_reserve": 512,
+  "forced_history_tokens": 64,
+  "original_core_decode_seconds": 5395.237901234,
+  "native_retry": {
+    "job": 12,
+    "witness_sha256": "c125d0c660ea49ae56fea13e0f88382f7982c668642d1c0f99329d812c05ad2e",
+    "trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57",
+    "output_tokens": 693,
+    "sampled_tokens_after_separator": 630,
+    "after_separator_limit": 512,
+    "limited_parser_accepted": false,
+    "complete_native_command_count": 1,
+    "core_decode_seconds": 16.996266132
+  },
+  "native_close_format": [
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "requests": 401,
+      "counts": {
+        "exact_three_ids_after_reasoning": 384,
+        "immediate_close": 13,
+        "no_close": 2,
+        "other_ids_after_reasoning": 2,
+        "two_newline_token_after_close": 398
+      }
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "requests": 547,
+      "counts": {
+        "exact_three_ids_after_reasoning": 507,
+        "immediate_close": 26,
+        "no_close": 14,
+        "two_newline_token_after_close": 533
+      }
+    }
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "action": "continue",
+      "available_tokens": 515,
+      "new_tokens": 515,
+      "natural_stop": false,
+      "reasoning_open": true,
+      "model_visible_bytes": 0,
+      "model_visible_nonblank": false,
+      "native_parser_accepted": false,
+      "parser_warning": null,
+      "task_complete_claim": null,
+      "commands": 0,
+      "command_inputs_match_original_retry": null,
+      "observed_action_kinds": [],
+      "command_sha256": [],
+      "continuation_i32_sha256": "cede46d6d3f1d98adcc64d8df0e92a4a2319248556c0af3e5a29babb679fad67",
+      "initial_logits_sha256": "cc4033dca8cb2ca5f92bf45f662f64f255df4e66abee63a468e32170fcf0b4f3",
+      "process_wall_seconds": 243.8187116189947
+    },
+    {
+      "seed": 42,
+      "action": "close",
+      "available_tokens": 512,
+      "new_tokens": 127,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "model_visible_bytes": 480,
+      "model_visible_nonblank": true,
+      "native_parser_accepted": true,
+      "parser_warning": false,
+      "task_complete_claim": false,
+      "commands": 1,
+      "command_inputs_match_original_retry": false,
+      "observed_action_kinds": [
+        "print_status_marker"
+      ],
+      "command_sha256": [
+        "1a63a16e41764bd5bb9a1976797c12b351e4ff04d9d2ce1bf55e71542fde78e8"
+      ],
+      "continuation_i32_sha256": "22b27ce545293ddc6975b24993f22c178bdca794f9dcb9b31577fa2697e6cfea",
+      "initial_logits_sha256": "eadf992f53a6c3b82e4794fdfa69f5c0b726b6480e1e6b613082b1bef8779afa",
+      "process_wall_seconds": 243.88796760900004
+    },
+    {
+      "seed": 19,
+      "action": "close",
+      "available_tokens": 512,
+      "new_tokens": 281,
+      "natural_stop": true,
+      "reasoning_open": false,
+      "model_visible_bytes": 983,
+      "model_visible_nonblank": true,
+      "native_parser_accepted": true,
+      "parser_warning": true,
+      "task_complete_claim": false,
+      "commands": 4,
+      "command_inputs_match_original_retry": false,
+      "observed_action_kinds": [
+        "interrupt",
+        "interrupt",
+        "send_newline",
+        "print_marker_and_working_directory"
+      ],
+      "command_sha256": [
+        "30d3e9af3ab00e533d788ce378b561f072c43bd0bfce647ec381d36ce603f4cc",
+        "30d3e9af3ab00e533d788ce378b561f072c43bd0bfce647ec381d36ce603f4cc",
+        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "457a108b2a94086cccbd956d29089e34855d5155b25de0b89372e44dbb24e66b"
+      ],
+      "continuation_i32_sha256": "76ea8b754cf89af414c73ca2cc7c370246f7adc5f134f5bcddbf3d411956a9cb",
+      "initial_logits_sha256": "eadf992f53a6c3b82e4794fdfa69f5c0b726b6480e1e6b613082b1bef8779afa",
+      "process_wall_seconds": 250.1723145089927
+    },
+    {
+      "seed": 19,
+      "action": "continue",
+      "available_tokens": 515,
+      "new_tokens": 515,
+      "natural_stop": false,
+      "reasoning_open": true,
+      "model_visible_bytes": 0,
+      "model_visible_nonblank": false,
+      "native_parser_accepted": false,
+      "parser_warning": null,
+      "task_complete_claim": null,
+      "commands": 0,
+      "command_inputs_match_original_retry": null,
+      "observed_action_kinds": [],
+      "command_sha256": [],
+      "continuation_i32_sha256": "cede46d6d3f1d98adcc64d8df0e92a4a2319248556c0af3e5a29babb679fad67",
+      "initial_logits_sha256": "cc4033dca8cb2ca5f92bf45f662f64f255df4e66abee63a468e32170fcf0b4f3",
+      "process_wall_seconds": 248.3950138759974
+    }
+  ],
+  "closure": {
+    "strong_sha256": "f801bd474fa7588944d8cc1b2c3bb9c254f210d98f2bd67b8af93a86df950995",
+    "release_sha256": "4b6779762054c18fac84990caf412f51c1af778f5453f7a926f132884fcfed4f",
+    "released_at": "2026-11-21T22:01:14.301049+00:00",
+    "hashes": 58,
+    "review_sha256": "748df11e17456ccdbba986a28c5039d50b4fd81a77a76af0bdf66f701886ea09",
+    "empty_external_scans": 2
+  },
+  "local_review_matches_remote": true,
+  "scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "limitations": "Exact original token IDs with earlier reasoning cold-prefilled. The original used a warm 12,288-token prefix and provider entropy. Each wall time includes process setup, cold prefill and the sampled continuation. The observed native retry used a different prompt."
+}

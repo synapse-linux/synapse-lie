@@ -1,0 +1,12 @@
+{
+  "reference_source_sha256": "7860e2b10123d509f5f20b44a3d18bbc391867ba36bb6e55d4028e9e3a970578",
+  "transformed_source_sha256": "f4d1c01378b6e6a0435372b624e3994d94d932a406fa3035842b051dc9aec05d",
+  "configuration_only_changes": {
+    "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "task=='fix-ocaml-gc'": "task=='break-filter-js-from-html'"
+  },
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "future_grant": false
+}

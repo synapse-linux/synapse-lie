@@ -1,0 +1,395 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check.py": "cb823ee7e0e8ba6da97806362da0c5a031d892e55854f9bb0cfe74dceb4bbb4c",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/freeze-plan.py": "42080b37c43079285921171ccc5fc942f5be91d5b5790570ee56ceae4bb639e1",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-method.py": "9f77bd5af339b1c2de18934b796e77a7eaf01f04b2bfd457b398cf5452fb4ce8",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/review.py": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/test-method-v1-executed.py": "8729e9e3e0c6b74164a7df245ef1bc2984f37e9d1b22f40ca124fa0cffb47164",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/test-method.py": "a9be4677b8d234d8bafd1c62aaccc0f9a893f85c27ce502c984112a178d6dbbc",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/window-runner.py": "760795977aaf1d0701de4efadf90ac394729d0190e38ab86d5b25321fef56c86"
+  },
+  "array_archive_uncompressed_bytes": 793509064,
+  "authorization": "Standing user .157 test authorization,CPU100C,owner-waived leases/ports. One bounded synthetic comparison,no model/build/install/tuning/cleanup/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "a7de0ca31003c511914954a9756367adec40777d875fd3cc623b56e4dcdd84c2",
+  "case_image_files": {
+    "candidate": "expected-candidate.hsaco",
+    "parent": "expected-parent.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "7a751de56884235ac11a76d5d87349f3f66532e57f0f86b58708fc0b21d9209d"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 72072,
+          "sha256": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6"
+        },
+        "parent": {
+          "bytes": 1245528,
+          "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+        }
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.q8-subwave-pairs-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 96,
+    "conditioning_graph_replays_per_arm": 8,
+    "discard_slow_samples": false,
+    "distinct_weight_banks_per_shape": 3,
+    "k": 2560,
+    "measured_pairs_per_shape": 12,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_shape": 14,
+    "shapes": [
+      16384,
+      13312
+    ],
+    "timing_scope": "Same-process GPU events over32three-bank graph replays/96complete Q8calls per arm,equal8graph conditioning. Copies/archive/oracle excluded;not modelPP/TG."
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  },
+  "external_checker_sha256": "cb823ee7e0e8ba6da97806362da0c5a031d892e55854f9bb0cfe74dceb4bbb4c",
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "hypothesis": "One wave/two output rows,with two original adjacent logical lanes per thread.Original Q8 bytes/products/tenFMAs/reduction tree;actual zeroLDS/zero barriers/91VGPR/zero spill. Compare complete operator;static counts do not prove speed.",
+  "image_role_purpose": {
+    "numerical": "Exact selected R718 native96-function module and exact R737 private one-function module;no numerical recompilation."
+  },
+  "installed_files": [
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    }
+  ],
+  "label": "lie-q8-subwave-pairs-20261105-r739",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 72072,
+        "sha256": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6"
+      },
+      "parent": {
+        "bytes": 1245528,
+        "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/expected-candidate.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/expected-parent.hsaco",
+    "fixture-numerical": "build/q8-subwave-pairs-qualifier-r738/lie-q8-subwave-pairs-qualify",
+    "review-q8-fixed-k.py": "tools/qualification/review-q8-fixed-k.py",
+    "review-q8-k-row-pairs.py": "tools/qualification/review-q8-k-row-pairs.py",
+    "review-q8-subwave-pairs.py": "tools/qualification/review-q8-subwave-pairs.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/review.py"
+  },
+  "method_checks_sha256": "59f605d5ccb25087647addc61cb49492bd4fcca0a83a660faa792f13d17b4604",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "candidate_rows_per_CTA": 2,
+    "candidate_threads": 32,
+    "exactness_class": "exact-to-parent",
+    "identical_ordered_FMA_and_butterfly": true,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "native_rows_per_CTA": 1,
+    "native_threads": 64,
+    "new_quantization": false,
+    "no_model_quality_claim": true,
+    "numerical_objects_recompiled": false,
+    "operator": "q8-subwave-pairs",
+    "original_Q8_0_weights": true,
+    "original_Q8_1_input": true,
+    "pair_abs": 0,
+    "pair_rel": 0,
+    "rows": 1,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_witnesses": 76,
+    "actual_graph_argument_values": 42,
+    "calls_per_timing_arm": 96,
+    "captured_edges": 9,
+    "captured_graphs": 5,
+    "captured_nodes": 14,
+    "conditioning_graph_replays_per_arm": 8,
+    "distinct_timing_weight_banks_per_shape": 3,
+    "encoded_operand_cases": 19,
+    "full_output_pairs": 103,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 21,
+    "measured_pairs_per_shape": 12,
+    "numerical_cases": 13,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_shape": 14
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "independent_retirement_verified": true,
+    "label": "lie-q8-subwave-pairs-qualifier-build-20261105-r738",
+    "plan_sha256": "7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4",
+    "release_sha256": "759959d746b3911cf76e5668eb197e7ad07a8aad6da3d714d2ef6415f6b6a6ca",
+    "strong_sha256": "e6bb320457573980019afc6cf65a3c6c93207900009e42df940418519bd25819",
+    "workload_passed": true
+  },
+  "predecessor_pending_plan_sha256": "7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "candidate_output_rows": 2,
+      "candidate_threads": 32,
+      "conditioning_replays": 8,
+      "model_inference": false,
+      "native_output_rows": 1,
+      "native_threads": 64,
+      "operator": "q8-subwave-pairs",
+      "original_Q8_bytes": true,
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-11-05T15:31:06.761488+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-subwave-pairs-qualifier-build-20261105-r738",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/release.json",
+    "receipt_sha256": "759959d746b3911cf76e5668eb197e7ad07a8aad6da3d714d2ef6415f6b6a6ca",
+    "strong_closure_sha256": "e6bb320457573980019afc6cf65a3c6c93207900009e42df940418519bd25819"
+  },
+  "previous_registry_sha256": "c26ec706064af87c650a80b09280fd9791a59fc908da885e6d079024f94a208c",
+  "prior_CPU_static_preparation_sha256": "f89bbc6bddb8c8c0d62d58acd211c84083b1fcea1b6e6d4c03ea2f835ed06eb8",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full arrays hash-bound on .157 and complete independent CPU replay after release;metadata/images local,raw arrays outside Git.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "760795977aaf1d0701de4efadf90ac394729d0190e38ab86d5b25321fef56c86",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.q8-subwave-pairs-window.v1",
+  "source_commit": "ea0f7213e5d56b0002722889f07e19c46c3565f8",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/review.py": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/review-q8-subwave-pairs.py": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04"
+  },
+  "staged_sha256": {
+    "core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "expected-candidate.hsaco": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "fixture-numerical": "933cc1c37077fc63e32da317e49fa2c1345a15b9b0c94fb397b342b1510d654a",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review-q8-subwave-pairs.py": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04",
+    "review.py": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c"
+  },
+  "staged_sizes": {
+    "core-case.py": 1719,
+    "expected-candidate.hsaco": 72072,
+    "expected-parent.hsaco": 1245528,
+    "fixture-numerical": 1640312,
+    "review-q8-fixed-k.py": 4422,
+    "review-q8-k-row-pairs.py": 10800,
+    "review-q8-subwave-pairs.py": 4957,
+    "review.py": 2275
+  },
+  "whole_seconds": 2400
+}

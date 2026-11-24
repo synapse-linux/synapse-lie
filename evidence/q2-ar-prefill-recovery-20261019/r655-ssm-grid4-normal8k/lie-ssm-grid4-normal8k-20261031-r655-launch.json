@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "f2d10ec56106ddbe3ee447112e05d4a43c3c6efaf341ae04c3ed423d294f0aa3",
+  "runner_source_sha256": "1fe8f37d44b28f09cc47cb47512aa2022f16a5c6e52f91c023e9b08d782abdbc",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/lie-ssm-grid4-normal8k-20261031-r655-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

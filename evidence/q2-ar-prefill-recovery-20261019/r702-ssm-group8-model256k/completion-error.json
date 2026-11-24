@@ -1,0 +1,7 @@
+{
+  "error": "KeyboardInterrupt()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/finish-after-driver.py\", line 124, in <module>\n    code = main()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/finish-after-driver.py\", line 88, in main\n    time.sleep(5)\n    ~~~~~~~~~~^^^\nKeyboardInterrupt\n",
+  "no_model_restart": true,
+  "no_new_GPU_work": true,
+  "future_grant": false
+}

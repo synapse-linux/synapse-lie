@@ -1,0 +1,20 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"read_only\": true, \"last_completed_point\": {\"prompt_tokens\": 172032, \"prefill_tokens\": 2048, \"output_tokens\": 128}, \"case_exit\": null, \"final_review_present\": false, \"release_present\": false, \"CPU_mC\": [79375], \"new_GPU_work\": false}\n",
+  "stderr": "",
+  "observed": {
+    "read_only": true,
+    "last_completed_point": {
+      "prompt_tokens": 172032,
+      "prefill_tokens": 2048,
+      "output_tokens": 128
+    },
+    "case_exit": null,
+    "final_review_present": false,
+    "release_present": false,
+    "CPU_mC": [
+      79375
+    ],
+    "new_GPU_work": false
+  }
+}

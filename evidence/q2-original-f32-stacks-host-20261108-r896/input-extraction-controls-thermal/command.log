@@ -1,0 +1,13 @@
+test_exact_stack_bytes_order_guards_and_model_metadata (__main__.StackInputFiles.test_exact_stack_bytes_order_guards_and_model_metadata) ... ok
+test_identity_header_and_tensor_hash_refusals (__main__.StackInputFiles.test_identity_header_and_tensor_hash_refusals) ... ok
+test_no_overwrite_or_destination_symlink (__main__.StackInputFiles.test_no_overwrite_or_destination_symlink) ... ok
+test_nonfinite_original_payload_refused (__main__.StackInputFiles.test_nonfinite_original_payload_refused) ... ok
+test_original_file_symlink_refused (__main__.StackInputFiles.test_original_file_symlink_refused) ... ok
+test_original_path_replacement_detected (__main__.StackInputFiles.test_original_path_replacement_detected) ... ok
+test_schema_census_shape_type_and_offset_refusals (__main__.StackInputFiles.test_schema_census_shape_type_and_offset_refusals) ... ok
+test_truncated_original_extent_refused (__main__.StackInputFiles.test_truncated_original_extent_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.455s
+
+OK

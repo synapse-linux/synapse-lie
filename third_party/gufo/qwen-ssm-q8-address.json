@@ -1,0 +1,18 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Independent compiler API usage over original Gufo Q8 layout; no new CK dependency or copied library source",
+  "Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "SDK_version": "7.2.4",
+  "SDK_reference_sha256": {
+    "/opt/rocm/include/ck/ck.hpp": "dfc941902fffe5466ce52cdd0969d16c71f571d557446724e2d933ec23ff241a",
+    "/opt/rocm/include/ck/utility/amd_buffer_addressing_builtins.hpp": "70ab641399c991fc95deb3d9c3e3fdfbb038194ec0f2dfd4b3b12751d42d7aa4"
+  },
+  "candidate_header": "tools/qualification/ssm-q8-buffer-load.hpp",
+  "CPU_contract": "tools/qualification/ssm-q8-address.h",
+  "qualification": "docs/development/validation/qwen-ssm-q8-address-preparation-2026-10-29.json",
+  "qualification_sha256": "1b407c798d286b52866ff43267ac0be938506d16969809616e7a7c06f9a7e95e",
+  "GPU_used": false,
+  "performance_assessed": false,
+  "default_enabled": false
+}

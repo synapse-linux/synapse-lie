@@ -1,0 +1,198 @@
+{
+  "schema": "lie.row-backing.owner.cpu.v1",
+  "passed": true,
+  "normal_cases": 49,
+  "sanitizer_cases": 49,
+  "automatic_boundary_cases_per_mode": 24,
+  "exact_cache_cases_per_mode": 25,
+  "asan": true,
+  "ubsan": true,
+  "lsan": true,
+  "GPU_used": false,
+  "normal_product_selected": false,
+  "model_performance_assessed": false,
+  "cache_copy_reuse_retirement_source_unchanged_except_include": true,
+  "checks": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/row-backing",
+        "-B",
+        "build/q2-row-backing-owner-r309-normal",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/q2-row-backing-owner-r309-normal",
+        "--target",
+        "test-row-backing-cache",
+        "test-row-backing-auto",
+        "-j",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/q2-row-backing-owner-r309-normal",
+        "-R",
+        "^backing-(cache|auto)-",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/row-backing",
+        "-B",
+        "build/q2-row-backing-owner-r309-asan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/q2-row-backing-owner-r309-asan",
+        "--target",
+        "test-row-backing-cache",
+        "test-row-backing-auto",
+        "-j",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/q2-row-backing-owner-r309-asan",
+        "-R",
+        "^backing-(cache|auto)-",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r309-row-backing-owner/build-host.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 36.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 36.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 65.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 92.125
+    },
+    "elapsed_s": 2.0258525040117092
+  },
+  "source_sha256": {
+    "src/row_backing.c": "9130c37bc04147819c9c1534a8824d81cc942d7f075776dea8623690e1ad3d28",
+    "include/lie/row_backing.h": "a279ab7fc6960147d819d85d52e1d4d0448597fc266c6bf77e104a5958178569",
+    "src/models/qwen_row_backing.c": "ea57bceba5e343c2041e740a26d4a7fc6f0cf16228633ce418c639374daad1ff",
+    "include/lie/qwen_row_backing.h": "17e238a5b3b00b18711d66645b605719c41a1bb6c8912e91c5f1bd125e62ec25",
+    "tools/qualification/row-backing/test-cache.c": "a8212e0a63713c52e460fb9389a3d7c4b6d70a8cd2a22bc27af8cdde700b54e7",
+    "tools/qualification/row-backing/test-auto.c": "f0306b9a50dc1fef1fa3a5bc4b117663bdead5a04f792438c6dba75bdb58e104",
+    "tools/qualification/row-backing/CMakeLists.txt": "ee27874f69509f89db8e13e350eddf1b7f64a0d85d0edcdb71b0fc4d0d2618bb"
+  },
+  "test_names": [
+    "backing-auto-bad-abi",
+    "backing-auto-cache-busy",
+    "backing-auto-cache-deadline",
+    "backing-auto-cache-io",
+    "backing-auto-cache-limit",
+    "backing-auto-cache-stale",
+    "backing-auto-direct",
+    "backing-auto-directory-close",
+    "backing-auto-exact",
+    "backing-auto-final-close",
+    "backing-auto-home",
+    "backing-auto-later-extent",
+    "backing-auto-map-error",
+    "backing-auto-occupied-result",
+    "backing-auto-relative-base",
+    "backing-auto-reuse",
+    "backing-auto-suffix",
+    "backing-auto-symlink-directory",
+    "backing-auto-unencoded",
+    "backing-auto-unknown-target",
+    "backing-auto-unsafe-directory",
+    "backing-auto-wrong-format",
+    "backing-auto-wrong-rows",
+    "backing-auto-wrong-width",
+    "backing-cache-bad-range",
+    "backing-cache-busy-builder",
+    "backing-cache-close-fail",
+    "backing-cache-corrupt-copy",
+    "backing-cache-damaged-data",
+    "backing-cache-damaged-receipt",
+    "backing-cache-deadline",
+    "backing-cache-deadline-mid-copy",
+    "backing-cache-disk-floor",
+    "backing-cache-exact",
+    "backing-cache-incomplete",
+    "backing-cache-lookup-miss",
+    "backing-cache-mutating-source",
+    "backing-cache-nonprivate-directory",
+    "backing-cache-occupied-result",
+    "backing-cache-over-budget",
+    "backing-cache-read-eintr",
+    "backing-cache-read-eof",
+    "backing-cache-reuse-close-fail",
+    "backing-cache-short-io",
+    "backing-cache-stale-source",
+    "backing-cache-symlink-data",
+    "backing-cache-writable-source",
+    "backing-cache-write-eintr",
+    "backing-cache-write-zero"
+  ],
+  "contracts": [
+    "Qualified gfx1151/BF16/160/320001536-row selection only",
+    "Actual source FIEMAP encoding, not inode flags or st_blocks",
+    "Private LIE directory under XDG cache or HOME fallback; no source directory writes",
+    "One table disk allowance with 8GiB free-space floor and 900-second preparation deadline",
+    "Checked directory and backing descriptor retirement; failures preserve output ownership",
+    "Whole byte comparison at publication, sealed identity on reuse",
+    "Request/KV cache policy and numerical kernels unchanged"
+  ],
+  "limitations": [
+    "Automatic-boundary cases use sparse synthetic metadata, mocked FIEMAP and a stub cache backend",
+    "Cache cases exercise actual exact-byte copy/reuse/fault retirement on small fixture files",
+    "No normal model binding or GPU performance qualification follows from these CPU checks",
+    "No old cache entries are evicted automatically"
+  ],
+  "raw_evidence": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r309-row-backing-owner",
+  "pending": [
+    "Complete R306 measured 256K envelope and AR guards",
+    "Select qualified policy in shared normal bench/server model owner",
+    "Verify actual automatic initialization and normal runtime binding"
+  ]
+}

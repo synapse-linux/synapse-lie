@@ -1,0 +1,169 @@
+{
+  "observed_at": "2026-11-06T10:02:53.289467+00:00",
+  "first_task": {
+    "task": "break-filter-js-from-html",
+    "original_task_name": "terminal-bench/break-filter-js-from-html",
+    "passed": false,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception_info": {
+      "exception_type": "AgentTimeoutError",
+      "exception_message": "Agent execution timed out after 10800.0 seconds",
+      "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1607, in run\n    await self._run_agent_loop(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1399, in _run_agent_loop\n    timeout_occurred, terminal_output = await self._execute_commands(\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1215, in _execute_commands\n    await session.send_keys(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 817, in send_keys\n    await self._send_non_blocking_keys(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 777, in _send_non_blocking_keys\n    await asyncio.sleep(min_timeout_sec - elapsed_time_sec)\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 450, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 459, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 10800.0 seconds\n",
+      "occurred_at": "2026-11-06T10:58:14.095345"
+    },
+    "result_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/q2/benchmark/jobs/lie-q2-mini-mtp-r792-01-break-filter-js-from-html/break-filter-js-from-html__dAUdWR8/result.json",
+    "result_sha256": "20cf186cf94b95850eb8d1d6a1188a4fa179a35b93741fbd6e20d5f68491f98c",
+    "started_at": "2026-11-06T06:57:43.769320Z",
+    "finished_at": "2026-11-06T09:58:55.114909Z",
+    "runner_exit": 0,
+    "diagnostics": {
+      "task": "break-filter-js-from-html",
+      "canonical_phase_deltas": {
+        "prefill": {
+          "calls": 320,
+          "tokens": 59921,
+          "duration_ns": 112257096296,
+          "failed_calls": 0,
+          "tokens_per_second": 533.7836268452913
+        },
+        "decode": {
+          "calls": 28646,
+          "tokens": 113035,
+          "duration_ns": 2150527371766,
+          "failed_calls": 0,
+          "tokens_per_second": 52.561525830371714
+        }
+      },
+      "mtp": {
+        "mtp_drafted_tokens": 86039,
+        "mtp_accepted_tokens": 84417
+      },
+      "task_wall_seconds": 10871.345589,
+      "generated_tokens": 113035,
+      "reasoning_tokens": 0,
+      "completions_before": {
+        "retired_jobs": 4,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 2,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "length",
+          "job_id": 4,
+          "output_tokens": 128,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": null
+        }
+      },
+      "completions_after": {
+        "retired_jobs": 316,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 314,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 316,
+          "output_tokens": 319,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 485,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 113520,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "task_receipt_sha256": "20cf186cf94b95850eb8d1d6a1188a4fa179a35b93741fbd6e20d5f68491f98c",
+      "scope": "Original Harbor task wall time and separately measured shared-core phase counters; MTP drafts are not output tokens."
+    }
+  },
+  "files": [
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/agent/trajectory.json",
+      "bytes": 693159,
+      "sha256": "6b114eb8594300f1064e2323aaaf3b5fc26fc7d58adaf5b4e5857e54d3fe977c"
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/result.json",
+      "bytes": 18960,
+      "sha256": "20cf186cf94b95850eb8d1d6a1188a4fa179a35b93741fbd6e20d5f68491f98c"
+    },
+    {
+      "path": "break-filter-js-from-html__dAUdWR8/trial.log",
+      "bytes": 77490,
+      "sha256": "8af670a326e0741801834e6a86de04519de5edd1e273c985b97cd06060d04d38"
+    },
+    {
+      "path": "result.json",
+      "bytes": 1293,
+      "sha256": "5fd661952de3cbc24b98452ad5cd75bb33d06b4f9d8123a81cb5074040a8fb3b"
+    }
+  ],
+  "read_only": true,
+  "new_GPU_work": false,
+  "new_task": false,
+  "full_suite_collected": false,
+  "release_performed": false,
+  "source_sha256": "1e3c0e89bcb6c6692af61696edca1ba23c79ecaaa0ee64c49deb04527382b5ee",
+  "actual_exit_code": 0,
+  "task_receipt_sha256": "b59b37ef5a078862cb9fd5e25735ecfce20016c7f0e5402a217efb42afe15c98"
+}

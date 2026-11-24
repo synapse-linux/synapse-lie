@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_build": false,
+  "binary": {
+    "path": "build/q2-ssm-q8-buffer-normal-r584/synapse-lie-bench-captured",
+    "sha256": "fc39545f2b31ed47a769fb1b92b1acbf861a07707a09a65963188587c937e94f",
+    "bytes": 55582064
+  },
+  "vector_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r599-output-q8-address-model-preparation/diagnostic-complete-images/co02.hsaco",
+    "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "bytes": 1245528
+  },
+  "complete_static_images": 36,
+  "matching_vector_images": 1,
+  "build_info": {
+    "event": "identity",
+    "schema": "synapse-lie.bench.v1",
+    "program": "synapse-lie-bench",
+    "build_id": "unrecorded",
+    "engine": "gufo-embedded-f783fedb",
+    "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "ownership": "delegated",
+    "dense_sampling": "lie-c17-dense",
+    "synthetic": false,
+    "suite": "corpus-walk",
+    "mode": "ar",
+    "pp_target": 2048,
+    "output_limit": 128,
+    "repetitions": 1,
+    "warmups": 1,
+    "measurement_contract": "corpus-walk-v2",
+    "eos_policy": "ignore",
+    "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+    "prefill_chunk": 2048,
+    "prefill_capacity": 2048,
+    "timing_clock": "CLOCK_MONOTONIC",
+    "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+    "unsupported": "cold-file loading, allocation-exact HIP peak, MTP quality/FP64 oracle",
+    "execution": "LIE-reactive-ready-batch"
+  }
+}

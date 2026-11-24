@@ -1,0 +1,25 @@
+{
+  "small_PP_positive_retained": true,
+  "arbitrary_gain_floor": null,
+  "all_four_context_PP_means_positive": true,
+  "favorable_PP_pairs": 7,
+  "PP_pairs": 8,
+  "PP_whole_curve_order_pairs": {
+    "a": -0.0073555108883738285,
+    "b": 0.39026391672967176
+  },
+  "ordinary_AR_dispatch_changed": false,
+  "all_full_output_IDs_equal": true,
+  "ordinary_AR_pair_changes": {
+    "a": 0.20321109781435975,
+    "b": -0.2719870473281927
+  },
+  "strict_AR_noninferiority_proven": false,
+  "causal_AR_regression_established": false,
+  "unchanged_2K_to_8K_retry_planned": false,
+  "context_cutoff_fitted_post_hoc": false,
+  "normal_default_promoted": false,
+  "selected_normal": "R584",
+  "reason": "Retain measured +0.191332% PP, all context means positive and7/8 favorable pairs; whole-curve AB pair is -0.007356%. AR mean is -0.034683% with opposite pair signs. Long-context and normal-delivery/AR acceptance remain open.",
+  "next": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry."
+}

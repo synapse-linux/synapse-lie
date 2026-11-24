@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r807-q2-feature64-build/inspect-native.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r807-q2-feature64-build/inspect-native.py", line 45, in main
+    command = reader.command_from_ninja(*(path.read_text() for path in metadata))
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-native-vector-custody.py", line 90, in command_from_ninja
+    require(len(hits) == 1, 'Missing or ambiguous executed vector log entry')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-native-vector-custody.py", line 26, in require
+    raise ValueError(message)
+ValueError: Missing or ambiguous executed vector log entry

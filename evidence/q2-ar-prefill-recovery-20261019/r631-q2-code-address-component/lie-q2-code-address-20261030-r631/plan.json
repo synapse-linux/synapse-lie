@@ -1,0 +1,256 @@
+{
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/build.py": "c59d19347b51447a1ea7455e593436c027a278d3c3e9a1059d9613a3f31f8b62",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/core-case.py": "1639ce979411e136200db4449b73cfb2a149a0061166776b33883663864ef5a7",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/external-check.py": "98212f81d4047342c6a4aa6e952dc70a31e101eb9a0b16e87e5885c3dda2fca2",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/freeze-plan.py": "3fb85d52f0c7672b21fd66610c72bc8cb3fd0f086df7091684a012b1808a4b3d",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/prepare-method.py": "f39e489931f6f636d63a76f0fe7aa54d02b94cd62175d621b696325d2fce1956",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/test-freeze.py": "ee9338cb4c95e849b52a0a12c23f1a08758e4f39538a2b50bae489f402f2b6d8",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/test-method.py": "75d9a3c821b8ad9c71ab34d91ff2a2b3bd1ed4bf0fefe3f9ba62356ae3ccf79e",
+    "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/window-runner.py": "9ad4f7f68fda2caca02aa40423b910e350c8474803cdc895b1d2927fcdd61d3a"
+  },
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "fec71f0cb4415ccb81603443ea9bc00b27d7cce99072a644f6d7c41982cd291d",
+  "case_seconds": {
+    "global32-buffer128": 900,
+    "native-global32": 900
+  },
+  "cases": [
+    "native-global32",
+    "global32-buffer128"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "minimum_gain_threshold": null,
+    "timing_scope": "Complete eager operator plus stream synchronization wall time, two equal conditioning calls, eight calls per arm, two declared warmups and six balanced pairs per distribution;no model PP/TG"
+  },
+  "component_specs": [
+    {
+      "binary": "fixture",
+      "case": "native-global32",
+      "comparison_id": 1,
+      "copies": {
+        "expected-candidate.hsaco": "expected-global32.hsaco",
+        "expected-parent.hsaco": "expected-native.hsaco",
+        "fixture": "fixture",
+        "q2-array-oracle.py": "q2-array-oracle.py",
+        "review-attention-mask-union-run.py": "review-attention-mask-union-run.py",
+        "review-q2-code-address.py": "review-q2-code-address.py",
+        "review-q2-code-reuse.py": "review-q2-code-reuse.py"
+      },
+      "directory": "native-global32",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "parent": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      },
+      "plan_file": "component-global32.json",
+      "plan_sha256": "93a6e3908af8c68c4a405ee84b4e0ad60d039597887fb2d44d742e2d3389eea5"
+    },
+    {
+      "binary": "fixture2",
+      "case": "global32-buffer128",
+      "comparison_id": 2,
+      "copies": {
+        "expected-candidate.hsaco": "expected-buffer128.hsaco",
+        "expected-parent.hsaco": "expected-global32.hsaco",
+        "fixture": "fixture2",
+        "q2-array-oracle.py": "q2-array-oracle.py",
+        "review-attention-mask-union-run.py": "review-attention-mask-union-run.py",
+        "review-q2-code-address.py": "review-q2-code-address.py",
+        "review-q2-code-reuse.py": "review-q2-code-reuse.py"
+      },
+      "directory": "global32-buffer128",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6routed27RoutedQ2CodeBuffer128KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "parent": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      },
+      "plan_file": "component-buffer128.json",
+      "plan_sha256": "73163605052b4ac889ea6a2221fd1b5cb85e9d5349bea66a2063f54eab12dedf"
+    }
+  ],
+  "cpu_limit_mc": 100000,
+  "external_checker_sha256": "98212f81d4047342c6a4aa6e952dc70a31e101eb9a0b16e87e5885c3dda2fca2",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "hypothesis": "Exact original Q2 codes: native versus bounded global32 offsets, then generality-matched global32 versus buffer128 transport. Native already loads b128; no byte reduction, speed, precision or normal selection claim.",
+  "installed_files": [],
+  "label": "lie-q2-code-address-20261030-r631",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "buffer128": {
+      "bytes": 107808,
+      "sha256": "d42adad35aaadaaeff5a4a079a979a0cb95937af4eaf14ccc930843aeac003f3"
+    },
+    "global32": {
+      "bytes": 107184,
+      "sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59"
+    },
+    "native": {
+      "bytes": 2174496,
+      "sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component-buffer128.json": "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/component-buffer128.json",
+    "component-global32.json": "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/component-global32.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/core-case.py",
+    "expected-buffer128.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/buffer128-images/co00.hsaco",
+    "expected-global32.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/global32-images/co00.hsaco",
+    "expected-native.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/original-images/co00.hsaco",
+    "fixture": "build/q2-code-address-component-r631/lie-q2-code-global32-component",
+    "fixture2": "build/q2-code-address-component-r631/lie-q2-code-buffer128-component",
+    "q2-array-oracle.py": "tools/qualification/q2-array-oracle.py",
+    "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+    "review-q2-code-address-window.py": "tools/qualification/review-q2-code-address-window.py",
+    "review-q2-code-address.py": "tools/qualification/review-q2-code-address.py",
+    "review-q2-code-reuse.py": "tools/qualification/review-q2-code-reuse.py"
+  },
+  "method_checks_sha256": "97f8f1bf63e5962fbecc2d01fc73f7f3e4915816a1f2b63d62dd70a24b3ace38",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "operation_contract": {
+    "FP64_witnesses": 2112,
+    "M": 2560,
+    "actual_graphs": 2,
+    "calls_per_timing_arm": 8,
+    "changed_input_graph_replays": 6,
+    "comparisons": 2,
+    "complete_array_pairs": 66,
+    "conditioning_calls": 2,
+    "explicit_graph_arguments": 48,
+    "graph_dependency_edges": 2,
+    "graph_kernel_nodes": 4,
+    "logical_K": 640,
+    "measured_pairs_per_comparison": 12,
+    "physical_K": 768,
+    "threads": 256,
+    "timing_pairs_per_comparison": 16,
+    "warmup_pairs_per_comparison": 4,
+    "wave": 32
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+    "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+    "workload_passed": true
+  },
+  "previous_registry_event": {
+    "at": "2026-10-30T19:17:33.232930+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-lds-layout-normal8k-20261030-r628/release.json",
+    "receipt_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "strong_closure_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777"
+  },
+  "previous_registry_sha256": "26666a8c6f8de4b2185ff2a4e6365a209070fa22bfb03c24b846c11b3b61d789",
+  "prior_CPU_static_preparation_sha256": "82bb433eee708b0dd251e1621f1fcf58245eaa7c3c55ef99f0a920cbcd010544",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": {
+    "copy_raw_locally": false,
+    "independent_GPU_masked_CPU_replay_of_all_arrays": true,
+    "retain_all_complete_raw_archives_remotely": true
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "9ad4f7f68fda2caca02aa40423b910e350c8474803cdc895b1d2927fcdd61d3a",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.q2-code-address-window.v1",
+  "source_commit": "7d543840a6c424ea7695f2febcde34d3b3b4ca10",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "include/lie/hip_qwen_q2_code_address.h": "8b7e7efef882cacaf1480131c58b079908e919d608df5dd5b1744a9cc2ff08ca",
+    "include/lie/qwen_q2_code_address.h": "bad0ea806943ce9754ea8f999c9f3343e857ae8df5c5e68509537766d40eb8f8",
+    "kernels/hip/qwen_flash/q2_code_address.hip": "568734f6db1e1ccf70c7ed57079089facee72b7242ab2592f6945aabc54c81b9",
+    "kernels/hip/qwen_flash/q2_code_address.hpp": "02703fd1da34a6adf27e0180b5351aeca939bbf0470d4981de088f7d54b142ef",
+    "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+    "tests/test_qwen_q2_code_address.c": "bc5ab405ae76a404e0e669e7a7488e03d21a881f0d43d5e9668045fed1e1801f",
+    "tests/test_qwen_q2_code_address_binding.cpp": "749c16bb2d7c4cc5639ff43fd7437e3a1c68c938e7ebb1e615f71620721344b0",
+    "third_party/gufo/qwen-q2-code-address.json": "9dd1802ce0de4a7df4d827d360c4e923a299d58b142dcbf642d749e998e375ae",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-code-address-audit.py": "52a0a4eb9901948a828a1f0dd4e30658dc46f7db088945e827eb53c2c6b8cc7c",
+    "tools/qualification/q2-code-address-binary-proof.py": "3507948ffaddf21ea52d90b199e1762177f619d04617f3ad4ef2c66ecc22d368",
+    "tools/qualification/q2-code-address-compose.py": "ea0b993a651cbe1957d417a858a3bca90318d7d9da332fd9d3faa0d97d75925a",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2_code_address/CMakeLists.txt": "644af5241b7c01445e91f82f0a48b635a9e5d4e725b93d9acc6ea6960d036133",
+    "tools/qualification/q2_code_address_component/CMakeLists.txt": "ef7c85676e786582559fcbda4acfe8e728ab2421b1054ee8cc5b1436ae9031fd",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-address-window.py": "d1a210bdeddbcd740840f642b756a36da8a02115afa0dfaea539e65d990be0b5",
+    "tools/qualification/review-q2-code-address.py": "fca15be346fc8c82c94b77a6a6445ae63c5980c6807e9a57995f3abf2bdf2c76",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/test-q2-code-address-guards.py": "75521f64db72edff23b44f9f7905c5e69dae2934a18157cc1c92e7f9d6ce1fa5",
+    "tools/qualification/test-q2-code-address-review.py": "c4b063b533f15cadb4b3d0acef54a88320056780ad471bb107120208c67364c4"
+  },
+  "staged_sha256": {
+    "component-buffer128.json": "73163605052b4ac889ea6a2221fd1b5cb85e9d5349bea66a2063f54eab12dedf",
+    "component-global32.json": "93a6e3908af8c68c4a405ee84b4e0ad60d039597887fb2d44d742e2d3389eea5",
+    "core-case.py": "1639ce979411e136200db4449b73cfb2a149a0061166776b33883663864ef5a7",
+    "expected-buffer128.hsaco": "d42adad35aaadaaeff5a4a079a979a0cb95937af4eaf14ccc930843aeac003f3",
+    "expected-global32.hsaco": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+    "expected-native.hsaco": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+    "fixture": "26720e6ccbaf492770631afaba2e6cffdfe441e25e9100c4a80a96f0881346df",
+    "fixture2": "766492794c744d977e5f002ba87ff8a182ecdbef6e7ed4fcfa26b4c801cbb859",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-address-window.py": "d1a210bdeddbcd740840f642b756a36da8a02115afa0dfaea539e65d990be0b5",
+    "review-q2-code-address.py": "fca15be346fc8c82c94b77a6a6445ae63c5980c6807e9a57995f3abf2bdf2c76",
+    "review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c"
+  },
+  "staged_sizes": {
+    "component-buffer128.json": 3349,
+    "component-global32.json": 3310,
+    "core-case.py": 1785,
+    "expected-buffer128.hsaco": 107808,
+    "expected-global32.hsaco": 107184,
+    "expected-native.hsaco": 2174496,
+    "fixture": 3390656,
+    "fixture2": 1262184,
+    "q2-array-oracle.py": 2036,
+    "review-attention-mask-union-run.py": 8144,
+    "review-q2-code-address-window.py": 2693,
+    "review-q2-code-address.py": 3779,
+    "review-q2-code-reuse.py": 13858
+  },
+  "whole_seconds": 2400
+}

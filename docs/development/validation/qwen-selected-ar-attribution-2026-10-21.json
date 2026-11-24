@@ -1,0 +1,1961 @@
+{
+  "schema": "synapse-lie.selected-ar-attribution.v1",
+  "date": "2026-10-21",
+  "evidence_kind": "CPU-only reanalysis of retained R166 selected-R165 trace",
+  "selected_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "sources": {
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/plan.json": "3d20a81024c84e63689cb4c814f070a519480cc21825cdfb6118aa3a855282d7",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar-command.json": "12b0760cce0a5f9e1515680e896356bf06abeb6c1f7945f15db2984141d90ec6",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar.jsonl": "b62ff64e16478f661f6881ee0d2f8a98ea8aa86a5ed94f23502104ff5f5bb310",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar-profile/cachyos-x8664/1563191_kernel_trace.csv": "bdaebdd6957cffc6c43a5b13d8b4d07af95a1d8236fd3b446ead25ecb891a4e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/independent-review.json": "b08bb13a5508a8bbc010c3c314eb712a6f0208266b7dc30affad5c0f6d8f5326"
+  },
+  "original_collection": {
+    "passed": true,
+    "artifact_hashes_verified": 51,
+    "strong_sha256": "e43f3ec4ed909933d93c426ae4d7faf57634407df715237d0abc9c5308acd387",
+    "release_sha256": "519b08b0f3dd9709b496b045f43a9ab8aaeda592f373660e7b17eaf9c49aafd2",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "protocol": {
+    "physical_prompt_tokens": 2048,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "requested_output_tokens": 1,
+    "observed_decode_steps": 1,
+    "cache": "off",
+    "mtp": false,
+    "profiled": true
+  },
+  "step_divisor_evidence": {
+    "router": 48,
+    "iq2_expert": 48,
+    "q2_down": 48,
+    "gdn": 36,
+    "attention": 12,
+    "method": "48 layers: three independent per-layer counts; 36 GDN + 12 attention"
+  },
+  "phase": {
+    "kernel_ns": 33048238,
+    "union_ns": 33048238,
+    "span_ns": 42602359,
+    "gap_ns": 9554121,
+    "overlap_ns": 0
+  },
+  "core_decode_elapsed_ns": 42892022,
+  "outside_trace_span_ns": 289663,
+  "dispatches": 1473,
+  "distinct_kernel_names": 36,
+  "classified_duration_pct": 100,
+  "unclassified_dispatches": 0,
+  "families": [
+    {
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 219,
+      "kernel_ns": 16729838,
+      "kernel_time_share_pct": 50.62248099278395
+    },
+    {
+      "family": "HC down, up/mix and combine",
+      "dispatches": 290,
+      "kernel_ns": 6731273,
+      "kernel_time_share_pct": 20.36802385652149
+    },
+    {
+      "family": "Routed expert projections",
+      "dispatches": 96,
+      "kernel_ns": 4627932,
+      "kernel_time_share_pct": 14.003566544152823
+    },
+    {
+      "family": "Small dense F16-compute projections",
+      "dispatches": 84,
+      "kernel_ns": 1802398,
+      "kernel_time_share_pct": 5.4538399293783835
+    },
+    {
+      "family": "GDN and SSM recurrence",
+      "dispatches": 144,
+      "kernel_ns": 1131168,
+      "kernel_time_share_pct": 3.422778545712483
+    },
+    {
+      "family": "Attention and indexer",
+      "dispatches": 96,
+      "kernel_ns": 958417,
+      "kernel_time_share_pct": 2.9000547623749258
+    },
+    {
+      "family": "Routing and expert epilogue",
+      "dispatches": 96,
+      "kernel_ns": 392468,
+      "kernel_time_share_pct": 1.1875610433451853
+    },
+    {
+      "family": "Q8 activation preparation",
+      "dispatches": 314,
+      "kernel_ns": 379113,
+      "kernel_time_share_pct": 1.1471504169148141
+    },
+    {
+      "family": "Normalization and activations",
+      "dispatches": 127,
+      "kernel_ns": 236114,
+      "kernel_time_share_pct": 0.7144526131771382
+    },
+    {
+      "family": "PLE and history state",
+      "dispatches": 5,
+      "kernel_ns": 47037,
+      "kernel_time_share_pct": 0.1423283141449175
+    },
+    {
+      "family": "Embedding and runtime copy",
+      "dispatches": 2,
+      "kernel_ns": 12480,
+      "kernel_time_share_pct": 0.03776298149389992
+    }
+  ],
+  "kernels": [
+    {
+      "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 48,
+      "kernel_ns": 8693190,
+      "shapes": [
+        {
+          "grid": [
+            851968,
+            1,
+            1
+          ],
+          "workgroup": [
+            64,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            1048576,
+            1,
+            1
+          ],
+          "workgroup": [
+            64,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 122,
+      "kernel_ns": 4334378,
+      "shapes": [
+        {
+          "grid": [
+            4096,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            16384,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            81920,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 97
+        },
+        {
+          "grid": [
+            327680,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 97,
+      "kernel_ns": 3155481,
+      "shapes": [
+        {
+          "grid": [
+            81920,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 97,
+      "kernel_ns": 2894125,
+      "shapes": [
+        {
+          "grid": [
+            163840,
+            1,
+            1
+          ],
+          "workgroup": [
+            512,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 1,
+      "kernel_ns": 2860571,
+      "shapes": [
+        {
+          "grid": [
+            7946240,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "Routed expert projections",
+      "dispatches": 48,
+      "kernel_ns": 2446263,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            20,
+            1
+          ],
+          "workgroup": [
+            32,
+            2,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "Routed expert projections",
+      "dispatches": 48,
+      "kernel_ns": 2181669,
+      "shapes": [
+        {
+          "grid": [
+            20480,
+            8,
+            2
+          ],
+          "workgroup": [
+            32,
+            8,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "Small dense F16-compute projections",
+      "dispatches": 84,
+      "kernel_ns": 1802398,
+      "shapes": [
+        {
+          "grid": [
+            3072,
+            1,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 36
+        },
+        {
+          "grid": [
+            16512,
+            1,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 906175,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            4,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 48,
+      "kernel_ns": 841699,
+      "shapes": [
+        {
+          "grid": [
+            20480,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 809302,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            8
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 96,
+      "kernel_ns": 681667,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 96
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation preparation",
+      "dispatches": 266,
+      "kernel_ns": 311875,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        },
+        {
+          "grid": [
+            2560,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 170
+        },
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "family": "Routing and expert epilogue",
+      "dispatches": 48,
+      "kernel_ns": 264309,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "family": "Routing and expert epilogue",
+      "dispatches": 48,
+      "kernel_ns": 128159,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            10,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "family": "Normalization and activations",
+      "dispatches": 97,
+      "kernel_ns": 114674,
+      "shapes": [
+        {
+          "grid": [
+            512,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "family": "Normalization and activations",
+      "dispatches": 18,
+      "kernel_ns": 106720,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 18
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 99836,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 77158,
+      "shapes": [
+        {
+          "grid": [
+            1536,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation preparation",
+      "dispatches": 48,
+      "kernel_ns": 67238,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            10
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 47999,
+      "shapes": [
+        {
+          "grid": [
+            512,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 34760,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            26,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 29998,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 21560,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            257,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 19160,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 17358,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 16639,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "family": "Normalization and activations",
+      "dispatches": 12,
+      "kernel_ns": 14720,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 14520,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 11759,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 10480,
+      "shapes": [
+        {
+          "grid": [
+            92160,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 8719,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 7040,
+      "shapes": [
+        {
+          "grid": [
+            92160,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer",
+      "family": "Embedding and runtime copy",
+      "dispatches": 1,
+      "kernel_ns": 6600,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            512,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "family": "Embedding and runtime copy",
+      "dispatches": 1,
+      "kernel_ns": 5880,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 4159,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Single profiled AR step at 2K; not TG128 sustained throughput or a long-context ranking.",
+    "The 9.554121 ms trace gap includes unknown profiler and host effects; no recoverable-latency claim.",
+    "Original tensor storage type and prepared runtime operand type can differ; do not equate F16 compute with stored F16.",
+    "No bandwidth ceiling, stall cause, occupancy or new performance result is established.",
+    "R166 slower unprofiled samples and the later R167 throughput comparison remain separate records.",
+    "Q8 role mapping now has source/neighborhood/count support; no runtime per-dispatch argument capture exists.",
+    "The first-shape eager/capture/replay distinction must be measured before optimizing sustained AR host gaps.",
+    "Large projection weight budgets now cover 88.385% of this cold-step kernel time; remaining state/intermediate/attention traffic is incomplete.",
+    "The 5.969 GB projection subtotal assumes ten active expert slots and counts logical prepared operands; it is not full bytes/token, actual DRAM traffic or a bandwidth ceiling."
+  ],
+  "gpu_used": false,
+  "new_model_run": false,
+  "product_changed": false,
+  "resource_cause_qualified": false,
+  "sustained_AR_qualified": false,
+  "q8_role_attribution": {
+    "method": "Source-derived neighborhood/shape attribution, reconciled against host role counts and original tensor catalog; not per-launch pointer correlation",
+    "source_sha256": {
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "3f5516bb0da17a2f39176e5a02eca416d4ef6b82e163e48c669ff1349b54a606",
+      "evidence/q2-ar-prefill-recovery-20261019/r1-current-profile/ar-weight-inventory.json": "ce74537640dadb356db354957d180db43d745b9b756d7afcc2a90675a43277bb",
+      "src/gpu_graphs.c": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+      "build/q2-q8-k-product-r165/actual-link.map": "fdc7d6c01994b35ead4e24274b54e925e110d03673ad29882d07b8e3d7436af1"
+    },
+    "catalog_metadata_sha256": "d536904a508ba32bab46c137e02e4e8312f50ccb1955150c91c3a8ebe76a0579",
+    "original_target_Q8_tensors": 327,
+    "MTP_Q8_tensors_excluded": 10,
+    "logical_Q8_weight_payload_per_step": 3822796800,
+    "bytes_definition": "One logical pass over original encoded Q8 weights; excludes repeated operand loads, activations, state, other formats and cache/transaction effects",
+    "actual_DRAM_bytes_measured": false,
+    "bandwidth_ceiling_claim": false,
+    "invalid_neighborhood_refused": true,
+    "roles": [
+      {
+        "role": "ssm.input.stack",
+        "k": 2560,
+        "output_rows": 16384,
+        "matrices_per_call": 1,
+        "dispatches": 36,
+        "original_Q8_tensors": 72,
+        "logical_weight_payload_per_call": 44564480,
+        "logical_weight_payload_per_step": 1604321280,
+        "kernel_ns": 6834836,
+        "dispatch_ids": [
+          3334,
+          3375,
+          3403,
+          3468,
+          3496,
+          3524,
+          3589,
+          3617,
+          3645,
+          3710,
+          3738,
+          3766,
+          3831,
+          3859,
+          3887,
+          3952,
+          3980,
+          4008,
+          4073,
+          4101,
+          4129,
+          4194,
+          4222,
+          4250,
+          4315,
+          4343,
+          4371,
+          4436,
+          4464,
+          4492,
+          4557,
+          4585,
+          4613,
+          4678,
+          4706,
+          4734
+        ]
+      },
+      {
+        "role": "output",
+        "k": 2560,
+        "output_rows": 248320,
+        "matrices_per_call": 1,
+        "dispatches": 1,
+        "original_Q8_tensors": 1,
+        "logical_weight_payload_per_call": 675430400,
+        "logical_weight_payload_per_step": 675430400,
+        "kernel_ns": 2860571,
+        "dispatch_ids": [
+          4800
+        ]
+      },
+      {
+        "role": "ssm.output",
+        "k": 6144,
+        "output_rows": 2560,
+        "matrices_per_call": 1,
+        "dispatches": 36,
+        "original_Q8_tensors": 36,
+        "logical_weight_payload_per_call": 16711680,
+        "logical_weight_payload_per_step": 601620480,
+        "kernel_ns": 2665693,
+        "dispatch_ids": [
+          3341,
+          3382,
+          3410,
+          3475,
+          3503,
+          3531,
+          3596,
+          3624,
+          3652,
+          3717,
+          3745,
+          3773,
+          3838,
+          3866,
+          3894,
+          3959,
+          3987,
+          4015,
+          4080,
+          4108,
+          4136,
+          4201,
+          4229,
+          4257,
+          4322,
+          4350,
+          4378,
+          4443,
+          4471,
+          4499,
+          4564,
+          4592,
+          4620,
+          4685,
+          4713,
+          4741
+        ]
+      },
+      {
+        "role": "attn.qkv.stack",
+        "k": 2560,
+        "output_rows": 13312,
+        "matrices_per_call": 1,
+        "dispatches": 12,
+        "original_Q8_tensors": 36,
+        "logical_weight_payload_per_call": 36208640,
+        "logical_weight_payload_per_step": 434503680,
+        "kernel_ns": 1858354,
+        "dispatch_ids": [
+          3431,
+          3552,
+          3673,
+          3794,
+          3915,
+          4036,
+          4157,
+          4278,
+          4399,
+          4520,
+          4641,
+          4762
+        ]
+      },
+      {
+        "role": "attn.output",
+        "k": 6144,
+        "output_rows": 2560,
+        "matrices_per_call": 1,
+        "dispatches": 12,
+        "original_Q8_tensors": 12,
+        "logical_weight_payload_per_call": 16711680,
+        "logical_weight_payload_per_step": 200540160,
+        "kernel_ns": 887738,
+        "dispatch_ids": [
+          3447,
+          3568,
+          3689,
+          3810,
+          3931,
+          4052,
+          4173,
+          4294,
+          4415,
+          4536,
+          4657,
+          4778
+        ]
+      },
+      {
+        "role": "shared.gate_up",
+        "k": 2560,
+        "output_rows": 640,
+        "matrices_per_call": 2,
+        "dispatches": 48,
+        "original_Q8_tensors": 96,
+        "logical_weight_payload_per_call": 3481600,
+        "logical_weight_payload_per_step": 167116800,
+        "kernel_ns": 841699,
+        "dispatch_ids": [
+          3349,
+          3390,
+          3418,
+          3455,
+          3483,
+          3511,
+          3539,
+          3576,
+          3604,
+          3632,
+          3660,
+          3697,
+          3725,
+          3753,
+          3781,
+          3818,
+          3846,
+          3874,
+          3902,
+          3939,
+          3967,
+          3995,
+          4023,
+          4060,
+          4088,
+          4116,
+          4144,
+          4181,
+          4209,
+          4237,
+          4265,
+          4302,
+          4330,
+          4358,
+          4386,
+          4423,
+          4451,
+          4479,
+          4507,
+          4544,
+          4572,
+          4600,
+          4628,
+          4665,
+          4693,
+          4721,
+          4749,
+          4786
+        ]
+      },
+      {
+        "role": "shared.down",
+        "k": 640,
+        "output_rows": 2560,
+        "matrices_per_call": 1,
+        "dispatches": 48,
+        "original_Q8_tensors": 48,
+        "logical_weight_payload_per_call": 1740800,
+        "logical_weight_payload_per_step": 83558400,
+        "kernel_ns": 459593,
+        "dispatch_ids": [
+          3351,
+          3392,
+          3420,
+          3457,
+          3485,
+          3513,
+          3541,
+          3578,
+          3606,
+          3634,
+          3662,
+          3699,
+          3727,
+          3755,
+          3783,
+          3820,
+          3848,
+          3876,
+          3904,
+          3941,
+          3969,
+          3997,
+          4025,
+          4062,
+          4090,
+          4118,
+          4146,
+          4183,
+          4211,
+          4239,
+          4267,
+          4304,
+          4332,
+          4360,
+          4388,
+          4425,
+          4453,
+          4481,
+          4509,
+          4546,
+          4574,
+          4602,
+          4630,
+          4667,
+          4695,
+          4723,
+          4751,
+          4788
+        ]
+      },
+      {
+        "role": "ple.key",
+        "k": 2560,
+        "output_rows": 10240,
+        "matrices_per_call": 1,
+        "dispatches": 1,
+        "original_Q8_tensors": 1,
+        "logical_weight_payload_per_call": 27852800,
+        "logical_weight_payload_per_step": 27852800,
+        "kernel_ns": 139956,
+        "dispatch_ids": [
+          3360
+        ]
+      },
+      {
+        "role": "indexer.q",
+        "k": 2560,
+        "output_rows": 512,
+        "matrices_per_call": 1,
+        "dispatches": 12,
+        "original_Q8_tensors": 12,
+        "logical_weight_payload_per_call": 1392640,
+        "logical_weight_payload_per_step": 16711680,
+        "kernel_ns": 91319,
+        "dispatch_ids": [
+          3438,
+          3559,
+          3680,
+          3801,
+          3922,
+          4043,
+          4164,
+          4285,
+          4406,
+          4527,
+          4648,
+          4769
+        ]
+      },
+      {
+        "role": "indexer.k",
+        "k": 2560,
+        "output_rows": 128,
+        "matrices_per_call": 1,
+        "dispatches": 12,
+        "original_Q8_tensors": 12,
+        "logical_weight_payload_per_call": 348160,
+        "logical_weight_payload_per_step": 4177920,
+        "kernel_ns": 50080,
+        "dispatch_ids": [
+          3434,
+          3555,
+          3676,
+          3797,
+          3918,
+          4039,
+          4160,
+          4281,
+          4402,
+          4523,
+          4644,
+          4765
+        ]
+      },
+      {
+        "role": "ple.value",
+        "k": 2560,
+        "output_rows": 2560,
+        "matrices_per_call": 1,
+        "dispatches": 1,
+        "original_Q8_tensors": 1,
+        "logical_weight_payload_per_call": 6963200,
+        "logical_weight_payload_per_step": 6963200,
+        "kernel_ns": 39999,
+        "dispatch_ids": [
+          3361
+        ]
+      }
+    ]
+  },
+  "first_step_gap_audit": {
+    "interpretation": "Cold first-shape inference from source and command; no HIP API or steady-replay trace was collected",
+    "core_policy": "First shape executes eager; warmed shape may capture and then replay",
+    "largest_two": [
+      {
+        "gap_ns": 3342348,
+        "before_dispatch": 3351,
+        "after_dispatch": 3352,
+        "before_kernel": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "after_kernel": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+      },
+      {
+        "gap_ns": 2565788,
+        "before_dispatch": 3352,
+        "after_dispatch": 3353,
+        "before_kernel": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+        "after_kernel": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      }
+    ],
+    "largest_two_gap_ns": 5908136,
+    "remaining_gap_ns": 3645985,
+    "conclusion": "Do not use this first-step gap as sustained reactive overhead; qualify first eager, graph capture and replay separately",
+    "profiler_or_initialization_cause_proven": false
+  },
+  "projection_read_budget": {
+    "basis": "One logical pass over reached prepared projection weights, not issued load bytes or DRAM transactions. Routed total assumes ten nonnegative selected expert slots; their values are not captured in this trace.",
+    "source_baseline": "bdcc88a17: selected R165 delivery; listed owned sources unchanged",
+    "source_sha256": {
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "590c14f5e2f48300d8201f99bc9b87ba93914dae1b9002a2ff08b6d7054afe7e",
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "3f5516bb0da17a2f39176e5a02eca416d4ef6b82e163e48c669ff1349b54a606",
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip": "4b8e2f3494cd37d132030086afffdbbc6ed47de808995d00904e01eebb0e497d",
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/q2_hc_scalar_up_mix.inc": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+      "build/q2-q8-k-product-r165/provider-source/src/models/qwen38_flash_next/kernels/rocm/hc_scalar_up_mix.hip": "4706102882949475cab637be5af1ac7bc2188d4f80eef1107539afcaeff129ee",
+      "kernels/hip/qwen_flash/small.hip": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115",
+      "kernels/hip/qwen_flash/moe_vector.hpp": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+      "kernels/hip/qwen_flash/moe_vector.hip": "288859516962ce74003c5bcc08b1ac3b680893e94b97ce7cbd0ee3c420e7cc59",
+      "kernels/hip/qwen_flash/moe_layout.hpp": "fbc45ec82eaf52f287a350f4486dd316337ab40625beb250730b4eb317e68320",
+      "kernels/hip/qwen_flash/moe_dot.hpp": "0521821edb086d4968826eb867bd22e60796e5727215c47b0b19b6c3c35f6064",
+      "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+      "kernels/hip/qwen_flash/hc_combine.hpp": "8e0cfa32a60bda16d8f39dc90778133d9ecad499e3508daa29c32646c31d984a",
+      "kernels/hip/qwen_flash/recurrent.hpp": "49fae35b894ec158926c17c626eff101c6b580eba0278ceba0666188a92f12a5",
+      "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+      "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037"
+    },
+    "non_Q8_roles": [
+      {
+        "role": "hc.down",
+        "stored_format": "F16",
+        "prepared_format": "F16",
+        "stored_shape": [
+          10240,
+          320
+        ],
+        "tensors": 97,
+        "dispatches": 97,
+        "selected_expert_slots": null,
+        "weight_payload_at_original_storage": 635699200,
+        "logical_runtime_weight_payload": 635699200,
+        "kernel_ns": 2894125,
+        "dispatch_ids": [
+          3330,
+          3343,
+          3371,
+          3384,
+          3399,
+          3412,
+          3427,
+          3449,
+          3464,
+          3477,
+          3492,
+          3505,
+          3520,
+          3533,
+          3548,
+          3570,
+          3585,
+          3598,
+          3613,
+          3626,
+          3641,
+          3654,
+          3669,
+          3691,
+          3706,
+          3719,
+          3734,
+          3747,
+          3762,
+          3775,
+          3790,
+          3812,
+          3827,
+          3840,
+          3855,
+          3868,
+          3883,
+          3896,
+          3911,
+          3933,
+          3948,
+          3961,
+          3976,
+          3989,
+          4004,
+          4017,
+          4032,
+          4054,
+          4069,
+          4082,
+          4097,
+          4110,
+          4125,
+          4138,
+          4153,
+          4175,
+          4190,
+          4203,
+          4218,
+          4231,
+          4246,
+          4259,
+          4274,
+          4296,
+          4311,
+          4324,
+          4339,
+          4352,
+          4367,
+          4380,
+          4395,
+          4417,
+          4432,
+          4445,
+          4460,
+          4473,
+          4488,
+          4501,
+          4516,
+          4538,
+          4553,
+          4566,
+          4581,
+          4594,
+          4609,
+          4622,
+          4637,
+          4659,
+          4674,
+          4687,
+          4702,
+          4715,
+          4730,
+          4743,
+          4758,
+          4780,
+          4796
+        ]
+      },
+      {
+        "role": "hc.up_and_inject",
+        "stored_format": "F16",
+        "prepared_format": "F16 with separate F32 inject",
+        "stored_shape": [
+          320,
+          10240
+        ],
+        "tensors": 97,
+        "dispatches": 97,
+        "selected_expert_slots": null,
+        "weight_payload_at_original_storage": 643563520,
+        "logical_runtime_weight_payload": 651427840,
+        "kernel_ns": 3155481,
+        "dispatch_ids": [
+          3332,
+          3345,
+          3373,
+          3386,
+          3401,
+          3414,
+          3429,
+          3451,
+          3466,
+          3479,
+          3494,
+          3507,
+          3522,
+          3535,
+          3550,
+          3572,
+          3587,
+          3600,
+          3615,
+          3628,
+          3643,
+          3656,
+          3671,
+          3693,
+          3708,
+          3721,
+          3736,
+          3749,
+          3764,
+          3777,
+          3792,
+          3814,
+          3829,
+          3842,
+          3857,
+          3870,
+          3885,
+          3898,
+          3913,
+          3935,
+          3950,
+          3963,
+          3978,
+          3991,
+          4006,
+          4019,
+          4034,
+          4056,
+          4071,
+          4084,
+          4099,
+          4112,
+          4127,
+          4140,
+          4155,
+          4177,
+          4192,
+          4205,
+          4220,
+          4233,
+          4248,
+          4261,
+          4276,
+          4298,
+          4313,
+          4326,
+          4341,
+          4354,
+          4369,
+          4382,
+          4397,
+          4419,
+          4434,
+          4447,
+          4462,
+          4475,
+          4490,
+          4503,
+          4518,
+          4540,
+          4555,
+          4568,
+          4583,
+          4596,
+          4611,
+          4624,
+          4639,
+          4661,
+          4676,
+          4689,
+          4704,
+          4717,
+          4732,
+          4745,
+          4760,
+          4782,
+          4798
+        ],
+        "inject_tensors": 96,
+        "inject_shape": [
+          10240,
+          4
+        ],
+        "inject_original_payload": 7864320,
+        "inject_prepared_F32_payload": 15728640,
+        "note": "97 up projections, 96 inject branches; final head has no inject. Timing includes mix/inject; no separate inject latency claim."
+      },
+      {
+        "role": "ssm.alpha.beta",
+        "stored_format": "F32",
+        "prepared_format": "F16",
+        "stored_shape": [
+          2560,
+          48
+        ],
+        "tensors": 72,
+        "dispatches": 36,
+        "selected_expert_slots": null,
+        "weight_payload_at_original_storage": 35389440,
+        "logical_runtime_weight_payload": 17694720,
+        "kernel_ns": 468107,
+        "dispatch_ids": [
+          3335,
+          3376,
+          3404,
+          3469,
+          3497,
+          3525,
+          3590,
+          3618,
+          3646,
+          3711,
+          3739,
+          3767,
+          3832,
+          3860,
+          3888,
+          3953,
+          3981,
+          4009,
+          4074,
+          4102,
+          4130,
+          4195,
+          4223,
+          4251,
+          4316,
+          4344,
+          4372,
+          4437,
+          4465,
+          4493,
+          4558,
+          4586,
+          4614,
+          4679,
+          4707,
+          4735
+        ]
+      },
+      {
+        "role": "router.stack",
+        "stored_format": "F32",
+        "prepared_format": "F16",
+        "stored_shapes": [
+          [
+            2560,
+            512
+          ],
+          [
+            2560
+          ]
+        ],
+        "prepared_shape": [
+          2560,
+          513
+        ],
+        "tensors": 96,
+        "dispatches": 48,
+        "selected_expert_slots": null,
+        "weight_payload_at_original_storage": 252149760,
+        "logical_runtime_weight_payload": 126074880,
+        "kernel_ns": 1334291,
+        "dispatch_ids": [
+          3346,
+          3387,
+          3415,
+          3452,
+          3480,
+          3508,
+          3536,
+          3573,
+          3601,
+          3629,
+          3657,
+          3694,
+          3722,
+          3750,
+          3778,
+          3815,
+          3843,
+          3871,
+          3899,
+          3936,
+          3964,
+          3992,
+          4020,
+          4057,
+          4085,
+          4113,
+          4141,
+          4178,
+          4206,
+          4234,
+          4262,
+          4299,
+          4327,
+          4355,
+          4383,
+          4420,
+          4448,
+          4476,
+          4504,
+          4541,
+          4569,
+          4597,
+          4625,
+          4662,
+          4690,
+          4718,
+          4746,
+          4783
+        ]
+      },
+      {
+        "role": "experts.gate_up",
+        "stored_format": "IQ2_XXS",
+        "prepared_format": "original IQ2_XXS codes/scales",
+        "stored_shape": [
+          2560,
+          640,
+          512
+        ],
+        "tensors": 96,
+        "dispatches": 48,
+        "selected_expert_slots": 10,
+        "weight_payload_at_original_storage": 405504000,
+        "logical_runtime_weight_payload": 405504000,
+        "kernel_ns": 2446263,
+        "dispatch_ids": [
+          3353,
+          3394,
+          3422,
+          3459,
+          3487,
+          3515,
+          3543,
+          3580,
+          3608,
+          3636,
+          3664,
+          3701,
+          3729,
+          3757,
+          3785,
+          3822,
+          3850,
+          3878,
+          3906,
+          3943,
+          3971,
+          3999,
+          4027,
+          4064,
+          4092,
+          4120,
+          4148,
+          4185,
+          4213,
+          4241,
+          4269,
+          4306,
+          4334,
+          4362,
+          4390,
+          4427,
+          4455,
+          4483,
+          4511,
+          4548,
+          4576,
+          4604,
+          4632,
+          4669,
+          4697,
+          4725,
+          4753,
+          4790
+        ]
+      },
+      {
+        "role": "experts.down",
+        "stored_format": "Q2_K",
+        "prepared_format": "original Q2_K codes/scales",
+        "stored_shape": [
+          768,
+          2560,
+          512
+        ],
+        "tensors": 48,
+        "dispatches": 48,
+        "selected_expert_slots": 10,
+        "weight_payload_at_original_storage": 309657600,
+        "logical_runtime_weight_payload": 309657600,
+        "kernel_ns": 2181669,
+        "dispatch_ids": [
+          3355,
+          3396,
+          3424,
+          3461,
+          3489,
+          3517,
+          3545,
+          3582,
+          3610,
+          3638,
+          3666,
+          3703,
+          3731,
+          3759,
+          3787,
+          3824,
+          3852,
+          3880,
+          3908,
+          3945,
+          3973,
+          4001,
+          4029,
+          4066,
+          4094,
+          4122,
+          4150,
+          4187,
+          4215,
+          4243,
+          4271,
+          4308,
+          4336,
+          4364,
+          4392,
+          4429,
+          4457,
+          4485,
+          4513,
+          4550,
+          4578,
+          4606,
+          4634,
+          4671,
+          4699,
+          4727,
+          4755,
+          4792
+        ]
+      }
+    ],
+    "Q8_payload": 3822796800,
+    "fixed_projection_payload": 5253693440,
+    "routed_projection_payload_at_ten_slots": 715161600,
+    "combined_projection_payload_at_ten_slots": 5968855040,
+    "fixed_fraction_of_this_projection_budget_pct": 88.0184458291016,
+    "covered_kernel_ns": 29209774,
+    "covered_kernel_time_pct": 88.3852688303685,
+    "actual_expert_IDs_captured": false,
+    "actual_DRAM_bytes_measured": false,
+    "original_file_bytes_equal_runtime_bytes": false,
+    "q2_padding": {
+      "live_input": 640,
+      "weight_K": 768,
+      "blocks_per_row": 3,
+      "bytes_per_block": 84,
+      "quantized_input_stride": 1024,
+      "explanation": "Fixed launch retains three encoded blocks per row; zero-padded activations do not remove the third weight-block fetch."
+    },
+    "HC_source_read_budget": {
+      "down_input_unique_bytes_per_call": 40960,
+      "down_input_value_reads_per_call": 13107200,
+      "up_low_rank_unique_bytes_per_call": 1280,
+      "up_low_rank_value_reads_per_call": 3276800,
+      "up_weight_bytes_per_call": 6553600,
+      "normalized_F32_row_bytes_per_call": 40960,
+      "scalar_gate_plane_materialized": false,
+      "note": "Repeated source reads may hit cache. The selected up kernel already shares each low-rank input across four stream outputs; gate-plane elimination is already in the parent."
+    },
+    "state_and_intermediate_examples": {
+      "GDN_state_elements_per_layer": 786432,
+      "GDN_unique_state_read_write_bytes_per_AR_step": 226492416,
+      "GDN_snapshot_writes_for_one_row": 0,
+      "AR_HC_block_output_unique_write_plus_read_bytes_96_boundaries": 1966080,
+      "AR_HC_block_output_unique_read_vs_source_reads": "One unique 2560-F32 row per combine; four stream blocks read that row. Values here do not count transactions or hypothetical fusion benefit.",
+      "note": "Incomplete traffic ledger: normalization, quantization, KV/masks, convolution/history, PLE host delivery, caches and repeated transactions remain separate."
+    },
+    "next_action": "Prioritize reached SSM input/output and HC weight delivery for ordinary AR; measure steady replay and dependencies before a new variant. AR materialization savings do not inherit the chunk2048 prefill byte volume.",
+    "bandwidth_ceiling_claim": false,
+    "new_GPU_measurement": false
+  },
+  "CPU_reproduction": {
+    "ordered_commands": [
+      "python3 evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/analyze.py",
+      "python3 evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/roles.py",
+      "python3 evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/budgets.py"
+    ],
+    "script_sha256": {
+      "evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/analyze.py": "f0d024030f1e63e93e0364450874e83346920b5d60fdbf954a372d5862bb2e20",
+      "evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/roles.py": "ebd2e76f77199bd08666d8f24a7bd6bd8b6a157ace40359e96b94120a0edc947",
+      "evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/budgets.py": "ca3bda799c5c781f474ebeab9cd879c8c07fbe49fd934a61bf9bb688cb517804"
+    },
+    "note": "Run all three in order; the first rebuilds the base attribution. Input evidence is retained locally, not embedded in this portable record."
+  }
+}

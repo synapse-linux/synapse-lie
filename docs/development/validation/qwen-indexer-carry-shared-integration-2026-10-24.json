@@ -1,0 +1,214 @@
+{
+  "record": "R296",
+  "scope": "Shared C17/HIP exact register-carry integration, private same-binary OFF/ON; not model admission",
+  "passed": true,
+  "selector": {
+    "phase": "ordinary prefill only",
+    "batch_rows": 2048,
+    "row_subchunk": 512,
+    "heads": 4,
+    "dimension": 128,
+    "ratio": 4,
+    "budget": 512,
+    "mask_words": 2050,
+    "max_blocks": 65600,
+    "frontier_min": 8192,
+    "frontier_max": 262144,
+    "captured": false,
+    "target": "gfx1151",
+    "other_shapes_phases_devices": "unchanged native fallback"
+  },
+  "native_module_occurrences_unchanged": 32,
+  "new_module_occurrences": 1,
+  "exact_R295_instructions": true,
+  "exact_R295_ABI_resources": true,
+  "new_image_sha256": "7e72bd328471186040dbc4a507e0d7cd71253f3a551195b2233f5c80ae3f747a",
+  "qualified_fixture_image_sha256": "7ccf6713f318c00367936a6f26416e214cc1bdfca7dcb19d92a08c8e5f4e5982",
+  "carry_registers": {
+    "vgpr": 164,
+    "sgpr": 80,
+    "private_bytes": 0,
+    "LDS_bytes": 0,
+    "spills": 0
+  },
+  "products": {
+    "bench": {
+      "path": "build/q2-indexer-carry-model-r296/qualified-synapse-lie-bench",
+      "sha256": "cafe50c03a5e45f0aaaea7f2642003854118e24662271749d666976025a279fe",
+      "actual_shared_caller_edges": [
+        {
+          "caller": "__wrap_main",
+          "instruction": "295de:\tcall   2d390 <lie_diag_prefill_run>"
+        },
+        {
+          "caller": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9AttentionERKNS2_11DeviceLayerERNS2_7Session14AttentionStateEPKfPfjPKjSE_jjjbPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbbbbb",
+          "instruction": "1123cc:\tcall   165800 <lie_hip_qwen_indexer_float_carry>"
+        },
+        {
+          "caller": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9AttentionERKNS2_11DeviceLayerERNS2_7Session14AttentionStateEPKfPfjPKjSE_jjjbPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbbbbb",
+          "instruction": "1124b1:\tcall   334ab0 <lie_qwen_indexer_float_carry_select>"
+        }
+      ]
+    },
+    "server": {
+      "path": "build/q2-indexer-carry-model-r296/qualified-synapse-lie-server",
+      "sha256": "b6ba907585fee208dec631d4ba72e35ce7c89a9763fc0bcf7bbd6b9fdf009a86",
+      "actual_shared_caller_edges": [
+        {
+          "caller": "__wrap_main",
+          "instruction": "2bd1e:\tcall   2fad0 <lie_diag_prefill_run>"
+        },
+        {
+          "caller": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9AttentionERKNS2_11DeviceLayerERNS2_7Session14AttentionStateEPKfPfjPKjSE_jjjbPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbbbbb",
+          "instruction": "10c08c:\tcall   15f4c0 <lie_hip_qwen_indexer_float_carry>"
+        },
+        {
+          "caller": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9AttentionERKNS2_11DeviceLayerERNS2_7Session14AttentionStateEPKfPfjPKjSE_jjjbPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbbbbb",
+          "instruction": "10c171:\tcall   32c0b0 <lie_qwen_indexer_float_carry_select>"
+        }
+      ]
+    }
+  },
+  "binding_receipt_sha256": "316757af3b79fd87ddb671997b688d9b0130b11bba41b23dcdf6600df0662bcd",
+  "source_sha256": {
+    "include/lie/qwen_indexer_pair.h": "410abdcd0fcfe0e1618f2a4e1af52ff589418ab6b112d9e564e271788221b569",
+    "src/models/qwen_indexer_pair.c": "74c5410aeea28e16c8f9db01a5f4ae14aa3a369e7db1ca9ca943c6ed201c711f",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "99c59156af3b985d66f687c0ac484b0b55c305e1795b0dd9dd11ebe6454cc03e",
+    "adapters/gufo-state/qwen-indexer-pair-candidate-edits.json": "308aed4dc601d60eea08bc3dc562de2b5306bf7ab1f1d4ffb4b16c8036083f70",
+    "cmake/provider/Source.cmake": "c77cde040441590c93a84fb96e47ce47d79edd1b52f91a2b899ba174dc7a6aa9",
+    "cmake/qwen-matrix.cmake": "4a7c94a37c62183da27231dd1e50e4b68401f6ffaef3bc58d8dc54e0c7d5ca57",
+    "cmake/gufo-runtime/CMakeLists.txt": "b7bc106ec91310ad8ae9cb8a5c9c43391e49c358dad018971ae7e02fe7a056c9",
+    "cmake/provider/Build.cmake": "12bbfca44cba3d103f8f84936426e624ebaf4a3902c38a0d6dd182c9f8bb2de5",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "80b1e9bb5914dc515185a77cd07310d2fc21625997429ed7e05963c9115a6299",
+    "tests/qwen_indexer_pair_recipe.cmake": "4916dc1098b8a0b344225c792cc0b19ce8cf123f485232ad67bd66b7d6db0abe",
+    "tests/test_qwen_indexer_pair.c": "3a3c327cc566739a6100c425ca8c6bd2cf41d164dcf6e86da6eb02bb455c4ec5"
+  },
+  "checks": {
+    "selector_and_binding_CTests_normal_sanitized": 4,
+    "source_recipe_check": true,
+    "complete_module_audit": true,
+    "module_negative_controls": 3,
+    "shared_actual_host_caller_edges": true,
+    "masked_bench_and_server_preflights": true,
+    "no_hot_observer": true,
+    "unchanged_normal_row_reader": true
+  },
+  "local_thermal_checks": {
+    "compose-thermal": {
+      "argv": [
+        "cmake",
+        "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DHC_MOE_SIGNATURE=native",
+        "-DOUTPUT_CARRY_EXECUTOR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/composed-executor.cpp",
+        "-DOUTPUT_CARRY_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/composed-executor.hpp",
+        "-P",
+        "tests/qwen_indexer_pair_recipe.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 53.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 91.75
+      },
+      "elapsed_s": 93.56697854600498
+    },
+    "build-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/build.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 78.75
+      },
+      "elapsed_s": 9.11836784199113
+    },
+    "cpu-test-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/cpu-tests.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 78.875
+      },
+      "elapsed_s": 1.0348792080185376
+    },
+    "audit-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/audit-modules.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 56.375
+      },
+      "elapsed_s": 1.0371008070069365
+    },
+    "qualified-link-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/link-qualified.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 70.375
+      },
+      "elapsed_s": 2.0240590600005817
+    }
+  },
+  "receipts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/build.py": "b4b217f173903a48931370418f271e42ccacc70ba723bf2ff3bf24c5383e1279",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/build-receipt.json": "00b9b9526ad587bc9eaa2faffdcb4b1898498efe1f6a87aeb6b41d1dacaedc97",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/build-commands.json": "46c2e32ac7fd363bac21fadc79f41578a08a6ce9c4d24fe2363c998e6f302ab2",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/module-audit.json": "2c3609ceb25ed04f9bb8294bf52482c2d28fc5aa0837b59d97e5bf5da97c5f34",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/audit-modules.py": "d3e7506c757991992784ae4d6db8934f9555a46835ad5c9c15246621bb9a87f1",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/cpu-commands.json": "140d77b000eeb089909acef53fd92c9b888eea60d4f660a21660d3b340ceaaaf",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/ctest-cpu.log": "50f219b009671abfc1c5f51dcab6b4d5ff9fb66dac5590b979ce132ff8e7e9d3",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/link-qualified.py": "6eb15926980966b7e51128a72c9ac3623bdd1f2a69108542cb88db30ed1f8c3e",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/qualified-link-commands.json": "42fce80b776786583076e47afea4ce0dde8f04040bfadcfafdbdac333825268b",
+    "evidence/q2-ar-prefill-recovery-20261019/r296-indexer-carry-model-preparation/qualified-binding.json": "316757af3b79fd87ddb671997b688d9b0130b11bba41b23dcdf6600df0662bcd"
+  },
+  "GPU_used": false,
+  "original_model_qualification": false,
+  "actual_model_launch_verified": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true
+}

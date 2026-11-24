@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "inference_run": false,
+  "archive_path": "evidence/q2-ar-prefill-recovery-20261019/r558-q2-panel-short-policy/qualified-clients.tar.zst",
+  "archive_sha256": "36d283011d31d342f47a9986b6f26c0a6de7a82e447f03a6c741c948431b7c4a",
+  "archive_bytes": 17885783,
+  "codec": "zstd3-long27-single-thread",
+  "source_build_receipt_sha256": "f95158cbe686e402438d6b057ddf991c11b5ea34f23f32bbd679d919c374de4f",
+  "clients": [
+    {
+      "role": "bench",
+      "archive_member": "synapse-lie-bench",
+      "bytes": 55603480,
+      "sha256": "d825f719d442e95dc2a625e7683b6d77d5efe86e59500fc80721bd4a89506b57"
+    },
+    {
+      "role": "captured",
+      "archive_member": "synapse-lie-bench-captured",
+      "bytes": 55628904,
+      "sha256": "b86328529851aa377607e7d48d215dd1306237fcc0642954253c973ba9aad442"
+    },
+    {
+      "role": "server",
+      "archive_member": "synapse-lie-server",
+      "bytes": 55700440,
+      "sha256": "1424c839176cafa1399988e419d485b8a6b6fd5103eb42a802996ea749871c44"
+    }
+  ],
+  "measured_client": "captured",
+  "no_binary_or_source_change": true,
+  "model_payload_access": false,
+  "source_script_sha256": "30d3a183a5694f6d33c7e52c7f7bf6ba22fe4ff8cd7d338239cf55d69a5317f8",
+  "future_grant": false
+}

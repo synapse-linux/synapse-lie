@@ -1,0 +1,37 @@
+{
+  "schema": "lie.peer-source-read-only-check.v1",
+  "owner_report": "User states DGX Spark quality-penalizing optimizations were removed.",
+  "source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/spark-phase-specialization",
+  "observed_source_head": "25097c9d9",
+  "files": [
+    {
+      "path": "src/cuda_qwen4exp_weights.c",
+      "sha256": "9b90c57c68fe12dabde8c74d8dc03686daa300eec0722f49ff9b71b7e6af47d0"
+    },
+    {
+      "path": "src/weight_decode.c",
+      "sha256": "9ad412a7db0255941cbb7665bb025a1e7437467227e575548ed879f600e31f8d"
+    },
+    {
+      "path": "tests/test_qwen4exp_weight_bundles.c",
+      "sha256": "1f566b5cd370422ac3372560009ccb5db3e63290ee0098d6754a6ea37ccc9a47"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "sha256": "004581a9bb01a27cedac0444210a76515c46ad2e6a0c450224e89ffbbe7d7b33"
+    }
+  ],
+  "verified_policy": [
+    "Nonzero FP8 prefill budget rejected before weight owner admission.",
+    "F16-to-Q8 HC phase mask rejected by the same guard.",
+    "Derived BF16 weight views require exact representability."
+  ],
+  "limits": [
+    "Source policy and retained history only; no Spark model run or quality replay.",
+    "Does not prove all lossy paths absent or that all prior failures were numerical.",
+    "Does not qualify the current Strix Halo original-F32 Mini before full task coverage."
+  ],
+  "peer_worktree_modified": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

@@ -90,6 +90,7 @@ bool lie_core_publish_decode_batch(lie_core *w, lie_inference_row *rows,
       w->loops.episodes+=loop_events;w->loops.reasoning_episodes+=loop_reasoning;
       w->loops.answer_episodes+=loop_events-loop_reasoning;
       w->loops.last_job_id=j->trace_id;w->loops.last_mode=j->loop_options.mode;
+      w->loops.last_job_retired=false;
     }
     if(loop_cancel)++w->loops.stopped_jobs;
     if(loop_report.episodes&&w->loops.last_job_id==j->trace_id)w->loops.last=loop_report;
@@ -134,7 +135,7 @@ bool lie_core_publish_decode_batch(lie_core *w, lie_inference_row *rows,
     }
     /* Publish the bytes now, but let retirement set the terminal after the
      * sequence closes and any pending cache capture finishes. */
-    lie_flow_status f = d.emitted
+    lie_flow_status f = (d.emitted || output->bytes[i])
                             ? lie_flow_commit(j->flow, r->reservation.ticket,
                                               output->bytes[i], d.emitted, false)
                             : lie_flow_return_empty(j->flow,

@@ -3,6 +3,31 @@
 
 ## DRY and repetition controls
 
+R1042 completes the [bounded private trace](SAMPLING-TRACE.md) and explicit
+server startup attachment. Thirty-two focused HOST checks pass in normal and
+unsuppressed sanitizer compositions. Scope ABI2 adds an independent two-span
+view of the actual DRY ring; repeat/frequency history can use a different or
+empty window. The getter changes no numerical state or policy. Legacy sampling
+observation ABI1 remains unchanged. Real HIP/provider linkage and original
+HTTP/MTP trajectory qualification still remain; no generation fix is claimed.
+
+R1041 added opt-in passive observation to the common C17 decode boundary.
+Integer correlation survives selected sampler clones; no upstream pointer or
+new RNG owner enters the core. The provider lends actual decisions and controls
+around the unchanged caller operation. Diagnostic failure/caps remain separate
+from numerical status and cannot trigger a second inference. The normal path
+does no capture allocation. This is diagnostic infrastructure, not a numerical
+or generation-policy correction, and enabled capture timings include overhead.
+
+Four sampler and five core HOST tests pass in normal and unsuppressed sanitizer
+builds, including two-thread isolation, root restoration, expired clones,
+callback faults, unsupported providers, output caps and single/batch/MTP credit
+dispatch. Fake HIP declaration-only compilation checks the actual adapter body;
+it does not qualify a real SDK build, model, GPU fault, performance or quality.
+That checkpoint left the writer/startup attachment and actual HTTP/MTP trace
+pending; R1042 closes the HOST writer/attachment portion above.
+[R1041 contract and evidence](validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+
 `lie/penalties.h` resolves the shared-core default policy and request overrides;
 `lie/dry.h` and `src/dry.c` own per-sequence DRY history and penalties in C17.
 The CLI uses the same long names as llama.cpp. Semantics and reference vectors
@@ -25,7 +50,8 @@ DRY state is cloned for speculative proposals, reset on prompt history, and
 updated once for committed tokens. Compact proposal positions are mapped to
 physical vocabulary IDs. Reporting uses the same adjustment as selection.
 `dry-sampling-edits.json` records exact provider integration, and native build
-receipts hash that recipe plus the 129-file owned sampling inventory. C17 OFF
+receipts hash that recipe plus the owned sampling inventory (136 pinned entries
+in the current build/verifier lists). C17 OFF
 refuses enabled DRY. This changes private provider layouts as well as the
 [public generation/sampler contracts](../reference/ABI.md#repetition-and-dry-controls),
 so rebuild consumers and providers together.
@@ -48,7 +74,7 @@ The adapter projects borrowed data through `lie/sampling_observer.h`; upstream
 types remain private. Five exact edits wrap the three existing engine call
 sites and expose a read-only mask accessor, without changing private layouts
 or sampling algorithms. The provider receipt binds the new recipe and both
-owned projection files, with an exact 122-file sampling inventory. Older
+owned projection files, with the frozen sampling inventory for that receipt. Older
 provider receipts cannot silently qualify this path. ON/OFF Release and
 unsuppressed sanitizer HOST fixtures pass. The native MTP writer and independent
 original/C17/OFF replay also pass [HOST controls](validation/mtp-capture-host-2026-10-07.json)
@@ -1963,6 +1989,121 @@ diagnosis, dense host-cost optimization, sampled model overhead and HTTP
 responsiveness on `.157`. Then extract request-owned sampler state and
 compact speculative distributions, followed by tokenizer, loading/binding and
 layer control. GPU-kernel replacement has its separate C++ removal gate.
+
+## Private conditional trace replay
+
+`tools/qualification/sampling_trace_replay.py` checks the existing version1
+private trace through the unchanged C17 dense, compact-proposal, verification
+and residual helpers. Its C binding is a standalone HOST diagnostic, outside
+the server/provider build. It does not run a model, change a sampler, execute
+an HTTP request or repair an answer. Observer ABI1, scope ABI2 and wire version1
+remain unchanged.
+
+The controller check targets the selected C17 Qwen cached-vector profile bound
+by [R1044](validation/mini-live-profile-match-r1044-2026-11-13.json).
+It models `Session::PrepareDecode`'s separate draft-seed draw: the target RNG
+advances once and its mixed xorshift64* word initializes the proposal RNG.
+It also checks subsequent root/draft RNG chains, exported proposal association,
+rejected corrections consumed as deferred tokens, DRY clone/root history and
+the observed emitted order. It preserves the selected path's distinct full
+and compact rules, including compact proposal bias behavior. Another provider
+or controller must not be diagnosed against this contract by assumption.
+Point-mass lookup copies are checked separately from missing sampled proposal
+events; an unobserved nonpointmass proposal is refused.
+
+Build and run the isolated checks:
+
+```sh
+cmake -S tests/sampling_trace_replay -B build/trace-replay
+cmake --build build/trace-replay -j2
+ctest --test-dir build/trace-replay --output-on-failure
+python3 -B tools/qualification/sampling_trace_replay.py PRIVATE_TRACE \
+  --library build/trace-replay/libsampling-trace-replay.so \
+  --vocab ACTUAL_VOCABULARY_SIZE --initial-prompts PRIVATE_PROMPT_MANIFEST
+```
+
+The optional initial-prompt manifest binds actual physical input arrays by
+SHA256. It has schema `synapse-lie.trace-initial-prompts.v1` and a `jobs` array;
+each entry contains `job_id`, a flat relative `file` name and its `sha256`.
+The referenced file contains the original integer prompt-token array. Files
+must be private, owned regular files without symlinks or hard links. Inputs,
+job counts and aggregate token storage are bounded. The caller must bind these
+hashes to the captured request witnesses and artifact inventory. The checker
+compares the first observed DRY suffix and position, then checks transitions.
+Without this manifest it explicitly bootstraps the first ring and reports that
+initial history was not checked; this cannot diagnose cache initialization.
+
+The optional `--terminal-policy PRIVATE_POLICY` adds the selected Qwen EOS
+check. The private `synapse-lie.trace-terminal-policy.v1` object contains
+`vocabulary`, a bounded distinct `stop_ids` array and `jobs`; each job has
+`job_id` and `terminal_token` (an EOS ID or null). The caller must bind these
+values to the original tokenizer metadata and already verified retired HTTP
+witnesses. Duplicate keys/jobs, noninteger IDs and nonprivate files are refused.
+For an executor STOP, the last selected target/verified/residual token must be
+that exact terminal EOS, omitted from the emitted prefix. Earlier EOS tokens,
+unreported selected EOS and a new scope after STOP are invalid. Merely dropping
+an arbitrary selected token no longer satisfies this optional check. A supplied
+terminal that never occurs leaves terminal coverage incomplete. The predicate's
+model provenance remains explicitly unverified by this standalone tool.
+
+Exit0 means the captured conditional decisions and covered emission order
+agree, including terminal coverage when requested; exit2 means coverage is
+incomplete, such as a capped trace, a deferred token without its source
+verification or missing expected terminal. Exit1 reports invalid input or mismatch.
+Ordinary penalty history and grammar masks are used as captured, not independently
+re-derived. Without the optional policy, stop-token semantics remain unchecked;
+actual tokenizer/HTTP provenance, neural/KV values and final writer I/O receipts
+remain separate gates. `qualified_inference` is always false. Require
+matched source, controller and math-runtime evidence before attributing a replay
+mismatch to live generation. No raw text, token arrays or RNG words appear in
+the CLI projection.
+Initial RNG resolution and binding the captured controls to the original HTTP
+policy also remain caller checks; per-job continuity is not proof of either.
+
+`LIE_SANITIZERS=ON` sanitizes the complete native replay/numerical/writer fixture
+with ASan/UBSan and default LeakSanitizer. The Python transport uses an explicitly
+unsanitized HOST DSO, since loading an ASan DSO into ordinary Python is unsupported.
+The fixtures include multiple proposals, rejection/deferred correction, separate
+DRY history, source-confirmed seed transitions, private initial-input binding,
+head/accepted-verification/residual EOS and correctly reframed corruptions.
+These are HOST controls, not original-weight
+inference or model-quality evidence.
+
+`tools/qualification/sampling_trace_witness.py` independently binds the emitted
+scope token vectors to the existing retired HTTP physical witnesses. It accepts
+a private `synapse-lie.sampling-physical-binding.v1` manifest with `trace`,
+`server_log`, `server_exit` and `jobs`. Every file reference has `file` (a flat
+relative filename) and `sha256`. Each job entry references its existing
+`witness`, `prompt`, `output` and `request` files. All artifacts are private,
+owned regular files in one private directory; symlinks, hard links, duplicate
+paths and unbounded input are refused. The caller collects and inventories them
+after server shutdown. It does not copy or edit an active response.
+
+The server-exit file uses `synapse-lie.sampling-capture-server-exit.v1`, with
+the actually waited `actual_exit_code`, `server_sha256` and `trace_sha256`.
+The caller must preserve the real exit code. The checker requires exit0 and
+exactly one canonical `Sampling trace:` report whose event/decision counts,
+complete flag and successful final I/O agree with the framed file. The trace
+reader computes SHA256 over the same consumed bytes, including the footer.
+
+```sh
+python3 -B tools/qualification/sampling_trace_witness.py PRIVATE_BINDING_MANIFEST \
+  --vocab ACTUAL_VOCABULARY_SIZE
+```
+
+Exit0 establishes complete physical boundary agreement under that supplied
+inventory; exit2 indicates incomplete scope/output coverage or unknown terminal
+metadata; exit1 rejects a mismatch or invalid artifact/receipt. Interruptions,
+backend failures and forced reasoning are outside this checker. It does not
+assert that a terminal ID has correct EOS semantics, reconstruct HTTP policy
+or authenticate the inventory's provenance. `qualified_inference` stays false.
+Use it alongside the conditional replay and independent source/runtime,
+initial-request and original task evidence.
+
+The synthetic C17 HTTP/core fixture exercises the actual trace and physical
+witness exporters, actual child exit and post-close report in normal and
+sanitized builds. Its rows and outputs are synthetic; these checks validate
+the observation pipeline before any new original-model capture.
 
 ## Provenance
 

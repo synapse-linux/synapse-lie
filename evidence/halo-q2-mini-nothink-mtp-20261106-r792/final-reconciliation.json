@@ -1,0 +1,88 @@
+{
+  "schema": "lie.original-mini-final-reconciliation.v1",
+  "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "label": "halo-q2-mini-nothink-mtp-20261106-r792",
+  "session_started_at": "2026-11-06T06:57:12.278530+00:00",
+  "session_ended_at": "2026-11-06T15:05:51.907858+00:00",
+  "released_at": "2026-11-06T15:05:54.835115+00:00",
+  "tasks_requested": 19,
+  "tasks_completed": 19,
+  "passes": 11,
+  "nonpasses": 8,
+  "exceptions": 3,
+  "reward_zero_without_exception": 5,
+  "all_tasks_passed": false,
+  "operational_review_passed": true,
+  "artifact_hashes_verified": 795,
+  "external_retirement_passed": true,
+  "owned_containers_remaining": [],
+  "lease_policy": "owner-waived-five-fds",
+  "thinking": "off",
+  "MTP": "embedded",
+  "reasoning_tokens": 0,
+  "phase_aggregates": {
+    "prefill": {
+      "tokens": 569810,
+      "duration_ns": 680989004630,
+      "tokens_per_second": 836.7389137356092,
+      "scope": "Sum of original per-task shared-core phase deltas; cache-on embedded MTP application work, not a canonical fixed-prompt benchmark"
+    },
+    "decode": {
+      "tokens": 529193,
+      "duration_ns": 10553228242939,
+      "tokens_per_second": 50.14512979514821,
+      "scope": "Sum of original per-task shared-core phase deltas; cache-on embedded MTP application work, not a canonical fixed-prompt benchmark"
+    }
+  },
+  "input_refs": {
+    "task-summary.json": {
+      "sha256": "c3f97fb673853815007706bf3a1d4d84d364e33189ea304ad63b55932d4bea1a",
+      "bytes": 75041
+    },
+    "task-summary.csv": {
+      "sha256": "181493a12d21ce7a887e4231fe47e3fdab216fe04afd9a33bc5312e3708d7284",
+      "bytes": 1876
+    },
+    "collection-verification.json": {
+      "sha256": "778cb54dbd7a9d165ab06eafcf5ab8335b147a71f25ee7123fa144ff0677054f",
+      "bytes": 799
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/independent-review.json": {
+      "sha256": "03cfe7247c32ff4019a188d447280ab008e381400cdb042e8bd3dfb0b4290fb1",
+      "bytes": 32646
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/strong-closure.json": {
+      "sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
+      "bytes": 133978
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/release.json": {
+      "sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
+      "bytes": 375
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/external-check.json": {
+      "sha256": "12ae940fcddce177ddca6efb077ddbdc2fe4e01a584e9b0572ffe20a2a2d4d43",
+      "bytes": 948
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/external-check-exit.json": {
+      "sha256": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+      "bytes": 28
+    },
+    "halo-q2-mini-nothink-mtp-20261106-r792/q2/session.json": {
+      "sha256": "87562dedf9f4f471ba172cec802a102feb5a3d323e8efe7fc0b27f3e6af94762",
+      "bytes": 146794
+    },
+    "completion-collect-thermal/result.json": {
+      "sha256": "90ddc598356158a422ec00bfa568fd085fb0dafa3ee03fc0c55c7d36b2b51315",
+      "bytes": 526
+    },
+    "completion-summary-thermal/result.json": {
+      "sha256": "4053353a9d527191e2fc55488b5e73a1b10bc53715bc91179ac11388eb2d12b7",
+      "bytes": 533
+    }
+  },
+  "harness_changed": false,
+  "model_or_kernel_changed_by_analysis": false,
+  "new_GPU_work": false,
+  "future_grant": false,
+  "causes_of_task_failures_proven": false
+}

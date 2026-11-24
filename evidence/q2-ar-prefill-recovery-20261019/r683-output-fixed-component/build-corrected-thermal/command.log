@@ -1,0 +1,7 @@
+configure 0
+build 0
+CTest 0
+preflight-0 0
+preflight-1 0
+preflight-2 0
+{"passed": true, "GPU_used": false, "CPU_CTests": 3, "exact_images": true}

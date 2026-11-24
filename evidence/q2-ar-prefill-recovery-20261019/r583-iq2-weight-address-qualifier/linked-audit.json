@@ -1,0 +1,915 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "numerical_objects_recompiled": false,
+  "clients": {
+    "global32": {
+      "fixture": {
+        "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-1-qualify",
+        "sha256": "0627d6bc91f9c71894d2ded241542749c8a71cba1e5d0fbf60faf84d4e019bd6"
+      },
+      "roles": {
+        "parent": {
+          "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+          "expected_image_bytes": 2173616,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/global32-linked-images/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917",
+          "function_bytes": 6116,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 17536,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 26,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 104,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-global32-parent.hsaco"
+        },
+        "carry": {
+          "expected_image_sha256": "1aa0d024920832339d13e9d1a144cc27325bef52320188c4a71c0d9701188565",
+          "expected_image_bytes": 131096,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/global32-linked-images/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+          "function_sha256": "4d6447f311376df6eb1763f6decf4d400228379822705498a99af3fbb42142bd",
+          "function_bytes": 14764,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 34944,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 36,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 232,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-global32-carry.hsaco"
+        },
+        "candidate": {
+          "expected_image_sha256": "9e95646954bdb14c8a7031ae000b4eea9ccbe8382fdb64a17c06578cd4352f7d",
+          "expected_image_bytes": 131744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/global32-linked-images/co02.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightGlobal32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+          "function_sha256": "e126ac153cb5a026bb29d9c9cb03fe4f61337a7a2ab8b9121477aff7bcb579a9",
+          "function_bytes": 14664,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 34944,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightGlobal32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 39,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightGlobal32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 228,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-global32-candidate.hsaco"
+        }
+      },
+      "masked_preflight": {
+        "synthetic": true,
+        "model_inference": false,
+        "real_route_records": 48,
+        "operator": "iq2-feature-weight-global32-real",
+        "target": "gfx1151",
+        "candidate_tile_rows": 128,
+        "candidate_features": 128,
+        "native_features": 128,
+        "native_tail_features": 64,
+        "threads": 256,
+        "weight_banks": 48,
+        "performance_assessed": false
+      },
+      "exact_function_bytes_full_metadata_and_complete_modules": true
+    },
+    "buffer32": {
+      "fixture": {
+        "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-2-qualify",
+        "sha256": "bff2f7f17f7a8b45f93b561c0925157fc8ab9aba7c4264d9ee3ce74eaf623951"
+      },
+      "roles": {
+        "parent": {
+          "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+          "expected_image_bytes": 2173616,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/buffer32-linked-images/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917",
+          "function_bytes": 6116,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 17536,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 26,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 104,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-buffer32-parent.hsaco"
+        },
+        "carry": {
+          "expected_image_sha256": "1aa0d024920832339d13e9d1a144cc27325bef52320188c4a71c0d9701188565",
+          "expected_image_bytes": 131096,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/buffer32-linked-images/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+          "function_sha256": "4d6447f311376df6eb1763f6decf4d400228379822705498a99af3fbb42142bd",
+          "function_bytes": 14764,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 34944,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 36,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 232,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-buffer32-carry.hsaco"
+        },
+        "candidate": {
+          "expected_image_sha256": "361774e44782b46dc05bb937f57468d87df15de5a138b415ef36973950a05227",
+          "expected_image_bytes": 132288,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/buffer32-linked-images/co02.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightBuffer32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+          "function_sha256": "f2e04a91bc5003e0b786da680892b51e2dae7a85360a537b472551a674d5c953",
+          "function_bytes": 14548,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 16,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 24,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 32,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 40,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 48,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 80,
+                ".size": 8,
+                ".value_kind": "by_value"
+              },
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 88,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              }
+            ],
+            ".group_segment_fixed_size": 34944,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 96,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightBuffer32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 40,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightBuffer32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 228,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          "expected_image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/expected-buffer32-candidate.hsaco"
+        }
+      },
+      "masked_preflight": {
+        "synthetic": true,
+        "model_inference": false,
+        "real_route_records": 48,
+        "operator": "iq2-feature-weight-buffer32-real",
+        "target": "gfx1151",
+        "candidate_tile_rows": 128,
+        "candidate_features": 128,
+        "native_features": 128,
+        "native_tail_features": 64,
+        "threads": 256,
+        "weight_banks": 48,
+        "performance_assessed": false
+      },
+      "exact_function_bytes_full_metadata_and_complete_modules": true
+    },
+    "raw": {
+      "fixture": {
+        "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-transport",
+        "sha256": "cb7b7c064ddcb7e53d64664b37c2144b89fe12801bf744b710cab2fa9de5ee58"
+      },
+      "image_sha256": "b072b7630f497d907db7cf61f418f7e2ebdd05fb16f5a4023c23cf608b397c6d",
+      "image_bytes": 43024,
+      "image": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/raw-linked-images/co00.hsaco",
+      "functions": {
+        "_Z24LieIq2WeightRawTransportILi0EEvPKhPhj": {
+          "function_sha256": "e9ae4f97f1808026d92ebd272405ce938c98715dde638ebefb8b253c4010e5d5",
+          "function_bytes": 768,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 16,
+                ".size": 4,
+                ".value_kind": "by_value"
+              }
+            ],
+            ".group_segment_fixed_size": 0,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 20,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_Z24LieIq2WeightRawTransportILi0EEvPKhPhj",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 10,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_Z24LieIq2WeightRawTransportILi0EEvPKhPhj.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 29,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          }
+        },
+        "_Z24LieIq2WeightRawTransportILi1EEvPKhPhj": {
+          "function_sha256": "f20103c9d58b662691d2f090f1902231bc93c357c6b1f20a6931d03566569352",
+          "function_bytes": 604,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 16,
+                ".size": 4,
+                ".value_kind": "by_value"
+              }
+            ],
+            ".group_segment_fixed_size": 0,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 20,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_Z24LieIq2WeightRawTransportILi1EEvPKhPhj",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 10,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_Z24LieIq2WeightRawTransportILi1EEvPKhPhj.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 22,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          }
+        },
+        "_Z24LieIq2WeightRawTransportILi2EEvPKhPhj": {
+          "function_sha256": "7529e540287f499b6e2d1c489eb4b522194dbaabb5393b833dfdc34497e39b14",
+          "function_bytes": 468,
+          "metadata": {
+            ".args": [
+              {
+                ".actual_access": "read_only",
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".actual_access": "write_only",
+                ".address_space": "global",
+                ".offset": 8,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 16,
+                ".size": 4,
+                ".value_kind": "by_value"
+              }
+            ],
+            ".group_segment_fixed_size": 0,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 20,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "_Z24LieIq2WeightRawTransportILi2EEvPKhPhj",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 10,
+            ".sgpr_spill_count": 0,
+            ".symbol": "_Z24LieIq2WeightRawTransportILi2EEvPKhPhj.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 21,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          }
+        }
+      },
+      "masked_preflight": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "iq2-weight-byte-transport",
+        "experts": 11,
+        "source_bytes": 4646400,
+        "tuple_bytes": 5632000,
+        "alignment_phases": 8,
+        "arms": 3,
+        "performance_assessed": false
+      },
+      "complete_object_and_linked_image_exact": true
+    }
+  },
+  "actual_runtime_launch_or_image_capture": false,
+  "source_sha256": "66ecb2c539afdee6bdbb5b871ce07da262eda72c361f9a635850181a18311661",
+  "future_grant": false
+}

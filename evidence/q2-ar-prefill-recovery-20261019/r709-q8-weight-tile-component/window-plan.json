@@ -1,0 +1,296 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/build-qualifier-first.py": "93412611c25de0210668a408d7a1f9eafbd365325c5715fa16fdd074667d4244",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/build-qualifier.py": "acd95f86454915ec4dbcc4600806d8b6599edd597aa030ff440f6cc808d0324c",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/core-case.py": "6f9f88d494cbbfac4b6debe018b35c966f30c0bcc129fb049ef0217dedb32f0e",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/external-check.py": "7fe7876c2c9e51dec12b86100636affd728630fa99d699b5007ea287947fe7e1",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/freeze-plan.py": "40da32a22ce13d91adef93b2c4a3a2705052677e88f67f941ce270ceb3a530df",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/prepare-method-first.py": "3600572f48af68d274d10e7ac51b2caeafd19761130b49b9cbed1067925b9e05",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/prepare-method.py": "29c339af9b98277b46e0f08d47545fea52475c8798889b87737faeb8c69fc43e",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/reader-before-ordinal-correction.py": "686fb70b342f1b1be40a5fdfacc4149286d0e0fb570259a655a1e5c0edca8f95",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/reader-test-before-ordinal-correction.py": "cbe2a54e91ee033a6857e2d48fbc4d59b3986d0b2e843edd876469b26d15368e",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/review.py": "2af1d272ee719a2f4677acb808045f0695347f176a823da8cac4854a567ff126",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/test-freeze.py": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/test-method.py": "bd70a876617ea5c693f8bb13341ca59450038017302f3040383b6a5032165229",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/window-runner.py": "53e4fc4dac51220b8edd15ba8582be7ad7f62a8c624be27d940490d5176c0907"
+  },
+  "array_archive_uncompressed_bytes": 1577911290,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "7d71589a539c54b667cfcd5650e43dc31230478054cc0e8d14889574b7402ea0",
+  "case_image_files": {
+    "numerical": "expected-numerical.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "1cb70e8abdd83c652f3eed7c1227110733b970a4bc07df6f0b32cf4d81914fce"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf",
+        "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 1249912,
+          "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+        },
+        "parent": {
+          "bytes": 1249912,
+          "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+        }
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.q8-weight-tile-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 96,
+    "conditioning_graph_replays_per_arm": 128,
+    "discard_slow_samples": false,
+    "distinct_weight_banks_per_shape": 3,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "measured_pairs": 12,
+    "minimum_gain_threshold": null,
+    "packing_cost_separate": true,
+    "predeclared_warmups": 2,
+    "rounds_per_shape": 14,
+    "rows": 1,
+    "timing_scope": "GPU events over32three-bank graph replays/96complete Q8-weight Q8-input F32-output matvecs per arm;equal128graph conditioning. Separate reached shapes, all slow samples. Packing,copies,archive,oracle and graph construction excluded. Not modelPP/TG or physical-cache/clock cause."
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-numerical.hsaco": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+  },
+  "external_checker_sha256": "7fe7876c2c9e51dec12b86100636affd728630fa99d699b5007ea287947fe7e1",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "hypothesis": "Original-Q8 codes and scale bits are losslessly reordered into eight-block272-byte tiles. Same two-wave input/product/FMA/reduction/LDS/barrier and original storage width; no scale conversion, model mutation or prefill change. Packing is byte-verified and separately timed. Each reached shape judged separately; no expected speedup or automatic default claim.",
+  "image_role_purpose": {
+    "numerical": "Exact R708 complete98function module;96 selected native functions/metadata exact, plus lossless pack and consumer."
+  },
+  "installed_files": [],
+  "label": "lie-q8-weight-tile-20261101-r709",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 1249912,
+        "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+      },
+      "parent": {
+        "bytes": 1249912,
+        "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/core-case.py",
+    "expected-numerical.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/tile-images/co00.hsaco",
+    "fixture-numerical": "build/q8-weight-tile-qualifier-r709/lie-q8-weight-tile-qualify",
+    "review-q8-weight-tile.py": "tools/qualification/review-q8-weight-tile.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/review.py"
+  },
+  "method_checks_sha256": "f4efe0234636fe4e2cade81688223c86ce10b9c37b026d75100e3e505c029efc",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "candidate_threads": 64,
+    "exact_original_products_FMA_and_wave_reduction": true,
+    "explicit_ordinary_non_MTP_gate": true,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "native_threads": 64,
+    "new_precision_narrowing": false,
+    "new_quantization": false,
+    "numerical_object_recompiled": false,
+    "operator": "q8-weight-eight-block-tiles",
+    "original_Q8_0_codes": true,
+    "original_half_scale_bits": true,
+    "rows": 1,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "actual_graph_argument_values": 42,
+    "calls_per_timing_arm": 96,
+    "captured_edges": 9,
+    "captured_graphs": 5,
+    "captured_nodes": 14,
+    "conditioning_graph_replays_per_arm": 128,
+    "distinct_timing_weight_banks_per_shape": 3,
+    "encoded_operand_cases": 19,
+    "fixture_FP64_witnesses": 76,
+    "full_output_pairs": 103,
+    "graph_replays": 3,
+    "independent_full_rows_FP64": 286720,
+    "invalid_bindings_refused": 8,
+    "measured_pairs_per_shape": 12,
+    "numerical_cases": 13,
+    "original_model_inference": false,
+    "packing_cases": 8,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_shape": 14
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-hc-down-rowpair-20261101-r707",
+    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
+    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
+    "workload_passed": true
+  },
+  "predecessor_artifact_hashes": {
+    "admission.json": "341191317a4b27cb1140617651fbcb72a9b9f016f6dc0d069c72392d9ff2158e",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "db5deb4f19f208257740a4a558e264313531fe6e3a7644fbe99311243f47bb45",
+    "case-0-numerical.usage.json": "e4febe4ff750068e06a39bccd494556e842558e8e6b14ba614d1bb95dd4a0c86",
+    "core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "expected-numerical.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "fixture-numerical": "9cef0de0c6c57d39f7b2b19bdc9b05b9a07a2033ae0e49f70f5b0d7c65283df7",
+    "fixture-numerical-preflight.log": "38bbbb8e225bfecad3e7fa6be2ae0c6d31919f8c4ee0c4b9c5dbab0050a71433",
+    "independent-review.json": "65a27032fdaaf32358fc38168db46014ec246e0981bf8106d3f76f28413036a8",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "8335c55c1a1e6143311678afdbb6cc2d08bba4e14d24c05bd0b87641cf85ef3b",
+    "independent-review.usage.json": "2a70ee51dfcb853c1c05e89da22d39f6e6320183de4c4e053360ec58767287b7",
+    "numerical/arrays.bin.gz": "870fc57275750107c53205ff5e7c9162e5b51a5f740b176706520a2d5a47ccd7",
+    "numerical/expected-candidate.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "numerical/expected-parent.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "ee17762efd3c4b3eb841391cc21e3b0e0f747568590944b5cf9beed3f6fc70ea",
+    "numerical/loaded-candidate-storage.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "numerical/loaded-codeobjects.json": "16913513f8e4d6bede6ca115e0905ae8d3b201a061d968bad085ac4aa511f052",
+    "numerical/loaded-parent-storage.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "numerical/plan.json": "284cda6240f50c38c3b7f36cd9558ec5c3dbda83b12529a4a71ea63443c79851",
+    "plan.json": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+    "review-hc-down-rowpair.py": "915bd9a21a3f94a922e3d79516cf91ff94c59518ccaa4ed3d98b3a0bfa8ea7d2",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review.py": "9f1d9101b5337f11870f2407f41a326f1b972bb446cc687b6d0da9c8b3dbffa7"
+  },
+  "preflight_identities": {
+    "fixture-numerical": {
+      "candidate_threads": 64,
+      "control_threads": 64,
+      "model_inference": false,
+      "operator": "q8-weight-eight-block-tiles",
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-11-01T03:31:18.886902+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-hc-down-rowpair-20261101-r707",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-rowpair-20261101-r707/release.json",
+    "receipt_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
+    "strong_closure_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603"
+  },
+  "previous_registry_sha256": "81bf5547c786479db89d1a5c43f78bcfc4361ce0653030d234cf7f0ed2d5cfad",
+  "prior_CPU_static_preparation_sha256": "7d71589a539c54b667cfcd5650e43dc31230478054cc0e8d14889574b7402ea0",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "reader_verification_sha256": "0bc45814514d602e78b0ca7f5db3070fa26c408c1364448624cbda159554f61d",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "53e4fc4dac51220b8edd15ba8582be7ad7f62a8c624be27d940490d5176c0907",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.q8-weight-tile-window.v1",
+  "source_commit": "4094c221859ff51593c6f88271903d45522da42d",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/core-case.py": "6f9f88d494cbbfac4b6debe018b35c966f30c0bcc129fb049ef0217dedb32f0e",
+    "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/review.py": "2af1d272ee719a2f4677acb808045f0695347f176a823da8cac4854a567ff126",
+    "include/lie/qwen_q8_weight_tile.h": "081068f8b764b54d944bcdd79ea33cc360d614eb5d435575fecf709a9c61f0c6",
+    "include/lie/qwen_q8_weight_tile_layout.h": "b19e03ff77fe8500b914de9d27e7f910ee332167a22f05ba1310a3bef847f5a4",
+    "src/models/qwen_q8_weight_tile.c": "468a9bfb927506020bd4020db9d718100f22944501b25c9ba1a345767d0659c3",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/q8-weight-tile-gpu.cpp": "3a39f90642ea988673efe51a15c2f1128e83fc9508b8569e6c5bd6964e52dd4f",
+    "tools/qualification/q8_weight_tile_component/CMakeLists.txt": "4478838cd65f7bde96cd9bccd40aa6236e83d8b97b1d0f633c043550e991f3b8",
+    "tools/qualification/review-q8-weight-tile.py": "8d773e1bc30eddf4ff171062a2553e23046129dc41474306e00b9161c3885c60"
+  },
+  "staged_sha256": {
+    "core-case.py": "6f9f88d494cbbfac4b6debe018b35c966f30c0bcc129fb049ef0217dedb32f0e",
+    "expected-numerical.hsaco": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+    "fixture-numerical": "4b84f8b8df074c5e80e7badc46710f6613348ecb63c0286602be49ae4da9120d",
+    "review-q8-weight-tile.py": "8d773e1bc30eddf4ff171062a2553e23046129dc41474306e00b9161c3885c60",
+    "review.py": "2af1d272ee719a2f4677acb808045f0695347f176a823da8cac4854a567ff126"
+  },
+  "staged_sizes": {
+    "core-case.py": 1578,
+    "expected-numerical.hsaco": 1249912,
+    "fixture-numerical": 2207048,
+    "review-q8-weight-tile.py": 14218,
+    "review.py": 2357
+  },
+  "whole_seconds": 2400
+}

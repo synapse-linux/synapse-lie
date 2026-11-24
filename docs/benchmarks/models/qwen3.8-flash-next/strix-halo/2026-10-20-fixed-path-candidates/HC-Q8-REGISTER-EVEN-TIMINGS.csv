@@ -1,0 +1,9 @@
+timing_trial,warmup,first,calls,parent_ms,candidate_ms,full_array_pairs,matches_retained_reference
+0,True,0,4,12.944066,12.2928829,9,True
+1,True,1,4,12.7193117,12.3192024,9,True
+2,False,0,4,13.0023441,12.4212799,9,True
+3,False,1,4,13.0944223,12.6199741,9,True
+4,False,0,4,12.8973665,13.4272137,9,True
+5,False,1,4,12.9225473,12.3771811,9,True
+6,False,0,4,12.7684011,12.5643959,9,True
+7,False,1,4,13.0646629,13.0644932,9,True

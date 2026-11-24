@@ -1,0 +1,271 @@
+{
+  "schema": "synapse-lie.original-Mini-length4-final.v1",
+  "date": "2026-11-14",
+  "label": "halo-q2-mini-dry-length4-20261114-r1069",
+  "plan_sha256": "cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24",
+  "admission": {
+    "at": "2026-11-14T09:58:25.440898+00:00",
+    "plan_sha256": "cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24",
+    "supervisor_pid": 764104,
+    "supervisor_start_ticks": 22004662
+  },
+  "only_inference_option_delta_from_R1060": "--dry-allowed-length 2 -> 4",
+  "same_saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "same_original_model_metadata": true,
+  "tasks": [
+    "break-filter-js-from-html",
+    "llm-inference-batching-scheduler"
+  ],
+  "attempts_per_task": 1,
+  "concurrency": 1,
+  "agent_timeout_seconds": 10800,
+  "whole_seconds": 25200,
+  "CPU_limit_C": 100,
+  "thinking": "medium, enabled, no manual numeric cap",
+  "MTP": "embedded",
+  "context": 262144,
+  "chunk": 2048,
+  "RAM_cache": "automatic, original unchanged code",
+  "new_cache_patch_R1067_included": false,
+  "DRY": {
+    "allowed_length": 4,
+    "base": 1.75,
+    "multiplier": 1,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "sampling": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_Mini_and_Harbor_sources_unchanged": true,
+  "original_executor_outcome_policy_byte_identical": true,
+  "unchanged_ownership_functions": 20,
+  "HOST_refusals_passed": 32,
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "full_Core19_score": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "Both selected original tasks pass once. This is not a new complete-suite score.",
+    "Three reasoning-only STOPs remain observed; a passing verifier does not close the empty-answer anomaly.",
+    "The first task is slower than its previous passing attempt; the previous scheduler attempt timed out.",
+    "Zero literal-loop counters do not establish semantic-loop freedom. Native parser/cycle reconciliation remains separate.",
+    "The stable-cache patch is not in this saved server and is not qualified by these original tasks."
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/materialize.py": "ea2e438aaeb29f76f9820fbf8053b1bf564ae62eccae1752062798280beaaeab",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/window-plan.json": "cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/host-controls.json": "097c293f88f514689c19a345bdd5b67d72d9c0e80eb5ec9ab72e4d7dcadaf379",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/method-invariance.json": "2fc298d2cb7e5e6b1be739ec118ecb5c7ea76e293af3fb512ce7830ae3a24047",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/fresh-predecessor.json": "693659280ecf2c45619784b73b2dafd039d032717909bbb0380cb2ffcda5397a",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/fresh-predecessor-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/public-projection-observation.json": "8023e056ffad6f9ca7c4aed65aabd878f6e47273c3dc4ed103e1807b3e1605f8",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/monitor-local-launch.json": "d826a25e369175d4b5421aad71a8c9cac2b28e0b1fd96af29d2e8818a6ee9c39",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/completed-first-task-projection-20261114T105040.json": "bcbad4fc9571757c3c6ad49045c7f690c4cfb764e8fae8d6ab33e64958b7e88e",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/final-outcome-projection.py": "bc0ca67ce8471aeeb3359aee954fe127e262ee5de241269abdcec91cbcddddc8",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/collection-verification.json": "12ddd65ed1d44441da07dff131a5324a9cf5d675c614b906784771f5f568e760",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/monitor-result.json": "cc066affa792bce613cfb9fcec421670196213794bceae98f0cdbb2e0292dcf1",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/task-summary.json": "e87fac9f7fa81eeda76f75880d685ed28183378a4d7795568325ae2a453f9e7e",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/latest-observation.json": "3f75b9fbfef9fa0b56e215324624fe39945be1134fead5f0c93b3ae1c208be82",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/q2/llm-inference-batching-scheduler-after.json": "aa47a2cc691c0b715349194879188461bbe02c3eedd0b0f92e0d410d3387a1c9",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/strong-closure.json": "8efe87ffd6218692d1fd6983b7f8386bf24b3f5dd7268b97a48c730af0d2de01",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/release.json": "c0da7d73d0ee7b040af0af1cabf8a674f9a6fee3a41de4f101e5e18fa9e4acdf",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/external-check.json": "50d2c04c32026e955a16853d43f4c4c42956254ebc4af013c01ed94ba1655ff3",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/independent-review.json": "b8e163e06adc103509a95258943c31f7777b741b0be95614f91e2683d6cb1094"
+  },
+  "completed_original_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "task_wall_seconds": 1929.203424,
+      "command_wall_seconds": 1934.0050807980006,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1297.0237542880377,
+      "TG_tps": 35.99434610040116,
+      "MTP": {
+        "mtp_drafted_tokens": 43604,
+        "mtp_accepted_tokens": 30745
+      },
+      "reasoning_tokens": 51015,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 63,
+          "tokens": 106881,
+          "duration_ns": 82404813055,
+          "failed_calls": 0,
+          "tokens_per_second": 1297.0237542880377
+        },
+        "decode": {
+          "calls": 24736,
+          "tokens": 55476,
+          "duration_ns": 1541242056329,
+          "failed_calls": 0,
+          "tokens_per_second": 35.99434610040116
+        }
+      },
+      "original_receipt_sha256": "01e2223a7c8a0703875baa7e69e2346e16d36cd643fc3ea180b9029856511bfd",
+      "scheduler_counter_deltas": {
+        "completed": 18,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "exception_type": null,
+      "literal_loop_counters": {
+        "observed_tokens": 56141,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "task_wall_seconds": 3418.245346,
+      "command_wall_seconds": 3423.2376586330065,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1274.7215484788856,
+      "TG_tps": 39.74792783844995,
+      "MTP": {
+        "mtp_drafted_tokens": 80341,
+        "mtp_accepted_tokens": 61430
+      },
+      "reasoning_tokens": 73051,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 443,
+          "tokens": 865088,
+          "duration_ns": 678648604499,
+          "failed_calls": 0,
+          "tokens_per_second": 1274.7215484788856
+        },
+        "decode": {
+          "calls": 34483,
+          "tokens": 95905,
+          "duration_ns": 2412830182992,
+          "failed_calls": 0,
+          "tokens_per_second": 39.74792783844995
+        }
+      },
+      "original_receipt_sha256": "53f3a3b8ed36a8726aaf383cd537cf4eaba5080b859010f7fa4241376d2c7527",
+      "scheduler_counter_deltas": {
+        "completed": 40,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "exception_type": null,
+      "literal_loop_counters": {
+        "observed_tokens": 152046,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      }
+    }
+  ],
+  "first_task_comparison_to_R1060": {
+    "original_wall_seconds": 1596.657525,
+    "new_wall_seconds": 1929.203424,
+    "delta_seconds": 332.54589899999996,
+    "delta_percent": 20.827628579898505,
+    "interpretation": "One attempt per configuration; the candidate is slower on this first task. This is not a statistical effect estimate."
+  },
+  "historical_partial_observation": {
+    "observed_at": "2026-11-14T10:50:40.217278+00:00",
+    "state": "ADMITTED",
+    "session_state": "RUNNER-02",
+    "scheduler_numeric": {
+      "queued": 0,
+      "active": 1,
+      "output_blocked": 0,
+      "max_active": 1,
+      "admission_capacity": 8,
+      "generated_tokens": 95253,
+      "reasoning_tokens": 85636,
+      "completed": 37,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 2,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0,
+      "forced_reasoning_tokens": 0
+    },
+    "completions_numeric": {
+      "retired_jobs": 37,
+      "empty_open": 2,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "stop_token_known": 37,
+      "stop_token_unknown": 0,
+      "whitespace_only": 0
+    }
+  },
+  "entire_window_released": true,
+  "active_original_task": null,
+  "candidate_retained_for_further_qualification": true,
+  "final_outcome": {
+    "completed": 2,
+    "reward_one": 2,
+    "exceptions": 0,
+    "original_review_passed": true,
+    "strong_passed": true,
+    "release_passed": true,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 587,
+    "original_keeper_and_server_absent": true,
+    "released_at": "2026-11-14T11:28:21.880613+00:00",
+    "final_observation_at": "2026-11-14T11:33:12.533417+00:00",
+    "full_Core19_score": false,
+    "attempts_per_task": 1,
+    "original_harness_changed": false,
+    "reasoning_only_stops": 3,
+    "backend_failed_jobs": 0,
+    "output_validation_errors": 0,
+    "literal_loop_counters": {
+      "observed_tokens": 152046,
+      "detected_jobs": 0,
+      "episodes": 0,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0
+    },
+    "native_parser_and_semantic_cycle_audit_complete": false,
+    "new_task_attempt": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  },
+  "scheduler_comparison_to_R1060": {
+    "previous": "AgentTimeoutError at the 10800-second agent limit",
+    "previous_whole_task_seconds": 10868.793766,
+    "new_passed": true,
+    "new_whole_task_seconds": 3418.245346,
+    "completed_task_speedup_claimed": false,
+    "limitation": "The previous task failed. One attempt per configuration is not a paired completion-speed estimate or a whole-suite score."
+  }
+}

@@ -1,0 +1,9 @@
+case,warmup,profiled,process_wall_s,process_user_cpu_s,process_system_cpu_s,actual_wrapper_exit,actual_model_exit,window_label,retained_prior_diagnostic
+control-warmup,True,False,999.1557167060091,951.763202,549.458636,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-warmup,True,False,1038.2692111849901,957.3075960000001,553.3651199999999,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+control-a,False,False,1024.2332090059936,960.5081999999998,547.7428460000001,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-a,False,False,1007.6898942780099,952.781113,550.334466,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+candidate-b,False,False,995.6466895009798,959.5775430000003,544.275333,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+control-b,False,False,980.0414514599834,957.4698819999994,543.4589329999999,0,0,lie-q2-iq2-context-commit-model256k-20261023-r262,False
+profile-control-ar,False,True,437.2734091570019,657.291684,76.473485,0,0,lie-q2-iq2-context-commit-model256k-20261023-r261,True
+profile-candidate-ar,False,True,424.65863103599986,643.21241,64.418197,1,0,lie-q2-iq2-context-commit-model256k-20261023-r261,True

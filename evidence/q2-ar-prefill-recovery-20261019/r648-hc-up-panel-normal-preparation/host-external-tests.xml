@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T09:20:02"
+	>
+	<testcase name="hc-up-panel-model-normal" classname="hc-up-panel-model-normal" time="0.00149036" status="run">
+		<properties/>
+		<system-out>CPU-only HC mirror type, budget, 96-slot/8-client lifetime and failure tests passed
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-model-sanitized" classname="hc-up-panel-model-sanitized" time="0.0059785" status="run">
+		<properties/>
+		<system-out>CPU-only HC mirror type, budget, 96-slot/8-client lifetime and failure tests passed
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-automatic-normal" classname="hc-up-panel-automatic-normal" time="0.00110727" status="run">
+		<properties/>
+		<system-out>LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":35573,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":33175,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":32434,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"prepara...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-automatic-sanitized" classname="hc-up-panel-automatic-sanitized" time="0.00702776" status="run">
+		<properties/>
+		<system-out>LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":106299,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":101802,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":100483,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"prep...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-delivery-build-policy" classname="hc-up-panel-delivery-build-policy" time="0.00605225" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="hc-up-panel-adapter-normal" classname="hc-up-panel-adapter-normal" time="0.00107296" status="run">
+		<properties/>
+		<system-out>LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"native","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":33353,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":32244,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"original_tensor_shape"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"nati...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-adapter-sanitized" classname="hc-up-panel-adapter-sanitized" time="0.00559145" status="run">
+		<properties/>
+		<system-out>LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"native","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":105517,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"ready","consumer":"panel","slots":96,"pack_calls":96,"mirror_bytes":629145600,"preparation_ns":102637,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"original_tensor_shape"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_HC_UP_PANEL_MODEL {"state":"na...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,79 @@
+{
+  "artifact_hashes": {
+    "admission.json": "5b0ec6f2758e7d42f42a6f88ff21e81c77ff35e785f79dea23a8de1b2dc8d83d",
+    "case-0-operand-buffer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-operand-buffer.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-operand-buffer.observations.json": "bc433c42c90eb3f0e37ae33e3e11cbd4082e5d50a0122555f2d6d71aa6325dbc",
+    "case-0-operand-buffer.usage.json": "7e3c8e5a6466ba424c59332f66f2972849e75884bb8aa28c8474a23a74436a4a",
+    "component.json": "9baf1633610de1710ceac4de1f980e47d400bac620dd3c2730e15bdc4cff700f",
+    "core-case.py": "fc9995180cd42e17a0605f864442c9d0cfcb7b8f7996beb90e3be04d6b599c22",
+    "expected-candidate.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "expected-parent.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "fixture": "19341591e5e3876dfbad25f53b1e268f7a14d02d36274c7e85f2ddcc7f928fc4",
+    "fixture-preflight.log": "4421aec3f6e56a8db413fecc85eccbe56823f9b1ead819445fd238f28e415255",
+    "independent-review.json": "86c724716176dcbb3a84c852045b6bb02ecc9eaf8e30980db7cdd31b04cc5a97",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "b3556d0d205bf31e952451f2849fc985a651d95d98d8ae434211c493926cbdd7",
+    "independent-review.usage.json": "45157c7c8c6a8d295fbc539bc364e73dd1404530ced03f9825b97464b3b0fe13",
+    "operand-buffer/arrays.bin.gz": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+    "operand-buffer/fixture": "19341591e5e3876dfbad25f53b1e268f7a14d02d36274c7e85f2ddcc7f928fc4",
+    "operand-buffer/fixture-exit.json": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+    "operand-buffer/fixture.jsonl": "b91c911977fec61b684f931456007e23b46667456807eccbd3fed6b62b8b09f6",
+    "operand-buffer/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "operand-buffer/loaded-images/expected-candidate.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "operand-buffer/loaded-images/expected-parent.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "operand-buffer/loaded-images/loaded-candidate-storage.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "operand-buffer/loaded-images/loaded-codeobjects.json": "0671a0ffc0c7c852774030551f084b2a3fa09edf318eff31a0c649020a9b5bee",
+    "operand-buffer/loaded-images/loaded-parent-storage.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "operand-buffer/plan.json": "9baf1633610de1710ceac4de1f980e47d400bac620dd3c2730e15bdc4cff700f",
+    "operand-buffer/review-hc-down-buffer-base.py": "ee7ebc0b3869c1f13dacaccf4fca98c5d7a6d2fe42c6690ed90695618d418993",
+    "operand-buffer/review-hc-down-buffer.py": "2f98627fb7d2de887c20ec88c43e53bd5feef79556af04b73367c3c0c294b2df",
+    "plan.json": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "review-hc-down-buffer-base.py": "ee7ebc0b3869c1f13dacaccf4fca98c5d7a6d2fe42c6690ed90695618d418993",
+    "review-hc-down-buffer-window.py": "35969173e401abef6733837fdcbcd39c5d787510ab5a64670261ae476bddfd3f",
+    "review-hc-down-buffer.py": "2f98627fb7d2de887c20ec88c43e53bd5feef79556af04b73367c3c0c294b2df"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "operand-buffer",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "86c724716176dcbb3a84c852045b6bb02ecc9eaf8e30980db7cdd31b04cc5a97",
+  "label": "lie-hc-down-buffer-20261030-r626",
+  "owned_identities": [
+    {
+      "pid": 176156,
+      "process_group": 176156,
+      "start_ticks": 78570002
+    },
+    {
+      "pid": 176166,
+      "process_group": 176166,
+      "start_ticks": 78572667
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+  "scans": [
+    {
+      "groups": {
+        "176156": [],
+        "176166": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "176156": [],
+        "176166": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-30T18:22:44.768601+00:00"
+}

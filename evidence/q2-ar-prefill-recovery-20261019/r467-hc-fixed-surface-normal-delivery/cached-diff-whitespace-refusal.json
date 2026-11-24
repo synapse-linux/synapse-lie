@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 2,
+  "file": "cpu-final-test-inventory.json",
+  "reason": "Raw CTest JSON emits trailing spaces; original saved separately and JSON normalized with exact decoded equality. No commit executed before correction.",
+  "GPU_used": false
+}

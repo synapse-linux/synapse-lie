@@ -1,0 +1,38 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"root_exists\": true, \"kfd\": [181443], \"admission.json\": {\"at\": \"2026-10-31T01:35:18.433538+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 181426, \"supervisor_start_ticks\": 81164564}, \"keeper_progress\": [{\"event\": \"admitted\", \"label\": \"lie-q2-attention-wave-model256k-20261031-r641\", \"plan_sha256\": \"31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932\"}], \"CPU_mC\": [80750], \"owned_processes\": [], \"case_reviews\": {}, \"file_sizes\": {\"keeper-progress.jsonl\": 158, \"0-profile-control-262144.jsonl\": 12446}}\n",
+  "stderr": "",
+  "observed": {
+    "root_exists": true,
+    "kfd": [
+      181443
+    ],
+    "admission.json": {
+      "at": "2026-10-31T01:35:18.433538+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 181426,
+      "supervisor_start_ticks": 81164564
+    },
+    "keeper_progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-wave-model256k-20261031-r641",
+        "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932"
+      }
+    ],
+    "CPU_mC": [
+      80750
+    ],
+    "owned_processes": [],
+    "case_reviews": {},
+    "file_sizes": {
+      "keeper-progress.jsonl": 158,
+      "0-profile-control-262144.jsonl": 12446
+    }
+  }
+}

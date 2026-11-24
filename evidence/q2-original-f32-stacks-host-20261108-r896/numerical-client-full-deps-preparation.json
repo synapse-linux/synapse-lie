@@ -1,0 +1,266 @@
+{
+  "schema": "lie.original-F32-numerical-client-current-link-preparation.v1",
+  "at": "2026-11-08T16:18:34.227823+00:00",
+  "source_recipe_sha256": "39b96c2c6f4b0c4865c3cb060ab1fac13c1c0750b5ad6ba35e6bdbb82d2b5409",
+  "fixture_source_sha256": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff",
+  "oracle_source_sha256": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1",
+  "compiled_C17_object_sha256": "c2a2154f12f64e09f63e9fc4839b3043f6b3ed7233b98618cdf8f029d6d732b4",
+  "required_project_symbols": {
+    "lie_hip_gpu_graphs_open": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a"
+    ],
+    "lie_gpu_resources_bind_stream": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_matrix_runtime_close": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_graphs_close": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_transfers_close": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_hip_gpu_resources_open": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a"
+    ],
+    "lie_gpu_resources_take": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_transfers_stage": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_hip_qwen_matrix_open": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a"
+    ],
+    "lie_gpu_graphs_inspect": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_transfers_copy": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_resources_array": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_qwen_dense_route_make": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_hip_qwen_small_gemm": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a"
+    ],
+    "lie_gpu_graphs_run": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_resources_synchronize": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_hip_gpu_transfers_open": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a"
+    ],
+    "lie_qwen_blas_plan_make": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_matrix_runtime_execute": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_resources_close": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ],
+    "lie_gpu_transfers_drain": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a"
+    ]
+  },
+  "checked_retained_archives": [
+    {
+      "retained_input": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+      "sha256": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884",
+      "bytes": 1512232,
+      "actual_nm_exit_code": 0
+    },
+    {
+      "retained_input": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "sha256": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654",
+      "bytes": 26736276,
+      "actual_nm_exit_code": 0
+    },
+    {
+      "retained_input": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+      "sha256": "5e876091e673764ce11a6589dde81f99e2ab4fa613e67d7fd9a425b222a09f5b",
+      "bytes": 347540,
+      "actual_nm_exit_code": 0
+    },
+    {
+      "retained_input": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+      "sha256": "807146a012deb7d3bd2416916f4e550cd4116360cbf4d96a619105f44ab57dbc",
+      "bytes": 26487008,
+      "actual_nm_exit_code": 0
+    }
+  ],
+  "headers_identical_to_retained_parent": true,
+  "compile": {
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I<SOURCE_ROOT>/include",
+      "-I<SOURCE_ROOT>/tools/qualification",
+      "-MD",
+      "-MF",
+      "<BUILD_ROOT>/numerical-client/client.d",
+      "-c",
+      "<SOURCE_ROOT>/tools/qualification/qwen_f32_stack_gpu.c",
+      "-o",
+      "<BUILD_ROOT>/numerical-client/qwen_f32_stack_gpu.o"
+    ],
+    "actual_remote_exit_code": null
+  },
+  "link": {
+    "argv": [
+      "/usr/bin/c++",
+      "-Wl,--dependency-file=<BUILD_ROOT>/numerical-client/link.d",
+      "<BUILD_ROOT>/numerical-client/qwen_f32_stack_gpu.o",
+      "-o",
+      "<BUILD_ROOT>/numerical-client/qwen-f32-stack-gpu",
+      "-Wl,-rpath,/opt/rocm/lib",
+      "liblie_core.a",
+      "liblie_runtime.a",
+      "liblie_bench_native.a",
+      "liblie_model_config.a",
+      "liblie_kernel_plan_json.a",
+      "liblie_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+      "/usr/lib/libcrypto.so",
+      "-lm",
+      "liblie_inference.a",
+      "liblie_flow.a",
+      "liblie_scheduler.a",
+      "liblie_reasoning.a",
+      "liblie_memory_live_linux.a",
+      "liblie_memory_live.a",
+      "liblie_prompt_policy.a",
+      "/usr/lib/libyaml.so",
+      "/usr/lib/libjson-c.so",
+      "liblie_rope.a",
+      "liblie_steering_state.a",
+      "liblie_steering.a",
+      "liblie_store.a",
+      "liblie_retention.a",
+      "/usr/lib/libcurl.so",
+      "liblie_qwen_tokenizer.a",
+      "liblie_qwen35_split.a",
+      "liblie_byte_bpe.a",
+      "liblie_qwen_kvc.a",
+      "liblie_kvc.a",
+      "-Wl,--start-group",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "liblie_weight_upload.a",
+      "liblie_qwen_gguf_catalog.a",
+      "liblie_qwen_session_control.a",
+      "liblie_qwen_mtp_batch.a",
+      "-Wl,--end-group",
+      "liblie_vision_image_decode.a",
+      "/usr/lib/libpng.so",
+      "/usr/lib/libz.so",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+      "/usr/lib/libcrypto.so",
+      "liblie_dispatch.a",
+      "liblie_gguf.a",
+      "liblie_weights.a",
+      "liblie_row_gather.a",
+      "liblie_release_plan.a",
+      "liblie_gguf_reader.a",
+      "liblie_file_mapping.a",
+      "liblie_gguf_tensors.a",
+      "liblie_gguf_geometry.a",
+      "liblie_gguf_metadata.a",
+      "liblie_session_storage.a",
+      "liblie_sequence_policy.a",
+      "liblie_qwen_chat.a",
+      "liblie_tool_arguments.a",
+      "liblie_text.a",
+      "liblie_chat_history.a",
+      "liblie_sampling.a",
+      "liblie_grammar_unicode.a",
+      "liblie_sampling.a",
+      "liblie_grammar_unicode.a",
+      "-lm",
+      "liblie_vision.a",
+      "liblie_prompt.a",
+      "liblie_model_root.a",
+      "liblie_model_open.a",
+      "liblie_resource_slot.a",
+      "liblie_model_files.a",
+      "liblie_qwen_model_construction.a",
+      "liblie_qwen_state.a",
+      "liblie_state.a",
+      "/usr/lib/libzstd.so",
+      "liblie_qwen_ngram.a",
+      "liblie_row_reader.a",
+      "liblie_weight_decode.a",
+      "liblie_row_backing.a",
+      "/opt/rocm/lib/libhipblas.so.3.2",
+      "/opt/rocm/lib/libhipblaslt.so.1.2",
+      "/opt/rocm/lib/librocblas.so.5.2",
+      "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+      "/usr/lib/libicuuc.so",
+      "-ldl",
+      "/usr/lib/libicui18n.so",
+      "/usr/lib/libjpeg.so",
+      "-Wl,-Map=<BUILD_ROOT>/numerical-client/link.map"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372",
+    "actual_exit_code": null
+  },
+  "numerical_source_recompiled": false,
+  "matched_private_loader_exercised_by_fixture": false,
+  "mandatory_fresh_gates": [
+    "Post-thinking predecessor and live device/resource/thermal admission",
+    "Rehash actual reached compiler/header/archive/library inputs before building",
+    "Compile/link and retain actual dependency/map/loaded numerical-image evidence",
+    "Obtain bounded original-F32 stack inputs from the frozen model metadata without a whole-model hash",
+    "Numerical arrays/FP64/canaries and eager/capture/changed-input replay on device",
+    "Actual shared model owner must separately prove original-F32 loader bindings and AR/MTP fallbacks",
+    "Original-model quality and fixed-input PP2048/TG128 are separate from this untimed fixture"
+  ],
+  "remote_stage": false,
+  "actual_remote_build_executed": false,
+  "actual_client_linked": false,
+  "GPU_used": false,
+  "numerics_or_quality_or_performance_qualified": false,
+  "future_grant": false,
+  "previous_preparation_sha256": "53a74762b642f2e8ffcb6132900c96588d3cde3a8bea713c0cd069321bb90e48",
+  "activation_input_F16_transform_discriminated_on_CPU": true,
+  "original_private_loader_changed": false,
+  "derived_from_preparation_sha256": "84dfd30b2539190136981f6c7dd4b8553733d9ddfac174f3b7f95a6509951336",
+  "dependency_capture": {
+    "mode": "-MD",
+    "system_headers_included": true,
+    "prepared_at": "2026-11-08T20:31:13.925385+00:00",
+    "source_program_sha256": "d2583a8ca01fa463846c04c8bb92cf5f60deb8b8349d4c3868748c397d405ee6",
+    "actual_target_dependency_output_verified": false
+  }
+}

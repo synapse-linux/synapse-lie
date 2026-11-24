@@ -1,0 +1,101 @@
+{
+  "actual_exit_code": 0,
+  "reader_sha256": "45832fbbf5744aa99fae136249a4d2b4e6e7de15f4a10f51ba51dc03efdda292",
+  "read_only": true,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "restart": false,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "observed": {
+    "schema": "lie.task-request-error-category-projection.v1",
+    "observed_at": "2026-11-07T19:24:50.778020+00:00",
+    "task": "fix-ocaml-gc",
+    "source_files": [
+      {
+        "role": "native_trial",
+        "present": true,
+        "bytes": 133425,
+        "sha256": "dfa4c0bd420849c31750218bbb212546659e775055a6fade31ff23ab43a062cf",
+        "mtime_ns": 1794079490702033188,
+        "fixed_category_counts": {
+          "context_length_exceeded": 0,
+          "context_budget_exceeded": 0,
+          "context_window_exception": 0,
+          "invalid_messages": 0,
+          "invalid_request": 0,
+          "invalid_tool_output": 0,
+          "BadRequestError": 0,
+          "APIConnectionError": 0,
+          "APITimeoutError": 0,
+          "context_trim_attempt": 0,
+          "HTTP_400": 0
+        }
+      },
+      {
+        "role": "native_agent",
+        "present": false
+      },
+      {
+        "role": "original_runner",
+        "present": true,
+        "bytes": 18388,
+        "sha256": "d41e2e032317dcec26c521184bea366356d59bb50cc187ecb390479bef8fb6d8",
+        "mtime_ns": 1794079469113769102,
+        "fixed_category_counts": {
+          "context_length_exceeded": 0,
+          "context_budget_exceeded": 0,
+          "context_window_exception": 0,
+          "invalid_messages": 0,
+          "invalid_request": 0,
+          "invalid_tool_output": 0,
+          "BadRequestError": 0,
+          "APIConnectionError": 0,
+          "APITimeoutError": 0,
+          "context_trim_attempt": 0,
+          "HTTP_400": 0
+        }
+      }
+    ],
+    "public_numeric_metrics": [
+      {
+        "name": "llm.requests.rejected",
+        "http_status": 200,
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "name": "http.server.requests",
+        "http_status": 200,
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 1572.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 2367.736787929002
+          },
+          {
+            "statistic": "MAX",
+            "value": 5.500925402
+          }
+        ]
+      }
+    ],
+    "runner_exit_recorded": false,
+    "serialized_snapshot_only": true,
+    "categories_are_mentions_not_distinct_request_counts": true,
+    "root_cause_proven": false,
+    "raw_log_transferred": false,
+    "raw_text_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "restarted": false
+  }
+}

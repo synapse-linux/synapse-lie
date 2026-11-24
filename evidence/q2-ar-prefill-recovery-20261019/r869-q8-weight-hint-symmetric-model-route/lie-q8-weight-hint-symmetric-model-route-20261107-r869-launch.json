@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "e8bf98c6b7da38b9768850e4091b2f4c26aa7ef01c8172a42d2cb322ec63b661",
+  "runner_source_sha256": "22f4ee66b5e2a886dbe8e732cd2542f7a717b33e078f7b4dee6bc4506c980abf",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r869-q8-weight-hint-symmetric-model-route/lie-q8-weight-hint-symmetric-model-route-20261107-r869-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

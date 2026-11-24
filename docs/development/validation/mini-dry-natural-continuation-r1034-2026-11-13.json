@@ -1,0 +1,212 @@
+{
+  "schema": "synapse-lie.matched-DRY-natural-continuation.v1",
+  "date": "2026-11-13",
+  "parent_commit": "8da1627a4",
+  "plan_sha256": "8a5d0a0f23910ffb77fdbb7d16c55039b82ab9ae944e7c9b2a20bb0b1aaaa3b1",
+  "classification": "Two bounded natural MTP continuations at one reconstructed original prefix;not original task retries or HTTP/cache/RNG replay",
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "b3006f15f2436d2fb1171901f486264226ddd7dec430d43c1637131ec45001fb",
+    "tests/mtp-frontier/contract.py": "3f4174d53b0532c9659b8f49df493acea620f7631e55dabeaa0f16ee019039ba",
+    "tests/mtp-frontier/observer.c": "0d6889ec10cb4841e4df72bf0b35d9e80751909feadf88a2d07d0cbd9476871c"
+  },
+  "diagnostic_binary_sha256": "ffe1373d8c823c126cba4d9749c9b8fa93e2b1ff7a46faad6b9d310c71fd08e7",
+  "numerical_archives_rebuilt": false,
+  "production_changed": false,
+  "configuration": {
+    "context": 262144,
+    "chunk": 2048,
+    "rope": "native",
+    "KV": "F16",
+    "MTP": "embedded;unchanged adaptive policy",
+    "seed": 42,
+    "physical_prompt_tokens": 56904,
+    "forced_accepted_prefix_tokens": 1371,
+    "maximum_MTP_cycles_per_arm": 32,
+    "maximum_emissions_per_arm": 256,
+    "natural_EOS_preserved": true,
+    "original_thinking_content_in_prefix_unchanged": true,
+    "initial_logits_required_sha256": "f3a4caf10e4255a3f095d3f2a2a3ab05e6c31736f03d7b0f936356e6834fb2cc",
+    "only_delta": "Remove quote from DRY sequence breakers"
+  },
+  "result": {
+    "arms": [
+      {
+        "arm": "control",
+        "cycles": 32,
+        "emitted": 122,
+        "natural_stop": false,
+        "unique_output_tokens": 31,
+        "longest_identical_token_run": 10,
+        "observed_repetition_fragment_count": 66,
+        "observed_repetition_fragment_longest_run": 10,
+        "initial_logits_identical_to_saved_prefix": true,
+        "controls": {
+          "temperature": 1.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "repeat_last_n": 64,
+          "dry_multiplier": 1.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ]
+        },
+        "capture_sha256": "fd14945f2968ea8941c946335b271bfbc179153c7e66fbe6a1b420413fa2f67c"
+      },
+      {
+        "arm": "candidate",
+        "cycles": 32,
+        "emitted": 41,
+        "natural_stop": false,
+        "unique_output_tokens": 27,
+        "longest_identical_token_run": 3,
+        "observed_repetition_fragment_count": 10,
+        "observed_repetition_fragment_longest_run": 3,
+        "initial_logits_identical_to_saved_prefix": true,
+        "controls": {
+          "temperature": 1.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "repeat_last_n": 64,
+          "dry_multiplier": 1.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "*"
+          ]
+        },
+        "capture_sha256": "7638d430f0159e16d4dabb09794e0cc135196f2f247fc5c45d29d08642b6bb70"
+      }
+    ],
+    "shared_initial_output_prefix": 14,
+    "only_policy_delta": "quote breaker removed",
+    "candidate_promoted": false,
+    "quality_fix_proven": false,
+    "task_score_claimed": false,
+    "performance_claimed": false
+  },
+  "actual_model_commands": [
+    {
+      "arm": "control",
+      "actual_exit_code": 0,
+      "wall_seconds": 111.40820113499649
+    },
+    {
+      "arm": "candidate",
+      "actual_exit_code": 0,
+      "wall_seconds": 109.80552549500135
+    }
+  ],
+  "CPU_validation": {
+    "focused_CTests": 4,
+    "ASan_UBSan_default_LSan": true,
+    "retained_provider_archives_sanitized": false,
+    "qualified_link_inputs_verified": 135,
+    "synthetic_review_packets": 11,
+    "scope_refusals": 22,
+    "unchanged_owned_lifecycle_functions": 18
+  },
+  "retirement": {
+    "strong_sha256": "0f181fe30a3e67e059ed3c0b5c7e67a9ce8d190befb466d7d1f681529d3061f9",
+    "release_sha256": "b40f78377e5ea9f47fd9afabf2e53c801d13d6b5ad37860b740e6fd0a0fadc4b",
+    "collection_hashes_verified": 100,
+    "archive_sha256": "462cdaafb76056a90bad8e5c9a12b19ec1777282ed68fefacbdc946f5713d34a",
+    "external_verifier_passed": true,
+    "owner_waived_leases": [],
+    "ports": [],
+    "peer_ACK_claimed": false
+  },
+  "retained_failures": [
+    {
+      "actual_exit_code": 1,
+      "scope": "CPU setup:cmake absent from PATH;corrected to recorded executable without install"
+    },
+    {
+      "actual_exit_code": 1,
+      "scope": "Synthetic review fixture syntax error before execution;corrected and all11checks pass"
+    },
+    {
+      "actual_exit_code": 255,
+      "scope": "Read-only SSH timeout before admission;no stage/model/GPU work;fresh later preflight passes"
+    }
+  ],
+  "limits": [
+    "Fresh reconstruction starts a new RNG state;this is not the original HTTP/cache/MTP entropy trajectory.",
+    "The bounded token sample does not establish task success,JSON quality,absence of semantic loops or eventual answer completion.",
+    "No throughput comparison:time includes initialization/prefill/teacher-forcing and diagnostic IO.",
+    "Removing a DRY breaker changes target distributions by design;candidate is not promoted from a repetition count alone."
+  ],
+  "original_mini": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "item_updated": "TB-A01"
+  },
+  "matched_emission_analysis": {
+    "passed": true,
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "neural_forward": false,
+    "classification": "Additional matched-token-count analysis of immutable collected outputs;original frozen review is preserved",
+    "rows": [
+      {
+        "arm": "control",
+        "total_emitted": 122,
+        "total_drafted": 116,
+        "total_accepted": 90,
+        "matched_emissions": 41,
+        "matched_fragment_occurrences": 26,
+        "matched_fragment_fraction": 0.6341463414634146,
+        "matched_longest_identical_run": 10,
+        "whole_fragment_fraction": 0.5409836065573771
+      },
+      {
+        "arm": "candidate",
+        "total_emitted": 41,
+        "total_drafted": 20,
+        "total_accepted": 9,
+        "matched_emissions": 41,
+        "matched_fragment_occurrences": 10,
+        "matched_fragment_fraction": 0.24390243902439024,
+        "matched_longest_identical_run": 3,
+        "whole_fragment_fraction": 0.24390243902439024
+      }
+    ],
+    "limitation": "One seed and one prefix;equal output count is not equal semantic progress or task quality;no throughput claim"
+  },
+  "matched_emission_analysis_source_sha256": "2ad0742100fc8b3e0449738b54030265baf4b7b500b23babd5d0a6b1e065e51e",
+  "matched_emission_analysis_sha256": "be41decd87edee5493bbf7a6882cce3d70ac2f9c2c6df6f818d7b68202950ecb",
+  "CPU_peak_C": 81.875,
+  "CPU_limit_C": 100,
+  "original_task_retry": false,
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "fragment_identity_check": {
+    "passed": true,
+    "CPU_only": true,
+    "no_neural_forward": true,
+    "raw_unique_maximum_matches_R1032_unpenalized_quote_fragment": true,
+    "token_ID_or_text_exported": false
+  },
+  "fragment_identity_check_sha256": "8ef685b83871f811233e739c1a052cb6eea5be7eae1b50545810e73ebe9772ff",
+  "own_SSH_master_retired": true
+}

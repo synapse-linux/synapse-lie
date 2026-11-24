@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "GPU_used": false, "full_synthetic_record_pairs": 45, "synthetic_full_rows_FP64": 53760, "negative_controls": 19, "actual_model_inference": false}

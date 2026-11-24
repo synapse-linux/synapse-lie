@@ -1,0 +1,199 @@
+{
+  "schema": "synapse-lie.completed-configure-Cython-boundary-audit.v1",
+  "date": "2026-11-14",
+  "parent_commit": "7d7cd3de5",
+  "previous_goal_turn_classification": "progress: implemented and committed selected-EOS verification and qualified the refreshed capture/collection kit",
+  "original_scope": "halo-q2-mini-dry-no-quote-20261113-r1035",
+  "completed_cases": [
+    {
+      "task": "configure-git-webserver",
+      "original_passed": false,
+      "original_wall_seconds": 450.2929,
+      "original_exception_type": null,
+      "original_native_phase_seconds": {
+        "environment_setup": 7.524566,
+        "agent_setup": 26.596758,
+        "agent_execution": 379.171668,
+        "verifier": 15.067368
+      },
+      "original_scheduler_deltas": {
+        "completed": 11,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "recorded_literal_loop_episodes": 0,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 19,
+          "tokens": 26740,
+          "duration_ns": 22758770434,
+          "failed_calls": 0,
+          "seconds": 22.758770434
+        },
+        "decode": {
+          "calls": 2593,
+          "tokens": 7270,
+          "duration_ns": 181523031194,
+          "failed_calls": 0,
+          "seconds": 181.523031194
+        }
+      },
+      "received_replies": 11,
+      "physical_native_and_independent_channel_boundaries_match": true,
+      "parser_rejections": 0,
+      "accepted_commands": 52,
+      "duration_cap_applications": 0,
+      "requested_command_duration_sum_seconds": 97.7,
+      "requested_duration_is_not_actual_tool_execution_time": true,
+      "warning_turns": 0,
+      "warning_categories_on_rejected_turns": {},
+      "exact_nonempty_command_feedback_three_cycle_observed": false,
+      "semantic_progress_or_loop_freedom_proven": false,
+      "trajectory_sha256": "eeb3d9b4be9e6b391ab1083b9dfe2bae1ed3c99e0b5a4bfc7aa0f46863f6218f"
+    },
+    {
+      "task": "build-cython-ext",
+      "original_passed": true,
+      "original_wall_seconds": 3751.727202,
+      "original_exception_type": null,
+      "original_native_phase_seconds": {
+        "environment_setup": 7.515913,
+        "agent_setup": 26.173308,
+        "agent_execution": 3684.269516,
+        "verifier": 12.029389
+      },
+      "original_scheduler_deltas": {
+        "completed": 68,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 1,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "recorded_literal_loop_episodes": 0,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 663,
+          "tokens": 1284398,
+          "duration_ns": 1021123461395,
+          "failed_calls": 0,
+          "seconds": 1021.123461395
+        },
+        "decode": {
+          "calls": 25912,
+          "tokens": 68370,
+          "duration_ns": 1783504717791,
+          "failed_calls": 0,
+          "seconds": 1783.504717791
+        }
+      },
+      "received_replies": 68,
+      "physical_native_and_independent_channel_boundaries_match": true,
+      "parser_rejections": 5,
+      "accepted_commands": 131,
+      "duration_cap_applications": 0,
+      "requested_command_duration_sum_seconds": 534.4,
+      "requested_duration_is_not_actual_tool_execution_time": true,
+      "warning_turns": 2,
+      "warning_categories_on_rejected_turns": {
+        "NO_BALANCED_JSON_OBJECT": 2
+      },
+      "exact_nonempty_command_feedback_three_cycle_observed": false,
+      "semantic_progress_or_loop_freedom_proven": false,
+      "trajectory_sha256": "e45535153048a292c922f60c1efd96a5fe8c5143e222222903998ea073c42664"
+    }
+  ],
+  "all_received_physical_native_and_independent_channel_splits_match": 79,
+  "invalid_raw_UTF8_cases": 0,
+  "configure_verifier": {
+    "original_reward": 0,
+    "original_exception_type": null,
+    "unique_failed_test_count": 1,
+    "unique_passed_test_count": 0,
+    "numeric_summaries": [
+      {
+        "failed": 1
+      }
+    ],
+    "nonzero_marker_occurrences": {
+      "ASSERTION_ERROR": 5,
+      "FAILURE_WORD": 13,
+      "ERROR_WORD": 1
+    },
+    "marker_occurrences_are_not_distinct_exceptions": true,
+    "raw_verifier_or_test_source_exported": false,
+    "retained_logs_do_not_show_scanned_connection_permission_dependency_failures": true,
+    "cause_of_failed_assertion_proven": false,
+    "original_receipt_sha256": "3a4101493cad23e237060e2f0f4979c9e87c14d2a4b9c957737a28c0ede9acf1"
+  },
+  "CPU_thermal_checks": {
+    "replay-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 93.625
+    },
+    "warnings-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 87.375
+    },
+    "analysis-final-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 84.125
+    }
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-configure-failure-audit-20261114-r1055/replay-20261114T024046072849Z/result.json": "3d8f06625eb839a47fcb2edf9465c838395d5082f80c50d7e96c09d0e11baf8a",
+    "evidence/mini-configure-failure-audit-20261114-r1055/qualified-local-methods.json": "d11c82b9e1daf7189041b01324e5b545bb4259ea50030d39b34f8380285b39ce",
+    "evidence/mini-configure-failure-audit-20261114-r1055/warning-categories.json": "3640751f949eb272631927ec7b42dabd977105d4ea927ab7a91084aecc3a4488",
+    "evidence/mini-configure-failure-audit-20261114-r1055/closed-analysis.py": "888fc670e77e2f7820aea0a2d14fb8bf29baf46bb543b3a431498fcdcf57466d",
+    "evidence/mini-configure-failure-audit-20261114-r1055/closed-analysis.json": "5dade9746e15b65b77d7ea3e46a93c8a385aa31c19399fab7d8ed4504107f6ac",
+    "evidence/mini-configure-failure-audit-20261114-r1055/verifier-projection-authority.json": "b17f27ac458243c497ac570a49e5d98e026a9ab8c45c3b092150a8921c0dedfd",
+    "evidence/mini-configure-failure-audit-20261114-r1055/closed-verifier-projection.py": "20b5693de81e978371153ce86aef6f678afdd6cc5d7e094e97c11f7baf03efb4",
+    "evidence/mini-configure-failure-audit-20261114-r1055/verifier-counts.json": "29bf4f8255a2d81f99db7a921ff3e4eff1fca1d06bcc947adaa82b11511b734a",
+    "evidence/mini-configure-failure-audit-20261114-r1055/verifier-counts-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-configure-failure-audit-20261114-r1055/phase-projection-remote.py": "e10e17ad9fae1524a0105c2302f020c589ae1d560355e24f67903418f62d2373",
+    "evidence/mini-configure-failure-audit-20261114-r1055/phase-projection.stdout": "9ce3eb62c3608314f4acc9e90cf82ba056760aa4c2d74001598c2cc624c46802",
+    "evidence/mini-configure-failure-audit-20261114-r1055/phase-projection.exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-configure-failure-audit-20261114-r1055/completed-phase-counts.stdout": "338ba738261dc3aa9727027ea30df696845e5500b4d4c238cf2475304be6ca46",
+    "evidence/mini-configure-failure-audit-20261114-r1055/suite-observation.stdout": "45d44689febcee901f1948c832ac65be9ba8637cba9ea3e257b7c41af1e2a85c",
+    "evidence/mini-configure-failure-audit-20261114-r1055/initial-method-selection-exit.json": "14588d26663996e5a42a56332127cd895e9b7b9de8d8258b5e9b32ec6d4e72f0"
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T02:50:49.852365+00:00",
+    "state": "ADMITTED",
+    "completed": 15,
+    "passes": 12,
+    "failures": 3,
+    "exceptions": 1,
+    "live_commands": [
+      "runner-16"
+    ]
+  },
+  "initial_receipt_selection_failure_preserved": true,
+  "first_duration_projection_wrong_native_tool_filter_preserved_as_unqualified": true,
+  "original_benchmark_Harbor_parser_verifier_or_model_changed": false,
+  "original_task_retried_or_rescored": false,
+  "commands_executed": false,
+  "active_packet_inspected": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "Configure fails despite no parser rejection/warning; malformed JSON alone cannot explain all current failures.",
+    "Cython passes despite five parser rejections and one empty-final STOP; a task PASS does not close those anomalies.",
+    "Core phase sums are not hardware profiles or exhaustive wall partitions. The remaining agent time is not attributed solely to framework overhead.",
+    "Requested command durations are arguments, not measured tool execution times.",
+    "No exact nonempty command-feedback cycle does not establish semantic progress or absence of other loops.",
+    "A failed original verifier assertion does not prove a numerical or backend fault, and no hidden test content is imported or repaired.",
+    "The original suite remains active; actual sampling/EOS capture and causal correction still require its verified release."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Qualified R644/R646/R647 original-F16 panel shared normal/diagnostic preparation, lifetime and ordinary2048-row consumers",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "#include \"lie/qwen_q8_planar_owner.h\"",
+      "new": "#include \"lie/qwen_q8_planar_owner.h\"\n#include \"lie/qwen_hc_up_panel_model.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  const Config& config() const noexcept { return config_; }",
+      "new": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LiePrepareHcUpPanels(std::uint64_t,std::uint32_t,std::uint64_t,bool,std::string*);\n  bool LieCloseHcUpPanels(std::string*);\n  lie_gpu_weight_mirror_owner* LieHcUpPanelOwner() const noexcept { return lie_hc_panels_; }\n  lie_qwen_hc_up_panel_mode LieHcUpPanelMode() const noexcept { return lie_hc_panel_mode_; }\n#endif\n  const Config& config() const noexcept { return config_; }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  std::size_t max_q8_cols_{32};",
+      "new": "  std::size_t max_q8_cols_{32};\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  lie_gpu_weight_mirror_owner* lie_hc_panels_{nullptr};\n  lie_gpu_resources* lie_hc_panel_pending_{nullptr};\n  lie_qwen_hc_up_panel_mode lie_hc_panel_mode_{LIE_QWEN_HC_UP_PANEL_DISABLED};\n  bool lie_hc_panel_attempted_{false};\n  std::size_t lie_hc_panel_accounted_{0};\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "#include \"lie/hip_gpu_resources.hpp\"",
+      "new": "#include \"lie/hip_gpu_resources.hpp\"\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n#include \"qualification/hc-up-panel-probe.h\"\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_gpu_resources.hpp\"",
+      "new": "#include \"lie/hip_gpu_resources.hpp\"\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n#include \"qualification/hc-up-panel-probe.h\"\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "bool DeviceModel::LieCloseResources(std::string* error) {",
+      "new": "#include \"hip/qwen-hc-up-panel-model.inc\"\n\nbool DeviceModel::LieCloseResources(std::string* error) {\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  if(!LieCloseHcUpPanels(error))return false;\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      case LIE_QWEN_BUILD_FINISH:\n        m->options_.lie_steering_values={};",
+      "new": "      case LIE_QWEN_BUILD_FINISH:\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n        if(!m->device_->LiePrepareHcUpPanels(\n              m->SessionBytes(core::SessionMode::kAutoregressive,options.max_context),\n              options.decode_concurrency,m->DeferredScratchBytes(),\n              static_cast<bool>(m->vision_ && *m->vision_),error_msg) ||\n           !m->executor_->LieBindHcUpPanels(error_msg))return LIE_BACKEND_FAILED;\n#endif\n        m->options_.lie_steering_values={};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool LieCloseResources(std::string* error);\n  void LieBindAttentionDispatch",
+      "new": "  bool LieCloseResources(std::string* error);\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LieBindHcUpPanels(std::string*);\n  bool LieDropHcUpPanels(std::string*);\n#endif\n  void LieBindAttentionDispatch"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  mutable lie_qwen_stage_cache stage_cache_{};",
+      "new": "  mutable lie_qwen_stage_cache stage_cache_{};\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  lie_gpu_weight_mirror_borrow lie_hc_panel_borrow_{};\n  bool LieHcUpPanelMix(const DeviceMixer&,const lie_qwen_hqv_binding*,const float*,\n      float*,float*,std::uint32_t,bool,bool,const float*,const float*,bool*,std::string*) const;\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::LieCloseResources(std::string* error) {",
+      "new": "#include \"hip/qwen-hc-up-panel-executor.inc\"\n\nbool Executor::LieCloseResources(std::string* error) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  stream_=nullptr;counts_ready_=nullptr;return true;",
+      "new": "  stream_=nullptr;counts_ready_=nullptr;\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  if(!LieDropHcUpPanels(error))return false;\n#endif\n  return true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if(!lie::hip_resources::Good(a,error_msg))return false;\n  return true;",
+      "new": "  if(!lie::hip_resources::Good(a,error_msg))return false;\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  if(model.LieHcUpPanelOwner()&&!e->LieBindHcUpPanels(error_msg))return false;\n#endif\n  return true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_DEFERRED) {\n    if (!HcMixDeferredNorm(",
+      "new": "  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_DEFERRED) {\n    bool lie_panel_handled=false;\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n    if(!LieHcUpPanelMix(m,nullptr,res,mixed,inject,n_tokens,ordinary_prefill,\n        fused_inject,deferred.scales,deferred.gamma,&lie_panel_handled,error_msg))return false;\n#endif\n    if (!lie_panel_handled && !HcMixDeferredNorm("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (use_q8_view) {\n      if (!lie_hip_qwen_hc_q8_norm_view_mix(&view_binding,stream_)) {",
+      "new": "    if (use_q8_view) {\n      bool lie_panel_handled=false;\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n      if(!LieHcUpPanelMix(m,&view_binding,res,mixed,inject,n_tokens,ordinary_prefill,\n          false,nullptr,nullptr,&lie_panel_handled,error_msg))return false;\n#endif\n      if (!lie_panel_handled && !lie_hip_qwen_hc_q8_norm_view_mix(&view_binding,stream_)) {"
+    }
+  ],
+  "SPDX-License-Identifier": "MIT"
+}

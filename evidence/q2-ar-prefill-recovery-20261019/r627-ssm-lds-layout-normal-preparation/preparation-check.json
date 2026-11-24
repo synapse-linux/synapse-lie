@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 80,
+  "exact_retained_files": 45,
+  "links_checked": 24,
+  "numerical_code_and_all_original_paths_preserved": true,
+  "normal_source_and_shared_build_integrated": true,
+  "actual_normal_GPU_delivery_pending": true,
+  "selected_R584_unchanged": true,
+  "future_grant": false
+}

@@ -1,0 +1,165 @@
+{
+  "observed_at": "2026-11-07T07:18:23.881655+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "selected_terminal_task": {
+    "task": "sparql-university",
+    "original_task_name": "terminal-bench/sparql-university",
+    "passed": false,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception_info": null,
+    "result_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r848/q2/benchmark/jobs/lie-q2-mini-mtp-r848-12-sparql-university/sparql-university__Cb3pXbZ/result.json",
+    "result_sha256": "2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8",
+    "started_at": "2026-11-07T07:11:14.350442Z",
+    "finished_at": "2026-11-07T07:16:59.595816Z",
+    "runner_exit": 0,
+    "diagnostics": {
+      "task": "sparql-university",
+      "canonical_phase_deltas": {
+        "prefill": {
+          "calls": 19,
+          "tokens": 11628,
+          "duration_ns": 12279951960,
+          "failed_calls": 0,
+          "tokens_per_second": 946.9092418175877
+        },
+        "decode": {
+          "calls": 1426,
+          "tokens": 4519,
+          "duration_ns": 98366672514,
+          "failed_calls": 0,
+          "tokens_per_second": 45.940356469380774
+        }
+      },
+      "mtp": {
+        "mtp_drafted_tokens": 3810,
+        "mtp_accepted_tokens": 3097
+      },
+      "task_wall_seconds": 345.245374,
+      "generated_tokens": 4519,
+      "reasoning_tokens": 0,
+      "completions_before": {
+        "retired_jobs": 763,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 743,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 763,
+          "output_tokens": 229,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "completions_after": {
+        "retired_jobs": 777,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 757,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 777,
+          "output_tokens": 233,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 243704,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 248223,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "task_receipt_sha256": "2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8",
+      "scope": "Original Harbor task wall time and separately measured shared-core phase counters; MTP drafts are not output tokens."
+    }
+  },
+  "files": [
+    {
+      "path": "sparql-university__Cb3pXbZ/result.json",
+      "bytes": 5182,
+      "sha256": "2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8"
+    },
+    {
+      "path": "sparql-university__Cb3pXbZ/trial.log",
+      "bytes": 4341,
+      "sha256": "e711166e69c8fef75a02843723648752be487687213c1e9c99544a9da417bb48"
+    },
+    {
+      "path": "sparql-university__Cb3pXbZ/agent/trajectory.json",
+      "bytes": 54886,
+      "sha256": "5dec0aad981d6aec57b5d3495c2badf4311dfeea5e13f23cf05ea865f9c107eb"
+    },
+    {
+      "path": "sparql-university__Cb3pXbZ/verifier/ctrf.json",
+      "bytes": 3679,
+      "sha256": "9945ef34b0eebf30bcb1764c624f74a65cf2022d710a116625bbf1d577b1dfde"
+    },
+    {
+      "path": "sparql-university__Cb3pXbZ/verifier/reward.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "sparql-university__Cb3pXbZ/verifier/test-stdout.txt",
+      "bytes": 25647,
+      "sha256": "0ebf937d905f676527898e12d476e7e0a1ff98e83d196662a686a7efca4274d2"
+    }
+  ],
+  "read_only": true,
+  "new_GPU_scope": false,
+  "new_task": false,
+  "full_suite_collected": false,
+  "released": false,
+  "actual_exit_code": 0,
+  "reader_source": "import base64,datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run')/'halo-q2-mini-nothink-mtp-20261107-r848'\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ns=json.loads((r/'q2/session.json').read_bytes());task=s['task_results'][11];j=p['evaluation']['jobs'][11]\ncommands=[c for c in s['commands']if c['name']=='runner-12'];assert len(commands)==1 and commands[0]['actual_exit_code']==task['runner_exit']\nassert task['task']==j['task']=='sparql-university'and task['passed']is False and task['rewards']=={'reward':0.0}and task['exception_info']is None\nbase=r/'q2/benchmark/jobs'/j['job_name'];trials=list(base.glob('*__*'));assert len(trials)==1 and trials[0].is_dir()\nt=trials[0]\npaths=[t/'result.json',t/'trial.log',t/'agent/trajectory.json']\nverifier=t/'verifier';assert verifier.is_dir()\npaths+=sorted(f for f in verifier.iterdir()if f.is_file());assert len(paths)<=24\nfiles=[];total=0\nfor f in paths:\n assert not f.is_symlink()and f.resolve().is_relative_to(base.resolve())and f.stat().st_size<=4*1024**2\n raw=f.read_bytes();total+=len(raw);assert total<=16*1024**2\n if f==t/'result.json':assert hashlib.sha256(raw).hexdigest()==task['result_sha256']\n files.append(dict(path=str(f.relative_to(base)),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),base64=base64.b64encode(raw).decode()))\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5',selected_terminal_task=task,files=files,read_only=True,new_GPU_scope=False,new_task=False,full_suite_collected=False,released=False)))\n",
+  "reader_source_sha256": "8499e331bae39ffdb0b6e2f0a21510471a61aa0f31df586a8adbd3d55b4b4792",
+  "parent_reader_source_sha256": "4dcb2b939b069c6f36415c488edbde272c60c83e63ed6065cbdebb930357c20c"
+}

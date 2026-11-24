@@ -1,0 +1,23 @@
+{
+  "actual_exit_code": 0,
+  "passed": true,
+  "GPU_used": false,
+  "compile_only": true,
+  "argv": [
+    "/opt/rocm/llvm/bin/clang++",
+    "-D__HIP_ROCclr__=1",
+    "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+    "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-colour-qualifier-r621",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "--offload-arch=gfx1151",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-x",
+    "hip",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp",
+    "-DLIE_QWEN_SSM_STAGE_DIAGNOSTIC=1",
+    "-fsyntax-only"
+  ]
+}

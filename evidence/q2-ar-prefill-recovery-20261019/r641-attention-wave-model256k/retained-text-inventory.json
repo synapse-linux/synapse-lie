@@ -1,0 +1,2282 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "exact_text_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-driver-result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-driver-result.json",
+      "sha256": "d25f70b76e5a539bea0ecf88d4a650db32c7309b08903b5ecd3930ed1793d779",
+      "bytes": 214,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stderr.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stderr.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stderr.log.raw.json",
+      "sha256": "3d96328a39d6ac96fe53e70f588a43c4e9737888a89a1222fd81f1bdce82d2f3",
+      "bytes": 252,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stdout.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stdout.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/CPU-failure-control-stdout.log.raw.json",
+      "sha256": "76fde34efbec9979b432b70481f5c3c0474199a432d95d17aaad8b966e105403",
+      "bytes": 252,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-driver-result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-driver-result.json",
+      "sha256": "0ecc18bf4730cefee9a004806918d28f0c25f4ec3dd6223e442e2d6c7a5bb324",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-stderr.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-stdout.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/actual-window-stdout.log",
+      "sha256": "45c29de3966c4d4703a741068fdcd3f17fafe5ef3fa04d31db49b486696b3ee6",
+      "bytes": 555,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/admission-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/admission-observation.json",
+      "sha256": "58b306f64a7f495ad460dd404f0f40cbb68eb239935e39752823ab7a53e5912b",
+      "bytes": 627,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/command.log",
+      "sha256": "f0dd0690567e7e02112b737bf6ecdfa91275265e231c9c01f86b52a309823eb5",
+      "bytes": 30578,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/plan.json",
+      "sha256": "1a3b37056266f24dcdf6b53e37c96bd920edcbfdb0c722ace9f50de795c8e5a5",
+      "bytes": 967,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/result.json",
+      "sha256": "09c7290c527c2d0f7b38f7c323fcaf568a31a2f1f3e754b2df8e19cdd6c2178e",
+      "bytes": 461,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analysis-thermal/temperatures.jsonl",
+      "sha256": "10248ae641e7a63b52e5c9791f0f5c6d5df97779bca826dcf73de5725af90562",
+      "bytes": 1827,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analyze-result.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/analyze-result.py",
+      "sha256": "c5b74927aad1d139ee013c2e80065547c1833e25fed6755e1be544d2908f5e72",
+      "bytes": 6596,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/binding.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/binding.json",
+      "sha256": "424d8cade8f41dc7332648e6560a93b7773163b887f871d115780452460ce4d4",
+      "bytes": 2035,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/cached-check-initial.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/cached-check-initial.json",
+      "sha256": "36cac2394ede375cdc14bad44105e757250e3288c7600e673778210ebb30587a",
+      "bytes": 288,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-postprocessing.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-postprocessing.py",
+      "sha256": "ca597f51803cae886de69af9cf650d858f868259d4c3cdaed7bb961bd612656e",
+      "bytes": 1524,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-source-extents.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/check-source-extents.py",
+      "sha256": "69a9388c02ede91deaa8b423f1ff13d2c7383fbf8639217b02ced9c50d03101f",
+      "bytes": 2468,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collect.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collect.py",
+      "sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+      "bytes": 5579,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/command.log",
+      "sha256": "d77e0602dd431d9b4ca9bf2c126dd087121d15266bb34a26203a0424373b3f60",
+      "bytes": 731,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/plan.json",
+      "sha256": "8d6261e47446bd12d4ba24555c64d6169778b2b4be4d4e2a9055d13d32da8ebf",
+      "bytes": 966,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/result.json",
+      "sha256": "5eef83aad7b167d72292444906be7b77187632b13f73df166fe61e66c3c782b8",
+      "bytes": 455,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-thermal/temperatures.jsonl",
+      "sha256": "fccf2e67d54067d1899dc7375eece8e31e9444c13234db8885c2992574794198",
+      "bytes": 9724,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-transport.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collection-transport.stderr",
+      "sha256": "524deec89f514e287ab92f22cb68f0e18f1573ac729940217f678b56076159f9",
+      "bytes": 457,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/compare-closed-profiles.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/compare-closed-profiles.py",
+      "sha256": "ae63b269748230e5f6b26fdb2ae063216cfcb31fbba41839f874a8d30d3d6d99",
+      "bytes": 2900,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/core-case.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/core-case.py",
+      "sha256": "02e05f50ccbe50330849ab4235557434167a13b10c5624dd0fa0b84d81d54e2d",
+      "bytes": 4191,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/created-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/decision.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/decision.json",
+      "sha256": "921eb5f67fc1817006eb2c45f0570b0985ad7dc9483daf8ed46ed0ba4d007b5c",
+      "bytes": 1577,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log",
+      "sha256": "706cd0940c1e9453ff0b36d979ed815dc49be471d895b2bc69b14a6fa4157618",
+      "bytes": 195,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/command.log.raw.json",
+      "sha256": "aee9e52d080ba26fcf2cf51870d90f4d69ac8c653d5afdbfaf825b1d592fe77f",
+      "bytes": 522,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/plan.json",
+      "sha256": "54711f04ff74960ac9ed6193443bb15c4e33b7e5cc550086a6558f486d322c88",
+      "bytes": 961,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/result.json",
+      "sha256": "9d3d5653dbb43b2f39f353051724c88724c50aee8da72aa7cd64a634ddf459b8",
+      "bytes": 455,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/diagnostic-summary-thermal/temperatures.jsonl",
+      "sha256": "af8e8579148d9df4411af5d52588b7750adf02aea54ab0caf5c37b6be8155beb",
+      "bytes": 1829,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/drive-window.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.json",
+      "sha256": "9923c060ac2e297d1252d67da996df784a7600250bcafc97b24f27d107dbf831",
+      "bytes": 1115,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.py",
+      "sha256": "ad9bf36076b4df5eb4e1762688b3ced55380feb3820bdd07da049e1e51abc37f",
+      "bytes": 3466,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/external-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/final-interim-evidence-crosscheck.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/final-interim-evidence-crosscheck.json",
+      "sha256": "8f5f7f3946afa12e6d43614ad91dfb468da019979935ac4c875cb3be5025a595",
+      "bytes": 1086,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-measured-pair-provisional.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-measured-pair-provisional.json",
+      "sha256": "c669ccaa81a658aaca569540d156fee38fb95b533c06e40924cb27e79069a0d1",
+      "bytes": 68095,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-pair-retention.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-pair-retention.json",
+      "sha256": "115f84e44cd1a8ba9c4dd7d18749b8d6a8eb5f04d8945eb57fec605961b9dd06",
+      "bytes": 7553,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-controls.json",
+      "sha256": "2bba5177bee373dbde1a545da5cba5766df470c4315398bb45f2dd0cbae16e87",
+      "bytes": 710,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-live.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-live.json",
+      "sha256": "0eb2b6566e580207860ef4c82017867abd836af9488266990bdb4e86cbb125dd",
+      "bytes": 1908,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-lookup.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-lookup.json",
+      "sha256": "5ceea3336d5cf28e2779de4b877b13d800da04ba21b0e7a7ce834d2292f2cfb6",
+      "bytes": 1900,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-plan.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-plan.py",
+      "sha256": "b9f1a799ace5fee9cdc1a81164472362b54613752dfe28d53e81f528d9657a46",
+      "bytes": 8539,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/command.log",
+      "sha256": "adc64d2b08e9b1deacd432ca585a80ade59aeff765b19547504976091e02e46c",
+      "bytes": 361,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/command.log.raw.json",
+      "sha256": "a199838863794bcb8d99086deef2a09e310a2f914591aca3c7854bcb7699dd98",
+      "bytes": 734,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/plan.json",
+      "sha256": "f7cf49364f3c5c017eb19c10c511ceb246bca865ab5519721f2e74dfb986c7c2",
+      "bytes": 959,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/result.json",
+      "sha256": "34381f539e7e158ad51ffbe49304291b207f204cc3c7b524e611295e4609fc0a",
+      "bytes": 448,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/temperatures.jsonl",
+      "sha256": "419fce1e4550cc90bfbddc73a71f1c68dddf96e7907861fc0c1090277569aa60",
+      "bytes": 6082,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/command.log",
+      "sha256": "60a5c92150992b4c24f2962a3ebe68a1e33b8e2637b0a19554c22da90028f6fa",
+      "bytes": 61,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/command.log.raw.json",
+      "sha256": "439c067a4e300f323d984f3b1c6b8f7a64c50bedf24d50151fa5dc4d671ce389",
+      "bytes": 350,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/plan.json",
+      "sha256": "92d09698b83cc456811da2c8e707c3bbc729e25587fa8190bbf1eabfda3f127b",
+      "bytes": 954,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/result.json",
+      "sha256": "46f67776f559fddfd7c6316a29079596e46bb839e8d12cb026b8bff4d3ff7443",
+      "bytes": 446,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/temperatures.jsonl",
+      "sha256": "b9e9944be8169bd9493dcf26de9e7b6d566676565ffc70ba532b733eee2ba384",
+      "bytes": 1830,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/command.log",
+      "sha256": "1052c56440cb3d6b2f19188058466e9d1dfd873245e91997d8066cbac524dcf8",
+      "bytes": 968,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/command.log.raw.json",
+      "sha256": "568093e7aa85b963c0fe781aa68ccc3e8796e7b112e845482f2de611f98097c0",
+      "bytes": 1553,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/plan.json",
+      "sha256": "92d09698b83cc456811da2c8e707c3bbc729e25587fa8190bbf1eabfda3f127b",
+      "bytes": 954,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/result.json",
+      "sha256": "95cbe2f1c06f2bf0dd3926e3ef5974d5e674e9c594a9fce6abff112465a11dce",
+      "bytes": 448,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-thermal/temperatures.jsonl",
+      "sha256": "0314bc8dd1bc8999214436d043e521eefbb65d9a32aa8285686fb5f15f10cfca",
+      "bytes": 1830,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/independent-exact-CPU-replay.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/independent-exact-CPU-replay.json",
+      "sha256": "916ec6ac15568b5645b68282e9fa991ac86b7a81076a96370274d797b391439e",
+      "bytes": 718,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/large-raw-evidence.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/large-raw-evidence.json",
+      "sha256": "534b9476bc14d473098b3264938b8e7f5d32d05eadb4b0653d8534ad6ec12766",
+      "bytes": 320,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/launch-window.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-command.json",
+      "sha256": "76af9d54a7b5f0dbd95e943e3fa081f36e01555b299b554792cbee987997bca9",
+      "bytes": 2570,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-exit.json",
+      "sha256": "1c8788cd07e1c986fbac97fe1561025e0f8576591654b1c962d94ecf4f010e0e",
+      "bytes": 155,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-profile/cachyos-x8664/181443_agent_info.csv",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-profile/cachyos-x8664/181443_agent_info.csv",
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "bytes": 1335,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144.log",
+      "sha256": "9c420b907d59d976867b9d5c83e9bc12032855d328d8b41b88f8153cc31da39d",
+      "bytes": 2793,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-command.json",
+      "sha256": "27ee9964bb077ade8cd7cb187a0f3a99f3c2f43c0f0542df8127c5ddba50e488",
+      "bytes": 2575,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-exit.json",
+      "sha256": "18b110b432f6ee6e326497a57ec25df752702392ab217522119eb460300a0a9c",
+      "bytes": 155,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-profile/cachyos-x8664/181609_agent_info.csv",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-profile/cachyos-x8664/181609_agent_info.csv",
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "bytes": 1335,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144.log",
+      "sha256": "5643219031f9c7d3e1be92af089f1aa45ce72650ce49e81227a59122f678dc54",
+      "bytes": 2801,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-case-review.json",
+      "sha256": "d0bbc1b575898d0014c43e28fdbc1edb15c7521a5cf8bc108b3568b8c8ab3cb3",
+      "bytes": 377293,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-command.json",
+      "sha256": "9851d66a7377734529ac28ff39a50fccb2c9e5994c893574faec7bb0e1a281a2",
+      "bytes": 2281,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-exit.json",
+      "sha256": "4263852913472f0b83c1572f1c4e0334015d1ca75e8b3dce69ff13bc3014ee86",
+      "bytes": 153,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-case-review.json",
+      "sha256": "00821e9ce28159fcb28aa74e103be12cb9499a30f481d119edafb4838e03f08b",
+      "bytes": 377308,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-command.json",
+      "sha256": "372a9a665d820cbf1f4f988dbf5792487d9d87a01370b933080fbeda8eb647f9",
+      "bytes": 2284,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-exit.json",
+      "sha256": "c754c2edbc8f0e207acb4d5fcaf86bff78e532388ee5a59aae93c9631c7b9ec0",
+      "bytes": 154,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-case-review.json",
+      "sha256": "f766fb65877e7a46c8983d0ec06ac6e674f5ab989247c170754dc610a18b7bac",
+      "bytes": 377284,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-command.json",
+      "sha256": "227703992693a40c5a466694f1fef49cd36f5ce2b800725c640bf4afaaf9b300",
+      "bytes": 2271,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-exit.json",
+      "sha256": "75fa26afab0c6f1ef5053b6a5467dd75a08ba3abad163a92a02db58464e5a899",
+      "bytes": 154,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-case-review.json",
+      "sha256": "94a7751b9ed09b42c524f681016413d066dfeada7eb845cb3b36fcc075cc0421",
+      "bytes": 377312,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-command.json",
+      "sha256": "e042ee715f6349b2f109b2a0575bdb90bdda9b9118f0c22f4a6923fd122aaf31",
+      "bytes": 2274,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-exit.json",
+      "sha256": "2e7cb9ad775c97692f73245b6081fd7d5cdaaaac2777fe3e88618689c74342a1",
+      "bytes": 154,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-case-review.json",
+      "sha256": "fa031e17ec3499038ee3111ad1b1b28b52ffb6399dc81655a19fee50545f6e0c",
+      "bytes": 377304,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-command.json",
+      "sha256": "2b5272acd5f3e18f7a0745a5b9c9dfed2efc1d717edde11a75bd45efe9b30856",
+      "bytes": 2274,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-exit.json",
+      "sha256": "4097fa28e4104d4ef573e5b1fa978167b54233a773bd3ab2e193f2e57b9780a2",
+      "bytes": 154,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-case-review.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-case-review.json",
+      "sha256": "bb5dadda7181789ba9b46db5cfc03d4a3ef83ea2e63aac0940a5a584f670842f",
+      "bytes": 377306,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-command.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-command.json",
+      "sha256": "2848f9d836fc3059702791e22ce2d2193ef433c79d4920bae88737a6a3fa48f0",
+      "bytes": 2271,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-exit.json",
+      "sha256": "dc0778a014347ce112bb0dfb4822656b4e994f9635b4f51b1c18d629b1480852",
+      "bytes": 154,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-images/loaded-codeobjects.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-images/loaded-codeobjects.json",
+      "sha256": "6478a798dea3eed2f8a242b4c2084bb6b7b1f6d9606e0b1e82c2f8f6243cfb79",
+      "bytes": 218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/admission.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/admission.json",
+      "sha256": "30684834c18ab278ae2451d422a47eceb197d9d3d9dfe73ea79ebc692da97194",
+      "bytes": 316,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/binding.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/binding.json",
+      "sha256": "424d8cade8f41dc7332648e6560a93b7773163b887f871d115780452460ce4d4",
+      "bytes": 2035,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.observations.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.observations.json",
+      "sha256": "75d773533f94b19f137fbe465d54624888ec955625edeab8669b5b36c25621be",
+      "bytes": 291580,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-0-profile-control-262144.usage.json",
+      "sha256": "4b366a69fdc89b084aab978cf2c34b0fb243312863056982e4131a0397f73c5f",
+      "bytes": 227,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.observations.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.observations.json",
+      "sha256": "41ae0bd8d2bfccd6daf18c79c00fb59e23f3309a40a02569f75dce61db9b2147",
+      "bytes": 300535,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-1-profile-candidate-262144.usage.json",
+      "sha256": "8a10cf6a47b0666439e99cde10597aa00fda1029ec5d591813d96df5e6250025",
+      "bytes": 235,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.usage.json",
+      "sha256": "22745f2788a5c94bd41f6162d8a5a7ceb87f50b7b45c76d87584da561ec408f2",
+      "bytes": 227,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.usage.json",
+      "sha256": "0760b4b8e84a1e2e962a29fba69f33ed0dc5acce0ea4fccc2139ae6616faba92",
+      "bytes": 241,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.usage.json",
+      "sha256": "87ea2fdda50175e7eaf271a8ecc0f5f7ac4d35efb700841dd4608fe4c7f881b2",
+      "bytes": 241,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.usage.json",
+      "sha256": "0915ed7a9f2455b6ae743dbffa29230004163f8e7bd04319416476e9214aa0f0",
+      "bytes": 241,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.usage.json",
+      "sha256": "86fdf31ac7c781cd6dd53d3f33b78e78b2707104f98f22e1e7b8755cab5c1183",
+      "bytes": 234,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.usage.json",
+      "sha256": "6ce9e7c15f8a8bdf62417e65db74643030b46dc38821e34b0cb3aa501463d3c5",
+      "bytes": 241,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/core-case.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/core-case.py",
+      "sha256": "02e05f50ccbe50330849ab4235557434167a13b10c5624dd0fa0b84d81d54e2d",
+      "bytes": 4191,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/created-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.log",
+      "sha256": "9614fd502ff0e3dc922b1725224fc796b24392725d43dc8e3b7d8601ea6a3912",
+      "bytes": 36808,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.log.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.observations.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.observations.json",
+      "sha256": "182d78ad0d63201aa398862186598fb39eed5dc15161ec89c4ed93534713f2ce",
+      "bytes": 22541,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.usage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.usage.json",
+      "sha256": "a8dd872a6a14f4149bd33253a939cd57228428a81bb5df37b0e05cb530b046d8",
+      "bytes": 244,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/keeper-progress.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/keeper-progress.jsonl",
+      "sha256": "4cb12ce03e3eff1bb16daf6f6222e36aabf7e13b57b00e8690000890f5927f17",
+      "bytes": 881,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/plan.json",
+      "sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "bytes": 44372,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/profile-review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/profile-review.py",
+      "sha256": "df5e83a4f2a6ee4ba9003f70891709b5425bb1bb98a237e09efd9fcce6a8d0d9",
+      "bytes": 5938,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/qwen-candidate-preflight.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/qwen-candidate-preflight.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/qwen-control-preflight.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/qwen-control-preflight.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/reference-frontiers.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/reference-frontiers.json",
+      "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+      "bytes": 220184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/release.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/release.json",
+      "sha256": "1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9",
+      "bytes": 322,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/review.py",
+      "sha256": "62c6dc2ca3b41c13fa7a15bf4f26163ca42f65a1d1f21dfbd1440bb239ab87df",
+      "bytes": 12257,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/storage-inspect.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/strong-closure.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/strong-closure.json",
+      "sha256": "9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753",
+      "bytes": 18804,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/walk-review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/window_progress.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-launch.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-launch.json",
+      "sha256": "26189740358dc06ecd87bcff638adc24f1934088a4fa206c6263da3330d23db5",
+      "bytes": 573,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-stderr.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-stdout.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641-stdout.jsonl",
+      "sha256": "4cb12ce03e3eff1bb16daf6f6222e36aabf7e13b57b00e8690000890f5927f17",
+      "bytes": 881,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0001.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0001.json",
+      "sha256": "4911945cb083984b523faeabfbecb7d1b975bac1e42a929b284ac96b1fdf3884",
+      "bytes": 1682,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0002.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0002.json",
+      "sha256": "0e3d811d9fc9ff65e23d13aac03fbcba18d6c23ad1e43d65a8cfea2d3431f9c7",
+      "bytes": 2370,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0003.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0003.json",
+      "sha256": "85a16a602ebe870121ad308079902e86ebbe5f2da73cef621f463e09d4e7e59c",
+      "bytes": 3186,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0004.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0004.json",
+      "sha256": "4c1c9b944bafbdded3e15a07955d3e907f21c350c3702e9e0dcbc09ca13c4298",
+      "bytes": 3186,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0005.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0005.json",
+      "sha256": "16feb3e7ed596604767c6d6f3db2cc3d88d394b9f8dbf6a0280b72ca85e5defa",
+      "bytes": 3990,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0006.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0006.json",
+      "sha256": "d8b84f42d8bd4926120c34cc741835f8341e642639454683758e3676ec756fdb",
+      "bytes": 3994,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0007.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0007.json",
+      "sha256": "ccf5e369eb265239ebfd7070c786a5a26dc499444a5788cbe0a45d3cc34d1bc2",
+      "bytes": 3994,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0008.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0008.json",
+      "sha256": "4670204fd57926b1070920d88afaaff274319ece045f50a0712f22a0b5ecc357",
+      "bytes": 3994,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0009.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0009.json",
+      "sha256": "4b29ca74ff453418d4cc71440e39dbc2af9e4baefa0c5719b25edbb93c2f904b",
+      "bytes": 3994,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0010.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0010.json",
+      "sha256": "1c875a3249d698c904474a0c39af72fcac9937fc3f45c523471ccabf92a03c06",
+      "bytes": 4756,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0011.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0011.json",
+      "sha256": "d43c4e60dc6d8859452c68bf621c2d46e21d4a0545013ad09abbe2aaaac73092",
+      "bytes": 4758,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0012.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0012.json",
+      "sha256": "750574822843c641fdf17a24c4014e573c8b3c09b017055c42b71ec0176af1f4",
+      "bytes": 4758,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0013.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0013.json",
+      "sha256": "c775d94120b0e795a63303c5f9cd84a052194a638fbf66fd61a60da94f458b80",
+      "bytes": 5514,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0014.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0014.json",
+      "sha256": "cee1aaca09533d0735487d8b29427753b321e09a0753fcdb863bdcf3bebc4455",
+      "bytes": 5516,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0015.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0015.json",
+      "sha256": "0b37c43102192f9fa956072a7ec7a5aa8b3840a8262eea7fa421b9b4e80a0df3",
+      "bytes": 5516,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0016.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0016.json",
+      "sha256": "71708e06a3e6462b2ba6540f59471886e3b43e6d4d5138263513ec0af364546c",
+      "bytes": 5518,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0017.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0017.json",
+      "sha256": "ed16b9417f8211a98653c9879cd86a51b951f9addd87cca224fdf22469eace4a",
+      "bytes": 5518,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0018.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0018.json",
+      "sha256": "f0cec82cdb02f29922c7a8aa05472e3931b9d0b718f2bb2874715d748840a413",
+      "bytes": 5872,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0019.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0019.json",
+      "sha256": "8d87683054753b1e91500e305d4b3c648b815d88b9baf7797b3271fd34ab347b",
+      "bytes": 5876,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0020.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0020.json",
+      "sha256": "5373171c8bfceb8dadbbacc37c252fffcc7b1f219352a508ec82add3c49f2af0",
+      "bytes": 5876,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0021.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0021.json",
+      "sha256": "f03d95a1dc9fd3337dc88e5ed34817ce3d50557785fb0ea4e531accc7ea314a2",
+      "bytes": 6364,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0022.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0022.json",
+      "sha256": "d6620455a403206fe5243015320bca0fd6ce07ffd2d70924c1e348979106702e",
+      "bytes": 6368,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0023.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0023.json",
+      "sha256": "476e55dab8427e2af2c5b8fc6920e55581896da86c408bf1a2beee3967c4e197",
+      "bytes": 6368,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0024.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0024.json",
+      "sha256": "924f10761f0b607483a4a9fd86d6f22e492043a21fddf341fe8e46d7bde0fa9a",
+      "bytes": 6846,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0025.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0025.json",
+      "sha256": "ac991da0c9737d7387acc1c1d6da1114ba2de0183d7d2cb0c68c059ee618cb5c",
+      "bytes": 6850,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0001.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0001.json",
+      "sha256": "f344879ddd83bcdffce9def7c9560922f93b75c14209e55b471fb19444a5195f",
+      "bytes": 572,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0002.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0002.json",
+      "sha256": "5b070ff4c766f87c8f88c8acec5ef9c7aa85894c7aa4f70816c789e335025c2a",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0003.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0003.json",
+      "sha256": "18ee1a5e853614649d347ed6bf3e4a38148203ae8e00e7ab08653be56ce0fdc1",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0004.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0004.json",
+      "sha256": "f70cf277ac6c731e74e21811a064797b9d03575892b86ffae2a77f4744518706",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0005.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0005.json",
+      "sha256": "73b8bb24d0d0023b3ebd2217a36c2bace73b4e54a5ecb95dc091fe329fae31fc",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0006.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0006.json",
+      "sha256": "3c41df1cd904edf77feb1457dcf88bb5c13d03e0dd993127d01ad013ad075eee",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0007.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-progress/0007.json",
+      "sha256": "bcfeeaf4aeede0aff09dabec7406d5acebd66662800e1822ca4dba92b88e013d",
+      "bytes": 634,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-CPU-checks.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-CPU-checks.json",
+      "sha256": "cdda373f7e014779f478fa76d5380e8be1b9a35e8e8527c3604ccd287d308e84",
+      "bytes": 647,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/command.log",
+      "sha256": "1d9c8a29df0d358bf0ac7a0b7ec30989bab79ca273cc44232468857c22d822c1",
+      "bytes": 4329,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/plan.json",
+      "sha256": "10e77b44805baf9f5444d063536e7d61166b89363754cff71675c6af6a582a21",
+      "bytes": 971,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/result.json",
+      "sha256": "a25b590eee0cb1db8c0cff13cde0ceb2985349e54ce6989bc4d918ab52a25e26",
+      "bytes": 463,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-final-thermal/temperatures.jsonl",
+      "sha256": "3714e05a32018e2c2429cdccadce51d2f0cf9e174252c95a3453d4d51a6ec2bf",
+      "bytes": 1827,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input-exit.json",
+      "sha256": "b38ca55326cb29f5c2d4d7343d48cc557ad4f8fa13647eb9ee49ed6fca385732",
+      "bytes": 184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input.json",
+      "sha256": "1b14c3ba00ade3b8501bd2800199b3b38afbb0adb265d4ea3180d9e0515f46b0",
+      "bytes": 48112,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input.stderr",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-input.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/command.log",
+      "sha256": "1d9c8a29df0d358bf0ac7a0b7ec30989bab79ca273cc44232468857c22d822c1",
+      "bytes": 4329,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/plan.json",
+      "sha256": "10e77b44805baf9f5444d063536e7d61166b89363754cff71675c6af6a582a21",
+      "bytes": 971,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/result.json",
+      "sha256": "28616329cd5df6af6cf95bd819ce509b045caf511de63e70f9944a4cd08b976c",
+      "bytes": 464,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs-thermal/temperatures.jsonl",
+      "sha256": "65359ea0f147deb639527cc80f25d25ba17aeafb4730e35e26cdfe9beac6e02c",
+      "bytes": 1828,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.json",
+      "sha256": "6d0e271e084f51d3069d16fb02008c4a78cae8c0a398cd9f17d34d157f068165",
+      "bytes": 58162,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.py",
+      "sha256": "c9a85f4b9798c2d03f088ed70a2ffd00dd17b3d4b672e9c8d5f0e4c30b4855ae",
+      "bytes": 5263,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-4-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-4-observation.json",
+      "sha256": "a4675e6e58dc00a1191159816a30a490f863f693c0774f6c34f7020334e23f0e",
+      "bytes": 40728,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-5-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-5-observation.json",
+      "sha256": "e16650cfa46c15c6db7a064b52b1f0dc9902b3aac72ffe0b7d14651c830145fa",
+      "bytes": 40794,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-6-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-6-observation.json",
+      "sha256": "9867ad3724842af7dfdc98ce916c115130244720c738bdaabd0d559605e4d39b",
+      "bytes": 40782,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-checks.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-checks.json",
+      "sha256": "d5532aae33764209a5aa03124d1147b90c8a8ab4124a591df74469f19251237a",
+      "bytes": 4240,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-draft.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-draft.json",
+      "sha256": "87727aafd989609956285d7a07450c2f6263ab23d7a84a5bf5ce7c63b2c5f76c",
+      "bytes": 40677,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/command.log",
+      "sha256": "0b4b6a603a3944d7330624ede01ac3f9988dab1ba9bf56dbccef8b0f6d489da2",
+      "bytes": 401,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/command.log.raw.json",
+      "sha256": "4f117b0ecf6b9e113d320f777c1ff0327f0560133152fefb6cb2e38bc53fd6a8",
+      "bytes": 786,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/plan.json",
+      "sha256": "2db5f421c09acaac1bda1883f47051db5cc66ecd72f23d71c8d4c196680b564d",
+      "bytes": 954,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/result.json",
+      "sha256": "24acbbbda77d00db33f7bb4bfd6d41ae2900aedc2180316812c00694fa14537b",
+      "bytes": 448,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/method-thermal/temperatures.jsonl",
+      "sha256": "30bfd9fff96a13a173a0da2b62ef8f996b07072bf278c73b6513a24b3c3acebc",
+      "bytes": 21885,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/observe-window.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/observe-window.py",
+      "sha256": "a8179220c383820e80d6e2464084198fb69e6c14f54e29b79da7213388d0e738",
+      "bytes": 2631,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocess-CPU-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocess-CPU-controls.json",
+      "sha256": "1fe16872a8cbb2d1727a57e7f6bfcca240af8113e32d6012b6bd03f4f7eb1ab9",
+      "bytes": 851,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-check.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-check.json",
+      "sha256": "f7370a2d2fd437ee214b683a61e240ca964196a783bda1dbd2fbf8f6cb4f13cd",
+      "bytes": 1789,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-commands.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-commands.json",
+      "sha256": "7f3227d0c17f2dbf9883fd8a206f62171ce15bb64a8a69c620bb66e11d8a028d",
+      "bytes": 874,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-retention.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-retention.json",
+      "sha256": "ba5d8253a2d6cb40128de2c8334ca75742b1e0d4770df2d92710b461fb6825d9",
+      "bytes": 9865,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log",
+      "sha256": "d2d6f409e3eb11b1518e6a80f8b736d48609673f2b7c258bd3598d2650bf63f5",
+      "bytes": 156,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/command.log.raw.json",
+      "sha256": "0dc192abd293d1fca3980c0c8231c9a3ec560a90e69c5c827416849b6c2f2cc0",
+      "bytes": 466,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/plan.json",
+      "sha256": "71e94f902fd45d0341a0ec14cbd22d6572ea98bcac706ec02ebc1495001d5eae",
+      "bytes": 963,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/result.json",
+      "sha256": "0074100deea1902ed37ec8acefcb33183026bead76dfa9cf7bfc0349473d64ac",
+      "bytes": 457,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/postprocessing-thermal/temperatures.jsonl",
+      "sha256": "74ffaf5ecbe735e97d6e501d3a76493d5df6686ca45f56bb54a5d4921f952892",
+      "bytes": 6081,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/preparation-retention-check.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/preparation-retention-check.json",
+      "sha256": "d22d34d7d02ab3e44a518d8025e5dfc6df33da3125560b886845579577f1d4ac",
+      "bytes": 293,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/preparation-verification.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/preparation-verification.json",
+      "sha256": "810ef81d956300192722a6c571e40d8c1624ab9cfb32bb375273ad2223296c3c",
+      "bytes": 1728,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-method.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-method.py",
+      "sha256": "ae12802b7765ea49bc56c5f11710ffd44e44908f1278346c21aa1b561d192a35",
+      "bytes": 9945,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/command.log",
+      "sha256": "5d428c5f5f66052abcb86dd6d0e3ab070e4f37b8f60cd3df056d7ec90f982252",
+      "bytes": 239,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/command.log.raw.json",
+      "sha256": "f738285a79130dcc75799b9a699f7f031e1696c856ef4db019012c022ef2bf41",
+      "bytes": 571,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/plan.json",
+      "sha256": "08cd0cd3f2b95d6c925a0f2a17bad5ca7f35e7ac24140deb9de181daeea086ad",
+      "bytes": 957,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/result.json",
+      "sha256": "f39e8e32a4b758209352ab6e7960ca4c8c04ed7b94c4c181d2ef3ed111525651",
+      "bytes": 451,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/prepare-thermal/temperatures.jsonl",
+      "sha256": "292a6ed61e1096a1849ff3a090f7eba854ca6175bf9ea22d1d91668066593856",
+      "bytes": 1830,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-exit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-exit.json",
+      "sha256": "4866bf91d0f3d9266f0db9d26c84c1f27f4f20692ee2d2fe2f1b7c019df6ab33",
+      "bytes": 70,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-summary.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison-summary.json",
+      "sha256": "d466585a5a3c4d4e98a22327f1f781abd9b0b3a2a96e3aad8c87d071dc8c094e",
+      "bytes": 13282,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stderr.log.raw.json",
+      "sha256": "5fa2c93ba40ee07a6be84bf48a37a07456223d4a1f3b069c9d80219e8f582a5a",
+      "bytes": 251,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stdout.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-comparison.stdout.json",
+      "sha256": "9492d60bcec2f82c25136a02b0cad2c81d3e93045e26e93e94ceb7e6859363ee",
+      "bytes": 12926,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-gates-inventory.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-gates-inventory.json",
+      "sha256": "3de460cfa64ffcb2668d72c66ae80b364865dceff165aaff3437509b964baba3",
+      "bytes": 734,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-gates-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-gates-observation.json",
+      "sha256": "513495c24c18c192cf5b2503ef066a8d2f5cfd0b5dab24617349d0ee3dba5039",
+      "bytes": 2970,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-review.py",
+      "sha256": "df5e83a4f2a6ee4ba9003f70891709b5425bb1bb98a237e09efd9fcce6a8d0d9",
+      "bytes": 5938,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-CPU-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-CPU-controls.json",
+      "sha256": "cde63d7bc1da5b9b58202dd78f82a8ae3c5013dfe1eb952c7bb14d0af67001b4",
+      "bytes": 1061,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-check.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-check.json",
+      "sha256": "f7723b0b563d2c368f61771592120045ce2d373e983faff69a88257480d1238e",
+      "bytes": 472,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/command.log",
+      "sha256": "71cbfae5cb5605140fdc9251cdc2088afa7b38dc88db89297ba9e9c17de90f5e",
+      "bytes": 331,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/plan.json",
+      "sha256": "c4c973a47729255e5d82971fef879468b3d45ea37226cb1b99311d300574e68f",
+      "bytes": 967,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/result.json",
+      "sha256": "672351751be5de745be70d78098319f7a4987a28a9d933da974b6c87e5489df4",
+      "bytes": 460,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publication-thermal/temperatures.jsonl",
+      "sha256": "2e797064d2401bdab30fb2f7baddbeb583885a6c0b5b2482b8f31fbb24defcbf",
+      "bytes": 1826,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publish-result.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/publish-result.py",
+      "sha256": "b5e530f7e0d81c49a78fc6d537cd55f0f8fc636a255782a1a6d7791ebeaf0970",
+      "bytes": 13387,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/raw-publication-CPU-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/raw-publication-CPU-controls.json",
+      "sha256": "91458e471abef41cb3471a4f7f49864876d60178674af1e58f41a0ac1f542b1c",
+      "bytes": 1509,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-closed-profile-costs.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-closed-profile-costs.py",
+      "sha256": "c975be810c4f7da1237db25ecdab346f824e9524ba81374247c792e5bedf7dfb",
+      "bytes": 2822,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-completed-walk.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-completed-walk.py",
+      "sha256": "4a70737e7a9294f278f67591cac0521b9d3b79118b1ee95776c6444996357eb3",
+      "bytes": 2522,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-profile-gates.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-profile-gates.py",
+      "sha256": "5dfb5b88388d173bae6c043c50c5197418102af6222293594fdb638414bdfa1f",
+      "bytes": 2702,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/reference-frontiers.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/reference-frontiers.json",
+      "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+      "bytes": 220184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/command.log",
+      "sha256": "5a6eccdd060346d8cd6f6978032fd5f2f52cb7302e2b357ec7da2ada72cdcc0c",
+      "bytes": 1818,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/plan.json",
+      "sha256": "dfeab70a455114c9c4d2b151a347cbcb607f92e47cbe1ecbc36b9e3f0c3ddc41",
+      "bytes": 966,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/result.json",
+      "sha256": "f5e5c87031b6db70cbf22effcce89f4f5ee96ff9548b1ff9e4285e4d6b0a18d8",
+      "bytes": 461,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-analysis-thermal/temperatures.jsonl",
+      "sha256": "a0485948cc384e8e4cb718e70e364c97042f4ba38062adab590df9469a139c7f",
+      "bytes": 1830,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-CPU-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-CPU-controls.json",
+      "sha256": "22f2f67b307bd1d592642f7f3c57590def739ce9dc4cb2c9896b49226e36fa9e",
+      "bytes": 591,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/command.log",
+      "sha256": "9379339c27cae964f23c12badd65abde418d3984293aa3e4c76e7745285a0236",
+      "bytes": 525,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/plan.json",
+      "sha256": "bf4038df82b8d5e734716982abf4112514244aa9eb9f6439b59eafe9bb0ce285",
+      "bytes": 962,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/result.json",
+      "sha256": "8ab7f8879dc04d6b1f8330c2b63072d29051b29ee0027b509cf84ca4f8f9a8cf",
+      "bytes": 455,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-final-thermal/temperatures.jsonl",
+      "sha256": "9fef8be095c1b1f6a7b967bfd338b2042872f6f5d11935f399098f55ca9fdc2a",
+      "bytes": 1826,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/command.log",
+      "sha256": "cf88d0eb328e5760243836583e427d9532bb1612f8518ccdae81625466c373da",
+      "bytes": 1257,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/plan.json",
+      "sha256": "bf4038df82b8d5e734716982abf4112514244aa9eb9f6439b59eafe9bb0ce285",
+      "bytes": 962,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/result.json",
+      "sha256": "f444ae25bff04ea069c2521fdd1c01c6a2c968bf27012447492b984408136bab",
+      "bytes": 456,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary-tests-thermal/temperatures.jsonl",
+      "sha256": "91b32206a37734a917af4b36ee31bdf8e5ce3a5815efb4cbdf71e2c20c3de99f",
+      "bytes": 1830,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary.json",
+      "sha256": "a2674f5f6747b54bbd12fdd18bef2f872eb78595da0e3a17edbc93f93dcaf0db",
+      "bytes": 2464,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/region-summary.py",
+      "sha256": "29d93cceb533e7078b2aca4bf2640f13fa01b99365bcd6f50104ebf297c4dd10",
+      "bytes": 3759,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/command.log",
+      "sha256": "02c6f669c86a0ce6a61799f7ea75b5e058866d0f175490d7c551820d8afa87be",
+      "bytes": 692,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/plan.json",
+      "sha256": "4a3987fef906d75ffeba2ad67c5df605cb2d53f6b8c7fa07a39f1232088d4abf",
+      "bytes": 959,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/result.json",
+      "sha256": "0369a5d199ec3fa874278ed0091573a04a52eba9844303732d542a2b3f524893",
+      "bytes": 454,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay-thermal/temperatures.jsonl",
+      "sha256": "6cca081d7490fa755ea2ae09a5295b27d9ba4ef85f1603d9c133346d5457adf8",
+      "bytes": 14588,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay.py.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "bytes": 3759,
+      "wrapped": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay.py.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/replay.py.raw.json",
+      "sha256": "e0c51c1d527084bb644a6b2c21ced0d79cc1405b47a24174697762567979aa20",
+      "bytes": 5246,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result.json",
+      "sha256": "62c943a22297c11dca90132b0d9bd264e402d724a43c81ca31ef20e002a71cbc",
+      "bytes": 87372,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retain-preparation.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retain-preparation.py",
+      "sha256": "94f8716bf53080528f8ff730adfb7ebf84b16782fc617013cc2f1aebbcc4dc3b",
+      "bytes": 3147,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retain-result.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retain-result.py",
+      "sha256": "9e284db66f228ac3adfd40588519803322de2d2bfa0d3262c79b9d5ac0ad20e9",
+      "bytes": 3915,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retained-preparation-inventory.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/retained-preparation-inventory.json",
+      "sha256": "7e34384546a7e7f2a20e38810c8a0512d9f42f865e5ea925a01cf5f4417d9ea5",
+      "bytes": 15648,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/review.py",
+      "sha256": "62c6dc2ca3b41c13fa7a15bf4f26163ca42f65a1d1f21dfbd1440bb239ab87df",
+      "bytes": 12257,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/samples.csv",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/samples.csv",
+      "sha256": "543c7c2e23b71ae313d54704b84baac477a5583cd5f76995442fc19a3a65acad",
+      "bytes": 75784,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-audit.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-audit.json",
+      "sha256": "5bad7960fa7547dfda8cfa4c60a7f926a50c93c31209973200d3715bd45f394d",
+      "bytes": 2010,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log",
+      "sha256": "2dd6314a1d87b429fe64dfdf1a68e800b9398c90d8a1263d966a271c4ff21cb2",
+      "bytes": 74,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/command.log.raw.json",
+      "sha256": "ca7a1b6c9af4d3e43fbbb64ed67ef21ae7a3570e0b53735a06ac08d8735d8233",
+      "bytes": 357,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/plan.json",
+      "sha256": "58b529534b5fad746d67f8a838987143691b2a6e3816b4b662e5140d579531fe",
+      "bytes": 962,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/result.json",
+      "sha256": "c5bf52bcf0d379b55d1a69fdc986ee55cd4344bf1f9af00decf198e909f3848f",
+      "bytes": 456,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/temperatures.jsonl",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/source-extents-thermal/temperatures.jsonl",
+      "sha256": "681822963a44b27523c30a261fe7931158df82008c6ec9dabf42d7b848a6e548",
+      "bytes": 1829,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/storage-inspect.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/summarize-profiles.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/summarize-profiles.py",
+      "sha256": "1702dfcb1fbfd9fd47105e2b8b386105fc7a2213783b1208e1781723c124da52",
+      "bytes": 4725,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-freeze.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-freeze.py",
+      "sha256": "fff19a32d4f8ac82f1bce853bf0745468ab5386f1030c8ce75581af9e5adb487",
+      "bytes": 2197,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-method.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-method.py",
+      "sha256": "b1e318250ee7a0c16cb70a9dba32e4ab8ef6ab38128e14103a3208f3e21f0148",
+      "bytes": 11667,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py",
+      "sha256": "2198d5351eb00a74be3f0eec7deec7e36bf779aba3c49ce24d518e504ba41aa9",
+      "bytes": 4499,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log",
+      "sha256": "b13555f646d88114f23f42e3dfdb93903fe676911c0d2baf6879668906b85e3d",
+      "bytes": 791,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py.log.raw.json",
+      "sha256": "ae4c259d2777e4deee51d8a67a27285eeda92c2121ca4ca2895bb019efe0435d",
+      "bytes": 1303,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py",
+      "sha256": "c7b0e821ba9662981bc6a0abf0ba69c5a370e76c133276c8e1d06c5c41be5c67",
+      "bytes": 4890,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log",
+      "sha256": "2b2d42136797469d86a2ac2486dfca8f36a46c9ffa530f85269e279c4c988d28",
+      "bytes": 973,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py.log.raw.json",
+      "sha256": "7cd227cc911f9227dfcac91732d05b6a89a9c81c54bcbd0ce023d3607699feca",
+      "bytes": 1547,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py",
+      "sha256": "2963681ecb5ea37c874b22c76ee4f19b0cbfd2c82e82c9d24ca2e2526e83a89f",
+      "bytes": 4178,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log",
+      "sha256": "adf88bad03b4dcb76799c701c0eacf96cc02967aefe7058af506385e41c02e93",
+      "bytes": 1419,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py.log.raw.json",
+      "sha256": "034e0dab86d069b75a6d392de1329f2c44564e03ca1b12037c06d217ee9aa97f",
+      "bytes": 2144,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-region-summary.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-region-summary.py",
+      "sha256": "6119163939f4f452e99804d0a3397a8c2d8a54157d51b0f25118ffb75f426c77",
+      "bytes": 3049,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/third-measured-walk-checkpoint.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/third-measured-walk-checkpoint.json",
+      "sha256": "b38a89e1a2b231b2ad16d34011ea8cd7e685437aa51e3c3e143f20a3b2c4bf38",
+      "bytes": 895,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/verification.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/verification.json",
+      "sha256": "d18c1a906bdd23e42e0873067c0974f227fadf0ddd0a6684b828b58711fd7a8b",
+      "bytes": 783,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/verify-result.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/verify-result.py",
+      "sha256": "37c73aa5c1dc6113937db1182e2271b547416708a97f360c3ad2381c4212beac",
+      "bytes": 8996,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/visibility-checkpoint.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/visibility-checkpoint.json",
+      "sha256": "477f2b6857697de0ea6ea327fe9da34c17aeb7ff905735a61d9b37af85b4533f",
+      "bytes": 8602,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/walk-review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json",
+      "sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "bytes": 44372,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.sha256",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.sha256",
+      "sha256": "7a096e8bd7a9222acd197cd2fe06b6dc56965132b9fe641e4d93ff3e3c207ce0",
+      "bytes": 65,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-runner.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-runner.py",
+      "sha256": "2561ca193617302000a9e5449d7454f6c1cca84d7925bd85e3436dbbfbb6cc61",
+      "bytes": 52886,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window_progress.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810,
+      "wrapped": false
+    }
+  ],
+  "omitted_from_Git": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-case-review.json",
+      "bytes": 11754367,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144-profile/cachyos-x8664/181443_kernel_trace.csv",
+      "bytes": 67810278,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/0-profile-control-262144.jsonl",
+      "bytes": 1320143,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-case-review.json",
+      "bytes": 11754286,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144-profile/cachyos-x8664/181609_kernel_trace.csv",
+      "bytes": 67795117,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/1-profile-candidate-262144.jsonl",
+      "bytes": 1320143,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/2-control-warmup.jsonl",
+      "bytes": 84007724,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/3-candidate-warmup.jsonl",
+      "bytes": 84007735,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/4-control-a.jsonl",
+      "bytes": 84007718,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/5-candidate-a.jsonl",
+      "bytes": 84007722,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/6-candidate-b.jsonl",
+      "bytes": 84007721,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/7-control-b.jsonl",
+      "bytes": 84007732,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-2-control-warmup.observations.json",
+      "bytes": 1227228,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-3-candidate-warmup.observations.json",
+      "bytes": 1226972,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-4-control-a.observations.json",
+      "bytes": 1227691,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-5-candidate-a.observations.json",
+      "bytes": 1226822,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-6-candidate-b.observations.json",
+      "bytes": 1228969,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/case-7-control-b.observations.json",
+      "bytes": 1227673,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/independent-review.json",
+      "bytes": 28283448,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/lie-q2-attention-wave-model256k-20261031-r641/tokens.json",
+      "bytes": 1294594,
+      "reason": "Exact raw trace/large metadata remain in the verified archive and extracted evidence"
+    }
+  ],
+  "raw_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collected.tar.zst",
+    "bytes": 12794325,
+    "sha256": "f8eb8afa874afabc89955ebb4af90207851d1180325df85251b4787e6ad995b0",
+    "codec": "zstd3-long27-single-thread",
+    "source_controlled": false,
+    "complete_raw_inventory_retained": true
+  },
+  "raw_bytes_unchanged": true,
+  "existing_wrappers_not_rewritten": true,
+  "binary_in_Git": false
+}

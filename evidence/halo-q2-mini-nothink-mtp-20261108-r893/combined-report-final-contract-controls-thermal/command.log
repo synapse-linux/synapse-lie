@@ -1,0 +1,8 @@
+test_distinct_coverage_retains_first_timeout_failed_calls_and_privacy (__main__.Summary.test_distinct_coverage_retains_first_timeout_failed_calls_and_privacy) ... ok
+test_incomplete_duplicate_reordered_and_fabricated_results_refuse (__main__.Summary.test_incomplete_duplicate_reordered_and_fabricated_results_refuse) ... ok
+test_unretired_input_never_creates_even_a_partial_final_report (__main__.Summary.test_unretired_input_never_creates_even_a_partial_final_report) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

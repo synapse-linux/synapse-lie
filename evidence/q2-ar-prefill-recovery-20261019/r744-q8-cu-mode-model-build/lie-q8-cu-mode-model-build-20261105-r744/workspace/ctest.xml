@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="13"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-05T17:37:00"
+	>
+	<testcase name="q8-cu-model-actual-key" classname="q8-cu-model-actual-key" time="0.0138801" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_linked_key_address":true,"old_stored_value_refused":true,"sticky_errors":3}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-unset" classname="q8-cu-model-normal-unset" time="0.00795661" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-0" classname="q8-cu-model-normal-0" time="0.00567091" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-1" classname="q8-cu-model-normal-1" time="0.00530468" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-invalid" classname="q8-cu-model-normal-invalid" time="0.00519817" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-empty" classname="q8-cu-model-normal-empty" time="0.00517875" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-normal-failed" classname="q8-cu-model-normal-failed" time="0.00560796" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":true,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-unset" classname="q8-cu-model-sanitized-unset" time="0.0108269" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-0" classname="q8-cu-model-sanitized-0" time="0.0103511" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-1" classname="q8-cu-model-sanitized-1" time="0.0100735" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-invalid" classname="q8-cu-model-sanitized-invalid" time="0.0113477" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-empty" classname="q8-cu-model-sanitized-empty" time="0.0102198" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-model-sanitized-failed" classname="q8-cu-model-sanitized-failed" time="0.00948536" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":true,"sticky_errors":true}
+</system-out>
+	</testcase>
+</testsuite>

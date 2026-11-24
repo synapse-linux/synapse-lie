@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+// The exact three resource/load definitions used by the retained R603 object.
+#ifndef LIE_QUALIFICATION_Q8_AR_WEIGHT_LOADS_HPP
+#define LIE_QUALIFICATION_Q8_AR_WEIGHT_LOADS_HPP
+#include <hip/hip_runtime.h>
+#include "lie/qwen_ssm_q8_address.h"
+#if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__ && !defined(__gfx1151__)
+#error "The private Q8 AR buffer resource is qualified only for gfx1151"
+#endif
+namespace lie::qwen_hip::vector {
+__device__ __forceinline__ __amdgpu_buffer_rsrc_t Q8ArWeightResource(
+    const void *base) {
+  return __builtin_amdgcn_make_buffer_rsrc(const_cast<void *>(base),0,
+      16384U*80U*34U,LIE_SSM_Q8_GFX1151_RESOURCE_FLAGS);
+}
+__device__ __forceinline__ uint16_t Q8ArWeightScale(
+    __amdgpu_buffer_rsrc_t resource,uint32_t offset) {
+  return static_cast<uint16_t>(__builtin_amdgcn_raw_buffer_load_b16(resource,offset,0,0));
+}
+__device__ __forceinline__ uint2 Q8ArWeightCodes(
+    __amdgpu_buffer_rsrc_t resource,uint32_t offset) {
+  return __builtin_bit_cast(uint2,__builtin_amdgcn_raw_buffer_load_b64(resource,offset,0,0));
+}
+}
+#endif

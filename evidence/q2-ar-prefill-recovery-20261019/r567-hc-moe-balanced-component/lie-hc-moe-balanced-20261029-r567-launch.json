@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+  "runner_source_sha256": "e65f0eecd4a360d05a402c4b7120cefc03c543995a938f317898bbf366dba20e",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/lie-hc-moe-balanced-20261029-r567-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

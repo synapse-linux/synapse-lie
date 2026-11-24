@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "actual_inventory_entries_verified": 195,
+  "inventory_sha256": "cf45902ff343421721238deb5fc2ada53765eaf05387d75f900029e7235fc552",
+  "source_sha256": "d928c6d1234ebeadc8d7bfb6a2e86d0c547a185a1360cad4fcfd1d6577b4613f",
+  "parent_wrapper_logs_sealed_after_exit": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-r2-thermal/command.log",
+      "sha256": "799103d9a390b7bce4ab4eea4faad0f750788aa7d40a85d9b7c94825278fe0b8",
+      "bytes": 614
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-r2-thermal/plan.json",
+      "sha256": "7e6b954f38ef461d99fb514d815c08dad0783c7b2717ab6fee863822e9aed38c",
+      "bytes": 956
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-r2-thermal/result.json",
+      "sha256": "717511742d6f1cc4003c0cbe5d162c5c2977e21d604ba1966191e0c71eddd2d7",
+      "bytes": 448
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-r2-thermal/temperatures.jsonl",
+      "sha256": "6708126d6050182d74a1e33f6433cab2db445d7a70f9ab243fbf97da933320e2",
+      "bytes": 1838
+    }
+  ],
+  "original_inventory_mismatch_retained": true,
+  "all768_complete_output_vectors_retained": true,
+  "frozen_model_or_reviewer_changed": false,
+  "new_GPU_work": false
+}

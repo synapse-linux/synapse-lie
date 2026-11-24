@@ -1,0 +1,1 @@
+{"passed": true, "rows": 194, "families": 58, "largest_measured_single_prefill_target": "RoutedQ2HalfStorageKernel", "ms_per_chunk": 149.407217, "unclassified_ns": 0, "GPU_used": false}

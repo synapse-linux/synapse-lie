@@ -1,0 +1,5958 @@
+{
+  "schema": "synapse-lie.selected-stage-ledger-validation.v1",
+  "passed": true,
+  "decode": {
+    "schema": "synapse-lie.selected-normal-logical-weight-ledger.v1",
+    "passed": true,
+    "normal_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+    "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "original_inventory_sha256": "ce74537640dadb356db354957d180db43d745b9b756d7afcc2a90675a43277bb",
+    "original_metadata_sha256": "d536904a508ba32bab46c137e02e4e8312f50ccb1955150c91c3a8ebe76a0579",
+    "trace_sha256": "b9dc10c1e53bc528fb354add44d426c61e1a90d33b1f5d8e56032007d7e358c0",
+    "frozen_plan_sha256": "3c183ce1b72f0e2349652649257ae7a4fea059707c7c1ac9b1463f68988845df",
+    "source_sha256": {
+      "kernels/hip/qwen_flash/vector.hip": "1d12e6f8639b8e0b1ecf028f2b55ffa8af2b39d6ae952ba3492bd56a6a977592",
+      "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+      "kernels/hip/qwen_flash/q8_planar.hip": "b8b1fc4beac7a241d2d3ae382653600fb40bd063b58b42ede71cf79ec36a8963",
+      "kernels/hip/qwen_flash/small.hip": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115",
+      "adapters/gufo-state/qwen-q2-optimized-edits.json": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe"
+    },
+    "decode_steps": 1,
+    "step_divisor_evidence": {
+      "model_layers": 48,
+      "actual_router_calls": 48,
+      "actual_stacked_Q8_calls": 48,
+      "actual_HC_down_calls": 97,
+      "actual_HC_up_mix_calls": 97
+    },
+    "all_327_original_Q8_tensors_partitioned_once": true,
+    "all_Q8_trace_time_reconciled": true,
+    "partial_HC_weight_subset_only": true,
+    "decode_Q8_kernel_ns": 17073371,
+    "decode_complete_kernel_ns": 34310130,
+    "decode_kernel_gap_ns": 9078687,
+    "vocabulary_weight_payload_GBs_proxy": 235.10183168594259,
+    "measured_DRAM_bytes": false,
+    "independent_hardware_ceiling": false,
+    "saturation_established": false,
+    "permitted_as_performance_limit": false,
+    "permitted_as_candidate_exclusion": false,
+    "new_GPU_run": false,
+    "throughput_measured": false,
+    "scope": "Current normal2K/TG1trace only. Logical original weight payload divided by measured GPU duration; excludes activation/metadata/cache-replay and physical memory traffic, and HC injection/output traffic. Vocabulary is a same-run large-matrix payload-rate proxy, not an independently calibrated machine ceiling. All327Q8 descriptors are bound to native stacked callers/grids. No weights/model payload read or rebuilt.",
+    "conclusion": "Phase/shape selection is already real: exact K-cooperative Q8 uses2waves for36SSM+12QSA matrices; native F16HC uses16waves down and8waves up+mix, vocabulary1wave. Payload rates may guide an instruction/delivery audit but cannot veto candidates or cap37AR. Prefill and file readiness retain their own attribution. All16families remain open."
+  },
+  "resource_audit": {
+    "schema": "synapse-lie.selected-hot-resource-join.v1",
+    "passed": true,
+    "selected_normal_module_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "qualified_manifest_sha256": "c22d667e197b5f1803d643cf9b7dc2c3260723248a32ffcecc5b2fe7559ab40d",
+    "module_fingerprints_recomputed": true,
+    "observed_symbols_all_bound": true,
+    "duplicate_symbol_policy": "Reject differing body/resource signatures; never choose an arbitrary same-named module.",
+    "rows": [
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+        "mangled": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "module_indices": [
+          1
+        ],
+        "body_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874",
+        "kernel_ns": 154209123,
+        "calls": 36,
+        "resources": {
+          ".vgpr_count": 220,
+          ".sgpr_count": 19,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 49152,
+          ".kernarg_segment_size": 160,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "mangled": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "module_indices": [
+          18
+        ],
+        "body_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "kernel_ns": 153090387,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 96,
+          ".sgpr_count": 38,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 18560,
+          ".kernarg_segment_size": 96,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "mangled": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "module_indices": [
+          18
+        ],
+        "body_sha256": "bdaeeebcd63e3d51c02e594c1b36578d431dd08175fa41a5f787cf3c45c9641e",
+        "kernel_ns": 137596496,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 150,
+          ".sgpr_count": 34,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 25728,
+          ".kernarg_segment_size": 96,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+        "mangled": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "module_indices": [
+          2
+        ],
+        "body_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+        "kernel_ns": 86852512,
+        "calls": 96,
+        "resources": {
+          ".vgpr_count": 138,
+          ".sgpr_count": 26,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 50688,
+          ".kernarg_segment_size": 60,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "mangled": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "module_indices": [
+          18
+        ],
+        "body_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917",
+        "kernel_ns": 85216833,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 104,
+          ".sgpr_count": 26,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 17536,
+          ".kernarg_segment_size": 96,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)",
+        "mangled": "_ZN3lie8qwen_hip9recurrent17GdnRowSplitKernelILi4EEEvPKfS4_S4_PfS5_jjj",
+        "module_indices": [
+          17
+        ],
+        "body_sha256": "882f75308db06fadaafa15a268ed60769f9f680f7bd642cc37facc20aa685c4a",
+        "kernel_ns": 83796185,
+        "calls": 36,
+        "resources": {
+          ".vgpr_count": 120,
+          ".sgpr_count": 27,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 10400,
+          ".kernarg_segment_size": 52,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "lie::qwen_hip::hc::HcMoeHalfNextInjectKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)",
+        "mangled": "_ZN3lie8qwen_hip2hc25HcMoeHalfNextInjectKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "module_indices": [
+          4
+        ],
+        "body_sha256": "5e6258da61149f7f510704e1471c0ca7ef167fb5e38a8eef7498d932676619cb",
+        "kernel_ns": 83486439,
+        "calls": 46,
+        "resources": {
+          ".vgpr_count": 92,
+          ".sgpr_count": 38,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 41472,
+          ".kernarg_segment_size": 112,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 1024
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+        "mangled": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "module_indices": [
+          1
+        ],
+        "body_sha256": "7db05dc7e986083adfe4b9c276789c19bc77074acf93d2aa1a4994b5623910da",
+        "kernel_ns": 69934299,
+        "calls": 36,
+        "resources": {
+          ".vgpr_count": 221,
+          ".sgpr_count": 25,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 49152,
+          ".kernarg_segment_size": 160,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::hc::HcQ8NormViewProducer<false>(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)",
+        "mangled": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+        "module_indices": [
+          "qualified-new-entry"
+        ],
+        "body_sha256": "77a7a5e4f82cb08e2d99bdbdbb9812b4a92f38665c131789173adab12e76ad96",
+        "kernel_ns": 62853845,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 73,
+          ".sgpr_count": 37,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 41472,
+          ".kernarg_segment_size": 88,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 1024
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+        "mangled": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb1ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "module_indices": [
+          1
+        ],
+        "body_sha256": "23a575d278a88845e846c07a5016bc8c436dd7448fa690e6e10d71f7ddb33398",
+        "kernel_ns": 47120641,
+        "calls": 12,
+        "resources": {
+          ".vgpr_count": 221,
+          ".sgpr_count": 39,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 49152,
+          ".kernarg_segment_size": 160,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)",
+        "mangled": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+        "module_indices": [
+          "qualified-new-entry"
+        ],
+        "body_sha256": "354ec1c1424c3f912192f538c59530e9746d82c3d13c8d8199558ce3f6031330",
+        "kernel_ns": 43953684,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 256,
+          ".sgpr_count": 25,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 24576,
+          ".kernarg_segment_size": 328,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 512
+        }
+      },
+      {
+        "scope": "normal2K",
+        "symbol": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+        "mangled": "_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj16ELj16ELb0ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+        "module_indices": [
+          16
+        ],
+        "body_sha256": "bb05c9885d5ed5814a1e514ceafb941ecf7826100cd5eda194ceed6dc6a6e2ed",
+        "kernel_ns": 43836443,
+        "calls": 12,
+        "resources": {
+          ".vgpr_count": 240,
+          ".sgpr_count": 46,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 18432,
+          ".kernarg_segment_size": 68,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "same-module128K",
+        "symbol": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+        "mangled": "_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+        "module_indices": [
+          16
+        ],
+        "body_sha256": "662e737cdcd04973b61ead8094331363e7662218544d7832138dae4bd41f46cf",
+        "kernel_ns": 217259240,
+        "calls": 12,
+        "resources": {
+          ".vgpr_count": 223,
+          ".sgpr_count": 41,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 29744,
+          ".kernarg_segment_size": 328,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 256
+        }
+      },
+      {
+        "scope": "same-module128K",
+        "symbol": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "mangled": "_ZN3lie8qwen_hip9attention17SelectScoreKernelEPKfPK6__halfPfjPKjjjjj",
+        "module_indices": [
+          15
+        ],
+        "body_sha256": "98c09f8f2e8d10e4a40dfe1a167a12fcb45dd095b1693fa31ce61e72461190ce",
+        "kernel_ns": 85429922,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 115,
+          ".sgpr_count": 86,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 0,
+          ".kernarg_segment_size": 312,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 1024
+        }
+      },
+      {
+        "scope": "same-module128K",
+        "symbol": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "mangled": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+        "module_indices": [
+          15
+        ],
+        "body_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+        "kernel_ns": 31285492,
+        "calls": 48,
+        "resources": {
+          ".vgpr_count": 45,
+          ".sgpr_count": 32,
+          ".vgpr_spill_count": 0,
+          ".sgpr_spill_count": 0,
+          ".private_segment_fixed_size": 0,
+          ".group_segment_fixed_size": 17456,
+          ".kernarg_segment_size": 304,
+          ".wavefront_size": 32,
+          ".max_flat_workgroup_size": 1024
+        }
+      }
+    ],
+    "GPU_used": false,
+    "new_compilation": false,
+    "ISA_instruction_audit": false,
+    "occupancy_measured": false,
+    "scope": "Qualified native body/resource manifest bound through entire identical numerical module to selected normal R223; normal2K and historical same-module128K numerical traces remain separate. Static VGPR/LDS/private/spill metadata is not measured occupancy or a causal performance diagnosis."
+  },
+  "attention_indexer_128K_ns": {
+    "RopeKernel": 143956,
+    "PoolBlocksKernel": 87079,
+    "SelectScoreKernel": 85429922,
+    "WmmaCausalAttentionKernel": 217259240,
+    "SelectMarkKernel": 31285492,
+    "StoreRowsKernel": 77838
+  },
+  "decode_rows": [
+    {
+      "role": "ssm-input-stack",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 72,
+      "output_channels": 16384,
+      "calls": 36,
+      "threads": 64,
+      "waves": 2,
+      "weight_payload_bytes": 1604321280,
+      "kernel_ns": 6934543,
+      "weight_payload_GBs": 231.3521280349693,
+      "fraction_of_vocabulary_payload_rate": 0.9840507254916573,
+      "decode_kernel_share_pct": 20.2113574037755
+    },
+    {
+      "role": "attention-input-stack",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 36,
+      "output_channels": 13312,
+      "calls": 12,
+      "threads": 64,
+      "waves": 2,
+      "weight_payload_bytes": 434503680,
+      "kernel_ns": 1881232,
+      "weight_payload_GBs": 230.96762121843557,
+      "fraction_of_vocabulary_payload_rate": 0.9824152349734576,
+      "decode_kernel_share_pct": 5.48302206957537
+    },
+    {
+      "role": "output-shared-down-ple-value",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 97,
+      "output_channels": 2560,
+      "calls": 97,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 892682240,
+      "kernel_ns": 4200613,
+      "weight_payload_GBs": 212.5123737892541,
+      "fraction_of_vocabulary_payload_rate": 0.9039162828520014,
+      "decode_kernel_share_pct": 12.243069320926502
+    },
+    {
+      "role": "shared-gate-up-pair",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 96,
+      "output_channels": 640,
+      "calls": 48,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 167116800,
+      "kernel_ns": 889021,
+      "weight_payload_GBs": 187.97846170112967,
+      "fraction_of_vocabulary_payload_rate": 0.7995618764563179,
+      "decode_kernel_share_pct": 2.5911327062882012
+    },
+    {
+      "role": "ple-key",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 1,
+      "output_channels": 10240,
+      "calls": 1,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 27852800,
+      "kernel_ns": 141557,
+      "weight_payload_GBs": 196.76031563257203,
+      "fraction_of_vocabulary_payload_rate": 0.8369152814403058,
+      "decode_kernel_share_pct": 0.4125807742494709
+    },
+    {
+      "role": "indexer-q",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 12,
+      "output_channels": 512,
+      "calls": 12,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 16711680,
+      "kernel_ns": 97799,
+      "weight_payload_GBs": 170.87782083661386,
+      "fraction_of_vocabulary_payload_rate": 0.7268247108549905,
+      "decode_kernel_share_pct": 0.28504409630625127
+    },
+    {
+      "role": "indexer-k",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 12,
+      "output_channels": 128,
+      "calls": 12,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 4177920,
+      "kernel_ns": 55679,
+      "weight_payload_GBs": 75.03583038488479,
+      "fraction_of_vocabulary_payload_rate": 0.31916310411873067,
+      "decode_kernel_share_pct": 0.1622815186068954
+    },
+    {
+      "role": "vocabulary",
+      "storage": "Q8_0 / lossless planar for vocabulary",
+      "tensors": 1,
+      "output_channels": 248320,
+      "calls": 1,
+      "threads": 32,
+      "waves": 1,
+      "weight_payload_bytes": 675430400,
+      "kernel_ns": 2872927,
+      "weight_payload_GBs": 235.10183168594259,
+      "fraction_of_vocabulary_payload_rate": 1.0,
+      "decode_kernel_share_pct": 8.37340750384799
+    },
+    {
+      "role": "HC down",
+      "storage": "F16 original, F32 accumulation",
+      "tensors": 97,
+      "calls": 97,
+      "threads": 512,
+      "waves": 16,
+      "weight_payload_bytes": 635699200,
+      "kernel_ns": 2969323,
+      "weight_payload_GBs": 214.08893542400068,
+      "fraction_of_vocabulary_payload_rate": 0.910622149937089,
+      "decode_kernel_share_pct": 8.654362428822042
+    },
+    {
+      "role": "HC up+mix",
+      "storage": "F16 original, F32 accumulation",
+      "tensors": 97,
+      "calls": 97,
+      "threads": 256,
+      "waves": 8,
+      "weight_payload_bytes": 635699200,
+      "kernel_ns": 3212442,
+      "weight_payload_GBs": 197.88659219372676,
+      "fraction_of_vocabulary_payload_rate": 0.8417058717690925,
+      "decode_kernel_share_pct": 9.362954905737752
+    }
+  ],
+  "prefill": {
+    "schema": "synapse-lie.same-numerical-module-depth-attribution.v1",
+    "passed": true,
+    "trace_sha256": "7e04c1ed9cf9e70e8f587b713eae39f0478a243a6f823ce0042b9f620e200f85",
+    "frozen_plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
+    "normal_hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "same_numerical_module_as_selected_normal": true,
+    "host_is_normal_R223": false,
+    "host": "R220 diagnostic HC normalized-view qualification, native-compatible module shared with later normal R223",
+    "kernel_delta_2K_to_128K_ns": {
+      "routed experts and preparation": -10439747,
+      "HC projection and mixing": -1199229,
+      "dense F16 matrix projection": 1005772,
+      "GDN PLE recurrent state": -350196,
+      "Q8 dense projection": 2340859,
+      "attention and indexer": 290222155,
+      "Q8 activation quantization": -479385,
+      "normalization": 609624,
+      "expert router": 18316,
+      "activation and casts": 52350,
+      "expert combine and counts": -14319,
+      "embedding": -24238,
+      "runtime buffer operations": -4390
+    },
+    "total_kernel_delta_2K_to_128K_ns": 281737572,
+    "all64cells_and_total_reconciled": true,
+    "all_observed_names_classified": true,
+    "new_GPU_run": false,
+    "throughput_measured": false,
+    "scope": "Retained R222 candidate64-depth PP2048/TG1kernel trace. Same full numerical module as R223, different host selector. Numerical-stage times only: not current-normal full128Kthroughput, unprofiled TG128 or a readiness/IO cause. Per-depth full sums reconcile to the frozen hash-bound review.",
+    "conclusion": "At128Kattention/indexer is the second largest measured numerical stage; at2Kit is sixth. File readiness, routed compute, HC and dense projections remain distinct levers. No bandwidth ceiling, eliminated candidate or new performance/default claim."
+  },
+  "all_depths": [
+    {
+      "context": 2048,
+      "kernel_ns": 1251027769,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 391403742,
+          "calls": 288,
+          "share_pct": 31.28657506242773
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322065570,
+          "calls": 292,
+          "share_pct": 25.744078427406993
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307676455,
+          "calls": 218,
+          "share_pct": 24.593894925764832
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123192134,
+          "calls": 257,
+          "share_pct": 9.847274141522274
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 46139557,
+          "calls": 73,
+          "share_pct": 3.6881321217099217
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 44061372,
+          "calls": 36,
+          "share_pct": 3.5220139066313565
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5536056,
+          "calls": 25,
+          "share_pct": 0.4425206328093905
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 4611965,
+          "calls": 6,
+          "share_pct": 0.36865408700612146
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2991086,
+          "calls": 48,
+          "share_pct": 0.23909029632418974
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1493562,
+          "calls": 4,
+          "share_pct": 0.1193867983597093
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 821620,
+          "calls": 49,
+          "share_pct": 0.06567560052298088
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 606104,
+          "calls": 1,
+          "share_pct": 0.04844848491928239
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428546,
+          "calls": 242,
+          "share_pct": 0.03425551459521599
+        }
+      ]
+    },
+    {
+      "context": 4096,
+      "kernel_ns": 1329011771,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 391995005,
+          "calls": 288,
+          "share_pct": 29.495224463290324
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324147806,
+          "calls": 292,
+          "share_pct": 24.39013807651219
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308303302,
+          "calls": 218,
+          "share_pct": 23.197936145292427
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124001517,
+          "calls": 257,
+          "share_pct": 9.330355058232211
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 114976905,
+          "calls": 144,
+          "share_pct": 8.65130825090337
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48844533,
+          "calls": 85,
+          "share_pct": 3.6752520982750574
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5294865,
+          "calls": 18,
+          "share_pct": 0.3984061778486686
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5194631,
+          "calls": 25,
+          "share_pct": 0.3908641829478574
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3016888,
+          "calls": 48,
+          "share_pct": 0.2270023536157228
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1366647,
+          "calls": 4,
+          "share_pct": 0.10283182059190354
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 844738,
+          "calls": 49,
+          "share_pct": 0.06356136329510358
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 586025,
+          "calls": 1,
+          "share_pct": 0.04409479379998659
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 438909,
+          "calls": 242,
+          "share_pct": 0.03302521539517651
+        }
+      ]
+    },
+    {
+      "context": 6144,
+      "kernel_ns": 1351534993,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 391385545,
+          "calls": 288,
+          "share_pct": 28.95859500694408
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324468633,
+          "calls": 292,
+          "share_pct": 24.0074163584753
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308068887,
+          "calls": 218,
+          "share_pct": 22.794000051465925
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 138491674,
+          "calls": 144,
+          "share_pct": 10.24699136295319
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123795730,
+          "calls": 257,
+          "share_pct": 9.159639272469803
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48808772,
+          "calls": 85,
+          "share_pct": 3.6113583631052903
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5222188,
+          "calls": 18,
+          "share_pct": 0.3863894036815368
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5118235,
+          "calls": 25,
+          "share_pct": 0.3786979269133877
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3008887,
+          "calls": 48,
+          "share_pct": 0.2226273840917118
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1337528,
+          "calls": 4,
+          "share_pct": 0.09896362335621746
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 818579,
+          "calls": 49,
+          "share_pct": 0.06056661531071434
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581946,
+          "calls": 1,
+          "share_pct": 0.04305815262010016
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428389,
+          "calls": 242,
+          "share_pct": 0.031696478612744286
+        }
+      ]
+    },
+    {
+      "context": 8192,
+      "kernel_ns": 1366636857,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 392692263,
+          "calls": 288,
+          "share_pct": 28.734206968632925
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322922592,
+          "calls": 292,
+          "share_pct": 23.6289977360094
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308113638,
+          "calls": 218,
+          "share_pct": 22.545392100456134
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 153286820,
+          "calls": 144,
+          "share_pct": 11.216353431041703
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123948196,
+          "calls": 257,
+          "share_pct": 9.069578020315312
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49168881,
+          "calls": 85,
+          "share_pct": 3.5978014750702716
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5182829,
+          "calls": 18,
+          "share_pct": 0.3792396622009149
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5106230,
+          "calls": 25,
+          "share_pct": 0.3736347350684689
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3027569,
+          "calls": 48,
+          "share_pct": 0.22153427111910534
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1344886,
+          "calls": 4,
+          "share_pct": 0.09840843916300145
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 823896,
+          "calls": 49,
+          "share_pct": 0.060286388134488895
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583745,
+          "calls": 1,
+          "share_pct": 0.0427139804557459
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 435312,
+          "calls": 242,
+          "share_pct": 0.03185279233252817
+        }
+      ]
+    },
+    {
+      "context": 10240,
+      "kernel_ns": 1377577977,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 388294256,
+          "calls": 288,
+          "share_pct": 28.186735160038058
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323771767,
+          "calls": 292,
+          "share_pct": 23.50297205716726
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 309891312,
+          "calls": 218,
+          "share_pct": 22.49537355953245
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 165348116,
+          "calls": 144,
+          "share_pct": 12.002813543817274
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124188994,
+          "calls": 257,
+          "share_pct": 9.015024635516513
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49421076,
+          "calls": 85,
+          "share_pct": 3.587533832939607
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5224867,
+          "calls": 18,
+          "share_pct": 0.3792792195602877
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5072510,
+          "calls": 25,
+          "share_pct": 0.3682194463537072
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3032482,
+          "calls": 48,
+          "share_pct": 0.22013142273107056
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1501282,
+          "calls": 4,
+          "share_pct": 0.10897982002219538
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 812141,
+          "calls": 49,
+          "share_pct": 0.05895426709482014
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583985,
+          "calls": 1,
+          "share_pct": 0.04239215563475867
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 435189,
+          "calls": 242,
+          "share_pct": 0.03159087959200149
+        }
+      ]
+    },
+    {
+      "context": 12288,
+      "kernel_ns": 1387004025,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 386793225,
+          "calls": 288,
+          "share_pct": 27.886957645995295
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 326329144,
+          "calls": 292,
+          "share_pct": 23.52762775868657
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308447517,
+          "calls": 218,
+          "share_pct": 22.238401002477264
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 175428222,
+          "calls": 144,
+          "share_pct": 12.647996605489302
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124224946,
+          "calls": 257,
+          "share_pct": 8.956350793574662
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49264440,
+          "calls": 85,
+          "share_pct": 3.5518599161959896
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5261307,
+          "calls": 18,
+          "share_pct": 0.37932889199798825
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053908,
+          "calls": 25,
+          "share_pct": 0.3643758712235893
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3025362,
+          "calls": 48,
+          "share_pct": 0.21812207790817334
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1343285,
+          "calls": 4,
+          "share_pct": 0.09684795255010165
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816579,
+          "calls": 49,
+          "share_pct": 0.058873585460575716
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584625,
+          "calls": 1,
+          "share_pct": 0.04215020212360235
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 431465,
+          "calls": 242,
+          "share_pct": 0.03110769631688704
+        }
+      ]
+    },
+    {
+      "context": 14336,
+      "kernel_ns": 1392314945,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 384704270,
+          "calls": 288,
+          "share_pct": 27.63054949467629
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323857177,
+          "calls": 292,
+          "share_pct": 23.260339060714458
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 309786635,
+          "calls": 218,
+          "share_pct": 22.249752910610322
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 184091764,
+          "calls": 144,
+          "share_pct": 13.221991522902169
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124333592,
+          "calls": 257,
+          "share_pct": 8.929990477118666
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48950845,
+          "calls": 85,
+          "share_pct": 3.515788232812512
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5295704,
+          "calls": 18,
+          "share_pct": 0.3803524496391871
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5057273,
+          "calls": 25,
+          "share_pct": 0.36322766039116244
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3005364,
+          "calls": 48,
+          "share_pct": 0.21585374852095696
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1399845,
+          "calls": 4,
+          "share_pct": 0.10054082986231251
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 817579,
+          "calls": 49,
+          "share_pct": 0.05872083776275202
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581385,
+          "calls": 1,
+          "share_pct": 0.041756716186078145
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 433512,
+          "calls": 242,
+          "share_pct": 0.03113605880313236
+        }
+      ]
+    },
+    {
+      "context": 16384,
+      "kernel_ns": 1397605093,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 385264016,
+          "calls": 288,
+          "share_pct": 27.56601402854218
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322518998,
+          "calls": 292,
+          "share_pct": 23.07654713161524
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308679912,
+          "calls": 218,
+          "share_pct": 22.086347105204776
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 190984872,
+          "calls": 144,
+          "share_pct": 13.665152835844738
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124182267,
+          "calls": 257,
+          "share_pct": 8.885361653443832
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49113370,
+          "calls": 85,
+          "share_pct": 3.5141092606193016
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5411024,
+          "calls": 18,
+          "share_pct": 0.3871640155793279
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5041997,
+          "calls": 25,
+          "share_pct": 0.36075977579454915
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3029281,
+          "calls": 48,
+          "share_pct": 0.2167479937768086
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1540761,
+          "calls": 4,
+          "share_pct": 0.11024294399877377
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 820258,
+          "calls": 49,
+          "share_pct": 0.058690255502667946
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579106,
+          "calls": 1,
+          "share_pct": 0.04143559599921979
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 439231,
+          "calls": 242,
+          "share_pct": 0.03142740407858545
+        }
+      ]
+    },
+    {
+      "context": 18432,
+      "kernel_ns": 1385318493,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379881394,
+          "calls": 288,
+          "share_pct": 27.421953573819792
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322107117,
+          "calls": 292,
+          "share_pct": 23.251484667793285
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 304770282,
+          "calls": 218,
+          "share_pct": 22.00001541450584
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 190859434,
+          "calls": 144,
+          "share_pct": 13.77729633758668
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122451468,
+          "calls": 257,
+          "share_pct": 8.83922856864656
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48658053,
+          "calls": 85,
+          "share_pct": 3.512409113562595
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5321587,
+          "calls": 18,
+          "share_pct": 0.38414177150524764
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5047188,
+          "calls": 25,
+          "share_pct": 0.36433412428285544
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3038850,
+          "calls": 48,
+          "share_pct": 0.2193611083195148
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1355287,
+          "calls": 4,
+          "share_pct": 0.09783215966929275
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 819138,
+          "calls": 49,
+          "share_pct": 0.05912994045333949
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 576706,
+          "calls": 1,
+          "share_pct": 0.04162984923063465
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 431989,
+          "calls": 242,
+          "share_pct": 0.03118337062436082
+        }
+      ]
+    },
+    {
+      "context": 20480,
+      "kernel_ns": 1391783988,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378017282,
+          "calls": 288,
+          "share_pct": 27.16062875124843
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322838741,
+          "calls": 292,
+          "share_pct": 23.19603787538329
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306650481,
+          "calls": 218,
+          "share_pct": 22.032907666990635
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 197197793,
+          "calls": 144,
+          "share_pct": 14.168706832399627
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122007614,
+          "calls": 257,
+          "share_pct": 8.766275158498232
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48581378,
+          "calls": 85,
+          "share_pct": 3.4905831952997004
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5213828,
+          "calls": 18,
+          "share_pct": 0.3746147422986447
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5040069,
+          "calls": 25,
+          "share_pct": 0.36213011814014345
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3047323,
+          "calls": 48,
+          "share_pct": 0.21895085920474033
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1352006,
+          "calls": 4,
+          "share_pct": 0.09714194240320574
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 828699,
+          "calls": 49,
+          "share_pct": 0.05954221396028878
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 576306,
+          "calls": 1,
+          "share_pct": 0.04140771879608662
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 432468,
+          "calls": 242,
+          "share_pct": 0.031072925376980268
+        }
+      ]
+    },
+    {
+      "context": 22528,
+      "kernel_ns": 1399981898,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380954969,
+          "calls": 288,
+          "share_pct": 27.211421057959992
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322434791,
+          "calls": 292,
+          "share_pct": 23.031354295411038
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306426494,
+          "calls": 218,
+          "share_pct": 21.887889724699853
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 202088630,
+          "calls": 144,
+          "share_pct": 14.435088788555179
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122648709,
+          "calls": 257,
+          "share_pct": 8.760735347736619
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48889854,
+          "calls": 85,
+          "share_pct": 3.492177582427569
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5206348,
+          "calls": 18,
+          "share_pct": 0.37188680849643385
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5037789,
+          "calls": 25,
+          "share_pct": 0.35984672424671593
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3063080,
+          "calls": 48,
+          "share_pct": 0.2187942575811791
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1392444,
+          "calls": 4,
+          "share_pct": 0.09946157175240847
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816820,
+          "calls": 49,
+          "share_pct": 0.05834504011565441
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582865,
+          "calls": 1,
+          "share_pct": 0.041633752610135535
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 439105,
+          "calls": 242,
+          "share_pct": 0.031365048407218765
+        }
+      ]
+    },
+    {
+      "context": 24576,
+      "kernel_ns": 1403024007,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379355715,
+          "calls": 288,
+          "share_pct": 27.038433633872952
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323566499,
+          "calls": 292,
+          "share_pct": 23.062078580669645
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306214602,
+          "calls": 218,
+          "share_pct": 21.825328752197183
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 206322085,
+          "calls": 144,
+          "share_pct": 14.705527772198698
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122404068,
+          "calls": 257,
+          "share_pct": 8.724303175804462
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48590100,
+          "calls": 85,
+          "share_pct": 3.4632408111032413
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5339266,
+          "calls": 18,
+          "share_pct": 0.38055414400332493
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5040551,
+          "calls": 25,
+          "share_pct": 0.3592633465180614
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3019924,
+          "calls": 48,
+          "share_pct": 0.21524392917960955
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1339967,
+          "calls": 4,
+          "share_pct": 0.09550563592031251
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 819180,
+          "calls": 49,
+          "share_pct": 0.05838674148930653
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584745,
+          "calls": 1,
+          "share_pct": 0.04167747644249682
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 427305,
+          "calls": 242,
+          "share_pct": 0.03045600060070818
+        }
+      ]
+    },
+    {
+      "context": 26624,
+      "kernel_ns": 1406316238,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378877290,
+          "calls": 288,
+          "share_pct": 26.94111607065153
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323461613,
+          "calls": 292,
+          "share_pct": 23.000631313196855
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306090005,
+          "calls": 218,
+          "share_pct": 21.765375150279677
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 209527403,
+          "calls": 144,
+          "share_pct": 14.89902465308802
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122912419,
+          "calls": 257,
+          "share_pct": 8.740027006642585
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48719017,
+          "calls": 85,
+          "share_pct": 3.4643002536389687
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5294428,
+          "calls": 18,
+          "share_pct": 0.3764749248383492
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5046026,
+          "calls": 25,
+          "share_pct": 0.35881161460357114
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3026208,
+          "calls": 48,
+          "share_pct": 0.21518687747670023
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1506640,
+          "calls": 4,
+          "share_pct": 0.10713379816638369
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 841817,
+          "calls": 49,
+          "share_pct": 0.05985972267497917
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579906,
+          "calls": 1,
+          "share_pct": 0.041235817686690185
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 433466,
+          "calls": 242,
+          "share_pct": 0.030822797055693244
+        }
+      ]
+    },
+    {
+      "context": 28672,
+      "kernel_ns": 1411770014,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379539963,
+          "calls": 288,
+          "share_pct": 26.88397963097692
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323367804,
+          "calls": 292,
+          "share_pct": 22.905133328607445
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307687519,
+          "calls": 218,
+          "share_pct": 21.794450650515092
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 213433941,
+          "calls": 144,
+          "share_pct": 15.118180644400626
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122529274,
+          "calls": 257,
+          "share_pct": 8.679124275549318
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48618737,
+          "calls": 85,
+          "share_pct": 3.44381425571205
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5320665,
+          "calls": 18,
+          "share_pct": 0.3768790204662896
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5046670,
+          "calls": 25,
+          "share_pct": 0.35747111427173295
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3026802,
+          "calls": 48,
+          "share_pct": 0.21439766888263148
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1362285,
+          "calls": 4,
+          "share_pct": 0.09649482468750041
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 815097,
+          "calls": 49,
+          "share_pct": 0.05773582041812655
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581625,
+          "calls": 1,
+          "share_pct": 0.04119828259789062
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 439632,
+          "calls": 242,
+          "share_pct": 0.03114048291437928
+        }
+      ]
+    },
+    {
+      "context": 30720,
+      "kernel_ns": 1414975778,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379073857,
+          "calls": 288,
+          "share_pct": 26.79013046681284
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322529086,
+          "calls": 292,
+          "share_pct": 22.7939651699112
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307347458,
+          "calls": 218,
+          "share_pct": 21.721040231121187
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 218010230,
+          "calls": 144,
+          "share_pct": 15.407347135521071
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122810710,
+          "calls": 257,
+          "share_pct": 8.679350693450528
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48657053,
+          "calls": 85,
+          "share_pct": 3.4387198534786507
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5308826,
+          "calls": 18,
+          "share_pct": 0.3751884719541821
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5035954,
+          "calls": 25,
+          "share_pct": 0.3559039015578117
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3012287,
+          "calls": 48,
+          "share_pct": 0.21288611768730928
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1359405,
+          "calls": 4,
+          "share_pct": 0.09607266930897244
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816659,
+          "calls": 49,
+          "share_pct": 0.05771540493465606
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 585025,
+          "calls": 1,
+          "share_pct": 0.04134523071673386
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 429228,
+          "calls": 242,
+          "share_pct": 0.030334653544860892
+        }
+      ]
+    },
+    {
+      "context": 32768,
+      "kernel_ns": 1421866749,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381882790,
+          "calls": 288,
+          "share_pct": 26.85784657870215
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322184844,
+          "calls": 292,
+          "share_pct": 22.65928535332814
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307825724,
+          "calls": 218,
+          "share_pct": 21.6494073172816
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 221939483,
+          "calls": 144,
+          "share_pct": 15.609021250134038
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122739709,
+          "calls": 257,
+          "share_pct": 8.63229336267431
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48840254,
+          "calls": 85,
+          "share_pct": 3.4349388952480524
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5231069,
+          "calls": 18,
+          "share_pct": 0.36790149313773707
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5041870,
+          "calls": 25,
+          "share_pct": 0.35459511262542365
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3021564,
+          "calls": 48,
+          "share_pct": 0.21250683315613564
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1334766,
+          "calls": 4,
+          "share_pct": 0.09387419748993651
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810900,
+          "calls": 49,
+          "share_pct": 0.05703066061361282
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 577186,
+          "calls": 1,
+          "share_pct": 0.040593536659179585
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 436590,
+          "calls": 242,
+          "share_pct": 0.030705408949682107
+        }
+      ]
+    },
+    {
+      "context": 34816,
+      "kernel_ns": 1420435830,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380287023,
+          "calls": 288,
+          "share_pct": 26.77255916587235
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322921355,
+          "calls": 292,
+          "share_pct": 22.733962927420663
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307489256,
+          "calls": 218,
+          "share_pct": 21.64752884331283
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 221528180,
+          "calls": 144,
+          "share_pct": 15.595789357129917
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122818140,
+          "calls": 257,
+          "share_pct": 8.646510979661784
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48943322,
+          "calls": 85,
+          "share_pct": 3.4456552676511967
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5163269,
+          "calls": 18,
+          "share_pct": 0.36349892694554176
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5045032,
+          "calls": 25,
+          "share_pct": 0.35517493247125426
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3023640,
+          "calls": 48,
+          "share_pct": 0.2128670606682739
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1394655,
+          "calls": 4,
+          "share_pct": 0.0981850056542153
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810902,
+          "calls": 49,
+          "share_pct": 0.057088252976552976
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583425,
+          "calls": 1,
+          "share_pct": 0.04107366117341605
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 427631,
+          "calls": 242,
+          "share_pct": 0.030105619062002962
+        }
+      ]
+    },
+    {
+      "context": 36864,
+      "kernel_ns": 1422915766,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378991254,
+          "calls": 288,
+          "share_pct": 26.63483412411638
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323141303,
+          "calls": 292,
+          "share_pct": 22.70979848008796
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306817398,
+          "calls": 218,
+          "share_pct": 21.56258334690488
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 225733995,
+          "calls": 144,
+          "share_pct": 15.86418538565831
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122756468,
+          "calls": 257,
+          "share_pct": 8.627107164964816
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48998927,
+          "calls": 85,
+          "share_pct": 3.443557810715831
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5277146,
+          "calls": 18,
+          "share_pct": 0.37086847486655794
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5044353,
+          "calls": 25,
+          "share_pct": 0.35450819511124876
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2991959,
+          "calls": 48,
+          "share_pct": 0.21026957965409176
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1342686,
+          "calls": 4,
+          "share_pct": 0.09436159413529191
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810262,
+          "calls": 49,
+          "share_pct": 0.056943778357151184
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583545,
+          "calls": 1,
+          "share_pct": 0.04101050912102973
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426470,
+          "calls": 242,
+          "share_pct": 0.029971556306446885
+        }
+      ]
+    },
+    {
+      "context": 38912,
+      "kernel_ns": 1427432415,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379088526,
+          "calls": 288,
+          "share_pct": 26.557371264404136
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321543550,
+          "calls": 292,
+          "share_pct": 22.526008700734177
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308030087,
+          "calls": 218,
+          "share_pct": 21.5793114800465
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 230678477,
+          "calls": 144,
+          "share_pct": 16.160378213072875
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122652708,
+          "calls": 257,
+          "share_pct": 8.592540474149173
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48759723,
+          "calls": 85,
+          "share_pct": 3.415904142824163
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5331383,
+          "calls": 18,
+          "share_pct": 0.3734946007934113
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5041991,
+          "calls": 25,
+          "share_pct": 0.3532209964560739
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3023995,
+          "calls": 48,
+          "share_pct": 0.2118485588685472
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1466694,
+          "calls": 4,
+          "share_pct": 0.10275050395293146
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 814501,
+          "calls": 49,
+          "share_pct": 0.05706056493049445
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 576464,
+          "calls": 1,
+          "share_pct": 0.04038467908829155
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 424316,
+          "calls": 242,
+          "share_pct": 0.02972582067922284
+        }
+      ]
+    },
+    {
+      "context": 40960,
+      "kernel_ns": 1429351350,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380180418,
+          "calls": 288,
+          "share_pct": 26.59810815584286
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321263034,
+          "calls": 292,
+          "share_pct": 22.476141642850795
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306801861,
+          "calls": 218,
+          "share_pct": 21.46441188165527
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 233269681,
+          "calls": 144,
+          "share_pct": 16.319967865143862
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122504157,
+          "calls": 257,
+          "share_pct": 8.570611907282279
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48878572,
+          "calls": 85,
+          "share_pct": 3.4196331084026332
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5223386,
+          "calls": 18,
+          "share_pct": 0.3654375112179381
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5043115,
+          "calls": 25,
+          "share_pct": 0.352825426722408
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3025885,
+          "calls": 48,
+          "share_pct": 0.21169637542232006
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1339007,
+          "calls": 4,
+          "share_pct": 0.09367934622932284
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 814499,
+          "calls": 49,
+          "share_pct": 0.056983819968407345
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581065,
+          "calls": 1,
+          "share_pct": 0.04065235604947657
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426670,
+          "calls": 242,
+          "share_pct": 0.02985060321242919
+        }
+      ]
+    },
+    {
+      "context": 43008,
+      "kernel_ns": 1429960048,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379401365,
+          "calls": 288,
+          "share_pct": 26.53230525780396
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322664875,
+          "calls": 292,
+          "share_pct": 22.564607693151437
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 305726101,
+          "calls": 218,
+          "share_pct": 21.38004494794109
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 234487540,
+          "calls": 144,
+          "share_pct": 16.39818821008068
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122564949,
+          "calls": 257,
+          "share_pct": 8.571214921103866
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48570179,
+          "calls": 85,
+          "share_pct": 3.396610910069286
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5229868,
+          "calls": 18,
+          "share_pct": 0.36573525304533544
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053789,
+          "calls": 25,
+          "share_pct": 0.35342169224017367
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3010727,
+          "calls": 48,
+          "share_pct": 0.21054623198815411
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1391705,
+          "calls": 4,
+          "share_pct": 0.09732474707573088
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 817698,
+          "calls": 49,
+          "share_pct": 0.05718327593443366
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578386,
+          "calls": 1,
+          "share_pct": 0.04044770347318123
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 462866,
+          "calls": 242,
+          "share_pct": 0.032369156092674274
+        }
+      ]
+    },
+    {
+      "context": 45056,
+      "kernel_ns": 1436030127,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380074633,
+          "calls": 288,
+          "share_pct": 26.467037554010872
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323299585,
+          "calls": 292,
+          "share_pct": 22.513426349585213
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306859605,
+          "calls": 218,
+          "share_pct": 21.368604963814942
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 237683416,
+          "calls": 144,
+          "share_pct": 16.551422670814205
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122707906,
+          "calls": 257,
+          "share_pct": 8.544939531063195
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48812249,
+          "calls": 85,
+          "share_pct": 3.3991103725639316
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5318307,
+          "calls": 18,
+          "share_pct": 0.37034787084240606
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5039590,
+          "calls": 25,
+          "share_pct": 0.3509390161979519
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3006322,
+          "calls": 48,
+          "share_pct": 0.20934950760959906
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1409404,
+          "calls": 4,
+          "share_pct": 0.09814585178267643
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810221,
+          "calls": 49,
+          "share_pct": 0.05642089150961106
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582345,
+          "calls": 1,
+          "share_pct": 0.04055242219859082
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426544,
+          "calls": 242,
+          "share_pct": 0.029702998006809922
+        }
+      ]
+    },
+    {
+      "context": 47104,
+      "kernel_ns": 1434071879,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378803735,
+          "calls": 288,
+          "share_pct": 26.414557076744686
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321866972,
+          "calls": 292,
+          "share_pct": 22.444270521812527
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 305460672,
+          "calls": 218,
+          "share_pct": 21.30023442151326
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 240108671,
+          "calls": 144,
+          "share_pct": 16.743140599579387
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122751916,
+          "calls": 257,
+          "share_pct": 8.559676665969963
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48684530,
+          "calls": 85,
+          "share_pct": 3.394845872994069
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5217989,
+          "calls": 18,
+          "share_pct": 0.3638582609707529
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5028190,
+          "calls": 25,
+          "share_pct": 0.3506232897828129
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3006639,
+          "calls": 48,
+          "share_pct": 0.20965748258703565
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1330847,
+          "calls": 4,
+          "share_pct": 0.09280197314293756
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 813342,
+          "calls": 49,
+          "share_pct": 0.05671556718392356
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 572826,
+          "calls": 1,
+          "share_pct": 0.03994402291741752
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 425550,
+          "calls": 242,
+          "share_pct": 0.029674244801225894
+        }
+      ]
+    },
+    {
+      "context": 49152,
+      "kernel_ns": 1442921030,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379890231,
+          "calls": 288,
+          "share_pct": 26.327860160164136
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321867016,
+          "calls": 292,
+          "share_pct": 22.306627272595783
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308136153,
+          "calls": 218,
+          "share_pct": 21.35502543753209
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 245307573,
+          "calls": 144,
+          "share_pct": 17.000762196944347
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122646782,
+          "calls": 257,
+          "share_pct": 8.499895659570504
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48728931,
+          "calls": 85,
+          "share_pct": 3.377103111457181
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5175910,
+          "calls": 18,
+          "share_pct": 0.3587105525795823
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5042031,
+          "calls": 25,
+          "share_pct": 0.34943222083331893
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2982525,
+          "calls": 48,
+          "share_pct": 0.20670050113553337
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1323607,
+          "calls": 4,
+          "share_pct": 0.09173107692525627
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 811938,
+          "calls": 49,
+          "share_pct": 0.05627043913830821
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581745,
+          "calls": 1,
+          "share_pct": 0.0403171752233731
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426588,
+          "calls": 242,
+          "share_pct": 0.029564195900589237
+        }
+      ]
+    },
+    {
+      "context": 51200,
+      "kernel_ns": 1439199561,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 376842557,
+          "calls": 288,
+          "share_pct": 26.184176761293497
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323228706,
+          "calls": 292,
+          "share_pct": 22.45892194237544
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307923919,
+          "calls": 218,
+          "share_pct": 21.39549839676473
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 243668337,
+          "calls": 144,
+          "share_pct": 16.930823466253127
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122606274,
+          "calls": 257,
+          "share_pct": 8.519059991569856
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48618979,
+          "calls": 85,
+          "share_pct": 3.3781957914313177
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5135390,
+          "calls": 18,
+          "share_pct": 0.35682264914198375
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5048913,
+          "calls": 25,
+          "share_pct": 0.3508139619283833
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2992045,
+          "calls": 48,
+          "share_pct": 0.20789646419298763
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1310928,
+          "calls": 4,
+          "share_pct": 0.09108729849035856
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816217,
+          "calls": 49,
+          "share_pct": 0.056713260767872066
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581985,
+          "calls": 1,
+          "share_pct": 0.04043810294074986
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 425311,
+          "calls": 242,
+          "share_pct": 0.029551912849701042
+        }
+      ]
+    },
+    {
+      "context": 53248,
+      "kernel_ns": 1445636046,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379218167,
+          "calls": 288,
+          "share_pct": 26.231925251814037
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323321257,
+          "calls": 292,
+          "share_pct": 22.365328942551837
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306707751,
+          "calls": 218,
+          "share_pct": 21.216111195390045
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 248748086,
+          "calls": 144,
+          "share_pct": 17.20682648224448
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122596072,
+          "calls": 257,
+          "share_pct": 8.480424401371076
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48646694,
+          "calls": 85,
+          "share_pct": 3.3650720134298586
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5194948,
+          "calls": 18,
+          "share_pct": 0.3593537954711459
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5054194,
+          "calls": 25,
+          "share_pct": 0.34961731993226736
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3017964,
+          "calls": 48,
+          "share_pct": 0.20876374854864405
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1317887,
+          "calls": 4,
+          "share_pct": 0.09116312530021128
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798020,
+          "calls": 49,
+          "share_pct": 0.055201999300451866
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579265,
+          "calls": 1,
+          "share_pct": 0.04006990567250977
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 435741,
+          "calls": 242,
+          "share_pct": 0.03014181897343199
+        }
+      ]
+    },
+    {
+      "context": 55296,
+      "kernel_ns": 1447223668,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379301085,
+          "calls": 288,
+          "share_pct": 26.20887796315393
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322017451,
+          "calls": 292,
+          "share_pct": 22.250703752310386
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306606913,
+          "calls": 218,
+          "share_pct": 21.1858691769267
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 250850597,
+          "calls": 144,
+          "share_pct": 17.33322930979042
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122713148,
+          "calls": 257,
+          "share_pct": 8.479210968791314
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49062204,
+          "calls": 85,
+          "share_pct": 3.390091323465006
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5217629,
+          "calls": 18,
+          "share_pct": 0.3605267876257535
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5067072,
+          "calls": 25,
+          "share_pct": 0.35012362719319484
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3016480,
+          "calls": 48,
+          "share_pct": 0.2084321910080868
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1547341,
+          "calls": 4,
+          "share_pct": 0.10691788935005173
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 817381,
+          "calls": 49,
+          "share_pct": 0.056479244920695976
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582585,
+          "calls": 1,
+          "share_pct": 0.04025535325891312
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 423782,
+          "calls": 242,
+          "share_pct": 0.02928241220554721
+        }
+      ]
+    },
+    {
+      "context": 57344,
+      "kernel_ns": 1451541832,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379109203,
+          "calls": 288,
+          "share_pct": 26.11769048899171
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323623580,
+          "calls": 292,
+          "share_pct": 22.295160419462164
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306830542,
+          "calls": 218,
+          "share_pct": 21.138250048035818
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 253874691,
+          "calls": 144,
+          "share_pct": 17.49000169359225
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122648069,
+          "calls": 257,
+          "share_pct": 8.449502886941255
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48839487,
+          "calls": 85,
+          "share_pct": 3.3646627278186494
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5412744,
+          "calls": 18,
+          "share_pct": 0.37289617706312167
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5040750,
+          "calls": 25,
+          "share_pct": 0.3472686690024377
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2998683,
+          "calls": 48,
+          "share_pct": 0.20658605448995424
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1348926,
+          "calls": 4,
+          "share_pct": 0.09293056323023008
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 812981,
+          "calls": 49,
+          "share_pct": 0.05600809994430805
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578226,
+          "calls": 1,
+          "share_pct": 0.0398352970098901
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 423950,
+          "calls": 242,
+          "share_pct": 0.02920687441820829
+        }
+      ]
+    },
+    {
+      "context": 59392,
+      "kernel_ns": 1450236820,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378597672,
+          "calls": 288,
+          "share_pct": 26.105920548893526
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322700231,
+          "calls": 292,
+          "share_pct": 22.251554128931854
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306853702,
+          "calls": 218,
+          "share_pct": 21.158868521901134
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 254166886,
+          "calls": 144,
+          "share_pct": 17.52588835801314
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122694912,
+          "calls": 257,
+          "share_pct": 8.460336291834047
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48547020,
+          "calls": 85,
+          "share_pct": 3.3475236134192206
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5289946,
+          "calls": 18,
+          "share_pct": 0.36476428725620136
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5056552,
+          "calls": 25,
+          "share_pct": 0.34867077778372774
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3003048,
+          "calls": 48,
+          "share_pct": 0.20707293861150208
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1490134,
+          "calls": 4,
+          "share_pct": 0.10275108033734794
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810540,
+          "calls": 49,
+          "share_pct": 0.055890182129012554
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 591625,
+          "calls": 1,
+          "share_pct": 0.04079506131970915
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 434552,
+          "calls": 242,
+          "share_pct": 0.029964209569579126
+        }
+      ]
+    },
+    {
+      "context": 61440,
+      "kernel_ns": 1455169628,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378259106,
+          "calls": 288,
+          "share_pct": 25.99415894350978
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324489794,
+          "calls": 292,
+          "share_pct": 22.299104362560268
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307571335,
+          "calls": 218,
+          "share_pct": 21.136459219721978
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 256867366,
+          "calls": 144,
+          "share_pct": 17.652056575221483
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122731990,
+          "calls": 257,
+          "share_pct": 8.434205032761994
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48820849,
+          "calls": 85,
+          "share_pct": 3.354993676379837
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5240468,
+          "calls": 18,
+          "share_pct": 0.36012763729837827
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5050711,
+          "calls": 25,
+          "share_pct": 0.3470874393483424
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3008244,
+          "calls": 48,
+          "share_pct": 0.20672806400821883
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1317767,
+          "calls": 4,
+          "share_pct": 0.09055762123149536
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810740,
+          "calls": 49,
+          "share_pct": 0.05571446684977128
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 576386,
+          "calls": 1,
+          "share_pct": 0.03960954028378058
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 424872,
+          "calls": 242,
+          "share_pct": 0.029197420824673782
+        }
+      ]
+    },
+    {
+      "context": 63488,
+      "kernel_ns": 1455483868,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378884975,
+          "calls": 288,
+          "share_pct": 26.031547537564325
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323998312,
+          "calls": 292,
+          "share_pct": 22.2605223680844
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306410125,
+          "calls": 218,
+          "share_pct": 21.05211412758853
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 258487839,
+          "calls": 144,
+          "share_pct": 17.759581173179996
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122615344,
+          "calls": 257,
+          "share_pct": 8.424369839872385
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48668648,
+          "calls": 85,
+          "share_pct": 3.3438122585911065
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5224310,
+          "calls": 18,
+          "share_pct": 0.35893973920705796
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5033196,
+          "calls": 25,
+          "share_pct": 0.3458091230455328
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3013236,
+          "calls": 48,
+          "share_pct": 0.2070264099965964
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1329807,
+          "calls": 4,
+          "share_pct": 0.09136528609054978
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 815940,
+          "calls": 49,
+          "share_pct": 0.056059707561114655
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 574946,
+          "calls": 1,
+          "share_pct": 0.0395020523855095
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 427190,
+          "calls": 242,
+          "share_pct": 0.02935037683289527
+        }
+      ]
+    },
+    {
+      "context": 65536,
+      "kernel_ns": 1458773038,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379684473,
+          "calls": 288,
+          "share_pct": 26.027659074406337
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322034291,
+          "calls": 292,
+          "share_pct": 22.07569530086146
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307284932,
+          "calls": 218,
+          "share_pct": 21.064615536169512
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 261838603,
+          "calls": 144,
+          "share_pct": 17.949235157169117
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122834026,
+          "calls": 257,
+          "share_pct": 8.420365800591387
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48670895,
+          "calls": 85,
+          "share_pct": 3.3364268280368368
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5229149,
+          "calls": 18,
+          "share_pct": 0.3584621365890641
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5036430,
+          "calls": 25,
+          "share_pct": 0.3452511027284287
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3003325,
+          "calls": 48,
+          "share_pct": 0.20588021040734372
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1345805,
+          "calls": 4,
+          "share_pct": 0.09225595517210265
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 813298,
+          "calls": 49,
+          "share_pct": 0.05575219577097777
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 574986,
+          "calls": 1,
+          "share_pct": 0.039415727122864466
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 422825,
+          "calls": 242,
+          "share_pct": 0.02898497497456489
+        }
+      ]
+    },
+    {
+      "context": 67584,
+      "kernel_ns": 1475241725,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380475338,
+          "calls": 288,
+          "share_pct": 25.790711552711812
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324774862,
+          "calls": 292,
+          "share_pct": 22.0150268594118
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308254796,
+          "calls": 218,
+          "share_pct": 20.895205902612332
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 273027636,
+          "calls": 144,
+          "share_pct": 18.507315199480274
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123557614,
+          "calls": 257,
+          "share_pct": 8.37541481549405
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48442902,
+          "calls": 85,
+          "share_pct": 3.2837264008378018
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5431742,
+          "calls": 18,
+          "share_pct": 0.3681933548890098
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5035910,
+          "calls": 25,
+          "share_pct": 0.3413616843029572
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3024884,
+          "calls": 48,
+          "share_pct": 0.20504327858541285
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1385766,
+          "calls": 4,
+          "share_pct": 0.09393484311867603
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 821901,
+          "calls": 49,
+          "share_pct": 0.05571297137762288
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578946,
+          "calls": 1,
+          "share_pct": 0.03924414488750987
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 429428,
+          "calls": 242,
+          "share_pct": 0.02910899229073798
+        }
+      ]
+    },
+    {
+      "context": 69632,
+      "kernel_ns": 1479026264,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380823284,
+          "calls": 288,
+          "share_pct": 25.74824350786512
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322339924,
+          "calls": 292,
+          "share_pct": 21.794063556940326
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308899732,
+          "calls": 218,
+          "share_pct": 20.885344602643244
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 277782359,
+          "calls": 144,
+          "share_pct": 18.781435175379684
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123779604,
+          "calls": 257,
+          "share_pct": 8.36899296603701
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48642616,
+          "calls": 85,
+          "share_pct": 3.288827060342182
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5295546,
+          "calls": 18,
+          "share_pct": 0.3580427291181626
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5043154,
+          "calls": 25,
+          "share_pct": 0.34097798820427166
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3021247,
+          "calls": 48,
+          "share_pct": 0.2042727078983095
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1565761,
+          "calls": 4,
+          "share_pct": 0.10586431344129262
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 820099,
+          "calls": 49,
+          "share_pct": 0.0554485758611248
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 586385,
+          "calls": 1,
+          "share_pct": 0.03964669284601697
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426553,
+          "calls": 242,
+          "share_pct": 0.028840123423257886
+        }
+      ]
+    },
+    {
+      "context": 71680,
+      "kernel_ns": 1486375693,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381393383,
+          "calls": 288,
+          "share_pct": 25.659285522237077
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324641711,
+          "calls": 292,
+          "share_pct": 21.841161190194462
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308992616,
+          "calls": 218,
+          "share_pct": 20.78832541834361
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 282498875,
+          "calls": 144,
+          "share_pct": 19.00588635365958
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123908674,
+          "calls": 257,
+          "share_pct": 8.336295768528824
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48448974,
+          "calls": 85,
+          "share_pct": 3.259537560266064
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5239226,
+          "calls": 18,
+          "share_pct": 0.3524832937375006
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5039754,
+          "calls": 25,
+          "share_pct": 0.33906326803744363
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3041241,
+          "calls": 48,
+          "share_pct": 0.2046078265624598
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1343127,
+          "calls": 4,
+          "share_pct": 0.09036255142797199
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 821098,
+          "calls": 49,
+          "share_pct": 0.055241619185977905
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579465,
+          "calls": 1,
+          "share_pct": 0.0389850966164851
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 427549,
+          "calls": 242,
+          "share_pct": 0.028764531202543017
+        }
+      ]
+    },
+    {
+      "context": 73728,
+      "kernel_ns": 1484907771,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380937636,
+          "calls": 288,
+          "share_pct": 25.653959352873507
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323663936,
+          "calls": 292,
+          "share_pct": 21.796904987710512
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 309201244,
+          "calls": 218,
+          "share_pct": 20.822925843520284
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 281939856,
+          "calls": 144,
+          "share_pct": 18.987028117586704
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124001273,
+          "calls": 257,
+          "share_pct": 8.350772716105611
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48444060,
+          "calls": 85,
+          "share_pct": 3.2624288825275465
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5249746,
+          "calls": 18,
+          "share_pct": 0.35354020650485235
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5040112,
+          "calls": 25,
+          "share_pct": 0.33942256202254056
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3019766,
+          "calls": 48,
+          "share_pct": 0.2033638761258796
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1587271,
+          "calls": 4,
+          "share_pct": 0.10689357487374884
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 812778,
+          "calls": 49,
+          "share_pct": 0.05473592474047333
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581746,
+          "calls": 1,
+          "share_pct": 0.03917724799892639
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428347,
+          "calls": 242,
+          "share_pct": 0.02884670740941257
+        }
+      ]
+    },
+    {
+      "context": 75776,
+      "kernel_ns": 1486705982,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381913251,
+          "calls": 288,
+          "share_pct": 25.688552788778647
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324462273,
+          "calls": 292,
+          "share_pct": 21.82423942113391
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 309023249,
+          "calls": 218,
+          "share_pct": 20.78576751162894
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 281973489,
+          "calls": 144,
+          "share_pct": 18.966325044355678
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123840559,
+          "calls": 257,
+          "share_pct": 8.329862158313425
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48671855,
+          "calls": 85,
+          "share_pct": 3.273805015200376
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5447665,
+          "calls": 18,
+          "share_pct": 0.366425175250287
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5050393,
+          "calls": 25,
+          "share_pct": 0.3397035500728886
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3026006,
+          "calls": 48,
+          "share_pct": 0.2035376218725674
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1473134,
+          "calls": 4,
+          "share_pct": 0.09908711055418354
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816536,
+          "calls": 49,
+          "share_pct": 0.05492249374698487
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578626,
+          "calls": 1,
+          "share_pct": 0.03892000213933356
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428946,
+          "calls": 242,
+          "share_pct": 0.02885210695277878
+        }
+      ]
+    },
+    {
+      "context": 77824,
+      "kernel_ns": 1489317472,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 382604765,
+          "calls": 288,
+          "share_pct": 25.689940002261654
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324766108,
+          "calls": 292,
+          "share_pct": 21.8063719862141
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308954859,
+          "calls": 218,
+          "share_pct": 20.744728025321923
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 283961084,
+          "calls": 144,
+          "share_pct": 19.0665247228094
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123903963,
+          "calls": 257,
+          "share_pct": 8.319513154815121
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48538141,
+          "calls": 85,
+          "share_pct": 3.259086253437843
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5249748,
+          "calls": 18,
+          "share_pct": 0.35249354813182504
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5052153,
+          "calls": 25,
+          "share_pct": 0.3392260612651968
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3021329,
+          "calls": 48,
+          "share_pct": 0.2028666860358971
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1435334,
+          "calls": 4,
+          "share_pct": 0.09637528780700426
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 811259,
+          "calls": 49,
+          "share_pct": 0.05447186481405893
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 577505,
+          "calls": 1,
+          "share_pct": 0.038776487274030984
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 441224,
+          "calls": 242,
+          "share_pct": 0.029625919811944568
+        }
+      ]
+    },
+    {
+      "context": 79872,
+      "kernel_ns": 1494741713,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 384590231,
+          "calls": 288,
+          "share_pct": 25.729544285488206
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322114371,
+          "calls": 292,
+          "share_pct": 21.549834877726465
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308505465,
+          "calls": 218,
+          "share_pct": 20.639382865740632
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 289467466,
+          "calls": 144,
+          "share_pct": 19.365718069045418
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 124538499,
+          "calls": 257,
+          "share_pct": 8.331773838708681
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48605455,
+          "calls": 85,
+          "share_pct": 3.251762801377043
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5374703,
+          "calls": 18,
+          "share_pct": 0.35957402896135005
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5066148,
+          "calls": 25,
+          "share_pct": 0.338931332145141
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3042722,
+          "calls": 48,
+          "share_pct": 0.20356172397792716
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1592500,
+          "calls": 4,
+          "share_pct": 0.10654014577567356
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 817535,
+          "calls": 49,
+          "share_pct": 0.05469406472635182
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582106,
+          "calls": 1,
+          "share_pct": 0.03894358436225697
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 444512,
+          "calls": 242,
+          "share_pct": 0.029738381964857896
+        }
+      ]
+    },
+    {
+      "context": 81920,
+      "kernel_ns": 1494311743,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 383502457,
+          "calls": 288,
+          "share_pct": 25.664153333231216
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323197494,
+          "calls": 292,
+          "share_pct": 21.62851864840093
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308420871,
+          "calls": 218,
+          "share_pct": 20.639660528987758
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 290279647,
+          "calls": 144,
+          "share_pct": 19.42564182874122
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123702798,
+          "calls": 257,
+          "share_pct": 8.27824572613293
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48581696,
+          "calls": 85,
+          "share_pct": 3.2511084937649453
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5397905,
+          "calls": 18,
+          "share_pct": 0.3612301800669179
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5038470,
+          "calls": 25,
+          "share_pct": 0.3371766315564583
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3007726,
+          "calls": 48,
+          "share_pct": 0.20127834865043953
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1367606,
+          "calls": 4,
+          "share_pct": 0.09152079587184239
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 803178,
+          "calls": 49,
+          "share_pct": 0.053749025513747835
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578666,
+          "calls": 1,
+          "share_pct": 0.03872458358911525
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 433229,
+          "calls": 242,
+          "share_pct": 0.028991875492475467
+        }
+      ]
+    },
+    {
+      "context": 83968,
+      "kernel_ns": 1494546008,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381912854,
+          "calls": 288,
+          "share_pct": 25.553770305878732
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324448311,
+          "calls": 292,
+          "share_pct": 21.70882055576037
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308287549,
+          "calls": 218,
+          "share_pct": 20.62750476397512
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 290795951,
+          "calls": 144,
+          "share_pct": 19.45714280078556
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123800275,
+          "calls": 257,
+          "share_pct": 8.283470320573764
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48748374,
+          "calls": 85,
+          "share_pct": 3.261751310368493
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5258028,
+          "calls": 18,
+          "share_pct": 0.35181439526483954
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5036231,
+          "calls": 25,
+          "share_pct": 0.33697396888701203
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3005484,
+          "calls": 48,
+          "share_pct": 0.20109678684445023
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1444275,
+          "calls": 4,
+          "share_pct": 0.09663636932346616
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798020,
+          "calls": 49,
+          "share_pct": 0.053395479010238674
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580546,
+          "calls": 1,
+          "share_pct": 0.03884430435011406
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 430110,
+          "calls": 242,
+          "share_pct": 0.02877863897783734
+        }
+      ]
+    },
+    {
+      "context": 86016,
+      "kernel_ns": 1498150700,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 383532451,
+          "calls": 288,
+          "share_pct": 25.600391936538827
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 325158728,
+          "calls": 292,
+          "share_pct": 21.70400667970185
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307844482,
+          "calls": 218,
+          "share_pct": 20.54829877928836
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 292559106,
+          "calls": 144,
+          "share_pct": 19.52801583979502
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123845865,
+          "calls": 257,
+          "share_pct": 8.266582594127547
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48558336,
+          "calls": 85,
+          "share_pct": 3.241218390112557
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5197669,
+          "calls": 18,
+          "share_pct": 0.34693899619043667
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5038552,
+          "calls": 25,
+          "share_pct": 0.3363181020440734
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3007444,
+          "calls": 48,
+          "share_pct": 0.20074375695315566
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1581550,
+          "calls": 4,
+          "share_pct": 0.1055668164758058
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 818298,
+          "calls": 49,
+          "share_pct": 0.05462053984288764
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580385,
+          "calls": 1,
+          "share_pct": 0.03874009470475834
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 427834,
+          "calls": 242,
+          "share_pct": 0.02855747422472252
+        }
+      ]
+    },
+    {
+      "context": 88064,
+      "kernel_ns": 1492140531,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381071919,
+          "calls": 288,
+          "share_pct": 25.53860786454302
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322797666,
+          "calls": 292,
+          "share_pct": 21.633194681982673
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307847799,
+          "calls": 218,
+          "share_pct": 20.63128724167067
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 292518344,
+          "calls": 144,
+          "share_pct": 19.603940642505073
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123064524,
+          "calls": 257,
+          "share_pct": 8.247515662450697
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48258190,
+          "calls": 85,
+          "share_pct": 3.2341585123794214
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5266906,
+          "calls": 18,
+          "share_pct": 0.35297653877615903
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053590,
+          "calls": 25,
+          "share_pct": 0.33868056627435716
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3021884,
+          "calls": 48,
+          "share_pct": 0.20252006679121565
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1433163,
+          "calls": 4,
+          "share_pct": 0.09604745466162798
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 799097,
+          "calls": 49,
+          "share_pct": 0.053553735951697705
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583625,
+          "calls": 1,
+          "share_pct": 0.039113273037953554
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 423824,
+          "calls": 242,
+          "share_pct": 0.02840375897543393
+        }
+      ]
+    },
+    {
+      "context": 90112,
+      "kernel_ns": 1500522372,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381385596,
+          "calls": 288,
+          "share_pct": 25.41685503106914
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 324990774,
+          "calls": 292,
+          "share_pct": 21.65850906753425
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308818938,
+          "calls": 218,
+          "share_pct": 20.58076199079823
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 296971961,
+          "calls": 144,
+          "share_pct": 19.7912384741172
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123070646,
+          "calls": 257,
+          "share_pct": 8.20185345427159
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48613168,
+          "calls": 85,
+          "share_pct": 3.2397496303374007
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5385545,
+          "calls": 18,
+          "share_pct": 0.358911343175895
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5054350,
+          "calls": 25,
+          "share_pct": 0.33683936303216944
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3028241,
+          "calls": 48,
+          "share_pct": 0.20181245255035757
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1395925,
+          "calls": 4,
+          "share_pct": 0.0930292694096533
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798938,
+          "calls": 49,
+          "share_pct": 0.053243991219878994
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580106,
+          "calls": 1,
+          "share_pct": 0.03866026997163625
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428184,
+          "calls": 242,
+          "share_pct": 0.028535662512601312
+        }
+      ]
+    },
+    {
+      "context": 92160,
+      "kernel_ns": 1494612998,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378660781,
+          "calls": 288,
+          "share_pct": 25.33503866932114
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323985234,
+          "calls": 292,
+          "share_pct": 21.676864474853176
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306654107,
+          "calls": 218,
+          "share_pct": 20.517291593900616
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 297023194,
+          "calls": 144,
+          "share_pct": 19.872916560839382
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123056379,
+          "calls": 257,
+          "share_pct": 8.233327233515736
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48469177,
+          "calls": 85,
+          "share_pct": 3.242924895264426
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5484100,
+          "calls": 18,
+          "share_pct": 0.3669244150384406
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5044945,
+          "calls": 25,
+          "share_pct": 0.33754189256689443
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3046516,
+          "calls": 48,
+          "share_pct": 0.20383309954327053
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1383406,
+          "calls": 4,
+          "share_pct": 0.0925594787313632
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798262,
+          "calls": 49,
+          "share_pct": 0.0534092772555963
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580146,
+          "calls": 1,
+          "share_pct": 0.038815800530058016
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426751,
+          "calls": 242,
+          "share_pct": 0.0285526086398989
+        }
+      ]
+    },
+    {
+      "context": 94208,
+      "kernel_ns": 1493376228,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 378549063,
+          "calls": 288,
+          "share_pct": 25.348539497442705
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321889525,
+          "calls": 292,
+          "share_pct": 21.55448298725698
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306280964,
+          "calls": 218,
+          "share_pct": 20.509296870902112
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 299418330,
+          "calls": 144,
+          "share_pct": 20.049758686797578
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122552586,
+          "calls": 257,
+          "share_pct": 8.206410662109455
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48192143,
+          "calls": 85,
+          "share_pct": 3.227059738626026
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5202626,
+          "calls": 18,
+          "share_pct": 0.34838012702047644
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5090911,
+          "calls": 25,
+          "share_pct": 0.340899426718342
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3036322,
+          "calls": 48,
+          "share_pct": 0.20331929376339317
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1354287,
+          "calls": 4,
+          "share_pct": 0.0906862567253883
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 796702,
+          "calls": 49,
+          "share_pct": 0.053349047953373474
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584305,
+          "calls": 1,
+          "share_pct": 0.039126443092142214
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428464,
+          "calls": 242,
+          "share_pct": 0.028690961592030915
+        }
+      ]
+    },
+    {
+      "context": 96256,
+      "kernel_ns": 1485236583,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 375895370,
+          "calls": 288,
+          "share_pct": 25.30878745531142
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322341337,
+          "calls": 292,
+          "share_pct": 21.703029718599385
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 304322695,
+          "calls": 218,
+          "share_pct": 20.48984643142203
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 296263249,
+          "calls": 144,
+          "share_pct": 19.947209245383906
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121744652,
+          "calls": 257,
+          "share_pct": 8.196987159721745
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48151026,
+          "calls": 85,
+          "share_pct": 3.24197683730229
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5268148,
+          "calls": 18,
+          "share_pct": 0.35470093184474166
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5058708,
+          "calls": 25,
+          "share_pct": 0.3405994747168169
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3017325,
+          "calls": 48,
+          "share_pct": 0.20315450309642688
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1370644,
+          "calls": 4,
+          "share_pct": 0.09228455693108928
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 797218,
+          "calls": 49,
+          "share_pct": 0.05367616237877168
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580105,
+          "calls": 1,
+          "share_pct": 0.03905808721922654
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426106,
+          "calls": 242,
+          "share_pct": 0.028689436072152016
+        }
+      ]
+    },
+    {
+      "context": 98304,
+      "kernel_ns": 1490560431,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 376220673,
+          "calls": 288,
+          "share_pct": 25.240216040593392
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322611463,
+          "calls": 292,
+          "share_pct": 21.643635258958515
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 305394225,
+          "calls": 218,
+          "share_pct": 20.48855039007808
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 300061758,
+          "calls": 144,
+          "share_pct": 20.130801258335563
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121312118,
+          "calls": 257,
+          "share_pct": 8.138691694546935
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48346301,
+          "calls": 85,
+          "share_pct": 3.2434982168126534
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5319105,
+          "calls": 18,
+          "share_pct": 0.3568526903958851
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053829,
+          "calls": 25,
+          "share_pct": 0.33905562598421074
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3043400,
+          "calls": 48,
+          "share_pct": 0.20417823636698967
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1373766,
+          "calls": 4,
+          "share_pct": 0.09216439477588681
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798542,
+          "calls": 49,
+          "share_pct": 0.05357327240092287
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581265,
+          "calls": 1,
+          "share_pct": 0.038996406177912286
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 443986,
+          "calls": 242,
+          "share_pct": 0.02978651457305457
+        }
+      ]
+    },
+    {
+      "context": 100352,
+      "kernel_ns": 1497413057,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 377136286,
+          "calls": 288,
+          "share_pct": 25.18585531473698
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322694938,
+          "calls": 292,
+          "share_pct": 21.550161893639746
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307467004,
+          "calls": 218,
+          "share_pct": 20.53321243344815
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 303044119,
+          "calls": 144,
+          "share_pct": 20.237844032636882
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121557815,
+          "calls": 257,
+          "share_pct": 8.117854618119575
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48866450,
+          "calls": 85,
+          "share_pct": 3.263391471816183
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5361585,
+          "calls": 18,
+          "share_pct": 0.35805651452924386
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5047946,
+          "calls": 25,
+          "share_pct": 0.33711112484308997
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3058004,
+          "calls": 48,
+          "share_pct": 0.20421913550871354
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1367045,
+          "calls": 4,
+          "share_pct": 0.09129378120548871
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 799494,
+          "calls": 49,
+          "share_pct": 0.0533916808233094
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 580585,
+          "calls": 1,
+          "share_pct": 0.038772534891820434
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 431786,
+          "calls": 242,
+          "share_pct": 0.028835463800820856
+        }
+      ]
+    },
+    {
+      "context": 102400,
+      "kernel_ns": 1497925176,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 375056234,
+          "calls": 288,
+          "share_pct": 25.038382424517046
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322544615,
+          "calls": 292,
+          "share_pct": 21.532758789815546
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308820809,
+          "calls": 218,
+          "share_pct": 20.616571104350008
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 304358965,
+          "calls": 144,
+          "share_pct": 20.318702821508623
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121283096,
+          "calls": 257,
+          "share_pct": 8.096739272643081
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 49142324,
+          "calls": 85,
+          "share_pct": 3.2806928401609294
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5407865,
+          "calls": 18,
+          "share_pct": 0.36102370710137527
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5047070,
+          "calls": 25,
+          "share_pct": 0.33693739052290284
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3080845,
+          "calls": 48,
+          "share_pct": 0.205674158453426
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1355645,
+          "calls": 4,
+          "share_pct": 0.09050151647895129
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 803215,
+          "calls": 49,
+          "share_pct": 0.05362183724990013
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 577066,
+          "calls": 1,
+          "share_pct": 0.038524354169743924
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 447427,
+          "calls": 242,
+          "share_pct": 0.029869783028468173
+        }
+      ]
+    },
+    {
+      "context": 104448,
+      "kernel_ns": 1488681973,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 377097697,
+          "calls": 288,
+          "share_pct": 25.330977592216737
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 320931822,
+          "calls": 292,
+          "share_pct": 21.55811837724188
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 302967846,
+          "calls": 218,
+          "share_pct": 20.351414976125326
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 302648730,
+          "calls": 144,
+          "share_pct": 20.32997883289341
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 120685352,
+          "calls": 257,
+          "share_pct": 8.106859234467267
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 47907506,
+          "calls": 85,
+          "share_pct": 3.218115545757334
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5194709,
+          "calls": 18,
+          "share_pct": 0.34894685998861086
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5079990,
+          "calls": 25,
+          "share_pct": 0.34124078158633014
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3017925,
+          "calls": 48,
+          "share_pct": 0.20272462854630133
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1321687,
+          "calls": 4,
+          "share_pct": 0.08878236077088575
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 819698,
+          "calls": 49,
+          "share_pct": 0.055061995433997236
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 574826,
+          "calls": 1,
+          "share_pct": 0.03861308260767123
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 434185,
+          "calls": 242,
+          "share_pct": 0.029165732364248895
+        }
+      ]
+    },
+    {
+      "context": 106496,
+      "kernel_ns": 1496188721,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 377820282,
+          "calls": 288,
+          "share_pct": 25.252180871105498
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323014978,
+          "calls": 292,
+          "share_pct": 21.58918680954286
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 305702573,
+          "calls": 144,
+          "share_pct": 20.43208645468729
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 303787415,
+          "calls": 218,
+          "share_pct": 20.304084019358143
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121369540,
+          "calls": 257,
+          "share_pct": 8.111913844590465
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48125586,
+          "calls": 85,
+          "share_pct": 3.2165451673659557
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5160551,
+          "calls": 18,
+          "share_pct": 0.34491310672031195
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5082951,
+          "calls": 25,
+          "share_pct": 0.3397265952254161
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3003087,
+          "calls": 48,
+          "share_pct": 0.2007157892483538
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1299887,
+          "calls": 4,
+          "share_pct": 0.08687988231399052
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 810539,
+          "calls": 49,
+          "share_pct": 0.05417358041960537
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583305,
+          "calls": 1,
+          "share_pct": 0.03898605782899763
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 428027,
+          "calls": 242,
+          "share_pct": 0.028607821593115725
+        }
+      ]
+    },
+    {
+      "context": 108544,
+      "kernel_ns": 1510289356,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381125870,
+          "calls": 288,
+          "share_pct": 25.23528809137684
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322881379,
+          "calls": 292,
+          "share_pct": 21.378776041642183
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 310831037,
+          "calls": 144,
+          "share_pct": 20.580893043120938
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307694849,
+          "calls": 218,
+          "share_pct": 20.37323826574065
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122776906,
+          "calls": 257,
+          "share_pct": 8.129363125830041
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48366340,
+          "calls": 85,
+          "share_pct": 3.2024551989228214
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5383224,
+          "calls": 18,
+          "share_pct": 0.3564365979680519
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5040031,
+          "calls": 25,
+          "share_pct": 0.33371293917799416
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2991958,
+          "calls": 48,
+          "share_pct": 0.19810495175071605
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1361726,
+          "calls": 4,
+          "share_pct": 0.09016325213378515
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 819782,
+          "calls": 49,
+          "share_pct": 0.05427979722847229
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584305,
+          "calls": 1,
+          "share_pct": 0.038688281664616325
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 431949,
+          "calls": 242,
+          "share_pct": 0.028600413442892596
+        }
+      ]
+    },
+    {
+      "context": 110592,
+      "kernel_ns": 1502419840,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 377662759,
+          "calls": 288,
+          "share_pct": 25.136965643371695
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321617451,
+          "calls": 292,
+          "share_pct": 21.40662965419839
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 311648938,
+          "calls": 144,
+          "share_pct": 20.74313249218008
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 304721116,
+          "calls": 218,
+          "share_pct": 20.282021568618262
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122413075,
+          "calls": 257,
+          "share_pct": 8.147727535333932
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48055390,
+          "calls": 85,
+          "share_pct": 3.1985327084072583
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5096872,
+          "calls": 18,
+          "share_pct": 0.33924418889463015
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5038872,
+          "calls": 25,
+          "share_pct": 0.33538374999094794
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3020205,
+          "calls": 48,
+          "share_pct": 0.20102270481199183
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1323526,
+          "calls": 4,
+          "share_pct": 0.08809295276611896
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 812459,
+          "calls": 49,
+          "share_pct": 0.054076695366323174
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 583545,
+          "calls": 1,
+          "share_pct": 0.03884034172498681
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 425632,
+          "calls": 242,
+          "share_pct": 0.02832976433538045
+        }
+      ]
+    },
+    {
+      "context": 112640,
+      "kernel_ns": 1499450811,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 375650924,
+          "calls": 288,
+          "share_pct": 25.05256732959945
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322513857,
+          "calls": 292,
+          "share_pct": 21.50879873044398
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 311777783,
+          "calls": 144,
+          "share_pct": 20.792798317410092
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 303372153,
+          "calls": 218,
+          "share_pct": 20.232217740952624
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121605648,
+          "calls": 257,
+          "share_pct": 8.110012486431607
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 47993706,
+          "calls": 85,
+          "share_pct": 3.2007522786287654
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5298947,
+          "calls": 18,
+          "share_pct": 0.3533925195229362
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053789,
+          "calls": 25,
+          "share_pct": 0.3370426667500732
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3006484,
+          "calls": 48,
+          "share_pct": 0.20050567700816696
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1340327,
+          "calls": 4,
+          "share_pct": 0.08938786055316622
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 818618,
+          "calls": 49,
+          "share_pct": 0.05459452180722452
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579745,
+          "calls": 1,
+          "share_pct": 0.03866382249734233
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 438830,
+          "calls": 242,
+          "share_pct": 0.029266048394567843
+        }
+      ]
+    },
+    {
+      "context": 114688,
+      "kernel_ns": 1501743918,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 376797894,
+          "calls": 288,
+          "share_pct": 25.090688864038402
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321408100,
+          "calls": 292,
+          "share_pct": 21.402324067877462
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 313228101,
+          "calls": 144,
+          "share_pct": 20.8576240759578
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 303948978,
+          "calls": 218,
+          "share_pct": 20.23973424209333
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121575289,
+          "calls": 257,
+          "share_pct": 8.095607216569396
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 47974837,
+          "calls": 85,
+          "share_pct": 3.194608376632693
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5393704,
+          "calls": 18,
+          "share_pct": 0.35916269980192456
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5050031,
+          "calls": 25,
+          "share_pct": 0.33627777275938997
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2984846,
+          "calls": 48,
+          "share_pct": 0.1987586541369299
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1548182,
+          "calls": 4,
+          "share_pct": 0.10309227701496841
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 812858,
+          "calls": 49,
+          "share_pct": 0.054127603931471355
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584065,
+          "calls": 1,
+          "share_pct": 0.03889244983777587
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 437033,
+          "calls": 242,
+          "share_pct": 0.029101699348450433
+        }
+      ]
+    },
+    {
+      "context": 116736,
+      "kernel_ns": 1500104459,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 376140032,
+          "calls": 288,
+          "share_pct": 25.074255978863135
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321567492,
+          "calls": 292,
+          "share_pct": 21.436339987574158
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 312888235,
+          "calls": 144,
+          "share_pct": 20.857763145946357
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 303737310,
+          "calls": 218,
+          "share_pct": 20.24774396060908
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121419125,
+          "calls": 257,
+          "share_pct": 8.094044669458581
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48011714,
+          "calls": 85,
+          "share_pct": 3.2005580486045337
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5156670,
+          "calls": 18,
+          "share_pct": 0.34375406119634766
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5072312,
+          "calls": 25,
+          "share_pct": 0.3381305861447346
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3000249,
+          "calls": 48,
+          "share_pct": 0.2000026719472607
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1297887,
+          "calls": 4,
+          "share_pct": 0.08651977482056135
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 798099,
+          "calls": 49,
+          "share_pct": 0.05320289498586178
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 578946,
+          "calls": 1,
+          "share_pct": 0.03859371235960042
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 436388,
+          "calls": 242,
+          "share_pct": 0.029090507489785415
+        }
+      ]
+    },
+    {
+      "context": 118784,
+      "kernel_ns": 1505699788,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 375449762,
+          "calls": 288,
+          "share_pct": 24.935233769190116
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322118529,
+          "calls": 292,
+          "share_pct": 21.393277170335896
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 315856752,
+          "calls": 144,
+          "share_pct": 20.977405623437598
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306182243,
+          "calls": 218,
+          "share_pct": 20.334879863847068
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121352131,
+          "calls": 257,
+          "share_pct": 8.059517040989316
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48239388,
+          "calls": 85,
+          "share_pct": 3.2037852687802864
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5234230,
+          "calls": 18,
+          "share_pct": 0.34762773042244727
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5057071,
+          "calls": 25,
+          "share_pct": 0.3358618391463837
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3030445,
+          "calls": 48,
+          "share_pct": 0.2012648885356687
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1331846,
+          "calls": 4,
+          "share_pct": 0.08845362207090914
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 829058,
+          "calls": 49,
+          "share_pct": 0.0550613081443829
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 575226,
+          "calls": 1,
+          "share_pct": 0.038203233113558756
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 443107,
+          "calls": 242,
+          "share_pct": 0.029428641986366542
+        }
+      ]
+    },
+    {
+      "context": 120832,
+      "kernel_ns": 1503462551,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 375593806,
+          "calls": 288,
+          "share_pct": 24.98191961949307
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321594925,
+          "calls": 292,
+          "share_pct": 21.39028503144938
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 316743375,
+          "calls": 144,
+          "share_pct": 21.067593255936043
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 304273446,
+          "calls": 218,
+          "share_pct": 20.238179248137456
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 121015906,
+          "calls": 257,
+          "share_pct": 8.049146679410706
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 47906469,
+          "calls": 85,
+          "share_pct": 3.1864091970987842
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5121911,
+          "calls": 18,
+          "share_pct": 0.3406743318344216
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5049590,
+          "calls": 25,
+          "share_pct": 0.3358640357647325
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3018083,
+          "calls": 48,
+          "share_pct": 0.200742146719423
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1316007,
+          "calls": 4,
+          "share_pct": 0.08753174458018143
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 819858,
+          "calls": 49,
+          "share_pct": 0.054531321678394105
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582586,
+          "calls": 1,
+          "share_pct": 0.03874961831357248
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 426589,
+          "calls": 242,
+          "share_pct": 0.028373769583835813
+        }
+      ]
+    },
+    {
+      "context": 122880,
+      "kernel_ns": 1524816467,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 379701787,
+          "calls": 288,
+          "share_pct": 24.901474716301053
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 326222733,
+          "calls": 144,
+          "share_pct": 21.39422940793831
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 322241319,
+          "calls": 292,
+          "share_pct": 21.133121655879915
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308274435,
+          "calls": 218,
+          "share_pct": 20.21715017326082
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 123170685,
+          "calls": 257,
+          "share_pct": 8.077738381349734
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48436017,
+          "calls": 85,
+          "share_pct": 3.176514554259467
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5404463,
+          "calls": 18,
+          "share_pct": 0.3544336723115937
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5070992,
+          "calls": 25,
+          "share_pct": 0.3325640894983855
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2993079,
+          "calls": 48,
+          "share_pct": 0.19629109894705773
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1460364,
+          "calls": 4,
+          "share_pct": 0.0957731000159772
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 814741,
+          "calls": 49,
+          "share_pct": 0.053432069867592795
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 582705,
+          "calls": 1,
+          "share_pct": 0.03821476306236664
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 443147,
+          "calls": 242,
+          "share_pct": 0.02906231730772619
+        }
+      ]
+    },
+    {
+      "context": 124928,
+      "kernel_ns": 1528667659,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 381822611,
+          "calls": 288,
+          "share_pct": 24.977476873539327
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 326771035,
+          "calls": 144,
+          "share_pct": 21.37619861819815
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 323077345,
+          "calls": 292,
+          "share_pct": 21.134570558740393
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 309080565,
+          "calls": 218,
+          "share_pct": 20.21895100483708
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122854549,
+          "calls": 257,
+          "share_pct": 8.036707539189196
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48435054,
+          "calls": 85,
+          "share_pct": 3.168448924449968
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5395505,
+          "calls": 18,
+          "share_pct": 0.35295474253243164
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5053914,
+          "calls": 25,
+          "share_pct": 0.33060907452611976
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 2986124,
+          "calls": 48,
+          "share_pct": 0.19534160891147628
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1354047,
+          "calls": 4,
+          "share_pct": 0.08857693770310869
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 816215,
+          "calls": 49,
+          "share_pct": 0.05339388160628313
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 584465,
+          "calls": 1,
+          "share_pct": 0.03823362105942218
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 436230,
+          "calls": 242,
+          "share_pct": 0.028536614707042742
+        }
+      ]
+    },
+    {
+      "context": 126976,
+      "kernel_ns": 1526840633,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380506931,
+          "calls": 288,
+          "share_pct": 24.921194967962318
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 329826763,
+          "calls": 144,
+          "share_pct": 21.601911546717396
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321927094,
+          "calls": 292,
+          "share_pct": 21.084524936139815
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 306738464,
+          "calls": 218,
+          "share_pct": 20.089749864549223
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122777700,
+          "calls": 257,
+          "share_pct": 8.041291104413515
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48331061,
+          "calls": 85,
+          "share_pct": 3.16542931563441
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5402065,
+          "calls": 18,
+          "share_pct": 0.35380673550623276
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5042195,
+          "calls": 25,
+          "share_pct": 0.33023715055924896
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3008009,
+          "calls": 48,
+          "share_pct": 0.1970087077188756
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1457163,
+          "calls": 4,
+          "share_pct": 0.09543648292467208
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 809059,
+          "calls": 49,
+          "share_pct": 0.05298909280468435
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 579705,
+          "calls": 1,
+          "share_pct": 0.037967616755192814
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 434424,
+          "calls": 242,
+          "share_pct": 0.028452478314414886
+        }
+      ]
+    },
+    {
+      "context": 129024,
+      "kernel_ns": 1530447267,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380363492,
+          "calls": 288,
+          "share_pct": 24.85309361527972
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 333092403,
+          "calls": 144,
+          "share_pct": 21.764382882197012
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 321249180,
+          "calls": 292,
+          "share_pct": 20.990542237349757
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 307734876,
+          "calls": 218,
+          "share_pct": 20.107512531498415
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122974782,
+          "calls": 257,
+          "share_pct": 8.035218504526233
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48201224,
+          "calls": 85,
+          "share_pct": 3.149486103790076
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5438863,
+          "calls": 18,
+          "share_pct": 0.3553773538804327
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5038667,
+          "calls": 25,
+          "share_pct": 0.3292283967337765
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3008444,
+          "calls": 48,
+          "share_pct": 0.1965728623827194
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1533942,
+          "calls": 4,
+          "share_pct": 0.10022834716852744
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 803301,
+          "calls": 49,
+          "share_pct": 0.052487989447335855
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 572106,
+          "calls": 1,
+          "share_pct": 0.03738162119897464
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 435987,
+          "calls": 242,
+          "share_pct": 0.028487554547019883
+        }
+      ]
+    },
+    {
+      "context": 131072,
+      "kernel_ns": 1532765341,
+      "stages": [
+        {
+          "family": "routed experts and preparation",
+          "kernel_ns": 380963995,
+          "calls": 288,
+          "share_pct": 24.854684850288507
+        },
+        {
+          "family": "attention and indexer",
+          "kernel_ns": 334283527,
+          "calls": 144,
+          "share_pct": 21.809178356153865
+        },
+        {
+          "family": "HC projection and mixing",
+          "kernel_ns": 320866341,
+          "calls": 292,
+          "share_pct": 20.933820227867482
+        },
+        {
+          "family": "dense F16 matrix projection",
+          "kernel_ns": 308682227,
+          "calls": 218,
+          "share_pct": 20.138909638876026
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "kernel_ns": 122841938,
+          "calls": 257,
+          "share_pct": 8.014399511399182
+        },
+        {
+          "family": "Q8 dense projection",
+          "kernel_ns": 48480416,
+          "calls": 85,
+          "share_pct": 3.1629379072709605
+        },
+        {
+          "family": "normalization",
+          "kernel_ns": 5221589,
+          "calls": 18,
+          "share_pct": 0.3406646053591839
+        },
+        {
+          "family": "Q8 activation quantization",
+          "kernel_ns": 5056671,
+          "calls": 25,
+          "share_pct": 0.3299050979780733
+        },
+        {
+          "family": "expert router",
+          "kernel_ns": 3009402,
+          "calls": 48,
+          "share_pct": 0.19633807729737804
+        },
+        {
+          "family": "activation and casts",
+          "kernel_ns": 1545912,
+          "calls": 4,
+          "share_pct": 0.10085770852513033
+        },
+        {
+          "family": "expert combine and counts",
+          "kernel_ns": 807301,
+          "calls": 49,
+          "share_pct": 0.05266957559682973
+        },
+        {
+          "family": "embedding",
+          "kernel_ns": 581866,
+          "calls": 1,
+          "share_pct": 0.03796184480661479
+        },
+        {
+          "family": "runtime buffer operations",
+          "kernel_ns": 424156,
+          "calls": 242,
+          "share_pct": 0.027672598580763447
+        }
+      ]
+    }
+  ],
+  "new_GPU_run": false,
+  "product_default_changed": false,
+  "failed_initial_family_lookup_retained": true,
+  "publication_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER-decode.csv": "19adee614cf0720e32e5e1e993f82d39c40364b68461ff90785185455e632dae",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER-prefill128k.csv": "19e7b868c082a27de974a7d00b3a8567ead2660ddfb5c7530456460b47e8b4a8",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.svg": "2f667e13fe3ee8d613fe32ad6a4b44892dbac656ec1a80e7a662ca66fed6eaa8",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md": "a1e003fbc433c5277e509abb4cf0d0108829090314261600c56df0ee772c7ffa"
+  }
+}

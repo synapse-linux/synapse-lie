@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_hc.h"
+#include "lie/qwen_hc_moe_next.h"
 #include "lie/gguf.h"
 #include "lie/qwen_token_ops.h"
 #include <limits.h>
@@ -121,6 +122,11 @@ bool lie_qwen_hc_plan_make(lie_qwen_hc_operation op,const lie_qwen_hc_shape *s,l
     p.route=op==LIE_QWEN_HC_COMBINE_F32?LIE_QWEN_HC_COMBINE_F32_VEC4:LIE_QWEN_HC_COMBINE_F16_VEC4;
   else p.grid_y=s->streams;
   break;
+ case LIE_QWEN_HC_COMBINE_NEXT_INJECT:
+  if(s->decode||s->rows<16||s->rows>8192||s->hidden!=2560||
+     s->streams!=4||s->inject_parts!=3)return false;
+  p.inject_parts=3;
+  break;
  case LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE:
   if(s->decode||s->rows>8192)return false;
   /* Same numerical envelope and 256-thread mapping as the native producer. */
@@ -159,4 +165,55 @@ bool lie_qwen_hc_plan_make(lie_qwen_hc_operation op,const lie_qwen_hc_shape *s,l
  default:return false;
  }
  *out=p;return true;
+}
+
+bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *b,
+ lie_qwen_hc_down_chain_plan *out) {
+ if(!b||!out||b->rows<96||b->rows>8192||b->m!=320||b->k!=10240||
+    b->streams!=4)return false;
+ const void *ptr[]={b->weights,b->input,b->activated,b->half};
+ const size_t bytes[]={b->weight_bytes,b->input_bytes,b->activated_bytes,b->half_bytes};
+ const size_t need[]={320u*10240u*2u,(size_t)b->rows*10240u*2u,
+   (size_t)b->rows*320u*4u,(size_t)b->rows*320u*2u};
+ const size_t align[]={16,16,4,2};
+ for(size_t i=0;i<4;++i){
+   const uintptr_t at=(uintptr_t)ptr[i];
+   if(!ptr[i]||bytes[i]<need[i]||at%align[i]||at>UINTPTR_MAX-bytes[i])return false;
+   for(size_t j=0;j<i;++j){
+     const uintptr_t other=(uintptr_t)ptr[j];
+     if(!(at+bytes[i]<=other||other+bytes[j]<=at))return false;
+   }
+ }
+ const lie_qwen_hc_down_chain_plan p={5,(b->rows+31)/32,256,0.25f};
+ *out=p;return true;
+}
+
+bool lie_qwen_hc_down_fixed_surface_plan_make(
+ const lie_qwen_hc_down_chain_bindings *b,lie_qwen_hc_down_chain_plan *out) {
+ if(!b||b->rows!=2048)return false;
+ return lie_qwen_hc_down_chain_plan_make(b,out);
+}
+
+bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
+ bool ordinary_prefill) {
+ lie_qwen_hc_projection_route route;
+ return ordinary_prefill&&r&&r->rows==2048&&r->hc_dim==10240&&
+   r->max_half_cols>=r->hc_dim&&
+   lie_qwen_hc_projection_route_make(r,&route)&&route.fused_raw_projection;
+}
+
+lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_register_even_select(
+    const lie_qwen_hc_moe_next_binding *binding, bool issue_fence_qualified) {
+  if (!lie_qwen_hc_moe_register_even_shape(binding))
+    return LIE_QWEN_HMN_VARIANT_REFUSED;
+  return issue_fence_qualified ? LIE_QWEN_HMN_VARIANT_ISSUE_FENCE
+                               : LIE_QWEN_HMN_VARIANT_REGISTER_EVEN;
+}
+
+lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_balanced_select(
+    const lie_qwen_hc_moe_next_binding *binding, bool balanced_qualified) {
+  const lie_qwen_hc_moe_register_even_variant parent =
+      lie_qwen_hc_moe_register_even_select(binding, true);
+  return parent != LIE_QWEN_HMN_VARIANT_REFUSED && balanced_qualified
+      ? LIE_QWEN_HMN_VARIANT_BALANCED_PREPARE : parent;
 }

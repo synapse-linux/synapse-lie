@@ -1,0 +1,10 @@
+{
+  "schema": "lie.hc-down-unroll4-fixture-composition.v1",
+  "kind": "gpu",
+  "canonical_sha256": "0f4cb91522aa4751cc6897b75eb59079fbf445c1360755e09f39681789a817e9",
+  "reversible_protocol_edits": 3,
+  "reverse_projection_exact": true,
+  "numerical_array_oracles_changed": false,
+  "timing_conditions_changed": false,
+  "original_full_raw_arrays_retained": true
+}

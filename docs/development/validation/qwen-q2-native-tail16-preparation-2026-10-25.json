@@ -1,0 +1,90 @@
+{
+  "schema": "synapse-lie.q2-native-tail16-preparation.v1",
+  "passed": true,
+  "scope": "C17 metadata adapter over historical captured original-Qwen PP2048 counts/maps; no numerical GPU execution",
+  "GPU_used": false,
+  "model_inference": false,
+  "new_precision_reduction": false,
+  "numerical_kernel_changed": false,
+  "model_default_changed": false,
+  "performance_assessed": false,
+  "model_quality_assessed": false,
+  "metadata": {
+    "captured_routes": 48,
+    "synthetic_gather_modes": 2,
+    "assignments_verified_per_mode": 983040,
+    "assignments_verified_total": 1966080,
+    "down_descriptors": 28956,
+    "native48_descriptors": 20879,
+    "native16_descriptors": 8077,
+    "appended_IQ2_map_exact": true,
+    "stable_partition": true,
+    "expert_local_offset_exact": true,
+    "descriptor_count_unchanged": true,
+    "new_numerical_kernel": false
+  },
+  "safety": {
+    "generic_cases": 281,
+    "row_coordinates_per_test": 2916400,
+    "refusing_cases_per_test": 43,
+    "signed_index_fallback_cases": 2,
+    "signed_device_index_limit": 32767,
+    "first_unsafe_tail_count": 524320,
+    "original_encoder_count_limit": 1048576,
+    "allocator_calls": 0,
+    "input_immutability": true,
+    "refusal_output_immutability": true,
+    "no_retained_pointer": true,
+    "pairwise_disjoint_host_spans": true,
+    "asynchronous_GPU_lifetime_verified": false
+  },
+  "checks": {
+    "standalone_CTests": 2,
+    "ASan_UBSan_LSan": true,
+    "canonical_core_CTests": 3,
+    "original_routed_host_launch_comparisons": 10872,
+    "shared_core_symbol_present": true,
+    "negative_implementations_rejected": 4,
+    "guarded_CPU_peak_C": 76.25
+  },
+  "source_sha256": {
+    "include/lie/qwen_route_tail16.h": "0f91ad23145f073a88488f7ba9412f009e8dd07c2b673ff1eb35a0ad9e4268c2",
+    "src/models/qwen_route_tail16.c": "1bf28f54945d63bca028c44eba5975410c240e89951d4d8097c044a8dc80e34d",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_routed.c": "1b033a7b7383314bb51cf545c39dbf59fbedf1930caf796b031665f838d80ac0",
+    "tests/test_qwen_route_tail16.c": "2f9e8df0622d14e9034c45424915c8322bb258b151fad413fc3831fc47787cd7",
+    "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+    "tools/qualification/q2_tail16_host/CMakeLists.txt": "ea6a7c4b3c9800e2d7ba642e2ec1ff10f87880ba94e232beed4f43f07fb7afa5"
+  },
+  "native_shader_sha256": "db392f13a7324b63c3fd106bf2be56cc995c9ca913201a095cef286cdd82b0ac",
+  "captured_envelope_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+  "captured_header_sha256": "649c996ab9b939fe67c4265da745a9af58643711a5c81749d1ce49a736a262bb",
+  "binary_sha256": {
+    "tail16-normal": "d6e2b57300e851da6ff438e5e1d9da9313a2c67c7223df14868cb358d900f42c",
+    "tail16-sanitized": "f3afd7f533c3399b8552f135c62164a9eb44a7d274fb8df9ae2864db1bde4153"
+  },
+  "artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/build.json": "3b855d4b8af4dcf9e88ad13111094c0bfd8d3bb972c31b88a606566b89428e0d",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/canonical-core.json": "bbe0073536dfc45e6fad0f02ad205397a2b5090381d180d76cecef6af713a81c",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/commands.json": "455e91199bd899289c237166778a1a62bcb2ded33a0a283a20d0419bbb20e2ea",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/canonical-commands.json": "e106b6beb0d3c22dff1405330b3862da5a90661ae59b9bfea3c934c6204bfe57",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/ctest.log": "57f88e98746a75c8a3e778916b2846f6b46b237178dcb350177f6c9e4df6bfe4",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/canonical-ctest.log": "5cc972ea153c0c39ae41266dae3bc31ed24f2d2a0c74cc7e142670e4afb0e151",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/negative-controls.json": "63f888d21139bedf5468878f26988ca69410ad1fbfb624353f0046e96239f1a7",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/build.py": "448e69823ea0d92cf5923e8a890fbb4abe0e8f36e15a1462ad155726888aaf74",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/negative-controls.py": "d9da8690fa676874f4261eb538411e65871143ed0a0d601267335a8eded591c3",
+    "evidence/q2-ar-prefill-recovery-20261019/r382-q2-native-tail16-preparation/publish.py": "291b37b0b9e200715e20ef93ab2149dadc69b6e7613761b1eeaa049e3fd32147"
+  },
+  "remaining": [
+    "Actual original nativeBN48/nativeBN16 dispatch and full-argument graph/module binding",
+    "Full output arrays, encoded-weight FP64 witnesses, changed-input replay, guards and GPU borrowed lifetime",
+    "Matched full-operator timing charging preparation, transfer, extra dispatch and stream/graph route",
+    "If beneficial, shared model prefill/shape eligibility and original-weight PP/AR guard; no automatic admission"
+  ],
+  "limits": [
+    "Captured routes are historical PP2048 metadata, not current R374 branch counters",
+    "Gather bindings in CPU tests are valid synthetic permutations; original operand payload/locality is unknown",
+    "NativeBN48 already skips dead16-row WMMA work; no new compute saving or occupancy claim",
+    "Existing weight/activation narrowing is not removed by this metadata-only adapter"
+  ]
+}

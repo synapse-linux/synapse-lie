@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/binding-scope-format.stderr.log",
+  "sha256": "868ac29b382014dae535421c06d6f81eec87fd5b6688b8034716fba663e2b5ee",
+  "utf8": "CMake Error at cmake/qwen-output-complete-tile-model.cmake:26 (message):\n  Complete-tile comparison requires isolated optimized gfx1151\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/object-check.cmake:4 (lie_qwen_output_complete_tile_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

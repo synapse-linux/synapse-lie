@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "state": "ROW_COORDINATE_HOST_ISA_AND_EXACT_OBJECT_QUALIFIER_GPU_PENDING",
+  "GPU_used": false,
+  "model_inference": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "hypothesis": "Encode original expert/row coordinates outside the unchanged K loop; preserve exact code/scale/half2 addresses and original Q2/Q8 arithmetic.",
+  "parent_measured_scope": {
+    "run": "lie-q2-panel-native-20261029-r563",
+    "native_us": 44.24585194878472,
+    "panel_us": 47.0040614453125,
+    "panel_latency_delta_percent": 6.233826166847134,
+    "favorable_pairs": 0,
+    "pairs": 12
+  },
+  "fixture": {
+    "path": "build/q2-panel-row-qualifier-r564/linked/lie-q2-panel-native-qualify",
+    "sha256": "37d2322bd54cd33e38f1628af7f88b9ced55ffbb5f4abb68d25ffb0359d7e1c3"
+  },
+  "objects": {
+    "CONTROL": {
+      "path": "build/q2-panel-native-decode-r561-hip2/control.o",
+      "sha256": "47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941"
+    },
+    "CANDIDATE": {
+      "path": "build/q2-panel-row-coordinates-r564-attempt3/candidate.o",
+      "sha256": "45e862bcaeb5b7695a4d66bbf92bf6cd04186dca66b1aa8a4a3aa0dd4162aec1"
+    },
+    "PACK": {
+      "path": "build/q2-weight-panel-r549/candidate.o",
+      "sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    }
+  },
+  "images": {
+    "CONTROL": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/control-images/co00.hsaco",
+      "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+      "bytes": 76656
+    },
+    "CANDIDATE": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/candidate-images/co00.hsaco",
+      "sha256": "a7ec8dc3c7adfb68e50c8a500caa4f00e871c50c72378c454f654ff7f0235324",
+      "bytes": 79632
+    },
+    "PACK": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/pack-images/co00.hsaco",
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+      "bytes": 111168
+    }
+  },
+  "image_role_purpose": {
+    "parent": "original row-major scalar control",
+    "candidate": "panel scalar row-coordinate consumer",
+    "carry": "unchanged integer pack"
+  },
+  "resources": {
+    "native": {
+      "VGPR": 78,
+      "SGPR": 22,
+      "LDS": 0,
+      "scratch": 0,
+      "kernarg": 336,
+      "packets": 473,
+      "operations": 481
+    },
+    "panel": {
+      "VGPR": 79,
+      "SGPR": 22,
+      "LDS": 0,
+      "scratch": 0,
+      "kernarg": 336,
+      "packets": 527,
+      "operations": 534
+    },
+    "candidate": {
+      "VGPR": 83,
+      "SGPR": 21,
+      "LDS": 0,
+      "scratch": 0,
+      "kernarg": 336,
+      "packets": 515,
+      "operations": 521
+    }
+  },
+  "actual_native_panel_images_exact": true,
+  "scalar_math_opcode_counts_identical": true,
+  "unchanged_other_functions": 2,
+  "original_fourteen_argument_ABI": true,
+  "original_K_loop_reduction_tail_inactive_math_unchanged": true,
+  "actual_CTests": 6,
+  "normal_and_ASan_UBSan_LSan": true,
+  "graph_refusals_per_test": 40,
+  "full_tensor_address_fields_per_map_case": 188743680,
+  "actual_three_loader_argument_sets_per_map_case": 737280,
+  "wrong_field_mutants_per_map_case": 3,
+  "actual_reader_tests": 5,
+  "actual_wrong_build_refusals": 3,
+  "typed_original_blocks_constructed": true,
+  "original_test_sources_retained": true,
+  "source_composition": {
+    "passed": true,
+    "GPU_used": false,
+    "original_fixture": "tools/qualification/q2-panel-native-gpu.cpp",
+    "original_fixture_sha256": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "original_CMake_sha256": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "exact_reversible_fixture_edits": [
+      {
+        "original": "#include \"q2-panel-native-decode-probe.h\"",
+        "replacement": "#include \"q2-panel-row-probe.h\"",
+        "occurrences": 1
+      },
+      {
+        "original": "lie_qualify_q2_panel_native_decode",
+        "replacement": "lie_qualify_q2_panel_row_decode",
+        "occurrences": 2
+      },
+      {
+        "original": "Q2PanelNativeDownRowsKernel",
+        "replacement": "Q2PanelRowCoordinatesDownRowsKernel",
+        "occurrences": 1
+      }
+    ],
+    "original_complete_numerical_graph_timing_and_raw_reader_protocol_unchanged": true,
+    "outputs": {
+      "row-gpu.cpp": "8febc01eb024187bae845ca94260bef9e61b22e999007410fc951eeab652d06f",
+      "CMakeLists.txt": "64adae10b14f5df8cc4644b75378028ff490322bd6842d0072d17f851a9558c0"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/q2-panel-row-coordinates.h": "9475dcbf1e339be8f0aaef019b33621c878b545c990c6ec6764110de5058c623",
+    "tools/qualification/q2-panel-row-probe.h": "20b5093e1ba5756fd115790ff2ac21aad183274b0954ee802566cb711a2dc522",
+    "tools/qualification/q2-panel-row-probe.hip": "fd6dccc2db4c26d9ebcba67abb17b8d97ff4db5c53885eca3125f337b53ec34b",
+    "tools/qualification/prepare-q2-panel-row-coordinates.py": "06b86389bd2001d06ca22f24f198265e2413f7e31e89dcb7cf688937b6ffa6bc",
+    "tools/qualification/test-q2-panel-row-coordinates.cpp": "0e88855d681e6c5871d804341e6ac6f078e0dda6804422761a4f2f9c0a19e91d",
+    "tools/qualification/q2_panel_row_coordinates/CMakeLists.txt": "1b4cd780ba308bc3b8e2c7be16ae6d6dafc275fe4d44866a53cadf78f0305fa3",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-panel-native-gpu.cpp": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "tools/qualification/q2-panel-native-graph.h": "ae67786ef12619ebce352ebe8aeac8e3c0bcb7e00205d79d643b290cd50cadd3",
+    "tools/qualification/q2_panel_native_gpu/CMakeLists.txt": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-panel-native-graph.c": "075c4b409d7da25c5234489896abe4ab6001281e136da53bc066cbd934f2d622",
+    "tools/qualification/test-q2-panel-native-review.py": "46ef97a5ad0769e2ebd980562fc53fdb847ce6d0155199b6434a5ab45f48b688",
+    "tools/qualification/prepare-q2-panel-row-qualifier.py": "b82ef7a78399f4c7d9c79c1e85cb5285ff41920dc70ed0205d77e9f8f1b70a29"
+  },
+  "planned_GPU": {
+    "full_array_pairs": 729,
+    "timed_full_array_pairs": 672,
+    "encoded_FP64_witnesses": 4560,
+    "full_pack_pairs": 1,
+    "changed_graph_replays": 3,
+    "graphs": 3,
+    "kernel_nodes": 99,
+    "edges": 96,
+    "captured_raw_arguments": 1374,
+    "source_patches": 3,
+    "raw_array_uncompressed_bytes": 810856004,
+    "timing_graph_calls": 48,
+    "repeats": 4,
+    "conditioning_graphs": 2,
+    "warmup_pairs": 2,
+    "measured_pairs": 12,
+    "source_bytes": 330301440,
+    "normal_cases": 6,
+    "refused_launches": 4
+  },
+  "GPU_full_outputs_qualified": false,
+  "GPU_graph_qualified": false,
+  "GPU_timing_measured": false,
+  "full_model_memory_saving_bytes": 0,
+  "MTP_optimization_paused": true,
+  "CPU_peak_c": 94.125,
+  "CPU_limit_c": 98,
+  "GPU_visibility": "masked",
+  "max_jobs": 2,
+  "nice": 10,
+  "initial_missing_include_build_failure_retained": true,
+  "build_record_sha256": "4fef53189f0bb9f685a5787161326756059fe6ef9028914f93509b2d00c3e040",
+  "ISA_record_sha256": "ebad48453e2b03922e1ac1e0d79192963456d10bb41e8ef74838b5faf043e85b",
+  "qualifier_record_sha256": "a3487309adb541d91942605ecdb3030df0afcd344fa154c2d991a11ae2923c2e",
+  "logs_sha256": "322ab4c8a881b7986e299dd4dd2ef0d338b02ad9566707aa93c46037f0dcfb7a",
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualified-fixture.tar.zst",
+    "sha256": "83929d64c1b1ec67481814549cc571634fef0e2f8e087f8eb6d4a8e4505e67dd",
+    "bytes": 507036,
+    "stream_verified": true
+  },
+  "achieved_bandwidth": null,
+  "performance_measured": false,
+  "normal_selected": "R509/R520",
+  "future_grant": false
+}

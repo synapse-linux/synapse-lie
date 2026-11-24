@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="10"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T00:32:29"
+	>
+	<testcase name="hc-next-weights-address-normal" classname="hc-next-weights-address-normal" time="0.00103401" status="run">
+		<properties/>
+		<system-out>{"passed":true,"packets":10240,"covered_F32_bytes":163840,"empty_lanes_refused":2048,"invalid_coordinates":14,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-binding-normal" classname="hc-next-weights-binding-normal" time="0.000947361" status="run">
+		<properties/>
+		<system-out>{"passed":true,"invalid_bindings_refused":58}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-entry-normal" classname="hc-next-weights-entry-normal" time="0.00236658" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"accepted_full_16_argument_entries":180,"pre_enqueue_refusals":7560,"in_place_injection_preserved":true,"launch_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-graph-normal" classname="hc-next-weights-graph-normal" time="0.00134007" status="run">
+		<properties/>
+		<system-out>{"graph_binding":0,"argument_values_checked":16,"pointer_values_checked":11,"grid":[2048,1,1],"block":[256,1,1],"gate_stride":513,"used":10,"parts":3,"hidden":2560,"eps_bits":897988541,"in_place_next":true,"distinct_function":true}
+{"graph_binding":1,"argument_values_checked":16,"pointer_values_checked":11,"grid":[2048,1,1],"block":[256,1,1],"gate_stride":513,"used":10,"parts":3,"hidden":2560,"eps_bits":897988541,"in_place_next":true,"distinct_function":true}
+{"GPU_used":false,"accepted_graph_bindings":2,"actual_graph_contract_refusals":84}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-address-sanitized" classname="hc-next-weights-address-sanitized" time="0.0062091" status="run">
+		<properties/>
+		<system-out>{"passed":true,"packets":10240,"covered_F32_bytes":163840,"empty_lanes_refused":2048,"invalid_coordinates":14,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-binding-sanitized" classname="hc-next-weights-binding-sanitized" time="0.00576358" status="run">
+		<properties/>
+		<system-out>{"passed":true,"invalid_bindings_refused":58}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-entry-sanitized" classname="hc-next-weights-entry-sanitized" time="0.00819143" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"accepted_full_16_argument_entries":180,"pre_enqueue_refusals":7560,"in_place_injection_preserved":true,"launch_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-graph-sanitized" classname="hc-next-weights-graph-sanitized" time="0.00660658" status="run">
+		<properties/>
+		<system-out>{"graph_binding":0,"argument_values_checked":16,"pointer_values_checked":11,"grid":[2048,1,1],"block":[256,1,1],"gate_stride":513,"used":10,"parts":3,"hidden":2560,"eps_bits":897988541,"in_place_next":true,"distinct_function":true}
+{"graph_binding":1,"argument_values_checked":16,"pointer_values_checked":11,"grid":[2048,1,1],"block":[256,1,1],"gate_stride":513,"used":10,"parts":3,"hidden":2560,"eps_bits":897988541,"in_place_next":true,"distinct_function":true}
+{"GPU_used":false,"accepted_graph_bindings":2,"actual_graph_contract_refusals":84}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-source-composition" classname="hc-next-weights-source-composition" time="0.0200714" status="run">
+		<properties/>
+		<system-out>{"passed": true, "actual_GPU_test": false, "rejected_corruptions": 6, "exact_reverse_projection": true, "numerical_operations_and_barriers_preserved": true}
+</system-out>
+	</testcase>
+	<testcase name="hc-next-weights-audit-controls" classname="hc-next-weights-audit-controls" time="0.0419792" status="run">
+		<properties/>
+		<system-out>{"passed": true, "native_metadata_is_real": true, "candidate_metadata_is_synthetic_CPU_fixture": true, "actual_candidate_HIP_metadata_tested": false, "refused_mutations": 64, "GPU_used": false}
+</system-out>
+	</testcase>
+</testsuite>

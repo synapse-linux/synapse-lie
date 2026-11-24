@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"q8-k-paired-transport","native_threads":64,"candidate_threads":64,"native_output_rows":1,"candidate_output_rows":1,"conditioning_replays":8,"paired_LDS_bits":64}

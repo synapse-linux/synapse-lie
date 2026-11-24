@@ -1,0 +1,6 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:25:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hpp:8:2: error: "Private Q2 code transport requires gfx1151"
+    8 | #error "Private Q2 code transport requires gfx1151"
+      |  ^
+1 error generated when compiling for gfx1100.

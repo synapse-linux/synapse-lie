@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-boundary.py",
+    "bytes": 6020,
+    "sha256": "0679a82915d6b0b21075e7da13bd3c3e2a609f2cef765b2406fa439ad666fc0f"
+  },
+  "observation": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-repetition-boundary-20261108T033614518349Z.json",
+    "bytes": 42785,
+    "sha256": "fd1ebe48e7563594a8cfb611158972957df4f4f33846dbede5a7fe5966d2b0a2"
+  },
+  "boundary_module": {
+    "path": "tools/qualification/mini_trajectory_boundary.py",
+    "bytes": 4196,
+    "sha256": "24ddb8ebc309258a9632751fb2ff7679b111cf04e4b6bf3b8bb4c9d1ad4bf5b4"
+  },
+  "boundary_tests": {
+    "path": "tools/qualification/test-mini-trajectory-boundary.py",
+    "bytes": 2788,
+    "sha256": "2ba2a47e639c0ffef2e2ca0d7fb75874a4231dcc8326f8103c07c6d9f1dd2b0d"
+  },
+  "boundary_controls": 3,
+  "controls_result": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/repetition-boundary-controls-thermal/result.json",
+    "bytes": 417,
+    "sha256": "ea326a91136969b710f8e7da1d14f65d2c6d6470e8311f1abb0355555c037303"
+  },
+  "observed_at": "2026-11-08T03:36:14.481134+00:00",
+  "original_run": "halo-q2-mini-nothink-mtp-20261108-r891",
+  "task": "break-filter-js-from-html",
+  "repeated_actions_and_feedback": {
+    "consecutive": 191,
+    "first": {
+      "agent_index_zero_based": 23,
+      "timestamp": "2026-11-08T02:46:52.190605+00:00",
+      "prompt_tokens_accounted": 12406,
+      "completion_tokens_accounted": 419,
+      "message_sha256": "9bac787d4d5a398133943856e9d6f989dcd42f5af9bdd2a46b00c8177053cb08",
+      "action_feedback_sha256": "7620c4144c3fff77d530860909d3d1ec0531de8fe1766036f294329e7b913863"
+    },
+    "last": {
+      "agent_index_zero_based": 213,
+      "timestamp": "2026-11-08T03:36:06.801039+00:00",
+      "prompt_tokens_accounted": 114991,
+      "completion_tokens_accounted": 418,
+      "message_sha256": "2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba",
+      "action_feedback_sha256": "7620c4144c3fff77d530860909d3d1ec0531de8fe1766036f294329e7b913863"
+    },
+    "preceding": {
+      "agent_index_zero_based": 22,
+      "timestamp": "2026-11-08T02:46:36.150028+00:00",
+      "prompt_tokens_accounted": 11883,
+      "completion_tokens_accounted": 400,
+      "message_sha256": "b618a0ccd6bc29dca23ad757e2c754612f511aefef8c80f8a83d303d1bd076fb",
+      "action_feedback_sha256": "12a329a57101c5e123bf6b5c6c28043c405a7df6d51fc7cb20a358115f053ce8"
+    },
+    "begins_at_first_agent_step": false,
+    "reaches_snapshot_end": true,
+    "native_timestamp_span_seconds": 2954.610434,
+    "prompt_usage": {
+      "first": 12406,
+      "last": 114991,
+      "minimum": 12406,
+      "maximum": 114991,
+      "distinct": 191,
+      "strictly_increasing_steps": 190,
+      "equal_steps": 0,
+      "decreasing_steps": 0
+    },
+    "completion_usage": {
+      "first": 419,
+      "last": 418,
+      "minimum": 413,
+      "maximum": 419,
+      "distinct": 4,
+      "strictly_increasing_steps": 3,
+      "equal_steps": 184,
+      "decreasing_steps": 3
+    }
+  },
+  "repeated_complete_roundtrips": {
+    "consecutive": 182,
+    "first": {
+      "agent_index_zero_based": 32,
+      "timestamp": "2026-11-08T02:49:10.116557+00:00",
+      "prompt_tokens_accounted": 17251,
+      "completion_tokens_accounted": 418,
+      "message_sha256": "2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba",
+      "action_feedback_sha256": "7620c4144c3fff77d530860909d3d1ec0531de8fe1766036f294329e7b913863"
+    },
+    "last": {
+      "agent_index_zero_based": 213,
+      "timestamp": "2026-11-08T03:36:06.801039+00:00",
+      "prompt_tokens_accounted": 114991,
+      "completion_tokens_accounted": 418,
+      "message_sha256": "2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba",
+      "action_feedback_sha256": "7620c4144c3fff77d530860909d3d1ec0531de8fe1766036f294329e7b913863"
+    },
+    "preceding": {
+      "agent_index_zero_based": 31,
+      "timestamp": "2026-11-08T02:48:54.848355+00:00",
+      "prompt_tokens_accounted": 16716,
+      "completion_tokens_accounted": 413,
+      "message_sha256": "e8dafa8c904f1e5a351f36d13f8f9ac3f212c862b49a932cbbde97e3e40ae0ed",
+      "action_feedback_sha256": "7620c4144c3fff77d530860909d3d1ec0531de8fe1766036f294329e7b913863"
+    },
+    "begins_at_first_agent_step": false,
+    "reaches_snapshot_end": true,
+    "native_timestamp_span_seconds": 2816.684482,
+    "prompt_usage": {
+      "first": 17251,
+      "last": 114991,
+      "minimum": 17251,
+      "maximum": 114991,
+      "distinct": 182,
+      "strictly_increasing_steps": 181,
+      "equal_steps": 0,
+      "decreasing_steps": 0
+    },
+    "completion_usage": {
+      "first": 418,
+      "last": 418,
+      "minimum": 418,
+      "maximum": 418,
+      "distinct": 1,
+      "strictly_increasing_steps": 0,
+      "equal_steps": 181,
+      "decreasing_steps": 0
+    }
+  },
+  "current_frontier": {
+    "previous_prompt_tokens": 114991,
+    "previous_output_tokens": 418,
+    "reported_context_tokens": 115409,
+    "reported_cached_tokens": 115409,
+    "new_suffix_tokens": 122,
+    "reported_observed_tokens": 115531,
+    "context_capacity": 262144,
+    "reported_frontier_arithmetic_matches": true
+  },
+  "interpretation": {
+    "history_accounting_grows_each_repeated_turn": true,
+    "repeat_begins_before_context_capacity": true,
+    "overflow_explains_observed_start": false,
+    "physical_KV_state_contents_proven": false,
+    "model_MTP_or_cache_cause_isolated": false,
+    "consecutive_live_reads_not_atomic": true
+  },
+  "host_build_follow_up": {
+    "build_receipt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/build-receipt.json",
+      "bytes": 745681,
+      "sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac"
+    },
+    "adapter_explicit_optimization_arguments": [],
+    "executor_explicit_optimization_arguments": [
+      "-O2",
+      "-O2"
+    ],
+    "source_adapter": "adapters/gufo.cpp through the actual R886 recorded compile command",
+    "public_Release_driver": {
+      "path": "cmake/BuildTarget.cmake",
+      "bytes": 8646,
+      "sha256": "98931130f65c57625f012aaaedac4a51dc41d46954ec7cf6c1b9741bd2023898"
+    },
+    "observation": "Qualified adapter command replays the historical recipe without explicit -O arguments; the public product driver requests Release",
+    "hypothesis": "Check effective adapter compiler mode, then compare an explicitly optimized host-only adapter with unchanged assertions, feature macros, numerical objects, protocol and model",
+    "effect_measured": false,
+    "R888_prefill_delta_cause_proven": false,
+    "prototype_built": false,
+    "numerical_or_default_source_changed": false,
+    "device_scope_admitted": false
+  },
+  "root_cause_isolated": false,
+  "task_verdict_inferred": false,
+  "original_task_modified": false,
+  "original_task_stopped": false,
+  "new_model_request": false,
+  "new_GPU_window": false,
+  "new_performance_measurement": false,
+  "future_grant": false
+}

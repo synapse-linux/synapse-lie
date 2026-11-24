@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "normal_product_prepared": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "unrelated_C17_owner_archive_members_preserved": true,
+  "normal_has_no_private_environment_override": true,
+  "actual_host_call_chain_verified": true,
+  "control_is_saved_selected_R584": true,
+  "complete_model_overhead_included": true,
+  "control_binary_sha256": "fc39545f2b31ed47a769fb1b92b1acbf861a07707a09a65963188587c937e94f",
+  "candidate_binary_sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93",
+  "build_receipt_sha256": "1b0417d8a6d66dc4ac038ba72a0e3a513bcc1511f47620d1763b6cc52440cdab",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmLdsColourKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "boundary_ssm_kernel": "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512"
+    },
+    "candidate": {
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad"
+    }
+  }
+}

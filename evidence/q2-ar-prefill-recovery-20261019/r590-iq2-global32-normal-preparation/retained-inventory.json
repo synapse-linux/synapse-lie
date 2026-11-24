@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r590-iq2-global32-normal-preparation/qualified-normal-products.tar.zst",
+    "sha256": "39caf5e1e6e20a526bc1a93b92f732dc4ad9cbaf01aecd437c0095299ccc6299",
+    "bytes": 52121962
+  },
+  "files": {
+    "build/q2-iq2-global32-normal-r590/synapse-lie-bench": {
+      "sha256": "9f3fd1739bc62d2b663d154307348eb83ca03285f55450d2b8aed6ad079e7de8",
+      "bytes": 55730664,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-normal-r590/synapse-lie-server": {
+      "sha256": "35d6ffda19a92f3db8bca58537a247056e26f37222feef951c76f3819e58c0d0",
+      "bytes": 55823496,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-normal-r590/synapse-lie-bench-captured": {
+      "sha256": "8e3785364a271ae53c2435d6d1eaf363b15aa29c4137d9b9b3a68e035bb4a1b1",
+      "bytes": 55747896,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-normal-r590/libgufo_qwen38_flash_next.a": {
+      "sha256": "235f22c7f797aededa60d900d6ee909c9564bedcb0226c1ec037f17ee19b6757",
+      "bytes": 25490076,
+      "archive_stream_verified": true
+    },
+    "build/q2-ssm-q8-buffer-model-r579/libgufo_core.a": {
+      "sha256": "6532bba6c1cabe3e8236406de5df7768d9a6f22dc1c471b0b6f0c7536c36b6ff",
+      "bytes": 26568520,
+      "archive_stream_verified": true
+    },
+    "build/q2-ssm-q8-buffer-model-r579/liblie_qwen_matrix.a": {
+      "sha256": "3f57304aba05fa50d52bae10c136e4fbd0bc29e3b8db3cec08271c3f1fc3b32c",
+      "bytes": 282842,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-normal-r590/normal.o": {
+      "sha256": "e97ba7511b56f05174a8aae0bbff10ecf4bea5e0fd3272c1833ffe22f76a7d78",
+      "bytes": 212792,
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-normal-r590/global32.o": {
+      "sha256": "3c4eacc0e5d2ce5365c161ed3ba5a97fbd7e3a3b7b81bcb17bced417e02b35f6",
+      "bytes": 211672,
+      "archive_stream_verified": true
+    }
+  }
+}

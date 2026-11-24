@@ -1,0 +1,74 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "022e8f5f664c54f9b00f65a543901d45c54cbf02",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-mix-parallel.json",
+    "third_party/gufo/qwen-hc-q8-norm-view.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "origin": "Current normalized-view adaptation of the existing cooperative low/high accumulator publication; unchanged pinned MIT GEMM/norm/mix arithmetic.",
+  "files": {
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_hc_q8_norm_view.h": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "360d88dd84fa68b17a909c004619765194a1dd3bf5e6f736a2c9e3e95e961f65",
+    "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": "99b816830d49285a0b0efdaef1fe71b45683644144627419098480392778b46e",
+    "kernels/hip/qwen_flash/hc_q8_view_parallel.hpp": "556b6ecb25c0592dff7a2aa37e7551ce00efea8bc4e0436f1080d3b52cdd592f",
+    "kernels/hip/qwen_flash/hc_q8_view_parallel_entry.inc": "5166d83116c1b67cce714a626ca9b15663d7c78990cab968534f6211038a7a77",
+    "tests/test_qwen_hc_view_parallel_binding.cpp": "604f48610a501b8622755198e089eb385619d34f7b988fd20898f145c9eccb85",
+    "tests/test_qwen_hc_view_parallel_publication.c": "966ae4c4c5d3feb9599c5245889020239535223702f51461cd919d606a5711a2",
+    "tools/qualification/hc_view_parallel/CMakeLists.txt": "6ce2108ce74e1761016f498b0c7e13376e632ca78a2ac32bca3d34272cf7fddb",
+    "tools/qualification/test-hc-q8-norm-view-binding.c": "6b74f087fcdac09dcbf2ee37e67b131d0bddfcc98b2a2f3bf2f307f1cf2e2a0b",
+    "tools/qualification/test-hc-q8-register-even-graph.c": "eb26427d75e9666ede5bc2e961c57b677a83ea168fc4b2ae57218a0d520a5579",
+    "tools/qualification/hc-q8-register-even-graph.h": "3b539eff2982db14529d49c3bfefdebda6f785863f1befe5dd357a29c0672836"
+  },
+  "parent_function": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+  "candidate_function": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126HcQ8NormViewParallelKernelILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+  "original_model_callsite": {
+    "path": "build/q2-iq2-feature-context-r395/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+    "sha256": "e58b4d5963e828b73491ca141db732128bfaead98dcefac26a0a2f79d14ef731",
+    "old_parallel_excludes_current_view": true,
+    "current_caller": "Executor::HcMixPrepared -> lie_hip_qwen_hc_q8_norm_view_mix",
+    "candidate_model_caller_added": false
+  },
+  "variant": "hc.view.parallel.publication.v1",
+  "phase": "ordinary2048-row-prefill",
+  "target": "gfx1151/wave32",
+  "shape": {
+    "rows": 2048,
+    "m": 10240,
+    "k": 320,
+    "hidden": 2560,
+    "streams": 4,
+    "BM": 256,
+    "BN": 128,
+    "BK": 1,
+    "threads": 512,
+    "wave": 32,
+    "CTAs": 640
+  },
+  "original_weights_and_rounding_preserved": true,
+  "new_quantization": false,
+  "actual_model_caller_integrated": false,
+  "actual_candidate_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "performance_measured": false,
+  "default_enabled": false,
+  "fallback_reason": "Private source/CPU/ISA preparation only; full component and original-model gates pending",
+  "compiled_images": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/native-images-final/co00.hsaco",
+      "sha256": "5a6cf0ca23d5c7ac0e395f846a16a80dc5ba2176fdb5d0cbd605488c5bfc4d1e"
+    },
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/rebuilt-images-final/co00.hsaco",
+      "sha256": "75f5614b603c1318f64a8fd828d9a70c53ae787f49cf90196e23664b3acf29ad"
+    },
+    "combined": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r435-hc-view-parallel-preparation/combined-images-final/co00.hsaco",
+      "sha256": "61b5687e1ab83d86bddeb2e04255f2232247417b0414f3268b47abe2b11a8dcd"
+    }
+  },
+  "numerical_body_sha256": "73fba8ebc06246f4db53774ff4828bb7cb013dd9446d8eb5235e913a6e2f8197"
+}

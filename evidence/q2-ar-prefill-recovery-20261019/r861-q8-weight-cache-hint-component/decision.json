@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "decision": "Retain both exact one-row selected-CU Q8 shape candidates for ordinary-AR model integration; no production/default promotion before common-core model qualification.",
+  "shape_results": {
+    "16384": {
+      "native_us": 190.16476631944445,
+      "candidate_us": 189.73503012152779,
+      "latency_delta_percent": -0.22598097756699742,
+      "improving_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": -0.2685979225111157
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": -0.18336900957238722
+        }
+      ],
+      "native_us_range": [
+        190.0177,
+        190.45017187500002
+      ],
+      "candidate_us_range": [
+        189.42395833333333,
+        189.9710302083333
+      ]
+    },
+    "13312": {
+      "native_us": 155.43661753472225,
+      "candidate_us": 154.52205980902778,
+      "latency_delta_percent": -0.5883798426649101,
+      "improving_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": -0.602961940425506
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": -0.5738115101052932
+        }
+      ],
+      "native_us_range": [
+        155.23273749999998,
+        156.46603750000003
+      ],
+      "candidate_us_range": [
+        154.3865,
+        154.701084375
+      ]
+    }
+  },
+  "numerical_bit_exact": true,
+  "full_output_pairs": 103,
+  "FP64_witnesses": 76,
+  "model_inference": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "MTP_changed": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "plan_sha256": "076ce3f3a9dac534520087a5544f32120ae315e36c3fac774fa1658d5cf14278",
+  "strong_sha256": "0120cfe4b7a82432c15b075e37609aff725a0b0aae77ab6bb1a648c0881d5c00",
+  "release_sha256": "ec79d24943a54a3c50e71b287b618db38a84bb927b4b74af607cd294909eae43",
+  "all_artifact_hashes_verified": 32,
+  "actual_machine_weight_domain_proof": "f43685bf361ad4075ab90306ce16360b251ce7eea24209e5d51fb5bcc79e77e5"
+}

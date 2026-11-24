@@ -1,0 +1,32 @@
+{
+  "schema": "synapse-lie.retired-q2-intermediate-cleanup.v1",
+  "completed": true,
+  "target": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/build",
+  "removed_files": 2403,
+  "selected_builds": 17,
+  "removed_allocated_bytes": 1690816512,
+  "retained_files_unchanged": true,
+  "retained_elf_count": 267,
+  "retained_elf_hashes_unchanged": true,
+  "current_and_historical_hashes_unchanged": true,
+  "dirty_source_status_unchanged": true,
+  "inventory_sha256": "2194a05197aefce4a02725c656d95c978228577034face70b89d815483627cca",
+  "disk_free_before": 56575381504,
+  "disk_free_after": 57182650368,
+  "elapsed_s": 1.4656819149968214,
+  "source_or_evidence_deleted": false,
+  "remote_cleanup": false,
+  "GPU_used": false,
+  "note": "Only regenerable, inactive .o/.a intermediates removed. Btrfs allocated blocks are not exclusive physical space.",
+  "date": "2026-10-24",
+  "old_worktree_build_bytes_after": 681738240,
+  "current_worktree_build_bytes_after": 7034462208,
+  "historical_binary": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+  "historical_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "active_R293_plan_sha256": "dac1753c2149453f47bcad9142b431e3a5abca32f8753cd9a42682f81725b985",
+  "receipts": {
+    "evidence/maintenance/build-cleanup-20261024-r6/cleanup.py": "2e010d867a7541a92660770624fce3c0afd3c1a35b90103978f980f2be9d1ab9",
+    "evidence/maintenance/build-cleanup-20261024-r6/inventory.json": "2194a05197aefce4a02725c656d95c978228577034face70b89d815483627cca",
+    "evidence/maintenance/build-cleanup-20261024-r6/result.json": "ef031eb2e9a405b900632fb2e63191b9455b13f2a60cd8180af784ef03873604"
+  }
+}

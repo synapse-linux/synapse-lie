@@ -1,0 +1,27 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.hip:23:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-input-buffer-r614/ssm-input-buffer-body.inc:31:25: error: static assertion failed due to requirement '4 == 8'
+   31 |     BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1 && !kHcMix &&
+      |                         ^~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:18:27: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmInputBufferKernel<256, 128, 2, 4, 2, 1, false, true, false, false, false, false, false, false>' requested here
+   18 |     LIE_SSM_INPUT_LAUNCH((DenseF16SsmInputBufferKernel<>));
+      |                           ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:12:22: note: expanded from macro 'LIE_SSM_INPUT_LAUNCH'
+   12 |   hipLaunchKernelGGL(kernel,dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                      ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:35:1: note: in instantiation of function template specialization 'SsmInputBufferEntry<true>' requested here
+   35 | LIE_SSM_INPUT_ENTRY(lie_qualify_ssm_input_buffer_candidate,true)
+      | ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-entry.inc:32:10: note: expanded from macro 'LIE_SSM_INPUT_ENTRY'
+   32 |   return SsmInputBufferEntry<candidate>(w,x,cw,h,q,c,n,m,k,nc,t,s); \
+      |          ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.hip:23:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-input-buffer-r614/ssm-input-buffer-body.inc:319:7: error: static assertion failed due to requirement '4 == 8'
+  319 |       WM==8 && WN==1 && kBPer==1 && kBlockThreads==256 && !kFullTokenTile &&
+      |       ^~~~~
+2 errors generated when compiling for host.

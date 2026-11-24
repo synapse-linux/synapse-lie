@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096\", \"admission\": null, \"progress\": [], \"current_case\": \"profile-control-8192\", \"current_log_tail\": \"\", \"release\": null, \"release_sha256\": null, \"strong_exists\": false, \"kfd\": []}\n",
+  "stderr": "",
+  "metadata_only": true
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "synapse-lie.hc-half-only-model-preparation.v1",
+  "experiment": "R370",
+  "passed": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "model_throughput_assessed": false,
+  "normal_default_changed": false,
+  "private_default_OFF": true,
+  "focused_CTests": 7,
+  "normal_sanitized_C_cases_each": 1069349,
+  "existing_consumer_cases_each": 327775,
+  "old_normal_materialization_exact_R361": true,
+  "native_policy_objects_unchanged": true,
+  "only_two_private_C17_functions_added": true,
+  "shared_bench_server_binding": true,
+  "all_native_device_functions_ABI_resources_exact": 1240,
+  "exact_R369_candidate_added": true,
+  "private_context_frontier": [
+    2048,
+    8192
+  ],
+  "fallbacks": [
+    "decode",
+    "MTP",
+    "speculative verifier",
+    "aggregated batch/default NULL scope",
+    "vision",
+    "steering",
+    "tracing/activation observation",
+    "other contexts/shapes/types/targets"
+  ],
+  "initial_rejected_attempt": "Audit rejected recompiling the old selected HC policy at a different optimization level before linking it. The two new C17 functions were isolated in qwen_hc_half_only.c instead. All old selected C17 objects remain intact. Initial exit1 and disassembly retained.",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-half-only-model-r370/synapse-lie-bench",
+      "sha256": "16dfd76793ae4ce7db05d75c0fca0056c8bc1d5b6378a1ab8b009f83b4c0e2db"
+    },
+    "server": {
+      "path": "build/q2-hc-half-only-model-r370/synapse-lie-server",
+      "sha256": "9a64fd82a2a24773bcc70464b698f01775711958d27832b27f1aa721886f664d"
+    },
+    "captured": {
+      "path": "build/q2-hc-half-only-model-r370/synapse-lie-bench-captured",
+      "sha256": "f070de963627015a2c1b43c9b9e874765232373939632b12ca82214025e48d90"
+    }
+  },
+  "hip_fatbin_sha256": "8c5b7b6579465842dfde2aa9287af15ffc7b400d8714d4a5033e44cee185c80e",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-hc-down-half-only-candidate-edits.json": "1bc6cc509acabd42865322e3c475a0542087d09bc2ad24acfbb44287777c86b9",
+    "cmake/gufo-runtime/CMakeLists.txt": "1a7df634b51f131eb82cb3901b23f86b122f41d139e547189f4c6a12142830bf",
+    "cmake/provider/Source.cmake": "cbbbddef39b9a9ab9e7eaeedd7307a12d01df3cdb3609ceb2de725cb97847ce5",
+    "cmake/qwen-matrix.cmake": "796544a1e2318f6fd40061e18fcd20c30c7da142c20d777e009128d5d6f7a032",
+    "include/lie/hip_qwen_matrix.h": "cfeeed49e4bd9b3b768e759c5872f51f6dccdcb83ef6c3a38d828efbd0e583f0",
+    "include/lie/qwen_hc.h": "120b243c9a70345032eebee2e86ece9bfa925a78ac736910be5ae012c576b5d5",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_half_only.hpp": "b1a02b24db047d69f1cb6ca7b4a370cd39de725fce416aa9c31414cde6d21d27",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_hc_half_only.c": "fdaf9960575bf7f8253d70cb652c1e1c0cabd8815f8b17d0a6eb1d8fba8ff685",
+    "tests/qwen_hc_half_only_recipe.cmake": "c48471b0dee0e633c15bd3a23b08362ac8ad07da7efc3c1b461d26a225374d2d",
+    "third_party/gufo/qwen-hc-down-half-only.json": "13d9e3e7de9b8fc87a8289b616e5aa23975725c2d52fdc7dbe58aacf34c8c5ed",
+    "tools/qualification/hc-down-half-only-probe.hip": "c965328f3dae7aaf61e09ec1aa7296821b09e4e088d39583f9cedaf9cb171c48",
+    "tools/qualification/hc_down_half_only_host/CMakeLists.txt": "708074a8900214dcbf7ca529585d74b2a4cfd27d8abb2b79d6112f158b2feecf",
+    "tools/qualification/hc_half_only_model/CMakeLists.txt": "881a668cfebdcb122fca425399e61d51e9307e2ecceef2f10a275679d9959a47",
+    "tools/qualification/test-hc-half-only-model.c": "2e6c8b129730f4388ebcccfeddf9d6f1a1e29cd2deecd72c2d14d75276e328f0"
+  },
+  "evidence_sha256": {
+    "build-receipt.json": "2a91b198468ea07e25fc60ac54949809e3959fd7b4092e9e8b33913064bfa075",
+    "loaded-module-audit.json": "842e2e71cdf0f28ffc7b3947f99127fac69dfc4a68b06cf7dab4b06e147af26d",
+    "source-audit.json": "50f5cf531d3d263c0e23206da3176db0c9e5022c42b6c7fe9324341f6bc6fe2e",
+    "CPU-checks.json": "cc0246f43b4eeddde365b5b545a99fc817601153179afa0e3df2890ae0480b02",
+    "host-tests.log": "9532b71e4bad04e9081a678fc36230778e21b3f9247e148b8062d58ab0544435",
+    "host-tests-isolation.log": "1cf92150115ee5ab5a91cfed43e3facfb30d5726d60312c4e9b031a9cac46377"
+  },
+  "pending": [
+    "Actual model device launch/consumer/module proof with private OFF/ON",
+    "Matched same-reference PP2048/chunk2048/TG128 corpus-walk through8K with all arms/pairs",
+    "Native R361 versus private OFF host/build guard",
+    "Numerical/AR guards before automatic/default decision"
+  ],
+  "future_grant": false
+}

@@ -1,0 +1,76 @@
+{
+  "cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "probe_source_sha256": "9660b26f45bc6b880be587048efcc737f11bc20dea5ad272af5c828faf05f89a",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "classification": "HOST_REPLAY_OF_PHYSICAL_OUTPUT_BYTES",
+  "mode": "chat.json_object with thinking",
+  "replies": 230,
+  "counts_by_original_parser": {
+    "accepted": {
+      "complete": 223,
+      "byte": 3
+    },
+    "EMPTY_FINAL": {
+      "incomplete": 3
+    },
+    "INVALID_JSON": {
+      "byte": 1
+    }
+  },
+  "first_refused_bytes": [
+    {
+      "task": "regex-log",
+      "turn": 1,
+      "harbor": "accepted",
+      "raw_byte_offset": 100484,
+      "answer_byte_offset": 2,
+      "byte": 76
+    },
+    {
+      "task": "regex-log",
+      "turn": 3,
+      "harbor": "accepted",
+      "raw_byte_offset": 5253,
+      "answer_byte_offset": 2,
+      "byte": 84
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 29,
+      "harbor": "INVALID_JSON",
+      "raw_byte_offset": 2966,
+      "answer_byte_offset": 1601,
+      "byte": 9
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 39,
+      "harbor": "accepted",
+      "raw_byte_offset": 933,
+      "answer_byte_offset": 1,
+      "byte": 65
+    }
+  ],
+  "scheduler_tab": {
+    "escaped_tab_only_native_accepted": true,
+    "escaped_tab_only_same_decoded_fields": true,
+    "command_count": 2,
+    "recorded_token_index": 1134,
+    "probabilities_with_recorded_suffix": {
+      "selected": {
+        "same_command_arguments": 0,
+        "changed_command_arguments": 0.9438323907844578,
+        "rejected": 0.056167609215542286
+      },
+      "bracket": {
+        "same_command_arguments": 0,
+        "changed_command_arguments": 1.0,
+        "rejected": 0
+      }
+    },
+    "unmasked_source_sha256": "a67fa0f43d31559601e9d007d7dfebe6de42d0107f38cb48e7ca23503cc41f66"
+  },
+  "scored_tasks": 0,
+  "generated_commands_executed": 0
+}

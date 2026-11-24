@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "all96raw_event_samples_exact": true,
+  "all6published_cells_and_orders_exact": true,
+  "graph_nodes": 65,
+  "graph_edges": 27,
+  "warmups_not_used_in_measured_means": true,
+  "source_evidence_receipt_bindings": true,
+  "normal_model_default_unchanged": true,
+  "receipt_sha256": "9b4eba24ee219b0967dada076212f7f703368695535c813a09baf49d1aa6e68a",
+  "goal_complete": false
+}

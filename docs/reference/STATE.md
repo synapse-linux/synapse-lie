@@ -1,6 +1,86 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
 
+## Shared immutable HC mirrors — R648
+
+Normal HC selection is fixed at model finish. The model validates its actual
+F16 inventory and future session/scratch budget, prepares and drains all mirrors,
+then seals the owner before capture. Consumers borrow immutable descriptors;
+graphs and executors retain those borrows until successful resource retirement.
+Partial preparation or close failure remains sticky and owned for cleanup.
+An accepted consumer failure never retries native inference. Unsupported phases
+and shapes use the native route without allocating or preparing in forward.
+This adds no prompt snapshot, KV representation, cache identity or reactive
+state transition. Normal original-model delivery qualification is still pending.
+
+## Immutable Q2 weight panels
+
+R558 adds private consumer selection at ordinary2048-token physical frontiers
+through8192,including restored prefixes. Later contexts retain native while the
+same immutable48views and executor/graph loan remain alive. No early free,
+repreparation or snapshot mutation occurs at the boundary. C1candidate-only
+selection is host-qualified;full-context GPU/AR/resource admission remains open.
+
+R553's private model binding prepares/seals the48views once after normal executor
+allocation and before inference/capture. Its executor keeps the loan through
+successful execution-resource retirement;the original Model live-session guard
+and close order retire session graphs first. Source validation distinguishes
+physical K768 and logical FF640. Memory admission reserves full requested-context
+session state and deferred scratch before considering additional mirror bytes.
+R555 qualifies original-model launch/fit/successful retirement through256K.
+Exact device high-water and real-device fault acceptance remain separate.
+No snapshot or automatic-prefix-cache representation changes.
+
+R556 adds a private C17 prepared-native control. It holds the same48sealed
+mirrors and loan while deliberately using native consumers;the choice is fixed
+at model finish,including after environment changes. This is not a production
+cache or normal optimization policy. R557verifies the three-state GPU
+comparison through8K,including actual48packs/selected consumers/loaded images,
+complete outputs and successful retirement. Normal selection and longer-context
+performance admission remain separate.
+
+The private C17 Q2 panel owner is model weight state,not a KV/RAM/SSD prefix
+cache. It changes no session snapshot bytes or cache identity. The source root
+owns the immutable original weights;the panel child owns additional GPU storage.
+The caller supplies a nonzero model generation,and source/owner/generation
+identities cannot be rebound after sealing. Original weight immutability remains
+a model contract;holding an allocation does not detect arbitrary external writes.
+
+An executor/graph keeps its borrow ticket until all consumers on every queue
+retire and every captured graph is destroyed. Dropping after enqueue alone is
+invalid. Close drains the mirror queue and releases its resources before unpinning
+the source root;the parent must close afterward. Faults retain the exact owner
+and allocations for close-only retry. R552 host fixtures cover this contract;
+R555 covers successful original-model lifecycle;real-device failure/retry
+qualification remains pending.
+
+## Adjacent HC normalized-view scratch
+
+`lie/qwen_hc_q8_norm_view.h` owns the internal C17 borrowed-span contract and
+single-use ticket for an adjacent HC producer/down/mix sequence. It is not a
+KV/session cache and changes no snapshot bytes. All 16 pointer/extent identities
+must match; consuming on success or mismatch clears the ticket. A failed
+accepted producer publishes sticky failure for its adjacent consumer, which
+returns an error instead of reading the omitted F32 output.
+
+The down operation may read normalized F16 from the same arena that the later
+mix operation overwrites with mixed F16. Exact alias is permitted only after
+the down reads on the same ordered stream; partial overlap is refused. Exact
+input/next-injection alias also retains its existing ordering. The shared stage
+owner must still report the matching normalized half publication before use.
+No lock, allocation, new worker, cross-request retained state or synchronization
+is introduced. The qualified model envelope is ordinary C1 PP2048;
+decode, MTP, batch, MTP-stage tracing, steering and unsupported shapes keep the native
+materialized route. These numerical kernels preserve original F32 roundings.
+R220/R221 use an internal diagnostic selector. The prepared normal shared
+caller instead uses the C17 qualified-target policy, with no environment read
+or additional session state. R224 qualifies that normal caller with actual
+model launches, exact native output IDs and PP/AR guards; the normal build is
+now selected for this envelope.
+The source/caller audit retains both normalized-value consumers and the gated
+MTP diagnostic reader. Activation observation receives the original block or
+residual and never reads the omitted normalized buffer.
+
 The shared C17 state/cache/store owner accepts model-supplied component
 descriptors through `lie/state.h`. It owns immutable host state, capture/restore
 admission, identity/scope keys and the bounded SSD worker. Family codecs own
@@ -228,8 +308,8 @@ refuses before sequence creation. See the [request contract](ABI.md).
 
 Idle live-session retention is **enabled by default** and consumes the same
 bounded device slots as active requests. HTTP and `synapse-lie-bench --suite
-core` use the same implementation. Serialized host-RAM snapshots are disabled
-by default; `--kv-cache-ram-mb N` enables an independent per-process store.
+core` use the same implementation. Serialized host-RAM snapshots default to automatic, lazy sizing;
+`--kv-cache-ram-mb N` overrides the budget and zero disables this store.
 `--kv-live-session-cache off` is required for a true cold-session comparison.
 The normal per-sequence KV/recurrent working state is still required while a
 request is active.
@@ -494,15 +574,15 @@ geometry, token/ngram history and positions are validated before GPU upload.
 Successful restore commits predictor/trunk positions and hidden-base together,
 resets per-request statistics, and preserves the destination sampler/RNG.
 
-Serialized RAM snapshots are opt-in and default to a zero-byte budget. Live
+Serialized RAM snapshots default to automatic sizing, described below. Live
 device sessions remain enabled independently. SSD is opt-in; identity pins descriptors from
 the **actual readers used by the admitted model**, then hashes target and predictor
 files in order with draft limit, concurrency and provider arithmetic policy.
 Pathname replacement cannot bind a different metadata reader to SSD.
 Preload/postload stat witnesses reject file replacement or modification during
 loading; immutable-file checks continue through SSD hashing. No weight hashing
-occurs in RAM-only mode. A model without complete MTP state must explicitly disable caches;
-otherwise the core refuses readiness. Original-weight cache continuation and
+occurs in RAM-only mode. Without complete MTP state, automatic RAM retention
+reports `unsupported-state`; an explicit RAM/SSD request still refuses readiness. Original-weight cache continuation and
 GPU numerical behavior remain unqualified. Combined image state now follows
 the prepared scope/MRoPE binding described below.
 
@@ -591,8 +671,8 @@ Supporting several models does not authorize sharing checkpoints between
 different weights, tokenizers, positional configurations or incompatible
 representations. Validate identity and layout before any device mutation;
 unsupported model payloads may remain opaque for offline copying but cannot be
-restored. Live device sessions stay enabled by default; serialized RAM
-snapshots and SSD stay explicit opt-in.
+restored. Live device sessions stay enabled by default; serialized RAM snapshots
+use automatic sizing and SSD stays explicit opt-in.
 
 Before extending live KVC integration, preserve these boundaries in model
 selection, identity binding and auxiliary-history capture. Qualification of a
@@ -602,6 +682,50 @@ independent cold-versus-restored logits/tokens on each supported device path.
 Synthetic layout fixtures can validate the generic boundary but do not establish
 inference support for another family. No second-family live KVC support is
 claimed by the current Qwen implementation.
+
+## Automatic RAM budget (October21)
+
+The shared C17 core defaults to `LIE_CACHE_RAM_AUTO`. Bench and server accept
+`--kv-cache-ram-mb auto`; YAML uses `kv_cache.ram_mb: auto`. Explicit integer
+MiB remains an override; zero disables serialized snapshots without disabling
+resident device sessions. No fixed4GiB host-cache default remains.
+
+The provider supplies the complete state layout before capture. The largest
+observed complete state includes token history, recurrent layers and admitted
+predictor/vision/steering components, plus retained text metadata. Desired
+retention is three such states per admitted device session: prompt, completed
+history and transfer workspace. This is a policy target, not an allocation or
+an eager copy for every token of configured capacity. It grows as actual
+frontiers grow; original chunk scheduling and cache identity remain unchanged.
+
+Effective payload budget is bounded by observed host `MemAvailable` plus
+reclaimable owned retention, minus the existing2GiB staging reserve. Standard
+Linux cgroup-v2 finite `memory.max` ancestors further bound it using
+`memory.current`, owned retention credit and `min(2GiB, limit/10)` headroom.
+Existing excess usage is subtracted before granting credit. Unknown memory,
+unreadable/ambiguous cgroups or unsupported layouts admit no automatic
+retention. The standard `/sys/fs/cgroup` mount is required. This observation
+is not an atomic system-wide memory reservation: other allocations can race,
+allocator overhead/RSS and independent SSD staging remain separate.
+
+The synchronous core owner refreshes on lookup/capture/insert, evicts optional
+entries under pressure and allocates lazily. Payload plus capture/expansion
+workspace uses the effective budget; the existing index is separately bounded
+to16MiB. An unknown budget skips retention, not inference. A provider lacking
+complete state reports `unsupported-state` in automatic mode; explicit RAM or
+SSD still fails closed. A provider read/write failure continues to poison the
+request/core rather than becoming an ordinary cache miss.
+
+`lie_prefix_cache_info` appends requested/desired bytes, largest complete-state
+bytes, observed frontier, context capacity and budget status. HTTP telemetry
+and core bench samples publish them; `budget_mode=auto` and a null requested
+numeric budget distinguish automatic policy from manual0/off. Existing
+cache0 historical measurements retain their counts and timing definitions.
+CPU fixtures cover grow/shrink/unknown/unsupported and exact restored token
+streams. Separately, [original-Qwen R131/R132](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/AUTO-RAM-CACHE.md) qualify C1 AR/MTP full and partial prefix hits through8K
+with262273 capacity, actual dynamic budgets, exact output witnesses and
+reported PP/TG/whole-job latency. This does not qualify actual256K, vision,
+multi-session or GLM complete state, and is not a numerical-kernel speed gain.
 
 ## Implemented RAM contract
 
@@ -665,7 +789,8 @@ through 128K and C8. CPU results remain NOT-INFERENCE.
 The C17 store and raw-v1/compressed-v2 component codecs are implemented in the shared core.
 Enable with `--prefix-ssd-dir ABSOLUTE-DIRECTORY`, `--prefix-ssd-quota-mib N`
 and `--prefix-ssd-staging-mib N`, supported by server and `--suite core`.
-Serialized RAM snapshots remain independently configurable and default off.
+Serialized RAM snapshots remain independently configurable and now default to
+automatic sizing; explicit zero keeps them off.
 Live device sessions remain enabled unless explicitly disabled. There is no
 implicit disk spill.
 
@@ -931,6 +1056,38 @@ retains the sidecar and owner for checked retry. The two joined projections
 borrow that sidecar only for decode; original F32 rates and prefill retain
 their own typed views. No State or reactive ownership changes.
 
+## Optional initial sampling anchors — November 15, 2026
+
+R1180 separates callback counts from stored-record budgets: selected traces and
+initial anchors may observe up to16777216 callbacks after rebuild, while trace
+record, byte and scratch limits remain unchanged. The explicit bounded selected
+opener copies its immutable budget into the private writer and policy sidecar.
+Readers check that recorded budget; they do not upgrade historical4194304-event
+captures. No RNG, history, KV/session, checkpoint or state ABI is changed.
+[HOST qualification and remaining HTTP/model limits](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
+The separate bounded first-target offline reader binds complete trace data to
+exact physical inputs and caller-expected RAM frontiers. It owns private copied
+row/history/RNG evidence, not a model/session/cache object. Comparing cold,
+partial-RAM and exact-repeat rows does not mutate state or qualify a cache fix.
+No serialized KV representation, restore path or native state ABI is changed.
+[HOST data/client controls and remaining GPU gate](../development/validation/mini-initial-target-data-review-r1134-2026-11-15.json).
+
+The initial-target diagnostic records actual first-observed target RNG words,
+configured seed, position and raw-bit fingerprints in an exclusive private
+sidecar. It never consumes RNG or changes sampler/history/KV state. This is not
+serialized request state, an exact-session resume mechanism or a way to recover
+an unrecorded random-device word from a historical request. It records no full
+logit/history arrays or complete entropy timeline. A usable initial anchor needs
+independent physical-prompt/job/condition and final producer/inventory binding.
+
+The server installs the composed observer before admitted jobs, retains both
+writer contexts through owner shutdown/join and closes the wrapper before its
+forwarded trace. A retained owner failure retains the contexts until process
+exit. Default-off HOST lifetime/HTTP qualification does not establish actual
+original-model equivalence, numerical state reproduction or a quality fix.
+[Explicit scope and source binding](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## Native state diagnostics and optional reports — October 15, 2026
 
 The native state qualification records bounded `first_frontier` top-logit
@@ -988,6 +1145,45 @@ original three resets, without adding other clears or stream waits. This is
 borrowed host policy, not final model/scratch/graph allocation ownership or a
 persistent codec change. CPU/sanitizer checks pass; numerical/model GPU checks
 remain pending. Reactive cancellation/output loans retain their current owner.
+
+### Deferred MoE-to-next-injection handoff — October 21, 2026
+
+`lie_qwen_hc_deferred_inject_ticket` describes an already enqueued injection
+for the adjacent attention mixer. It is separate from the materialized-norm
+ticket: the consumer still reads the F32 residual and deferred scales, and
+must not substitute the existing F16 projection copy. Its identity includes
+residual, gamma, scales, row count, injection weights and partial-output buffer.
+Publication first clears the old identity. A take consumes the ticket on both
+match and mismatch. The ticket is local to one forward, never session, cache,
+snapshot or graph-persistent state. It neither owns nor frees device memory.
+
+The candidate producer requires ordinary AR prefill with exactly 2048 rows,
+an adjacent layer inside the current forward, no next-layer PLE modification,
+no FFN steering and the existing raw F16 down/up plus F32 injection route.
+MTP, speculative verification, batched execution and unsupported rows retain
+their existing callers. The consumer additionally checks the deferred norm
+identity, three-part injection and the existing deferred epilogue route. On a
+match it skips only the separately enqueued injection; down/up projections
+and their state transitions are preserved. Cancellation or an early return
+destroys the local ticket with the forward.
+
+`lie_qwen_hc_moe_next_binding` holds eleven borrowed device spans. Shape,
+capacity, alignment and overflow checks precede enqueue. Overlap is rejected
+except for the exact current/next injection-buffer alias: the kernel consumes
+each row's old partials before replacing that same row. A rejected binding
+permits the original producer. An accepted enqueue does not permit replay on
+an already mutated residual; the caller retains its HIP/stream error checks.
+
+The shared half-MoE body preserves the original F32 residual/scales, F16
+projection output and both distinct F32 normalization rounding orders. R197
+qualifies complete component outputs and graph continuations; R198 checks the
+actual C17 identity/binding gates under ASan/UBSan and binds the same kernel
+body to the shared bench/server executor. R199 verifies model launches and
+R200 confirms matched prefill benefit. R201/R202 select this handoff automatically
+for optimized gfx1151 ordinary2048-row prefill: the same qualified module,
+normal-default launch proof and exact outputs through8K. The internal
+`LIE_DIAG_HC_MOE_NEXT=0` override retains a native diagnostic control. Other
+targets/phases/row counts keep native callers; no MTP or HTTP quality claim.
 
 ## Attention/indexer extraction candidate views — October 16, 2026
 
@@ -1283,3 +1479,41 @@ to contain recurrent/KV tensors. Replay is chunked through the device owner,
 including normal asynchronous preparation and cancellation. Capture is before
 decode; no tensor-only rewind of Qwen hybrid state is assumed. See the
 [original DS4 bench contract](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
+
+## Private service-aware row requests (October 22)
+
+Qualification-only per-ticket expansion resets on slot/generation reuse. The
+reader chooses queued priority/generation before comparing its global issued
+batch count with the selected request's limit. Only an eligible slow completed
+batch with remaining unissued work may expand the exact work shape; a failed
+clock sample cannot trigger expansion. A completed batch returns one issued
+credit exactly once. Cancellation drops unissued rows without inventing credit
+returns and cannot publish completion until issued output writes retire.
+Already-issued reads are not preempted by demand. No API caller overlaps
+exclusive close; failed joins retain the owner for an explicit close retry.
+This private CPU-qualified state machine has no production-default or measured
+performance admission yet.
+
+R226 additionally verifies this private state machine through512original-model
+jobs: all64large completions per candidate process return issued credits to0,
+no clock error, and two external process/group/KFD scans pass after checked
+retirement. Numerical/output/state gates pass, but the mixed service-credit
+performance result is not admitted. The ordinary32-reader product is unchanged.
+
+## Private per-request encoded-row retention (October 23)
+
+A qualified private submit copies its publication limit into the same retained
+reader request before worker dispatch. A different submit cannot alter that
+limit. Cache lookup remains valid above the bound;only missed-row publication
+changes. Normal untagged requests retain native publication. The original
+FREE/READING/FINALIZING/READY and staging states/transitions are unchanged.
+Cancellation still retires actual issued writes before collection;stage release
+detaches its output borrow while independently owned storage drains. No global
+live-policy setter or additional thread/lock is introduced. R273connects the
+private shared C17model owner: policy is configured once before any sequence,
+ticket or reader submission; accepted requests copy their scoped hint.
+Lookahead inherits copied scope,chooses at its own frontier and refuses scope
+mismatch on promotion without losing the hint. A later sequence registration
+cannot rewrite issued work;new non-C1work falls back. The minimum distinct-row
+guard uses the existing dedup plan. Source/CPU/static client qualification does
+not establish GPUperformance,concurrent-model acceptance or normal admission.

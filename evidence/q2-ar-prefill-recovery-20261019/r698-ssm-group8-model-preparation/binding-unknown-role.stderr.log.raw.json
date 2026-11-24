@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-unknown-role.stderr.log",
+  "sha256": "a6f8bbe3622110df5310d474013a8bad8919280321d103e8bb0381d19facc14e",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:10 (message):\n  Unknown SSM group8 object role\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:6 (lie_qwen_ssm_group8_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

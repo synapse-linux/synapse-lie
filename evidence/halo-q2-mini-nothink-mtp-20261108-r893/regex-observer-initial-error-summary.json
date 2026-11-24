@@ -1,0 +1,14 @@
+{
+  "schema": "lie.read-only-observer-error.v1",
+  "actual_exit_code": 1,
+  "error_category": "generated_source_SyntaxError",
+  "failed_record_sha256": "407c08bc08107bc84acd7d74217e11d0a18378473e21640db0e5025d9592cac8",
+  "source_sha256": "b50f8747b3a6d8379a74f88f48e15866f13dfa5293c0a62ed91b6d6d2e082df8",
+  "sent_source_sha256": "b76750e8e568270f7225d610ba0e6260ce345708bf42c505a9b9a6eb4ef02a3b",
+  "remote_program_executed": false,
+  "new_task_or_model_request": false,
+  "original_harness_or_server_modified": false,
+  "raw_stderr_retained_privately": true,
+  "corrected_observer": "inspect-regex-warning-and-request-log-retry.py",
+  "corrected_audit_sha256": "606edfa60ecf7b115499b54c02751d302a1332707ee9f942694360b1063f4164"
+}

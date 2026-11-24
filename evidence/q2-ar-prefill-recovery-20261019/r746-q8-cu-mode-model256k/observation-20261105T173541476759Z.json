@@ -1,0 +1,72 @@
+{
+  "observed_at": "20261105T173541476759Z",
+  "actual_exit_code": 0,
+  "stdout": "{\"admission\": {\"at\": \"2026-11-05T17:26:55.044432+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 260333, \"supervisor_start_ticks\": 130077534}, \"progress\": [{\"event\": \"admitted\", \"label\": \"lie-q8-cu-mode-model256k-20261105-r746\", \"plan_sha256\": \"ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-262144\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-262144\", \"event\": \"case_complete\", \"index\": 1}], \"release_exists\": false, \"supervisor_actual_start_ticks\": 130077534, \"supervisor_identity_matches\": true, \"completed_profile_proofs\": [{\"case\": \"profile-control-262144\", \"depth\": 262144, \"candidate\": false, \"actual_prefill_chunks\": 128, \"target_calls\": 48, \"actual_CU_mode_calls\": 0, \"reached_shape_calls\": {\"16384\": 36, \"13312\": 12}}, {\"case\": \"profile-candidate-262144\", \"depth\": 262144, \"candidate\": true, \"actual_prefill_chunks\": 128, \"target_calls\": 48, \"actual_CU_mode_calls\": 48, \"reached_shape_calls\": {\"16384\": 36, \"13312\": 12}}], \"KFD_PIDs\": [\"260530\"]}\n",
+  "stderr": "",
+  "workload_started_or_restarted": false,
+  "read_only": true,
+  "observed": {
+    "admission": {
+      "at": "2026-11-05T17:26:55.044432+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 260333,
+      "supervisor_start_ticks": 130077534
+    },
+    "progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q8-cu-mode-model256k-20261105-r746",
+        "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139"
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ],
+    "release_exists": false,
+    "supervisor_actual_start_ticks": 130077534,
+    "supervisor_identity_matches": true,
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "KFD_PIDs": [
+      "260530"
+    ]
+  }
+}

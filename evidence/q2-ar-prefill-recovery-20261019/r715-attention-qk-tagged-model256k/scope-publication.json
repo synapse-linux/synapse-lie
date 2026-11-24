@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "report_sha256": "7161bd331ea7dc0b6684089fa52f00b01931a77e9e112966cff5952893de0e9a",
+  "validation_sha256": "822924d840b0ee9f9fd5f5daea04e445e223d7bc38fa2daa54c246822d376114",
+  "admission_record_sha256": "b736fc3bab4bcb892e925f7f9738188084cce9954dc1fbd20cc13c01bb1ecff0",
+  "completed_model_result": false
+}

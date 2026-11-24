@@ -1,0 +1,243 @@
+{
+  "schema": "synapse-lie.qwen-row-io-promotion.v1",
+  "passed": true,
+  "automatic_default": true,
+  "policy": "Cold-open BF16/160 table DIRECT_AUTO -> BUFFERED on verified gfx1151; retain explicit I/O selections and other targets/formats/shapes",
+  "shared_owner": "C17 lie_qwen_ngram_reader_io, called by NgramTable owner used by both bench/server",
+  "row_reader_ABI_unchanged": true,
+  "phase_resource_numerical_ownership_unchanged": true,
+  "build": {
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-io-product-r136/synapse-lie-bench",
+    "binary_sha256": "53b5dae25916f2ee0644ba20d700cf1c58c4225b7ef7664b2fc74492d9741bbb",
+    "parent_binary_sha256": "8ed7cc1192ec393e3cf305641ddcfbb4b2e118f490a83002854240850dcdc574",
+    "hip_fatbin_sha256": "13309161e5775bbec634fce58971eb4c0cd3d4ebc5418db6f40ccf9e7b2e5911",
+    "host_only": true,
+    "hip_fatbin_identical": true,
+    "observer_arms": {
+      "product": {
+        "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-io-product-r136/observed-product",
+        "binary_sha256": "e63f1b3fc51ff4cc563af312b3dcfcb5fb23a00e8b6425e41868ad2a3c44d733"
+      },
+      "control": {
+        "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-io-product-r136/observed-control",
+        "binary_sha256": "2f8def176c955ef40acb7c40beb0bd9634088179e1966a10a456ab8129c2b886"
+      }
+    },
+    "observer_does_not_mutate_options": true,
+    "archive_audit": {
+      "passed": true,
+      "archive_changes": {
+        "libgufo_core.a": {
+          "member_count": 113,
+          "changed_members": [
+            "qwen_ngram.c.o"
+          ]
+        },
+        "libgufo_qwen38_flash_next.a": {
+          "member_count": 43,
+          "changed_members": [
+            "ngram.cpp.o"
+          ]
+        }
+      },
+      "all_retained_inputs_unchanged": true,
+      "input_bindings": 79,
+      "source_bindings": 6,
+      "hip_fatbin_identical": true,
+      "only_two_host_objects_replaced": true
+    },
+    "owning_TU_CMake_selection_verified": true
+  },
+  "qualification": {
+    "plan_sha256": "8ceb591b400ccfd497881c4c19da984d8673cef72d390f51614bf4d2bb530898",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 71,
+      "strong_sha256": "58120554d3560d7b9364057bf7f6b2122dcab1ba8ca949456a22efd65d8334fc",
+      "release_sha256": "686a66d401672d1fd9a41b94eba11e1b8894aa7dee0eba27ea37c2d3ee1d9942",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "normal_ASan_UBSan_test_executions": 12,
+    "checker_negative_controls": 15,
+    "offline_replay_identical": true,
+    "model_jobs": 24,
+    "all_output_IDs_identical": true,
+    "auto_RAM_no_budget_argument": true,
+    "points": [
+      {
+        "context": 2048,
+        "control_PP": 1629.2993017483107,
+        "product_PP": 1658.6015459033772,
+        "PP_delta_pct": 1.7984568043222016,
+        "control_AR": 28.07193946757599,
+        "product_AR": 28.06351533559369,
+        "AR_delta_pct": -0.03000908431008975,
+        "control_PP_samples": [
+          1632.1853029920617,
+          1626.4234884433454
+        ],
+        "product_PP_samples": [
+          1658.6477956778126,
+          1658.5552987081294
+        ]
+      },
+      {
+        "context": 4096,
+        "control_PP": 1538.7316834297885,
+        "product_PP": 1564.6110019033727,
+        "PP_delta_pct": 1.6818603758063766,
+        "control_AR": 28.066795362432494,
+        "product_AR": 28.070179033549245,
+        "AR_delta_pct": 0.012055780052744325,
+        "control_PP_samples": [
+          1540.0235239796432,
+          1537.442008370585
+        ],
+        "product_PP_samples": [
+          1566.9554149784017,
+          1562.2735935734765
+        ]
+      },
+      {
+        "context": 6144,
+        "control_PP": 1491.5548515707976,
+        "product_PP": 1536.2174527325974,
+        "PP_delta_pct": 2.994365317156422,
+        "control_AR": 28.078531668117865,
+        "product_AR": 28.078839075107332,
+        "AR_delta_pct": 0.00109481148480306,
+        "control_PP_samples": [
+          1515.3595968227153,
+          1468.4864356126639
+        ],
+        "product_PP_samples": [
+          1536.084920150683,
+          1536.350008186165
+        ]
+      },
+      {
+        "context": 8192,
+        "control_PP": 1480.7984096560574,
+        "product_PP": 1519.574567854232,
+        "PP_delta_pct": 2.618598044495557,
+        "control_AR": 28.063865761497006,
+        "product_AR": 28.05733893530488,
+        "AR_delta_pct": -0.02325704608051593,
+        "control_PP_samples": [
+          1467.083679949463,
+          1494.7719777132213
+        ],
+        "product_PP_samples": [
+          1520.4652514385962,
+          1518.6849271780122
+        ]
+      }
+    ],
+    "MTP_cold_hot": [
+      {
+        "case": "mtp-control-a",
+        "contract": "mtp",
+        "arm": "control",
+        "measurements": [
+          {
+            "context": 8192,
+            "new_tokens": 8192,
+            "cached_tokens": 0,
+            "prefill_ns": 5461846294,
+            "decode_ns": 3525116958,
+            "PP": 1499.8591243768897,
+            "TG": 36.31085195897208
+          },
+          {
+            "context": 8192,
+            "new_tokens": 0,
+            "cached_tokens": 8192,
+            "prefill_ns": 0,
+            "decode_ns": 3515894628,
+            "PP": null,
+            "TG": 36.40609675290872
+          }
+        ]
+      },
+      {
+        "case": "mtp-product-a",
+        "contract": "mtp",
+        "arm": "product",
+        "measurements": [
+          {
+            "context": 8192,
+            "new_tokens": 8192,
+            "cached_tokens": 0,
+            "prefill_ns": 5426862683,
+            "decode_ns": 3526740970,
+            "PP": 1509.5277840108195,
+            "TG": 36.29413134926096
+          },
+          {
+            "context": 8192,
+            "new_tokens": 0,
+            "cached_tokens": 8192,
+            "prefill_ns": 0,
+            "decode_ns": 3517081830,
+            "PP": null,
+            "TG": 36.39380776079356
+          }
+        ]
+      }
+    ],
+    "MTP_performance_claim": false,
+    "performance_contexts": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "context_capacity": 262273,
+    "chunk": 2048,
+    "TG": 128,
+    "physical_inputs": "same retained original corpus",
+    "live_session_cache": false,
+    "SSD": false,
+    "excluded_samples": 0,
+    "profiled": false
+  },
+  "limits": [
+    "No256K, concurrency, other-device or new Terminal Bench performance/quality qualification",
+    "OS file page cache is outside owned row/KV allocation budgets; no flush, preload or cold-storage claim",
+    "R1366K and8K aggregates include slow control samples; report full arrays and earlierR134buffered tail",
+    "No claim that all readiness tails or underlying filesystem/scheduler cause are solved",
+    "MTP is a cold/hot functional guard, not a new optimization or throughput qualification"
+  ],
+  "source_sha256": {
+    "include/lie/qwen_ngram.h": "e21e3267497ab048c3f077d4c250d70455d77b5500375045927b1fdbd854abb0",
+    "src/models/qwen_ngram.c": "c2823b336f5420a63b0f68065069d7c9e7b355be4e7d20e29d1048a281690885",
+    "adapters/gufo_ngram.hpp": "c63dbceab594024561eee8c94d5351a53b0412ec9a7aede82b9c85bb908e8071",
+    "cmake/gufo-runtime/CMakeLists.txt": "772f58e1c1eb42a4487bcb13972198fb8c342d0d0c9ee0c76d43e4cb0296a299",
+    "tests/test_qwen_ngram_io.c": "b77448ac33e57948e7da65d2d51fb09c07df48ab8fb022d209008a566bd31d4d",
+    "CMakeLists.txt": "efdca90d25c97a75d76fbaa302d383bbf31c4af3c796bcddcfb436960822cec5"
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r136-row-io-product",
+  "future_grant": false,
+  "quality_assessed": false,
+  "final_audit": {
+    "passed": true,
+    "model_jobs": 24,
+    "artifact_hashes_verified": 71,
+    "thermal_peaks_mc": {
+      "amdgpu/temp1_input": 81000,
+      "k10temp/temp1_input": 82375
+    },
+    "min_memory_available_kib": 63451772,
+    "frozen_review_exit": 0,
+    "offline_replay_identical": true,
+    "archive_and_source_audit": true,
+    "normal_ASan_UBSan_passed": true,
+    "cmake_owner_target_selected": true,
+    "strong_sha256": "58120554d3560d7b9364057bf7f6b2122dcab1ba8ca949456a22efd65d8334fc",
+    "release_sha256": "686a66d401672d1fd9a41b94eba11e1b8894aa7dee0eba27ea37c2d3ee1d9942",
+    "external_two_scan_passed": true,
+    "no_live_owned_GPU_work": true
+  }
+}

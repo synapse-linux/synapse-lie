@@ -1,0 +1,19 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 71712,
+      "sha256": "499d928969d8c74f6b808bc748d421d97f488b18175b885c24e66a8fedb1b8c3"
+    },
+    "parent": {
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.q8-subwave-pairs-component.v1",
+  "staged_sha256": {}
+}

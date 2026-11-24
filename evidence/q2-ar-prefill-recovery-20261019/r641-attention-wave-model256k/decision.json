@@ -1,0 +1,15 @@
+{
+  "normal_default_changed": false,
+  "candidate_selected": false,
+  "candidate_scope": "private late-V wave-owned K staging only",
+  "minimum_gain_floor": null,
+  "context_cutoff_fitted": false,
+  "AR_causal_gain_claimed": false,
+  "complete_ABBA_assessed": true,
+  "assessment": "Keep this wave-owned K staging candidate private and OFF. Complete 2K-256K ABBA PP is 1389.362113 to 1389.186598 tok/s (-0.012633%); AB -0.054863%, BA +0.029651%. The existing late-V eligible interval is also negative (-0.020709%) with opposing order signs. Numerical, actual launch/residency, physical-prefix/full-output, hash, closure and exact replay gates pass, but no positive model benefit is established in the declared envelope. All56 positive context means and27 two-order positive cells are retained; early native-path changes cannot be attributed to the private kernel. This is not a minimum-gain rejection. Prior R639 component positives and negative controls remain valid in their original scope. AR +0.009403% is unchanged-dispatch guard variation, not an isolated improvement.",
+  "next_action": "Use the closed current R641 stage table for the next substantial operator/operand-reuse specialization, bound to its actual source format, shape, caller and priced instruction/byte budget. Do not repeat this unchanged full-model variant or fit a context cutoff from the winning cells. Retain native R627 and keep MTP paused.",
+  "full_curve_positive_means": 56,
+  "full_curve_positive_both_orders": 27,
+  "late_interval_positive_both_orders": 19,
+  "task_quality_assessed": false
+}

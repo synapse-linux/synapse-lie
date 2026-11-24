@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/tmp/lie-r793-reference-bckb3gsn/reference-normal"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\":true,\"GPU_used\":false,\"model_inference\":false,\"fixtures\":45,\"full_FP64_output_rows_checked\":92955,\"rejected_defects\":243,\"GPU_parent_bit_parity_qualified\":false}\n",
+  "stderr": ""
+}

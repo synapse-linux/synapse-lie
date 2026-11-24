@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "method_prepared": true, "control_binary_sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4", "candidate_binary_sha256": "be8402bb348ce016494a765a4c3269476310a727d9c663e1fe8a3e68eb4e6896", "numerical_or_benchmark_change": false, "staged_files": 14, "physical_frontiers": 128, "full_output_streams": 768}

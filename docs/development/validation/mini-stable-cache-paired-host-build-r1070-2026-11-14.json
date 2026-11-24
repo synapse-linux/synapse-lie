@@ -1,0 +1,77 @@
+{
+  "schema": "synapse-lie.stable-cache-paired-C17-HOST-links.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "HOST C17 build/link/no-model loader qualification; NOT-INFERENCE",
+  "source_commit": "55190340d8b46977a7801f485dd2dfb3d4fb70e1",
+  "C17_core_coherent": true,
+  "control_and_candidate_same_current_private_job_layout": true,
+  "control_reserved_frontier_field_unused": true,
+  "only_changed_core_archive_members": [
+    "core_cache.c.o",
+    "core_preparation.c.o",
+    "core_prefill_execute.c.o"
+  ],
+  "outputs": {
+    "control": {
+      "binary_sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+      "binary_bytes": 56937040,
+      "core_archive_sha256": "64e98cb4cb347b88051b8eedcbad43695f7b9c2fa3bf29143b71c434b0b1b20c",
+      "map_sha256": "f1cd8346f514dc40c5512f6b6c03824e077592dbc6b2f0a2fa3a69d7f58ba8e2",
+      "old_embedded_sampling_members_loaded": []
+    },
+    "candidate": {
+      "binary_sha256": "2eae7a75caaf2bacfb3c6f566c697414855fd8dc10392b349b875e85300cb6ff",
+      "binary_bytes": 56937240,
+      "core_archive_sha256": "8e87d909874074e28b049410d619736e9203762b7452481b60134e5fb031287a",
+      "map_sha256": "21a6aff1a822fc5f66ef9523f592e4a52337e2279536871de4bd47f95bb854d7",
+      "old_embedded_sampling_members_loaded": []
+    }
+  },
+  "same_pinned_provider_and_GPU_archives": true,
+  "retained_archive_sha256": {
+    "evidence/mini-live-profile-match-20261113-r1044/linked/liblie_gufo.a": "d91d92a0420b7420be93ad27247b725e14a5a4072e183c6817aeeff515a4ae10",
+    "evidence/mini-live-profile-match-20261113-r1044/linked/libgufo_qwen38_flash_next.a": "b38c81756c82ded2ccd17c26ebe29fb71b29ddc113d53a4cc81afdf7d309a4b5",
+    "evidence/mini-live-provider-preparation-20261113-r1043/target-host-inputs/archives/libgufo_qwen38_flash_next_mmq.a": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608",
+    "evidence/mini-live-provider-preparation-20261113-r1043/target-host-inputs/archives/libgufo_core.a": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654",
+    "evidence/mini-live-profile-match-20261113-r1044/linked/liblie_vision_image_decode.a": "e8eed8da4ef7e68ad3209f06d01bbc529d6f14769f49a34c963cd4daabffddaf",
+    "evidence/mini-live-provider-preparation-20261113-r1043/target-host-inputs/archives/liblie_qwen_matrix.a": "5e876091e673764ce11a6589dde81f99e2ab4fa613e67d7fd9a425b222a09f5b"
+  },
+  "C17_archives_rebuilt_count": 58,
+  "HIP_or_CXX_numerical_objects_recompiled": false,
+  "C17_sampler_math_sources_unchanged": true,
+  "masked_HOST_build_info_and_help_and_loader_list_passed": true,
+  "new_model_forward": false,
+  "new_GPU_work": false,
+  "target_contact": false,
+  "actual_target_runtime_qualified": false,
+  "original_weight_state_qualified": false,
+  "performance_qualified": false,
+  "does_not_change_active_Mini_server": true,
+  "future_grant": false,
+  "failures_preserved": [
+    "Initial configure could not find yaml pkg-config; no installation followed.",
+    "One retry driver was absent after an incorrect SDK subdirectory lookup; actual exit2 retained.",
+    "The complete C17 HTTP/core build succeeded, then the tokenizer archive was absent; missing C17 owner targets were built and links resumed."
+  ],
+  "existing_dependency_reuse": "Already qualified target libyaml SDK and pkg-config metadata only; no new install.",
+  "limits": [
+    "Both new real-provider binaries have only masked HOST no-model checks. Original-weight cache/state, target runtime and serving performance remain pending.",
+    "The numerical comparison must wait for the actual R1069 original-Mini release. No concurrent .157 scope is staged."
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/mini-stable-cache-build-20261114-r1070/build.py": "aacdf4b587cbf3e5a196daae0452f055ed33dcb431c458293e78c4bbcb90ba75",
+    "evidence/mini-stable-cache-build-20261114-r1070/thermal/result.json": "c7df80d10f037a7ca684d6b398a81f54536e64f6ea447669778028b92cb03d94",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt2/thermal/result.json": "c97206e8baa7ea06423915760ab3fb5a73c0c082d05946956b39ac1899270a5b",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/build.py": "20902d08af18938319580b1aa4dbbcae8cf24e48fa5cff2d1655dbda3342ef7f",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/resume.py": "606980fa6b0eaab8547519c8f8ff83e79d314fa30836e53be9be7c7fd9494d59",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/commands-before-resume.json": "dcecbee6d9e606ec084d33c44c4d5f87f452d219e861871be8eaff5040e63b3f",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/commands.json": "caf9cf199169eedcf4a53053fcf20ab247f491a16afc0ed16b9522940c58e2f9",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/result.json": "2a711c0e691acbe1a52f2ab2c6e6ec2796e2e2371c3b2152391801f9baa517a5",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/thermal/result.json": "dc47f66ced7930264a66379fc56768145625acd8e413b87e5ccb8713a517f881",
+    "evidence/mini-stable-cache-build-20261114-r1070/attempt3/resume-thermal/result.json": "beba4bec428abaebd7c42185594e00c9df27116d931691dd4575e050515d3b3f",
+    "evidence/mini-stable-cache-build-20261114-r1070/host-loader-check.py": "33b28e6234d45d5062d3fc353b57d859c7da8b021c12e8b62a8f36d4d2622997",
+    "evidence/mini-stable-cache-build-20261114-r1070/HOST-loader-result.json": "a4390ce0f72b119572da31046d8b2dcae34457ac0821facb11d60856228a168f",
+    "evidence/mini-stable-cache-build-20261114-r1070/HOST-loader-thermal/result.json": "56a2e7cbe135eac97466a2a6d85d1e13e51af1e1ff47f549c85c2044bf0f8cfd"
+  }
+}

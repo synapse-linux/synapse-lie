@@ -1,0 +1,205 @@
+{
+  "schema": "synapse-lie.current-DRY-sampling-review-local-qualification.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "passed": true,
+  "classification": "OFFLINE-REVIEW-QUALIFICATION-NOT-CURRENT-MODEL-OR-GENERATION-QUALITY",
+  "reference_source_sha256": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+  "reference_library_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+  "original_DRY_pin": "f2918cabbffe8abf8e2a90c1c089085fa116c2cf",
+  "original_Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reviewer_sha256": "b6e7f2c3d494d1876eaafd40515af6b4279001cccdfd265205f3cd40a11b87a9",
+  "qualification_source_sha256": "9b7ee69877553954b58d4ee6258f6b3e04d60ba0844308e0bef851903debe163",
+  "exact_reference_prefix_definitions_reused_without_running_historical_driver": true,
+  "current_C17_source_binding_reused": "R978 reference library, source-identical to retained R924 for the tested sampling/DRY math",
+  "synthetic_scenarios": [
+    {
+      "counts": {
+        "rows": 3,
+        "DRY_adjusted_rows": 0,
+        "FP64_rows_equal": 3,
+        "proposals": 1,
+        "verifications": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "ordinary_draws": 1
+      },
+      "capture_sha256": "b11a6d5b053d6cd6d6ce6dc696fadaf7ce09824ebba7fe83fa0150d269288bed",
+      "maximum_law_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "counts": {
+        "rows": 3,
+        "DRY_adjusted_rows": 0,
+        "FP64_rows_equal": 3,
+        "proposals": 1,
+        "verifications": 1,
+        "accepted": 0,
+        "rejected": 1,
+        "ordinary_draws": 1
+      },
+      "capture_sha256": "293a63298aa1078e4a6ef4b1142781a654cce7a41cf936b26071046ff559aad3",
+      "maximum_law_abs_error": 2.7755575615628914e-17
+    },
+    {
+      "counts": {
+        "rows": 3,
+        "DRY_adjusted_rows": 3,
+        "FP64_rows_equal": 3,
+        "proposals": 1,
+        "verifications": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "ordinary_draws": 1
+      },
+      "capture_sha256": "58631fa71e8b737ab4685f5742669b92f3dcfaed8c79089d73ae5c0a8df60d81",
+      "maximum_law_abs_error": 2.7755575615628914e-17
+    },
+    {
+      "counts": {
+        "rows": 3,
+        "DRY_adjusted_rows": 3,
+        "FP64_rows_equal": 3,
+        "proposals": 1,
+        "verifications": 1,
+        "accepted": 0,
+        "rejected": 1,
+        "ordinary_draws": 1
+      },
+      "capture_sha256": "7b32d290a4e0525352b2537a942b422289493938b29f80a5bb60f7f669a4ffc0",
+      "maximum_law_abs_error": 2.7755575615628914e-17
+    }
+  ],
+  "deliberately_changed_controls": [
+    {
+      "control": "declared-dry",
+      "refused": true,
+      "category": "captured-controls-mismatch"
+    },
+    {
+      "control": "decision",
+      "refused": true,
+      "category": "verification-decision-residual-or-RNG-mismatch"
+    },
+    {
+      "control": "RNG",
+      "refused": true,
+      "category": "verification-decision-residual-or-RNG-mismatch"
+    },
+    {
+      "control": "proposal-mass",
+      "refused": true,
+      "category": "proposal-mass-token-or-RNG-mismatch"
+    },
+    {
+      "control": "history-join",
+      "refused": true,
+      "category": "physical-prefix-history-mismatch"
+    },
+    {
+      "control": "blob-hash",
+      "refused": true,
+      "category": "blob-integrity"
+    },
+    {
+      "control": "missing-proposal",
+      "refused": true,
+      "category": "verification-without-proposal"
+    },
+    {
+      "control": "incomplete",
+      "refused": true,
+      "category": "capture-validity-or-vocab"
+    },
+    {
+      "control": "classification",
+      "refused": true,
+      "category": "capture-classification"
+    },
+    {
+      "control": "expected-temperature",
+      "refused": true,
+      "category": "unsupported-controls"
+    },
+    {
+      "control": "integral-control-type",
+      "refused": true,
+      "category": "captured-controls-mismatch"
+    }
+  ],
+  "historical_no_DRY_replays": [
+    {
+      "counts": {
+        "rows": 59,
+        "DRY_adjusted_rows": 0,
+        "FP64_rows_equal": 59,
+        "proposals": 24,
+        "verifications": 24,
+        "accepted": 24,
+        "rejected": 0,
+        "ordinary_draws": 11
+      },
+      "capture_sha256": "0796baecde9af480566da1177d32869afe0b37fac74106cd8d9648cd53b09d83",
+      "referenced_blobs_hash_verified": 238,
+      "maximum_law_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "counts": {
+        "rows": 89,
+        "DRY_adjusted_rows": 0,
+        "FP64_rows_equal": 89,
+        "proposals": 39,
+        "verifications": 39,
+        "accepted": 39,
+        "rejected": 0,
+        "ordinary_draws": 11
+      },
+      "capture_sha256": "abb47beed9c14d91503a82f7f5fcf08bf1b0be934f98fca95c96e552a8fcb51d",
+      "referenced_blobs_hash_verified": 405,
+      "maximum_law_abs_error": 0.0
+    }
+  ],
+  "JSON_float_scalar_equivalence_validated": true,
+  "integral_scalar_type_refusals": 4,
+  "reconstructed_history": [
+    "bound physical prompt and forced prefix",
+    "hash-verified warmup outputs",
+    "recorded initial seed",
+    "each preceding draft proposal or accepted/residual target token"
+  ],
+  "checked_sampling": [
+    "F32 DRY-adjusted logits",
+    "separate dense/compact ordered FP64 distributions",
+    "quantized proposal masses and chosen token",
+    "accept/reject, residual token and RNG",
+    "proposal/verification q and history join"
+  ],
+  "actual_exit_code": 0,
+  "elapsed_s": 3.236501050996594,
+  "peak_C": 93.75,
+  "CPU_limit_C": 98,
+  "thermal_result_sha256": "4f460d64a8b853369870af61476674d42ea201ff621e66c835249bc27ca3c617",
+  "private_qualification_result_sha256": "b9680c15a6dbc0f5226f35a58b75f9bc116992178358f9b4fa2f79340ee8006f",
+  "actual_current_DRY_model_capture_replayed": false,
+  "complete_capture_operational_review_replaced": false,
+  "post_suite_R967_kit_changed": false,
+  "automatically_staged_or_admitted": false,
+  "original_model_execution_provenance_independently_qualified": false,
+  "independent_GPU_state_qualified": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "original_harness_modified": false,
+  "active_suite_changed": false,
+  "production_code_changed": false,
+  "sanitizers_run_for_this_Python_reference": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "The staged R967 reviewer continues to qualify capture integrity/controls and independent numerical rows; this is a separate later sampling-law review, not a silent change to that frozen kit.",
+    "The DRY cases are explicitly synthetic and cover both accept/reject; the two real saved captures are the pinned historical no-DRY cases.",
+    "A declared model-capture classification is not treated as independent execution provenance; the full operational inventory/admission/retirement checks remain mandatory.",
+    "Reconstructed recorded sampling history is not independent recurrent/KV/predictor state qualification or an exact original HTTP/cache/RNG resume.",
+    "The original Mini, task commands, parser, timeout, active server and waiting one-shot controller are unchanged."
+  ]
+}

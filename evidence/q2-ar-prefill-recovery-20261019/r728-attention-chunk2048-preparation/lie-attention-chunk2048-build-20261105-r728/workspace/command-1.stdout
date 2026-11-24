@@ -1,0 +1,15 @@
+[1/15] Building C object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/attention-chunk2048-plan.c.o
+[2/15] Building C object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/attention-query-group-plan.c.o
+[3/15] Building C object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/models/qwen_attention.c.o
+[4/15] Building CXX object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/test-attention-chunk2048-entry.cpp.o
+[5/15] Building C object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/models/qwen_attention_view.c.o
+[6/15] Building C object CMakeFiles/attention_chunk2048_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/dispatch.c.o
+[7/15] Building C object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/attention-chunk2048-plan.c.o
+[8/15] Building C object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/attention-query-group-plan.c.o
+[9/15] Building C object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/models/qwen_attention.c.o
+[10/15] Building CXX object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/test-attention-chunk2048-entry.cpp.o
+[11/15] Building C object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/models/qwen_attention_view.c.o
+[12/15] Linking CXX executable attention_chunk2048_entry_normal
+[13/15] Building C object CMakeFiles/attention_chunk2048_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/src/dispatch.c.o
+[14/15] Linking CXX executable attention_chunk2048_entry_sanitized
+[15/15] Building HIP object CMakeFiles/attention_chunk2048.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-build-20261105-r728/workspace/tools/qualification/attention-chunk2048.hip.o

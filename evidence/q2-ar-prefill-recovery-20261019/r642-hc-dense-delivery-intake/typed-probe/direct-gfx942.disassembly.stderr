@@ -1,0 +1,1 @@
+/opt/rocm/llvm/bin/llvm-objdump: error: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.o': The file was not recognized as a valid object file

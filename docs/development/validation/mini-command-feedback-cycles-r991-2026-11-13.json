@@ -1,0 +1,183 @@
+{
+  "schema": "synapse-lie.command-feedback-cycle-qualification.v1",
+  "date": "2026-11-13",
+  "passed": true,
+  "classification": "OFFLINE-RECORDED-NATIVE-PROJECTION-NOT-INFERENCE-OR-SEMANTIC-LOOP-PROOF",
+  "source_sha256": {
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/mini-command-feedback-cycles-20261113-r991/test-project.py": "45fb5f0e526890112ea892714f562c4e51465f98d34a0bfa0cbb9e9369560739",
+    "evidence/mini-command-feedback-cycles-20261113-r991/analyze.py": "7b9982374100188ea500454d2b4111330f770e54f1bf737d9bd663955125e1e6",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6"
+  },
+  "synthetic_projection_tests": 9,
+  "qualification_actual_exit_code": 0,
+  "qualification_elapsed_s": 1.1390174800762907,
+  "qualification_peak_C": 86.875,
+  "analysis_actual_exit_code": 0,
+  "analysis_elapsed_s": 2.220284146955237,
+  "analysis_peak_C": 94.75,
+  "CPU_limit_C": 98,
+  "recorded_case_counts_and_cycles": {
+    "historical-off": {
+      "task_cases": 19,
+      "retained_native_cases": 19,
+      "native_turns": 2817,
+      "eligible_nonempty_bash_turns": 1715,
+      "cases_with_cycles": {
+        "native_full_roundtrip": 3,
+        "nonempty_bash_full_args": 3,
+        "nonempty_bash_without_duration": 3,
+        "nonempty_bash_feedback_without_duration": 3
+      },
+      "repeated_action_feedback_groups": 44
+    },
+    "historical-on": {
+      "task_cases": 19,
+      "retained_native_cases": 19,
+      "native_turns": 455,
+      "eligible_nonempty_bash_turns": 391,
+      "cases_with_cycles": {
+        "native_full_roundtrip": 1,
+        "nonempty_bash_full_args": 0,
+        "nonempty_bash_without_duration": 0,
+        "nonempty_bash_feedback_without_duration": 0
+      },
+      "repeated_action_feedback_groups": 0
+    },
+    "current-native": {
+      "task_cases": 14,
+      "retained_native_cases": 14,
+      "native_turns": 331,
+      "eligible_nonempty_bash_turns": 286,
+      "cases_with_cycles": {
+        "native_full_roundtrip": 0,
+        "nonempty_bash_full_args": 0,
+        "nonempty_bash_without_duration": 0,
+        "nonempty_bash_feedback_without_duration": 0
+      },
+      "repeated_action_feedback_groups": 1
+    }
+  },
+  "recorded_cases_reviewed": 52,
+  "recorded_turns_reviewed": 3603,
+  "original_task_runs_started_by_this_review": 0,
+  "known_historical_full_roundtrip_positive_cases_recovered": 4,
+  "old_full_roundtrip_results_match_hash_bound_existing_report": true,
+  "historical_off_nonempty_command_feedback_cycles": [
+    {
+      "task": "break-filter-js-from-html",
+      "period_turns": 1,
+      "start_agent_index": 23,
+      "end_agent_index_exclusive": 316,
+      "span_turns": 293,
+      "complete_cycles": 293,
+      "partial_final_cycle_turns": 0,
+      "pattern_sha256": "e5aec55803b50f58248934a5bbdb6f760e11c12d40009e16a002be574678c702",
+      "trajectory_sha256": "eeac330ac70baf42175ec6416dd9dd46ee0a5e1bc576165aae01ddc9bbeb314e"
+    },
+    {
+      "task": "regex-log",
+      "period_turns": 1,
+      "start_agent_index": 3,
+      "end_agent_index_exclusive": 6,
+      "span_turns": 3,
+      "complete_cycles": 3,
+      "partial_final_cycle_turns": 0,
+      "pattern_sha256": "3174151ee4b5b90b0469df3ae4a2ff83ab5c26c628b2fa1b571af0149daa2361",
+      "trajectory_sha256": "e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6"
+    },
+    {
+      "task": "mailman",
+      "period_turns": 22,
+      "start_agent_index": 111,
+      "end_agent_index_exclusive": 199,
+      "span_turns": 88,
+      "complete_cycles": 4,
+      "partial_final_cycle_turns": 0,
+      "pattern_sha256": "c1494b61070f9ef34a3327ce9e914130654f02b9c2f95e1d6559c8f9bed93653",
+      "trajectory_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc"
+    }
+  ],
+  "historical_on_full_repeat_classification": [
+    {
+      "task": "break-filter-js-from-html",
+      "profile": "historical-on",
+      "full_roundtrip_period": {
+        "period_turns": 1,
+        "start_agent_index": 1,
+        "end_agent_index_exclusive": 4,
+        "span_turns": 3,
+        "complete_cycles": 3,
+        "partial_final_cycle_turns": 0,
+        "pattern_sha256": "d9b97fc8b82adf9fae86939a3e89978bcd4b2ec09d15a5a0469c67d4cdf4ee05"
+      },
+      "recorded_span_categories": {
+        "turns": 3,
+        "no_tool_calls": 3,
+        "empty_terminal_polls": 0,
+        "nonempty_terminal_calls": 0,
+        "other_tool_calls": 0,
+        "empty_native_message": 3,
+        "native_parser_error_feedback": 3
+      },
+      "original_trajectory_sha256": "0e01b83fd3cffc0c589711c06899e5fd37743a5cb55ab91309a6fa323cda3793"
+    }
+  ],
+  "current_nonconsecutive_repeated_command_feedback": [
+    {
+      "task": "pypi-server",
+      "groups": [
+        {
+          "action_feedback_sha256": "71f1148542cced0d67000e11b50410913d1914c6acbc79ac9480daf97e8eba7b",
+          "occurrences": 2,
+          "native_turn_ordinals": [
+            6,
+            9
+          ],
+          "distinct_full_argument_lists": 1,
+          "distinct_model_texts": 2
+        }
+      ],
+      "trajectory_sha256": "cd28d1cce75dabc98d7b622f358c98c773df0183cd12774a27c9f9c6251e29b9"
+    }
+  ],
+  "current_completed_task_cases": 14,
+  "current_completed_native_turns": 331,
+  "current_nonempty_command_feedback_three_cycle_cases": 0,
+  "current_completed_boundary_proof_sha256": "c87d02d210f91f7a8d943e1225814d883a7f4aa19e13863f8c5ce7f24217dd3f",
+  "max_period_native_turns": 32,
+  "minimum_complete_cycles": 3,
+  "ineligible_turns_are_unique_barriers": true,
+  "model_text_omitted_in_new_projection": true,
+  "bash_duration_only_argument_omitted_in_new_projection": true,
+  "command_bytes_whitespace_order_other_arguments_and_full_feedback_preserved": true,
+  "private_input_source_index_sha256": "a585d74633809c587489ccd48a29935ab38d00a99b8ce64e5e22aa437489ccdc",
+  "private_full_analysis_sha256": "32ef5196db24226737a50b09da44f1564532c1fa24b03944f290216339e25798",
+  "historical_repeat_classification_sha256": "1690116a804d7f1643a53eaca4534f76af04cde5b5eaf5606326fcea3ee8f103",
+  "qualification_thermal_result_sha256": "93d9a9d1d9de0a529e38df60d5ccd0d38e4bc009ca7ac1a3971b2ec45783e1b7",
+  "analysis_thermal_result_sha256": "2c7ca4682bfb5c4ac8400ace98d960f80d89961b760fc3ae586832d8953375ca",
+  "earlier_exploration_note_sha256": "2d6096db38dd558c18094a9da4c5087126b18557ea5e0d19364d16e70bb5b59e",
+  "projection_exports_raw_commands_feedback_reasoning_or_job_identifiers": false,
+  "original_task_results_changed": false,
+  "matched_causal_profile_comparison": false,
+  "unproductive_or_semantic_loop_cause_proven": false,
+  "production_source_changed": false,
+  "active_original_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "Only exact SHA256-equal nonempty bash action lists/full feedback are compared; model text and only the bash duration argument are omitted in the declared new projection. No command or feedback is altered or executed.",
+    "Polls, rejections, completion-only or absent-command turns are unique native-position barriers. They cannot be removed to connect separate apparent contiguous cycles.",
+    "Periods1through32with at least three complete cycles are covered. One current two-occurrence nonconsecutive action/feedback group is preserved separately, not called a three-cycle loop.",
+    "The old thinking-on full-roundtrip repetition is three empty rejected replies without tool calls, not a nonempty executor-command cycle. Its generation issue remains separate.",
+    "The current scope is exactly the first14completed tasks/331turns; the active task and remaining five are not qualified by this result. Apply the same projection to their later collected traces.",
+    "Historical/current profiles are not a matched causal experiment. No gain or absence of a cause is attributed to DRY, thinking, native RoPE, refactoring or a kernel from these counts.",
+    "Exact bounded cycles do not prove every repeated action unproductive or exclude semantic reasoning/action loops, numerical errors or rare future regressions.",
+    "All52reviewed cases are retained data, not52new model trials. Original receipts remain unchanged; seven issue IDs stay open."
+  ]
+}

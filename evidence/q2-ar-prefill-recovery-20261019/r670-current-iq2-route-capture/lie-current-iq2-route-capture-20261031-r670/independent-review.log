@@ -1,0 +1,1 @@
+{"passed": true, "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be", "actual_original_model_frontiers": 1, "metadata_events": 48, "independent_Python_and_original_C17_replay": true, "normal_default_changed": false, "performance_assessed": false, "quality_assessed": false, "MTP_optimization_paused": true}

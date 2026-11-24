@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "scope_only": true,
+  "model_result_complete": false,
+  "admission": {
+    "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "admitted_at": "2026-11-01T05:28:30.890289+00:00",
+    "remote_supervisor_pid": 202954,
+    "remote_supervisor_start_ticks": 91207935,
+    "observation_sha256": "3d864c2038a3570a704158c3c5fa454ba8edfa797255efb35ecc2fe88d5998cf",
+    "observed_at": "2026-11-01T05:29:51.772762+00:00",
+    "tool_session_id": 48485,
+    "status": "admitted_and_running_at_observation",
+    "model_GPU_client_owned": true,
+    "current_case": "profile-control-262144",
+    "completed_commands": 0,
+    "model_PP_TG_result_complete": false,
+    "future_grant": false
+  },
+  "case_specs": [
+    {
+      "binary": "qwen-bench",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": false,
+      "name": "profile-control-262144",
+      "profiled": true,
+      "start": 262144,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": false,
+      "name": "profile-candidate-262144",
+      "profiled": true,
+      "start": 262144,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": false,
+      "name": "control-warmup",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": true
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": false,
+      "name": "candidate-warmup",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": true
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": true,
+      "name": "control-a",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": true,
+      "name": "candidate-a",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": true,
+      "name": "candidate-b",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-bench",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": true,
+      "name": "control-b",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    }
+  ],
+  "limits": {
+    "whole_seconds": 12000,
+    "case_seconds": {
+      "candidate-a": 1500,
+      "candidate-b": 1500,
+      "candidate-warmup": 1500,
+      "control-a": 1500,
+      "control-b": 1500,
+      "control-warmup": 1500,
+      "profile-candidate-262144": 900,
+      "profile-control-262144": 900
+    },
+    "cpu_limit_C": 100.0
+  },
+  "source_commit": "2ac2795f5d5301a86c6015d7ca0396d178ff1319",
+  "model_build": "R714",
+  "normal_selected": "R654",
+  "MTP_optimization_paused": true,
+  "numerical_objects_recompiled": false,
+  "original_physical_tokens_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+  "CPU_scope_refusals": 53,
+  "CPU_trace_refusals": 8,
+  "CPU_fresh_state_refusals": 19,
+  "model_rate_measured_by_this_scope_record": false,
+  "quality_assessed": false,
+  "future_grant": false
+}

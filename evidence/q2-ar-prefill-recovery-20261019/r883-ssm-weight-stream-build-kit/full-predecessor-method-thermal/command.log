@@ -1,0 +1,17 @@
+F....
+======================================================================
+FAIL: test_complete_CPU_receipt_fixture_checks_actual_file_custody (__main__.Retirement.test_complete_CPU_receipt_fixture_checks_actual_file_custody)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r883-ssm-weight-stream-build-kit/test-predecessor.py", line 148, in test_complete_CPU_receipt_fixture_checks_actual_file_custody
+    subject.bind_collected(temporary)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r883-ssm-weight-stream-build-kit/predecessor.py", line 90, in bind_collected
+    assert plan_sha == (directory / 'masked-build-plan.sha256').read_text().strip() == sha(root / 'plan.json')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=1)

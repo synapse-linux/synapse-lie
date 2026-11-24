@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-raw-publication.py", line 41, in <module>
+    verified += checker.check_raw_walk(checker.raw_events(path), case['name'], plan['depths'],
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      tokens, references, rows)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/verify-result.py", line 44, in check_raw_walk
+    assert hashlib.sha256(encoded).hexdigest() == event['physical_ids_sha256']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

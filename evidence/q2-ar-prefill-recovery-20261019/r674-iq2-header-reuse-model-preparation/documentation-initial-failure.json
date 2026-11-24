@@ -1,0 +1,11 @@
+{
+  "actual_exit_code": 1,
+  "scope": "Local documentation update only; no build or GPU execution",
+  "error": "AssertionError: [] while resolving docs/ABI.md; actual path is docs/reference/ABI.md",
+  "already_written": [
+    "docs/PROGRESS.md",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md"
+  ],
+  "correction": "Resume only ABI and README writes at their actual paths"
+}

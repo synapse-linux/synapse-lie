@@ -1,0 +1,246 @@
+{
+  "schema": "synapse-lie.ssm-lds-colour-component-result.v1",
+  "run_id": "lie-ssm-lds-colour-20261030-r621",
+  "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+  "source_commit": "fdbd683f59e3ebf61fc66066484d90bfdfc44d8e",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "23995c11bfb78c559df47bac62753c4761bef8985de84faedae9c419d21ddad6",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a",
+    "tools/qualification/ssm-lds-colour-probe.hip": "877cc97710ce638e16ff99cdeb9c0a734d617ea817c0baf8d99de24256c21dd8",
+    "tools/qualification/ssm-lds-colour-probe.h": "cefaace26d2827889eabdca7a115180331f1f90198217a27bc33b46cfc8d9f02",
+    "tools/qualification/ssm-lds-colour-layout.h": "6805829127a8cf718453a0c25291b44ad1ce78aa33afb9f79cf075b2d9f47eb7",
+    "tools/qualification/ssm-lds-colour-entry.inc": "8499ed8eb8af57fead3d56586536c2fe753df1806067829c093dacc4cd4584cb",
+    "tools/qualification/ssm-lds-colour-compose.py": "012635a4bae19a20257deb3b763b4628f553098a3e62b027da76cb8196d0f1cd",
+    "tools/qualification/ssm-wave16-gpu.cpp": "bea9bc78479069bfcf08c93fd639377d1e5dcf111c488ad21cf0c13d20735c9e",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "tools/qualification/review-ssm-register-b.py": "42d41c20731429149ed6c575c5b4794804ad0dc747d2969b9a12fa09dcb31813",
+    "tools/qualification/review-ssm-wave16.py": "eb08737d03217b2119765cb30e610cd643844c7744feeddc3bd1075425d27c76",
+    "tools/qualification/review-ssm-lds-colour.py": "f210867a61df2a95a959d9649df2ceef4311f9c10100cc3abc5f3a0a787e14bd",
+    "tools/qualification/test-ssm-lds-colour-review.py": "b781abebbf152603c3c85b38e6d99cd9c98a7fd49718b356108f11171700b33b",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/ssm-compact-q8-graph.h": "17ee7ff0061cf91e40b0eb0bdd698bf3e91f28098b6adeba220bdbf53ea31f02",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72",
+    "tools/qualification/test-ssm-q8-tap-cache-review.py": "65292f3b63926fdfe5f92f0a8e733aaece23f47ecf8b15f197f84f7de792f330",
+    "tools/qualification/test-ssm-scale-register-graph.c": "b804e0202b108399c39c53832d0a44a00328580d5684fc7ae5b4a4ba0fd8343e",
+    "tools/qualification/ssm_q8_tap_cache_component/CMakeLists.txt": "9e418b40c2956a3bae6a6db51870f21b0e734efe73355d0606c53369a779109b"
+  },
+  "passed": false,
+  "frozen_window_passed": false,
+  "actual_GPU_test": true,
+  "actual_fixture_exit_code": 0,
+  "frozen_independent_review_exit_code": 1,
+  "actual_driver_exit_code": 1,
+  "actual_collection_exit_code": 1,
+  "frozen_failure_preserved": true,
+  "failure": "New LDS-colour schema missing from the full-array reader allowlist and planned-operator schema class; assertion before array/log review.",
+  "CPU_schema_recovery_passed": true,
+  "CPU_recovery_exit_code": 0,
+  "CPU_recovery_GPU_used": false,
+  "CPU_recovery_source_sha256": {
+    "review-ssm-lds-colour.py": "f210867a61df2a95a959d9649df2ceef4311f9c10100cc3abc5f3a0a787e14bd",
+    "review-ssm-register-b.py": "42d41c20731429149ed6c575c5b4794804ad0dc747d2969b9a12fa09dcb31813",
+    "review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "review-ssm-wave16.py": "f8509f43cdcd271ac4a8479e2aef311b28babae5cd8eca1a1d48ab1014e62f2b",
+    "review.py": "c442f7b075b39a78795add7f6abab568b47429e0fe33149782086c5e5560234f"
+  },
+  "original_frozen_failure_reproduced": {
+    "error": "AssertionError()",
+    "file": "review-ssm-wave16.py",
+    "line": 271
+  },
+  "original_artifacts_unchanged": true,
+  "numerical_oracles_unchanged": true,
+  "actual_GPU_numerical_qualified": true,
+  "CPU_CTests": 11,
+  "CPU_method_negatives": 60,
+  "CPU_fresh_state_negatives": 20,
+  "numerical_object_recompiled": false,
+  "numerical_object": {
+    "path": "build/q2-ssm-lds-colour-r620/CMakeFiles/ssm_lds_colour.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-lds-colour-probe.hip.o",
+    "sha256": "0b76d4840b970504068d503eba9bff463565c3564fd4d3b173f8e7ea2ffa7805"
+  },
+  "loaded_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/images-delivery/co00.hsaco",
+    "sha256": "c099ab9f0b0365a3fe30cddb2cf7afdcedbcc07f20cfeae05c8d628f90478c82",
+    "bytes": 2089488
+  },
+  "binary": {
+    "path": "build/q2-ssm-lds-colour-qualifier-r621/lie-ssm-lds-colour-qualify",
+    "sha256": "2df025b8b8dfc2f311666afe8b9f98a2eb025c34c2de3e9894aa95504600957b",
+    "bytes": 2301960,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-lds-colour",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "full_array_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_graph_replays": 3,
+  "timed_full_array_pairs": 48,
+  "one_bit_negative_controls": 22,
+  "changed_coefficient_values": 122880,
+  "exact_bits": true,
+  "guards": true,
+  "complete_operator_timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.039917,
+        "candidate_ms": 13.8986406
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3960266,
+        "candidate_ms": 14.2036324
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.4197874,
+        "candidate_ms": 14.2387524
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3699093,
+        "candidate_ms": 14.2896309
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5309048,
+        "candidate_ms": 14.1268749
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.5279446,
+        "candidate_ms": 14.261631
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5497437,
+        "candidate_ms": 14.2261934
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4164267,
+        "candidate_ms": 14.2425919
+      }
+    ],
+    "native_ms_per_call": 4.823039805555556,
+    "candidate_ms_per_call": 4.743648583333333,
+    "latency_delta_pct": -1.6460826661802375,
+    "improving_pairs": 6,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10
+    }
+  },
+  "order_strata": [
+    {
+      "first": 0,
+      "native_ms": 4.833381766666666,
+      "candidate_ms": 4.732424522222222,
+      "latency_delta_pct": -2.088749644000698,
+      "pairs": 3
+    },
+    {
+      "first": 1,
+      "native_ms": 4.812697844444445,
+      "candidate_ms": 4.754872644444444,
+      "latency_delta_pct": -1.2015132025533615,
+      "pairs": 3
+    }
+  ],
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "performance_assessed": false,
+  "operator_performance_assessed": true,
+  "quality_assessed": false,
+  "hardware_bank_conflicts_assessed": false,
+  "physical_DRAM_bandwidth_assessed": false,
+  "full_array_CPU_replay": true,
+  "artifact_hashes_verified": 34,
+  "local_artifact_hashes_verified": 33,
+  "raw_arrays_collected_locally": false,
+  "raw_arrays_retained_remote": true,
+  "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
+  "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
+  "released_at": "2026-10-30T15:51:11.301332+00:00",
+  "external_passed": true,
+  "external_scans": [
+    {
+      "groups": {
+        "173881": [],
+        "173893": []
+      },
+      "kfd": [],
+      "owned_pids": []
+    },
+    {
+      "groups": {
+        "173881": [],
+        "173893": []
+      },
+      "kfd": [],
+      "owned_pids": []
+    }
+  ],
+  "CPU_limit_C": 100,
+  "CPU_recovery_peak_C": 76.0,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "normal_default_changed": false,
+  "selected_build": "R584",
+  "MTP_optimization_paused": true,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r621-ssm-lds-colour-component",
+  "CPU_recovery_result": "evidence/q2-ar-prefill-recovery-20261019/r621-ssm-lds-colour-component/cpu-review-recovery/CPU-recovery-result.json",
+  "next": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change."
+}

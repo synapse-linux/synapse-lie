@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "normal",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": true,
+      "normal_default": true,
+      "diagnostic": false
+    },
+    {
+      "case": "diagnostic",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": true,
+      "normal_default": false,
+      "diagnostic": true
+    },
+    {
+      "case": "unoptimized",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": false,
+      "normal_default": false,
+      "diagnostic": false
+    },
+    {
+      "case": "other-supported-device",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": false,
+      "normal_default": false,
+      "diagnostic": false
+    },
+    {
+      "case": "private-wide64",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": false,
+      "normal_default": false,
+      "diagnostic": false
+    },
+    {
+      "case": "private-context",
+      "GPU_used": false,
+      "configured": true,
+      "global32_source_present": false,
+      "normal_default": false,
+      "diagnostic": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.mtp-frontier-warmup-cpu.v1",
+  "base_commit": "b268cca94",
+  "passed": true,
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "new_behavior": "Optional at-most32cycles/256newtokens of unmodified adaptive MTP before the common snapshot; retain every new token and actual draft/accept counts. Stop naturally at EOS, without masking.",
+  "read_only_case_mode": "owner-only0400or0600",
+  "contract_cases_per_mode": 13,
+  "normal_ctest": 1,
+  "sanitized_ctest": 1,
+  "ASan": true,
+  "UBSan": true,
+  "LSan": "enabled; native host",
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "e4ad6261c23bf9330147effa85d888423506ecfb287966aa80903a45bc203cf9",
+    "tests/mtp-frontier/contract.py": "3f52c3f4422c020e87e4ce40ae033237ce8965bf1691b2ab9f6ddf008413baa7"
+  },
+  "binary_sha256": {
+    "build/mini-mtp-frontier-r936/frontier-fixture": "f3045843434557be4caab1b0d20cf4960ff28af44672659165eb712e5c92dc47",
+    "build/mini-mtp-frontier-r936-asan/frontier-fixture": "64fbbd934ec3a31fc03ac35c3b5fa8166b88e68bfe51e781d24aca9a9adec74a"
+  },
+  "commands": {
+    "build-warmup-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 86250,
+      "elapsed_s": 0.5013587229186669
+    },
+    "build-warmup-asan": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 86250,
+      "elapsed_s": 0.5014532300410792
+    },
+    "test-warmup-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 86250,
+      "elapsed_s": 0.5013098450144753
+    },
+    "test-warmup-asan-native": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 86375,
+      "elapsed_s": 0.5013230349868536
+    },
+    "build-private-input-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 88000,
+      "elapsed_s": 0.5015874860109761
+    },
+    "build-private-input-asan": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 88000,
+      "elapsed_s": 0.5015086180064827
+    },
+    "test-private-input-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 88875,
+      "elapsed_s": 0.5015154220163822
+    },
+    "test-private-input-asan-native": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 88375,
+      "elapsed_s": 0.7522073140135035
+    }
+  },
+  "GPU_used": false,
+  "model_forward": false,
+  "production_numerical_code_changed": false,
+  "default_changed": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "future_grant": false
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "synapse-lie.independent-prefix-completed-result.v1",
+  "date": "2026-11-13",
+  "capture_plan_sha256": "42f9bdd25309101319fd41bb62cef4fbe2b51ec01a130bf5766eccb8d0cbc294",
+  "capture_collection_sha256": "241b64de881674d762fd7d759321d5f39dd118242dd6bfb941cc74497e307868",
+  "original_suite_parent": {
+    "artifact_hashes_verified": 2889,
+    "collection_sha256": "635a2bb33b9a13e96d5622cdfad72405e5cfd06b960438c4c1893fe0c096c67e",
+    "original_operational_passed": true,
+    "plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+    "release_sha256": "f4b2de88831b8194c8272a3cc4bfb6e4bf43025c54fd77e5ec31d3a6121ac0cd",
+    "strong_sha256": "4f19ec46fcca84b8077d569f7656a099a03f8946c188d3796f4cfaed7cdf5790"
+  },
+  "diagnostic_binary_sha256": "8acaf93d850e42586eb1c2f8379babe4d2de272ce02931b1973deb38521c8ace",
+  "operational_review_passed": true,
+  "independent_prefix_review_passed": true,
+  "separate_sampling_review_exit_code": 1,
+  "separate_sampling_review_passed": false,
+  "terminal_case_refusal": "sampling-coverage-missing",
+  "terminal_case_checked_ordinary_draws": {
+    "rows": 11,
+    "DRY_adjusted_rows": 0,
+    "FP64_rows_equal": 11,
+    "proposals": 0,
+    "verifications": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "ordinary_draws": 11
+  },
+  "nonterminal_case_sampling_counts": {
+    "rows": 37,
+    "DRY_adjusted_rows": 0,
+    "FP64_rows_equal": 37,
+    "proposals": 17,
+    "verifications": 9,
+    "accepted": 0,
+    "rejected": 9,
+    "ordinary_draws": 11
+  },
+  "cases": [
+    {
+      "case": "selected-terminal-frontier",
+      "prompt_tokens": 4633,
+      "accepted_prefix_tokens": 963,
+      "warmup_cycles_limit": 0,
+      "new_warmup_tokens": 0,
+      "completed_arms": 11,
+      "capture_sha256": "350319e979075953d358705c7ec684267dd8368f819b1dc38914f87fc606819a",
+      "independent_state_comparisons": {
+        "before_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        }
+      },
+      "actual_first_forward_checked": false,
+      "first_forward_skip_reason": "natural-terminal-no-forward",
+      "causal_verification_rows": 0,
+      "all_causal_rows_bit_equal": true,
+      "event_kind_counts": {
+        "1": 11,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "case": "preceding-MTP-state",
+      "prompt_tokens": 4633,
+      "accepted_prefix_tokens": 931,
+      "warmup_cycles_limit": 4,
+      "new_warmup_tokens": 12,
+      "completed_arms": 11,
+      "capture_sha256": "8090be894a7fcd66eec7a1e527b1038d1a88f5f7db661d8278c748b18a30fe48",
+      "independent_state_comparisons": {
+        "before_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_confirmed_seed": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        }
+      },
+      "actual_first_forward_checked": true,
+      "first_forward_skip_reason": null,
+      "causal_verification_rows": 9,
+      "all_causal_rows_bit_equal": true,
+      "event_kind_counts": {
+        "1": 11,
+        "2": 17,
+        "3": 9
+      }
+    }
+  ],
+  "original_sampling_result_sha256": "0c2f39c4c4d1166da6ac25536cbe2914816bdd298d1651089a7f9c3f3912271f",
+  "refusal_diagnosis_sha256": "6292e084dfd88af3cbd9687dadee11969e5f04a2ee96e7e1ff6028e1dd173206",
+  "capture_hashes_verified": 269,
+  "strong_sha256": "f0811acf54e21957281fe004512985d2be393ff57c303daef927a37e62d13357",
+  "release_sha256": "2c87880aad7a4439f499da24d6ec4e0070479790a73a80123dcdedaa9d33d76e",
+  "external_retirement_passed": true,
+  "original_failure_replaced": false,
+  "current_DRY_adjusted_model_rows_exercised": 0,
+  "complete_MTP_acceptance_branch_qualified": false,
+  "whole_session_or_long_context_qualified": false,
+  "original_entropy_cache_or_HTTP_state_resumed": false,
+  "unchanged_provider_is_not_an_independent_model_arithmetic_reference": true,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "source_sha256": "27756d32d71e6cb18c20d7c8d0c38f99cd2c991469e87dc6b2d1675a94b85726",
+  "future_grant": false,
+  "limits": [
+    "Operational review and source-bound independent-prefix comparisons pass. All compared frontier/first-forward and nine causal verification rows are bit equal; no state divergence is found within these two short-prefix cases.",
+    "The terminal case naturally selects EOS in every arm and produces no MTP proposal. All11ordinary reference draws match, but the unchanged full sampling reader correctly refuses missing proposal/verification coverage; its original exit1 remains retained.",
+    "The preceding-state case matches37original reference rows,17proposals and nine rejections, with no accepted verification and no DRY-adjusted model row. This is not complete sampling/DRY/MTP branch coverage.",
+    "Fresh deterministic input reconstruction is not the original HTTP/cache/entropy session, and the shared model provider is not independent arithmetic. The preserved58275/71802token failures are outside this short-prefix scope.",
+    "No runtime change, EOS mask, forced answer, task retry or quality repair is established. All seven previously unresolved issue IDs remain open."
+  ]
+}

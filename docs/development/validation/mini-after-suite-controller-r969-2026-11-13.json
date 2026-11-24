@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.after-original-suite-one-shot-r969.v1",
+  "observed_at": "2026-11-13T00:55:34.096064+00:00",
+  "classification": "LOCAL-WAIT-NOT-GPU-ADMISSION",
+  "local_controller_live": true,
+  "pid": 536579,
+  "start_ticks": 75497758,
+  "source_sha256": "06e5c40b4a3cb2131aa333da3831d7a2156c2f0d692dd49f865242138b0a8ff6",
+  "started_receipt_sha256": "ff73f59842f9559b8961e657fed3ec9e6caf71e5ec2b139163bf5004f5fcfc96",
+  "prepared_source_pins_sha256": "f746cf4f387a4120604456ae3d9411c8e4db596bf2f744bc7c7f484a26130e52",
+  "exact_parent_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "qualified_kit_proof_sha256": "dd46d39a262abb44b66196833bf283d59d2d3920a7e8638a5997ddc634197457",
+  "child_invocations": 0,
+  "remote_access": false,
+  "scope_frozen": false,
+  "GPU_admitted": false,
+  "existing_suite_interrupted": false,
+  "owns_device_FD_lease_waiter_or_reservation": false,
+  "no_automatic_GPU_retry": true,
+  "trigger": "Actual current-suite collection; the existing qualified freeze then rehashes receipts and repeats fresh live registry/KFD/model/resource/thermal checks before stage.",
+  "original_model_numerical_result_available": false,
+  "goal_complete": false,
+  "future_grant": false,
+  "limits": [
+    "This is an observed local waiting-controller identity, not proof of later admission or numerical correctness.",
+    "The controller can invoke the qualified one-shot script at most once. Any failure preserves actual exit/ownership uncertainty and never retries GPU work.",
+    "The existing original suite continues unchanged. Earlier local process inspection from the sandbox cannot see the host PID namespace; the separate native PID/start inspection succeeds."
+  ]
+}

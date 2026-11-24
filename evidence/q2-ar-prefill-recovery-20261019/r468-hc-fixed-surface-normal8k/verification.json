@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 148,
+  "strong_sha256": "4f89ed953a792ef2e9ee5b4e09e9368a44011a6003bd235472931be6848cedaa",
+  "release_sha256": "d5afa08c426c7f93c80b35b1ae039da4a995db73ef43e9edc0b60808fd6f8f40",
+  "external_passed": true,
+  "actual_launch_exit": 0,
+  "quality_assessed": false,
+  "external_checker_sha256": "931864767559db19f974866241874bb4e692393ed36ab46135fe8acd68948168",
+  "collection_transport": {
+    "codec": "zstd3-long27-single-thread",
+    "archive_bytes": 1099969,
+    "archive_sha256": "7bfa20634b9ecb27a3317f261756c9b1b6459d9db9e888816d758df473e67508",
+    "transfer_seconds": 2.1384899929980747,
+    "extraction_seconds": 0.017360011988785118,
+    "verification_seconds": 1.0069439210055862,
+    "frozen_workload_changed": false
+  }
+}

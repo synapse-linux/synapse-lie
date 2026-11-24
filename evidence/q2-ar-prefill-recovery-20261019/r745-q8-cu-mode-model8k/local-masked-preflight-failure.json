@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 127,
+  "GPU_used": false,
+  "model_work_started": false,
+  "scope": "GPU-masked local executable identity attempt",
+  "stderr": "error while loading shared libraries: libyaml-0.so.2: cannot open shared object file: No such file or directory",
+  "qualification": "Not a passed preflight;actual masked preflights required on .157 before GPU admission",
+  "dependency_installation": false
+}

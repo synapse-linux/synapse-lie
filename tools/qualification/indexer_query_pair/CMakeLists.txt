@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "Indexer qualification requires gfx1151")
+endif()
+project(lie_indexer_pair_qualification LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_package(ZLIB REQUIRED)
+find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 PATHS /opt/rocm/lib REQUIRED)
+find_path(LIE_HSA_INCLUDE hsa/hsa_ven_amd_loader.h PATHS /opt/rocm/include REQUIRED)
+if(NOT IS_ABSOLUTE "${LIE_INDEXER_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_OBJECT}")
+  message(FATAL_ERROR "Pin the unchanged selected indexer object")
+endif()
+set_source_files_properties("${LIE_INDEXER_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+add_library(lie-indexer-pair-kernel OBJECT "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_query_pair.hip")
+set_source_files_properties(../indexer-query-pair-probe.hip PROPERTIES LANGUAGE HIP)
+target_include_directories(lie-indexer-pair-kernel PRIVATE "${LIE_ROOT}/include")
+target_compile_options(lie-indexer-pair-kernel PRIVATE -O3 -ffast-math -fno-finite-math-only)
+set_source_files_properties(../indexer-query-pair-gpu.cpp PROPERTIES LANGUAGE HIP
+  COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
+set(pair_object $<TARGET_OBJECTS:lie-indexer-pair-kernel>)
+if(DEFINED LIE_INDEXER_PAIR_OBJECT)
+  if(NOT IS_ABSOLUTE "${LIE_INDEXER_PAIR_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_PAIR_OBJECT}")
+    message(FATAL_ERROR "Pin an existing owned model indexer-pair object")
+  endif()
+  set_source_files_properties("${LIE_INDEXER_PAIR_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  set(pair_object "${LIE_INDEXER_PAIR_OBJECT}")
+endif()
+add_executable(lie-indexer-pair-qualify ../indexer-query-pair-gpu.cpp ../indexer-query-pair-probe.hip
+  ${pair_object} "${LIE_INDEXER_OBJECT}"
+  ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer_pair.c"
+  "${LIE_ROOT}/src/models/qwen_indexer.c"
+  "${LIE_ROOT}/src/models/qwen_launch.c")
+if(DEFINED LIE_INDEXER_FLOAT_CARRY_OBJECT)
+  if(NOT IS_ABSOLUTE "${LIE_INDEXER_FLOAT_CARRY_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_FLOAT_CARRY_OBJECT}")
+    message(FATAL_ERROR "Pin an existing isolated float-carry object")
+  endif()
+  # Qualification only: keep both the native and paired controls in this process.
+  # The extra object exports lie_hip_qwen_indexer_float_carry and a distinct
+  # device symbol; no model selector or production kernel changes here.
+  set_source_files_properties("${LIE_INDEXER_FLOAT_CARRY_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  target_sources(lie-indexer-pair-qualify PRIVATE "${LIE_INDEXER_FLOAT_CARRY_OBJECT}")
+  target_compile_definitions(lie-indexer-pair-qualify PRIVATE LIE_QUALIFY_INDEXER_FLOAT_CARRY=1)
+endif()
+target_include_directories(lie-indexer-pair-qualify PRIVATE "${LIE_ROOT}/include")
+target_link_libraries(lie-indexer-pair-qualify PRIVATE ZLIB::ZLIB "${LIE_HSA_RUNTIME}")
+target_link_options(lie-indexer-pair-qualify PRIVATE -no-pie)
+include(CTest)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME indexer_pair_ownership COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../prove-indexer-query-pair.py")
+add_test(NAME indexer_pair_reviewer COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-indexer-query-pair-review.py")
+add_test(NAME indexer_float_carry_reviewer COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-indexer-float-carry-review.py")
+add_test(NAME indexer_pair_shared_source COMMAND "${CMAKE_COMMAND}"
+  "-DREPOSITORY=${LIE_ROOT}" -DHC_MOE_SIGNATURE=native
+  -P "${LIE_ROOT}/tests/qwen_indexer_pair_recipe.cmake")
+set_tests_properties(indexer_pair_shared_source PROPERTIES TIMEOUT 180)
+foreach(mode IN ITEMS normal sanitized)
+  add_executable(indexer_loaded_image_${mode} ../test-loaded-hip-code.cpp ../capture-loaded-main.cpp)
+  target_include_directories(indexer_loaded_image_${mode} PRIVATE "${LIE_HSA_INCLUDE}")
+  target_compile_options(indexer_loaded_image_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  add_executable(indexer_pair_binding_${mode} ../test-indexer-query-pair-plan.c
+    ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer_pair.c"
+    "${LIE_ROOT}/src/models/qwen_indexer.c")
+  add_executable(indexer_pair_selector_${mode} "${LIE_ROOT}/tests/test_qwen_indexer_pair.c"
+    "${LIE_ROOT}/src/models/qwen_indexer_pair.c" "${LIE_ROOT}/src/models/qwen_indexer.c")
+  target_include_directories(indexer_pair_selector_${mode} PRIVATE "${LIE_ROOT}/include")
+  target_compile_options(indexer_pair_selector_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  target_include_directories(indexer_pair_binding_${mode} PRIVATE "${LIE_ROOT}/include")
+  target_compile_options(indexer_pair_binding_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  if(mode STREQUAL "sanitized")
+    target_compile_options(indexer_loaded_image_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(indexer_loaded_image_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+    target_compile_options(indexer_pair_binding_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(indexer_pair_binding_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+    target_compile_options(indexer_pair_selector_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(indexer_pair_selector_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME indexer_pair_binding_${mode} COMMAND indexer_pair_binding_${mode})
+  add_test(NAME indexer_pair_selector_${mode} COMMAND indexer_pair_selector_${mode})
+  add_test(NAME indexer_loaded_image_${mode} COMMAND indexer_loaded_image_${mode})
+endforeach()

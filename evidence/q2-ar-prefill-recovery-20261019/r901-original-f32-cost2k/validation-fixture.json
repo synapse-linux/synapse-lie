@@ -1,0 +1,1649 @@
+{
+  "GPU_masked": false,
+  "authorization": "Standing direct owner authorization for .157 optimization qualification, CPU100C and owner-waived leases/ports. One bounded GPU-masked matched parent/original-F32 host-loader build after actual full thinking Mini retirement and final OFF/ON report. Two C++20 host translations, six model-client links and one C17 numerical-client translation/link; all 39 model/6 fixture numerical images retained exactly. Full input SHA checks repeat before stage and after build. No GPU execution, model payload access/hash/conversion, numerical GPU compilation, dependency installation, tuning, deployment, service or foreign cleanup. No quality/default promotion or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_seconds": 3300,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "installed_files": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a",
+      "bytes": 20101142,
+      "sha256": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-indexer-carry-normal-r406/indexer-carry-normal-main.o",
+      "bytes": 45808,
+      "sha256": "c1e93b3d1157ccbeb9076bf4e1be8d94d153df88421be2c2dc272cfe8a9f45a0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/core-bench.c.o",
+      "bytes": 124056,
+      "sha256": "4086b9d86403a2103767d7d711c3042163c10e3d2e40ee8e461399d6c73be2e0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/lie-bench.c.o",
+      "bytes": 68432,
+      "sha256": "0974b244cfde7fad57a28d90e500cf3d7d3df866542f930c1970a320a04deae9"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/state-bench.c.o",
+      "bytes": 35320,
+      "sha256": "d74dfdd7b4a87ac2f86c74204d199cf5573ec26f1a23ad5bb09827f51d47d9ac"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/actuator.c.o",
+      "bytes": 14248,
+      "sha256": "8a755c1e7728411033885ec874a113c1624652582b530e0bb6f6f69c734f2625"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/connection_transport.c.o",
+      "bytes": 16480,
+      "sha256": "d7628e88a1da5c7ed3fb0c0813499280d5e234161b667f3c056246c1bd904a6c"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/debug_witness.c.o",
+      "bytes": 9456,
+      "sha256": "76bacfbd5939bc677d48473e1d8f747ee9b146aacdd3bf0d9a66b78f3bda962e"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/event_delivery.c.o",
+      "bytes": 2568,
+      "sha256": "3af89709c2461ad916eebfe0d07161563170176162055fe1261beb2458b22f72"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai.c.o",
+      "bytes": 4120,
+      "sha256": "5da5d59c48f039f8a821801d9980cad62578ad76f5a004e2ea36c9009f095515"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission.c.o",
+      "bytes": 1976,
+      "sha256": "f10dd00e93585766e37c2fe7e459362dd45459c1750325f6165945792ee45ed4"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission_bridge.c.o",
+      "bytes": 5840,
+      "sha256": "223d225c36d6b1d86c88ecddd032e25ce9656a56f24123a5c53c3b99967b796d"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_choices.c.o",
+      "bytes": 11872,
+      "sha256": "d7ffa5a27116f385d8f22355e893933826bae08bfed93140b1e59c6ec3be5440"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_models.c.o",
+      "bytes": 2456,
+      "sha256": "2ccecd7407a5b1afac02c1ef88aeda04a5e0865dda6efcb40cfe7b406db42b5f"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_replay.c.o",
+      "bytes": 3632,
+      "sha256": "f6515f32a918af180d6ab9265d90bc14ef520b01fa60beec4dadd171a2ef69c2"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_request_options.c.o",
+      "bytes": 4272,
+      "sha256": "1f6d2c73c6eb77eac25ac45abccde15902473a9b22f015169b7a3453feaaa4d1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_single.c.o",
+      "bytes": 8992,
+      "sha256": "1970603c71e464fc502dd3a24ece2f0e862621b61a492301eb8456b7f02fcd99"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering.c.o",
+      "bytes": 5104,
+      "sha256": "0bcdc2a96029b6f32f35364b6bc7fab5a2105e02191fdcbf5feb99034a8f63ca"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_parse.c.o",
+      "bytes": 4152,
+      "sha256": "684c73cbaa1712dd412ca946a105be98dd756ce04dfb215935cf0cc1143ad4b6"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_wire.c.o",
+      "bytes": 7520,
+      "sha256": "87db7d1f0589dc557caa81e740cfea5bbd1859cb6019e2282bbe9644c8bbb76e"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored.c.o",
+      "bytes": 10136,
+      "sha256": "75c3fc29f57e64459a8185eed3ca11b4d88a34a44f3f28bd78842e2c6ee24281"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_metadata.c.o",
+      "bytes": 3200,
+      "sha256": "766f99554c23ec6fce0be6f69bf3ff072e19aac9e6cc231883bc2b30cca5ed40"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_wire.c.o",
+      "bytes": 7416,
+      "sha256": "874beb404a53cdbb654fd07c72b9fb5e2812dd41e4ef579723a998354f55fbb0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_wire.c.o",
+      "bytes": 11264,
+      "sha256": "be84a2940b53cffbc8e9a471a7f9ff0b55253876aa2efe7ae81a52232200efb1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_admission.c.o",
+      "bytes": 3312,
+      "sha256": "ce3ae1886c3c154a27a900ffca7cd87d29310ed44007001237662e8e69408940"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_lifecycle.c.o",
+      "bytes": 4672,
+      "sha256": "ec0c2cda5aaa538ea6525a1f6c54f7b1758df2e36fa4c3a6915f324ac8290415"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_transport.c.o",
+      "bytes": 9912,
+      "sha256": "1f222554e20b44b7a5eb9528a3a2817f10ea7e434b13b5d480db65c3ef9c4b62"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/server_options.c.o",
+      "bytes": 19712,
+      "sha256": "f0a3b7b130cad204330f1fbdc8ea719d2f30061a61eb391369f0188994104779"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/server_views.c.o",
+      "bytes": 4616,
+      "sha256": "3ba71741047842d9d355fbf92836b1400ce869bd4c17a2a2437e2fe15117c8de"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_admission.c.o",
+      "bytes": 3264,
+      "sha256": "8fec51c7705f8be634b3ee57d2f4f631522744cd37880dca3ec867c98c72b294"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_job_attach.c.o",
+      "bytes": 2456,
+      "sha256": "f9d527812aee2e4e78c356cc00a5b4002c7bbd30998cb31aaae0a021789a7133"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_lifecycle.c.o",
+      "bytes": 10232,
+      "sha256": "77c0c138e19865a264c60a0981eed8e4c42f555eb2ff5f8794e27267c26d3877"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_record_prepare.c.o",
+      "bytes": 2952,
+      "sha256": "bd24aee04ba9de4c410fee8e5b7db96e7b9efacae13cf0ad6c03958e308c37c2"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry.c.o",
+      "bytes": 32632,
+      "sha256": "8066d00cbbb3187e896384fef8b0c8d13f8b73409f63c850a671196087a24ee3"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_bridge.c.o",
+      "bytes": 4880,
+      "sha256": "1388a52ab00dc02e35d449ee65763dfe9c9e00e6a112f13ccb8cd58d16531b85"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_detail.c.o",
+      "bytes": 34664,
+      "sha256": "5e2b848e990f46711a4415b6e44dc2151b17d7ba0e0d116205bf08d135fc21f7"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_registration.c.o",
+      "bytes": 17904,
+      "sha256": "80b54c6dfd4a780677215833399dff15fdca885f57c98433c6ac081b667c2e7c"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/url.c.o",
+      "bytes": 1736,
+      "sha256": "867470c50b2c7f4f47d4c259bd32c6d5a433ba613f1f117f83407b99b1d5b1e5"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/server.c.o",
+      "bytes": 11520,
+      "sha256": "1d4efb393c95ed4a00377ab900049834cc58e3aa553c2c3bd5d78431cce9f5aa"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/direct-main.o",
+      "bytes": 1632,
+      "sha256": "4ed38a21013c05489459b25c95a63d01de4febe683067ac7e7e91dd55db74b19"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_bench_native.a",
+      "bytes": 468380,
+      "sha256": "56f9c2cc1627eb289c5977a525bbe24eb42da2263c4144e48139fa0ddf3a907a"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_byte_bpe.a",
+      "bytes": 4956,
+      "sha256": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_chat_history.a",
+      "bytes": 3804,
+      "sha256": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_core.a",
+      "bytes": 361206,
+      "sha256": "dfc283938ab5655f5a1be86225942307a3b9bd0eee6d78c88ca662ce2ab63337"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_dispatch.a",
+      "bytes": 6300,
+      "sha256": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_file_mapping.a",
+      "bytes": 5522,
+      "sha256": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_flow.a",
+      "bytes": 12232,
+      "sha256": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf.a",
+      "bytes": 47614,
+      "sha256": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_geometry.a",
+      "bytes": 3296,
+      "sha256": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_metadata.a",
+      "bytes": 10498,
+      "sha256": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_reader.a",
+      "bytes": 16508,
+      "sha256": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_tensors.a",
+      "bytes": 9226,
+      "sha256": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_grammar_unicode.a",
+      "bytes": 11866,
+      "sha256": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_inference.a",
+      "bytes": 7076,
+      "sha256": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kernel_plan_json.a",
+      "bytes": 5352,
+      "sha256": "eff6b918d81a9a54e247567ed3331d5df2792a27b809dc628388164db298ee85"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kvc.a",
+      "bytes": 11926,
+      "sha256": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live.a",
+      "bytes": 9202,
+      "sha256": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live_linux.a",
+      "bytes": 2534,
+      "sha256": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_metrics.a",
+      "bytes": 23088,
+      "sha256": "4ea8e12ce4d800690ce2b716a79adf6accc2c51ada19fb9016e627141bc4ec02"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_config.a",
+      "bytes": 60776,
+      "sha256": "d7f7a12010e73713288b609a953735bb62626f5145e8b3ff2798750c3bf3174d"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_files.a",
+      "bytes": 7002,
+      "sha256": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_open.a",
+      "bytes": 1516,
+      "sha256": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_root.a",
+      "bytes": 5540,
+      "sha256": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt.a",
+      "bytes": 3608,
+      "sha256": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt_policy.a",
+      "bytes": 9128,
+      "sha256": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen35_split.a",
+      "bytes": 8940,
+      "sha256": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_chat.a",
+      "bytes": 26460,
+      "sha256": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_gguf_catalog.a",
+      "bytes": 48790,
+      "sha256": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_kvc.a",
+      "bytes": 46142,
+      "sha256": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_model_construction.a",
+      "bytes": 1628,
+      "sha256": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_mtp_batch.a",
+      "bytes": 18044,
+      "sha256": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_ngram.a",
+      "bytes": 42026,
+      "sha256": "300b4654419b4c95d197e160d92bf4d865705a52cf5fd0f08473cb5061721790"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_session_control.a",
+      "bytes": 28220,
+      "sha256": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_state.a",
+      "bytes": 3160,
+      "sha256": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_tokenizer.a",
+      "bytes": 20194,
+      "sha256": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_reasoning.a",
+      "bytes": 5876,
+      "sha256": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_release_plan.a",
+      "bytes": 4678,
+      "sha256": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_resource_slot.a",
+      "bytes": 3670,
+      "sha256": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_retention.a",
+      "bytes": 15670,
+      "sha256": "029160ed2fd34e80ee3ad68519564d23e04ab02cf7c30d9e38abaf1efd601123"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_rope.a",
+      "bytes": 5506,
+      "sha256": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_backing.a",
+      "bytes": 19416,
+      "sha256": "d2075dab4ea3f62b13b8b528c946758f0bdf8b929910a6033b573216f7b784f1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_gather.a",
+      "bytes": 18054,
+      "sha256": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_reader.a",
+      "bytes": 32192,
+      "sha256": "3929e598c9c8f5ead57084c867fd7303b075f393866add4f352becde4b71d945"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_runtime.a",
+      "bytes": 156382,
+      "sha256": "888a6904caefcd9c3946d554d55f5ded83257e663a1bcb969097dbd8c41b47f0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sampling.a",
+      "bytes": 651620,
+      "sha256": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_scheduler.a",
+      "bytes": 3786,
+      "sha256": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sequence_policy.a",
+      "bytes": 12970,
+      "sha256": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_session_storage.a",
+      "bytes": 25046,
+      "sha256": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_state.a",
+      "bytes": 22422,
+      "sha256": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering.a",
+      "bytes": 51410,
+      "sha256": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering_state.a",
+      "bytes": 10748,
+      "sha256": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_store.a",
+      "bytes": 81782,
+      "sha256": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_text.a",
+      "bytes": 3170,
+      "sha256": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_tool_arguments.a",
+      "bytes": 5758,
+      "sha256": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision.a",
+      "bytes": 7152,
+      "sha256": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision_image_decode.a",
+      "bytes": 10182,
+      "sha256": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_decode.a",
+      "bytes": 12148,
+      "sha256": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_upload.a",
+      "bytes": 17764,
+      "sha256": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weights.a",
+      "bytes": 88690,
+      "sha256": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/third_party/libuv/libuv.a",
+      "bytes": 465262,
+      "sha256": "3917e193667426b0a9c0df89b0743a370b9861a407b4ae00f97b5a761eabd5d0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-context-server-build-20261107-r866/workspace/build/response.c.o",
+      "bytes": 16000,
+      "sha256": "51efc3226652cd2d1bd814880f41b2f0e483f19d09adb55fe64ac0fcdff179a6"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "bytes": 26736276,
+      "sha256": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+      "bytes": 26487008,
+      "sha256": "807146a012deb7d3bd2416916f4e550cd4116360cbf4d96a619105f44ab57dbc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+      "bytes": 1512232,
+      "sha256": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+      "bytes": 347540,
+      "sha256": "5e876091e673764ce11a6589dde81f99e2ab4fa613e67d7fd9a425b222a09f5b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "bytes": 17318,
+      "sha256": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade"
+    },
+    {
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "bytes": 28625040,
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "path": "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+      "bytes": 28625040,
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "bytes": 697536,
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "path": "/opt/rocm/lib/libhipblas.so.3.2",
+      "bytes": 697536,
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "bytes": 66299912,
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "path": "/opt/rocm/lib/libhipblaslt.so.1.2",
+      "bytes": 66299912,
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "bytes": 4570184,
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "path": "/opt/rocm/lib/librocblas.so",
+      "bytes": 287095592,
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "path": "/opt/rocm/lib/librocblas.so.5.2",
+      "bytes": 287095592,
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "path": "/usr/bin/ar",
+      "bytes": 55792,
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "path": "/usr/bin/as",
+      "bytes": 953448,
+      "sha256": "e6a1297b03cf3318b6a0f889bdecbdd9d41201fc888b11e05e8acd2f7aa145fd"
+    },
+    {
+      "path": "/usr/bin/c++",
+      "bytes": 2459264,
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "path": "/usr/bin/cc",
+      "bytes": 2455168,
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "path": "/usr/bin/ld",
+      "bytes": 1640488,
+      "sha256": "239eadb638b144619992d527efbd85cb545977807cee349606b8ade9bc0a47aa"
+    },
+    {
+      "path": "/usr/bin/nm",
+      "bytes": 48560,
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "path": "/usr/bin/objcopy",
+      "bytes": 169528,
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "path": "/usr/bin/readelf",
+      "bytes": 867440,
+      "sha256": "76bf1b2996e4374b48174efffa7a3905d67f235aeda560e945bc7bde4f0ba967"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1",
+      "bytes": 48729664,
+      "sha256": "0f013970c9ff3f058a66e5d075884a9499e8ccb0902dc83d21bccb69e1490e3a"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1plus",
+      "bytes": 52793416,
+      "sha256": "8576390823ffa374373b0918bef305c1da0638148587689a5b4f0bd1aa11162d"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/collect2",
+      "bytes": 1477704,
+      "sha256": "d32bc494c707259e3ef7bf671ded789d6a25a211fa49e5476ade9e8ddd08f1e8"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a",
+      "bytes": 3294588,
+      "sha256": "8777abb7a34f4c0f139a70a8b13393d4a7052f714146689979fb3779d2974a1a"
+    },
+    {
+      "path": "/usr/lib/libcrypto.so",
+      "bytes": 6954536,
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "path": "/usr/lib/libcurl.so",
+      "bytes": 1054232,
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "path": "/usr/lib/libicui18n.so",
+      "bytes": 4024880,
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "path": "/usr/lib/libicuuc.so",
+      "bytes": 2451504,
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "path": "/usr/lib/libjpeg.so",
+      "bytes": 686104,
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "path": "/usr/lib/libjson-c.so",
+      "bytes": 92472,
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "path": "/usr/lib/libllhttp.so",
+      "bytes": 75648,
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "path": "/usr/lib/libpng.so",
+      "bytes": 362520,
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "path": "/usr/lib/libyaml.so",
+      "bytes": 141256,
+      "sha256": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3"
+    },
+    {
+      "path": "/usr/lib/libz.so",
+      "bytes": 239776,
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "path": "/usr/lib/libzstd.so",
+      "bytes": 1439688,
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "path": "/opt/rocm/bin/rocprofv3",
+      "bytes": 62494,
+      "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "sha256": "8c91deb38f4c02c586ed75f59edfe07fd2db2f266f3c36d8dfbf62b98b556001",
+      "bytes": 56589824
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "sha256": "838b386a9f06e669f39b163f9068b4714ec4030eecebb215c29ebfc2b571761d",
+      "bytes": 56607976
+    }
+  ],
+  "label": "lie-original-f32-cost2k-20261109-r901",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_freeze_validation": {
+    "freeze-build.py": "51fcd15711679de4dd5ce824ca7a152bc38f27479d9f1b0fa42b2da0d8d5b8e6",
+    "masked-build-method-checks.json": "dc2f3e3c2f9bf3eca677561591b8d15e628c5c891cd8cb4336a34818519d39ab",
+    "preparation.json": "ff30d654a6c312c422fa0f94f1a78a38070ffe47ef4b8795230bdbfa39ff061d",
+    "qualify.py": "9fbe54a1f716ed4de3df4641ec2f7840fb309e2aabe4a8c3dfa9737bb834d3b4",
+    "validation-fixture.json": "c8f6376c4e935bf05fd12b23879a6f462bbf64be875a4338fb4bf33be8457e09"
+  },
+  "local_inputs": {
+    "tokens.json": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/tokens.json",
+    "q8-weight-hint-normal-model-gates.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/q8-weight-hint-normal-model-gates.py",
+    "q8-weight-hint-normal-images.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/q8-weight-hint-normal-images.py",
+    "storage-inspect.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/storage-inspect.py",
+    "expected-small.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/expected-small.hsaco",
+    "hip_codeobjects.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/hip_codeobjects.py",
+    "q8-weight-hint-model-trace.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/q8-weight-hint-model-trace.py",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/core-case.py",
+    "window-runner.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/window-runner.py",
+    "model-diagnostic-review.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/model-diagnostic-review.py",
+    "amdgpu_function_isa.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/amdgpu_function_isa.py",
+    "indexer-word-model-trace.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/indexer-word-model-trace.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/review.py",
+    "owned-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/owned-helpers.py",
+    "model_walk_rates.py": "evidence/q2-ar-prefill-recovery-20261019/r901-original-f32-cost2k/model_walk_rates.py"
+  },
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": true,
+  "model_payload_access": true,
+  "normal_artifact_promoted": false,
+  "numerical_contract": {
+    "C17_numerical_client_translations": 1,
+    "actual_GPU_numerics_or_model_quality_qualified": false,
+    "host_CPP20_translations": 2,
+    "model_clients_linked": 6,
+    "new_numerical_GPU_translations": 0,
+    "numerical_clients_linked": 1,
+    "original_F32_weight_values_preserved_in_candidate": true
+  },
+  "ports": [],
+  "predecessor": {
+    "label": "halo-q2-mini-thinking-mtp-20261108-r895",
+    "native_exceptions": 0,
+    "original_operational_passed": true,
+    "original_tasks": 19,
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "release_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "reward_one": 18,
+    "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa"
+  },
+  "previous_registry_event": {
+    "at": "2026-11-09T07:27:13.403689+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-original-f32-model-diagnostic-20261109-r900",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-model-diagnostic-20261109-r900/release.json",
+    "receipt_sha256": "16913263bdf62d58351d9581a1d742755502ece0dfbe9991a5e380898b2158b7",
+    "strong_closure_sha256": "72367b7c28d04e649d9fe4a485fe7fb0fa449b7e3743c6a54ccbf304365ee307"
+  },
+  "previous_registry_sha256": null,
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "remote_installation": false,
+  "review_seconds": 600,
+  "runner_source_sha256": "b7b8737d41744e37dfbed33cde64d56818fae903cdc939104c6d25cc9d43d740",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "lie.original-f32-cost.v1",
+  "source_commit": "cf63de40da87376bd7044858199bf58c43bd65e2",
+  "staged_sha256": {
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "q8-weight-hint-normal-model-gates.py": "42c8399585c960e8410324a06668f5be206b0c968591c1bda1145b11005a9b32",
+    "q8-weight-hint-normal-images.py": "5a05097198a8bedbcbcf25ee3f1668babd3e7a5557231d8d32041220ec85629e",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "expected-small.hsaco": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+    "hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "q8-weight-hint-model-trace.py": "124d93e9d95f32707a5d18eefaa7295959c74afdcd40623beaaafa0555cf7212",
+    "core-case.py": "615103b598c62e44b8c2eb051739203e20449c346c574b5addda9b1689892717",
+    "window-runner.py": "56b1ae00807631d705882bafd937ba0e9a6a7a373ac165086f1b6cc4d60f419d",
+    "model-diagnostic-review.py": "f70d3e3fd3f26f2a0d7ca0732cf24cf5ee3fb73c6bc3bb87bb2e58ac3e609633",
+    "amdgpu_function_isa.py": "8afb629c3595334814d98e4717941a62347376cbadeafacef3779445f67447f3",
+    "indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+    "review.py": "c0e70ae08fb7565d8a124d8fb101d877e8131a96e7c9d6670ad7407ee7f50c2b",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "model_walk_rates.py": "f71811e8376af69819533a60c4ca4e642d8f51edeaeb2638ecca106efe8b51eb"
+  },
+  "staged_sizes": {
+    "tokens.json": 1294594,
+    "q8-weight-hint-normal-model-gates.py": 11758,
+    "q8-weight-hint-normal-images.py": 9433,
+    "storage-inspect.py": 2201,
+    "expected-small.hsaco": 343904,
+    "hip_codeobjects.py": 5559,
+    "q8-weight-hint-model-trace.py": 5300,
+    "core-case.py": 3894,
+    "window-runner.py": 66863,
+    "model-diagnostic-review.py": 6270,
+    "amdgpu_function_isa.py": 5622,
+    "indexer-word-model-trace.py": 10647,
+    "review.py": 8233,
+    "owned-helpers.py": 11463,
+    "model_walk_rates.py": 5174
+  },
+  "whole_seconds": 4200,
+  "performance_assessed": true,
+  "profiler_path": "/opt/rocm/bin/rocprofv3",
+  "catalog_read_limit_bytes": 100663296,
+  "original_payload_limit_bytes": 6236160,
+  "full_model_hash": false,
+  "new_numerical_GPU_compile": false,
+  "new_host_compile_or_link": false,
+  "case_specs": [
+    {
+      "mode": "ar",
+      "rate_case": "control-warmup",
+      "name": "ar-control-warmup",
+      "arm": "parent",
+      "warmup": true,
+      "measured": false
+    },
+    {
+      "mode": "ar",
+      "rate_case": "candidate-warmup",
+      "name": "ar-candidate-warmup",
+      "arm": "original-f32",
+      "warmup": true,
+      "measured": false
+    },
+    {
+      "mode": "ar",
+      "rate_case": "control-a",
+      "name": "ar-control-a",
+      "arm": "parent",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "ar",
+      "rate_case": "candidate-a",
+      "name": "ar-candidate-a",
+      "arm": "original-f32",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "ar",
+      "rate_case": "candidate-b",
+      "name": "ar-candidate-b",
+      "arm": "original-f32",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "ar",
+      "rate_case": "control-b",
+      "name": "ar-control-b",
+      "arm": "parent",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "control-warmup",
+      "name": "mtp-control-warmup",
+      "arm": "parent",
+      "warmup": true,
+      "measured": false
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "candidate-warmup",
+      "name": "mtp-candidate-warmup",
+      "arm": "original-f32",
+      "warmup": true,
+      "measured": false
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "control-a",
+      "name": "mtp-control-a",
+      "arm": "parent",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "candidate-a",
+      "name": "mtp-candidate-a",
+      "arm": "original-f32",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "candidate-b",
+      "name": "mtp-candidate-b",
+      "arm": "original-f32",
+      "warmup": false,
+      "measured": true
+    },
+    {
+      "mode": "mtp",
+      "rate_case": "control-b",
+      "name": "mtp-control-b",
+      "arm": "parent",
+      "warmup": false,
+      "measured": true
+    }
+  ],
+  "model_owner_or_quality_qualified": false,
+  "loaded_code_object_bytes_verified": false,
+  "authorization_basis": "Standing original-model .157 benchmark authorization; one matched original-F32 preparation cost comparison, unprofiled fixed physical PP2048/TG128 C1/core corpus walk with paired process warmups and ABBA separately AR/MTP. Same source/reference frontend/cache/allocation policy. Quality and default adoption remain separate. No build, install, tuning, cleanup or future grant; fresh live R900 retirement/KFD/model/thermal/resource gates with waived FD/ports.",
+  "freeze_evidence_sha256": "c59b6d5fb95d6d90f3f7407f1653c8b546f18b746640af0b9d6a1ce4a6695d36",
+  "per_model_seconds": 240,
+  "expected_small_image_sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+  "input_prefix_sha256": "8c691a26b3a580bf7eca7db5aee3d27a6be7682de64d27f2dc2c2ca34f54dbea",
+  "expected_identity": {
+    "ar": {
+      "build_id": "unrecorded",
+      "cache_align_tokens": 2048,
+      "cache_budget_mode": "off",
+      "cache_capture_finish": true,
+      "cache_cold_max_tokens": 30000,
+      "cache_continued_tokens": 10000,
+      "cache_min_tokens": 512,
+      "cache_policy": "off",
+      "cache_retention_policy": "ds4-time-token-byte-utility-v1",
+      "cache_text_prefix": true,
+      "cache_trim_tokens": 32,
+      "checkpoint_codec": "byte-plane4-zstd1-v1",
+      "checkpoint_compression": true,
+      "checkpoint_policy": "ds4",
+      "checkpoint_timing": "capture and restore/replay excluded from new-suffix PP and TG; retained in job total and separate counters",
+      "cohort_kind": "independent-users",
+      "context_capacity": 262273,
+      "ctx_max": 2048,
+      "ctx_start": 2048,
+      "dense_sampling": "lie-c17-dense",
+      "diagnostics_enabled": false,
+      "eos_policy": "ignore",
+      "event": "identity",
+      "execution": "shared-reactive-core",
+      "frontier_count": 1,
+      "generation": {
+        "dry_allowed_length": 2,
+        "dry_base": 1.75,
+        "dry_multiplier": 0.0,
+        "dry_penalty_last_n": 64,
+        "dry_sequence_breakers": [
+          "\n",
+          ":",
+          "\"",
+          "*"
+        ],
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "seed": -1,
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "input_kind": "physical-tokens",
+      "live_session_cache": false,
+      "loop_detection": "report",
+      "loop_max_period": 256,
+      "loop_min_repeats": 4,
+      "loop_min_tokens": 128,
+      "measurement_contract": "core-corpus-walk-v2",
+      "mode": "ar",
+      "mtp_draft_tokens_requested": 0,
+      "mtp_model": "",
+      "output_limit": 128,
+      "ownership": "delegated",
+      "prefill_capacity": 2048,
+      "prefill_chunk": 2048,
+      "prefill_measurement": "new physical tokens after temporary core checkpoint restore or untimed prefix replay",
+      "prefix_cache_bytes": 0,
+      "progress_interval_ms": 0,
+      "provider": "gufo-embedded-f783fedb",
+      "reactive_probe": false,
+      "reasoning_budget_tokens": 0,
+      "reasoning_discard_history": false,
+      "reasoning_effort": 5,
+      "reasoning_mode": "on",
+      "repetitions": 1,
+      "rope_scaling": "yarn2",
+      "schema": "synapse-lie.core-bench.v1",
+      "scope": "core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP",
+      "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "ssd_quota_bytes": 0,
+      "ssd_staging_bytes": 0,
+      "state_format": "ds4-kvc-payload",
+      "steering": {
+        "attention": 0.0,
+        "ffn": 0.0,
+        "requested": false,
+        "schedule": [],
+        "vector_budget_bytes": 16777216
+      },
+      "step_incr": 2048,
+      "suite": "corpus-walk-core",
+      "synthetic": false,
+      "temporary_checkpoint_max_payload_bytes": 18446744073709551615,
+      "temporary_checkpoint_policy": "snapshot-auto",
+      "users": 1,
+      "vision_model": "",
+      "warmups": 0
+    },
+    "mtp": {
+      "build_id": "unrecorded",
+      "cache_align_tokens": 2048,
+      "cache_budget_mode": "off",
+      "cache_capture_finish": true,
+      "cache_cold_max_tokens": 30000,
+      "cache_continued_tokens": 10000,
+      "cache_min_tokens": 512,
+      "cache_policy": "off",
+      "cache_retention_policy": "ds4-time-token-byte-utility-v1",
+      "cache_text_prefix": true,
+      "cache_trim_tokens": 32,
+      "checkpoint_codec": "byte-plane4-zstd1-v1",
+      "checkpoint_compression": true,
+      "checkpoint_policy": "ds4",
+      "checkpoint_timing": "capture and restore/replay excluded from new-suffix PP and TG; retained in job total and separate counters",
+      "cohort_kind": "independent-users",
+      "context_capacity": 262273,
+      "ctx_max": 2048,
+      "ctx_start": 2048,
+      "dense_sampling": "lie-c17-dense",
+      "diagnostics_enabled": false,
+      "eos_policy": "ignore",
+      "event": "identity",
+      "execution": "shared-reactive-core",
+      "frontier_count": 1,
+      "generation": {
+        "dry_allowed_length": 2,
+        "dry_base": 1.75,
+        "dry_multiplier": 0.0,
+        "dry_penalty_last_n": 64,
+        "dry_sequence_breakers": [
+          "\n",
+          ":",
+          "\"",
+          "*"
+        ],
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "seed": -1,
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "input_kind": "physical-tokens",
+      "live_session_cache": false,
+      "loop_detection": "report",
+      "loop_max_period": 256,
+      "loop_min_repeats": 4,
+      "loop_min_tokens": 128,
+      "measurement_contract": "core-corpus-walk-v2",
+      "mode": "mtp",
+      "mtp_draft_tokens_requested": 0,
+      "mtp_model": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "output_limit": 128,
+      "ownership": "delegated",
+      "prefill_capacity": 2048,
+      "prefill_chunk": 2048,
+      "prefill_measurement": "new physical tokens after temporary core checkpoint restore or untimed prefix replay",
+      "prefix_cache_bytes": 0,
+      "progress_interval_ms": 0,
+      "provider": "gufo-embedded-f783fedb",
+      "reactive_probe": false,
+      "reasoning_budget_tokens": 0,
+      "reasoning_discard_history": false,
+      "reasoning_effort": 5,
+      "reasoning_mode": "on",
+      "repetitions": 1,
+      "rope_scaling": "yarn2",
+      "schema": "synapse-lie.core-bench.v1",
+      "scope": "core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP",
+      "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "ssd_quota_bytes": 0,
+      "ssd_staging_bytes": 0,
+      "state_format": "ds4-kvc-payload",
+      "steering": {
+        "attention": 0.0,
+        "ffn": 0.0,
+        "requested": false,
+        "schedule": [],
+        "vector_budget_bytes": 16777216
+      },
+      "step_incr": 2048,
+      "suite": "corpus-walk-core",
+      "synthetic": false,
+      "temporary_checkpoint_max_payload_bytes": 18446744073709551615,
+      "temporary_checkpoint_policy": "snapshot-auto",
+      "users": 1,
+      "vision_model": "",
+      "warmups": 0
+    }
+  },
+  "fixed_environment": {
+    "LIE_QWEN_AR_Q8_REGISTER_ROWS": "0",
+    "LIE_QWEN_AR_Q8_ROW_WAVES": "0",
+    "LIE_QWEN_AR_Q8_SHARED_INPUT": "0",
+    "LIE_QWEN_MTP_EXACT_DOWN": "1",
+    "LIE_QWEN_MTP_GROUPED_GATE": "1",
+    "LIE_QWEN_MTP_HC_DOWN8": "1",
+    "LIE_QWEN_MTP_HC_PAIR": "1",
+    "LIE_QWEN_MTP_ROUTER_ROWS": "1",
+    "LIE_QWEN_MTP_SHARED_ROWS": "1",
+    "LIE_QWEN_MTP_TOPK_ROWS": "1",
+    "LIE_QWEN_PLE_CACHE64K": "0",
+    "LIE_QWEN_PREFILL_OUTPUT_TILE128": "0",
+    "LIE_QWEN_PREFILL_Q2_STAGE4": "0",
+    "LIE_QWEN_PREFILL_SSM_SCHEDULE": "0",
+    "LIE_QWEN_PREFILL_SSM_TILE128": "0",
+    "LIE_DIAG_SSM_Q8_BUFFER": "0",
+    "LIE_DIAG_SSM_LDS_COLOUR": "0",
+    "LIE_QWEN_GDN_WINDOW8": "0",
+    "LIE_BENCH_FORCE_SNAPSHOT": "1",
+    "LIE_DIAG_IQ2_NARROW_COMMIT": "0"
+  },
+  "case_argv": {
+    "ar-control-warmup": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/00-ar-control-warmup.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "ar-candidate-warmup": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/01-ar-candidate-warmup.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "ar-control-a": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/02-ar-control-a.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "ar-candidate-a": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/03-ar-candidate-a.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "ar-candidate-b": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/04-ar-candidate-b.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "ar-control-b": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/05-ar-control-b.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto"
+    ],
+    "mtp-control-warmup": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/06-mtp-control-warmup.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ],
+    "mtp-candidate-warmup": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/07-mtp-candidate-warmup.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ],
+    "mtp-control-a": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/08-mtp-control-a.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ],
+    "mtp-candidate-a": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/09-mtp-candidate-a.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ],
+    "mtp-candidate-b": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/10-mtp-candidate-b.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ],
+    "mtp-control-b": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/11-mtp-control-b.jsonl",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--users",
+      "1",
+      "--warmups",
+      "0",
+      "--ignore-eos",
+      "--kv-live-session-cache",
+      "off",
+      "--suite",
+      "corpus-walk-core",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-cost2k-20261109-r901/tokens.json",
+      "--ctx-alloc",
+      "262273",
+      "--ctx-start",
+      "2048",
+      "--ctx-max",
+      "2048",
+      "--step-incr",
+      "2048",
+      "--gen-tokens",
+      "128",
+      "--repetitions",
+      "1",
+      "--kv-cache-ram-mb",
+      "0",
+      "--restore",
+      "auto",
+      "--mtp"
+    ]
+  },
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "normal_cache": {
+    "bytes": 102400491520,
+    "home": "/home/paperboy",
+    "inventory_before": {},
+    "root": "/home/paperboy/.cache/synapse-lie/encoded-rows-v1",
+    "xdg_cache_home": ""
+  },
+  "model_clients": {
+    "parent": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/parent/synapse-lie-bench-captured",
+      "sha256": "838b386a9f06e669f39b163f9068b4714ec4030eecebb215c29ebfc2b571761d",
+      "bytes": 56607976
+    },
+    "original-f32": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/original-f32/synapse-lie-bench-captured",
+      "sha256": "8c91deb38f4c02c586ed75f59edfe07fd2db2f266f3c36d8dfbf62b98b556001",
+      "bytes": 56589824
+    }
+  },
+  "profiler_used": false,
+  "normal_default_changed": false,
+  "matched_actual_build_sha256": "9ef588ee2eb01217fd2dc6825b7f8b02a1b7ce0bc781f1e6078df33703bf6d38",
+  "matched_actual_review_sha256": "e3c5c28f0745ff9e5c25c974dc4f551ed76f3a666fb35d6b2cfccd8d0f03e645",
+  "only_host_loader_changed": true,
+  "all_39_numerical_images_match": true,
+  "test_fixture_only_not_admission": true
+}

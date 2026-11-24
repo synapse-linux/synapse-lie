@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "CPU_CTests": 4, "wrong_HIP_envelopes_refused": 4, "selected_builds_unchanged": true, "CPU_peak_C": 79.5, "small_files": 44, "large_local_files": 1}

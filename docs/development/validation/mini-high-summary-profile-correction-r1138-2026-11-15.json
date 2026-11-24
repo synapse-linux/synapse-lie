@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.original-mini-profile-summary-correction-readiness.v1",
+  "date": "2026-11-15",
+  "classification": "HOST-DERIVED-PROFILE-PROJECTION-NOT-INFERENCE",
+  "passed": true,
+  "actual_original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "actual_configured_server_effort": "high",
+  "frozen_original_helper_stale_label": "medium",
+  "stale_projection_reproduced": true,
+  "frozen_original_helper_observer_and_native_receipts_unchanged": true,
+  "prepared_local_postprocessor": "evidence/mini-high-summary-profile-20261115-r1138/make-summary-config-reconciled.py",
+  "new_local_artifacts_after_final_collection": [
+    "task-summary-config-reconciled.json",
+    "task-summary-config-reconciled.csv",
+    "summary-config-correction.json"
+  ],
+  "correction_contract": {
+    "only_projected_result_field_changed": "thinking_effort",
+    "value_read_from_hash_bound_original_plan": true,
+    "phase_counter_math_and_all_task_result_timing_code_AST_unchanged": true,
+    "original_JSON_CSV_and_frozen_helper_hashes_checked_unchanged_after_postprocess": true,
+    "corrected_CSV_must_equal_original_CSV": true,
+    "per_request_effort_not_universally_reverified_by_this_metadata_step": true,
+    "no_original_task_attempt_retry_or_rescore": true
+  },
+  "HOST_controls": {
+    "actual_medium_19_task_summary_preserved_exactly": true,
+    "actual_medium_PASS": 16,
+    "high_label_checked_only_with_zero_synthetic_completed_tasks": true,
+    "no_high_original_score_fabricated": true,
+    "invalid_effort_refusals": 4,
+    "actual_active_scope_postprocessor_exit": 75,
+    "final_collection_gate_refused_without_target_contact": true,
+    "actual_final_high_reconciliation_executed": false
+  },
+  "actual_HOST_control_exit": 0,
+  "peak_HOST_C": 89.5,
+  "original_suite_checkpoint": {
+    "observed_at": "2026-11-15T10:14:19.948364+00:00",
+    "completed": 8,
+    "passed": 8,
+    "exceptions": 0,
+    "state": "RUNNER-09",
+    "whole_suite_complete": false
+  },
+  "original_provider_inputs_unchanged": 585,
+  "actual_model_GPU_or_target_contact": false,
+  "original_Mini_Harbor_task_parser_verifier_or_output_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_stage_or_admission": false,
+  "runtime_kernel_sampling_or_model_changed": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "remaining": [
+    "Finish unchanged R1118 and preserve all outcomes, source-cap/final-I/O results and actual retirement/release.",
+    "After qualified final collection creates the original summary, run this separate local postprocess and retain the stale original projection unchanged.",
+    "Use the hash-bound configured profile and corrected summary for high/medium reporting; do not turn a metadata correction into a quality claim.",
+    "Source-reconcile and run the separately frozen first-target cold/RAM numerical comparison after actual release; generation/content causes remain open."
+  ],
+  "source_sha256": {
+    "evidence/mini-high-summary-profile-20261115-r1138/check.py": "2483e3be48808e69b7775d42f722eff27f70e657a5cafd5b02f86b1a7aeabf5e",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/make-summary.py": "548121b2ac878299fa7972c78a2f16fa600d1b3a7c3e55eebfd8a4bf7146b27c",
+    "evidence/mini-high-summary-profile-20261115-r1138/make-summary-config-reconciled.py": "307e9627161d64b67f17520e9768a3950cf7363da670215c441fad74e627550e",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/watch-binding.json": "a295e1af45f0c114c3ba0c081bf3ba9c1cfe19faa3e638037b63097bd178cc4a",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/window-plan.json": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/mini-high-summary-profile-20261115-r1138/publish.py": "af8202756cea99fc48a4f9b286015bbb9665aa47b4a217512cf07aeef6fafdec"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-high-summary-profile-20261115-r1138/result.json": "869de123fdf052f3f00ed41aed9c589b5257f8cc20276a9b8750f7301195d79e",
+    "evidence/mini-high-summary-profile-20261115-r1138/derivation.json": "1adc03c8f58908a5f273c1c545279a58367c077215022371cfd1047dac46f8bc",
+    "evidence/mini-high-summary-profile-20261115-r1138/awaiting-final.stdout": "ef6305642b57faee0bcb68192bb2d4e10e9ab91721a1be1952a75eaa891ce951",
+    "evidence/mini-high-summary-profile-20261115-r1138/awaiting-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-high-summary-profile-20261115-r1138/HOST-controls/plan.json": "62bbf7a46f69e3ebffe88dba587982d0b611838c7b7fe69506dcae1b68a7500d",
+    "evidence/mini-high-summary-profile-20261115-r1138/HOST-controls/result.json": "70f8c4060b13946d16212a702945df800c1c921eefaab2f5c08967688c7bc2ff",
+    "evidence/mini-high-summary-profile-20261115-r1138/HOST-controls/command.log": "d406636151338df13ba448d133915e075b93a58e9d9fdf8b73781cc4d71423b7",
+    "evidence/mini-high-summary-profile-20261115-r1138/status-checkpoint.json": "e0dbf776aeac4a208e4947e1489355cc8188eac4958f0f930b33d64ac1eafd8e"
+  },
+  "future_grant": false
+}

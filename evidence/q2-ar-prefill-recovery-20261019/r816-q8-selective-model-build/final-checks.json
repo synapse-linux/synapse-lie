@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "analysis_sha256": "5da3f0544adca46abdabae20942757710c0b53cec98c7e32189ffd57588366d0",
+  "latest_release": {
+    "label": "lie-q8-selective-model-build-20261106-r816",
+    "state": "CLOSED_MASKED_PAIRED_MODEL_LINK_CTEST_AND_FULL_IMAGES_PASSED",
+    "plan_sha256": "76c715f984125682515bdf8d4207b8056595a04c73d79a756e670decedab9d91",
+    "strong_sha256": "c7f5f0ada834db054d78f0a42f75cfaef4bf85f775a44e4272563a6a9228e9ae",
+    "release_sha256": "612fd1ff4c6e113a4598e92e0143b1ecb475f443771d069c714b4d470b75e383",
+    "released_at": "2026-11-06T18:52:22.474111+00:00",
+    "artifact_hashes_verified": 7644,
+    "external_retirement_passed": true,
+    "actual_GPU_qualification": false,
+    "model_inference": false,
+    "model_performance_measured": false,
+    "normal_artifact_promoted": false,
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r816-q8-selective-model-build/analysis.json"
+  },
+  "latest_operator_scope_retained": "R814",
+  "goal_achieved": false,
+  "new_model_performance": false
+}

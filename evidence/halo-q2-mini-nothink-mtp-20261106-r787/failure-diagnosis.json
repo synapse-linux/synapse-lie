@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "diagnosis_scope": "retained original Mini failure; static defect plus actual CPU reproduction, runtime cause not yet revalidated",
+  "trajectory": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/halo-q2-mini-nothink-mtp-20261106-r787/q2/benchmark/jobs/lie-q2-mini-mtp-r787-01-break-filter-js-from-html/break-filter-js-from-html__TzHqgxX/agent/trajectory.json",
+  "trajectory_sha256": "b19b897d524d8ad1cafc242023bd072a06d53633e26cf6abb1d18452f40e0a7c",
+  "agent_turns": 42,
+  "longest_identical_message_and_tool_run": {
+    "first_step": 22,
+    "last_step": 43,
+    "count": 22,
+    "content_tools_sha256": "da85b67a6280ba887f8dea91f9e0c89cc8b769dc464409a28c5cd0f71a6817cb"
+  },
+  "consecutive_turn_runs": [
+    {
+      "first_step": 2,
+      "last_step": 2,
+      "count": 1,
+      "content_tools_sha256": "1c8c3f07481928022a0ad14f46fc9915db0d03c4e99677dad933e334316734bf"
+    },
+    {
+      "first_step": 3,
+      "last_step": 3,
+      "count": 1,
+      "content_tools_sha256": "80ca331e1af2659c4e8aa465b11a2b248b89b51c9ff1b7ee4b9cf6ee81b1661b"
+    },
+    {
+      "first_step": 4,
+      "last_step": 4,
+      "count": 1,
+      "content_tools_sha256": "4b5b9c618b604443195223b4019c94468644d614d7cb2d767298a1eb68330f68"
+    },
+    {
+      "first_step": 5,
+      "last_step": 5,
+      "count": 1,
+      "content_tools_sha256": "0e7ddb42ed9f90b551b992896b85892e547337fd14132324132b0c6463324f2d"
+    },
+    {
+      "first_step": 6,
+      "last_step": 6,
+      "count": 1,
+      "content_tools_sha256": "45e475f4224c8702a5e417d8a2aaf0e57f03cbc388eb64b7e0372d3a1f588f04"
+    },
+    {
+      "first_step": 7,
+      "last_step": 7,
+      "count": 1,
+      "content_tools_sha256": "e3e9befbbb96337b4b63f52c0a996f0c99e476033eff4dd2071edb29014628d6"
+    },
+    {
+      "first_step": 8,
+      "last_step": 8,
+      "count": 1,
+      "content_tools_sha256": "37ca963a33ea7dade05d00fdc29fd591dd454005a6e5a1b90a8a4f6d13c011cb"
+    },
+    {
+      "first_step": 9,
+      "last_step": 9,
+      "count": 1,
+      "content_tools_sha256": "fa5a68ca3e4e8ec6c25965f61641fce0427a4be5faf4bbae3c9732b3df04cbe0"
+    },
+    {
+      "first_step": 10,
+      "last_step": 10,
+      "count": 1,
+      "content_tools_sha256": "4344df184f16fb806de0375460b41120a17b38f1b7adba5332e0e2ba158dc963"
+    },
+    {
+      "first_step": 11,
+      "last_step": 19,
+      "count": 9,
+      "content_tools_sha256": "3c6d1d778adcc6f719a60dd864751eda9f38367bc5e2bedf8a7ac3b19c158521"
+    },
+    {
+      "first_step": 20,
+      "last_step": 20,
+      "count": 1,
+      "content_tools_sha256": "14cf0e2e9cb547768d788b2424253a12b6e91b9b1cb7874ee08706d0be93f089"
+    },
+    {
+      "first_step": 21,
+      "last_step": 21,
+      "count": 1,
+      "content_tools_sha256": "64d2798112978b7b88e80ce2a9160aef371696e414d29054d88fd6b2d3ff45d1"
+    },
+    {
+      "first_step": 22,
+      "last_step": 43,
+      "count": 22,
+      "content_tools_sha256": "da85b67a6280ba887f8dea91f9e0c89cc8b769dc464409a28c5cd0f71a6817cb"
+    }
+  ],
+  "server_failure": "Worker failed: Qwen reached matrix launcher disagrees with admitted catalog",
+  "task_exception": "ServiceUnavailableError / HTTP503",
+  "token_level_loop_counter": 0,
+  "token_counter_does_not_measure_semantic_repeated_turns": true,
+  "observed_source_defect": "MTP cache-only KV row view copies full QKV descriptor indices while changing row shape",
+  "CPU_reproduction_passed": true,
+  "strict_parent_catalog_check_preserved": true,
+  "fix_not_GPU_validated": true,
+  "harness_changed": false,
+  "new_GPU_work": false
+}

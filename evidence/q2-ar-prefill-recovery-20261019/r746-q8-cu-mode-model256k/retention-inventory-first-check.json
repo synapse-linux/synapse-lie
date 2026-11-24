@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "mismatched_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/closed-retention-thermal/temperatures.jsonl"
+  ],
+  "scope": "Independent verification after the retention process and its thermal wrapper exit",
+  "GPU_or_model_artifacts_changed": false
+}

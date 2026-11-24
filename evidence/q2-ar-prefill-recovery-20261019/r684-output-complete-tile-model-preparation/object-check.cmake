@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+include("${ROOT}/cmake/qwen-output-complete-tile-model.cmake")
+if(BIND)
+ lie_qwen_output_complete_tile_bind_target(nonexistent "${ROOT}")
+else()
+ lie_qwen_output_complete_tile_object_check("${ROLE}")
+endif()

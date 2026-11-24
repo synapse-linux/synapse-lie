@@ -1,0 +1,7 @@
+{"completed": "correct-interpreter-configure", "actual_exit_code": 0}
+{"completed": "raw-reader-retest", "actual_exit_code": 0}
+{"completed": "sanitized-tests", "actual_exit_code": 0}
+{"completed": "masked-build-info-global32", "actual_exit_code": 0}
+{"completed": "masked-build-info-buffer32", "actual_exit_code": 0}
+{"completed": "masked-build-info-raw", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "CPU_CTests": 9, "numerical_objects_recompiled": false}

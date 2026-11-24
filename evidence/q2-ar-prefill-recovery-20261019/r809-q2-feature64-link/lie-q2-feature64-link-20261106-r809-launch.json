@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+  "runner_source_sha256": "baecd8dce8bcad21bbb115cb94ca426b7b3f28ebd81b847761ad462f91689f28",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/lie-q2-feature64-link-20261106-r809-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

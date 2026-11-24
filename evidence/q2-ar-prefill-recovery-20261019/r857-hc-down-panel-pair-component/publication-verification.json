@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "qualified_numerics": true,
+  "native_retained": true,
+  "all_measured_pairs_regress": true,
+  "means_and_delta_recomputed": true,
+  "complete_CPU_replay_and_closure_verified": true,
+  "production_default_changed": false,
+  "report_sha256": "3f3867d0b804c86620b7b4fe3d143b057086e7e9076a5701083e390e9c5c14c8"
+}

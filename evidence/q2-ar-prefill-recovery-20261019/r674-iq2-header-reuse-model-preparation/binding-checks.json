@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "configured_actual_runtime_leaf": true,
+  "runtime_target_built": false,
+  "executor_source_sha256": "ed3041cddf3c10abc03816b0e1a88c90d9dae4e4ce0fb1708e46e3629445f1bf",
+  "qualified_object": {
+    "path": "build/iq2-feature-header-reuse-r671/candidate.o",
+    "sha256": "dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115"
+  },
+  "retained_numerical_object_imported": true,
+  "numerical_GPU_object_compile_planned": false,
+  "actual_C17_owner_and_host_only_residency_selected": true,
+  "selected_compile_commands": {
+    "executor": {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime",
+      "command": "/usr/bin/c++ -DENGINE_ENABLE_HIP=1 -DHIPBLASLT_USE_ROCROLLER -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_C17_ROW_READER=1 -DLIE_C17_SAMPLING=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=0 -DLIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_Q2_FORMATS=1 -DLIE_QWEN_Q2_OPTIMIZED=1 -DLIE_VISION_WEIGHT_DECODE=1 -DQFN_ROCM_BUILD=1 -DUSE_PROF_API=1 -D__HIP_PLATFORM_AMD__=1 -DLIE_HC_NEXT_INJECT_GFX1151=1 -DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1 -DLIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_DOWN_CHAIN_ENABLED=1 -DLIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC=0 -DLIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED=1 -DLIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_HC_MOE_NEXT_ENABLED=1 -DLIE_QWEN_HC_Q8_NORM_VIEW_ENABLED=1 -DLIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=0 -DLIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=1 -DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=0 -DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1 -DLIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0 -DLIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1 -DLIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC=0 -DLIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=0 -DLIE_QWEN_IQ2_COMMIT_ENABLED=1 -DLIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=0 -DLIE_QWEN_IQ2_FEATURE_WIDE_ENABLED=1 -DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=1 -DLIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=0 -DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -isystem /opt/rocm/include -isystem /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source/src/models/qwen38_flash_next/kernels/rocm/mmq -O2 -g -DNDEBUG -std=c++20 -O2 -DWITH_GZFILEOP -o src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o"
+    },
+    "C17_submit": {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime",
+      "command": "/usr/bin/cc -DENGINE_ENABLE_HIP=1 -DHIPBLASLT_USE_ROCROLLER -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_C17_ROW_READER=1 -DLIE_C17_SAMPLING=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=0 -DLIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_Q2_FORMATS=1 -DLIE_QWEN_Q2_OPTIMIZED=1 -DLIE_VISION_WEIGHT_DECODE=1 -DQFN_ROCM_BUILD=1 -DUSE_PROF_API=1 -D__HIP_PLATFORM_AMD__=1 -DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -isystem /opt/rocm/include -isystem /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source/src/models/qwen38_flash_next/kernels/rocm/mmq -O2 -g -DNDEBUG -std=c17 -DWITH_GZFILEOP -o src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_header_reuse_submit.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_header_reuse_submit.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_header_reuse_submit.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_header_reuse_submit.c.o"
+    },
+    "residency": {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime",
+      "command": "/opt/rocm/llvm/bin/clang++  -DENGINE_ENABLE_HIP=1 -DHIPBLASLT_USE_ROCROLLER -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_C17_ROW_READER=1 -DLIE_C17_SAMPLING=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=0 -DLIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_Q2_FORMATS=1 -DLIE_QWEN_Q2_OPTIMIZED=1 -DLIE_VISION_WEIGHT_DECODE=1 -DQFN_ROCM_BUILD=1 -DUSE_PROF_API=1 -D__HIP_PLATFORM_AMD__=1 -D__HIP_ROCclr__=1 -DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -isystem /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source/src/models/qwen38_flash_next/kernels/rocm/mmq -O2 -g -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -ffast-math -fno-finite-math-only -Wno-unused-command-line-argument -DWITH_GZFILEOP --offload-host-only -o src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip.o"
+    }
+  },
+  "expected_object_refusals": 4,
+  "commands": [
+    {
+      "label": "runtime-leaf-configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/gufo-runtime",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=ON",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/candidate.o",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "qualified-object-pin",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/candidate.o",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "missing-object",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/absent.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "relative-object",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=relative.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "wrong-object",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/wrong.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "symlink-object",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/linked.o",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ],
+  "source_sha256": {
+    "include/lie/hip_qwen_iq2_header_reuse_model.h": "b1055fe59c05d15f7c508e1d5605b764a805cc67b4eef21a06791759400644a6",
+    "src/models/qwen_iq2_header_reuse_submit.c": "b3e47a7f9bd325449294dd9e8260b70fe87c59e13b0cf8873303d0c6612c100f",
+    "kernels/hip/qwen_flash/iq2_header_reuse_residency.hip": "10beb186e0862430210bc3f82603766fbddf62d9ba49731d74156559f60feea0",
+    "tests/test_qwen_iq2_header_reuse_model.c": "559ca1a02be01eaf9eda937d526ac7cf4a8ba181d20bf1c91045f2792c4d3054",
+    "tests/qwen_iq2_header_reuse_model_recipe.cmake": "4004982f803130359b53c4b12cf19cdfc102f262398ce1f6fb476418d9ad6c34",
+    "tools/qualification/iq2_header_reuse_model/CMakeLists.txt": "278c87ea4e9697db0f7eb954ee39ef5b63e56264d434be21a12e671c9658feb4",
+    "adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json": "a1d32980250d1a71290fd8bafde063b571f14032fcfa7b672e4e63b6ec36f921",
+    "cmake/qwen-iq2-header-reuse-model.cmake": "a6343f89542f946140370123efd0c756e2405869c2802291facd52f4eea13c60",
+    "cmake/provider/Source.cmake": "c5607fb71b8d5cda9c9d3066168f459784cef1613642c9244973d69f325d374e",
+    "cmake/provider/Build.cmake": "aba453062c25a1fa2ef00ee7e2df382516d7cdfed433055348fe7edec2b8315b",
+    "cmake/gufo-runtime/CMakeLists.txt": "82f9ea8636e4fa8ed635293df34cb3b1f4d61ccfcf27a7f8b69e380713247ec3",
+    "cmake/qwen-matrix.cmake": "0330e448d279328c49b03f99ca2948661900f4a933d9b8be529ec0dc3fdc6824",
+    "third_party/gufo/qwen-iq2-header-reuse-model.json": "c9a2ea1a78c5cfe81b1cb7b2274fc4366888fa8af3a6470c99e3e299e416f51b"
+  },
+  "model_inference": false,
+  "future_grant": false
+}

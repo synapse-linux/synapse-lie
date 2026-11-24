@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "archive_sha256": "386d5ee1c580589e052edf4463c89d678463fa270d0f23128fba57c90a11137f",
+  "manifest_sha256": "416b4e4608f827ef70c5c5cd51627e8a5b72a0debc6a5ee60d8b27d4385f0b2b",
+  "files": 6982,
+  "bytes": 128384126,
+  "source_changes": {
+    "include/lie/qwen_matrix.h": "a2de2e7ac5c79236c02fa5a981091d6fa283d690a3ac096a3448ab147f8a04f4",
+    "include/lie/gpu_graphs.h": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc",
+    "include/lie/qwen_q8_generic_cu.h": "780cbbd4795ed81776517611b45ebda12030a7b2aaaa7b87992dbca4a6dea4ca",
+    "src/gpu_graphs.c": "43cd7254f933388ef416535998ea0830832347048193623fb93a8ddebec4c83b",
+    "src/models/qwen_kernel_plan.c": "68426e78af97639665ee4b9cacc6315609ac87f2ba1947cba259b1dee9407f87",
+    "src/models/qwen_q8_generic_cu.c": "e781fc141a98bc88ef79d9ca71afe4be2986876f28f9265877040692e04b6842",
+    "src/models/qwen_q8_generic_cu_submit.c": "cd7b6769adf4b9bc8a5133c30550bc9a2b4b85127d25adb35a74a124687df2a4",
+    "adapters/gufo_matrix_plan.hpp": "7ebb37e0a1c979bbb5db3ae5ca7a3df471b7d83a1c5c05800f601111589cc6a4",
+    "kernels/hip/qwen_flash/q8_generic_cu_residency.hip": "4104aebe0361a2466f930903660d1c5addb3fafe2e0e51acd35158626cd6cf64",
+    "tests/test_qwen_q8_generic_cu_context.c": "b79c654ac2043ddb5b470ab5e5a599111a9630e5aee90894624a647e8eee7867",
+    "tools/qualification/q8-generic-cu-model-compose.py": "c4ba9daff1a92dffed9c6ae7bb789598b70625332dd93e47f77c454bd0630f83",
+    "tools/qualification/test-q8-generic-cu-model-compose.py": "dcda89fb4014c8b12bc5262fb02b496265b60bbbfd66c9fc452d11993e57e1b8",
+    "tools/qualification/test-q8-generic-cu-model-key.cpp": "a1775f318aafd1f5fd2b514640e3b532880d13b2a563ff428d95f7063f5568b9",
+    "tools/qualification/q8_generic_cu_model/CMakeLists.txt": "75ac525a916490cef3efc7848469167b5704be981f5b0a595f58904f6195ec5b",
+    "tools/qualification/q8-generic-cu-model-build.py": "922c3a40be3c6021497da8f793613a98f39d498ede35df5a8f8695abe3b1f6b2",
+    "tools/qualification/check-q8-generic-cu-semantic-seams.py": "026d31d3dc4a7e26693f094d58175f1c85ec591ae023aa07fb36019be5abb9e5",
+    "tools/qualification/check-q8-generic-cu-ABI.py": "cd43f5b0df52c0e4cbbeb8b196208d97180599b28337ac0f77cb2ad402329617"
+  },
+  "numerical_GPU_compilations": 0,
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "all24integer_samples_recomputed_with_Fraction": true,
+  "all4_AB_BA_strata_recomputed": true,
+  "warmups_preserved_and_excluded": true,
+  "predeclared_selection_rule_independently_verified": true,
+  "eligible_for_normal_selection": true,
+  "actual_automatic_SSM_HC_and_profiled_decode_guard_verified": true,
+  "exact_replay_and_closure_bound": true,
+  "selected": "R654",
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false,
+  "analysis_source_sha256": {
+    "analyze-result.py": "2b892bf3af7adc19be238ec9d0b6535f886da79190fcd58f6dde42e35a7b9b5a",
+    "context-orders.py": "a4885872ccd66f1557a9ce87ea68bbba61b36e3437282570b3bf387ee8b71e1a",
+    "publish-result.py": "d3cd418bec346e49373a593c02b70cdc0d2e27c404cc2dca776893fc3d5c9448",
+    "verify-publication.py": "0f8f68be2947a6de75f8927dc2658d9b3d822dfb7756c1c59dbf7b8ce6922830"
+  }
+}

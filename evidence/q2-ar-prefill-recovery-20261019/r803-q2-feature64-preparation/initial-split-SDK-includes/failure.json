@@ -1,0 +1,23 @@
+{
+  "actual_exit_code": 1,
+  "reason": "SDK overlay lacked relative quoted include amd_hip_common.h already present in retained headers",
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-split-SDK-includes/check-local.py",
+      "sha256": "61690c374610edbccb01a715fe3af05011d89d13e84d53d4384a0dac6a7408d0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-split-SDK-includes/commands.json",
+      "sha256": "4ac70880634f4495d26b4af0876cadecd1489d46c3a742b9b3d0d07fba74504c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-split-SDK-includes/compile-host-fixture.stderr",
+      "sha256": "fd4b46c1c430c07c1df9896586b11c1fde428d056a1354c2f9a408c45de2d6d7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-split-SDK-includes/compile-host-fixture.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "production_or_numerical_source_changed": false
+}

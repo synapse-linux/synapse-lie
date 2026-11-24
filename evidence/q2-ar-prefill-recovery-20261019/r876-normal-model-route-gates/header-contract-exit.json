@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/usr/bin/clang",
+    "-std=c17",
+    "-fsyntax-only",
+    "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-hint-normal-model-header-contract.c"
+  ],
+  "actual_exit_code": 0,
+  "compiler_sha256": "b53890006355553d68159ddeafd47586f74d9bf8febee4132763fa0ec84e3b44",
+  "source_sha256": "21fec1f1d9157c4ff93010eb1cc46f524185ca471db2cd9b6e5f5be2fb050441"
+}

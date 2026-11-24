@@ -1,0 +1,174 @@
+{
+  "schema": "synapse-lie.qwen-iq2-wide-normal8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k",
+  "plan_sha256": "ecb4c87a3077bb4f495fc359b1849c2a68ed2014acbaaf0d6f4dc8836573fe69",
+  "source_commit": "677a0345735d58c936a6537c9cc3bd66250f2971",
+  "strong_sha256": "684c456617fb6e23d25fd326df57e34bb350076d776ef4cf18bbed84fcdc3ad9",
+  "release_sha256": "a3b8d39be44bb66643bb92e0dcd5489b71dbd3e268958e53900f811f0fe702fa",
+  "artifact_hashes_verified": 148,
+  "independent_CPU_replay_sha256": "9ece23ca7cafa2fe626deebd9a350ce5d527394050e1f4efceefca724a4e7f4d",
+  "original_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "comparisons": [
+    {
+      "context": 2048,
+      "control_PP": 1658.6123248167871,
+      "candidate_PP": 1667.424590389089,
+      "PP_delta_percent": 0.5313035144168143,
+      "control_TG": 27.760233728753967,
+      "candidate_TG": 27.763745819167596,
+      "TG_guard_delta_percent": 0.012651516006467745,
+      "control_PP_samples": [
+        1656.1855152332528,
+        1661.046256847792
+      ],
+      "candidate_PP_samples": [
+        1668.9966514589316,
+        1665.855488043409
+      ],
+      "adjacent_PP_delta_percent": [
+        0.7735326814444887,
+        0.2895302388955523
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1559.7886106234132,
+      "candidate_PP": 1561.9784808970353,
+      "PP_delta_percent": 0.14039532400142996,
+      "control_TG": 27.75064629669861,
+      "candidate_TG": 27.74909286963448,
+      "TG_guard_delta_percent": -0.005597804993506816,
+      "control_PP_samples": [
+        1560.7492416362875,
+        1558.8291614074387
+      ],
+      "candidate_PP_samples": [
+        1562.1156839307785,
+        1561.8413019626842
+      ],
+      "adjacent_PP_delta_percent": [
+        0.08755040579475626,
+        0.19323096012175967
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1535.866527439266,
+      "candidate_PP": 1538.0598630134268,
+      "PP_delta_percent": 0.14280769422181372,
+      "control_TG": 27.77233908228368,
+      "candidate_TG": 27.784673203475055,
+      "TG_guard_delta_percent": 0.044411531757670986,
+      "control_PP_samples": [
+        1536.7039437152887,
+        1535.0300233546648
+      ],
+      "candidate_PP_samples": [
+        1540.7807352356797,
+        1535.3485834545234
+      ],
+      "adjacent_PP_delta_percent": [
+        0.2652945310034571,
+        0.020752695062098425
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1519.2268044134378,
+      "candidate_PP": 1521.5327979057931,
+      "PP_delta_percent": 0.15178730954827913,
+      "control_TG": 27.72457404942913,
+      "candidate_TG": 27.74709614320668,
+      "TG_guard_delta_percent": 0.08123513002362692,
+      "control_PP_samples": [
+        1518.7708545944877,
+        1519.683028075761
+      ],
+      "candidate_PP_samples": [
+        1523.6277733813156,
+        1519.4435756672153
+      ],
+      "adjacent_PP_delta_percent": [
+        0.3197927305580661,
+        -0.015756733747884777
+      ]
+    }
+  ],
+  "actual_BN128_launches_verified": true,
+  "other_prefill_and_decode_dispatch_unchanged": true,
+  "all_native_output_IDs_equal": true,
+  "actual_HSA_images_verified": true,
+  "original_source_reused_without_copy": true,
+  "external_passed": true,
+  "profile_kernel_delta_closed": true,
+  "profile_target_delta_ns": -3618554,
+  "profile_other_delta_ns": -1094930,
+  "profile_total_delta_ns": -4713484,
+  "normal_default_changed": true,
+  "MTP_optimization_paused": true,
+  "task_quality_assessed": false,
+  "decision": "Automatic BN128 delivery verified; 7/8 adjacent PP pairs favorable. Retain every small gain and loss for assessment against R323 full256K qualification; do not infer a cutoff from this delivery screen.",
+  "negative_PP_pairs": 1,
+  "total_PP_pairs": 8,
+  "launch_geometry_attribution": {
+    "passed": true,
+    "trace_only": true,
+    "call_occurrences": 48,
+    "geometry_preserved": true,
+    "minimum_grid_y": 128,
+    "maximum_grid_y": 157,
+    "grid_y_histogram": {
+      "128": 1,
+      "137": 2,
+      "140": 2,
+      "144": 2,
+      "148": 3,
+      "146": 6,
+      "135": 2,
+      "143": 2,
+      "149": 5,
+      "141": 2,
+      "152": 3,
+      "145": 5,
+      "147": 4,
+      "151": 4,
+      "154": 2,
+      "155": 1,
+      "157": 2
+    },
+    "target_native_ns": 137352593,
+    "target_candidate_ns": 133734039,
+    "target_delta_ns": -3618554,
+    "synthetic_uniform_grid_y": 512,
+    "synthetic_uniform_live_rows_per_expert": 40,
+    "limits": "Actual reached wide grid differs from standalone512-expert synthetic fixture. This does not identify live counts, cache residency, occupancy, LDS conflicts or a bandwidth ceiling. A standalone component gain is not whole-model admission."
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/analyze-launches.py": "cb91ddf28efd47fa0963fd5c6ad9454d77c395ef49ca433993f6be4c01194355",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/collect.py": "9268fe842e2672cfcc21c131fc0006b6f723cd9f2fe5eb2164788b5c3473d6f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/core-case.py": "1679eff54a40bf5181c992cc297f948276aeb2ed595b4727e469dc359f44226b",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/external-check.py": "41c228b7212d10aff013b4ae42305a8fbf0d333d765313800da30421d9637b61",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/freeze-plan.py": "56afb7cfceff79056ee2130dc19a669b5f8bdb5aec5c0cb70c8ecbab02148350",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/post-review.py": "2c4cfb39103c6929d7a8b6b349edc0e8528a73ebd5a14d7a9b0617c6e4c7184c",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/prepare-plan.py": "5abf0a24db873638ef7da3b9b9f0aaff36cd3bb59c8ba977b97cfd141fdf24df",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/profile-review.py": "398de4559e9cc372c2f63860e710011032ea8d0f52349094c1acc6938ac7d511",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/publish.py": "eb6c5e17ab5757425cbeac5fb1f1faa9c81e1fba8a66859992d026fe4d10c57a",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/review.py": "6987c7786adf946131cce49052da7fe7a117689e6348c571e176f7f5ca54ac1f",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/stage-costs.py": "fd71a735eac1e5ab8faa3415915b6e80224e73990e1eaf13c5e75aab8bcf1e50",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/test-method.py": "cecc7db832f95a5d66cde0c776c469837edd6364b93ab2897acd8b492dfe584e",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/window-runner.py": "0d28b35195e43522b07775aec6cf48d9be90f4211b7c409ec557778585c591bb",
+    "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "this_window_repeats_full256K": false,
+  "prior_full256K_qualification": "R323",
+  "automatic_candidate_without_override": true
+}

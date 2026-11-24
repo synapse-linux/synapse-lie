@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_intake_sha256": "03e16c995a31cdeab73b9f4b2c4dd7414d6cca7d0889989cd372403e5b360d75",
+  "all194_kernel_rows_and58_family_rows_present": true,
+  "complete_phase_interval_conservation": true,
+  "diagnostic_decode_steps": 1,
+  "router_calls": 48,
+  "combine_calls": 48,
+  "independent_layer_partition": {
+    "GDN": 36,
+    "attention": 12
+  },
+  "requested_TG128_not_used_as_trace_divisor": true,
+  "measured_physical_traffic": false,
+  "bandwidth_ceiling_claimed": false
+}

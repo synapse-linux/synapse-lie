@@ -1,0 +1,80 @@
+{
+  "schema": "synapse-lie.actual-zero-token-prefix-input-preparation.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "build-cython-ext",
+  "retired_target_ordinal": 21,
+  "retained_prime_ordinal": 20,
+  "original_prompt_tokens": {
+    "prime": 30703,
+    "target": 31184
+  },
+  "original_prior_prompt_count_compared": 20,
+  "exact_prime_target_common_prefix_tokens": 30702,
+  "chunk_tokens": 2048,
+  "aligned_frontier": 28672,
+  "observed_cached_tokens": 28672,
+  "prime_matches_observed_cached_token_prefix": true,
+  "actual_cache_entry_identity_or_neural_state_correctness_proven": false,
+  "original_inputs_retained_and_physically_bound": true,
+  "derived_requests": {
+    "max_tokens": 1,
+    "seed": 42,
+    "only_added_fields": [
+      "max_tokens",
+      "seed"
+    ],
+    "original_model_and_messages_unchanged": true,
+    "original_physical_prompt_bytes_unchanged": true,
+    "original_generation_entropy_restored": false
+  },
+  "unchanged_initial_reader": {
+    "matches_existing_qualified_bundle": true,
+    "source_accepts_zero_or_one_output_token": true,
+    "source_selects_witness_terminal_when_output_empty": true,
+    "actual_closed_GPU_zero_output_review_executed": false
+  },
+  "HOST_preparation": {
+    "actual_exit_code": 0,
+    "peak_c": 91.25,
+    "GPU_visibility_masked": true
+  },
+  "no_R1142_input_scope_recipe_or_proof_replaced": true,
+  "new_scope_must_bind_28672_31184_frontiers": true,
+  "plan_frozen": false,
+  "admitted": false,
+  "new_stage_or_reservation": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "future_grant": false,
+  "original_task_attempts_added": 0,
+  "original_task_or_harness_changed": false,
+  "numerical_or_quality_fix_proven": false,
+  "final_original_source_inventory_still_required": true,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/collect-cache-inputs.py": "2b26555f1f6b333e9abb9fa9a6467020c2015887d7a6d7f421f6508cebe3f078",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/binding.json": "f06b3fd08d2b60919b54f4fed621b7eccd310a3295047b5d00e50b81c94c141b",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepare-inputs.py": "ef9ac14bd9641b29c5c5dd234006b7bbec8c378cdede80d3161a2806b569d1d7",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/binding.json": "3a650b6f9afa0d36b01036f5d5ab514a0bc9836c8dc104e45e27e735b49f7f9a",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/initial-readers.zip": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341",
+    "tools/qualification/qwen_actual_frontier/initial.py": "ab8efdfad815c4b4e1e5577efa6a33572bacd738db16cee68918e3282a009d1e",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared.json": "7427c762f580299b472694d97faf09314068f1036f62f46c29b47c33f248fb1d",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/collect-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/HOST-prepare/result.json": "764c0f2263882e8df805b9872f4422ba008d42f663fa169f48b22f270d26cb32",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared-input/prime.request.json": "61d4db8d20b8b93c5d4f684b5ab043a46dfe5698eae0ae370532ad5fc5ccc8d5",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared-input/prime.prompt.json": "b03326ee3a120b1778ecf3c9961c2dc58aeb6a1f0ea8348f3cecfde85d9ef17e",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared-input/target.request.json": "84fb1e443a521e0f648656dc3a285bc20877b871553a040496c8bb42ba09b9ea",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared-input/target.prompt.json": "eebffd69948335906b83c5db80de91ca456638ef519fab605d712257749fffca"
+  },
+  "limits": [
+    "Exact token-prefix eligibility does not prove the actual restored component payload or logits correct.",
+    "The maximum one-token requests are derived numerical probes, not an original task replay or reconstruction of original RNG entropy.",
+    "No new GPU window is sealed/admitted; the previous R1142 comparison remains pending and unchanged.",
+    "Source support for an empty first-target result is inspected; the new closed GPU capture/review has not run."
+  ]
+}

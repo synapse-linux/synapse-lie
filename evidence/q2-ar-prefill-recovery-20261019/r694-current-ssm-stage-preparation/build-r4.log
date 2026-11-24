@@ -1,0 +1,17 @@
+[1/17] Building C object CMakeFiles/ssm-current-stages-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-binding.c.o
+[2/17] Building CXX object CMakeFiles/ssm-current-stages-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-entry.cpp.o
+[3/17] Building CXX object CMakeFiles/ssm-current-stages-mark-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-mark.cpp.o
+[4/17] Building CXX object CMakeFiles/ssm-current-stages-capture-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-capture.cpp.o
+[5/17] Building C object CMakeFiles/ssm-current-stages-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-binding.c.o
+[6/17] Building CXX object CMakeFiles/ssm-current-stages-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-entry.cpp.o
+[7/17] Building CXX object CMakeFiles/ssm-current-stages-mark-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-mark.cpp.o
+[8/17] Building CXX object CMakeFiles/ssm-current-stages-capture-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-capture.cpp.o
+[9/17] Building HIP object CMakeFiles/ssm_current_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-current-stages-probe.hip.o
+[10/17] Linking C executable ssm-current-stages-binding-normal
+[11/17] Linking CXX executable ssm-current-stages-entry-normal
+[12/17] Linking CXX executable ssm-current-stages-mark-normal
+[13/17] Linking CXX executable ssm-current-stages-capture-normal
+[14/17] Linking C executable ssm-current-stages-binding-sanitized
+[15/17] Linking CXX executable ssm-current-stages-entry-sanitized
+[16/17] Linking CXX executable ssm-current-stages-mark-sanitized
+[17/17] Linking CXX executable ssm-current-stages-capture-sanitized

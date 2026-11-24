@@ -1,0 +1,448 @@
+{
+  "schema": "lie.mini.heldout-medium-original.v1",
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1260",
+  "frozen_plan_sha256": "be53e7bed743142dd41c5fcfb71b7dc6d93d0249f8229500408a9cd4200291de",
+  "profile": "Qwen3.8-Flash-Next Q2, C1, native 262144, prefill chunk 2048, embedded MTP, thinking medium, ROCm 10. DRY allowed 11, multiplier 5.359375, base 1.75, history 64.",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "attempts_per_task": 1,
+  "task_count": 2,
+  "passes": 2,
+  "exceptions": 0,
+  "tasks": [
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "original_reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "selected_medium": {
+        "wall_seconds": 284.023399,
+        "agent_seconds": 216.268361,
+        "API_seconds": 80.03334283828735,
+        "agent_outside_API_seconds": 136.23501816171265,
+        "setup_and_other_nonagent_seconds": 67.75503799999998,
+        "prefill_seconds": 11.352664736,
+        "decode_seconds": 66.454987479,
+        "output_tokens": 2841,
+        "reasoning_tokens": 1009,
+        "reply_count": 9,
+        "longest_API_seconds": 20.151005506515503,
+        "nominal_terminal_command_seconds": 102.3,
+        "bash_command_count": 13,
+        "no_input_calls": 0,
+        "forwarded_warning_turns": 0,
+        "parser_rejected": 0,
+        "rejected_empty_or_whitespace": 0,
+        "repeated_token_episodes": 0,
+        "scheduler_failures": 0,
+        "scheduler_cancelled": 0,
+        "output_validation_errors": 0,
+        "reward": 1.0,
+        "exception_type": null,
+        "result_sha256": "6bc3bbab01802d61036da24840460eba9e13cee948084b2fcbbca08717cd99fc",
+        "task_checksum": "48bd4965aebccbb3067dcbdb6198e0d3865e16ca68b9e374a97b4c6d398bd650"
+      },
+      "previous_medium_seconds": 354.876304,
+      "previous_high_seconds": 1059.193211,
+      "gufo_seconds": 991.903,
+      "gufo_pass_at_1": true,
+      "wall_seconds_minus_gufo": -707.8796010000001,
+      "gufo_steps": 13,
+      "gufo_output_tokens": 14882,
+      "prefill_tps": 1145.1056031608332,
+      "decode_tps": 42.75074163391823,
+      "native_parser_rejection_categories": {},
+      "phase_seconds": {
+        "agent_execution": 216.268361,
+        "environment_setup": 7.520847,
+        "agent_setup": 26.105024,
+        "verifier": 12.491229
+      },
+      "exact_roundtrips": {
+        "total": 9,
+        "distinct": 9,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "d30638c29a5359b7f5cf9e643e24023a69fc063f766b1ce01ed240d6f1f4db73",
+            "count": 1
+          },
+          {
+            "sha256": "1ad493675cb7fe353ea48ca43efb27a94a26e32b30a5686c4ef55884d33eebe5",
+            "count": 1
+          },
+          {
+            "sha256": "07209b78aa63bc799b20f8828c683e16b88a25af56da95bc5f9e00adbd9997ec",
+            "count": 1
+          },
+          {
+            "sha256": "602227e2ac64250c8b7c212e1d0026bbe11fc87ba2870ff81020bc9cfee39997",
+            "count": 1
+          },
+          {
+            "sha256": "926b2ac7e775757973aeb7802ce4697dd3caf8f702a993e22666a48886c46c15",
+            "count": 1
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 9,
+        "distinct": 9,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "4a57a9e428ed1021026bff5487f0381737091290f8d9f8b311860c3fea95edcb",
+            "count": 1
+          },
+          {
+            "sha256": "0f7a4a34e8b7e99f898648a0cb849e1625cdfa101e9a049306441b6a0d910b0e",
+            "count": 1
+          },
+          {
+            "sha256": "5a8109028a4be258415a66664552a90a43ce83b40cae795dc1277830469e2b87",
+            "count": 1
+          },
+          {
+            "sha256": "0c512867bec2179993b05a5bd3a04009c06e5c15ff02b467c3d3620200bd1475",
+            "count": 1
+          },
+          {
+            "sha256": "a4faa61f277351325aa6d59cd88df620615edabc9e047cf344da23c66168138b",
+            "count": 1
+          }
+        ]
+      },
+      "forwarded_warning_turns": 0,
+      "recognized_warning_categories": {},
+      "original_trajectory_sha256": "d205561f81ff43c3a165be8247a9a15636ba90964c4104f77f450b3662c1e2a4",
+      "physical_native_review": {
+        "agent_replies": 9,
+        "accepted_turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "original_parser_warning_turns": [],
+        "incidents": [],
+        "all_physical_native_boundaries_match": true,
+        "mutated_reasoning_control_rejected": true,
+        "trajectory_sha256": "d205561f81ff43c3a165be8247a9a15636ba90964c4104f77f450b3662c1e2a4"
+      },
+      "previous_medium_wall_delta": {
+        "current_minus_previous_seconds": -70.85290500000002,
+        "components_seconds": {
+          "setup_and_other_nonagent_seconds": -3.3444270000000245,
+          "API_seconds": -35.49091649055481,
+          "agent_outside_API_seconds": -32.01756150944519
+        },
+        "source": "Native wall clock minus agent time, native reported API time, and agent time outside API, respectively. Intervals sum to the wall delta."
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "original_reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "selected_medium": {
+        "wall_seconds": 555.260733,
+        "agent_seconds": 412.120549,
+        "API_seconds": 143.88760137557983,
+        "agent_outside_API_seconds": 268.23294762442015,
+        "setup_and_other_nonagent_seconds": 143.14018399999998,
+        "prefill_seconds": 23.87519084,
+        "decode_seconds": 115.787323862,
+        "output_tokens": 4430,
+        "reasoning_tokens": 1820,
+        "reply_count": 17,
+        "longest_API_seconds": 14.14452052116394,
+        "nominal_terminal_command_seconds": 198.1,
+        "bash_command_count": 25,
+        "no_input_calls": 0,
+        "forwarded_warning_turns": 0,
+        "parser_rejected": 1,
+        "rejected_empty_or_whitespace": 1,
+        "repeated_token_episodes": 0,
+        "scheduler_failures": 0,
+        "scheduler_cancelled": 0,
+        "output_validation_errors": 0,
+        "reward": 1.0,
+        "exception_type": null,
+        "result_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+        "task_checksum": "9c751950f646a92c680821c70eb8d0337214e043f77d5b4c2b232f76e41c4e9e"
+      },
+      "previous_medium_seconds": 396.088149,
+      "previous_high_seconds": 755.393936,
+      "gufo_seconds": 938.278,
+      "gufo_pass_at_1": true,
+      "wall_seconds_minus_gufo": -383.01726700000006,
+      "gufo_steps": 17,
+      "gufo_output_tokens": 7892,
+      "prefill_tps": 1126.5669112448443,
+      "decode_tps": 38.259801265290946,
+      "native_parser_rejection_categories": {
+        "EMPTY_FINAL": 1
+      },
+      "phase_seconds": {
+        "agent_execution": 412.120549,
+        "environment_setup": 7.541374,
+        "agent_setup": 62.800081,
+        "verifier": 50.681414
+      },
+      "exact_roundtrips": {
+        "total": 17,
+        "distinct": 17,
+        "occurrences_beyond_first": 0,
+        "maximum_count": 1,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "3eea73a747e4a1ff8fdd93f087f6676ea22e02c64d0f72d8899b331440c079e6",
+            "count": 1
+          },
+          {
+            "sha256": "ec2042ebabe32ef2a2c749564db8cbd6517eeb3cc1949d8189f197a6b1f1659e",
+            "count": 1
+          },
+          {
+            "sha256": "e207036a78d932ea9eb9a03dabec7d80f410e151fd2eca26ca7044517fd2dcfe",
+            "count": 1
+          },
+          {
+            "sha256": "d385fe11fd673629a58739bf864a98a468d9f4c565ef6f5e68b44e85a66a40b8",
+            "count": 1
+          },
+          {
+            "sha256": "d0c8d72cdfa0c9ec626009a6966ca471ee22b40a1e2daf23bc94733ba7bf616b",
+            "count": 1
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 17,
+        "distinct": 16,
+        "occurrences_beyond_first": 1,
+        "maximum_count": 2,
+        "longest_consecutive": 2,
+        "most_frequent": [
+          {
+            "sha256": "16b3bcb5936998fe3f6d0d177e353a5e75568b45348b09c179b0d5f231e7923c",
+            "count": 2
+          },
+          {
+            "sha256": "7f0bc1d356510443580dfea941f61a7a309677329ba9098923c4fc1d4f8c6a36",
+            "count": 1
+          },
+          {
+            "sha256": "819f1c511846801bbc9d4aab6c3284a2d638f576a3b2a74fa9e823cbd3ebc6f3",
+            "count": 1
+          },
+          {
+            "sha256": "1a740ad78a8f95aee43d5dec6a15c5acd5603d2ba91a0b03daff6d541ff6cf41",
+            "count": 1
+          },
+          {
+            "sha256": "736a83f218f7b4fd1d485442549f9741d65d5427a1aff1a9e01e9f0f6731e11c",
+            "count": 1
+          }
+        ]
+      },
+      "forwarded_warning_turns": 0,
+      "recognized_warning_categories": {},
+      "original_trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "physical_native_review": {
+        "agent_replies": 17,
+        "accepted_turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "original_parser_warning_turns": [
+          8
+        ],
+        "incidents": [
+          {
+            "turn": 8,
+            "parser_category": "EMPTY_FINAL",
+            "visible_bytes": 0,
+            "reasoning_tokens": 192,
+            "forced_reasoning_tokens": 0,
+            "reasoning_closed": false,
+            "cached_prompt_tokens": 2048,
+            "prompt_tokens": 5176,
+            "physical_output_sha256": "3d6d1e53568c135e8e781971bc7b9617d1f247692d32ec089b8be1979ddb5397",
+            "witness_sha256": "75bad7f53dea46f33764edd1a0e6d4d4346826eabe1e1671f13bf51ef6eddaf6",
+            "physical_feedback": {
+              "observed_on_turn": 8,
+              "checked_input_turn": 9,
+              "captured_prompt_tokens": 5227,
+              "complete_terminal_feedback_in_last_physical_user_message": true,
+              "prompt_ids_sha256": "c3bad107cc6d69f4a59ecb3a5f8076475c7b7a6855c6a231ab9a1e102ffc5ed1",
+              "request_sha256": "86f817683bd9eee068c9a87ad9c326889b1e92b6eff50eadcb8d685af0e13965"
+            },
+            "next_turn_accepted": true
+          }
+        ],
+        "all_physical_native_boundaries_match": true,
+        "mutated_reasoning_control_rejected": true,
+        "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f"
+      },
+      "previous_medium_wall_delta": {
+        "current_minus_previous_seconds": 159.17258399999997,
+        "components_seconds": {
+          "setup_and_other_nonagent_seconds": 56.471654,
+          "API_seconds": 49.901814222335815,
+          "agent_outside_API_seconds": 52.799115777664156
+        },
+        "source": "Native wall clock minus agent time, native reported API time, and agent time outside API, respectively. Intervals sum to the wall delta."
+      }
+    }
+  ],
+  "published_gufo": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "admission_utc": "2026-11-19T05:37:43.062865+00:00",
+  "released_utc": "2026-11-19T05:52:35.197395+00:00",
+  "strong_sha256": "55a4955f43eaee19c56b09793fb280565727980fdaa14224c7a352942c5a2442",
+  "release_sha256": "56c41a751d43ff3e9f79f6c226e79c6efc7c4dd82a44cf836f3f567f65353ee1",
+  "native_review_passed": true,
+  "hashes_replayed": 459,
+  "original_external_exit": 1,
+  "final_external_verified": true,
+  "local_role": "Verified native receipts, every artifact SHA256, full-suite reference identity and the unchanged original parser.",
+  "eight_previous_distinct_medium_trials": [
+    "headless-terminal",
+    "sparql-university",
+    "openssl-selfsigned-cert",
+    "mailman",
+    "regex-log",
+    "build-cython-ext",
+    "fix-git",
+    "nginx-request-logging"
+  ],
+  "historical_full_medium": {
+    "tasks": 19,
+    "passes": 16
+  },
+  "scope": "Two additional scored subset trials. Each wall duration includes setup, agent and verifier. Repetition counts do not establish a semantic loop. The published Q4 Gufo run uses a different context, and its thinking setting was not recorded.",
+  "local_script_sha256": "81702240b256711274a0a2dffc8ac053f6549d8caf6b05962db6273342564ad9",
+  "physical_native_review_sources": {
+    "audit_sha256": "d256849c47b06158ad004adabaca2f050cca13ae08e06b5230c74b1c27f725d1",
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "physical_boundary_helper_sha256": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5"
+  },
+  "release_verification": {
+    "original_ports_free": {
+      "19880": false,
+      "8000": true
+    },
+    "original_external_sha256": "2e2cc9c31153151f2ccfd38e89cb1953ef1b91d8e484b27ddbef6fc58764547b",
+    "native_external_exit": 1,
+    "archived_verification_sha256": "ca637ee85b43388a8671d690785dea55b310a3a9cc3c577f47370b94c6f5a3ad",
+    "fresh_external_actual_exit_code": 0,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    }
+  },
+  "independent_input_parity": {
+    "pypi-server": {
+      "all_turns": 9,
+      "total_physical_tokens": 33480,
+      "total_bytes": 121452,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        8,
+        9
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "private_input_parity_sha256": "687b37f7dc10049e29a7477ae0c82bee0e3f610fc9c5bd5c2e6e3b26902d0b44"
+    },
+    "sqlite-with-gcov": {
+      "all_turns": 17,
+      "total_physical_tokens": 92433,
+      "total_bytes": 319125,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        8,
+        17
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "private_input_parity_sha256": "bbe369fab88bb14b65f386554f56ea7dc5b2307859d8dc7598d7d74b694c01e7"
+    }
+  },
+  "sqlite_empty_final": {
+    "ordinal": 8,
+    "elapsed_model_decode_seconds": 4.106044237,
+    "physical_reasoning_tokens": 192,
+    "visible_bytes": 0,
+    "last_accepted_token_is_period": true,
+    "reasoning_close_emitted": false,
+    "natural_turn_stop": true,
+    "checked_accepted_histories": 193,
+    "positions_with_any_DRY_deduction_previous_selected": [
+      0,
+      0
+    ],
+    "stop_logit_deduction_previous_selected": [
+      0.0,
+      0.0
+    ],
+    "explicit_completion_phrase_in_reasoning_tail": false,
+    "last_512_reasoning_character_rule_sha256": "f1a969410da529bdf9c1beb367812a7e429532ca6d7c8e863028d294c1a09536",
+    "next_native_completion_marker_turn": 16,
+    "complete_parser_feedback_delivered": true,
+    "next_turn_accepted": true,
+    "actual_terminal_logits_or_rng_recovered": false
+  },
+  "original_selected_medium_aggregate": {
+    "distinct_tasks": 10,
+    "first_attempt_passes": 10,
+    "agent_replies": 137,
+    "empty_final_rejections": 3,
+    "token_loop_episodes": 0
+  },
+  "audit_source_sha256": {
+    "check-inputs.py": "d002ef9d65bc20529d5a470cab30c23a1ec7111bb0c0123f1264fa4ba8d62724",
+    "physical-review.py": "d256849c47b06158ad004adabaca2f050cca13ae08e06b5230c74b1c27f725d1",
+    "completion-cues.py": "f1a969410da529bdf9c1beb367812a7e429532ca6d7c8e863028d294c1a09536",
+    "close-audit.py": "14ae3998f4e2b996c0d158f453ef9741eb46094f09c54c844d4c8fd9b7959738",
+    "table.py": "842f7b2b0d44731a79cf8f792ec2d1e4004f9066f2071a70a52fcaa00f8d6c12"
+  }
+}

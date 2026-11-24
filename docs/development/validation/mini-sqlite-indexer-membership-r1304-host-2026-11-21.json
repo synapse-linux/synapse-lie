@@ -1,0 +1,111 @@
+{
+  "run_id": "halo-q2-sqlite-native-indexer-20261121-r1304",
+  "classification": "ARCHIVED_REFERENCE_MEMBERSHIP_AND_NATIVE_CLIENT_HOST_QUALIFICATION",
+  "reference_comparison": {
+    "source_plan": "bb5b3893b4dbe09965314fa81089197ed670a9757a9cf44ce9e4329e15be1472",
+    "source_strong": "a131ec4195019a8803ef7fdb5aeb414daff736970b1e84983327dde2c8b213af",
+    "position_zero_based": 5367,
+    "reference_original_visible": {
+      "shared": 1999,
+      "left_only": 52,
+      "right_only": 52
+    },
+    "whole_block_visible": {
+      "shared": 1996,
+      "left_only": 52,
+      "right_only": 52
+    },
+    "whole_blocks_shared": 499,
+    "entries_exchanged_per_direction": 13,
+    "ranks_after_leaving_top512": [
+      513,
+      516,
+      517,
+      519,
+      524,
+      527,
+      532,
+      534,
+      536,
+      540,
+      541,
+      547,
+      551
+    ],
+    "ranks_before_entering_top512": [
+      517,
+      518,
+      520,
+      525,
+      526,
+      530,
+      531,
+      532,
+      537,
+      538,
+      551,
+      553,
+      566
+    ],
+    "native_selector_measured": false,
+    "new_task_attempts": 0
+  },
+  "plan_sha256": "65f828bc04b1f34b228e9b97bc30d8be6d95e680f70ef4634518a7169aa3dd6f",
+  "lie_client_sha256": "ac2ca67bbbf437f8f0e996f744d3aaeea71ad5c8219a2f86e67215a1ec970bed",
+  "scope": {
+    "native_replays_planned": 1,
+    "model_commands_started": 0,
+    "original_task_attempts_added": 0,
+    "production_code_changed": false
+  },
+  "host": {
+    "ctest_passed": 4,
+    "ctest_total": 4,
+    "ctest_sha256": "5af7ee3c8edfe166caaaaba699b4b3896f311991445cbea2b180fb9cab6d920a",
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ],
+    "negative_controls": [
+      "wrong position",
+      "wrong layer",
+      "missed call",
+      "repeat call",
+      "short mask",
+      "active HIP capture",
+      "synchronization failure",
+      "read failure",
+      "write failure",
+      "native refusal",
+      "incomplete trace",
+      "bit outside mask",
+      "incorrect selected block with correct population",
+      "nonfinite device score"
+    ],
+    "initial_LSan_sandbox_exit": 1,
+    "untraced_sanitizer_exit": 0,
+    "original_archive_set_rehashed": true,
+    "original_model_select_callsite_resolves_to_wrapper": true,
+    "callsite_sha256": "a835612658dd1b16fcc98fb6d4c257aff5442d155e13c3c89b83e6a2f8812cbf",
+    "five_local_scope_mutations_refused": true,
+    "keeper_scope_mutations_refused": 26,
+    "report_inputs_sha256": {
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/entry_ranks.py": "70a128ca79a104db72241a2d4517ed275ee8715e73e52da48bc6457314b53822",
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/archived-entry-ranks.json": "7f453ff29b3e0dffa107b70b5fa58fa4f4b619bac3ee9b7743eaa4c268d19807",
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/build.json": "cafa2a43a83a7fb9084366e33a68d662b10048c87d128bdff02054348b5845a8",
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/prepared.json": "f7a45cf3f05eca0c556323eaaa53398aef17def4a432df2b6a53cecfca3e9969",
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/scope_validation.py": "adcba6788b5823d55d29a565a225311c15d8bd1b95f05b346b74618a37699e93",
+      "evidence/mini-sqlite-native-indexer-20261121-r1304/review_capture.py": "69c448bcbf85f6e597d4a11a88e60fc1820174a5c951bbb50a773ac3e1b98c17"
+    }
+  },
+  "read_only_preflight": {
+    "target_boot_id": "5304f1d2-9922-4478-b897-e460b8983e5e",
+    "registry_sha256": "ac715c9f439327476624ac324fe2f4a9973cc24025d586714d41576b8863a5ba",
+    "model_metadata_unchanged": true,
+    "KFD_empty": true,
+    "target_stage_started": false,
+    "admitted": false
+  },
+  "production_fix_proven": false
+}

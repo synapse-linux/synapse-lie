@@ -1,0 +1,92 @@
+[
+  {
+    "argv": [
+      "/usr/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co11.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "497863707f05aca2d29006b19bb74cb83f07470029adf92814a5b680f59ef549",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/c++filt",
+      "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "681d17675d43c34d452cabfd939b1cacb9f16f179819490108e150b1dd0eebc3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co11.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "06ac36c51eaf86da0692058215abf6c8d85d1829687f56aa05699b2229669fbc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co01.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "c0302367a1e226f38aa711e0d673098f5d70b3250545b9d33a03b18272bde459",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/c++filt",
+      "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "abf45331f76b88aa4842d3f8ca3b7d2b4a9e9ac254715b22351377dffed55abc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co01.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "3a7262a59b95a06a4b6f0081ef69c50b48fb31ad52dd6fb97a8422b5d4110c4c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co01.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "c0302367a1e226f38aa711e0d673098f5d70b3250545b9d33a03b18272bde459",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/c++filt",
+      "_ZN3lie8qwen_hip14f16_projection20HcQ8NormViewPanelMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "99c4421e43b737445b11cb1efb19df67e852ae5cbefe809d8cf4fbef3dc1da79",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/usr/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=_ZN3lie8qwen_hip14f16_projection20HcQ8NormViewPanelMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/images-captured/co01.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "stdout_sha256": "617a2a2a1783bf3d35818b86ae4ad6f141b8082ed55640cae6641fc2871e4a5c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

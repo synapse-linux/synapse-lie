@@ -1,0 +1,13 @@
+{
+  "model_PP_benefit_consistent_across_order_pairs": true,
+  "small_component_positive_retained": true,
+  "aggregate_positive_retained": true,
+  "arbitrary_gain_floor": null,
+  "normal_default_promoted": false,
+  "context_cutoff_fitted_post_hoc": false,
+  "unchanged_short_retry_planned": false,
+  "ordinary_AR_dispatch_changed": false,
+  "causal_AR_change_established": false,
+  "reason": "Matched PP aggregate and both whole-curve order pairs improve; retain for the full256K curve before any normal/context-specific admission.",
+  "next": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused."
+}

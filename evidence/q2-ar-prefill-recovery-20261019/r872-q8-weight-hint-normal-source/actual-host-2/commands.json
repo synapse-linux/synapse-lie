@@ -1,0 +1,513 @@
+[
+  {
+    "name": "compiler",
+    "argv": [
+      "/usr/bin/clang",
+      "--version"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "7b6f0e7fb622d3036a01251f091ec89e0240721d9538d61495472134a9084c63",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-off",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_VEC",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-off"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-off",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-off"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "17fa3de3a67207ff8fc8a52ee0d4a636261860e6d515c726c3c3588374ea1432",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-native",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-DLIE_QWEN_Q8_CU_MODE_ENABLED=1",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_CU_MODE",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-native"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-native",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-native"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "3bfc72205816ed337681858f143b1d9531817efe52466d3a4b9e4d5b9bf7a191",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-hint",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-DLIE_QWEN_Q8_CU_MODE_ENABLED=1",
+      "-DLIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-hint"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-hint",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-hint"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "dfe076822eca11bddd600e687948d315191bbbbb1082650cbc6255662ff71376",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-observer",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "tests/test_qwen_q8_weight_hint_plan.c",
+      "src/models/qwen_kernel_plan.c",
+      "src/models/qwen_dense.c",
+      "src/models/qwen_q8_planar.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/observer"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "observer",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/observer"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "046264af4649afb49d4ef0cf10319116fa96f408d84a7f4e2fa79c9f5ac66438",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-owner",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "tests/test_qwen_q8_cu_automatic.c",
+      "src/models/qwen_q8_cu_submit.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/owner"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "owner",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/owner"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "be31c83d80dee2b916fbca52c539eb56fe92632dd46ad6c7d5662daf2d200cda",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "owner-sticky-failure",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/owner",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "be31c83d80dee2b916fbca52c539eb56fe92632dd46ad6c7d5662daf2d200cda",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-vector",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "tests/test_qwen_vector.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/vector"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "vector",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/vector"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "a102d4490a373ca7e7d18938827edf1c9e04fcf11be0755991d2f50fc305b780",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-off-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_VEC",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-off-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-off-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-off-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "17fa3de3a67207ff8fc8a52ee0d4a636261860e6d515c726c3c3588374ea1432",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-native-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-DLIE_QWEN_Q8_CU_MODE_ENABLED=1",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_CU_MODE",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-native-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-native-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-native-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "3bfc72205816ed337681858f143b1d9531817efe52466d3a4b9e4d5b9bf7a191",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-policy-hint-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-DLIE_QWEN_Q8_CU_MODE_ENABLED=1",
+      "-DLIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1",
+      "-DLIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT",
+      "tests/test_qwen_q8_cu_policy.c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/policy-hint-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "policy-hint-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/policy-hint-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "dfe076822eca11bddd600e687948d315191bbbbb1082650cbc6255662ff71376",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-observer-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "tests/test_qwen_q8_weight_hint_plan.c",
+      "src/models/qwen_kernel_plan.c",
+      "src/models/qwen_dense.c",
+      "src/models/qwen_q8_planar.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/observer-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "observer-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/observer-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "046264af4649afb49d4ef0cf10319116fa96f408d84a7f4e2fa79c9f5ac66438",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-owner-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "tests/test_qwen_q8_cu_automatic.c",
+      "src/models/qwen_q8_cu_submit.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/owner-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "owner-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/owner-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "be31c83d80dee2b916fbca52c539eb56fe92632dd46ad6c7d5662daf2d200cda",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "owner-sticky-failure-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/owner-san",
+      "failed-residency"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "be31c83d80dee2b916fbca52c539eb56fe92632dd46ad6c7d5662daf2d200cda",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-vector-san",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "tests/test_qwen_vector.c",
+      "src/models/qwen_vector.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/vector-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "vector-san",
+    "argv": [
+      "/tmp/lie-r872-host-hlrtiez9/vector-san"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "a102d4490a373ca7e7d18938827edf1c9e04fcf11be0755991d2f50fc305b780",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "hint-without-CU",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-Iinclude",
+      "-DLIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1",
+      "-c",
+      "src/models/qwen_q8_cu_policy.c",
+      "-o",
+      "/tmp/lie-r872-host-hlrtiez9/invalid.o"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": "nonzero",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "274843e69c1fd131e7a81dd247ab0b14a5815b4e580a7cba7863f3b0f655a26a"
+  },
+  {
+    "name": "compose",
+    "argv": [
+      "python3",
+      "-B",
+      "tools/qualification/q8-weight-cache-hint-compose.py",
+      "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+      "kernels/hip/qwen_flash/vector.hip",
+      "/tmp/lie-r872-host-hlrtiez9/composed"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,4 @@
+configure 0
+build 0
+CTest 0
+{"passed": true, "GPU_used": false, "CPU_CTests": 4}

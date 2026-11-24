@@ -1,0 +1,184 @@
+{
+  "schema": "lie.q8-selective-model-selection-failure.v1",
+  "passed": false,
+  "failure_evidence_verified": true,
+  "label": "lie-q8-selective-model256k-20261106-r817",
+  "plan_sha256": "21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527",
+  "actual_workload_exit": 1,
+  "control_diagnostic_exit": 0,
+  "candidate_diagnostic_exit": 1,
+  "failure": "Admitted CU policy never reaches CU: ordinary-decode defaults remain false at indexer/shared caller edges; native execution only.",
+  "original_outputs_equal": true,
+  "candidate_actual_CU_calls": 0,
+  "warmup_or_ABBA_started": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "arms": {
+    "control": {
+      "actual_exit": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 17.462011384079233
+      },
+      "host_roles": [
+        {
+          "name": "shared.down",
+          "role": 4247164694,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 640,
+          "m": 2560,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 96,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.q",
+          "role": 3780734137,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 512,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 24,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.k",
+          "role": 4149841755,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 128,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 24,
+          "observed_route_mask": "0000000000000004"
+        }
+      ],
+      "actual_CU_calls": 0,
+      "loaded_images": {
+        "passed": true,
+        "memory_objects_observed": 25,
+        "targets": [
+          {
+            "name": "parent",
+            "expected_prefix_bytes": 1245528,
+            "loaded_storage_bytes": 1245528
+          },
+          {
+            "name": "candidate",
+            "expected_prefix_bytes": 1245528,
+            "loaded_storage_bytes": 1245528
+          }
+        ]
+      },
+      "independent_rejections": [],
+      "trace_sha256": "aa26cc3da7895be42bd97037d85cbbb0614840aa5d98140fb934ad61e5ed8a7d",
+      "complete_original_client_records": true
+    },
+    "candidate": {
+      "actual_exit": {
+        "actual_exit_code": 1,
+        "model_exit_code": 1,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": null,
+        "elapsed_s": 20.44851532811299
+      },
+      "host_roles": [
+        {
+          "name": "shared.down",
+          "role": 4247164694,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 640,
+          "m": 2560,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 13,
+          "fallback_reason": 0,
+          "dispatch_count": 96,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.q",
+          "role": 3780734137,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 512,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 13,
+          "fallback_reason": 0,
+          "dispatch_count": 24,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.k",
+          "role": 4149841755,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 128,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 13,
+          "fallback_reason": 0,
+          "dispatch_count": 24,
+          "observed_route_mask": "0000000000000004"
+        }
+      ],
+      "actual_CU_calls": 0,
+      "loaded_images": {
+        "passed": false,
+        "memory_objects_observed": 25,
+        "targets": [
+          {
+            "name": "parent",
+            "expected_prefix_bytes": 1245528,
+            "loaded_storage_bytes": 1245528
+          },
+          {
+            "name": "candidate",
+            "expected_prefix_bytes": 55120,
+            "loaded_storage_bytes": 0
+          }
+        ]
+      },
+      "independent_rejections": [
+        "trace_selection",
+        "catalog_selection"
+      ],
+      "trace_sha256": "fd0b71f8004b8f4f5011348c8c746a6bd0efae09303d200968f0c009fae416d1",
+      "complete_original_client_records": true
+    }
+  },
+  "artifact_hashes_verified": 50,
+  "external_retirement_passed": true,
+  "strong_sha256": "6f68241039d79ba1b22f5f7d3a6e226633fdc4c9a67ffd8e80cd1cd901bd9a54",
+  "release_sha256": "b4bc99d6d757c3eeb84101c816e8d6d0f8e11d954b6b23681286cc213b2a6f53",
+  "released_at": "2026-11-06T19:23:50.250885+00:00",
+  "normal_selected": "R757",
+  "normal_promoted": false,
+  "future_grant": false,
+  "source_change_required": "Propagate existing ordinary-AR semantic flag at all three actual qualified role call chains; preserve default-false MTP/prefill and native fallback."
+}

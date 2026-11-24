@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "05e3b724cbffe3988e2cd3cf540da05ab62043d7b00ba39ed54061478bf632c8",
+  "runner_source_sha256": "85934cd73b71221da3e16f9bcb19cfc1cd3d7c87b9669d2e54503295e20b123c",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/lie-hc-down-panel-pair-20261107-r857-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

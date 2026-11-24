@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 2,
+  "stdout": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/owned-build-helpers.py:264: new blank line at EOF.\n",
+  "stderr": "",
+  "files_staged": 38
+}

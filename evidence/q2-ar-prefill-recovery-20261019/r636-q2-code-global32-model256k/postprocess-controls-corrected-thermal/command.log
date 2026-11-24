@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-postprocess.py", line 58, in <module>
+    else:raise AssertionError('Corrupted report input accepted: '+kind)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Corrupted report input accepted: duplicate-frontier

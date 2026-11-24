@@ -1,0 +1,4 @@
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r604-q8-ar-weight-address-qualifier/check-raw-protocol.py", line 13
+    m=16384 if case<4 else13312;base=(32,34,38,46)[case%4];n=m*80
+      ^^^^^^^^^^^^^^^
+SyntaxError: expected 'else' after 'if' expression

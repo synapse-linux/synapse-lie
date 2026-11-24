@@ -1,0 +1,9 @@
+{
+  "unchanged_qualified_helper": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/owned-build-helpers.py",
+    "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "git_omitted_reason": "Original qualified bytes end in an extra newline; never normalize a frozen lifecycle source",
+    "exact_reconstruction": "HELPER_SOURCE string in build-controller.py; prepare.py restores the exact bytes"
+  },
+  "GPU_repeated": false
+}

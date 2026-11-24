@@ -1,0 +1,1632 @@
+{
+  "files": [
+    {
+      "original": "actual-window-driver-result.json",
+      "bytes": 218,
+      "sha256": "89e46ffce45ca010a96d20d0763ad95e1ed8a23b62a0a990d9c72d5b3c61ce6c",
+      "retained_in_git": "actual-window-driver-result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "actual-window-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "actual-window-stderr.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "actual-window-stdout.log",
+      "bytes": 550,
+      "sha256": "10946b252fbe187df36a33beef8da2a65c9122ab5708c2d975c1736e4a4e5130",
+      "retained_in_git": "actual-window-stdout.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "analysis.json",
+      "bytes": 50666,
+      "sha256": "105cc68dd1cd9a99317431edd55a349ca067d2a4cc41d05003986f7ed082c631",
+      "retained_in_git": "analysis.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "analyze-result.py",
+      "bytes": 5386,
+      "sha256": "7c647f18fc4cff7eb802b0878ec247379f6347db925118de8cfa4d7206cf94de",
+      "retained_in_git": "analyze-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "binding.json",
+      "bytes": 2050,
+      "sha256": "9ffb6494d4da3ac83b99be87e564f12b7de048b84aa26ab23b331a5965b7a22c",
+      "retained_in_git": "binding.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collect.py",
+      "bytes": 5599,
+      "sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "retained_in_git": "collect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collected.tar.zst",
+      "bytes": 13776016,
+      "sha256": "8d638d03fcd3432a31a5275d12e416190a80e1df0fbb6d33ed88d063cefa25e6",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-thermal/command.log",
+      "bytes": 731,
+      "sha256": "37090053b287438b6f919f31a2edb752238fa341ec6939d4c9b1c2397da82864",
+      "retained_in_git": "collection-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-thermal/plan.json",
+      "bytes": 997,
+      "sha256": "15a24ee3aaee2652e89cdbe440b0b8e5bcae2c2118dda67725e2d979cf3d2432",
+      "retained_in_git": "collection-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-thermal/result.json",
+      "bytes": 486,
+      "sha256": "b7e758cfec0915bc4afc8740a7fd493da4c06686f26ce93af86d947ca126fe1c",
+      "retained_in_git": "collection-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-thermal/temperatures.jsonl",
+      "bytes": 27352,
+      "sha256": "eb0ba0f61bcd257d0e3bb50d72109fd61927303361d1ab94de8d7c923d031d15",
+      "retained_in_git": "collection-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-transport.stderr",
+      "bytes": 455,
+      "sha256": "94cd79c580bde7463f7ea0171e6a67475f33a7be15ae9cc3b2607ca76df18067",
+      "retained_in_git": "collection-transport.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "core-case.py",
+      "bytes": 4187,
+      "sha256": "4c9b345ffc86619e1aa383b6260385d4c67192a2788c0bb7378ec6e8a84e3c7b",
+      "retained_in_git": "core-case.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "created-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "created-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "decision.json",
+      "bytes": 1031,
+      "sha256": "1fcfa0fba1f1683d9e5e7a750c74163956d2684fdc816a461207e6a9fe106ace",
+      "retained_in_git": "decision.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "drive-window.py",
+      "bytes": 2771,
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "retained_in_git": "drive-window.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.json",
+      "bytes": 1107,
+      "sha256": "10120f0ea34c94710a6f26b1a1a3f095a345b086d8bdbcd48cd3051c7c0800e6",
+      "retained_in_git": "external-check.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.py",
+      "bytes": 3462,
+      "sha256": "4b06100c423d0f9df4e60ead2a1bce68d7df5e8d6e235660e1d4d7531873196b",
+      "retained_in_git": "external-check.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "external-check.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-checks.json",
+      "bytes": 863,
+      "sha256": "e668f55c1b6cee473da164777aa65bb86c9f915e2b6b9f352fe06ef941f71303",
+      "retained_in_git": "freeze-checks.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-live.json",
+      "bytes": 1900,
+      "sha256": "68cc2d941924a17968ea4075726c414f598f44c587c29ac65ac185084181b7f2",
+      "retained_in_git": "freeze-live.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-lookup.json",
+      "bytes": 1892,
+      "sha256": "3fad6287235e0072d12e81181b8e1e7c51241478e148f9c5e3414f13d3f0f88c",
+      "retained_in_git": "freeze-lookup.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-plan.py",
+      "bytes": 9540,
+      "sha256": "bc920ed90a15ba416948624a9f34eb41e88b2a1f94dae352b0679271ce2e1a4b",
+      "retained_in_git": "freeze-plan.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-tests-thermal/command.log",
+      "bytes": 83,
+      "sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275",
+      "retained_in_git": "freeze-tests-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-tests-thermal/plan.json",
+      "bytes": 995,
+      "sha256": "61183faa050da76d7979082450e0b2145ffb3f3efd55c212220ad4044e7d1154",
+      "retained_in_git": "freeze-tests-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-tests-thermal/result.json",
+      "bytes": 488,
+      "sha256": "afc2e77bdf9fab9e0d0cf66793952ee4850e565db2479c450e0189c0c234a5e3",
+      "retained_in_git": "freeze-tests-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-tests-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "sha256": "e95f80e470af1bf2e7a56eaaec1230abf4d08d951385749ed034173e7693403f",
+      "retained_in_git": "freeze-tests-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "independent-exact-CPU-replay.json",
+      "bytes": 718,
+      "sha256": "4d63449e72433bec36e3f8f33767f0d0d910d091bfe6fdf3ed80050a99b70fdf",
+      "retained_in_git": "independent-exact-CPU-replay.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "launch-window.py",
+      "bytes": 3524,
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "retained_in_git": "launch-window.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-case-review.json",
+      "bytes": 12057980,
+      "sha256": "b700f3a6db436ff5abca7739ff5a70243b263d81c9153b73374a7166fe20907a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-command.json",
+      "bytes": 2548,
+      "sha256": "3170790bcce58b65827703689971b9086b054b416823ce9a3a44359758ed7a13",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-exit.json",
+      "bytes": 155,
+      "sha256": "2b1e93fd14733436fc004093f3703e09af5adc28bb2bf29bfb6fa8d23795fe3c",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-profile/cachyos-x8664/171249_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-profile/cachyos-x8664/171249_agent_info.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-profile/cachyos-x8664/171249_kernel_trace.csv",
+      "bytes": 67804449,
+      "sha256": "19c3a99d6ae24535d9b7b50e2411b234e10833668054aacd5ae096f84b46f4e1",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144.jsonl",
+      "bytes": 1320144,
+      "sha256": "d29f1bf6309c60f003d37c08a34eb977546a8c155b95ff8b72f09a82d7f8ce26",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144.log",
+      "bytes": 2765,
+      "sha256": "c2325bacb43f1daa0a8f4db5537a3ab8748312b8f2d6f6746169b7d1e98335a0",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/0-profile-control-262144.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-case-review.json",
+      "bytes": 12057846,
+      "sha256": "10240d95746fa19fb3754bb2a44f03a8d953fd1eb2fe2213a9be3d3555681643",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-command.json",
+      "bytes": 2553,
+      "sha256": "f4856e7e7c17fd3ce4a17d355108e2a785a8e56e758afc25e86cefa866d7c961",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-exit.json",
+      "bytes": 155,
+      "sha256": "4a49d6c5a2d80b7ba0199fa11711ff5900689923cf0c83f5ec91b58c995cf5be",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-profile/cachyos-x8664/171323_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-profile/cachyos-x8664/171323_agent_info.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-profile/cachyos-x8664/171323_kernel_trace.csv",
+      "bytes": 67785882,
+      "sha256": "76ff008ab8535363de436c57de72cae0243137361ff6158dd1221868b36e338d",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144.jsonl",
+      "bytes": 1320143,
+      "sha256": "e58de0cb4b5a3c239ee46ed7d68d7c13916a7764b908d4eb3e7c185ca5d006e7",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144.log",
+      "bytes": 2773,
+      "sha256": "400493258d9ed125938ca70513c7df2555061892873ae8b572244afe40241537",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/1-profile-candidate-262144.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-case-review.json",
+      "bytes": 377319,
+      "sha256": "c8e2fa71e0f966eb4ca5e4d0b532a8427de7da1102d08fabbd6298326be8bc6d",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-command.json",
+      "bytes": 2263,
+      "sha256": "d9c0cd0768308a5efa119f1e30e7be9f15fecaa9930b5cf0e93ef64b985c1b8d",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-exit.json",
+      "bytes": 153,
+      "sha256": "421e0cf24d0696e50ccde1f3a4a020b800806ff1037edfabf2a023e35628581a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup.jsonl",
+      "bytes": 84007731,
+      "sha256": "564353d390e8cd7b213cd600fbe215d70117520c274f44886531d04342f4b51a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/2-control-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-case-review.json",
+      "bytes": 377314,
+      "sha256": "f93dc78387ea81b6d345aadf9ca2d06c3a7c8624021658ee1537df81001595c7",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-command.json",
+      "bytes": 2266,
+      "sha256": "c047f5e22589b8c419e51a1316adab28d2e9fbf2c0230e359618cccb4c72a9ce",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-exit.json",
+      "bytes": 154,
+      "sha256": "aa28d3e89f3a9d9f3607404e9ba094a6a103dea33e5aaf8d3b8319f37e0b4ba4",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup.jsonl",
+      "bytes": 84007723,
+      "sha256": "898d33dbc46b7dc438ad33ff1a71d35d8f73cfa25c2e9c6dab6cf3f39a907dc6",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/3-candidate-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-case-review.json",
+      "bytes": 377296,
+      "sha256": "2e8eeb23041073763d78120d27f324920dc9cf97e62730755711517204e4c8ae",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-command.json",
+      "bytes": 2253,
+      "sha256": "315317222194720f4b3e3ef7ee4e38ce51f622757e97e216dd94ace0a5123acc",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-exit.json",
+      "bytes": 154,
+      "sha256": "ca2ae267440ea780dd43a2665099053773e63336b6baf8d1de43797d03d57721",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a.jsonl",
+      "bytes": 84007716,
+      "sha256": "2bcc4d584ea97b33ffd9914c99cb9cb8f351341cd606a113a513fe05ebc45eff",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/4-control-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-case-review.json",
+      "bytes": 377286,
+      "sha256": "cbf22b6bdf90b7cf84c739d110e4258e7885d0f50554b63e3e886b15f82e9754",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-command.json",
+      "bytes": 2256,
+      "sha256": "685c4a4b086ec6e647ccf2626424f96a8142f5f5c67ffd12136b25eaabce6d78",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-exit.json",
+      "bytes": 154,
+      "sha256": "bc2c06c1e5df4dea9896102fe12128062ef4e30be887153726a8138ab853f94f",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a.jsonl",
+      "bytes": 84007719,
+      "sha256": "db78c7ff49a1076114ec9d33a926414a826d57bbd423f800435bcf98fe19163f",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/5-candidate-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-case-review.json",
+      "bytes": 377300,
+      "sha256": "c0a23a0232f9287ce5c15c9f7148ad1a23916ac88092edf6b215663197d521ce",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-command.json",
+      "bytes": 2256,
+      "sha256": "3a161d8fbb274959bf0a10b36241f9ce3ff66b834fb3801e2eba38f1a5fd7d6e",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-exit.json",
+      "bytes": 154,
+      "sha256": "d0859c608215b5aacdd683a9b1cab23f778c320a595a18418e868be7f24a696e",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b.jsonl",
+      "bytes": 84007724,
+      "sha256": "f7071c393293dee7c6f79a9370a64460d6100020c8fbb34b2aba98f31e4b4875",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/6-candidate-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-case-review.json",
+      "bytes": 377310,
+      "sha256": "de90ad0ef9f72c5e558c4a46f00b4fd9a933e8cfd594cef12233190d9babddff",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-command.json",
+      "bytes": 2253,
+      "sha256": "79a245e407a74d30873b54b376efea4d367da5b3116a8c6bdaa000b7d05a87b9",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-exit.json",
+      "bytes": 154,
+      "sha256": "1bd2deb43f91baac022d8111ed91fdf277c725969ea64f8842d465626300994d",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "d4ff340df5d169630381135cb65bf37de6c6dd497ba7933e15e9fdcf8dc97583",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-images/loaded-parent-storage.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b.jsonl",
+      "bytes": 84007733,
+      "sha256": "e66c561f01a7062ebc3df30a99999cffcb44e433771115391d588fb517efa89a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/7-control-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/admission.json",
+      "bytes": 316,
+      "sha256": "e098f325adbf9dca5709c5060a6af706881c1fb7af560d0e9623dcdde923f790",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/admission.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/binding.json",
+      "bytes": 2050,
+      "sha256": "9ffb6494d4da3ac83b99be87e564f12b7de048b84aa26ab23b331a5965b7a22c",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/binding.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.observations.json",
+      "bytes": 293008,
+      "sha256": "f8a4d50f8159bc0e6162f135ed4e4726af0c0e7a90cf8125a2ca76a77d8be44b",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.usage.json",
+      "bytes": 226,
+      "sha256": "883502198edd2306239fdf010d44f267d4f13d34395b696c3d6d393279d74ebe",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-0-profile-control-262144.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.observations.json",
+      "bytes": 302534,
+      "sha256": "9cf2aed4b3a35e0888baf2978d8e6e28645ec038ed787d6678cdc68eea7f104e",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.usage.json",
+      "bytes": 236,
+      "sha256": "c82bfc0fe9609345b7fa363468fb4be6a6dda5a6659a9b9983cec7c63498d783",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-1-profile-candidate-262144.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.observations.json",
+      "bytes": 1228692,
+      "sha256": "5a9988aae217e465b092d0c6d56af08fc5399dff185fd48f864ff520154b62fe",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.usage.json",
+      "bytes": 234,
+      "sha256": "8828409d2f1e94e69ede5b36b039085fdd6921ace5bd98f8803ecb3f1f64766f",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-2-control-warmup.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.observations.json",
+      "bytes": 1228384,
+      "sha256": "5736d1d118d2dce7467779e70f767527b1141a6b0b5206eef9c1e22ab91ccc16",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.usage.json",
+      "bytes": 234,
+      "sha256": "773ea85808cdef575c3606c049daf1b2a44a601bd5e1d442dd8118e2e1f25e67",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-3-candidate-warmup.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.observations.json",
+      "bytes": 1229142,
+      "sha256": "30c8892540311f8759f58f81f7a53c04ee67af1fa04bceb6140f4c3e2bebff9b",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.usage.json",
+      "bytes": 241,
+      "sha256": "6bb93c8f3c4a87bdae3f101570b6447928c1ba767eac657a5011fbe5c09c2989",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-4-control-a.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.observations.json",
+      "bytes": 1229063,
+      "sha256": "b615dff9a6a44f9339927c81c8f489d628eeca8e8648fd8401152b53cbb1276a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.usage.json",
+      "bytes": 241,
+      "sha256": "2d9ce9bbe3741121d289da60dde0825bcd7e9a1c91a1b1455a2f98cd89cff781",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-5-candidate-a.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.observations.json",
+      "bytes": 1227531,
+      "sha256": "e3f6b6cfb5cf36ce37531babf45793a01dd856a11c6134a30ec1c2a2733ba69a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.usage.json",
+      "bytes": 233,
+      "sha256": "c47707c500d7764587c7c276315abe4f92b29935418eec737748a07a9ca8aafe",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-6-candidate-b.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.observations.json",
+      "bytes": 1228956,
+      "sha256": "0bde7e693933612b3c16170f5dc69429eb1426982232d0b95b1df02655a92bd1",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.usage.json",
+      "bytes": 234,
+      "sha256": "ab21720b14c14d2b7bdc25c6036c208279e166faf5b2a5393bcf2eb6ef5ef10b",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/case-7-control-b.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/core-case.py",
+      "bytes": 4187,
+      "sha256": "4c9b345ffc86619e1aa383b6260385d4c67192a2788c0bb7378ec6e8a84e3c7b",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/core-case.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/created-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/created-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/expected-candidate.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/expected-parent.hsaco",
+      "bytes": 2077624,
+      "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.json",
+      "bytes": 29082792,
+      "sha256": "1890f17085ea3c02d53b03c6707b44f4f01a63a2aa8c959cb741de394fd937fe",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.log",
+      "bytes": 36638,
+      "sha256": "b9a57a4238ce7dbe6f189acbc356b63b0165fd6976d696d94272db67462e08ac",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.observations.json",
+      "bytes": 22536,
+      "sha256": "4599f3adaf5e1c0eff56f1192299e60aa0de579c34912fdaaaad2c6c8aa98041",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.observations.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.usage.json",
+      "bytes": 244,
+      "sha256": "64544e3e9054419acdbce153c8d6b1acff40a0127f516f1ff3e9889471b75f58",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/independent-review.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/keeper-progress.jsonl",
+      "bytes": 877,
+      "sha256": "0177ba0f83dcd97493c00a41d8e148ffd8661d2a97bf3b2c0ec18f8769c3922c",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/keeper-progress.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/plan.json",
+      "bytes": 49728,
+      "sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/profile-review.py",
+      "bytes": 6394,
+      "sha256": "705810a2760c494311e0223d7747a2f40b86442fca0d0c5beb5a84a5035ed07e",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/profile-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/qwen-candidate-preflight.log",
+      "bytes": 1884,
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/qwen-candidate-preflight.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/qwen-control-preflight.log",
+      "bytes": 1884,
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/qwen-control-preflight.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/reference-frontiers.json",
+      "bytes": 220143,
+      "sha256": "1fdb303ed8db9ea94c1357a7fb4cb832061e3f948305c602d447276f790739f0",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true,
+      "lossless_git_bundle": "result-metadata.compressed.raw.json"
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/release.json",
+      "bytes": 322,
+      "sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/release.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/review.py",
+      "bytes": 12608,
+      "sha256": "e714f235e6bb7619830bf7807ae23ebbc2adbda309cca0e7d292e181a72231cb",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/storage-inspect.py",
+      "bytes": 2201,
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/storage-inspect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/strong-closure.json",
+      "bytes": 18892,
+      "sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/strong-closure.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/tokens.json",
+      "bytes": 1294594,
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/walk-review.py",
+      "bytes": 11504,
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/walk-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612/window_progress.py",
+      "bytes": 2810,
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612/window_progress.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612-launch.json",
+      "bytes": 568,
+      "sha256": "1b1a09467e7bd496c14343f79bd75c8f1caa1381b7fa8fc55e9c37e1256b9c27",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612-launch.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612-stderr.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-tap-cache-model256k-20261030-r612-stdout.jsonl",
+      "bytes": 877,
+      "sha256": "0177ba0f83dcd97493c00a41d8e148ffd8661d2a97bf3b2c0ec18f8769c3922c",
+      "retained_in_git": "lie-ssm-tap-cache-model256k-20261030-r612-stdout.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-checks.json",
+      "bytes": 9482,
+      "sha256": "cc4960d3e39a93952be29a22bcd88717dae821d55ce227bd9cdff37bf91f1f85",
+      "retained_in_git": "method-checks.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-draft.json",
+      "bytes": 46594,
+      "sha256": "ebc22908455185e31dfabcdd331cb144d6780c3f7951c3583603b4a447a1f092",
+      "retained_in_git": "method-draft.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-result.json",
+      "bytes": 2415,
+      "sha256": "6a4faaf70cfe043e65a715d0b587779fd714fd9773a11dcba930aade54cfef74",
+      "retained_in_git": "method-result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/command.log",
+      "bytes": 137,
+      "sha256": "dd6e85afe859bd72f10f79b6e1b01ab22767faccb551ab75feed93b1df45424e",
+      "retained_in_git": "method-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/plan.json",
+      "bytes": 995,
+      "sha256": "b38ebd226590518b30d684e1bd11c3d022e90a9632ef29557d42cf9bf9972976",
+      "retained_in_git": "method-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/result.json",
+      "bytes": 489,
+      "sha256": "828d1b729123c9688c8c0e27eddc04a73f437019e27d19f9262045861d9c6ebf",
+      "retained_in_git": "method-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/temperatures.jsonl",
+      "bytes": 45563,
+      "sha256": "572af4513c876cd75b1bd26ba2aadb62b7d371f6c67860251f4ccb7f79aa60ae",
+      "retained_in_git": "method-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T112306032316Z.json",
+      "bytes": 2046,
+      "sha256": "8c7c106835d36b5af8e1e4917a98662235ecfe58ae768c8b4429d549503ed8cf",
+      "retained_in_git": "observation-20261030T112306032316Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T114434092469Z.json",
+      "bytes": 1302,
+      "sha256": "6a1e3d3f3b4d39c716df39bdf5bb6358f711547984b478e92925ce08094fd83b",
+      "retained_in_git": "observation-20261030T114434092469Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T120624972243Z.json",
+      "bytes": 1398,
+      "sha256": "1f2fee5ab68f77e7ee7dcedeb3bc9b034a00894a48d25d208ad51526ce6928a4",
+      "retained_in_git": "observation-20261030T120624972243Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T121304546772Z.json",
+      "bytes": 1496,
+      "sha256": "dd27e17a5b0b9785f3935b74ca2aaf8a222357e9bdc1298d7426f9f6dd68cbec",
+      "retained_in_git": "observation-20261030T121304546772Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T121852871060Z.json",
+      "bytes": 1496,
+      "sha256": "dd27e17a5b0b9785f3935b74ca2aaf8a222357e9bdc1298d7426f9f6dd68cbec",
+      "retained_in_git": "observation-20261030T121852871060Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T122356544863Z.json",
+      "bytes": 1496,
+      "sha256": "dd27e17a5b0b9785f3935b74ca2aaf8a222357e9bdc1298d7426f9f6dd68cbec",
+      "retained_in_git": "observation-20261030T122356544863Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T123300874333Z.json",
+      "bytes": 1594,
+      "sha256": "fae3546ebf9a385983cd541f1daeca3188921a92edbb9e79afd97b9e3e06bdc9",
+      "retained_in_git": "observation-20261030T123300874333Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observe.py",
+      "bytes": 2276,
+      "sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127",
+      "retained_in_git": "observe.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "prepare-method.py",
+      "bytes": 9301,
+      "sha256": "917e06f18a6c94ba6d51c057c4a5eda9a54e15ccf310239954e79dd194e2de01",
+      "retained_in_git": "prepare-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "profile-attribution.json",
+      "bytes": 29302,
+      "sha256": "d00b56d928c52de0fb733cddca41820b162d9bb0af2a4e0062790d29ca50c4b7",
+      "retained_in_git": "profile-attribution.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "profile-review.py",
+      "bytes": 6394,
+      "sha256": "705810a2760c494311e0223d7747a2f40b86442fca0d0c5beb5a84a5035ed07e",
+      "retained_in_git": "profile-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "publish-method.py",
+      "bytes": 4862,
+      "sha256": "1c1a7b45578218c87eaf054b13c9b52754889c70aae29827653243d675679fe9",
+      "retained_in_git": "publish-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "publish-result.py",
+      "bytes": 10642,
+      "sha256": "014582efdc8aa971eaff840fdd35b783b90d056b63d199eb4f0d207ffebf3268",
+      "retained_in_git": "publish-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "reference-frontiers.json",
+      "bytes": 220143,
+      "sha256": "1fdb303ed8db9ea94c1357a7fb4cb832061e3f948305c602d447276f790739f0",
+      "retained_in_git": "reference-frontiers.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/command.log",
+      "bytes": 692,
+      "sha256": "16b1856dc7da9e04453e5451e77dc86d50dea606090b20c39c1df92293686cb8",
+      "retained_in_git": "replay-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/plan.json",
+      "bytes": 991,
+      "sha256": "5b84aaefb1bc8047a98e5e3cbda4f06171bcb12250c320e8c16f6f18697a3492",
+      "retained_in_git": "replay-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/result.json",
+      "bytes": 482,
+      "sha256": "348df6cc0f7f3a03a2a1442b11e17c5da7dbed901dca8db5984d22db46abbfe2",
+      "retained_in_git": "replay-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/temperatures.jsonl",
+      "bytes": 13982,
+      "sha256": "ce9574371a4da25dd2a6a8d14a72bd0075617575fa7be6825e4fa0f4f5573412",
+      "retained_in_git": "replay-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay.py",
+      "bytes": 3778,
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "retained_in_git": "replay.py.raw.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result-analysis-thermal/command.log",
+      "bytes": 467,
+      "sha256": "205d66321c3432930a452cb1800b107563c0daea1c2c6319c5f85257d5fdd43d",
+      "retained_in_git": "result-analysis-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result-analysis-thermal/plan.json",
+      "bytes": 998,
+      "sha256": "291ec0bacadfb1484103139b41adde7a083bf78d25ef24f4879605c582dbef5a",
+      "retained_in_git": "result-analysis-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result-analysis-thermal/result.json",
+      "bytes": 493,
+      "sha256": "8ecc39f8da5fa95ea55121858dd61390e3efa088d04ff14387b3efdcb4c75828",
+      "retained_in_git": "result-analysis-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result-analysis-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "sha256": "36bccbb5e5a0aad48fae714749e956e96fca9d22454b742b96f7c746874113ef",
+      "retained_in_git": "result-analysis-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result.json",
+      "bytes": 6617,
+      "sha256": "cf1c2c7d8be330122da7640db2a7840e79b87d3c5a2c322056905f3e574ed280",
+      "retained_in_git": "result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retain-result.py",
+      "bytes": 3171,
+      "sha256": "659e276ddc76522d52cbcdff2c6a7632273531ebfa22ed1b66cf273968d45cf9",
+      "retained_in_git": "retain-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retained-method-inventory.json",
+      "bytes": 10481,
+      "sha256": "568ca732992a3ddddd4530746b51ec36159c1328d5fcf5fa37d526e4843657d8",
+      "retained_in_git": "retained-method-inventory.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retention-failed-source.py",
+      "bytes": 2927,
+      "sha256": "b7b04cfead76962ebc5bf07eca82c44f0f6ab7f288006174b253db11c3631c63",
+      "retained_in_git": "retention-failed-source.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retention-initial-inventory.json",
+      "bytes": 69304,
+      "sha256": "df95d20912501036e2bf69d7b65d2f693d29d96b9e6df1fb9d36fbf744ae01cc",
+      "retained_in_git": "retention-initial-inventory.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retention-initial-self-check.json",
+      "bytes": 193,
+      "sha256": "70e8712a7dcd7e7d876b6b450a891861184219bce392e88f836ebc13340a8fc5",
+      "retained_in_git": "retention-initial-self-check.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "review.py",
+      "bytes": 12608,
+      "sha256": "e714f235e6bb7619830bf7807ae23ebbc2adbda309cca0e7d292e181a72231cb",
+      "retained_in_git": "review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "samples.csv",
+      "bytes": 104206,
+      "sha256": "c1b86d99471d16fba174a5e81fe0eae0bf2590b55a4923356b790c32d2b57822",
+      "retained_in_git": "samples.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "storage-inspect.py",
+      "bytes": 2201,
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "retained_in_git": "storage-inspect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "test-freeze.py",
+      "bytes": 3845,
+      "sha256": "8bc5251de682fb8fc388754e9274804059950deb98051fba9bd6067e1cfc333b",
+      "retained_in_git": "test-freeze.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "test-method.py",
+      "bytes": 14269,
+      "sha256": "60166454c769c687baaf24bc0b925be9855626c285f1c57297e58d6782b0e5f9",
+      "retained_in_git": "test-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "update-delivery.py",
+      "bytes": 8550,
+      "sha256": "f92f3530bf3d4b75e8ec94933fc6303a49c74b0bd6412ce431c609d78dba2f80",
+      "retained_in_git": "update-delivery.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "verification.json",
+      "bytes": 783,
+      "sha256": "af2b559d3fba1bb8709c21b1c1802d8c99d151e885e12fae393162d3ca95f2c4",
+      "retained_in_git": "verification.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "walk-review.py",
+      "bytes": 11504,
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "retained_in_git": "walk-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-plan.json",
+      "bytes": 49728,
+      "sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
+      "retained_in_git": "window-plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-plan.sha256",
+      "bytes": 65,
+      "sha256": "f0bc28010044aac42337c96be6b1fb5b15dae799600f9f388b415b5679dcbaa1",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-runner.py",
+      "bytes": 60186,
+      "sha256": "78f24c0f08b4ef7ddf757ec73c1edcadce8c67b691e3e50e80164e336cece78d",
+      "retained_in_git": "window-runner.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window_progress.py",
+      "bytes": 2810,
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "retained_in_git": "window_progress.py",
+      "raw_bytes_unchanged": true
+    }
+  ],
+  "raw_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/collected.tar.zst",
+    "sha256": "8d638d03fcd3432a31a5275d12e416190a80e1df0fbb6d33ed88d063cefa25e6",
+    "bytes": 13776016,
+    "exact_archive_retained_locally": true,
+    "archive_in_git": false,
+    "note": "All collected large traces/output streams/full review/images remain in this exact archive and extracted local/remote evidence. Compact metadata,148 source hashes,all128 cells and all768 samples are source-controlled; no lossy rewriting or duplicate large payload is staged."
+  },
+  "raw_bytes_unchanged": true,
+  "large_raw_files_not_staged": true,
+  "lossless_compressed_metadata_files": 9,
+  "lossless_metadata_bundle": {
+    "path": "result-metadata.compressed.raw.json",
+    "sha256": "bc6755569df0cc05f6173b4e714dd1b0f3c35449677b2c9503c5142d1e97f0ec",
+    "bytes": 322864
+  }
+}

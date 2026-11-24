@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "frozen_plan_sources_and_staged_clients_unchanged": true,
+  "original_numerical_objects_reused": true,
+  "original_full_oracles_and_exact_replay_preserved": true,
+  "all360hashes_checked_before_after_replay": true,
+  "raw_archives_remote_only": true,
+  "raw_archive_count": 5,
+  "all_signed_samples_and_opposed_stratum_retained": true,
+  "global32_small_positive_model_gate_pending": true,
+  "buffer32_negative_private_OFF": true,
+  "no_arbitrary_gain_floor_or_posthoc_context_fit": true,
+  "original_gzip_timeout_retained_and_metadata_only_recovery_passes": true,
+  "no_extra_GPUwork_or_checker_relaxation_for_transfer_recovery": true,
+  "normal_selected_products_and_MTPpause_unchanged": true,
+  "no_owned_GPU_or_CPU_work_remaining": true,
+  "goal_complete": false,
+  "source_pack_sha256": "fa172e74919c406235eee964b51bfcb990fc60fc2e0fbe6561fac697d8bafb1d",
+  "log_pack_sha256": "cf844dfbbdb99b8eacc00275d8869238beabe23acdf9c155393ae71b1324ef9d",
+  "checker_sha256": "8324fec92faa74a2dcb05d73155fae43643d8cf3224480900ac43245e386bc33"
+}

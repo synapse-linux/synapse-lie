@@ -1,0 +1,67 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "fb7df9974e327a1494b2d435903efcb3f7d2e068389f50e6f98e67ca6a8d9b77",
+  "base_reader_sha256": "ee7c819d61276a5bcdc05a396cd98b49fd959deace24dde9c93e40653463837d",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_interaction_payload_transferred": false,
+  "observed": {
+    "schema": "lie.terminal-native-trajectory-metadata-only.v1",
+    "observed_at": "2026-11-07T15:15:02.862260+00:00",
+    "task": "mteb-retrieve",
+    "original_runner": {
+      "pid": 1318292,
+      "group": 1102432,
+      "start_ticks": 146497279
+    },
+    "live_original_runner": {
+      "pid": 1318292,
+      "start_ticks": 146497279,
+      "group": 1102432,
+      "state": "S"
+    },
+    "runner_exit_recorded": false,
+    "serialized_snapshot_only": true,
+    "pinned_Harbor_source_verified": true,
+    "present_segment_indices": [
+      0
+    ],
+    "read_segments": [
+      {
+        "index": 0,
+        "file_bytes": 57471,
+        "file_mtime_ns": 1794064235587007468,
+        "file_sha256": "e0acbb95047aec9b40f84b252e9611c44bd2e75f5fbc97407f36d78cae358bc5",
+        "native_steps": 22,
+        "copied_context_steps_excluded": 0,
+        "new_agent_turns": 21,
+        "maximum_exact_repeat_within_segment": 1,
+        "tail_exact_repeat_within_segment": 1,
+        "last_new_agent_step": 22,
+        "last_new_agent_timestamp": "2026-11-07T15:10:35.584659+00:00",
+        "warning_turns": 0,
+        "json_prefix_warning_turns": 0,
+        "parsing_error_turns": 0,
+        "turns_with_nonempty_observations": 21,
+        "recorded_completion_token_sum": 4842,
+        "next_segment_declared": false
+      }
+    ],
+    "all_present_segments_covered": true,
+    "next_segment_pending": null,
+    "new_agent_turns": 21,
+    "warning_turns": 0,
+    "parsing_error_turns": 0,
+    "maximum_exact_repeat_within_segment": 1,
+    "scope": "Exclude copied continuation context; exact within-segment repeats only. No semantic-loop,quality,root-cause or performance verdict.",
+    "raw_trajectory_transferred": false,
+    "prompt_text_transferred": false,
+    "response_text_transferred": false,
+    "command_text_transferred": false,
+    "raw_log_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "restarted": false
+  }
+}

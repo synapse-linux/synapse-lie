@@ -1,0 +1,19 @@
+{
+  "schema": "lie.thinking-retirement-real-import-binding.v1",
+  "passed": true,
+  "source_sha256": {
+    "mini_thinking_comparison.py": "a93a746f11a5c867d3164565d7324106a3e559ad1af809d9bb034a86bac4d1d3",
+    "mini_combined_report.py": "984484d3dd2bba12a5dd73dc7073097912c24ef6d201cfd71e9d035d093d8ec2",
+    "mini_verifier_evidence.py": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "mini_continuation_retirement.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af",
+    "mini_executor_outcomes.py": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a"
+  },
+  "gate_source_sha256": "097c2a64e26978e0f1fdd46e53454edd2971f180bbbb7647383c796d58fd3cf1",
+  "actual_verifier_import_passed": true,
+  "actual_frozen_ON_plan_fields_present": true,
+  "original_scored_setup_replay_passed": true,
+  "actual_19_task_retirement_verified": false,
+  "new_remote_access": false,
+  "GPU_used": false,
+  "future_grant": false
+}

@@ -1,0 +1,104 @@
+{
+  "dry_multiplier": 1,
+  "dry_allowed_length": 8,
+  "dry_base": 1.75,
+  "history": 64,
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "rows": [
+    {
+      "scope": "halo-q2-regex-day-targets-20261119-r1268",
+      "role": "previous",
+      "source_plan_sha256": "216b9b51bb744eb0fa957c6e6b9e4d66a04ddab3fad90bd96d80a1aec5df91ba",
+      "row_sha256": "450354e096d3a4607753e89328f3d3441eba2cc762d1aef073ae214c8f0bf3ac",
+      "original_next_id": 16,
+      "comparison_id": 16,
+      "desired_id": 15,
+      "control": {
+        "retained": 9,
+        "desired_minus_comparison": -0.9902000427246094,
+        "comparison_probability": 0.1807633134007506,
+        "desired_probability": 0.0671539988389923,
+        "stop_probability": 0.0
+      },
+      "added_bracket": {
+        "retained": 1,
+        "desired_minus_comparison": 8.38870620727539,
+        "comparison_probability": 0.0,
+        "desired_probability": 1.0,
+        "stop_probability": 0.0
+      }
+    },
+    {
+      "scope": "halo-q2-regex-day-targets-20261119-r1268",
+      "role": "earlier_medium",
+      "source_plan_sha256": "216b9b51bb744eb0fa957c6e6b9e4d66a04ddab3fad90bd96d80a1aec5df91ba",
+      "row_sha256": "86253031f1931336ffcd21f5dc34bc8c5a0b6e5acf113c3b43ada7aa63b78369",
+      "original_next_id": 15,
+      "comparison_id": 16,
+      "desired_id": 15,
+      "control": {
+        "retained": 1,
+        "desired_minus_comparison": 10.723660469055176,
+        "comparison_probability": 0.0,
+        "desired_probability": 1.0,
+        "stop_probability": 0.0
+      },
+      "added_bracket": {
+        "retained": 1,
+        "desired_minus_comparison": 12.473660469055176,
+        "comparison_probability": 0.0,
+        "desired_probability": 1.0,
+        "stop_probability": 0.0
+      }
+    },
+    {
+      "scope": "halo-q2-json-bracket-targets-20261120-r1273",
+      "role": "scheduler",
+      "source_plan_sha256": "20d6e2d01a3711c5db61ad19336e322acc3d3a70a4a8fcdecfb6de345b60f7de",
+      "row_sha256": "752b8f37276687c8eab887132678582d6d6c1f5fc1aa1f862cc970e57ff6b51a",
+      "original_next_id": 8544,
+      "comparison_id": 8544,
+      "desired_id": 2257,
+      "control": {
+        "retained": 17,
+        "desired_minus_comparison": -0.182373046875,
+        "comparison_probability": 0.056167609215542286,
+        "desired_probability": 0.046803931012705795,
+        "stop_probability": 0.0
+      },
+      "added_bracket": {
+        "retained": 1,
+        "desired_minus_comparison": 16.230712890625,
+        "comparison_probability": 0.0,
+        "desired_probability": 1.0,
+        "stop_probability": 0.0
+      }
+    },
+    {
+      "scope": "halo-q2-json-bracket-targets-20261120-r1273",
+      "role": "regex",
+      "source_plan_sha256": "20d6e2d01a3711c5db61ad19336e322acc3d3a70a4a8fcdecfb6de345b60f7de",
+      "row_sha256": "8318d278f4d9d80a7e3da3b53614c90975ff34a6433406bf8eb16f1c07d042dd",
+      "original_next_id": 13,
+      "comparison_id": 13,
+      "desired_id": 18261,
+      "control": {
+        "retained": 1,
+        "desired_minus_comparison": -9.047920227050781,
+        "comparison_probability": 1.0,
+        "desired_probability": 0.0,
+        "stop_probability": 0.0
+      },
+      "added_bracket": {
+        "retained": 1,
+        "desired_minus_comparison": -9.047920227050781,
+        "comparison_probability": 1.0,
+        "desired_probability": 0.0,
+        "stop_probability": 0.0
+      }
+    }
+  ],
+  "scope": "Four earlier Q2 target rows. Each comparison holds the full neural row and physical history fixed. No new model draw or task reward."
+}

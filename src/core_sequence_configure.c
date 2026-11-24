@@ -63,12 +63,13 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
     rc = lie_sequence_set_eos_policy(sequence, r->eos_policy, error);
   if (rc == LIE_OK) {
     lie_generation_constraints constraints = {
-        .format = r->format,
+        .format = j->require_reasoning_object ? LIE_FORMAT_JSON_OBJECT : r->format,
         .schema_json = r->schema_json,
         .strict = r->strict,
         .required =
             r->tool_choice >= LIE_TOOLS_REQUIRED || r->chat.require_tool_call,
         .parallel = r->parallel_tool_calls,
+        .required_answer_close = j->require_reasoning_answer ? j->reasoning_format.close_marker : NULL,
         .thinking = r->kind == LIE_INPUT_MESSAGES &&
                     r->chat.reasoning.mode == LIE_THINKING_ON};
     lie_tool_format_plan plan;
@@ -80,9 +81,11 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
       constraints.tool_count = tool_count;
     }
     if (rc == LIE_OK &&
-        (r->format != LIE_FORMAT_TEXT || plan.constrained)) {
-      const bool syntax_only = r->format == LIE_FORMAT_TEXT &&
-          !constraints.required && !plan.strict[0] && !plan.strict[1];
+        (constraints.format != LIE_FORMAT_TEXT || plan.constrained ||
+         j->require_reasoning_answer)) {
+      const bool syntax_only = constraints.format == LIE_FORMAT_TEXT &&
+          !j->require_reasoning_answer && !constraints.required &&
+          !plan.strict[0] && !plan.strict[1];
       if (!syntax_only || lie_model_tool_syntax_supported(w->model))
         rc = lie_sequence_constrain(sequence, &constraints, error);
     }

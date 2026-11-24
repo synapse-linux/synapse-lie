@@ -1,0 +1,43 @@
+{
+  "schema": "lie.mini-preset-matched-start.v1",
+  "label": "halo-q2-mini-preset-matched-20261112-r923",
+  "date": "2026-11-12",
+  "plan_sha256": "2be090c8037a462dc7f43d6a1f75cff6e435baedd1c3f05f3d7b17c2d8bd00c5",
+  "arms": [
+    "preset42",
+    "preset43"
+  ],
+  "request_order": [
+    "warmup",
+    "target"
+  ],
+  "physical_prompt_token_counts": {
+    "target": 2100,
+    "warmup": 875
+  },
+  "sampling": [
+    {
+      "seed": 42,
+      "temperature": 1,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    {
+      "seed": 43,
+      "temperature": 1,
+      "top_k": 20,
+      "top_p": 0.95
+    }
+  ],
+  "output_bound": 16384,
+  "CPU_limit_c": 100,
+  "request_timeout_seconds": 900,
+  "whole_window_seconds": 7200,
+  "server_sha256": "8e3d4eadba6bf52b293d930b7d033cf78eb74ed41772941df715a0699fd65129",
+  "kernels_changed": false,
+  "original_benchmark_changed": false,
+  "production_defaults_changed": false,
+  "quality_promotion": false,
+  "future_grant": false,
+  "prior_context_limit_failure_preserved": true
+}

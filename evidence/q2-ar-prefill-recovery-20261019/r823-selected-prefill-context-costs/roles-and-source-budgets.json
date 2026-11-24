@@ -1,0 +1,2072 @@
+{
+  "passed": true,
+  "analysis_sha256": "0c2816e6410b723b9dabecb189571a50620f215e7268b1452f42169d9dfd6f2f",
+  "source_sha256": "28d18334081e126660767eec73b4dec09c3b858b3ab9015dd4443b4d13fcd6be",
+  "retained_R757_source_pins": {
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd"
+  },
+  "roles": [
+    {
+      "context": 2048,
+      "score_ns": 0,
+      "mark_ns": 0,
+      "WMMA_ns": 43917807,
+      "other_attention_ns": 162516,
+      "total_kernel_ns": 1203555285
+    },
+    {
+      "context": 4096,
+      "score_ns": 19994178,
+      "mark_ns": 1585838,
+      "WMMA_ns": 91883464,
+      "other_attention_ns": 303512,
+      "total_kernel_ns": 1276117453
+    },
+    {
+      "context": 6144,
+      "score_ns": 21001347,
+      "mark_ns": 1861270,
+      "WMMA_ns": 113442796,
+      "other_attention_ns": 301074,
+      "total_kernel_ns": 1299177910
+    },
+    {
+      "context": 8192,
+      "score_ns": 8365931,
+      "mark_ns": 2084462,
+      "WMMA_ns": 127084229,
+      "other_attention_ns": 303551,
+      "total_kernel_ns": 1302048751
+    },
+    {
+      "context": 10240,
+      "score_ns": 9393666,
+      "mark_ns": 2458895,
+      "WMMA_ns": 138574396,
+      "other_attention_ns": 306985,
+      "total_kernel_ns": 1317962767
+    },
+    {
+      "context": 12288,
+      "score_ns": 10432517,
+      "mark_ns": 2768041,
+      "WMMA_ns": 146881529,
+      "other_attention_ns": 307672,
+      "total_kernel_ns": 1327334060
+    },
+    {
+      "context": 14336,
+      "score_ns": 11288373,
+      "mark_ns": 3079349,
+      "WMMA_ns": 151904032,
+      "other_attention_ns": 304872,
+      "total_kernel_ns": 1324194813
+    },
+    {
+      "context": 16384,
+      "score_ns": 12271149,
+      "mark_ns": 3390988,
+      "WMMA_ns": 158903446,
+      "other_attention_ns": 307074,
+      "total_kernel_ns": 1332393839
+    },
+    {
+      "context": 18432,
+      "score_ns": 13364995,
+      "mark_ns": 3301828,
+      "WMMA_ns": 162207716,
+      "other_attention_ns": 305833,
+      "total_kernel_ns": 1341919405
+    },
+    {
+      "context": 20480,
+      "score_ns": 14383089,
+      "mark_ns": 3561824,
+      "WMMA_ns": 166742313,
+      "other_attention_ns": 305871,
+      "total_kernel_ns": 1346050982
+    },
+    {
+      "context": 22528,
+      "score_ns": 15369501,
+      "mark_ns": 3842175,
+      "WMMA_ns": 170108381,
+      "other_attention_ns": 306193,
+      "total_kernel_ns": 1354544373
+    },
+    {
+      "context": 24576,
+      "score_ns": 16397151,
+      "mark_ns": 4100051,
+      "WMMA_ns": 174137034,
+      "other_attention_ns": 306513,
+      "total_kernel_ns": 1358136118
+    },
+    {
+      "context": 26624,
+      "score_ns": 17425448,
+      "mark_ns": 4441632,
+      "WMMA_ns": 174708658,
+      "other_attention_ns": 306468,
+      "total_kernel_ns": 1359392499
+    },
+    {
+      "context": 28672,
+      "score_ns": 18409620,
+      "mark_ns": 4738830,
+      "WMMA_ns": 177879292,
+      "other_attention_ns": 308827,
+      "total_kernel_ns": 1366558530
+    },
+    {
+      "context": 30720,
+      "score_ns": 19445075,
+      "mark_ns": 5108021,
+      "WMMA_ns": 180709856,
+      "other_attention_ns": 308111,
+      "total_kernel_ns": 1367898459
+    },
+    {
+      "context": 32768,
+      "score_ns": 20476847,
+      "mark_ns": 5480411,
+      "WMMA_ns": 184017247,
+      "other_attention_ns": 306916,
+      "total_kernel_ns": 1375694092
+    },
+    {
+      "context": 34816,
+      "score_ns": 21499738,
+      "mark_ns": 5857644,
+      "WMMA_ns": 181457955,
+      "other_attention_ns": 308027,
+      "total_kernel_ns": 1372126204
+    },
+    {
+      "context": 36864,
+      "score_ns": 22529829,
+      "mark_ns": 6202431,
+      "WMMA_ns": 184799224,
+      "other_attention_ns": 306668,
+      "total_kernel_ns": 1377253289
+    },
+    {
+      "context": 38912,
+      "score_ns": 23537282,
+      "mark_ns": 6558182,
+      "WMMA_ns": 187799863,
+      "other_attention_ns": 309908,
+      "total_kernel_ns": 1383596870
+    },
+    {
+      "context": 40960,
+      "score_ns": 24675896,
+      "mark_ns": 6932411,
+      "WMMA_ns": 189595775,
+      "other_attention_ns": 306311,
+      "total_kernel_ns": 1386905310
+    },
+    {
+      "context": 43008,
+      "score_ns": 25761418,
+      "mark_ns": 7312082,
+      "WMMA_ns": 188863275,
+      "other_attention_ns": 307671,
+      "total_kernel_ns": 1387060905
+    },
+    {
+      "context": 45056,
+      "score_ns": 26827031,
+      "mark_ns": 7646074,
+      "WMMA_ns": 190356437,
+      "other_attention_ns": 309470,
+      "total_kernel_ns": 1392688630
+    },
+    {
+      "context": 47104,
+      "score_ns": 27775570,
+      "mark_ns": 8104617,
+      "WMMA_ns": 191590119,
+      "other_attention_ns": 308672,
+      "total_kernel_ns": 1393694084
+    },
+    {
+      "context": 49152,
+      "score_ns": 28809858,
+      "mark_ns": 8565246,
+      "WMMA_ns": 195168661,
+      "other_attention_ns": 309228,
+      "total_kernel_ns": 1400459592
+    },
+    {
+      "context": 51200,
+      "score_ns": 29824669,
+      "mark_ns": 9061272,
+      "WMMA_ns": 191928154,
+      "other_attention_ns": 307192,
+      "total_kernel_ns": 1395506267
+    },
+    {
+      "context": 53248,
+      "score_ns": 30816165,
+      "mark_ns": 9529538,
+      "WMMA_ns": 195415381,
+      "other_attention_ns": 307792,
+      "total_kernel_ns": 1403476902
+    },
+    {
+      "context": 55296,
+      "score_ns": 31915091,
+      "mark_ns": 9986766,
+      "WMMA_ns": 195785732,
+      "other_attention_ns": 307592,
+      "total_kernel_ns": 1403583816
+    },
+    {
+      "context": 57344,
+      "score_ns": 32943665,
+      "mark_ns": 10390075,
+      "WMMA_ns": 197489601,
+      "other_attention_ns": 309231,
+      "total_kernel_ns": 1406892813
+    },
+    {
+      "context": 59392,
+      "score_ns": 33948598,
+      "mark_ns": 10961864,
+      "WMMA_ns": 196138401,
+      "other_attention_ns": 307751,
+      "total_kernel_ns": 1405243783
+    },
+    {
+      "context": 61440,
+      "score_ns": 35034410,
+      "mark_ns": 11505762,
+      "WMMA_ns": 196981297,
+      "other_attention_ns": 307192,
+      "total_kernel_ns": 1408173182
+    },
+    {
+      "context": 63488,
+      "score_ns": 36010707,
+      "mark_ns": 12090428,
+      "WMMA_ns": 197272011,
+      "other_attention_ns": 308147,
+      "total_kernel_ns": 1413780524
+    },
+    {
+      "context": 65536,
+      "score_ns": 37031279,
+      "mark_ns": 12702654,
+      "WMMA_ns": 199636867,
+      "other_attention_ns": 308628,
+      "total_kernel_ns": 1419226389
+    },
+    {
+      "context": 67584,
+      "score_ns": 38091692,
+      "mark_ns": 13260396,
+      "WMMA_ns": 207700088,
+      "other_attention_ns": 308588,
+      "total_kernel_ns": 1427160956
+    },
+    {
+      "context": 69632,
+      "score_ns": 39132300,
+      "mark_ns": 13840106,
+      "WMMA_ns": 210504212,
+      "other_attention_ns": 308993,
+      "total_kernel_ns": 1430450266
+    },
+    {
+      "context": 71680,
+      "score_ns": 40183470,
+      "mark_ns": 14350090,
+      "WMMA_ns": 213668648,
+      "other_attention_ns": 307750,
+      "total_kernel_ns": 1435872858
+    },
+    {
+      "context": 73728,
+      "score_ns": 41214321,
+      "mark_ns": 14915992,
+      "WMMA_ns": 211510947,
+      "other_attention_ns": 306752,
+      "total_kernel_ns": 1434905710
+    },
+    {
+      "context": 75776,
+      "score_ns": 42221058,
+      "mark_ns": 15541102,
+      "WMMA_ns": 210124705,
+      "other_attention_ns": 305672,
+      "total_kernel_ns": 1437880317
+    },
+    {
+      "context": 77824,
+      "score_ns": 43208514,
+      "mark_ns": 16184443,
+      "WMMA_ns": 209841395,
+      "other_attention_ns": 307667,
+      "total_kernel_ns": 1438083146
+    },
+    {
+      "context": 79872,
+      "score_ns": 44297756,
+      "mark_ns": 16733191,
+      "WMMA_ns": 212748393,
+      "other_attention_ns": 306911,
+      "total_kernel_ns": 1442425042
+    },
+    {
+      "context": 81920,
+      "score_ns": 45294492,
+      "mark_ns": 17300007,
+      "WMMA_ns": 213666890,
+      "other_attention_ns": 307991,
+      "total_kernel_ns": 1448493966
+    },
+    {
+      "context": 83968,
+      "score_ns": 46310302,
+      "mark_ns": 17954154,
+      "WMMA_ns": 211282955,
+      "other_attention_ns": 309029,
+      "total_kernel_ns": 1442155261
+    },
+    {
+      "context": 86016,
+      "score_ns": 47313195,
+      "mark_ns": 18524376,
+      "WMMA_ns": 212571159,
+      "other_attention_ns": 306036,
+      "total_kernel_ns": 1447611325
+    },
+    {
+      "context": 88064,
+      "score_ns": 48311617,
+      "mark_ns": 19204440,
+      "WMMA_ns": 213103308,
+      "other_attention_ns": 306955,
+      "total_kernel_ns": 1448626425
+    },
+    {
+      "context": 90112,
+      "score_ns": 49368747,
+      "mark_ns": 19722147,
+      "WMMA_ns": 214577028,
+      "other_attention_ns": 309670,
+      "total_kernel_ns": 1453596047
+    },
+    {
+      "context": 92160,
+      "score_ns": 50350279,
+      "mark_ns": 20283927,
+      "WMMA_ns": 213228342,
+      "other_attention_ns": 308152,
+      "total_kernel_ns": 1450736489
+    },
+    {
+      "context": 94208,
+      "score_ns": 51369567,
+      "mark_ns": 20966793,
+      "WMMA_ns": 215139571,
+      "other_attention_ns": 308592,
+      "total_kernel_ns": 1454634293
+    },
+    {
+      "context": 96256,
+      "score_ns": 52428457,
+      "mark_ns": 21667534,
+      "WMMA_ns": 213913124,
+      "other_attention_ns": 309427,
+      "total_kernel_ns": 1454931958
+    },
+    {
+      "context": 98304,
+      "score_ns": 53433675,
+      "mark_ns": 22370552,
+      "WMMA_ns": 214115963,
+      "other_attention_ns": 307351,
+      "total_kernel_ns": 1458592255
+    },
+    {
+      "context": 100352,
+      "score_ns": 54401648,
+      "mark_ns": 22889143,
+      "WMMA_ns": 212642762,
+      "other_attention_ns": 308828,
+      "total_kernel_ns": 1460220139
+    },
+    {
+      "context": 102400,
+      "score_ns": 55460538,
+      "mark_ns": 23648519,
+      "WMMA_ns": 212045975,
+      "other_attention_ns": 307308,
+      "total_kernel_ns": 1456845037
+    },
+    {
+      "context": 104448,
+      "score_ns": 56543949,
+      "mark_ns": 24321623,
+      "WMMA_ns": 214791707,
+      "other_attention_ns": 305749,
+      "total_kernel_ns": 1467003725
+    },
+    {
+      "context": 106496,
+      "score_ns": 57514602,
+      "mark_ns": 24769447,
+      "WMMA_ns": 214960661,
+      "other_attention_ns": 307993,
+      "total_kernel_ns": 1466354471
+    },
+    {
+      "context": 108544,
+      "score_ns": 58574012,
+      "mark_ns": 25436107,
+      "WMMA_ns": 213854328,
+      "other_attention_ns": 309673,
+      "total_kernel_ns": 1469124677
+    },
+    {
+      "context": 110592,
+      "score_ns": 59564668,
+      "mark_ns": 26031817,
+      "WMMA_ns": 216473857,
+      "other_attention_ns": 307633,
+      "total_kernel_ns": 1472052930
+    },
+    {
+      "context": 112640,
+      "score_ns": 60594723,
+      "mark_ns": 26650916,
+      "WMMA_ns": 216839773,
+      "other_attention_ns": 308631,
+      "total_kernel_ns": 1473234051
+    },
+    {
+      "context": 114688,
+      "score_ns": 61638612,
+      "mark_ns": 27172223,
+      "WMMA_ns": 216925571,
+      "other_attention_ns": 308830,
+      "total_kernel_ns": 1475270031
+    },
+    {
+      "context": 116736,
+      "score_ns": 62585704,
+      "mark_ns": 27848880,
+      "WMMA_ns": 214778746,
+      "other_attention_ns": 310756,
+      "total_kernel_ns": 1475420818
+    },
+    {
+      "context": 118784,
+      "score_ns": 63613718,
+      "mark_ns": 28487709,
+      "WMMA_ns": 214716668,
+      "other_attention_ns": 307074,
+      "total_kernel_ns": 1478684229
+    },
+    {
+      "context": 120832,
+      "score_ns": 64661770,
+      "mark_ns": 29225689,
+      "WMMA_ns": 215845000,
+      "other_attention_ns": 308310,
+      "total_kernel_ns": 1479974243
+    },
+    {
+      "context": 122880,
+      "score_ns": 65724540,
+      "mark_ns": 29700595,
+      "WMMA_ns": 216354747,
+      "other_attention_ns": 309187,
+      "total_kernel_ns": 1477601421
+    },
+    {
+      "context": 124928,
+      "score_ns": 66719031,
+      "mark_ns": 30293456,
+      "WMMA_ns": 215453930,
+      "other_attention_ns": 308713,
+      "total_kernel_ns": 1483224296
+    },
+    {
+      "context": 126976,
+      "score_ns": 67700931,
+      "mark_ns": 30923277,
+      "WMMA_ns": 217305799,
+      "other_attention_ns": 310868,
+      "total_kernel_ns": 1486785651
+    },
+    {
+      "context": 129024,
+      "score_ns": 68732017,
+      "mark_ns": 31619421,
+      "WMMA_ns": 218157380,
+      "other_attention_ns": 307434,
+      "total_kernel_ns": 1490376886
+    },
+    {
+      "context": 131072,
+      "score_ns": 69829544,
+      "mark_ns": 32280132,
+      "WMMA_ns": 218118661,
+      "other_attention_ns": 308868,
+      "total_kernel_ns": 1490198693
+    },
+    {
+      "context": 133120,
+      "score_ns": 70722526,
+      "mark_ns": 32828748,
+      "WMMA_ns": 217718470,
+      "other_attention_ns": 326550,
+      "total_kernel_ns": 1493315394
+    },
+    {
+      "context": 135168,
+      "score_ns": 71802939,
+      "mark_ns": 33417335,
+      "WMMA_ns": 218675249,
+      "other_attention_ns": 325788,
+      "total_kernel_ns": 1494506713
+    },
+    {
+      "context": 137216,
+      "score_ns": 72862747,
+      "mark_ns": 33942759,
+      "WMMA_ns": 219883453,
+      "other_attention_ns": 327990,
+      "total_kernel_ns": 1500019576
+    },
+    {
+      "context": 139264,
+      "score_ns": 73870601,
+      "mark_ns": 34415750,
+      "WMMA_ns": 220229166,
+      "other_attention_ns": 323630,
+      "total_kernel_ns": 1498556909
+    },
+    {
+      "context": 141312,
+      "score_ns": 74801418,
+      "mark_ns": 34927493,
+      "WMMA_ns": 219120114,
+      "other_attention_ns": 325866,
+      "total_kernel_ns": 1499251092
+    },
+    {
+      "context": 143360,
+      "score_ns": 75835947,
+      "mark_ns": 35521358,
+      "WMMA_ns": 219416588,
+      "other_attention_ns": 327070,
+      "total_kernel_ns": 1505588584
+    },
+    {
+      "context": 145408,
+      "score_ns": 76829721,
+      "mark_ns": 36018949,
+      "WMMA_ns": 220428718,
+      "other_attention_ns": 328915,
+      "total_kernel_ns": 1506670314
+    },
+    {
+      "context": 147456,
+      "score_ns": 77929852,
+      "mark_ns": 36639486,
+      "WMMA_ns": 220797030,
+      "other_attention_ns": 328511,
+      "total_kernel_ns": 1508422104
+    },
+    {
+      "context": 149504,
+      "score_ns": 78866750,
+      "mark_ns": 37276190,
+      "WMMA_ns": 220134531,
+      "other_attention_ns": 326793,
+      "total_kernel_ns": 1509343731
+    },
+    {
+      "context": 151552,
+      "score_ns": 79881324,
+      "mark_ns": 37973851,
+      "WMMA_ns": 218927041,
+      "other_attention_ns": 328790,
+      "total_kernel_ns": 1508570384
+    },
+    {
+      "context": 153600,
+      "score_ns": 80909531,
+      "mark_ns": 38406841,
+      "WMMA_ns": 221130501,
+      "other_attention_ns": 327309,
+      "total_kernel_ns": 1514219915
+    },
+    {
+      "context": 155648,
+      "score_ns": 82048223,
+      "mark_ns": 38952425,
+      "WMMA_ns": 221559972,
+      "other_attention_ns": 326352,
+      "total_kernel_ns": 1516166956
+    },
+    {
+      "context": 157696,
+      "score_ns": 82927998,
+      "mark_ns": 39588729,
+      "WMMA_ns": 218514415,
+      "other_attention_ns": 329635,
+      "total_kernel_ns": 1515077685
+    },
+    {
+      "context": 159744,
+      "score_ns": 84015530,
+      "mark_ns": 40051673,
+      "WMMA_ns": 220130531,
+      "other_attention_ns": 329030,
+      "total_kernel_ns": 1515772074
+    },
+    {
+      "context": 161792,
+      "score_ns": 84985464,
+      "mark_ns": 40622265,
+      "WMMA_ns": 221920965,
+      "other_attention_ns": 327349,
+      "total_kernel_ns": 1521009695
+    },
+    {
+      "context": 163840,
+      "score_ns": 85971316,
+      "mark_ns": 41061010,
+      "WMMA_ns": 221329178,
+      "other_attention_ns": 326826,
+      "total_kernel_ns": 1521161634
+    },
+    {
+      "context": 165888,
+      "score_ns": 87022369,
+      "mark_ns": 41643672,
+      "WMMA_ns": 220328331,
+      "other_attention_ns": 327791,
+      "total_kernel_ns": 1523930565
+    },
+    {
+      "context": 167936,
+      "score_ns": 88115181,
+      "mark_ns": 42335258,
+      "WMMA_ns": 219875381,
+      "other_attention_ns": 326271,
+      "total_kernel_ns": 1524094708
+    },
+    {
+      "context": 169984,
+      "score_ns": 89010793,
+      "mark_ns": 42801085,
+      "WMMA_ns": 221251943,
+      "other_attention_ns": 327592,
+      "total_kernel_ns": 1524337234
+    },
+    {
+      "context": 172032,
+      "score_ns": 90087168,
+      "mark_ns": 43716494,
+      "WMMA_ns": 222135360,
+      "other_attention_ns": 325713,
+      "total_kernel_ns": 1529913781
+    },
+    {
+      "context": 174080,
+      "score_ns": 91166496,
+      "mark_ns": 44162530,
+      "WMMA_ns": 220692919,
+      "other_attention_ns": 327513,
+      "total_kernel_ns": 1530847688
+    },
+    {
+      "context": 176128,
+      "score_ns": 92167350,
+      "mark_ns": 44765989,
+      "WMMA_ns": 220781041,
+      "other_attention_ns": 328753,
+      "total_kernel_ns": 1532207238
+    },
+    {
+      "context": 178176,
+      "score_ns": 93202679,
+      "mark_ns": 45534570,
+      "WMMA_ns": 222044085,
+      "other_attention_ns": 326392,
+      "total_kernel_ns": 1533445947
+    },
+    {
+      "context": 180224,
+      "score_ns": 94137015,
+      "mark_ns": 46177556,
+      "WMMA_ns": 222160002,
+      "other_attention_ns": 327030,
+      "total_kernel_ns": 1536099597
+    },
+    {
+      "context": 182272,
+      "score_ns": 95231224,
+      "mark_ns": 47082613,
+      "WMMA_ns": 221926528,
+      "other_attention_ns": 329030,
+      "total_kernel_ns": 1539632410
+    },
+    {
+      "context": 184320,
+      "score_ns": 96254605,
+      "mark_ns": 47544473,
+      "WMMA_ns": 222232882,
+      "other_attention_ns": 328592,
+      "total_kernel_ns": 1541756737
+    },
+    {
+      "context": 186368,
+      "score_ns": 97122013,
+      "mark_ns": 48335856,
+      "WMMA_ns": 223897197,
+      "other_attention_ns": 327231,
+      "total_kernel_ns": 1543722089
+    },
+    {
+      "context": 188416,
+      "score_ns": 98187112,
+      "mark_ns": 48840557,
+      "WMMA_ns": 220763322,
+      "other_attention_ns": 326351,
+      "total_kernel_ns": 1542254807
+    },
+    {
+      "context": 190464,
+      "score_ns": 99194283,
+      "mark_ns": 49547980,
+      "WMMA_ns": 218394627,
+      "other_attention_ns": 325352,
+      "total_kernel_ns": 1542334504
+    },
+    {
+      "context": 192512,
+      "score_ns": 100382169,
+      "mark_ns": 50356163,
+      "WMMA_ns": 220113299,
+      "other_attention_ns": 325755,
+      "total_kernel_ns": 1545578824
+    },
+    {
+      "context": 194560,
+      "score_ns": 101299422,
+      "mark_ns": 50982101,
+      "WMMA_ns": 221676618,
+      "other_attention_ns": 326793,
+      "total_kernel_ns": 1547800485
+    },
+    {
+      "context": 196608,
+      "score_ns": 102522309,
+      "mark_ns": 51713442,
+      "WMMA_ns": 220678446,
+      "other_attention_ns": 328351,
+      "total_kernel_ns": 1549212530
+    },
+    {
+      "context": 198656,
+      "score_ns": 103353532,
+      "mark_ns": 52296745,
+      "WMMA_ns": 219565596,
+      "other_attention_ns": 327432,
+      "total_kernel_ns": 1550653866
+    },
+    {
+      "context": 200704,
+      "score_ns": 104618575,
+      "mark_ns": 52914651,
+      "WMMA_ns": 221381186,
+      "other_attention_ns": 330068,
+      "total_kernel_ns": 1551681208
+    },
+    {
+      "context": 202752,
+      "score_ns": 105542996,
+      "mark_ns": 53519353,
+      "WMMA_ns": 222370244,
+      "other_attention_ns": 325589,
+      "total_kernel_ns": 1559668947
+    },
+    {
+      "context": 204800,
+      "score_ns": 106451125,
+      "mark_ns": 54082817,
+      "WMMA_ns": 220538812,
+      "other_attention_ns": 327708,
+      "total_kernel_ns": 1557494308
+    },
+    {
+      "context": 206848,
+      "score_ns": 107527654,
+      "mark_ns": 54594412,
+      "WMMA_ns": 219838710,
+      "other_attention_ns": 328834,
+      "total_kernel_ns": 1557437727
+    },
+    {
+      "context": 208896,
+      "score_ns": 108528992,
+      "mark_ns": 55459782,
+      "WMMA_ns": 219973866,
+      "other_attention_ns": 328832,
+      "total_kernel_ns": 1559979212
+    },
+    {
+      "context": 210944,
+      "score_ns": 109508246,
+      "mark_ns": 56108045,
+      "WMMA_ns": 220930241,
+      "other_attention_ns": 329390,
+      "total_kernel_ns": 1562334830
+    },
+    {
+      "context": 212992,
+      "score_ns": 110577778,
+      "mark_ns": 56905425,
+      "WMMA_ns": 219880509,
+      "other_attention_ns": 327752,
+      "total_kernel_ns": 1560616650
+    },
+    {
+      "context": 215040,
+      "score_ns": 111572788,
+      "mark_ns": 57527767,
+      "WMMA_ns": 219562120,
+      "other_attention_ns": 327791,
+      "total_kernel_ns": 1566926588
+    },
+    {
+      "context": 217088,
+      "score_ns": 112721880,
+      "mark_ns": 58480383,
+      "WMMA_ns": 222213927,
+      "other_attention_ns": 325788,
+      "total_kernel_ns": 1568622376
+    },
+    {
+      "context": 219136,
+      "score_ns": 113646262,
+      "mark_ns": 59092279,
+      "WMMA_ns": 223159822,
+      "other_attention_ns": 328394,
+      "total_kernel_ns": 1570899419
+    },
+    {
+      "context": 221184,
+      "score_ns": 114712583,
+      "mark_ns": 59941223,
+      "WMMA_ns": 222397766,
+      "other_attention_ns": 329750,
+      "total_kernel_ns": 1572655478
+    },
+    {
+      "context": 223232,
+      "score_ns": 115775514,
+      "mark_ns": 60763445,
+      "WMMA_ns": 220578536,
+      "other_attention_ns": 327950,
+      "total_kernel_ns": 1571267603
+    },
+    {
+      "context": 225280,
+      "score_ns": 116620536,
+      "mark_ns": 61330423,
+      "WMMA_ns": 220969963,
+      "other_attention_ns": 327992,
+      "total_kernel_ns": 1574344169
+    },
+    {
+      "context": 227328,
+      "score_ns": 117650787,
+      "mark_ns": 62361240,
+      "WMMA_ns": 222064014,
+      "other_attention_ns": 327593,
+      "total_kernel_ns": 1576030533
+    },
+    {
+      "context": 229376,
+      "score_ns": 118564845,
+      "mark_ns": 62986902,
+      "WMMA_ns": 222273369,
+      "other_attention_ns": 326392,
+      "total_kernel_ns": 1577461640
+    },
+    {
+      "context": 231424,
+      "score_ns": 119823681,
+      "mark_ns": 64110757,
+      "WMMA_ns": 223063628,
+      "other_attention_ns": 327993,
+      "total_kernel_ns": 1583352817
+    },
+    {
+      "context": 233472,
+      "score_ns": 120846102,
+      "mark_ns": 64642575,
+      "WMMA_ns": 222608919,
+      "other_attention_ns": 329151,
+      "total_kernel_ns": 1582385336
+    },
+    {
+      "context": 235520,
+      "score_ns": 121857275,
+      "mark_ns": 65480476,
+      "WMMA_ns": 225723359,
+      "other_attention_ns": 329431,
+      "total_kernel_ns": 1588384047
+    },
+    {
+      "context": 237568,
+      "score_ns": 123497590,
+      "mark_ns": 66524284,
+      "WMMA_ns": 224931417,
+      "other_attention_ns": 328872,
+      "total_kernel_ns": 1594333597
+    },
+    {
+      "context": 239616,
+      "score_ns": 123870984,
+      "mark_ns": 67339544,
+      "WMMA_ns": 221943941,
+      "other_attention_ns": 328871,
+      "total_kernel_ns": 1586512251
+    },
+    {
+      "context": 241664,
+      "score_ns": 125000152,
+      "mark_ns": 68252957,
+      "WMMA_ns": 221867462,
+      "other_attention_ns": 330311,
+      "total_kernel_ns": 1590809693
+    },
+    {
+      "context": 243712,
+      "score_ns": 125967801,
+      "mark_ns": 69180578,
+      "WMMA_ns": 222196935,
+      "other_attention_ns": 328231,
+      "total_kernel_ns": 1595305411
+    },
+    {
+      "context": 245760,
+      "score_ns": 126966176,
+      "mark_ns": 70165227,
+      "WMMA_ns": 223153949,
+      "other_attention_ns": 328114,
+      "total_kernel_ns": 1598144861
+    },
+    {
+      "context": 247808,
+      "score_ns": 127976112,
+      "mark_ns": 71044448,
+      "WMMA_ns": 222447047,
+      "other_attention_ns": 326551,
+      "total_kernel_ns": 1599787238
+    },
+    {
+      "context": 249856,
+      "score_ns": 128971203,
+      "mark_ns": 71761670,
+      "WMMA_ns": 223695652,
+      "other_attention_ns": 326432,
+      "total_kernel_ns": 1601016875
+    },
+    {
+      "context": 251904,
+      "score_ns": 131051227,
+      "mark_ns": 72908354,
+      "WMMA_ns": 225617203,
+      "other_attention_ns": 327069,
+      "total_kernel_ns": 1612577912
+    },
+    {
+      "context": 253952,
+      "score_ns": 134196343,
+      "mark_ns": 74206555,
+      "WMMA_ns": 230662269,
+      "other_attention_ns": 331593,
+      "total_kernel_ns": 1632897088
+    },
+    {
+      "context": 256000,
+      "score_ns": 135890699,
+      "mark_ns": 75547359,
+      "WMMA_ns": 230167643,
+      "other_attention_ns": 334909,
+      "total_kernel_ns": 1639114493
+    },
+    {
+      "context": 258048,
+      "score_ns": 137610569,
+      "mark_ns": 76575098,
+      "WMMA_ns": 229682575,
+      "other_attention_ns": 332871,
+      "total_kernel_ns": 1644427484
+    },
+    {
+      "context": 260096,
+      "score_ns": 139183652,
+      "mark_ns": 77905937,
+      "WMMA_ns": 231607964,
+      "other_attention_ns": 336432,
+      "total_kernel_ns": 1651894391
+    },
+    {
+      "context": 262144,
+      "score_ns": 140619133,
+      "mark_ns": 79072625,
+      "WMMA_ns": 229174870,
+      "other_attention_ns": 335993,
+      "total_kernel_ns": 1658224545
+    }
+  ],
+  "logical_budgets": [
+    {
+      "context": 2048,
+      "live_F16_key_bytes_per_sparse_layer": 131072,
+      "logical_score_write_bytes": 0,
+      "logical_F32_FMA_terms": 0,
+      "logical_four_query_key_requests_bytes": 0,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 4096,
+      "live_F16_key_bytes_per_sparse_layer": 262144,
+      "logical_score_write_bytes": 75399168,
+      "logical_F32_FMA_terms": 9651093504,
+      "logical_four_query_key_requests_bytes": 1208745984,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 6144,
+      "live_F16_key_bytes_per_sparse_layer": 393216,
+      "logical_score_write_bytes": 125804544,
+      "logical_F32_FMA_terms": 16102981632,
+      "logical_four_query_key_requests_bytes": 2014052352,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 8192,
+      "live_F16_key_bytes_per_sparse_layer": 524288,
+      "logical_score_write_bytes": 176136192,
+      "logical_F32_FMA_terms": 22545432576,
+      "logical_four_query_key_requests_bytes": 2819358720,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 10240,
+      "live_F16_key_bytes_per_sparse_layer": 655360,
+      "logical_score_write_bytes": 226467840,
+      "logical_F32_FMA_terms": 28987883520,
+      "logical_four_query_key_requests_bytes": 3624665088,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 12288,
+      "live_F16_key_bytes_per_sparse_layer": 786432,
+      "logical_score_write_bytes": 276799488,
+      "logical_F32_FMA_terms": 35430334464,
+      "logical_four_query_key_requests_bytes": 4429971456,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 14336,
+      "live_F16_key_bytes_per_sparse_layer": 917504,
+      "logical_score_write_bytes": 327131136,
+      "logical_F32_FMA_terms": 41872785408,
+      "logical_four_query_key_requests_bytes": 5235277824,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 16384,
+      "live_F16_key_bytes_per_sparse_layer": 1048576,
+      "logical_score_write_bytes": 377462784,
+      "logical_F32_FMA_terms": 48315236352,
+      "logical_four_query_key_requests_bytes": 6040584192,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 18432,
+      "live_F16_key_bytes_per_sparse_layer": 1179648,
+      "logical_score_write_bytes": 427794432,
+      "logical_F32_FMA_terms": 54757687296,
+      "logical_four_query_key_requests_bytes": 6845890560,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 20480,
+      "live_F16_key_bytes_per_sparse_layer": 1310720,
+      "logical_score_write_bytes": 478126080,
+      "logical_F32_FMA_terms": 61200138240,
+      "logical_four_query_key_requests_bytes": 7651196928,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 22528,
+      "live_F16_key_bytes_per_sparse_layer": 1441792,
+      "logical_score_write_bytes": 528457728,
+      "logical_F32_FMA_terms": 67642589184,
+      "logical_four_query_key_requests_bytes": 8456503296,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 24576,
+      "live_F16_key_bytes_per_sparse_layer": 1572864,
+      "logical_score_write_bytes": 578789376,
+      "logical_F32_FMA_terms": 74085040128,
+      "logical_four_query_key_requests_bytes": 9261809664,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 26624,
+      "live_F16_key_bytes_per_sparse_layer": 1703936,
+      "logical_score_write_bytes": 629121024,
+      "logical_F32_FMA_terms": 80527491072,
+      "logical_four_query_key_requests_bytes": 10067116032,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 28672,
+      "live_F16_key_bytes_per_sparse_layer": 1835008,
+      "logical_score_write_bytes": 679452672,
+      "logical_F32_FMA_terms": 86969942016,
+      "logical_four_query_key_requests_bytes": 10872422400,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 30720,
+      "live_F16_key_bytes_per_sparse_layer": 1966080,
+      "logical_score_write_bytes": 729784320,
+      "logical_F32_FMA_terms": 93412392960,
+      "logical_four_query_key_requests_bytes": 11677728768,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 32768,
+      "live_F16_key_bytes_per_sparse_layer": 2097152,
+      "logical_score_write_bytes": 780115968,
+      "logical_F32_FMA_terms": 99854843904,
+      "logical_four_query_key_requests_bytes": 12483035136,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 34816,
+      "live_F16_key_bytes_per_sparse_layer": 2228224,
+      "logical_score_write_bytes": 830447616,
+      "logical_F32_FMA_terms": 106297294848,
+      "logical_four_query_key_requests_bytes": 13288341504,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 36864,
+      "live_F16_key_bytes_per_sparse_layer": 2359296,
+      "logical_score_write_bytes": 880779264,
+      "logical_F32_FMA_terms": 112739745792,
+      "logical_four_query_key_requests_bytes": 14093647872,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 38912,
+      "live_F16_key_bytes_per_sparse_layer": 2490368,
+      "logical_score_write_bytes": 931110912,
+      "logical_F32_FMA_terms": 119182196736,
+      "logical_four_query_key_requests_bytes": 14898954240,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 40960,
+      "live_F16_key_bytes_per_sparse_layer": 2621440,
+      "logical_score_write_bytes": 981442560,
+      "logical_F32_FMA_terms": 125624647680,
+      "logical_four_query_key_requests_bytes": 15704260608,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 43008,
+      "live_F16_key_bytes_per_sparse_layer": 2752512,
+      "logical_score_write_bytes": 1031774208,
+      "logical_F32_FMA_terms": 132067098624,
+      "logical_four_query_key_requests_bytes": 16509566976,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 45056,
+      "live_F16_key_bytes_per_sparse_layer": 2883584,
+      "logical_score_write_bytes": 1082105856,
+      "logical_F32_FMA_terms": 138509549568,
+      "logical_four_query_key_requests_bytes": 17314873344,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 47104,
+      "live_F16_key_bytes_per_sparse_layer": 3014656,
+      "logical_score_write_bytes": 1132437504,
+      "logical_F32_FMA_terms": 144952000512,
+      "logical_four_query_key_requests_bytes": 18120179712,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 49152,
+      "live_F16_key_bytes_per_sparse_layer": 3145728,
+      "logical_score_write_bytes": 1182769152,
+      "logical_F32_FMA_terms": 151394451456,
+      "logical_four_query_key_requests_bytes": 18925486080,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 51200,
+      "live_F16_key_bytes_per_sparse_layer": 3276800,
+      "logical_score_write_bytes": 1233100800,
+      "logical_F32_FMA_terms": 157836902400,
+      "logical_four_query_key_requests_bytes": 19730792448,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 53248,
+      "live_F16_key_bytes_per_sparse_layer": 3407872,
+      "logical_score_write_bytes": 1283432448,
+      "logical_F32_FMA_terms": 164279353344,
+      "logical_four_query_key_requests_bytes": 20536098816,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 55296,
+      "live_F16_key_bytes_per_sparse_layer": 3538944,
+      "logical_score_write_bytes": 1333764096,
+      "logical_F32_FMA_terms": 170721804288,
+      "logical_four_query_key_requests_bytes": 21341405184,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 57344,
+      "live_F16_key_bytes_per_sparse_layer": 3670016,
+      "logical_score_write_bytes": 1384095744,
+      "logical_F32_FMA_terms": 177164255232,
+      "logical_four_query_key_requests_bytes": 22146711552,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 59392,
+      "live_F16_key_bytes_per_sparse_layer": 3801088,
+      "logical_score_write_bytes": 1434427392,
+      "logical_F32_FMA_terms": 183606706176,
+      "logical_four_query_key_requests_bytes": 22952017920,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 61440,
+      "live_F16_key_bytes_per_sparse_layer": 3932160,
+      "logical_score_write_bytes": 1484759040,
+      "logical_F32_FMA_terms": 190049157120,
+      "logical_four_query_key_requests_bytes": 23757324288,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 63488,
+      "live_F16_key_bytes_per_sparse_layer": 4063232,
+      "logical_score_write_bytes": 1535090688,
+      "logical_F32_FMA_terms": 196491608064,
+      "logical_four_query_key_requests_bytes": 24562630656,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 65536,
+      "live_F16_key_bytes_per_sparse_layer": 4194304,
+      "logical_score_write_bytes": 1585422336,
+      "logical_F32_FMA_terms": 202934059008,
+      "logical_four_query_key_requests_bytes": 25367937024,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 67584,
+      "live_F16_key_bytes_per_sparse_layer": 4325376,
+      "logical_score_write_bytes": 1635753984,
+      "logical_F32_FMA_terms": 209376509952,
+      "logical_four_query_key_requests_bytes": 26173243392,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 69632,
+      "live_F16_key_bytes_per_sparse_layer": 4456448,
+      "logical_score_write_bytes": 1686085632,
+      "logical_F32_FMA_terms": 215818960896,
+      "logical_four_query_key_requests_bytes": 26978549760,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 71680,
+      "live_F16_key_bytes_per_sparse_layer": 4587520,
+      "logical_score_write_bytes": 1736417280,
+      "logical_F32_FMA_terms": 222261411840,
+      "logical_four_query_key_requests_bytes": 27783856128,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 73728,
+      "live_F16_key_bytes_per_sparse_layer": 4718592,
+      "logical_score_write_bytes": 1786748928,
+      "logical_F32_FMA_terms": 228703862784,
+      "logical_four_query_key_requests_bytes": 28589162496,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 75776,
+      "live_F16_key_bytes_per_sparse_layer": 4849664,
+      "logical_score_write_bytes": 1837080576,
+      "logical_F32_FMA_terms": 235146313728,
+      "logical_four_query_key_requests_bytes": 29394468864,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 77824,
+      "live_F16_key_bytes_per_sparse_layer": 4980736,
+      "logical_score_write_bytes": 1887412224,
+      "logical_F32_FMA_terms": 241588764672,
+      "logical_four_query_key_requests_bytes": 30199775232,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 79872,
+      "live_F16_key_bytes_per_sparse_layer": 5111808,
+      "logical_score_write_bytes": 1937743872,
+      "logical_F32_FMA_terms": 248031215616,
+      "logical_four_query_key_requests_bytes": 31005081600,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 81920,
+      "live_F16_key_bytes_per_sparse_layer": 5242880,
+      "logical_score_write_bytes": 1988075520,
+      "logical_F32_FMA_terms": 254473666560,
+      "logical_four_query_key_requests_bytes": 31810387968,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 83968,
+      "live_F16_key_bytes_per_sparse_layer": 5373952,
+      "logical_score_write_bytes": 2038407168,
+      "logical_F32_FMA_terms": 260916117504,
+      "logical_four_query_key_requests_bytes": 32615694336,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 86016,
+      "live_F16_key_bytes_per_sparse_layer": 5505024,
+      "logical_score_write_bytes": 2088738816,
+      "logical_F32_FMA_terms": 267358568448,
+      "logical_four_query_key_requests_bytes": 33421000704,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 88064,
+      "live_F16_key_bytes_per_sparse_layer": 5636096,
+      "logical_score_write_bytes": 2139070464,
+      "logical_F32_FMA_terms": 273801019392,
+      "logical_four_query_key_requests_bytes": 34226307072,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 90112,
+      "live_F16_key_bytes_per_sparse_layer": 5767168,
+      "logical_score_write_bytes": 2189402112,
+      "logical_F32_FMA_terms": 280243470336,
+      "logical_four_query_key_requests_bytes": 35031613440,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 92160,
+      "live_F16_key_bytes_per_sparse_layer": 5898240,
+      "logical_score_write_bytes": 2239733760,
+      "logical_F32_FMA_terms": 286685921280,
+      "logical_four_query_key_requests_bytes": 35836919808,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 94208,
+      "live_F16_key_bytes_per_sparse_layer": 6029312,
+      "logical_score_write_bytes": 2290065408,
+      "logical_F32_FMA_terms": 293128372224,
+      "logical_four_query_key_requests_bytes": 36642226176,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 96256,
+      "live_F16_key_bytes_per_sparse_layer": 6160384,
+      "logical_score_write_bytes": 2340397056,
+      "logical_F32_FMA_terms": 299570823168,
+      "logical_four_query_key_requests_bytes": 37447532544,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 98304,
+      "live_F16_key_bytes_per_sparse_layer": 6291456,
+      "logical_score_write_bytes": 2390728704,
+      "logical_F32_FMA_terms": 306013274112,
+      "logical_four_query_key_requests_bytes": 38252838912,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 100352,
+      "live_F16_key_bytes_per_sparse_layer": 6422528,
+      "logical_score_write_bytes": 2441060352,
+      "logical_F32_FMA_terms": 312455725056,
+      "logical_four_query_key_requests_bytes": 39058145280,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 102400,
+      "live_F16_key_bytes_per_sparse_layer": 6553600,
+      "logical_score_write_bytes": 2491392000,
+      "logical_F32_FMA_terms": 318898176000,
+      "logical_four_query_key_requests_bytes": 39863451648,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 104448,
+      "live_F16_key_bytes_per_sparse_layer": 6684672,
+      "logical_score_write_bytes": 2541723648,
+      "logical_F32_FMA_terms": 325340626944,
+      "logical_four_query_key_requests_bytes": 40668758016,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 106496,
+      "live_F16_key_bytes_per_sparse_layer": 6815744,
+      "logical_score_write_bytes": 2592055296,
+      "logical_F32_FMA_terms": 331783077888,
+      "logical_four_query_key_requests_bytes": 41474064384,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 108544,
+      "live_F16_key_bytes_per_sparse_layer": 6946816,
+      "logical_score_write_bytes": 2642386944,
+      "logical_F32_FMA_terms": 338225528832,
+      "logical_four_query_key_requests_bytes": 42279370752,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 110592,
+      "live_F16_key_bytes_per_sparse_layer": 7077888,
+      "logical_score_write_bytes": 2692718592,
+      "logical_F32_FMA_terms": 344667979776,
+      "logical_four_query_key_requests_bytes": 43084677120,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 112640,
+      "live_F16_key_bytes_per_sparse_layer": 7208960,
+      "logical_score_write_bytes": 2743050240,
+      "logical_F32_FMA_terms": 351110430720,
+      "logical_four_query_key_requests_bytes": 43889983488,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 114688,
+      "live_F16_key_bytes_per_sparse_layer": 7340032,
+      "logical_score_write_bytes": 2793381888,
+      "logical_F32_FMA_terms": 357552881664,
+      "logical_four_query_key_requests_bytes": 44695289856,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 116736,
+      "live_F16_key_bytes_per_sparse_layer": 7471104,
+      "logical_score_write_bytes": 2843713536,
+      "logical_F32_FMA_terms": 363995332608,
+      "logical_four_query_key_requests_bytes": 45500596224,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 118784,
+      "live_F16_key_bytes_per_sparse_layer": 7602176,
+      "logical_score_write_bytes": 2894045184,
+      "logical_F32_FMA_terms": 370437783552,
+      "logical_four_query_key_requests_bytes": 46305902592,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 120832,
+      "live_F16_key_bytes_per_sparse_layer": 7733248,
+      "logical_score_write_bytes": 2944376832,
+      "logical_F32_FMA_terms": 376880234496,
+      "logical_four_query_key_requests_bytes": 47111208960,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 122880,
+      "live_F16_key_bytes_per_sparse_layer": 7864320,
+      "logical_score_write_bytes": 2994708480,
+      "logical_F32_FMA_terms": 383322685440,
+      "logical_four_query_key_requests_bytes": 47916515328,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 124928,
+      "live_F16_key_bytes_per_sparse_layer": 7995392,
+      "logical_score_write_bytes": 3045040128,
+      "logical_F32_FMA_terms": 389765136384,
+      "logical_four_query_key_requests_bytes": 48721821696,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 126976,
+      "live_F16_key_bytes_per_sparse_layer": 8126464,
+      "logical_score_write_bytes": 3095371776,
+      "logical_F32_FMA_terms": 396207587328,
+      "logical_four_query_key_requests_bytes": 49527128064,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 129024,
+      "live_F16_key_bytes_per_sparse_layer": 8257536,
+      "logical_score_write_bytes": 3145703424,
+      "logical_F32_FMA_terms": 402650038272,
+      "logical_four_query_key_requests_bytes": 50332434432,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 131072,
+      "live_F16_key_bytes_per_sparse_layer": 8388608,
+      "logical_score_write_bytes": 3196035072,
+      "logical_F32_FMA_terms": 409092489216,
+      "logical_four_query_key_requests_bytes": 51137740800,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 133120,
+      "live_F16_key_bytes_per_sparse_layer": 8519680,
+      "logical_score_write_bytes": 3246366720,
+      "logical_F32_FMA_terms": 415534940160,
+      "logical_four_query_key_requests_bytes": 51943047168,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 135168,
+      "live_F16_key_bytes_per_sparse_layer": 8650752,
+      "logical_score_write_bytes": 3296698368,
+      "logical_F32_FMA_terms": 421977391104,
+      "logical_four_query_key_requests_bytes": 52748353536,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 137216,
+      "live_F16_key_bytes_per_sparse_layer": 8781824,
+      "logical_score_write_bytes": 3347030016,
+      "logical_F32_FMA_terms": 428419842048,
+      "logical_four_query_key_requests_bytes": 53553659904,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 139264,
+      "live_F16_key_bytes_per_sparse_layer": 8912896,
+      "logical_score_write_bytes": 3397361664,
+      "logical_F32_FMA_terms": 434862292992,
+      "logical_four_query_key_requests_bytes": 54358966272,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 141312,
+      "live_F16_key_bytes_per_sparse_layer": 9043968,
+      "logical_score_write_bytes": 3447693312,
+      "logical_F32_FMA_terms": 441304743936,
+      "logical_four_query_key_requests_bytes": 55164272640,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 143360,
+      "live_F16_key_bytes_per_sparse_layer": 9175040,
+      "logical_score_write_bytes": 3498024960,
+      "logical_F32_FMA_terms": 447747194880,
+      "logical_four_query_key_requests_bytes": 55969579008,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 145408,
+      "live_F16_key_bytes_per_sparse_layer": 9306112,
+      "logical_score_write_bytes": 3548356608,
+      "logical_F32_FMA_terms": 454189645824,
+      "logical_four_query_key_requests_bytes": 56774885376,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 147456,
+      "live_F16_key_bytes_per_sparse_layer": 9437184,
+      "logical_score_write_bytes": 3598688256,
+      "logical_F32_FMA_terms": 460632096768,
+      "logical_four_query_key_requests_bytes": 57580191744,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 149504,
+      "live_F16_key_bytes_per_sparse_layer": 9568256,
+      "logical_score_write_bytes": 3649019904,
+      "logical_F32_FMA_terms": 467074547712,
+      "logical_four_query_key_requests_bytes": 58385498112,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 151552,
+      "live_F16_key_bytes_per_sparse_layer": 9699328,
+      "logical_score_write_bytes": 3699351552,
+      "logical_F32_FMA_terms": 473516998656,
+      "logical_four_query_key_requests_bytes": 59190804480,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 153600,
+      "live_F16_key_bytes_per_sparse_layer": 9830400,
+      "logical_score_write_bytes": 3749683200,
+      "logical_F32_FMA_terms": 479959449600,
+      "logical_four_query_key_requests_bytes": 59996110848,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 155648,
+      "live_F16_key_bytes_per_sparse_layer": 9961472,
+      "logical_score_write_bytes": 3800014848,
+      "logical_F32_FMA_terms": 486401900544,
+      "logical_four_query_key_requests_bytes": 60801417216,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 157696,
+      "live_F16_key_bytes_per_sparse_layer": 10092544,
+      "logical_score_write_bytes": 3850346496,
+      "logical_F32_FMA_terms": 492844351488,
+      "logical_four_query_key_requests_bytes": 61606723584,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 159744,
+      "live_F16_key_bytes_per_sparse_layer": 10223616,
+      "logical_score_write_bytes": 3900678144,
+      "logical_F32_FMA_terms": 499286802432,
+      "logical_four_query_key_requests_bytes": 62412029952,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 161792,
+      "live_F16_key_bytes_per_sparse_layer": 10354688,
+      "logical_score_write_bytes": 3951009792,
+      "logical_F32_FMA_terms": 505729253376,
+      "logical_four_query_key_requests_bytes": 63217336320,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 163840,
+      "live_F16_key_bytes_per_sparse_layer": 10485760,
+      "logical_score_write_bytes": 4001341440,
+      "logical_F32_FMA_terms": 512171704320,
+      "logical_four_query_key_requests_bytes": 64022642688,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 165888,
+      "live_F16_key_bytes_per_sparse_layer": 10616832,
+      "logical_score_write_bytes": 4051673088,
+      "logical_F32_FMA_terms": 518614155264,
+      "logical_four_query_key_requests_bytes": 64827949056,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 167936,
+      "live_F16_key_bytes_per_sparse_layer": 10747904,
+      "logical_score_write_bytes": 4102004736,
+      "logical_F32_FMA_terms": 525056606208,
+      "logical_four_query_key_requests_bytes": 65633255424,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 169984,
+      "live_F16_key_bytes_per_sparse_layer": 10878976,
+      "logical_score_write_bytes": 4152336384,
+      "logical_F32_FMA_terms": 531499057152,
+      "logical_four_query_key_requests_bytes": 66438561792,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 172032,
+      "live_F16_key_bytes_per_sparse_layer": 11010048,
+      "logical_score_write_bytes": 4202668032,
+      "logical_F32_FMA_terms": 537941508096,
+      "logical_four_query_key_requests_bytes": 67243868160,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 174080,
+      "live_F16_key_bytes_per_sparse_layer": 11141120,
+      "logical_score_write_bytes": 4252999680,
+      "logical_F32_FMA_terms": 544383959040,
+      "logical_four_query_key_requests_bytes": 68049174528,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 176128,
+      "live_F16_key_bytes_per_sparse_layer": 11272192,
+      "logical_score_write_bytes": 4303331328,
+      "logical_F32_FMA_terms": 550826409984,
+      "logical_four_query_key_requests_bytes": 68854480896,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 178176,
+      "live_F16_key_bytes_per_sparse_layer": 11403264,
+      "logical_score_write_bytes": 4353662976,
+      "logical_F32_FMA_terms": 557268860928,
+      "logical_four_query_key_requests_bytes": 69659787264,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 180224,
+      "live_F16_key_bytes_per_sparse_layer": 11534336,
+      "logical_score_write_bytes": 4403994624,
+      "logical_F32_FMA_terms": 563711311872,
+      "logical_four_query_key_requests_bytes": 70465093632,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 182272,
+      "live_F16_key_bytes_per_sparse_layer": 11665408,
+      "logical_score_write_bytes": 4454326272,
+      "logical_F32_FMA_terms": 570153762816,
+      "logical_four_query_key_requests_bytes": 71270400000,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 184320,
+      "live_F16_key_bytes_per_sparse_layer": 11796480,
+      "logical_score_write_bytes": 4504657920,
+      "logical_F32_FMA_terms": 576596213760,
+      "logical_four_query_key_requests_bytes": 72075706368,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 186368,
+      "live_F16_key_bytes_per_sparse_layer": 11927552,
+      "logical_score_write_bytes": 4554989568,
+      "logical_F32_FMA_terms": 583038664704,
+      "logical_four_query_key_requests_bytes": 72881012736,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 188416,
+      "live_F16_key_bytes_per_sparse_layer": 12058624,
+      "logical_score_write_bytes": 4605321216,
+      "logical_F32_FMA_terms": 589481115648,
+      "logical_four_query_key_requests_bytes": 73686319104,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 190464,
+      "live_F16_key_bytes_per_sparse_layer": 12189696,
+      "logical_score_write_bytes": 4655652864,
+      "logical_F32_FMA_terms": 595923566592,
+      "logical_four_query_key_requests_bytes": 74491625472,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 192512,
+      "live_F16_key_bytes_per_sparse_layer": 12320768,
+      "logical_score_write_bytes": 4705984512,
+      "logical_F32_FMA_terms": 602366017536,
+      "logical_four_query_key_requests_bytes": 75296931840,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 194560,
+      "live_F16_key_bytes_per_sparse_layer": 12451840,
+      "logical_score_write_bytes": 4756316160,
+      "logical_F32_FMA_terms": 608808468480,
+      "logical_four_query_key_requests_bytes": 76102238208,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 196608,
+      "live_F16_key_bytes_per_sparse_layer": 12582912,
+      "logical_score_write_bytes": 4806647808,
+      "logical_F32_FMA_terms": 615250919424,
+      "logical_four_query_key_requests_bytes": 76907544576,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 198656,
+      "live_F16_key_bytes_per_sparse_layer": 12713984,
+      "logical_score_write_bytes": 4856979456,
+      "logical_F32_FMA_terms": 621693370368,
+      "logical_four_query_key_requests_bytes": 77712850944,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 200704,
+      "live_F16_key_bytes_per_sparse_layer": 12845056,
+      "logical_score_write_bytes": 4907311104,
+      "logical_F32_FMA_terms": 628135821312,
+      "logical_four_query_key_requests_bytes": 78518157312,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 202752,
+      "live_F16_key_bytes_per_sparse_layer": 12976128,
+      "logical_score_write_bytes": 4957642752,
+      "logical_F32_FMA_terms": 634578272256,
+      "logical_four_query_key_requests_bytes": 79323463680,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 204800,
+      "live_F16_key_bytes_per_sparse_layer": 13107200,
+      "logical_score_write_bytes": 5007974400,
+      "logical_F32_FMA_terms": 641020723200,
+      "logical_four_query_key_requests_bytes": 80128770048,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 206848,
+      "live_F16_key_bytes_per_sparse_layer": 13238272,
+      "logical_score_write_bytes": 5058306048,
+      "logical_F32_FMA_terms": 647463174144,
+      "logical_four_query_key_requests_bytes": 80934076416,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 208896,
+      "live_F16_key_bytes_per_sparse_layer": 13369344,
+      "logical_score_write_bytes": 5108637696,
+      "logical_F32_FMA_terms": 653905625088,
+      "logical_four_query_key_requests_bytes": 81739382784,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 210944,
+      "live_F16_key_bytes_per_sparse_layer": 13500416,
+      "logical_score_write_bytes": 5158969344,
+      "logical_F32_FMA_terms": 660348076032,
+      "logical_four_query_key_requests_bytes": 82544689152,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 212992,
+      "live_F16_key_bytes_per_sparse_layer": 13631488,
+      "logical_score_write_bytes": 5209300992,
+      "logical_F32_FMA_terms": 666790526976,
+      "logical_four_query_key_requests_bytes": 83349995520,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 215040,
+      "live_F16_key_bytes_per_sparse_layer": 13762560,
+      "logical_score_write_bytes": 5259632640,
+      "logical_F32_FMA_terms": 673232977920,
+      "logical_four_query_key_requests_bytes": 84155301888,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 217088,
+      "live_F16_key_bytes_per_sparse_layer": 13893632,
+      "logical_score_write_bytes": 5309964288,
+      "logical_F32_FMA_terms": 679675428864,
+      "logical_four_query_key_requests_bytes": 84960608256,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 219136,
+      "live_F16_key_bytes_per_sparse_layer": 14024704,
+      "logical_score_write_bytes": 5360295936,
+      "logical_F32_FMA_terms": 686117879808,
+      "logical_four_query_key_requests_bytes": 85765914624,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 221184,
+      "live_F16_key_bytes_per_sparse_layer": 14155776,
+      "logical_score_write_bytes": 5410627584,
+      "logical_F32_FMA_terms": 692560330752,
+      "logical_four_query_key_requests_bytes": 86571220992,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 223232,
+      "live_F16_key_bytes_per_sparse_layer": 14286848,
+      "logical_score_write_bytes": 5460959232,
+      "logical_F32_FMA_terms": 699002781696,
+      "logical_four_query_key_requests_bytes": 87376527360,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 225280,
+      "live_F16_key_bytes_per_sparse_layer": 14417920,
+      "logical_score_write_bytes": 5511290880,
+      "logical_F32_FMA_terms": 705445232640,
+      "logical_four_query_key_requests_bytes": 88181833728,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 227328,
+      "live_F16_key_bytes_per_sparse_layer": 14548992,
+      "logical_score_write_bytes": 5561622528,
+      "logical_F32_FMA_terms": 711887683584,
+      "logical_four_query_key_requests_bytes": 88987140096,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 229376,
+      "live_F16_key_bytes_per_sparse_layer": 14680064,
+      "logical_score_write_bytes": 5611954176,
+      "logical_F32_FMA_terms": 718330134528,
+      "logical_four_query_key_requests_bytes": 89792446464,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 231424,
+      "live_F16_key_bytes_per_sparse_layer": 14811136,
+      "logical_score_write_bytes": 5662285824,
+      "logical_F32_FMA_terms": 724772585472,
+      "logical_four_query_key_requests_bytes": 90597752832,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 233472,
+      "live_F16_key_bytes_per_sparse_layer": 14942208,
+      "logical_score_write_bytes": 5712617472,
+      "logical_F32_FMA_terms": 731215036416,
+      "logical_four_query_key_requests_bytes": 91403059200,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 235520,
+      "live_F16_key_bytes_per_sparse_layer": 15073280,
+      "logical_score_write_bytes": 5762949120,
+      "logical_F32_FMA_terms": 737657487360,
+      "logical_four_query_key_requests_bytes": 92208365568,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 237568,
+      "live_F16_key_bytes_per_sparse_layer": 15204352,
+      "logical_score_write_bytes": 5813280768,
+      "logical_F32_FMA_terms": 744099938304,
+      "logical_four_query_key_requests_bytes": 93013671936,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 239616,
+      "live_F16_key_bytes_per_sparse_layer": 15335424,
+      "logical_score_write_bytes": 5863612416,
+      "logical_F32_FMA_terms": 750542389248,
+      "logical_four_query_key_requests_bytes": 93818978304,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 241664,
+      "live_F16_key_bytes_per_sparse_layer": 15466496,
+      "logical_score_write_bytes": 5913944064,
+      "logical_F32_FMA_terms": 756984840192,
+      "logical_four_query_key_requests_bytes": 94624284672,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 243712,
+      "live_F16_key_bytes_per_sparse_layer": 15597568,
+      "logical_score_write_bytes": 5964275712,
+      "logical_F32_FMA_terms": 763427291136,
+      "logical_four_query_key_requests_bytes": 95429591040,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 245760,
+      "live_F16_key_bytes_per_sparse_layer": 15728640,
+      "logical_score_write_bytes": 6014607360,
+      "logical_F32_FMA_terms": 769869742080,
+      "logical_four_query_key_requests_bytes": 96234897408,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 247808,
+      "live_F16_key_bytes_per_sparse_layer": 15859712,
+      "logical_score_write_bytes": 6064939008,
+      "logical_F32_FMA_terms": 776312193024,
+      "logical_four_query_key_requests_bytes": 97040203776,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 249856,
+      "live_F16_key_bytes_per_sparse_layer": 15990784,
+      "logical_score_write_bytes": 6115270656,
+      "logical_F32_FMA_terms": 782754643968,
+      "logical_four_query_key_requests_bytes": 97845510144,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 251904,
+      "live_F16_key_bytes_per_sparse_layer": 16121856,
+      "logical_score_write_bytes": 6165602304,
+      "logical_F32_FMA_terms": 789197094912,
+      "logical_four_query_key_requests_bytes": 98650816512,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 253952,
+      "live_F16_key_bytes_per_sparse_layer": 16252928,
+      "logical_score_write_bytes": 6215933952,
+      "logical_F32_FMA_terms": 795639545856,
+      "logical_four_query_key_requests_bytes": 99456122880,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 256000,
+      "live_F16_key_bytes_per_sparse_layer": 16384000,
+      "logical_score_write_bytes": 6266265600,
+      "logical_F32_FMA_terms": 802081996800,
+      "logical_four_query_key_requests_bytes": 100261429248,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 258048,
+      "live_F16_key_bytes_per_sparse_layer": 16515072,
+      "logical_score_write_bytes": 6316597248,
+      "logical_F32_FMA_terms": 808524447744,
+      "logical_four_query_key_requests_bytes": 101066735616,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 260096,
+      "live_F16_key_bytes_per_sparse_layer": 16646144,
+      "logical_score_write_bytes": 6366928896,
+      "logical_F32_FMA_terms": 814966898688,
+      "logical_four_query_key_requests_bytes": 101872041984,
+      "physical_DRAM_bytes_measured": false
+    },
+    {
+      "context": 262144,
+      "live_F16_key_bytes_per_sparse_layer": 16777216,
+      "logical_score_write_bytes": 6417260544,
+      "logical_F32_FMA_terms": 821409349632,
+      "logical_four_query_key_requests_bytes": 102677348352,
+      "physical_DRAM_bytes_measured": false
+    }
+  ],
+  "context128K_to256K_indexer_delta_ns": 117582082,
+  "context128K_to256K_total_kernel_delta_ns": 168025852,
+  "indexer_share_of_late_kernel_increase_percent": 69.97856615540327,
+  "source_cohorts_not_fitted": true,
+  "GPU_started": false,
+  "model_throughput_newly_measured": false,
+  "numerical_source_changed": false,
+  "normal_selected_changed": false,
+  "future_grant": false
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/review-overfull-terminal.py",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/overfull-terminal-20261107T085510895352Z"
+  ],
+  "actual_exit_code": 0,
+  "reviewer_sha256": "cdf39d45b261154126f9b51f95ab12248315347d18006ff751743c12543569e2",
+  "stdout_sha256": "36adf46c9e307c49cb2ea1daee4e715bf7fef38d5b89c1e4a0fb4ce2e2996559",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Offline native-artifact review; no TeX, task-command, model or GPU execution."
+}

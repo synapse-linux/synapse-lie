@@ -1,0 +1,50 @@
+{
+  "implemented": false,
+  "admitted": false,
+  "GPU_qualified": false,
+  "model_measured": false,
+  "target": "HcDownFixedSurfaceKernel,ordinary2048row prefill,gfx1151",
+  "axis": "L2 operand-address generation at unchanged16-byte load width",
+  "mechanism": "Private raw buffer128 loads with32-bit byte offsets and original base resources,against current global128 loads;preserve original payload/representation and all ordered numerical operations.",
+  "shape": {
+    "M": 320,
+    "K": 10240,
+    "T": 2048,
+    "BM": 64,
+    "BN": 32,
+    "WTM": 16,
+    "WTN": 16,
+    "BK": 256,
+    "NBUF": 1
+  },
+  "frame": "Four pointers,32bytes,256threads,wave32,grid5x64",
+  "original_operand_bytes": {
+    "weights": 6553600,
+    "input": 41943040
+  },
+  "invariant_policy": "Existing shared C17 HC-down eligibility/span/alignment/overlap plan;no new shape or dtype admission.",
+  "numerical_invariants": [
+    "Original F16 W/X values",
+    "two ordered K16 FP32 chains",
+    "scale0.25 and SiLU",
+    "F32 publication before RN-half",
+    "both output stores",
+    "all existing barriers"
+  ],
+  "no_new_quantization": true,
+  "no_new_narrowing": true,
+  "no_global_weight_mirror": true,
+  "historical_negative": "R497 BK128/160x64 changes remain negative;this is a different address-delivery axis,not an unchanged retry.",
+  "first_gates": [
+    "Reversible composition over sole native body",
+    "exact current native control ELF bytes/full metadata",
+    "bound input offsets and raw-bit payload CPU tests",
+    "full function ISA/resources/spills",
+    "actual complete-array/FP64/graph/module GPU qualification before model use"
+  ],
+  "expected_speedup": null,
+  "physical_bandwidth_ceiling": null,
+  "occupancy_claim": false,
+  "live_GPU_scope_untouched": true,
+  "future_grant": false
+}

@@ -71,6 +71,33 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *r, lie_qwen_routed
     *out = p;
     return true;
 }
+bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *r) {
+    lie_qwen_routed_plan p;
+    return r && r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF &&
+           r->m == 2560 && r->tile_rows == 48 && lie_qwen_routed_plan_make(r, &p);
+}
+bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *r) {
+    return lie_qwen_routed_q2_down_diagnostic_eligible(r);
+}
+bool lie_qwen_routed_fixed_surface_eligible(const lie_qwen_routed_request *r,
+                                            uint32_t rows, bool ordinary_prefill) {
+    return lie_qwen_routed_live_act_eligible(r, rows, ordinary_prefill);
+}
+bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *r,
+                                      uint32_t rows, bool ordinary_prefill) {
+    return ordinary_prefill && rows == 2048 &&
+           lie_qwen_routed_q2_down_diagnostic_eligible(r);
+}
+bool lie_qwen_routed_code_global32_eligible(const lie_qwen_routed_request *r,
+                                          uint32_t rows, bool ordinary_prefill) {
+    return lie_qwen_routed_live_act_eligible(r, rows, ordinary_prefill);
+}
+bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *r) {
+    lie_qwen_routed_plan p;
+    return r && r->operation == LIE_QWEN_ROUTED_IQ2_PAIR &&
+           r->tile_rows == 128 && lie_qwen_routed_plan_make(r, &p) &&
+           p.fixed_iq2_bounds;
+}
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
                                     const lie_qwen_routed_bindings *b) {
     if (!r || !b || !b->weights || !b->input || !b->tiles || !b->bounds || !b->rows_in ||

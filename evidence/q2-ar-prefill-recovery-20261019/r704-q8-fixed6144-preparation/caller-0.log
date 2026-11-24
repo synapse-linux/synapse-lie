@@ -1,0 +1,14 @@
+In file included from /usr/include/c++/16/bits/chrono_io.h:40,
+                 from /usr/include/c++/16/chrono:3695,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-group8-model-r698/source/src/core/image.hpp:4,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-group8-model-r698/source/src/models/qwen/vision/encoder.hpp:13,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-group8-model-r698/source/src/models/qwen/vision/device_input.hpp:11,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-group8-model-r698/source/src/models/qwen38_flash_next/kernels/rocm/executor.hpp:33,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-r704/fixed6144-executor.cpp:1:
+/usr/include/c++/16/format:4550:30: error: expected an identifier for the attribute name [-Wtemplate-body]
+ 4550 |       [[__gnu__::__noinline__]]
+      |                              ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-r704/fixed6144-executor.cpp: In member function 'lie_qwen_hc_projection_request gufo::models::qwen38_flash_next::rocm::Executor::HcProjection(const gufo::models::qwen38_flash_next::rocm::DeviceMixer&, float*, uint32_t, bool) const':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-r704/fixed6144-executor.cpp:1779:28: warning: narrowing conversion of '((const gufo::models::qwen38_flash_next::rocm::DeviceModel*)((const gufo::models::qwen38_flash_next::rocm::Executor*)this)->gufo::models::qwen38_flash_next::rocm::Executor::model_)->gufo::models::qwen38_flash_next::rocm::DeviceModel::max_half_cols()' from 'std::size_t' {aka 'long unsigned int'} to 'uint32_t' {aka 'unsigned int'} [-Wnarrowing]
+ 1779 |       model_->max_half_cols(), c.hidden_size, c.hc_count, c.hc_low_rank,
+      |       ~~~~~~~~~~~~~~~~~~~~~^~

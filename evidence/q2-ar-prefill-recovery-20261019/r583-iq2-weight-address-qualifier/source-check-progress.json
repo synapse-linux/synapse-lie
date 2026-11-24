@@ -1,0 +1,37 @@
+[
+  {
+    "test": "wrong-architecture",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "wrong-native-object",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "relative-control",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "wrong-global32-object",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "wrong-buffer32-object",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "wrong-control-symbol",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  },
+  {
+    "test": "relative-route-header",
+    "actual_exit_code": 1,
+    "expected_refusal": true
+  }
+]

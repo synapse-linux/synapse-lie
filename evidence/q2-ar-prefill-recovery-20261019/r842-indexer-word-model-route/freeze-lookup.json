@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\": true, \"tail\": {\"at\": \"2026-11-07T00:14:02.949382+00:00\", \"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"event\": \"window_release\", \"future_grant\": false, \"label\": \"lie-indexer-word-model-build-20261107-r840\", \"owner\": \"synapse-lie-root\", \"receipt\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-model-build-20261107-r840/release.json\", \"receipt_sha256\": \"32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a\", \"strong_closure_sha256\": \"d74199aeada28f7456955e02520450b0b7e477bebb1122f99d7ebde0fd994758\"}, \"registry_sha256\": \"f66b621464472b07bf3e00a130058d28e14a2d87cafaed8268b44a8edc74dd0d\", \"sensors\": [{\"device\": \"amdgpu\", \"path\": \"/sys/class/hwmon/hwmon2/temp1_input\", \"value_mc\": 37000, \"limit_mc\": null}, {\"device\": \"k10temp\", \"path\": \"/sys/class/hwmon/hwmon3/temp1_input\", \"value_mc\": 37875, \"limit_mc\": 100000}], \"cache_inventory\": {}, \"GPU_started\": false, \"remote_stage\": false}\n",
+  "stderr": ""
+}

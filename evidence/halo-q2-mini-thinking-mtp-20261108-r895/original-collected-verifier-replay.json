@@ -1,0 +1,91 @@
+{
+  "actual_original_collection_replayed": true,
+  "actual_retirement_reader_sha256": "e5954c3d33bb7adcdeaa8b072db97519fb200e30ad74aad2da0512c585200bfa",
+  "actual_first_strong_sha256": "ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd",
+  "actual_first_native_receipt_sha256": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+  "original_reward_zero_timeout_preserved": true,
+  "row": {
+    "task": "break-filter-js-from-html",
+    "window": "halo-q2-mini-nothink-mtp-20261108-r891",
+    "passed": false,
+    "reward": 0.0,
+    "exception_type": "AgentTimeoutError",
+    "task_wall_seconds": 10872.239108,
+    "command_wall_seconds": 10877.057595293969,
+    "original_runner_exit_code": 0,
+    "native_receipt_sha256": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+    "reasoning_tokens": 0,
+    "MTP_drafted_tokens": 190520,
+    "MTP_accepted_tokens": 168051,
+    "PP_observed_core_tps": 438.5012801163706,
+    "PP_failed_calls": 0,
+    "PP_contains_no_failed_calls": true,
+    "TG_observed_core_tps": 46.440779105244786,
+    "TG_failed_calls": 1,
+    "TG_contains_no_failed_calls": false,
+    "verifier_evidence": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+    "verifier_comparison_eligible": true,
+    "verifier_infrastructure_failure_observed": false,
+    "verifier_evidence_sha256": "6023c07e05a0c8d92e55e7230d13085a5cec40d7effcaed3fc028f361bfdaa67"
+  },
+  "evidence": [
+    {
+      "task": "break-filter-js-from-html",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r891",
+      "native_receipt_sha256": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+      "classification": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/result.json": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/verifier/ctrf.json": "a464c963201a90627088d9f847500f7557ae8ea3fdbda30ae79cee72256124f9",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/verifier/test-stdout.txt": "549c12a2d5dc9bd5da13631e39ed38413cefe575ca7d2a197c3d440d06c979f5",
+        "q2/benchmark/tasks/break-filter-js-from-html/tests/test.sh": "09386b7e4929216fe490deb7d32c99841c03be2471897181dda2bd11f8922c00"
+      },
+      "raw_private_text_exported": false
+    }
+  ],
+  "incomplete_comparison_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/qualification/mini_thinking_comparison.py",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895"
+  ],
+  "incomplete_comparison_actual_exit_code": 75,
+  "incomplete_comparison_stdout": {
+    "state": "WAITING_FOR_BOTH_ACTUAL_ORIGINAL_MINI_COLLECTIONS",
+    "comparison_published": false,
+    "new_GPU_work": false
+  },
+  "final_comparison_files_absent": true,
+  "source_sha256": {
+    "mini_verifier_evidence.py": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "mini_thinking_comparison.py": "a93a746f11a5c867d3164565d7324106a3e559ad1af809d9bb034a86bac4d1d3"
+  },
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "harness_or_runtime_modified": false,
+  "raw_private_text_exported": false,
+  "quality_promoted": false,
+  "future_grant": false
+}

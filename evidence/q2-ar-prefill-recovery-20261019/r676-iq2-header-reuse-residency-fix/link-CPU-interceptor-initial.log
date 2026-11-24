@@ -1,0 +1,6 @@
+ld.lld: error: undefined symbol: lie_qwen_iq2_feature_wide_plan
+>>> referenced by iq2_feature_wide_entry.inc:19 (tools/qualification/../../kernels/hip/qwen_flash/iq2_feature_wide_entry.inc:19)
+>>>               iq2-header-reuse-qualified.o:(lie_qualify_iq2_feature_header_reuse) in archive /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-model-r676/libgufo_qwen38_flash_next.a
+>>> referenced by iq2_feature_wide.hip:42 (/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_feature_wide.hip:42)
+>>>               iq2_feature_wide.hip.o:(lie_hip_qwen_iq2_feature_wide128) in archive /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-model-r676/libgufo_qwen38_flash_next.a
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)

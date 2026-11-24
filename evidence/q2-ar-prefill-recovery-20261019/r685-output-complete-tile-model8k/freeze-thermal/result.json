@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r685-output-complete-tile-model8k/freeze-plan.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 45.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 50.25
+  },
+  "elapsed_s": 4.110382580955047
+}

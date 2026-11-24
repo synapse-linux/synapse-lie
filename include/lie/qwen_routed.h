@@ -47,6 +47,22 @@ typedef struct {
 /* Refusal leaves output unchanged. No device data access or allocation.
  * Gated F16 retains the original64/128-only tile selection. */
 bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
+/* Common exact-down shape gate; no numerical/phase selector or default change. */
+bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);
+/* Internal model qualification: exact ordinary non-MTP2048-row prefill only.
+ * Caller carries session semantics; shape alone cannot identify this regime. */
+/* Same fixed geometry, restricted to ordinary2048-row prefill by C17. */
+bool lie_qwen_routed_fixed_surface_eligible(const lie_qwen_routed_request *,
+                                            uint32_t rows, bool ordinary_prefill);
+bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *,
+                                      uint32_t rows, bool ordinary_prefill);
+/* Private original-code address comparison; reuse the ordinary prefill gate. */
+bool lie_qwen_routed_code_global32_eligible(const lie_qwen_routed_request *,
+                                          uint32_t rows, bool ordinary_prefill);
+/* Isolated original IQ2 fixed-bounds BN128 fragment-delivery qualifier only. */
+bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *);
+/* Retained compatibility entry for the isolated paired-code qualifier. */
+bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *);
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *);
 size_t lie_qwen_routed_compact_rows(size_t slots, size_t experts);

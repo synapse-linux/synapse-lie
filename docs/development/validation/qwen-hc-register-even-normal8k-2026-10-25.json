@@ -1,0 +1,176 @@
+{
+  "schema": "synapse-lie.qwen-hc-register-even-normal8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k",
+  "plan_sha256": "3f24ce06d2bdec54111f6827c9034d3e301ccc0bd7b5976258ca5b51a2ad2284",
+  "source_commit": "103450d62d5677a113cafb1507e96cd343907ffa",
+  "strong_sha256": "a891bde63c326b860e417d2c641f5297fcc0cf872a896634d7f5635c374c8823",
+  "release_sha256": "2566179506cd2f288ed9ed752a7d7355c94f2e8bdbb26c7f1cb7afc945586bcc",
+  "artifact_hashes_verified": 148,
+  "independent_CPU_replay_sha256": "c9d7418ebcfe56002354ce5a32c9ef216c07fe4996af57f81033bdc1ae025f13",
+  "original_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "comparisons": [
+    {
+      "context": 2048,
+      "control_PP": 1662.73343000859,
+      "candidate_PP": 1671.0580836947474,
+      "PP_delta_percent": 0.50066075150208,
+      "control_TG": 27.750726615784497,
+      "candidate_TG": 27.712739346399406,
+      "TG_guard_delta_percent": -0.13688747653722855,
+      "control_PP_samples": [
+        1663.2962380506976,
+        1662.171002711345
+      ],
+      "candidate_PP_samples": [
+        1672.3833869928867,
+        1669.7348792431308
+      ],
+      "adjacent_PP_delta_percent": [
+        0.5463337639023846,
+        0.45506007020021944
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1562.814943481887,
+      "candidate_PP": 1570.4740510814092,
+      "PP_delta_percent": 0.49008410314135276,
+      "control_TG": 27.785529569692205,
+      "candidate_TG": 27.72479124636571,
+      "TG_guard_delta_percent": -0.21859696132171536,
+      "control_PP_samples": [
+        1563.5151838528764,
+        1562.1153300534138
+      ],
+      "candidate_PP_samples": [
+        1571.7870137512537,
+        1569.1632800980415
+      ],
+      "adjacent_PP_delta_percent": [
+        0.5290533781701745,
+        0.45117987827356654
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1538.3723990722638,
+      "candidate_PP": 1546.0719061110724,
+      "PP_delta_percent": 0.5004969566180462,
+      "control_TG": 27.777718659703364,
+      "candidate_TG": 27.72842295104734,
+      "TG_guard_delta_percent": -0.17746492885154508,
+      "control_PP_samples": [
+        1540.8449670432485,
+        1535.9077537642859
+      ],
+      "candidate_PP_samples": [
+        1545.6716275148497,
+        1546.4723920792296
+      ],
+      "adjacent_PP_delta_percent": [
+        0.3132476384605454,
+        0.6878432828437253
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1522.927987595335,
+      "candidate_PP": 1528.1182014560777,
+      "PP_delta_percent": 0.34080494304513653,
+      "control_TG": 27.77755555733332,
+      "candidate_TG": 27.739709703673558,
+      "TG_guard_delta_percent": -0.13624616313572258,
+      "control_PP_samples": [
+        1520.9535058341467,
+        1524.9076025126283
+      ],
+      "candidate_PP_samples": [
+        1529.1951454466596,
+        1527.042773285286
+      ],
+      "adjacent_PP_delta_percent": [
+        0.5418732118305458,
+        0.14001968179184754
+      ]
+    }
+  ],
+  "actual_HC_register_even_launches_verified": true,
+  "other_prefill_and_decode_dispatch_unchanged": true,
+  "all_native_output_IDs_equal": true,
+  "actual_HSA_images_verified": true,
+  "original_source_reused_without_copy": true,
+  "external_passed": true,
+  "profile_kernel_delta_closed": true,
+  "profile_target_delta_ns": -6411339,
+  "profile_other_delta_ns": 811915,
+  "profile_total_delta_ns": -5599424,
+  "normal_default_changed": true,
+  "MTP_optimization_paused": true,
+  "task_quality_assessed": false,
+  "decision": "Admit the exact HC ordinary-prefill default within the existing full R332 envelope: component and normal-delivery PP evidence retained, no HC override and native other-phase fallbacks. Retain the small negative R335 AR throughput guard as unresolved; unchanged dispatch is not proof of zero CPU or end-to-end cost. Larger P05/2300PP/37AR remain open.",
+  "negative_PP_pairs": 0,
+  "total_PP_pairs": 8,
+  "launch_geometry_attribution": {
+    "passed": true,
+    "trace_only": true,
+    "call_occurrences": 46,
+    "geometry_preserved": true,
+    "minimum_grid_y": 1,
+    "maximum_grid_y": 1,
+    "grid_y_histogram": {
+      "1": 46
+    },
+    "target_native_ns": 82997285,
+    "target_candidate_ns": 76585946,
+    "target_delta_ns": -6411339,
+    "synthetic_rows": 2048,
+    "model_rows": 2048,
+    "limits": "Model HC rows/grid match the2048-row component, but actual operands/cache residency differ. This is one diagnostic pair, not a physical bandwidth/occupancy verdict or throughput sample."
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/analyze-launches.py": "daf8a1aed9356034d6b1cb4e3b735d5949da80b5056f37d1544682c9dc4d6627",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/collect.py": "9268fe842e2672cfcc21c131fc0006b6f723cd9f2fe5eb2164788b5c3473d6f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/core-case.py": "369b960a676cc96efb005f552f81757f8eeb24b92e1ecd7988c765fe138e692d",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/external-check.py": "b3d5d255f84fde37a3e3abc01393231f2b5487b90b42c38354a48812202feda8",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/freeze-plan.py": "5754adf986756e3133f5e77e3ca526795831d6143ca46c4dbd767b563f3bd938",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/prepare-plan.py": "834cd0046e08e6b9b9be38e0e53c0890cb4623c688978dcfc27c5fb77deeb51f",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/profile-review.py": "4e1a27ab6c9aca0cb764e43e91c73cf41a76fcb4e300e75185770e87408e136f",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/publish.py": "5596079336c1a1bc0782713360613e4a22fba4082af311363cf8a8356583857f",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/review.py": "96a17cee216480e9fea7dc79cbae1d7ddcbfc1d4bc52ad4995c8c3bcfbfad960",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/stage-costs.py": "f7e6d832b7208e3c5897ed544b58fdcbdbefced5f00c086ee8bdd5a49812caca",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/test-method.py": "c616c1e510a98318db94f4583f3b2f77601b29b2df799c9a79dab0c7e32e98d8",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/window-runner.py": "b6195d2559844d3c4d3b1c719a83bee2860325b1c89bf61bc3703cf501c3a247",
+    "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "this_window_repeats_full256K": false,
+  "ordinary_IQ2_wide_qualification": "R323/R327",
+  "HC_long_context_qualification": "R332 private full2K..256K; no new256K run in R335",
+  "private_HC_explicit_override": false,
+  "normal_HC_automatic": true,
+  "default_enabled": true,
+  "delivery_admitted": true,
+  "ordinary_AR_guard_resolved": false,
+  "AR_guard_investigation_required": true,
+  "admission_evidence": [
+    "R325 complete operator -7.085%,6/6 favorable, exact complete arrays/graphs",
+    "R331 same-image PP gains and signed native/private comparison",
+    "R332 full2K..256K, aggregate PP+0.154%,117positive/11negative means; opposed process pairs retained",
+    "R335 automatic shared default,46actual HC replacements,no AR replacements,all26frontiers/native IDs/HSA,8/8favorable PP pairs"
+  ],
+  "AR_context": "R335 measured means -0.136..-0.219%; its warm candidate is faster at3/4frontiers and one diagnostic AR kernel sum is slightly lower. R331/R332 retain mixed signs. These observations do not identify a cause or establish zero cost.",
+  "normal_HC_supported_context": [
+    2048,
+    262144
+  ],
+  "kernel_plan_observability_complete": false,
+  "future_grant": false
+}

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "state": "NORMAL_PREFILL_DELIVERED",
+  "selected_build": "build/hc-up-panel-normal-r648",
+  "normal_selected_artifact_changed": true,
+  "normal_delivery_GPU_verified": true,
+  "measured_normal_through": 8192,
+  "accepted_same_body_model_envelope_through": 262144,
+  "fresh_normal_256K_curve": false,
+  "accepted_full256K_receipt": "docs/development/validation/qwen-hc-up-panel-model256k-r647-2026-10-31.json",
+  "normal8K_PP_delta_percent": 0.19515493910484683,
+  "normal8K_PP_orders": [
+    {
+      "order": "AB",
+      "PP_delta_percent": 0.17277541312157307,
+      "AR_delta_percent": 0.01084199571403932
+    },
+    {
+      "order": "BA",
+      "PP_delta_percent": 0.2175245256267777,
+      "AR_delta_percent": 0.013792327157124973
+    }
+  ],
+  "negative_PP_means": [],
+  "negative_in_both_PP_orders": [],
+  "no_diagnostic_HC_override": true,
+  "ordinary_AR_dispatch_changed": false,
+  "AR_delta_is_noncausal_guard": true,
+  "quantified_hardware_cause_established": false,
+  "minimum_gain_cutoff": null,
+  "posthoc_context_cutoff": false,
+  "additional_HC_mirror_bytes": 629145600,
+  "original_tensor_bits_preserved": true,
+  "no_new_quantization_or_precision_narrowing": true,
+  "new_HTTP_qualification": false,
+  "quality_assessed": false,
+  "MTP_paused": true,
+  "goal_complete": false,
+  "future_grant": false
+}

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "legacy_body_tokens_exact": {
+    "native": "9d7b0fada6e3811b8ea1c69fead4520b643ba0cb9e37ba6af7ab96d378fb382e",
+    "planar": "0bd93001e1eec1d70b5b8a9fa5336b3df23a1f3a113dd2a3a8455fddc2e826b5",
+    "panel8": "05ea0a0488111f2c592ff550b944eb849bb645630076534e1bfa4df7a354da81",
+    "full_token": "5a0ac9774f79b75c23cee7604d0566e0b6d71cef3d8278b351912837157ea288",
+    "compact": "09095e7bc4200ba3508aedacc8e6cac9c3465b5ee04dfa4801c89bf89465aa9c",
+    "register_scale": "ef1040ffe11983515bfaad3457099ef3269a15792afeaa5a2892c86768e535bb",
+    "register_a": "fff685bdc6f3adac4e833adb32a1503b6b3e73ebfa26fd3c422a92a97f773ffa",
+    "register_b": "7210a9f89333179404b1d29fd67b51a4d09135f6b78ac3a2dd1838df804fc360",
+    "striped": "a064158c09c318fda959746c24db0178d83db8f20e3a32ea5ba1a074be113d63",
+    "row_serial": "1844c6328548de20f2af29487128ae300e221ea07ad9ed5ab06069951c122714",
+    "k16_fragment": "1300a125c6ddcea0c225f64e1b23200a51ed5845725165def003f5eca163b6b2",
+    "input_late": "e4e31ce68ae50bff09895d486beb71fc65ca5cd6ea0114d23a200f3f9754c481",
+    "token_reuse": "fe6ec214ac27fa4e735c551b14649d0c1c1ba30dc44ba7846f2b85f0836e7ba8",
+    "feature_reuse": "14a25ead6416dd0b0f44b8337a3386b7b4d5e3265d9d9631bde918da9cfd2208",
+    "wave16": "37e7ac72b344ac829d51bb3754590b7baf4de5378d1205e65d614cdef3355ef3",
+    "b_pingpong": "dd8648bdf5d59c87fdbae52223523674db68492cf7067a566f595c259c5f04a5"
+  },
+  "invalid_modes_refused": {
+    "not-private": 1,
+    "LIE_QWEN_SSM_B_PINGPONG": 1,
+    "LIE_QWEN_SSM_STRIPED_B": 1,
+    "LIE_QWEN_SSM_INPUT_LATE": 1,
+    "LIE_QWEN_SSM_A_ROW_SERIAL": 1,
+    "LIE_QWEN_SSM_K16_FRAGMENT_SERIAL": 1,
+    "LIE_QWEN_SSM_STAGE_MARK": 1
+  }
+}

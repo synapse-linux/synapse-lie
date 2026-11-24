@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "analysis_sha256": "0ad812eabf9096e93f0571f713ad3c23001e2af94e5ec5d96ba5fa35efb76882",
+  "report_sha256": "a82d9048fc9ef35162300f9c9d73cf6b6c8ac48d08d4d630a3e3cc70d2fbce4b",
+  "actual_walk_replay_identical": true,
+  "complete_review_and_retirement_verified": true,
+  "source_sha256": "5acd8dbc6f2de986cd4c57a9dfa7af7801f66eaf9c3f65b9fb6f4442fa1fd807",
+  "future_grant": false
+}

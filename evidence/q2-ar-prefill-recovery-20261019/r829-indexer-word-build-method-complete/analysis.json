@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r829-indexer-word-build-method-complete/prepare.py": "bb45051ff2ca123fa87100f54ca0a4b8a263d1d4716b6cad9d1de5699e371ea5",
+    "tools/qualification/indexer-word-sentinel-compose.py": "ca48c8d54aa7321bc070ded8b33752fafa85b9329d5a6dbf8eabeafb4a7639fa",
+    "tools/qualification/indexer-word-audit.py": "154f4b70c007b7b707b4e0dd7334bf204cb0854c5790a3af96a870b488fe33f5",
+    "tools/qualification/test-indexer-word-sentinel.py": "dfc66913bf8333b3365d8e28b658ddb7880da972ea30430a2229b7cb53499fc1",
+    "tools/qualification/test-indexer-word-audit.py": "c75d57e3e192216c4ea867f388aa59f3b71577a4ce8db0c70f9b0532b64f42a0",
+    "tools/qualification/indexer_word/native-ABI-fixture.json": "d6c3a3685bc1a615844413f8c65951be0cfb3e12faade2cdbf884141c23f4913",
+    "tools/qualification/indexer_word_build/CMakeLists.txt": "d12befa1c5dbf99e011000aeb081e6f71829694aa86a7f4744d7805abea01e27",
+    "tools/qualification/amdgpu_metadata.py": "cf9754ffafcff49e921001781d8398736bd731a3cc62ddd81470003fc4fa8b24",
+    "tools/qualification/amdgpu_function_isa.py": "8afb629c3595334814d98e4717941a62347376cbadeafacef3779445f67447f3",
+    "tools/qualification/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9"
+  },
+  "source_bound_native_sentinel": {
+    "passed": true,
+    "native_numerical_body_exact": true,
+    "inherited_composition": {
+      "passed": true,
+      "parent_sha256": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+      "generated_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89",
+      "changes": 3,
+      "inverse_exact": true,
+      "histogram_and_score_arithmetic_changed": false,
+      "block_barriers_preserved": true,
+      "existing_C17_plan_validation_reused": true,
+      "numerical_control_rebuilt": false,
+      "provider_or_selector_changed": false,
+      "private_default_off": true,
+      "GPU_used": false,
+      "numerical_GPU_qualified": false,
+      "performance_assessed": false,
+      "future_grant": false
+    },
+    "generated_sha256": "b5fe7607fa904bfb375a6b696a8da8cb7079f889494d4cb8d27ca7ff44204724",
+    "extraction_sentinel_only": true,
+    "native_control_rebuilt": false,
+    "sentinel_linked": false,
+    "actual_HIP_compilation": false,
+    "GPU_used": false
+  },
+  "native_control_recompiled": false,
+  "original_method_failure_exit1_preserved": true,
+  "only_metadata_test_function_changed": true,
+  "original_successful_sentinel_methods_reused": true,
+  "actual_method_tests": 5,
+  "metadata_attribute_mutations_refused": 80,
+  "protected_descriptor_bits_refused": {
+    "sentinel": 448,
+    "candidate": 438
+  },
+  "source_reuse_controls_passed": true,
+  "R827_source_pins_exact": true,
+  "R822_frozen_source_pins_exact": true,
+  "actual_CTest_executed": false,
+  "actual_HIP_compiled": false,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "normal_provider_or_selector_changed": false,
+  "normal_selected": "R757",
+  "future_grant": false
+}

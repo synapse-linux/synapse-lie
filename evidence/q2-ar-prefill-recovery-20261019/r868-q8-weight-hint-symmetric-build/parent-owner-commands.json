@@ -1,0 +1,151 @@
+[
+  {
+    "name": "parent-owner-symbols",
+    "argv": [
+      "/usr/bin/nm",
+      "-g",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/qwen_q8_cu_submit.c.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-imported-owner",
+    "argv": [
+      "/usr/bin/clang",
+      "-O3",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-pthread",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-Wl,--wrap=lie_hip_qwen_q8_cu_mode_enqueue",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-cache-hint-model.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-cache-hint-model-submit.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/qwen_q8_cu_submit.c.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unset-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unset-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unset-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "0-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "0-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "0-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "1-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "1-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "1-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "invalid-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "invalid-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "invalid-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "empty-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "empty-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "empty-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/local-imported-owner/test-imported-owner",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  }
+]

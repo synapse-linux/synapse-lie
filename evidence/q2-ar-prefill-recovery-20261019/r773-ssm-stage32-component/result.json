@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "scope": "Complete synthetic SSM projection and fused convolution plus boundary launch; not original-model PP/TG",
+  "GPU_numerical_qualified": true,
+  "model_inference": false,
+  "quality_assessed": false,
+  "operator_performance_assessed": true,
+  "full_array_pairs": 22,
+  "private_full_array_pairs": 10,
+  "native_tail_controls": 6,
+  "FP64_witness_pairs": 44,
+  "changed_graph_replays": 3,
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.2783394,
+        "candidate_ms": 15.9056311
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.6776075,
+        "candidate_ms": 16.3990955
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.7390862,
+        "candidate_ms": 16.3599396
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.6152086,
+        "candidate_ms": 16.5134125
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.7584057,
+        "candidate_ms": 16.4679356
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.6397285,
+        "candidate_ms": 16.5051746
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.786685,
+        "candidate_ms": 16.5686531
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.7582054,
+        "candidate_ms": 16.6415691
+      }
+    ],
+    "native_ms_per_call": 4.5720733000000005,
+    "candidate_ms_per_call": 5.503149138888889,
+    "latency_delta_pct": 20.364411893590795,
+    "improving_pairs": 0,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10
+    }
+  },
+  "order_strata": {
+    "0": {
+      "native_ms_per_call": 4.587130766666666,
+      "candidate_ms_per_call": 5.4885031444444445,
+      "latency_delta_pct": 19.650025770527122
+    },
+    "1": {
+      "native_ms_per_call": 4.557015833333334,
+      "candidate_ms_per_call": 5.517795133333333,
+      "latency_delta_pct": 21.083519020762687
+    }
+  },
+  "decision": "private_OFF",
+  "normal_default_changed": false,
+  "selected_normal_build": "R757",
+  "unchanged_negative_model_retry": false,
+  "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+  "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
+  "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
+  "artifact_hashes_verified": 31,
+  "exact_saved_CPU_replay": true,
+  "two_external_retirement_scans_passed": true,
+  "owned_GPU_work_remaining": false,
+  "raw_arrays_retained_remote": true,
+  "future_grant": false
+}

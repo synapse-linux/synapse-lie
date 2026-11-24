@@ -1,0 +1,11 @@
+{
+  "actual_exit_code": 2,
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "error": "replay.py:64: new blank line at EOF",
+  "correction": "Do not edit frozen source. Stage the exact byte/hash envelope instead of the raw source; local file and plan analysis-source hash remain unchanged."
+}

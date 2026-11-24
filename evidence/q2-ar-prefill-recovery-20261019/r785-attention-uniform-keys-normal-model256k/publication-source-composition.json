@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "active_model_samples_read": false,
+  "independent_integer_arithmetic_AST_sections_preserved": 4,
+  "records": [
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/analyze-result.py",
+      "source_sha256": "db51ab94d8fb5f983dd5be9521ea2629be7a25ccc19bc206f620ec5624073dca",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/analyze-result.py",
+      "candidate_sha256": "3a99ac9a1bd3ab331a2ac6658cca29eca94acf323ead3cdcee4a716c258331f2"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/per-call-attribution.py",
+      "source_sha256": "56c9b40863dfd1e448ef8cdcd5e293b2240bc2de335205ece5f0aeb28671ed06",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/per-call-attribution.py",
+      "candidate_sha256": "31d4ebb90d4377d2cc738641b99787536a59ba4b7aa54e913f452513c6ef6913"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/check-postprocessing.py",
+      "source_sha256": "0f482742d23093fbfea7fe759357d4cda597ead664a0ab3fd7a5e695c18149ac",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/check-postprocessing.py",
+      "candidate_sha256": "11ca340300eeb7e4da1df263aa3f9bd87b1c42c22bb400f0349389cc0339316c"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/publish-result.py",
+      "source_sha256": "4416f77d43744f2e39925f7ec57b41df279de0e3e376c6ba9ed091fd40ec1ac2",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/publish-result.py",
+      "candidate_sha256": "df2b829a8cf8af8849eb50eb63efd84167894e517d97c3fec3bf83456a764697"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/check-publication-guards.py",
+      "source_sha256": "0afe4e3bce40d1c2b0e188cc7d78ba806c3951f9b138a5eb95f99d51fd557e95",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/check-publication-guards.py",
+      "candidate_sha256": "20b217bbedcbda09ae8ceb264a1245cdce2594fbda7e256566876782e3693726"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/verify-result.py",
+      "source_sha256": "c2d855b03a8cc1d07a1d78a0fb90eaa76eafa3da3ad43e0c8986e78dc2fde893",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/verify-result.py",
+      "candidate_sha256": "3c414b0b9b884b2ba9fa6ae2294d4ca12e6145384901d098bf30e9313ce5ade7"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/check-final-verifier.py",
+      "source_sha256": "bc6498b3b5bdfa5871bd622fb65a2a72f0aedeed30550633b8ec77a94954fa21",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/check-final-verifier.py",
+      "candidate_sha256": "7385782fb4395c7809350bf0b8b034bc056cbb090b176f476b3e230a534e494a"
+    },
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/test-publication-preparation.py",
+      "source_sha256": "a8d95af35e3fc659a1a9c4b4991d68047268fafc9922cfe8e3a779bd2d7a4e59",
+      "candidate": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/test-publication-preparation.py",
+      "candidate_sha256": "a8d95af35e3fc659a1a9c4b4991d68047268fafc9922cfe8e3a779bd2d7a4e59"
+    }
+  ],
+  "normal_binary_binding_only": true,
+  "numerical_and_workload_source_changed": false
+}

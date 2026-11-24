@@ -1,0 +1,3 @@
+/* SPDX-License-Identifier: MIT */
+#define LIE_HCD_CONTROL_SYMBOL "@control_symbol@"
+#define LIE_HCD_CANDIDATE_SYMBOL "@candidate_symbol@"

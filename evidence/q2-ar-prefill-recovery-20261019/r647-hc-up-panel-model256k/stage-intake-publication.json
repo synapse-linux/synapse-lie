@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "no_new_GPU_work": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-STAGES.md",
+  "report_sha256": "a63e95165b4a10e62f50031706eceae11c23ffcc2d518ca2f7133ff629d9fc4a",
+  "source_sha256": "f8038fda56682965d3e562e27675f260fb9d225789da02b2f1bcb8da421f9c2f",
+  "input_sha256": "f38d731594c9d599cc91d489411cabf6029e5189cd6707d2984c5f6db99de23f",
+  "reached_names": 57,
+  "unclassified_ns": 0,
+  "HC_panel_target_share_percent": 5.7613530583687815,
+  "full_scope_verification_pending": false,
+  "unprofiled_throughput_assessed": false,
+  "bandwidth_ceiling_claimed": false,
+  "variant_admitted": false,
+  "normal_default_changed": false
+}

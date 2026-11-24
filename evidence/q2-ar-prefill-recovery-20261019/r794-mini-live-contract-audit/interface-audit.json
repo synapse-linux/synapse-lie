@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Source/configuration contract audit, not captured HTTP/physical-token/model-state proof",
+  "original_Mini_Harbor_sources_unchanged": true,
+  "original_sources_verified": 6,
+  "original_agent_defaults": {
+    "temperature": null,
+    "parser_name": "json",
+    "llm_call_kwargs": null,
+    "collect_rollout_details": false,
+    "store_all_messages": false,
+    "use_responses_api": false
+  },
+  "explicit_sampling_controls_in_task_config": false,
+  "explicit_response_format_in_configured_original_call": false,
+  "original_agent_expects_JSON_from_text": true,
+  "original_primary_and_summary_calls_checked": 2,
+  "LIE_default_temperature": 0.0,
+  "pinned_Gufo_sampling_config_default_temperature": 0.0,
+  "greedy_default_difference_from_pinned_Gufo_proven": false,
+  "original_chat_source_appends_each_user_and_assistant_turn": true,
+  "exact_current_LIE_sources_equal_retained_R757": [
+    "src/chat.c",
+    "src/sampling.c",
+    "adapters/gufo.cpp",
+    "adapters/gufo_tool_constraints.hpp"
+  ],
+  "complete_live_HTTP_request_or_physical_ID_capture_enabled": false,
+  "source_evidence_does_not_prove_actual_device_cache_or_MTP_state_correct": true,
+  "source_sha256": {
+    "mini/terminal_bench.py": "97e9aee2acd21e5b69f2641dfe96938be497b3a00262d3abf28f4f2ead9c4cc6",
+    "harbor/llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "harbor/llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+    "harbor/environments/docker/docker.py": "8afcb733fac3ff9d0df0d7e4c6c0583a59ae6c0df0be196094157af36c8ee22d",
+    "harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "harbor/agents/terminus_2/tmux_session.py": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+    "src/chat.c": "71b6db145461fbbf45c27fc5238f9b164c0c11b676014b312624cad46ca9236a",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+    "adapters/gufo_tool_constraints.hpp": "5998c3784920937bcda87f72a333f29712aec72c7973ee22d2766b7561b67d16",
+    "official-pinned-Gufo/src/core/sampling.hpp": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027"
+  },
+  "original_config_sha256": "ff161d2c83919de2deb787185fa880b53c75d73cdb8ae13f9576545ca9395838",
+  "no_runtime_or_test_harness_change": true,
+  "new_GPU_work": false,
+  "causal_attribution_proven": false,
+  "next_evidence": "After existing original Mini retirement, retain full private HTTP/prompt/output-ID witnesses in a separately frozen matched AR/MTP and cache-reuse diagnostic. Do not infer missing original physical IDs from normalized trajectory text.",
+  "future_grant": false
+}

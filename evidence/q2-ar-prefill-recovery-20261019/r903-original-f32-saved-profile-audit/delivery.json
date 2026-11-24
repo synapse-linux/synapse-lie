@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "saved_profile_only": true,
+  "source_sha256": {
+    "include/lie/qwen_f32_projection.h": "b1e7c5020193fda5b7ffe7c8378f9d37b05301e2b5d0309749f021040bed5fa6",
+    "include/lie/hip_qwen_f32_projection.h": "9e1bdf01c62680583ab96b26f7d3c215d8de715f8fa4b64be409ed5277d675c8",
+    "kernels/hip/qwen_flash/f32_projection.hip": "d0ce847b2edd09e9c7a7888e6e3529d947530da9be325f97bdd497fadbc7ec74",
+    "kernels/hip/qwen_flash/matrix_runtime.cpp": "3cf5359c8bbd4dea3e35fd0f4ea942dfd974e0881001cac678a88dc3c5c69ca5",
+    "tests/test_qwen_f32_projection.c": "b9758c869f954901a496674aced3cd04432006c61e16cf9767efc8ab67bf95af",
+    "cmake/qwen-matrix.cmake": "302686de6df861715503b48fa87b1b9ae8b86b17fad58eb284a3d3c79c72c233",
+    "CMakeLists.txt": "c3a9f8e3ea7004612e88ccb48feb38e77119df6b3845c6a9938c60a2bf69e7ae"
+  },
+  "analysis_source_sha256": "716560c1eafdc80d079fb15526ae83bd0f73727ff47db182de73f6cc6c181c93",
+  "attribution_sha256": "3d113630cc4aca2f1e164a442332b5213acbd0f1dd9053ad21e1e0be9bbbde0b",
+  "C17_and_CXX20_header_controls_passed": true,
+  "ASan_UBSan_LSan_same_binary_untraced_passed": true,
+  "initial_LSan_ptrace_failure_preserved": true,
+  "sanitized_binary_sha256": "1c6c5ee6402b2314eb9fbe7155a6bba5410a16672f4a9e2a9fc24900db1fa171",
+  "actual_model_caller": "lie_matrix_runtime_execute -> matrix_runtime.cpp execute -> qualification-only F32 tiled entry at rows2048/K2560/M96 or513 on gfx1151",
+  "compiled_GPU_kernel": false,
+  "actual_candidate_GPU_launch": false,
+  "numerical_GPU_qualified": false,
+  "candidate_speed_measured": false,
+  "normal_default_changed": false,
+  "new_GPU_run": false,
+  "future_grant": false
+}

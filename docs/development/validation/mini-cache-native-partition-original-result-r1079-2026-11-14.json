@@ -1,0 +1,224 @@
+{
+  "schema": "synapse-lie.original-weight-native-partition-cache-qualification.v1",
+  "date": "2026-11-14",
+  "classification": "DERIVED-ORIGINAL-WEIGHT-CACHE-QUALIFICATION-NOT-MINI-SCORE",
+  "run_label": "halo-q2-cache-native-partition-20261114-r1079",
+  "plan_sha256": "a80b2c2a0428e51aeb22b7699cc8c9b80326bf3a07c300b7308816508def59e4",
+  "source_commit": "da5e994d0637efe31de5d818877433552f1c9abd",
+  "candidate_binary_sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+  "control_binary_sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+  "original_weights_unchanged": true,
+  "numerical_archives_unchanged": true,
+  "context_tokens": 262144,
+  "chunk_tokens": 2048,
+  "KV_precision": "F16",
+  "RAM_cache": "automatic",
+  "resident_session_cache": false,
+  "SSD_enabled": false,
+  "max_output_tokens_per_call": 8,
+  "original_private_physical_inputs_identical_to_R1073": true,
+  "derived_calls": 32,
+  "masked_checks": 4,
+  "original_task_attempts": 0,
+  "original_harness_changed": false,
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "role": "preflight"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "workload"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "review"
+    }
+  ],
+  "local_review_replay_identical": true,
+  "compared_initial_rows": 24,
+  "bit_identical_initial_rows": 24,
+  "equal_output_streams": 24,
+  "compared_by_mode_role": [
+    {
+      "mode": "AR",
+      "role": "control",
+      "compared_initial_rows": 6,
+      "bit_identical_initial_rows": 6,
+      "equal_output_streams": 6
+    },
+    {
+      "mode": "AR",
+      "role": "candidate",
+      "compared_initial_rows": 6,
+      "bit_identical_initial_rows": 6,
+      "equal_output_streams": 6
+    },
+    {
+      "mode": "MTP",
+      "role": "control",
+      "compared_initial_rows": 6,
+      "bit_identical_initial_rows": 6,
+      "equal_output_streams": 6
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate",
+      "compared_initial_rows": 6,
+      "bit_identical_initial_rows": 6,
+      "equal_output_streams": 6
+    }
+  ],
+  "cache_checks": [
+    {
+      "mode": "AR",
+      "case": "short-unaligned",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 0,
+      "actual_cached_tokens": 0,
+      "passed": true
+    },
+    {
+      "mode": "AR",
+      "case": "above-cold-limit",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 30720,
+      "actual_cached_tokens": 30720,
+      "passed": true
+    },
+    {
+      "mode": "AR",
+      "case": "short-unaligned",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 4650,
+      "actual_cached_tokens": 4650,
+      "passed": true
+    },
+    {
+      "mode": "AR",
+      "case": "above-cold-limit",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 34600,
+      "actual_cached_tokens": 34600,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "short-unaligned",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 0,
+      "actual_cached_tokens": 0,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "above-cold-limit",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 30720,
+      "actual_cached_tokens": 30720,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "short-unaligned",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 4650,
+      "actual_cached_tokens": 4650,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "above-cold-limit",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 34600,
+      "actual_cached_tokens": 34600,
+      "passed": true
+    }
+  ],
+  "original_weight_cache_contract_passed": true,
+  "long_changed_tail_diagnostic_latency": [
+    {
+      "mode": "AR",
+      "physical_prompt_tokens": 34600,
+      "control_cached_tokens": 4096,
+      "candidate_cached_tokens": 30720,
+      "control_executed_prefill_tokens": 30504,
+      "candidate_executed_prefill_tokens": 3880,
+      "control_prefill_calls": 15,
+      "candidate_prefill_calls": 2,
+      "control_wall_seconds_with_capture": 23.606239791988628,
+      "candidate_wall_seconds_with_capture": 3.780098382005235
+    },
+    {
+      "mode": "MTP",
+      "physical_prompt_tokens": 34600,
+      "control_cached_tokens": 4096,
+      "candidate_cached_tokens": 30720,
+      "control_executed_prefill_tokens": 30504,
+      "candidate_executed_prefill_tokens": 3880,
+      "control_prefill_calls": 15,
+      "candidate_prefill_calls": 2,
+      "control_wall_seconds_with_capture": 24.927916045999154,
+      "candidate_wall_seconds_with_capture": 3.7943966150050983
+    }
+  ],
+  "short_changed_tail": "No valid aligned checkpoint: both control/candidate miss and execute the same three prefill chunks.",
+  "exact_repeat": "Both AR/MTP candidates restore all 4650/34600 input tokens with zero executed prefill.",
+  "limits": [
+    "Eight-token fixed-seed derived requests do not qualify Mini task quality.",
+    "Single-order wall times include diagnostic capture; they are not canonical kernel PP/TG or a statistically paired benchmark.",
+    "Native/KVC SSD correctness is HOST-qualified; this actual-weight diagnostic uses automatic RAM only.",
+    "Earlier real empty finals and malformed replies remain unresolved generation anomalies."
+  ],
+  "artifact_hashes_verified": 288,
+  "collected_bytes": 394482624,
+  "all_six_raw_traces_collected": true,
+  "strong_sha256": "362f426fc6ed81d07f7f7a65d9c9e274d9d696f509f6c96cba8f3dcbf2d4d9f1",
+  "strong_passed": true,
+  "release_sha256": "40a068ea7464c82e7d6aa16cf422f449a6b9aa8c5f8ba1b7531b050fd84ed3b0",
+  "released_at": "2026-11-14T12:46:44.343174+00:00",
+  "native_external_actual_exit_code": 1,
+  "native_port_bind_free": {
+    "19880": false,
+    "8000": false
+  },
+  "later_unchanged_external_actual_exit_code": 0,
+  "reconciled_port_bind_free": {
+    "19880": true,
+    "8000": true
+  },
+  "original_false_receipt_preserved": true,
+  "owned_keeper_retired": true,
+  "no_current_GPU_job_claim_scope": "Only this owned scope; later admission always rechecks live state.",
+  "retained_operational_failures": [
+    "Original observer refused the native failed port check.",
+    "One read-only SSH diagnosis timed out with actual exit255; the later complete collection succeeds.",
+    "Separate post-freeze HOST collector corrects the stale R1073 label guard; no GPU plan or workload changed."
+  ],
+  "policy_or_production_deployment": false,
+  "quality_fix_proven": false,
+  "stable_anomaly_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-cache-native-partition-original-20261114-r1079/record-final.py": "10679e080923d699be0b4dff580253effdec5eaef40e545af8fd05b8dc917b3e",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/window-plan.json": "a80b2c2a0428e51aeb22b7699cc8c9b80326bf3a07c300b7308816508def59e4",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/launch-window.py": "32d535baa43a5b41eac4c7ad73e5f1e4c275c3b6eeb8a95e95cc7ee8b0efa914",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/HOST-controls-actual-exits.json": "4bc54d0d148d840b9e58dce85b773ffa3921252895bd0d8d68bd96b9e21f5ea8",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/HOST-controls-thermal/result.json": "3aaf16ceb91790c598f156eba9e7e1613e3a13110bb5e562e21667c2b3d252ee",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collection-verification.json": "bec2e606f2d203cf1e9ca6da037e591922e993fc8149e61b61eec5108215f88e",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/closed-replay-thermal/result.json": "c872989267ebbd1073dae8662b3295571348bd3cface5e6b69b785f7ed097f9c",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/reconciled-collection-thermal/result.json": "121673048da6bc4c409db194d7d6c5063eb6ec4518679ad4d3510a00b6732568",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/reconciled-collection-qualification.json": "efa23c38cbd693d823390c32fdc83d198585f71adb3880b818b8402e5956ebfe",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collect-reconciled.py": "de9d5f6f3b82fcaa5c8d9ce676b4871602a84dacdd457073c6c6cbfefc1fbb11",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/collection-manifest.json": "d778315d40947c421fc31b4102d89250fdbe5d69df3d8f1ddeb4f69973b62109",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/independent-review.json": "bdb544cee36ec483b50200f415e4477a076e62ba3a5909d7a825e211bb627d18",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/strong-closure.json": "362f426fc6ed81d07f7f7a65d9c9e274d9d696f509f6c96cba8f3dcbf2d4d9f1",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/release.json": "40a068ea7464c82e7d6aa16cf422f449a6b9aa8c5f8ba1b7531b050fd84ed3b0",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/external-check.json": "f16a5a596a8e4fff74fda28cfd125e038878d6e5498eceeada379a5110daacac",
+    "evidence/mini-cache-native-partition-original-20261114-r1079/collected-20261114T124838505848Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "include_root": "/opt/rocm/include",
+  "resolved_include_root": "/opt/rocm/include",
+  "bytes": 2088565,
+  "unresolved_external_includes": [
+    "__clang_cuda_complex_builtins.h",
+    "__clang_cuda_math_forward_declares.h",
+    "algorithm",
+    "array",
+    "assert.h",
+    "channel_descriptor.h",
+    "climits",
+    "cmath",
+    "cstddef",
+    "cstdint",
+    "cstdlib",
+    "cuda.h",
+    "cuda_fp16.h",
+    "cuda_profiler_api.h",
+    "cuda_runtime.h",
+    "cuda_runtime_api.h",
+    "driver_types.h",
+    "emmintrin.h",
+    "functional",
+    "immintrin.h",
+    "include/cuda_wrappers/algorithm",
+    "include/cuda_wrappers/complex",
+    "include/cuda_wrappers/new",
+    "iosfwd",
+    "limits",
+    "limits.h",
+    "math.h",
+    "mmintrin.h",
+    "sstream",
+    "stdbool.h",
+    "stddef.h",
+    "stdint.h",
+    "stdio.h",
+    "stdlib.h",
+    "string",
+    "string.h",
+    "tuple",
+    "type_traits",
+    "utility",
+    "vector_types.h",
+    "xmmintrin.h"
+  ],
+  "remote_compile": false,
+  "GPU_API_calls": false,
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "passed": true,
+  "files": {
+    "hip/hip_runtime.h": {
+      "sha256": "a7fbe286f7cdf9d1deced6fb6d663b48950315fc32caec96435bf78599c3bafa",
+      "bytes": 2869
+    },
+    "hsa/hsa_ven_amd_loader.h": {
+      "sha256": "73a7313c0cc0a31eeee886c5cc491065f0ae465f8aaf7f56858dbfc36dd7d51e",
+      "bytes": 26146
+    },
+    "hip/hip_version.h": {
+      "sha256": "cf13e086cb5e547700c7b44270db89257fc03fda1eff1427451d04571937079e",
+      "bytes": 405
+    },
+    "hip/hip_common.h": {
+      "sha256": "41e51ddfbaf16220dde027e9e0e23c3ba4f019e1b5182df848e23ff5baa06545",
+      "bytes": 3430
+    },
+    "hip/amd_detail/amd_hip_runtime.h": {
+      "sha256": "e51a973fd5dd9e07300cb7c5a51fbd2059531abc33f67a45d7fe7cdef79552c8",
+      "bytes": 14276
+    },
+    "hip/nvidia_detail/nvidia_hip_runtime.h": {
+      "sha256": "b0dd6ca1d46a8c4b750fe140b85fdc975ae7112c6936356008893fa32787106f",
+      "bytes": 4753
+    },
+    "hip/hip_runtime_api.h": {
+      "sha256": "e8e8e91ffde4c13f81b41901d63f20618b4e4b82b67a626507005fc72810493e",
+      "bytes": 447872
+    },
+    "hip/library_types.h": {
+      "sha256": "d9a86ad289e11419696f78917fb96879de2fa9963c27fbd2d41416a9ff327f11",
+      "bytes": 2433
+    },
+    "hip/hip_vector_types.h": {
+      "sha256": "c1585f3ee359e3036cab65ff7d65eb2e0582b7a4325ee86400614c3b92ba2041",
+      "bytes": 1631
+    },
+    "hsa/hsa.h": {
+      "sha256": "51ea864cc3e83a9ce824c294dd98a5724eeec87b76fafded1a01d406206ce0f5",
+      "bytes": 191551
+    },
+    "hip/amd_detail/amd_hip_common.h": {
+      "sha256": "b2731a9c4084dc96c297b618295dd5c9474b4ce7accd3f7352dd82b4d94b42d1",
+      "bytes": 1371
+    },
+    "hip/amd_detail/amd_hip_atomic.h": {
+      "sha256": "6f3d55c6fda28ce63614e0cb43a70318a573f2b40078b6e0cef481e627685f0c",
+      "bytes": 29043
+    },
+    "hip/amd_detail/amd_device_functions.h": {
+      "sha256": "4c49dd5f468aa2c8e8a3bd27570326d5fb90654be73d27a3572b5fe067e3167d",
+      "bytes": 31924
+    },
+    "hip/amd_detail/amd_surface_functions.h": {
+      "sha256": "f46860972886f789c31f40a24e6a0aedd8026c19df3ed8e4ea1dd0c98c3da3cc",
+      "bytes": 18608
+    },
+    "hip/amd_detail/texture_fetch_functions.h": {
+      "sha256": "c0ead499d728f9eb4fa8ee5094a9543f4f92a45c14577c3f75fc6e3ec042a655",
+      "bytes": 18998
+    },
+    "hip/amd_detail/texture_indirect_functions.h": {
+      "sha256": "256b3ee718feb9bc0eccd129e90248ee4b80b2a7f12ad864c11bce2974c7dea3",
+      "bytes": 23136
+    },
+    "hip/amd_detail/hip_ldg.h": {
+      "sha256": "2801196fd1f8cf80c3ae46a5a0c39e5b36a18837c8d95e9cebcbd64f78dbe5f5",
+      "bytes": 3652
+    },
+    "hip/amd_detail/host_defines.h": {
+      "sha256": "c3a1f5d1dce7b303205e8ea32414c8be18ce3901b39e180dac79b947f84cbfb5",
+      "bytes": 10131
+    },
+    "hip/amd_detail/amd_math_functions.h": {
+      "sha256": "58553025db2bf68b564bb8ea4071d3124126b60cde888c7b365560a2f4e7beff",
+      "bytes": 3048
+    },
+    "hip/nvidia_detail/nvidia_hip_atomics.h": {
+      "sha256": "0b0c45a9e4dce87728d532d5d9b207f024c9b5250e8bb23df682908859c06464",
+      "bytes": 2428
+    },
+    "hip/nvidia_detail/nvidia_hip_unsafe_atomics.h": {
+      "sha256": "795bfb166c73aff973a760e54e45993c7fd1bc0a1482f37f0e11539c605adf78",
+      "bytes": 3305
+    },
+    "hip/linker_types.h": {
+      "sha256": "057aba5652e78984c2cf2a42cf4c96b9acb6b9c673ab135e93ba27965a627d7b",
+      "bytes": 6691
+    },
+    "hip/driver_types.h": {
+      "sha256": "d1f9df2221456c157e8dc0d8d154606276a74c32bed1ff1c74d849e1c713204f",
+      "bytes": 31339
+    },
+    "hip/texture_types.h": {
+      "sha256": "f25c81c6f2ad63540551128dd692b6ca7811bc0c12d981a0ad20ce1fa1e04d2c",
+      "bytes": 6499
+    },
+    "hip/surface_types.h": {
+      "sha256": "e5eddc787fc90638713bc7341e22d2ee23011051962b50dc8c33900a2c6c9f15",
+      "bytes": 1953
+    },
+    "hip/nvidia_detail/nvidia_hip_runtime_api.h": {
+      "sha256": "379956fd32855139a1d437dc8256d1ac2606e03ce21809356d2691b6643fb919",
+      "bytes": 233648
+    },
+    "hip/amd_detail/amd_hip_runtime_pt_api.h": {
+      "sha256": "be840fd08265680bcf8fc62c3c6293479e24c7cbf617b46b01a6c7ee536dd63c",
+      "bytes": 10359
+    },
+    "hip/amd_detail/hip_prof_str.h": {
+      "sha256": "a0f88442816f520e48c95944f4b3eb568ff6bf57416002e417bd35998b9aabdb",
+      "bytes": 746317
+    },
+    "hip/amd_detail/amd_hip_vector_types.h": {
+      "sha256": "611f2ea3338a9911e36527dff422dfa5829b6bcce685888bf18f0d9d8284a156",
+      "bytes": 56477
+    },
+    "hip/amd_detail/amd_hip_unsafe_atomics.h": {
+      "sha256": "b5eaaa01260176b641e9c8c25a0a8fc9527318dcd11cc4754e0bd1482ddedd97",
+      "bytes": 25567
+    },
+    "hip/amd_detail/device_library_decls.h": {
+      "sha256": "fc828035bf5b378e8c894e2db13f996375634f749142a2fde63833d729e4868e",
+      "bytes": 7396
+    },
+    "hip/amd_detail/hip_assert.h": {
+      "sha256": "199906029b4ad199320d738419dbb4d32b37a5a3619e7ab2e3c3942cbb15caaa",
+      "bytes": 4360
+    },
+    "hip/amd_detail/math_fwd.h": {
+      "sha256": "1a059224f23fa9619f779d283c8864f799598877648eba5691347b75dc29101e",
+      "bytes": 17219
+    },
+    "hip/amd_detail/amd_warp_functions.h": {
+      "sha256": "578b29546a032ec8ccf740d89fcfa300e66c8bf8c4e41591e9505e2b316d5c37",
+      "bytes": 22066
+    },
+    "hip/amd_detail/amd_warp_sync_functions.h": {
+      "sha256": "119571e114342f7ea237f25604e8c08ceca821b1200149964ef7ce5e3f8c4a21",
+      "bytes": 30172
+    },
+    "hip/amd_detail/ockl_image.h": {
+      "sha256": "cb313c619a66a56244b3e669380184b436039b7804a58d368595477294497f67",
+      "bytes": 14969
+    },
+    "hip/hip_texture_types.h": {
+      "sha256": "02192f8c6e1c0e37ff6452e0e52b124df0675c6eb5e0f04ad5754f6bb8ab65b9",
+      "bytes": 1237
+    },
+    "hip/amd_detail/hip_fp16_math_fwd.h": {
+      "sha256": "e6ed59fc1599959e7d8d83af5db5ac82c3d63bd91018f1f48cd9622b9471b40a",
+      "bytes": 4923
+    },
+    "hip/channel_descriptor.h": {
+      "sha256": "d6d585e084c20182969dda448a0179a70154c249982249da5bf7df8b824ef162",
+      "bytes": 1774
+    },
+    "hip/hip_deprecated.h": {
+      "sha256": "9334c9333f6e28a3c385b62b29d003d69ed798c3f3a6bf94ca4d6f3b7ed9b33d",
+      "bytes": 7758
+    },
+    "hip/amd_detail/amd_hip_gl_interop.h": {
+      "sha256": "dd15dc65a1bf322e37b9f8f5930d53963907af36b93073b1215e2ae299300587",
+      "bytes": 3990
+    },
+    "hip/amd_detail/amd_channel_descriptor.h": {
+      "sha256": "bed3e191b56c5444d398db006f17bd66b030d31d2e7a1ca69b5e044d86b1287e",
+      "bytes": 11574
+    },
+    "hip/nvidia_detail/nvidia_channel_descriptor.h": {
+      "sha256": "5ec26f17287c30a3dbe6b71038ac70240fb7d2c8b163181bb5e233564321254f",
+      "bytes": 1267
+    }
+  },
+  "dependency_installation": false
+}

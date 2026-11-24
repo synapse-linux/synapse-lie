@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "integer_ns_rates_and_orders_independently_verified": true,
+  "actual_selector_all8_cases_verified": true,
+  "actual_target_calls_and_all768_samples_verified": true,
+  "all_frozen_sources_and_artifacts_rehashed": true,
+  "normal_R654_unchanged": true,
+  "signed_ledger_closure_residual_ns": 0,
+  "no_fitted_selector": true,
+  "no_arbitrary_gain_floor": true,
+  "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+  "result_sha256": "19b313b5d17533428df905d7b4a2de8dcac30c2ed1f71d566ecfdbf95f23924f",
+  "report_sha256": "1e21e0bb45a6bfafdbefcd1290ef450b3a33316ef5d0aa6869427f1308fe486c",
+  "future_grant": false
+}

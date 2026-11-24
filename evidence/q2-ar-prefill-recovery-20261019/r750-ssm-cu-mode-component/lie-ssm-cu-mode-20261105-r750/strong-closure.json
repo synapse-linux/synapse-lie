@@ -1,0 +1,77 @@
+{
+  "artifact_hashes": {
+    "admission.json": "26c287d2aa005ac1f5392583be16208b6a0a3c49b30747f29faade2e6e5f4b79",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "179770f8389942e0ede61b7b287dfaf22009c3387e4f47d6cd075bb6da9fb9a3",
+    "case-0-numerical.usage.json": "c25eab6535a6394f70549a602eafabbcd104b24c97b061fecc1695b813929849",
+    "core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "expected-candidate.hsaco": "f37d83fbfb66793494b7bc57e2ec96596ebd8edaff08b3e333b87d869fdf5b92",
+    "expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "fixture-numerical": "c5a6bbfe85835063fc46925ecd4b9c1b637e44abbb299976b0741c77523f0905",
+    "fixture-numerical-preflight.log": "f9081b678c4638081a662cd3027bcbea77b6a42bdbb3bfa1e6e14123fa12ba05",
+    "independent-review.json": "514b35035369a5cfda78f956043d490654927e7f365974410125ac134d556b38",
+    "independent-review.log": "4e3df2297872cec0d543d84df2854aeeee58aa6d69602ba8650e4f88519cb5bd",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "e4e64ccf91a5803400e898741c0191bc58fb5659db7b6bde676746678529a61e",
+    "independent-review.usage.json": "b0cf32e499a4ffd45c39415401f0b2d7053b3a74df8a2938f34994c3af9d4c43",
+    "numerical/arrays.bin.gz": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+    "numerical/arrays.bin.gz.witness.jsonl": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+    "numerical/expected-candidate.hsaco": "f37d83fbfb66793494b7bc57e2ec96596ebd8edaff08b3e333b87d869fdf5b92",
+    "numerical/expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "41d5243414f1da41fb8e29c76c2ea68b2b218cb13b635d7fc578e931bb6c53fc",
+    "numerical/loaded-candidate-storage.hsaco": "f37d83fbfb66793494b7bc57e2ec96596ebd8edaff08b3e333b87d869fdf5b92",
+    "numerical/loaded-codeobjects.json": "34ef29fb75e9b3aff180ea699e64bf9cdf8b70228e4d30cfee805e12d5eda64d",
+    "numerical/loaded-parent-storage.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "numerical/plan.json": "e7e2308d531ff7da80751c7f573748acafac43356999fdcd2d8d6084d0822ec0",
+    "plan.json": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279",
+    "review-ssm-cu-mode.py": "75552d906428cc658e6de4a99ef93539b1339d2369693bfd88753120989077b1",
+    "review-ssm-register-b.py": "e9aed08ac5e9e82cb7ee4d58409cfefc56fe86f218d5dec77a0be7f95e3c77e0",
+    "review-ssm-wave16.py": "3186ec343bec943ddd45fed88221dd62046b78b931bebcb28db78ac505178350",
+    "review.py": "2801603fbeeadb578d2c063656c8b75883c894408a46ee0cf5a71b35ce1bc5d7"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('independent reviewer exited 1')",
+  "future_grant": false,
+  "independent_review_exit_code": 1,
+  "label": "lie-ssm-cu-mode-20261105-r750",
+  "owned_identities": [
+    {
+      "pid": 262535,
+      "process_group": 262535,
+      "start_ticks": 130840499
+    },
+    {
+      "pid": 262544,
+      "process_group": 262544,
+      "start_ticks": 130841605
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279",
+  "scans": [
+    {
+      "groups": {
+        "262535": [],
+        "262544": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "262535": [],
+        "262544": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T19:34:07.889731+00:00"
+}

@@ -1,0 +1,14 @@
+E........
+======================================================================
+ERROR: test_actual_CLI_requires_and_emits_matching_header (__main__.Composition.test_actual_CLI_requires_and_emits_matching_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-generic-cu-model-compose.py", line 94, in test_actual_CLI_requires_and_emits_matching_header
+    self.assertEqual(proof['ordinary_AR_semantics_forwarded_to'],
+                     ^^^^^
+NameError: name 'proof' is not defined
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.060s
+
+FAILED (errors=1)

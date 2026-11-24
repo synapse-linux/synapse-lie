@@ -1,0 +1,70 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "audit_source_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "periodicity_source_sha256": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+  "observer_source_sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3",
+  "sent_source_sha256": "d97019104d9b99d7bb654f04af2e284a115d357617c5d4a6705e166dd37b6059",
+  "stdout": "{\"observed_at\": \"2026-11-08T10:42:33.639030+00:00\", \"label\": \"halo-q2-mini-nothink-mtp-20261108-r893\", \"plan_sha256\": \"201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741\", \"task\": \"sqlite-with-gcov\", \"keeper\": {\"pid\": 1927567, \"start_ticks\": 151891043, \"group\": 1927567}, \"server\": {\"pid\": 1927572, \"start_ticks\": 151891063, \"group\": 1927571}, \"original_session_state\": \"RUNNER-10\", \"admission_sha256\": \"f44e14d77a0adb9b2e60e0fdfbdb585728699a2d3581022e5e90f40254232942\", \"session_snapshot_sha256\": \"639670bee971d057ac38a8d9b40172fa463bd20c4d5feb0711e01777ef793d72\", \"new_task\": false, \"new_model_request\": false, \"GPU_work_started\": false, \"original_harness_modified\": false, \"future_grant\": false, \"state\": \"NATIVE_TRAJECTORY_NOT_YET_PUBLISHED\", \"task_before_sha256\": \"6efd9d82992172edf217d1bd745f75f01221b8547b6e68d588f44c0b5efc00b9\", \"telemetry_snapshot_sha256\": \"10c3be3367a90f0afced6df6e4fdb7c8d4a24380bcf7258be5bcfd9ad778a86d\", \"telemetry_not_a_task_verdict\": true, \"task_counter_deltas\": {\"scheduler\": {\"completed\": 0, \"cancelled\": 0, \"failed\": 0, \"output_validation_errors\": 0, \"reasoning_tokens\": 0}, \"token_loops\": {\"episodes\": 0, \"detected_jobs\": 0, \"stopped_jobs\": 0, \"reasoning_episodes\": 0, \"answer_episodes\": 0}, \"completions\": {\"retired_jobs\": 0, \"empty_open\": 0, \"empty_closed\": 0, \"empty_no_reasoning\": 0, \"whitespace_only\": 0}}, \"active_original_runner\": {\"pid\": 2292491, \"start_ticks\": 153571030, \"group\": 1927571}, \"original_task_index\": 9, \"end_session_snapshot_sha256\": \"639670bee971d057ac38a8d9b40172fa463bd20c4d5feb0711e01777ef793d72\", \"native_result_file_present\": false, \"task_verdict_inferred\": false}\n",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T10:42:33.639030+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261108-r893",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "sqlite-with-gcov",
+    "keeper": {
+      "pid": 1927567,
+      "start_ticks": 151891043,
+      "group": 1927567
+    },
+    "server": {
+      "pid": 1927572,
+      "start_ticks": 151891063,
+      "group": 1927571
+    },
+    "original_session_state": "RUNNER-10",
+    "admission_sha256": "f44e14d77a0adb9b2e60e0fdfbdb585728699a2d3581022e5e90f40254232942",
+    "session_snapshot_sha256": "639670bee971d057ac38a8d9b40172fa463bd20c4d5feb0711e01777ef793d72",
+    "new_task": false,
+    "new_model_request": false,
+    "GPU_work_started": false,
+    "original_harness_modified": false,
+    "future_grant": false,
+    "state": "NATIVE_TRAJECTORY_NOT_YET_PUBLISHED",
+    "task_before_sha256": "6efd9d82992172edf217d1bd745f75f01221b8547b6e68d588f44c0b5efc00b9",
+    "telemetry_snapshot_sha256": "10c3be3367a90f0afced6df6e4fdb7c8d4a24380bcf7258be5bcfd9ad778a86d",
+    "telemetry_not_a_task_verdict": true,
+    "task_counter_deltas": {
+      "scheduler": {
+        "completed": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0,
+        "reasoning_tokens": 0
+      },
+      "token_loops": {
+        "episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      },
+      "completions": {
+        "retired_jobs": 0,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "whitespace_only": 0
+      }
+    },
+    "active_original_runner": {
+      "pid": 2292491,
+      "start_ticks": 153571030,
+      "group": 1927571
+    },
+    "original_task_index": 9,
+    "end_session_snapshot_sha256": "639670bee971d057ac38a8d9b40172fa463bd20c4d5feb0711e01777ef793d72",
+    "native_result_file_present": false,
+    "task_verdict_inferred": false
+  }
+}

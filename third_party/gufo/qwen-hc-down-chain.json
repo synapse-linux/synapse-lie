@@ -1,0 +1,191 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "inherited_sources": [
+    {
+      "source": "Aristo94/GSQHalo.cpp",
+      "pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+      "file": "ggml/src/ggml-cuda/mmb.cu",
+      "boundary": "Existing owned HC-down fragment loaders and twoK16chains; ggml MIT notice retained in hc_down_f16.hip"
+    },
+    {
+      "source": "gufo-org/gufo",
+      "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "boundary": "Existing SiluF/activation/narrow helpers, provenance in scalar.hpp and activations.hip"
+    }
+  ],
+  "local_parent_commit": "8265c1f83",
+  "adaptation": "First-party producer epilogue fuses original matrix finalFP32sum,scale0.25/SiLU,FP32publication andRNhalf. Two explicit register boundaries preserve both prior materialization rounds. Shared numerical body avoids duplicated matrix implementation.",
+  "candidate_files": [
+    "kernels/hip/qwen_flash/hc_down_f16.hip",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+    "src/models/qwen_hc.c",
+    "adapters/gufo-state/qwen-hc-down-chain-candidate-edits.json",
+    "adapters/gufo-state/qwen-hc-down-chain-owned-edits.json"
+  ],
+  "current_caller": "Normal shared benchmark/server ForwardBody attention/FFN -> HcMixPrepared -> C17 ordinary-prefill shape/type/staging/session gate -> qualified fused enqueue and distinct C17 matrix observer route. Native decode, MTP, other shapes and targets retained.",
+  "default_enabled": true,
+  "arithmetic_contract": "Exact parent final activatedF32 and half outputs; no weight/precision/state change",
+  "parent_GPU_functions_identical": 8,
+  "component_timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 33.6245842,
+        "fused_ms": 32.6125679
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 33.8742142,
+        "fused_ms": 33.6127052
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.4705582,
+        "fused_ms": 33.980896
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.1369286,
+        "fused_ms": 33.8390541
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.5792389,
+        "fused_ms": 33.4399872
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.0821266,
+        "fused_ms": 33.4961891
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.6511574,
+        "fused_ms": 33.7132187
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.3367653,
+        "fused_ms": 33.5852242
+      },
+      {
+        "timing_round": 8,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7548752,
+        "fused_ms": 33.6807404
+      },
+      {
+        "timing_round": 9,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.5445213,
+        "fused_ms": 34.3011665
+      },
+      {
+        "timing_round": 10,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7065163,
+        "fused_ms": 33.7881355
+      },
+      {
+        "timing_round": 11,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.1187668,
+        "fused_ms": 34.3405228
+      },
+      {
+        "timing_round": 12,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7538376,
+        "fused_ms": 33.6477051
+      },
+      {
+        "timing_round": 13,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.3488045,
+        "fused_ms": 33.9757347
+      }
+    ],
+    "parent_ms_per_call": 0.7178543345486111,
+    "fused_ms_per_call": 0.7044940526041666,
+    "latency_delta_percent": -1.8611410841233522,
+    "improving_pairs": 11,
+    "measured_pairs": 12,
+    "model_throughput_claim": false
+  },
+  "qualification": "docs/development/validation/qwen-hc-down-chain-2026-10-21.json",
+  "runtime_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "runtime_overlay_provenance": "Exact recorded recipe over independent pinned source; original provider unmodified. Model code uses original PrepareHalfInput/cache helpers,borrowed outputs and downstream consumers.",
+  "actual_model_device_launch": {
+    "qualified": true,
+    "native_down_calls": 96,
+    "fused_down_calls": 96,
+    "removed_SiLU_calls": 96,
+    "removed_half_narrow_calls": 96,
+    "all_other_prefill_counts_unchanged": true,
+    "qualification": "docs/development/validation/qwen-hc-launch-readiness-2026-10-21.json",
+    "throughput_assessed": false
+  },
+  "normal_product_qualification": "docs/development/validation/qwen-hc-down-chain-product-2026-10-21.json",
+  "normal_product": {
+    "binary_sha256": "78e1641b8dea12973ab7049052c99235e22d2c99ec523b0e1b226ffb38d1735c",
+    "plan_sha256": "470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d",
+    "original_model_jobs": 38,
+    "artifact_hashes_verified": 116,
+    "all_1232_parent_device_functions_identical": true,
+    "private_diagnostic_environment_unset": true,
+    "shared_benchmark_server_binding": true,
+    "server_HTTP_qualification": false,
+    "MTP_optimization_paused": true,
+    "MTP_performance_assessed": false,
+    "scope": "gfx1151 originalF16 rawHC N2048/M320/K10240/fourstreams ordinary prefill only"
+  },
+  "fixed_caller_instance": {
+    "source": "kernels/hip/qwen_flash/hc_down_fixed_surface.hip",
+    "shared_body": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+    "caller_recipe": "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json",
+    "arithmetic": "Same original F16 inputs, two F32 chains, scale/SiLU, F32 and RN-half outputs; only rows2048/M320/K10240/strides/scale bind to caller constants. No new quantization or precision reduction.",
+    "component_numeric_qualification": "docs/development/validation/qwen-hc-fixed-surface-result-2026-10-27.json",
+    "matched_order_calibration": "docs/development/validation/qwen-hc-order-calibration-result-2026-10-27.json",
+    "model_entry_build_option": "LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC",
+    "normal_default_enabled": false,
+    "original_model_launch_and_throughput_qualified": false,
+    "shared_C17_gate": "lie_qwen_hc_down_chain_eligible",
+    "scope": "Private shared HcMixPrepared enqueue; same immutable ordinary-prefill flag, original span validation/native fallback, no post-enqueue retry. Bench/server share the compiled model archive."
+  }
+}

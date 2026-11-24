@@ -1,0 +1,1 @@
+{"passed": true, "GPU_work": false, "actual_current_SSM_code_bound": true, "current_SSM_ms_per_chunk": 152.45661603125, "original_storage": "Q8_0", "new_variant_implemented": false, "new_model_requests": 0}

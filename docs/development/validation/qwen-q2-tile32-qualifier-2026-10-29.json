@@ -1,0 +1,132 @@
+{
+  "schema": "synapse-lie.q2-tile32-qualifier-preparation.v1",
+  "passed": true,
+  "state": "LOCAL_COMPLETE_OPERATOR_QUALIFIER_READY_GPU_GATE_PENDING",
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_launch_verified": false,
+  "numerical_GPU_qualified": false,
+  "operator_performance_assessed": false,
+  "model_performance_assessed": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "CPU_peak_C": 95.25,
+  "local_CPU_limit_C": 98,
+  "numerical_objects_recompiled": false,
+  "original_R571_objects_unchanged": true,
+  "host_normal_and_sanitizer_CTests": 2,
+  "CPU_reader_test_groups": 5,
+  "ASan_UBSan_LSan": true,
+  "fixture": {
+    "path": "build/q2-tile32-component-r572/qualifier/lie-q2-tile32-qualify",
+    "sha256": "ed02b9bf1b366d75d81b556d26014a7f6f61c8486c50b22fb40d86a9af473e1d",
+    "bytes": 3386424
+  },
+  "linked_images": {
+    "parent": {
+      "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "expected_image_bytes": 2173616,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+      "function_bytes": 15056
+    },
+    "candidate": {
+      "expected_image_sha256": "f5c018e87e310ff319d43474dceb2a12b9f4324594c8d8d00d90562ee3e19dd7",
+      "expected_image_bytes": 91664,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi32ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "4f2fc0e438c3b9e9597163fa134d270992deb866e6015014e3447205fcfb8fd3",
+      "function_bytes": 12000
+    },
+    "carry": {
+      "expected_image_sha256": "93a131371a58fa93ada2921ed4c1835b729c6502d4a8e936e5054b569b4674f6",
+      "expected_image_bytes": 42856,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co02.hsaco"
+      ],
+      "reached_symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+      "function_sha256": "59201fb1bded9a8b53e3d04299f5d6f4dfd29e9ea5e148aeda233d6ce1809726",
+      "function_bytes": 4216
+    }
+  },
+  "map_metadata": {
+    "VGPR": 25,
+    "SGPR": 24,
+    "LDS": 0,
+    "scratch": 0,
+    "wave": 32
+  },
+  "image_role_carry": "integer-only descriptor preparation, not alternate numerical arithmetic",
+  "planned_GPU": {
+    "full_array_pairs": 48,
+    "encoded_FP64_witnesses": 1536,
+    "changed_input_graph_replays": 3,
+    "timing_pairs": 32,
+    "warmup_pairs_per_scope": 2,
+    "measured_pairs_per_scope": 6,
+    "repeats_per_arm": 8,
+    "conditioning_calls_per_arm": 2,
+    "timed_patterns": [
+      7,
+      8
+    ],
+    "scopes": [
+      "prepared",
+      "complete"
+    ],
+    "complete_scope": "GPU descriptor preparation plus candidate matrix; native uses existing native descriptor map",
+    "actual_graph_nodes": 11,
+    "actual_graph_arguments": 108,
+    "actual_graph_edges": 4,
+    "invalid_candidate_refusals": 104,
+    "invalid_GPU_map_controls": 3,
+    "array_archive_uncompressed_bytes": 6773614272
+  },
+  "runtime_fault_scope": "Invalid map payloads are tested without a consumer launch; valid-bounds captured graphs do not establish device-fault recovery",
+  "source_sha256": {
+    "tools/qualification/q2-tile32-gpu.cpp": "d5fc94dede743f144afcb3d67e1a9aa8115e806da64c563a39da406f1f3385e7",
+    "tools/qualification/q2-tile32-device-map.hip": "fc7fb4dd8c56e6b876ee2785c4b1b23ba0846ac94fda42f9e47f0ae9643fdd14",
+    "tools/qualification/q2-tile32-device-map.h": "2b0799f4401394a4ceeade17daa6981417e9af2ccb386ce82856dcd16406e0f9",
+    "tools/qualification/q2-tile32-graph.h": "64aa4013035d768dd31a7be84a4116e73eeff28f648a4073c4ae77cda72b42e4",
+    "tools/qualification/test-q2-tile32-graph.c": "6114134a8e5c4f92675c5ccd0b74f52ddacc230496215ac6ef33f3dfb9573c39",
+    "tools/qualification/q2_tile32_component/CMakeLists.txt": "5b348d34f1ea9a803ee08c89bbb67d8b652973aae1f53ed5edd38749e50a188c",
+    "tools/qualification/q2-tile32-fixture-prepare.py": "5ae6677564904428aed574cad2a1a399ca55a44dd1b58ad43ad0a0100d5a6cb8",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-q2-tile32.py": "e7b1b773b86b5bd594fb58a4afc4eb1d9f2d5700d2e674381b63375d2a9dddf2",
+    "tools/qualification/test-q2-tile32-review.py": "ae461e286b1441b92461a9278eb63a92983866f72d69cc2a184516925a7dbcff",
+    "tools/qualification/q2-tile32-map-prepare.py": "ecd34a3b4291f0915e113dd57863ab955ccc1cbdbb0f0a27c6d8cb43f7d00530",
+    "tools/qualification/q2-tile32-qualifier-publish.py": "8979e4c75aec423aecd3aedb01c13d221a3137e6b5e9d671f5099acd63c6825f"
+  },
+  "build_proof_sha256": "96be9d95c5904b139a9954a73c8e5304125c4f19d8c225059ba1f38bdf0b2456",
+  "map_proof_sha256": "4a2d0c9bf2de6e815d566a2db0c327e8102560ac16c07fefb57eb953dc9489d3",
+  "retained_fixture": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/qualified-fixture.tar.zst",
+    "sha256": "27b03d5ddb7ae0716c1fcd92c5fec9e604f5dbeb485a8ea6b319a6afa777473c",
+    "bytes": 785168,
+    "members": [
+      {
+        "path": "build/q2-tile32-component-r572/qualifier/lie-q2-tile32-qualify",
+        "sha256": "ed02b9bf1b366d75d81b556d26014a7f6f61c8486c50b22fb40d86a9af473e1d"
+      },
+      {
+        "path": "build/q2-tile32-component-r572/CMakeFiles/q2_tile32_map.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-device-map.hip.o",
+        "sha256": "a5ca8cd70a8df7ac7cac2cbcf003d20322cc185b54fc2ba5b119c2d60098b7cc"
+      },
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/map-images/co00.hsaco",
+        "sha256": "93a131371a58fa93ada2921ed4c1835b729c6502d4a8e936e5054b569b4674f6"
+      }
+    ]
+  },
+  "next": "Freeze bounded full synthetic operator scope, verify live ownership/state, then measure numerical validity and prepared/charged timing. Model integration remains conditional.",
+  "future_grant": false
+}

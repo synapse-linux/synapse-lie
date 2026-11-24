@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_stage_decoder_used": true,
+  "complete_actual_package_extracted": true,
+  "files_verified": 6952,
+  "package_sha256": "a66daa73c7f55c3e90c5f9597332f09a2e73fa1f142dd7093ae49da95b325143",
+  "manifest_sha256": "4fbf30c14b7a0f3c201bfe91727c8b7cfc73aac105be170c76724ec3bb3adf6b",
+  "safe_name_gate_unchanged": true,
+  "non_source_policy_directories_excluded": true,
+  "pristine_source_files_verified": 1014,
+  "excluded_non_source_pristine_metadata": [
+    ".agents/skills/benchmark-model/SKILL.md",
+    ".agents/skills/benchmark-model/assets/llm-bench-template.json",
+    ".agents/skills/benchmark-model/assets/llm-benchmarks-template.md",
+    ".agents/skills/optimize-kernel/SKILL.md",
+    "assets/gufo-logo.jpg"
+  ],
+  "actual_CMake_executed": false,
+  "source_sha256": "174a058a7965822eb088bc152d42cabba4e994580335e9a2aaeb9cd8522337af"
+}

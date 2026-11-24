@@ -1,0 +1,35 @@
+Start testing: Oct 31 18:47 CET
+----------------------------------------------------------
+1/2 Testing: iq2-header-reuse-normal
+1/2 Test: iq2-header-reuse-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/cpu/iq2-header-reuse-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/cpu
+"iq2-header-reuse-normal" start time: Oct 31 18:47 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"raw_half_patterns":65536,"pipeline_compares":10485760,"refresh_mutants_rejected":3}
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"iq2-header-reuse-normal" end time: Oct 31 18:47 CET
+"iq2-header-reuse-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: iq2-header-reuse-sanitized
+2/2 Test: iq2-header-reuse-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/cpu/iq2-header-reuse-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/cpu
+"iq2-header-reuse-sanitized" start time: Oct 31 18:47 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"raw_half_patterns":65536,"pipeline_compares":10485760,"refresh_mutants_rejected":3}
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"iq2-header-reuse-sanitized" end time: Oct 31 18:47 CET
+"iq2-header-reuse-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 31 18:47 CET

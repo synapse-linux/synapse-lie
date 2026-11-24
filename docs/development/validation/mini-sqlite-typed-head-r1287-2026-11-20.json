@@ -1,0 +1,148 @@
+{
+  "scope": "mini-sqlite-typed-head-20261120-r1287",
+  "position": 5367,
+  "task": "sqlite-with-gcov",
+  "plan_sha256": "1a6bded9e9f953876a117acbf5e560dce48e2d5b9bd47bd4fb3418332f07eb02",
+  "strong_sha256": "e94e031b01eb6db4501f92f93492239e284574b18078af0fcd38dd0ab2414c24",
+  "release_sha256": "11030a021e5a98a0074eb85ddeb5ae7aa3fe9a1c2bba89e0acb3d54f7c68b883",
+  "collected_artifacts": 75,
+  "external_exit": 0,
+  "independent_review_sha256": "46bed073d118fea912b978aedd713b0f55d7d6fe76b80d7dbaec75e720076c80",
+  "local_replay_matched": true,
+  "captured_tensors": [
+    "l_last-47 [2560,4]",
+    "result_norm [2560]"
+  ],
+  "lie_control": {
+    "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+    "residual_sha256": "f481aed26ab71639f92d6da8f1aaac7550b7cb76dc04f02a0102f1de7c79c274",
+    "archived_logits_all_equal": true,
+    "kept_rows": 1,
+    "stop_minus_use": {
+      "native": -1.9902286529541016,
+      "fp64": -1.9840097905857625,
+      "fp64_then_q8": -1.9902280145543045
+    },
+    "max_error_other_32": {
+      "fp64": 0.03830011519164933,
+      "fp64_then_q8": 4.6347486204467714e-07
+    }
+  },
+  "reference": {
+    "passed": true,
+    "plan_sha256": "1a6bded9e9f953876a117acbf5e560dce48e2d5b9bd47bd4fb3418332f07eb02",
+    "results": {
+      "control-a": {
+        "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+        "matches_prior_F32": true,
+        "stop_minus_use": -5.94886589050293
+      },
+      "readback-a": {
+        "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+        "matches_prior_F32": true,
+        "stop_minus_use": -5.94886589050293,
+        "residual_sha256": "252235020c8aabbc68b99b2b9d5234bcd55a761864eb16201878851499da4cd7",
+        "mixed_sha256": "99fbc24e0d5d93718c9679757af5f8ff7a3617a8020e893279e324f46a2829fa",
+        "q8_observed_projection_max_error": 6.676091288682073e-07,
+        "reconstructed_margins": {
+          "native": -5.94886589050293,
+          "fp64": -5.9471111798405545,
+          "fp64_then_q8": -5.946156328896905,
+          "observed_mixed_then_q8": -5.948865148049663
+        },
+        "rms_mixer_difference": 0.0001948516873331491,
+        "max_mixer_difference": 0.0012422294460598948,
+        "lie_residual_streams": [
+          {
+            "rms_difference": 0.23079311029334224,
+            "opposite_sign": 237
+          },
+          {
+            "rms_difference": 0.3499536010403408,
+            "opposite_sign": 251
+          },
+          {
+            "rms_difference": 0.05386007316219285,
+            "opposite_sign": 283
+          },
+          {
+            "rms_difference": 0.08867397299641037,
+            "opposite_sign": 282
+          }
+        ]
+      },
+      "readback-b": {
+        "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+        "matches_prior_F32": true,
+        "stop_minus_use": -5.94886589050293,
+        "residual_sha256": "252235020c8aabbc68b99b2b9d5234bcd55a761864eb16201878851499da4cd7",
+        "mixed_sha256": "99fbc24e0d5d93718c9679757af5f8ff7a3617a8020e893279e324f46a2829fa",
+        "q8_observed_projection_max_error": 6.676091288682073e-07,
+        "reconstructed_margins": {
+          "native": -5.94886589050293,
+          "fp64": -5.9471111798405545,
+          "fp64_then_q8": -5.946156328896905,
+          "observed_mixed_then_q8": -5.948865148049663
+        },
+        "rms_mixer_difference": 0.0001948516873331491,
+        "max_mixer_difference": 0.0012422294460598948,
+        "lie_residual_streams": [
+          {
+            "rms_difference": 0.23079311029334224,
+            "opposite_sign": 237
+          },
+          {
+            "rms_difference": 0.3499536010403408,
+            "opposite_sign": 251
+          },
+          {
+            "rms_difference": 0.05386007316219285,
+            "opposite_sign": 283
+          },
+          {
+            "rms_difference": 0.08867397299641037,
+            "opposite_sign": 282
+          }
+        ]
+      },
+      "control-b": {
+        "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+        "matches_prior_F32": true,
+        "stop_minus_use": -5.94886589050293
+      }
+    },
+    "controls_match": true,
+    "typed_logits_match": true,
+    "typed_inputs_repeat": true,
+    "native_row_comparison_eligible": true,
+    "original_task_retry": false,
+    "quality_fix_proven": false,
+    "future_grant": false
+  },
+  "reference_vs_lie": {
+    "lie_minus_reference_margin": {
+      "native": 3.958637237548828,
+      "fp64": 3.963101389254792,
+      "fp64_then_q8": 3.9559283143426
+    },
+    "opposite_sign_coordinates": 1053
+  },
+  "interpretation": "The score discrepancy is present before the final mixer on this original token. Four streams differ. The earliest differing layer remains undetermined.",
+  "stream_order_check": {
+    "permutations_checked": 24,
+    "best_reference_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "best_rms": 0.21592647105437401,
+    "next_best_reference_order": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "next_best_rms": 0.2433534763117478
+  }
+}

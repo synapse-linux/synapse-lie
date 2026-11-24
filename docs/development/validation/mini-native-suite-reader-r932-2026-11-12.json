@@ -1,0 +1,74 @@
+{
+  "schema": "lie.original-mini-suite-reader-validation.v1",
+  "scope": "CPU-only reader preparation for complete R931 original suite; validated on two actual retired single-task captures, not a full19score.",
+  "passed": true,
+  "source_sha256": "af7fc120a3a4a2fbe5de9f8ea5f70a8dd962480d9da34c910d1b4f30196f264b",
+  "retired_sources": [
+    {
+      "source": "R917",
+      "artifact_hashes_verified": 444,
+      "counts": {
+        "core_requests": 29,
+        "natural_empty_final_stops": 5,
+        "reasoning_LENGTHs": 9,
+        "all_LENGTHs": 9,
+        "exact_repetition_responses": 8,
+        "exact_repetition_episodes": 9,
+        "requests_omitting_numeric_sampling": 29
+      },
+      "parser_categories": {
+        "EMPTY_FINAL": 5,
+        "INVALID_JSON": 1
+      },
+      "native_phase_seconds": {
+        "environment_setup": 7.497791,
+        "agent_setup": 25.859483,
+        "agent_execution": 4054.819025,
+        "verifier": 15.378255
+      }
+    },
+    {
+      "source": "R927",
+      "artifact_hashes_verified": 416,
+      "counts": {
+        "core_requests": 22,
+        "natural_empty_final_stops": 1,
+        "reasoning_LENGTHs": 3,
+        "all_LENGTHs": 3,
+        "exact_repetition_responses": 0,
+        "exact_repetition_episodes": 0,
+        "requests_omitting_numeric_sampling": 22
+      },
+      "parser_categories": {
+        "EMPTY_FINAL": 1
+      },
+      "native_phase_seconds": {
+        "environment_setup": 7.417806,
+        "agent_setup": 23.797772,
+        "agent_execution": 2424.48532,
+        "verifier": 14.738265
+      }
+    }
+  ],
+  "independent_R929_reader_counts_match": true,
+  "original_wheel_sha256": "4b7e48223aea2384cdb8c9eff35eaebd482fc9b1ec09f8193a121c47356ff19a",
+  "source_members_verified_from_saved_official_wheel": [
+    "harbor/agents/terminus_2/tmux_session.py",
+    "harbor/agents/terminus_2/terminus_2.py",
+    "harbor/agents/terminus_2/terminus_json_plain_parser.py"
+  ],
+  "retirement_join": "Unique completion retired_total matched to before/after retired_jobs; no logical-ID arithmetic.",
+  "missing_trajectory_policy": "Not silently converted to zero: absent trajectory with core calls marks anomaly observation incomplete.",
+  "raw_accepted_ATIF_prose_not_reparsed": true,
+  "remote_capture_modes_not_inferred_from_local_tar": true,
+  "original_benchmark_modified": false,
+  "raw_text_or_ID_exported": false,
+  "new_GPU_work": false,
+  "source_artifacts": {
+    "evidence/mini-native-suite-audit-20261112-r932/audit.py": "af7fc120a3a4a2fbe5de9f8ea5f70a8dd962480d9da34c910d1b4f30196f264b",
+    "evidence/mini-native-suite-audit-20261112-r932/r917-validation.json": "478c7703cdc6eaedb358e42c994764211f88c04b8bf1357231891abeb69b8213",
+    "evidence/mini-native-suite-audit-20261112-r932/r927-validation.json": "8f0bb3f884bc388e9292cd832419dcc5bcb45e051e90f9dba8d8205392b17002",
+    "evidence/mini-serving-sampling-policy-20261112-r924/r932-reader-r917.json": "8c2949ff6bac2840d4ec739813f5d48fe8beb7fc6c5e86137b60926112472ce6",
+    "evidence/mini-serving-sampling-policy-20261112-r924/r932-reader-r927.json": "d47cb2003782fdc11045c0b778a8b78fc7bbc66a28b394f3ce35fa81d3dc146c"
+  }
+}

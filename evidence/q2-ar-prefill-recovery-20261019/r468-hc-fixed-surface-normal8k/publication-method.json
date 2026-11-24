@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "saved_first_four_cells_exact": 4,
+  "samples": 24,
+  "PP_tokens": 2048,
+  "AR_tokens": 128,
+  "publisher_sha256": "21f8f4ecd72440fc3aa67be926c5c0387fe246c9a71f0e75b4f9ba6578072400",
+  "reused_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  }
+}

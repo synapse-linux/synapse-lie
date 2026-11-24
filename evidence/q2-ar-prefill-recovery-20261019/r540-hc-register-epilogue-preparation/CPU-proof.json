@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "CTests": 4,
+  "ASan_UBSan_LSan": true,
+  "numerical_objects_unchanged": {
+    "native.o": "9260e636295e97390d7fb6bb0d6c510fe875b60fa84a64c8fdfce7ba67f25282",
+    "candidate.o": "490d836978832b3830a782a31cd783fe18503d02aa9bc69397c875d790581111"
+  },
+  "GPU_used": false
+}

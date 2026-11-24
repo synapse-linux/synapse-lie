@@ -1,0 +1,10 @@
+{
+  "compile-shared-executor": {
+    "path": "build/iq2-header-reuse-model-r674/executor.cpp.o",
+    "sha256": "37fc6c97b5fe2148a7cb6e68f3ae92a68517a2a8fb419b41c10cfeec3a1a14cc"
+  },
+  "compile-C17-submit": {
+    "path": "build/iq2-header-reuse-model-r674/qwen_iq2_header_reuse_submit.c.o",
+    "sha256": "13e46784066ce854912c703398d866531eea1208346a85096cf0d35eb4fca5ca"
+  }
+}

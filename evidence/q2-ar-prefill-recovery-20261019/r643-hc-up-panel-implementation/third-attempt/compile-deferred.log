@@ -1,0 +1,102 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:5:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:159:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  159 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:5:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:270:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine_f32_half.inc:34:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+   34 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:5:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:279:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine_f32_half.inc:34:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+   34 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:5:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:293:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine_f32_half.inc:34:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+   34 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:5:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:350:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  350 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine.hpp:464:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  464 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:58:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+   58 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:241:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_mix_deferred_body.inc:34:33: error: unused variable 'kSsmConv' [-Werror,-Wunused-variable]
+   34 |   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
+      |                                 ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_mix_deferred_body.inc:34:51: error: unused variable 'kAttention' [-Werror,-Wunused-variable]
+   34 |   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
+      |                                                   ^~~~~~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:251:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_half_body.inc:105:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  105 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:261:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_half_body.inc:105:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  105 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:9:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_q8_register_even.hpp:17:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_combine_f32_half.inc:34:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+   34 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:13:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_register_even.hpp:19:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_half_body.inc:105:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  105 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:20:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_issue_fence.hpp:25:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_moe_half_body.inc:105:23: error: unused variable 'chunks' [-Werror,-Wunused-variable]
+  105 |   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
+      |                       ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:12:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt3/hc-up-panel-deferred-body.inc:34:33: error: unused variable 'kSsmConv' [-Werror,-Wunused-variable]
+   34 |   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
+      |                                 ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt3/hc-up-panel-deferred-body.inc:34:51: error: unused variable 'kAttention' [-Werror,-Wunused-variable]
+   34 |   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
+      |                                                   ^~~~~~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip:4:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:6:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc_deferred.hpp:160:14: error: unused variable 'x' [-Werror,-Wunused-variable]
+  160 |   const XnT* x = xn + static_cast<std::size_t>(t) * hc_dim;
+      |              ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/hc.hip:420:25: note: in instantiation of function template specialization 'lie::qwen_hip::hc::HcInjectDeferredNormKernel<float, false>' requested here
+  420 |     hipLaunchKernelGGL((HcInjectDeferredNormKernel<float, false>),
+      |                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+17 errors generated when compiling for gfx1151.

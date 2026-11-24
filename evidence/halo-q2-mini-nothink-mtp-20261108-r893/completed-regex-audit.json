@@ -1,0 +1,111 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "cab1659a13dddbc0f911a7d3540e40c62a6e27a16e14e4e0d64d1bfde07388ab",
+  "sent_source_sha256": "e1ab43f8ec802ea3c217e1a087c6c5010aa2927cd445b152a1f4a7994385ecf6",
+  "read_only": true,
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T07:40:13.788628+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "regex-log",
+    "native_result_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+    "original_passed": false,
+    "reward": {},
+    "exception_type": "BadRequestError",
+    "exception_contains_HTTP_400": true,
+    "exception_contains_invalid_messages": true,
+    "original_started_at": "2026-11-08T07:01:26.026745Z",
+    "original_finished_at": "2026-11-08T07:37:30.057970Z",
+    "original_wall_seconds": 2164.031225,
+    "native_log_sha256": "49a9af37017c6c1ec24cacea99fd94a60f63f46646f5f8b1afc89014f330f842",
+    "native_log_bytes": 25413,
+    "public_log_category_counts": [
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1179,
+        "level": "debug",
+        "public_prefix": "Parser warnings:",
+        "count": 506
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1953,
+        "level": "debug",
+        "public_prefix": "Trajectory dumped to",
+        "count": 8
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1154,
+        "level": "error",
+        "public_prefix": "Unknown Error in LLM interaction:",
+        "count": 3
+      }
+    ],
+    "literal_occurrences_are_not_distinct_failures": true,
+    "trajectory_files": [
+      {
+        "kind": "main",
+        "file_sha256": "e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6",
+        "bytes": 448282,
+        "agent_steps": 512,
+        "copied_agent_steps": 0,
+        "native_steps": 513,
+        "has_continued_reference": false,
+        "last_agent_timestamp": "2026-11-08T07:36:41.827143+00:00"
+      }
+    ],
+    "scheduler_deltas": {
+      "completed": 512,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 0
+    },
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 525,
+        "tokens": 41950,
+        "duration_ns": 117160952992,
+        "failed_calls": 0,
+        "tokens_per_second": 358.05444500664345
+      },
+      "decode": {
+        "calls": 11997,
+        "tokens": 50263,
+        "duration_ns": 945331622835,
+        "failed_calls": 0,
+        "tokens_per_second": 53.16970128351773
+      }
+    },
+    "mtp": {
+      "mtp_drafted_tokens": 40104,
+      "mtp_accepted_tokens": 38282
+    },
+    "executor_outcome": {
+      "allowed_to_continue": true,
+      "classification": "no_failed_executor_call",
+      "original_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "original_cancelled_jobs": 0,
+      "original_cancel_during_decode": 0,
+      "original_cancel_during_prefill": 0,
+      "native_passed": false,
+      "native_exception_type": "BadRequestError",
+      "quality_verdict_changed": false,
+      "counters_rewritten": false,
+      "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+    },
+    "current_session_state": "RUNNER-08",
+    "complete_window_collected": false,
+    "final_window_review_pending": true,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "task_retried": false,
+    "raw_private_text_exported": false,
+    "future_grant": false
+  }
+}

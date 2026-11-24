@@ -1,0 +1,64 @@
+{
+  "schema": "lie.Mini-live-reconciliation.v1",
+  "passed": true,
+  "Mini_terminal": false,
+  "task": "break-filter-js-from-html",
+  "metadata_observed_at": "2026-11-07T12:04:52.774952+00:00",
+  "original_source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "source_read_only": true,
+  "source_observations": {
+    "output_length_handler": [
+      1087,
+      1151
+    ],
+    "recursive_query_call_line": 1146,
+    "parsing_error_continue": [
+      1355,
+      1397
+    ],
+    "regular_trajectory_dump_line": 1529,
+    "on_disk_trajectory_may_lag_parse_recovery": true,
+    "actual_current_internal_control_path_proven": false
+  },
+  "new_core_completions_since_task_start": 93,
+  "new_core_failures": 0,
+  "new_output_validation_errors": 0,
+  "new_answer_length_stops": 2,
+  "output_length_exception_log_marker_mentions": 2,
+  "new_suspected_exact_token_repeat_jobs": 11,
+  "new_loop_policy_stops": 0,
+  "serialized_main_agent_turns": 10,
+  "serialized_parsing_error_turns": 1,
+  "serialized_within_segment_max_exact_repeat": 1,
+  "all_present_trajectory_segments_read": true,
+  "semantic_loop_cause_proven": false,
+  "quality_assessed": false,
+  "canonical_performance_assessed": false,
+  "original_local_monitor_still_live": {
+    "pid": 4053995,
+    "start_ticks": 27477571,
+    "group": 4053995,
+    "script_sha256": "582552a36041c13045394a29680c4fb8869673666057098b0f1336f1792866dc"
+  },
+  "duplicate_observer_retired": {
+    "pid": 4055243,
+    "start_ticks": 27490387,
+    "group": 4055243,
+    "script_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85"
+  },
+  "earlier_absence_inference_incorrect": true,
+  "server_or_task_restarted": false,
+  "log_payload_transfer_rejected_before_execution": true,
+  "safer_metadata_only_reads_passed": true,
+  "raw_log_transferred_by_those_reads": false,
+  "evidence_sha256": {
+    "native-log-counts-20261107T115445042402Z.json": "18561f6f168dfa43f00eac5bdb9bca2ab0df88f9429f61578e0f51b441099d9a",
+    "native-log-counts-expanded-20261107T115935840889Z.json": "4390b7b00f0ffd609563a7f4df37544d6b097a61df5a9b1ae1a24d19c237ea90",
+    "native-metadata-20261107T115759477919Z.json": "b83f645666179876d6894d070dc9d635304c1d809374a4b413c526f6a08698f4",
+    "first-task-counters-20261107T120452781256Z.json": "0b140a95373b15731bf5c21917f3930b96efb45879b32117038d353e7b3878ec",
+    "duplicate-observer-retirement-result.json": "ce5928259e567228cf751a5779f85eed0ccf7c5fdc78110e458fa6aa36d298a7"
+  },
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "future_grant": false
+}

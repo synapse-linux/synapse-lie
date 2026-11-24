@@ -1,0 +1,20 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL30mul_mat_vec_q8_k_weight_bufferEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "kind": "numerical",
+  "loaded_images": {
+    "candidate": {
+      "bytes": 1254896,
+      "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab"
+    },
+    "parent": {
+      "bytes": 1254896,
+      "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.q8-ar-weight-address-component.v1",
+  "staged_sha256": {}
+}

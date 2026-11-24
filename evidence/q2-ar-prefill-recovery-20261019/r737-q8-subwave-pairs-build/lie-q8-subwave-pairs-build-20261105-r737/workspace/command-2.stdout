@@ -1,0 +1,15 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/build
+    Start 1: q8-subwave-source-composition
+1/5 Test #1: q8-subwave-source-composition ....   Passed    0.02 sec
+    Start 2: q8-subwave-headers-normal
+2/5 Test #2: q8-subwave-headers-normal ........   Passed    0.00 sec
+    Start 3: q8-subwave-entry-normal
+3/5 Test #3: q8-subwave-entry-normal ..........   Passed    0.00 sec
+    Start 4: q8-subwave-headers-sanitized
+4/5 Test #4: q8-subwave-headers-sanitized .....   Passed    0.01 sec
+    Start 5: q8-subwave-entry-sanitized
+5/5 Test #5: q8-subwave-entry-sanitized .......   Passed    0.01 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   0.05 sec

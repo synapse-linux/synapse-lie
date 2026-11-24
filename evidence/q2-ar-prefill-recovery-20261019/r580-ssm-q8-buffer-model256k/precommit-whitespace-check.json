@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 2,
+  "findings": [
+    "profile-review.py:126: new blank line at EOF.",
+    "replay.py:64: new blank line at EOF."
+  ],
+  "resolution": "Do not edit frozen source bytes; retain both in base64 raw JSON and omit the whitespace-bearing plain files from the index."
+}

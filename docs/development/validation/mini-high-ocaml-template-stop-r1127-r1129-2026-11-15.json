@@ -1,0 +1,317 @@
+{
+  "schema": "synapse-lie.original-mini-high-ocaml-template-stop-control.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "original_scope_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "fix-ocaml-gc",
+  "native_original_task_passed": true,
+  "original_reply_ordinal": 8,
+  "original_command_exit_code": 0,
+  "original_command_identity_absent": true,
+  "original_closed_calls_inspected": 4,
+  "original_unscored_admission_calls_inspected": 0,
+  "primary_closed_case_analysis_reads_active_trajectory": false,
+  "template_rows": [
+    {
+      "original_task_reply": 1,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 896,
+      "messages": 1,
+      "actual_physical_bytes": 3897,
+      "reference_bytes": 3897,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "30f251b3a0026c8c696f6f15e586164f77b5c309c8882c0cee84ada319f3a00d",
+      "reference_sha256": "30f251b3a0026c8c696f6f15e586164f77b5c309c8882c0cee84ada319f3a00d",
+      "assistant_messages": 0,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": false,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 7,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 8036,
+      "messages": 13,
+      "actual_physical_bytes": 20766,
+      "reference_bytes": 20766,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "1cd35e447abd848cb03e8a0bde7422acdfba5bcc3116fc77d8b4f572299b1670",
+      "reference_sha256": "1cd35e447abd848cb03e8a0bde7422acdfba5bcc3116fc77d8b4f572299b1670",
+      "assistant_messages": 6,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 8,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 9911,
+      "messages": 15,
+      "actual_physical_bytes": 27145,
+      "reference_bytes": 27145,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "9dc144b5bc510bd3f63fa0b2f56d5905c1247faef0f805a794e7563941ff9d97",
+      "reference_sha256": "9dc144b5bc510bd3f63fa0b2f56d5905c1247faef0f805a794e7563941ff9d97",
+      "assistant_messages": 7,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 9,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 10066,
+      "messages": 17,
+      "actual_physical_bytes": 27755,
+      "reference_bytes": 27755,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "33f4eb850008ea02c2ee4bafffee477e17b737bc782be692d4cdaa647ea16732",
+      "reference_sha256": "33f4eb850008ea02c2ee4bafffee477e17b737bc782be692d4cdaa647ea16732",
+      "assistant_messages": 8,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    }
+  ],
+  "original_GGUF_template": "xhigh instruction template used by the LIE high alias",
+  "all_physical_prompt_bytes_equal_original_template": true,
+  "request_fields": [
+    "messages",
+    "model"
+  ],
+  "client_sent_reasoning_content": false,
+  "reasoning_history_not_silently_lost_by_LIE_in_these_requests": true,
+  "original_compiler_function_unmodified": true,
+  "compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+  "boundary": {
+    "schema": "lie.native-mini-physical-turn.v1",
+    "boundary_matches": true,
+    "native_parser_rejection": true,
+    "parser_error_category": "NO_JSON_OBJECT",
+    "original_parser_warning": true,
+    "physical_answer_sha256": "c41aff00fee6ac8b7a79bbd49bedddeac555fcd925002d3945e4c051b9a2da58",
+    "physical_reasoning_sha256": "bdd57eb6606d9d307feb4a5bf27953f11f86b8af92abf09b95cbaffd3385b5ff",
+    "native_projection_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "native_commands": 0,
+    "native_completion_markers": 0,
+    "original_duration_cap_applications": 0,
+    "normalized_native_prose_reparsed": false,
+    "caller_must_verify_source_decoder_and_join": true,
+    "numerical_correctness_assessed": false,
+    "task_quality_assessed": false,
+    "commands_executed": false,
+    "exports_raw_text": false
+  },
+  "answer_structure_only": {
+    "answer_bytes": 356,
+    "reasoning_bytes": 11026,
+    "starts_object": false,
+    "ends_object": false,
+    "starts_markdown_fence": false,
+    "ends_markdown_fence": false,
+    "open_braces": 0,
+    "close_braces": 0,
+    "quoted_required_field_presence": {
+      "analysis": false,
+      "plan": false,
+      "commands": false
+    }
+  },
+  "physical_generated_answer_and_reasoning_equal_native": true,
+  "HTTP_or_UTF8_corruption_observed": false,
+  "format_error_present_in_physical_generated_answer": true,
+  "actual_terminal": {
+    "decision_kind": 1,
+    "ordinary_target_draw": true,
+    "proposal_accepted": false,
+    "raw_terminal_rank": 1,
+    "filtered_target_probability": 1.0,
+    "same_fixed_row_zero_DRY_filtered_probability": 1.0,
+    "independent_token_RNG_and_history_match": true,
+    "producer_math_runtime_replay_claimed": false,
+    "earlier_MTP_or_cache_neural_state_causes_ruled_out": false
+  },
+  "prefix": {
+    "bytes": 29556894,
+    "complete_records": 51,
+    "target_records": 1,
+    "footer_read_or_synthesized": false,
+    "whole_source_coverage_or_final_IO_claimed": false,
+    "footerless_prefix_refused_by_full_reader": true,
+    "corrupt_record_negative_control_refused": true
+  },
+  "next_actual_vs_cold_inputs": {
+    "actual_original_rows_available": 2,
+    "positive_controls": 1,
+    "prefix_positions": [
+      19133,
+      13022
+    ],
+    "exact_frontier": "Full original prompt plus ALL committed output tokens. Terminal is separate and is neither appended nor removed from that prefix.",
+    "numerical_comparison_executed": false,
+    "source_inventory_reconciliation_required": true,
+    "original_initial_RNG_or_cache_image_recovered": false,
+    "producer_has_same_six_numerical_archives": true,
+    "producer_is_same_full_core_or_HTTP_cache_image": false,
+    "new_GPU_plan_frozen": false,
+    "new_GPU_admission": false
+  },
+  "separate_active_numeric_observation": {
+    "observed_at": "2026-11-15T07:06:03.897599+00:00",
+    "task": "cobol-modernization",
+    "active_original_trajectory_read": true,
+    "raw_dialogue_or_command_exported": false,
+    "provisional": true,
+    "task_verdict_inferred": false,
+    "agent_steps": 26,
+    "parser_rejections_so_far": 0,
+    "runner_wall_seconds_so_far": 5065.31474,
+    "phase_deltas_so_far": {
+      "prefill": {
+        "calls": 50,
+        "tokens": 77934,
+        "duration_ns": 64975360206,
+        "failed_calls": 0,
+        "measured_seconds": 64.975360206,
+        "observed_tokens_per_second": 1199.439291339294
+      },
+      "decode": {
+        "calls": 70313,
+        "tokens": 164435,
+        "duration_ns": 4545322651729,
+        "failed_calls": 0,
+        "measured_seconds": 4545.322651729,
+        "observed_tokens_per_second": 36.17674972698592
+      }
+    },
+    "reasoning_tokens_so_far": 150621
+  },
+  "checks": [
+    {
+      "scope": "HOST-template",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 89.625
+    },
+    {
+      "scope": "HOST-boundary",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 89.75
+    },
+    {
+      "scope": "HOST-replay",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 94.375
+    },
+    {
+      "scope": "HOST-inputs",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 92.25
+    }
+  ],
+  "local_nonqualification_inspection_failures_preserved": 2,
+  "original_Mini_Harbor_task_parser_verifier_or_response_modified": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_or_model_forward": false,
+  "model_payload_read": false,
+  "raw_prompt_answer_token_ID_or_rng_words_exported": false,
+  "quality_fix_proven": false,
+  "causal_neural_or_sampling_bug_proven": false,
+  "provisional_until_original_final_inventory_and_prefix_reconciliation": true,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "remaining": [
+    "Finish unchanged R1118 and preserve all native verdicts and failures; collect and independently retire it.",
+    "Reconcile both complete-record prefixes, physical/native witnesses and sidecars with final strong inventory and actual producer/source-cap/final-I/O status.",
+    "Freeze a fresh GPU comparison of actual original terminal rows against cold singleton-prefix native rows, with the unchanged positive control; do not confuse it with restoration of original HTTP/cache/RNG state.",
+    "If rows differ, localize state/precision differences before any algorithm change. If they match, continue generation-policy/answer-frontier investigation without EOS masking, response repair or original-task rescoring.",
+    "EOS-only capture does not locate the first malformed answer decision. A later bounded full-state/initial-anchor capture must inspect the actual answer transition if the terminal-row comparison cannot identify a defect."
+  ],
+  "source_sha256": {
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/audit-template.py": "d96bcbc5c134b87c9a1b9ab938bac3aa9b90997ccf994cc49a4d669884d0a1e5",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/collect-retired.py": "c3987ec850e0f9d457bf2030e4f0aac699f81a84aeb0efc0115e9afcbfe9271e",
+    "evidence/mini-original-template-parity-20261112-r956/original-template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "evidence/mini-native-capture-audit-20261112-r919/token-decode-utf8": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/check-physical-boundary.py": "84942f60f22f0e0b75df6c72c9d45d36fc4023673a0d42603f198084f265031a",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/binding.json": "b3668d245be97f85b0807cba9cf44d1775ab199d73515338f18a894162c182e3",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_json_plain_parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/replay-retired-stop.py": "de68b39cc7db0a979ef8a7cb0e92ea9a90e1f2f97c0ef3fca4ed7af149863a90",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/binding.json": "64b3e90e8762410bd3584060d246511c106e0da8fe000e0d04719c3c48a34365",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/boundary-result.json": "0294b271a8254f1de54de93fbc2d5d686200dcefd50e66f1db0e1f801cf6ed54",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association.py": "7fe55231d9e4ef01ffddc2c471db5c5a8336e5cfc9362ba03f307e78857c6da9",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association-controls.json": "3f16d47197d9fc0993182e62b7f6dcc57f2611056b3ae0bf184acad2fff6939b",
+    "evidence/mini-length8-completed-audit-20261114-r1092/sampler-source-binding.json": "fb344a71b0694a44fc6fddc74628d685527fc28ea0857c0c2933d33dd7bed5b2",
+    "evidence/mini-dry-reference-20261113-r978/replay.py": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+    "evidence/mini-dry-reference-20261113-r978/build-v3/reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/publish.py": "2af34021e65d86201afbd8f4311549b22bfe0f59af9ed12b000c4808a14cd3e1",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/collect-retired.py": "c3987ec850e0f9d457bf2030e4f0aac699f81a84aeb0efc0115e9afcbfe9271e",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/collect-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/binding.json": "b3668d245be97f85b0807cba9cf44d1775ab199d73515338f18a894162c182e3",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/audit-template.py": "d96bcbc5c134b87c9a1b9ab938bac3aa9b90997ccf994cc49a4d669884d0a1e5",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/template-result.json": "e5dad921aa2b03c48ef6435554ea78c841223901a92cc3bd7761234ff70533fc",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/check-physical-boundary.py": "84942f60f22f0e0b75df6c72c9d45d36fc4023673a0d42603f198084f265031a",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/boundary-result.json": "0294b271a8254f1de54de93fbc2d5d686200dcefd50e66f1db0e1f801cf6ed54",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/local-inspection-errors.json": "e1948aceddf466575430b9de12a2878fc6a6d7d2961aa698532a08b92717a757",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/separate-active-status-checkpoint.json": "83ee0f4f477c5c70364011a544e64d47483e8561539ac9f92d032a31dad8c461",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/collect-prefix.py": "f524ba9d5fb1ffb2c690ca698c1f1645a4bf73c360a31f0923f31b69a21b4e0d",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/collect-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/binding.json": "64b3e90e8762410bd3584060d246511c106e0da8fe000e0d04719c3c48a34365",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/replay-retired-stop.py": "de68b39cc7db0a979ef8a7cb0e92ea9a90e1f2f97c0ef3fca4ed7af149863a90",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/result.json": "469b00c9088d0e71ea80a8d1ddf31e65245fa1389376c3a5fee7f2d816c7e08b",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/prepare.py": "37099e8b8ae851809137af1090130a659f66f4db03fae06b4d5ff2ac8b95a789",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/preparation.json": "e7a0834c55b6ebfa15e26d82d03f7b716fddc32e5e0e55aadec7efb6751c72bd",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/geometry-check.json": "8288dcc79e20c827fbc7c7fee1fbd0d05f3328fb479d08f798b347a52fc635e4",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-template/plan.json": "7d4ba979b7e7dfe5167de186ac5dee1bf9b13cc8efe8c0e24a3fe9bb9de3f9ec",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-template/result.json": "9aaf9ff8a7715f97283807df19d07292c02e6f282ba4044fcaf8b81b1d309c52",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-template/command.log": "e5e97dede9123ff8f47122414843f9088f3e7f7147b37b4f8fc3d3a3e556cadc",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-boundary/plan.json": "05d9375d6799346c62e03511c9951639a7174b13d209c944df9b8de23f394452",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-boundary/result.json": "bfb38bdb8dd4b2c4577659050daa83ede5138dbb337c665f3c8db527b3bb95d9",
+    "evidence/mini-high-ocaml-retired-template-20261115-r1127/HOST-boundary/command.log": "d52721a14cf6b6002129274a9cc48a47b6cd5359222dcd045afd3208284d28d8",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/HOST-replay/plan.json": "a3a60ac892f3198bd44847671ecf99fdffaad22aa1e7675dd5f833eabbea9324",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/HOST-replay/result.json": "86622e5a4a2f3debe0e502c5c2096168f9b22610fec6094ecf7011cee51f2fc0",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/HOST-replay/command.log": "6469067ef33c8e82b6d0765ca5e50e98387592e352f8642ec76d9c1337d503af",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/HOST-inputs/plan.json": "7832a93a482f755ec55fdbf5e8184bbd68bea592a234a9837ae85b4d49b1a88b",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/HOST-inputs/result.json": "fdb4a608e438ed142ae4fb720d5da7962e240ef21e3c618101abc582d54a3edf",
+    "evidence/mini-actual-high-frontier-inputs-20261115-r1129/HOST-inputs/command.log": "256172219a7ad7323fc42502981e17025e746e251160bc943f7f33b2b5aea0df"
+  },
+  "future_grant": false
+}

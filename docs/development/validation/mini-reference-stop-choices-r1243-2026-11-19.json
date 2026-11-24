@@ -1,0 +1,124 @@
+{
+  "both_sampler_implementations_agree": true,
+  "case_sha256": "e0c050acbb821b38bca4efdf7f99af5ba1224499866a5303023b4cc45a1af52c",
+  "historical_reference_controls": [
+    {
+      "mode": "reference-auto-cython",
+      "original_draw_selects_recorded_eos": false,
+      "recorded_eos_probability": 0.0,
+      "retained_candidates": 3,
+      "row_sha256": "064e48cafb67c9445a2d01e862bb56dc359e1838d3b3314b7404f4d2d7fc7cb3",
+      "seed42_draw_selects_recorded_eos": false
+    },
+    {
+      "mode": "reference-f32-cython",
+      "original_draw_selects_recorded_eos": false,
+      "recorded_eos_probability": 0.4871974622715351,
+      "retained_candidates": 4,
+      "row_sha256": "9b2be0bf708b0236cbcba480a54348c9999fa9fdcdfbd47b7755d87fb072698d",
+      "seed42_draw_selects_recorded_eos": true
+    }
+  ],
+  "initial_test_setup_correction": "The first replay incorrectly required R1222 to have passed numerical repeatability. The final replay checks its genuine failed strong verdict, retained review exit and successful external retirement.",
+  "initial_test_setup_exit": 1,
+  "local_replay_exit": 0,
+  "new_inference": false,
+  "new_task_attempts": 0,
+  "pairs": [
+    {
+      "arms": [
+        {
+          "original_draw_selects_recorded_eos": true,
+          "recorded_eos_probability": 0.08633766370071677,
+          "retained_candidates": 5,
+          "row_sha256": "d1dccd696423b1509fd430e2f5b35892d97102681cb01aa139cc12711adf46c4",
+          "seed42_draw_selects_recorded_eos": false
+        },
+        {
+          "original_draw_selects_recorded_eos": false,
+          "recorded_eos_probability": 0.0,
+          "retained_candidates": 3,
+          "row_sha256": "d304b8a1c900da39c47994791496e3e2814d007c73cd8f59099115cd9a3a9089",
+          "seed42_draw_selects_recorded_eos": false
+        }
+      ],
+      "observation": "unmodified F32",
+      "original_draw_same_token": false,
+      "plan_sha256": "140dbd39d27fed0920988cb7330c402924d7f5f16fa19b13fd7f0eb23ca227d0",
+      "prior_numerical_review_exit": 1,
+      "prior_strong_passed": false,
+      "run": 1222,
+      "seed42_draw_same_token": false,
+      "shared_candidates": 3,
+      "total_variation_distance": 0.6623397937600229
+    },
+    {
+      "arms": [
+        {
+          "original_draw_selects_recorded_eos": false,
+          "recorded_eos_probability": 0.0,
+          "retained_candidates": 8,
+          "row_sha256": "c5e498b1bdaa8d4c62ba5bf134c98bbe71b0b9b34ffec549b36d4f1229c1c3e1",
+          "seed42_draw_selects_recorded_eos": false
+        },
+        {
+          "original_draw_selects_recorded_eos": false,
+          "recorded_eos_probability": 0.038686112327006895,
+          "retained_candidates": 4,
+          "row_sha256": "fb8a00ce1315ff4e35d130a5e0456b7a8dd05388530810db34955e1b0e56b174",
+          "seed42_draw_selects_recorded_eos": false
+        }
+      ],
+      "observation": "last-row observer",
+      "original_draw_same_token": false,
+      "plan_sha256": "38bc721d198f6c3c2524729173770df46ed4abea0e9b3d44fe1bbc536f4ca325",
+      "prior_numerical_review_exit": 0,
+      "prior_strong_passed": true,
+      "run": 1240,
+      "seed42_draw_same_token": true,
+      "shared_candidates": 3,
+      "total_variation_distance": 0.15072806481136872
+    },
+    {
+      "arms": [
+        {
+          "original_draw_selects_recorded_eos": false,
+          "recorded_eos_probability": 0.261241542322059,
+          "retained_candidates": 8,
+          "row_sha256": "42da5ec79a726cf16a09b6e4fd49d78cb20ce77c42108ef42701e55e6455ce77",
+          "seed42_draw_selects_recorded_eos": false
+        },
+        {
+          "original_draw_selects_recorded_eos": false,
+          "recorded_eos_probability": 0.5155155428142344,
+          "retained_candidates": 6,
+          "row_sha256": "a6b754dbc0435b6c04bc0a9a205bec415f49a19432f74f28bb3980d5bb84368e",
+          "seed42_draw_selects_recorded_eos": true
+        }
+      ],
+      "observation": "prefix-hash observer",
+      "original_draw_same_token": false,
+      "plan_sha256": "525faf1c3feca74825f89dcb8cc355071b4fc3cfae003de7cabf94b9d9129cde",
+      "prior_numerical_review_exit": 0,
+      "prior_strong_passed": true,
+      "run": 1242,
+      "seed42_draw_same_token": false,
+      "shared_candidates": 6,
+      "total_variation_distance": 0.43769669099026715
+    }
+  ],
+  "physical_prefix_tokens": 31184,
+  "quality_cause_established": false,
+  "recorded_lie": {
+    "original_draw_selects_recorded_eos": true,
+    "recorded_eos_probability": 0.11968013911560368,
+    "retained_candidates": 8,
+    "row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+    "seed42_draw_selects_recorded_eos": false
+  },
+  "replay_script_sha256": "f8ac3cad59321e2411f93ce635002f68c38f56a1fb66a4ba1f723294eef8e9d2",
+  "reply_ordinal": 21,
+  "schema": "synapse-lie.saved-first-target-stop-choices.v1",
+  "scope": "Observed reference rows replayed on CPU with two recorded target draws. The recorded EOS is the token observed in the original zero-output reply. Task success and the source of variation in reference logits are outside this comparison.",
+  "task": "build-cython-ext"
+}

@@ -1,0 +1,10 @@
+{
+  "initial_verification_exit_code": 1,
+  "reason": "Verifier expected the older human CTest summary wording",
+  "actual_CTest_exit_code": 0,
+  "actual_tests_failed": 0,
+  "correction": "Read both saved per-test JSON records and CTest pass statuses",
+  "kernel_or_compiler_change": false,
+  "tests_reexecuted": false,
+  "GPU_used": false
+}

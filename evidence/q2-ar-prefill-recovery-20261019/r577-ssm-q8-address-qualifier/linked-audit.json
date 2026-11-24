@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "raw_probe_recompiled": false,
+  "images": {
+    "global32": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r577-ssm-q8-address-qualifier/global32-images/co00.hsaco",
+      "sha256": "01844bac60edcb25144ca818f7cf6a9a361c211d9acc7b0a1fbc21a7b2828c56",
+      "bytes": 2222720,
+      "all_functions_and_full_metadata_exact": 27
+    },
+    "buffer32": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r577-ssm-q8-address-qualifier/buffer32-images/co00.hsaco",
+      "sha256": "01844bac60edcb25144ca818f7cf6a9a361c211d9acc7b0a1fbc21a7b2828c56",
+      "bytes": 2222720,
+      "all_functions_and_full_metadata_exact": 27
+    },
+    "raw": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r577-ssm-q8-address-qualifier/raw-images/co00.hsaco",
+      "sha256": "cabf31f7c2637d0f8de9885720a2c594edebeff7d00093048285172cc54f34e5",
+      "bytes": 38872,
+      "all_functions_and_full_metadata_exact": 2
+    }
+  },
+  "fixtures": {
+    "global32": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-address-1",
+      "sha256": "b4422222d4f0c425f8d21407cac4ac191815726c70eb0333b180cd0d54b47a54",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-native-address",
+        "comparison": 1,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "buffer32": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-address-2",
+      "sha256": "3cbe43b01cd3a19da39e93d4f8e0b74199cf0d74aee500f4cf0ac5f4d8be2385",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-native-address",
+        "comparison": 2,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "raw": {
+      "path": "build/q2-ssm-q8-address-qualifier-r577/lie-ssm-q8-transport",
+      "sha256": "a8f8b596c0c01d394110b7934c4bece01ab9b44c1da50ee4c41a699d2e217f22",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-q8-byte-transport",
+        "source_bytes": 44564480,
+        "alignment_phases": 8,
+        "arms": 2,
+        "performance_assessed": false
+      }
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "GLOBAL": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BUFFER": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "original_oracle_functions_AST_exact": [
+    "chunk_check",
+    "compact_bindings",
+    "compact_edges",
+    "compact_graph_check",
+    "compact_nodes",
+    "compact_spans",
+    "conditioning_check",
+    "header_check",
+    "pair_check",
+    "required_store_check",
+    "timing_check",
+    "witness_check"
+  ],
+  "original_full_array_FP64_suffix_literal": true,
+  "original_CPP_full_array_FP64_lambda_literal": true,
+  "original_loaded_module_checker_AST_exact": true,
+  "actual_device_numerics_qualified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "0778c39810401a49c746b988c281ecee07943903c314d8345e3f24736947ec70",
+    "tools/qualification/ssm-q8-byte-transport.cpp": "2f2d033168816f323b3155693fee67e8e7c25655ddee25171e6c779d1372f079",
+    "tools/qualification/review-ssm-wave16.py": "ea9cf2f9d6aafac95eaea8d918d4c2446600134b4c98d97d642fdad4eb4d059f",
+    "tools/qualification/review-ssm-register-b.py": "2fa9fb07c207bba5d7c008a03d241ff41fad3aa1251dedb7a37f1893512c27c5",
+    "tools/qualification/review-ssm-q8-native-address.py": "2208ddb0db9234b51adab4fe59e605ca9ccd68518e1413396a12aa1be87403d2",
+    "tools/qualification/review-ssm-q8-byte-transport.py": "7250b6d35a226a30c006727cb8e0e8409bcf6aaa42017522fcabf1f3acafcd82",
+    "tools/qualification/test-ssm-q8-byte-transport-review.py": "fe1dd614ac548e8253efa37b7b11fe8e5481c306c28cf5f473433e7ea53dfad5",
+    "tools/qualification/test-ssm-q8-native-address-review.py": "db69c2ce23b40d1391a02a8ee95c70d85f7776f07a607d0798e30747085345ca",
+    "tools/qualification/test-ssm-scale-register-graph.c": "7d4eccdf0a85dd308073f21d6bde4b2e0c73273ce2e4f4471d1da295774a21a4",
+    "tools/qualification/ssm-probe-graph.h": "06d517f9fab08054a6fac735d2549a76e9b4228df92936a145ed7f8ea3cd5d6c",
+    "tools/qualification/ssm_q8_address_component/CMakeLists.txt": "14599442043a6a05b012e5aa7e740be809620f2c7975a65132ac757e3487ef01",
+    "tools/qualification/ssm_q8_address_component/symbols.h.in": "d2f6b78512dcf9c9224355968c21f71edc2d1c01048bfec14ac308f4701ac6bb",
+    "tools/qualification/ssm-q8-address-qualifier-build.py": "8406896d6528a9d32a125ec9c34c5515d3f9328f869375319a50cc882bbbc8ea",
+    "tools/qualification/ssm-q8-address-qualifier-audit.py": "31fda4da5df9431ec363e1ab56577684f0795cdacf26af94dfc0b0c01287478b"
+  },
+  "future_grant": false
+}

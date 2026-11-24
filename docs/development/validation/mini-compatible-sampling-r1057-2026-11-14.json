@@ -1,0 +1,99 @@
+{
+  "schema": "synapse-lie.real-sampling-diagnostic-admitted.v1",
+  "date": "2026-11-14",
+  "label": "halo-q2-mini-real-sampling-20261114-r1057",
+  "plan_sha256": "62b78dc8d284e62ff4addf07a404b79c0caf4294672db730e65c68a32af9dd1c",
+  "server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+  "requests": 2,
+  "original_request_bodies_unchanged": true,
+  "physical_prompt_pins_unchanged": true,
+  "exact_original_rng_or_KV_trajectory_reproduction_claimed": false,
+  "thinking": "medium; no numeric cap",
+  "MTP": "embedded",
+  "policy_promoted": false,
+  "new_original_Mini_attempts": false,
+  "original_Mini_or_Harbor_patched": false,
+  "predecessor": {
+    "label": "halo-q2-mini-real-sampling-20261114-r1054",
+    "plan_sha256": "141ffab74917f87b2227452602d7c30227ba15951f805996aa18256bbc7c1df8",
+    "strong_sha256": "c93ecf1a7d8ae9c256b2e48d8f0ae66d3fc5f632fc478cb66c88140d38846d02",
+    "release_sha256": "f59bb50615215ce16d88e8c53042b1f473e080e02cdbc43db5fd7a4eaac85ec5",
+    "strong_passed": false,
+    "preflight_exit_code": 1,
+    "model_inference_started": false,
+    "external_retirement_passed": true,
+    "collected_inventory_hash_verified": true
+  },
+  "compatibility_correction": {
+    "review_python": "Existing portable CPython3.12.13",
+    "interpreter_sha256": "9544d2a29138833e6177d45dbc57468d37710b5080c901fbb579d53f251cdd6f",
+    "dependency_installation": false,
+    "numerical_runtime_changed": false,
+    "CPU_binding_probe_exit": 0,
+    "libc_sha256": "01cccbe278d898add05282986a9346d4dda4b3d2b84bc496f9c04c66016528db",
+    "libm_sha256": "6f7365a58fc0778dbc8869d70cdd4822ab93d879c29e84bb491d447961735e56"
+  },
+  "HOST_qualification": {
+    "passed": true,
+    "scope_refusals": 67,
+    "unchanged_qualified_functions": 18,
+    "live_predecessor_refused": true,
+    "unproved_group_not_signalled": true,
+    "real_deadline_exit_preserved": -15,
+    "owned_grandchild_retired": true,
+    "HOST_hardware_gates_modeled_not_target_qualified": true
+  },
+  "transport_controls": {
+    "passed": true,
+    "actual_HOST_child_exits": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "controller_stdin_framing": true
+  },
+  "collection_qualification": {
+    "positive_HOST_packets": 2,
+    "refusals": 19,
+    "actual_transport_child_exits": [
+      0,
+      9,
+      7,
+      0
+    ],
+    "actual_target_collection_executed": false
+  },
+  "admitted": true,
+  "admission_at": "2026-11-14T04:27:34.573988+00:00",
+  "keeper": {
+    "pid": 726259,
+    "start_ticks": 20019595
+  },
+  "masked_preflight_exit": 0,
+  "latest_observation_at": "2026-11-14T05:35:31.079250+00:00",
+  "GPU_client_count_at_observation": 0,
+  "active_trace_or_reply_read": false,
+  "model_requests_complete": true,
+  "independent_numerical_review_complete": true,
+  "new_quality_fix_proven": false,
+  "scope_seconds": 14400,
+  "per_request_seconds": 1800,
+  "CPU_limit_C": 100,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "retained_local_failures": [
+    "R1056 local replay initially lacked excluded server binary;exit1 retained.",
+    "R1056 metadata-to-core job equality failed;zero-ID metadata remains unbound.",
+    "Read-only AST diagnosis initially traversed a nonexecuted write epilogue;exit1 retained.",
+    "R1057 transport test initially lacked its generated HOST context;exit1 retained;rerun after producer passed."
+  ],
+  "final_result_record": "mini-real-sampling-result-r1057-r1059-2026-11-14.json",
+  "final_strong_sha256": "8e31578736dcc5e64bfb800b13c3b67352eb76fc4cd47614cf0eafd2134cb5d7",
+  "final_release_sha256": "8124950eb9831e7dbb915bd3e0fd299e1fa6a1fd20047b2b103295f562367ffc",
+  "external_retirement_passed": true
+}

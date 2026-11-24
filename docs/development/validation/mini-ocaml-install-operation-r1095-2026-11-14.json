@@ -1,0 +1,52 @@
+{
+  "schema": "synapse-lie.original-ocaml-recorded-installer-operation.v1",
+  "date": "2026-11-14",
+  "original_run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+  "task": "fix-ocaml-gc",
+  "retired_collection_and_exact_log_hashes_verified": true,
+  "original_failed_receipt_preserved": true,
+  "actual_package_manager_recorded": "apt-get",
+  "actual_requested_tools_recorded": [
+    "tmux",
+    "asciinema"
+  ],
+  "actual_combined_command_recorded": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema",
+  "matches_unchanged_official_command_generator": true,
+  "official_per_command_limit_seconds": 120,
+  "official_whole_install_budget_seconds": 240,
+  "original_task_base_image_declaration": "ubuntu:24.04",
+  "exact_image_digest_or_actual_package_versions_established": false,
+  "core_deltas": {
+    "completed": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "reasoning_tokens": 0
+  },
+  "correction_to_earlier_classification": {
+    "earlier_package_manager_or_install_target_recorded": false,
+    "corrected_package_manager_and_requested_tools_recorded": true,
+    "earlier_receipt_unchanged": true
+  },
+  "remaining_unknowns": [
+    "Whether apt-get update or apt-get install reached the timeout.",
+    "Actual repository endpoint, package versions, network/DNS state, package-lock or container-runtime delay.",
+    "Package-manager stdout/stderr at cancellation; the original exception contains the buffered Docker exec wait, not this output."
+  ],
+  "TB_A03_closed": false,
+  "root_cause_or_remediation_claimed": false,
+  "original_Mini_Harbor_or_tasks_modified": false,
+  "installer_command_executed": false,
+  "new_task_attempts": 0,
+  "new_GPU_work": false,
+  "active_task_packets_read": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/halo-q2-mini-medium-full-rocm10-20261110-r913/q2/benchmark/jobs/lie-q2-mini-medium-full-rocm10-r913-02-fix-ocaml-gc/job.log": "605ed43d6a74c9e2618679a1d7713ceaa28108b61ec72042d86cec1b3c8e8dea",
+    "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/halo-q2-mini-medium-full-rocm10-20261110-r913/q2/benchmark/jobs/lie-q2-mini-medium-full-rocm10-r913-02-fix-ocaml-gc/fix-ocaml-gc__imWHMR4/trial.log": "e0bb06ad9e5913ce09bd79bc33ce7b905836c287cd739ffc396b0384c68a0a43",
+    "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/halo-q2-mini-medium-full-rocm10-20261110-r913/q2/benchmark/jobs/lie-q2-mini-medium-full-rocm10-r913-02-fix-ocaml-gc/fix-ocaml-gc__imWHMR4/result.json": "1aa1327252c665e5700da96d8b699dabc663f8867fe2b39f32d056fa748d7c9b",
+    "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/halo-q2-mini-medium-full-rocm10-20261110-r913/q2/benchmark/tasks/fix-ocaml-gc/environment/Dockerfile": "36d7fd9cc31b3b26eb56079f2a2a0be8cf577df7c9d8f77a1b08249805d5a0df",
+    "earlier_classification": "107f16fde9d5bc29c28307ade5c3c01c1715212613fe1051e0aaa877099751c9",
+    "official_tmux_source": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+    "retired_collection_verification": "a268f7a1692d0d5f243340a6606bece0a28a3b421b1ae7c7126c642a38e8d062",
+    "audit": "6f2b7429f091543c677c1e54d4648a27e484375641b5c96d9be287b5f65eafb2"
+  }
+}

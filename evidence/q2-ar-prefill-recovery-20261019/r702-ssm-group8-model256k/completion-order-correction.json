@@ -1,0 +1,43 @@
+{
+  "schema": "lie.ssm-group8-completion-order-correction.v1",
+  "passed": true,
+  "observed_at": "2026-11-01T00:58:05.623203+00:00",
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+  "original_GPU_launcher_pid": 2821121,
+  "original_GPU_launcher_start": 51267998,
+  "original_GPU_launcher_live": true,
+  "original_GPU_launcher_not_restarted": true,
+  "old_CPU_worker_pid": 2922158,
+  "old_CPU_worker_exit": 130,
+  "old_CPU_worker_retired_before_any_stage": true,
+  "CPU_completion_worker": {
+    "pid": 3032638,
+    "start_ticks": 51609675,
+    "script": "finish-after-driver-r2.py",
+    "live_identity_verified": true,
+    "local_tool_session_id": 26223
+  },
+  "actual_stage_dependency_edges": 15,
+  "original_order_rejected": true,
+  "reordered_mutants_rejected": 4,
+  "missing_stage_rejected": true,
+  "all_nine_bound_analysis_and_driver_sources_unchanged": true,
+  "plan_and_remote_runner_unchanged": true,
+  "corrected_stage_order": [
+    "collect.py",
+    "replay.py",
+    "analyze-result.py",
+    "context-orders.py",
+    "per-call-attribution.py",
+    "publish-result.py",
+    "verify-result.py",
+    "re-attribute.py"
+  ],
+  "order_checks_sha256": "08ed38214586e7754a049e3fdbb7bc1e307c0d8edf5c157b8dfa457b2d4f3254",
+  "final_model_PP_TG_available": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

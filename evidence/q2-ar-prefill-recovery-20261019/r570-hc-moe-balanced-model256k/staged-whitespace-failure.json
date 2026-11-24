@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 2,
+  "error": "profile-review.py:123: new blank line at EOF",
+  "correction": "Keep the original frozen bytes locally and stage the reversible envelope; no reviewer or plan assertion changes."
+}

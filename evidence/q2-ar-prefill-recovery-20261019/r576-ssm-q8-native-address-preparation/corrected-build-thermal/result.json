@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "/usr/bin/python3",
+    "-B",
+    "tools/qualification/ssm-q8-native-address-prepare.py",
+    "--resume-build"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 28.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 28.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 46.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 83.0
+  },
+  "elapsed_s": 10.193317286961246
+}

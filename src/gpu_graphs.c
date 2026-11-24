@@ -20,6 +20,19 @@ struct lie_gpu_graphs {
     void *stream;
     bool busy, failed, closing, capture_open, pending;
 };
+static _Thread_local const lie_gpu_graphs *current_body;
+lie_gpu_graph_body_route lie_gpu_graphs_current_body_route(void *stream) {
+    if(!current_body||current_body->stream!=stream)return LIE_GPU_GRAPH_BODY_UNKNOWN;
+    return current_body->capture_open?LIE_GPU_GRAPH_BODY_CAPTURE:LIE_GPU_GRAPH_BODY_EAGER;
+}
+static lie_status run_body(lie_gpu_graphs *g,lie_gpu_graph_body body,void *context,
+    lie_error *e) {
+    const lie_gpu_graphs *previous=current_body;
+    current_body=g;
+    lie_status rc=body(context,e);
+    current_body=previous;
+    return rc;
+}
 static lie_status fail(lie_error *e, lie_status rc, const char *s) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",s);
     return rc;
@@ -130,7 +143,7 @@ lie_status lie_gpu_graphs_run(lie_gpu_graphs *g,uint64_t key,bool graph,
         if(!slot->executable) {
             rc=g->ops.begin(g->ops.context,e);if(rc)goto fault;
             g->capture_open=true;g->active=index;
-            lie_status body_rc=body(context,e);
+            lie_status body_rc=run_body(g,body,context,e);
             rc=end_capture(g,e);
             if(rc||body_rc) {
                 if(!g->capture_open) {
@@ -151,7 +164,7 @@ lie_status lie_gpu_graphs_run(lie_gpu_graphs *g,uint64_t key,bool graph,
         }
         g->pending=true;rc=g->ops.launch(g->ops.context,slot->executable,e);if(rc)goto fault;
     } else {
-        g->pending=true;rc=body(context,e);if(rc)goto fault;
+        g->pending=true;rc=run_body(g,body,context,e);if(rc)goto fault;
         slot->warmed=true;
     }
     if(synchronize){rc=g->ops.drain(g->ops.context,e);if(rc)goto fault;g->pending=false;}

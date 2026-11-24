@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 0,
+  "scope": "Whole original-model diagnostic process including loading,profiling and checks;not unprofiled throughput",
+  "system_cpu_seconds": 530.6243850000001,
+  "user_cpu_seconds": 949.303077,
+  "wall_seconds": 862.1595775829628
+}

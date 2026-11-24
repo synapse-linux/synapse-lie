@@ -33,6 +33,14 @@ lie_dry_status lie_dry_clone(const lie_dry_state *, lie_dry_state **);
 void lie_dry_destroy(lie_dry_state *);
 size_t lie_dry_bytes(const lie_dry_state *);
 uint32_t lie_dry_vocabulary(const lie_dry_state *);
+typedef struct {
+  const uint32_t *spans[2];
+  size_t counts[2];
+} lie_dry_history_view;
+/* Chronological effective DRY window, split only at the owned ring boundary.
+ * Borrowed until the next accept/reset/destroy. No allocation, preparation,
+ * dirty/RNG/policy change; a NULL/empty state returns two empty spans. */
+lie_dry_history_view lie_dry_history(const lie_dry_state *);
 /* Tokenizer callbacks expose decoded bytes and tokenize without BOS/EOS or
  * special-token interpretation. tail returns at most capacity IDs, truncating
  * a longer encoding to capacity. Borrowed piece bytes survive until next call.

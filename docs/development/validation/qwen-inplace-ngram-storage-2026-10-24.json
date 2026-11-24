@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "plan_sha256": "1059434bd870ef6f593f757b5809e7611c04714d6ee7e561005dfece114cd947",
+  "scope": "Offline in-place ngram storage; no model inference or numerical change.",
+  "preparation": {
+    "after_hash_seconds": 68.1466565610026,
+    "duplicate_created": false,
+    "existing_copies_retained_until_model_qualification": true,
+    "full_model_sha256": "b1b93fa69aca5f187b0fb813aca8f3ec1beb5cf8cf0bd38cf041b93e0b6ccac9",
+    "layout_seconds": 71.41947505698772,
+    "mapping_after": {
+      "bytes": 102400491520,
+      "covered_bytes": 102400491520,
+      "encoded_extents": 0,
+      "extents": 5424,
+      "offset": 44806635520,
+      "shared_extents": 0
+    },
+    "mapping_before": {
+      "bytes": 102400491520,
+      "covered_bytes": 102400491520,
+      "encoded_extents": 780864,
+      "extents": 780865,
+      "offset": 44806635520,
+      "shared_extents": 0
+    },
+    "passed": true,
+    "precision_changed": false,
+    "runtime_model_read_only": true,
+    "source_after": {
+      "bytes": 147207127040,
+      "ctime_ns": 1790245042601989314,
+      "device": 52,
+      "inode": 3116203,
+      "mtime_ns": 1789830972390000000
+    },
+    "source_before": {
+      "bytes": 147207127040,
+      "ctime_ns": 1790245042601989314,
+      "device": 52,
+      "inode": 3116203,
+      "mtime_ns": 1789830972390000000
+    },
+    "verified_bytes": 147207127040
+  },
+  "private_range_fixture": {
+    "GPU_used": false,
+    "after": [
+      {
+        "bytes": 8388608,
+        "covered_bytes": 8388608,
+        "encoded_extents": 64,
+        "extents": 64,
+        "offset": 0,
+        "shared_extents": 0
+      },
+      {
+        "bytes": 16777216,
+        "covered_bytes": 16777216,
+        "encoded_extents": 0,
+        "extents": 1,
+        "offset": 8388608,
+        "shared_extents": 0
+      },
+      {
+        "bytes": 8388608,
+        "covered_bytes": 8388608,
+        "encoded_extents": 64,
+        "extents": 64,
+        "offset": 25165824,
+        "shared_extents": 0
+      }
+    ],
+    "before": [
+      {
+        "bytes": 8388608,
+        "covered_bytes": 8388608,
+        "encoded_extents": 64,
+        "extents": 64,
+        "offset": 0,
+        "shared_extents": 0
+      },
+      {
+        "bytes": 16777216,
+        "covered_bytes": 16777216,
+        "encoded_extents": 128,
+        "extents": 128,
+        "offset": 8388608,
+        "shared_extents": 0
+      },
+      {
+        "bytes": 8388608,
+        "covered_bytes": 8388608,
+        "encoded_extents": 64,
+        "extents": 64,
+        "offset": 25165824,
+        "shared_extents": 0
+      }
+    ],
+    "model_bytes_used": false,
+    "passed": true,
+    "sha256": "277ae3f1051558367249987a3ebb1fe667036764633662526261a2ca7d884949"
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 15,
+    "full_model_sha256": "b1b93fa69aca5f187b0fb813aca8f3ec1beb5cf8cf0bd38cf041b93e0b6ccac9",
+    "verified_model_bytes": 147207127040,
+    "source_after": {
+      "bytes": 147207127040,
+      "ctime_ns": 1790245042601989314,
+      "device": 52,
+      "inode": 3116203,
+      "mtime_ns": 1789830972390000000
+    },
+    "external": {
+      "passed": true,
+      "scans": [
+        {
+          "groups": {
+            "59654": [],
+            "59665": []
+          },
+          "kfd": []
+        },
+        {
+          "groups": {
+            "59654": [],
+            "59665": []
+          },
+          "kfd": []
+        }
+      ],
+      "mapping": {
+        "offset": 44806635520,
+        "bytes": 102400491520,
+        "covered_bytes": 102400491520,
+        "extents": 5424,
+        "encoded_extents": 0,
+        "shared_extents": 0
+      },
+      "source_after": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      },
+      "registry_tail": {
+        "at": "2026-10-24T16:35:07.859845+00:00",
+        "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+        "event": "window_release",
+        "future_grant": false,
+        "label": "lie-q2-inplace-row-storage-20261024-r314",
+        "owner": "synapse-lie-root",
+        "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-inplace-row-storage-20261024-r314/release.json",
+        "receipt_sha256": "e258db79f1edf67a4ef8ee31f112ee94b5f2766479e9c0aa6b516e64a18556ab",
+        "strong_closure_sha256": "040aa907cda805a0d0da4f35e847354320ecd4a1d3ea458163cc296865965dcc"
+      },
+      "strong_sha256": "040aa907cda805a0d0da4f35e847354320ecd4a1d3ea458163cc296865965dcc",
+      "release_sha256": "e258db79f1edf67a4ef8ee31f112ee94b5f2766479e9c0aa6b516e64a18556ab",
+      "future_grant": false
+    },
+    "private_range_fixture_passed": true,
+    "model_inference": false,
+    "performance_not_yet_requalified": true
+  },
+  "authorization": "User requests fixing the ngram delivery without duplication after the in-place option was explained; .157 remains authorized for required tests.",
+  "narrow_original_storage_exception": "Only filesystem layout of the exact PLE/ngram range may change. Logical model bytes, inode, size and mtime must remain identical. No model conversion, numerical change, DS4 source/service/cache change, host setting or other model modification.",
+  "source_sha256": {
+    "runtime.py": "ad06b20011bf3d0b86d5b112a4efd52d8a485babb31d9cd3a2fcfe21e9f18f36",
+    "storage-work.py": "7adc95320061dbd32cb9340015db12fd5babe9331cfaaa441c294ab0a8d2cfe2"
+  },
+  "raw_evidence": "evidence/q2-ar-prefill-recovery-20261019/r314-inplace-row-storage",
+  "tracked_preparation_tool": "tools/qualification/row-backing/inplace-storage.py"
+}

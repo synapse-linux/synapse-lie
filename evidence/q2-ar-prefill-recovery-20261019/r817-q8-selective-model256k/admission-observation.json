@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527",
+  "admitted_at": "2026-11-06T19:23:11.539241+00:00",
+  "supervisor_pid": 715916,
+  "supervisor_start_ticks": 139412692,
+  "supervisor_live_verified": true,
+  "observed_KFD": [
+    "715931"
+  ],
+  "control_case_exit_code": 0,
+  "method": "Read-only SSH /proc start identity,admission and scoped stdout;no additional workload.",
+  "local_tool_session": 52452
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "synapse-lie.qwen-iq2-narrow-shared-build.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r320-iq2-narrow-model",
+  "build_receipt_sha256": "44e6dafacf5d61a48ff2a571ba5f1cf3fc813abebde7f38ec785b6c743c4d098",
+  "module_audit_sha256": "0ee08f961e63d61fd7477f1c171ec336a8c6135a9a4aed327ef537d778ded31d",
+  "CPU_checks_sha256": "4311346500d0f08775ea62f36e47b234c855555447b07f23254108360dd76414",
+  "focused_CTests": 10,
+  "ASan_UBSan_LeakSanitizer_enabled": true,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-narrow-model-r320b/synapse-lie-bench",
+      "sha256": "f75b4de594c9aeee09fe8db75eedeea869dd2b6509f0a7c970718e7941f2aac7"
+    },
+    "server": {
+      "path": "build/q2-iq2-narrow-model-r320b/synapse-lie-server",
+      "sha256": "a28774b08c049ca6de93fccfe4d5464bb2841e2ef9961934b3f6ba0da4a7a038"
+    },
+    "captured": {
+      "path": "build/q2-iq2-narrow-model-r320b/synapse-lie-bench-captured",
+      "sha256": "a826681fe4fbfb6c728ce4910b1ea5aa7fc47ca7fcd33d39ad718718b10a89be"
+    }
+  },
+  "hip_fatbin_sha256": "60068ff4a48f66cd92a2f2edb4c614b5f8b629ef9369865a597f21d9487873ea",
+  "source_sha256": {
+    "include/lie/qwen_iq2_commit.h": "8defe4ec0ca40074e0dd1b1bf27bad3a7b888e34e75db326f2950eb1be7b10ea",
+    "src/models/qwen_iq2_commit.c": "aa97c112b1f1573dfb4c100ae43b7fe5ab29ca20a84d0a4f8bdd553a65e770fc",
+    "kernels/hip/qwen_flash/routed.hpp": "287664fd8798dfef4333af6fea892ff8e3311b12fc75652a424b656c3dc8ba0a",
+    "kernels/hip/qwen_flash/iq2_direct_commit.hip": "ebd4ba1b856430e184e11d118ff6d08df027738c288d20738ed028b6d491cdc1",
+    "kernels/hip/qwen_flash/iq2_narrow_commit.hip": "4be0b86ff99a18b83128d69b0b325b8e590548b68f61e36e57ff7588ecfa8f2b",
+    "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "d06a192df3156b9311d67b565eb96f9104c6c0b48e7d92d62796464f0f0fac50",
+    "adapters/gufo-state/qwen-iq2-narrow-commit-candidate-edits.json": "5e649af5ce11d709e7441a88f71dbea2e85b45127d443482b1ced6d8223f715f",
+    "cmake/provider/Source.cmake": "f743296d3ac54ed7ce5970f69d831813036a6214fe54d2799160b20a006fbcc9",
+    "cmake/gufo-runtime/CMakeLists.txt": "65bd89efdbca9b586baf7c48e5f8f56de4adfbe605bddc825479822c4d97d6d9",
+    "cmake/qwen-matrix.cmake": "1ca0c782621700eca317bd8f6428ba3e4bfb184f10dcd3d99b49586ff9487e0b"
+  },
+  "ordinary_prefill_only": true,
+  "shared_bench_server_C17_owner": true,
+  "original_ngram_cold_owner_preserved": true,
+  "native_device_function_occurrences": 1237,
+  "native_modules": 32,
+  "all_native_body_ABI_resource_multisets_identical": true,
+  "BN64_body_ABI_resources_equal_R319": true,
+  "initial_missing_compile_definition_ISA_refusal_preserved": true,
+  "compile_time_guard_added": true,
+  "local_GPU_used": false,
+  "actual_model_launch_verified": false,
+  "model_performance_assessed": false,
+  "normal_default_changed": false,
+  "initial_sandbox_LSan_failure_and_timeout_preserved": true,
+  "limits": "Build/source/component binding only; original-model launches and matched PP/TG remain pending."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "synapse-lie.original-mini-reasoning-attribution-r968.v1",
+  "date": "2026-11-13",
+  "classification": "READ-ONLY-OBSERVATION-NOT-QUALITY-CLOSURE",
+  "observed_at": "2026-11-13T00:44:23.252848+00:00",
+  "original_task": "regex-log",
+  "original_task_outcome_pending": true,
+  "actual_active_reader_exit_code": 0,
+  "active_phase_proof_sha256": "dbb05b75ef3d9c71c9e11a7b3f28a3428aecdf22853a1edd17470f90057a41f1",
+  "active_phase_exit_sha256": "787593253d13145dd5cfc9e105f94f3f408f28d9bf6cc2fa3b94e0ef4f4590ea",
+  "phase_reader_sha256": "bae2c0ee2d313b1643a6361e9c7c598462390b7822be779f5eb76d433bf9123a",
+  "phase_reader_provenance_sha256": "0a4701d4d0159c1cd3570c4e8e0cf8a5082f5a045f8f5e4fbc680ced09d8d74f",
+  "original_runner_identity_live": true,
+  "elapsed_since_runner_start_seconds": 2379.54524,
+  "shared_core_phase_deltas": {
+    "prefill": {
+      "calls": 17,
+      "tokens": 27307,
+      "duration_ns": 21806001548,
+      "failed_calls": 0,
+      "seconds": 21.806001548,
+      "instrumented_phase_tokens_per_second": 1252.2699285282101
+    },
+    "decode": {
+      "calls": 32994,
+      "tokens": 87182,
+      "duration_ns": 2260528358051,
+      "failed_calls": 0,
+      "seconds": 2260.528358051,
+      "instrumented_phase_tokens_per_second": 38.56708972019588
+    }
+  },
+  "approximate_decode_fraction_of_observed_runner_time": 0.949983349781154,
+  "instrumented_PP_plus_TG_seconds": 2282.334359599,
+  "arithmetic_remainder_seconds_unassigned": 97.21088040099994,
+  "scheduler_deltas": {
+    "generated_tokens": 87182,
+    "reasoning_tokens": 82875,
+    "completed": 6,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0,
+    "length_in_reasoning": 0,
+    "length_in_answer": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "literal_loop_episodes": 0,
+  "phase_timing_is_not_GPU_kernel_only": true,
+  "phase_and_runner_clock_intervals_not_exactly_aligned": true,
+  "canonical_throughput_benchmark": false,
+  "completed_first_task_reasoning": {
+    "original_task": "break-filter-js-from-html",
+    "completed_responses": 34,
+    "reasoning_bytes": 312361,
+    "source_boundary_proof_sha256": "fdcb8c310790fca41a98c6ad84aa9db8f64e3f0bfe11ae0d3cb72898ee53bebf",
+    "source_reasoning_hashes_reverified": true,
+    "scan": {
+      "unit": "decoded-reasoning UTF8 bytes",
+      "period_bytes_inclusive": [
+        1,
+        4096
+      ],
+      "min_span_bytes": 4096,
+      "min_whole_repetitions": 4,
+      "per_response": "Largest qualifying exact tandem repeat; shortest period wins equal-span ties."
+    },
+    "qualifying_response_count": 0,
+    "synthetic_controls_passed": [
+      "known-long-period-and-exact-boundaries",
+      "fundamental-period-not-harmonic",
+      "nonperiodic-reference",
+      "separated-equalities-do-not-form-one-loop",
+      "short-span-not-a-long-repeat",
+      "binary-byte-boundaries-including-high-bits-and-zero"
+    ],
+    "exact_repeat_proof_sha256": "8116ddd0888a0a489caf0e749b670788fc6f2774554acbaa5aefdb97b3c75090",
+    "reader_sha256": "9e4bd91357457aee960aecb023df19fc0d2d333aa287d79ecadad059707748eb",
+    "actual_analysis_exit_code": 0,
+    "analysis_thermal_sha256": "804c1d1e25012cc07b2bf3f3cc9eb1b531817c2e9d28a1cbf3a757c5179e2fe2",
+    "CPU_peak_c": 87.75,
+    "semantic_loop_excluded": false
+  },
+  "retained_initial_analysis_failures": [
+    {
+      "reason": "Optional NumPy package absent; no dependency installed",
+      "actual_exit_code": 1,
+      "proof_sha256": "4384b74c6d123bfaff28c730d008e1e6e310357a7f53ba41720507b74a68d258"
+    },
+    {
+      "reason": "Local reader preparation failed before the new file existed",
+      "actual_exit_code": 2,
+      "proof_sha256": "9666b73a76455e84f3bb0758a9e55b99c436990c1879e57097c2a8e27f7c552a"
+    }
+  ],
+  "GPU_work_started": false,
+  "new_model_forward": false,
+  "production_runtime_changed": false,
+  "active_original_suite_changed": false,
+  "original_benchmark_modified": false,
+  "raw_prompt_reply_commands_reasoning_or_token_ID_exported": false,
+  "quality_fix_proven": false,
+  "remaining_stable_issues_open": 7,
+  "limits": [
+    "This is a bounded live counter observation, not a completed task duration or fixed-input throughput comparison.",
+    "At the observed checkpoint decode accounts for about95percent of runner wall; the unassigned arithmetic remainder cannot be labeled HTTP/GPU wait because interval boundaries differ.",
+    "The completed scan covers34first-task reasoning channels only. Exact decoded-byte periods1..4096with at least4096bytes/four whole repeats are absent in those files; runtime token-period policy remains unchanged.",
+    "No paraphrased semantic-loop exclusion, original-model numerical-state qualification or complete suite score follows from these checks."
+  ]
+}

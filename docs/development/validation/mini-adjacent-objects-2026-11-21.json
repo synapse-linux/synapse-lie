@@ -1,0 +1,136 @@
+{
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-request-capture-rocm10-20261111-r917",
+      "strong_sha256": "aff6b33350215b1ca74a0842fd6b3e2fe6c35be6e81a4bbcebeb5ab991a4140d",
+      "requests": 29,
+      "outcomes": {
+        "empty_length": {
+          "requests": 9,
+          "adjacent_pair": 0
+        },
+        "other_empty": {
+          "requests": 5,
+          "adjacent_pair": 0
+        },
+        "visible_accepted": {
+          "requests": 14,
+          "adjacent_pair": 0
+        },
+        "visible_rejected": {
+          "requests": 1,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "requests": 401,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 369,
+          "adjacent_pair": 0
+        },
+        "other_empty": {
+          "requests": 2,
+          "adjacent_pair": 0
+        },
+        "visible_rejected": {
+          "requests": 30,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "requests": 547,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 498,
+          "adjacent_pair": 0
+        },
+        "other_empty": {
+          "requests": 15,
+          "adjacent_pair": 0
+        },
+        "visible_rejected": {
+          "requests": 34,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+      "requests": 31,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 30,
+          "adjacent_pair": 0
+        },
+        "empty_length": {
+          "requests": 1,
+          "adjacent_pair": 1
+        }
+      },
+      "hits": [
+        {
+          "job": 11,
+          "draft_end_offsets": [
+            808,
+            1551
+          ],
+          "output_tokens": 246432,
+          "reasoning_tokens": 246432,
+          "tokens_after_first": 245624,
+          "finish": 2,
+          "terminal_token": null,
+          "outcome": "empty_length"
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-cython-loop-close-20261121-r1336",
+      "strong_sha256": "6d621b5eb0f854d35de99cba6f8e07e8dbb7256a3545d52f8ae8b5e96a928f10",
+      "requests": 25,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 25,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "scope": "halo-q2-mini-sqlite-object-20261121-r1337",
+      "strong_sha256": "f245f93a4bd9d1959b1a768a047c35ff08b1781f845d0ed2c4b513a1a8759934",
+      "requests": 10,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 10,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "scope": "halo-q2-mini-regex-loop1024-20261121-r1341",
+      "strong_sha256": "c2e53ddaf296ff02ec6e65446188169cc60debca71394b44ec7d59772f537780",
+      "requests": 5,
+      "outcomes": {
+        "visible_accepted": {
+          "requests": 5,
+          "adjacent_pair": 0
+        }
+      },
+      "hits": []
+    }
+  ],
+  "new_model_requests": 0,
+  "new_scored_tasks": 0
+}

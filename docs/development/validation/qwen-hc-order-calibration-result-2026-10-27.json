@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "run": "lie-hc-order-calibration-20261027-r460",
+  "plan_sha256": "473c8c34ec9337d2969a9a17767b80ba238dbf4664fc826fe306a4b2116dc980",
+  "scope_commit": "28a974f261215cc3de169c72aa04515d6cccb634",
+  "actual_window_exit_code": 0,
+  "actual_window_elapsed_s": 66.64292396200472,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "numerical_kernels_changed": false,
+  "numerical_reference_gate_replaced": false,
+  "original_formats_and_precision_preserved": true,
+  "full_saved_arrays": 18,
+  "full_timed_array_fingerprints": 672,
+  "measured_pairs_per_cell": 12,
+  "warmup_epochs": 2,
+  "graph": {
+    "graphs": 3,
+    "kernel_nodes": 9,
+    "explicit_arguments": 72,
+    "dependency_edges": 6,
+    "native_nodes": 6,
+    "private_nodes": 3,
+    "identical_control_is_explicit": true
+  },
+  "actual_loaded_codeobjects": {
+    "parent": {
+      "expected_codeobject_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "expected_codeobject_bytes": 61544,
+      "actual_storage_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "actual_storage_bytes": 61544,
+      "actual_storage_suffix_bytes": 0
+    },
+    "candidate": {
+      "expected_codeobject_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "expected_codeobject_bytes": 49864,
+      "actual_storage_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "actual_storage_bytes": 49864,
+      "actual_storage_suffix_bytes": 0
+    }
+  },
+  "cells": [
+    {
+      "cell": 0,
+      "comparison": "AA",
+      "per_arm_prewarm": false,
+      "a_ms_per_call": 0.7663010625,
+      "b_ms_per_call": 0.7656760880208333,
+      "latency_delta_percent": -0.08155730296494079,
+      "a_range_ms": [
+        0.7276515166666666,
+        0.8092620375
+      ],
+      "b_range_ms": [
+        0.72817993125,
+        0.8083478604166667
+      ],
+      "b_faster_pairs": 6,
+      "pairs": 12,
+      "order_strata": {
+        "0": {
+          "a_ms_per_call": 0.7922772833333334,
+          "b_ms_per_call": 0.7455748322916667,
+          "latency_delta_percent": -5.894710352564491,
+          "a_range_ms": [
+            0.7534125645833334,
+            0.8092620375
+          ],
+          "b_range_ms": [
+            0.72817993125,
+            0.7548124791666666
+          ],
+          "b_faster_pairs": 6,
+          "pairs": 6
+        },
+        "1": {
+          "a_ms_per_call": 0.7403248416666667,
+          "b_ms_per_call": 0.78577734375,
+          "latency_delta_percent": 6.139534907542443,
+          "a_range_ms": [
+            0.7276515166666666,
+            0.7530642354166667
+          ],
+          "b_range_ms": [
+            0.7485686145833333,
+            0.8083478604166667
+          ],
+          "b_faster_pairs": 0,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "cell": 1,
+      "comparison": "AB",
+      "per_arm_prewarm": false,
+      "a_ms_per_call": 0.7671843435763889,
+      "b_ms_per_call": 0.7595798708333333,
+      "latency_delta_percent": -0.9912184479164088,
+      "a_range_ms": [
+        0.7255799770833334,
+        0.8235251895833334
+      ],
+      "b_range_ms": [
+        0.7130711083333333,
+        0.8349375729166666
+      ],
+      "b_faster_pairs": 6,
+      "pairs": 12,
+      "order_strata": {
+        "0": {
+          "a_ms_per_call": 0.7923590208333333,
+          "b_ms_per_call": 0.7290245826388889,
+          "latency_delta_percent": -7.993149131795684,
+          "a_range_ms": [
+            0.7684038479166667,
+            0.8235251895833334
+          ],
+          "b_range_ms": [
+            0.7130711083333333,
+            0.7423202999999999
+          ],
+          "b_faster_pairs": 6,
+          "pairs": 6
+        },
+        "1": {
+          "a_ms_per_call": 0.7420096663194444,
+          "b_ms_per_call": 0.7901351590277778,
+          "latency_delta_percent": 6.485830965929051,
+          "a_range_ms": [
+            0.7255799770833334,
+            0.7602215604166668
+          ],
+          "b_range_ms": [
+            0.7338664541666667,
+            0.8349375729166666
+          ],
+          "b_faster_pairs": 0,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "cell": 2,
+      "comparison": "AA",
+      "per_arm_prewarm": true,
+      "a_ms_per_call": 0.7482762864583333,
+      "b_ms_per_call": 0.7464842131944445,
+      "latency_delta_percent": -0.2394935261641029,
+      "a_range_ms": [
+        0.7377763583333333,
+        0.7694946916666666
+      ],
+      "b_range_ms": [
+        0.7317840250000001,
+        0.7641873354166666
+      ],
+      "b_faster_pairs": 7,
+      "pairs": 12,
+      "order_strata": {
+        "0": {
+          "a_ms_per_call": 0.7482813729166666,
+          "b_ms_per_call": 0.7407512131944445,
+          "latency_delta_percent": -1.006327298095222,
+          "a_range_ms": [
+            0.7378381895833334,
+            0.7591208625
+          ],
+          "b_range_ms": [
+            0.7349180375,
+            0.7539167395833334
+          ],
+          "b_faster_pairs": 5,
+          "pairs": 6
+        },
+        "1": {
+          "a_ms_per_call": 0.7482712,
+          "b_ms_per_call": 0.7522172131944445,
+          "latency_delta_percent": 0.5273506710460563,
+          "a_range_ms": [
+            0.7377763583333333,
+            0.7694946916666666
+          ],
+          "b_range_ms": [
+            0.7317840250000001,
+            0.7641873354166666
+          ],
+          "b_faster_pairs": 2,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "cell": 3,
+      "comparison": "AB",
+      "per_arm_prewarm": true,
+      "a_ms_per_call": 0.7416204411458334,
+      "b_ms_per_call": 0.7282012833333333,
+      "latency_delta_percent": -1.8094374248593947,
+      "a_range_ms": [
+        0.7330522541666666,
+        0.74957768125
+      ],
+      "b_range_ms": [
+        0.7190167104166667,
+        0.7398595812500001
+      ],
+      "b_faster_pairs": 12,
+      "pairs": 12,
+      "order_strata": {
+        "0": {
+          "a_ms_per_call": 0.74026069375,
+          "b_ms_per_call": 0.7300771871527778,
+          "latency_delta_percent": -1.3756649087546147,
+          "a_range_ms": [
+            0.7330522541666666,
+            0.74957768125
+          ],
+          "b_range_ms": [
+            0.7190167104166667,
+            0.7398595812500001
+          ],
+          "b_faster_pairs": 6,
+          "pairs": 6
+        },
+        "1": {
+          "a_ms_per_call": 0.7429801885416667,
+          "b_ms_per_call": 0.7263253795138889,
+          "latency_delta_percent": -2.2416222242033323,
+          "a_range_ms": [
+            0.7357254833333333,
+            0.7491468583333334
+          ],
+          "b_range_ms": [
+            0.7196842833333333,
+            0.7312765125
+          ],
+          "b_faster_pairs": 6,
+          "pairs": 6
+        }
+      }
+    }
+  ],
+  "all_raw_timing_rows_retained": 56,
+  "all_raw_timing_rows_sha256": "4a46bcff41d2ba3de1684a6a4edda6dd266db2f5ba9e460b821901e4f4cbb3b2",
+  "pooling_different_cells": false,
+  "universal_minimum_gain_or_sample_filter": false,
+  "automatic_promotion": false,
+  "artifact_hashes_verified": 31,
+  "exact_frozen_CPU_replay": true,
+  "strong_sha256": "b13f71dbc941f44fd1f61cffe91bf9084f144f437354afdded9c28e3b350f749",
+  "release_sha256": "93dd895ec8282860b5639d369da2a5e063aaa4b1668001dc958417ef71580cbd",
+  "released_at": "2026-10-27T13:18:27.844602+00:00",
+  "external_passed": true,
+  "external_scans": 2,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "MTP_optimization_paused": true,
+  "selected_normal_build": "build/q2-indexer-query-reuse4-model-r420",
+  "decision": "RETAIN_QUALIFIED_WARMED_COMPONENT_FOR_SHARED_MODEL_INTEGRATION",
+  "AA_observation": "Without per-arm prewarm identical native kernels show opposite first-order deltas; per-arm prewarm reduces but does not eliminate order spread. No hardware-clock cause identified.",
+  "AB_observation": "Predeclared warmed AB cell has12of12lower latency and both first-order means lower; original full-array values and precision remain exact. No model speed claim or permanent numeric threshold.",
+  "next": "Integrate the numerically qualified fixed HC entry into the shared ordinary-prefill caller for its exact2048-row shape, preserve native fallback and unchanged decode, then run original PP2048/TG128 full-model corpus-walk/AR guards.",
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r460-hc-order-calibration",
+  "publication_source_sha256": "9fa6ffb9feb6563e84e7abbc6378b54d7b6cd361c65b1a4c34f72be1974b1a2a",
+  "CSV_line_endings": "LF; all56parsedrows exact to frozen review"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "synapse-lie.actual-EOS-independent-reference-law.v1",
+  "passed": true,
+  "actual_terminal_cases_checked": 2,
+  "rows": [
+    {
+      "ordinal": 0,
+      "decision_kind": 3,
+      "raw_row_sha256": "cbc6cce817f8b104753a28b0ba9345dedd2c9187347e27878f24cd0eb6ad029c",
+      "DRY_adjusted_row_SHA256": "cbc6cce817f8b104753a28b0ba9345dedd2c9187347e27878f24cd0eb6ad029c",
+      "upstream_and_C17_adjusted_F32_bits_equal": true,
+      "upstream_and_C17_FP64_distribution_bits_equal": true,
+      "independent_selected_terminal_acceptance_and_RNG_match_actual_capture": true,
+      "captured_accepted": true,
+      "target_support": 1,
+      "target_terminal_probability": 1.0,
+      "target_terminal_FP64_bits_match_saved_native_replay": true,
+      "proposal_terminal_probability": 0.6198282241821289,
+      "residual_total_mass": 0.3801717758178711,
+      "terminal_probability_conditioned_on_residual_draw": 1.0,
+      "same_row_zero_DRY_target_support": 1,
+      "same_row_zero_DRY_target_terminal_probability": 1.0,
+      "counterfactual_is_not_changed_generation_replay": true
+    },
+    {
+      "ordinal": 1,
+      "decision_kind": 3,
+      "raw_row_sha256": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+      "DRY_adjusted_row_SHA256": "69906fb20cf733fc390ceb31a6bedc031242a63b64089699b08da949107cea4a",
+      "upstream_and_C17_adjusted_F32_bits_equal": true,
+      "upstream_and_C17_FP64_distribution_bits_equal": true,
+      "independent_selected_terminal_acceptance_and_RNG_match_actual_capture": true,
+      "captured_accepted": false,
+      "target_support": 3,
+      "target_terminal_probability": 0.2422819916422131,
+      "target_terminal_FP64_bits_match_saved_native_replay": true,
+      "proposal_terminal_probability": 0,
+      "residual_total_mass": 0.28303091507107114,
+      "terminal_probability_conditioned_on_residual_draw": 0.8560265990073003,
+      "same_row_zero_DRY_target_support": 1,
+      "same_row_zero_DRY_target_terminal_probability": 0.0,
+      "counterfactual_is_not_changed_generation_replay": true
+    }
+  ],
+  "actual_source_trace_sha256": "7e5a689c0234d32983c457124147e51ff7b4dbcd38098629e18cc9b826f9fff5",
+  "HOST_math_runtime": {
+    "libc.so.6": {
+      "path": "/usr/lib/libc.so.6",
+      "sha256": "911cf3db7875760dc893b464ae89bddd4f697a377c710ffc13b84f67cbe1237b"
+    },
+    "libm.so.6": {
+      "path": "/usr/lib/libm.so.6",
+      "sha256": "b42c5cc9e920e2df2038d06dce1124432e874fbe692c7275c866f9c19137b7a7"
+    }
+  },
+  "HOST_math_runtime_identical_to_recorded_producer": false,
+  "original_reference_algorithms_unchanged": true,
+  "new_model_forward": false,
+  "new_GPU_work": false,
+  "active_task_packets_read": false,
+  "production_or_original_harness_changed": false,
+  "whole_neural_or_entropy_trajectory_reconstructed": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "date": "2026-11-14",
+  "classification": "HOST independent original-sampler reference on two actual retired EOS decisions; not model inference",
+  "CPU_wrapper_exit": 0,
+  "thermal_exit": 0,
+  "HOST_peak_C": 83.625,
+  "terminal_marginal_projection": [
+    {
+      "ordinal": 0,
+      "target_terminal_mass": 1.0,
+      "accepted_plus_residual_terminal_mass": 1.0,
+      "absolute_FP64_roundoff": 0.0,
+      "conditional_probability_is_not_the_marginal_probability": true
+    },
+    {
+      "ordinal": 1,
+      "target_terminal_mass": 0.2422819916422131,
+      "accepted_plus_residual_terminal_mass": 0.24228199164221306,
+      "absolute_FP64_roundoff": 2.7755575615628914e-17,
+      "conditional_probability_is_not_the_marginal_probability": true
+    }
+  ],
+  "DRY_math_source_unchanged_except_observation_getter": true,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "The HOST libc/libm hashes differ from the original server. The selected terminal/acceptance/RNG and the saved native terminal FP64 probabilities nonetheless agree for both inspected decisions.",
+    "This checks two actual terminal decisions, not all 54506 observations or whole-request probability laws.",
+    "The DRY-zero calculation keeps the same captured raw logits/history and does not replay a changed generation or predictor policy.",
+    "The 85.6% residual probability is conditional on rejection; accepted-plus-residual EOS mass is still the 24.2% target mass for the short case.",
+    "No active Mini packet, neural/KV state, original full entropy trajectory, quality repair or throughput is qualified."
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/fetch-and-review.py": "b992e2c78737ba6a5a9cd4b4ff29094fbd48fca30e3816e5c0211118a566fe22",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/result.json": "58183d9e24202bd25226d1291a6336e97c050ad804cd89fdfa93c0fe86c57f04",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/remote-exit.json": "d5ec02c22a5db4e18688d670b40cee02d69a657e18ef2d7eb4ec89da585018cf",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/terminal-marginal-projection.json": "37466fea8f52af88fe08084809eaae7f22bb3d94fb844dd951e49ffdf08f72a0",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/source-equivalence.json": "d53951edaabfc944fe51fff2a0bf829508dc831e077e7316b7f79e3eeb8a8739",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/thermal/result.json": "dde56a6f9dbb6a1dc9f84980861ae9204575bcca1bf3f0415cdb991ed4277456",
+    "evidence/mini-dry-reference-20261113-r978/final-source-bindings.json": "f8eb914439966bca4b95908ef625315a7caef33e1358d149a6ddb0d4b8fd10a0",
+    "evidence/mini-dry-reference-20261113-r978/build-v3/reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "evidence/mini-real-eos-projection-20261114-r1059/selected_frames.py": "98fb1755c2c0625398a232950c6327141b585ce22a6c5b562571a188488a1da2"
+  }
+}

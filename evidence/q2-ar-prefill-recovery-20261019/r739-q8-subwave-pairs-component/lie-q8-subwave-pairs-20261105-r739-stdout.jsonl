@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-q8-subwave-pairs-20261105-r739", "plan_sha256": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba"}
+{"case": "numerical", "index": 0, "actual_exit_code": 1}
+{"passed": false, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-20261105-r739", "error": "RuntimeError('case 0/numerical exited 1')"}

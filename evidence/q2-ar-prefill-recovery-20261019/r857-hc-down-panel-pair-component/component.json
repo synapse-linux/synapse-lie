@@ -1,0 +1,45 @@
+{
+  "array_encoding": "hc-chain-typed-v1",
+  "axis": "original-F16-B-tile-two-feature-panels",
+  "cases": [
+    "fixture"
+  ],
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half",
+    "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+  },
+  "future_grant": false,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 67824,
+      "sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c"
+    },
+    "parent": {
+      "bytes": 67824,
+      "sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.hc-down-panel-pair-component.v1",
+  "staged_sha256": {
+    "fixture": "6bde2d3ff7d9eee97420d2a1b8e3c30947a9d308ef9cad1d9579d98609d83418",
+    "loaded-images/expected-candidate.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "loaded-images/expected-parent.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "review-hc-down-panel-pair-base.py": "8741175228409248d94b51cf42b43e5dedf41b2f7192ac7e0647af3779b62fca",
+    "review-hc-down-panel-pair.py": "547f7291f266d499e86f06160cbd09f9ca5ee6355a2cc7145ebe8d45ae4e0e3c"
+  },
+  "staged_sizes": {
+    "fixture": 308744,
+    "loaded-images/expected-candidate.hsaco": 67824,
+    "loaded-images/expected-parent.hsaco": 67824,
+    "review-hc-down-panel-pair-base.py": 17264,
+    "review-hc-down-panel-pair.py": 2166
+  },
+  "variant_pair": [
+    0,
+    1
+  ]
+}

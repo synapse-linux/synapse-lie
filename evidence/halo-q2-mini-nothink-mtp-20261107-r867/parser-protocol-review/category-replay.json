@@ -1,0 +1,34 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "537137771d2690f6e7d8ed1e496ee58d061e665c98d61f55f53420249a9ee049",
+  "stderr": "",
+  "raw_interaction_transferred": false,
+  "observed": {
+    "schema": "lie.original-Harbor-terminal-parser-category-replay.v1",
+    "observed_at": "2026-11-07T13:26:54.136398+00:00",
+    "task": "break-filter-js-from-html",
+    "parser_source_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "trajectory_sha256": "7768dbc26737e88f1ca34cf17125dd471fd2257e7ec86a8bc1ff45a41ca5ab12",
+    "native_parsing_error_turns": 417,
+    "original_parser_replay_categories": {
+      "invalid_JSON_syntax": 1,
+      "no_JSON_object": 416
+    },
+    "standalone_JSON_categories": {
+      "not_standalone_JSON": 417
+    },
+    "standalone_missing_required_fields": {},
+    "unique_failed_response_hashes": 18,
+    "largest_identical_failed_response_count": 355,
+    "synthetic_parser_checks_passed": 3,
+    "native_failure_classification_complete": true,
+    "commands_executed": 0,
+    "raw_response_transferred": false,
+    "raw_command_transferred": false,
+    "raw_feedback_transferred": false,
+    "original_harness_changed": false,
+    "model_request": false,
+    "GPU_used": false,
+    "future_grant": false
+  }
+}

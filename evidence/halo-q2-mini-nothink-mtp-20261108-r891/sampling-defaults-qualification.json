@@ -1,0 +1,470 @@
+{
+  "passed": true,
+  "scope": "CPU parser/default-policy witness only",
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-defaults.py",
+    "bytes": 8309,
+    "sha256": "5d33406e0e6021b8941b783d1efd5da3922de7c2befc00e68076d4ae755cdc0a"
+  },
+  "parser_witness": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-witness.c",
+    "bytes": 3526,
+    "sha256": "27a7cedb53aca6980b17f1ad6fd36b4d0850cbefefe66d29e81cbe1936495165"
+  },
+  "reference_witness": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/reference-sampling-witness.cpp",
+    "bytes": 1511,
+    "sha256": "9bfd64477a9a15fade4d08f2b29e1a6b51582ca66e6280f72ec28cd511edf1a5"
+  },
+  "server_build_receipt": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/build-receipt.json",
+    "bytes": 745681,
+    "sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac"
+  },
+  "all12_parser_sources_match_actual_R886_inputs": true,
+  "parser_inputs": [
+    {
+      "path": "src/chat.c",
+      "bytes": 16470,
+      "sha256": "71b6db145461fbbf45c27fc5238f9b164c0c11b676014b312624cad46ca9236a"
+    },
+    {
+      "path": "src/chat_tools.c",
+      "bytes": 17434,
+      "sha256": "a064fddca5006da736ba1445dcace5c98653b33b0ce50e2d4e1200a6824916b7"
+    },
+    {
+      "path": "src/responses.c",
+      "bytes": 47989,
+      "sha256": "4cc44991b06f0fd169ac2e5f786117d79bf126682fc605b0f9763f3dd1510c7a"
+    },
+    {
+      "path": "src/penalties.c",
+      "bytes": 5382,
+      "sha256": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd"
+    },
+    {
+      "path": "src/dry.c",
+      "bytes": 11737,
+      "sha256": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e"
+    },
+    {
+      "path": "src/text.c",
+      "bytes": 2152,
+      "sha256": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d"
+    },
+    {
+      "path": "src/output_json.c",
+      "bytes": 9900,
+      "sha256": "345a73897b6605625e11e45deea043b224bed69e3888e82ffb905a978cdef914"
+    },
+    {
+      "path": "src/tool_arguments.c",
+      "bytes": 4220,
+      "sha256": "3a3a1a94464982328571e2a829085fda860836b567594ab8708ebc5d75bbecf1"
+    },
+    {
+      "path": "src/json_parse.c",
+      "bytes": 14741,
+      "sha256": "65e3e1474e00856fb625d7c1bced7a01f974bc0dcd7d8496b0a0943a456e95b6"
+    },
+    {
+      "path": "src/binary64.c",
+      "bytes": 12919,
+      "sha256": "91b272dc793a5e7e8fe7a23565334e000ba679b90c78e0bcc80388653dbb6a57"
+    },
+    {
+      "path": "src/core_input.c",
+      "bytes": 11861,
+      "sha256": "34802d61c36a8ec416b513b002a97d940b856c9906e4a98e023cacc6b272e073"
+    },
+    {
+      "path": "src/worker_http.c",
+      "bytes": 1446,
+      "sha256": "aa39e64bd2896dafaca7796b0b34e2a76a7e0866a04021f1036ac4d23c03415f"
+    }
+  ],
+  "original_reference_policy": {
+    "path": ".deps/gufo-f783fedb/src/core/text_sampling_defaults.hpp",
+    "bytes": 2727,
+    "sha256": "f900b8c6fba112234da5f35708b1868404f5ccccf708737f8535a58c29a50b29"
+  },
+  "parser_API_cases": 24,
+  "normal_and_ASan_UBSan_observations_equal": true,
+  "reference_policy_cases": 6,
+  "comparator_refusals": [
+    "parser:missing_case",
+    "parser:wrong_temperature",
+    "reference:missing_case",
+    "reference:wrong_temperature"
+  ],
+  "parsed_core_observations": [
+    {
+      "api": "chat",
+      "case": "omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "null",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "explicit_zero",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "explicit_sampled",
+      "accepted": true,
+      "temperature": 0.7,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "explicit_presence_zero",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "explicit_profile",
+      "accepted": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "explicit_greedy",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "thinking_off_omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 1,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "thinking_on_omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 2,
+      "core_copy_exact": true
+    },
+    {
+      "api": "chat",
+      "case": "negative_temperature",
+      "accepted": false,
+      "error": "invalid_sampling"
+    },
+    {
+      "api": "chat",
+      "case": "invalid_top_p",
+      "accepted": false,
+      "error": "invalid_sampling"
+    },
+    {
+      "api": "chat",
+      "case": "invalid_presence",
+      "accepted": false,
+      "error": "invalid_sampling"
+    },
+    {
+      "api": "responses",
+      "case": "omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "null",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "explicit_zero",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "explicit_sampled",
+      "accepted": true,
+      "temperature": 0.7,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "explicit_presence_zero",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "explicit_profile",
+      "accepted": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "explicit_greedy",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": true,
+      "thinking_mode": 0,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "thinking_off_omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 1,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "thinking_on_omitted",
+      "accepted": true,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "seed": -1,
+      "presence_explicit": false,
+      "thinking_mode": 2,
+      "core_copy_exact": true
+    },
+    {
+      "api": "responses",
+      "case": "negative_temperature",
+      "accepted": false,
+      "error": "invalid_sampling"
+    },
+    {
+      "api": "responses",
+      "case": "invalid_top_p",
+      "accepted": false,
+      "error": "invalid_sampling"
+    },
+    {
+      "api": "responses",
+      "case": "invalid_presence",
+      "accepted": false,
+      "error": "invalid_sampling"
+    }
+  ],
+  "upstream_CPU_policy_observations": [
+    {
+      "case": "thinking_off_omitted",
+      "temperature": 0.699999988,
+      "top_p": 0.800000012,
+      "top_k": 20,
+      "presence_penalty": 1.5,
+      "seed": -1
+    },
+    {
+      "case": "thinking_on_omitted",
+      "temperature": 1,
+      "top_p": 0.949999988,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "seed": -1
+    },
+    {
+      "case": "thinking_unspecified_omitted",
+      "temperature": 1,
+      "top_p": 0.949999988,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "seed": -1
+    },
+    {
+      "case": "explicit_zero",
+      "temperature": 0,
+      "top_p": 0.800000012,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "seed": -1
+    },
+    {
+      "case": "all_explicit_greedy",
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "presence_penalty": 0,
+      "seed": -1
+    },
+    {
+      "case": "unknown_model",
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "presence_penalty": 0,
+      "seed": -1
+    }
+  ],
+  "actual_CTest": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "live_server_modified": false,
+  "harness_modified": false,
+  "active_Mini_restarted": false,
+  "root_cause_isolated": false,
+  "actual_wire_sampling_inferred_from_client_source_not_observed": true,
+  "device_sampled_MTP_qualified_by_this_witness": false,
+  "future_grant": false,
+  "retained_initial_failure": {
+    "source": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-defaults-initial.py",
+      "bytes": 7470,
+      "sha256": "8157291c09fd7c001b6faa014ad9388ef93d8f36410c3f2af432d52b9b7f7b92"
+    },
+    "thermal": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-thermal/result.json",
+      "bytes": 441,
+      "sha256": "d07d829047506ff0c458f779ecb48e4361bee1eefaf7be73704fa20151494012"
+    },
+    "execution": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build/run-parser-sanitized.json",
+      "bytes": 5323,
+      "sha256": "23bb48b7f7f681e00fc8e61c2be86398768274028a07a5eced691e8c12773953"
+    },
+    "reason": "Sandbox ptrace prevented LeakSanitizer inspection; rerun outside sandbox without disabling checks or changing host settings",
+    "actual_exit_code": 1
+  }
+}

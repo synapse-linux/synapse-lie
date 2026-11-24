@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-deferred-tile128.json",
+    "third_party/gufo/qwen-hc-deferred-surface-qualification.json"
+  ],
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixDeferredTile128Kernel",
+  "actual_runtime_caller": "Private shared HC qualifier built with LIE_HC_DEFERRED_TILE_FIXTURE=1; no model caller",
+  "derivation": "Reuse R531 numerical object and original full-array/oracle/timing protocol with distinct tile ABI/schema",
+  "source_sha256": {
+    "tools/qualification/hc-mix-fixture.hpp": "71f74e73cdc1596b1ee6559611e00de17abe3390ffd74260cdc60707c07b6978",
+    "tools/qualification/hc-deferred-surface-gpu.cpp": "cd9060e4f15310cccc23e7668c3ede96030d6dab52c659e312ffece076b08fe4",
+    "tools/qualification/hc-deferred-tile-graph.h": "30b1804e7c513d5bc0b7b9ef5566aefe14f9dc83478cf4c7f04f12e2ce9e6ff2",
+    "tools/qualification/test-hc-deferred-tile.c": "bce9f2dd1dd0811df9054f73cc73b49b7516161e131482a7aadf2450822aa7e4",
+    "tools/qualification/review-hc-deferred-tile.py": "8b479aba8ee19ad942bc3ca73500ff538e37322a36bef3fc39fd9cfe29955889",
+    "tools/qualification/test-hc-deferred-tile-review.py": "f92880804cc00c5b90bc33f4cf36164455d3eb2191e401bd490bf2487659a631",
+    "tools/qualification/review-hc-deferred-surface.py": "b3f3201815d66694e434b61c4c7c45e8a283a28daf6137e3e98fe10df3642737",
+    "tools/qualification/hc_deferred_surface_component/CMakeLists.txt": "05594987134d81b345282ddbcf73ed6e5b9a5640ed92c554ff6a4aad72b4f233",
+    "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "numerical_objects_recompiled": false,
+  "GPU_qualified": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-tile128-qualifier-2026-10-28.json",
+  "qualification_record_sha256": "db4fa758048a465922f5566b6157831dddbe876d0340c33c25fdcf4e750d684f"
+}

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Current kernel costs on the retained1571 executable
 
+Current normal products are R627,selected by the actual
+[R628 C1 2K–8K delivery](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md).
+Use that report for current canonical PP2048/TG128 rates. The retained1571
+trace below keeps its original executable,input and measurement scope.
+
 One installed-rocprofv3 trace on .157 now profiles the retained
 `half-consumer-eight` executable, whose original unprofiled exact2048/tg128
 result remains1571.716479 PP /25.20732109 TG. The fixed Q2/UD PP references

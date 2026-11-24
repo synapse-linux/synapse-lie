@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/wrong-target.stderr.log",
+  "sha256": "1b9a6f00fd14e61d7e0150e4161e081267b5e9e180876ceed794a3da5610017e",
+  "utf8": "CMake Error at CMakeLists.txt:4 (message):\n  Q2 reuse-aware qualification requires gfx1151\n\n\n",
+  "unchanged_frozen_source": true
+}

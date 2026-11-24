@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "reason": "Readonly CSV cap 64MiB refused actual 68160052-byte closed trace before parsing; second trace is 68176451 bytes",
+  "actual_remote_exit_code": 1,
+  "actual_local_exit_code": 1,
+  "GPU_work_started": false,
+  "model_restart_attempted": false,
+  "raw_failed_stdout_bytes": 0
+}

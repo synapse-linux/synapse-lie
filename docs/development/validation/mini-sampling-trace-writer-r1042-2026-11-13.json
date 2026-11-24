@@ -1,0 +1,536 @@
+{
+  "schema": "synapse-lie.private-sampling-trace-writer-host.v1",
+  "date": "2026-11-13",
+  "parent_commit": "0d4be42b073e3fd0d73fd5e11f7e9f234f74fd43",
+  "source_sha256": {
+    "CMakeLists.txt": "18fc9bf39b9ebc5d3b8e6cb6576799db2eea743c7c3b8c2ae08d32a296e9c961",
+    "adapters/gufo_sampling_observer.hpp": "4a06f8c6e7dbbbe19d95924e19575ef36e3c2e381f3f28e9490bdd473eac0be2",
+    "adapters/gufo_sampling_scope.hpp": "a03c7356788581460f74278c4ff8ed5fa13208b963c7a27980f5bf15aae922e3",
+    "adapters/gufo_selected_request_sampler.hpp": "fa8d44e0177ddba8ef9cd9a46dffea32cc70de442f47839d578e7b3f7ec0c146",
+    "include/lie/dry.h": "a1ad45d33eff54ada4641b864935e56cc6386501637918d67c1ac46584385ad7",
+    "include/lie/sampling_observer.h": "81c7d4e1ec36b9961e46d0765a7327a3d8276e593c50fc40f26409860292ad89",
+    "include/lie/sampling_trace.h": "3b17328a65dcfd5b7a8d03a6ec87bb24c2d7bcb1aad6f9179551f5763fcb8abc",
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "src/http/server_options.c": "23c3a105d1b890aeee08396dad6e07db93bb4880f7ad5132582af2181fa92e1e",
+    "src/http/server_options.h": "8fd283cce7f7e39bac9bb618a328ac29af5bcfa053d75c2ae3689d8c64f0e321",
+    "src/sampling_trace.c": "b0ae9dc9a1c3db48ffe3bbc32db44b12a5362ebb481d2a45151f8302cf29e0e1",
+    "src/server.c": "c0ee0c374cd3a7543a22ca0d9851a410eb730840476c6775f42a5d3951a93532",
+    "tests/sampling/observer.cpp": "7215ce71616414395ecf39f3e6ea85c96732db34877139197ffa4f7b643ed622",
+    "tests/sampling_trace_executor.c": "05cc6f1d91c2a5d0ddfef67529ae6ccc3ea2aeeb6e671d0a11f48048fcaf3900",
+    "tests/test_dry.c": "57e984e02e12f5d6a28d487b3360024e3effe0fe03d8ba58790d40233596ed68",
+    "tests/test_sampling_trace.c": "34dc42f767163d9c1950a5904ccb90817457ee1d3b2f9397ab9fef16569027b6",
+    "tests/test_sampling_trace.py": "ce45c92fac8cdb8c18d6e5d4e028838746ff494ee3532e2c60a65192dfb41e84",
+    "tests/test_sampling_trace_http.py": "98852c6ddf37260552b012379d2095e2e11e9c5a689e8f306bb77b70430ebdb6",
+    "tools/qualification/sampling_trace_reader.py": "9896816c2b2b734e5630e9a720641f138548a6462acaad0727fdb090adbd864d"
+  },
+  "components": {
+    "scope_abi": 2,
+    "legacy_observation_abi": 1,
+    "core_observation_abi": 1,
+    "trace_abi": 1,
+    "wire_version": 1
+  },
+  "tests": [
+    {
+      "name": "final-v2-test-http-normal",
+      "ctests": 12,
+      "actual_exit": 0,
+      "sanitized": false,
+      "result_sha256": "7cf5a7a33c53073723985ac97cfcff84c99e84631801005a9586124525452475",
+      "log_sha256": "8fde46149020db7434e6791221065e824efdf5867592f5ac20528259feaaa8b8"
+    },
+    {
+      "name": "final-v2-test-http-sanitized",
+      "ctests": 12,
+      "actual_exit": 0,
+      "sanitized": true,
+      "result_sha256": "61290b864e9107453d1149b61266a76b94481700562c600abeb8ceecf8a59daf",
+      "log_sha256": "28a20e8dad22919f8719f489c1a7f16928431292ed5b7f78116d25cfd3e6b8fa"
+    },
+    {
+      "name": "test-sampling-normal",
+      "ctests": 4,
+      "actual_exit": 0,
+      "sanitized": false,
+      "result_sha256": "2dab978a73db99f57a5cf07fc5425fd67e12160b3cf65fe7dffee258d9897d22",
+      "log_sha256": "022a0cd555c6683fb2f4823ee39491c3ef26f8f3b9bb469ef8e79028752dc47d"
+    },
+    {
+      "name": "test-sampling-sanitized",
+      "ctests": 4,
+      "actual_exit": 0,
+      "sanitized": true,
+      "result_sha256": "4b94304a4c40c9473902491781dbbb46cce639640b127aea33576c94ae20473b",
+      "log_sha256": "f2262decf2b0872b35eac4fb5a96ed1acefbf668b70bf30cc0c18e1f7a67a326"
+    }
+  ],
+  "distinct_host_ctests": 16,
+  "total_normal_and_sanitized_ctests": 32,
+  "sanitizers": "ASan/UBSan/default LSan, no suppression or disabling; host execution outside ptrace",
+  "all_own_C17_core_writer_sampling_dependencies_instrumented": true,
+  "raw_wire": {
+    "binary32_bits_preserved": true,
+    "nan_payload_infinity_and_negative_zero_checked": true,
+    "policy_seed_and_rng_u64_exact": true,
+    "chronological_two_span_dry_window": true,
+    "fnv1a_framing_not_authentication": true,
+    "cryptographic_inventory_required": true,
+    "footer_is_not_final_IO_receipt": true,
+    "observer_delivery_is_not_GPU_prediction_coverage": true
+  },
+  "writer_defaults": {
+    "max_bytes": 2147483648,
+    "max_events": 4096,
+    "scratch_bytes": 8388608,
+    "scope": "Writer-owned scratch only; provider projection workspace is separate"
+  },
+  "native_wire_scenarios": 16,
+  "private_reader_controls": {
+    "truncation": true,
+    "corruption": true,
+    "reordering": true,
+    "trailing_data": true,
+    "symlink_hardlink_FIFO_world_readable_refused": true,
+    "stdout": "closed numeric summary only",
+    "qualified_inference": false
+  },
+  "dry_view_control": {
+    "repeat_history_window": 0,
+    "dry_history_window": 4,
+    "selected_decisions": 9,
+    "chosen_tokens_and_rng_unchanged": true,
+    "wrapped_reset_clone_views": true,
+    "original_dry_implementation_byte_identical_except_readonly_getter": true,
+    "proven_task_failure_cause": false
+  },
+  "http_fixture": {
+    "real_C17_HTTP_core_source": true,
+    "executor": "synthetic HOST-NOT-INFERENCE",
+    "owned_child_servers": 5,
+    "canonical_requests": 8,
+    "unknown_diagnostic_fields_rejected": 4,
+    "CLI_admission_refusals": 3,
+    "AR_and_MTP_output_count_invariance": true,
+    "unsupported_capture_runs_original_inference_once": true,
+    "writer_outlives_joined_owner": true,
+    "retained_owner_failure_keeps_contexts_until_process_exit": true,
+    "original_task_harness_used": false
+  },
+  "SDK_reuse": {
+    "files": {
+      "include/yaml.h": {
+        "source": "/usr/include/yaml.h",
+        "sha256": "de39c9fc2b2c8584775e6d0dc0f13c8e778ceba47d419cff9d85465ca35d6954"
+      },
+      "lib/libyaml-0.so.2.0.9": {
+        "source": "/usr/lib/libyaml-0.so.2.0.9",
+        "sha256": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3"
+      },
+      "origin/yaml-0.1.pc": {
+        "source": "/usr/lib/pkgconfig/yaml-0.1.pc",
+        "sha256": "61dfddff365ee1edb05f79a017cb8561fa040b17c6cd4222cbaa78f8ee031f0a"
+      }
+    },
+    "library": "libyaml-0.so.2.0.9",
+    "aliases": [
+      "libyaml-0.so.2",
+      "libyaml.so"
+    ],
+    "total_bytes": 195907,
+    "system_packages_installed": false,
+    "remote_files_changed": false,
+    "GPU_used": false,
+    "model_accessed": false,
+    "scope": "Read-only target SDK reuse for isolated local HOST builds; no first-party target artifact imported",
+    "version": "0.2.5"
+  },
+  "adapter_host_object": {
+    "actual_exit": 0,
+    "GPU_used": false,
+    "model_loaded": false,
+    "numerical_kernels_compiled": false,
+    "fake_SDK": true,
+    "real_HIP_build": false,
+    "object_sha256": "d301f5f8795f9eabbfe19c3f3db23014ab5bcc15649ea1b5875d4da7c90e32f3"
+  },
+  "strict_public_headers": [
+    {
+      "standard": "c17",
+      "actual_exit": 0
+    },
+    {
+      "standard": "c++20",
+      "actual_exit": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "adapter-fake-sdk-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 88.125,
+      "seconds": 3.376438256003894,
+      "result_sha256": "9b9a1330c820c27a03d704e2c24ef4dc8976e97e36885920f05451f20bcb196e",
+      "log_sha256": "ccf1a6491e304bc488eafc79b2d8d052fb058e96cd7d4763f0c6f79a575f3d96"
+    },
+    {
+      "name": "build-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 89.5,
+      "seconds": 5.395906922989525,
+      "result_sha256": "c3af20fcdba9a131729dcc04b60af720de3d19c72e7e0461f4f2afa7e3db0845",
+      "log_sha256": "2e32ab2297714630e5d6d27b6b2e885021abde287fc10d2b73f4bb5207a25aaf"
+    },
+    {
+      "name": "build-http-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 85.375,
+      "seconds": 1.2132122720358893,
+      "result_sha256": "54c348b890dc902cf43973ed7c4ddfb088b1d8a233634b90b2fd18d7d3960472",
+      "log_sha256": "0300d00d5abebd8291781790a46f77c9d572a063b0f52a3dd3fe32caa686a228"
+    },
+    {
+      "name": "build-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 85.375,
+      "seconds": 1.1773943519219756,
+      "result_sha256": "eca16bd9f8329aab0dfdab54ddff7e03933082dc6213112efcd0529407c79f7b",
+      "log_sha256": "70dbca994d4ccff03ec45109b52993cb4f2d7140cb012eb7f898331df9af747b"
+    },
+    {
+      "name": "build-sampling-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 94.875,
+      "seconds": 10.891206666943617,
+      "result_sha256": "b0839151a434fad926f87eaa83ee847a867b2f89e15b4f7a80b4b5c956f310dd",
+      "log_sha256": "260a4c1af5496e69ce23a2eaa2a22193b5bb47eef6b678883b7fb459062870a3"
+    },
+    {
+      "name": "build-sampling-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 94.5,
+      "seconds": 21.44505219196435,
+      "result_sha256": "10f91b94125fdbbc17d9db4671a18e5c1939183b10656b96145993b86395374a",
+      "log_sha256": "339094efbffc317a2179e86682a7689d2be1a902300350a5468a42f6c129500a"
+    },
+    {
+      "name": "build-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 90.875,
+      "seconds": 1.0676116900285706,
+      "result_sha256": "366c0a730de7c0986e8417ff0b058efde1a93fc7f4bffa1714c12e2879fb2a5a",
+      "log_sha256": "70dbca994d4ccff03ec45109b52993cb4f2d7140cb012eb7f898331df9af747b"
+    },
+    {
+      "name": "configure-http-normal-thermal",
+      "actual_exit": 1,
+      "child_exit": 1,
+      "reason": null,
+      "peak_cpu_c": 88.0,
+      "seconds": 1.1134368709754199,
+      "result_sha256": "50bec8f3401c262faf3d0fdba42c68d7ce9a4632a8060051e3cc4020ac025c53",
+      "log_sha256": "4b721a47764652ab36b72f0bf0cde8258a8cd9aaa51c7c1d81af0aa38bf8c4f7"
+    },
+    {
+      "name": "configure-http-normal-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 87.875,
+      "seconds": 2.193019703961909,
+      "result_sha256": "6a655e2b855bbfd9614c257868debe7399feef6accfb6b3d0410ddcb2c16c36c",
+      "log_sha256": "bf83ea317636ae3a5b394db418c09fc45abed40e4dd14dfadf93735044ff35aa"
+    },
+    {
+      "name": "configure-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 88.25,
+      "seconds": 2.1536522479727864,
+      "result_sha256": "d085ecac3d42537a0fde84aef153541d15b6fd71c4fdc3913a4c499db00dd5ec",
+      "log_sha256": "3af17c8a3e4768fcd0911e8add1ce5bc3fc63f0b47f6e33eee62bbb6a7805bfe"
+    },
+    {
+      "name": "configure-sampling-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 95.125,
+      "seconds": 16.275378771009855,
+      "result_sha256": "cfdaa06d2c8d2d2fe8a1d9b7b34cd510e4fb7f45cc4356ee826b5448e48ee333",
+      "log_sha256": "32be5f526e7a3985c013efc5bbc54123d7cfd5509d22b0f8338e5c69fb36c0cd"
+    },
+    {
+      "name": "configure-sampling-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 95.125,
+      "seconds": 19.356258257990703,
+      "result_sha256": "2d436ea001669915d7e180468ba96c5dd4c9d7fc0db50e0b585b75b6093adadd",
+      "log_sha256": "4080db539fe8cde8e81a19806b1c1e1cd331f3e572157a24faba9af725618e38"
+    },
+    {
+      "name": "configure-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 91.25,
+      "seconds": 2.275782560929656,
+      "result_sha256": "0fe9d82e4a12fd46db031f6b6d5e99814407ebac6f4f7e8db9d9e04010ce35e7",
+      "log_sha256": "8af7e05d7143bc09a05daaef32f26768a2f0e5297b45d696a31d4d02b54bde7f"
+    },
+    {
+      "name": "final-build-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 93.625,
+      "seconds": 6.3264377230079845,
+      "result_sha256": "eddd76c0c2f8e2106dff79ce43886ea03ae335353c3d08ac858021efa417db74",
+      "log_sha256": "c3441a4a186c2585096f84d372fc0527dccae1aa3c7f0eebc4283a21370f3326"
+    },
+    {
+      "name": "final-configure-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 93.5,
+      "seconds": 2.2993012910010293,
+      "result_sha256": "1bbe13bd6c85aea0cf3d19e60264cb8e657684d3b59d848034335072e18e4c37",
+      "log_sha256": "af9c3d36a54ea0c626ebdaee18ace5eb1bc9979a13957b842024647df6653305"
+    },
+    {
+      "name": "final-test-http-normal-thermal",
+      "actual_exit": 8,
+      "child_exit": 8,
+      "reason": null,
+      "peak_cpu_c": 94.5,
+      "seconds": 20.57753786200192,
+      "result_sha256": "6f076e4ec6f0cd37511734d88a687a3a7e1b23791a9e4636e87b1f316a774035",
+      "log_sha256": "6a309adda6589e4231cb2efddb13a8821290cdea9104eb31f3121d64fe64dd1e"
+    },
+    {
+      "name": "final-v2-build-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 87.625,
+      "seconds": 2.282174010993913,
+      "result_sha256": "d29451d7cb98d9e9edd6ea556a14d48d0c33c466889289d20bacfffb97de6d8b",
+      "log_sha256": "1260b2632e075c82a90827e87a72c881f0bb4ecce6b1ccff0645a3e849e4f8d9"
+    },
+    {
+      "name": "final-v2-build-http-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 92.75,
+      "seconds": 13.877301037078723,
+      "result_sha256": "1575382c64e0ac8eb97c4d3ec2425bc24af7a5a45a6836b71d2833316e926773",
+      "log_sha256": "df36e212ac3e981ff61c67e8939970c846a9eaa32101b668231da946f227ed0e"
+    },
+    {
+      "name": "final-v2-configure-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 88.25,
+      "seconds": 2.2748448479687795,
+      "result_sha256": "fcbc14057bee4795b62ba78a80a282071cbe2f37a71c8291288591d1ded72b1c",
+      "log_sha256": "2f2749a26612864fb859324a4c971266fa290fe4615beb25bc5af24540fe7217"
+    },
+    {
+      "name": "final-v2-configure-http-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 89.875,
+      "seconds": 2.254436997929588,
+      "result_sha256": "2474afe831dba34ccb8cebc6fbd1a7009e9b1680bd4f692347bf9bc9940ea994",
+      "log_sha256": "1f0bfccc27e07fabf826feb84c5d11ec30ffb76ab2e36b73819541e67143e0eb"
+    },
+    {
+      "name": "final-v2-test-http-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 87.75,
+      "seconds": 23.91925415804144,
+      "result_sha256": "7cf5a7a33c53073723985ac97cfcff84c99e84631801005a9586124525452475",
+      "log_sha256": "8fde46149020db7434e6791221065e824efdf5867592f5ac20528259feaaa8b8"
+    },
+    {
+      "name": "final-v2-test-http-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 91.75,
+      "seconds": 22.5007485980168,
+      "result_sha256": "61290b864e9107453d1149b61266a76b94481700562c600abeb8ceecf8a59daf",
+      "log_sha256": "28a20e8dad22919f8719f489c1a7f16928431292ed5b7f78116d25cfd3e6b8fa"
+    },
+    {
+      "name": "public-headers-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 84.125,
+      "seconds": 1.214288825984113,
+      "result_sha256": "60148bb642ab1e3dfb51c8c408af32c493eb3db1eaf9e8f436a3809a65bfb16c",
+      "log_sha256": "06300c82e325c1360d9b20a8c3a2f56623bf0ce679f90409d35adc85674d65df"
+    },
+    {
+      "name": "test-http-lifetime-v2-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 95.125,
+      "seconds": 1.0550513189518824,
+      "result_sha256": "3b4a643dc526deba111f79f76cc157d556b5eccc1c7bb5f1833af473c4b92e42",
+      "log_sha256": "a9d908460822923b73203b06c8f0cee0a53fedb6a4820673fde3322135b10e32"
+    },
+    {
+      "name": "test-http-normal-thermal",
+      "actual_exit": 8,
+      "child_exit": 8,
+      "reason": null,
+      "peak_cpu_c": 90.75,
+      "seconds": 17.213788971072063,
+      "result_sha256": "0a45d7ceb22ea291c246a837bdd133b0814b78dfa7a15419ad1437e3f7dfb7fe",
+      "log_sha256": "2d47896c925213e6db4284c78148a8ed6791e715cfcc7e69ed0a858236c3d6fd"
+    },
+    {
+      "name": "test-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 83.875,
+      "seconds": 1.1763215629616752,
+      "result_sha256": "4286cd9807e2036dc3b13b32b3c4fd688b67a07b4d7a085926626e718eb33be5",
+      "log_sha256": "98a93089cafdf5fb1b21f91b2904547878aed24a665b25e867dbe1a923986dfa"
+    },
+    {
+      "name": "test-sampling-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 93.625,
+      "seconds": 1.2117756610969082,
+      "result_sha256": "2dab978a73db99f57a5cf07fc5425fd67e12160b3cf65fe7dffee258d9897d22",
+      "log_sha256": "022a0cd555c6683fb2f4823ee39491c3ef26f8f3b9bb469ef8e79028752dc47d"
+    },
+    {
+      "name": "test-sampling-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 92.375,
+      "seconds": 1.0733909390401095,
+      "result_sha256": "4b94304a4c40c9473902491781dbbb46cce639640b127aea33576c94ae20473b",
+      "log_sha256": "f2262decf2b0872b35eac4fb5a96ed1acefbf668b70bf30cc0c18e1f7a67a326"
+    },
+    {
+      "name": "test-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 89.75,
+      "seconds": 1.1724936949322,
+      "result_sha256": "ebb103c5fb58220ff23e5bae406f27989b10a04c5834c9477c3e68e2b7f09a00",
+      "log_sha256": "f3787561c43bb6ca6ba570c091640516546ff1d91d8ff5bf8aa498d453df1044"
+    },
+    {
+      "name": "wire-final-normal-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 83.875,
+      "seconds": 1.1076937060570344,
+      "result_sha256": "55d0eec1d99949572fc3aaffb7b86f17e93e311de74244140c73543bacc802d6",
+      "log_sha256": "b36a2bda476d4f0f87e75a80dbd6271c78fba3ec81a1836089599dc51b4a25e5"
+    },
+    {
+      "name": "wire-final-sanitized-thermal",
+      "actual_exit": 0,
+      "child_exit": 0,
+      "reason": null,
+      "peak_cpu_c": 84.0,
+      "seconds": 1.1400676949415356,
+      "result_sha256": "0f1abeef52e8623408b04231d80de361cf172be17da3dcd0b5de60dfc09024b0",
+      "log_sha256": "0f56037d228da6fb4db910b779874a8c691ea0c22bce61ea9d2cdf82be94a38f"
+    }
+  ],
+  "peak_cpu_c": 95.125,
+  "retained_failures": [
+    "Initial HTTP configure lacked libyaml; read-only existing target SDK reuse resolves the local build dependency without installation",
+    "Initial new fixture used unsupported legacy completions route",
+    "New fixture initially expected an unknown diagnostic JSON field to be accepted; existing strict parser correctly rejects it; only the new fixture was corrected"
+  ],
+  "no_model_forward": true,
+  "no_CPU_neural_forward": true,
+  "no_GPU_work": true,
+  "no_kernel_or_sampling_policy_change": true,
+  "no_original_Mini_Harbor_parser_verifier_task_patch": true,
+  "production_runtime_installed": false,
+  "original_suite": {
+    "run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+    "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+    "saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+    "unchanged": true,
+    "restarted": false,
+    "checkpoint": {
+      "at": "2026-11-13T20:21:43.548624+00:00",
+      "receipts": 10,
+      "passed": 9,
+      "failed": 1,
+      "native_exceptions": 0,
+      "global_thinking_only_stops": 6,
+      "source_sha256": "b9da39c453d482f1aa421f85503e1b1955d88d1f85152104833422fc533983b7"
+    },
+    "physical_native_reconciled_turns": 84,
+    "new_packets_reconciliation_pending": true
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5,
+    "closed_here": []
+  },
+  "remaining": [
+    "Coherent actual HIP/provider build and link, preserving numerical archives/algorithms",
+    "Fresh admitted original HTTP/MTP trace after current suite closure",
+    "Actual sampling-law/RNG, reached-path coverage and canonical physical/native reconciliation",
+    "Completed new packets and six global thinking-only stops reconciliation",
+    "Qualify any resulting correction on unchanged original tasks"
+  ],
+  "quality_or_performance_qualification": false,
+  "supplementary_wire_reordering_coverage": [
+    {
+      "mode": "normal",
+      "actual_exit": 0,
+      "result_sha256": "55d0eec1d99949572fc3aaffb7b86f17e93e311de74244140c73543bacc802d6",
+      "log_sha256": "b36a2bda476d4f0f87e75a80dbd6271c78fba3ec81a1836089599dc51b4a25e5"
+    },
+    {
+      "mode": "sanitized",
+      "actual_exit": 0,
+      "result_sha256": "0f1abeef52e8623408b04231d80de361cf172be17da3dcd0b5de60dfc09024b0",
+      "log_sha256": "0f56037d228da6fb4db910b779874a8c691ea0c22bce61ea9d2cdf82be94a38f"
+    }
+  ],
+  "sanitizer_environment_sha256": "b7f243247a0688eb433deaf04104a2c71d3bd19faba953ada6420e5f7b797238"
+}

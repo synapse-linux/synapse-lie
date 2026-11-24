@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_GPU_work": false,
+  "model_inference": false,
+  "layout": {
+    "LLVM": "23.1.4",
+    "descriptor_bytes": 64,
+    "rsrc1_offset": 48,
+    "rsrc2_offset": 52,
+    "rsrc3_offset": 44,
+    "group_offset": 0,
+    "private_offset": 4,
+    "kernarg_offset": 8,
+    "entry_offset": 16,
+    "properties_offset": 56,
+    "wave32_mask": 1024,
+    "vgpr_mask": 63,
+    "vgpr_shift": 0,
+    "sgpr_mask": 960,
+    "sgpr_shift": 6
+  },
+  "installed_primary_header_sha256": {
+    "/usr/include/llvm/Support/AMDHSAKernelDescriptor.h": "867b8bfabc6d38e97fe83a4ea5bed76f2e29306ddfde5be9a42ffed6fa68081f",
+    "/usr/include/llvm/Config/llvm-config.h": "2f08b5460b677049eddc4a09751a578ee5f6348ee0b16faba1769f21e1bc1366"
+  },
+  "objects": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/parent/co00.hsaco",
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "functions": {
+        "early": {
+          "symbol": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj.kd",
+          "descriptor_address": 5312,
+          "descriptor_sha256": "d556649d4ba680c325e3bc5427d0d33e5d6c2c0cda07c4713fc287760b9d8405",
+          "entry_points_to_exact_function": true,
+          "used_VGPR": 219,
+          "used_SGPR": 46,
+          "rsrc1": 3769565211,
+          "rsrc2": 388,
+          "rsrc3": 1008,
+          "granulated_VGPR_request": 27,
+          "granulated_SGPR_request": 0,
+          "LDS_bytes": 29744,
+          "scratch_bytes": 0,
+          "wave32": true
+        },
+        "late": {
+          "symbol": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj.kd",
+          "descriptor_address": 5248,
+          "descriptor_sha256": "ba637b5ba1dab0ec7debe5f7a773d4aa77a667444daea2cd79179da2b1d0f062",
+          "entry_points_to_exact_function": true,
+          "used_VGPR": 215,
+          "used_SGPR": 46,
+          "rsrc1": 3769565210,
+          "rsrc2": 388,
+          "rsrc3": 1008,
+          "granulated_VGPR_request": 26,
+          "granulated_SGPR_request": 0,
+          "LDS_bytes": 29744,
+          "scratch_bytes": 0,
+          "wave32": true
+        }
+      }
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/candidate/co00.hsaco",
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+      "functions": {
+        "early": {
+          "symbol": "_ZN3lie8qwen_hip9attention27WmmaTaggedUniformKeysKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj.kd",
+          "descriptor_address": 5312,
+          "descriptor_sha256": "92c60fbcefe7ca765a32c12d93f7e06c6fd850562eb79a5516bec38a0515a162",
+          "entry_points_to_exact_function": true,
+          "used_VGPR": 210,
+          "used_SGPR": 47,
+          "rsrc1": 3769565210,
+          "rsrc2": 388,
+          "rsrc3": 1008,
+          "granulated_VGPR_request": 26,
+          "granulated_SGPR_request": 0,
+          "LDS_bytes": 29744,
+          "scratch_bytes": 0,
+          "wave32": true
+        },
+        "late": {
+          "symbol": "_ZN3lie8qwen_hip9attention27WmmaTaggedUniformKeysKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj.kd",
+          "descriptor_address": 5248,
+          "descriptor_sha256": "ba637b5ba1dab0ec7debe5f7a773d4aa77a667444daea2cd79179da2b1d0f062",
+          "entry_points_to_exact_function": true,
+          "used_VGPR": 210,
+          "used_SGPR": 47,
+          "rsrc1": 3769565210,
+          "rsrc2": 388,
+          "rsrc3": 1008,
+          "granulated_VGPR_request": 26,
+          "granulated_SGPR_request": 0,
+          "LDS_bytes": 29744,
+          "scratch_bytes": 0,
+          "wave32": true
+        }
+      }
+    }
+  },
+  "comparison": {
+    "early": {
+      "used_VGPR_before": 219,
+      "used_VGPR_after": 210,
+      "granulated_VGPR_request_before": 27,
+      "granulated_VGPR_request_after": 26,
+      "VGPR_request_encoding_equal": false,
+      "all_resource_words_equal": false,
+      "LDS_and_scratch_equal": true
+    },
+    "late": {
+      "used_VGPR_before": 215,
+      "used_VGPR_after": 210,
+      "granulated_VGPR_request_before": 26,
+      "granulated_VGPR_request_after": 26,
+      "VGPR_request_encoding_equal": true,
+      "all_resource_words_equal": true,
+      "LDS_and_scratch_equal": true
+    }
+  },
+  "reduction_in_used_VGPR_is_not_measured_occupancy": true,
+  "actual_occupancy_measured": false,
+  "actual_physical_bandwidth_measured": false,
+  "timing_cause_proven": false,
+  "workload_or_kernel_changed": false,
+  "code_object_bytes_unchanged": true,
+  "model_launch_proof_sha256": "f8d98d46696deebb99cc0f89d946e421eb78421e43b5213de3ebbeaf8b1e25c1",
+  "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+  "reader_source_sha256": "3a1f9f137a4921cd01ed4c375ac27149e5e03df7c24193e5c2e096435f83fbce",
+  "probe_source_sha256": "c45daf5aee4f8f54f9ab1c394053bcc342da6db3cf3cc54781fa9a5ac6d1a461"
+}

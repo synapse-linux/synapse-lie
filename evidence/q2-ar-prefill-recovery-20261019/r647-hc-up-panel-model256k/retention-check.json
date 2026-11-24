@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "existing_GPU_scope_complete": true,
+  "all8model_commands_and_final_review_exit0": true,
+  "all174hashes_and_exact_CPU_replay": true,
+  "all128context_rows_and768samples_verified": true,
+  "current_release_and_idle_pointers_consistent": true,
+  "raw_and_compact_retention_exact": true,
+  "selected_normal_build_unchanged": true,
+  "MTP_paused": true,
+  "normal_delivery_pending": true,
+  "goal_complete": false,
+  "future_grant": false
+}

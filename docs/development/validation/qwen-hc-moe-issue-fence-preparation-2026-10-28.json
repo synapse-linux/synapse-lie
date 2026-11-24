@@ -1,0 +1,750 @@
+{
+  "schema": "synapse-lie.hc-moe-issue-fence-preparation.v1",
+  "passed": true,
+  "source_base_commit": "467ef7502d8f6d869903faf335e2a2425791b8d1",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+    "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+    "tools/qualification/hc-moe-issue-fence-gpu.cpp": "5450c26a26bb7f6d73336312b43a084271fc3fd14332d5902ea1d8a15fe55e44",
+    "tools/qualification/review-hc-moe-issue-fence.py": "bdeb3a0507f3748f54c6e593daeaf3c8f5fcc6a6f1cd8c722de3dd27e5fc7a25",
+    "tools/qualification/test-hc-moe-issue-fence-review.py": "b0e7150c15da72719d33eaca6ec6fa6d446c1fd3c00602cbf235b2124c19bd54",
+    "tools/qualification/hc_moe_issue_fence/CMakeLists.txt": "9ff4c38862eacc3835a8fff10479242a2c0061a018cb79c02e7192131fcf5b5b",
+    "tools/qualification/hc_moe_issue_fence_gpu/CMakeLists.txt": "82fc1d463fb348e33743a31f2f68bafa6c51cb798051ff6c3132926af34f94f1",
+    "tests/test_hc_moe_wave_scale_entry.cpp": "3a5bf126f1d2bc958ba5bb6dab8bbcd98f282fc4b9306b8ca7f6303ba2723a8b",
+    "tests/test_hc_moe_wave_scale_graph.cpp": "ee4b3fccbdb633ec1928572f4ca0cb3c27f91b6ec7b42b40d43b5ec0d775aafc",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c"
+  },
+  "prior_result": "docs/development/validation/qwen-hc-moe-stages-component-2026-10-28.json",
+  "hypothesis": "Test clock-free compiler issue/memory boundaries at the six R499 marker positions, preserving original math and four CTA barriers. This tests a new mechanism; it does not identify the cause of R499 timing or predict speed.",
+  "selected_normal_build": "build/attention-fixed-surface-normal-r482",
+  "selected_normal_binaries_exact": true,
+  "production_sources_unedited": true,
+  "inherited_all23_normal_functions_from_R498": true,
+  "all11_private_parent_functions_and_metadata_exact": true,
+  "static_result": {
+    "passed": true,
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "all11_parent_functions_and_metadata_exact": true,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+      "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+      "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+      "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+      "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6"
+    },
+    "image": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/candidate-images/co00.hsaco",
+      "sha256": "c2090104a1d0fb3e0dd9d0d8312a82f2f263ef296c2465cded835ff7457165b2"
+    },
+    "object": {
+      "path": "build/q2-hc-moe-issue-fence-r500/candidate.o",
+      "sha256": "5fec27c8f3bd00c8f49b528cdac4909d93c56ccda38cd5c4fa030a7041da8df4"
+    },
+    "resources": {
+      "parent": {
+        "symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 24,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 40,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 44,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 80,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 84,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 88,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 96,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 104,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 112,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 38,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 91,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "ISA": {
+          "symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+          "address": 130048,
+          "byte_size": 15416,
+          "code_sha256": "9f79fe6ae79c6f6c2e025743fbe6a2e8188faa72bb6932b76c12f134cdd42b4a",
+          "instruction_packets": 2945,
+          "instructions": {
+            "s_clause": 5,
+            "s_load_b32": 7,
+            "s_load_b64": 5,
+            "s_mov_b32": 50,
+            "s_waitcnt": 194,
+            "s_cmp_lg_u32": 5,
+            "s_cselect_b32": 3,
+            "s_lshl_b64": 44,
+            "s_cmp_eq_u32": 3,
+            "s_mul_i32": 33,
+            "s_cbranch_scc1": 5,
+            "s_mul_hi_u32": 28,
+            "s_add_i32": 32,
+            "s_add_u32": 16,
+            "s_addc_u32": 16,
+            "s_add_f32": 4,
+            "s_cbranch_scc0": 2,
+            "s_delay_alu": 452,
+            "s_mul_f32": 25,
+            "v_cndmask_b32_e64": 115,
+            "s_and_not1_b32": 14,
+            "s_cbranch_vccnz": 14,
+            "s_or_b32": 67,
+            "v_cmp_ne_u32_e32": 4,
+            "s_branch": 3,
+            "s_brev_b32": 4,
+            "s_cbranch_vccz": 3,
+            "s_load_b256": 1,
+            "v_lshlrev_b32_e32": 47,
+            "v_cmp_gt_u32_e32": 4,
+            "s_and_saveexec_b32": 52,
+            "s_cbranch_execz": 65,
+            "v_mov_b32_e32": 67,
+            "v_exp_f32_e32": 5,
+            "v_add_f32_e32": 129,
+            "v_rcp_f32_e32": 6,
+            "v_lshlrev_b64": 2,
+            "v_add_co_u32": 48,
+            "v_add_co_ci_u32_e64": 48,
+            "global_load_b128": 71,
+            "v_add_nc_u32_e32": 57,
+            "v_fmac_f32_e32": 226,
+            "v_cmp_le_u32_e32": 21,
+            "ds_store_b128": 2,
+            "v_fma_mix_f32": 8,
+            "s_lshr_b32": 1,
+            "v_dual_add_f32": 25,
+            "v_dual_mov_b32": 48,
+            "v_cmp_gt_u64_e32": 1,
+            "s_cvt_f32_u32": 1,
+            "s_barrier": 4,
+            "buffer_gl0_inv": 4,
+            "v_rcp_iflag_f32_e32": 11,
+            "s_sub_i32": 20,
+            "v_cmp_gt_u32_e64": 10,
+            "v_readfirstlane_b32": 20,
+            "s_cvt_u32_f32": 20,
+            "v_mul_hi_u32": 20,
+            "v_mul_lo_u32": 50,
+            "v_sub_nc_u32_e32": 40,
+            "v_subrev_nc_u32_e32": 20,
+            "v_cmp_le_u32_e64": 20,
+            "v_cmp_eq_u32_e64": 31,
+            "ds_load_b128": 30,
+            "v_fma_f32": 34,
+            "v_mul_f32_e32": 107,
+            "global_store_b128": 11,
+            "v_cmp_gt_u64_e64": 9,
+            "v_or_b32_e32": 3,
+            "s_load_b128": 2,
+            "s_cmp_eq_u64": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_xor_b32_e32": 5,
+            "v_cmp_gt_i32_e64": 5,
+            "ds_bpermute_b32": 80,
+            "v_lshrrev_b32_e32": 11,
+            "v_and_b32_e32": 2,
+            "v_lshl_or_b32": 2,
+            "ds_store_b32": 16,
+            "s_waitcnt_vscnt": 2,
+            "v_cmp_gt_f32_e64": 4,
+            "v_rsq_f32_e32": 4,
+            "v_dual_mul_f32": 44,
+            "v_cmpx_eq_u32_e32": 11,
+            "s_cmp_lg_u64": 1,
+            "v_dual_cndmask_b32": 12,
+            "v_cndmask_b32_e32": 40,
+            "v_cmp_eq_u32_e32": 30,
+            "v_lshl_add_u32": 10,
+            "ds_store_2addr_b32": 20,
+            "v_cvt_f16_f32_e32": 40,
+            "v_pack_b32_f16": 20,
+            "global_store_b64": 10,
+            "s_lshl_b32": 12,
+            "v_mad_u64_u32": 4,
+            "v_cmpx_gt_u32_e32": 1,
+            "v_mad_u32_u24": 1,
+            "global_store_b96": 1,
+            "s_endpgm": 1
+          },
+          "excluded_padding_packets": 0,
+          "excluded_padding": {},
+          "full_function_byte_coverage": true,
+          "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+        },
+        "function_sha256": "9f79fe6ae79c6f6c2e025743fbe6a2e8188faa72bb6932b76c12f134cdd42b4a"
+      },
+      "candidate": {
+        "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 24,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 40,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 44,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 80,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 84,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 88,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 96,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 104,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 112,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 36,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 91,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "ISA": {
+          "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+          "address": 145664,
+          "byte_size": 15468,
+          "code_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b",
+          "instruction_packets": 2947,
+          "instructions": {
+            "s_clause": 5,
+            "s_load_b32": 1,
+            "s_load_b64": 5,
+            "s_mov_b32": 46,
+            "s_waitcnt": 194,
+            "s_cmp_lg_u32": 5,
+            "s_cselect_b32": 3,
+            "s_lshl_b64": 44,
+            "s_cmp_eq_u32": 3,
+            "s_mul_i32": 33,
+            "s_cbranch_scc1": 5,
+            "s_mul_hi_u32": 28,
+            "s_add_i32": 32,
+            "v_dual_mov_b32": 53,
+            "s_add_u32": 16,
+            "s_addc_u32": 16,
+            "global_load_b32": 6,
+            "v_add_f32_e32": 119,
+            "s_cbranch_scc0": 2,
+            "s_delay_alu": 447,
+            "v_mul_f32_e32": 112,
+            "v_cndmask_b32_e64": 115,
+            "s_and_not1_b32": 14,
+            "s_cbranch_vccnz": 14,
+            "s_or_b32": 68,
+            "v_cmp_ne_u32_e32": 4,
+            "s_branch": 3,
+            "v_bfrev_b32_e32": 4,
+            "s_cbranch_vccz": 3,
+            "s_load_b256": 1,
+            "v_lshlrev_b32_e32": 47,
+            "v_cmp_gt_u32_e32": 4,
+            "s_and_saveexec_b32": 52,
+            "s_cbranch_execz": 65,
+            "v_mov_b32_e32": 66,
+            "v_exp_f32_e32": 5,
+            "v_rcp_f32_e32": 6,
+            "v_lshlrev_b64": 2,
+            "v_add_co_u32": 48,
+            "v_add_co_ci_u32_e64": 48,
+            "global_load_b128": 71,
+            "v_add_nc_u32_e32": 57,
+            "v_fmac_f32_e32": 227,
+            "v_cmp_le_u32_e32": 21,
+            "ds_store_b128": 2,
+            "s_nop": 13,
+            "v_fma_mix_f32": 8,
+            "s_lshr_b32": 1,
+            "v_dual_add_f32": 31,
+            "s_barrier": 4,
+            "buffer_gl0_inv": 4,
+            "v_cmp_gt_u64_e32": 1,
+            "s_cvt_f32_u32": 1,
+            "v_rcp_iflag_f32_e32": 11,
+            "s_sub_i32": 20,
+            "v_cmp_gt_u32_e64": 10,
+            "v_readfirstlane_b32": 20,
+            "s_mul_f32": 20,
+            "s_cvt_u32_f32": 20,
+            "v_mul_hi_u32": 20,
+            "v_mul_lo_u32": 50,
+            "v_sub_nc_u32_e32": 40,
+            "v_subrev_nc_u32_e32": 20,
+            "v_cmp_le_u32_e64": 20,
+            "v_cmp_eq_u32_e64": 31,
+            "ds_load_b128": 30,
+            "v_fma_f32": 34,
+            "global_store_b128": 11,
+            "v_cmp_gt_u64_e64": 9,
+            "v_or_b32_e32": 3,
+            "s_load_b128": 2,
+            "s_cmp_eq_u64": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_xor_b32_e32": 5,
+            "v_cmp_gt_i32_e64": 5,
+            "ds_bpermute_b32": 80,
+            "v_lshrrev_b32_e32": 11,
+            "v_and_b32_e32": 2,
+            "v_lshl_or_b32": 2,
+            "ds_store_b32": 16,
+            "s_waitcnt_vscnt": 2,
+            "v_cmp_gt_f32_e64": 4,
+            "v_rsq_f32_e32": 4,
+            "v_dual_mul_f32": 44,
+            "v_cmpx_eq_u32_e32": 11,
+            "s_cmp_lg_u64": 1,
+            "v_dual_cndmask_b32": 12,
+            "v_cndmask_b32_e32": 40,
+            "v_cmp_eq_u32_e32": 30,
+            "v_lshl_add_u32": 10,
+            "ds_store_2addr_b32": 20,
+            "v_cvt_f16_f32_e32": 40,
+            "v_pack_b32_f16": 20,
+            "global_store_b64": 10,
+            "s_lshl_b32": 12,
+            "v_mad_u64_u32": 4,
+            "v_cmpx_gt_u32_e32": 1,
+            "v_mad_u32_u24": 1,
+            "global_store_b96": 1,
+            "s_endpgm": 1
+          },
+          "excluded_padding_packets": 0,
+          "excluded_padding": {},
+          "full_function_byte_coverage": true,
+          "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+        },
+        "function_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b"
+      }
+    },
+    "candidate_body_identical_to_parent": false,
+    "GPU_numerics_qualified": false,
+    "operator_performance_measured": false
+  },
+  "build_result": {
+    "passed": true,
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "commands": [
+      {
+        "label": "configure-host",
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "tools/qualification/hc_moe_issue_fence",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/host",
+          "-DCMAKE_BUILD_TYPE=Release"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "build-host",
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/host",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "test-host",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/host",
+          "--output-on-failure",
+          "--parallel",
+          "1"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "configure-fixture",
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "tools/qualification/hc_moe_issue_fence_gpu",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/gpu",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+          "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+          "-DLIE_HC_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/candidate.o"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "build-fixture",
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/gpu",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "masked-info",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-issue-fence-r500/gpu/lie-hc-moe-issue-fence-qualify",
+          "--build-info"
+        ],
+        "actual_exit_code": 0
+      }
+    ],
+    "source_sha256": {
+      "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+      "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+      "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+      "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+      "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+      "tools/qualification/hc-moe-issue-fence-gpu.cpp": "5450c26a26bb7f6d73336312b43a084271fc3fd14332d5902ea1d8a15fe55e44",
+      "tools/qualification/review-hc-moe-issue-fence.py": "bdeb3a0507f3748f54c6e593daeaf3c8f5fcc6a6f1cd8c722de3dd27e5fc7a25",
+      "tools/qualification/test-hc-moe-issue-fence-review.py": "b0e7150c15da72719d33eaca6ec6fa6d446c1fd3c00602cbf235b2124c19bd54",
+      "tools/qualification/hc_moe_issue_fence/CMakeLists.txt": "9ff4c38862eacc3835a8fff10479242a2c0061a018cb79c02e7192131fcf5b5b",
+      "tools/qualification/hc_moe_issue_fence_gpu/CMakeLists.txt": "82fc1d463fb348e33743a31f2f68bafa6c51cb798051ff6c3132926af34f94f1",
+      "tests/test_hc_moe_wave_scale_entry.cpp": "3a5bf126f1d2bc958ba5bb6dab8bbcd98f282fc4b9306b8ca7f6303ba2723a8b",
+      "tests/test_hc_moe_wave_scale_graph.cpp": "ee4b3fccbdb633ec1928572f4ca0cb3c27f91b6ec7b42b40d43b5ec0d775aafc",
+      "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f",
+      "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+      "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+      "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+      "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c"
+    },
+    "binary": {
+      "path": "build/q2-hc-moe-issue-fence-r500/gpu/lie-hc-moe-issue-fence-qualify",
+      "sha256": "3573576f4cc6b8a7dfabb2f2b4dcf1856482223a5b4219f0cea3a21b40b466fc"
+    },
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "hc-moe-issue-fence",
+      "gate_stride": 513,
+      "performance_assessed": false
+    },
+    "exact_linked_images": {
+      "parent": {
+        "expected_image_sha256": "c2090104a1d0fb3e0dd9d0d8312a82f2f263ef296c2465cded835ff7457165b2",
+        "expected_image_bytes": 695384,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "function_sha256": "9f79fe6ae79c6f6c2e025743fbe6a2e8188faa72bb6932b76c12f134cdd42b4a",
+        "function_bytes": 15416
+      },
+      "candidate": {
+        "expected_image_sha256": "c2090104a1d0fb3e0dd9d0d8312a82f2f263ef296c2465cded835ff7457165b2",
+        "expected_image_bytes": 695384,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "function_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b",
+        "function_bytes": 15468
+      }
+    },
+    "CPU_tests": 12,
+    "normal_ASan_UBSan_LSan": true,
+    "leak_detection_enabled": true,
+    "GPU_numerics_qualified": false,
+    "operator_performance_measured": false
+  },
+  "signed_static_packet_changes": {
+    "global_load_b32": 6,
+    "s_add_f32": -4,
+    "s_brev_b32": -4,
+    "s_delay_alu": -5,
+    "s_load_b32": -6,
+    "s_mov_b32": -4,
+    "s_mul_f32": -5,
+    "s_nop": 13,
+    "s_or_b32": 1,
+    "v_add_f32_e32": -10,
+    "v_bfrev_b32_e32": 4,
+    "v_dual_add_f32": 6,
+    "v_dual_mov_b32": 5,
+    "v_fmac_f32_e32": 1,
+    "v_mov_b32_e32": -1,
+    "v_mul_f32_e32": 5
+  },
+  "source_original_16_argument_entry_reused": true,
+  "original_numerical_fixture_and_oracles_unchanged": true,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_graph_binding_qualified": false,
+  "operator_performance_measured": false,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "clock_and_stamp_instructions": 0,
+  "new_CTA_barriers": 0,
+  "new_quantization": false,
+  "new_activation_narrowing": false,
+  "numerical_arithmetic_changed": false,
+  "source_stored_F32_F16_values_preserved": true,
+  "qualification_plan": {
+    "role": "hc.moe.norm.next.inject",
+    "variant": "hc.moe.issue.fence.v1",
+    "target": "gfx1151/wave32",
+    "phase": "ordinary-prefill",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "used": 10,
+    "parts": 3,
+    "gate_stride": 513,
+    "requested": true,
+    "compiled": true,
+    "launch_verified": false,
+    "model_selected": false,
+    "fallback_reason": "private-pending-numerical-and-operator-qualification"
+  },
+  "required_next": [
+    "Freeze a fresh component window against R499 closure",
+    "Full96array/FP64/in-place/changed-input/guard qualification",
+    "Actual16argument graph/function/whole-loaded-module binding",
+    "Matched complete-operator AB/BA timing with every sample retained",
+    "Saved-array CPU replay and strong closure/release/two external scans",
+    "If favorable,shared C17 automatic integration and canonical model PP2048/chunk2048/TG128 qualification"
+  ],
+  "thermal": {
+    "static-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/build-static.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 76.75
+      },
+      "elapsed_s": 4.0398581759945955
+    },
+    "build-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r500-hc-moe-issue-fence-preparation/build-fixture.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 72.875
+      },
+      "elapsed_s": 4.07517636398552
+    }
+  },
+  "future_grant": false
+}

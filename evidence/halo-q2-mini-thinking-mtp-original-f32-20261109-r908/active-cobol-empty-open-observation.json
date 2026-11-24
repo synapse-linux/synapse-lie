@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-11-09T12:23:38.272289+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "05b954b8aac09404cb044d150ee66b80f7a24d3ad3d056c921f45ee96064f79a",
+  "completed_original_tasks": 6,
+  "current_task": "cobol-modernization",
+  "ready": true,
+  "counters": {
+    "completed_requests": 103,
+    "failed_requests": 0,
+    "reasoning_repeat_episodes": 2,
+    "answer_repeat_episodes": 0,
+    "empty_open": 1,
+    "reasoning_only_stops": 0,
+    "length_in_reasoning": 3
+  },
+  "last_completion": {
+    "finish": "stop",
+    "output_tokens": 8302,
+    "reasoning_tokens": 7674,
+    "thinking": true,
+    "reasoning_open": false,
+    "close_seen": true,
+    "has_answer": true,
+    "answer_whitespace_only": false
+  },
+  "last_completion_not_assumed_to_identify_the_first_empty_event": true,
+  "native_task_verdict_pending": true,
+  "semantic_loop_or_numerical_or_protocol_cause_proven": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

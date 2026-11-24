@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-cc"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="41"
+	timestamp="2026-10-31T19:28:19"
+	>
+	<testcase name="iq2-header-reuse-model-normal" classname="iq2-header-reuse-model-normal" time="0.000688394" status="run">
+		<properties/>
+		<system-out>C17 owner PASS: 8 qualified arms, 52 native fallback cases, 20 null/binding refusals; equal residency, exact borrowed pointers, no retry; CPU only
+</system-out>
+	</testcase>
+	<testcase name="iq2-header-reuse-model-sanitized" classname="iq2-header-reuse-model-sanitized" time="0.00510285" status="run">
+		<properties/>
+		<system-out>C17 owner PASS: 8 qualified arms, 52 native fallback cases, 20 null/binding refusals; equal residency, exact borrowed pointers, no retry; CPU only
+</system-out>
+	</testcase>
+	<testcase name="iq2-header-reuse-model-recipe" classname="iq2-header-reuse-model-recipe" time="41.1562" status="run">
+		<properties/>
+		<system-out>-- Exact two-edit shared IQ2 recipe and three refusal cases PASS; CPU only
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "scope": "Read-only local metadata inspection, not an actual build or GPU failure",
+  "exception": "TypeError: object of type int has no len()",
+  "field": "normal independent-review binaries.server.images",
+  "correction": "Use the integer only as a count; derive the 39 hashes from strong-pinned review-images-server files.",
+  "remote_action": false,
+  "GPU_used": false,
+  "future_grant": false
+}

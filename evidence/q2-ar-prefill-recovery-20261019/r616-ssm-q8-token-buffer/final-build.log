@@ -1,0 +1,15 @@
+[1/15] Building CXX object CMakeFiles/ssm-q8-token-buffer-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-token-buffer-layout.cpp.o
+[2/15] Building CXX object CMakeFiles/ssm-q8-token-buffer-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-entry.cpp.o
+[3/15] Building C object CMakeFiles/ssm-q8-token-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[4/15] Building C object CMakeFiles/ssm-q8-token-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[5/15] Building CXX object CMakeFiles/ssm-q8-token-buffer-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-token-buffer-layout.cpp.o
+[6/15] Building CXX object CMakeFiles/ssm-q8-token-buffer-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-entry.cpp.o
+[7/15] Building C object CMakeFiles/ssm-q8-token-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[8/15] Building C object CMakeFiles/ssm-q8-token-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[9/15] Linking CXX executable ssm-q8-token-buffer-entry-normal
+[10/15] Linking CXX executable ssm-q8-token-buffer-layout-normal
+[11/15] Linking C executable ssm-q8-token-buffer-graph-normal
+[12/15] Linking CXX executable ssm-q8-token-buffer-entry-sanitized
+[13/15] Linking CXX executable ssm-q8-token-buffer-layout-sanitized
+[14/15] Linking C executable ssm-q8-token-buffer-graph-sanitized
+[15/15] Building HIP object CMakeFiles/ssm_q8_token_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-token-buffer-probe.hip.o

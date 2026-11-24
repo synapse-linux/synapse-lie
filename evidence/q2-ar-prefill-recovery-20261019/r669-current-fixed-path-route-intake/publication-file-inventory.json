@@ -1,0 +1,40 @@
+{
+  "staged_text_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/CPU-CTest.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/CPU-build.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/RouteHints-disassembly.txt.raw.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/build-receipt.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/commands.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/compile-qwen-route-capture-wrap.c.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/compile-qwen-route-capture.c.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/configure.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/intake.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/link-current-captured.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/masked-build-info.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/preparation-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/preparation-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/preparation-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/preparation-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/prepare.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/publication-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/publication-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/publication-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/publication-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/publish.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verification-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verification-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verification-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verification-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verification.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/verify.py"
+  ],
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/RouteHints-disassembly.txt",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake/RouteHints-disassembly.txt.raw.json",
+      "sha256": "fd9216f923e79445a013641cd26adbbfe19d88611fe9c0bd9438fb273891e45f"
+    }
+  ],
+  "excluded_binary_or_archive_paths": [],
+  "retained_raw_bytes_unchanged": true
+}

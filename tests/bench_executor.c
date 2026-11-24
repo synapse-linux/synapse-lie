@@ -12,6 +12,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include "lie/state.h"
 #include "lie/store.h"
 #include "lie/steering.h"
+#include "lie/sampling_observer.h"
 #include <math.h>
 #include <errno.h>
 #include <stdatomic.h>
@@ -19,6 +20,14 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+/* This accounting fixture has no neural sampling scope to observe. The core
+ * retains its ordinary operation path when this optional capability refuses. */
+lie_status lie_sequences_sampling_observed(lie_sequence *const *rows,size_t n,
+    const lie_sampling_scope_observer *observer,lie_sampling_observed_operation operation,
+    void *context,lie_sampling_scope_info *info,lie_error *e){
+    (void)rows;(void)n;(void)observer;(void)operation;(void)context;(void)info;(void)e;
+    return LIE_UNSUPPORTED;
+}
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision, close_fault; };
 struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; bool capture_mutated,forced; int32_t forced_token; };
 static atomic_uint_fast64_t domain_counter=1;
@@ -211,6 +220,10 @@ lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *f,
 }
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p, size_t c, size_t *n, lie_error *e) {
     (void)m; (void)p; (void)c; (void)n; (void)e; return LIE_UNSUPPORTED;
+}
+lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    (void)s; (void)position; (void)e;
+    return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t t, lie_error *e) {
     (void)e;

@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "state": "EXACT_OBJECT_SCALAR_QUALIFIER_HOST_REVIEW_READY_GPU_PENDING",
+  "GPU_used": false,
+  "model_inference": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "fixture": {
+    "path": "build/q2-panel-native-qualifier-r562-attempt3/lie-q2-panel-native-qualify",
+    "sha256": "4133c521abf14f5d8c8e235a678af2f28d972d402b58f616dc56c3e895efa6e9"
+  },
+  "numerical_objects_recompiled": false,
+  "objects": {
+    "CONTROL": {
+      "path": "build/q2-panel-native-decode-r561-hip2/control.o",
+      "sha256": "47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941"
+    },
+    "CANDIDATE": {
+      "path": "build/q2-panel-native-decode-r561-hip2/candidate.o",
+      "sha256": "6cb1f400efdd51c050ee4d4a88f1acd3a1321d7d5b92c7cddfa48ab3c32526fa"
+    },
+    "PACK": {
+      "path": "build/q2-weight-panel-r549/candidate.o",
+      "sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    }
+  },
+  "complete_linked_images_exact": true,
+  "images": {
+    "CONTROL": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/control-images/co00.hsaco",
+      "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+      "bytes": 76656
+    },
+    "CANDIDATE": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/candidate-images/co00.hsaco",
+      "sha256": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0",
+      "bytes": 78856
+    },
+    "PACK": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/pack-images/co00.hsaco",
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+      "bytes": 111168
+    }
+  },
+  "image_role_purpose": {
+    "parent": "row-major scalar control",
+    "candidate": "panel scalar consumer",
+    "carry": "unchanged qualified integer pack"
+  },
+  "actual_CTests": 2,
+  "normal_and_ASan_UBSan_LSan": true,
+  "actual_graph_refusals_per_test": 40,
+  "actual_reader_tests": 5,
+  "actual_wrong_build_refusals": 3,
+  "planned_GPU": {
+    "full_array_pairs": 729,
+    "timed_full_array_pairs": 672,
+    "encoded_FP64_witnesses": 4560,
+    "full_pack_pairs": 1,
+    "changed_graph_replays": 3,
+    "graphs": 3,
+    "kernel_nodes": 99,
+    "edges": 96,
+    "captured_raw_arguments": 1374,
+    "source_patches": 3,
+    "raw_array_uncompressed_bytes": 810856004,
+    "timing_graph_calls": 48,
+    "repeats": 4,
+    "conditioning_graphs": 2,
+    "warmup_pairs": 2,
+    "measured_pairs": 12,
+    "source_bytes": 330301440,
+    "normal_cases": 6,
+    "refused_launches": 4
+  },
+  "GPU_full_outputs_qualified": false,
+  "GPU_graph_qualified": false,
+  "GPU_timing_measured": false,
+  "full_model_memory_saving_bytes": 0,
+  "MTP_optimization_paused": true,
+  "CPU_peak_c": 95.125,
+  "CPU_limit_c": 98,
+  "GPU_visibility": "masked",
+  "max_jobs": 2,
+  "nice": 10,
+  "source_sha256": {
+    "tools/qualification/q2-panel-native-gpu.cpp": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "tools/qualification/q2-panel-native-graph.h": "ae67786ef12619ebce352ebe8aeac8e3c0bcb7e00205d79d643b290cd50cadd3",
+    "tools/qualification/test-q2-panel-native-graph.c": "075c4b409d7da25c5234489896abe4ab6001281e136da53bc066cbd934f2d622",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2_panel_native_gpu/CMakeLists.txt": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "tools/qualification/review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "tools/qualification/test-q2-panel-native-review.py": "46ef97a5ad0769e2ebd980562fc53fdb847ce6d0155199b6434a5ab45f48b688",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f"
+  },
+  "build_record_sha256": "39248c8eef533832a1e9d3343a8524c5a7ddfc45331917669089e4527697c003",
+  "logs_sha256": "926e2e268d2c66be25ec9ad74bf1389ec90d767751913f25a14f682100cb7a40",
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/qualified-fixture.tar.zst",
+    "sha256": "bea2d5d07e37837898761d0c2e9505ea0bad33e316e54df581dc7561b86c5179",
+    "bytes": 505597,
+    "stream_verified": true
+  },
+  "next": "A separately frozen bounded GPU fixture with live ownership/resource checks, complete independent CPU review and strong closure/release; no model run.",
+  "future_grant": false
+}

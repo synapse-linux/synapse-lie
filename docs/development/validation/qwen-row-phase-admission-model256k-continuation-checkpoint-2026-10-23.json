@@ -1,0 +1,113 @@
+{
+  "schema": "lie.qualification.active_checkpoint.v1",
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r270-row-phase-admission-model256k-continuation/status-8.json",
+  "source_sha256": "4bc166e806bcf0afb6cdad5735cadd593d3b97e38d3877b9d8058d0c75267799",
+  "plan_sha256": "976d5f813600df091487530f05a8afd0b131511de5d38484f5356a57c7cef86c",
+  "actual_readonly_observation": {
+    "at_monotonic_ns": 169285214749317,
+    "supervisor_live": true,
+    "admission": {
+      "at": "2026-10-23T14:50:58.292711+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "976d5f813600df091487530f05a8afd0b131511de5d38484f5356a57c7cef86c",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 38611,
+      "supervisor_start_ticks": 16822178
+    },
+    "cases": [
+      {
+        "case": "control-warmup",
+        "source": "reused-prior",
+        "started": true,
+        "last_completed_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 1029.0360024399997
+        }
+      },
+      {
+        "case": "candidate-warmup",
+        "source": "reused-prior",
+        "started": true,
+        "last_completed_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 1019.0714481169998
+        }
+      },
+      {
+        "case": "control-a",
+        "source": "reused-prior",
+        "started": true,
+        "last_completed_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 1002.4045954089961
+        }
+      },
+      {
+        "case": "candidate-a",
+        "source": "continuation",
+        "started": true,
+        "last_completed_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 995.6363028860069
+        }
+      },
+      {
+        "case": "candidate-b",
+        "source": "continuation",
+        "started": true,
+        "last_completed_context": 10240,
+        "exit": null
+      },
+      {
+        "case": "control-b",
+        "source": "continuation",
+        "started": false,
+        "last_completed_context": null,
+        "exit": null
+      }
+    ],
+    "last_progress": {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "event": "case_complete",
+      "index": 3
+    },
+    "kfd": [
+      "38830"
+    ],
+    "strong_exists": false,
+    "release_exists": false
+  },
+  "final_combined_review_complete": false,
+  "performance_comparison_complete": false,
+  "normal_default_changed": false,
+  "measured_speedup_claimed": false,
+  "comparison_has_explicit_observer_gap": true,
+  "original_R269_failed_receipts_retained": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

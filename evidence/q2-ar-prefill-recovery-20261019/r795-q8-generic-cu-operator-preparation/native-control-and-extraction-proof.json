@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "CPU_read_only": true,
+  "GPU_API_calls": false,
+  "new_compile": false,
+  "native_archive_sha256": "05af46b251f86e4590f77205c4a3b2a376bd6493493755e248ef96d9595a39aa",
+  "native_object_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+  "native_symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+  "native_firstparty_undefined_symbols": [
+    "lie_qwen_q8_1_contiguous",
+    "lie_qwen_q8_1_plan_make",
+    "lie_qwen_vector_cache_plan_make",
+    "lie_qwen_vector_k_cooperative_plan_make",
+    "lie_qwen_vector_lookahead_plan_make",
+    "lie_qwen_vector_native_plan_make",
+    "lie_qwen_vector_plan_make",
+    "lie_qwen_vector_register_rows_plan_make",
+    "lie_qwen_vector_row_waves_plan_make",
+    "lie_qwen_vector_shared_input_plan_make"
+  ],
+  "actual_nm_command": [
+    "/usr/bin/llvm-nm",
+    "--undefined-only",
+    "/tmp/lie-r795-native-object-osrwxoi8/native.o"
+  ],
+  "actual_nm_exit_code": 0,
+  "original_fixture_source_commit": "14277c9bd",
+  "original_fixture_payload_sha256": "9f80f61a6ff8d45d9b202cb126432b93961244dbe7e11498c6f38564b911e291",
+  "shared_fixture_payload_inverse_exact": true,
+  "original_fixture_bytes_changed_for_valid_inputs": false,
+  "numerical_kernels_changed": false,
+  "normal_default_changed": false
+}

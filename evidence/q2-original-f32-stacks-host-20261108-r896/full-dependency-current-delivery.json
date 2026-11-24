@@ -1,0 +1,21 @@
+{
+  "schema": "lie.original-F32-current-full-dependency-delivery.v1",
+  "passed": true,
+  "prepared_at": "2026-11-08T20:33:26.480563+00:00",
+  "producer_sha256": "a5f539e1263e76f02b8ea0144ba0579c3b2bc561197bd5c8a08c2b0a0c83ec97",
+  "original_CPU_proof_sha256": "92ad9f0bc728b7e6c93c9397cd0403b5fedfd2b640a083e731358b8cf922ebb4",
+  "current_recipe_sha256": {
+    "original-f32-build-recipes-full-deps-current.json": "978f0f0825069f8133a675ba0492eb98f1e102c67297bbcb63f24effc128c4f4",
+    "numerical-client-full-deps-current.json": "f41fbf673a3514fce2ca60c2e5561d1251e41046231157b06fd7b675df89d556"
+  },
+  "current_local_C17_object_sha256": "f885da90efc96e854b9ca376ebdc162ae58cf20937509438f6983e727408ba6a",
+  "previous_recipes_and_result_preserved": true,
+  "current_header_files_rehashed": 101,
+  "compiler_or_tests_rerun": false,
+  "actual_client_linked": false,
+  "actual_CPP_loader_compiled": false,
+  "actual_target_dependency_closure": false,
+  "original_model_or_GPU_or_stage_used": false,
+  "numerical_or_quality_or_performance_qualified": false,
+  "future_grant": false
+}

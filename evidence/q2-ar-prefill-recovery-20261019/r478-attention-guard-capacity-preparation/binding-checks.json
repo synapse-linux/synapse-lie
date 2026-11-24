@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "languages": [
+    "C17",
+    "C++20"
+  ],
+  "normal_and_ASan_UBSan_LSan": true,
+  "leak_detection_enabled": true,
+  "records": [
+    {
+      "passed": true,
+      "synthetic_host_fixture": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "valid_bindings": 28923,
+      "binding_refusals": 205,
+      "graph_refusals": 784,
+      "argument_byte_refusals": 640,
+      "full_guarded_cases": 7
+    },
+    {
+      "passed": true,
+      "synthetic_host_fixture": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "valid_bindings": 28923,
+      "binding_refusals": 205,
+      "graph_refusals": 784,
+      "argument_byte_refusals": 640,
+      "full_guarded_cases": 7
+    },
+    {
+      "passed": true,
+      "synthetic_host_fixture": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "valid_bindings": 28923,
+      "binding_refusals": 205,
+      "graph_refusals": 784,
+      "argument_byte_refusals": 640,
+      "full_guarded_cases": 7
+    },
+    {
+      "passed": true,
+      "synthetic_host_fixture": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "valid_bindings": 28923,
+      "binding_refusals": 205,
+      "graph_refusals": 784,
+      "argument_byte_refusals": 640,
+      "full_guarded_cases": 7
+    }
+  ],
+  "initial_build_exit": 2,
+  "corrected_build_exit": 0,
+  "initial_CXX_zero_initializer_warning_preserved": true,
+  "source_sha256": {
+    "tools/qualification/test-attention-fixed-shape-binding.c": "40e508addf6aa1aafa5cac0b0e6df7c4a7f521b710209cf13d7cf65545219e54",
+    "tools/qualification/test-attention-fixed-shape-binding.cpp": "901874fe8eeee5c6e6c49df1251099c270ee16d175e3f74254824efc8f0cf71c",
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/attention-fixed-shape-gpu.cpp": "7ded0c4f2411f7da5f328590076144997167df237fa859d7ffec82fa6a211890"
+  },
+  "log_sha256": "da38acc39d9d6aa04244a35c443db21597e9a6d95b1a57c39664ba0b73a5ed03"
+}

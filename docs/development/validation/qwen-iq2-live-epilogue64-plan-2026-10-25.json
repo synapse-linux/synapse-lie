@@ -1,0 +1,118 @@
+{
+  "schema": "synapse-lie.iq2-live-epilogue-qualification-plan.v1",
+  "status": "failed-at-post-main-image-capture-retired",
+  "run": "lie-q2-iq2-live-epilogue64-20261025-r339",
+  "plan_sha256": "f659d6f25c514e821218a0574ab8c4663a2b4320fea3c2f1e0449cad69e261d6",
+  "plan_path": "evidence/q2-ar-prefill-recovery-20261019/r339-iq2-live-epilogue64/window-plan.json",
+  "tile_rows": 64,
+  "method_rejections": 29,
+  "loaded_and_graph_adapter_rejections": 12,
+  "cases": [
+    "fixture"
+  ],
+  "operation_contract": {
+    "k": 2560,
+    "m": 640,
+    "packed": false,
+    "pair": true,
+    "storage_type": 16,
+    "threads": 256,
+    "tile_rows": 64,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 64,
+    "conditioning_calls_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs_per_distribution": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_distribution": 8,
+    "rows": 2048,
+    "timing_scope": "Complete projection/SwiGLU eager stream-sync wall mean; strict per-width mixed descriptor domain; full arrays/FP64/graph/image capture outside timers; synthetic component is not model throughput"
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "cpu_limit_mc": 100000,
+  "whole_seconds": 1800,
+  "previous_registry_event": {
+    "at": "2026-10-25T02:38:16.040160+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-ssm-wave-partition-20261025-r337",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-ssm-wave-partition-20261025-r337/release.json",
+    "receipt_sha256": "7e9ab9c6052d3acf7bb3f30c109ea07a547079e7a1f439364cba353caabe9b5c",
+    "strong_closure_sha256": "2adf0d2eac3953f34e219364705ec370311cc15cca1a127bf9dfc1b595520825"
+  },
+  "model_inference": false,
+  "performance_result_available": false,
+  "production_default_changed": false,
+  "BN128_window_not_frozen": true,
+  "closure": {
+    "run": "lie-q2-iq2-live-epilogue64-20261025-r339",
+    "plan_sha256": "f659d6f25c514e821218a0574ab8c4663a2b4320fea3c2f1e0449cad69e261d6",
+    "verification": {
+      "passed": false,
+      "local_artifact_hashes_verified": 21,
+      "artifact_hashes_verified": 21,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": false,
+      "actual_launch_exit": 1,
+      "external_passed": true,
+      "strong_sha256": "16a260ba43b4fa831768be17f159b2879b01e183e996b2cdcadd3d7815136d48",
+      "release_sha256": "8b580fc5465af177e21ddf8be0ff09a5efc89385151b0a847aede156d581aaa9",
+      "quality_assessed": false,
+      "performance_assessed": false,
+      "error": "RuntimeError('case 0/fixture exited 1')"
+    },
+    "expected_image_diagnosis": {
+      "passed": true,
+      "scope": "Static post-failure binding diagnosis; not recovered actual-loaded proof",
+      "roles": [
+        {
+          "role": "parent",
+          "expected_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "actual_linked_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+          "whole_image_matches": true,
+          "qualified_function_body_matches": true,
+          "actual_image_path": "evidence/q2-ar-prefill-recovery-20261019/r339-iq2-live-epilogue64/post-failure-linked-images/co00.hsaco",
+          "expected_image_bytes": 2173352,
+          "actual_image_bytes": 2173352
+        },
+        {
+          "role": "candidate",
+          "expected_sha256": "11547d8e17d9140b789d47550d9a765afdb5883bc784717d27aa36020553b3a6",
+          "actual_linked_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+          "whole_image_matches": false,
+          "qualified_function_body_matches": true,
+          "actual_image_path": "evidence/q2-ar-prefill-recovery-20261019/r339-iq2-live-epilogue64/post-failure-linked-images/co02.hsaco",
+          "expected_image_bytes": 93720,
+          "actual_image_bytes": 93720
+        }
+      ],
+      "kernel_source_or_arithmetic_changed": false,
+      "root_cause": "Expected candidate image came from the earlier pre-header-rebuild resource path, while the qualifier linked the final source-bound object. Only function/metadata equality had been checked between those two versions; whole image identity had not been checked for the copied role files.",
+      "fresh_corrected_window_required": true
+    },
+    "section_differences": {
+      "different_sections": [
+        ".dynamic",
+        ".dynstr",
+        ".gnu.hash",
+        ".hash",
+        ".strtab",
+        ".symtab"
+      ],
+      "text_identical": true,
+      "rodata_identical": true,
+      "scope": "Static artifact diagnosis only, no recovered runtime proof"
+    },
+    "raw_timing_samples_retained": 16,
+    "used_for_qualified_performance": false,
+    "files_and_exit_codes_unchanged": true
+  },
+  "qualification_result_record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json"
+}

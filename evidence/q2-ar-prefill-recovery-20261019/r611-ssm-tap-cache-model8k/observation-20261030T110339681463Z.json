@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa\", \"admission\": {\"at\": \"2026-10-30T11:02:10.897588+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 170500, \"supervisor_start_ticks\": 75929557}, \"progress\": [{\"event\": \"admitted\", \"label\": \"lie-ssm-tap-cache-model8k-20261030-r611\", \"plan_sha256\": \"4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-8192\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-8192\", \"event\": \"case_complete\", \"index\": 1}, {\"actual_exit_code\": 0, \"case\": \"control-warmup\", \"event\": \"case_complete\", \"index\": 2}], \"current_case\": \"candidate-warmup\", \"current_log_tail\": \"LIE_QWEN_ROW_STORAGE status=2 selected=0 reused=0 bytes=0 copy_ns=0 verify_ns=0 scratch_bytes=0 reader_status=0 close_status=0\\n\", \"release\": null, \"release_sha256\": null, \"strong_exists\": false, \"kfd\": [\"170700\"]}\n",
+  "stderr": "",
+  "metadata_only": true
+}

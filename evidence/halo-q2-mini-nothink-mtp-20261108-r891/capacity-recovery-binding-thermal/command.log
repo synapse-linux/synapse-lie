@@ -1,0 +1,1 @@
+{"passed": true, "at_capacity_failed_jobs": 38, "later_failed_jobs": 218, "native_full_summary_failure_markers": 73, "native_short_summary_success_markers": 72, "original_agent_steps": 481, "effective_main_recovery_proven": false, "root_cause_isolated": false, "new_GPU_window": false}

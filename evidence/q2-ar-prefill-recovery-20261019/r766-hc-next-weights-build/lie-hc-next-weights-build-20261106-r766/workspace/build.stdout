@@ -1,0 +1,17 @@
+[1/17] Building C object CMakeFiles/hc-next-weights-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/test-hc-next-weights-address.c.o
+[2/17] Building C object CMakeFiles/hc-next-weights-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/test-hc-moe-next-binding.c.o
+[3/17] Building CXX object CMakeFiles/hc-next-weights-graph-normal.dir/actual-next-weights-graph.cpp.o
+[4/17] Building CXX object CMakeFiles/hc-next-weights-entry-normal.dir/actual-next-weights-entry.cpp.o
+[5/17] Building C object CMakeFiles/hc-next-weights-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/test-hc-next-weights-address.c.o
+[6/17] Building C object CMakeFiles/hc-next-weights-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/test-hc-moe-next-binding.c.o
+[7/17] Building CXX object CMakeFiles/hc-next-weights-graph-sanitized.dir/actual-next-weights-graph.cpp.o
+[8/17] Linking C executable hc-next-weights-address-normal
+[9/17] Linking C executable hc-next-weights-binding-normal
+[10/17] Linking CXX executable hc-next-weights-entry-normal
+[11/17] Linking CXX executable hc-next-weights-graph-normal
+[12/17] Linking C executable hc-next-weights-address-sanitized
+[13/17] Linking C executable hc-next-weights-binding-sanitized
+[14/17] Building CXX object CMakeFiles/hc-next-weights-entry-sanitized.dir/actual-next-weights-entry.cpp.o
+[15/17] Linking CXX executable hc-next-weights-graph-sanitized
+[16/17] Linking CXX executable hc-next-weights-entry-sanitized
+[17/17] Building HIP object CMakeFiles/hc_next_weights_numerical.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/hc-next-weights-probe.hip.o

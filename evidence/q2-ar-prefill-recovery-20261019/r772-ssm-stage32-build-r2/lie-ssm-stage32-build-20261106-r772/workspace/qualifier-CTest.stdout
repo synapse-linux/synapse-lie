@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r772/workspace/client-build
+    Start 1: ssm-stage32-qualification-composition
+1/2 Test #1: ssm-stage32-qualification-composition ...   Passed    0.14 sec
+    Start 2: ssm-stage32-audit-controls
+2/2 Test #2: ssm-stage32-audit-controls ..............   Passed    0.06 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.20 sec

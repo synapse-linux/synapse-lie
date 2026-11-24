@@ -1,0 +1,22 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Preserve native MTP expert flags and default-false semantics for other callers.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool gated_ready = false, bool down_ready = false) const;",
+      "new": "bool gated_ready = false, bool down_ready = false,\n                  bool ordinary_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool down_ready) const {\n  const Config& c = config();",
+      "new": "bool down_ready, bool ordinary_prefill) const {\n  const Config& c = config();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg);",
+      "new": "  return MoeExperts(l, x, out, n_tokens, error_msg, false, false, ordinary_prefill);"
+    }
+  ]
+}

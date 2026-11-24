@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "block": "R428",
+  "plan_sha256": "4271c52b9f61ba41dbd215d75f97478819c444083bc36dba3a61ddefee107356",
+  "label": "lie-q2-attention-mask-observer-model256k-20261027-r428",
+  "GPU_used": true,
+  "model_inference": true,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "production_default_changed": false,
+  "actual_original_model_frontiers": 256,
+  "complete_array_records": 48,
+  "complete_counts_checked": 172032,
+  "all_physical_prefixes_and_first_outputs_preserved": true,
+  "actual_model_mask_overlap_assessed": true,
+  "original_host_dispatch_preserved": true,
+  "loaded_images": {
+    "parent": {
+      "image_sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "loaded_storage_sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "expected_prefix_bytes": 604904,
+      "loaded_storage_bytes": 604904
+    },
+    "candidate": {
+      "image_sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+      "loaded_storage_sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+      "expected_prefix_bytes": 44088,
+      "loaded_storage_bytes": 44088
+    }
+  },
+  "unchanged_numerical_GPU_images": 35,
+  "raw_mask_bytes": 1612881280,
+  "full_inventory_hashes_verified": 57,
+  "unchanged_exact_CPU_replay": true,
+  "source_work_rows": 144,
+  "source_work_aggregate": [
+    {
+      "context": 8192,
+      "queries_per_CTA": 1,
+      "source_WMMA_wave_invocations": 202506240,
+      "source_WMMA_delta_percent": -26.889895372808027,
+      "logical_KV_request_ratio": 2.1872169071191525,
+      "minimum_per_call_WMMA_delta_percent": -33.09940452177796,
+      "maximum_per_call_WMMA_delta_percent": -13.10337100128196
+    },
+    {
+      "context": 8192,
+      "queries_per_CTA": 2,
+      "source_WMMA_wave_invocations": 280059648,
+      "source_WMMA_delta_percent": 1.1089345549774476,
+      "logical_KV_request_ratio": 1.51585424274824,
+      "minimum_per_call_WMMA_delta_percent": -4.2241733415485765,
+      "maximum_per_call_WMMA_delta_percent": 8.061204649338748
+    },
+    {
+      "context": 8192,
+      "queries_per_CTA": 4,
+      "source_WMMA_wave_invocations": 276988032,
+      "source_WMMA_delta_percent": 0.0,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_WMMA_delta_percent": 0.0,
+      "maximum_per_call_WMMA_delta_percent": 0.0
+    },
+    {
+      "context": 32768,
+      "queries_per_CTA": 1,
+      "source_WMMA_wave_invocations": 202506240,
+      "source_WMMA_delta_percent": -47.397662539487165,
+      "logical_KV_request_ratio": 1.572999227315339,
+      "minimum_per_call_WMMA_delta_percent": -53.80526663408087,
+      "maximum_per_call_WMMA_delta_percent": -35.551204870811546
+    },
+    {
+      "context": 32768,
+      "queries_per_CTA": 2,
+      "source_WMMA_wave_invocations": 326418048,
+      "source_WMMA_delta_percent": -15.210749485557196,
+      "logical_KV_request_ratio": 1.2710466694045586,
+      "minimum_per_call_WMMA_delta_percent": -19.953188589368274,
+      "maximum_per_call_WMMA_delta_percent": -7.097237804028533
+    },
+    {
+      "context": 32768,
+      "queries_per_CTA": 4,
+      "source_WMMA_wave_invocations": 384975744,
+      "source_WMMA_delta_percent": 0.0,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_WMMA_delta_percent": 0.0,
+      "maximum_per_call_WMMA_delta_percent": 0.0
+    },
+    {
+      "context": 131072,
+      "queries_per_CTA": 1,
+      "source_WMMA_wave_invocations": 202506240,
+      "source_WMMA_delta_percent": -49.4847997486501,
+      "logical_KV_request_ratio": 1.510495928029429,
+      "minimum_per_call_WMMA_delta_percent": -56.05706848251232,
+      "maximum_per_call_WMMA_delta_percent": -33.786342428671155
+    },
+    {
+      "context": 131072,
+      "queries_per_CTA": 2,
+      "source_WMMA_wave_invocations": 330864128,
+      "source_WMMA_delta_percent": -17.46591274467263,
+      "logical_KV_request_ratio": 1.237130359036555,
+      "minimum_per_call_WMMA_delta_percent": -23.66766824548473,
+      "maximum_per_call_WMMA_delta_percent": -4.8771300718687405
+    },
+    {
+      "context": 131072,
+      "queries_per_CTA": 4,
+      "source_WMMA_wave_invocations": 400881792,
+      "source_WMMA_delta_percent": 0.0,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_WMMA_delta_percent": 0.0,
+      "maximum_per_call_WMMA_delta_percent": 0.0
+    },
+    {
+      "context": 262144,
+      "queries_per_CTA": 1,
+      "source_WMMA_wave_invocations": 202506240,
+      "source_WMMA_delta_percent": -48.61158412373133,
+      "logical_KV_request_ratio": 1.5366387052638895,
+      "minimum_per_call_WMMA_delta_percent": -56.236919456214515,
+      "maximum_per_call_WMMA_delta_percent": -30.37269409720572
+    },
+    {
+      "context": 262144,
+      "queries_per_CTA": 2,
+      "source_WMMA_wave_invocations": 327578240,
+      "source_WMMA_delta_percent": -16.87304633607266,
+      "logical_KV_request_ratio": 1.2460468088271697,
+      "minimum_per_call_WMMA_delta_percent": -23.68734571398162,
+      "maximum_per_call_WMMA_delta_percent": -2.5872585832659944
+    },
+    {
+      "context": 262144,
+      "queries_per_CTA": 4,
+      "source_WMMA_wave_invocations": 394069824,
+      "source_WMMA_delta_percent": 0.0,
+      "logical_KV_request_ratio": 1.0,
+      "minimum_per_call_WMMA_delta_percent": 0.0,
+      "maximum_per_call_WMMA_delta_percent": 0.0
+    }
+  ],
+  "source_work_formula_cases": 75,
+  "source_work_is_not_performance": true,
+  "physical_DRAM_traffic_measured": false,
+  "next_candidate": "private single-query shared-body prefill attention; numerical/resource/operator/model/throughput gates remain",
+  "candidate_kernel_implemented": false,
+  "foreground_actual_exit": 0,
+  "foreground_seconds": 535.7296227339975,
+  "strong_sha256": "446511b29610031da734532cde51e9ff2da918bfac064f34055f3495b2306587",
+  "release_sha256": "45464479cf3883c7f6fbcaefa76f8bd27f17bf6044c1716525f6c7b878894423",
+  "released_at": "2026-10-26T23:27:21.498784+00:00",
+  "external_scans": 2,
+  "external_passed": true,
+  "CPU_peak_C": 92.625,
+  "GPU_peak_C": 88.0,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "MTP_optimization_paused": true,
+  "selected_R420_unchanged": {
+    "bench": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench",
+      "sha256": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd"
+    },
+    "server": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server",
+      "sha256": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3"
+    },
+    "captured": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench-captured",
+      "sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28"
+    }
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k",
+  "artifact_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/verification.json": "cd483129b0f9d2a70dcf5e4afd43b84531fbc2c3aa389e9fbd84d4f28553a479",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/external-check.json": "11dc12bc97c67ae8c13eb1e932a619c6b16c65c8503f9c1b675e7bc3644c8b08",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/independent-exact-CPU-replay.json": "77f7189f9223b45bfabd32a85470ec3357869afc08f841652f183c3744691e29",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/work-summary.json": "4b76088df6ce148d6c91bf87c5deb0f03c6148dfcebaa0e5b00ec09ae45c5b68",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/report-work.py": "efd840d8cfbc4aeba81e58b18bf923fe39ba8755298ce54978c04ec9cb8677f6",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/work-formula-thermal/result.json": "5608498d8c9945b5cb870c177661294d79a4641d2337c470d578e8184c0f67f7",
+    "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/CPU-replay-thermal/result.json": "63f875782a0263c34712959829b1fe159918584c025b7c0a1bc3cfe06b681e23",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-WORK.csv": "1ec4e55edc8f8d7dcdd2b35e97323880465215af9c8abf89fdd9469332a6cdc3",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-SUMMARY.csv": "fe126b47c4b749e978f1697421b441e5a697a3696fcfb1dfca756ec5734eab13"
+  },
+  "remaining": [
+    "Implement and qualify shared-body one-query prefill candidate against native arithmetic and FP64",
+    "Measure complete operator including compaction and K/V overhead before any model speed claim",
+    "Separate context/phase admission from measured benefit; retain generic/native fallback",
+    "2300 PP/37 AR and original precision/task quality remain open; MTP optimization paused"
+  ],
+  "derived_csv_format": "LF; all144 per-call and12 aggregate values preserved from original CRLF exports"
+}

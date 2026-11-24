@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/prepare-full-dependency-recipes.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 54.625
+  },
+  "elapsed_s": 1.0680580700282007
+}

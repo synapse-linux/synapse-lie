@@ -1,0 +1,210 @@
+{
+  "scope": "halo-q2-sqlite-qsa-budget-20261121-r1303",
+  "plan_sha256": "bb5b3893b4dbe09965314fa81089197ed670a9757a9cf44ce9e4329e15be1472",
+  "strong_sha256": "a131ec4195019a8803ef7fdb5aeb414daff736970b1e84983327dde2c8b213af",
+  "release_sha256": "a309c834cd4b6c332240e640f78f762d9acd0b7eeb30063a3559ab0dfbe02773",
+  "source_strong_sha256": "971829cf128410cc3d4447823f943828a785bcda3f6ad657ad5408c62b04a55a",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 456,
+  "collection_attempts": [
+    {
+      "receipt": "collection-20261121T014513787684Z.json",
+      "passed": true,
+      "transport_exit": 0
+    }
+  ],
+  "standalone_controls": {
+    "entry-only": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "e3d4e4dc127995091565ae5cf9ecd1c0592a585733fb8af0caca126be0e076d9"
+    },
+    "reference-self": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+    }
+  },
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "entry-only": {
+      "stop_minus_use": -2.6283416748046875,
+      "end_turn_probability": 0.06733652255446311,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9326634774455368
+        },
+        {
+          "id": 248046,
+          "p": 0.06733652255446311
+        }
+      ],
+      "logits_sha256": "e3d4e4dc127995091565ae5cf9ecd1c0592a585733fb8af0caca126be0e076d9",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": 3.320524215698242,
+      "fraction_of_native_reference_margin_gap": 0.8388048756279313
+    },
+    "budget-only": {
+      "stop_minus_use": -5.964555740356445,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "8e96457481c099c9670111cff7d1f6782f25d7ae181c1b54931a6a5ba15f7dd3",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": -0.015689849853515625,
+      "fraction_of_native_reference_margin_gap": -0.003963447245100619
+    },
+    "entry-and-budget": {
+      "stop_minus_use": -2.613262176513672,
+      "end_turn_probability": 0.06828975109241833,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9317102489075817
+        },
+        {
+          "id": 248046,
+          "p": 0.06828975109241833
+        }
+      ],
+      "logits_sha256": "ea24cb155694ef996bceaab1e4e0ccee16f42d350ded2c609507330edffbe203",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": 3.335603713989258,
+      "fraction_of_native_reference_margin_gap": 0.8426141406315497
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "block47_output_rms_to_native": {
+    "reference-self": {
+      "attention_rms_to_native": 0.03161256259924967,
+      "ffn_rms_to_native": 0.21592647105437404
+    },
+    "entry-only": {
+      "attention_rms_to_native": 0.021867974127615295,
+      "ffn_rms_to_native": 0.018135770300979445
+    },
+    "budget-only": {
+      "attention_rms_to_native": 0.03160960333637579,
+      "ffn_rms_to_native": 0.21593331962998955
+    },
+    "entry-and-budget": {
+      "attention_rms_to_native": 0.021879381034519238,
+      "ffn_rms_to_native": 0.01817825081821253
+    }
+  },
+  "comparisons": {
+    "reference_input": {
+      "extra_ids": [
+        3228,
+        3229,
+        3230
+      ],
+      "score_hash": "7c2e20877a81509f869c806e8717938fd9d87ee03f88cfd78a9ea52a6cc63d82",
+      "original_mask_sha256": "f9b3abe918bcb960642bf032ee08b95d8a59bc62b02746c767deb1549301ae5e",
+      "reduced_mask_sha256": "9feb06c22efb2af989f38b80ce992833defb3988bf08384bf7bedda58e4577f9",
+      "change_in_stop_minus_use": -0.015689849853515625,
+      "probability_point_change": 0.0,
+      "attention_rms_before": 0.03161256259924967,
+      "attention_rms_after": 0.03160960333637579,
+      "selection_change_rms": 0.00014789617590719073
+    },
+    "lie_input": {
+      "extra_ids": [
+        1896,
+        1897,
+        1898
+      ],
+      "score_hash": "f7eb28ba9507b0154eb55720f61a6227efacf7f019e2b0dd8dc827659ab2d5bb",
+      "original_mask_sha256": "4233bd981917a29a7928e7b5f4a1fdb0e0d4d6b90e70bdd782c5d2c4bba1f342",
+      "reduced_mask_sha256": "bb9de2f31a7a5c4f13c5f2c0de8480f12b9fc65f133df54b4012cf1f0a3d289a",
+      "change_in_stop_minus_use": 0.015079498291015625,
+      "probability_point_change": 0.09532285379552224,
+      "attention_rms_before": 0.021867974127615295,
+      "attention_rms_after": 0.021879381034519238,
+      "selection_change_rms": 0.0002847993820803749
+    }
+  },
+  "interaction_stop_margin": 0.03076934814453125,
+  "transferred_payloads": {
+    "lie-entry.f32": "d5d6163db911b0e974b32a86362646d1fc21cdf06922b8419b36d0fde53118e6",
+    "reference-entry.f32": "bc2ff6647f754593cf7a496c92672f78c3d3967220a905756047645f0f069300"
+  },
+  "interpretation": "Exactly three extra valid key cells were masked in the final query of block 47 only, first on the reference current input and then on the LIE current input. The control arms read and wrote the same mask values and reproduce earlier independent controls. Score rows and the unmodified full mask must be identical within each pair. Prior tokens and layers retain the reference policy. This is not a full-prefill or whole-model change."
+}

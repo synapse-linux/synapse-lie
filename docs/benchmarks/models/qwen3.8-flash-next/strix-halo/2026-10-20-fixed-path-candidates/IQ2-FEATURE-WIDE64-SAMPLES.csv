@@ -1,0 +1,9 @@
+timing,sample,warmup,order,native_ms,candidate_ms,repeats,conditioning_passes,route,reference_first_case,verified_ordinals,latency_delta_percent
+True,0,True,AB,226.813354333,237.841602333,3,2,eager48wide-before-tail-distinct-banks,51,48,4.862256912707474
+True,1,True,BA,227.319148,238.000915,3,2,eager48wide-before-tail-distinct-banks,99,48,4.699017699995944
+True,2,False,AB,227.155183,238.850616333,3,2,eager48wide-before-tail-distinct-banks,147,48,5.148653523349278
+True,3,False,BA,227.860694667,238.440201333,3,2,eager48wide-before-tail-distinct-banks,195,48,4.642971303787657
+True,4,False,AB,227.574959667,238.903142667,3,2,eager48wide-before-tail-distinct-banks,243,48,4.977780954713129
+True,5,False,BA,228.114902333,238.733951333,3,2,eager48wide-before-tail-distinct-banks,291,48,4.65513164260456
+True,6,False,AB,228.065501,239.457159,3,2,eager48wide-before-tail-distinct-banks,339,48,4.994906265985399
+True,7,False,BA,228.465434333,239.378651667,3,2,eager48wide-before-tail-distinct-banks,387,48,4.776747679954707

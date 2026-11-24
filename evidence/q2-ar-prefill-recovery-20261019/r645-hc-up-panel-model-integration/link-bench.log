@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-model-r645/libgufo_core.a(gpu_weight_mirror_owner.c.o): in function `lie_gpu_weight_mirror_prepare':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c:111:(.text+0x796): undefined reference to `lie_gpu_resources_validate_span'
+collect2: error: ld returned 1 exit status

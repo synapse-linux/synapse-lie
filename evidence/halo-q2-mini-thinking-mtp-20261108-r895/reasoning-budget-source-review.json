@@ -1,0 +1,34 @@
+{
+  "schema": "lie.reasoning-budget-source-and-observation-review.v1",
+  "scope": "Retained running-source contract and saved partial counters only",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "parent_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "source_sha256": {
+    "include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "src/core_submit.c": "f7cf20c2a939cf8a6c7475dc47eb78ffad3cc3c035da5312d1e1b4289705480c",
+    "src/core_prompt.c": "774382d797d84f619889f0b390bd46a334b528cd7dcd287e20c872f19e9f6d3e",
+    "src/core_decode.c": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2",
+    "src/core_decode_publish.c": "0f9858948f1e7a00527d46ac0f39370af94bd68715a5d35214ba106941d5c091",
+    "src/core_retire.c": "e82e07253357f23576551bfe257cf1dba50d1a4724a3814a85d90f88a9de1fbc"
+  },
+  "server_default_reasoning_budget": 0,
+  "server_output_token_cap": 16384,
+  "zero_budget_contract": "Disables the separate reasoning cap",
+  "positive_budget_path": "Prepares a provider closing sequence and limits speculative decode at the reasoning boundary; forcing consumes bounded single rows",
+  "saved_interval_forced_reasoning_tokens": 0,
+  "saved_interval_source_sha256": {
+    "automatic-observe-828.json": "f15afda58424662997c12e458a376ee2d74ae52de94d2bad70d3709a2b43e29b",
+    "automatic-observe-872.json": "9c1637144ca459b27c8d1f54b359f4acf22dd047f8ee5bec86fd56d2f9b16e8c"
+  },
+  "positive_length_witness_source_sha256": "161f1d02975ee7c33e26678a4bd64dea02a0f681432c05d9e699ab94af8ab72f",
+  "per_request_reasoning_budget_values_observed": false,
+  "positive_budget_GPU_enforcement_qualified_by_this_review": false,
+  "a_configured_nonzero_budget_ignoring_bug_proven": false,
+  "primary_model_kernel_precision_or_parser_retry_cause_proven": false,
+  "all_responses_observed": false,
+  "new_model_request": false,
+  "GPU_or_CPU_forward_executed": false,
+  "original_server_or_harness_or_policy_changed": false,
+  "separate_budget_comparison_would_require_new_post_retirement_plan": true,
+  "future_grant": false
+}

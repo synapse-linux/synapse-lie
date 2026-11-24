@@ -1,0 +1,230 @@
+{
+  "schema": "synapse-lie.current-headless-fresh-prefix-result.v1",
+  "date": "2026-11-15",
+  "plan_sha256": "9258ec9f67f00cdf4297a0f3857047f20781b429f8a1591b7e5b91e689724bce",
+  "label": "halo-q2-mini-headless-fresh-reference-20261115-r1110",
+  "admission_at": "2026-11-15T01:29:07.792674+00:00",
+  "release_at": "2026-11-15T01:34:43.782091+00:00",
+  "strong_sha256": "e694e12e99cd650086b630a5339250c4b6d19dec12a58c213ee5b8441a4582f6",
+  "release_sha256": "86f0ac4cd9bf5a5f247f932041df5b05cc0df111146bc5f37d9e9b754e83c7fa",
+  "original_model_metadata": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "numerical_processes": 6,
+  "completed": 6,
+  "model_command_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "native_review_passed": true,
+  "local_review_passed": true,
+  "local_native_review_exactly_equal": true,
+  "inventory_hashes_verified": 461,
+  "inventory_bytes": 185879525,
+  "fresh_LIE_repeat_bit_equal_pairs": 3,
+  "rows": [
+    {
+      "category": "headless-empty-no-penalty",
+      "prompt_tokens": 5517,
+      "accepted_prefix_tokens": 31,
+      "fresh_LIE_repeat_bit_equal": true,
+      "fresh_LIE_repeat_difference": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 5.935025453567505,
+        "RMS": 1.0646840514183316,
+        "mean_offset": -0.10127578693800293,
+        "centered_RMS": 1.0598562847502677
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 1.8252334594726562,
+        "raw_full_softmax_terminal_probability": 0.8574608964121123
+      },
+      "independent": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -1.0838737487792969,
+        "raw_full_softmax_terminal_probability": 0.24606802778955258
+      },
+      "all_11_first_raw_rows_equal_common_frontier": true,
+      "terminal_before_any_MTP_proposal_in_all_11_arms": true,
+      "LIE_artifact_hashes_verified": 48
+    },
+    {
+      "category": "headless-object-no-penalty",
+      "prompt_tokens": 7967,
+      "accepted_prefix_tokens": 981,
+      "fresh_LIE_repeat_bit_equal": true,
+      "fresh_LIE_repeat_difference": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 6.026984214782715,
+        "RMS": 1.082469594694979,
+        "mean_offset": 0.5736336396314616,
+        "centered_RMS": 0.9179786876187671
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 1.526123046875,
+        "raw_full_softmax_terminal_probability": 0.8211563101445865
+      },
+      "independent": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -0.5705528259277344,
+        "raw_full_softmax_terminal_probability": 0.3610602058793759
+      },
+      "all_11_first_raw_rows_equal_common_frontier": true,
+      "terminal_before_any_MTP_proposal_in_all_11_arms": true,
+      "LIE_artifact_hashes_verified": 48
+    },
+    {
+      "category": "headless-nested-whitespace",
+      "prompt_tokens": 6128,
+      "accepted_prefix_tokens": 346,
+      "fresh_LIE_repeat_bit_equal": true,
+      "fresh_LIE_repeat_difference": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 3.610821306705475,
+        "RMS": 0.4633549888774726,
+        "mean_offset": 0.05609105378393859,
+        "centered_RMS": 0.4599474311299609
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -7.1733903884887695,
+        "raw_full_softmax_terminal_probability": 0.0007660063880089382
+      },
+      "independent": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -6.971040725708008,
+        "raw_full_softmax_terminal_probability": 0.0009376266698022679
+      },
+      "all_11_first_raw_rows_equal_common_frontier": true,
+      "terminal_before_any_MTP_proposal_in_all_11_arms": false,
+      "LIE_artifact_hashes_verified": 289
+    }
+  ],
+  "execution_binding": {
+    "exact_input_argv_bound": 6,
+    "distinct_GPU_PID_start_group_identities_bound": 6,
+    "mapped_ROCm_and_scalar_math_proofs_bound": 6,
+    "actual_original_logits_comparison_available": false,
+    "original_HTTP_cache_or_RNG_state_resumed": false,
+    "original_task_quality_assessed": false,
+    "new_GPU_or_model_calls": 0
+  },
+  "temperatures_peak_C": {
+    "amdgpu/temp1_input": 81.0,
+    "k10temp/temp1_input": 78.875
+  },
+  "CPU_limit_C": 100,
+  "whole_window_seconds": 5400,
+  "per_case_seconds": 1200,
+  "numerical_source_identity": {
+    "LIE_client_sha256": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+    "reference_client_sha256": "7216ba8a6c0ac37a486c67c0bc467a5ec8ab2b8e4bad076ee16531ad38d48d00",
+    "reference_source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+    "recorded_numerical_archives_match_selected_server": 6,
+    "full_C17_HTTP_cache_client_image_equal_to_selected_server": false
+  },
+  "source_original_scope_reconciled": true,
+  "actual_original_logits_available": false,
+  "original_HTTP_RNG_or_cache_resumed": false,
+  "requested_budgets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    7,
+    1,
+    8
+  ],
+  "observed_first_raw_rows_bound": 33,
+  "original_Mini_tasks_retried": 0,
+  "original_quality_scores_changed": false,
+  "original_harness_or_tasks_changed": false,
+  "numerical_or_default_policy_changed": false,
+  "new_numerical_objects_compiled": false,
+  "quality_fix_proven": false,
+  "raw_token_IDs_logits_or_interaction_text_exported": false,
+  "external_retirement_passed": true,
+  "issue_register": {
+    "closed": 3,
+    "open": 5,
+    "issue_ids_closed": []
+  },
+  "future_grant": false,
+  "conclusions": [
+    "Two fresh fixed prefixes rank the terminal token first in LIE and second in the independent original-Q2 implementation; all three LIE repeat rows are bit-identical.",
+    "For those two prefixes, all eleven actual arms stop at the initial singleton selection, with zero drafts and zero verification rows. MTP proposals do not cause those fresh first stops.",
+    "The third fresh prefix ranks the terminal second in both implementations, with low raw terminal mass. Its later generated work is not a task-quality result.",
+    "These are conditional cold-prefix observations, not the absent original live logits, original RNG/cache replay or proof of a defective kernel.",
+    "Earlier R1029/R1031 controls show a reference HC precision mismatch and a close native-to-F32 fixed-operand control. Cross-backend agreement is not itself an accuracy oracle; those earlier observations do not prove current per-stage causality.",
+    "Do not force EOS/JSON, alter Harbor, disable MTP globally or replace accurate native arithmetic merely to match a lower-precision reference. First bind the current numerical path and a discriminating same-operand accuracy comparison."
+  ],
+  "stage_profile": {
+    "current_scope_profiled": false,
+    "kernel_family_cause_localized": false,
+    "fixed_input_throughput_claimed": false
+  },
+  "source_sha256": {
+    "evidence/mini-headless-fresh-reference-20261115-r1110/publish.py": "840e8b5b9f6e67433ab1aa7e40ddfd4f8eb1751a3d22e1c89e83a94313dced69",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/prepare.py": "9ed891b2e85dbda9b395829db54241865ae3b7f34649f3e9b205b2a5b7a981bc",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/qualify-freeze.py": "e123a4a02972a4c0a2d95190cf601de6a64129833806fdc94ca7b3b0c4918cd3",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/window-plan.json": "9258ec9f67f00cdf4297a0f3857047f20781b429f8a1591b7e5b91e689724bce",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/keeper-method-invariance.json": "06915eac93f040b3e8b2778cf954d7cf47f480266c1c3bd3382beca75f4d2a04",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/prepared-source-bindings.json": "d5c78282222dc9bd8e0a8be7517ccd558df0134f8263e09f2cf55db1c7212085",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/HOST-controls.json": "bf0c490756bdd53722c67ba0aa61d7bbb4a24bc1e2bfaabe448cf776d7382d78",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/HOST-qualify-freeze/result.json": "3769819a35eefb0b5ee070170c5bab8991fe57ecdd23d1d1b305f9d71d6aa5d2",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/HOST-launch/result.json": "10c5787284354e9bc65b9839f510d80c6a52efdc1664f328a6b33afa860315ae",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/closed-verification.json": "2445d13234de9cfcddad1a8f133dfe926cef3db241a053506fe497046c2008e2",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/HOST-verify-closed/result.json": "786af2bc4f44660d463c86885a7fc1091edec58d681c5aeae0a53ecddbec2122",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/terminal-seed-review.py": "2fca2b820cc6eee9b62f9adcde108f988ad806c0e3fa576969444fcef9540e42",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/terminal-seed-review.json": "fb8b765813d13d2b288271ba85725513c6ceac162946a49c958eb4263b420155",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/HOST-terminal-seed-review/result.json": "6d075dfc91c12c84de8bb60ee4c6ea63562df466a771c1f5d127ceb4e91aa287",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/monitor-result.json": "37a558501b32b9a053488d18796076d3f83d3fa32b4df777840ddc460e953802",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/collected-20261115T013450451893Z/independent-review.json": "4d21fea00bf9960b919378842fc749123a37faf953c3cb3c838f02b246ef75f2",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/collected-20261115T013450451893Z/source-reconciliation.json": "38d60acc34fab58f90a91ac10a858db3afe12f1eefdeeb30169a82d38ceacbe0",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/collected-20261115T013450451893Z/external-check.json": "e53a97322f2154ec844cdaa81f31605b36aa08a290a65f31b2ac5de4908915f3",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/collected-20261115T013450451893Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "docs/development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json": "d98bd49990942c26ff4a0afddcdedee7b180eadcb03f018c27c18bc62f722dc9",
+    "docs/development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json": "9aafbbcd7b88a4ae4fc6ada90dcaaea85870819e90e5951c3aadb2e1202dad30"
+  }
+}

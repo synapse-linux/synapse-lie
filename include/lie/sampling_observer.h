@@ -52,6 +52,51 @@ typedef struct {
  */
 lie_status lie_sequence_decode_mtp_observed(lie_sequence *, uint32_t,
     const lie_sampling_observer *, lie_mtp_outcome *, lie_error *);
+
+#define LIE_SAMPLING_SCOPE_ABI 2u
+/* Actual sampler controls; immutable pointers remain valid only in observe.
+ * No request text, upstream object or mutable policy loan is exposed. */
+typedef struct {
+  uint32_t abi_version, struct_bytes;
+  lie_sampling_policy policy;
+  const lie_dry_options *dry;
+  const lie_dry_breaker *breakers;
+  size_t breaker_count;
+  const float *logit_bias;
+  size_t logit_bias_count;
+  /* Independent of repeat/frequency history: the actual effective DRY ring. */
+  lie_dry_history_view dry_history;
+} lie_sampling_scope_controls;
+/* Passive observation around an existing owner operation. Rows identify the
+ * input sequence order, including proposal samplers cloned from those roots.
+ * No upstream types cross this boundary. SIZE_MAX identifies an event whose
+ * source could not be associated; missed callbacks always invalidate capture.
+ * All callbacks are nonthrowing, cannot enter executor APIs and borrow their
+ * arguments only until return. They cannot edit/veto/retry inference. */
+typedef struct {
+  uint32_t abi_version, struct_bytes;
+  void (*observe)(void *, size_t row, const lie_sampling_observation *,
+                   const lie_sampling_scope_controls *);
+  void (*missed)(void *, size_t row, lie_status);
+  void *context;
+} lie_sampling_scope_observer;
+typedef struct {
+  uint32_t abi_version, struct_bytes;
+  uint64_t observed_events, missed_events;
+  uint32_t capture_failed, rows;
+} lie_sampling_scope_info;
+typedef lie_status (*lie_sampling_observed_operation)(void *, lie_error *);
+/* The operation executes exactly once after complete scope/owner validation.
+ * It retains ordinary AR/MTP/batch dispatch and its own result/error storage.
+ * It may call the normal sequence APIs for these rows but must not destroy
+ * them or install another observer. Callback/capture failures are reported in
+ * info and do not change its return value or numerical decisions. Invalid or
+ * unsupported admission does not execute the operation and preserves info.
+ * This function installs no observer after return, including operation failure.
+ * Captured timings include observer overhead and are not throughput evidence. */
+lie_status lie_sequences_sampling_observed(lie_sequence *const *, size_t,
+    const lie_sampling_scope_observer *, lie_sampling_observed_operation,
+    void *operation_context, lie_sampling_scope_info *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

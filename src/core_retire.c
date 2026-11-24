@@ -35,6 +35,7 @@ void lie_core_job_drop(lie_job *j) {
   lie_loop_detector_destroy(j->loop_detector);
   if (j->flow && lie_flow_destroy(&j->flow) != LIE_FLOW_OK)
     abort();
+  free(j->reasoning_draft);
   free(j->request_storage);
   free(j->output_ids);
   free(j->scores);
@@ -190,8 +191,12 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
       finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
       finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
   w->jobs[index] = NULL;
+  if (w->loops.episodes && w->loops.last_job_id == j->trace_id)
+    w->loops.last_job_retired = true;
   ++w->completions.retired_jobs;
   w->completions.last=j->completion;
+  w->prompt_budget = j->prompt_budget;
+  w->prompt_budget.job_id = j->trace_id;
   if(finish==LIE_FINISH_STOP&&!j->stop.matched){
     if(terminal_token>=0)++w->completions.stop_token_known;
     else ++w->completions.stop_token_unknown;

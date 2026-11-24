@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+foreach(mode normal sanitized)
+  foreach(build native diagnostic normal)
+    set(binary "${OUTPUT}/enqueue-${build}-${mode}")
+    file(STRINGS "${binary}" key REGEX "LIE_DIAG_ATTENTION_FIXED_SURFACE")
+    if((build STREQUAL diagnostic AND key STREQUAL "") OR
+       (NOT build STREQUAL diagnostic AND NOT key STREQUAL ""))
+      message(FATAL_ERROR "Wrong compiled attention branch for ${build}")
+    endif()
+    foreach(value absent 0 1 01 invalid)
+      set(env "--unset=LIE_DIAG_ATTENTION_FIXED_SURFACE")
+      if(NOT value STREQUAL absent)
+        set(env "LIE_DIAG_ATTENTION_FIXED_SURFACE=${value}")
+      endif()
+      foreach(rows 1024 2048 2049)
+        foreach(ordinary 0 1)
+          set(want 0)
+          if((build STREQUAL normal OR (build STREQUAL diagnostic AND value STREQUAL "1")) AND rows EQUAL 2048 AND ordinary)
+            set(want 1)
+          endif()
+          foreach(success 0 1)
+            execute_process(COMMAND "${CMAKE_COMMAND}" -E env "${env}"
+              "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1"
+              "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
+              "${binary}" "${want}" "${success}" "${rows}" "${ordinary}"
+              RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error)
+            if(NOT result EQUAL 0)
+              message(FATAL_ERROR "Attention enqueue ${build}/${mode}/${value}/${rows}/${ordinary}/${success} failed: ${error}")
+            endif()
+          endforeach()
+        endforeach()
+      endforeach()
+    endforeach()
+  endforeach()
+endforeach()
+message(STATUS "Attention: 360 real-recipe enqueue/borrowed-binding/shape/phase/error cases, normal, native and diagnostic, ASan/UBSan/LSan; NOT-INFERENCE")

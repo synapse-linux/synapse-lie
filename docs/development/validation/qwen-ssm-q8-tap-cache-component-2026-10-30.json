@@ -1,0 +1,197 @@
+{
+  "schema": "lie.qwen.ssm-q8-tap-cache-component.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "run": "lie-ssm-q8-tap-cache-20261030-r610",
+  "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+  "actual_fixture_exit": 0,
+  "frozen_independent_review_exit": 0,
+  "actual_driver_exit": 0,
+  "immutable_numerical_object": {
+    "path": "build/q2-ssm-q8-tap-cache-r609/CMakeFiles/ssm_q8_tap_cache.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-probe.hip.o",
+    "sha256": "db2e6dbd6fce91104407b7be0b9955eeb4dc5d3c870d40e0fa5f3e31fca087d6"
+  },
+  "numerical_object_recompiled": false,
+  "binary": {
+    "path": "build/q2-ssm-q8-tap-cache-qualifier-r610/lie-ssm-q8-tap-cache-qualify",
+    "sha256": "dc0528b024e67621c653d7d662dd29e571a44da7c439469c187f6fa373d2706f",
+    "bytes": 2295632,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-q8-tap-cache",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "loaded_complete_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r609-ssm-q8-tap-cache-preparation/candidate-images/co00.hsaco",
+    "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "bytes": 2077624
+  },
+  "complete_output_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_input_graph_replays": 3,
+  "changed_coefficient_proof": {
+    "graph_replays": 3,
+    "coefficient_values": 122880,
+    "exact_bits": true,
+    "sha256": [
+      "159a9205c38f561bed7491823fc8f805d7382eb096b28fe6e72fd97067ddf4e9",
+      "6a97065e46494ccfd73a3b916859c34be5eb6fea68076de57584f94f5b530159",
+      "7929dcba4a39a60164d45ed11a3ad83adfe514ae069f4269fd482013751257ce"
+    ]
+  },
+  "timed_complete_output_pairs": 48,
+  "negative_array_controls": 22,
+  "graph_contract": {
+    "nodes": 4,
+    "argument_values": 38,
+    "dependency_edges": 3,
+    "exact_function_symbols": true,
+    "timing_nodes": 12,
+    "timing_argument_values": 114,
+    "timing_edges": 10
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.885848,
+        "candidate_ms": 13.633893
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3487949,
+        "candidate_ms": 14.2988758
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.375474,
+        "candidate_ms": 14.296957
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3373156,
+        "candidate_ms": 14.3959141
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.4380331,
+        "candidate_ms": 14.283556
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3887138,
+        "candidate_ms": 14.3656349
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.454752,
+        "candidate_ms": 14.3124361
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4396324,
+        "candidate_ms": 14.315156
+      }
+    ],
+    "native_ms_per_call": 4.801884494444445,
+    "candidate_ms_per_call": 4.776091894444445,
+    "latency_delta_pct": -0.5371349525345903,
+    "improving_pairs": 5,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10
+    }
+  },
+  "order_strata": [
+    {
+      "first": "parent",
+      "pairs": 3,
+      "parent_ms_per_call": 4.807584344444445,
+      "candidate_ms_per_call": 4.765883233333334,
+      "latency_delta_percent": -0.867402589812083
+    },
+    {
+      "first": "candidate",
+      "pairs": 3,
+      "parent_ms_per_call": 4.796184644444445,
+      "candidate_ms_per_call": 4.786300555555556,
+      "latency_delta_percent": -0.20608232629946155
+    }
+  ],
+  "decision": "Numerical gate passed; complete-operator latency -0.537135%,5/6 pairs and both order means improve. Retain candidate for original-model qualification; no arbitrary gain threshold. R584 remains selected.",
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "task_quality_assessed": false,
+  "new_precision_narrowing": false,
+  "CPU_CTests": 10,
+  "ASan_UBSan_LSan": true,
+  "method_negative_controls": 61,
+  "fresh_state_negative_controls": 20,
+  "initial_local_method_exit": 1,
+  "corrected_local_method_exit": 0,
+  "initial_local_method_failure": "Coefficient replay budget/contract added to draft after initial expected-scope assembly; validation correctly refused before SSH. Exact expected contract refreshed and CPU tests passed before freeze. Both exits retained.",
+  "artifact_hashes_verified": 33,
+  "local_artifact_hashes_verified": 32,
+  "exact_saved_CPU_replay_remote": true,
+  "raw_full_arrays_retained_remote": true,
+  "raw_full_arrays_collected_locally": false,
+  "external_two_scans_passed": true,
+  "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
+  "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
+  "released_at": "2026-10-30T10:49:05.733933+00:00",
+  "CPU_peak_C": 76.5,
+  "GPU_peak_C": 64.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open."
+}

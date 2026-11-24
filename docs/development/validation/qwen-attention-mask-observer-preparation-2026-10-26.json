@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "block": "R427",
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation",
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "selected_normal_reference_unchanged": true,
+  "normal_reference": {
+    "bench": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench",
+      "sha256": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd"
+    },
+    "server": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server",
+      "sha256": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3"
+    },
+    "captured": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench-captured",
+      "sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28"
+    }
+  },
+  "private_binary": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-attention-mask-observer-r427/synapse-lie-bench-attention-mask-observer",
+    "sha256": "b140d91e3923a901acf114238e4263b926439216e667010f33efe020d863822f"
+  },
+  "private_opt_in": "LIE_DIAG_ATTN_MASK_DIRECTORY",
+  "host_state_owner": "C17",
+  "numerical_algorithms_changed": false,
+  "unchanged_numerical_GPU_images": 35,
+  "additional_exact_counter_image": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+  "total_private_GPU_images": 36,
+  "focus_CTests": 3,
+  "CPU_checks_per_normal_sanitized": 591,
+  "injected_HIP_bridge_failures": 42,
+  "archive_corruption_rejections": 65,
+  "C17_archive_full_counts_checked": 56,
+  "ASan_UBSan_LSan": true,
+  "original_actual_nonzero_client_exit_preserved": true,
+  "original_enqueue_refusal_preserved": true,
+  "original_entry_forwarded_exactly_once": true,
+  "stream_retirement_failure": "Do not free borrowed host/device buffers; process-only retained ticket fails final completion",
+  "expected_model_records": 48,
+  "expected_depths": [
+    8192,
+    32768,
+    131072,
+    262144
+  ],
+  "expected_call_ordinals_per_depth": 12,
+  "call_ordinal_is_not_layer_identity": true,
+  "raw_archive_bound_bytes": 1612881280,
+  "host_workspace_bytes": 33601544,
+  "device_counter_bytes": 14344,
+  "model_hook_implemented": true,
+  "actual_model_hook_launch_verified": false,
+  "actual_model_mask_overlap_measured": false,
+  "loaded_model_hook_module_binding_verified": false,
+  "profile_timings_usable": false,
+  "default_graph_routes_changed": false,
+  "retained_failures": [
+    "initial source symbol filter matched non-function metadata",
+    "CPU attempt1: unused mock image-call counter rejected by Werror",
+    "CPU attempt2: LSan ptrace sandbox restriction; unchanged binaries pass outside sandbox"
+  ],
+  "source_sha256": {
+    "tools/qualification/attention-mask-observer.h": "b21c88b8ea29b1126e1561caa55e5d8efa03018c12fa1fe421d644b9d095aeea",
+    "tools/qualification/attention-mask-observer.c": "38d7da4a18d27daa99afc679e07896016250bc9381aea16dab7dadc42cb62af7",
+    "tools/qualification/attention-mask-observer-main.c": "4c5716806b9663f6ce81361818f09891e7ff156922a75e9b37772b43c7c4acdf",
+    "tools/qualification/attention-mask-observer-images.cpp": "31784ee17b2edef6650077284749b26fd8a304f4f022693f87b5094b2f77f5c5",
+    "tools/qualification/attention-mask-observer-hip.cpp": "2f11792c3aa539ee67bb943876ecd8e8093446926ad0c3c331011a55b250bafe",
+    "tools/qualification/test-attention-mask-observer.cpp": "4cb5ea9a170173d14d402808eb379864edd333e87ed773000896be1ff0051afb",
+    "tools/qualification/review-attention-mask-observer.py": "953d73f00c1f16202261e12631b9562b755c43986d71f432434f07afcbb244f0",
+    "tools/qualification/test-attention-mask-observer-review.py": "f4229e9adf35b2b406343cce5d833561179c76dc06368037a3434a0bfc527bb5",
+    "tools/qualification/attention_mask_observer/CMakeLists.txt": "eb052c77a7c90bb0a8f9ae811163594094e652c99085981563c52608acbf8cc1"
+  },
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/source-audit.json": "eb08bd93d5446db8e793b2438514f4638005ff1060a1fb3685868d0cb1074bd1",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/source-audit-initial-error.json": "661d607266477fee178a05ba1372548afc42a2b14d8d9cc5a320620ab15b8238",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/private-build-receipt.json": "1f7ecfe73127333b7ef8eb68f70e32a9c09a4342a2620ce2c666731941cf7866",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/host-relocations.json": "d59b5f7851e1aa969e62a15e812ba9eabbbdd7d02f48955f87a93f80ae52a997",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/attempt5.json": "b7a088415d7ef752fd68fa54a91846c0c7f5a6772c0bc55f0191d598af8985ac",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/cpu-attempt5/result.json": "a83c058a519c23b3b7a400060717da5f6bc51aac41f4fda7d3afe3e157aee860",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/private-build-thermal/result.json": "a3a2dab50d60a552c555c1989d167c8e42917a3afd2ba8747a48818158f733d2",
+    "evidence/q2-ar-prefill-recovery-20261019/r427-attention-mask-observer-preparation/CTest-final.log.gz": "a21e0b36a7bd45c391c214ade3be96bc57cb1e7e6b48100cffa5a5d914dcb550"
+  },
+  "remaining": [
+    "Complete frozen run-level review and a fresh original-model mask diagnostic against R426 strong/release",
+    "Actual48 records/172032 counts, loaded original/counter images, stream lifetimes and unchanged route/output checks",
+    "Choose any smaller query-group candidate from real overlap, then separate numerical and matched throughput gates",
+    "2300 PP and37 ordinary AR targets remain open; MTP optimization remains paused"
+  ]
+}

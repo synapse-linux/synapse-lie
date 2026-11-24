@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_tests": 4,
+  "wrong_envelopes_refused": 4,
+  "full_native_functions_exact": 25,
+  "all_retained_small_files_rehashed": 50,
+  "large_local_files": 1,
+  "object_and_selected_build_hashes_match": true,
+  "numerical_GPU_gate_passed": false,
+  "goal_complete": false
+}

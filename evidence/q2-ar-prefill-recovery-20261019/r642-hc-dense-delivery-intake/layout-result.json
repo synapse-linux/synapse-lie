@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "CPU_tests": 2,
+  "checked_coordinates_per_mode": 3276800,
+  "raw_half_patterns_per_mode": 65536,
+  "independent_panel_order_oracle": true,
+  "original_bytes_unchanged": true,
+  "exact_roundtrip_and_guards": true,
+  "invalid_coordinate_refusals": 7,
+  "one_bit_corruption_rejected": true,
+  "ASan_UBSan_LSan_passed": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_up_panel_layout.h": "7c2eb799eb3733c78ac26729adcf829ad6d2212a2f96524218b170a25f7b7a79",
+    "tests/test_qwen_hc_up_panel_layout.c": "c80f99b8b006344dceff1e8bc7b6b11ac77175648206d66152e91008e7f42674",
+    "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/CMakeLists.txt": "333e5e8dd9ec0266bf05570c88c43f07e09ed4b9430f66e67d8b8c694838f177"
+  },
+  "actual_commands": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-layout-r642",
+        "-G",
+        "Ninja",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-layout-r642",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-layout-r642",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-ctest.xml"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "normal_default_changed": false,
+  "actual_GPU_kernel_implemented": false,
+  "model_caller_connected": false
+}

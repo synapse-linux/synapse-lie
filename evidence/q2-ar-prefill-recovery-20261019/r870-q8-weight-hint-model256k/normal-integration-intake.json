@@ -1,0 +1,58 @@
+{
+  "schema": "lie.q8-hint-existing-delivery-intake.v1",
+  "passed": true,
+  "scope": "CPU-only source and retained-link intake; not normal hint admission or fresh model evidence",
+  "benchmark_plan_sha256": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880",
+  "symmetric_link_binding_sha256": "753cf735e2cac30bd8531bf2a35070077aa99e14bb3d8c88412341038b5095de",
+  "source_sha256": {
+    "src/models/qwen_q8_cu_submit.c": "1b9c7539563a72d03c09ac35bc7f1ed7832b54085484d87c1f2c2eecc6535575",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "cmake/qwen-q8-cu-mode.cmake": "bd0cea393bf053472dd9cc8dffb86fe35b968eb017ce7517ae08a1885cd7eb68",
+    "cmake/gufo-runtime/CMakeLists.txt": "122400e74b042780b6f1f42a7a27923dcafc2dd8a729455bf25fddab8096b9f2",
+    "CMakeLists.txt": "b1016da1a75e7d1451447bbe1373ec1d55729d48c58d549d7722434015efa9be",
+    "cmake/provider/Source.cmake": "1af52ae6c8a436eced4d9ddc74577c5c85daf5198b53ffa43e3dde436e5f0339",
+    "adapters/gufo-state/qwen-q8-k-cooperative-candidate-edits.json": "9173d1d62a9b966873ab55c708bbba9c68fcd815870c91837c897511088da232",
+    "adapters/gufo-state/qwen-q8-k-cooperative-native-signature-edits.json": "34e523f170e1a8fde4b50008a0f41376ee50e61275c2ced9241fa164ce149548",
+    "adapters/gufo-state/qwen-q8-k-cooperative-base-signature-edits.json": "da5f29399edf83d627cf94bb365b62af6a24b80dee1848b2b637bb2ec80b6d43",
+    "adapters/gufo-state/qwen-q8-cu-mode-owned-edits.json": "cb4d88b387a50de9a983e98330ee16d325c89f31fe5a6d2c908b4c094072a770",
+    "tools/qualification/q8-weight-cache-hint-model-submit.c": "9e1da5022265d4864231431385d320dcc3e58fef9bebb96063506d80eab43c34",
+    "tools/qualification/q8-weight-cache-hint-model-residency.hip": "029db120b61d0a4161f99746341bf70edb624d248fefafc509bb40efcc947794",
+    "tools/qualification/q8_weight_cache_hint_model/CMakeLists.txt": "2651f1993bce3d61f20a71bab1165d8db51404cdb08cd8fa0f70c6e63538b7fb"
+  },
+  "shared_normal_model_target": "gufo_qwen38_flash_next",
+  "shared_C17_owner": "lie_hip_qwen_q8_vector_k_cooperative_automatic",
+  "numerical_leaf": "lie_hip_qwen_q8_cu_mode_enqueue",
+  "diagnostic_wrapper_boundary": "__wrap_lie_hip_qwen_q8_cu_mode_enqueue",
+  "caller_semantics": "ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase",
+  "rows_alone_do_not_exclude_MTP": true,
+  "current_shape_format_gate": {
+    "rows": 1,
+    "K": 2560,
+    "M": [
+      16384,
+      13312
+    ],
+    "storage": "original Q8_0",
+    "prefill": false
+  },
+  "current_target_gate": "optimized gfx1151 only; existing diagnostic build exclusions retained",
+  "required_integration_invariants": [
+    "One common bench/server model target and C17 owner",
+    "Keep explicit caller ordinary/non-MTP/non-speculative semantics",
+    "Preserve original codes/scales, extents, alignment and non-aliasing validation",
+    "Preserve native unsupported-shape/target/regime fallback",
+    "Propagate a failed submitted enqueue; never double-submit via fallback",
+    "Use complete R870 ABBA evidence before a default decision",
+    "Rebind actual normal build, modules, graph and shared-client callers after any integration"
+  ],
+  "normal_hint_selected": false,
+  "normal_default_changed": false,
+  "model_or_kernel_source_modified": false,
+  "measured_decision_pending": true,
+  "additional_numerical_variant_prepared": false,
+  "GPU_used": false,
+  "remote_calls": 0,
+  "new_model_request": false,
+  "future_grant": false,
+  "reader_source_sha256": "0b6cc303933ba606e9b022ed440cebdf84a4c291375a2ed7b04169dc858ec1b5"
+}

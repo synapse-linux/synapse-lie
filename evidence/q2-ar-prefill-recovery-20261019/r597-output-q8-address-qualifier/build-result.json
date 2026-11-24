@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "numerical_object": {
+    "path": "build/q2-output-q8-address-r596/CMakeFiles/output_q8_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip.o",
+    "sha256": "80f7f0c05d56a2f747706e9b01a8b17cf4b5a3af1ce5ec8672e82cc7b27c874e"
+  },
+  "fixtures": {
+    "raw": {
+      "path": "build/q2-output-q8-address-qualifier-r597/lie-output-q8-transport",
+      "sha256": "3ce82a5ccfdf30d72779ce64d7c152ce2318d04baa96713ab842bc3151a10bce",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "output-q8-byte-transport",
+        "source_bytes": 16711680,
+        "alignment_phases": 8,
+        "arms": 2,
+        "performance_assessed": false
+      }
+    },
+    "numerical": {
+      "path": "build/q2-output-q8-address-qualifier-r597/lie-output-q8-qualify",
+      "sha256": "718ae7e8c587824b85b0465cb53011ef82f0a73d99fddd06ac57ea6d4726ce18",
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "plain-output-q8-buffer32",
+        "m": 2560,
+        "k": 6144,
+        "performance_assessed": false
+      }
+    }
+  },
+  "numerical_symbols": {
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output_q8_address_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-qualifier-r597",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DLIE_OUTPUT_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-r596/CMakeFiles/output_q8_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-q8-address-probe.hip.o",
+        "-DLIE_OUTPUT_NUMERICAL_SHA256=80f7f0c05d56a2f747706e9b01a8b17cf4b5a3af1ce5ec8672e82cc7b27c874e",
+        "-DLIE_OUTPUT_NATIVE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "-DLIE_OUTPUT_BUFFER_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16OutputQ8AddressKernelILi1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-output-q8-address-qualifier-r597",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

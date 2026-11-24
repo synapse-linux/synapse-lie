@@ -1,0 +1,8 @@
+{
+  "path": "tools/qualification/q2-full-array-proof.hpp",
+  "old_sha256": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+  "new_sha256": "2beb9c61bb9eddd7625539f27c2c69a425eb01d6e839dc5bc16a5fc80e0330e7",
+  "only_whitespace_changed": true,
+  "all_nonwhitespace_bytes_exact": true,
+  "thresholds_or_output_checks_changed": false
+}

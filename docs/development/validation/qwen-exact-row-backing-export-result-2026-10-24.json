@@ -1,0 +1,133 @@
+{
+  "GPU_used": false,
+  "backing_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-exact-row-backing-export-20261024-r303/ple-exact.bin",
+  "backing_sha256": "f90a8563ba5939e5c0b0f6a57bd3a5f94c39126932f4f10eae98c3585e81434d",
+  "backing_stat": {
+    "bytes": 102400491520,
+    "ctime_ns": 1792841993324462768,
+    "device": 52,
+    "inode": 5294883,
+    "mtime_ns": 1792841887022037052
+  },
+  "byte_equality_verified": 102400491520,
+  "bytes": 102400491520,
+  "compare_seconds": 106.28886021400103,
+  "copy_seconds": 69.04378153200378,
+  "copy_sha256": "f90a8563ba5939e5c0b0f6a57bd3a5f94c39126932f4f10eae98c3585e81434d",
+  "final_private_flags": 1024,
+  "future_grant": false,
+  "model_inference": false,
+  "original_metadata_unchanged": true,
+  "original_or_mount_policy_changed": false,
+  "passed": true,
+  "precision_changed": false,
+  "prior_private_flags": 0,
+  "source_bytes_read": 204800983040,
+  "source_offset": 44806635520,
+  "source_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "source_range_sha256": "f90a8563ba5939e5c0b0f6a57bd3a5f94c39126932f4f10eae98c3585e81434d",
+  "source_stat": {
+    "bytes": 147207127040,
+    "ctime_ns": 1790245042601989314,
+    "device": 52,
+    "inode": 3116203,
+    "mtime_ns": 1789830972390000000
+  },
+  "target_bytes_read": 102400491520,
+  "target_bytes_written": 102400491520,
+  "total_seconds": 175.3369173130195,
+  "unencoded_full_coverage": true,
+  "extent_count": 1905,
+  "full_export_receipt_sha256": "e257c56c99a7e9384f63f70e3e0a3f236876ccc09c3f102fface10f58647b337",
+  "independent_review": {
+    "passed": true,
+    "plan_sha256": "b0be3e11b6d39c858848a50817155fce9b592bed3ac3a08c02ab4e214aa2d56b",
+    "original_metadata_unchanged": true,
+    "complete_source_target_byte_equality": 102400491520,
+    "independent_backing_hash_read_bytes": 102400491520,
+    "independent_backing_hash_seconds": 46.62877486401703,
+    "backing": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-exact-row-backing-export-20261024-r303/ple-exact.bin",
+      "stat": {
+        "bytes": 102400491520,
+        "ctime_ns": 1792841993324462768,
+        "device": 52,
+        "inode": 5294883,
+        "mtime_ns": 1792841887022037052
+      },
+      "sha256": "f90a8563ba5939e5c0b0f6a57bd3a5f94c39126932f4f10eae98c3585e81434d",
+      "source_offset": 44806635520,
+      "bytes": 102400491520,
+      "unencoded_full_coverage": true
+    },
+    "preparation_seconds": 175.3369173130195,
+    "GPU_used": false,
+    "model_inference": false,
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "future_grant": false
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 14,
+    "strong_sha256": "b122bee8156b91a54d377d398120ac8001623cd43c50bfafde2e26614d28d278",
+    "release_sha256": "d6bb7aa14902c93a36ad82200ac8fd007aecae7b31d09de8c84f393ccfa9bf80",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "a3cee5f7a49e9108795fd55405856d12ddb952456e90602516af841ee4c74dec",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 57229,
+      "archive_sha256": "941b79170f8ae8950ef11d860b7e98561403292eaaeffdca5b1d2276b6c6d811",
+      "transfer_seconds": 1.3689138290064875,
+      "extraction_seconds": 0.014599363988963887,
+      "verification_seconds": 2.9375412560184486,
+      "frozen_workload_changed": false
+    }
+  },
+  "external": {
+    "BPF_retirement_scans": [],
+    "backing_stat_matches": true,
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "owned_link_ids": [],
+    "owned_program_ids": [],
+    "passed": true,
+    "ports_free": {},
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-10-24T11:40:41.203629+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-exact-row-backing-export-20261024-r303",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-exact-row-backing-export-20261024-r303/release.json",
+      "receipt_sha256": "d6bb7aa14902c93a36ad82200ac8fd007aecae7b31d09de8c84f393ccfa9bf80",
+      "strong_closure_sha256": "b122bee8156b91a54d377d398120ac8001623cd43c50bfafde2e26614d28d278"
+    },
+    "release_sha256": "d6bb7aa14902c93a36ad82200ac8fd007aecae7b31d09de8c84f393ccfa9bf80",
+    "scans": [
+      {
+        "groups": {
+          "55881": [],
+          "55975": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "55881": [],
+          "55975": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "prep_not_free": true
+}

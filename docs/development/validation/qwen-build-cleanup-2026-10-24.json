@@ -1,0 +1,131 @@
+{
+  "schema": "synapse-lie.owned-build-pruning-summary.v1",
+  "date": "2026-10-24",
+  "scope": "Local refactor-core-integration build intermediates only; no remote cleanup",
+  "source_commit": "e30b20cf38984b900196b3687e4fa2520c27d4eb",
+  "result": {
+    "completed": true,
+    "removed_files": 151651,
+    "selected_builds": 776,
+    "removed_allocated_bytes": 43045527552,
+    "disk_free_after": 50808401920,
+    "elapsed_s": 44.02008352399571,
+    "retained_files_unchanged": true,
+    "protected_products_unchanged": true,
+    "historical_sha256_after": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+    "host_check": {
+      "same_uid_processes_checked": 299,
+      "conflicts": [],
+      "uninspected_desktop_processes": [
+        {
+          "pid": 1433,
+          "comm": "systemd",
+          "argv0": "/usr/lib/systemd/systemd",
+          "start": "4358",
+          "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+        },
+        {
+          "pid": 1436,
+          "comm": "(sd-pam)",
+          "argv0": "(sd-pam)",
+          "start": "4358",
+          "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+        },
+        {
+          "pid": 1511,
+          "comm": "kwin_wayland",
+          "argv0": "/usr/bin/kwin_wayland",
+          "start": "4388",
+          "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+        },
+        {
+          "pid": 1677,
+          "comm": "polkit-kde-auth",
+          "argv0": "/usr/lib/polkit-kde-authentication-agent-1",
+          "start": "4444",
+          "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+        }
+      ]
+    },
+    "inventory_sha256": "68bf6021f96a9e60c2a1dd2e4b6627cf68d36e5fd3065a132e72960d84e17aea",
+    "gpu_used": false,
+    "other_worktrees_modified": false
+  },
+  "protected_builds": [
+    "iq2-context256-policy-r260",
+    "prefill-boundary-observer-r264",
+    "prefill-scope-protocol-r265",
+    "prefill-scope-protocol-r266",
+    "q2-auto-cache-product-r130c",
+    "q2-context-envelope-r279",
+    "q2-context-retention-probe-r274",
+    "q2-context-retention-r273",
+    "q2-hc-mix-parallel-model-r205",
+    "q2-hc-moe-next-host-r198",
+    "q2-hc-moe-next-model-r198",
+    "q2-hc-moe-next-product-r201",
+    "q2-hc-q8-norm-default-r223",
+    "q2-hc-q8-norm-model-r220",
+    "q2-http-deadlines-r278",
+    "q2-iq2-context256-model-r260",
+    "q2-planar-decode-product-r77b",
+    "q2-planar-decode-r77b",
+    "q2-preparation-snapshot-probe-r276",
+    "q2-read-wait-r283",
+    "q2-read-wait-r288",
+    "q2-request-retention-r272",
+    "q2-row-async-r286",
+    "q2-row-async-r286-asan",
+    "q2-row-phase-admission-model-r269",
+    "q2-row-phase-admission-model-r269b",
+    "q2-row-phase-admission-r268",
+    "q2-row-service-probe-r209",
+    "refactor-phase4-product-20261015",
+    "refactor-phase4-provider-r2-20261015"
+  ],
+  "protected_product_sha256": {
+    "build/q2-auto-cache-product-r130c/synapse-lie-bench": "8ed7cc1192ec393e3cf305641ddcfbb4b2e118f490a83002854240850dcdc574",
+    "build/q2-hc-mix-parallel-model-r205/synapse-lie-bench": "7ebfe634f2c612bc76942b233975cfa60052c41b9369511ea64eaef0178dd29f",
+    "build/q2-hc-mix-parallel-model-r205/synapse-lie-server": "10ecf8917b858bf8d185f9864b9dfb1417da77dcbab2fed1d323a09fd50d52fc",
+    "build/q2-hc-moe-next-model-r198/synapse-lie-bench": "225be6f88c3690084b61b7daa3c98f2c47a39ed418a6b3882c169b01d06350a2",
+    "build/q2-hc-moe-next-model-r198/synapse-lie-server": "f297e0d78e0f882a2b415b3577f9789131433368a9b558e0dc27e2dc1579b4d4",
+    "build/q2-hc-moe-next-product-r201/synapse-lie-bench": "178aaea95bd15085bcc514e6a8e84689618c86f6eedc70efb67aa297840ada6a",
+    "build/q2-hc-moe-next-product-r201/synapse-lie-server": "fe7dd6f5c03ff6494a89903687d623638e17034e840b37d1699bf113aeef0413",
+    "build/q2-hc-q8-norm-default-r223/synapse-lie-bench": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+    "build/q2-hc-q8-norm-default-r223/synapse-lie-server": "1b74a3bb1be95ae3c40601b8a884a2e3cf27ee6656f2a5f18344528d5bd58f37",
+    "build/q2-hc-q8-norm-model-r220/synapse-lie-bench": "0854f5164a45ec97f39d5d0101c972711b8c58cae4bb44b5b7fce2ebceb5dabf",
+    "build/q2-hc-q8-norm-model-r220/synapse-lie-server": "af7e2ab5cfaacbbd205034559060ed7271ecca060fafd679393ee440abbff849",
+    "build/q2-iq2-context256-model-r260/synapse-lie-bench": "98579994119341b90999a6b2ad6eea5dd1d4f0421d1421b473e16666f5414d2e",
+    "build/q2-iq2-context256-model-r260/synapse-lie-server": "adc181ef4a59868cb57a1eca938a89793be9cb1795c04117b301ab0ac2a3bf37",
+    "build/q2-planar-decode-product-r77b/synapse-lie-bench": "ab607aef07d4f18439e27860e61e4b92ca8e76a7d4ad2581026bc5560b4dae98",
+    "build/q2-planar-decode-product-r77b/synapse-lie-server": "374ca706e59228ce6dd342be7037e9a86753384355d3c0f01157c3cf012fd3e3",
+    "build/q2-row-phase-admission-model-r269b/synapse-lie-bench": "726f86cda839939e099b4b8e7b68b7a80f7c5046b6ef3f5048c232eef9aedcff",
+    "build/q2-row-service-probe-r209/synapse-lie-bench": "239ff7da537f2c0e2e1a73b0e8b7ed91261f1c96a1b57893acab0bd58db049e7",
+    "build/refactor-phase4-product-20261015/synapse-lie-bench-report": "b4c20892754464865bc1d68298bee029f0dd6bf64abbcd96395f1e6a790abfd6",
+    "build/refactor-phase4-product-20261015/synapse-lie-bench": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+    "build/refactor-phase4-product-20261015/synapse-lie-server": "125983706d7ed9f2145f0f06a2dc6b42f3de38922e11c413f12971882b4780f8"
+  },
+  "preserved": "All linked executables, sources, logs, results, configurations, retained reference/current build directories and other worktrees",
+  "retained_metadata_files": 205738,
+  "inventory_path": "evidence/maintenance/build-cleanup-20261024-r1/inventory.json",
+  "inventory_sha256": "68bf6021f96a9e60c2a1dd2e4b6627cf68d36e5fd3065a132e72960d84e17aea",
+  "script_path": "evidence/maintenance/build-cleanup-20261024-r1/cleanup.py",
+  "script_sha256": "dca0dc251ad95b10bd8383578b3e2d06789ca85f7c973de5ccaed432030c6c34",
+  "initial_check_failure": {
+    "exit_code": 1,
+    "phase": "host inspection before any deletion",
+    "removed_files": 0,
+    "reason": "four non-dumpable desktop/user-manager processes",
+    "pids": [
+      1433,
+      1436,
+      1511,
+      1677
+    ],
+    "sudo_available": false
+  },
+  "measurement_note": "Removed bytes sum per-file st_blocks; they are not exclusive physical Btrfs space. Filesystem free-space readings also include concurrent work by other agents.",
+  "restore": "Old objects and archives require recompilation with retained source/build metadata. All linked executables and complete current/reference build directories remain.",
+  "algorithm_changed": false,
+  "performance_assessed": false
+}

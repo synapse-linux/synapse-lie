@@ -1,0 +1,7 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/fresh-state-tests-final-thermal/command.log",
+  "bytes": 61,
+  "sha256": "60a5c92150992b4c24f2962a3ebe68a1e33b8e2637b0a19554c22da90028f6fa",
+  "encoding": "base64",
+  "data": "eyJwYXNzZWQiOiB0cnVlLCAiR1BVX3VzZWQiOiBmYWxzZSwgIm5lZ2F0aXZlX2NvbnRyb2xzIjogMTl9Cg=="
+}

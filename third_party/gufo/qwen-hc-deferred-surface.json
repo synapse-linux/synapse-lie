@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-port.json",
+    "third_party/gufo/qwen-hc-mix-parallel.json"
+  ],
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "derivation": "Exact native deferred HC body extracted once; local caller-constant wrapper only",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixDeferredSurfaceKernel",
+  "actual_runtime_caller": "Private lie_qualify_hc_deferred_surface; no normal model caller",
+  "numerical_source": "kernels/hip/qwen_flash/hc_mix_deferred_body.inc",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "d8c3ce0fcf28ab6cfaca8bca88e227c3d7898660e9c26859d6e2718291e3079e",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "3147bc41f2175f68b2d692382abe199a33539de06283e2d03c3fe5e50eb0f368",
+    "tools/qualification/hc-deferred-surface-probe.h": "c6359c0f3c7026893bffa6415f6e7e90f618999f39c047383fc4d47af1b9a5e3",
+    "tools/qualification/hc-deferred-surface-probe.hip": "1a4e6a3b53b93d74d8243f44cf8196afabe4d0bf02bef227da17f9206a8eda69",
+    "tools/qualification/test-hc-deferred-surface.c": "01504537e24ceb334ca4632efaf0741378cacd32f49166daf6341c6b31868edb",
+    "tools/qualification/hc_deferred_surface/CMakeLists.txt": "4ac146b14a22959383dd867cbfd5ca641d9e3bf716b6f20a107a69ee831b00b6"
+  },
+  "original_header_sha256": "dcd0fb3cebdfdfc434a3790d97267df4e8e35a0518cadf7d186291e4779fa5f0",
+  "original_body_sha256": "a3447d7f4d50c45b094204e3d135e6be140ed89ec42a4f16d75b169057181d36",
+  "new_quantization": false,
+  "new_arithmetic_source": false,
+  "actual_candidate_launch_verified": false,
+  "GPU_qualified": false,
+  "model_inference": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-surface-preparation-2026-10-28.json",
+  "qualification_record_sha256": "6cd2f4c3d4af7e95cf561e4f83adf965cde38d1b716274dd95a11dbeed35f5ad"
+}

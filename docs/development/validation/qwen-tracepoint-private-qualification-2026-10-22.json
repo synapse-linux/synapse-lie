@@ -1,0 +1,349 @@
+{
+  "c_asan_ubsan_lsan_self_test_exit_code": 0,
+  "c_normal_self_test_exit_code": 0,
+  "decoder_self_test": {
+    "GPU_used": false,
+    "negative_checks": 28,
+    "self_test": true
+  },
+  "external_private_check": {
+    "model_access": false,
+    "owned_identities": [
+      {
+        "group": 11430,
+        "pid": 11430,
+        "start": 3671643,
+        "state": "R"
+      },
+      {
+        "group": 11529,
+        "pid": 11529,
+        "start": 3682707,
+        "state": "R"
+      },
+      {
+        "group": 11529,
+        "pid": 11531,
+        "start": 3682707,
+        "state": "S"
+      },
+      {
+        "group": 11554,
+        "pid": 11554,
+        "start": 3691800,
+        "state": "R"
+      },
+      {
+        "group": 11554,
+        "pid": 11556,
+        "start": 3691801,
+        "state": "S"
+      },
+      {
+        "group": 11554,
+        "pid": 11556,
+        "start": 3691801,
+        "state": "S"
+      },
+      {
+        "group": 11599,
+        "pid": 11599,
+        "start": 3707882,
+        "state": "R"
+      },
+      {
+        "group": 11599,
+        "pid": 11601,
+        "start": 3707883,
+        "state": "S"
+      },
+      {
+        "group": 11599,
+        "pid": 11601,
+        "start": 3707883,
+        "state": "S"
+      },
+      {
+        "group": 11654,
+        "pid": 11654,
+        "start": 3730492,
+        "state": "R"
+      },
+      {
+        "group": 11654,
+        "pid": 11656,
+        "start": 3730493,
+        "state": "S"
+      },
+      {
+        "group": 11654,
+        "pid": 11656,
+        "start": 3730493,
+        "state": "S"
+      }
+    ],
+    "passed": true,
+    "read_only": true,
+    "scans": [
+      {
+        "kfd": [],
+        "live_owned_pids": [],
+        "owned_group_members": []
+      },
+      {
+        "kfd": [],
+        "live_owned_pids": [],
+        "owned_group_members": []
+      }
+    ]
+  },
+  "families_closed": 0,
+  "filesystem_map": {
+    "GPU_used": false,
+    "model_access": false,
+    "paths": [
+      {
+        "findmnt": {
+          "filesystems": [
+            {
+              "fsroot": "/@",
+              "fstype": "btrfs",
+              "maj:min": "0:34",
+              "source": "/dev/nvme0n1p2[/@]",
+              "target": "/",
+              "uuid": "e828b148-fd51-44a7-b85d-2207c4df92e8"
+            }
+          ]
+        },
+        "findmnt_exit_code": 0,
+        "major": 0,
+        "minor": 36,
+        "path": "/",
+        "st_dev": 36
+      },
+      {
+        "findmnt": {
+          "filesystems": [
+            {
+              "fsroot": "/@home",
+              "fstype": "btrfs",
+              "maj:min": "0:34",
+              "source": "/dev/nvme0n1p2[/@home]",
+              "target": "/home",
+              "uuid": "e828b148-fd51-44a7-b85d-2207c4df92e8"
+            }
+          ]
+        },
+        "findmnt_exit_code": 0,
+        "major": 0,
+        "minor": 52,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r213-tracepoint-private-file-20261022-r4/target.bin",
+        "st_dev": 52
+      }
+    ],
+    "read_only": true
+  },
+  "final_helper_sha256": "5a2f421bfb54e9db5e349224abd7ea71b515080c5402cf611e15e86ece3983e5",
+  "final_sanitized_helper_sha256": "f2edd317a70af9322807486baf20f416789bd73fdb41a522ab23f06dc0e7ce06",
+  "fixtures": [
+    {
+      "actual_collector_exit_code": 1,
+      "capture_sha256": "0eaa27eb43211470721f90cb146a2e3084c5916a49c1e6c48e3183a8c17f27d2",
+      "error": "AssertionError()",
+      "fixture_complete": false,
+      "plan_sha256": "fe3dec97313dd4879e61d48443e492ef381476211a500fe50c7e1fb212803b33",
+      "result_sha256": "1f6b81503977136c2c18870b3c3fef0d597556c1a48259712623b80f9777133d",
+      "run": 1,
+      "sample_count": 0
+    },
+    {
+      "actual_collector_exit_code": 1,
+      "capture_sha256": "0eaa27eb43211470721f90cb146a2e3084c5916a49c1e6c48e3183a8c17f27d2",
+      "error": "AssertionError('helper executable identity mismatch')",
+      "fixture_complete": false,
+      "plan_sha256": "e1ed83add3e4748e80bd841f84deb0db690decfdc7af1202f4bbce7e8befdeba",
+      "result_sha256": "5d549507eb1b2f7dbe84de50089a4ed563f29c28669aedb54ef8bbb991b48921",
+      "run": 2,
+      "sample_count": 0
+    },
+    {
+      "actual_collector_exit_code": 1,
+      "capture_sha256": "0eaa27eb43211470721f90cb146a2e3084c5916a49c1e6c48e3183a8c17f27d2",
+      "error": "AssertionError()",
+      "fixture_complete": false,
+      "plan_sha256": "a8e88113645f80eee9245c52779802a69c1868dff87646f075fa3cf019c4d5fc",
+      "result_sha256": "43c53cb548624473e711034292a4c3f75eb9fec121e59d1de4c500096974280e",
+      "run": 3,
+      "sample_count": 0
+    },
+    {
+      "actual_collector_exit_code": 0,
+      "capture_sha256": "84c85077494114a02e48030f6432d0808353465249f088674fc4429099310e33",
+      "error": null,
+      "fixture_complete": true,
+      "plan_sha256": "14b85a5d0a5a4e0bf5cd477c53287b6234394e0a5aaf252ab66b6ee95f4d2c8e",
+      "result_sha256": "a0cb05d7ee29c8aee2a11f4f0391d3003e8f860d4b69ae020b5b6be6db935145",
+      "run": 4,
+      "sample_count": 72
+    },
+    {
+      "actual_collector_exit_code": 0,
+      "capture_sha256": "2d705a5fbc930c675de74a44f625245f1b9baa596e8c9e5ee87b9613b6c009fb",
+      "error": null,
+      "fixture_complete": true,
+      "plan_sha256": "c5c81d1557bde2e7c82aa690245679e1f74715fd512f6a9f62983e26c1d0c25c",
+      "result_sha256": "0289ff2709f1659ab4c9142f6b3483a9f26dc61115d418ab2857ff05b48ec717",
+      "run": 5,
+      "sample_count": 72
+    }
+  ],
+  "focused_ctest": {
+    "actual_exit_code": 0,
+    "log_sha256": "4d86c553407207f16cb883f3364b04ae3e983a0ac53b2a93b6c1ba771558f109",
+    "passed": 3,
+    "total": 3
+  },
+  "independent_review": {
+    "GPU_used": false,
+    "capture": {
+      "bytes": 6936,
+      "complete": true,
+      "events": {
+        "filemap/mm_filemap_add_to_page_cache": 64,
+        "filemap/mm_filemap_get_pages": 6,
+        "syscalls/sys_enter_pread64": 2
+      },
+      "first_ns": 37304998709348,
+      "last_ns": 37304999281836,
+      "performance_claim": false,
+      "records": 72
+    },
+    "decompression_time_assessed": false,
+    "input_sha256": {
+      "capture-manifest.json": "2e7334c141739eac3e3b80904c3f7b97956bba25bdb02f2f1deec8c4d5930aad",
+      "capture.bin": "2d705a5fbc930c675de74a44f625245f1b9baa596e8c9e5ee87b9613b6c009fb",
+      "capture.log": "85a2aa5ea33a212af46919f259ad0b43d6bdd28f9f65abe4f834af1d4b3add41",
+      "fixture-result.json": "0289ff2709f1659ab4c9142f6b3483a9f26dc61115d418ab2857ff05b48ec717",
+      "plan.json": "c5c81d1557bde2e7c82aa690245679e1f74715fd512f6a9f62983e26c1d0c25c"
+    },
+    "lifecycle": [
+      {
+        "clock": "CLOCK_MONOTONIC",
+        "cpu_count": 32,
+        "events": 3,
+        "gid": 1000,
+        "pid": 11656,
+        "ready": true,
+        "start_ns": 37304938220351,
+        "uid": 1000
+      },
+      {
+        "bytes": 6936,
+        "enabled_ns_sum": 5943461692,
+        "end_ns": 37305104204396,
+        "event_count_read": 72,
+        "exit_code": 0,
+        "lost": 0,
+        "malformed": false,
+        "reason": "requested",
+        "records": 72,
+        "running_ns_sum": 5943461692,
+        "samples": 72,
+        "throttled": 0
+      }
+    ],
+    "measured_filemap_device": 34,
+    "model_access": false,
+    "passed": true,
+    "performance_claim": false,
+    "phase_counts": {
+      "decoy": {},
+      "target-cold": {
+        "filemap/mm_filemap_add_to_page_cache": 64,
+        "filemap/mm_filemap_get_pages": 3,
+        "syscalls/sys_enter_pread64": 1
+      },
+      "target-warm": {
+        "filemap/mm_filemap_get_pages": 3,
+        "syscalls/sys_enter_pread64": 1
+      }
+    },
+    "physical_io_bytes_assessed": false,
+    "retired": true,
+    "scope": "private CPU fixture only",
+    "stat_device": 52,
+    "wrong_device_rejected": true
+  },
+  "limitations": [
+    "Filemap/synchronous syscall coverage only; no block request or decompression-time attribution.",
+    "Private 256KiB files do not reproduce model reads or establish collector overhead on the model.",
+    "Btrfs stat st_dev must not be substituted for the superblock device in filemap filters.",
+    "A model capture needs fresh exact scope, own-reader identity and subvolume coverage; no original-model R213 plan/admission exists."
+  ],
+  "original_model_attribution_complete": false,
+  "performance_claim": false,
+  "post_fixture_gpu_state": {
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "registry_tail": {
+      "at": "2026-10-22T01:19:09.263438+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-row-random-buffered-128k-20261022-r212",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-row-random-buffered-128k-20261022-r212/release.json",
+      "receipt_sha256": "11513877767bae4f35ad7fa4d16b24bc760302e34cead7ffff081c71a7b6f8d3",
+      "strong_closure_sha256": "e31a4dd53f22353d4b4cab418b872cdd2608fec1b9cb2f5213787dcdfd4b737b"
+    },
+    "release_sha256": "11513877767bae4f35ad7fa4d16b24bc760302e34cead7ffff081c71a7b6f8d3",
+    "scans": [
+      {
+        "groups": {
+          "10078": [],
+          "10271": [],
+          "10384": [],
+          "10501": [],
+          "10602": [],
+          "10780": [],
+          "10857": [],
+          "10930": [],
+          "9946": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "10078": [],
+          "10271": [],
+          "10384": [],
+          "10501": [],
+          "10602": [],
+          "10780": [],
+          "10857": [],
+          "10930": [],
+          "9946": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "production_changed": false,
+  "remaining_families": 16,
+  "schema": "lie.tracepoint-private-qualification.v1",
+  "scope": "CPU-only private files, no model or GPU",
+  "source_references": [
+    "https://docs.kernel.org/trace/events.html",
+    "https://docs.kernel.org/userspace-api/perf_ring_buffer.html",
+    "https://raw.githubusercontent.com/torvalds/linux/master/fs/btrfs/inode.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/include/trace/events/filemap.h"
+  ],
+  "source_sha256": {
+    "tools/qualification/review-tracepoint-private-fixture.py": "fef454c7bf8ccd3cec25edef5853307ee45888f5e3dd64b4f41b307ee6fef1b8",
+    "tools/qualification/tracepoint-capture.c": "9921cca819808cb8250851db3b87dea6c1620a3f52f2ce86d5366bbd651c250d",
+    "tools/qualification/tracepoint-decode.py": "7c38b64dc8093c9596af57215fe4378d2e130464869c5c35ea9c92ed452fdf80",
+    "tools/qualification/tracepoint-private-fixture.py": "2c91464d03f9936885393bbdb9f3cdae34662cdc04d04aa07608f650e2eb7615"
+  }
+}

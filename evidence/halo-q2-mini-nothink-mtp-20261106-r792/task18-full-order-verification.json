@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "raw_trajectory_sha256": "f09534d17a3f0b0979b9b7c1238b89a26e5495c7b52cf3b9a39be18385d020f7",
+  "replay_sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321",
+  "consecutive_run_over_all_agent_turns": 65,
+  "longest_error_run_first_step": 36,
+  "longest_error_run_last_step": 100,
+  "valid_agent_turns_are_run_boundaries": true,
+  "CPU_only": true,
+  "new_GPU_work": false
+}

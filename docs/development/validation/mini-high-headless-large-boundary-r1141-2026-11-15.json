@@ -1,0 +1,165 @@
+{
+  "schema": "synapse-lie.actual-headless-large-retired-reply-boundaries.v1",
+  "date": "2026-11-15",
+  "classification": "ACTUAL-RETIRED-HTTP-REPLIES-WITHIN-ACTIVE-ORIGINAL-TASK",
+  "passed": true,
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "headless-terminal",
+  "rows": [
+    {
+      "original_reply": 12,
+      "prompt_tokens": 10533,
+      "generated_tokens": 29698,
+      "reasoning_tokens": 29533,
+      "answer_bytes": 618,
+      "reasoning_bytes": 102901,
+      "full_raw_bytes": 103527,
+      "raw_exactly_thought_close_marker_and_answer": true,
+      "physical_native_boundary_equal": true,
+      "parser_category": "MISSING_FIELDS",
+      "whole_answer_JSON": {
+        "original_reply": 12,
+        "answer_sha256": "14c4a5b6067dba054692be338a8d1a43565016fe9cd0a0579ba7625aeb708740",
+        "answer_bytes": 618,
+        "answer_characters": 618,
+        "entire_answer_JSON_valid": true,
+        "root_is_object": true,
+        "required_root_field_presence": {
+          "analysis": true,
+          "plan": true,
+          "commands": false
+        }
+      },
+      "original_template_prompt_messages": 23,
+      "exact_original_template": true,
+      "natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "numeric_reasoning_budget": 0,
+      "cache": {
+        "cached_tokens": 8192,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 2341,
+        "prefill_calls": 2,
+        "cache_restore_ns": 6115813,
+        "cache_capture_ns": 299378133
+      }
+    },
+    {
+      "original_reply": 13,
+      "prompt_tokens": 10737,
+      "generated_tokens": 61503,
+      "reasoning_tokens": 54725,
+      "answer_bytes": 20897,
+      "reasoning_bytes": 199487,
+      "full_raw_bytes": 220392,
+      "raw_exactly_thought_close_marker_and_answer": true,
+      "physical_native_boundary_equal": true,
+      "parser_category": "INVALID_JSON",
+      "whole_answer_JSON": {
+        "original_reply": 13,
+        "answer_sha256": "49ff1a276e5478cac3f13ac3c56c26bcdc062c290bf0abcbe021217584595900",
+        "answer_bytes": 20897,
+        "answer_characters": 20897,
+        "entire_answer_JSON_valid": false,
+        "syntax_category": "COMMA",
+        "error_character_offset": 20890,
+        "characters_after_error": 7
+      },
+      "original_template_prompt_messages": 25,
+      "exact_original_template": true,
+      "natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "numeric_reasoning_budget": 0,
+      "cache": {
+        "cached_tokens": 10240,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 497,
+        "prefill_calls": 1,
+        "cache_restore_ns": 7031111,
+        "cache_capture_ns": 886178626
+      }
+    }
+  ],
+  "selected_replies_bound_to_previous_native_prefix": true,
+  "selected_HTTP_jobs_retired": true,
+  "active_original_trajectory_read": true,
+  "original_command_identity_live_at_collection": true,
+  "task_completed_or_verdict_inferred": false,
+  "all_selected_large_physical_native_boundaries_equal": true,
+  "inspected_large_field_HTTP_truncation_or_channel_byte_loss_observed": false,
+  "original_prompt_template_and_multi_turn_history_match_in_both_calls": true,
+  "core_model_history_cache_or_MTP_neural_correctness_not_established": true,
+  "selected_terminal_sampler_replay_executed": false,
+  "final_source_reconciliation_pending": true,
+  "final_join_contract": {
+    "active_trajectory_SHA_is_snapshot_not_final_file_hash": true,
+    "final_selected_full_native_step_canonical_hashes_required": true,
+    "final_all_immutable_request_prompt_output_witness_hashes_required": true,
+    "final_source_join_completed": false
+  },
+  "original_task_attempts_added": 0,
+  "original_Harbor_task_parser_verifier_or_output_changed": false,
+  "model_kernel_sampling_or_production_runtime_changed": false,
+  "new_GPU_or_model_forward": false,
+  "raw_text_token_IDs_logits_or_RNG_exported": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "checks": [
+    {
+      "name": "HOST-boundaries",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 91.0
+    },
+    {
+      "name": "HOST-template",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 87.25
+    }
+  ],
+  "remaining": [
+    "Continue unchanged R1118; preserve actual verdict, all warnings and trace/final-I/O limits.",
+    "Join these already-retired replies to the final native steps and immutable source inventory; do not compare the growing trajectory snapshot SHA to its later whole-file SHA.",
+    "After actual release, run the prepared same-server first-target cold/partial-RAM/exact-repeat neural-row comparison.",
+    "If initial cache rows agree, inspect matched accepted-prefix AR/MTP neural state rather than repeating more fixed-terminal algebra or repairing the original parser. Existing observation-equivalence checks compare within each mode and are not cross-mode neural-state proof."
+  ],
+  "source_sha256": {
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/collect.py": "bf0136a7d7ee3e3ff8e13bd2850ea057d85564f0e7dda27568cbbd0b7c0992a3",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T100042157431Z.json": "0d7095da6f4253e3b6e47c96f3e797375b7c40ee7b9454bc0bee82747ce52448",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/check-boundaries.py": "82db512ff1a074e4c9b3b1614302c449c2cdb0cb7bb39d116732fc24d92c34a0",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/binding.json": "ff58b82eaf6e7ff4f24ea9a7cc4dca300645f90c4bd12a06c25a789912492f20",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_json_plain_parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-native-capture-audit-20261112-r919/token-decode-utf8": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/audit-template.py": "8dd41d56d2264cb0b0594fc469352e38527178fb8e4655f8ac5a3d8ae01365cd",
+    "evidence/mini-original-template-parity-20261112-r956/original-template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/publish.py": "82ad0de42e3aa167935eb593f822f38fe771fd8d90e2a2f7585f3784827e10a8"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/binding.json": "ff58b82eaf6e7ff4f24ea9a7cc4dca300645f90c4bd12a06c25a789912492f20",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/reader-derivation.json": "a5a824f925ff7916bffcdf2ae4f127e53ebf73f43124cd991dbc96eb6232afd9",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/template-derivation.json": "abea4bdd28d0c16074352b9f97fda52bf0cfe262c691c5597f465774966879fe",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/boundaries-result.json": "3d29d71555977f2139676e8fde4d9d4540aeb96b28992ae562817c4174626c2b",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/template-result.json": "6c031dc0d14fa3ba4c9a270e6af096ab810b3ebf79af806f203b0388fb39e77e",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/JSON-shapes.json": "8be904e5649b591a923a1240b3d287fb105eba426176ab723818f8343faaad9c",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/raw-channel-tail.json": "36f967117b4dd1dd19a0d1321e5ccb50ffd8b75f3d6fe78dcec9d6add762dc50",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/final-join-contract.json": "34a5089f9a416c90e5d2615b0a881df88941b7b1e3c2bf1bce0433a183fc2e4f",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-boundaries/plan.json": "ef96c25ba12d9840178e4f17d7d3da225f72b08856e291babbbf54674069d104",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-boundaries/result.json": "040245ad5f10ef9ee2fca94dcc2ba7d0bfe591a4d35ab9e61118e29d07a6118d",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-boundaries/command.log": "2ac6a9b51d669af300e66ae129e22fee326d7b0d4a8da80737e9837dced160c1",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-template/plan.json": "5f26b363abddf6318bcf0d1d99a15e5b6a9b56f78bafab96dafcc8963c8cc012",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-template/result.json": "dbb2de5efe961e7fd5e59550f7c4630e987b8c43acca1ff43db10e02ded441f7",
+    "evidence/mini-high-headless-large-boundary-20261115-r1141/HOST-template/command.log": "744ed9575a9017a8e4faf63ca10f15e3104f0aad60ee5858705c96f1d426b719"
+  },
+  "future_grant": false
+}

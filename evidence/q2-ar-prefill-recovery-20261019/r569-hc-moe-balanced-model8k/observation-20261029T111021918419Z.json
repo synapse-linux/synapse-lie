@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4\", \"admission\": {\"at\": \"2026-10-29T11:07:44.189154+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 154946, \"supervisor_start_ticks\": 67323002}, \"progress\": [{\"event\": \"admitted\", \"label\": \"lie-hc-moe-balanced-model8k-20261029-r569\", \"plan_sha256\": \"34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-8192\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-8192\", \"event\": \"case_complete\", \"index\": 1}, {\"actual_exit_code\": 0, \"case\": \"control-warmup\", \"event\": \"case_complete\", \"index\": 2}], \"current_case\": \"candidate-warmup\", \"current_log_tail\": \"LIE_QWEN_ROW_STORAGE status=2 selected=0 reused=0 bytes=0 copy_ns=0 verify_ns=0 scratch_bytes=0 reader_status=0 close_status=0\\n\", \"release\": null, \"release_sha256\": null, \"strong_exists\": false, \"kfd\": [\"155158\"]}\n",
+  "stderr": "",
+  "metadata_only": true
+}

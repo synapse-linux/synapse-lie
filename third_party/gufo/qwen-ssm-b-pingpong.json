@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parent": "kernels/hip/qwen_flash/f16_projection.hip",
+  "shared_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "candidate": "tools/qualification/ssm-b-pingpong-probe.hip",
+  "adaptation": "Publish the same next F16 B panel in the alternate LDS arena; preserve native A lookahead/K16/convolution/tail/barriers",
+  "qualification_record": "docs/development/validation/qwen-ssm-b-pingpong-preparation-2026-10-28.json",
+  "qualification_record_sha256": "00b439d0494c1cab1be4c2efe465070e5ae07d6e558da205c887ed13aeb8b483",
+  "actual_model_caller_selected": false,
+  "GPU_numerics_qualified": true,
+  "performance_assessed": true,
+  "default_enabled": false,
+  "qualifier_record": "docs/development/validation/qwen-ssm-b-pingpong-qualifier-2026-10-28.json",
+  "qualifier_record_sha256": "2e74279331ed7c9cb9a2a2fdf989545e12b2cf5f46ec35d62914b8e8ece393ea",
+  "component_record": "docs/development/validation/qwen-ssm-b-pingpong-component-2026-10-28.json",
+  "component_record_sha256": "642411e3ac1cf277bf6a8e4fc5ebc3fc780bc395b87dcbbd18a315c409dbfaf0",
+  "actual_launch_verified": true,
+  "performance_scope": "Complete original2048row synthetic operator;not model PP/TG",
+  "component_decision": "COMPLETE_NUMERIC_PASS_OPERATOR_REGRESSION_PRIVATE"
+}

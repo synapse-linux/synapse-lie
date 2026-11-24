@@ -1,0 +1,86 @@
+{
+  "method": "Unmodified src/token_loop.c, default report-only thresholds (256/4/128). Exact physical output including unrecorded requests. Counts are exposures to a potential intervention, not predicted scores.",
+  "source_sha256": "28ecd9d70c4385b4381bd2508b327acdf9af0d0d3089e5fd8e216932f019c7ef",
+  "new_inference": false,
+  "cohorts": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "physical_requests": 547,
+      "physical_tokens": 1656873,
+      "reasoning_jobs": 0,
+      "answer_jobs": 0,
+      "all_episodes": 0,
+      "episodes": [],
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e"
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "physical_requests": 401,
+      "physical_tokens": 477704,
+      "reasoning_jobs": 0,
+      "answer_jobs": 1,
+      "all_episodes": 1,
+      "episodes": [
+        {
+          "task": "headless-terminal",
+          "job": 137,
+          "start": 1504,
+          "detected": 1636,
+          "period": 33,
+          "reasoning": false
+        }
+      ],
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3"
+    },
+    {
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "physical_requests": 31,
+      "physical_tokens": 264478,
+      "reasoning_jobs": 1,
+      "answer_jobs": 0,
+      "all_episodes": 4,
+      "episodes": [
+        {
+          "task": "build-cython-ext",
+          "job": 11,
+          "start": 28318,
+          "detected": 28838,
+          "period": 130,
+          "reasoning": true
+        },
+        {
+          "task": "build-cython-ext",
+          "job": 11,
+          "start": 31022,
+          "detected": 31542,
+          "period": 130,
+          "reasoning": true
+        },
+        {
+          "task": "build-cython-ext",
+          "job": 11,
+          "start": 32288,
+          "detected": 32808,
+          "period": 130,
+          "reasoning": true
+        },
+        {
+          "task": "build-cython-ext",
+          "job": 11,
+          "start": 34301,
+          "detected": 34821,
+          "period": 130,
+          "reasoning": true
+        }
+      ],
+      "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+      "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4"
+    }
+  ],
+  "sources": {
+    "detect.c": "34e15cbf21422f3c8f7b756c6dd47bd5048622ee78b27d48d31d15749b0c0fdc",
+    "trigger-exposure.py": "fc80eb70bc68a74cc6adaec55dff5a2ffe0b56b2466ae82cbc4d4067ee8c1bf0"
+  }
+}

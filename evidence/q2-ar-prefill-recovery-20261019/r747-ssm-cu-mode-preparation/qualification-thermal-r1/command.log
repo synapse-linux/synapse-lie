@@ -1,0 +1,14 @@
+.F..
+======================================================================
+FAIL: test_full_graph_timing_and_native_tail_scope (__main__.CuQualification.test_full_graph_timing_and_native_tail_scope) (defect='wrong_dependency')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-cu-mode-qualification.py", line 117, in test_full_graph_timing_and_native_tail_scope
+    with self.subTest(defect=defect), self.assertRaises((AssertionError, StopIteration)):
+                                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'StopIteration'>) not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.027s
+
+FAILED (failures=1)

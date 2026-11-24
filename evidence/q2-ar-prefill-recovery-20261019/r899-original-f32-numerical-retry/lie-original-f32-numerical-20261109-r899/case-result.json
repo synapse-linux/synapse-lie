@@ -1,0 +1,699 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "index": 0,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "1",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/00-router-1-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 1,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "1",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/01-router-1-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 2,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "1",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/02-router-1-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 3,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/03-router-2-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 4,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/04-router-2-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 5,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/05-router-2-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 6,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "4",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/06-router-4-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 7,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "4",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/07-router-4-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 8,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "4",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/08-router-4-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 9,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "8",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/09-router-8-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 10,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "8",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/10-router-8-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 11,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "8",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/11-router-8-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 12,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "9",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/12-router-9-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 13,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "9",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/13-router-9-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 14,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-trace",
+        "--output-format",
+        "csv",
+        "json",
+        "--output-directory",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/trace-14",
+        "--",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "9",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/14-router-9-batch"
+      ],
+      "profiled": true
+    },
+    {
+      "index": 15,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "16",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/15-router-16-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 16,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "16",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/16-router-16-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 17,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "16",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/17-router-16-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 18,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "32",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/18-router-32-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 19,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "32",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/19-router-32-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 20,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "32",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/20-router-32-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 21,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2048",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/21-router-2048-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 22,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-trace",
+        "--output-format",
+        "csv",
+        "json",
+        "--output-directory",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/trace-22",
+        "--",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2048",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/22-router-2048-prefill"
+      ],
+      "profiled": true
+    },
+    {
+      "index": 23,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/router.original-f32.bin",
+        "router",
+        "2048",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/23-router-2048-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 24,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "1",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/24-alpha-beta-1-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 25,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "1",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/25-alpha-beta-1-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 26,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "1",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/26-alpha-beta-1-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 27,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/27-alpha-beta-2-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 28,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/28-alpha-beta-2-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 29,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/29-alpha-beta-2-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 30,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "4",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/30-alpha-beta-4-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 31,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "4",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/31-alpha-beta-4-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 32,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "4",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/32-alpha-beta-4-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 33,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "8",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/33-alpha-beta-8-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 34,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "8",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/34-alpha-beta-8-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 35,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "8",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/35-alpha-beta-8-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 36,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "9",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/36-alpha-beta-9-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 37,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "9",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/37-alpha-beta-9-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 38,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "9",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/38-alpha-beta-9-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 39,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "16",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/39-alpha-beta-16-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 40,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "16",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/40-alpha-beta-16-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 41,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "16",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/41-alpha-beta-16-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 42,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "32",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/42-alpha-beta-32-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 43,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "32",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/43-alpha-beta-32-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 44,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "32",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/44-alpha-beta-32-batch"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 45,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2048",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/45-alpha-beta-2048-decode"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 46,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2048",
+        "prefill",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/46-alpha-beta-2048-prefill"
+      ],
+      "profiled": false
+    },
+    {
+      "index": 47,
+      "actual_exit_code": 0,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/inputs/alpha-beta.original-f32.bin",
+        "alpha-beta",
+        "2048",
+        "batch",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/47-alpha-beta-2048-batch"
+      ],
+      "profiled": false
+    }
+  ],
+  "model_inference": false,
+  "performance_assessed": false,
+  "loaded_code_object_bytes_verified": false,
+  "future_grant": false
+}

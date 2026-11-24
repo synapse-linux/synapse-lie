@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.pinned-sampler-history-source-contract.v1",
+  "passed": true,
+  "classification": "SOURCE-CONTRACT-AUDIT-NOT-NUMERICAL-OR-QUALITY-QUALIFICATION",
+  "upstream_repository": "https://github.com/gufo-org/gufo",
+  "upstream_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_files_match_recorded_official_pin": true,
+  "current_provider_source_bindings_match": true,
+  "findings": [
+    {
+      "contract": "Prompt initialization",
+      "upstream": "The request sampler is constructed from the complete prepared physical prompt.",
+      "LIE": "Before the first selection, ResetHistory uses the complete bound session token prefix.",
+      "verdict": "No missing prompt initialization is identified in the inspected source paths."
+    },
+    {
+      "contract": "Reset and acceptance",
+      "upstream": "Reset clears pending selection and penalty history, then rebuilds the bounded prompt tail; accepted output extends history.",
+      "LIE": "The shared C17 sampler resets bounded history/DRY, clears pending draw and extends history on accepted output.",
+      "verdict": "Source-level owner contracts agree; this does not replay every runtime state."
+    },
+    {
+      "contract": "Initial random state",
+      "upstream": "Nonnegative seed is used directly; negative seed uses two random_device draws.",
+      "LIE": "The selected adapter uses the same seed rule; history reset clears pending draw without resetting RNG.",
+      "verdict": "This source audit does not establish the original per-request RNG values."
+    },
+    {
+      "contract": "DRY policy provenance",
+      "upstream": "The pinned official SamplingConfig has no DRY option.",
+      "LIE": "DRY is an explicit extension, disabled by default; the active screen opts in to multiplier1/allowed4.",
+      "verdict": "The existing independent DRY-law reference is llama.cpp, not this Gufo sampler. Do not infer Gufo application-policy parity from it."
+    }
+  ],
+  "limits": [
+    "A source-contract check is not numerical or whole-application equivalence.",
+    "Pinned source defaults do not establish settings of every published Gufo benchmark.",
+    "Missing actual terminal logits/RNG for the retired R1069 empty cases remain unqualified.",
+    "No kernel, default, current Mini process, original harness or score is changed."
+  ],
+  "GPU_used": false,
+  "target_contact": false,
+  "original_task_attempts": 0,
+  "new_model_forward": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "source_sha256": {
+    "third_party/gufo-source.json": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    ".deps/gufo-f783fedb/src/core/sampling.cpp": "16fd66465127d137240eb5b5ab984cbacab0788909000adc99926d40dae89248",
+    ".deps/gufo-f783fedb/src/core/sampling.hpp": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027",
+    ".deps/gufo-f783fedb/src/cli/serve/text_model_runner.cpp": "a826e87fa1fa9a0dc3cd40a88fed23b455047ab1e958403b4404761b17721790",
+    "src/request_sampler.c": "2a836b8b4178ad8fa688e9386ce7870255bcca8888f2d3bd8dc3c8e8715c471b",
+    "src/sampling_history.c": "e66e74c690d274804e17b3127ddb0bf5837c7f3403a76e2980b99e1a13578398",
+    "src/sampling_storage.c": "97cc0eacf33b28f50f8e7a839e8dd5984182c1ea3b3f4f4b3eba4e5df84e3eb0",
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "adapters/gufo.cpp": "93a5ae7951aa6f32b823565558fb816152cbb86db4e5923ac16cb10e2f13ecdb",
+    "adapters/gufo_request_sampler.hpp": "3b483ebf34e7e9219fd10e17125ca874ea6b7216532745487daa2d5007a3fecb",
+    "adapters/gufo_selected_request_sampler.hpp": "fa8d44e0177ddba8ef9cd9a46dffea32cc70de442f47839d578e7b3f7ec0c146",
+    "evidence/mini-live-profile-match-20261113-r1044/real-provider-link-result.json": "4bd3658fef3ece329f33eff5baa85f2f48c672748a9bf0d5b8d8c53e1186077a",
+    "evidence/mini-sampler-history-source-contract-20261114-r1083/audit.py": "f9eeac5c69105c765fba07c987b9a9f95bf301d62326356dac45122845b703ea"
+  },
+  "date": "2026-11-14",
+  "HOST_actual_exit_code": 0,
+  "peak_HOST_C": 84.625,
+  "local_result_sha256": "1f0c2752eeeab62aacd7ff74eaf41e0ebc74e601be6810c1c2fc6c90aafa0ca8",
+  "thermal_receipt_sha256": "622736640a35620db3517797fe08d1e357594c95126e2399c360fdef8fa7ca9a"
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "source_and_retained_input_files": 78,
+  "source_and_retained_input_bytes": 3337961,
+  "archive_sha256": "cdbb31abadb2673eaa764eddf45dc81c62a078c9f0f65465a46cbb06e7fe86cc",
+  "archive_bytes": 662489,
+  "manifest_sha256": "e12ebb5a1f3f60af240341a3d849652d2dda2f0c3c62cbc47e8c0315c437e9e8",
+  "contract_sha256": "4d8cf808b3987d9e938e63e0650523859ec88fedeb6ae0ea1fae1301cd61ea07",
+  "actual_compilation": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false
+}

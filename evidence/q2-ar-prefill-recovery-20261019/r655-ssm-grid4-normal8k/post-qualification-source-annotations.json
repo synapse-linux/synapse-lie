@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "Post-run documentation/provenance metadata; frozen plan keeps original source hashes.",
+  "changed_files": [
+    {
+      "path": "third_party/gufo/qwen-f16-projection-port.json",
+      "frozen_run_sha256": "e53736ff95ac6a850cef3949e637780e472daad7e6b9d94ba43145ddaa9c5d11",
+      "post_qualification_sha256": "958443d928f72b257f1e377412faf85343894734e47436b990a639c3722f14a2",
+      "change": "Completed normal qualification annotations only, updated after final release and exact CPU replay. No numerical code, C17 owner, CMake recipe or frozen reviewer change."
+    }
+  ],
+  "all_other_frozen_sources_unchanged": true,
+  "normal_receipt": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+  "new_GPU_work": false,
+  "future_grant": false
+}

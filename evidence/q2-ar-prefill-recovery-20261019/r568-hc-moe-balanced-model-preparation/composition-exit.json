@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/prepare-hc-moe-balanced.py",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-model-r568/composition"
+  ],
+  "actual_exit_code": 0
+}

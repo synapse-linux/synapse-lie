@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "stage": "final-local-check",
+  "error": "Summary assertion expected CTest wording including zero tests failed; this CTest emits 100% tests passed out of 8. No test failed or was rerun. New checker requires each exact named test PASS plus actual commands exit0."
+}

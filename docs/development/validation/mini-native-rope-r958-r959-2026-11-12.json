@@ -1,0 +1,246 @@
+{
+  "schema": "synapse-lie.native-rope-diagnosis-and-fresh-qualification.v1",
+  "date": "2026-11-12",
+  "configuration_diagnosis_passed": true,
+  "numerical_or_quality_cause_proven": false,
+  "native_metadata_and_static_profile_proof": {
+    "native_context": 262144,
+    "requested_context": 262144,
+    "rotary_dim": 64,
+    "theta": 10000000,
+    "native_context_limit": 262144,
+    "yarn2_context_limit": 524288,
+    "native_attention_factor": 1,
+    "yarn2_attention_factor": 1.06931472,
+    "frequency_components": 32,
+    "changed_frequency_components": 17,
+    "native_supports_requested_context": true,
+    "GPU_used": false,
+    "model_forward": false,
+    "schema": "synapse-lie.unnecessary-static-rope-diagnosis.v1",
+    "passed": true,
+    "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "frozen_profile": "yarn2",
+    "model_metadata_architecture": "qwen4exp",
+    "original_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "deployed_source_sha256": {
+      "src/rope.c": "723688c17fbf669014ad120d29250119db72ef153c6a1af14c95641120fc1c9c",
+      "include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+      "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+      "src/gguf.c": "3d5d6443146672586f3622ba29218277cc83c07c751a120ffc28003c1756b7f3",
+      "include/lie/gguf.h": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530"
+    },
+    "qualified_archive_sha256": {
+      "liblie_gguf.a": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db",
+      "liblie_weights.a": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428",
+      "liblie_row_gather.a": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f",
+      "liblie_file_mapping.a": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69",
+      "liblie_gguf_geometry.a": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa"
+    },
+    "source_sha256": "a851c56be51e929b9eb1875c0eb0c5e2e99466569f341b367dbbb5698564d894",
+    "reader_sha256": "89e2dbc7c092e8b2cab0278de8ced46f343bb1202394d795745b92db918d1d57",
+    "positions_are_not_an_input_to_static_profile_builder": true,
+    "profile_changes_even_below_native_context": true,
+    "original_tensor_payload_read": false,
+    "production_runtime_changed": false,
+    "active_R945_changed": false,
+    "generation_or_quality_cause_proven": false,
+    "future_grant": false,
+    "correction": "Keep requested/output context262144 and existing controls; select model-native RoPE instead of extending already-native capacity.",
+    "limits": [
+      "This proves unnecessary non-neutral static RoPE configuration, not its causal effect on current task outcomes/EOS.",
+      "The application honors the explicit profile; no silent override of an explicitly requested profile is proposed.",
+      "A fresh original-task scope with only this profile delta still needs actual original-model qualification."
+    ]
+  },
+  "original_live_profile": {
+    "observed_at": "2026-11-12T21:55:15.206628+00:00",
+    "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "server_PID": 105907,
+    "server_start_ticks": 7813003,
+    "actual_live_arguments": {
+      "--context": "262144",
+      "--rope-scaling": "yarn2",
+      "--prefill-chunk": "2048",
+      "--thinking": "on",
+      "--reasoning-effort": "medium",
+      "--max-output-tokens": "262144"
+    },
+    "MTP_enabled": true,
+    "exact_owned_identity_live": true,
+    "completed_tasks": 7,
+    "new_GPU_work": false,
+    "process_mutated": false,
+    "reader_sha256": "f972d647504f23c5837e9331572029260c33c6520ae3db8824ff010b148ec269"
+  },
+  "proof_sha256": "8d9e3b6c84cdd55f8b78882d9c234eb7097b8ca4835cec48e79b9cf0e760b3ad",
+  "old_live_profile_sha256": "b91689fdab139e636165784db40bfdf81d8d76ab6b6df70b1b34742f5efe914b",
+  "CPU_proof_exit_code": 0,
+  "CPU_proof_peak_c": 83.25,
+  "retired_original_scope": {
+    "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "completed_original_tasks": 7,
+    "original_tasks_planned": 19,
+    "completed_original_task_passes": 6,
+    "full_suite_complete": false,
+    "full_suite_quality_result": false,
+    "completed_tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "original_wall_seconds": 628.337516,
+        "receipt_sha256": "c1bd8a7155b17012c8fa722451473b6eac3cad33e58ba96613a0e80a6ced2b4a"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "original_wall_seconds": 1670.966259,
+        "receipt_sha256": "89fe6c69aae00a78fdd8a02a848428b3ee5541a85035527cfc1b98296e5a2ede"
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "original_wall_seconds": 277.093178,
+        "receipt_sha256": "b679d0a0d2899283b16f52f57ba6b9d667a755eec81636c0cba8633dfb225a84"
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "original_wall_seconds": 255.430737,
+        "receipt_sha256": "83e734bf830b930542bfaa3e719cb93b6c50e807f21f18e02ed1fa80b224433f"
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "original_wall_seconds": 287.890073,
+        "receipt_sha256": "0dc2187823d117bec98316ab8b4d674c5c03f3879a75803d040ee8dae904059b"
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "original_wall_seconds": 213.901468,
+        "receipt_sha256": "98f0c8aa59ce8154f82ebb565d37092f5fdd5438d9bace08886d84c7ada84a44"
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": true,
+        "original_wall_seconds": 4090.171047,
+        "receipt_sha256": "68e55cfa6908e1f73f70b3859699906783d6fb12990bee159193124662369933"
+      }
+    ],
+    "unfinished_task": "regex-log",
+    "original_operational_passed": false,
+    "original_review_passed": false,
+    "original_summary_exit_code": 1,
+    "original_failures_retained": true,
+    "collection_hashes_verified": 1017,
+    "complete_retired_captures": 131,
+    "incomplete_neighbor_captures": 1,
+    "request_without_retired_witness": 0,
+    "strong_sha256": "08d734cf637296eec99bb0aadbb92a496b17250c3b3bd71cf7fddfc68e262b72",
+    "release_sha256": "77237ec8aa260c6973f8789f73c1be93068e95b1aca5500d5d5fa4223c3ba515",
+    "external_retirement_passed": true,
+    "subset_proof_sha256": "684ff91bdbaeb91ee2f21792f448981a22d3e912d4313f348422e04ea4d0ba0a",
+    "retirement_decision_sha256": "93d9660254af9668dbc38de0878ee33d610b63f30fdd1da7b148a2d6e3e51420",
+    "retirement_signal_sent_only_to_exact_owned_keeper": true
+  },
+  "new_qualification": {
+    "plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+    "admitted_at": "2026-11-12T22:06:44.990477+00:00",
+    "keeper_PID": 202823,
+    "keeper_start_ticks": 9094619,
+    "actual_live_arguments": {
+      "--context": "262144",
+      "--rope-scaling": "native",
+      "--prefill-chunk": "2048",
+      "--thinking": "on",
+      "--reasoning-effort": "medium",
+      "--max-output-tokens": "262144"
+    },
+    "MTP_enabled": true,
+    "original_tasks_planned": 19,
+    "attempts_per_task": 1,
+    "concurrency": 1,
+    "agent_timeout_seconds": 10800,
+    "whole_seconds": 218700,
+    "CPU_limit_c": 100,
+    "saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+    "only_numerical_configuration_delta": "Explicit static YaRN2 -> model-native RoPE; same context/output capacity262144 and all other controls.",
+    "expected_sampling_defaults": {
+      "temperature": 1,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "expected_dry_defaults": {
+      "allowed_length": 2,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ]
+    },
+    "negative_controls_refused": 27,
+    "configuration_delta_sha256": "aa2ed3ed33dfbbc62a7c92668d38e7dc9c9d88286a39434225d5a56733033607",
+    "host_controls_sha256": "55aefff17736e8f7fee752c65bf05ff497c9f0d13097747bfbb1804a8bc71dd6",
+    "fresh_precheck_sha256": "462fbe1896ae06dc82c8ee65eb5231f6aad4460532dcbd8b2ce9ec8db54131e6",
+    "actual_live_profile_sha256": "7b9b2ef90a6de5b5954b7660526e2231d0661923032f6a7767d3364f735235d7",
+    "masked_preflights_exit": [
+      0,
+      0
+    ],
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "ports": [],
+    "actual_completed_tasks_at_profile_read": 0,
+    "no_full_suite_result_claimed": true,
+    "original_harness_parser_tasks_verifiers_unchanged": true,
+    "automatic_collection_owned_retirement_release_external_verification": true,
+    "existing_passive_observers": [
+      {
+        "purpose": "Original Git permission metadata",
+        "binding_sha256": "40faf1fd9f0ef636cfa28632f131de1f4e5e94b7f3239a299d83b24fccfcbd3e",
+        "read_only": true,
+        "container_exec": false,
+        "new_GPU_work": false,
+        "benchmark_modified": false
+      },
+      {
+        "purpose": "Original OCaml/MTEB setup and verifier timing",
+        "binding_sha256": "d9d1138f6136499405b4841d11e9b295cee19f6d1bd5a5f226ee74bfeee6eb15",
+        "read_only": true,
+        "container_exec": false,
+        "new_GPU_work": false,
+        "benchmark_modified": false
+      }
+    ]
+  },
+  "preserved_local_failures": [
+    {
+      "scope": "scope-preparation",
+      "actual_exit_code": 1,
+      "cause": "KeyError: collection projection has no registry_tail; use the separately hash-bound collection preflight metadata. No frozen plan/stage/admission existed."
+    },
+    {
+      "scope": "first-read-only-freeze",
+      "actual_exit_code": 1,
+      "actual_ssh_exit_code": 255,
+      "cause": "SSH connect timeout before stage. Same-boot/KFD-empty recheck and repeated fresh read-only preflight succeed; no live gate bypass."
+    }
+  ],
+  "production_source_or_binary_changed": false,
+  "original_benchmark_modified": false,
+  "original_failures_retained": true,
+  "future_grant": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "anomaly_items_closed_by_this_record": 0,
+  "limits": [
+    "Unnecessary non-neutral configuration is proven, not its causal effect on EOS, artifacts, JSON or quality.",
+    "R945 is withdrawn incomplete, not a full-suite quality score; seven completed verdicts remain, the interrupted neighbor is unqualified.",
+    "Fresh original native-RoPE qualification is active. It does not promote new defaults or combine results across configurations.",
+    "The application honors the explicit profile. No silent software override or algorithm change is introduced."
+  ]
+}

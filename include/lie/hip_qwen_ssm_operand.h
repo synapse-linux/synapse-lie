@@ -14,6 +14,19 @@ int lie_hip_qwen_ssm_operand_pack(const void *source,size_t source_bytes,
     void *stream);
 int lie_hip_qwen_ssm_operand_apply(const lie_qwen_ssm_operand_io *,
     const lie_qwen_ssm_operand_plan *,void *stream);
+/* Diagnostic only. Pack with lie_hip_qwen_q8_planar_pack once, publish after
+ * completion, then borrow the immutable mirror across prefill consumers. */
+#if defined(LIE_QWEN_SSM_PLANAR_DIAGNOSTIC) && LIE_QWEN_SSM_PLANAR_DIAGNOSTIC
+int lie_hip_qwen_ssm_planar_apply(const lie_qwen_ssm_operand_io *,
+    const lie_qwen_q8_planar_plan *,void *stream);
+#endif
+#if defined(LIE_QWEN_SSM_PANEL8_DIAGNOSTIC) && LIE_QWEN_SSM_PANEL8_DIAGNOSTIC
+/* Diagnostic-only immutable panel; same enqueue/completion contract above. */
+int lie_hip_qwen_ssm_panel_pack(const void *,size_t,void *,size_t,
+    const lie_qwen_ssm_panel_plan *,void *stream);
+int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *,
+    const lie_qwen_ssm_panel_plan *,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

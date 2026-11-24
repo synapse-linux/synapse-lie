@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+  "runner_source_sha256": "1fc0deaf01618f2bf87277a7a69b7ab1bb1038cbf64398d1854b840b47376a65",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

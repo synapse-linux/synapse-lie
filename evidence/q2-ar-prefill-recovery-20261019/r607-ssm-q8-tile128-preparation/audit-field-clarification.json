@@ -1,0 +1,8 @@
+{
+  "GPU_used": false,
+  "numerical_rebuild": false,
+  "resource_values_changed": false,
+  "reason": "Rename ambiguous source_byte_changes to weight_payload_changes. The source gained a private assertion branch; original weight payload and native device functions stay unchanged.",
+  "initial_record": "first-ISA-audit.json",
+  "current_record": "ISA-audit.json"
+}

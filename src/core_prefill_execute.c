@@ -135,9 +135,13 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
   bool cold = !j->capture_checked && j->checkpoint &&
               j->fed == j->checkpoint;
   bool continued = j->next_continued && j->fed == j->next_continued;
-  /* Preserve a repeatable input frontier before decode extends the
-   * recurrent state beyond it. No rewind or additional prefill. */
-  bool prompt = w->options.cache_policy.enabled && j->fed == j->tokens;
+  /* The stable prefix survives later captures under pressure. Also retain
+   * the complete prompt when both fit, for exact repeated requests. The cache
+   * step protects the earlier state before admitting that optional snapshot;
+   * neither frontier needs a rewind or repeated model input. */
+  bool prompt = w->options.cache_policy.enabled &&
+                ((j->prompt_cache_frontier && j->fed == j->prompt_cache_frontier) ||
+                 j->fed == j->tokens);
   if (continued)
     j->next_continued += lie_cache_continued_step(&w->options.cache_policy);
   if ((w->options.prefix_cache_bytes || w->store) &&

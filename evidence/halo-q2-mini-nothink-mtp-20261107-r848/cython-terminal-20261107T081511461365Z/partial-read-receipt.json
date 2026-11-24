@@ -1,0 +1,149 @@
+{
+  "observed_at": "2026-11-07T08:15:11.449103+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "selected_terminal_task": {
+    "task": "build-cython-ext",
+    "original_task_name": "terminal-bench/build-cython-ext",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception_info": null,
+    "result_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r848/q2/benchmark/jobs/lie-q2-mini-mtp-r848-15-build-cython-ext/build-cython-ext__ZuNxdv7/result.json",
+    "result_sha256": "6280804c27f0ce91744b802d0bb7c0ecdcdf717f0d8315a42c2ccb3e3a98c13b",
+    "started_at": "2026-11-07T07:39:18.963725Z",
+    "finished_at": "2026-11-07T08:13:05.777046Z",
+    "runner_exit": 0,
+    "diagnostics": {
+      "task": "build-cython-ext",
+      "canonical_phase_deltas": {
+        "prefill": {
+          "calls": 49,
+          "tokens": 23884,
+          "duration_ns": 27780197544,
+          "failed_calls": 0,
+          "tokens_per_second": 859.7491058935431
+        },
+        "decode": {
+          "calls": 3198,
+          "tokens": 9627,
+          "duration_ns": 218401477520,
+          "failed_calls": 0,
+          "tokens_per_second": 44.07937212383745
+        }
+      },
+      "mtp": {
+        "mtp_drafted_tokens": 8190,
+        "mtp_accepted_tokens": 6436
+      },
+      "task_wall_seconds": 2026.813321,
+      "generated_tokens": 9627,
+      "reasoning_tokens": 0,
+      "completions_before": {
+        "retired_jobs": 814,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 794,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 814,
+          "output_tokens": 159,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "completions_after": {
+        "retired_jobs": 854,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 834,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 854,
+          "output_tokens": 193,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 274936,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 284563,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "task_receipt_sha256": "6280804c27f0ce91744b802d0bb7c0ecdcdf717f0d8315a42c2ccb3e3a98c13b",
+      "scope": "Original Harbor task wall time and separately measured shared-core phase counters; MTP drafts are not output tokens."
+    }
+  },
+  "files": [
+    {
+      "path": "build-cython-ext__ZuNxdv7/result.json",
+      "bytes": 6082,
+      "sha256": "6280804c27f0ce91744b802d0bb7c0ecdcdf717f0d8315a42c2ccb3e3a98c13b"
+    },
+    {
+      "path": "build-cython-ext__ZuNxdv7/trial.log",
+      "bytes": 9505,
+      "sha256": "7554d017b4391da426e9e524f45815e5bbf3f979238fb4fdf72ec7b2759ef256"
+    },
+    {
+      "path": "build-cython-ext__ZuNxdv7/agent/trajectory.json",
+      "bytes": 128315,
+      "sha256": "c8d9914acdd8017121f5c550cf7d44863c7ffe77f46008ac492911c7540d1ca9"
+    }
+  ],
+  "read_only": true,
+  "new_GPU_scope": false,
+  "new_task": false,
+  "full_suite_collected": false,
+  "released": false,
+  "actual_exit_code": 0,
+  "reader_source": "import base64,datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run')/'halo-q2-mini-nothink-mtp-20261107-r848'\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ns=json.loads((r/'q2/session.json').read_bytes());task=s['task_results'][14];j=p['evaluation']['jobs'][14]\nassert task['task']==j['task']=='build-cython-ext'and task['passed']is True and task['rewards']=={'reward':1.0}and task['exception_info']is None\ncommands=[c for c in s['commands']if c['name']=='runner-15'];assert len(commands)==1 and commands[0]['actual_exit_code']==task['runner_exit']\nbase=r/'q2/benchmark/jobs'/j['job_name'];trials=list(base.glob('*__*'));assert len(trials)==1 and trials[0].is_dir()\nt=trials[0];paths=[t/'result.json',t/'trial.log',t/'agent/trajectory.json'];files=[];total=0\nfor f in paths:\n assert not f.is_symlink()and f.resolve().is_relative_to(base.resolve())and f.stat().st_size<=4*1024**2\n raw=f.read_bytes();total+=len(raw);assert total<=12*1024**2\n if f==t/'result.json':assert hashlib.sha256(raw).hexdigest()==task['result_sha256']\n files.append(dict(path=str(f.relative_to(base)),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),base64=base64.b64encode(raw).decode()))\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5',selected_terminal_task=task,files=files,read_only=True,new_GPU_scope=False,new_task=False,full_suite_collected=False,released=False)))\n",
+  "reader_source_sha256": "973ddc38c21b620f2c3af4e1b513f462e8da3dba682d400c7bf140854169f3a1"
+}

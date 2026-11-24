@@ -1,0 +1,33 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r775/workspace/tools/qualification/attention_uniform_keys",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r775/workspace/numerical-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_COMPILE_HIP=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r775/workspace/numerical-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 1
+  }
+]

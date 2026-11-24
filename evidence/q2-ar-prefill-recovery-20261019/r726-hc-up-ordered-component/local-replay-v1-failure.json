@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "GPU_used": false,
+  "reason": "CPU replay invoked before collection produced verification.json; no data replayed",
+  "actual_exit_code": 1,
+  "corrected_invocation": "replay-r2-thermal",
+  "unchanged_reviewer": true
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "synapse-lie.owned-q2-build-pruning-summary.v1",
+  "date": "2026-10-24",
+  "completed": true,
+  "scope": "Obsolete generated outputs in this refactor-core-integration worktree only",
+  "removed_files": 1280,
+  "removed_allocated_bytes": 10869141504,
+  "build_allocated_bytes_before": 21668470784,
+  "build_allocated_bytes_after": 10799329280,
+  "disk_free_observed_after_bytes": 56957329408,
+  "protected_files_hash_verified": 129,
+  "historical_1570_PP_binary": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+  "historical_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "active_R293_inputs": {
+    "passed": true,
+    "active_plan_sha256": "dac1753c2149453f47bcad9142b431e3a5abca32f8753cd9a42682f81725b985",
+    "all_active_stage_inputs_unchanged": true,
+    "hashes": {
+      "binding.json": "18c298d4e8a0a4253e5adfb142a768a5052826067411bcca41cfb2bd7b0468d8",
+      "core-case.py": "049666529891e77cf5cabbaeffda8beb62ee3b75023279c7bf585c90897ce68b",
+      "expected-candidate.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "qwen-candidate": "ec0ae23fe938387093e468764cba2f47117ae62bcd84ce55ec045f3cb1e7f32c",
+      "qwen-control": "425dd2183d406ae1103490f3e1c01c8af0cc14cf76b2577692b92cc5a79956ab",
+      "review.py": "937b823b7448a6742508d60423683238378dd8e1d546a4e0b42bf63be9cf93b9",
+      "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+    }
+  },
+  "parts": [
+    {
+      "path": "evidence/maintenance/build-cleanup-20261024-r3",
+      "result": {
+        "completed": true,
+        "removed_files": 1222,
+        "selected_builds": 152,
+        "removed_allocated_bytes": 9011511296,
+        "disk_free_before": 52870070272,
+        "disk_free_after": 56419934208,
+        "elapsed_s": 2.510960600018734,
+        "retained_files_unchanged": true,
+        "protected_hashes_unchanged": true,
+        "host_check": {
+          "same_uid_processes_checked": 251,
+          "conflicts": [],
+          "uninspected_desktop_processes": [
+            {
+              "pid": 1433,
+              "comm": "systemd",
+              "argv0": "/usr/lib/systemd/systemd",
+              "start": "4358",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1436,
+              "comm": "(sd-pam)",
+              "argv0": "(sd-pam)",
+              "start": "4358",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1511,
+              "comm": "kwin_wayland",
+              "argv0": "/usr/bin/kwin_wayland",
+              "start": "4388",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1677,
+              "comm": "polkit-kde-auth",
+              "argv0": "/usr/lib/polkit-kde-authentication-agent-1",
+              "start": "4444",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 260700,
+              "comm": "kscreenlocker_g",
+              "argv0": "/usr/lib/kscreenlocker_greet",
+              "start": "21749900",
+              "reason": "Existing non-dumpable KDE screen locker, child of the recorded desktop compositor. Exact comm, argv0 and start identity are checked; not a build/compiler process."
+            }
+          ]
+        },
+        "inventory_sha256": "43bdcbe1220d96fbd24064933de627337d16339474c035475d3256543be2d328",
+        "other_worktrees_modified": false,
+        "evidence_deleted": false,
+        "sources_modified": false,
+        "GPU_used": false
+      },
+      "sha256": {
+        "cleanup.py": "2f126f0dc07773ed0c6406a160ed22fd36b66ccdce6fc84a0f349235bdc25131",
+        "inventory.json": "43bdcbe1220d96fbd24064933de627337d16339474c035475d3256543be2d328",
+        "result.json": "ad413a0d07da05d8b63ff54218bc481b9e60bd87589256b0def7df1e4df1bfe1"
+      }
+    },
+    {
+      "path": "evidence/maintenance/build-cleanup-20261024-r4",
+      "result": {
+        "completed": true,
+        "removed_files": 58,
+        "selected_builds": 27,
+        "removed_allocated_bytes": 1857630208,
+        "disk_free_before": 56410279936,
+        "disk_free_after": 56986984448,
+        "elapsed_s": 0.8990036580071319,
+        "retained_files_unchanged": true,
+        "protected_hashes_unchanged": true,
+        "host_check": {
+          "same_uid_processes_checked": 275,
+          "conflicts": [],
+          "uninspected_desktop_processes": [
+            {
+              "pid": 1433,
+              "comm": "systemd",
+              "argv0": "/usr/lib/systemd/systemd",
+              "start": "4358",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1436,
+              "comm": "(sd-pam)",
+              "argv0": "(sd-pam)",
+              "start": "4358",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1511,
+              "comm": "kwin_wayland",
+              "argv0": "/usr/bin/kwin_wayland",
+              "start": "4388",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 1677,
+              "comm": "polkit-kde-auth",
+              "argv0": "/usr/lib/polkit-kde-authentication-agent-1",
+              "start": "4444",
+              "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+            },
+            {
+              "pid": 260700,
+              "comm": "kscreenlocker_g",
+              "argv0": "/usr/lib/kscreenlocker_greet",
+              "start": "21749900",
+              "reason": "Existing non-dumpable KDE screen locker, child of the recorded desktop compositor. Exact comm, argv0 and start identity are checked; not a build/compiler process."
+            }
+          ]
+        },
+        "inventory_sha256": "8ebe91fe3f166095c8ffa12ddb4aaf0f80709e68028c18b2ee699cad8b7ad4dd",
+        "other_worktrees_modified": false,
+        "evidence_deleted": false,
+        "sources_modified": false,
+        "GPU_used": false
+      },
+      "sha256": {
+        "cleanup.py": "1476a81c65bb5b486cd1e7fd23be375d960155e90f920af5f4c76540525b1e08",
+        "inventory.json": "8ebe91fe3f166095c8ffa12ddb4aaf0f80709e68028c18b2ee699cad8b7ad4dd",
+        "result.json": "15125ba543f49e78719366015392a352b65ca8345245ef8684aae587c9a7fdac"
+      }
+    }
+  ],
+  "preserved": [
+    "current/reference builds and their link inputs",
+    "R286 control/candidate products used by active R293",
+    "source files and build metadata",
+    "logs, measurements and numerical fixtures",
+    "other worktrees and unrelated temporary files"
+  ],
+  "measurement_note": "st_blocks and du count allocated file blocks, not exclusive Btrfs physical extents. df also includes concurrent host writes. No claim of 10.1 GiB exclusively reclaimed.",
+  "GPU_used": false,
+  "remote_cleanup": false,
+  "algorithm_changed": false,
+  "performance_assessed": false,
+  "auxiliary_check_correction": "An additional active-plan path check initially exited 1 because it searched absolute strings while local_inputs uses relative paths. The cleanup independently checked and retained all R286 products and original link inputs before deletion. The corrected plan check passed for every active staged input; no frozen file changed."
+}

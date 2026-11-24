@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "unchanged_reader_qualification_reused": true,
+  "source_result": "evidence/q2-ar-prefill-recovery-20261019/r476-attention-native-contract-preparation/reader-checks.json",
+  "source_result_sha256": "a96cb0dce3bc914f65655ae4035a112f0f62ee4a7eb386f00373bac6e1de1393",
+  "reader_sha256": "701e4c6e5c626eedee720c72b90475cfb948cc2adb9feeeb2e0e4347a5a73478",
+  "GPU_used": false,
+  "new_reader_test_execution_claimed": false
+}

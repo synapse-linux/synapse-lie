@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: MIT
+"""Check target legality with a native control and a separate supported target.
+
+There is no GPU launch, model read, linked product or performance claim.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+H = Path(__file__).resolve().parent
+R = H.parents[2]
+COMPILER = Path('/opt/rocm/llvm/bin/clang++')
+OBJDUMP = Path('/opt/rocm/llvm/bin/llvm-objdump')
+SOURCE = H / 'direct-lds.hip'
+O = H / sys.argv[1] if len(sys.argv) == 2 else H
+if O != H:
+    O.mkdir()
+env = dict(os.environ, ROCR_VISIBLE_DEVICES='-1', HIP_VISIBLE_DEVICES='-1',
+           CUDA_VISIBLE_DEVICES='-1')
+
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+records = []
+for name, arch, direct in [('native-gfx1151', 'gfx1151', 0),
+                           ('direct-gfx1151', 'gfx1151', 1),
+                           ('direct-gfx942', 'gfx942', 1)]:
+    output = O / (name + '.o')
+    assert not output.exists(), 'Never silently replace a probe object'
+    argv = [str(COMPILER), '-x', 'hip', '-std=c++20', '-O2',
+            '--offload-device-only', '--offload-arch=' + arch,
+            '-DLIE_PROBE_DIRECT=' + str(direct), '-c', str(SOURCE),
+            '-o', str(output)]
+    run = subprocess.run(argv, cwd=R, env=env, capture_output=True, timeout=120)
+    (O / (name + '.stdout')).write_bytes(run.stdout)
+    (O / (name + '.stderr')).write_bytes(run.stderr)
+    record = dict(name=name, target=arch, direct_builtin=bool(direct),
+                  argv=argv, actual_exit_code=run.returncode,
+                  object_present=output.exists())
+    if output.exists():
+        record['object_sha256'] = sha(output)
+    records.append(record)
+    (O / 'actual-command-results.json').write_text(
+        json.dumps(records, indent=2) + '\n')
+
+assert records[0]['actual_exit_code'] == 0
+assert records[1]['actual_exit_code'] != 0
+assert not records[1]['object_present']
+diagnostic = (O / 'direct-gfx1151.stderr').read_text()
+assert 'vmem-to-lds-load-insts' in diagnostic, diagnostic
+assert records[2]['actual_exit_code'] == 0
+run = subprocess.run([str(OBJDUMP), '--disassemble', '--mcpu=gfx942',
+                      str(O / 'direct-gfx942.o')], cwd=R, env=env,
+                     capture_output=True, timeout=30)
+(O / 'direct-gfx942.disassembly.txt').write_bytes(run.stdout)
+(O / 'direct-gfx942.disassembly.stderr').write_bytes(run.stderr)
+assert run.returncode == 0
+assert b'global_load_lds' in run.stdout or b'buffer_load_dword' in run.stdout
+result = dict(passed=True, GPU_used=False, model_inference=False,
+              performance_assessed=False, supported_target_executed=False,
+              target='gfx1151', direct_to_LDS_admissible=False,
+              ordinary_control_compiles=True,
+              separate_gfx942_compilation_control_passes=True,
+              gfx1151_refusal_matches_missing_target_feature=True,
+              source_sha256=sha(SOURCE), compiler_sha256=sha(COMPILER),
+              actual_commands=records, disassembler_exit_code=run.returncode,
+              normal_default_changed=False, new_GPU_window=False)
+(O / 'capability-result.json').write_text(json.dumps(result, indent=2) + '\n')
+print(json.dumps({k: result[k] for k in ['passed', 'GPU_used', 'target',
+                                      'direct_to_LDS_admissible']}))

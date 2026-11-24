@@ -1,0 +1,125 @@
+{
+  "schema": "synapse-lie.qwen-indexer-query-reuse4-delivery.v1",
+  "passed": true,
+  "at": "2026-10-26T21:38:28.906355+00:00",
+  "selected": true,
+  "selected_build": "build/q2-indexer-query-reuse4-model-r420",
+  "previous_reference_retained": "build/q2-indexer-carry-normal-r406",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench",
+      "sha256": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd"
+    },
+    "server": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server",
+      "sha256": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3"
+    },
+    "captured": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench-captured",
+      "sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28"
+    }
+  },
+  "hip_fatbin_sha256": "91931b4bb2a93e0a2c87c8c50c4415162f7d5a4d1f786f865b1ed69409bba7a8",
+  "protected_archives": {
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a": "fc7bf624d5bacaf3be794f62189c16b78fa2cdf2b42f25b0d764e26e315c42b1",
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_core.a": "bdba103d1e2f5f7e3b714c67ed08869597e1b82380d6d0709ba275630e67b71f"
+  },
+  "normal_selected_build_changed": true,
+  "new_GPU_work": false,
+  "source_rebuild": false,
+  "automatic_shared_bench_server_entry": true,
+  "unchanged_selection_envelope": [
+    8192,
+    262144
+  ],
+  "source_commit": "f0e8ea7c90f5babdacfc2626157b1eabc1489ce6",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "60f701b1daac537f1bcda40bfc4121f6c5dff6e5693fe5fc52c41af88ef64a5d",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+    "include/lie/qwen_indexer_pair.h": "4eee7c65b25c5d9cd8309975d204611483b1560269099e3ba746e6e43170f9c0",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "tools/qualification/test-indexer-query-pair-plan.c": "f89d7ddd70932ae70034b79bae487777b28c61fdb4d60704ec633db30963c08e",
+    "tools/qualification/indexer_query_pair/CMakeLists.txt": "73063d50f1b9bb1654a4a8232652bafb229b062d42034431637e8512ebc09450",
+    "tests/test_qwen_indexer_pair.c": "3a3c327cc566739a6100c425ca8c6bd2cf41d164dcf6e86da6eb02bb455c4ec5",
+    "tests/qwen_indexer_pair_recipe.cmake": "1350952cbbdef8b1ccb7322c685b7da055e7a3fedfdb97abf5137197c6d99255",
+    "cmake/gufo-runtime/CMakeLists.txt": "97937bfda21d6a125bdd24656bfcf7665f5467fa129123d49f9daecf4d1c8d59",
+    "cmake/provider/Source.cmake": "94d194396f3c5c33bd6f7d006b40012805aacd29c49e7d48723f58dd6ef311b4"
+  },
+  "result_receipt": "docs/development/validation/qwen-indexer-query-reuse4-model256k-2026-10-26.json",
+  "result_receipt_sha256": "375d8166aab1bc1d5c408da039d13ae507e165e73c3cadb86df9ddbe6131a8bf",
+  "preparation_receipt": "docs/development/validation/qwen-indexer-query-reuse4-model-preparation-2026-10-26.json",
+  "preparation_receipt_sha256": "1681ce84bc00dfa8e53a7dc4eebb260e278aeb24c7df3d8e423fe8ff4acd30a2",
+  "publication_artifact_hashes_reverified": 6,
+  "immutable_original_report_preserved": true,
+  "envelopes": {
+    "unchanged_2K_6K_guard": {
+      "control_PP": 1609.0330636416054,
+      "candidate_PP": 1612.5180164145972,
+      "delta_percent": 0.21658677200235843,
+      "paired_delta_percent": [
+        0.038703086049718394,
+        0.3950252136505572
+      ],
+      "cells": 3,
+      "positive_PP_cells": 3,
+      "both_pairs_positive": 1
+    },
+    "selected_8K_256K": {
+      "control_PP": 1370.7814423849202,
+      "candidate_PP": 1378.6082829960135,
+      "delta_percent": 0.5709765517014853,
+      "paired_delta_percent": [
+        0.39665613473380823,
+        0.7455211939886741
+      ],
+      "cells": 125,
+      "positive_PP_cells": 125,
+      "both_pairs_positive": 121
+    }
+  },
+  "full_curve_equal_token": {
+    "PP": {
+      "control_tps": 1375.5551982362408,
+      "candidate_tps": 1383.3112823870129,
+      "delta_percent": 0.5638511751994368,
+      "paired_delta_percent": [
+        0.3894526722617364,
+        0.7384804232433373
+      ],
+      "equal_token_observations": 256,
+      "tokens_per_observation": 2048
+    },
+    "AR": {
+      "control_tps": 26.562908178449643,
+      "candidate_tps": 26.603234418028965,
+      "delta_percent": 0.1518140984730021,
+      "paired_delta_percent": [
+        0.18131910316574462,
+        0.12230518257831946
+      ],
+      "equal_token_observations": 256,
+      "tokens_per_observation": 128
+    }
+  },
+  "all_samples_and_contrary_profile_retained": true,
+  "no_minimum_gain_cutoff": true,
+  "contrary_256K_profile_span_delta_ns": 3142833139,
+  "contrary_profile_cause_identified": false,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "task_quality_assessed": false,
+  "original_precision_gate_open": true,
+  "MTP_optimization_paused": true,
+  "HTTP_qualification_new": false,
+  "broader_targets_open": true,
+  "target_PP": 2300,
+  "target_ordinary_AR": 37,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "strong_sha256": "2b69e7de74f1ba1e82d9d12bc397c14231b317e7d6bd2c25ca803e1a79b64955",
+  "release_sha256": "571292a3422efc733e4907611f84e374183b742ec504ff91854add91a2639a69",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md",
+  "report_sha256": "f3b9e32f72d5e696c9ae54048b3c4e0f8a22393d4d9ba8b4cb9826d3aafa0424",
+  "decision_source_sha256": "ea3875d4bdb1c756ee29c72a89a9c3422c77ce7cfffbf78e40ded99eb0e09913"
+}

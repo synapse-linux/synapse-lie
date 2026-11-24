@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_global32_automatic_eligibility": false,
+  "native_source_binding_verified": true,
+  "private_diagnostic_source_binding_preserved": true,
+  "policy_cases": 14,
+  "canonical_provider_configs": 2,
+  "actual_canonical_native_object_compiled": true,
+  "native_function_metadata_and_host_entry_exact_to_qualified_fallback": true,
+  "new_whole_image_identity_explicit": true,
+  "normal_has_no_private_environment_or_global32_dispatch": true,
+  "numerical_and_C17_runtime_selector_source_unchanged": true,
+  "algorithms_formats_rounding_unchanged": true,
+  "source_sha256": {
+    "cmake/qwen-iq2-weight-delivery.cmake": "99eb3500a7b37194c7a2f09c4d89d1d9014fbcda9bf20519ae5d4ae95b02c154",
+    "tests/qwen_iq2_global32_delivery_policy.cmake": "ad0ebc01e71a843e1dd0b2cc5fc051d867223e675a33e96d7a072c2190f733de",
+    "cmake/gufo-runtime/CMakeLists.txt": "7ee08e5097e0b16144b801d5b5e66ec39671763404dd6e486ea8dd4a97515e48",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+    "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc": "9df7203ae84b508213d87a642e987c45d482c16c09fa7f49897fe9b852b8962f",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "1bb74cb14eb685311b6d4679ef770e47f4547e8d64a3968d43d83d91762954d6",
+    "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64"
+  },
+  "object": {
+    "path": "build/q2-iq2-global32-policy-hold-r594/native-normal.o",
+    "sha256": "c4ea15ea914a314840a27c6224595e8a1165ce5253d03792f20d940758cdf062"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r594-iq2-global32-normal-policy-hold/native-images/co00.hsaco",
+    "sha256": "c66cefa2aec464f5a04da945739f87d6fbdf9654a548d2f443700585b919d545"
+  },
+  "no_new_GPU_measurement": true,
+  "no_new_throughput_claim": true,
+  "selected_normal_R584_retained": true,
+  "R589_R591positives_and_R593negative_preserved": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "CPU_peak_C": 73.375,
+  "CPU_limit_C": 98,
+  "reason": "R593matched PPnegative in both orders;normal admission withheld without discarding previous small positive evidence.",
+  "normal_policy_held": true
+}

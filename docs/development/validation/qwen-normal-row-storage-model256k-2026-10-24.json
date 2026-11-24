@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "normal_automatic_owner": true,
+  "normal_create_and_reuse_verified": true,
+  "all_256_native_output_vectors_match": true,
+  "all_physical_prefixes_checked": true,
+  "unchanged_normal_row_reader": true,
+  "unchanged_complete_GPU_module": true,
+  "diagnostic_FD_injection": false,
+  "new_precision_conversion": false,
+  "original_model_unchanged": true,
+  "quality_suite_assessed": false,
+  "new_matched_ABBA_claim": false,
+  "cases": [
+    {
+      "case": "candidate-create",
+      "PP_tps": 1209.1552988922833,
+      "AR_tps": 25.573824874005126,
+      "minimum_PP_tps": 1064.4422412857787,
+      "storage": {
+        "status": 0,
+        "selected": 1,
+        "reused": 0,
+        "bytes": 102400491520,
+        "copy_ns": 42073808918,
+        "verify_ns": 18683210770,
+        "scratch_bytes": 2100768,
+        "reader_status": 0,
+        "close_status": 0
+      }
+    },
+    {
+      "case": "candidate-reuse",
+      "PP_tps": 1322.0144213503584,
+      "AR_tps": 26.617770035092587,
+      "minimum_PP_tps": 1120.8128039885944,
+      "storage": {
+        "status": 0,
+        "selected": 1,
+        "reused": 1,
+        "bytes": 102400491520,
+        "copy_ns": 0,
+        "verify_ns": 0,
+        "scratch_bytes": 0,
+        "reader_status": 0,
+        "close_status": 0
+      }
+    }
+  ],
+  "resources": [
+    {
+      "case": "candidate-create",
+      "peak_C": {
+        "amdgpu/temp1_input": 81.0,
+        "k10temp/temp1_input": 89.875
+      },
+      "minimum_MemAvailable_kib": 63588080,
+      "whole_child_usage": {
+        "actual_exit_code": 1,
+        "scope": "Whole child process including model loading; not isolated core CPU cost",
+        "system_cpu_seconds": 584.0918240000001,
+        "user_cpu_seconds": 971.286437,
+        "wall_seconds": 979.6524285390042
+      },
+      "timing_scope": "Whole child including cold load; MemAvailable includes reclaimable pages, not allocated engine bytes."
+    },
+    {
+      "case": "candidate-reuse",
+      "peak_C": {
+        "amdgpu/temp1_input": 82.0,
+        "k10temp/temp1_input": 87.625
+      },
+      "minimum_MemAvailable_kib": 63743828,
+      "whole_child_usage": {
+        "actual_exit_code": 0,
+        "scope": "Whole child process including model loading; not isolated core CPU cost",
+        "system_cpu_seconds": 531.9238789999999,
+        "user_cpu_seconds": 951.7572759999999,
+        "wall_seconds": 876.3475911340211
+      },
+      "timing_scope": "Whole child including cold load; MemAvailable includes reclaimable pages, not allocated engine bytes."
+    }
+  ],
+  "disk_bytes": 102400491520,
+  "copy_seconds": 42.073808918,
+  "verify_seconds": 18.68321077,
+  "preparation_scratch_bytes": 2100768,
+  "reuse_copy_verify_scratch_all_zero": true,
+  "create_frozen_wrapper_exit": 1,
+  "create_original_model_exit": 0,
+  "create_corrected_independent_CPU_review": true,
+  "create_original_failure_preserved": true,
+  "reuse_original_model_and_frozen_review_exit": 0,
+  "creation_verification": {
+    "passed": false,
+    "artifact_hashes_verified": 29,
+    "strong_sha256": "a1a10775f253f85db9e7dd8f242d376bb0cea26ffb85c613c3ad7bd897d3ecdc",
+    "release_sha256": "90cc61995f9e13a3cbc538ee60c667d0ce881cc958ac3e5d6b7b92415e72df94",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false,
+    "external_checker_sha256": "6e4cdd118b8416b96f174d2d69512db1110564f3244b4eb979345c826d820913",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1053534,
+      "archive_sha256": "7c8be1d0846e8ef6d69de45808f3b2cd1f509cf411ab519a4b319bdfa09cd240",
+      "transfer_seconds": 21.830052345991135,
+      "extraction_seconds": 0.030690768006024882,
+      "verification_seconds": 6.4409073349961545,
+      "frozen_workload_changed": false
+    },
+    "frozen_failure_preserved": true,
+    "original_model_exit": 0
+  },
+  "reuse_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 37,
+    "strong_sha256": "f14596f119ce4f5507f217b243152a1c97b6406b4a4323f364bfedab09909879",
+    "release_sha256": "f71f50df934aede41eaf4177bc69c647d96e395374f37c0c03682a3a5bd77fd0",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "53c16374821882283d1a7f90ff161cfbdd8161ec10fb2ead2ae64486693772f5",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1091685,
+      "archive_sha256": "b8c9ddc0f6434b0ab800ba35052f6e3ff830796cbcf6c210a0d43f7c174c2a5a",
+      "transfer_seconds": 1.996100768999895,
+      "extraction_seconds": 0.037826548010343686,
+      "verification_seconds": 2.8147946819954086,
+      "frozen_workload_changed": false
+    }
+  },
+  "creation_plan_sha256": "8e75694a4a68c261f6adb5739775d350fd513d90e20946149216a923f02809cd",
+  "reuse_plan_sha256": "5f961f2ba215befec992d092c40e5d1fedac5a8f051681c4b7fefb5621a7724f",
+  "creation_corrected_review_sha256": "55f4eec5354d53b9fe982c8539f4d36b21fa210d1d63a065d57877b7ccf3a46e",
+  "reuse_exact_replay_sha256": "09fec9175cc08e1386a39ecf18fef19b5d03be3dc95af00e71811571bbc5a311",
+  "curve_sha256": "0de2834b46ed5f56d5c0e12f3ac468aa1b4517b038c0e7b0563620bf04afb3fc",
+  "normal_product_source_commit": "a7b1931d1511d9852f0d6674031796c9af9010ee",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-shared-row-storage-r310/synapse-lie-bench",
+      "sha256": "970a6faf8ccffa6a85040bce4195c9ef24d61bbd74e2761c6140cd6ecff3cc43"
+    },
+    "server": {
+      "path": "build/q2-shared-row-storage-r310/synapse-lie-server",
+      "sha256": "89d11a2878df87aea24a8deda9132af5b361ead6cf76b6ee8aa6cf673a2201fe"
+    }
+  },
+  "measured_captured_binary_sha256": "a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c",
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "no_future_grant": true
+}

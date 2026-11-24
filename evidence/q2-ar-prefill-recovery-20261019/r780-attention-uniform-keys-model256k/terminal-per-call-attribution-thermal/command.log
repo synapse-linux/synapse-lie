@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "calls": 1524, "target_delta_ns": 957150477, "other_kernel_delta_ns": 4655138445, "sequence_equal": true}

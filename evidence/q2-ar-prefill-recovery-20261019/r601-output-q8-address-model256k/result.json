@@ -1,0 +1,118 @@
+{
+  "schema": "lie.qwen.output-q8-address-model256k.v1",
+  "passed": true,
+  "run": "lie-output-q8-address-model256k-20261030-r601",
+  "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "all_770_frontiers_verified": true,
+  "unprofiled_frontiers": 768,
+  "context_points": 128,
+  "target_calls_per_profile": 4608,
+  "actual_buffer_calls": [
+    0,
+    4608
+  ],
+  "same_binary_and_path_OFF_ON": true,
+  "binary_sha256": "d3e3c5bbb473c9fba9eda654328aa240d620e94de63ad668606522d446e0eff3",
+  "actual_candidate_launch_verified": true,
+  "all_physical_inputs_and_output_IDs_verified": true,
+  "actual_complete_target_module_verified": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1385.9764587316806,
+      "candidate_tps": 1386.2637885790305,
+      "delta_percent": 0.020731221337833006
+    },
+    "AR": {
+      "control_tps": 26.59380069469999,
+      "candidate_tps": 26.587241507131857,
+      "delta_percent": -0.024664348069058928
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.3441625574233331,
+      "b": -0.3010845522528727
+    },
+    "AR": {
+      "a": -0.01103542360093579,
+      "b": -0.03828431932665355
+    }
+  },
+  "PP_positive_context_means": 71,
+  "PP_positive_both_pairs": 4,
+  "AR_negative_context_means": 108,
+  "small_positive_retained": true,
+  "no_minimum_gain_cutoff": true,
+  "no_posthoc_context_fit": true,
+  "stable_PP_benefit_proven": false,
+  "strict_AR_noninferiority_proven": false,
+  "causal_AR_loss_proven": false,
+  "decision": "Retain the observed small aggregate PP positive and every opposing order sample. Keep output-address candidate private: PP order signs disagree and AR guard is negative in both orders. No unchanged retry or fitted context cutoff. R584 remains selected.",
+  "selected": "R584",
+  "selected_normal_changed": false,
+  "MTP_optimization_paused": true,
+  "new_precision_narrowing": false,
+  "quality_assessed": false,
+  "artifact_hashes_verified": 148,
+  "exact_independent_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "strong_sha256": "eed3e3517a7ebe3774c71b93fec47759118b09d04b373da6e40fffae5bb634d2",
+  "release_sha256": "733fa963946e1269b95f16fb8ad0fedbf74129654d2d7b1777696a4dea2bee24",
+  "released_at": "2026-10-30T07:10:50.292964+00:00",
+  "CPU_peak_C": 90.25,
+  "GPU_peak_C": 86.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_lock_or_port_checks_claimed": false,
+  "actual_driver_seconds": 5696.935630292981,
+  "future_grant": false,
+  "no_owned_GPU_work_remaining": true,
+  "goal_complete": false,
+  "profile_attribution_sha256": "e4ed2849f758b79b37145539558d58ae6c8e54a868c886fd082d9e7389771541",
+  "analysis_sha256": "0d2737c624273b33b629f327b1b6ad7aa2c1cd1694e5073105e52e46d6d27113",
+  "result_scope": "Same private binary/path original-model C1AR full2K..256K ABBA,PP2048/chunk2048/TG128,noMTP. Not a new normal-R584 composition benchmark."
+}

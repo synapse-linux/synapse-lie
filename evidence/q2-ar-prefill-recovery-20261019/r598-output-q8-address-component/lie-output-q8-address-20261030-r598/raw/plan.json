@@ -1,0 +1,17 @@
+{
+  "kind": "raw",
+  "loaded_images": {
+    "candidate": {
+      "bytes": 39296,
+      "sha256": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a"
+    },
+    "parent": {
+      "bytes": 39296,
+      "sha256": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.output-q8-address-component.v1",
+  "source_bytes": 16711680,
+  "staged_sha256": {}
+}

@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/build/linked-key
+    Start 1: normal_key_normal
+1/2 Test #1: normal_key_normal ................   Passed    0.01 sec
+    Start 2: normal_key_sanitized
+2/2 Test #2: normal_key_sanitized .............   Passed    0.03 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.04 sec

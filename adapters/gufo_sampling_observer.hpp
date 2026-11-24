@@ -5,11 +5,11 @@
 #include "lie/sampling_observer.h"
 #include "src/models/qwen38_flash_next/mtp_sampling.hpp"
 #include "gufo_selected_request_sampler.hpp"
+#include "gufo_sampling_scope.hpp"
+#include <new>
 #include <vector>
 namespace lie_gufo {
 using QwenRequestSampler = gufo::models::qwen38_flash_next::RequestSampler;
-inline thread_local const lie_sampling_observer *sampling_observer = nullptr;
-inline thread_local bool sampling_observer_callback = false;
 class SamplingObservationScope {
 public:
   explicit SamplingObservationScope(const lie_sampling_observer *observer)
@@ -26,7 +26,14 @@ private:
 inline void sampling_observe(lie_sampling_observation &event,
     const QwenRequestSampler &sampler) {
   const auto *observer = sampling_observer;
-  if (!observer) return;
+  auto *scope = scoped_sampling_observer;
+  if (!observer && !scope) return;
+  std::size_t row = SIZE_MAX;
+  if (scope && !scope->row(sampling_diagnostic_tag(sampler), &row)) {
+    scope->missed(SIZE_MAX, LIE_INVALID);
+    return;
+  }
+  const auto deliver = [&] {
   const auto history = sampler.history();
   event.history = history.data(); event.history_count = history.size();
   std::vector<lie_sampling_penalty> penalties;
@@ -37,14 +44,39 @@ inline void sampling_observe(lie_sampling_observation &event,
   const auto mask = sampler.SamplingObservationAllowed();
   event.allowed = mask ? mask->data() : nullptr;
   event.allowed_count = mask ? mask->size() : 0;
+  lie_sampling_scope_controls controls{};
+  controls.abi_version = LIE_SAMPLING_SCOPE_ABI;
+  controls.struct_bytes = sizeof(controls);
+#if LIE_C17_SAMPLING
+  const auto &config = sampler.config();
+  controls.policy = config;
+  if (config.dry) {
+    controls.dry = &config.dry->options;
+    if (config.dry->breakers) {
+      controls.breakers = config.dry->breakers->data();
+      controls.breaker_count = config.dry->breakers->size();
+    }
+  }
+  controls.logit_bias = config.logit_bias.data();
+  controls.logit_bias_count = config.logit_bias.size();
+  controls.dry_history = sampling_diagnostic_dry_history(sampler);
+#endif
   sampling_observer_callback = true;
-  try { observer->observe(observer->context, &event); }
+  try {
+    if (scope) scope->publish(row, &event, &controls);
+    else observer->observe(observer->context, &event);
+  }
   catch (...) { sampling_observer_callback = false; throw; }
   sampling_observer_callback = false;
+  };
+  if (!scope) { deliver(); return; }
+  try { deliver(); }
+  catch (const std::bad_alloc &) { scope->missed(row, LIE_RESOURCE_LIMIT); }
+  catch (...) { scope->missed(row, LIE_BACKEND_FAILED); }
 }
 inline uint32_t observed_target_draw(QwenRequestSampler &sampler,
                                     std::span<const float> logits) {
-  if (!sampling_observer) return sampler.Sample(logits);
+  if (!sampling_observation_active()) return sampler.Sample(logits);
   const auto before = sampler.SaveDrawState();
   const auto token = sampler.Sample(logits);
   lie_sampling_observation event{};
@@ -60,7 +92,7 @@ inline gufo::models::qwen38_flash_next::MtpProposal observed_mtp_proposal(
     const gufo::models::qwen38_flash_next::MtpCandidateLogits &candidates,
     const QwenRequestSampler &sampler, uint64_t *rng) {
   using gufo::models::qwen38_flash_next::SampleMtpProposal;
-  if (!sampling_observer) return SampleMtpProposal(candidates, sampler, rng);
+  if (!sampling_observation_active()) return SampleMtpProposal(candidates, sampler, rng);
   const auto before = *rng;
   const auto proposal = SampleMtpProposal(candidates, sampler, rng);
   lie_sampling_observation event{};
@@ -81,7 +113,7 @@ inline gufo::models::qwen38_flash_next::MtpVerification observed_mtp_verify(
     const gufo::models::qwen38_flash_next::MtpProposal &proposal,
     QwenRequestSampler &sampler) {
   using gufo::models::qwen38_flash_next::VerifyMtpProposal;
-  if (!sampling_observer) return VerifyMtpProposal(logits, proposal, sampler);
+  if (!sampling_observation_active()) return VerifyMtpProposal(logits, proposal, sampler);
   const auto before = sampler.rng_state();
   const auto result = VerifyMtpProposal(logits, proposal, sampler);
   lie_sampling_observation event{};

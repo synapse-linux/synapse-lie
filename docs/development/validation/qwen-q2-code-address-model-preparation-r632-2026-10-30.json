@@ -1,0 +1,64 @@
+{
+  "schema": "lie.qwen.q2-code-address-model-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "CPU_CTests": 3,
+  "CPU_JUnit_sha256": "5fcef97941fb215395bfb79ffccb10ecaefc1b58d49590566bc4e1d2ca0674f3",
+  "CPU_thermal_sha256": "abdba787e0c61af90d2ea6ad597e5f3ea0a65f1a215e6190affa920fbf0e4202",
+  "build_receipt_sha256": "31000403bc4f497119c3e8b3390659a307027fa3e36b46f294cc00f43bf2b9b3",
+  "normal_default_changed": false,
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "all36_selected_GPU_images_exact": true,
+  "qualified_R631_full_function_and_metadata_exact": true,
+  "qualified_R631_full_image_exact": false,
+  "changed_image_sections": [
+    ".gnu.hash",
+    ".hash",
+    ".dynstr",
+    ".debug_line",
+    ".strtab"
+  ],
+  "shared_bench_server_captured_fatbin": true,
+  "source_sha256": {
+    "include/lie/qwen_routed.h": "cef564896ed55a16f699840c5dabb16b3bf1f11d68625fa5f78090568f9abdfa",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23",
+    "include/lie/hip_qwen_q2_code_address.h": "443f34fadafdc3588676423a6bc6ba358a2544542b59fdb3b0990287d0c3ee34",
+    "kernels/hip/qwen_flash/q2_code_address.hip": "75dbb8ae02f36b6366aea676c95ac26358d3b2c598f25c97b3535a82180ba685",
+    "kernels/hip/qwen_flash/q2_code_model_entry.hpp": "46d8cc03a92461573fe7d51e7842fa4add51bb627f4382041d2153a1952adbc9",
+    "adapters/gufo-state/qwen-q2-code-address-model-entry-edits.json": "51e3476fece8e453923bec5bde724721048f326794abcb6d48f091d0ce833465",
+    "cmake/provider/Source.cmake": "1c577832fc3225b2e944135fd9eb6090704b34c665129bc6ce40800c2c496df0",
+    "cmake/provider/Build.cmake": "5d99e326863a5f31a4629da327acec80ab11bdbff4ce5e988f7d3734c973559e",
+    "cmake/gufo-runtime/CMakeLists.txt": "cc046cb2cb86a885c668cdd5e9064097064f9983f1cf4aacf697d88f52943e65",
+    "cmake/qwen-matrix.cmake": "949253f536edb00efe23923d3a9c1a4ac506b84a6fc168327fccc01066527877",
+    "tests/test_qwen_q2_code_model.cpp": "d87d94d85eff33c627b3a3e1c3eae40a83c1be3e7764c88a2470a29d13251286",
+    "tests/qwen_q2_code_model_recipe.cmake": "129f242759d9cd6982d4ad4b93d09be18d616a2d2547937e45679fe3ab2af971",
+    "tools/qualification/q2_code_model/CMakeLists.txt": "e38d0c844301e2665a5ea7b236d52a9572052996c341c188cafc1734024734c6"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-code-global32-model-r632/synapse-lie-bench",
+      "sha256": "02415111ace29f0c28e58a21c7d62292e5a354712252f7ce023618b1bbb06a92"
+    },
+    "server": {
+      "path": "build/q2-code-global32-model-r632/synapse-lie-server",
+      "sha256": "ef8778f928ba79d52c8520ef79bf40bc53744936c5dce26922e8e17aa7ada02e"
+    },
+    "captured": {
+      "path": "build/q2-code-global32-model-r632/synapse-lie-bench-captured",
+      "sha256": "a499c5933850d8bfe9bca276dc7c25d03042eb1a1337c3bfde5b4578bf524cfc"
+    }
+  },
+  "initial_image_identity_assertion_exit": 1,
+  "initial_inlined_helper_symbol_assertion_exit": 1,
+  "initial_finish_control_count_assertion_exit": 1,
+  "corrected_finish_exit": 0,
+  "failure_logs_retained": true,
+  "actual_GPU_model_followup": "R634",
+  "model_performance_measured": false,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "new_model_mirror": false,
+  "MTP_paused": true,
+  "future_grant": false
+}

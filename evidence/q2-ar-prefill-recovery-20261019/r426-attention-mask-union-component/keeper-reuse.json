@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "baseline_runner_sha256": "874b47346b81ab3a00b1348c87a3e7416472ea1ac1870f4a5fd9aa203dd11cfb",
+  "changes": [
+    "stage inventory/executable name",
+    "preflight identity",
+    "exact scope",
+    "three main-flow filename constants"
+  ],
+  "owned_runtime_helper_bodies_unchanged": true,
+  "GPU_used": false
+}

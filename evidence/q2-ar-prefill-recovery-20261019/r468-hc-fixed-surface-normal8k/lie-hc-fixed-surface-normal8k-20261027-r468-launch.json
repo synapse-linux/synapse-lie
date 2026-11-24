@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "7bb1be41c868936456d13147f503366f252a2c7b19ca8a57f7cd2ac3aedfdff4",
+  "runner_source_sha256": "16fbce0424d89d67cc7759aef9b183aa8ef86cfc3f436bc0e9ab45b207dbf67d",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r468-hc-fixed-surface-normal8k/lie-hc-fixed-surface-normal8k-20261027-r468-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

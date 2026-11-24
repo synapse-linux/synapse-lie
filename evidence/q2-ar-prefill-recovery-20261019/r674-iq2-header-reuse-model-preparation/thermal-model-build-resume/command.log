@@ -1,0 +1,11 @@
+{"completed": "compile-host-only-residency", "actual_exit_code": 0}
+{"completed": "retain-qualified-IQ2", "actual_exit_code": 0}
+{"completed": "copy-model", "actual_exit_code": 0}
+{"completed": "add-private-caller", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/iq2-header-reuse-model-r674/synapse-lie-bench", "sha256": "f8b4b97422f46aa10160a045959cda6f3fc26c3d05a486e5aa4bb02789dc0826"}, "server": {"path": "build/iq2-header-reuse-model-r674/synapse-lie-server", "sha256": "1278acfa67b023e668b84a16982c81d66cee423bf1f610318c1812c63870b4ae"}, "captured": {"path": "build/iq2-header-reuse-model-r674/synapse-lie-bench-captured", "sha256": "f5aa0a673da2cb7133101cc668096aabb83d98f789710e38043b5a715da49bae"}}, "model_GPU_gate": "pending"}

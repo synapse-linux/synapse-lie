@@ -1,0 +1,8 @@
+test_actual_ancestors_and_synthetic_two_process_metadata_keep_failed_review (__main__.Bridge.test_actual_ancestors_and_synthetic_two_process_metadata_keep_failed_review) ... ok
+test_actual_freezer_waits_before_any_remote_contact (__main__.Bridge.test_actual_freezer_waits_before_any_remote_contact) ... ok
+test_exact_shared_readers_and_source_capsule_are_reused (__main__.Bridge.test_exact_shared_readers_and_source_capsule_are_reused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK

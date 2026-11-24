@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "tests": [
+    {
+      "name": "iq2-header-reuse-model-normal",
+      "seconds": 0.000688394,
+      "output": "C17 owner PASS: 8 qualified arms, 52 native fallback cases, 20 null/binding refusals; equal residency, exact borrowed pointers, no retry; CPU only\n"
+    },
+    {
+      "name": "iq2-header-reuse-model-sanitized",
+      "seconds": 0.00510285,
+      "output": "C17 owner PASS: 8 qualified arms, 52 native fallback cases, 20 null/binding refusals; equal residency, exact borrowed pointers, no retry; CPU only\n"
+    },
+    {
+      "name": "iq2-header-reuse-model-recipe",
+      "seconds": 41.1562,
+      "output": "-- Exact two-edit shared IQ2 recipe and three refusal cases PASS; CPU only\n"
+    }
+  ],
+  "source_sha256": {
+    "include/lie/hip_qwen_iq2_header_reuse_model.h": "b1055fe59c05d15f7c508e1d5605b764a805cc67b4eef21a06791759400644a6",
+    "src/models/qwen_iq2_header_reuse_submit.c": "b3e47a7f9bd325449294dd9e8260b70fe87c59e13b0cf8873303d0c6612c100f",
+    "kernels/hip/qwen_flash/iq2_header_reuse_residency.hip": "c238b22dd6719eeac8c29c860088ff8e059faef5c901eb9d2973e3e1744176a5",
+    "tests/test_qwen_iq2_header_reuse_model.c": "559ca1a02be01eaf9eda937d526ac7cf4a8ba181d20bf1c91045f2792c4d3054",
+    "tests/qwen_iq2_header_reuse_model_recipe.cmake": "4004982f803130359b53c4b12cf19cdfc102f262398ce1f6fb476418d9ad6c34",
+    "tools/qualification/iq2_header_reuse_model/CMakeLists.txt": "278c87ea4e9697db0f7eb954ee39ef5b63e56264d434be21a12e671c9658feb4",
+    "adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json": "a1d32980250d1a71290fd8bafde063b571f14032fcfa7b672e4e63b6ec36f921",
+    "cmake/qwen-iq2-header-reuse-model.cmake": "a6343f89542f946140370123efd0c756e2405869c2802291facd52f4eea13c60",
+    "cmake/provider/Source.cmake": "c5607fb71b8d5cda9c9d3066168f459784cef1613642c9244973d69f325d374e",
+    "cmake/provider/Build.cmake": "aba453062c25a1fa2ef00ee7e2df382516d7cdfed433055348fe7edec2b8315b",
+    "cmake/gufo-runtime/CMakeLists.txt": "82f9ea8636e4fa8ed635293df34cb3b1f4d61ccfcf27a7f8b69e380713247ec3",
+    "cmake/qwen-matrix.cmake": "0330e448d279328c49b03f99ca2948661900f4a933d9b8be529ec0dc3fdc6824"
+  }
+}

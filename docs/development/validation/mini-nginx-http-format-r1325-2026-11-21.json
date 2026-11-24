@@ -1,0 +1,112 @@
+{
+  "plan_sha256": "71554e895a6ff4c7af5216fc5bceb86fa0000a2307974f74eb201307ebb19052",
+  "task": "nginx-request-logging",
+  "turn": 3,
+  "next_original_turn": 4,
+  "cases": [
+    {
+      "name": "text-42",
+      "job": 1,
+      "prompt_tokens": 5843,
+      "output_tokens": 230,
+      "output_sha256": "69a7f85c97f19cbd29e9788be663b27ca80455a186b794778ef81f2c3edf4f64",
+      "answer_bytes": 722,
+      "reasoning_tokens": 44,
+      "forced_reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "terminal_token": 248046,
+      "mtp_drafted": 217,
+      "elapsed_seconds": 10.635,
+      "outcome": "accepted",
+      "reasoning_open": false,
+      "loop_episodes": 0,
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    },
+    {
+      "name": "json-42",
+      "job": 2,
+      "prompt_tokens": 5843,
+      "output_tokens": 230,
+      "output_sha256": "69a7f85c97f19cbd29e9788be663b27ca80455a186b794778ef81f2c3edf4f64",
+      "answer_bytes": 722,
+      "reasoning_tokens": 44,
+      "forced_reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "terminal_token": 248046,
+      "mtp_drafted": 217,
+      "elapsed_seconds": 10.851,
+      "outcome": "accepted",
+      "reasoning_open": false,
+      "loop_episodes": 0,
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    },
+    {
+      "name": "json-43",
+      "job": 3,
+      "prompt_tokens": 5843,
+      "output_tokens": 241,
+      "output_sha256": "7318c722ec1f46ca6e5c7a5d43806ae775bb6a408ebf228d9293499f28f727a8",
+      "answer_bytes": 553,
+      "reasoning_tokens": 98,
+      "forced_reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "terminal_token": 248046,
+      "mtp_drafted": 176,
+      "elapsed_seconds": 11.166,
+      "outcome": "accepted",
+      "reasoning_open": false,
+      "loop_episodes": 0,
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    },
+    {
+      "name": "text-43",
+      "job": 4,
+      "prompt_tokens": 5843,
+      "output_tokens": 93,
+      "output_sha256": "176d585fd6a03d5abbef396e2ae69e5f499a8d6fb27a82d83f85e1c7eeb3a645",
+      "answer_bytes": 0,
+      "reasoning_tokens": 93,
+      "forced_reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "terminal_token": 248046,
+      "mtp_drafted": 76,
+      "elapsed_seconds": 7.269,
+      "outcome": "empty",
+      "reasoning_open": true,
+      "loop_episodes": 0,
+      "action_types": null,
+      "matches_next_original_action": null
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 42,
+      "common_output_prefix_tokens": 230,
+      "identical_physical_output": true
+    },
+    {
+      "seed": 43,
+      "common_output_prefix_tokens": 93,
+      "identical_physical_output": false
+    }
+  ],
+  "scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "receipts": {
+    "strong_sha256": "7c52c62928c743036e6eb9ea213ac4499d25240c3f388a30b50122771db1ef40",
+    "release_sha256": "2f2d9f4f43a1d5cb924e28d49add3f68a769e32e30d07b90739ff8d524042a29",
+    "released_at": "2026-11-21T09:40:31.596603+00:00",
+    "hashes": 72,
+    "review_sha256": "7cd7236cb289f15815fcfbb71920ee8197b8aaa7ecf554fe12e58fe57579d0ab",
+    "empty_external_scans": 2
+  }
+}

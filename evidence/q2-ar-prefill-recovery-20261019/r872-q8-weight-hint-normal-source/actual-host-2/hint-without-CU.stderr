@@ -1,0 +1,4 @@
+src/models/qwen_q8_cu_policy.c:11:2: error: "The qualified weight hint requires the selected CU delivery"
+   11 | #error "The qualified weight hint requires the selected CU delivery"
+      |  ^
+1 error generated.

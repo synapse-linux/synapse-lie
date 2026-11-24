@@ -1,0 +1,203 @@
+{
+  "backtraceGraph": {
+    "commands": [
+      "add_test"
+    ],
+    "files": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_fixed_surface_selection/CMakeLists.txt"
+    ],
+    "nodes": [
+      {
+        "file": 0
+      },
+      {
+        "command": 0,
+        "file": 0,
+        "line": 25,
+        "parent": 0
+      },
+      {
+        "file": 0
+      },
+      {
+        "command": 0,
+        "file": 0,
+        "line": 25,
+        "parent": 2
+      },
+      {
+        "file": 0
+      },
+      {
+        "command": 0,
+        "file": 0,
+        "line": 29,
+        "parent": 4
+      },
+      {
+        "file": 0
+      },
+      {
+        "command": 0,
+        "file": 0,
+        "line": 35,
+        "parent": 6
+      },
+      {
+        "file": 0
+      },
+      {
+        "command": 0,
+        "file": 0,
+        "line": 41,
+        "parent": 8
+      }
+    ]
+  },
+  "kind": "ctestInfo",
+  "tests": [
+    {
+      "backtrace": 1,
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/hc-normal"
+      ],
+      "name": "hc-normal",
+      "properties": [
+        {
+          "name": "ENVIRONMENT",
+          "value": [
+            "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+            "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/hc-sanitized"
+      ],
+      "name": "hc-sanitized",
+      "properties": [
+        {
+          "name": "ENVIRONMENT",
+          "value": [
+            "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+            "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "command": [
+        "/usr/bin/cmake",
+        "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DREQUIRE_PINNED_SOURCE=ON",
+        "-DOUTPUT_EXECUTOR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/executor.cpp",
+        "-DOUTPUT_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/executor.hpp",
+        "-DOUTPUT_PARENT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/native-executor.cpp",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_hc_fixed_surface_recipe.cmake"
+      ],
+      "name": "hc-shared-source-contract",
+      "properties": [
+        {
+          "name": "LABELS",
+          "value": [
+            "host",
+            "not-inference",
+            "source-contract"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 180.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "command": [
+        "/usr/bin/cmake",
+        "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DOUTPUT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/selection",
+        "-DCXX=/usr/bin/c++",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_hc_fixed_surface_selection.cmake"
+      ],
+      "name": "hc-executable-selection-contract",
+      "properties": [
+        {
+          "name": "LABELS",
+          "value": [
+            "host",
+            "not-inference",
+            "source-contract"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 180.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "command": [
+        "/usr/bin/cmake",
+        "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DOUTPUT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467/build-contract",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_hc_fixed_surface_build_contract.cmake"
+      ],
+      "name": "hc-production-build-contract",
+      "properties": [
+        {
+          "name": "LABELS",
+          "value": [
+            "host",
+            "not-inference",
+            "source-contract"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-fixed-surface-normal-tests-r467"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0
+  }
+}

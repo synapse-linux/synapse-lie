@@ -1,0 +1,15 @@
+{"completed": "configure-public-runtime", "actual_exit_code": 0}
+{"completed": "build-public-target-host-imports", "actual_exit_code": 0}
+{"completed": "copy-core", "actual_exit_code": 0}
+{"completed": "bind-core", "actual_exit_code": 0}
+{"completed": "copy-matrix", "actual_exit_code": 0}
+{"completed": "bind-matrix", "actual_exit_code": 0}
+{"completed": "copy-model", "actual_exit_code": 0}
+{"completed": "bind-model", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/ssm-group8-model-r698/synapse-lie-bench", "sha256": "93225f08c34604d9ac28ef3b53282caf51dc931dac892edab3af2bfc9dd060bf"}, "server": {"path": "build/ssm-group8-model-r698/synapse-lie-server", "sha256": "ca2e36c79001e1c2326605eae23e475977fa6d72c9f27a3df71a2ab3062bff8e"}, "captured": {"path": "build/ssm-group8-model-r698/synapse-lie-bench-captured", "sha256": "2062f7f099c97e8adaa8f9ba67e59cd42903c1e96ba4dbb928339847f6dd5c93"}}, "all_images_exact": true, "model_gate": "pending"}

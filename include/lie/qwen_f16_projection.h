@@ -20,7 +20,10 @@ typedef enum {
     LIE_QWEN_F16_MIX_RAW_Q8,LIE_QWEN_F16_CONV,LIE_QWEN_F16_CONV_TILE128,
     LIE_QWEN_F16_CONV_TILE64,LIE_QWEN_F16_CONV_TILE64_COMPACT,
     LIE_QWEN_F16_CONV_ASPECT,LIE_QWEN_F16_OUTPUT_TILE128,
-    LIE_QWEN_F16_CONV_SLIDING
+    LIE_QWEN_F16_CONV_SLIDING,LIE_QWEN_F16_CONV_WAVE16,
+    LIE_QWEN_F16_CONV_GROUP4,LIE_QWEN_F16_CONV_INPUT_LATE,
+    LIE_QWEN_F16_CONV_FEATURE_REUSE,LIE_QWEN_F16_CONV_FULL_TOKENS,
+    LIE_QWEN_F16_CONV_LDS_COLOUR,LIE_QWEN_F16_CONV_GRID4_FIXED
 } lie_qwen_f16_projection_route;
 typedef struct {
     lie_qwen_f16_projection_route route;
@@ -48,6 +51,37 @@ bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule,
  * output unchanged. No SSM convolution, precision or default-policy change. */
 bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t rows,size_t m,
     size_t k,lie_qwen_f16_projection_plan *out);
+/* Diagnostic same-tile SSM: sixteen waves over the original Q8/F16 WMMA,
+ * eight transpose slices retired in two cohorts. No default selection. */
+bool lie_qwen_f16_ssm_wave16_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+/* Diagnostic grid traversal only: groups four feature tiles before advancing
+ * token stripes. Same tile, wave count, K products and convolution. */
+bool lie_qwen_f16_ssm_group4_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Diagnostic input-delivery lifetime only; same native tile/waves and K order.
+ * No model selector or wider/alternate weight representation is introduced. */
+bool lie_qwen_f16_ssm_input_late_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Diagnostic useful-output reuse:512feature rows x128tokens,one K32 stage,
+ * sixteen waves. Native input/weight lookahead and arithmetic are retained. */
+bool lie_qwen_f16_ssm_feature_reuse_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Private exact2048-token mask specialization, not a new arithmetic route.
+ * Complete token tiles make input/epilogue tail predicates redundant. Generic
+ * and ragged callers retain the native path; no model/default selection. */
+bool lie_qwen_f16_ssm_full_tokens_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Qualified original-Q8 addressing only. Accept an unchanged native SSM plan
+ * and exact2048-row prefill geometry; never retile, narrow precision or mutate
+ * a plan. False retains native, including every decode/tail/alternate route. */
+bool lie_qwen_f16_ssm_buffer_select(const lie_qwen_f16_projection_plan *native,
+    size_t rows,const void *weights,bool qualified);
+
 #ifdef __cplusplus
 }
 #endif

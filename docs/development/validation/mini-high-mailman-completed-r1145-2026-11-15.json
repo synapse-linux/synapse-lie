@@ -1,0 +1,289 @@
+{
+  "schema": "synapse-lie.original-mini-mailman-closed-evidence.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "mailman",
+  "original_passed": true,
+  "original_reward": 1.0,
+  "original_exception": null,
+  "original_CLI_exit_code": 0,
+  "completed_task_wall_seconds": 9715.029192,
+  "original_phase_seconds": {
+    "environment_setup": 7.551975,
+    "agent_setup": 26.988964,
+    "agent_execution": 9626.601349,
+    "verifier": 31.826975
+  },
+  "verifier_assertions": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "original_replies": 73,
+  "native_parser_rejections": 3,
+  "rejected_reply_metadata": [
+    {
+      "ordinal": 12,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 520,
+      "reasoning_bytes": 77,
+      "completion_tokens": 159,
+      "message_sha256": "78724825a3c058baced68d2e64bb496980f7a5b54e3682a480f74374f147da6f",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "NO_JSON_OBJECT",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 23,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 1105,
+      "reasoning_bytes": 34369,
+      "completion_tokens": 8864,
+      "message_sha256": "a5f54c737d8d18c180e3e10e8a973bd90e27492fb96e5985576e985cc44ece92",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "NO_JSON_OBJECT",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 58,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 149,
+      "reasoning_bytes": 436,
+      "completion_tokens": 137,
+      "message_sha256": "61befd8da68108f134d0f7d431d2224bee1bc31a19bd5a17e2dbd53776f0d9be",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "NO_JSON_OBJECT",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    }
+  ],
+  "empty_terminal_waits": 1,
+  "generated_tokens": 288632,
+  "reasoning_tokens": 265459,
+  "backend_completed_requests": 73,
+  "native_backend_count_match": true,
+  "scheduler_deltas": {
+    "completed": 73,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0
+  },
+  "core_phase_deltas": {
+    "prefill": {
+      "calls": 114,
+      "tokens": 162021,
+      "duration_ns": 142402344700,
+      "failed_calls": 0,
+      "tokens_per_second": 1137.7691873074896
+    },
+    "decode": {
+      "calls": 144524,
+      "tokens": 288632,
+      "duration_ns": 8657076447888,
+      "failed_calls": 0,
+      "tokens_per_second": 33.34058578983848
+    }
+  },
+  "phase_rates_are_free_generation_not_fixed_input_benchmark": true,
+  "bounded_nonempty_command_feedback_cycles": {
+    "schema": "lie.native-fingerprint-periods.v1",
+    "agent_turns": 73,
+    "max_period": 32,
+    "minimum_complete_cycles": 3,
+    "strongest_observed_period": null,
+    "per_period_longest": [],
+    "raw_text_exported": false,
+    "unproductive_loop_cause_proven": false,
+    "task_verdict_inferred": false,
+    "agent_or_model_modified": false
+  },
+  "semantic_loop_freedom_proven": false,
+  "medium_reference": {
+    "original_passed": false,
+    "original_reward": 0.0,
+    "original_exception": null,
+    "task_wall_seconds": 4142.358063,
+    "original_replies": 27,
+    "native_parser_rejections": 0,
+    "reasoning_tokens": 128318,
+    "high_to_medium_wall_ratio": 2.34528957763833,
+    "high_to_medium_reasoning_ratio": 2.068758864695522,
+    "same_original_task_and_verifier_source_sha256": {
+      "task.toml": "a04f4d0e9be25056d2cd79d6a018bc875b6e6fb51d429a9241f282272cc660d1",
+      "tests/test.sh": "82c7dd138ef047c84a63c2c924eef586695dff03bb80a4c6ba0ced96e9bc8cf2",
+      "tests/test_outputs.py": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c"
+    },
+    "stochastic_trajectories_differ": true,
+    "causal_kernel_or_throughput_gain_claimed": false
+  },
+  "selected_original_artifacts_joined": {
+    "q2/mailman-after.json": "b0ea218144646ce41687891bce1e1e91a3a9cac51ce5a080ef39e8296a39f844",
+    "q2/task-metrics/mailman-audit.json": "f26c443321ba77c84ca61870a013c16cfe8f336914f5b49585ccec72f22635c0",
+    "q2/mailman-before.json": "05bd8fb2b900c0cc6da03b56f3be5017b893f4732339073671005a3c8f5fb705",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-10-mailman/mailman__NXG2WjV/agent/trajectory.json": "428c3c2407114a3ad3c5c2b359456af8844ea593716a665a80c9b1729a8801dd",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-10-mailman/mailman__NXG2WjV/result.json": "b686a4932c11416fc9139518b9a596f57f60413718caff388135688d7ad559b2"
+  },
+  "passive_configuration_captures": [
+    {
+      "observed_at": "2026-11-15T12:47:51.256034+00:00",
+      "files": {
+        "1": {
+          "bytes": 11115,
+          "sha256": "3ee0cee3cd4a06e09e8d7f0b6186cc4fa44f986b9858dc4af966f8359fad8dee",
+          "two_read_hashes_equal": true
+        },
+        "2": {
+          "bytes": 1336,
+          "sha256": "aa80cc2dc384352b9843e16af4750ff695f7efe2a13b31df219f9503eff57da5",
+          "two_read_hashes_equal": true
+        }
+      },
+      "final_configuration_claimed": false
+    },
+    {
+      "observed_at": "2026-11-15T14:21:44.776532+00:00",
+      "files": {
+        "1": {
+          "bytes": 1614,
+          "sha256": "c96c7cfe7b5f6d3527641fe03d98550a0c4a6ac3b128fed1c2907f00696484e8",
+          "two_read_hashes_equal": true
+        },
+        "2": {
+          "bytes": 1452,
+          "sha256": "8c59f055222b14352536049f0f336187560d45ad0a75355ea45189f43e4fa03d",
+          "two_read_hashes_equal": true
+        }
+      },
+      "final_configuration_claimed": false
+    }
+  ],
+  "verifier_event_at": "2026-11-15T14:21:27.176379+00:00",
+  "second_configuration_report_timestamp_within_verifier_phase": true,
+  "complete_final_list_or_database_state_retained": false,
+  "global_configuration_cause_claimed": false,
+  "original_task_or_harness_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "no_container_exec_or_mutation": true,
+  "quality_fix_or_high_profile_promotion_claimed": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "current_suite_checkpoint": {
+    "completed": 10,
+    "passed": 9,
+    "failed": 1,
+    "exceptions": 1
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-high-mailman-completed-20261115-r1145/analyze.py": "24012c5b74b674b59e4209f56d84bd918432ae0130b758294946b3072656672a",
+    "evidence/mini-high-mailman-completed-20261115-r1145/coverage-result.json": "019e4cbc36f9339ab113e3dfde5097fb9b26ec8cad9e955e732e6b12c1297807",
+    "evidence/mini-high-mailman-completed-20261115-r1145/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/binding.json": "723183dfa538d822a1224d98148b31e6b8331bb20690f1a77eb5f6bf8997d517",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-mailman-completed-20261115-r1145/reader-derivation.json": "145164d331a3d7702cc23992b53d819f24d73ba8ad5aa18f4913f9a2d43cafd3",
+    "evidence/mini-high-mailman-completed-20261115-r1145/outcome-collector-derivation.json": "470d53c83f5ddb2d59952bb8d9a549416f5fe164a724b1f990bafcbdcdb5fb14",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/after.json": "b0ea218144646ce41687891bce1e1e91a3a9cac51ce5a080ef39e8296a39f844",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/audit.json": "f26c443321ba77c84ca61870a013c16cfe8f336914f5b49585ccec72f22635c0",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/before.json": "05bd8fb2b900c0cc6da03b56f3be5017b893f4732339073671005a3c8f5fb705",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/task.toml": "a04f4d0e9be25056d2cd79d6a018bc875b6e6fb51d429a9241f282272cc660d1",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/test.sh": "82c7dd138ef047c84a63c2c924eef586695dff03bb80a4c6ba0ced96e9bc8cf2",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/test_outputs.py": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/trajectory.json": "428c3c2407114a3ad3c5c2b359456af8844ea593716a665a80c9b1729a8801dd",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/trial-result.json": "b686a4932c11416fc9139518b9a596f57f60413718caff388135688d7ad559b2",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/verifier-ctrf.json": "bd0aa1445e9ff41e64f5cacbb92744e80426921d266bd0486f774ccd0c7bef2a",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/verifier-reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/mini-high-mailman-completed-20261115-r1145/20261115T142608029563Z/private-input/verifier-stdout.txt": "b0ea919303a89a3c345164cb4d78e426d60fa90b195736ab65a26643f304826d",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-10-mailman/mailman__ikZpxEQ/result.json": "0f10fb5a00f648c74908090a69e9067c9a0fd119413d3ff03db71b9676948c8f",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/tasks/mailman/task.toml": "a04f4d0e9be25056d2cd79d6a018bc875b6e6fb51d429a9241f282272cc660d1",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/tasks/mailman/tests/test.sh": "82c7dd138ef047c84a63c2c924eef586695dff03bb80a4c6ba0ced96e9bc8cf2",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/tasks/mailman/tests/test_outputs.py": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c",
+    "evidence/mini-mailman-passive-config-20261115-r1144/verifier-wait-result.json": "0b0f1c9f1b702410eb52c95cc64ef80d2e4ff913d1d6acf5d9fa50fb2faf50e1",
+    "evidence/mini-mailman-passive-config-20261115-r1144/verifier-wait-start.json": "22a64a0aff58ded03f12a4091c4a53eb100bd8de1adfeb53f8ad43e182291364",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/binding.json": "98d120354ddadf8e32f06ca8912620aded463be308a2f786a6c71e52cbf9370a",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/private-input/configuration-1-read-1.txt": "3ee0cee3cd4a06e09e8d7f0b6186cc4fa44f986b9858dc4af966f8359fad8dee",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/private-input/configuration-1-read-2.txt": "3ee0cee3cd4a06e09e8d7f0b6186cc4fa44f986b9858dc4af966f8359fad8dee",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/private-input/configuration-2-read-1.txt": "aa80cc2dc384352b9843e16af4750ff695f7efe2a13b31df219f9503eff57da5",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/private-input/configuration-2-read-2.txt": "aa80cc2dc384352b9843e16af4750ff695f7efe2a13b31df219f9503eff57da5",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/binding.json": "67bebd4c370e4e02a15a687f2793a7015f5e16b1dd196411c1e967d6e589d447",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/private-input/configuration-1-read-1.txt": "c96c7cfe7b5f6d3527641fe03d98550a0c4a6ac3b128fed1c2907f00696484e8",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/private-input/configuration-1-read-2.txt": "c96c7cfe7b5f6d3527641fe03d98550a0c4a6ac3b128fed1c2907f00696484e8",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/private-input/configuration-2-read-1.txt": "8c59f055222b14352536049f0f336187560d45ad0a75355ea45189f43e4fa03d",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T142144825241Z/private-input/configuration-2-read-2.txt": "8c59f055222b14352536049f0f336187560d45ad0a75355ea45189f43e4fa03d",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "evidence/mini-high-mailman-completed-20261115-r1145/analysis.json": "d394357c2221c91f6194c3dc7511deb210d71b7402d425853172bae92ea60bb0",
+    "evidence/mini-high-mailman-completed-20261115-r1145/compare-reference-before-spacing-fix.py": "85c103a713c2da7252d1f1f70a7e1804a799433d1e786f55f6c7e4d346c2142f",
+    "evidence/mini-high-mailman-completed-20261115-r1145/compare-reference.py": "67b96cf0a7a113fc5d3b20754f9f845472d7692d6820de7ee3dfd377d4a34981",
+    "evidence/mini-high-mailman-completed-20261115-r1145/reference-source-spacing-fix.json": "fa6aa14d76e39ddb0b334b9580cec05678c89081d1d16f792d27c094924c839a",
+    "evidence/mini-high-mailman-completed-20261115-r1145/suite-checkpoint.json": "f286da55b1ff5a10bfb78dc2cba795531637d85976a039cfd65c789121e89fd2"
+  },
+  "future_grant": false,
+  "limits": [
+    "This original task passes; its three malformed replies remain actual generation anomalies.",
+    "The high and medium trajectories differ; the wall-time ratio is not a fixed-input performance comparison.",
+    "Stable task receipts are joined now; the full active-suite closure/inventory remains pending.",
+    "The two global configuration captures do not establish list-level settings, final complete state or a causal repair.",
+    "Published Gufo is the pinned historical Q4/MTP profile, not the same weights/context or a fresh live comparison."
+  ],
+  "historical_published_gufo_reference": {
+    "model_id": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "model_profile_id": "results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results",
+    "quantization": "UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "backend": "rocm",
+    "backend_version": "10.0",
+    "inference_profile": "mtp-7",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "task": "mailman",
+    "original_passed": true,
+    "original_reward": 1.0,
+    "first_attempt_passed": true,
+    "task_wall_seconds": 3983.871,
+    "agent_steps": 64,
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-mailman.json",
+    "high_to_reference_wall_ratio": 2.438590303752305,
+    "retained_historical_snapshot_only": true,
+    "latest_website_claimed": false,
+    "model_quantization_and_context_differ": true,
+    "matched_configuration_or_causal_speed_claimed": false
+  },
+  "reference_reader_source_correction": {
+    "original_actual_exit_code": 0,
+    "original_warning": "SyntaxWarning: invalid decimal literal",
+    "retained_executed_source_path": "evidence/mini-high-mailman-completed-20261115-r1145/compare-reference-before-spacing-fix.py",
+    "retained_executed_source_sha256": "85c103a713c2da7252d1f1f70a7e1804a799433d1e786f55f6c7e4d346c2142f",
+    "corrected_source_path": "evidence/mini-high-mailman-completed-20261115-r1145/compare-reference.py",
+    "corrected_source_sha256": "67b96cf0a7a113fc5d3b20754f9f845472d7692d6820de7ee3dfd377d4a34981",
+    "parsed_AST_unchanged": true,
+    "corrected_source_compiles_with_SyntaxWarning_errors": true,
+    "corrected_reader_executed": false,
+    "data_or_GPU_or_original_task_changed": false
+  },
+  "suite_checkpoint_observed_at": "2026-11-15T14:22:16.612178+00:00"
+}

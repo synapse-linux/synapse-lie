@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "original_commit": "c05234d01",
+  "original_file": "kernels/hip/qwen_flash/vector.hip",
+  "original_file_sha256": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+  "original_body_sha256": "c1eb57444b2f742b2b1f608ff9fb15a9d3d0f7bd28d78a7a0e4c217602d5e256",
+  "shared_body_extracted_without_arithmetic_edit": true,
+  "added_constant_shape": {
+    "m": 2560,
+    "k": 6144,
+    "rows": 1,
+    "threads": 32
+  },
+  "prefetch_changed": false,
+  "reduction_source_changed": false,
+  "quantization_changed": false,
+  "GPU_used": false
+}

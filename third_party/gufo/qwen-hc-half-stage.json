@@ -1,0 +1,18 @@
+{
+ "SPDX-License-Identifier":"MIT",
+ "source_pin":"f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+ "numerical_donor":"Aristo94/GSQHalo.cpp@5fc881b114c1ea130f5df6a30a98be2f8d397de6 ggml/src/ggml-cuda/mmb.cu",
+ "parent_commit":"22dc6d769",
+ "reference":"kernels/hip/qwen_flash/hc_down_f16.hip::HcDownBk256Kernel<64,32,16,16,256,1>",
+ "candidate":"Same template <64,32,16,16,128,2>; half-sized K stage and two LDS buffers",
+ "shape":{"m":320,"k":10240,"timed_rows":2048,"weights":"F16","input":"F16","output":"F32"},
+ "arithmetic_changed":false,
+ "numerical_result":"60 complete output pairs,18 rejecting controls,216 FP64 witnesses,84 complete timing arrays pass",
+ "timing_latency_delta_percent":8.726404151114808,
+ "runtime_caller":"tools/qualification/hc-half-stage-gpu.cpp -> lie_hip_qwen_hc_down_half_stage_f16",
+ "model_integration":false,
+ "launch_verified_by_trace":false,
+ "default_enabled":false,
+ "compile_guard":"LIE_QWEN_HC_HALF_STAGE_DIAGNOSTIC=1; absent from normal device compilation",
+ "qualification_record":"docs/development/validation/q2-hc-half-stage-2026-10-21.json"
+}

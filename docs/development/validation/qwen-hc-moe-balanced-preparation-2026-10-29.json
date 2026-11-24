@@ -1,0 +1,240 @@
+{
+  "passed": true,
+  "state": "BALANCED_HC_PRODUCER_HOST_ISA_QUALIFIER_READY_GPU_PENDING",
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "hypothesis": "Within-CTA producer value ownership only;one ordered expert FMA chain per output.",
+  "target": {
+    "symbol": "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)",
+    "calls": 5888,
+    "ms": 9297.521493,
+    "complete_prefill_share_percent": 4.852660929792478,
+    "mean_us": 1579.0627535665762,
+    "selected_normal": "R509",
+    "family": "P05 HC projection and mixing",
+    "input_storage": "existing F16 routed expert activations;F32 weights/shared/residual",
+    "new_weight_requantization": false,
+    "new_precision_narrowing": false
+  },
+  "complete_phase_intake_sha256": "d4ce51a7538c054df1573fedc67c9df0357f742ee9cdf43003d43a9eb2c3566e",
+  "native_wave_values": [
+    512,
+    512,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256
+  ],
+  "candidate_wave_values": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320
+  ],
+  "logical_input_output_footprints_unchanged": true,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "later_residual_normalization_half_injection_and_barriers_unchanged": true,
+  "exact_reversible_single_stage_source_replacement": true,
+  "original_borrowed_C17_binding_and_alias_rules": true,
+  "selected_R509_producer_body_and_metadata_exact": true,
+  "all12_previous_functions_and_metadata_exact": true,
+  "resources": {
+    "parent": {
+      "packets": 2947,
+      "VGPR": 91,
+      "SGPR": 36,
+      "LDS": 20992,
+      "scratch": 0,
+      "kernarg": 112
+    },
+    "candidate": {
+      "packets": 2952,
+      "VGPR": 91,
+      "SGPR": 36,
+      "LDS": 20992,
+      "scratch": 0,
+      "kernarg": 112
+    }
+  },
+  "original_four_barriers": true,
+  "original_112byte_16argument_ABI": true,
+  "actual_CTests": 12,
+  "normal_ASan_UBSan_LSan": true,
+  "host_CTests": 8,
+  "reader_CTests": 4,
+  "map_checks_per_run": 2560,
+  "wrong_maps_rejected_per_run": 4,
+  "actual_binding_and_graph_entry_checks": true,
+  "actual_GPU_numerics_qualified": false,
+  "actual_GPU_graph_and_loaded_image_verified": false,
+  "performance_measured": false,
+  "planned_GPU": {
+    "cases": 12,
+    "full_array_pairs": 96,
+    "encoded_FP64_witnesses": 737856,
+    "changed_input_graph_replays": 3,
+    "graph_nodes": 2,
+    "actual_arguments": 32,
+    "actual_pointers": 22,
+    "complete_loaded_image_roles": 2,
+    "raw_image_count": 1,
+    "continuations": 2,
+    "warmup_pairs": 2,
+    "measured_pairs": 6,
+    "timed_complete_array_checks": 32
+  },
+  "fixture": {
+    "path": "build/q2-hc-moe-balanced-r566/gpu/lie-hc-moe-balanced-qualify",
+    "sha256": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581"
+  },
+  "object": {
+    "path": "build/q2-hc-moe-balanced-r566/candidate.o",
+    "sha256": "fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r566-hc-moe-balanced-preparation/candidate-images2/co00.hsaco",
+    "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+  },
+  "symbols": {
+    "parent": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "candidate": "_ZN3lie8qwen_hip2hc26HcMoeBalancedPrepareKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_"
+  },
+  "masked_preflight": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "hc-moe-balanced-prepare",
+    "gate_stride": 513,
+    "performance_assessed": false
+  },
+  "complete_linked_image_exact": true,
+  "source_sha256": {
+    "tools/qualification/hc-moe-balanced-map.h": "cce3b094a86b5dca16551695bfd4e18c58431a78fa5e367d74f4483d8dcf442e",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da",
+    "tools/qualification/hc-moe-balanced-probe.h": "9df9dabc4681cc06fa54eb66f853618c7024ad4b99364c5153c296cd724dddf8",
+    "tools/qualification/hc-moe-balanced-probe.hip": "0a130bb7840fc15d5ede6aadbdd020728d746e39b9acfb9f3ec0721dcc3a83d9",
+    "tools/qualification/prepare-hc-moe-balanced.py": "6279769a5f7cab73c7e92807f75f3d43aa65e72a8286ce5255230965d8906af1",
+    "tools/qualification/test-hc-moe-balanced-map.c": "8afe1d70e764533ff62d090b4a829779bb4e2ef2f13f07ad24e7b3071a548ee1",
+    "tools/qualification/hc_moe_balanced/CMakeLists.txt": "5a63b0c23bf028ead5159f13153ec4687e99094ee010c7a7d883e632053999bc",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+    "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+    "tools/qualification/hc-moe-balanced-gpu.cpp": "ceb83e6b774f9eff257b45057dbab9a4a5c0e8487a0ffcf031390e8fb21e9ef2",
+    "tools/qualification/review-hc-moe-balanced.py": "e15e0221861c1a741eda21e3ff4634cadfa019e9fc7bc6ec353f195a8eb99477",
+    "tools/qualification/test-hc-moe-balanced-review.py": "c21c708b50ab3ddc6f711319636da1f78880a02ab01eb4eee4972001d985f2e6",
+    "tools/qualification/hc_moe_balanced_gpu/CMakeLists.txt": "484173dfdc7af74c83ea65816220b2dcf1c8374a980eb9fe624bb4d8053ddaac",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f"
+  },
+  "source_composition": {
+    "passed": true,
+    "GPU_used": false,
+    "original_source": "kernels/hip/qwen_flash/hc_moe_half_body.inc",
+    "original_sha256": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "original_expert_stage_sha256": "6012a41e6ffe8c112b98cfc197dd2c45844c9ed92cf4999ebc57c08dd8cd46ad",
+    "exact_reversible_single_stage_replacement": true,
+    "later_residual_norm_half_injection_and_barriers_unchanged": true,
+    "original_expert_shared_FMA_order_per_value": true,
+    "precision_changed": false,
+    "original_C17_entry_and_16_argument_ABI_retained": true,
+    "outputs": {
+      "hc-moe-balanced-body.inc": "9cfac750706277b7af247f785c203d84796ed7e4fcf287c9801eca9a0a2d30b1",
+      "actual-balanced-entry.inc": "fce1197ca410dde05a1b863f328c7fdfdb792726dada9dfb0190953b5254e75d",
+      "actual-balanced-entry.cpp": "f43f26534765b84074be87391f4cd00d7ac857113b8e4da4cad70245f73654c2",
+      "actual-balanced-graph.cpp": "5e3872b2ef9eb39dcad605141921eab826a6cc1231ecefa590ccdcda8567ac12",
+      "hc-moe-wave-scale-graph.inc": "bec57fa20148da92452ea27ab037e9c3182d4f82e4bd6812355290208da0d70a"
+    }
+  },
+  "ISA_proof_sha256": "65d7c5b0f101190ef159ad63159b6bbcacefb5b0d07e4bd5eb35a24a459adc32",
+  "accepted_historical_host_CMake_test_append_reconciled": {
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": {
+      "original_sha256": "41474ef5c8d15f7c8493c6044345fa8068bff8795ad863eee6fa75311d56f03d",
+      "current_sha256": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4",
+      "historical_commit": "46ad5b8cb",
+      "accepted_test_only_commit": "0dda4dbc9",
+      "change": "Four appended CMake test lines only;no numerical/model source difference."
+    }
+  },
+  "first_audit_failure_preserved": true,
+  "CPU_peak_c": 85.75,
+  "CPU_limit_c": 98,
+  "GPU_visibility": "masked",
+  "max_jobs": 2,
+  "nice": 10,
+  "archived_artifacts": {
+    "candidate.o": "fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8",
+    "gpu/lie-hc-moe-balanced-qualify": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581",
+    "host/hc-moe-balanced-body.inc": "9cfac750706277b7af247f785c203d84796ed7e4fcf287c9801eca9a0a2d30b1",
+    "host/actual-balanced-entry.inc": "fce1197ca410dde05a1b863f328c7fdfdb792726dada9dfb0190953b5254e75d",
+    "host/actual-balanced-entry.cpp": "f43f26534765b84074be87391f4cd00d7ac857113b8e4da4cad70245f73654c2",
+    "host/actual-balanced-graph.cpp": "5e3872b2ef9eb39dcad605141921eab826a6cc1231ecefa590ccdcda8567ac12",
+    "host/hc-moe-wave-scale-graph.inc": "bec57fa20148da92452ea27ab037e9c3182d4f82e4bd6812355290208da0d70a",
+    "host/source-proof.json": "5789b15518517e3c7e54aaaa5b49f1dbb40b142d9bc922c26980cd599ffe4867"
+  },
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r566-hc-moe-balanced-preparation/qualified-objects-fixture.tar.zst",
+    "sha256": "2536bfdd4246e7fecb3618f5350220897f5ee5cc98028ca1e03dbbe6be02f1dd",
+    "bytes": 502087,
+    "stream_verified": true
+  },
+  "dynamic_occupancy_measured": false,
+  "achieved_bandwidth": null,
+  "measured_bandwidth_ceiling": null,
+  "normal_selected": "R509/R520",
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "logical_typed_request_budget": {
+    "scope": "Logical typed source requests per HC token row,one expert;not issued instructions or physical transactions.",
+    "native_expert_loads": {
+      "vector16": 320,
+      "vector4": 0,
+      "bytes": 5120
+    },
+    "balanced_expert_loads": {
+      "vector16": 256,
+      "vector4": 256,
+      "bytes": 5120
+    },
+    "native_shared_F32_loads": {
+      "vector16": 640,
+      "vector8": 0,
+      "bytes": 10240
+    },
+    "balanced_shared_F32_loads": {
+      "vector16": 512,
+      "vector8": 256,
+      "bytes": 10240
+    },
+    "native_shared_MoE_stores": {
+      "vector16": 640,
+      "vector8": 0,
+      "bytes": 10240
+    },
+    "balanced_shared_MoE_stores": {
+      "vector16": 512,
+      "vector8": 256,
+      "bytes": 10240
+    },
+    "extra_narrow_requests_charged": true,
+    "expected_speedup": null
+  },
+  "CPU_build_test_peak_c": 85.625,
+  "final_local_check_source_sha256": "40c13219d6fb7205a0fe54d79c57cac46b074174131f83bdd6e3abeadb32f3af"
+}

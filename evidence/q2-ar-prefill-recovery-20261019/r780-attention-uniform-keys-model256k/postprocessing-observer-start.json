@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "role": "CPU-only completion of the already admitted R780 benchmark",
+  "created_at": "2026-11-06T02:12:54.533519+00:00",
+  "tool_session": 96754,
+  "existing_GPU_driver_tool_session": 92775,
+  "existing_GPU_supervisor_pid": 273945,
+  "existing_GPU_supervisor_start_ticks": 132901109,
+  "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+  "controller_source_sha256": "48ec1c22b4ae2844ebb8cc57afd0f03cc9838a6912419bf7892cbafca964c532",
+  "start_receipt_sha256": "cbb51935c3dd26b418f5c2a3d3cd4cad70bd09e8122def7c9628270863e21df3",
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_admission": false,
+  "artifact_promotion": false,
+  "steps_only_after_successful_existing_driver": true,
+  "stop_first_failure": true,
+  "future_grant": false
+}

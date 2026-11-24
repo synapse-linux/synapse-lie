@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_vector.h"
+#include "lie/qwen_q8_fixed6144.h"
 #include <limits.h>
 static bool multiply(size_t a,size_t b,size_t *out) {
     if(b&&a>SIZE_MAX/b)return false;
@@ -110,5 +111,46 @@ bool lie_qwen_vector_register_rows_plan_make(const lie_qwen_dense_request *r,
     if(!lie_qwen_vector_native_plan_make(r->rows,r->m,r->k,false,&p))return false;
     p.route=LIE_QWEN_VECTOR_REGISTER_ROWS;p.specialization=output_rows;
     p.grid_x=r->m/output_rows;p.threads=32;
+    *out=p;return true;
+}
+
+bool lie_qwen_vector_k_cooperative_plan_make(const lie_qwen_dense_request *r,
+    lie_qwen_vector_plan *out) {
+    lie_qwen_vector_plan p;
+    if(!out||!ar_q8_input(r)||
+       !lie_qwen_vector_native_plan_make(r->rows,r->m,r->k,false,&p))return false;
+    p.route=LIE_QWEN_VECTOR_K_COOPERATIVE;p.specialization=2;p.threads=64;
+    *out=p;return true;
+}
+bool lie_qwen_vector_k_cooperative_eligible(const lie_qwen_dense_request *r,
+    bool ordinary_decode) {
+    return ordinary_decode&&ar_q8_input(r);
+}
+
+bool lie_qwen_q8_fixed6144_plan_make(const lie_qwen_dense_request *r,
+    bool ordinary_decode, lie_qwen_vector_plan *out) {
+    if(!out||!ordinary_decode||!r||r->prefill||r->rows!=1||
+       r->storage_type!=LIE_GGUF_Q8_0||r->k!=6144||r->m!=2560)return false;
+    return lie_qwen_vector_native_plan_make(r->rows,r->m,r->k,false,out);
+}
+static bool fixed6144_span(const void *pointer,size_t bytes,unsigned alignment) {
+    return pointer&&bytes&&(uintptr_t)pointer%alignment==0&&
+        (uintptr_t)pointer<=UINTPTR_MAX-bytes;
+}
+static bool fixed6144_disjoint(const void *a,size_t an,const void *b,size_t bn) {
+    return (uintptr_t)a+an<=(uintptr_t)b||(uintptr_t)b+bn<=(uintptr_t)a;
+}
+bool lie_qwen_q8_fixed6144_bind(const lie_qwen_q8_fixed6144_binding *b,
+    const lie_qwen_dense_request *r,bool ordinary_decode,lie_qwen_vector_plan *out) {
+    lie_qwen_vector_plan p;
+    if(!b||!out||!lie_qwen_q8_fixed6144_plan_make(r,ordinary_decode,&p)||
+       b->weight_bytes<(size_t)2560*192*34||b->input_bytes<192*36||
+       b->output_bytes<2560*sizeof(float)||
+       !fixed6144_span(b->weights,b->weight_bytes,2)||
+       !fixed6144_span(b->input,b->input_bytes,4)||
+       !fixed6144_span(b->output,b->output_bytes,4)||
+       !fixed6144_disjoint(b->weights,b->weight_bytes,b->input,b->input_bytes)||
+       !fixed6144_disjoint(b->weights,b->weight_bytes,b->output,b->output_bytes)||
+       !fixed6144_disjoint(b->input,b->input_bytes,b->output,b->output_bytes))return false;
     *out=p;return true;
 }

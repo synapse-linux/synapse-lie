@@ -1,0 +1,10 @@
+{
+  "compile_arguments_exact_after_source_output_dependency_coordinates": true,
+  "all_six_links_preserve_other_arguments": true,
+  "archive_member_replacements_each": 1,
+  "HC_layout_enabled": true,
+  "actual_build_executed": false,
+  "GPU_used": false,
+  "source_sha256": "509191733dac79bd7968d43ff59276d9e32b40999b03c77aa239999d9e42bccf",
+  "recipe_sha256": "39b96c2c6f4b0c4865c3cb060ab1fac13c1c0750b5ad6ba35e6bdbb82d2b5409"
+}

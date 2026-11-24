@@ -1,0 +1,354 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/core-case.py": "952e707926993abc5e583c1e51d783ba47c0c3b20508151a246db95b627a70fc",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/external-check.py": "33c8de0408b57b3f6452e4393cadb51f55c2911b18945bb5cb349cc4bedb15b7",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/freeze-plan.py": "839888dd77f404949438a1f6e42a5f5e3467bebcb09e9ce68b78d50eeedcbb48",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/prepare-method.py": "9e07ef3614a87001df351fc845c7dd98497cb7adc21a64334b43a7dfa84431f8",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/review.py": "bb2e59776ed31fb1f37307c124af134910122059a679e79884cb356c75264ad1",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py": "d0411e9f4c5964db576dc518f6a3683ea03e88d401eb6aacfbcb242e9c98ee5b",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/test-freeze.py": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/test-method.py": "2d46dc5f10b3dca48488a6f259795090bb6dfbb98f2cec9f52fdda61d44f9d7e",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/test-review.py": "86c623f3173ff931694741152d6d85884e44a3c889d788e82169dbd5c85416ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/window-runner.py": "35ecacd4de992a94c7a05e7f471909152a97804d5c534cae7f06d7aad11e26ba"
+  },
+  "array_archive_uncompressed_bytes": 0,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "60dcb1c5d79d0887dba34fb0dbe08028aa567d011126733e5b07b24655658712",
+  "case_image_files": {},
+  "case_seconds": {
+    "profile2k": 900,
+    "profile8k": 900
+  },
+  "case_specs": [
+    {
+      "depth": 2048,
+      "name": "profile2k"
+    },
+    {
+      "depth": 8192,
+      "name": "profile8k"
+    }
+  ],
+  "cases": [
+    "profile2k",
+    "profile8k"
+  ],
+  "child_plan_sha256": {},
+  "child_plans": {},
+  "comparison_contract": {
+    "depths": [
+      2048,
+      8192
+    ],
+    "first8_vs_last120": true,
+    "first_step_separate": true,
+    "kind": "diagnostic selected-build context comparison",
+    "no_speedup_claim": true
+  },
+  "cpu_limit_mc": 100000,
+  "expected_identity": {
+    "build_id": "unrecorded",
+    "cache_align_tokens": 2048,
+    "cache_budget_mode": "off",
+    "cache_capture_finish": true,
+    "cache_cold_max_tokens": 30000,
+    "cache_continued_tokens": 10000,
+    "cache_min_tokens": 512,
+    "cache_policy": "off",
+    "cache_retention_policy": "ds4-time-token-byte-utility-v1",
+    "cache_text_prefix": true,
+    "cache_trim_tokens": 32,
+    "checkpoint_codec": "byte-plane4-zstd1-v1",
+    "checkpoint_compression": true,
+    "checkpoint_policy": "ds4",
+    "checkpoint_timing": "capture and restore/replay excluded from new-suffix PP and TG; retained in job total and separate counters",
+    "cohort_kind": "independent-users",
+    "context_capacity": 262273,
+    "ctx_max": 8192,
+    "ctx_start": 2048,
+    "dense_sampling": "lie-c17-dense",
+    "diagnostics_enabled": false,
+    "eos_policy": "ignore",
+    "event": "identity",
+    "execution": "shared-reactive-core",
+    "frontier_count": 4,
+    "generation": {
+      "dry_allowed_length": 2,
+      "dry_base": 1.75,
+      "dry_multiplier": 0.0,
+      "dry_penalty_last_n": 64,
+      "dry_sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ],
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1.0,
+      "seed": -1,
+      "temperature": 0.0,
+      "top_k": 0,
+      "top_p": 1.0
+    },
+    "input_kind": "physical-tokens",
+    "live_session_cache": false,
+    "loop_detection": "report",
+    "loop_max_period": 256,
+    "loop_min_repeats": 4,
+    "loop_min_tokens": 128,
+    "measurement_contract": "core-corpus-walk-v2",
+    "mode": "ar",
+    "mtp_draft_tokens_requested": 0,
+    "mtp_model": "",
+    "output_limit": 128,
+    "ownership": "delegated",
+    "prefill_capacity": 2048,
+    "prefill_chunk": 2048,
+    "prefill_measurement": "new physical tokens after temporary core checkpoint restore or untimed prefix replay",
+    "prefix_cache_bytes": 0,
+    "progress_interval_ms": 0,
+    "provider": "gufo-embedded-f783fedb",
+    "reactive_probe": false,
+    "reasoning_budget_tokens": 0,
+    "reasoning_discard_history": false,
+    "reasoning_effort": 5,
+    "reasoning_mode": "on",
+    "repetitions": 1,
+    "rope_scaling": "yarn2",
+    "schema": "synapse-lie.core-bench.v1",
+    "scope": "core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP",
+    "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "ssd_quota_bytes": 0,
+    "ssd_staging_bytes": 0,
+    "state_format": "ds4-kvc-payload",
+    "steering": {
+      "attention": 0.0,
+      "ffn": 0.0,
+      "requested": false,
+      "schedule": [],
+      "vector_budget_bytes": 16777216
+    },
+    "step_incr": 2048,
+    "suite": "corpus-walk-core",
+    "synthetic": false,
+    "temporary_checkpoint_max_payload_bytes": 18446744073709551615,
+    "temporary_checkpoint_policy": "snapshot-auto",
+    "users": 1,
+    "vision_model": "",
+    "warmups": 0
+  },
+  "expected_image_sha256": {
+    "expected-vector.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  },
+  "external_checker_sha256": "33c8de0408b57b3f6452e4393cadb51f55c2911b18945bb5cb349cc4bedb15b7",
+  "fixed_environment": {
+    "LIE_QWEN_AR_Q8_REGISTER_ROWS": "0",
+    "LIE_QWEN_AR_Q8_ROW_WAVES": "0",
+    "LIE_QWEN_AR_Q8_SHARED_INPUT": "0",
+    "LIE_QWEN_MTP_EXACT_DOWN": "1",
+    "LIE_QWEN_MTP_GROUPED_GATE": "1",
+    "LIE_QWEN_MTP_HC_DOWN8": "1",
+    "LIE_QWEN_MTP_HC_PAIR": "1",
+    "LIE_QWEN_MTP_ROUTER_ROWS": "1",
+    "LIE_QWEN_MTP_SHARED_ROWS": "1",
+    "LIE_QWEN_MTP_TOPK_ROWS": "1",
+    "LIE_QWEN_PLE_CACHE64K": "0",
+    "LIE_QWEN_PREFILL_OUTPUT_TILE128": "0",
+    "LIE_QWEN_PREFILL_Q2_STAGE4": "0",
+    "LIE_QWEN_PREFILL_SSM_SCHEDULE": "0",
+    "LIE_QWEN_PREFILL_SSM_TILE128": "0"
+  },
+  "fixture_argv": {},
+  "fixture_names": [
+    "fixture-normal"
+  ],
+  "future_grant": false,
+  "graph_symbols": {},
+  "hypothesis": "Prior AR intake observes only one cold step. Trace128ordinary steps on exact selectedR584at2K/8K before another dominant-family variant;separate first-step/steady costs and gaps. Diagnostic,not throughput or ceiling.",
+  "image_role_purpose": {
+    "candidate": "same selected native vector module;no candidate",
+    "parent": "selected native vector module"
+  },
+  "installed_files": [
+    {
+      "path": "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0",
+      "sha256": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+    },
+    {
+      "path": "/opt/rocm/bin/rocprofv3",
+      "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+    }
+  ],
+  "label": "lie-selected-sustained-profile-20261030-r606",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    },
+    "parent": {
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/core-case.py",
+    "expected-vector.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r599-output-q8-address-model-preparation/diagnostic-complete-images/co02.hsaco",
+    "fixture-normal": "build/q2-ssm-q8-buffer-normal-r584/synapse-lie-bench-captured",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/review.py",
+    "stage-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py",
+    "tokens.json": "evidence/q2-ar-prefill-recovery-20261019/r317-original-aa8k/tokens.json"
+  },
+  "method_checks_sha256": "b354636e1bd7fd89bf19c31e2b77d1030a3ba1201d3dea0fced27c6a3350db94",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": true,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "new_encoding": false,
+    "new_kernel": false,
+    "new_precision_narrowing": false,
+    "no_algorithm_change": true
+  },
+  "operation_contract": {
+    "AR_decode_calls_per_profile": 128,
+    "C1": true,
+    "MTP": false,
+    "RAM_cache": false,
+    "SSD_cache": false,
+    "classify_every_model_kernel": true,
+    "live_cache": false,
+    "normal_R584": true,
+    "original_model": true,
+    "per_step_GDN_calls": 36,
+    "per_step_router_calls": 48,
+    "physical_depths": [
+      2048,
+      8192
+    ],
+    "prefill_chunk": 2048,
+    "profiler_overhead_invalidates_throughput": true,
+    "profiles": 2,
+    "token_divisor_from_actual_Embed": true
+  },
+  "operator_performance_planned": false,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+    "workload_passed": true
+  },
+  "preflight_identities": {
+    "fixture-normal": {
+      "build_id": "unrecorded",
+      "dense_sampling": "lie-c17-dense",
+      "engine": "gufo-embedded-f783fedb",
+      "eos_policy": "ignore",
+      "event": "identity",
+      "execution": "LIE-reactive-ready-batch",
+      "measurement_contract": "corpus-walk-v2",
+      "mode": "ar",
+      "output_limit": 128,
+      "ownership": "delegated",
+      "pp_target": 2048,
+      "prefill_capacity": 2048,
+      "prefill_chunk": 2048,
+      "program": "synapse-lie-bench",
+      "repetitions": 1,
+      "schema": "synapse-lie.bench.v1",
+      "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+      "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "suite": "corpus-walk",
+      "synthetic": false,
+      "timing_clock": "CLOCK_MONOTONIC",
+      "unsupported": "cold-file loading, allocation-exact HIP peak, MTP quality/FP64 oracle",
+      "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+      "warmups": 1
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-10-30T08:32:47.678871+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-ar-weight-address-20261030-r605/release.json",
+    "receipt_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "strong_closure_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6"
+  },
+  "previous_registry_sha256": "bca534160acd17b89ddb2e020c37ffc88ca49c4d39cd1736c2f6333c9fe50887",
+  "prior_CPU_static_preparation_sha256": "60dcb1c5d79d0887dba34fb0dbe08028aa567d011126733e5b07b24655658712",
+  "production_default_changed": false,
+  "profiler_path": "/opt/rocm/bin/rocprofv3",
+  "profiler_sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+  "quality_assessed": false,
+  "raw_array_collection": "No synthetic arrays. Retain full profiler CSV, physical input IDs, output IDs, logs and loaded images; rehash and replay the exact saved review after release.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "35ecacd4de992a94c7a05e7f471909152a97804d5c534cae7f06d7aad11e26ba",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.selected-sustained-profile.v1",
+  "source_commit": "3542662675953b5ca86a4702c87115fb6c8c766e",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/core-case.py": "952e707926993abc5e583c1e51d783ba47c0c3b20508151a246db95b627a70fc",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/review.py": "bb2e59776ed31fb1f37307c124af134910122059a679e79884cb356c75264ad1",
+    "evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py": "d0411e9f4c5964db576dc518f6a3683ea03e88d401eb6aacfbcb242e9c98ee5b"
+  },
+  "staged_sha256": {
+    "core-case.py": "952e707926993abc5e583c1e51d783ba47c0c3b20508151a246db95b627a70fc",
+    "expected-vector.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "fixture-normal": "fc39545f2b31ed47a769fb1b92b1acbf861a07707a09a65963188587c937e94f",
+    "review.py": "bb2e59776ed31fb1f37307c124af134910122059a679e79884cb356c75264ad1",
+    "stage-helpers.py": "d0411e9f4c5964db576dc518f6a3683ea03e88d401eb6aacfbcb242e9c98ee5b",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e"
+  },
+  "staged_sizes": {
+    "core-case.py": 2376,
+    "expected-vector.hsaco": 1245528,
+    "fixture-normal": 55582064,
+    "review.py": 7292,
+    "stage-helpers.py": 2979,
+    "tokens.json": 1294594
+  },
+  "vector_image": {
+    "bytes": 1245528,
+    "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  },
+  "whole_seconds": 2400
+}

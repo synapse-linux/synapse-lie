@@ -1,0 +1,37 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_subwave_entry",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-entry-r716",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DLIE_HCU_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/selected-hc_scalar_up_mix.hip.o",
+      "-DLIE_HCU_PRIVATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-imported-r716/CMakeFiles/hc_up_subwave.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-probe.hip.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-entry-r716",
+      "--parallel",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-entry-r716",
+      "--output-on-failure",
+      "-j",
+      "1",
+      "-V"
+    ],
+    "actual_exit_code": 0
+  }
+]

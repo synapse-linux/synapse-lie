@@ -1,0 +1,26 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/full-dependency-controls/MMD.o: \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/qwen_f32_stack_gpu.c \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_gpu_graphs.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/gpu_graphs.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/status.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/host_allocator.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_gpu_resources.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/gpu_resources.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_gpu_transfers.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/gpu_transfers.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_qwen_matrix.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/qwen_blas.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/matrix_runtime.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/qwen_hc.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/hip_qwen_small.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/qwen_matrix.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/gguf.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/executor.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/penalties.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/dry.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/reasoning_format.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/rope.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/dispatch.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/kernel_plan.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/gguf_string.h \
+ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/qwen_f32_stack_oracle.h

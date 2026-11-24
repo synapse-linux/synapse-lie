@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "current_source": "kernels/hip/qwen_flash/iq2_paired_owner.inc",
+  "current_route_observation": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/analysis.json",
+    "sha256": "1ef7c4f8e547af72338ec1c9eed687bbf9fa5817ab783da5693da0f31b3a81a1"
+  },
+  "stage_intake": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r663-current-phase-intake/intake.json",
+    "sha256": "03e16c995a31cdeab73b9f4b2c4dd7414d6cca7d0889989cd372403e5b360d75"
+  },
+  "observed_current_wide_ms_per_chunk2048": 129.62194225,
+  "prior_scale_source": {
+    "path": "config/q2-iq2-prefill-scale-reuse-source.json",
+    "sha256": "70bf2949b5fdcbed91df0796eb39d5a01da6db0283714bb0eafa17910e1704fe",
+    "mechanism": "Reuse the IQ2 block-scale header over four K stages; adaptation of per-superblock reuse, with unchanged weight bytes and scale-product order."
+  },
+  "prior_model_result": {
+    "path": "docs/Q2-NATIVE-SCALE-CURVE.md",
+    "sha256": "d2219566dd3ea603dcfdde9aff8959d56a17cd1cad9732c214c8c025ab2e2dc8",
+    "summary": "Historical generic scale reuse lost six of eight model depths;128K1127.232versus1157.600PP. Not promoted."
+  },
+  "current_instance_distinct": "Current128feature/eight-wave compact-prefetch owner retains rawF16headerbits;oldgeneric64feature owner cached widenedF32during fetch-side decode. Neither old timing nor its regression predicts this new instance.",
+  "unchanged_R349_paired_wave_replay_not_repeated": true,
+  "axis": "Current wide128 compact-prefetch raw F16 header lifetime only;BN64tail unchanged",
+  "source_pricing": {
+    "K": 2560,
+    "feature_rows": 128,
+    "tensors": 2,
+    "threads": 256,
+    "stages": 40,
+    "superblocks": 10,
+    "source_scale_bytes_per_CTA": {
+      "control": 40960,
+      "candidate": 10240
+    },
+    "code_bytes_per_CTA": 163840,
+    "total_source_weight_bytes_per_CTA": {
+      "control": 204800,
+      "candidate": 174080
+    },
+    "current_first2K_wide_descriptors": 7023,
+    "CTAs_per_wide_descriptor": 5,
+    "saved_scale_source_requests_bytes_first2K": 1078732800,
+    "source_requests_are_not_DRAM_transactions": true,
+    "no_new_weight_storage": true
+  },
+  "performance_assessed": false,
+  "quality_assessed": false
+}

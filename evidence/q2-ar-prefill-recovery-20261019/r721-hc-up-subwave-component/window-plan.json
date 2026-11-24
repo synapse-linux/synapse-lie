@@ -1,0 +1,312 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/collect.py": "2ec41d10071fbeb883de971bcc7c674c598e92a73ae2e495df19f8c00846213b",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/core-case.py": "782d65bcbb5ae6024168f091bea43a42f4c9ea7dfc87566b1ff1fee785aeddbd",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/external-check.py": "07dd2fed86c1bfa9a8f530af5cb8f6aba7195e182ea5d9f4ce479d76e5228dd0",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/freeze-plan.py": "5db0eb1ec1144cd8188c64c2f9b97442aadd3bd2b139959936ae2ec7a3f95e11",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/launch-window.py": "ddcae63f5286f21a79729b0f63f0581e86b335e5b7a3fd7f96061f2cef7adb53",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/lookup-sdk.py": "115e264f4794cc9fa93af45879ed3a97315d358ea02aeb6e722d6f007cc8baf5",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/prepare-method.py": "3db73f203569802174af9803ca7bb479e34fb18003f43ee2d0a5517a47438790",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/publish-result.py": "bb35a8320eb3a91a6e0b272019678d497c334374a10a528295fe1ba33bbc74e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/replay.py": "442e52727af54a22ba1a4baa198ab302f8dc3579d6a4adbce543750dee2a09d2",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/review.py": "3ff24ff22592f0c15d20f72ea59ce5701186b9964e6ac44b1a90327787a46c76",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/test-freeze.py": "820bbf0ce20dba4fe82240d43f84c19d097ac887686d27774891c9ca7f1a5a35",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/test-method.py": "7ed60c1076a0bb2b2c3ca0beb8e85ade26af50cd119dc548773c0460924fdee3",
+    "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/window-runner.py": "dca353db322547ab40445d5226d2c397f0396807bed45c16a7e8914c5826bc78"
+  },
+  "array_archive_uncompressed_bytes": 292432200,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "c9f5a7fe20d7608d696384978071300b094c930751d7c1a24809b51e85eff278",
+  "case_image_files": {
+    "numerical": {
+      "candidate": "expected-candidate.hsaco",
+      "parent": "expected-parent.hsaco"
+    }
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "4e097dcacdeadecf532a6db3ee81297b7bfae98a4542d2a6cd8f52a000f85e8c"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": [
+        [
+          "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+          "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+        ],
+        [
+          "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+          "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+        ]
+      ],
+      "loaded_images": {
+        "candidate": {
+          "bytes": 73248,
+          "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+        },
+        "parent": {
+          "bytes": 13296,
+          "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+        }
+      },
+      "model_inference": false,
+      "normal_default_changed": false,
+      "schema": "synapse-lie.hc-up-subwave-component.v1"
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 192,
+    "conditioning_graph_replays_per_arm": 128,
+    "discard_slow_samples": false,
+    "distinct_weight_banks": 16,
+    "hidden": 2560,
+    "measured_pairs": 12,
+    "minimum_gain_threshold": null,
+    "original_weight_bytes_per_bank": 6553600,
+    "predeclared_warmups": 2,
+    "rank": 320,
+    "rounds": 14,
+    "rows": 1,
+    "streams": 4,
+    "timing_scope": "GPU events over12sixteen-bank graph replays/192complete HC-up plus mix and injection calls per arm;equal128graph conditioning. Original F16 weights and F32 low/norm/injection,full destinations consumed. Copies/archive/CPU oracle/graph construction excluded. Not modelPP/TG or physical bandwidth/clock cause."
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+  },
+  "external_checker_sha256": "07dd2fed86c1bfa9a8f530af5cb8f6aba7195e182ea5d9f4ce479d76e5228dd0",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "fresh_state_checks_sha256": "4613aa6a8775624944159ce05d0cd7d8b3155a2d847f7622e17de1a9657c12a1",
+  "future_grant": false,
+  "graph_symbols": [
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ],
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ]
+  ],
+  "hypothesis": "Two16-lane groups keep separate original low/high FMA chains and the exact original32-leaf reduction order. Two outputs/wave halve blocks while VGPR44->67 may hurt;measure complete operator without changing arithmetic, original F16/F32 data or adding a model route.",
+  "image_role_purpose": {
+    "numerical": "Exact selected native and already compiled subwave modules, both normal/witness functions; no numerical recompile."
+  },
+  "installed_files": [
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    }
+  ],
+  "label": "lie-hc-up-subwave-20261105-r721",
+  "launcher_sha256": "ddcae63f5286f21a79729b0f63f0581e86b335e5b7a3fd7f96061f2cef7adb53",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 73248,
+        "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+      },
+      "parent": {
+        "bytes": 13296,
+        "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/binary-images/co01.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/binary-images/co00.hsaco",
+    "fixture-numerical": "build/hc-up-subwave-qualifier-r717/lie-hc-up-subwave-qualify",
+    "hc_up_subwave_arrays.py": "tools/qualification/hc_up_subwave_arrays.py",
+    "review-hc-up-subwave.py": "tools/qualification/review-hc-up-subwave.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/review.py"
+  },
+  "method_checks_sha256": "5f90d81bb4e237425f9f3b0429d6a3f7840eeb096775fe615821eb0f2d79e131",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "F32_outputs": true,
+    "borrowed_origins": [
+      4,
+      16,
+      128
+    ],
+    "candidate_blocks": 160,
+    "candidate_threads": 256,
+    "exact_original_ordered_FMA_and_reduction": true,
+    "explicit_ordinary_non_MTP_gate": true,
+    "hidden": 2560,
+    "native_blocks": 320,
+    "native_threads": 256,
+    "new_quantization": false,
+    "numerical_object_recompiled": false,
+    "operator": "hc-up-subwave",
+    "original_F16_weights": true,
+    "original_F32_inputs": true,
+    "rank": 320,
+    "rows": 1,
+    "streams": 4,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_rows_by_destination": [
+      99840,
+      1480,
+      215040
+    ],
+    "actual_graph_argument_values": 238,
+    "calls_per_timing_arm": 192,
+    "captured_edges": 31,
+    "captured_graphs": 3,
+    "captured_nodes": 34,
+    "conditioning_graph_replays_per_arm": 128,
+    "distinct_timing_weight_banks": 16,
+    "encoded_operand_cases": 39,
+    "full_output_pairs": 263,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 54,
+    "measured_pairs": 12,
+    "numerical_cases": 23,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 1344,
+    "timing_pairs": 14
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "independent_retirement_verified": true,
+    "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+    "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee",
+    "release_sha256": "407e1b81cf10b950881fb71c64150675ebf0c7abd05ad2b74ef4b7f7950b0f1e",
+    "strong_sha256": "3dad55a9968d9b165a9c70e8ec126203b48334099fafa41d91fd947015fe8d8a",
+    "workload_passed": true
+  },
+  "preflight_identities": {
+    "fixture-numerical": {
+      "banks": 16,
+      "hidden": 2560,
+      "model_inference": false,
+      "operator": "hc-up-subwave",
+      "rank": 320,
+      "rows": 1,
+      "streams": 4,
+      "synthetic": true,
+      "target": "gfx1151",
+      "timing_rounds": 14
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-11-05T09:23:50.185420+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-tagged-normal-model256k-20261105-r720/release.json",
+    "receipt_sha256": "407e1b81cf10b950881fb71c64150675ebf0c7abd05ad2b74ef4b7f7950b0f1e",
+    "strong_closure_sha256": "3dad55a9968d9b165a9c70e8ec126203b48334099fafa41d91fd947015fe8d8a"
+  },
+  "previous_registry_sha256": "1dc3a0aa560ebbfea6fee61f2dba35c9cdd650515285807461eab007468298ed",
+  "prior_CPU_static_preparation_sha256": "91eaa39caa23b434a51c20eaacb8aa11a9880d66e5d445c141cc3c3bdea90e65",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "reader_verification_sha256": "126bea1ddd7709fdeea45f21f5496dc753e727f57a411dabcb10d1b07190100f",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "dca353db322547ab40445d5226d2c397f0396807bed45c16a7e8914c5826bc78",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.hc-up-subwave-window.v1",
+  "source_commit": "cecf4cee820839ef218560e6be16e882a810ef39",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/audit-binary.py": "b1b4fb7602bf42dbfeae68eeb23a4047c6d1d22fe4d2decb3ee70b7fc307e4c4",
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/build.py": "10a5a12f979bb95bb80799b6999c0fefb8bb0e63d7dcad11a559378847ddf09a",
+    "tools/qualification/hc-up-subwave-binding.h": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703",
+    "tools/qualification/hc-up-subwave-entry.c": "7e41359176fcace279d520da253c4ea7ec577fd10c2f7730b653f348d137ba24",
+    "tools/qualification/hc-up-subwave-gpu.cpp": "b17193dfb9da0da4c087c464591e34096aaaee8cb6537221c0ac89e0f461c24b",
+    "tools/qualification/hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5",
+    "tools/qualification/hc_up_subwave_component/CMakeLists.txt": "5b8ad5c019508f49ce71072da8a55a9fa8e55f7e13539121e39f1d80c3e42a97",
+    "tools/qualification/review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "tools/qualification/test_hc_up_subwave_arrays.py": "59012b26340f74559ab292d5f0753bff9d23a2f81438d23128922d54c0df2f52",
+    "tools/qualification/test_hc_up_subwave_review.py": "093fb886cf8fe6f42c74465f8523a33dcf4ed056e928f3426afd6b731cb5363f"
+  },
+  "staged_sha256": {
+    "core-case.py": "782d65bcbb5ae6024168f091bea43a42f4c9ea7dfc87566b1ff1fee785aeddbd",
+    "expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "fixture-numerical": "227fa5abc5365780708af37ef3f3a74f519c6ea9b02b136dfa90ba93b3b1f400",
+    "hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5",
+    "review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "review.py": "3ff24ff22592f0c15d20f72ea59ce5701186b9964e6ac44b1a90327787a46c76"
+  },
+  "staged_sizes": {
+    "core-case.py": 1553,
+    "expected-candidate.hsaco": 73248,
+    "expected-parent.hsaco": 13296,
+    "fixture-numerical": 1372544,
+    "hc_up_subwave_arrays.py": 18235,
+    "review-hc-up-subwave.py": 2404,
+    "review.py": 2175
+  },
+  "whole_seconds": 2400
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="39"
+	timestamp="2026-10-30T22:08:32"
+	>
+	<testcase name="q2-code-model-normal" classname="q2-code-model-normal" time="0.00101874" status="run">
+		<properties/>
+		<system-out>12 admission refusals; equal residency; borrowed arguments; no retry; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-model-sanitized" classname="q2-code-model-sanitized" time="0.00484658" status="run">
+		<properties/>
+		<system-out>12 admission refusals; equal residency; borrowed arguments; no retry; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-model-recipe" classname="q2-code-model-recipe" time="39.5854" status="run">
+		<properties/>
+		<system-out>-- Private Q2 address actual provider recipe PASS; CPU only
+</system-out>
+	</testcase>
+</testsuite>

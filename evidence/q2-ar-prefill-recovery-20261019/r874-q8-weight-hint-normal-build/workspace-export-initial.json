@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "remote_access": false,
+  "actual_build": false,
+  "frozen_GPU_plan": false,
+  "files": 7183,
+  "input_bytes": 72227724,
+  "package_sha256": "34247e3c738bee47016709642f8dbdb44eb5fab002940389b00538020a17750f",
+  "manifest_sha256": "c239bb23e44d1fdbafc1e57d4d285d2013256d9a0e5d6d0a2abc72020937abc1",
+  "expected_executor_sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+  "reference_hint_image_sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+  "retained_link_inputs": 106,
+  "SDK_pins": 141,
+  "source_commit": "c5f5610bf27b5b89b11abd24f81e4771967ddae2",
+  "method_source_sha256": {
+    "build-normal.py": "a2a2ef32025161b652a3d454418d7a279be00b2a577108cfa00afcdb68951564",
+    "build-review.py": "012b83162785ea2a405412c34f6a6ba18574b1ab7fc0075db4f12e9d998b5593",
+    "prepare.py": "137f5b58fc9d10f4de825d7d8b406155be6ed2f73d9423fe24d64f907f8d8c32",
+    "provider-identity.cmake": "1d27b51aba7dfc3cd898c9dad7f7f4da9161ed96886b16dcdb33c07b8a182e39"
+  },
+  "actual_CMake_CTest": false,
+  "actual_normal_GPU_route": false,
+  "future_grant": false
+}

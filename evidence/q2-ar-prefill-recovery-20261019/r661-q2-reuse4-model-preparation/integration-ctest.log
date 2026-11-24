@@ -1,0 +1,11 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-model-contract-r661
+    Start 1: q2-reuse4-model-normal
+1/3 Test #1: q2-reuse4-model-normal ...........   Passed    0.00 sec
+    Start 2: q2-reuse4-model-sanitized
+2/3 Test #2: q2-reuse4-model-sanitized ........   Passed    0.01 sec
+    Start 3: q2-reuse4-model-recipe
+3/3 Test #3: q2-reuse4-model-recipe ...........   Passed   40.43 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  40.43 sec

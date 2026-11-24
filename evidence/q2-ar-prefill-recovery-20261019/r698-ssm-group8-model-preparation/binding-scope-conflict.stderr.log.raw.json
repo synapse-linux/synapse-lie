@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-scope-conflict.stderr.log",
+  "sha256": "0cae579d27f8f99531787d4f092d6face35c634254be1908c752381fd35ad21a",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:32 (message):\n  SSM group8 comparison conflicts with\n  LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:4 (lie_qwen_ssm_group8_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

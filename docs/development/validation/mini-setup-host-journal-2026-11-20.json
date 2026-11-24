@@ -1,0 +1,104 @@
+{
+  "method": "Journal entries from the exact admitted boot and original native agent_setup timestamps, with 60 s of context on either side. Only counts and selected message hashes are exported.",
+  "report_sha256": "76041c577d4ddf10f12ccd0bf6e3b2fdd74f88bed9b2ddb02561a58cdf084d9f",
+  "sources_sha256": {
+    "mini-recording-tools-apt-r1263-2026-11-19.json": "6e9e8f605d5704a13696518a89558806a69cd54423265e007e5e4c7ef84937e8",
+    "mini-recording-setup-r1271-2026-11-20.json": "cbae2dc51a021987d551c903f799c4b09794aacd316a4916549d9a5a015217df",
+    "read-journal.py": "00159a7079036a2f4522b048b9d2952f993171e75d4a58c53afb66f6a4de4e89",
+    "check.py": "5e8e49266b5e79ec8a781c0667b8a5d0f6ae673342e690af67bbfac2c309872a"
+  },
+  "windows": [
+    {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "task": "fix-ocaml-gc",
+      "boot_id": "d44e57ce8c7d4277bd792cd6a7ece5df",
+      "receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+      "started_at": "2026-11-19T06:31:42.945554Z",
+      "finished_at": "2026-11-19T06:33:50.010558Z",
+      "journal_records_inside": 62,
+      "journal_records_60s_before": 108,
+      "journal_records_60s_after": 126,
+      "selected_sources_inside": {
+        "kernel": 1
+      },
+      "selected_categories_inside": {
+        "firewall_udp_5355": 1
+      }
+    },
+    {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "task": "overfull-hbox",
+      "boot_id": "d44e57ce8c7d4277bd792cd6a7ece5df",
+      "receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+      "started_at": "2026-11-19T08:00:30.848378Z",
+      "finished_at": "2026-11-19T08:02:37.925544Z",
+      "journal_records_inside": 321,
+      "journal_records_60s_before": 108,
+      "journal_records_60s_after": 195,
+      "selected_sources_inside": {},
+      "selected_categories_inside": {}
+    },
+    {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "task": "extract-elf",
+      "boot_id": "d44e57ce8c7d4277bd792cd6a7ece5df",
+      "receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+      "started_at": "2026-11-19T07:52:04.733342Z",
+      "finished_at": "2026-11-19T07:52:59.111531Z",
+      "journal_records_inside": 152,
+      "journal_records_60s_before": 111,
+      "journal_records_60s_after": 30,
+      "selected_sources_inside": {
+        "kernel": 1
+      },
+      "selected_categories_inside": {
+        "firewall_udp_5355": 1
+      }
+    },
+    {
+      "scope": "halo-q2-mini-recording-setup-20261120-r1271",
+      "task": "fix-ocaml-gc",
+      "boot_id": "8986cb8872fd4f9db2cac2d60704fb9e",
+      "receipt_sha256": "42c9a2f1c98a63f3b77c2468a9f2d3528c6d8c562392d1dcf7ce11e946b86102",
+      "started_at": "2026-11-20T14:50:10.519065Z",
+      "finished_at": "2026-11-20T14:50:36.383854Z",
+      "journal_records_inside": 39,
+      "journal_records_60s_before": 80,
+      "journal_records_60s_after": 10,
+      "selected_sources_inside": {
+        "kernel": 8,
+        "wpa_supplicant": 6,
+        "NetworkManager": 14
+      },
+      "selected_categories_inside": {
+        "firewall_udp_5355": 1,
+        "physical_link_other": 22,
+        "physical_link_event": 5
+      }
+    },
+    {
+      "scope": "halo-q2-mini-recording-setup-20261120-r1271",
+      "task": "overfull-hbox",
+      "boot_id": "8986cb8872fd4f9db2cac2d60704fb9e",
+      "receipt_sha256": "e2f0c43f9b244a2330c3203785f287d183280e0991c0940b2a7c86602cf08999",
+      "started_at": "2026-11-20T15:17:35.836663Z",
+      "finished_at": "2026-11-20T15:18:05.706001Z",
+      "journal_records_inside": 46,
+      "journal_records_60s_before": 88,
+      "journal_records_60s_after": 11,
+      "selected_sources_inside": {},
+      "selected_categories_inside": {}
+    }
+  ],
+  "selected_sources": [
+    "kernel",
+    "NetworkManager",
+    "systemd-resolved",
+    "systemd-networkd",
+    "dockerd",
+    "containerd",
+    "wpa_supplicant",
+    "iwd"
+  ],
+  "limits": "The host journal gives no packet trace or APT mirror response time. A lack of host link events does not establish successful transfer by the container. Successful OCaml setup included a WLAN disconnect and reconnect."
+}

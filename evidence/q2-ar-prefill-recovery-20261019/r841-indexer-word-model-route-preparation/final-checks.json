@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "inputs": {
+    "analysis.json": "6596e0528796a91a8ad43b15f7318a5170e74ace3885a88a93ed17834b92ba77",
+    "oracle-attempt1/verification.json": "80e95fcd5294c5e8c2e10566749da730320ad0c06b8a0c9d1d11ecb7101951f2",
+    "oracle-attempt1/reference-census.json": "54d0c948716da4fa989b273854561e1e63e7bd9e13ba5fe1d9d2c691d9f35825",
+    "oracle-attempt1-thermal/result.json": "48232ad4284a868fb0317c70d7e8f097924a04e8ca1e4694f9c1c364e751ac87",
+    "oracle-attempt1-thermal/command.log": "b9ce03addae7dc6e1af1aab96f8fb6c9103367e17f39a32b1aafcb51d0a0433a",
+    "oracle-attempt1-thermal/plan.json": "7ca0bb982a78c50f5213ed5494dc1ef896b6f597d6041b8f92b43af51bdbebe4",
+    "oracle-attempt1-thermal/temperatures.jsonl": "0ed44832dc0a47c9ad7da56fdaba765b6b36b9e8291b514cfc17118b6a8bb031",
+    "run-oracle.sh": "402b3591b9a38889ac0a0df7c075f9df6e64c213b7e2c43e3e52f1337ecba416"
+  },
+  "source_sha256": {
+    "tools/qualification/indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+    "tools/qualification/test-indexer-word-model-trace.py": "686a6f882dcb836d0cf7f1c568da158e97bb3b7630ca47beb50dd665c264d269"
+  },
+  "new_model_GPU_launch_verified": false,
+  "new_GPU_work": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false
+}

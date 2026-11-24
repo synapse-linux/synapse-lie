@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "collection_transport_completed": true,
+  "all_saved_artifacts_collected": true,
+  "reason": "Frozen external checker retained the old R589 base path and correctly refused the new R591 plan SHA. The frozen file/plan are unchanged. A separate read-only checker changes only that base path and reuses every original retirement/receipt/registry/model/boot/KFD condition.",
+  "frozen_checker_sha256": "60e504bb39a341c773f5bd3c4a4ef93e73de666ba78838c49ae7882e4e0b2c8a",
+  "corrected_checker_sha256": "17642eb23ffb90b4f7144e168632c1839354eff748244f932bfa1c55e56f6f1f",
+  "GPU_work_repeated": false
+}

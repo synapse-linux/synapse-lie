@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "R874_capsule_remains_unchanged": true,
+  "R875_not_in_R874": true,
+  "reference_source_commit": "86b09321c",
+  "source_inventory_sha256": "c239bb23e44d1fdbafc1e57d4d285d2013256d9a0e5d6d0a2abc72020937abc1",
+  "observed_rows": [
+    {
+      "file": "src/core_prompt.c",
+      "frozen_R874_sha256": "774382d797d84f619889f0b390bd46a334b528cd7dcd287e20c872f19e9f6d3e",
+      "current_R875_sha256": "822957f7245457110103fc45722475cb9ed2dcfedbc4627d5558b1c2ceb33bea"
+    },
+    {
+      "file": "src/core_retire.c",
+      "frozen_R874_sha256": "e82e07253357f23576551bfe257cf1dba50d1a4724a3814a85d90f88a9de1fbc",
+      "current_R875_sha256": "4608b3b0d503e3b5937c146f90afade9f923ac1c36dc89582ada46998feaa3e9"
+    },
+    {
+      "file": "src/core_control.c",
+      "frozen_R874_sha256": "31ffd1ae107ea03720b5558178e696e291e54799194e3ef4ec306fa4022e3891",
+      "current_R875_sha256": "7ac6aa09d828e1713674f5f1d311783aa7743a544aec410ac34bf72090a5f724"
+    },
+    {
+      "file": "src/worker_internal.h",
+      "frozen_R874_sha256": "cf0ee5f941b2ffa3cddf3d4047a95a6c25369a4b9ef38c07dee7a6f1ff841fcf",
+      "current_R875_sha256": "56a6c9af15016114b75accf78d623c8d707852c6611643857827e3cea532245f"
+    },
+    {
+      "file": "include/lie/core.h",
+      "frozen_R874_sha256": "6240bf7c4175d499f7582884ea7b7c54e17312aa56b07ae5373c87963818c123",
+      "current_R875_sha256": "99ebf0ceffbdac9ebc82090263220d6024651fcf7090c29adb28ec7d39725330"
+    }
+  ],
+  "new_header_absent_from_capsule": true,
+  "remote_action": false
+}

@@ -8,8 +8,10 @@ struct lie_loop_detector {
   lie_loop_options options;
   lie_loop_report report;
   uint64_t epoch;
-  int32_t ring[LIE_TOKEN_LOOP_MAX_PERIOD];
-  uint32_t matches[LIE_TOKEN_LOOP_MAX_PERIOD];
+  struct {
+    int32_t token;
+    uint32_t matches; /* Consecutive matches for period (slot index + 1). */
+  } slots[];
 };
 void lie_loop_options_init(lie_loop_options *o) {
   if (o)
@@ -24,7 +26,7 @@ void lie_loop_report_init(lie_loop_report *r) {
 void lie_loop_info_init(lie_loop_info *i) {
   if (!i)
     return;
-  *i = (lie_loop_info){.abi_version = LIE_TOKEN_LOOP_ABI,
+  *i = (lie_loop_info){.abi_version = LIE_TOKEN_LOOP_INFO_ABI,
                        .struct_bytes = sizeof(*i)};
   lie_loop_options_init(&i->policy);
   lie_loop_report_init(&i->last);
@@ -32,10 +34,19 @@ void lie_loop_info_init(lie_loop_info *i) {
 bool lie_loop_options_valid(const lie_loop_options *o) {
   return o && o->abi_version == LIE_TOKEN_LOOP_ABI &&
          o->struct_bytes == sizeof(*o) && o->mode >= LIE_LOOP_OFF &&
-         o->mode <= LIE_LOOP_STOP && o->max_period >= 1 &&
+         o->mode <= LIE_LOOP_CLOSE_REASONING && o->max_period >= 1 &&
          o->max_period <= LIE_TOKEN_LOOP_MAX_PERIOD &&
          o->min_repetitions >= 2 && o->min_repetitions <= 65536 &&
          o->min_tokens >= 2 && o->min_tokens <= 1048576;
+}
+const char *lie_loop_mode_name(lie_loop_mode mode) {
+  switch (mode) {
+    case LIE_LOOP_OFF: return "off";
+    case LIE_LOOP_REPORT: return "report";
+    case LIE_LOOP_STOP: return "stop";
+    case LIE_LOOP_CLOSE_REASONING: return "close-reasoning";
+  }
+  return "unknown";
 }
 int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value) {
   if (!name) return 0;
@@ -44,6 +55,7 @@ int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value
     if (!strcmp(value, "off")) o->mode = LIE_LOOP_OFF;
     else if (!strcmp(value, "report")) o->mode = LIE_LOOP_REPORT;
     else if (!strcmp(value, "stop")) o->mode = LIE_LOOP_STOP;
+    else if (!strcmp(value, "close-reasoning")) o->mode = LIE_LOOP_CLOSE_REASONING;
     else return -1;
     return 1;
   }
@@ -69,7 +81,7 @@ int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value
 lie_loop_detector *lie_loop_detector_create(const lie_loop_options *o) {
   if (!lie_loop_options_valid(o))
     return NULL;
-  lie_loop_detector *d = calloc(1, sizeof(*d));
+  lie_loop_detector *d = calloc(1, sizeof(*d) + o->max_period * sizeof(d->slots[0]));
   if (d) {
     d->options = *o;
     lie_loop_report_init(&d->report);
@@ -85,23 +97,26 @@ bool lie_loop_detector_feed(lie_loop_detector *d, int32_t token,
   lie_loop_report *r = &d->report;
   const uint64_t at = r->observed_tokens++;
   const uint32_t cap = d->options.max_period;
+  const uint32_t head = (uint32_t)(at % cap);
   if (r->active) {
-    if (d->ring[(at - r->period_tokens) % cap] == token) {
+    if (d->slots[(at - r->period_tokens) % cap].token == token) {
       r->end_offset = at + 1;
       uint64_t count = (r->end_offset - r->start_offset) / r->period_tokens;
       r->repetitions = count > UINT32_MAX ? UINT32_MAX : (uint32_t)count;
-      d->ring[at % cap] = token;
+      d->slots[head].token = token;
       return false;
     }
     r->active = false;
     d->epoch = at;
-    memset(d->matches, 0, sizeof(d->matches));
+    memset(d->slots, 0, cap * sizeof(d->slots[0]));
   }
   bool hit = false;
-  for (uint32_t period = 1; period <= cap && period <= at - d->epoch;
-       ++period) {
-    uint32_t *m = &d->matches[period - 1];
-    if (d->ring[(at - period) % cap] == token) {
+  uint32_t prior = head;
+  const uint32_t periods = at - d->epoch < cap ? (uint32_t)(at - d->epoch) : cap;
+  for (uint32_t period = 1; period <= periods; ++period) {
+    prior = (prior ? prior : cap) - 1;
+    uint32_t *m = &d->slots[period - 1].matches;
+    if (d->slots[prior].token == token) {
       if (*m < UINT32_MAX)
         ++*m;
     } else
@@ -120,7 +135,7 @@ bool lie_loop_detector_feed(lie_loop_detector *d, int32_t token,
       break;
     }
   }
-  d->ring[at % cap] = token;
+  d->slots[head].token = token;
   return hit;
 }
 bool lie_loop_detector_snapshot(const lie_loop_detector *d,

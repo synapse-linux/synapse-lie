@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "normal_selection": "R718",
+  "normal_selection_sha256": "9197a38f3d3fa4da06bb374183ea73d7713db9d45ca1cd1fb265852a17bcae22",
+  "actual_measured_frontend_bound": true,
+  "all_three_frontend_artifacts_rehashed": true,
+  "frozen_R720_sources_still_exact": true,
+  "R721_failure_sources_preserved": true,
+  "strict_GPU_failure_not_relabelled": true,
+  "prepared_failure_retention_edit_not_compiled_or_GPU_tested": true,
+  "future_grant": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "lie.mtp-short-first-burst-dispatch-proof.v1",
+  "passed": true,
+  "fixture_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "production_source_or_default_changed": false,
+  "normal_candidate_tests": 3,
+  "normal_baseline_tests": 1,
+  "ASan_UBSan_default_LSan_tests": 3,
+  "observations": [
+    {
+      "build_candidate": false,
+      "diagnostic_mode": "2",
+      "first_confirmed_tokens": 1,
+      "next_executor_limit": 7
+    },
+    {
+      "build_candidate": true,
+      "diagnostic_mode": "1",
+      "first_confirmed_tokens": 1,
+      "next_executor_limit": 7
+    },
+    {
+      "build_candidate": true,
+      "diagnostic_mode": "2",
+      "first_confirmed_tokens": 1,
+      "next_executor_limit": 8
+    }
+  ],
+  "consumer_loan_held_until_next_limit_selected": true,
+  "cancel_while_second_dispatch_reserved_preserves_confirmed_token": true,
+  "quality_causality_established": false,
+  "mandatory_remaining": "A provider must correctly handle every legal clipped width. A finite two-burst window is not proof of general numerical correctness or a sufficient loop fix. Match the captured GPU history/frontier and numerical width behavior before promotion.",
+  "first_failed_compile_and_stale_CTest_retained": true,
+  "first_stale_CTest_qualifies_new_source": false,
+  "subsequent_success_uses_rebuilt_binary": true,
+  "peak_cpu_mc": 90000,
+  "source_and_evidence_sha256": {
+    "tests/fake_executor.h": "44eb180733f5c344802cff42c728a014c4d117659cf5e28a740314b310bb0c7d",
+    "tests/fake_executor.c": "06159c2864cce96a7a00e81c0b9e1b49aad3234f707c4d32f1dce7594dee5d08",
+    "tests/test_core_mtp_credit_window.c": "3bd1734dacb4f2d36341e741746d81c60fccc4a346cdb7c48c7ba8bc8f44a5a2",
+    "src/core_submit.c": "72ae93e6c469ae15a8aad63c5158b4af42418b1014ab58be012beb0d5e183f39",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-asan.json": "05a5a2304a4f9ddce3bae939f320831abc6f90dc24891018c2813c11b5585f42",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-baseline.json": "fa88097e2d4f1e68d898ce1249f9524e6b50e01db3f76afa6bc0c86dadeb1be9",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-normal-r2.json": "5c154fafad136efe92b60ae8d67f48640ed21b6111c906b5e9109f862d35b10b",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-normal.json": "907652a7992c163a7bb1d3b0d2b905698db106f5c8fd76680379b131d9d6bce4",
+    "evidence/mini-mtp-short-burst-20261112-r935/first-attempt-not-qualified.json": "9f77ec5e8e19c566de08410551b8d795ac76e569f49c56bdcaa2b7ea73f28583",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-asan-native.json": "549f126fced41ca437ec04be840c58f1e564bb90244967a64f57089116e55f4c",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-baseline.json": "24e25661d50260d59e3740a5b152bc43b1e4a50d023d5334f7089e4994c03ad9",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-normal-r2.json": "2258ca67391fde099e83908911f88a2209f2741d34913fc61e3a91c2165e05b2",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-normal.json": "6d922cfba9099b014f3c4557c0b1eadce630340e2aba32221a7ed834530ff995",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-asan.log": "4dea3798d293c0916a6069ab0b026d5988c7c793f11e32754f7d96e4e7c5bbf5",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-baseline.log": "cde32162b6c56592310fb2d4b1e6ff629ddb698990c3757716e1ee8ce5b67843",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-normal-r2.log": "bbe47cd51357a6311b42dcd3efbc2705ff4d9a784cd6229931930bccd51b6542",
+    "evidence/mini-mtp-short-burst-20261112-r935/build-normal.log": "913c22e01fd2df6424e82189b957c22c56a38086d252e5f40f10112ece6f7734",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-asan-native.log": "8fcd1306bc883457b85b9a2d9a9fd73557b6ee90d8cfa74368f554d138d61fb0",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-baseline.log": "9f88a4bcc678c010a18397133b2ae599a7b59de56271c2e9775bcc821ab59f49",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-normal-r2.log": "cef97c4d6e671d460acb9fd920a5a1e81129bd900752055a127aec95d13e9bc2",
+    "evidence/mini-mtp-short-burst-20261112-r935/test-normal.log": "248b69eac5b8131977361cd61316e57772f58a43562805e09a685d8b4fbfe278",
+    "build/mini-anomaly-lifecycle-r914/test-core-mtp-credit-window": "fc2ac6cbd263d4344c5bc19aef0b0e2f373a1669573215f2b9494a32203e6ecb",
+    "build/mini-mtp-credit-r934/test-core-mtp-credit-window": "127d4cfb769f143cd9770d7023479e057af5a3b5dd4eb141b747cf5d31d8e981",
+    "build/mini-mtp-credit-r934-asan/test-core-mtp-credit-window": "bd0e997f3c935bf231589db69c4117f50b049cc2f5e4280a8d38e81fc1b2c7ab"
+  }
+}

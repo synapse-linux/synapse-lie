@@ -1,0 +1,69 @@
+{
+  "actual_exit_code": 0,
+  "reader_sha256": "2e5c6e886727bab7871f6e36448976c9e7e0b5b1a3e7859bd851ad5f2903c6d3",
+  "read_only": true,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "restart": false,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "observed": {
+    "schema": "lie.terminal-native-trajectory-metadata-only.v1",
+    "observed_at": "2026-11-07T19:22:34.621482+00:00",
+    "task": "fix-ocaml-gc",
+    "original_runner": {
+      "pid": 1335885,
+      "group": 1329245,
+      "start_ticks": 147613507
+    },
+    "live_original_runner": {
+      "pid": 1335885,
+      "start_ticks": 147613507,
+      "group": 1329245,
+      "state": "S"
+    },
+    "runner_exit_recorded": false,
+    "serialized_snapshot_only": true,
+    "pinned_Harbor_source_verified": true,
+    "present_segment_indices": [
+      0
+    ],
+    "read_segments": [
+      {
+        "index": 0,
+        "file_bytes": 1095393,
+        "file_mtime_ns": 1794077885086121867,
+        "file_sha256": "b14babbd86435e6b8a4c09395206601872876f8913dbc3872fc79aa849f5da45",
+        "native_steps": 300,
+        "copied_context_steps_excluded": 0,
+        "new_agent_turns": 299,
+        "maximum_exact_repeat_within_segment": 275,
+        "tail_exact_repeat_within_segment": 1,
+        "last_new_agent_step": 300,
+        "last_new_agent_timestamp": "2026-11-07T18:58:05.078591+00:00",
+        "warning_turns": 0,
+        "json_prefix_warning_turns": 0,
+        "parsing_error_turns": 1,
+        "turns_with_nonempty_observations": 299,
+        "recorded_completion_token_sum": 38596,
+        "next_segment_declared": false
+      }
+    ],
+    "all_present_segments_covered": true,
+    "next_segment_pending": null,
+    "new_agent_turns": 299,
+    "warning_turns": 0,
+    "parsing_error_turns": 1,
+    "maximum_exact_repeat_within_segment": 275,
+    "scope": "Exclude copied continuation context; exact within-segment repeats only. No semantic-loop,quality,root-cause or performance verdict.",
+    "raw_trajectory_transferred": false,
+    "prompt_text_transferred": false,
+    "response_text_transferred": false,
+    "command_text_transferred": false,
+    "raw_log_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "restarted": false
+  }
+}

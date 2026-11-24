@@ -1,0 +1,118 @@
+{
+  "schema": "synapse-lie.mini-mailman-passive-attribution.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "classification": "DATED-ACTIVE-TASK-COUNTERS-NOT-FINAL-RESULT-OR-THROUGHPUT-BENCHMARK",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "original_task": "mailman",
+  "original_task_outcome_pending": true,
+  "samples": [
+    {
+      "observed_at": "2026-11-13T03:37:53.501702+00:00",
+      "runner_identity_live": true,
+      "elapsed_runner_s": 4141.570916,
+      "model_active": 1,
+      "model_queued": 0,
+      "retired_model_calls": 39,
+      "scheduler_deltas": {
+        "generated_tokens": 110188,
+        "reasoning_tokens": 97706,
+        "completed": 39,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0,
+        "forced_reasoning_tokens": 0
+      },
+      "literal_loop_episodes": 0,
+      "prefill_s": 352.798340769,
+      "decode_s": 3316.653180095,
+      "snapshot_sha256": "d09cc54a296ce20f0b336e3cc148401eb129c33459a83f742945bf0122c0094a",
+      "reader_sha256": "bae2c0ee2d313b1643a6361e9c7c598462390b7822be779f5eb76d433bf9123a",
+      "actual_exit_code": 0
+    },
+    {
+      "observed_at": "2026-11-13T03:39:35.903453+00:00",
+      "runner_identity_live": true,
+      "elapsed_runner_s": 4243.972667,
+      "model_active": 0,
+      "model_queued": 0,
+      "retired_model_calls": 41,
+      "scheduler_deltas": {
+        "generated_tokens": 112110,
+        "reasoning_tokens": 99148,
+        "completed": 41,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0,
+        "forced_reasoning_tokens": 0
+      },
+      "literal_loop_episodes": 0,
+      "prefill_s": 386.168764035,
+      "decode_s": 3372.074546397,
+      "snapshot_sha256": "88316473add043d5689e6c4274d124b2ccdf1d11c1dda122d8da2aa86b46d031",
+      "reader_sha256": "bae2c0ee2d313b1643a6361e9c7c598462390b7822be779f5eb76d433bf9123a",
+      "actual_exit_code": 0
+    }
+  ],
+  "interval": {
+    "observation_spacing_s": 102.401751,
+    "additional_retired_calls": 2,
+    "additional_generated_tokens": 1922,
+    "additional_reasoning_tokens": 1442,
+    "additional_prefill_s": 33.37042326599999,
+    "additional_decode_s": 55.421366302000024
+  },
+  "retired_metadata": {
+    "observed_at": "2026-11-13T03:39:23.984983+00:00",
+    "fully_retired_joined_replies": 40,
+    "reasoning_token_summary": {
+      "total": 99057,
+      "minimum": 1,
+      "median": 1330,
+      "maximum": 9267
+    },
+    "cached_replies": 38,
+    "live_cached_replies": 0,
+    "snapshot_sha256": "d439a30bab685ea94b6474c92956c594201d32bda55648d662ebcc447779f0ae",
+    "reader_sha256": "f7eef1ca19bdec5fa55f3ccb4a0e385441fb215933792bcd3008d5dd6d70176e",
+    "unretired_output_read": false
+  },
+  "native_observation": {
+    "observed_at": "2026-11-13T03:39:36.633076+00:00",
+    "recorded_agent_steps": 40,
+    "parser_rejections": 0,
+    "empty_rejected_finals": 0,
+    "zero_usage_steps": 0,
+    "empty_terminal_waits": 0,
+    "exact_action_list_longest_consecutive": 1,
+    "exact_observation_longest_consecutive": 1,
+    "exact_roundtrip_longest_consecutive": 1,
+    "snapshot_sha256": "919969d8466724f66f2dfd7ab5bb01b981f91458f94f3ababd6048617a2a761f"
+  },
+  "exact_phase_to_runner_wall_partition": false,
+  "core_phase_times_are_GPU_kernel_times": false,
+  "inactive_model_at_one_snapshot_proves_stopped_runner": false,
+  "semantic_loops_excluded": false,
+  "transport_wait_cause_proven": false,
+  "model_or_state_cause_proven": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "original_harness_modified": false,
+  "active_suite_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "finding": "The task demonstrably completes more model calls; core-accounted time is predominantly decode and retired replies contain substantial reasoning. No active-task transport defect is established.",
+  "limits": [
+    "Counter sampling and runner clocks are not exactly aligned; unassigned wall time is not proven GPU or HTTP wait.",
+    "This is an in-progress task observation, not a final wall duration, score or canonical benchmark.",
+    "No exact consecutive repetition is observed; semantic or nonconsecutive loops are not excluded.",
+    "The retired numerical metadata join reads no unretired output and does not prove logits/state correctness."
+  ]
+}

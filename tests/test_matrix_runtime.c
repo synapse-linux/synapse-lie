@@ -27,6 +27,11 @@ static lie_matrix_runtime_options options(harness *h){lie_matrix_runtime_options
 static void *wrong_owner(void *v){lie_matrix_runtime_info i;return (void*)(uintptr_t)lie_matrix_runtime_inspect(v,&i,NULL);}
 int main(void){
     lie_error e={0};harness h={0};lie_matrix_runtime *r=NULL;lie_matrix_runtime_options o=options(&h);
+    /* Options are mandatory at the real C17 boundary, including callers which
+     * want the default allocator and unbounded metadata budget. */
+    CHECK(lie_matrix_runtime_open(&ops,&h,NULL,&r,&e)==LIE_INVALID&&!r&&!h.allocations);
+    lie_matrix_runtime_options malformed=o;malformed.struct_bytes=0;
+    CHECK(lie_matrix_runtime_open(&ops,&h,&malformed,&r,&e)==LIE_INVALID&&!r&&!h.allocations);
     CHECK(lie_matrix_runtime_open(&ops,&h,&o,&r,&e)==LIE_OK);h.runtime=r;
     float x=1,y=0;lie_matrix_plan key={2,1,16,1,32,true};
     for(unsigned i=1;i<=1024;++i){key.n=i;CHECK(lie_matrix_runtime_execute(r,&key,&x,&x,&y,&e)==LIE_OK);CHECK(y==i);}

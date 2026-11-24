@@ -1,0 +1,4 @@
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/prepare-method.py", line 68
+    test=test.replace('.replace(\"('fixture','fixture2','fixture3')\",\"('fixture','fixture2')\")','')
+                                    ^^^^^^^
+SyntaxError: invalid syntax. Is this intended to be part of the string?

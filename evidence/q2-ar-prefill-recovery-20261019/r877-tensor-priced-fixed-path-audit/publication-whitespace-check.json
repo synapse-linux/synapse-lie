@@ -1,0 +1,11 @@
+{
+  "default_git_diff_check_actual_exit_code": 2,
+  "commit_wrapper_actual_exit_code": 1,
+  "reason": "The standard csv writer uses CRLF; Git reports CR at end of line as trailing whitespace",
+  "qualified_CSV_sha256": "d136911788a78c17018639b83be6075b475a2daf36ef9415cd20c634943e243d",
+  "qualified_CSV_bytes_preserved": true,
+  "CRLF_lines": 11,
+  "publication_check": "Command-local core.whitespace adds cr-at-eol while retaining normal whitespace checks",
+  "persistent_git_config_changed": false,
+  "numerical_analysis_changed": false
+}

@@ -1,0 +1,101 @@
+Start testing: Oct 31 15:32 CET
+----------------------------------------------------------
+1/6 Testing: q2-reuse4-map-normal
+1/6 Test: q2-reuse4-map-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/q2-reuse4-map-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-map-normal" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+reuse4_coordinates=21453200; exhaustive_partitions_and_all_tails_pass
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-map-normal" end time: Oct 31 15:32 CET
+"q2-reuse4-map-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: q2-reuse4-entry-normal
+2/6 Test: q2-reuse4-entry-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/q2-reuse4-entry-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-entry-normal" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-entry-normal" end time: Oct 31 15:32 CET
+"q2-reuse4-entry-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: q2-reuse4-map-sanitized
+3/6 Test: q2-reuse4-map-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/q2-reuse4-map-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-map-sanitized" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+reuse4_coordinates=21453200; exhaustive_partitions_and_all_tails_pass
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-map-sanitized" end time: Oct 31 15:32 CET
+"q2-reuse4-map-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/6 Testing: q2-reuse4-entry-sanitized
+4/6 Test: q2-reuse4-entry-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/q2-reuse4-entry-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-entry-sanitized" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-entry-sanitized" end time: Oct 31 15:32 CET
+"q2-reuse4-entry-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: q2-reuse4-composition
+5/6 Test: q2-reuse4-composition
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-compose.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-composition" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-composition" end time: Oct 31 15:32 CET
+"q2-reuse4-composition" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: q2-reuse4-reader
+6/6 Test: q2-reuse4-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+"q2-reuse4-reader" start time: Oct 31 15:32 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "CPU_only": true, "GPU_used": false, "new_refusals": 17, "inherited_typed_grid_refusals": 41, "inherited_full_oracle_refusals": 76, "dynamic_descriptor_orders": 3, "refusals": ["schema", "operator", "future_grant", "model_inference", "quality_assessed", "old_candidate_role", "route_routing_bindingFalse", "route_passTrue", "route_pass1", "route_case18", "route_tiles[]", "route_tiles[1, 2, 3, 4, 5, ", "changed_token_tile_0", "changed_token_tile_1", "changed_token_tile_2", "missing_route", "duplicate_route"]}
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"q2-reuse4-reader" end time: Oct 31 15:32 CET
+"q2-reuse4-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 31 15:32 CET

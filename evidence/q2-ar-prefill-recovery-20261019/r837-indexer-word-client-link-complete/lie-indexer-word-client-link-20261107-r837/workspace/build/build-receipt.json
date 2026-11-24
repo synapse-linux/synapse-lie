@@ -1,0 +1,262 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "new_numerical_compilations": 0,
+  "actual_compile_units": 22,
+  "actual_CTests": 7,
+  "compile_commands": [
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/indexer-word-gpu.cpp.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/indexer-word-gpu.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/indexer-word-gpu.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/indexer-word-gpu.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/c++ -D__HIP_PLATFORM_AMD__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -I/opt/rocm/include -O3 -DNDEBUG -std=c++20 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch-adapter.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch-adapter.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch-adapter.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch-adapter.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -I/opt/rocm/include -O3 -DNDEBUG -std=c17 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -I/opt/rocm/include -O3 -DNDEBUG -std=c17 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -I/opt/rocm/include -O3 -DNDEBUG -std=c17 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -I/opt/rocm/include -O3 -DNDEBUG -std=c17 -fno-fast-math -ffp-contract=off -o CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/lie-indexer-word-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/c++ -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/c++ -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/c++ -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-launch.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-launch-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/c++ -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/test-indexer-word-graph.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer-word-launch.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer_pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+      "command": "/usr/bin/cc -DLIE_INDEXER_WORD_HOSTS=\\\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/source-bound-hosts.inc\\\" -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/CMakeFiles/indexer-word-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/src/models/qwen_indexer.c.o"
+    }
+  ],
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "expected_image_bytes": 101728,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+      "function_bytes": 6328
+    },
+    "candidate": {
+      "expected_image_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "expected_image_bytes": 57704,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co02.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip12indexer_word21IndexerWordMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "fa94f3c6c5f8303651666ac1d7b5e531600748b35a92e946f3b161b0812d2c9f",
+      "function_bytes": 6584
+    },
+    "carry": {
+      "expected_image_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "expected_image_bytes": 200800,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN12_GLOBAL__N_128IndexerQueryFloatCarry4ScoreEPKfPK6__halfPfjPKjjjjj",
+      "function_sha256": "56f9347baaaa62fd3f2236d27edf74fa0d62b9b0155bc2f81366726787a161cf",
+      "function_bytes": 14980
+    }
+  },
+  "sentinel_linked": false,
+  "journal": [
+    {
+      "name": "configure",
+      "argv": [
+        "/usr/bin/cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/indexer_word_operator",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_INDEXER_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/native.o",
+        "-DLIE_INDEXER_SCORER_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/scorer.o",
+        "-DLIE_INDEXER_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/inputs/candidate.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-host-client",
+      "argv": [
+        "/usr/bin/cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "focused-CTest",
+      "argv": [
+        "/usr/bin/ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/focused-tests.xml"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "masked-build-info",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/client/lie-indexer-word-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "binary": {
+    "path": "build/client/lie-indexer-word-qualify",
+    "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+    "bytes": 560280,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "indexer-word-mark",
+      "arms": [
+        "selected-four-native-mark",
+        "selected-four-word-mark"
+      ],
+      "contexts": [
+        8192,
+        32768,
+        131072,
+        262144
+      ],
+      "numeric_cases": 24,
+      "queries": "F32",
+      "pooled_keys": "F16",
+      "scores": "F32",
+      "same_scorer": true,
+      "distinct_marks": true,
+      "performance_assessed": false
+    }
+  },
+  "normal_default_changed": false,
+  "future_grant": false
+}

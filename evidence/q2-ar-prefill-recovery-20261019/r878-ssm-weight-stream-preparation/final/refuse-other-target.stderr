@@ -1,0 +1,5 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-compiler-probe.cpp:7:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-loads.hpp:10:2: error: "The private SSM cache-policy comparison is restricted to gfx1151"
+   10 | #error "The private SSM cache-policy comparison is restricted to gfx1151"
+      |  ^
+1 error generated.

@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-scope-other-screen.stderr.log",
+  "sha256": "4658d853181c4f5e6744ffa9383d63ac54a8ec1f4c8a761ae059da19917a328b",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:37 (message):\n  SSM group8 comparison conflicts with output complete-tile screen\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:4 (lie_qwen_ssm_group8_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

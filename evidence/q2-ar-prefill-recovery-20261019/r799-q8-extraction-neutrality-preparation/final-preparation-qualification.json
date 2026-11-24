@@ -1,0 +1,126 @@
+{
+  "schema": "lie.q8-extraction-neutrality-preparation.v1",
+  "CPU_preparation_verified": true,
+  "actual_direct_CPU_programs_passed": 4,
+  "source_composition_control_passed": true,
+  "ELF_reader_test_methods": 7,
+  "image_contract_test_methods": 6,
+  "metadata_mutants_refused": 24,
+  "descriptor_byte_mutants_refused": 112,
+  "actual_native_control_audit": {
+    "native_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "selected_control_bytes_unchanged": true,
+    "native_function_bytes": 464,
+    "native_instruction_packets": 82,
+    "actual_descriptor_entry_mutants_refused": 8,
+    "GPU_used": false,
+    "native_object_binding": {
+      "object_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+      "object_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+      "object_bytes": 1507528
+    },
+    "actual_new_WGP_or_CU_compile": false,
+    "extraction_neutrality_verified": false
+  },
+  "original_command_metadata_mutants_refused": 15,
+  "generated_command_mutants_refused": 28,
+  "generated_control_pair_mutants_refused": 8,
+  "generated_command_not_actual_CMake": true,
+  "actual_command_gate_cli_exit_codes": [
+    0,
+    1
+  ],
+  "actual_CTest_execution": false,
+  "actual_new_HIP_compilation": false,
+  "planned_private_numerical_compilations": 2,
+  "planned_new_selected_native_compilations": 0,
+  "actual_extraction_neutrality_verified": false,
+  "actual_component_link_verified": false,
+  "actual_device_arrays_or_graphs_qualified": false,
+  "actual_loaded_images_verified": false,
+  "actual_performance_measured": false,
+  "model_selector_or_arithmetic_changed": false,
+  "first_failed_batch": {
+    "checks_path": "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls/checks.json",
+    "checks_sha256": "20410aa54a76d582ffada6888f605a05d44c8fa50154c9b145ea13ef1775622e",
+    "actual_command_exit_codes": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "cause": "Fourth CPU check was invoked without its required custody-record argument; corrected runner retained separately"
+  },
+  "final_host_checks": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls-r3/checks.json",
+    "sha256": "2913a5f44891f4c47e212ac8335e6d0a5140e8557f82446393f3dece307dcef0",
+    "thermal_result": "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/host-controls-r3-thermal/result.json",
+    "peak_C": 76.875
+  },
+  "source_sha256": {
+    "tools/qualification/amdgpu_function_isa.py": "8afb629c3595334814d98e4717941a62347376cbadeafacef3779445f67447f3",
+    "tools/qualification/test-amdgpu-function-isa.py": "458ad530dcebb7cefb195e6a9889325bcc4843911cc38aa34e88896bd3d1f36a",
+    "tools/qualification/q8-generic-cu-images.py": "15ec50debf6432d1c192f7c0dea4aa30f168e37ad4fc986b772cdf12c510b17c",
+    "tools/qualification/test-q8-generic-cu-images.py": "da0695257bef5422d6dc7d0d75cf00d21894d43247c7e419a5801ca707751698",
+    "tools/qualification/check-q8-generic-cu-compile.py": "961ddbd7642dac5a074f3a1c40995049a453ee8782f761261019083c9fe94d89",
+    "tools/qualification/test-q8-generic-cu-compile.py": "5e2e21d72e441b640207d3efc41cff571ffa09504f53e798d0eeaea9a6dbc3eb",
+    "tools/qualification/test-q8-native-vector-custody.py": "9d4b900c402b1465a48d4f362006b26cf672aa85f9de27c9aed0db6eab1fae8f",
+    "tools/qualification/q8-generic-cu-probe.hip": "7d3d6497db266686edff7f9a794a4b3088d4bea0ef3d0cc064a395c280c0c907",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt": "bdcd6c3aef103c3d57950db278e4fefc1ce5018dece2a74aa57684b4764a7c14",
+    "tools/qualification/q8_generic_cu_component/CMakeLists.txt": "07cf838d78d05e5b9520e278eaf919dbd37df3f38c7d24610d6c5dfeb3613177",
+    "tools/qualification/q8-generic-cu-native-options.cmake": "994629d02ed73dfd60e22d9b758db4b289f7a836e4d8571ff71606fbec5f8d1b",
+    "tools/qualification/q8-generic-cu-compose.py": "5638dbca26b01768759a1360c02754699212f2b72da3c97a31c0a6ea7cee0374",
+    "tools/qualification/q8-generic-cu-entry.inc": "410879e89b1b8434e26bd91acf3185e5f4edca33bfb85f1d043f410c04c8d948",
+    "tools/qualification/q8-generic-cu-probe.h": "37295615901021032e50bb08ec764230b3547198fdb210c662ef045092c6a084",
+    "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+    "kernels/hip/qwen_flash/q8_vector_body.inc": "6233f7803280f820ac56900024ef9d59af44d0b2ea14ee424278c76cf712fa66",
+    "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/run-host-checks.py": "05f872f13d04724d96a845bec8ff24d0d68156debf48504a3d132ab89bea8412"
+  },
+  "live_Mini_read_only": {
+    "status_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T111318122692Z.json",
+    "status_sha256": "fd0b4e2c83457d2cf24532fa4d6201ba8515e996fd59623dfca0457c70570f22",
+    "observed_at": "2026-11-06T11:13:18.104290+00:00",
+    "keeper": {
+      "pid": 292953,
+      "state": "S",
+      "parent": 1,
+      "group": 292953,
+      "start_ticks": 134940193
+    },
+    "server": {
+      "pid": 292958,
+      "state": "S",
+      "parent": 292957,
+      "group": 292957,
+      "start_ticks": 134940212
+    },
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "tasks_terminal": 6,
+    "tasks_passed": 4,
+    "active_task": "cobol-modernization"
+  },
+  "remaining": [
+    "Package bounded build inputs and driver",
+    "Actual pinned-compiler HIP compile of private WGP sentinel and CU candidate",
+    "Actual extraction-neutrality audit and generated native/CU link verification",
+    "Complete eager/graph arrays and loaded-image review",
+    "Matched operator timing and subsequent model qualification"
+  ],
+  "GPU_used": false,
+  "remote_stage_or_build": false,
+  "selected_control_recompiled": false,
+  "performance_gain_claimed": false,
+  "future_grant": false
+}

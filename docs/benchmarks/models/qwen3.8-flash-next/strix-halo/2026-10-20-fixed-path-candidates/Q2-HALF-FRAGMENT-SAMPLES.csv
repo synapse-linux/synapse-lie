@@ -1,0 +1,17 @@
+timing,pattern,sample,warmup,order,native_ms,candidate_ms,repeats,case,route,conditioning_calls
+True,7,0,True,AB,2.937165375,2.984143,8,8,eager_stream_sync_wall_conditioned2,2
+True,7,1,True,BA,2.94102775,2.927558125,8,9,eager_stream_sync_wall_conditioned2,2
+True,7,2,False,AB,2.9155385,2.945477625,8,10,eager_stream_sync_wall_conditioned2,2
+True,7,3,False,BA,2.9401415,2.919827,8,11,eager_stream_sync_wall_conditioned2,2
+True,7,4,False,AB,2.92241575,2.95312625,8,12,eager_stream_sync_wall_conditioned2,2
+True,7,5,False,BA,2.94152025,2.92067575,8,13,eager_stream_sync_wall_conditioned2,2
+True,7,6,False,AB,2.917653375,2.948595125,8,14,eager_stream_sync_wall_conditioned2,2
+True,7,7,False,BA,2.944766375,2.946477625,8,15,eager_stream_sync_wall_conditioned2,2
+True,8,0,True,AB,2.93050925,2.917508375,8,20,eager_stream_sync_wall_conditioned2,2
+True,8,1,True,BA,2.916416,2.933956625,8,21,eager_stream_sync_wall_conditioned2,2
+True,8,2,False,AB,2.93575675,2.909871125,8,22,eager_stream_sync_wall_conditioned2,2
+True,8,3,False,BA,2.9139735,2.93961525,8,23,eager_stream_sync_wall_conditioned2,2
+True,8,4,False,AB,2.934831625,2.913951,8,24,eager_stream_sync_wall_conditioned2,2
+True,8,5,False,BA,2.910851,2.937661625,8,25,eager_stream_sync_wall_conditioned2,2
+True,8,6,False,AB,2.92552075,2.913952125,8,26,eager_stream_sync_wall_conditioned2,2
+True,8,7,False,BA,2.91298975,2.9468115,8,27,eager_stream_sync_wall_conditioned2,2

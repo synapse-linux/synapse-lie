@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Fixed-input expert routing on the retained1585 executable
 
+Current normal products are R627,selected by
+[R628 original-model delivery](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md).
+This retained routing census remains historical;its executable and scope below
+are preserved. The new SSM layout leaves routed-expert dispatch unchanged.
+
 The .157 diagnosis recovers all512 expert counts for48 layers twice, using
 the saved `ssm-fixed-bounds` executable without rebuilding it. Both forwards
 use the original fixed2048 input, SHA256

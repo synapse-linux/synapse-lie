@@ -1,0 +1,241 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/CPU-CTest.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/CPU-CTest.log",
+      "sha256": "075f2b31b0eb16b149a5e184c228f4dec662e8d604b3b2d96cf3695457292523",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/actual-CTest-detail.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/actual-CTest-detail.log",
+      "sha256": "9edce2019077db9bfeaa5823345a352aed8d45b9109b272e7a1625e86c13726e",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-CPU.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-CPU.log",
+      "sha256": "e60e4e6e2301c9a20406c803417705c99cd0565af8bf5edb47b921c7529dd68f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-result.json",
+      "sha256": "48f8e6423f3faa13215bd3ffb63903a05f922871b1691797ed8fda1dcc117a36",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/command.log",
+      "sha256": "cfc6c7c468f3eb9acba6b7c1353f6c748822f7cc0b58835dede9ebe24ab5f92b",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/plan.json",
+      "sha256": "6c0eefd60377ae4b4fa402abfb81151f63ae3e76f81829c27ddc89f3c7666fae",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/result.json",
+      "sha256": "ed4615db1296530da593266796aab31b343e96f7fb6ddeb598af510dbfce84ff",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-thermal/temperatures.jsonl",
+      "sha256": "75348f80a9ef5917b44ddf86326449c0f6b29e5163a1f3b1ab178a4fa557388b",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build.py",
+      "sha256": "c99c3dd51a8d4cc758345996cd43eb11442b9ed27868b2c9166534b63cd142a3",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/candidate.asm",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/candidate.asm",
+      "sha256": "e9601c8f05643a4b7dc64a34138407517bc54dfe26e20f44f56f0acdbec607c3",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/commands.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/commands.json",
+      "sha256": "0af9be9d44adf8feb8f80cf05d0b5c5608886edd1863f618aac440f17282b2cd",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/compile-candidate.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/compile-candidate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/compile-control.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/compile-control.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/configure-CPU.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/configure-CPU.log",
+      "sha256": "e5ff9408df6d214e2b9389cfbc64794929bf6413bc3e2357b9a9dd028073c309",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/control.asm",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/control.asm",
+      "sha256": "9ef83021f4b1b564703fb02bbd9488e0490b951f5486a70aed1feafc3732cff7",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/intake.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/intake.json",
+      "sha256": "a5df1d6d9f7a3d17e0351c38e9db84bd3f58015d42dd3b71194e4b5394a6b793",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/native-preprocessing.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/native-preprocessing.json",
+      "sha256": "fbe8c760179e9a5569e391327d0fe1426d3e94343013ac50f4967fc50a78e5f9",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/parent-paired-owner.inc",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/parent-paired-owner.inc",
+      "sha256": "1bb74cb14eb685311b6d4679ef770e47f4547e8d64a3968d43d83d91762954d6",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/command.log",
+      "sha256": "1fa45f81c2be0a33d888467c91bd0aff20c8c0aea3cb4732d694abe2fe04ab27",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/plan.json",
+      "sha256": "40743936e319d3363d70c505505145d77fc3816bd8e215b6509072b4f081846e",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/result.json",
+      "sha256": "e8f6acecadd124f39d9eb19060d1645cd7e55ae059723eb9e2722a7ef46c201a",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publication-thermal/temperatures.jsonl",
+      "sha256": "920fe2ad11bdf9615fffb92aec0454cf6cb4f47a1f4b8d6daf40bc8e321c94c7",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publish.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/publish.py",
+      "sha256": "2509ffdac7ef7e7015df34870169d49f69f2f498411dfde6c89021afa715d034",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-combined-axis.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-combined-axis.log",
+      "sha256": "a1eea86791c4be2c4fdfc171762983f4c1ec7c9cdfd2e040091697f1a3f4f728",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-without-qualifier.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-without-qualifier.log",
+      "sha256": "f343114ffdaf69abe5f3eb43fe07cbc292ebe7860d6232d136ec1ebe1e5906ea",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-wrong-width.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/refuse-wrong-width.log",
+      "sha256": "cfa93ae71e4b3e106aa93ffc582cc13bb1bcd6aa1982d8a44031a8fb966922e8",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/selected-current.asm",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/selected-current.asm",
+      "sha256": "95b7e8bade6026ca75b8ce76fd6b1fdfa6a4507c5eb2e9719e9680714d78bf66",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/command.log",
+      "sha256": "092d1d7ce295af0b6038a0a8c3bedb5586c8a32a31bc3173594031f438a220bb",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/plan.json",
+      "sha256": "3fa20a51bdbbc64bff80a97e1098fc0994d1087eb002bf59f39dda2d63f7c6ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/result.json",
+      "sha256": "aac71b24aa366cda703e792db13fb05f2f87a44e8bed6a149443d5b4536823b6",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-corrected-thermal/temperatures.jsonl",
+      "sha256": "626d8c6475627b56fd7b233bb9df971d32fbdd7e16cf03ae8f8e137484c96248",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-reader-correction.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-reader-correction.json",
+      "sha256": "378dab81086b1ebedc5ab33694817d4ab0fcb81097914965e348d6bbfdbdb94f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/command.log",
+      "sha256": "ec1ec16b930204ca44b87ee4de5fe2e00d012c88d6bc15f465b345ae55da2e98",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/plan.json",
+      "sha256": "3fa20a51bdbbc64bff80a97e1098fc0994d1087eb002bf59f39dda2d63f7c6ee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/result.json",
+      "sha256": "4a12b763f66a72cc73a553fb1c465447878c1b6a7fc24aad4939eade6f2f9205",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification-thermal/temperatures.jsonl",
+      "sha256": "6af9a2ca855be837986f150aba95aed9eb81324367cef622114cef71a92ba61d",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verification.json",
+      "sha256": "fcea95bc89e6815a2aa5f2f37c94dd44a87f5b23c59259b282b65da29bd175b3",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verify-initial.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verify-initial.py",
+      "sha256": "76e101c686a297514f7a240c07633be4b123ee463e1b1717626a141a54c73994",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verify.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/verify.py",
+      "sha256": "b7d6d552e5fb66e178d5bab5b4e49e27f38eff25905a7f478544e16b5c5ce574",
+      "lossless_wrapper": false
+    }
+  ],
+  "source_and_log_bytes_preserved": true,
+  "no_binaries_staged": true
+}

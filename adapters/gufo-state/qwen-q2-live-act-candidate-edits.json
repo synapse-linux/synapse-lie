@@ -1,0 +1,37 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Internal, default-OFF Q2 live-fragment activation stores. Shared ordinary non-MTP prefill session semantics; native decode, MTP, batch and unsupported-shape fallback. No numerical change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_vector.h\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"lie/hip_qwen_routed.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Moe(const DeviceLayer& l, const float* x, float* out,\n           std::uint32_t n_tokens, std::string* error_msg,\n           bool last_only = false) const;",
+      "new": "  bool Moe(const DeviceLayer& l, const float* x, float* out,\n           std::uint32_t n_tokens, std::string* error_msg,\n           bool last_only = false, bool ordinary_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n                   std::uint32_t n_tokens, std::string* error_msg,\n                   bool last_only) const {",
+      "new": "bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n                   std::uint32_t n_tokens, std::string* error_msg,\n                   bool last_only, bool ordinary_prefill) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!gate_ok ||\n        !PackQ2ScaledRows",
+      "new": "    const auto compact_down = [&] {\n#if defined(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC) && LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_Q2_SCALED_HALF,\n          static_cast<std::uint32_t>(l.ffn_down_exps.type),\n          route_.tile_rows, route_.down_tiles, c.hidden_size, c.expert_ff, false};\n      static const bool live_act_enabled = [] {\n        const char* value = std::getenv(\"LIE_DIAG_Q2_LIVE_ACT\");\n        return value && std::strcmp(value, \"1\") == 0;\n      }();\n      if (live_act_enabled && lie_qwen_routed_live_act_eligible(\n                                  &request, n_tokens, ordinary_prefill)) {\n        lie_qwen_routed_bindings binding{};\n        binding.weights = l.ffn_down_exps.data;\n        binding.input = scaled;\n        binding.inverse = inverse;\n        binding.tiles = s_.routed_tiles;\n        binding.bounds = s_.routed_bounds;\n        binding.rows_in = s_.rows_slot;\n        binding.rows_out = s_.rows_slot;\n        binding.output_half = reinterpret_cast<__half*>(s_.down_e);\n        // Propagate a failed enqueue; never replay the native operator after it.\n        return lie_hip_qwen_routed_live_act(&request, &binding, stream_);\n      }\n#endif\n      return RoutedQ2ScaledHalfGemm(\n          l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n          route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n          s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n          c.hidden_size, c.expert_ff, stream_);\n    };\n    if (!gate_ok ||\n        !PackQ2ScaledRows"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "              ? RoutedQ2ScaledHalfGemm(\n                    l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n                    route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n                    s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n                    c.hidden_size, c.expert_ff, stream_)",
+      "new": "              ? compact_down()"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) {",
+      "new": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false,\n                    prefill_phase && !session.mtp_enabled_ && !speculative)) {"
+    }
+  ]
+}

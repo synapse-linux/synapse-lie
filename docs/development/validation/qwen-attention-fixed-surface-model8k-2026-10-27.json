@@ -1,0 +1,160 @@
+{
+  "schema": "synapse-lie.attention-fixed-surface-model8k-result.v1",
+  "passed": true,
+  "at": "2026-10-27T20:45:30.227324+00:00",
+  "label": "lie-attention-fixed-surface-model8k-20261027-r481",
+  "plan_sha256": "7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681",
+  "source_commit": "421094e7a18012edc93427f4d29822e0c2c1b841",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "9650b7c6b70bd1a720fc201b1f6a9f832d15b872dbdf9ed625637c405aa936e5",
+    "release_sha256": "877689c00630a5ca81a860ee84355e07c900aba0b497e328576102c9019a608e",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "074cbe1490f78e25c1164bffe446af08887e50ab04a22b0e95333c11e591f503",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1464689,
+      "archive_sha256": "0e212ae1f4e0fda75cd9d1a974880f3efce74b5d069801ff130fc6933975078a",
+      "transfer_seconds": 11.69967225601431,
+      "extraction_seconds": 0.029471065994584933,
+      "verification_seconds": 3.489569131983444,
+      "frozen_workload_changed": false
+    }
+  },
+  "points": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1689.782665949757,
+        "AR": 27.780297317509977
+      },
+      "candidate": {
+        "PP": 1694.5695126635487,
+        "AR": 27.772251319749344
+      },
+      "PP_delta_percent": 0.2832817977275859,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.028962964898004984,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1587.1700981121442,
+        "AR": 27.751332793205385
+      },
+      "candidate": {
+        "PP": 1587.7588081599215,
+        "AR": 27.747775474470224
+      },
+      "PP_delta_percent": 0.03709180562798675,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.012818550956339436,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1561.852224316154,
+        "AR": 27.79208149301656
+      },
+      "candidate": {
+        "PP": 1562.4775645378088,
+        "AR": 27.78501660067588
+      },
+      "PP_delta_percent": 0.040038373152029294,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.02542052254148608,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1557.80162397404,
+        "AR": 27.751593354480306
+      },
+      "candidate": {
+        "PP": 1560.8098998062626,
+        "AR": 27.743567556705305
+      },
+      "PP_delta_percent": 0.1931103284221969,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.028920133242393842,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "summary": {
+    "cells": 4,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1597.4185899663676,
+        "candidate_tps": 1599.5897609932529,
+        "delta_percent": 0.13591747589034586,
+        "paired_delta_percent": [
+          0.18085562486336304,
+          0.0910121112075224
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 27.76881475855496,
+        "candidate_tps": 27.762142141432392,
+        "delta_percent": -0.024029175103745803,
+        "paired_delta_percent": [
+          0.0817898893717306,
+          -0.12973840956923555
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_positive_cells": 4,
+    "PP_negative_cells": 0,
+    "PP_both_pairs_positive": 3,
+    "CPU_peak_C": 87.625,
+    "GPU_peak_C": 78.0
+  },
+  "all_samples_retained": true,
+  "actual_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "full_unprofiled_output_vectors": 24,
+  "actual_private_fixed_surface_launches_verified": true,
+  "unchanged_other_dispatch_geometry_verified": true,
+  "exact_saved_review_reproduced": true,
+  "same_binary": true,
+  "same_executable_path": false,
+  "control_binary_sha256": "11918566e2167aa7b50c9591768f7c3619305a582471e7606817a3b9129f5595",
+  "candidate_binary_sha256": "11918566e2167aa7b50c9591768f7c3619305a582471e7606817a3b9129f5595",
+  "normal_selected_build_changed": false,
+  "delivery_decision_pending": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "original_precision_gate_open": true,
+  "task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481.csv": "7e2ad0ce962751d871413f3ee1e7fb372fbf83d435d807b68e997a9e31396788",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-SAMPLES.csv": "5245366247957a31129f9624489a0698e593e645949ccc0e6a796883e53100e0",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-LAUNCHES.csv": "6938976091ff4165f093f286f8c0def86eb360e09e5cbf42796f11355e8d960b",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-PROFILES.csv": "ab19b5cf4136446c8ac43b30b8fc638bc14d1a5b95dbce181e5a59060fa4293a",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-PROFILE-DELTAS.csv": "2b963c7bd1a1b5e70aa0050d28728de4ff81437e29f7a42b22a1b42f10106a5c",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481.md": "feb27cdb2a700c0055d3697860d851e3165dc10d4d1c560b326949c5123090e8"
+  },
+  "reused_publication_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "arithmetic_changes": "Only four-cell count assertions and equal-token observation count; PP2048/TG128 arithmetic unchanged.",
+  "publisher_sha256": "77f3a795a433b94052bcf061c144098f9c0988c3c30d555e6fcc7a2fc4fe2873"
+}

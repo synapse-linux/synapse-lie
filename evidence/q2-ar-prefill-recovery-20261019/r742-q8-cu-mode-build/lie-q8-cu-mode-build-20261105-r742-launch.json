@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "28d205f86d94b18052507921e293caa94a7100bc772740be3e74706decaacce4",
+  "runner_source_sha256": "1f943bed5ed91603273e7e84d8237bf19a9b40314cc980b5dd57f61d3dfb4fce",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r742-q8-cu-mode-build/lie-q8-cu-mode-build-20261105-r742-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

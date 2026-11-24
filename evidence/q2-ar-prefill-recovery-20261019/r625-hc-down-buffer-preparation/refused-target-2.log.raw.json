@@ -1,0 +1,8 @@
+{
+  "schema": "lie.raw-artifact.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-2.log",
+  "sha256": "fc8a36b1cd6aeb23fefe3edeebf001cd3463b23a8081cfefbd48c2d5e00df800",
+  "bytes": 146,
+  "encoding": "base64",
+  "base64": "LS0gQ29uZmlndXJpbmcgaW5jb21wbGV0ZSwgZXJyb3JzIG9jY3VycmVkIQpDTWFrZSBFcnJvciBhdCBDTWFrZUxpc3RzLnR4dDo0IChtZXNzYWdlKToKICBQcml2YXRlIEhDLWRvd24gb3BlcmFuZCBxdWFsaWZpY2F0aW9uIHJlcXVpcmVzIGdmeDExNTEKCgo="
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/build-ssm.py", line 66, in <module>
+    audit=m.audit(W/'native.o',W/'candidate.o',contract,W/'numerical-images',
+        '/opt/rocm/llvm/bin/llvm-readelf','/opt/rocm/llvm/bin/llvm-objdump')
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/tools/qualification/ssm-stage32-audit.py", line 81, in audit
+    assert sum(wmma.values()) == ((64 if arm=='native' else 32) if role=='projection' else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

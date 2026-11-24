@@ -1,0 +1,603 @@
+{
+  "schema": "synapse-lie.dense-geometry-experiment.v1",
+  "SPDX-License-Identifier": "MIT",
+  "audit_date": "2026-10-21",
+  "parent_commit": "22dc6d769",
+  "hypothesis": {
+    "axis": "compile-time fixed K for selected depth10 singleton Q8 AR",
+    "parent_commit": "22dc6d769",
+    "target": "gfx1151",
+    "reference": "vector.hip::mul_mat_vec_q8_ahead<10>",
+    "candidate": "vector.hip::mul_mat_vec_q8_fixed_k",
+    "shared_body": "q8_ahead_body.inc",
+    "shape_envelope": {
+      "K": 2560,
+      "M": [
+        16384,
+        13312
+      ],
+      "rows": 1,
+      "prefill": false
+    },
+    "hypothesis": "Constant K removes the dynamic outer bound, address multiplication and loop bookkeeping while preserving ten per-lane ordered products and the native butterfly reduction.",
+    "historical_stage": {
+      "trace": "r78-planar-decode-profile",
+      "dense_Q8_decode_ms": 1796.729,
+      "selected_ahead_ms": 1140.528,
+      "dense_Q8_share_percent": 42.5,
+      "current_build_measurement": false
+    },
+    "original_Q8_0_weight_bytes": {
+      "M16384_K2560": 44564480,
+      "M13312_K2560": 36208640
+    },
+    "input_Q8_1_bytes": 2880,
+    "arithmetic_or_storage_change": false,
+    "production_default_change": false,
+    "byte_reduction_expected": 0,
+    "machine_bandwidth_ceiling_measured": false,
+    "required": [
+      "exact existing device functions",
+      "ISA invariants and register/spill audit",
+      "full fixed operand arrays and FP64 witnesses",
+      "corrupt output rejection",
+      "graph replay changed inputs",
+      "balanced component timings before model integration"
+    ]
+  },
+  "source_sha256": {
+    "include/lie/hip_qwen_vector.h": "e5506225661624151fc55688b2c2b0b173f5f444187069ded11762fe7c494571",
+    "kernels/hip/qwen_flash/vector.hip": "8c2bb129b40359bc4f6a0acda346fc831411c4053415cdbd90c96e096dc12745",
+    "kernels/hip/qwen_flash/q8_ahead_body.inc": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad",
+    "src/models/qwen_vector.c": "4c824ccce1540be74b6ea1aa709693859ebfb7f716bdf530c777941aa37340f8",
+    "include/lie/qwen_vector.h": "1b75c478b9f48358955da575e69aa3bac204f27a145976d60a7439997c60cd0f",
+    "tools/qualification/q8-fixed-k-gpu.cpp": "ddebc8e1514cd0104fee8b3d120edea5c6b1d4c5c4cc3eabc7463471028a3b94",
+    "tools/qualification/q8_fixed_k/CMakeLists.txt": "35a37b4c1cbc7d01b22258fbc206f748835f6fcb8996ef63f65b08b5cb8a06af",
+    "tools/qualification/review-q8-fixed-k.py": "4870118557e3093f7f16b71d80d3a59d3cfa0da4574498300977e2e5ee813ad0"
+  },
+  "compile_receipt": {
+    "argv": [
+      "/opt/rocm/lib/llvm/bin/clang++",
+      "-DLIE_QWEN_Q8_FIXED_K_DIAGNOSTIC=1",
+      "-DENGINE_ENABLE_HIP=1",
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_QWEN_Q2_FORMATS=1",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_VISION_WEIGHT_DECODE=1",
+      "-DQFN_ROCM_BUILD=1",
+      "-DUSE_PROF_API=1",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-q2-planar-decode-r77b",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-isystem",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-q2-planar-decode-r77b/src/models/qwen38_flash_next/kernels/rocm/mmq",
+      "-include",
+      "chrono",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-O3",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-Wno-unused-command-line-argument",
+      "-DWITH_GZFILEOP",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-fixed-k-object-r108/vector.hip.o",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-r77b",
+    "actual_exit_code": 0,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/vector.hip": "8c2bb129b40359bc4f6a0acda346fc831411c4053415cdbd90c96e096dc12745",
+      "kernels/hip/qwen_flash/q8_ahead_body.inc": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad"
+    },
+    "original_archive_unchanged": true,
+    "parent_member_sha256": "12000fe9689a29bef821f43b9f87edbc346c95b9fd8a93d512212c9f40a8f051"
+  },
+  "resources": {
+    "parent": {
+      "symbol": "_ZN3lie8qwen_hip6vectorL20mul_mat_vec_q8_aheadILi10EEEvPKvPKNS_11hip_formats10block_q8_1EPfj",
+      "instructions": 188,
+      "VGPR": 68,
+      "SGPR": 14,
+      "LDS_bytes": 0,
+      "scratch_bytes": 0,
+      "vgpr_spills": 0,
+      "sgpr_spills": 0,
+      "kernarg_bytes": 28
+    },
+    "fixed_k": {
+      "symbol": "_ZN3lie8qwen_hip6vectorL22mul_mat_vec_q8_fixed_kEPKvPKNS_11hip_formats10block_q8_1EPf",
+      "instructions": 187,
+      "VGPR": 59,
+      "SGPR": 12,
+      "LDS_bytes": 0,
+      "scratch_bytes": 0,
+      "vgpr_spills": 0,
+      "sgpr_spills": 0,
+      "kernarg_bytes": 24
+    }
+  },
+  "diagnostic_parent_functions_unchanged": {
+    "passed": true,
+    "parent_functions": 95,
+    "identical_parent_functions": 95,
+    "new_functions": [
+      "_ZN3lie8qwen_hip6vectorL22mul_mat_vec_q8_fixed_kEPKvPKNS_11hip_formats10block_q8_1EPf"
+    ]
+  },
+  "production_module": {
+    "passed": true,
+    "parent_functions": 95,
+    "identical_parent_functions": 95,
+    "new_functions": []
+  },
+  "diagnostic_compile_guard": "LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC=1",
+  "loaded_fixture_sha256": "ab6bd13d78f52d62af9add7b40adf7887a853c5f675a7d0bea701f4661570112",
+  "diagnostic_device_object_sha256": "54feb8c6c135990ecfce507a9d43356f287ba2cc96a5e558d46f07085721c804",
+  "diagnostic_code_object_sha256": "f621779388aacdfd162e1cbbad12eb10733e0cf593ce86be4a2c13d3f3c51771",
+  "synthetic_plan_sha256": "8514ece87bce8ff77689e0eb3bef9e6d7db8fb0090fffb9b7e9ea45816baf1a2",
+  "synthetic_review": {
+    "passed": true,
+    "plan_sha256": "8514ece87bce8ff77689e0eb3bef9e6d7db8fb0090fffb9b7e9ea45816baf1a2",
+    "exact_bits": true,
+    "full_array_pairs": 103,
+    "encoded_operand_cases": 19,
+    "negative_controls": 19,
+    "fp64_witnesses": 76,
+    "fp64_max_abs": 0.47426700592041016,
+    "timed_complete_arrays": 168,
+    "compared_parent_bytes": 6763392,
+    "guards": true,
+    "timing": {
+      "16384": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "m": 16384,
+            "warmup": true,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.2495003,
+            "fixed_k_ms": 19.2223015
+          },
+          {
+            "timing_round": 1,
+            "m": 16384,
+            "warmup": true,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0773792,
+            "fixed_k_ms": 19.1693039
+          },
+          {
+            "timing_round": 2,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0861397,
+            "fixed_k_ms": 19.1666565
+          },
+          {
+            "timing_round": 3,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0800591,
+            "fixed_k_ms": 19.1964569
+          },
+          {
+            "timing_round": 4,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.1005402,
+            "fixed_k_ms": 19.1443367
+          },
+          {
+            "timing_round": 5,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.1000195,
+            "fixed_k_ms": 19.1890163
+          },
+          {
+            "timing_round": 6,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0895386,
+            "fixed_k_ms": 19.1645374
+          },
+          {
+            "timing_round": 7,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0865002,
+            "fixed_k_ms": 19.1934566
+          },
+          {
+            "timing_round": 8,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0760193,
+            "fixed_k_ms": 19.1671772
+          },
+          {
+            "timing_round": 9,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0893002,
+            "fixed_k_ms": 19.2041359
+          },
+          {
+            "timing_round": 10,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0973797,
+            "fixed_k_ms": 19.1426563
+          },
+          {
+            "timing_round": 11,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0792198,
+            "fixed_k_ms": 19.1870975
+          },
+          {
+            "timing_round": 12,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0998974,
+            "fixed_k_ms": 19.1574574
+          },
+          {
+            "timing_round": 13,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0873795,
+            "fixed_k_ms": 19.1911755
+          }
+        ],
+        "parent_ms_per_call": 0.19884721631944446,
+        "fixed_k_ms_per_call": 0.19974319461805556,
+        "latency_delta_percent": 0.4505862919256254,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "model_throughput_claim": false
+      },
+      "13312": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "m": 13312,
+            "warmup": true,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.8730593,
+            "fixed_k_ms": 15.8248606
+          },
+          {
+            "timing_round": 1,
+            "m": 13312,
+            "warmup": true,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7132597,
+            "fixed_k_ms": 15.7549019
+          },
+          {
+            "timing_round": 2,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7189407,
+            "fixed_k_ms": 15.7546997
+          },
+          {
+            "timing_round": 3,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7201004,
+            "fixed_k_ms": 15.7573013
+          },
+          {
+            "timing_round": 4,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7291012,
+            "fixed_k_ms": 15.7495003
+          },
+          {
+            "timing_round": 5,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7139797,
+            "fixed_k_ms": 15.7522602
+          },
+          {
+            "timing_round": 6,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7103415,
+            "fixed_k_ms": 15.7618999
+          },
+          {
+            "timing_round": 7,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7167797,
+            "fixed_k_ms": 15.7576199
+          },
+          {
+            "timing_round": 8,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7140207,
+            "fixed_k_ms": 15.7526197
+          },
+          {
+            "timing_round": 9,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7120609,
+            "fixed_k_ms": 15.748579
+          },
+          {
+            "timing_round": 10,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.825099,
+            "fixed_k_ms": 15.7489796
+          },
+          {
+            "timing_round": 11,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.713541,
+            "fixed_k_ms": 15.7508593
+          },
+          {
+            "timing_round": 12,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7129412,
+            "fixed_k_ms": 15.7545013
+          },
+          {
+            "timing_round": 13,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7319803,
+            "fixed_k_ms": 15.7440205
+          }
+        ],
+        "parent_ms_per_call": 0.16381847769097224,
+        "fixed_k_ms_per_call": 0.16409100755208333,
+        "latency_delta_percent": 0.1663608800132943,
+        "improving_pairs": 1,
+        "measured_pairs": 12,
+        "model_throughput_claim": false
+      }
+    },
+    "model_inference": false,
+    "quality_assessed": false
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 20,
+    "local_artifact_hashes_verified": 19,
+    "remote_only_artifact_hashes_verified": 1,
+    "all_raw_arrays_collected_locally": false,
+    "raw_arrays_retained_remote": true,
+    "remote_complete_array_cpu_replay": true,
+    "strong_sha256": "8aefb40cbf71cd7032b8001ad17403a5a9181d2ccd59e5669079d133b3b33346",
+    "release_sha256": "cd277b47710cf7e19fe08fe94a057cae34839d548ccfa82da5bf68ee9e3c2455",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "raw_archive": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-fixed-k-20261021-r109/arrays.bin.gz",
+    "bytes": 719534664,
+    "sha256": "beb6a700acb9e3b8c9631d9e810d20c3dd806fdcefea94230f294f63c0da4812",
+    "collected_locally": false,
+    "complete_independent_CPU_replay_after_release": true
+  },
+  "performance_scope": "complete synthetic API/event timing at fixed operands, not model PP/TG",
+  "model_inference": false,
+  "model_selected": false,
+  "candidate_launch_verified_by_trace": false,
+  "dedicated_candidate_trace_run": false,
+  "decision": "retain negative; excluded from normal production compilation",
+  "default_enabled": false,
+  "extra_model_allocations": 0,
+  "dtype_or_arithmetic_change": false,
+  "delivery_r113": {
+    "build": {
+      "passed": true,
+      "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-native-geometry-controls-r113/synapse-lie-bench",
+      "binary_sha256": "bed9410e79af3192af61577cc33c7a4d6258d6c8017d1bb9da6e99aef55d89a7",
+      "source_sha256": {
+        "kernels/hip/qwen_flash/vector.hip": "8c2bb129b40359bc4f6a0acda346fc831411c4053415cdbd90c96e096dc12745",
+        "kernels/hip/qwen_flash/q8_ahead_body.inc": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad",
+        "kernels/hip/qwen_flash/hc_down_f16.hip": "714b68a64f48f4904fb1addd72e3a75bd38fbce0a65fae59b321237279b46f57",
+        "include/lie/hip_qwen_vector.h": "e5506225661624151fc55688b2c2b0b173f5f444187069ded11762fe7c494571",
+        "include/lie/hip_qwen_matrix.h": "45bc8dfd5a0467d83fa77d09b0b27cb20cb3eb69e47d6ae0467854dc7d5c9329",
+        "cmake/qwen-matrix.cmake": "1d5849b5b461905a7d4f06d89dc49ee3230ca6016ee85e1da8bfc688aba2435c",
+        "tools/core-bench.c": "39b61f63b1a28a078fab4e6618a5e72f8157d1320de2141b9dcac7752208eb44"
+      },
+      "original_inputs_unchanged": true,
+      "parent_binary_sha256": "c7ee1b9cd1bd5bfd787edfc3173e57397aa37b59957363eea8ec199555d207ef",
+      "production_has_Q8_fixed_k_kernel": false,
+      "production_has_HC_half_stage_kernel": false,
+      "HC_qualified_AR_default_retained": true,
+      "GDN_default_window": 4,
+      "existing_numerical_functions_identical": 96,
+      "model_allocations_added": 0,
+      "benchmark_source_changed": false,
+      "core_archive_identical_to_parent": true
+    },
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 40,
+      "strong_sha256": "8017fbf7fb62ca9b136ab2eb0df2645a5345b1064c8deca5d22c1fd8dd027c0c",
+      "release_sha256": "56e90c183d1dba480c83163baa12ee161ecfc8cc54b0b7c877779383300900cb",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "review": {
+      "passed": true,
+      "plan_sha256": "3c2ae2b9c69c30b226be2ba500843a0e034b052445e5087810865c5458ee9301",
+      "quality_assessed": false,
+      "scope": "native delivery after excluded Q8 fixed-K and HC half-stage negatives; qualified HC retained, GDN4 and no MTP change",
+      "default_hc_fusion_verified": true,
+      "default_gdn_window4_verified": true,
+      "trace_counts": {
+        "HcCombineNextInjectKernel": 192,
+        "HcCombineF32HalfKernel<true>": 0,
+        "HcMixEpilogueVec4Kernel<float, false>": 8,
+        "GdnRowSplitKernel<4>": 144,
+        "GdnRowSplitKernel<8>": 0,
+        "DenseF16SsmPlanarKernel": 0,
+        "mul_mat_vec_q8_fixed_k": 0,
+        "HcDownBk256Kernel<64, 32, 16, 16, 128, 2>": 0
+      },
+      "same_input_output_ids_equal": true,
+      "runs": [
+        {
+          "case": "reference8k",
+          "measurements": [
+            {
+              "context": 2048,
+              "pp_tps": 1630.3552403163924,
+              "tg_tps": 28.07265892699995
+            },
+            {
+              "context": 4096,
+              "pp_tps": 1546.0459810622292,
+              "tg_tps": 28.075788435186656
+            },
+            {
+              "context": 6144,
+              "pp_tps": 1517.6584720895078,
+              "tg_tps": 28.072753607043712
+            },
+            {
+              "context": 8192,
+              "pp_tps": 1496.179808405482,
+              "tg_tps": 28.06379758979674
+            }
+          ]
+        },
+        {
+          "case": "selected8k",
+          "measurements": [
+            {
+              "context": 2048,
+              "pp_tps": 1638.1795259361377,
+              "tg_tps": 28.072275681907755
+            },
+            {
+              "context": 4096,
+              "pp_tps": 1542.6703887466558,
+              "tg_tps": 28.060456047361956
+            },
+            {
+              "context": 6144,
+              "pp_tps": 1515.1950671451443,
+              "tg_tps": 28.080520351558075
+            },
+            {
+              "context": 8192,
+              "pp_tps": 1495.9468077252957,
+              "tg_tps": 28.067199072167163
+            }
+          ]
+        }
+      ],
+      "benchmark_source_modified": false,
+      "final_default_has_no_optin_environment": true
+    },
+    "repetitions_per_product": 1,
+    "new_performance_gain_claim": false
+  },
+  "overall_optimization_goal_complete": false,
+  "remaining": "Larger fixed-path projection/fusion/readiness and ordinary AR optimization; MTP prefill remains paused.",
+  "cpu_contracts": {
+    "normal": {
+      "passed": 1,
+      "test": "qwen-q8-vector-policy",
+      "sha256": "e792ed5d29c264d1e7dd2eb756fc260b66c90c69b87dcfb8464f14d434330ba5"
+    },
+    "asan_ubsan": {
+      "passed": 1,
+      "test": "qwen-q8-vector-policy",
+      "sha256": "941481af6b01794323890edaf896894ce8598a38aced258b575f2b6943e36a57"
+    }
+  },
+  "initial_CTest_filter": {
+    "tests": 0,
+    "not_qualification": true,
+    "retained_at": "evidence/q2-ar-prefill-recovery-20261019/r108-q8-fixed-k/ctest.xml",
+    "corrected_filter": "^qwen-q8-vector-policy$",
+    "no_tests_error_enabled_after_correction": true
+  }
+}

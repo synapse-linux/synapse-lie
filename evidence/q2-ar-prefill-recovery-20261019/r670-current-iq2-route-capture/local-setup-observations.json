@@ -1,0 +1,20 @@
+{
+  "scope": "local CPU-only setup diagnostics, not GPU/model execution",
+  "GPU_used": false,
+  "records": [
+    {
+      "command": "GPU-masked manual --build-info using diagnostic case environment before its image directory existed",
+      "actual_exit_code": 1,
+      "stderr": "Loaded-image qualification failed: Cannot read expected code image",
+      "identity_stdout_path": "evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/masked-case-identity.json",
+      "action": "Removed diagnostic loaded-image environment for masked preflight;the actual unchanged frozen keeper already clears it"
+    },
+    {
+      "command": "first test-method.py invocation",
+      "actual_exit_code": 1,
+      "log_path": "evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/method-thermal/command.log",
+      "error": "AssertionError: backing",
+      "action": "Null-valued scope fields are now mutated explicitly by the method test;89negative controls pass"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "role": "R834collector",
+    "tool_session": 13223,
+    "actual_exit_code": 1
+  },
+  {
+    "role": "R835collector",
+    "tool_session": 85342,
+    "actual_exit_code": 1
+  },
+  {
+    "role": "R837collector",
+    "tool_session": 64489,
+    "actual_exit_code": 0
+  }
+]

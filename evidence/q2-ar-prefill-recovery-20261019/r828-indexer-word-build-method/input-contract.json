@@ -1,0 +1,7 @@
+{
+  "native_image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+  "native_symbol": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+  "native_function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+  "native_static_barrier_sites": 13,
+  "native_static_atomic_or_sites": 2
+}

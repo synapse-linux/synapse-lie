@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "independent_Fraction_recalculation": true,
+  "all_eight_pairs_preserved": true,
+  "result_sha256": "3969ce15dbf9fb01b8920389666a3ed2a8f1354e5020d417d64c13f73c3d82cc",
+  "report_sha256": "78e47defb18945974ad23e7ccf2db946589af479bde04556dfbc97cb131dcf12",
+  "validation_sha256": "3969ce15dbf9fb01b8920389666a3ed2a8f1354e5020d417d64c13f73c3d82cc",
+  "samples_sha256": "5edde299dfdace54d6892e1f4d7e054f7ace05b3af98c06ee6bdc6d5dfa91381",
+  "local_artifact_hashes_rechecked": 28,
+  "remote_replay_artifacts": 29,
+  "exact_review_replay": true,
+  "receipt": {
+    "label": "lie-hc-down-rowpair-20261101-r707",
+    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
+    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
+    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  }
+}

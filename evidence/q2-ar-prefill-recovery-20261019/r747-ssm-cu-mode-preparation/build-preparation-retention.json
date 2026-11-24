@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "scope": "Local-only SSM build preparation",
+  "paths": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-audit-CPU-thermal/command.log",
+      "bytes": 101,
+      "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-audit-CPU-thermal/plan.json",
+      "bytes": 918,
+      "sha256": "f5b632b7ce6b1809719fb528dd4731f06a7e8b02f5b7c358766774e534b89959"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-audit-CPU-thermal/result.json",
+      "bytes": 410,
+      "sha256": "8e6613e567611a1672fd1dab4fa4b89392ace621f9cc1595abec52699b823783"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-audit-CPU-thermal/temperatures.jsonl",
+      "bytes": 1838,
+      "sha256": "4895d93e12c239c501f952479ead53d78b52d6b2bc216771c3736e18b27d3d33"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r1/command.log",
+      "bytes": 456,
+      "sha256": "29f6bad77968437f3837734c59d53df1167d53e3408ecfa7afbd3b392f850ef0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r1/plan.json",
+      "bytes": 964,
+      "sha256": "5b54bcdec358b3e964641c0ef2bce0299c81a8a3ed5c7b05be450224a4cea829"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r1/result.json",
+      "bytes": 456,
+      "sha256": "1bb096bdb759f6d6eadd2895ab3f7e7ec880cde09f0aea3826cd6316a69b9c6f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r1/temperatures.jsonl",
+      "bytes": 1834,
+      "sha256": "b744ef5a07648493f37d448afa59e9f6a493c797bc7b546973aae589a9049afc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r2/command.log",
+      "bytes": 535,
+      "sha256": "4582e03c04554cb525a0fd9f50f1c9a43490058797959cec92881121facdbfe9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r2/plan.json",
+      "bytes": 964,
+      "sha256": "5b54bcdec358b3e964641c0ef2bce0299c81a8a3ed5c7b05be450224a4cea829"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r2/result.json",
+      "bytes": 456,
+      "sha256": "ffc8daf4af606269635fc0cf1d8ee24310067a8216b2e87a65266e348c0e7e87"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-CPU-thermal-r2/temperatures.jsonl",
+      "bytes": 1836,
+      "sha256": "3d76e051cf8f0f905e04389bb2d9ed02c6549934620048fdd6da2826db39ace5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-check-commands.json",
+      "bytes": 3111,
+      "sha256": "57cc26d3d252516418bb5b214abb06abc21887fdeb2f9e3a2a7311524c014538"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-check-result.json",
+      "bytes": 589,
+      "sha256": "ff89fb74a38930f014b43852b73c7e68b5c9a2156c8a1a9cccd677b3c10ac357"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-checks.py",
+      "bytes": 2806,
+      "sha256": "b90ab46bdb3b9008afd557049cf51c8b9086a2235a50c9940dedd097bf8e0587"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-first-executed/build-input-check-commands.json",
+      "bytes": 2822,
+      "sha256": "cfc5776321e44daeedec65966165acc507c49c71ab66b0ead59d5070cfa22a96"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-first-executed/build-input-checks.py",
+      "bytes": 2806,
+      "sha256": "b90ab46bdb3b9008afd557049cf51c8b9086a2235a50c9940dedd097bf8e0587"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-first-executed/masked-build-export.json",
+      "bytes": 879,
+      "sha256": "3fb0d4a7463fe08f390e4ff0ee5274f9fbcb9ba5027a811863f552d620204be0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-first-executed/masked-build-inputs.json",
+      "bytes": 11901,
+      "sha256": "ed17fefcaaf262fb58ff51924b65d35b293a489b95253893df188bf4a931416b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-input-first-executed/prepare-masked-build.py",
+      "bytes": 5882,
+      "sha256": "688cbde1880aee4274c1c01d96ff9425f10a5a1eb475d65f8032d50fa99d5299"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-native-boundary-ISA.txt",
+      "bytes": 15821,
+      "sha256": "8d166bbd3d648ad99ceb211a05b9a29faf28f7c8e2c8b1e1bd08fff5509abe20"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-native-projection-ISA.txt",
+      "bytes": 359281,
+      "sha256": "cfd47b821738c015e112c45a6310d776d1f601fbc1cd28a6c6b5fc7405e3382a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-preparation-record.py",
+      "bytes": 4647,
+      "sha256": "81830f5037b3fb3e2dd315dfa1465fa87cc89865301f8aa1a930259b631d022d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-preparation-result.json",
+      "bytes": 13862,
+      "sha256": "db406a6500685cc39fcf6b6446cd76b65270c2e558e48859b3315412c695880f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-preparation-retain.py",
+      "bytes": 4295,
+      "sha256": "6aa9b2344820441fbe97738bd5da82a7cfd90e33eea84be2bbdff14a30de0470"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-record-CPU-thermal/command.log",
+      "bytes": 110,
+      "sha256": "980de5d2ebb2f57ee37d6f34a740415ba959aba3202f3a730303577f8e5c8595"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-record-CPU-thermal/plan.json",
+      "bytes": 970,
+      "sha256": "cb011a4f143276e162fc95ec0ce27bd97a75701f692e86a95818fa361471c0bd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-record-CPU-thermal/result.json",
+      "bytes": 462,
+      "sha256": "5fd80bcc0e79fd68e8ac721874d6bc9ceb45e62a9d66bd8c3046b18c114c64c3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-record-CPU-thermal/temperatures.jsonl",
+      "bytes": 1836,
+      "sha256": "d4770465da5bbd2dd7c749ee49a1d8f22dfac5d9cb39dfe8262ec2e95faa89dd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/build-ssm.py",
+      "bytes": 6434,
+      "sha256": "21ceb524d926af6e7229874bc3979d996282b08e29a90e60146bc23528794ac2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-build-export.json",
+      "bytes": 881,
+      "sha256": "720364fd6d68549393d649d21f9450634fa9bd14e1c5fc89a0659ca4e3c373b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-build-inputs.json",
+      "bytes": 17005,
+      "sha256": "9ba61bfd5d83fba74660efd122e88a49dc9902e5c375f04a04076fd81e0523e7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal/command.log",
+      "bytes": 829,
+      "sha256": "a19cff074fa94a2ade98042a1b0fb219b411798eec95efea679aeb242d231fc0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal/plan.json",
+      "bytes": 966,
+      "sha256": "8e1d812a3a610bbfe5993848b616d4dd560baec15dff18d2af21a97bd5edcb0b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal/result.json",
+      "bytes": 457,
+      "sha256": "d91fa2e58c8f941bc40a8fe94cc32661169ccf4ce32c8d3241385b5c1e4674fe"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal/temperatures.jsonl",
+      "bytes": 1836,
+      "sha256": "26d4eacb9d5ffe3d231e062b12d849c7ac6f2edb3e5d32c21c7c4835a267e828"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal-r2/command.log",
+      "bytes": 831,
+      "sha256": "be17b23665410eba7d5f8c7235a2b5db1c6f8c4f56dc0a4d54d140a8d9831530"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal-r2/plan.json",
+      "bytes": 966,
+      "sha256": "8e1d812a3a610bbfe5993848b616d4dd560baec15dff18d2af21a97bd5edcb0b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal-r2/result.json",
+      "bytes": 458,
+      "sha256": "6895aa7ade420383671cf20cf4751a7e33333909333ccaec1fd9b83aa6939933"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-export-CPU-thermal-r2/temperatures.jsonl",
+      "bytes": 1838,
+      "sha256": "e365b2320624a649716af48b6455516001ed82e8a3c88093ac9dc9bdde32d481"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/prepare-masked-build.py",
+      "bytes": 5995,
+      "sha256": "08a9ecedf3a59e2a0a3a9dbc64eac2f866bc48d79a58bab3ad136a9f8d6500f8"
+    }
+  ],
+  "text_files": 41,
+  "retained_bytes": 481344,
+  "initial_export_failure_preserved": true,
+  "old_qualifier_test_sources_unchanged": true,
+  "source_export_replayed": true,
+  "actual_HIP_compilation": false,
+  "GPU_tested": false,
+  "frozen_R746_sources_unchanged": true,
+  "binaries_archives_images_in_Git": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

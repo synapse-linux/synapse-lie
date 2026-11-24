@@ -1,0 +1,691 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "performance_assessed": false,
+  "text_files": [
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/CMakeLists.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/CMakeLists.txt",
+      "source_sha256": "333e5e8dd9ec0266bf05570c88c43f07e09ed4b9430f66e67d8b8c694838f177",
+      "bytes": 1053,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/actual-command-results.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/actual-command-results.json",
+      "source_sha256": "4429a5a478633f4375ef64b5b8df01c5bc2766ba58af8cf897d7333c8ce20e84",
+      "bytes": 2374,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/command.log",
+      "source_sha256": "f47f97e838a6b12ea6ee67561a6bcdfd240f66e722f708b8732800420a3e1e75",
+      "bytes": 141,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/plan.json",
+      "source_sha256": "42e4680d9556c4ccd3370da0c9e4504238a10183eb0bed230342437c5ef69b16",
+      "bytes": 974,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/result.json",
+      "source_sha256": "ab20d64da9557898be537f56eb38e60667f8e451b769d833ae320d49767d18e5",
+      "bytes": 467,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/address-budget-thermal/temperatures.jsonl",
+      "source_sha256": "e8e4bc2b724a3a79ca06b24ff347786604e90a6d47a6eb4e9af582e4e987fc99",
+      "bytes": 1829,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/command.log.raw.json",
+      "source_sha256": "5d8f4fceb420e1d87de195ad609cbf1821045439a3808b3086838f1e8e5400b2",
+      "bytes": 829,
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/plan.json",
+      "source_sha256": "e49513d428149454a92071a60de6903d4ad5cc89f03b4a7e8acd6762eb7b4c57",
+      "bytes": 992,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/result.json",
+      "source_sha256": "e9631c9985ec6b2a7b096dcba48e70a0296dec72307ff0ad9edd5542a63ab6e0",
+      "bytes": 487,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-corrected-thermal/temperatures.jsonl",
+      "source_sha256": "b81f2f5ec4995453fc5fb3908ba1bac86925c5060bc3486f9a0588e9bd6c4ada",
+      "bytes": 2436,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/command.log",
+      "source_sha256": "8b642710b1a8bc7dc17f9d6af513c6645ead3ba5b1a57e3c3b7212be0c25176a",
+      "bytes": 330,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/plan.json",
+      "source_sha256": "699943fb3b4c020a993d03b5d6188a3ace2f6a79fe7bc1defd87fa64a147f14c",
+      "bytes": 988,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/result.json",
+      "source_sha256": "3d212779e70b623c72408a489790cc6817331595f52170fa4863f453803c566a",
+      "bytes": 481,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-final-thermal/temperatures.jsonl",
+      "source_sha256": "931cabddbd72a6182bf2c6a974dc2a947f01b3f98fac37d0304cbd3645270320",
+      "bytes": 2439,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/command.log",
+      "source_sha256": "9daaabedfd816b6e4aca8fa59b5b620a86401c0c7dbb12798e6129d3487acb00",
+      "bytes": 92,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/plan.json",
+      "source_sha256": "1db5a267061871c5825dbdacbb7a26ae8b584d33ec6ab5db432d6d78732ce931",
+      "bytes": 1010,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/result.json",
+      "source_sha256": "d31cf54ba84c2afc55ff963b492fb9bbb97e30e34cc5ed5bea2326fa19c8f11a",
+      "bytes": 504,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-reader-replay-thermal/temperatures.jsonl",
+      "source_sha256": "deb7dc808c00160719f32463804a2370b1dfb622a0140f59ada1c98942be4723",
+      "bytes": 1832,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/command.log.raw.json",
+      "source_sha256": "0695cd392f5591789787ed6f0728654a9c4d96ae943553b76d02be342fbe44a1",
+      "bytes": 852,
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/plan.json",
+      "source_sha256": "b66fa7a303068820a6cf5907121d40da652176569d29256f1633189c0f1fb21a",
+      "bytes": 969,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/result.json",
+      "source_sha256": "5cc252102b345550995748cbe4f1085508beeec425f15f17098ad473b14e2a2a",
+      "bytes": 463,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/capability-thermal/temperatures.jsonl",
+      "source_sha256": "c4222316f5131b68dc238e14be68c42be246c7e7191d9c1b03f680105238d25f",
+      "bytes": 2439,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py",
+      "source_sha256": "85d362c28021a0327f41478a9328a8f3ea4402a447312de90610b92abb89bcdd",
+      "bytes": 4824,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py.before-unbundle",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py.before-unbundle",
+      "source_sha256": "8345e3220ce85bb41291aba2dd3a9e2bd0ab7f75eb8ed1af8076645225149e4c",
+      "bytes": 3378,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py.initial",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-capability.py.initial",
+      "source_sha256": "7ddc6ef993bcac6e2574c05061842a072a8ae48d695c8c1827541597f54f84b3",
+      "bytes": 3293,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-layout.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-layout.py",
+      "source_sha256": "b538b7a11c832e51b154deb5e1b17ca7a5c9b6a4770cf2b295016f80165397e0",
+      "bytes": 2671,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-panel-device-compile.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/check-panel-device-compile.py",
+      "source_sha256": "c020fc3f46322a4e628ba5519170977f9ca7a0547032f6d744ccd0cbbd1fd9c6",
+      "bytes": 2580,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/actual-command-results.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/actual-command-results.json",
+      "source_sha256": "1069a89306f10bab41f9e0b0ae5a18ba13685cc7741e25350f5d46c3b91a0ddf",
+      "bytes": 2422,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx1151.stderr",
+      "source_sha256": "5072c58abcd302b2d99bfd0d6fc630a61913370bb863f80329f1e754d8cba338",
+      "bytes": 447,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx942.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx942.stderr",
+      "source_sha256": "a462ce7f27b164a47601164ea1d793c438b351b104a8f5ded6b2455fdd7bde5f",
+      "bytes": 446,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx942.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx942.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx1151.stderr",
+      "source_sha256": "620d121414d9181b10b0d565097ee2f945d660b5ed6017ce3cb8c91d10d4de24",
+      "bytes": 470,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx942.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx942.stderr",
+      "source_sha256": "bc4853dc6bed3edf46efad93d1ed56652c07cf195ac336421c0916974181210b",
+      "bytes": 469,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx942.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-gfx942.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip",
+      "source_sha256": "0add9f3e40774ca6d7a96631fee22511a075175ddb90d8f695418300ce777731",
+      "bytes": 693,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip.initial",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip.initial",
+      "source_sha256": "1385e8542f401e9c98d1ee00af0921cedde5f17510b8820cfbf1907450bcbe9d",
+      "bytes": 568,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip.second-attempt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip.second-attempt",
+      "source_sha256": "703c34a0e8476a086d9a6d8ee5d8ee985f1ae7367c645ae71fb765c1991bd2da",
+      "bytes": 625,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-actual-commands.json",
+      "source_sha256": "76b13e91400d44de4f1218db0b2e7bbeb522acceef6dd41a4073846e9f9dabac",
+      "bytes": 1198,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-0.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-0.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-0.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-0.stdout",
+      "source_sha256": "cc04ab84cb42fa60faa10e4f93d379f45eb2ac1bf323fb9a339aa920f0c0f775",
+      "bytes": 462,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-1.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-1.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-1.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-1.stdout",
+      "source_sha256": "7735ea47792e13eeeb03443bc6fde8f14a58a0b71f2e4f3719db3f98ef860393",
+      "bytes": 470,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-2.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-2.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-2.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-command-2.stdout",
+      "source_sha256": "cc7d94f078ef8e526be22a9bd69792d81a896d0e38d81b3d23e92179f4479fdd",
+      "bytes": 403,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-result.json",
+      "source_sha256": "7518396f7763f520da63f335ddb432ae08de44feffd522ad5a136d653c73a1d3",
+      "bytes": 2247,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/command.log",
+      "source_sha256": "15c23c211d79143472dc6522cc32f50f3d40f5b8e5460f7e6ded10ce5fb225d1",
+      "bytes": 93,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/plan.json",
+      "source_sha256": "0a59e0ee8381c24bdccc581621ad7d90c72a969ce8fd193d8f9e6f20f98e52ef",
+      "bytes": 971,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/result.json",
+      "source_sha256": "ba38bef709caf7fd5bb777ed1510c0993761db09c69977bdc5777b6a87117d55",
+      "bytes": 459,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/layout-thermal/temperatures.jsonl",
+      "source_sha256": "85e9196b5a9e1e6f5df85db7fe88046d0f4aec19e68dc1372b55b3792eaeb1af",
+      "bytes": 1829,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/native-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/native-gfx1151.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/native-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/native-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/normal-preservation-check.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/normal-preservation-check.json",
+      "source_sha256": "e56d4216b00a664f71eba74edc33581aed68d6ddcd02f694ad1ac37b90779fb7",
+      "bytes": 627,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-address-budget.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-address-budget.json",
+      "source_sha256": "3f02bdd5cda274919ac3a359bf6e3694a4c7ef33f1e7a6987bfe9c54840550f4",
+      "bytes": 4203,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-probe.hip",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-probe.hip",
+      "source_sha256": "49318c77627d8b3380ae50a286f039d91085c476deb44eeeb8be489738ade038",
+      "bytes": 641,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-ctest.xml",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-ctest.xml",
+      "source_sha256": "3d3c565a783a0e51d76dead33c711c08f9c39842822f986645fac2fcb08c0032",
+      "bytes": 729,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-0.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-0.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-0.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-0.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-1.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-1.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-1.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-1.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-2.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-2.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-2.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-2.stdout",
+      "source_sha256": "6f95b0d113405a61f2a7d6cb1f0d98ead6ae817479be02511b4f65daa44db8e2",
+      "bytes": 13131,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-3.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-3.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-3.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-3.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-commands.json",
+      "source_sha256": "ee1bd5915cb06124c05fd0e62c1b4caefd03055428b61f2fedd7843154d6cb17",
+      "bytes": 2071,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-result.json",
+      "source_sha256": "ea99ca6cef1696257c5828d2289b1211675871ab5106aa22cd77771cde11eec4",
+      "bytes": 2755,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/command.log",
+      "source_sha256": "9786079b907890c689d47b819d7ef6391fbc3a0bb44fe43ac6f7b3ad117804b3",
+      "bytes": 93,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/plan.json",
+      "source_sha256": "3ad30343173f33ce8e13a6931450d69d798105997432e247b07a392280aba345",
+      "bytes": 979,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/result.json",
+      "source_sha256": "29c55133bdae1647fd7c25e72006595a5473fdb7985f856d928f323c38a2323c",
+      "bytes": 474,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-device-thermal/temperatures.jsonl",
+      "source_sha256": "cd2c839731fa1311296aab4df052d8fb1308242844cf2257c6d0d11a68645b48",
+      "bytes": 1829,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/price-panel-addresses.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/price-panel-addresses.py",
+      "source_sha256": "a68ac1a7bf3a088aeba42c154e8b73b653cae79b8c526b7ac8ce67feb957b3fd",
+      "bytes": 3993,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/proposal.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/proposal.json",
+      "source_sha256": "be66a3760f9554de005e48a2da8d885ef73b9f4294f09184ef12bc3540b2782a",
+      "bytes": 1996,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/source-callsite-check.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/source-callsite-check.json",
+      "source_sha256": "744e8e56549f4e51c343500d9110532f91180b86fecc8c8173ee24c6fb25750a",
+      "bytes": 1207,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/actual-command-results.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/actual-command-results.json",
+      "source_sha256": "a1cd37d4c07c219ca1e1e1109125deb4a85c15c9b3a578fac196ce45f314757d",
+      "bytes": 2498,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/capability-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/capability-result.json",
+      "source_sha256": "46072f9355f974903200f85a0b54786a162cdf3ae0c06d9032273bd848b7d62b",
+      "bytes": 4048,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx1151.stderr",
+      "source_sha256": "cd7700b94e8c26b40ee5cfe620d5f42ddbfc6092bddd8bcf7eb8f2339edc5b47",
+      "bytes": 411,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.disassembly.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.disassembly.stderr",
+      "source_sha256": "391beeae1d407ba2a8e3bbb2e3ff04e46ea014c7e8a2f2ee837877687fc13640",
+      "bytes": 289,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.disassembly.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.disassembly.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.raw-verified.disassembly.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.raw-verified.disassembly.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.raw-verified.disassembly.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.raw-verified.disassembly.txt",
+      "source_sha256": "60f8597115a5351641813a9431c87861581f9b0fb9cacf3a37df022725aceb80",
+      "bytes": 23396,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/native-gfx1151.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/native-gfx1151.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/native-gfx1151.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/native-gfx1151.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/raw-unbundle.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/raw-unbundle.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/raw-unbundle.stdout",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/raw-unbundle.stdout",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "wrapped": false
+    }
+  ],
+  "local_compilation_objects": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.o",
+      "bytes": 8104,
+      "sha256": "a1047ec3a3b41c2a47c78c0b07b70a64bf0cfd06e88df23a7395364462876030",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/native-gfx1151.o",
+      "bytes": 8104,
+      "sha256": "fefefb58fb98ea9b355fe94b7351ef9c2395d2e19809a785916ad6d0ec6b6314",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.hsaco",
+      "bytes": 4464,
+      "sha256": "6994cd2a3945d99692028192940bb111630412d401e644b776ed1291a94b8c2a",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/panel-coordinate-gfx1151.o",
+      "bytes": 8560,
+      "sha256": "34cb1818e848599f9e7030130a0223788d059e340b3a1e99e335ca15f5d93525",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.hsaco",
+      "bytes": 4760,
+      "sha256": "b1e67bc622c9bfb6958fcd808dcda0dfe28c36acad2ad8befb6836948bfd59b2",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.o",
+      "bytes": 8856,
+      "sha256": "9a3ea5f9080bd7017ab3706f00ac4cb1d240416e2eff6ab4b11f412ee2f861ec",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/direct-gfx942.raw-verified.hsaco",
+      "bytes": 4760,
+      "sha256": "b1e67bc622c9bfb6958fcd808dcda0dfe28c36acad2ad8befb6836948bfd59b2",
+      "source_controlled": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/typed-probe/native-gfx1151.o",
+      "bytes": 8104,
+      "sha256": "c92cce0450cde56d20b844ce9dd56b1483bf973af98b9d27c65c056857ae7b2a",
+      "source_controlled": false
+    }
+  ],
+  "all_initial_failures_preserved": true,
+  "source_half_bits_permuted_without_conversion": true,
+  "new_numerical_operator_or_model_caller_claimed": false
+}

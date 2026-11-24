@@ -1,0 +1,439 @@
+{
+  "cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "close_ids": [
+    198,
+    248069,
+    271
+  ],
+  "replies": 230,
+  "original_parser_categories": {
+    "accepted": 226,
+    "EMPTY_FINAL": 3,
+    "INVALID_JSON": 1
+  },
+  "actual_8192_runs": [
+    {
+      "task": "regex-log",
+      "actual_forced_turns": [
+        1
+      ],
+      "turns": 4,
+      "receipt_sha256": "87cafc6811f5581564686045d128b569780f05700b8582b7e1b784021732bc65"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "actual_forced_turns": [
+        13
+      ],
+      "turns": 20,
+      "receipt_sha256": "857ee5097eae42ef83142448ecaf1e6eed06ed2998d535fc8c46f10def2ec3e6"
+    },
+    {
+      "task": "mailman",
+      "actual_forced_turns": [],
+      "turns": 25,
+      "receipt_sha256": "609d869c91b3adc3383577f783d1bb5e6cf763bd3b54db2b5b40f2ffe15baf45"
+    },
+    {
+      "task": "build-cython-ext",
+      "actual_forced_turns": [
+        6
+      ],
+      "turns": 35,
+      "receipt_sha256": "3232db63d23edd324897064e14f7142f0eccf1c79a8ac273d6e34b2ee247386c"
+    }
+  ],
+  "archived_prefix_comparisons": [
+    {
+      "cap_tokens": 3,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 226
+        },
+        "EMPTY_FINAL": {
+          "different_ids": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "nginx-request-logging",
+          3
+        ],
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 32,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 204,
+          "not_reached": 20,
+          "same_suffix": 2
+        },
+        "EMPTY_FINAL": {
+          "different_ids": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "nginx-request-logging",
+          3
+        ],
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 42,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 195,
+          "not_reached": 30,
+          "same_suffix": 1
+        },
+        "EMPTY_FINAL": {
+          "different_ids": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "nginx-request-logging",
+          3
+        ],
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 43,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 194,
+          "not_reached": 31,
+          "same_suffix": 1
+        },
+        "EMPTY_FINAL": {
+          "at_stop": 1,
+          "different_ids": 2
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": [
+        [
+          "nginx-request-logging",
+          3
+        ]
+      ]
+    },
+    {
+      "cap_tokens": 44,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 191,
+          "not_reached": 32,
+          "same_suffix": 3
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 1,
+          "different_ids": 2
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 64,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 181,
+          "not_reached": 43,
+          "same_suffix": 2
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 1,
+          "different_ids": 2
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ],
+        [
+          "build-cython-ext",
+          36
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 65,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 183,
+          "not_reached": 43
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 1,
+          "different_ids": 1,
+          "at_stop": 1
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ]
+      ],
+      "empty_at_recorded_stop": [
+        [
+          "build-cython-ext",
+          36
+        ]
+      ]
+    },
+    {
+      "cap_tokens": 66,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 179,
+          "not_reached": 45,
+          "same_suffix": 2
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 2,
+          "different_ids": 1
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 128,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 144,
+          "not_reached": 81,
+          "same_suffix": 1
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 2,
+          "different_ids": 1
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 194,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 121,
+          "not_reached": 104,
+          "same_suffix": 1
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 2,
+          "different_ids": 1
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ]
+      ],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 195,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 121,
+          "not_reached": 105
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 2,
+          "at_stop": 1
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": [
+        [
+          "sqlite-with-gcov",
+          8
+        ]
+      ]
+    },
+    {
+      "cap_tokens": 196,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 119,
+          "not_reached": 106,
+          "same_suffix": 1
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 256,
+      "by_original_parser_result": {
+        "accepted": {
+          "different_ids": 109,
+          "not_reached": 117
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 512,
+      "by_original_parser_result": {
+        "accepted": {
+          "not_reached": 152,
+          "different_ids": 74
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 3
+        },
+        "INVALID_JSON": {
+          "different_ids": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 2048,
+      "by_original_parser_result": {
+        "accepted": {
+          "not_reached": 194,
+          "different_ids": 32
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 3
+        },
+        "INVALID_JSON": {
+          "not_reached": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": []
+    },
+    {
+      "cap_tokens": 8192,
+      "by_original_parser_result": {
+        "accepted": {
+          "not_reached": 220,
+          "different_ids": 6
+        },
+        "EMPTY_FINAL": {
+          "not_reached": 3
+        },
+        "INVALID_JSON": {
+          "not_reached": 1
+        }
+      },
+      "empty_intercepted_strictly_before_stop": [],
+      "empty_at_recorded_stop": []
+    }
+  ],
+  "scope": "First forced-close opportunity on fixed original IDs. At-stop ties are separate. Changed burst widths, subsequent tokens, parser outcomes and rewards under lower budgets require a live run."
+}

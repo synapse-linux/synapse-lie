@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "read_only": true,
+  "CPU_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "reference_observer_source_sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3",
+  "wrapper_sha256": "aa44344edd7cc845f1301d21ca529d03aba76fdd28ee59a9bcb2d96c297d78d0",
+  "actual_observation_sha256": "da1c54532ceba6f869cfa6d1f8cb0c8fb8107c8eb452e39fc166d4897b033261",
+  "observation_file": "active-periodic-task-audit-20261109T134811736339Z.json",
+  "thermal_result_sha256": "295fcc2b66693638f8b65f65cdf6cdedeb9ebb1d3cb434363281551ad5f9bdcf",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observed_at": "2026-11-09T13:48:11.645335+00:00",
+  "task": "headless-terminal",
+  "agent_steps": 21,
+  "distinct_exact_roundtrips": 21,
+  "empty_wait_calls": 0,
+  "strongest_exact_period": null,
+  "markers": {
+    "assertion_marker": 0,
+    "traceback_marker": 1,
+    "syntax_error_marker": 0,
+    "JSON_error_marker": 0,
+    "missing_file_marker": 1,
+    "connection_refused_marker": 0,
+    "timeout_marker": 0,
+    "tmux_absent_marker": 0
+  },
+  "task_counter_deltas": {
+    "scheduler": {
+      "completed": 22,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 52597
+    },
+    "token_loops": {
+      "episodes": 1,
+      "detected_jobs": 1,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 1,
+      "answer_episodes": 0
+    },
+    "completions": {
+      "retired_jobs": 22,
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    }
+  },
+  "task_verdict_pending": true,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "future_grant": false
+}

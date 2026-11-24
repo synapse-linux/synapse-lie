@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_only": true,
+  "numerical_objects_recompiled": false,
+  "fixture": {
+    "path": "build/q2-panel-row-qualifier-r564/linked/lie-q2-panel-native-qualify",
+    "sha256": "37d2322bd54cd33e38f1628af7f88b9ced55ffbb5f4abb68d25ffb0359d7e1c3"
+  },
+  "objects": {
+    "CONTROL": {
+      "path": "build/q2-panel-native-decode-r561-hip2/control.o",
+      "sha256": "47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941"
+    },
+    "CANDIDATE": {
+      "path": "build/q2-panel-row-coordinates-r564-attempt3/candidate.o",
+      "sha256": "45e862bcaeb5b7695a4d66bbf92bf6cd04186dca66b1aa8a4a3aa0dd4162aec1"
+    },
+    "PACK": {
+      "path": "build/q2-weight-panel-r549/candidate.o",
+      "sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    }
+  },
+  "images": {
+    "CONTROL": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/control-images/co00.hsaco",
+      "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+      "bytes": 76656
+    },
+    "CANDIDATE": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/candidate-images/co00.hsaco",
+      "sha256": "a7ec8dc3c7adfb68e50c8a500caa4f00e871c50c72378c454f654ff7f0235324",
+      "bytes": 79632
+    },
+    "PACK": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/qualifier/pack-images/co00.hsaco",
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+      "bytes": 111168
+    }
+  },
+  "complete_linked_images_exact": true,
+  "graph_CTests": 2,
+  "graph_refusals_per_test": 40,
+  "reader_tests": 5,
+  "full_GPU_outputs_verified": false,
+  "GPU_graph_verified": false,
+  "performance_measured": false,
+  "masked_preflight": {
+    "operator": "q2-native-panel",
+    "target": "gfx1151",
+    "synthetic": true,
+    "model_inference": false,
+    "banks": 48,
+    "stored_k": 768,
+    "logical_k": 640
+  },
+  "commands": [
+    {
+      "label": "compose",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prepare-q2-panel-row-qualifier.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/source"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/source",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_Q2_CONTROL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-native-decode-r561-hip2/control.o",
+        "-DLIE_Q2_CONTROL_SHA256=47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941",
+        "-DLIE_Q2_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/candidate.o",
+        "-DLIE_Q2_CANDIDATE_SHA256=45e862bcaeb5b7695a4d66bbf92bf6cd04186dca66b1aa8a4a3aa0dd4162aec1",
+        "-DLIE_Q2_PACK_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-weight-panel-r549/candidate.o",
+        "-DLIE_Q2_PACK_SHA256=675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "reader",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-panel-native-review.py"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "masked-preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-qualifier-r564/linked/lie-q2-panel-native-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "source_composition": {
+    "passed": true,
+    "GPU_used": false,
+    "original_fixture": "tools/qualification/q2-panel-native-gpu.cpp",
+    "original_fixture_sha256": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "original_CMake_sha256": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "exact_reversible_fixture_edits": [
+      {
+        "original": "#include \"q2-panel-native-decode-probe.h\"",
+        "replacement": "#include \"q2-panel-row-probe.h\"",
+        "occurrences": 1
+      },
+      {
+        "original": "lie_qualify_q2_panel_native_decode",
+        "replacement": "lie_qualify_q2_panel_row_decode",
+        "occurrences": 2
+      },
+      {
+        "original": "Q2PanelNativeDownRowsKernel",
+        "replacement": "Q2PanelRowCoordinatesDownRowsKernel",
+        "occurrences": 1
+      }
+    ],
+    "original_complete_numerical_graph_timing_and_raw_reader_protocol_unchanged": true,
+    "outputs": {
+      "row-gpu.cpp": "8febc01eb024187bae845ca94260bef9e61b22e999007410fc951eeab652d06f",
+      "CMakeLists.txt": "64adae10b14f5df8cc4644b75378028ff490322bd6842d0072d17f851a9558c0"
+    }
+  },
+  "image_role_purpose": {
+    "parent": "original row-major scalar control",
+    "candidate": "panel scalar row-coordinate consumer",
+    "carry": "unchanged integer pack"
+  },
+  "source_sha256": {
+    "tools/qualification/q2-panel-row-coordinates.h": "9475dcbf1e339be8f0aaef019b33621c878b545c990c6ec6764110de5058c623",
+    "tools/qualification/q2-panel-row-probe.h": "20b5093e1ba5756fd115790ff2ac21aad183274b0954ee802566cb711a2dc522",
+    "tools/qualification/q2-panel-row-probe.hip": "fd6dccc2db4c26d9ebcba67abb17b8d97ff4db5c53885eca3125f337b53ec34b",
+    "tools/qualification/prepare-q2-panel-row-coordinates.py": "06b86389bd2001d06ca22f24f198265e2413f7e31e89dcb7cf688937b6ffa6bc",
+    "tools/qualification/test-q2-panel-row-coordinates.cpp": "0e88855d681e6c5871d804341e6ac6f078e0dda6804422761a4f2f9c0a19e91d",
+    "tools/qualification/q2_panel_row_coordinates/CMakeLists.txt": "1b4cd780ba308bc3b8e2c7be16ae6d6dafc275fe4d44866a53cadf78f0305fa3",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-panel-native-gpu.cpp": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "tools/qualification/q2-panel-native-graph.h": "ae67786ef12619ebce352ebe8aeac8e3c0bcb7e00205d79d643b290cd50cadd3",
+    "tools/qualification/q2_panel_native_gpu/CMakeLists.txt": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-panel-native-graph.c": "075c4b409d7da25c5234489896abe4ab6001281e136da53bc066cbd934f2d622",
+    "tools/qualification/test-q2-panel-native-review.py": "46ef97a5ad0769e2ebd980562fc53fdb847ce6d0155199b6434a5ab45f48b688",
+    "tools/qualification/prepare-q2-panel-row-qualifier.py": "b82ef7a78399f4c7d9c79c1e85cb5285ff41920dc70ed0205d77e9f8f1b70a29"
+  },
+  "future_grant": false
+}

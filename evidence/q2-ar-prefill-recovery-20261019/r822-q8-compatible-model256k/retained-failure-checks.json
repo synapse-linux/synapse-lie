@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "prior_actual_control_accepted": true,
+  "prior_failed_candidate_refused": [
+    "actual_trace",
+    "actual_catalog"
+  ],
+  "source_artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/lie-q8-selective-model256k-20261106-r817/0-profile-control-8192-profile/cachyos-x8664/715931_kernel_trace.csv": "aa26cc3da7895be42bd97037d85cbbb0614840aa5d98140fb934ad61e5ed8a7d",
+    "evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/lie-q8-selective-model256k-20261106-r817/0-profile-control-8192.jsonl": "14080b315af5801db24d748fc2e67ada484922bd35d25f3989039fb3ff741a3c",
+    "evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/lie-q8-selective-model256k-20261106-r817/1-profile-candidate-8192-profile/cachyos-x8664/715999_kernel_trace.csv": "fd0b71f8004b8f4f5011348c8c746a6bd0efae09303d200968f0c009fae416d1",
+    "evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/lie-q8-selective-model256k-20261106-r817/1-profile-candidate-8192.jsonl": "93ff8b1345d08d8c645e9d2105c8be9a4b667a38d83f74b58be4edc2d39a4e58"
+  },
+  "previous_failure_preserved": true,
+  "new_model_launch_verified": false
+}

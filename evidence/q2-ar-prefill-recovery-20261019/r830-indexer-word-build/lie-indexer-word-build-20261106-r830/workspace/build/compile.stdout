@@ -1,0 +1,16 @@
+[1/16] Building C object host-contract/CMakeFiles/indexer-word-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tests/test_qwen_indexer_word.c.o
+[2/16] Building CXX object host-contract/CMakeFiles/indexer-word-cxx20.dir/header_probe.cpp.o
+[3/16] Building C object host-contract/CMakeFiles/indexer-word-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tests/test_qwen_indexer_word.c.o
+[4/16] Building C object host-contract/CMakeFiles/indexer-word-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/src/models/qwen_indexer.c.o
+[5/16] Building CXX object host-contract/CMakeFiles/indexer-word-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tests/test_qwen_indexer_word_entry.cpp.o
+[6/16] Building C object host-contract/CMakeFiles/indexer-word-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/src/models/qwen_indexer_pair.c.o
+[7/16] Building C object host-contract/CMakeFiles/indexer-word-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/src/models/qwen_indexer.c.o
+[8/16] Building C object host-contract/CMakeFiles/indexer-word-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/src/models/qwen_indexer_pair.c.o
+[9/16] Building CXX object host-contract/CMakeFiles/indexer-word-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tests/test_qwen_indexer_word_entry.cpp.o
+[10/16] Building HIP object CMakeFiles/indexer_word_candidate.dir/host-contract/composed/indexer-word-mark.hip.o
+[11/16] Linking C executable host-contract/indexer-word-normal
+[12/16] Building HIP object CMakeFiles/indexer_word_sentinel.dir/sentinel/indexer-word-sentinel.hip.o
+[13/16] Linking C executable host-contract/indexer-word-sanitized
+[14/16] Linking CXX executable host-contract/indexer-word-cxx20
+[15/16] Linking CXX executable host-contract/indexer-word-entry-normal
+[16/16] Linking CXX executable host-contract/indexer-word-entry-sanitized

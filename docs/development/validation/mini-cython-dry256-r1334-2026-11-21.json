@@ -1,0 +1,243 @@
+{
+  "scope": "halo-q2-mini-cython-dry256-20261121-r1334",
+  "task": "build-cython-ext",
+  "plan_sha256": "4d95ab8ef019b891b0f1b766b06872ae5fc899a514ad7df21a4227ae6e362c82",
+  "strong_sha256": "1fb2087a5926c8e4e4e3a0fc8b0847747e558a6c485245c57c96ca2ae0a673ad",
+  "release_sha256": "e42007f5149cee69134c6c6fa4a0616fcc804707f091d67171cbe8b29b2eede1",
+  "commit_of_server": "9750173bca04cb3737b31cc8c9fc562a5b2017a9",
+  "server_binary_sha256": "4c342f3aee5867dc0819882707f5d861af9d6e69a01aa974072d77502365d171",
+  "same_original_benchmark_sources": true,
+  "changed_parameter": "--dry-penalty-last-n 64 to 256",
+  "thinking": "medium",
+  "embedded_mtp": true,
+  "ROCm": 10,
+  "original_attempts": 1,
+  "native_phase_seconds": {
+    "environment_setup": 7.625551,
+    "agent_setup": 25.509041,
+    "agent_execution": 1572.91857,
+    "verifier": 11.378662
+  },
+  "wall_s": 1639.251819,
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "verifier_checks": [
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed",
+    "passed"
+  ],
+  "scored_agent_turns": 32,
+  "physical_requests": 32,
+  "extra_requests": [],
+  "parser_rejections": {
+    "OTHER": 1
+  },
+  "turns_with_native_warning_prefix": 0,
+  "terminal_calls": 78,
+  "terminal_wait_seconds_requested": 666.1,
+  "generation": {
+    "generated_tokens": 27345,
+    "reasoning_tokens": 16332,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0,
+    "length_in_reasoning": 0,
+    "length_in_answer": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "loop_counts": {
+    "episodes": 0,
+    "reasoning_episodes": 0,
+    "answer_episodes": 0,
+    "stopped_jobs": 0
+  },
+  "empty_counts": {
+    "empty_open": 0,
+    "empty_closed": 0,
+    "empty_no_reasoning": 0
+  },
+  "longest_witness": {
+    "job_id": 12,
+    "output_tokens": 6989,
+    "reasoning_tokens": 6790,
+    "finish": 1,
+    "reasoning_token_limit": 0,
+    "forced_reasoning_tokens": 0,
+    "physical_ids_complete": true,
+    "retired": true
+  },
+  "canonical_phase_deltas": {
+    "prefill": {
+      "calls": 50,
+      "tokens": 68673,
+      "duration_ns": 58817998996,
+      "failed_calls": 0,
+      "tokens_per_second": 1167.5507697001083
+    },
+    "decode": {
+      "calls": 9145,
+      "tokens": 27345,
+      "duration_ns": 679844910955,
+      "failed_calls": 0,
+      "tokens_per_second": 40.22240890438909
+    }
+  },
+  "mtp": {
+    "mtp_drafted_tokens": 23172,
+    "mtp_accepted_tokens": 18210
+  },
+  "collection_hashes": 460,
+  "external_exit": 1,
+  "external_recheck_exit": 0,
+  "previous_same_server_wall_s": 6959.553482,
+  "previous_same_server_loop_count": {
+    "episodes": 4,
+    "reasoning_episodes": 4,
+    "answer_episodes": 0,
+    "stopped_jobs": 0
+  },
+  "published_gufo_q4_seconds": 5646.987,
+  "reference_profile": "UD-Q4_K_XL, ctx 133760, MTP-7",
+  "original_rng_seed_unspecified": true,
+  "correspondence": "Same binary, verifier and original task. Separate unseeded agent trajectories; one score per configuration.",
+  "receipt_sha256": "9e0c52b36aa0116ccbc5c3ce0b1abc324459deeb242bbf12749931d25d5d3a64",
+  "trajectory_sha256": "9f19669a90825313e824dd326f407049a6c3caeebd56c971b482d6ebb61f989a",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "offline_replay_rejection_counts": {
+    "COMMAND_SCHEMA": 1
+  },
+  "native_rejection_detail": {
+    "turn": 18,
+    "job_id": 22,
+    "output_tokens": 295,
+    "reasoning_tokens": 73,
+    "native_parser_error": "OTHER",
+    "raw_answer_bytes": 743,
+    "original_parser_extracted_bytes": 688,
+    "next_turn_accepted": true,
+    "first_json_type": "dict",
+    "first_json_end_bytes": 688,
+    "trailing_nonspace": false,
+    "required_field_types": {
+      "analysis": "str",
+      "plan": "str",
+      "commands": "dict"
+    },
+    "user_prompt_contains_commands_array_example": true,
+    "HTTP_keys": [
+      "messages",
+      "model"
+    ],
+    "physical_request_sha256": "9979166f07aef2a20a19757a8bc95eaef7c5583c2f6ac6b09497dcdb1a48aa50",
+    "stock_error": "Field 'commands' must be an array",
+    "corrected_offline_category": "COMMAND_SCHEMA",
+    "original_object_command_fields": {
+      "keystrokes": "str",
+      "duration": "float"
+    },
+    "single_command_wrapped_offline_would_parse": true,
+    "offline_commands_executed": 0,
+    "stock_next_accepted_turn": 19,
+    "following_command_same_keystrokes": false
+  },
+  "terminal_pytest_observations": [
+    {
+      "turn": 9,
+      "unique_exception_types": [
+        "NameError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 12,
+      "unique_exception_types": [
+        "ImportError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 14,
+      "unique_exception_types": [
+        "SyntaxError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 15,
+      "unique_exception_types": [
+        "ImportError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 16,
+      "unique_exception_types": [
+        "ImportError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 24,
+      "unique_exception_types": [
+        "KeyError"
+      ],
+      "observed_pytest_summaries": [
+        {
+          "failed": 1,
+          "passed": 17
+        }
+      ]
+    },
+    {
+      "turn": 26,
+      "unique_exception_types": [
+        "AttributeError"
+      ],
+      "observed_pytest_summaries": []
+    },
+    {
+      "turn": 27,
+      "unique_exception_types": [
+        "KeyError"
+      ],
+      "observed_pytest_summaries": [
+        {
+          "failed": 1,
+          "passed": 17
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "unique_exception_types": [],
+      "observed_pytest_summaries": [
+        {
+          "passed": 18
+        }
+      ]
+    }
+  ],
+  "collection_proof_sha256": "97abc34b0e67af0ac0aebbb6af0f7db58e8d675a52376daed3933361fbc19c58",
+  "external_ports_initially_free": {
+    "19880": false,
+    "8000": false
+  },
+  "external_ports_free_at_recheck": {
+    "19880": true,
+    "8000": true
+  },
+  "released_at_utc": "2026-11-21T15:41:07.682739+00:00",
+  "timing_note": "Requested terminal waits are nominal durations, not measured terminal execution time.",
+  "gufo_reference_source": "https://kyuz0.github.io/terminal-bench-mini/"
+}

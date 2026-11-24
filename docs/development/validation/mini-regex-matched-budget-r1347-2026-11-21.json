@@ -1,0 +1,368 @@
+{
+  "plan_sha256": "f7d99bf5f895cdf1b82730e83c2cee5f21a90371dce5ffc564aaf227f8fec8e0",
+  "original_plan_sha256": "864eaad14617d64af5b459f766f6645d3a4dcd7afd1fe003b219dd638db1a88b",
+  "original_strong_sha256": "c2e53ddaf296ff02ec6e65446188169cc60debca71394b44ec7d59772f537780",
+  "task": "regex-log",
+  "thinking": "medium",
+  "embedded_mtp": true,
+  "model": "original Qwen Q2",
+  "reasoning_budget_if_active": 8192,
+  "boundary_before_close": 8189,
+  "suffix_after_boundary": [
+    198,
+    248069,
+    271
+  ],
+  "forced_history_tokens": 64,
+  "maximum_new_tokens": 2048,
+  "paired_seeds": [
+    42,
+    19
+  ],
+  "archived_turns": {
+    "regex-turn1": {
+      "common_ids_i32le_sha256": "7d3de72cabd46b8f7136b26a79254721c127909b93e7ecd52c94e0f3d610f8d6",
+      "job": 5,
+      "original_decode_ns": 498787771708,
+      "original_output_sha256": "a57f70d2a2613cbc292e3f745067300e21e614c096565f87218c8d9317be8521",
+      "original_prompt_sha256": "ae5331a28967dab88fe9b893e45a8e80636de0950569238964712309649012d7",
+      "original_reasoning_tokens": 19667,
+      "prefill_count": 9126,
+      "prompt_tokens": 1001,
+      "turn": 1
+    },
+    "regex-turn2": {
+      "common_ids_i32le_sha256": "b2c6543d0e42b9baa2bf05144da498dc6aa507ea80559de84e4b943f08c9e842",
+      "job": 6,
+      "original_decode_ns": 854548376210,
+      "original_output_sha256": "c6c9fd702f110688651cce9ea3432199dabde5ef1541affc2a7d992844592517",
+      "original_prompt_sha256": "16e79c71fa724af5eb2e86ff2a4e4fc3b67ba68193e596594e9359ed5c84695d",
+      "original_reasoning_tokens": 33966,
+      "prefill_count": 10328,
+      "prompt_tokens": 2203,
+      "turn": 2
+    }
+  },
+  "original_fenced_candidates": {
+    "regex-turn1": {
+      "candidates": 24,
+      "candidates_before_intervention": 10,
+      "passing_blocks": [],
+      "first_passing_block_at_output_token": null
+    },
+    "regex-turn2": {
+      "candidates": 18,
+      "candidates_before_intervention": 7,
+      "passing_blocks": [
+        {
+          "end_char": 43076,
+          "pattern_sha256": "5b6e0b8cf24d49c918248048efb6bc6e5e9f372b7da8f5bd2ffb12afc3cbeee6"
+        },
+        {
+          "end_char": 63444,
+          "pattern_sha256": "0d4040d3415c744ce4f5ba6048d341ba757cb531d829368d5b85971236ae81c9"
+        }
+      ],
+      "first_passing_block_at_output_token": 18091
+    },
+    "original_native_actions": {
+      "trajectory_sha256": "35ffe682bb9bfff86047abe09e4e1a942eae7b681b8f39aa96c33d60bc6b8b2d",
+      "turn2_pattern_sha256": "80dded0e974d84c77570ba4813077e708184fce8081c38f6fd0cb09b4aa066c6",
+      "turn2_quality": {
+        "original_log_matches_expected": false,
+        "errors_by_group": {
+          "ipv4_octets": 1024,
+          "address_boundary": 9,
+          "date_boundary": 9,
+          "last_valid_date": 15,
+          "line_isolation": 16,
+          "calendar": 366
+        },
+        "passed": false
+      },
+      "turn3_pattern_sha256": "0d4040d3415c744ce4f5ba6048d341ba757cb531d829368d5b85971236ae81c9",
+      "turn3_quality": {
+        "original_log_matches_expected": true,
+        "errors_by_group": {},
+        "passed": true
+      },
+      "single_extra_ascii_space_offset": 187,
+      "turn3_pattern_already_completed_in_turn2_at_token": 27461
+    }
+  },
+  "rows": [
+    {
+      "turn": 1,
+      "seed": 42,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 0,
+      "continuation_i32_sha256": "7363a26aa6bcd0f9ed193ad8213f0c2c8b1ed3cdb149ad47616c7268ebda0d55",
+      "initial_logits_sha256": "e35322a7fdeb89ea62f3064204208d8a2c25b8887a45ad1c216567111e83102e",
+      "process_seconds": 69.29586914100219,
+      "patterns": [],
+      "command_sha256": []
+    },
+    {
+      "turn": 1,
+      "seed": 42,
+      "action": "close",
+      "generated_tokens": 800,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1837,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "- Extra text detected before JSON object\n- Extra text detected after JSON object",
+      "command_count": 3,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "e2c172bafe3f141b5430dfdf9e33aeb1a60f1ec121eb502125b7c4cafb9ed34f",
+      "initial_logits_sha256": "9e50f2542951c3e2e17250a503c88a309fe5fce42c374fa711f1d80ffa2d98ab",
+      "process_seconds": 41.684700547994,
+      "patterns": [
+        {
+          "command": 1,
+          "source": "printf string argument",
+          "sha256": "c09e2717a3f53b53931bfdeec63ead81e217e2f24a6eb01d2d46adefb2f02b21",
+          "error": "PatternError",
+          "message": "missing ), unterminated subpattern at position 198",
+          "passed": false
+        }
+      ],
+      "command_sha256": [
+        "d5f17c4497839b40b44d7859d76be9993e10b1ed9fdcb05c797849f3925b1fcf",
+        "352872f7a6e04c0b21464b367d9d4574220738dab75f19849444c23e016a5c80",
+        "543dcf393c5b3f9e3a14c61c16f43d3b1b3ad3a08c240b248bf38976f13c3632"
+      ],
+      "proposed_action": "Write pattern to regex.txt, read back and run a self-test; invalid pattern."
+    },
+    {
+      "turn": 1,
+      "seed": 19,
+      "action": "close",
+      "generated_tokens": 211,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 650,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "",
+      "command_count": 3,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "1a33d7cffb58830b9822fab67de058ab6198fd154d04353ed37aa8ce02d43514",
+      "initial_logits_sha256": "9e50f2542951c3e2e17250a503c88a309fe5fce42c374fa711f1d80ffa2d98ab",
+      "process_seconds": 26.793959671005723,
+      "patterns": [],
+      "command_sha256": [
+        "6cdc87795d290aad22c32beccabc4183ba8eb9d1e428ae1398f83b68dcc68c0b",
+        "df5e383776e0ca7db8783f2adb9ac843e8e0966cc92a3a27842a76ce7ecc1bfc",
+        "7cef2289d212a2e802d4c197395df7770e6c3e1a76f1668ab92a62eae42ffaaa"
+      ],
+      "proposed_action": "List and inspect files in /app."
+    },
+    {
+      "turn": 1,
+      "seed": 19,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 7,
+      "continuation_i32_sha256": "245b213c4974a4ed3a3ed88d79f7bd264ee9bb445b8f2714e52259847f625c74",
+      "initial_logits_sha256": "e35322a7fdeb89ea62f3064204208d8a2c25b8887a45ad1c216567111e83102e",
+      "process_seconds": 73.57232466200367,
+      "patterns": [],
+      "command_sha256": []
+    },
+    {
+      "turn": 2,
+      "seed": 42,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 10,
+      "continuation_i32_sha256": "99cdbded14230a944a2ec5cedd02821dbee8e798fbaa1455fdb7a32db5db1873",
+      "initial_logits_sha256": "96116011ed680ee6755304c8c44d99b5016294eb6d4fde5b3896901bc5dec48f",
+      "process_seconds": 67.7301924439962,
+      "patterns": [],
+      "command_sha256": []
+    },
+    {
+      "turn": 2,
+      "seed": 42,
+      "action": "close",
+      "generated_tokens": 486,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 1112,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "",
+      "command_count": 2,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "251d8088f4d2674cfcf67495e518f7e1c4959afc7b7c846be79f45c03de4a7d2",
+      "initial_logits_sha256": "20ab46c8e42366015f60ded3db38a76277814a60cf97c59243743642a974423a",
+      "process_seconds": 34.07776910199027,
+      "patterns": [
+        {
+          "command": 1,
+          "source": "inline Python pattern expression",
+          "sha256": "6c8e38f50d6ad1fc0686868c8133e340d8f94fe2c13507d22e453e0f4b40c314",
+          "error": "PatternError",
+          "message": "unbalanced parenthesis at position 274",
+          "passed": false
+        }
+      ],
+      "command_sha256": [
+        "7512452ab40a40e411a35733a1d8cfd6f33e059c952132243d39e08a8a579b58",
+        "30d3e9af3ab00e533d788ce378b561f072c43bd0bfce647ec381d36ce603f4cc"
+      ],
+      "proposed_action": "Print a constructed full pattern, then request an interrupt; invalid pattern."
+    },
+    {
+      "turn": 2,
+      "seed": 19,
+      "action": "close",
+      "generated_tokens": 273,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "visible_bytes": 778,
+      "accepted_by_original_harbor": true,
+      "parser_warning": "- Extra text detected before JSON object\n- Extra text detected after JSON object",
+      "command_count": 1,
+      "claimed_task_complete": false,
+      "contiguous_original_tokens_after_boundary": null,
+      "continuation_i32_sha256": "e4878a1341e787f6bb8e6492b8092d050a41e61de3b48450761b8c18d7a2e4d7",
+      "initial_logits_sha256": "20ab46c8e42366015f60ded3db38a76277814a60cf97c59243743642a974423a",
+      "process_seconds": 29.6033239899989,
+      "patterns": [],
+      "command_sha256": [
+        "10cf57bcf027aaafdb128fcf1f21725570e466cfdf66230bf2219c1b768b1239"
+      ],
+      "proposed_action": "Print the IPv4 component."
+    },
+    {
+      "turn": 2,
+      "seed": 19,
+      "action": "continue",
+      "generated_tokens": 2048,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "visible_bytes": 0,
+      "accepted_by_original_harbor": false,
+      "parser_warning": null,
+      "command_count": 0,
+      "claimed_task_complete": null,
+      "contiguous_original_tokens_after_boundary": 7,
+      "continuation_i32_sha256": "e8177a9151e36c484a2f74ce655641b5f00af8eb3f450574cb112efc1176949a",
+      "initial_logits_sha256": "96116011ed680ee6755304c8c44d99b5016294eb6d4fde5b3896901bc5dec48f",
+      "process_seconds": 67.99787078800728,
+      "patterns": [],
+      "command_sha256": []
+    }
+  ],
+  "closure": {
+    "strong_sha256": "0909e6ec8afdbb1530e8a34209b727106c26360528e57ee6d2945f8b7d518905",
+    "release_sha256": "c498aeb1bffba8503e5d4cc500a883b3c0bad2a7e6062e2f689046f2a22c1fba",
+    "released_at": "2026-11-21T21:32:23.335483+00:00",
+    "hashes": 86,
+    "review_sha256": "52f63cda637094809f51209bca209a5e142ab2c8bcbb7e94034455efc1bf1120",
+    "empty_external_scans": 2
+  },
+  "local_review_matches_remote": true,
+  "scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "limitations": "Cold prefill of identical original token IDs through the selected boundary, with the last 64 generated tokens forced separately. The historical entropy and warm KV state were unavailable. Both branches allow 2048 newly generated tokens. Case wall times include process setup; they are not whole-task times.",
+  "pattern_probe_method": "Original 25-line input with its nine expected items, plus 396 calendar and 2498 ASCII/boundary inputs. Literal heredocs and statically resolvable Python string expressions are inspected; a successful expression is a proposed pattern, not proof of a written file. Generated scripts and shell commands are never executed. Historical fenced block scan accepts named literal Python patterns and single-line bare regexes; the first passing block is the first among these identifiable candidates.",
+  "local_sources": {
+    "prepare-inputs.py": "6325e48fe3dee2cd71351128090b4beb03b491e49ed3d64d7237db16db600ca1",
+    "analyze.py": "14c9c8665f153ecb69de7c60080f3dbbe0f622e5210d1da7341aa72fcfc50f64",
+    "regex_values.py": "2153422541c08f4245d8f6c93a60bfa61b971588d56de60e06c2a227516a5123",
+    "proposed_patterns.py": "f1e136d30bec7028009e0165ecc19689e4df130a46911c610d4a7ab04adff5a0",
+    "physical-typos.py": "50272be504b91a6d5b0a1b4e897f36c266674f5ab39ef36a243966831474803c"
+  },
+  "runtime": "ROCm 10",
+  "local_analysis_directory": "evidence/mini-regex-matched-budget-20261121-r1347",
+  "physical_typo_audit": {
+    "original_plan_sha256": "864eaad14617d64af5b459f766f6645d3a4dcd7afd1fe003b219dd638db1a88b",
+    "archived_options": [
+      "--dry-multiplier",
+      "5.359375",
+      "--dry-base",
+      "1.75",
+      "--dry-allowed-length",
+      "11",
+      "--dry-penalty-last-n",
+      "64",
+      "--dry-sequence-breaker",
+      ":",
+      "--dry-sequence-breaker",
+      "*",
+      "--dry-sequence-breaker",
+      "\""
+    ],
+    "positive_control_detected": true,
+    "method": "All candidate IDs in the 64-token history and the actual draw were checked. Every nonzero DRY deduction requires a previous occurrence within that window. Each row matched the independent upstream calculation.",
+    "rows": [
+      {
+        "turn": 1,
+        "answer_byte_offset": 1468,
+        "output_token_1_based": 20104,
+        "physical_id": 20124,
+        "token_bytes_hex": "4c4554",
+        "byte_index_in_token": 0,
+        "any_candidate_penalized": false,
+        "emitted_score_adjustment": 0.0
+      },
+      {
+        "turn": 1,
+        "answer_byte_offset": 1491,
+        "output_token_1_based": 20112,
+        "physical_id": 20124,
+        "token_bytes_hex": "4c4554",
+        "byte_index_in_token": 0,
+        "any_candidate_penalized": false,
+        "emitted_score_adjustment": 0.0
+      },
+      {
+        "turn": 1,
+        "answer_byte_offset": 1913,
+        "output_token_1_based": 20309,
+        "physical_id": 20124,
+        "token_bytes_hex": "4c4554",
+        "byte_index_in_token": 0,
+        "any_candidate_penalized": false,
+        "emitted_score_adjustment": 0.0
+      },
+      {
+        "turn": 2,
+        "answer_byte_offset": 1742,
+        "output_token_1_based": 34600,
+        "physical_id": 5031,
+        "token_bytes_hex": "20275c",
+        "byte_index_in_token": 0,
+        "any_candidate_penalized": false,
+        "emitted_score_adjustment": 0.0
+      }
+    ],
+    "limitations": "These four actual token decisions do not identify causes of earlier choices or differences in pre-sampling logits."
+  }
+}

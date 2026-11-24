@@ -1,0 +1,8 @@
+{
+  "failure": "gridDim.x induces additional implicit kernargs; native24-byte ABI gate refused",
+  "source_header_sha256": "e0faed25da24481cadc862257686e1d05be84b488ca37635b7c061c270bd96b3",
+  "numerical_object_sha256": "d508c6a76a26a6529906157aab8c644309c5f8597c0ef7b1c1fa6ad3ae1eebe5",
+  "complete_image_sha256": "ff9629834a1df7edbf0b7ba04aa1c8ebdc6c990fb206693c2c66e2ad48e69dbe",
+  "first_module_retained": true,
+  "GPU_used": false
+}

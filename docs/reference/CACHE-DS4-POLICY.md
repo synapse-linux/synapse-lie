@@ -19,8 +19,8 @@ GPU reports qualify their recorded builds, not this new policy automatically.
 | Capability | Current implementation |
 |---|---|
 | Persistent utility | Creation/use timestamps and hit counts survive SSD restart; six-hour half-life; purpose and superseded-prefix weighting |
-| Progressive checkpoints | Cold prefix, stable chat anchor, periodic prefill/decode frontier, complete prompt, normal retirement and graceful shutdown |
-| Prompt preservation | Generated captures keep the longest prompt-reusable prefix under RAM/SSD pressure; extra records remain possible with sufficient budget |
+| Progressive checkpoints | Cold prefix, stable chat anchor, periodic prefill/decode frontier, stable serving-input prefix or complete explicit/physical prompt, normal retirement and graceful shutdown |
+| Prompt preservation | Generated captures preserve stable and exact complete-input anchors when present; optional retention is skipped if the protected set cannot coexist |
 | Prefix reuse | Longest compatible canonical token prefix in RAM, SSD and resident sessions; text metadata never rewrites the prepared prompt |
 | Extension metadata | Bounded owned text/trailer bytes and key-kind flags in RAM and SSD; client supplies protocol serialization |
 | Dynamic index | RAM and SSD tables grow geometrically inside explicit index bounds |
@@ -48,10 +48,36 @@ skips a new capture. A graceful core stop captures a valid completed frontier
 before retiring an active sequence.
 
 With the progressive policy enabled and at least the minimum admitted token
-count, the core also captures the complete input prompt before decode, even if
-an earlier cold checkpoint was captured. `--cache-capture-finish off` disables
-generation-end captures; it does not disable this prompt checkpoint. Restore
-selects the longest compatible physical token prefix. The historical
+count, the core also captures an input frontier before decode, even if an
+earlier cold checkpoint was captured. For text/chat input without images or an
+explicit protocol-owned cache text key, it uses the configured trim/alignment
+to retain a prefix before the potentially retokenized tail, only if ordinary
+prefill reaches that frontier. It does not add a numerical cache-only cut or a
+short unaligned fallback when alignment falls below the minimum. This applies
+independently of the cold-prompt length limit. Later captures protect the
+longest exact checkpoint up to that frontier in RAM and SSD. The complete input
+is also captured best effort. Generated captures protect it as a second exact
+anchor, skipping optional retention if the distinct anchors plus the new record
+cannot fit. If the input itself cannot coexist with the stable prefix, retain
+the earlier fallback. Protection is capture-local, not a permanent pin.
+Physical-token requests, explicit visible keys and images keep their complete
+prompt frontier; explicit temporary checkpoints retain their separate schedule.
+`--cache-capture-finish off` disables generation-end captures; it does not disable
+this input checkpoint. Restore selects the longest compatible physical token
+prefix, never an approximate text match. The
+[R1067 HOST qualification](../development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
+and its [R1071 exact-repeat completion](../development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
+do not establish original-weight numerical or performance results.
+The subsequent R1073 diagnostic failed numerical and exact-repeat checks; its
+[complete reconciliation](../development/validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json)
+and [R1077 HOST correction](../development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+remain separate from the required fresh original-weight qualification.
+That [fresh R1079 RAM qualification](../development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json)
+now passes 32 derived calls,24bit-identical initial rows/24equal output streams,
+and eight reuse checks across AR/MTP. Complete repeated prompts execute zero
+prefill; the independent HOST replay and288collected hashes pass. This does
+not qualify original Mini task quality, new SSD model state or canonical PP/TG.
+The historical
 [SSD text-restart cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
 qualified the former reconstruction of saved tokenization longer than fresh BPE.
 That behavior is superseded by the October 20 canonical-token invariant; those

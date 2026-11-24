@@ -1,0 +1,73 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_source_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "parent_provenance": [
+    "third_party/gufo/qwen-vector-port.json",
+    "third_party/gufo/qwen-q8-k-cooperative.json"
+  ],
+  "source_notice": "Original MIT notices retained in vector_math.hpp,third_party/gufo/LICENSE and gufo-NOTICE.",
+  "source": "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+  "source_sha256": {
+    "include/lie/qwen_q8_weight_tile.h": "081068f8b764b54d944bcdd79ea33cc360d614eb5d435575fecf709a9c61f0c6",
+    "include/lie/qwen_q8_weight_tile_layout.h": "b19e03ff77fe8500b914de9d27e7f910ee332167a22f05ba1310a3bef847f5a4",
+    "src/models/qwen_q8_weight_tile.c": "468a9bfb927506020bd4020db9d718100f22944501b25c9ba1a345767d0659c3",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+    "kernels/hip/qwen_flash/q8_weight_tile_entry.inc": "8befebee415865309827670c26b2cfe7de61cfc19ffcc606c57834fdb2bec91e",
+    "tools/qualification/q8-weight-tile-compose.py": "f15db22d54d90d785ca5c74cc11cabcd20d1740cafc8db866f9490eb35e661c8",
+    "tools/qualification/q8-weight-tile-probe.hip": "a25a6e2afec234675731bcec890e530cf2a889fee02aae73f81e9f0c2b9469cd",
+    "tools/qualification/q8_weight_tile/CMakeLists.txt": "aa71ecb30a7046923b49f9bc62fea0fff8df7384dec61f49c310a6f8fb7da240",
+    "tests/test_qwen_q8_weight_tile.c": "4afad225c4d6d4acd8e73797c49f77de753c19305551af1e7115316d4d2d92c5",
+    "tests/test_qwen_q8_weight_tile_entry.cpp": "7adc0c48a3104b78f968397ca586f9a0b46a785ef78786f403b957add4f99722",
+    "tools/qualification/test-q8-weight-tile-compose.py": "f38f1a59f0866289df586193d01824c15d05893441a8297baa7311416577082a"
+  },
+  "adapter": "tools/qualification/q8-weight-tile-compose.py",
+  "candidate": "tools/qualification/q8-weight-tile-probe.hip",
+  "C17_binding": "src/models/qwen_q8_weight_tile.c",
+  "target": "gfx1151/wave32",
+  "regime": "ordinary single-row non-MTP AR",
+  "shape": {
+    "M": [
+      16384,
+      13312
+    ],
+    "K": 2560,
+    "threads": 64
+  },
+  "model_caller_connected": false,
+  "default_enabled": false,
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
+  "operator_performance_measured": true,
+  "model_performance_measured": false,
+  "operator_latency_by_shape": {
+    "16384": {
+      "native_us": 191.72420755208333,
+      "candidate_us": 192.3737690972222,
+      "latency_delta_percent": 0.3387999634644105,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_latency_delta_percent": {
+        "native_first": 0.320532608801948,
+        "candidate_first": 0.3570690175028976
+      }
+    },
+    "13312": {
+      "native_us": 156.51950572916667,
+      "candidate_us": 157.58302317708333,
+      "latency_delta_percent": 0.6794791760695454,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_latency_delta_percent": {
+        "native_first": 0.6704551378008853,
+        "candidate_first": 0.6885036948643933
+      }
+    }
+  },
+  "preparation": "docs/development/validation/qwen-q8-weight-tile-preparation-r708-2026-11-01.json",
+  "GPU_qualification": "docs/development/validation/qwen-q8-weight-tile-component-r709-2026-11-01.json",
+  "no_model_precision_change": true,
+  "no_new_quantization": true
+}

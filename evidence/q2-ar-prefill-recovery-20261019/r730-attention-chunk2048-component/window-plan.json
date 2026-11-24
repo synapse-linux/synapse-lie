@@ -1,0 +1,417 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/collect.py": "e61e85b3caeb9d825b4f9b29bd1480afb7de48f82077a21bb61f551588d9a6da",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/external-check.py": "0b6af5d578be92995763446cc0afcc0e50ee0387e56595654b7d2713a60e5e05",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/freeze-plan-v1-executed.py": "bed4a50fade6502e48f417d7947c456aa08bd4fc6db5e923b78205b4615a05be",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/freeze-plan-v2-executed.py": "8427c956628a2e14e7df8eb438dd4ac618c4b0a04ab156e7285ade9ae4789665",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/freeze-plan-v3-executed.py": "66dc671401bbff2c488c7e2d323dae96e857ba45b1a41d0bac31b4a9bbbf7042",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/freeze-plan.py": "642fd3dd6adf752721b4291aaece51ec0e5235edc58a99996a206f6d443f976a",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/prepare-method.py": "44fb107d12368d4e7c694c463491f338c58b97f79f329ae4c14cc8dee6a1c37d",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/review.py": "22555c2cf9801ac8adabbc9eac2ce02786bccd9d056c1331d321fcbb9ae840bb",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/test-loaded-review.py": "7b9b33354534f44e12dca22499dd8929cdb5549bc045f1ac0ec5a39e516ffcad",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/test-method.py": "8729e9e3e0c6b74164a7df245ef1bc2984f37e9d1b22f40ca124fa0cffb47164",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/window-runner.py": "a4c53789f8ec739d2936c7d09ca6488300676fa551800ee49b90db9e56fc009f"
+  },
+  "array_archive_uncompressed_bytes": 1894500292,
+  "authorization": "Standing user .157 authorization, CPU100C, owner-waived five FDs and ports; one bounded synthetic comparison, no model inference/build/install/tuning/cleanup/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "c99eff53f1771b427c5bb0fa256bc56331b1e658c9dffc83d83ca7b7ffbc1866",
+  "case_image_files": {
+    "candidate": "expected-candidate.hsaco",
+    "parent": "expected-parent.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "0cfec34dc45e8841cf33874bbe7cfb068c7ea62f0547ccdf4dacc5e2bd1a3647"
+  },
+  "child_plans": {
+    "numerical": {
+      "loaded_images": {
+        "candidate": {
+          "bytes": 253280,
+          "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc"
+        },
+        "parent": {
+          "bytes": 260728,
+          "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+        }
+      },
+      "mask_sha256": {
+        "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+        "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+        "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+        "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992"
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.attention-chunk2048-component.v1"
+    }
+  },
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "context_cutoff_fitted": false,
+    "minimum_gain_threshold": null,
+    "scope": "Complete attention operator,8K/32K/128K/256K x saved-actual/identical masks. Four warmups plus two ABBA blocks per cell,device-event and completed wall times. No modelPP/TG.",
+    "source_mask_run": "R428/R639 retained actual ordinal0;historical fixed-operand replay,not current model routing"
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+  },
+  "external_checker_sha256": "0b6af5d578be92995763446cc0afcc0e50ee0387e56595654b7d2713a60e5e05",
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "."
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "early": {
+      "candidate": "_ZN3lie8qwen_hip9attention25WmmaTaggedChunk2048KernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "native": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    },
+    "late": {
+      "candidate": "_ZN3lie8qwen_hip9attention25WmmaTaggedChunk2048KernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "native": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    }
+  },
+  "hypothesis": "Fix only2048/0 query geometry already enforced by ordinary-prefill C17 caller. Same masks, arithmetic, precision, seven barriers and exact selected parent; small/tail/last-only fallback unchanged. Fewer generic instructions do not establish operator or model benefit.",
+  "image_role_purpose": {
+    "numerical": "Actual selected R718 parent versus frozen R728 complete-chunk candidate; imported exact objects, no numerical rebuild."
+  },
+  "installed_files": [
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-attention-chunk2048-20261105-r730",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 253280,
+        "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc"
+      },
+      "parent": {
+        "bytes": 260728,
+        "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "attention_chunk2048_cases.py": "tools/qualification/attention_chunk2048_cases.py",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r728-attention-chunk2048-preparation/postreview-images/candidate/co00.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r728-attention-chunk2048-preparation/postreview-images/parent/co00.hsaco",
+    "fixture-numerical": "build/attention-chunk2048-qualifier-r729/lie-attention-chunk2048-qualify",
+    "mask-131072.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-131072.bin",
+    "mask-262144.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-262144.bin",
+    "mask-32768.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-32768.bin",
+    "mask-8192.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-8192.bin",
+    "review-attention-query-group.py": "tools/qualification/review-attention-query-group.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/review.py"
+  },
+  "method_checks_sha256": "1e91a3da42d5a6505b8a3d3eb904679094ac13af3fd0cf78cccf631f9e125e2c",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "FP64_abs": 0.001,
+    "FP64_all_nontimed_rows": "All original small rows; explicit new full2048 graph first-middle-last rows",
+    "FP64_full_chunk_graph_rows": "first-middle-last",
+    "FP64_rel": 0.001,
+    "FP64_timed_rows": "first-middle-last",
+    "exactness_class": "exact-to-parent",
+    "no_model_quality_claim": true,
+    "pair_abs": 0,
+    "pair_rel": 0
+  },
+  "operation_contract": {
+    "ABBA_blocks_per_case": 2,
+    "KV_heads": 2,
+    "all_native_block_barriers_retained": true,
+    "arithmetic_changed": false,
+    "changed_input_graph_replays": 9,
+    "complete_inputs_immutable": true,
+    "complete_outputs": true,
+    "extra_LDS_bytes": 0,
+    "head_dim": 256,
+    "logical_KV_request_ratio": 1.0,
+    "mask_pitch_words": 2050,
+    "model_performance_assessed": false,
+    "native_control_exact": true,
+    "original_weights_read": false,
+    "precision_changed": false,
+    "query_group_choices": [
+      4,
+      4
+    ],
+    "query_heads": 24,
+    "records": 29,
+    "selection_ratio": 4,
+    "timed_cases": 8,
+    "timing_samples_per_case": 12,
+    "variant_axis": "Compile-time-full2048-query-chunk",
+    "warmups_per_case": 4
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "independent_retirement_verified": true,
+    "label": "lie-attention-chunk2048-qualifier-build-20261105-r729",
+    "plan_sha256": "8064939e03a3aa83979b0b265635302422f86357ce4b7ab766237a9a6f3b114a",
+    "release_sha256": "1a699c84fba90f33dd0b6087aff5c330d7b9bac847e029ae45ecd453f11f043f",
+    "strong_sha256": "d338acf54021897f371ea51eb077fd8526bb9cf1b2228ec4ea4a62fa7cc8ad7e",
+    "workload_passed": true
+  },
+  "predecessor_pending_plan_sha256": "8064939e03a3aa83979b0b265635302422f86357ce4b7ab766237a9a6f3b114a",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "FP64_abs": 0.001,
+      "FP64_rel": 0.001,
+      "candidate_queries_per_CTA": 4,
+      "exactness_class": "exact-to-parent",
+      "graph_replays": 9,
+      "model_inference": false,
+      "model_performance_assessed": false,
+      "operator": "attention-tagged-chunk2048",
+      "pair_abs": 0,
+      "pair_rel": 0,
+      "parent_queries_per_CTA": 4,
+      "records": 29,
+      "synthetic": true,
+      "target": "gfx1151",
+      "timed_cases": 8,
+      "timing_samples_per_case": 12
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-11-05T11:24:35.809740+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-attention-chunk2048-qualifier-build-20261105-r729",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-qualifier-build-20261105-r729/release.json",
+    "receipt_sha256": "1a699c84fba90f33dd0b6087aff5c330d7b9bac847e029ae45ecd453f11f043f",
+    "strong_closure_sha256": "d338acf54021897f371ea51eb077fd8526bb9cf1b2228ec4ea4a62fa7cc8ad7e"
+  },
+  "previous_registry_sha256": "df4cbd8e5360fdb54690c5f8b5c1186e96125a2dd369c9d2b347f38bb383817a",
+  "prior_CPU_static_preparation_sha256": "d252b508fad582c1c5fb4dcb04395eb62e0b79682092a228e627f91720209ce9",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full arrays retained/hash-verified on .157; independent complete CPU replay after release. Metadata/images locally; raw arrays outside Git.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "a4c53789f8ec739d2936c7d09ca6488300676fa551800ee49b90db9e56fc009f",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.attention-chunk2048-window.v1",
+  "source_commit": "6481bff2d7e590dd1b5e56c1dacc87ef6879b9f9",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/review.py": "22555c2cf9801ac8adabbc9eac2ce02786bccd9d056c1331d321fcbb9ae840bb",
+    "tools/qualification/attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "tools/qualification/review-attention-query-group.py": "f73795063255b31f439a6a03f8243d8d5a86ee0eaf0b6c7a9d7479f5a21826b2"
+  },
+  "staged_sha256": {
+    "attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "expected-candidate.hsaco": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "fixture-numerical": "5393476c80b999e4499b4e8ab62f7da0400fbeb9e58a450bf935f65141e2bea4",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "review-attention-query-group.py": "f73795063255b31f439a6a03f8243d8d5a86ee0eaf0b6c7a9d7479f5a21826b2",
+    "review.py": "22555c2cf9801ac8adabbc9eac2ce02786bccd9d056c1331d321fcbb9ae840bb"
+  },
+  "staged_sizes": {
+    "attention_chunk2048_cases.py": 691,
+    "core-case.py": 1550,
+    "expected-candidate.hsaco": 253280,
+    "expected-parent.hsaco": 260728,
+    "fixture-numerical": 1328888,
+    "mask-131072.bin": 16793600,
+    "mask-262144.bin": 16793600,
+    "mask-32768.bin": 16793600,
+    "mask-8192.bin": 16793600,
+    "review-attention-query-group.py": 14133,
+    "review.py": 4574
+  },
+  "whole_seconds": 2400
+}

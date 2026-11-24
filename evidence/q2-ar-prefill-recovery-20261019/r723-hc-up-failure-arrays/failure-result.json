@@ -1,0 +1,49 @@
+{
+  "label": "R723",
+  "passed": false,
+  "actual_GPU_fixture_exit": 1,
+  "numerical_qualification": false,
+  "operator_performance_assessed": false,
+  "diagnostic_arrays_recovered": true,
+  "complete_loaded_images_verified": true,
+  "actual_failing_record_retained": true,
+  "output_differences": [
+    {
+      "role": 0,
+      "different_elements": 200,
+      "first_index": 21,
+      "first_native_bits": 1063732344,
+      "first_candidate_bits": 1063732345,
+      "maximum_absolute_difference": 1.4662742614746094e-05
+    },
+    {
+      "role": 1,
+      "different_elements": 0,
+      "first_index": null,
+      "first_native_bits": null,
+      "first_candidate_bits": null,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "role": 2,
+      "different_elements": 6706,
+      "first_index": 6,
+      "first_native_bits": 3277552317,
+      "first_candidate_bits": 3277552318,
+      "maximum_absolute_difference": 0.00018310546875
+    }
+  ],
+  "compiler_reassociation_cause_verified": true,
+  "all10240_gate_values_explained": true,
+  "plan_sha256": "89b052e85afc0ad9aa8b1a1b64fb63276bc3602f43c721838d6f1f37d5845a0a",
+  "strong_sha256": "a9d798b9d8fc1359d680377e9c6dc8f13a951a886f5955c2a56d5f59f1ebabe8",
+  "release_sha256": "ad959ca5ff1c402a1c9f08d63aa0a3b6021444c2dd171ea29eff1718deef2ac0",
+  "released_at": "2026-11-05T09:59:31.447795+00:00",
+  "artifact_hashes_verified": 24,
+  "external_retirement_passed": true,
+  "model_inference": false,
+  "quality_assessed": false,
+  "normal_selected": "R718",
+  "normal_default_changed": false,
+  "future_grant": false
+}

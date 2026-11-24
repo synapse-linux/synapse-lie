@@ -1,0 +1,83 @@
+{
+  "artifact_hashes": {
+    "admission.json": "8493322d7164659acd911755e09c4fd546be016ae1bbcf9a29aaebc4ea548974",
+    "attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "fc5ac764014393aca0ab7bb8ae0e6439216599cfe72e1e4a06775ca61ffac3c9",
+    "case-0-numerical.usage.json": "f0d3d53e6bad84b215c7caf9cc8d26d940ba4d5a96ccf1f719cf6a2f0c2947a3",
+    "core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "expected-candidate.hsaco": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "fixture-numerical": "5393476c80b999e4499b4e8ab62f7da0400fbeb9e58a450bf935f65141e2bea4",
+    "fixture-numerical-preflight.log": "1f72520b7756d5dd7fcd7765be4e332f31418bfe1e458ec3d5dcc940437f7765",
+    "independent-review.json": "d773201ae1c1679dce90ca79cf40392a861ff895edd7d501652481be2015014c",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "386e574cfbe1115afdf97d0c9e049ded0fd5aabf409ad0b50487d566fd36386f",
+    "independent-review.usage.json": "279a3aaf78ce0ea259404280765c9f83de7e96c32009842aa36b5baf4651240f",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/arrays.bin": "fe1a7604d09d87152bbb9fa4c1cf29d2c799042c8066652fcf8ec4418e486e54",
+    "numerical/expected-candidate.hsaco": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+    "numerical/expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "numerical/fixture-exit.json": "dfaeca9c89c88b8a7aeed97dbf7dbd622fa8a4e33bfee60ffe9827fae74994f5",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "ea8e5df609f37db2153bc9acff2f4804c021d24f0dc055bc0857c74db26f0926",
+    "numerical/loaded-candidate-storage.hsaco": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+    "numerical/loaded-codeobjects.json": "402c926aacd7e4c8d48cfed834ba5e7465a71c6f2d0b1b0954f5326f293eb765",
+    "numerical/loaded-parent-storage.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "numerical/mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "numerical/mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "numerical/mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "numerical/mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/plan.json": "0cfec34dc45e8841cf33874bbe7cfb068c7ea62f0547ccdf4dacc5e2bd1a3647",
+    "plan.json": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "review-attention-query-group.py": "f73795063255b31f439a6a03f8243d8d5a86ee0eaf0b6c7a9d7479f5a21826b2",
+    "review.py": "22555c2cf9801ac8adabbc9eac2ce02786bccd9d056c1331d321fcbb9ae840bb"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "d773201ae1c1679dce90ca79cf40392a861ff895edd7d501652481be2015014c",
+  "label": "lie-attention-chunk2048-20261105-r730",
+  "owned_identities": [
+    {
+      "pid": 253218,
+      "process_group": 253218,
+      "start_ticks": 127932695
+    },
+    {
+      "pid": 253236,
+      "process_group": 253236,
+      "start_ticks": 127935356
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+  "scans": [
+    {
+      "groups": {
+        "253218": [],
+        "253236": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "253218": [],
+        "253236": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T11:29:51.571629+00:00"
+}

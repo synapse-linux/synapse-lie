@@ -1,0 +1,29 @@
+[
+  {
+    "label": "source-retry-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_wave_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-model-contract-r640"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "source-retry-ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-model-contract-r640",
+      "--parallel",
+      "1",
+      "-R",
+      "^attention_wave_source_recipe$",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r640-attention-wave-model-preparation/source-retry-junit.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

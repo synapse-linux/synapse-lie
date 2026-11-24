@@ -28,6 +28,23 @@ int lie_hip_qwen_q8_vector_row_waves(const void *weights,const void *input,
  * row-wave diagnostic, but a single original row wave per block. */
 int lie_hip_qwen_q8_vector_lookahead(const void *weights,const void *input,
     float *output,const lie_qwen_dense_request *,uint32_t steps,void *stream);
+/* Diagnostic specialization of the selected depth10 AR leaf: constant K2560,
+ * unchanged original Q8_0/Q8_1 bits and scalar accumulation/reduction order. */
+#if defined(LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC
+int lie_hip_qwen_q8_vector_fixed_k(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
+#endif
+/* Qualified singleton AR input route, exact product/FMA/reduction order.
+ * The shared caller supplies ordinary non-MTP semantics and native fallbacks. */
+#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
+    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
+int lie_hip_qwen_q8_vector_k_cooperative(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
+/* Normal qualified CU delivery. The shared semantic caller still excludes
+ * MTP, prefill and multiple rows; unsupported shapes retain the native entry. */
+int lie_hip_qwen_q8_vector_k_cooperative_automatic(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
+#endif
 /* Diagnostic8-row group, same borrowed spans/status. shared=false is its
  * geometry-matched global-input control; shared=true stages exact input bits. */
 int lie_hip_qwen_q8_vector_shared_input(const void *weights,const void *input,

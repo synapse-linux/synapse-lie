@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "plan_sha256": "9fc2275920688055cad6fbd43d9fc805ea00d244a9e6489e556d4004174979fc",
+  "actual_window_exit": 1,
+  "admitted": false,
+  "payload_files_staged": 0,
+  "GPU_used": false,
+  "model_commands_started": 0,
+  "preflights_started": 0,
+  "scans": [
+    {
+      "kfd": [],
+      "model_metadata_unchanged": true,
+      "registry_unchanged": true,
+      "owned_workload_groups": []
+    },
+    {
+      "kfd": [],
+      "model_metadata_unchanged": true,
+      "registry_unchanged": true,
+      "owned_workload_groups": []
+    }
+  ],
+  "strong_sha256": "28f0b292c75fe883a6c3934c3dfe6df242f7bf7dae4053ebed081aa396a3d13f",
+  "release_receipt_required": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

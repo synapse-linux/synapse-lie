@@ -1,0 +1,189 @@
+{
+  "task": "configure-git-webserver",
+  "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "passed": false,
+  "exception": null,
+  "receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+  "verifier_stdout_sha256": "059ed2ac0a4eb359d105b91b31db73d0f29a2cbdecdf57ea5a4e31675185174b",
+  "verifier_failure": "Required SSH account 'user' does not exist",
+  "seconds": 526.489068,
+  "reasoning_tokens": 1450,
+  "native": {
+    "agent_steps": 14,
+    "parser_rejections": 0,
+    "empty_rejected_finals": 0,
+    "empty_terminal_waits": 7,
+    "zero_usage_steps": 0,
+    "longest_action_run": 7,
+    "longest_observation_run": 7,
+    "longest_roundtrip_run": 1,
+    "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2",
+    "warnings_only": 0,
+    "warnings_in_rejections": 0
+  },
+  "native_phase_seconds": {
+    "environment_setup": 7.538377,
+    "agent_setup": 63.756031,
+    "agent_execution": 416.924901,
+    "verifier": 16.42801
+  },
+  "targeted_input_checks": [
+    {
+      "physical_prompt_ids": 878,
+      "prompt_sha256": "239405f420f3f9183582fe253111f913912db379df333384dc4b52fbfcb949a2",
+      "request_sha256": "9691522f8b5fbd5ac6ad97671fb5825a1867745999da28c414a03f7ac280b2d1",
+      "decoded_sha256": "3604e528c77832e990636b6ff31934793566900e7aad9ca68c0b4589c542d7b5",
+      "unmodified_task_instruction_present": true
+    },
+    {
+      "physical_prompt_ids": 4960,
+      "prompt_sha256": "9afc81eb7bb614401b67b06c976e892b2d9888ce062b21dcba8ad567798119da",
+      "request_sha256": "9717bf2f8c668632a740610b052c7cbb5122c18f42f49c5e775a25a1fdffcb9d",
+      "decoded_sha256": "e4ad8865dbdbd62400b398109e9c763d2f843549601ed868ae672ac39a3891fb",
+      "unmodified_task_instruction_present": true
+    }
+  ],
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "agent_self_check": "The agent tested a local clone and push. Its terminal calls contained no SSH clone as user. The verifier stopped at the missing account.",
+  "collection_pending": false,
+  "terminal_polls": {
+    "turns": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "requested_seconds_each": 30,
+    "total_requested_seconds": 210,
+    "elapsed_measured_per_poll": false,
+    "first_six_observations_equal_to_package_submission": true,
+    "unchanged_observation_bytes": 141,
+    "seventh_observation_bytes": 383,
+    "seventh_observation_contains_package_setup_and_ready_prompt": true,
+    "empty_polls_after_ready_prompt_seen": 0
+  },
+  "timing_reference": {
+    "previous_medium_wall_seconds": 358.137279,
+    "gufo_seconds": 1473.76
+  },
+  "source_inspection_sha256": "9937d8b7e0a55db79be8edbb750eafe52fc81fbaca8c1f189dfcfc59259f05e5",
+  "terminal_recording": {
+    "clock": "Seconds relative to each original asciinema v2 recording. The shell prompt followed package setup output. No terminal input occurred between submission and return to the prompt.",
+    "current": {
+      "cast_sha256": "16d6c423cbe5e1f728617962bb33b02c40274afe06cd22dd952d3302d88b0aba",
+      "command": "apt-get update -qq && apt-get install -y git 2>&1 | tail -5",
+      "input_at_s": 34.686401,
+      "prompt_at_s": 289.755961,
+      "next_input_at_s": 341.329096,
+      "command_to_prompt_s": 255.06956,
+      "prompt_to_next_input_s": 51.573135
+    },
+    "previous_medium": {
+      "cast_sha256": "feafcb7b9f8e3883d46080ebcc92847cf3f9832af96a77ec9cb5716af50bd5ce",
+      "command": "apt-get update -qq && apt-get install -y git ssh openssh-server 2>&1 | tail -5",
+      "input_at_s": 42.106302,
+      "prompt_at_s": 61.081206,
+      "next_input_at_s": 91.513762,
+      "command_to_prompt_s": 18.974904,
+      "prompt_to_next_input_s": 30.432556
+    },
+    "previous_strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+    "interpretation": "The seven requested poll durations overlap the package operation. The original commands installed different package sets. These casts do not isolate package download time, LIE latency, or the separate OCaml setup failure."
+  },
+  "comparison_first_request": {
+    "previous_scope": "halo-q2-mini-length8-full-20261114-r1094",
+    "identical_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "same_base_sampling_defaults": true,
+    "DRY_previous": {
+      "allowed_length": 8,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    },
+    "DRY_selected": {
+      "allowed_length": 11,
+      "base": 1.75,
+      "multiplier": 5.359375,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    },
+    "messages_equal_after_substituting_only_shell_hostname": true,
+    "previous_request_sha256": "5e42d44f587c60794f5e18052be59a9df1d6dd7da500d600735bfaea8c571cdb",
+    "previous_prompt_sha256": "f7ef91a091b618ea61d04f579ebe52c19b8d945073d4982f1b6399d191c0318b",
+    "previous_witness_sha256": "7c4d8f63152cb515a03cb05714c166c3f428d4d185117e77dea93e6eba2e6968",
+    "selected_witness_sha256": "7d6e6e42556d502bab66847422766fe163f3da98a1d666720cedf4e3f10cb3dc",
+    "previous_physical_ids": 879,
+    "selected_physical_ids": 878,
+    "identical_leading_ids": 857,
+    "restored_prompt_tokens_previous_and_selected": [
+      0,
+      0
+    ],
+    "interpretation": "Both agents received the same instructions and shell state apart from the container hostname. Different physical inputs and stochastic draws prevent attributing the outcome to the changed DRY settings.",
+    "same_model_path_and_file_metadata": true,
+    "same_runtime_prefix": true,
+    "different_per_run_model_aliases": true
+  },
+  "physical_output_command_replay": {
+    "replay_sha256": "13bf24ffa719631ce560391bd8556435fa382190a099e8f88e8d4f4ddb9ba561",
+    "native_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "current": {
+      "accepted_turns": 14,
+      "all_physical_native_command_sequences_equal": true,
+      "exact_physical_visible_replies_in_last_request": 13,
+      "native_commands": 23,
+      "completion_markers": 2,
+      "marker_turns": {
+        "account_creation": [],
+        "target_login": [],
+        "ssh_server_package": [],
+        "local_clone": [
+          11
+        ]
+      },
+      "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2",
+      "last_request_sha256": "9717bf2f8c668632a740610b052c7cbb5122c18f42f49c5e775a25a1fdffcb9d"
+    },
+    "previous": {
+      "accepted_turns": 10,
+      "all_physical_native_command_sequences_equal": true,
+      "exact_physical_visible_replies_in_last_request": 9,
+      "native_commands": 50,
+      "completion_markers": 2,
+      "marker_turns": {
+        "account_creation": [
+          3
+        ],
+        "target_login": [
+          7
+        ],
+        "ssh_server_package": [
+          2
+        ],
+        "local_clone": [
+          5,
+          6,
+          8
+        ]
+      },
+      "trajectory_sha256": "008b9abbdaaf4aa15508545f46fb543333c6b2dd6852df2d741af35a77b2f760",
+      "last_request_sha256": "e37ff25788016aed330aaed9cedc2d6781c8e08836246477dc2a176bb25c167b"
+    }
+  },
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
+}

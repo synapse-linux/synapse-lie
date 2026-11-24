@@ -1,0 +1,117 @@
+{
+  "logits_sha256": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+  "vocabulary": 248320,
+  "decision_kind": 3,
+  "accepted": false,
+  "scope_position_before": 5791,
+  "reserved_tokens": 3,
+  "EOS_raw_rank": 2,
+  "trace_sha256": "7e5a689c0234d32983c457124147e51ff7b4dbcd38098629e18cc9b826f9fff5",
+  "actual_terminal_witness_sha256": "4502222de9fd546413c113f1826ca815e3b528ddd5de52bd8537809dfeac3818",
+  "closed_source_only": true,
+  "new_GPU_work": false,
+  "active_task_packets_read": false,
+  "schema": "synapse-lie.actual-closed-EOS-frontier-preparation.v1",
+  "prompt_tokens": 5744,
+  "accepted_prefix_tokens": 49,
+  "total_physical_frontier_tokens": 5793,
+  "cached_prompt_tokens": 0,
+  "live_cached_prompt_tokens": 0,
+  "cache_delta": {
+    "lookups": 1,
+    "hits": 0,
+    "misses": 1,
+    "reused_tokens": 0
+  },
+  "case_sha256": "4b7820ee5c0ac0e048c90e6dd8e1e3b6d1fd4d9e6c64ed7fd7386d3b062f4a77",
+  "prepared_case_is_not_an_original_entropy_or_MTP_schedule_replay": true,
+  "fresh_seed_does_not_reconstruct_original_RNG": true,
+  "numerical_comparison_executed": false,
+  "qualified_inference": false,
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "target_stage_performed": false,
+  "active_R1060_unchanged": true,
+  "future_grant": false,
+  "date": "2026-11-14",
+  "classification": "CPU PREPARATION ONLY; numerical comparison not executed",
+  "local_client": {
+    "binary_sha256": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+    "binary_bytes": 54592496,
+    "exact_actual_producer_archive_count": 64,
+    "producer_server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "only_C17_diagnostic_entrypoint_compiled": true,
+    "numerical_or_HIP_source_recompiled": false,
+    "old_client_archives_not_assumed_identical": true,
+    "old_embedded_sampler_members_loaded": false,
+    "unresolved_LIE_symbols": 0,
+    "commands": [
+      {
+        "name": "compile-C17-client",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "link-current-producer",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "inspect-undefined",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "masked-usage",
+        "actual_exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "masked-loader-list",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      }
+    ]
+  },
+  "actual_CPU_checks": {
+    "extraction_exit": 0,
+    "extraction_peak_C": 89.375,
+    "link_exit": 0,
+    "link_peak_C": 86.125
+  },
+  "direct_RAM_prefix_restore_observed": false,
+  "direct_RAM_prefix_restore_can_explain_this_closed_case": false,
+  "broader_KV_or_sequence_reset_correctness_proven": false,
+  "next_numerical_comparison": {
+    "required_input": "Exact captured prompt5744 and all49accepted physical IDs, excluding selected terminal EOS",
+    "reference_row": "Actual selected verification EOS row; raw rank2",
+    "prepared_case_context": 262144,
+    "prepared_case_chunk": 2048,
+    "prepared_case_seed": 42,
+    "independent_prefix_oracle": true,
+    "original_entropy_or_MTP_schedule_replayed": false,
+    "must_follow_R1060_strong_release_and_fresh_admission": true,
+    "fresh_registry_predecessor_frozen": false,
+    "GPU_scope_admitted": false,
+    "GPU_comparison_executed": false
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/extract.py": "6c7392dbb6f83739c5a41ecba933dbd9854410ffa4d8d74857821d060ea4667a",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/preparation.json": "52d45e5407100bab171537b474bf4ccefba1f171082934c694115ce68da6bac1",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/remote-exit.json": "b200f5348c97d454793b6f25dcf016e5ea7faf189888bbbc1fd1321a824e84aa",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/actual-terminal-logits.f32": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/short-actual-EOS.case.json": "4b7820ee5c0ac0e048c90e6dd8e1e3b6d1fd4d9e6c64ed7fd7386d3b062f4a77",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/extract-thermal/result.json": "5c264636063aab45f00653d4fb75e36e4e790724ce6168d967053e377c598d90",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/link-current-producer.py": "b4b1df2cb37482e7680123351a06310d1a8e0b6af7deec88e65bdb43ff017436",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/current-producer-client/result.json": "d76ec10cb8afa719a50b047c022723eb982f096f81e673026a724501fd2183dc",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/current-producer-client/lie-mtp-frontier-capture": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/link-thermal/result.json": "88fc665b739df53b9fdf73533ea195dd993df6cc22e15402339781a6069c13a9",
+    "tools/qualification/mtp-frontier-capture.c": "b3006f15f2436d2fb1171901f486264226ddd7dec430d43c1637131ec45001fb",
+    "evidence/mini-live-profile-match-20261113-r1044/real-provider-link-result.json": "4bd3658fef3ece329f33eff5baa85f2f48c672748a9bf0d5b8d8c53e1186077a"
+  }
+}

@@ -1,0 +1,8 @@
+{"completed": "compile-normal", "actual_exit_code": 0}
+{"completed": "compile-fallback", "actual_exit_code": 0}
+{"completed": "compile-diagnostic", "actual_exit_code": 0}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r584-ssm-q8-buffer-normal-preparation/build-model.py", line 62, in <module>
+    assert changed==['lie_hip_qwen_f16_ssm','lie_hip_qwen_f16_ssm_variant'],changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['lie_hip_qwen_f16_ssm_variant']

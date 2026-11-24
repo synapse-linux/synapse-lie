@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.saved-history-quote-protected-newline-ablation.v1",
+  "date": "2026-11-14",
+  "parent_commit": "288bbb7f1",
+  "original_case": "completed-R1035-sparql-university-reasoning-LENGTH",
+  "reference_validation": "mini-sparql-repetition-r1046-2026-11-13.json",
+  "same_original_physical_ids_sha256": "859037e1bf0fd1ffb3201acb0f23e9181a4f2a6638ba8d2272deff482054a66c",
+  "canonical_DRY_source_sha256": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+  "original_six_configuration_results_identical": true,
+  "added_configuration": {
+    "name": "without_newline_with_quote",
+    "compiled_breaker_records": 1714,
+    "positive_positions": 243835,
+    "zero_positions": 7,
+    "single_token_exempt_positions": 0,
+    "minimum_penalty": 0,
+    "maximum_penalty": 104774504
+  },
+  "candidate_breakers": [
+    "colon",
+    "asterisk",
+    "double-quote"
+  ],
+  "only_breaker_removed_from_original_four_breaker_profile": "newline",
+  "selected_periodic_positions": 243842,
+  "baseline_positive_deductions": 0,
+  "candidate_positive_deductions": 243835,
+  "normal_sanitized_results_identical": true,
+  "refusal_controls_per_mode": 22,
+  "actual_normal_and_sanitized_qualification_exit": 0,
+  "qualification_peak_C": 94.375,
+  "original_restricted_sanitizer_attempt": {
+    "actual_exit_code": 1,
+    "error": "LeakSanitizer fatal ptrace environment error",
+    "failure_preserved": true,
+    "same_binaries_passed_outside_restricted_sandbox": true,
+    "ASan_UBSan_default_LSan_retained": true,
+    "suppression_added": false
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-dry-quote-newline-20261114-r1052/breaker-scope.c": "4a6e479a588b2c8694f8ed55c3b488eb79f48de96758138b997b7e15ce470492",
+    "evidence/mini-dry-quote-newline-20261114-r1052/CMakeLists.txt": "abd6197c8b326b75e1aeb14533496532390060d9c1bafc8bb5ea348f698e4b6f",
+    "evidence/mini-dry-quote-newline-20261114-r1052/qualify-breaker-scope.py": "90b2f32ccaa5c4b08c806dfb79bbfcd614704b856d62f242bb8e9fd2142f88e1",
+    "evidence/mini-dry-quote-newline-20261114-r1052/qualify-breaker-scope-v2.py": "742027f0bd83a63a62e07e656f32a300538fd37f652109bf241a5b22b92fadee",
+    "evidence/mini-dry-quote-newline-20261114-r1052/source-adaptation.json": "e643c550af4a65605374e6cf606fcbc007f92f3db1c70b80e92bb9cca34ed15f",
+    "evidence/mini-dry-quote-newline-20261114-r1052/execution.json": "89ede434b699cc1b51468b3c757f5176a3b69166ca03252fb4b74dd07ca448b2",
+    "evidence/mini-dry-quote-newline-20261114-r1052/execution-thermal/result.json": "73c3581f657ef484c59956d371406b0568d8c917baa8db5892a6d13b1ef8fd92",
+    "evidence/mini-dry-quote-newline-20261114-r1052/breaker-sanitized-long-positive.stderr": "5a3c8d1747c4a893700139014771f821c5e44c9dd1010bca726f1f3d05b91c75",
+    "evidence/mini-dry-quote-newline-20261114-r1052/sanitizer-environment-failure.json": "12ef49e116c5eae4be2bfa59f43e62124a4a5bcdb249e1f0afbcce58e6d7fdf6",
+    "evidence/mini-dry-quote-newline-20261114-r1052/qualification-v2-thermal/result.json": "8d26897a74edd405e13f5fcafb5495b3d0aeceb01c75cd17212b5b6d2b48f4b0",
+    "evidence/mini-dry-quote-newline-20261114-r1052/qualification-v2/breaker-scope-summary.json": "d7f51fda9f68879b852752443fc27f2d2ff9203c3b38c8da7f8bda31fce1a57b",
+    "evidence/mini-dry-quote-newline-20261114-r1052/qualification-v2/breaker-qualification-checks.json": "735566b5784f72c06185d3115ec3fa6365f401ba1eac6e56418841c0912e0012"
+  },
+  "fixed_accepted_history_only": true,
+  "actual_original_live_sampler_state_observed": false,
+  "logits_or_RNG_recovered": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "production_DRY_algorithm_changed": false,
+  "running_original_policy_changed": false,
+  "candidate_promoted": false,
+  "JSON_quality_improvement_claimed": false,
+  "repetition_fix_proven_in_generation": false,
+  "issue_ids_closed": [],
+  "limits": [
+    "This is a deduction on the original accepted token history, not a sampled alternative trajectory.",
+    "Preserving the original quote breaker retains its configured exemption; its effect on generated JSON quality has not been measured.",
+    "The long-response deduction matches the already studied no-quote/no-newline variant, so this control removes an unnecessary policy change for that one saved cycle.",
+    "Other repeated patterns may still cross colon, asterisk or quote breakers; general loop suppression is not proved.",
+    "Actual HTTP/MTP capture, a bounded original-model comparison and original-task quality remain required after the running suite releases."
+  ]
+}

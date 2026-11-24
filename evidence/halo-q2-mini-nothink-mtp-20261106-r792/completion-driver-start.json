@@ -1,0 +1,18 @@
+{
+  "pid": 2772621,
+  "start_ticks": 19893568,
+  "group": 2772621,
+  "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "source_sha256": "60e1141e03613349ef17abe24e76de93ffb55b175cae22d09c3827522743f561",
+  "inputs_sha256": {
+    "read-status.py": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+    "collect.py": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+    "make-summary.py": "045ab0790d6ccb17d54d7fd4ac18fb4a48f6080d52cd86c378793d9c6a90de0b"
+  },
+  "original_keeper_pid": 292953,
+  "original_keeper_start_ticks": 134940193,
+  "observation_deadline_seconds": 21600,
+  "GPU_work_authorized_by_this_monitor": false,
+  "new_task": false,
+  "future_grant": false
+}

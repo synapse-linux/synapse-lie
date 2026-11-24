@@ -1,0 +1,9 @@
+{
+  "future_grant": false,
+  "label": "halo-q2-mini-nothink-mtp-20261106-r791",
+  "lease_policy": "owner-waived-five-fds",
+  "passed": false,
+  "plan_sha256": "b205a2b2c2fa0066c5fddbe7f4ac116f049695c35bc9f7afddf234c5363d6523",
+  "released_at": "2026-11-06T06:49:31.703464+00:00",
+  "strong_closure_sha256": "f2db50d855f5ac3b011cfeb2362b66bf4466fe9ba9e87dec441256a12c3daaad"
+}

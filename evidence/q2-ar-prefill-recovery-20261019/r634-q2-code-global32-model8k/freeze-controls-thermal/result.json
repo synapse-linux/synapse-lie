@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "/usr/bin/python3",
+    "evidence/q2-ar-prefill-recovery-20261019/r634-q2-code-global32-model8k/test-freeze.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 54.125
+  },
+  "elapsed_s": 1.0252462619682774
+}

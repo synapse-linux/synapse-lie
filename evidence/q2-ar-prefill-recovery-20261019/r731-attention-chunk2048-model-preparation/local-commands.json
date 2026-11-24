@@ -1,0 +1,351 @@
+[
+  {
+    "label": "compile-model-normal",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "tools/qualification/test-attention-chunk2048-model.c",
+      "tools/qualification/attention-chunk2048-model-submit.c",
+      "src/models/qwen_attention_model.c",
+      "src/models/qwen_attention_view.c",
+      "src/models/qwen_attention.c",
+      "src/dispatch.c",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-model-None",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-model-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-model-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-model-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-model-",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-normal-normal",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-normal-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-normal-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-null-early-normal",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-DLIE_TEST_CHUNK_NULL_EARLY=1",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-early-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-null-early",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-early-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-null-late-normal",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-DLIE_TEST_CHUNK_NULL_LATE=1",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-late-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-null-late",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-late-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-model-sanitized",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tools/qualification/test-attention-chunk2048-model.c",
+      "tools/qualification/attention-chunk2048-model-submit.c",
+      "src/models/qwen_attention_model.c",
+      "src/models/qwen_attention_view.c",
+      "src/models/qwen_attention.c",
+      "src/dispatch.c",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-model-None",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": -6
+  },
+  {
+    "label": "sanitized-model-None",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-model-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-model-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-model-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-model-",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/model-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-normal-sanitized",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-normal-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-normal-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-null-early-sanitized",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "-DLIE_TEST_CHUNK_NULL_EARLY=1",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-early-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-null-early",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-early-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-null-late-sanitized",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_ATTENTION_CHUNK2048_MODEL_SCREEN=1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "-DLIE_TEST_CHUNK_NULL_LATE=1",
+      "tools/qualification/test-attention-chunk2048-residency.cpp",
+      "-Wl,--gc-sections",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-late-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-null-late",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-chunk2048-model-contract-r731/residency-null-late-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

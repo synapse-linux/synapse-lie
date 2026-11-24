@@ -1,0 +1,101 @@
+{
+  "change_commit": "eb24fa6121c0ee1c91bdc8109a622495a376d5b1",
+  "classification": "CPU fixtures and GPU-masked link",
+  "original_regression": {
+    "ctest_exit": 8,
+    "expected_source_events": 6,
+    "observed_source_events": 24,
+    "log_sha256": "031d1301258b2eec1de3ccc366783eab1a2df826ee55bc852bfc1df6bf94fbfd"
+  },
+  "build_checks": {
+    "OFF": {
+      "ctest_exit": 0,
+      "tests": 3,
+      "log_sha256": "0d52e91437da23a84416d5910b0cdd5c5e337324287442c05da291fea19b061d",
+      "fixture_captures": {
+        "anchors-full": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 24,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "initial-only-ar": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "anchors-mtp": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "initial-only-mtp": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "empty-initial-only": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        }
+      }
+    },
+    "ON": {
+      "ctest_exit": 0,
+      "tests": 3,
+      "log_sha256": "718599c980f3f7c610777e23bba72f2c27423ee131865825e4a369e2abbab002",
+      "fixture_captures": {
+        "anchors-full": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 24,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "initial-only-ar": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "anchors-mtp": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "initial-only-mtp": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        },
+        "empty-initial-only": {
+          "jobs": 2,
+          "anchors": 2,
+          "source_events": 6,
+          "source_coverage": 1,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "server_binary_sha256": "1153870fe62c6aea77492678c4ab6b364eba032236ea004d197489eb2ca0507f",
+  "verified_original_numerical_archives": 6,
+  "captured_throughput": false,
+  "original_Mini_run_in_this_validation": false,
+  "model_inference_in_this_validation": false
+}

@@ -80,7 +80,11 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("max_active", core->max_active);
     NUMBER("rope_profile", core->rope_profile);
     NUMBER("mtp_draft_tokens", core->mtp_draft_tokens);
-    NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
+    STRING("cache_budget_mode",core->prefix_cache_bytes==LIE_CACHE_RAM_AUTO?
+           "auto":core->prefix_cache_bytes?"explicit":"off");
+    if(core->prefix_cache_bytes==LIE_CACHE_RAM_AUTO)
+        json_object_object_add(root,"prefix_cache_bytes",NULL);
+    else NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
     json_object_object_add(root, "live_session_cache",
                            json_object_new_boolean(core->live_session_cache));
     NUMBER("cache_min_tokens", core->cache_policy.min_tokens);
@@ -90,8 +94,25 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("cache_boundary_align_tokens", core->cache_policy.boundary_align_tokens);
     NUMBER("prefill_capacity_tokens", prefill->capacity_tokens);
     NUMBER("max_output_tokens", generation->max_output_tokens);
+    json_object_object_add(root, "temperature", json_object_new_double(generation->temperature));
+    NUMBER("top_k", generation->top_k);
+    json_object_object_add(root, "top_p", json_object_new_double(generation->top_p));
     NUMBER("thinking_mode", generation->reasoning.mode);
+    NUMBER("reasoning_effort", generation->reasoning.effort);
     NUMBER("reasoning_budget", generation->reasoning.budget_tokens);
+    NUMBER("reasoning_answer_reserve", generation->reasoning_answer_reserve);
+    json_object_object_add(root, "recover_reasoning_eos",
+                           json_object_new_boolean(generation->recover_reasoning_eos));
+    json_object_object_add(root, "recover_reasoning_draft_eos",
+                           json_object_new_boolean(generation->recover_reasoning_draft_eos));
+    json_object_object_add(root, "close_repeated_reasoning_object",
+                           json_object_new_boolean(generation->close_repeated_reasoning_object));
+    json_object_object_add(root, "require_reasoning_object",
+                           json_object_new_boolean(generation->require_reasoning_object));
+    json_object_object_add(root, "require_reasoning_answer",
+                           json_object_new_boolean(generation->require_reasoning_answer));
+    json_object_object_add(root, "preserve_thinking",
+                           json_object_new_boolean(!generation->reasoning.discard_history));
     json_object_object_add(root, "cache_enabled",
                            json_object_new_boolean(core->cache_policy.enabled));
     json_object_object_add(root, "cache_text_prefix",

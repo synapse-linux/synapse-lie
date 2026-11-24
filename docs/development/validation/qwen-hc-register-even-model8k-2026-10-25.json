@@ -1,0 +1,214 @@
+{
+  "schema": "synapse-lie.qwen-hc-register-even-model8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k",
+  "plan_sha256": "9477775276f01b955ce0649872f1418c9541e32713f52fc9aa744c1ab283ac9d",
+  "source_commit": "3ba436427439dedd4e5f32011e94187d28ccf7c8",
+  "strong_sha256": "6ee7c221a4e86baa86e2d1823020afadf80317423d426c757d88c6e0af85b822",
+  "release_sha256": "6eceb3b98311a0239332586bb2b548b23b0c52278a64595f7e9632237616183e",
+  "artifact_hashes_verified": 148,
+  "independent_CPU_replay_sha256": "1ecef1897f9458cd4cd7dd9fbaf61b395860e6945794cba32714459fc139b4e9",
+  "original_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "comparisons": [
+    {
+      "context": 2048,
+      "control_PP": 1654.9713037935649,
+      "candidate_PP": 1665.0921179977513,
+      "PP_delta_percent": 0.6115401627198702,
+      "control_TG": 27.81342966327536,
+      "candidate_TG": 27.783031797498,
+      "TG_guard_delta_percent": -0.10929204397074344,
+      "control_PP_samples": [
+        1658.8442051113848,
+        1651.1164444680473
+      ],
+      "candidate_PP_samples": [
+        1660.816415164309,
+        1669.389892893273
+      ],
+      "adjacent_PP_delta_percent": [
+        0.11889061352761132,
+        1.1067328707463187
+      ],
+      "control_TG_samples": [
+        27.835838110816532,
+        27.791057265276656
+      ],
+      "candidate_TG_samples": [
+        27.77472116609695,
+        27.791347403729645
+      ],
+      "adjacent_TG_guard_delta_percent": [
+        -0.21956207848411458,
+        0.001043999334826573
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1559.3781320465268,
+      "candidate_PP": 1565.196548178966,
+      "PP_delta_percent": 0.37312413281074264,
+      "control_TG": 27.78992175044316,
+      "candidate_TG": 27.766312854493812,
+      "TG_guard_delta_percent": -0.08495488458498679,
+      "control_PP_samples": [
+        1563.7958619568458,
+        1554.985292033428
+      ],
+      "candidate_PP_samples": [
+        1560.6797122578168,
+        1569.7396047574111
+      ],
+      "adjacent_PP_delta_percent": [
+        -0.19926831722969496,
+        0.9488393748527946
+      ],
+      "control_TG_samples": [
+        27.786605470176177,
+        27.793238822388528
+      ],
+      "candidate_TG_samples": [
+        27.765679063891827,
+        27.766946674030777
+      ],
+      "adjacent_TG_guard_delta_percent": [
+        -0.07531112897835035,
+        -0.09459908046618448
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1535.599842835705,
+      "candidate_PP": 1540.7317341027185,
+      "PP_delta_percent": 0.3341945683933423,
+      "control_TG": 27.8281940287287,
+      "candidate_TG": 27.794220755538856,
+      "TG_guard_delta_percent": -0.12208220610641085,
+      "control_PP_samples": [
+        1541.1772068527116,
+        1530.0627010879116
+      ],
+      "candidate_PP_samples": [
+        1537.212029428117,
+        1544.2675936746182
+      ],
+      "adjacent_PP_delta_percent": [
+        -0.2572823817380554,
+        0.9283863057773178
+      ],
+      "control_TG_samples": [
+        27.851847129932214,
+        27.804581068092485
+      ],
+      "candidate_TG_samples": [
+        27.770879052679774,
+        27.81760172927704
+      ],
+      "adjacent_TG_guard_delta_percent": [
+        -0.2907099011232983,
+        0.04682919391112428
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1517.5956673746325,
+      "candidate_PP": 1524.450451439223,
+      "PP_delta_percent": 0.45168711350163093,
+      "control_TG": 27.790910285586637,
+      "candidate_TG": 27.76268216879198,
+      "TG_guard_delta_percent": -0.10157319967060152,
+      "control_PP_samples": [
+        1523.5449688409685,
+        1511.6926481188602
+      ],
+      "candidate_PP_samples": [
+        1519.628157259281,
+        1529.3034485913736
+      ],
+      "adjacent_PP_delta_percent": [
+        -0.25708539372273354,
+        1.1649722907912663
+      ],
+      "control_TG_samples": [
+        27.83450428609625,
+        27.747452624138667
+      ],
+      "candidate_TG_samples": [
+        27.71999901911917,
+        27.805496967883002
+      ],
+      "adjacent_TG_guard_delta_percent": [
+        -0.41137886200572904,
+        0.20918800918625635
+      ]
+    }
+  ],
+  "actual_HC_register_even_launches_verified": true,
+  "other_prefill_and_decode_dispatch_unchanged": true,
+  "all_native_output_IDs_equal": true,
+  "actual_HSA_images_verified": true,
+  "original_source_reused_without_copy": true,
+  "external_passed": true,
+  "profile_kernel_delta_closed": true,
+  "profile_target_delta_ns": -6606034,
+  "profile_other_delta_ns": 2502800,
+  "profile_total_delta_ns": -4103234,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "task_quality_assessed": false,
+  "decision": "Private HC model delivery verified; 5/8 adjacent PP pairs favorable. Retain every small gain and loss for model admission assessment; do not infer a cutoff from this delivery screen.",
+  "negative_PP_pairs": 3,
+  "total_PP_pairs": 8,
+  "launch_geometry_attribution": {
+    "passed": true,
+    "trace_only": true,
+    "call_occurrences": 46,
+    "geometry_preserved": true,
+    "minimum_grid_y": 1,
+    "maximum_grid_y": 1,
+    "grid_y_histogram": {
+      "1": 46
+    },
+    "target_native_ns": 83039686,
+    "target_candidate_ns": 76433652,
+    "target_delta_ns": -6606034,
+    "synthetic_rows": 2048,
+    "model_rows": 2048,
+    "limits": "Model HC rows/grid match the2048-row component, but actual operands/cache residency differ. This is one diagnostic pair, not a physical bandwidth/occupancy verdict or throughput sample."
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/analyze-launches.py": "fe9c719b04d6b02cbdddc674919f0d1f3b0240e52106f513a254535d9b6aa6be",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/collect.py": "9268fe842e2672cfcc21c131fc0006b6f723cd9f2fe5eb2164788b5c3473d6f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/core-case.py": "6acd814de16df7abf1d0a1466400763b995d01b1333e25ba7a52caf6db5f5522",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/external-check.py": "3bc000f563c27739f606cfb61b11f417acff55b119824ff6fe755d4117686614",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/freeze-plan.py": "2476ffb638e80c83f9768d523c1de227fe61c4d3c886ee180b461072c1012935",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/post-review.py": "2c4cfb39103c6929d7a8b6b349edc0e8528a73ebd5a14d7a9b0617c6e4c7184c",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/prepare-plan.py": "1e35054afcf0689e38a6f3f1bf0b278bb4eaedc6e5b18e12ebba435facda1e68",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/profile-review.py": "4e1a27ab6c9aca0cb764e43e91c73cf41a76fcb4e300e75185770e87408e136f",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/publish.py": "7f39aedc013c8749941d0426ae2e959d0cde86b39c8a89c11522fcb379a0d831",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/review.py": "8465146e255cda3a857396b130ef5832863d8b86a955543ef3c239af0bfe1bc5",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/stage-costs.py": "c10f55f68aa0fc1cae9e7adba27448b2370006f5c3564ea9aafcc757bdd60aea",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/test-method-before-coimage.py": "d2a6a40e84da3de49bb3435a5fbd1d657acc04142453d37051c1a4349c865148",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/test-method.py": "d02bd9014d865a82fe610278c6b191f57920bc158d2059d3d65cad51dcbd6b68",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/window-runner.py": "688fec7e5a426dc5f923258c4bafe790af75506680a781877d94647ab90895e4",
+    "evidence/q2-ar-prefill-recovery-20261019/r329-hc-register-even-model8k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "this_window_repeats_full256K": false,
+  "ordinary_IQ2_wide_qualification": "R323/R327",
+  "HC_long_context_qualification": false,
+  "private_HC_explicit_override": true,
+  "ordinary_AR_guard_unresolved": true,
+  "CPU_caller_cost_isolated": false,
+  "private_HC_retained_for_confirmation": true,
+  "default_enabled": false,
+  "host_submission_audit": "docs/development/validation/qwen-hc-host-submission-audit-2026-10-25.json",
+  "next_measurement": "Balanced normal/private-OFF/private-ON comparison; separate host-call change, delivery benefit and order/platform variation before normal admission."
+}

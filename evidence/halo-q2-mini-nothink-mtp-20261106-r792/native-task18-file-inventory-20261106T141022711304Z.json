@@ -1,0 +1,74 @@
+{
+  "actual_exit_code": 0,
+  "stderr": "",
+  "read_only": true,
+  "source_sha256": "524e85d9afc8cf239e3e4e732260f85c80ed4507cfaddf1dd3796afce2b702ef",
+  "observed": {
+    "observed_at": "2026-11-06T14:10:22.701045+00:00",
+    "task": "overfull-hbox",
+    "files": [
+      {
+        "path": "runner-meta.json",
+        "bytes": 3908,
+        "mtime_ns": 1793971096454625793
+      },
+      {
+        "path": "harbor-console.log",
+        "bytes": 0,
+        "mtime_ns": 1793971096454625793
+      },
+      {
+        "path": "job.log",
+        "bytes": 11449,
+        "mtime_ns": 1793974212041381003
+      },
+      {
+        "path": "config.json",
+        "bytes": 1090,
+        "mtime_ns": 1793971099528905266
+      },
+      {
+        "path": "lock.json",
+        "bytes": 2527,
+        "mtime_ns": 1793971099533592426
+      },
+      {
+        "path": "result.json",
+        "bytes": 547,
+        "mtime_ns": 1793971099551332746
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/lock.json",
+        "bytes": 1429,
+        "mtime_ns": 1793971099541795151
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/trial.log",
+        "bytes": 6019,
+        "mtime_ns": 1793974212041381003
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/config.json",
+        "bytes": 998,
+        "mtime_ns": 1793971099544680160
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/agent/terminus_2.pane",
+        "bytes": 49998,
+        "mtime_ns": 1793971431414732316
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/agent/recording.cast",
+        "bytes": 59138,
+        "mtime_ns": 1793971431414732316
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/agent/trajectory.json",
+        "bytes": 77241,
+        "mtime_ns": 1793971432792682947
+      }
+    ],
+    "read_only": true,
+    "new_GPU_work": false
+  }
+}

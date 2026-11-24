@@ -1,0 +1,202 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "default_enabled": false,
+  "model_selected": false,
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "model_selected": false,
+    "production_default_changed": false,
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/synapse-lie-bench",
+    "binary_sha256": "bb205765964d5a3f1697d23f2e6466290677e0e43269e8ebebc3f1c53c42c56e",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/synapse-lie-server",
+    "server_binary_sha256": "b88af02390f4d77949db775765c6471d264e84ac1e5886e11ced26329a32bec0",
+    "parent_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-bench",
+    "parent_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+    "hip_fatbin_sha256": "71c62caddaf14d273600eb4fdbc81b74c0f5a0f4b5fd6426f87b94cd3868fb9e",
+    "actual_object_paths": {
+      "executor": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o",
+      "kernel": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_direct_commit.hip.o",
+      "policy": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/provider-build/CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_commit.c.o",
+      "batch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/batch.cpp.o"
+    },
+    "object_sha256": {
+      "executor": "2207c6092aeb10f1a7b3eeac186e8cad08a76649dd95b665aabc3d38f69a8069",
+      "kernel": "7640533c34e134962b6c0bac8971f8f0123ba7649acde57c1b67aaf11416b7b0",
+      "policy": "edd7e0be534e0af1dfa63fd16c9c7ca264713a203483a5ef97b5629155519381",
+      "batch": "4f35cf885ee39eb624bf2b64c4fa87eb99f3d0aba13ebfebb769af5c3a16e4d6"
+    },
+    "source_sha256": {
+      "include/lie/qwen_iq2_commit.h": "04ba844644b9dc85df0355a2634fe577afbd84d6fbc776eb7e3348fb4d733f44",
+      "src/models/qwen_iq2_commit.c": "68a44f9a469b806a6f7dee72854e1f7a1267204210e489172dce20d78583f650",
+      "kernels/hip/qwen_flash/iq2_direct_commit.hip": "ebd4ba1b856430e184e11d118ff6d08df027738c288d20738ed028b6d491cdc1",
+      "kernels/hip/qwen_flash/routed.hpp": "287664fd8798dfef4333af6fea892ff8e3311b12fc75652a424b656c3dc8ba0a",
+      "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "3994049df0c92238bffe5737e5e64647d117397f06f75be7480b9b0c9a5bdae8",
+      "cmake/provider/Source.cmake": "d9e1a3da9c049fab33e0e25d38c935b572b4ff8660a22fb9f3be03da71a156b5",
+      "cmake/qwen-matrix.cmake": "ee802e653f293b9440dff2de10f37c4a86e4929d93744f4ce6b169de8d64ce76",
+      "cmake/gufo-runtime/CMakeLists.txt": "8cf6995cd69bdf06b689780f7478a6e23bb2e45d54fded10deac0b0bcd828339",
+      "tests/qwen_iq2_commit_recipe.cmake": "519a41b6670fd8b6e0f9cd73d9939ed038f990305deb666dd56b5c3ed282acef",
+      "tests/test_qwen_iq2_commit.c": "4dfcb705562cf02a9c00539798c826e58282ab9eea8c02999a99757eb2efcb08",
+      "CMakeLists.txt": "f8c2121c850fa2cccb412cddf4b31382c3c9b2088f2eddaf471599ef84264904",
+      "tools/qualification/iq2_commit/CMakeLists.txt": "52bfa66f87779713b7451a35eca8737dbd5f8d777f3933276ad1d48d8b50bc1b",
+      "tools/qualification/iq2-commit-probe.h": "49ea9079958c32c2ad70c2278146f474e77c0cfd046fc3ab1a9a484e1eb1bf0a"
+    },
+    "all_other_parent_numeric_objects_retained": true,
+    "shared_bench_server_owner": true,
+    "identical_bench_server_HIP_fatbin": true,
+    "original_inputs_unchanged": true,
+    "initial_dependency_link_failure_preserved": true,
+    "all_private_class_consumers_rebuilt": [
+      "executor.cpp",
+      "batch.cpp"
+    ],
+    "model_launch_verified": false
+  },
+  "module_audit": {
+    "passed": true,
+    "parent_module_count": 32,
+    "parent_function_occurrences": 1237,
+    "unique_parent_symbol_names": 1042,
+    "all_native_module_body_ABI_resource_multisets_identical": true,
+    "one_new_only_module": true,
+    "new_functions": [
+      "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    ],
+    "new_function_details": {
+      "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_": {
+        "symbol": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "body_sha256": "5dcc65f4f7e790211211a620490c0bc51f0fb2199aace7ff139f2c3f09d084ca",
+        "metadata": {
+          ".args": [
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 24,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 56,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "by_value"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 88,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 25728,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 96,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 34,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 142,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        }
+      }
+    },
+    "exact_qualified_body_and_resource_binding": true,
+    "shared_bench_server_device_bodies": true,
+    "negative_controls": 3,
+    "manifest_sha256": "27cf636688950b0e3381fc971233126a7f98ad0f53970127c58d09ab25bc3328",
+    "artifact_sha256": {
+      "build/q2-hc-q8-norm-default-r223/synapse-lie-bench": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+      "build/q2-iq2-commit-model-r252/synapse-lie-bench": "bb205765964d5a3f1697d23f2e6466290677e0e43269e8ebebc3f1c53c42c56e",
+      "build/q2-iq2-commit-model-r252/synapse-lie-server": "b88af02390f4d77949db775765c6471d264e84ac1e5886e11ced26329a32bec0",
+      "build/iq2-commit-r250/CMakeFiles/lie-iq2-commit-kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/iq2_direct_commit.hip.o": "38e4017f2a84225e261823fe52927a449020bcfcfd60f2eda6da6ddfead2261a"
+    },
+    "GPU_used": false,
+    "actual_model_launch_verified": false
+  },
+  "normal_policy_binding_tests": 3,
+  "source_recipe_test": 1,
+  "ASan_UBSan_LSan_tests": 3,
+  "qualified_component": "R251 exact full arrays and complete uniform/skew latency -3.9133/-4.0097%,6/6 each",
+  "source_composition_matches_actual_selected_parent": true,
+  "phase_scope": "Shared ForwardBody ordinary non-MTP nonspeculative PP2048, original IQ2_XXS640x2560,512experts/top10,BN128; targetgfx1151. Native BN64/decode/batch/draft/catchup/vision/steering/other-target fallbacks.",
+  "initial_failures_preserved": [
+    "Initial build invoked before source composition result; no new build or GPU work.",
+    "First real link exposed an old batch.cpp.o depending on the changed private methods. Recompiled actual batch consumer; no ABI wrapper, source/math change or stale object retained."
+  ],
+  "next": "Fresh actual original-model launch trace and matched historical C1PP2048/TG128 through128K plus ordinaryAR checks before normal admission.",
+  "MTP_optimization_paused": true
+}

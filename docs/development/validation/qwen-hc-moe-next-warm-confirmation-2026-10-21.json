@@ -1,0 +1,940 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.hc-moe-next-warm-confirm.v1",
+  "plan_sha256": "c892031bd97f144e2a3d08deacf568c658444d570ba0963541c6f795553fec1c",
+  "scope": "Two predeclared complete process warmups plus eight measured original-model PP2048/TG128 C1 AR corpus walks,2/4/6/8K; RAM0/liveOFF/SSD0, exact prefix snapshots, unchanged core-corpus-walk-v2",
+  "binaries": {
+    "qwen-bench": "225be6f88c3690084b61b7daa3c98f2c47a39ed418a6b3882c169b01d06350a2",
+    "qwen-reference": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777"
+  },
+  "review": {
+    "passed": true,
+    "plan_sha256": "c892031bd97f144e2a3d08deacf568c658444d570ba0963541c6f795553fec1c",
+    "runs": [
+      {
+        "case": "control-a",
+        "candidate": false,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1626.3499154959543,
+            "tg_tps": 27.74236033211099,
+            "prefill_ns": 1259261602,
+            "decode_ns": 4613882830,
+            "job_prefill_ns": 1259252322,
+            "job_decode_ns": 4613602876,
+            "total_ns": 6052088499
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1531.0697105608403,
+            "tg_tps": 27.784011139971483,
+            "prefill_ns": 1337626880,
+            "decode_ns": 4606966192,
+            "job_prefill_ns": 1337617970,
+            "job_decode_ns": 4606674846,
+            "total_ns": 6118835698
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1507.3890636797776,
+            "tg_tps": 27.791502853914096,
+            "prefill_ns": 1358640612,
+            "decode_ns": 4605724299,
+            "job_prefill_ns": 1358630832,
+            "job_decode_ns": 4605420919,
+            "total_ns": 6144695713
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1491.150536696059,
+            "tg_tps": 27.77058103893346,
+            "prefill_ns": 1373436115,
+            "decode_ns": 4609194162,
+            "job_prefill_ns": 1373427445,
+            "job_decode_ns": 4608915786,
+            "total_ns": 6142995465
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-a",
+        "candidate": true,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1635.6876164301293,
+            "tg_tps": 27.765934299245387,
+            "prefill_ns": 1252072816,
+            "decode_ns": 4609965529,
+            "job_prefill_ns": 1252064516,
+            "job_decode_ns": 4609669106,
+            "total_ns": 6040825583
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1538.5248789483103,
+            "tg_tps": 27.759381326130548,
+            "prefill_ns": 1331145195,
+            "decode_ns": 4611053773,
+            "job_prefill_ns": 1331136925,
+            "job_decode_ns": 4610787637,
+            "total_ns": 6116103515
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1512.0696920894889,
+            "tg_tps": 27.728082230712605,
+            "prefill_ns": 1354434925,
+            "decode_ns": 4616258670,
+            "job_prefill_ns": 1354428115,
+            "job_decode_ns": 4615957766,
+            "total_ns": 6150024035
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1497.7273968608713,
+            "tg_tps": 27.756040635758573,
+            "prefill_ns": 1367405046,
+            "decode_ns": 4611608755,
+            "job_prefill_ns": 1367398566,
+            "job_decode_ns": 4611329795,
+            "total_ns": 6139302310
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-b",
+        "candidate": true,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1636.5116789236451,
+            "tg_tps": 27.76338815468316,
+            "prefill_ns": 1251442337,
+            "decode_ns": 4610388303,
+            "job_prefill_ns": 1251433128,
+            "job_decode_ns": 4610117514,
+            "total_ns": 6039028125
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1542.9693328719925,
+            "tg_tps": 27.7857922784175,
+            "prefill_ns": 1327310891,
+            "decode_ns": 4606670874,
+            "job_prefill_ns": 1327303161,
+            "job_decode_ns": 4606403583,
+            "total_ns": 6107740480
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1518.867849966029,
+            "tg_tps": 27.80036277922688,
+            "prefill_ns": 1348372737,
+            "decode_ns": 4604256463,
+            "job_prefill_ns": 1348365848,
+            "job_decode_ns": 4603983856,
+            "total_ns": 6131423312
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1502.3587736977731,
+            "tg_tps": 27.760854151408598,
+            "prefill_ns": 1363189696,
+            "decode_ns": 4610809138,
+            "job_prefill_ns": 1363181987,
+            "job_decode_ns": 4610551192,
+            "total_ns": 6133888078
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "control-b",
+        "candidate": false,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1624.434427930764,
+            "tg_tps": 27.764533980588535,
+            "prefill_ns": 1260746488,
+            "decode_ns": 4610198035,
+            "job_prefill_ns": 1260737928,
+            "job_decode_ns": 4609904226,
+            "total_ns": 6048746207
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1529.761605402341,
+            "tg_tps": 27.735941901442757,
+            "prefill_ns": 1338770690,
+            "decode_ns": 4614950538,
+            "job_prefill_ns": 1338763500,
+            "job_decode_ns": 4614688928,
+            "total_ns": 6127832935
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1505.9104470293103,
+            "tg_tps": 27.76990485908885,
+            "prefill_ns": 1359974628,
+            "decode_ns": 4609306393,
+            "job_prefill_ns": 1359964748,
+            "job_decode_ns": 4609011136,
+            "total_ns": 6147973310
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1487.296288166491,
+            "tg_tps": 27.750078093055702,
+            "prefill_ns": 1376995301,
+            "decode_ns": 4612599632,
+            "job_prefill_ns": 1376987401,
+            "job_decode_ns": 4612334749,
+            "total_ns": 6149228746
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-c",
+        "candidate": true,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1638.003525832982,
+            "tg_tps": 27.70324599400804,
+            "prefill_ns": 1250302559,
+            "decode_ns": 4620397192,
+            "job_prefill_ns": 1250290449,
+            "job_decode_ns": 4620111393,
+            "total_ns": 6049618362
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1542.2661823877556,
+            "tg_tps": 27.718161894433983,
+            "prefill_ns": 1327916039,
+            "decode_ns": 4617910830,
+            "job_prefill_ns": 1327908529,
+            "job_decode_ns": 4617620603,
+            "total_ns": 6119572647
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1517.100908109047,
+            "tg_tps": 27.731888970124714,
+            "prefill_ns": 1349943164,
+            "decode_ns": 4615624999,
+            "job_prefill_ns": 1349936074,
+            "job_decode_ns": 4615319392,
+            "total_ns": 6145486012
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1498.5812803697868,
+            "tg_tps": 27.66287744692015,
+            "prefill_ns": 1366625906,
+            "decode_ns": 4627139756,
+            "job_prefill_ns": 1366617226,
+            "job_decode_ns": 4626864300,
+            "total_ns": 6153772422
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "control-c",
+        "candidate": false,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1627.282194547428,
+            "tg_tps": 27.750369506251165,
+            "prefill_ns": 1258540164,
+            "decode_ns": 4612551194,
+            "job_prefill_ns": 1258532324,
+            "job_decode_ns": 4612284848,
+            "total_ns": 6051452208
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1532.5428859265696,
+            "tg_tps": 27.749109593346052,
+            "prefill_ns": 1336341070,
+            "decode_ns": 4612760621,
+            "job_prefill_ns": 1336331950,
+            "job_decode_ns": 4612481228,
+            "total_ns": 6122762610
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1506.476386488356,
+            "tg_tps": 27.79480812961657,
+            "prefill_ns": 1359463725,
+            "decode_ns": 4605176600,
+            "job_prefill_ns": 1359454986,
+            "job_decode_ns": 4604890641,
+            "total_ns": 6146764241
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1490.277529814581,
+            "tg_tps": 27.77920173314787,
+            "prefill_ns": 1374240676,
+            "decode_ns": 4607763795,
+            "job_prefill_ns": 1374233286,
+            "job_decode_ns": 4607485840,
+            "total_ns": 6142852745
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "control-d",
+        "candidate": false,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1623.8713220133232,
+            "tg_tps": 27.760211618296633,
+            "prefill_ns": 1261183674,
+            "decode_ns": 4610915859,
+            "job_prefill_ns": 1261174915,
+            "job_decode_ns": 4610632698,
+            "total_ns": 6052331134
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1527.0278656973474,
+            "tg_tps": 27.75436132434988,
+            "prefill_ns": 1341167405,
+            "decode_ns": 4611887786,
+            "job_prefill_ns": 1341159286,
+            "job_decode_ns": 4611591639,
+            "total_ns": 6126324276
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1501.5660417332097,
+            "tg_tps": 27.74842375723781,
+            "prefill_ns": 1363909374,
+            "decode_ns": 4612874631,
+            "job_prefill_ns": 1363901194,
+            "job_decode_ns": 4612598158,
+            "total_ns": 6156385632
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1485.260670528936,
+            "tg_tps": 27.756238262255476,
+            "prefill_ns": 1378882536,
+            "decode_ns": 4611575920,
+            "job_prefill_ns": 1378874136,
+            "job_decode_ns": 4611322997,
+            "total_ns": 6150881890
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-d",
+        "candidate": true,
+        "warmup": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1636.9205145719104,
+            "tg_tps": 27.692010267469627,
+            "prefill_ns": 1251129778,
+            "decode_ns": 4622271867,
+            "job_prefill_ns": 1251117938,
+            "job_decode_ns": 4621985305,
+            "total_ns": 6051537511
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1542.413491028082,
+            "tg_tps": 27.750280700322257,
+            "prefill_ns": 1327789216,
+            "decode_ns": 4612565955,
+            "job_prefill_ns": 1327781857,
+            "job_decode_ns": 4612269893,
+            "total_ns": 6112805508
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1514.5611144256638,
+            "tg_tps": 27.77416267636935,
+            "prefill_ns": 1352206907,
+            "decode_ns": 4608599780,
+            "job_prefill_ns": 1352199107,
+            "job_decode_ns": 4608304848,
+            "total_ns": 6139892472
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1499.0645105489082,
+            "tg_tps": 27.777490357912267,
+            "prefill_ns": 1366185368,
+            "decode_ns": 4608047680,
+            "job_prefill_ns": 1366178108,
+            "job_decode_ns": 4607752495,
+            "total_ns": 6134901927
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      }
+    ],
+    "predeclared_warmup_runs": [
+      {
+        "case": "control-warmup",
+        "candidate": false,
+        "warmup": true,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1637.390011993682,
+            "tg_tps": 27.745254511060615,
+            "prefill_ns": 1250771035,
+            "decode_ns": 4613401544,
+            "job_prefill_ns": 1250762676,
+            "job_decode_ns": 4613122292,
+            "total_ns": 6041366535
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1540.494614097607,
+            "tg_tps": 27.723394314883215,
+            "prefill_ns": 1329443142,
+            "decode_ns": 4617039261,
+            "job_prefill_ns": 1329435122,
+            "job_decode_ns": 4616785847,
+            "total_ns": 6118526885
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1514.469457123574,
+            "tg_tps": 27.772320980782467,
+            "prefill_ns": 1352288744,
+            "decode_ns": 4608905395,
+            "job_prefill_ns": 1352281405,
+            "job_decode_ns": 4608611165,
+            "total_ns": 6141038281
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1496.6341804411168,
+            "tg_tps": 27.75283003131448,
+            "prefill_ns": 1368403867,
+            "decode_ns": 4612142252,
+            "job_prefill_ns": 1368395217,
+            "job_decode_ns": 4611864393,
+            "total_ns": 6139906836
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-warmup",
+        "candidate": true,
+        "warmup": true,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1638.9442658564274,
+            "tg_tps": 27.71503644459304,
+            "prefill_ns": 1249584896,
+            "decode_ns": 4618431596,
+            "job_prefill_ns": 1249576466,
+            "job_decode_ns": 4618176547,
+            "total_ns": 6045570001
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1542.665127104948,
+            "tg_tps": 27.715299223246888,
+            "prefill_ns": 1327572630,
+            "decode_ns": 4618387807,
+            "job_prefill_ns": 1327564820,
+            "job_decode_ns": 4618118898,
+            "total_ns": 6119782147
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1520.0553117845607,
+            "tg_tps": 27.71148772557646,
+            "prefill_ns": 1347319393,
+            "decode_ns": 4619023030,
+            "job_prefill_ns": 1347310494,
+            "job_decode_ns": 4618759172,
+            "total_ns": 6145493232
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1499.7199485358797,
+            "tg_tps": 27.68423980274088,
+            "prefill_ns": 1365588290,
+            "decode_ns": 4623569255,
+            "job_prefill_ns": 1365580220,
+            "job_decode_ns": 4623286715,
+            "total_ns": 6149484177
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      }
+    ],
+    "points": [
+      {
+        "context": 2048,
+        "control_PP": 1625.4832830465582,
+        "candidate_PP": 1636.7804090587972,
+        "PP_delta_pct": 0.6950010578432586,
+        "control_AR": 27.754366177871336,
+        "candidate_AR": 27.731103569696593,
+        "AR_delta_pct": -0.08381603105492852,
+        "control_PP_samples": [
+          1626.3499154959543,
+          1624.434427930764,
+          1627.282194547428,
+          1623.8713220133232
+        ],
+        "candidate_PP_samples": [
+          1635.6876164301293,
+          1636.5116789236451,
+          1638.003525832982,
+          1636.9205145719104
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.5741507928401335,
+          0.743474207713346,
+          0.6588489274618858,
+          0.8035853815318683
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          0.08497462671592793,
+          -0.004126940888604658,
+          -0.16981219739258258,
+          -0.2456802266667668
+        ]
+      },
+      {
+        "context": 4096,
+        "control_PP": 1530.0978259882781,
+        "candidate_PP": 1541.541453925533,
+        "PP_delta_pct": 0.7479017186279302,
+        "control_AR": 27.755844852277335,
+        "candidate_AR": 27.75338299981329,
+        "AR_delta_pct": -0.008869672233535741,
+        "control_PP_samples": [
+          1531.0697105608403,
+          1529.761605402341,
+          1532.5428859265696,
+          1527.0278656973474
+        ],
+        "candidate_PP_samples": [
+          1538.5248789483103,
+          1542.9693328719925,
+          1542.2661823877556,
+          1542.413491028082
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.4869254702151382,
+          0.8633846883729035,
+          0.6344550975033503,
+          1.0075536718322065
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.0886474372503443,
+          0.1797320500305455,
+          -0.11152681785324692,
+          -0.014702640712693782
+        ]
+      },
+      {
+        "context": 6144,
+        "control_PP": 1505.3321487832022,
+        "candidate_PP": 1515.6455248454022,
+        "PP_delta_pct": 0.685122952468431,
+        "control_AR": 27.7761473712732,
+        "candidate_AR": 27.758591470671643,
+        "AR_delta_pct": -0.06320495195714093,
+        "control_PP_samples": [
+          1507.3890636797776,
+          1505.9104470293103,
+          1506.476386488356,
+          1501.5660417332097
+        ],
+        "candidate_PP_samples": [
+          1512.0696920894889,
+          1518.867849966029,
+          1517.100908109047,
+          1514.5611144256638
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.3105122972224095,
+          0.8604364862651481,
+          0.705256432558965,
+          0.8654346416528069
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.22820148854439948,
+          0.10967959844507824,
+          -0.22637018826840993,
+          0.09275813054003823
+        ]
+      },
+      {
+        "context": 8192,
+        "control_PP": 1488.4925386807663,
+        "candidate_PP": 1499.4309366737718,
+        "PP_delta_pct": 0.7348641466957018,
+        "control_AR": 27.764020023504727,
+        "candidate_AR": 27.7392430314653,
+        "AR_delta_pct": -0.08924137073251792,
+        "control_PP_samples": [
+          1491.150536696059,
+          1487.296288166491,
+          1490.277529814581,
+          1485.260670528936
+        ],
+        "candidate_PP_samples": [
+          1497.7273968608713,
+          1502.3587736977731,
+          1498.5812803697868,
+          1499.0645105489082
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.4410594371903498,
+          1.012742763572061,
+          0.5571949109532071,
+          0.9293883756483101
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.05235901673970034,
+          0.03883253343202053,
+          -0.4187459644994562,
+          0.07656691607842436
+        ]
+      }
+    ],
+    "original_model_jobs": 40,
+    "measured_model_jobs": 32,
+    "same_physical_and_all_output_IDs": true,
+    "all_numerical_parent_functions_unchanged": true,
+    "excluded_samples": 0,
+    "quality_assessed": false,
+    "MTPruntime_tested": false,
+    "MTP_optimization_paused": true,
+    "launch_proof": {
+      "plan_sha256": "b2469eb7da62799623310563bcf54fcee018f0fdfd7926564afb6b9051a7932b",
+      "release_sha256": "54adde3b6c3b09e63562f64f271da6a45888a6a0f5167bbaa045bd4420689781",
+      "review_sha256": "5cdf4fe5ca84f087b5f9d3e16c874512432790592de0aa8f1d2617789fe251de",
+      "strong_sha256": "7580c980353d52dd5a9dd4bac26fbffe5d006a22dc1ba3069b51b29e630f2a50",
+      "trace_sha256": [
+        "b201ebbe9024bd9eafa53b2f381ed847f1e3283bff75417f603d385d2c54efb9",
+        "c6b438cf8c2cd45c1e83546b678489d4ebe9e646d7ace7a9b4c4cb850195eccc"
+      ]
+    },
+    "profile_kernel_delta_closed": true
+  },
+  "collection": {
+    "passed": true,
+    "artifact_hashes_verified": 95,
+    "strong_sha256": "4530861606d92ac980e26ab9c1ea19806a13e9faa242cccb5832ec06a7a22857",
+    "release_sha256": "ac39b7816a8fd5e88895482f19997458731afe3ab659646f2d02b4c20d90b58e",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "CPU_replay": {
+    "passed": true,
+    "plan_sha256": "c892031bd97f144e2a3d08deacf568c658444d570ba0963541c6f795553fec1c",
+    "exact_frozen_review_replayed": true,
+    "all_remote_review_fields_identical": true,
+    "original_model_jobs": 40,
+    "points": [
+      {
+        "context": 2048,
+        "control_PP": 1625.4832830465582,
+        "candidate_PP": 1636.7804090587972,
+        "PP_delta_pct": 0.6950010578432586,
+        "control_AR": 27.754366177871336,
+        "candidate_AR": 27.731103569696593,
+        "AR_delta_pct": -0.08381603105492852,
+        "control_PP_samples": [
+          1626.3499154959543,
+          1624.434427930764,
+          1627.282194547428,
+          1623.8713220133232
+        ],
+        "candidate_PP_samples": [
+          1635.6876164301293,
+          1636.5116789236451,
+          1638.003525832982,
+          1636.9205145719104
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.5741507928401335,
+          0.743474207713346,
+          0.6588489274618858,
+          0.8035853815318683
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          0.08497462671592793,
+          -0.004126940888604658,
+          -0.16981219739258258,
+          -0.2456802266667668
+        ]
+      },
+      {
+        "context": 4096,
+        "control_PP": 1530.0978259882781,
+        "candidate_PP": 1541.541453925533,
+        "PP_delta_pct": 0.7479017186279302,
+        "control_AR": 27.755844852277335,
+        "candidate_AR": 27.75338299981329,
+        "AR_delta_pct": -0.008869672233535741,
+        "control_PP_samples": [
+          1531.0697105608403,
+          1529.761605402341,
+          1532.5428859265696,
+          1527.0278656973474
+        ],
+        "candidate_PP_samples": [
+          1538.5248789483103,
+          1542.9693328719925,
+          1542.2661823877556,
+          1542.413491028082
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.4869254702151382,
+          0.8633846883729035,
+          0.6344550975033503,
+          1.0075536718322065
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.0886474372503443,
+          0.1797320500305455,
+          -0.11152681785324692,
+          -0.014702640712693782
+        ]
+      },
+      {
+        "context": 6144,
+        "control_PP": 1505.3321487832022,
+        "candidate_PP": 1515.6455248454022,
+        "PP_delta_pct": 0.685122952468431,
+        "control_AR": 27.7761473712732,
+        "candidate_AR": 27.758591470671643,
+        "AR_delta_pct": -0.06320495195714093,
+        "control_PP_samples": [
+          1507.3890636797776,
+          1505.9104470293103,
+          1506.476386488356,
+          1501.5660417332097
+        ],
+        "candidate_PP_samples": [
+          1512.0696920894889,
+          1518.867849966029,
+          1517.100908109047,
+          1514.5611144256638
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.3105122972224095,
+          0.8604364862651481,
+          0.705256432558965,
+          0.8654346416528069
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.22820148854439948,
+          0.10967959844507824,
+          -0.22637018826840993,
+          0.09275813054003823
+        ]
+      },
+      {
+        "context": 8192,
+        "control_PP": 1488.4925386807663,
+        "candidate_PP": 1499.4309366737718,
+        "PP_delta_pct": 0.7348641466957018,
+        "control_AR": 27.764020023504727,
+        "candidate_AR": 27.7392430314653,
+        "AR_delta_pct": -0.08924137073251792,
+        "control_PP_samples": [
+          1491.150536696059,
+          1487.296288166491,
+          1490.277529814581,
+          1485.260670528936
+        ],
+        "candidate_PP_samples": [
+          1497.7273968608713,
+          1502.3587736977731,
+          1498.5812803697868,
+          1499.0645105489082
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.4410594371903498,
+          1.012742763572061,
+          0.5571949109532071,
+          0.9293883756483101
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.05235901673970034,
+          0.03883253343202053,
+          -0.4187459644994562,
+          0.07656691607842436
+        ]
+      }
+    ],
+    "profile_kernel_delta_closed": true,
+    "quality_assessed": false,
+    "MTP_runtime_tested": false,
+    "GPU_used_for_replay": false
+  },
+  "external": {
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "registry_tail": {
+      "at": "2026-10-21T18:32:54.785526+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-hc-moe-next-warm-confirm-20261021-r200",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-moe-next-warm-confirm-20261021-r200/release.json",
+      "receipt_sha256": "ac39b7816a8fd5e88895482f19997458731afe3ab659646f2d02b4c20d90b58e",
+      "strong_closure_sha256": "4530861606d92ac980e26ab9c1ea19806a13e9faa242cccb5832ec06a7a22857"
+    },
+    "release_sha256": "ac39b7816a8fd5e88895482f19997458731afe3ab659646f2d02b4c20d90b58e",
+    "scans": [
+      {
+        "groups": {
+          "4076": [],
+          "4135": [],
+          "4193": [],
+          "4248": [],
+          "4303": [],
+          "4359": [],
+          "4418": [],
+          "4474": [],
+          "4531": [],
+          "4587": [],
+          "4642": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "4076": [],
+          "4135": [],
+          "4193": [],
+          "4248": [],
+          "4303": [],
+          "4359": [],
+          "4418": [],
+          "4474": [],
+          "4531": [],
+          "4587": [],
+          "4642": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "evidence_paths": {
+    "local": "evidence/q2-ar-prefill-recovery-20261019/r200-hc-moe-next-warm-confirm",
+    "remote": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-moe-next-warm-confirm-20261021-r200"
+  },
+  "decision": {
+    "prefill_default_qualification_passed": true,
+    "favorable_adjacent_PP_pairs": 16,
+    "total_adjacent_PP_pairs": 16,
+    "all_candidate_PP_samples_above_all_control_samples_at_each_depth": true,
+    "excluded_measured_samples": 0,
+    "measured_AR_guard_pct_range": [
+      -0.08924137073251792,
+      -0.008869672233535741
+    ],
+    "AR_dispatch_changed": false,
+    "AR_benefit_claim": false,
+    "quality_assessed": false,
+    "MTP_runtime_qualified": false,
+    "normal_automatic_default_delivery_pending": true,
+    "R199_first_control_anomaly": "Retained, cause not isolated; no post-hoc aggregate speedup or sample removal",
+    "evidence_level": "Same-binary R199 device-launch proof retained; R200 is unprofiled numerical/performance confirmation, not a new trace",
+    "next": "Enable only qualified gfx1151 ordinary2048 prefill, preserve native other regimes, verify normal default and commit"
+  }
+}

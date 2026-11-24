@@ -1,0 +1,66 @@
+{
+  "plan_sha256": "f0b977e49a30a3f82bf18a6eb248e541962c18e2344762a93aa802c5da668549",
+  "cython": {
+    "lie": {
+      "last_report_before": {
+        "turn": 28,
+        "failed": 1,
+        "passed": 17
+      },
+      "source_edit_turn": 37,
+      "first_report_after": {
+        "turn": 38,
+        "failed": 0,
+        "passed": 18
+      }
+    },
+    "verified_tests_passed": 11,
+    "verifier_check": "test_outputs.py::test_pyknotid_repository_tests",
+    "instruction_sha256": "7e52874e45f88505bd21540229719de6639a401477557d814489981d472f0e34",
+    "verifier_sha256": "6549f1a8e04b6163ec08877e6f6b9868bf94563f3a3c72ac1fba9c512c31689e",
+    "original_lie_seconds": 2600.083839,
+    "original_gufo_seconds": 5646.987,
+    "gufo": {
+      "failure_turn": 29,
+      "dependency_pin_turn": 34,
+      "first_passing_rerun_turn": 35,
+      "source_sha256": "aeba3ef0a7c4bbca9277d4bd75d3849152ddd7181a5f481703c842b0c89a3b21"
+    },
+    "failing_test": "tests/test_spacecurve.py::test_reconstructed_space_curve",
+    "prompts": {
+      "preserve": {
+        "tokens": 44664,
+        "case_sha256": "a774fa37f979d7e453e61f585a672836eff26b5765930dc71764ce84dac716d4",
+        "contains_failure": true
+      },
+      "discard": {
+        "tokens": 44524,
+        "case_sha256": "f0336b045a267ef5cc0bf25656ff028078eaeeb543e66541af6900097596bd4d",
+        "contains_failure": true
+      }
+    },
+    "historical_reasoning_tokens": 62,
+    "historical_prefix_already_proposed_completion": true,
+    "discarded_history_claimed_task_complete": true,
+    "discarded_history_command_count": 0
+  },
+  "sqlite": {
+    "original_visible_bytes": 736,
+    "original_error_in_untrimmed_text": {
+      "offset": 75,
+      "line": 4,
+      "column": 72,
+      "reason": "Expecting ',' delimiter"
+    },
+    "quote_offsets_in_untrimmed_text": [
+      74,
+      109
+    ],
+    "field": "analysis",
+    "offline_inserted_backslashes": 2,
+    "offline_parser_accepted": true,
+    "offline_commands": 1
+  },
+  "commands_executed": 0,
+  "new_scored_trials": 0
+}

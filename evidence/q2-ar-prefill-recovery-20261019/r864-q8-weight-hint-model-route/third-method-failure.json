@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "error": "Artificial loaded-image receipt followed sorted plan map order; real capture contract requires parent then candidate. Fixed only CPU fixture ordering; no remote action.", "GPU_used": false}

@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "private_model_caller_bound": true,
+  "normal_default_changed": false,
+  "build_receipt_sha256": "1f7066a11b61b0502fcf5eab68ca1c3bf7cbd4650c0e1b39a132e6ddfed0568f",
+  "binary_sha256": "949e09909dcf27cfd4ffeb6688abd3225e7dcd6756d4d93cfddebd0da8fc1b5e",
+  "all36_parent_GPU_images_byte_exact": true,
+  "additional_qualified_image_sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+  "numerical_or_shader_rebuilds": 0,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "expected_image": {
+    "parent": {
+      "bytes": 2173616,
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+    },
+    "candidate": {
+      "bytes": 111168,
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44"
+    }
+  },
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6routed25RoutedQ2WeightPanelKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+    "pack": "_ZN12_GLOBAL__N_123Q2WeightPanelPackKernelEPKjPj",
+    "parent": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+  },
+  "kernel_names": {
+    "candidate": "void lie::qwen_hip::routed::RoutedQ2WeightPanelKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "pack": "(anonymous namespace)::Q2WeightPanelPackKernel(unsigned int const*, unsigned int*)",
+    "parent": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  },
+  "slots": 48,
+  "mirror_bytes": 15854469120
+}

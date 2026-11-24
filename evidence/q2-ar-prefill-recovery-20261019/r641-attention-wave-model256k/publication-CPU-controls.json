@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "publication_performed": false,
+  "scope": "Metric publication checker only; historical R623 data, not R636 results",
+  "historical_review_sha256": "09c9aae5d5576a485e9023d0d8a5afbc47b59068e333c416ed8c6364560db21b",
+  "historical_samples": 768,
+  "context_cells": 128,
+  "measured_samples": 512,
+  "warmup_samples": 256,
+  "corruption_controls_refused": [
+    "missing-row",
+    "duplicate-context",
+    "unknown-case",
+    "changed-duration",
+    "invalid-duration",
+    "changed-sample-rate",
+    "wrong-warmup",
+    "changed-aggregate",
+    "changed-cell",
+    "changed-order",
+    "changed-context-order",
+    "changed-walk",
+    "truncated-cells"
+  ],
+  "publication_source_sha256": "b5e530f7e0d81c49a78fc6d537cd55f0f8fc636a255782a1a6d7791ebeaf0970",
+  "metric_source_sha256": "c5b74927aad1d139ee013c2e80065547c1833e25fed6755e1be544d2908f5e72",
+  "test_source_sha256": "c7b0e821ba9662981bc6a0abf0ba69c5a370e76c133276c8e1d06c5c41be5c67",
+  "new_R641_performance_result": false,
+  "normal_default_changed": false
+}

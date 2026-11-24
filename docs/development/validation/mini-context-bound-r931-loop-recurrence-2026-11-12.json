@@ -1,0 +1,39 @@
+{
+  "schema": "lie.original-mini-live-loop-recurrence.v1",
+  "plan_sha256": "5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d",
+  "same_logical_job_verified_without_export": true,
+  "first": {
+    "observed_at": "2026-11-12T14:49:49.686468+00:00",
+    "period_tokens": 4,
+    "start_offset": 5466,
+    "end_offset": 28212,
+    "repetitions": 5686,
+    "job_retired": false,
+    "live_active_suffix": true,
+    "phase": "reasoning",
+    "source_snapshot_sha256": "ba90c9d57922ae59525ff35eb6af0de7c23c452c20668805a798b03571a2e266"
+  },
+  "last": {
+    "observed_at": "2026-11-12T15:02:47.627943+00:00",
+    "period_tokens": 4,
+    "start_offset": 5466,
+    "end_offset": 69806,
+    "repetitions": 16085,
+    "job_retired": false,
+    "live_active_suffix": true,
+    "phase": "reasoning",
+    "source_snapshot_sha256": "0b771019863f8ea24b91d10b06abacd3bedbced12340425228a374f786e06d42"
+  },
+  "task_verdict_pending": true,
+  "original_benchmark_and_running_settings_unchanged": true,
+  "loop_mode": "report",
+  "forced_stop": false,
+  "causal_claim": false,
+  "new_GPU_work": false,
+  "raw_text_or_ID_exported": false,
+  "prior_reader_failure": {
+    "actual_exit_code": 1,
+    "reason": "Initial read-only status has live_core null before management readiness; corrected reader skips it."
+  },
+  "source_observation_sha256": "b4f0186be7ea1e0a96054dcf1a5d078af289c96f1b157c2dceaf8387d5bb775e"
+}

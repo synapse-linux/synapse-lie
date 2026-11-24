@@ -56,3 +56,49 @@ bool lie_qwen_hc_take_shared_half(lie_qwen_hc_state *s) {
     if(ready)s->shared_half_ready=false;
     return ready;
 }
+
+void lie_qwen_hc_inject_clear(lie_qwen_hc_inject_ticket *t) {
+    if(t)*t=(lie_qwen_hc_inject_ticket){0};
+}
+bool lie_qwen_hc_inject_publish(lie_qwen_hc_inject_ticket *t,
+        const float *residual,const float *gamma,const float *normalized,
+        const float *weights,float *partials,uint32_t rows) {
+    lie_qwen_hc_inject_clear(t);
+    if(!t||!residual||!gamma||!normalized||!weights||!partials||rows!=2048)
+        return false;
+    *t=(lie_qwen_hc_inject_ticket){residual,gamma,normalized,weights,partials,rows};
+    return true;
+}
+bool lie_qwen_hc_inject_take(lie_qwen_hc_inject_ticket *t,
+        const float *residual,const float *gamma,const float *normalized,
+        const float *weights,float *partials,uint32_t rows,bool eligible) {
+    if(!t)return false;
+    const bool matches=eligible&&rows==2048&&t->rows==rows&&
+        t->residual==residual&&t->gamma==gamma&&t->normalized==normalized&&
+        t->weights==weights&&t->partials==partials;
+    lie_qwen_hc_inject_clear(t);
+    return matches;
+}
+
+void lie_qwen_hc_deferred_inject_clear(lie_qwen_hc_deferred_inject_ticket *t) {
+    if(t)*t=(lie_qwen_hc_deferred_inject_ticket){0};
+}
+bool lie_qwen_hc_deferred_inject_publish(lie_qwen_hc_deferred_inject_ticket *t,
+        const lie_qwen_hc_norm_state *n,const float *weights,float *partials) {
+    lie_qwen_hc_deferred_inject_clear(t);
+    if(!t||!n||!n->residual||!n->gamma||!n->scales||n->rows!=2048||
+       !weights||!partials)return false;
+    *t=(lie_qwen_hc_deferred_inject_ticket){*n,weights,partials};
+    return true;
+}
+bool lie_qwen_hc_deferred_inject_take(lie_qwen_hc_deferred_inject_ticket *t,
+        const lie_qwen_hc_norm_state *n,const float *weights,float *partials,
+        bool eligible) {
+    if(!t)return false;
+    const bool matches=eligible&&n&&n->rows==2048&&n->scales&&
+        lie_qwen_hc_norm_matches(&t->norm,n->residual,n->gamma,n->rows)&&
+        t->norm.scales==n->scales&&t->weights==weights&&weights&&
+        t->partials==partials&&partials;
+    lie_qwen_hc_deferred_inject_clear(t);
+    return matches;
+}

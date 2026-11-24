@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/test-freeze.py", line 7, in <module>
+    p=m.local_ready();prior,v=m.closed_predecessor(p)
+                              ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/freeze-plan.py", line 43, in closed_predecessor
+    for name,want in strong['artifact_hashes'].items():assert sha(root/name)==want,name
+                                                              ~~~^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/freeze-plan.py", line 8, in sha
+    with Path(p).open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+         ~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/qwen-bench'

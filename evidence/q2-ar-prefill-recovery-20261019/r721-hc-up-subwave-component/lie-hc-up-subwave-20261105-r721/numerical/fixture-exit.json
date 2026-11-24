@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "timed_out": false, "argv": ["../fixture-numerical", "--qualify", "arrays.bin.gz"]}

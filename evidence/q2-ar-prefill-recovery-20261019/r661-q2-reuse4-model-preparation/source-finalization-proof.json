@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "compiled_sources_unchanged": true,
+  "changes": [
+    {
+      "path": "cmake/gufo-runtime/CMakeLists.txt",
+      "current_sha256": "534a621f363dd82280344b16350aa1071f4b699a9441802426e9ee8a13b8c884",
+      "initial_sha256": "b0c455421e7bb36efbb0c7a8bafe56e2b0e22c0cfb7cce0438e707c99a4923bc",
+      "reverse_old": "    \"${LIE_ROOT}/tools/qualification\" \"${LIE_ROOT}/kernels/hip/qwen_flash\"\n    \"${reuse4_generated}\")",
+      "reverse_new": "    \"${LIE_ROOT}/tools/qualification\" \"${reuse4_generated}\")",
+      "reverse_exact": true
+    },
+    {
+      "path": "cmake/qwen-matrix.cmake",
+      "current_sha256": "70072811d301514cdb84a1c1d387847f575f60214f5375cb7134d8ff5d039576",
+      "initial_sha256": "f120367cab7f0afab480dc90a04d3e368f426c9225694577ecee5ca2e0da0524",
+      "reverse_old": "  adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json\n  third_party/gufo/qwen-q2-reuse4-model.json)",
+      "reverse_new": "  adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json)",
+      "reverse_exact": true
+    }
+  ]
+}

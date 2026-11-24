@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "existing_HC_functions_exact": 24,
+  "complete_metadata_exact": true,
+  "qualified_candidate_exact": true,
+  "unchanged_other_images": 35,
+  "existing_C17_functions_exact": 11,
+  "matrix_C17_functions_exact": 12,
+  "native_host_entries_exact": 19,
+  "actual_host_call_chain_verified": true,
+  "private_build_only": true,
+  "build_receipt_sha256": "d7ab1a300e0abcf749710d34a3be67cd57bf4a5cf765ace2252a05bfcc8b92fd",
+  "control_binary_sha256": "ac943fdfdfcabff7972b9e379997d9bb36246f0448b88836d4209c2dd1699ed7",
+  "candidate_binary_sha256": "ac943fdfdfcabff7972b9e379997d9bb36246f0448b88836d4209c2dd1699ed7",
+  "native_hc_moe_kernel": "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)",
+  "candidate_hc_moe_kernel": "lie::qwen_hip::hc::HcMoeBalancedPrepareKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)",
+  "expected_image": {
+    "parent": {
+      "sha256": "040237290dda5e14c4ca1258e6c45b3e32e039e567e8ee77dcee19805dbad138",
+      "bytes": 1137128
+    },
+    "candidate": {
+      "sha256": "040237290dda5e14c4ca1258e6c45b3e32e039e567e8ee77dcee19805dbad138",
+      "bytes": 1137128
+    }
+  },
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "same_executable_and_path": true,
+  "process_static_C17_policy": true
+}

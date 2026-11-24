@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "action": "reader",
+  "actual_commands": 1,
+  "HIP_compiled": false,
+  "actual_GPU_tested": false,
+  "model_or_operator_throughput_claimed": false,
+  "command_record_sha256": "3bb497ee3a83e24499c7cdf76c4c6fa0a8fbe86a1edf017d57303c162088d00f",
+  "generated_files": {
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-buffer-fixture-body.inc": "06671fca99f3779776d47208977549da4f3404229b1b3c7c428e4d952d90d94c",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-buffer-fixture-body.composition.json": "dc469c06a15e2fc7ec53084f6ea427b20db5438d6abfeeee258a2053d3d11d0b",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4-base.composition.json": "2c0aad78021ee67a62935104b0f6ef36f078ed78cd94bec7105113e42b17d13f",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.py": "845fe45bfc23d250424afcd9f54965d7e7f5566df2f4e40dcfe556f9aa6654f4",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.composition.json": "3ad8daf961380963dd2b1583dc21e7ea7f9903a6955ac5c6f397aadc118171a6",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-gpu.cpp": "8b7d8a6313a4686886d47cb0e3e1718fddd9510e475585c911e6bc3d6adbdeb2",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-gpu.composition.json": "4d97b72e14605e9678eb84f23d970e22c97a3983d3cc5e181d2c1eba30532b57",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-normal": "0e5607cc91dcb347c23f391edf68d6be0381d23ba8ec5746e3ed0d78a3e2f96c",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-payload-origin-normal": "86055eb208b7a6907386250085ecb38a6dc296a759cb64b30d18793c0999b37a",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-sanitized": "89be8d8e12288499b8311e1cfc06c21f84a4b846fb7e48fcba5e97878835d071",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-payload-origin-sanitized": "04d7e1eefd00db1f3bbc27d54468323be47b6f469ce7374c68ef44494968f077"
+  }
+}

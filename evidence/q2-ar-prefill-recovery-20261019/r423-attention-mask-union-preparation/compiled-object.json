@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "object": "build/attention-mask-union-diagnostic-r423/CMakeFiles/lie_attention_union_kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-mask-union.hip.o",
+  "object_sha256": "9e7a8fd428009e2016831b3a651ec613f7707b8f77bfa8508d7a54bd681f79e6",
+  "image_sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+  "kernel_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 16,
+        ".size": 24,
+        ".value_kind": "by_value"
+      }
+    ],
+    ".group_segment_fixed_size": 0,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 40,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 32,
+    ".name": "_Z31LieAttentionMaskUnionDiagnosticPKjP31lie_diag_attention_union_counts29lie_diag_attention_union_plan",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 90,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_Z31LieAttentionMaskUnionDiagnosticPKjP31lie_diag_attention_union_counts29lie_diag_attention_union_plan.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 23,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "compile_recipe": {
+    "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-mask-union-diagnostic-r423",
+    "command": "/opt/rocm/lib/llvm/bin/clang++  -D__HIP_ROCclr__=1 -O2 -g -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -Wall -Wextra -Werror -o CMakeFiles/lie_attention_union_kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-mask-union.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-mask-union.hip",
+    "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-mask-union.hip",
+    "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-mask-union-diagnostic-r423/CMakeFiles/lie_attention_union_kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-mask-union.hip.o"
+  },
+  "new_floating_arithmetic": false,
+  "actual_GPU_launch_verified": false,
+  "model_hook_implemented": false
+}

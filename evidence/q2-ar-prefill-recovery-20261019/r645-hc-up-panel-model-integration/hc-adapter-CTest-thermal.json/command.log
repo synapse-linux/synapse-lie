@@ -1,0 +1,1 @@
+{"label": "hc-adapter-CTest", "argv": ["ctest", "--test-dir", "build/hc-up-panel-model-r645/hc-owner", "--output-on-failure", "--output-junit", "evidence-hc-adapter.xml"], "actual_exit_code": 0, "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration", "seconds": 0.022583829006180167, "GPU_visible": false}

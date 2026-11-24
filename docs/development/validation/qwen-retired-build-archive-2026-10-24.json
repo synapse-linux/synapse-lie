@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.retired-builds-cleanup.v1",
+  "date": "2026-10-24",
+  "scope": "Inactive build trees in refactor-core-integration only, last file modified before 2026-10-23 UTC",
+  "completed": true,
+  "removed_build_directories": 856,
+  "remaining_build_directories": 41,
+  "archived_files": 197074,
+  "old_allocated_bytes": 3769278464,
+  "remaining_build_allocated_bytes": 7034462208,
+  "archive": "evidence/maintenance/build-cleanup-20261024-r5/retired-builds.tar.gz",
+  "archive_bytes": 386898632,
+  "archive_sha256": "365784c4acd6ae34f8f42be4b7566082011f32c23ffb46085066db84e288da18",
+  "full_archive_comparison_exit": 0,
+  "protected_files_hash_verified": 137,
+  "protected_unchanged": true,
+  "historical_1570_PP_binary": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+  "historical_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "active_R293_plan_unchanged": true,
+  "active_R293_plan_sha256": "dac1753c2149453f47bcad9142b431e3a5abca32f8753cd9a42682f81725b985",
+  "R294_fixture_unchanged": true,
+  "disk_free_after_sync_bytes": 56741220352,
+  "measurement_note": "Allocated build blocks fall by 3.510 GiB, replaced by a 369 MiB byte-verified archive. Filesystem available space remains approximately 53 GiB; no corresponding exclusive physical-space recovery is claimed on shared/compressed Btrfs with concurrent writes.",
+  "preserved": [
+    "Selected and historical builds and their link inputs",
+    "R293 stage inputs and frozen plan",
+    "R294 prepared numerical fixture",
+    "All retired build contents in the verified archive, including configuration, logs, source copies and numerical fixtures",
+    "Tracked source, qualification evidence and other worktrees"
+  ],
+  "GPU_used": false,
+  "remote_cleanup": false,
+  "other_worktrees_modified": false,
+  "receipts": {
+    "evidence/maintenance/build-cleanup-20261024-r5/cleanup.py": "478b6d68061a07634343c760709c68c891cc402bc8a4d3d67759ec1fe10bb181",
+    "evidence/maintenance/build-cleanup-20261024-r5/inventory.json": "14fdc37729622f2825e8e00559db80b37577f732a720946bd6365f102ff499a2",
+    "evidence/maintenance/build-cleanup-20261024-r5/files.json.gz": "2ef64b7bd4fbe3f47b8b7dbe1e2610d265835f366f17326ef31716c5941712dd",
+    "evidence/maintenance/build-cleanup-20261024-r5/selected-builds.nul": "ee7bf3bc11a91dbc7046e2dca98dff970857c53604eeb457eee755f67c913ed4",
+    "evidence/maintenance/build-cleanup-20261024-r5/verified-archive.json": "80a6e0d3bc8b1366355abec2c943d65a1d23c7e66a8e7f05fd4d642bc09fcebe",
+    "evidence/maintenance/build-cleanup-20261024-r5/result.json": "aab3e938ab34adb2555b521b9ce1dffd60df83d0054290f31cfe25f227075ce7",
+    "evidence/maintenance/build-cleanup-20261024-r5/inventory-first-attempt.json": "9cb69b2df012f9de21b5e7fc10a9a1e751692fc7ebe9bbf0a290937ef281c08d"
+  }
+}

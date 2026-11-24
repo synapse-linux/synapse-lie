@@ -1,0 +1,157 @@
+{
+  "schema": "lie.qwen.private-hc-up-panel-implementation.r643.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "phase": "prefill",
+  "variant_id": "qwen-hc-up-f16-k32-panel-prefill",
+  "source_base_commit": "256e3cd6a",
+  "parent_CPU_intake": "R642",
+  "parent_actual_GPU_model_result": "R641",
+  "normal_selected": "R627",
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "target_native_profile_ms": 86.0374231796875,
+  "target_native_profile_share_percent": 5.780882931109064,
+  "implementation": {
+    "private_numerical_kernels_present": true,
+    "raw_integer_packer_present": true,
+    "reversible_address_edits_per_body": 2,
+    "native_functions_byte_and_metadata_exact": 50,
+    "no_arithmetic_or_barrier_change": true,
+    "no_precision_narrowing": true,
+    "private_variants": [
+      {
+        "role": "deferred",
+        "native_VGPR": 242,
+        "private_VGPR": 242,
+        "LDS": 24576,
+        "scratch": 0,
+        "native_static_packets": 3817,
+        "private_static_packets": 3817
+      },
+      {
+        "role": "view",
+        "native_VGPR": 256,
+        "private_VGPR": 256,
+        "LDS": 24576,
+        "scratch": 0,
+        "native_static_packets": 3701,
+        "private_static_packets": 3718
+      }
+    ],
+    "optional_deferred_injection_preserved": true,
+    "canonical_production_bodies_modified": false
+  },
+  "actual_tests": {
+    "C17_CTests": 2,
+    "composition_CTests": 1,
+    "reader_unit_tests": 3,
+    "CPU_vector_coordinates_per_mode": 409600,
+    "accepted_dispatches_per_mode": 42,
+    "no_enqueue_consumer_refusals_per_mode": 2997,
+    "ASan_UBSan_LSan_passed": true,
+    "HIP_CXX20_objects": 3,
+    "full_expected_images_embedded": 3,
+    "total_embedded_images": 5,
+    "masked_build_info_exit": 0,
+    "actual_GPU_pack_or_consumer_launch_verified": false,
+    "GPU_numerical_parity_verified": false
+  },
+  "future_fixture_inventory": {
+    "synthetic": true,
+    "target": "gfx1151",
+    "exactness_class": "exact-to-parent",
+    "model_inference": false,
+    "raw_pack_alignments": 8,
+    "numerical_records": 35,
+    "timing_cells": 6,
+    "measured_pairs_per_cell": 6,
+    "calls_per_sample": 32,
+    "prefill_rows": 2048,
+    "normal_selected": false
+  },
+  "source_sha256": {
+    "tools/qualification/hc-up-panel-compose.py": "3cb828253b7d0c22579cb3137c31eaaeed32260c3ced9f47dc6bb46180b8592d",
+    "tools/qualification/hc-up-panel-probe.h": "5cd315e821fb1be0f6b0575502b48bbc1bc0152e2c5a4e57ddc30f0c7a880063",
+    "tools/qualification/hc-up-panel-entry.c": "4683a85476fc95265a0638342222a1eec5fd48873e8af1a33666ca582b0cf010",
+    "tools/qualification/hc-up-panel-pack.hip": "3963dd869e0c79b2c21918ca656891a4c6bca2d4c78b59a489a44f5fbc0d4f76",
+    "tools/qualification/hc-up-panel-deferred.hip": "591903fcf3d54a2cea118a1c3ed9a7b702877d32363daa37451bc5498a476b9b",
+    "tools/qualification/hc-up-panel-view.hip": "f5be8296ae0eff9b53cb60524277ce8d4593848f9b15e564f93ff416fbd92813",
+    "tools/qualification/test-hc-up-panel-entry.c": "06288fcda9365a9d38423c4985cdc3161e1006eba17c95e21d1ba9818ef22fa3",
+    "tools/qualification/test-hc-up-panel-compose.py": "b48524d42f26cfbc152500e3768bd782fad841820346a8076158bed893ed3bec",
+    "tools/qualification/hc_up_panel/CMakeLists.txt": "a47350f92e576affb6ce6cabf94b781445687224aea10c87caf8a545087291d3",
+    "kernels/hip/qwen_flash/hc_up_panel_layout.h": "7c2eb799eb3733c78ac26729adcf829ad6d2212a2f96524218b170a25f7b7a79",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "kernels/hip/qwen_flash/hc.hip": "a38b4aac00d9bc5ced74154ebeddeeacc3f877d06304719cf0ab35f749fd0aa0",
+    "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5",
+    "tools/qualification/hc-up-panel-gpu.cpp": "9f41465b7469b6a8d5f1003e9417108413c2f9f1e9cf9207352801c61e83e0fe",
+    "tools/qualification/hc-mix-fixture.hpp": "71f74e73cdc1596b1ee6559611e00de17abe3390ffd74260cdc60707c07b6978",
+    "tools/qualification/hc_up_panel_component/CMakeLists.txt": "e53fa3f976fabeb9021b6057950e0bfed4c9053dc04effa49feec4d9bbaa61df",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-hc-up-panel.py": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13",
+    "tools/qualification/test-hc-up-panel-review.py": "3a702f64eee261c845f88c6a0b059dd1561d7aa8d7c2b6dedd3d5815871c8e43",
+    "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build.py": "c6b5ac648905f5dd421265a9e88951f6d45554192a2301675bf98e77a813d46b",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/audit.py": "f83fb94c01d295fbc2be2c6708d131c97f6d8bc3ea91ff2d288589077a5cf3ef",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-qualifier.py": "4aeb59aa6ba1da6494e18632faf1a1a97f3b5d7bf7bf72af1ad72daa16afe432",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/finalize.py": "53fbdd3afe46fe843ebbe665bed6cded401dfebecafee9dc6fb2b8ecf6dbfafc"
+  },
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-receipt.json": "b987340a983ecab14c2a27e545495dcd6c37ce26d009baafd749dca14ecf8efb",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-receipt.json": "8544b542bb9518e8e3a0424237e7ee61bb099dc499ee9bb02be6d640b4870e2e",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-receipt.json": "14f83f62d65cdb9004918f7935240f5c6c25c331ec5869d984fbc71d103a3860",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/actual-commands.json": "c78ff7453e4639ac2c17235d657f51d92819326519f425a02143788a6a5b7c07",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/ctest.xml": "6fb20eee76f55d0212e96a9f9812e0c0368458630f1cc51781abace351c749e6",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-commands.json": "9ca66c208a694811f414204979600d96ab821af723079571cf2943465a4c86fe",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/result.json": "551cb4aed52934c1e4b62c6a47cd7258b2c7b3adf584250a97b63066163153b2",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/result.json": "36904cc4bdf487452550b768000c09665348682a30ea32d0fd339f57ba7edeef",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/result.json": "5f481523142ff6a8f5114e3ca913a053eeaa0366a708af7bc2c0f771c052d75a",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/result.json": "ba4fd12ae487327aa975d0563980d42695c1fb08fa12396fbd0dbc5d462015fa",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/result.json": "217e84892b735cc765067878caca76f063a4d2a0e01d53d965f3345038bb24a2",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/result.json": "4d9ac8e67ae86d486d459cd4995896e59020f5053caa7a0899e76e550752513b",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/result.json": "649f33d7432954c74d5d58dad622346291881eabb65ca71aa7084bc6e7336400",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/result.json": "ee3e3cd478cbaa80470379bcca4354110dbda70303484dc948745a1a6f0a0e3a",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/result.json": "eab898489b5346e05a1b3c2ddd13ccdb0f59c66f1205c384a547532179b5db34",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/result.json": "319b3602a21e8037e57d28f90c3976230875ca44940849727abbcd03f2d82cf9",
+    "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/result.json": "27416542e96a669c7a4f4f11170d5a905de09588bee7063f553ade15128787c9"
+  },
+  "failed_commands_preserved": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/result.json",
+      "actual_exit_code": 8
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/result.json",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/result.json",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/result.json",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/result.json",
+      "actual_exit_code": 1
+    }
+  ],
+  "normal_linked_product_sha256": {
+    "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30",
+    "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af",
+    "build/attention-wave-model-r640/synapse-lie-bench-captured": "d109a8b8bd5fb0337a6f8c23e4e8a2307ab829e1aac041f5b92be86dae9f0c76"
+  },
+  "frozen_qualifier": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/lie-hc-up-panel-qualify.frozen",
+    "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e"
+  },
+  "model_caller_connected": false,
+  "normal_admission": false,
+  "no_GPU_scope_admitted": true,
+  "next_gate": "Freeze and execute the actual private GPU fixture, exact full-output/FP64/graph/whole-image review, preparation plus resident-consumer timings and owned closure. No model integration or performance admission yet.",
+  "goal_complete": false
+}

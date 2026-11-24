@@ -1,0 +1,9 @@
+{
+  "actual_checker_exit_code": 1,
+  "actual_driver_exit_code": 1,
+  "actual_thermal_wrapper_exit_code": 1,
+  "failure": "retained source-control test requires reverse_projection_exact metadata key; new wrapper omitted the alias",
+  "source_sha256": "4699b2448b67599adc7749c29e2d2be38058cf8d1c82bafb76885ceca380ac38",
+  "numerical_oracle_changed": false,
+  "GPU_used": false
+}

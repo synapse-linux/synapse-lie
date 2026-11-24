@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.attention-normal-delivery-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "selected_normal_build_changed": false,
+  "shared_normal_frontends": {
+    "bench": {
+      "path": "build/attention-fixed-surface-normal-r482/synapse-lie-bench",
+      "sha256": "5f2941ec5fd87173d87073bcc911d72b500c8d23a76d5d4238b5356121bf28ab"
+    },
+    "server": {
+      "path": "build/attention-fixed-surface-normal-r482/synapse-lie-server",
+      "sha256": "456d801a4e5dff9d0b969611cba16ebab23e20b5f321cd8058e9e5c19b0dbc1e"
+    },
+    "captured": {
+      "path": "build/attention-fixed-surface-normal-r482/synapse-lie-bench-captured",
+      "sha256": "b824f3c4d4c43bd9942476f8cfd835c1fa1e1f3921b222f332667cdf7e45c1b1"
+    }
+  },
+  "hip_fatbin_sha256": "a05d27c964f145a7f9045dc944f1aa38f402daa9eeedf2dac00583e5f1ed96c6",
+  "complete_24_device_functions_and_metadata_exact": true,
+  "all12_numerical_host_bodies_exact": true,
+  "C17_core_exact_R480": true,
+  "other35_images_unchanged": true,
+  "actual_linked_host_call_chain_verified": true,
+  "diagnostic_key_absent_normal": true,
+  "selection_cases": 360,
+  "C17_policy_cases_per_mode": 2611,
+  "ASan_UBSan_LSan_passed": true,
+  "initial_CTest_exit": 8,
+  "initial_failed_gate": "CMake fixture mode literal ambiguity",
+  "corrected_only_gate_recheck_exit": 0,
+  "five_focused_gates_accepted": true,
+  "actual_normal_and_diagnostic_CMake_modes_verified": true,
+  "build_receipt_sha256": "fc5f6fa1ea99e08d265b612a69119f59d98c647f05536ccd55f7939729850036",
+  "source_sha256": {
+    "include/lie/qwen_attention.h": "b5f8356e9843c6933e1b75e3481f16df952bca2adfa2239f291b594e9a63e026",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "include/lie/hip_qwen_f16_projection.h": "9ef049580f08510fe04787c6ce3be4f46b199c021ed0a19118dfb678e3278d1b",
+    "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+    "adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json": "3f0600a905142167728e06c9b7d090e93874d62755ec95c99bb2f6836d72a228",
+    "cmake/provider/Source.cmake": "e2f796ea1b80637c8197d4f8a8acd232438c8cc0079d4f846f7399a22d6dad44",
+    "cmake/provider/Build.cmake": "1321f28be559b852fe084273ab8bb58ec8a7a3142e25aa36c929318509e37e6c",
+    "cmake/gufo-runtime/CMakeLists.txt": "1137911ff437de67596627275395c3b1afe471487234e9d2516817ae59d10392",
+    "cmake/qwen-matrix.cmake": "d174540a70ed6cd45b7f0f6ff13e27470cded14c390467ca129290f2d94de4b2",
+    "tests/test_qwen_attention_fixed_surface.c": "96e9b3608c42e368c8b36274308254f5cd1f7acf30aad7a661cd340245163ee1",
+    "tests/test_qwen_attention_fixed_enqueue.cpp": "a3a3da845e06abdcc234d54647dc8b7afdea4293c73293f9f4f3b07559e68fde",
+    "tests/qwen_attention_fixed_surface_recipe.cmake": "661afbe7ef379ae1328e12d5153eb8010d0edd4ad304cbc31ffe86479eb58f28",
+    "tests/qwen_attention_fixed_surface_selection.cmake": "97f6350d670d91b9797583133eb30157485297f33798487305a766fc002e3f21",
+    "tests/qwen_attention_fixed_surface_build_contract.cmake": "bddf623719fabd6cb656fc2d8a0800322f6f94aacc74b166705f11f6e0794297",
+    "tools/qualification/attention_fixed_surface_selection/CMakeLists.txt": "9ab85da43afc78f736312a891cc84c42b9fdc433f8dbaec0207cfeb297f5ed1b",
+    "third_party/gufo/qwen-attention-fixed-surface.json": "bbbdbdda09bbff5ee7c38fcc409bcb6a247401ee79559ecb654b320710b4227d",
+    "docs/QWEN-ATTENTION-FIXED-CONTRACT.md": "c9123ca407fbec5aa8643fe323862cf8b6c8dc517fd9037cbaa467f3a89abb32"
+  },
+  "normal_default_GPU_qualification_pending": true,
+  "MTP_optimization_paused": true,
+  "new_precision_narrowing": false,
+  "future_grant": false
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "negative_controls": [
+    "boot_id",
+    "kfd",
+    "tail",
+    "release_sha256",
+    "strong_sha256",
+    "model_stat",
+    "storage",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "CPU_mC",
+    "profiler_sha256",
+    "installed_files",
+    "tail.event",
+    "tail.boot_id",
+    "tail.label",
+    "tail.receipt_sha256",
+    "tail.strong_closure_sha256",
+    "tail.future_grant",
+    "tail.receipt"
+  ],
+  "closed_predecessor_metadata_reverified": 31,
+  "remote_array_archive_not_rehashed_here": true
+}

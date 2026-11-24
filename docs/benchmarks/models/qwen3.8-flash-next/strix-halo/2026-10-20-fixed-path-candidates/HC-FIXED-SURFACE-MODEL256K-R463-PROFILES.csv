@@ -1,0 +1,7 @@
+case,depth,fixed_surface_candidate,loaded_HSA_memory_objects_observed,required_source_parent_capture,required_source_candidate_capture,complete_HC_ns,complete_HC_calls,kernel_ns,union_ns,span_ns,gap_ns,overlap_ns
+profile-control-8192,8192,False,22,parent,parent,351546921,384,5144558156,5144558156,5174648516,30090360,0
+profile-candidate-8192,8192,True,22,candidate,candidate,352171819,384,5147769582,5147769582,5176973053,29203471,0
+profile-control-16384,16384,False,23,parent,parent,707879769,768,10538466965,10538466965,10601004747,62537782,0
+profile-candidate-16384,16384,True,23,candidate,candidate,699978594,768,10520934621,10520934621,10579525506,58590885,0
+profile-control-262144,262144,False,23,parent,parent,11340834364,12288,193765530663,193765530663,195543602881,1778072218,0
+profile-candidate-262144,262144,True,23,candidate,candidate,11351668342,12288,197911022827,197911019603,199729088990,1818069387,3224

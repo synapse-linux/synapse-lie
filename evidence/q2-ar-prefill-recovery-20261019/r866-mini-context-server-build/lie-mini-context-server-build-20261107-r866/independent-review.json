@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "plan_sha256": "541eb9982fa905872182ca9f9476f97dfe9d115e0b2d170146a278f81253b917",
+  "future_grant": false,
+  "actual_CTests": 2,
+  "ASan_UBSan_LSan_passed": true,
+  "original_numerical_fatbin_unchanged": true,
+  "original_model_archives_unchanged": true,
+  "model_inference": false,
+  "GPU_used": false,
+  "binaries": {
+    "server": {
+      "path": "build/synapse-lie-server",
+      "sha256": "42263a12997be5119f20f0972fcb9d518582f19d1d05bdc3c1b3d92c677b26a6",
+      "bytes": 56680632
+    }
+  }
+}

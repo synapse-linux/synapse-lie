@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/hc-panel-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_layout.c.o
+[2/4] Linking C executable hc-panel-normal
+[3/4] Building C object CMakeFiles/hc-panel-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_layout.c.o
+[4/4] Linking C executable hc-panel-sanitized

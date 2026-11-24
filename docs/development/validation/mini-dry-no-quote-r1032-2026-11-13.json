@@ -1,0 +1,299 @@
+{
+  "schema": "synapse-lie.saved-GPU-row-DRY-breaker-counterfactual.v1",
+  "date": "2026-11-13",
+  "parent_commit": "ae0cb517d",
+  "classification": "Actual saved GPU logits with artificial identical-token history extensions;CPU sampler/metadata only.",
+  "source_audit": {
+    "current_caller_sources_match_retained_R924_R983": {
+      "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+      "adapters/gufo_selected_request_sampler.hpp": "e969ebc5d49967602c5a7541e062cdde8280ccafa0d7e05824f7c20fe3042166",
+      "adapters/gufo_request_sampler.hpp": "60b2aa4d6a14ec4b665aa493219b04b9c1ab1cdcdd7733390ff2905b6335cf10",
+      "src/core_admission.c": "e2a3e144506831322c6cae5285e480f6ee5b2c1a0209b8f443fadec1d6517c18",
+      "src/core_sequence_configure.c": "b5c81bdc65113769b64d0fb1ecdcc441fb0fb2c6fe0153b46888d4ad5a860ccb",
+      "src/sequence_policy.c": "773c8c0ffca8401c3a57a3aa60d12296571a7dc2037d8e97f86ad211646b7119"
+    },
+    "existing_stateful_reference_checks_reused": "mini-stateful-sampling-reference-r983-2026-11-13.json",
+    "existing_real_long_prefix_checks_reused": "mini-long-prefix-completed-r1005-2026-11-13.json",
+    "new_HTTP_MTP_cache_RNG_live_replay": false,
+    "new_state_machine_defect_proven": false
+  },
+  "input": {
+    "vocabulary": 248320,
+    "history_tokens": 64,
+    "GPU_logit_row_sha256": "f3a4caf10e4255a3f095d3f2a2a3ab05e6c31736f03d7b0f936356e6834fb2cc",
+    "history_sha256": "eed9869dca4ce479bd21323820d3e3927d6941da1e551dba641bc013bc82e709",
+    "original_tokenizer_metadata_fixture_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+    "original_tensor_payload_access": false,
+    "metadata_fixture_synthetic_tensor_bytes": 4,
+    "tokenizer_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "sampling_archive_sha256": "f281994bc41b5428986f6e1e9f91268cfa313d9cc89834bb80767a8f3c677390",
+    "sampling_header_pin_checked_against_R960": true,
+    "qualified_algorithm_source_pins": {
+      "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+      "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+      "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e"
+    }
+  },
+  "configuration": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p_C_float": 0.949999988079071,
+    "repeat_penalty": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "DRY_multiplier": 1,
+    "DRY_base": 1.75,
+    "DRY_allowed_length": 2,
+    "DRY_penalty_last_n": 64,
+    "control_breakers": [
+      "\n",
+      ":",
+      "\"",
+      "*"
+    ],
+    "candidate_breakers": [
+      "\n",
+      ":",
+      "*"
+    ],
+    "only_configuration_delta": "Remove quote from DRY sequence breakers;keep the same sampler/DRY algorithm.",
+    "RNG_draws": 0
+  },
+  "result": {
+    "steps": [
+      {
+        "synthetic_identical_history_extensions": 0,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.9675557060161207,
+        "original_support": 2,
+        "no_quote_support": 2,
+        "distribution_L1": 0.0,
+        "same_selected_maximum": true,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": 21.426963806152344
+      },
+      {
+        "synthetic_identical_history_extensions": 1,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.9675557060161207,
+        "original_support": 2,
+        "no_quote_support": 2,
+        "distribution_L1": 0.0,
+        "same_selected_maximum": true,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": 21.426963806152344
+      },
+      {
+        "synthetic_identical_history_extensions": 2,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.8797639974823674,
+        "original_support": 2,
+        "no_quote_support": 3,
+        "distribution_L1": 0.17558341706750663,
+        "same_selected_maximum": true,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": 20.426963806152344
+      },
+      {
+        "synthetic_identical_history_extensions": 4,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.7755983357937335,
+        "original_support": 2,
+        "no_quote_support": 3,
+        "distribution_L1": 0.38391474044477447,
+        "same_selected_maximum": true,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": 19.676963806152344
+      },
+      {
+        "synthetic_identical_history_extensions": 8,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.0,
+        "original_support": 2,
+        "no_quote_support": 6,
+        "distribution_L1": 1.9351114120322415,
+        "same_selected_maximum": false,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": 5.013877868652344
+      },
+      {
+        "synthetic_identical_history_extensions": 16,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.0,
+        "original_support": 2,
+        "no_quote_support": 6,
+        "distribution_L1": 1.9351114120322415,
+        "same_selected_maximum": false,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": -1422.331787109375
+      },
+      {
+        "synthetic_identical_history_extensions": 32,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.0,
+        "original_support": 2,
+        "no_quote_support": 6,
+        "distribution_L1": 1.9351114120322415,
+        "same_selected_maximum": false,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": -11171271.0
+      },
+      {
+        "synthetic_identical_history_extensions": 64,
+        "original_dominant_probability": 0.9675557060161207,
+        "no_quote_dominant_probability": 0.0,
+        "original_support": 2,
+        "no_quote_support": 7,
+        "distribution_L1": 1.9351114120322417,
+        "same_selected_maximum": false,
+        "original_adjusted_dominant_logit": 21.426963806152344,
+        "no_quote_adjusted_dominant_logit": -668838077136896.0
+      }
+    ],
+    "CPU_sampler_only": true,
+    "GPU_used": false,
+    "neural_forward": false,
+    "quality_qualified": false,
+    "RNG_drawn": false,
+    "original_breaker_records": 1914,
+    "no_quote_breaker_records": 1064,
+    "original_dominant_piece_contains_quote": true,
+    "original_initial_dominant_probability": 0.9675557060161207
+  },
+  "qualification": {
+    "normal_and_ASan_UBSan_default_LSan_CTests": 2,
+    "all_actual_exit_codes_zero": true,
+    "normal_sanitized_counterfactual_JSON_identical": true,
+    "original_initial_probability_matches_independent_R1008_reader": true,
+    "invalid_input_or_existing_output_refusals": 12,
+    "all_refusal_actual_exits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "miswired_same_profile_negative_control_rejected": true,
+    "existing_output_preserved": true,
+    "new_driver_sanitized": true,
+    "retained_C17_and_tokenizer_objects_sanitized": false,
+    "thermal_limit_C": 98,
+    "peak_observed_temperature_C": 91.0,
+    "method_sha256": {
+      "qualify.py": "336141d24e923535fa5d1c499bf090aa588f968773c5f893d0efe1299adc2e42",
+      "negative.py": "4cf967569c50c27f8ce6c89c99a748901fcf08ad499fbb70c031e61d06ebddb9",
+      "ctest-driver.py": "a58994ef1901e23ab49b89450db4b9193524ee4c17a64e845de1994edf4eba64",
+      "result.json": "74934915900b4fa63e799cd3b9445df237809b4a18ea279a79395a00dc33f0ad",
+      "negative-result.json": "a0f7accae96961ea42b8512765595bda5b0e43f67734a557936a064a1c6af76f",
+      "all-rows.py": "8e64b8bd7369866527a649254546abfc2afc03398e432d9609b6174062e8f748",
+      "all-saved-dense-rows.json": "195fb7f3e83e74e58bac419834652adc303be27509a02caa1092bd3348ada1f8",
+      "CPU-dependencies.json": "cf412d0a408fd3fb05957f65cb9727e4c0db7b9e1b9d05309fbf3e1f7084b4ad"
+    },
+    "binary_sha256": {
+      "normal": "de77b6b2b83efd2caf5175b9515f116fb06f079d987e233a7b2ce19b2358ecb8",
+      "sanitized": "44e195912e44c3ca166891fbf8268b878a0c49d18e8a273745c50efaf2b314f6"
+    },
+    "CPU_only_dynamic_dependencies": {
+      "normal": [
+        "libjson-c.so.5",
+        "libicui18n.so.78",
+        "libicuuc.so.78",
+        "libicudata.so.78",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "sanitized": [
+        "libasan.so.8",
+        "libjson-c.so.5",
+        "libicui18n.so.78",
+        "libicuuc.so.78",
+        "libicudata.so.78",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ]
+    }
+  },
+  "method_source_sha256": {
+    "tools/qualification/dry_breaker_counterfactual.cpp": "48841c99b4dedc4bb9788751d85d8d1bf329195668be03aaf08f530a7bf57191"
+  },
+  "retained_local_failures": [
+    {
+      "actual_exit_code": 1,
+      "scope": "Host compilation refused misleading indentation before any analysis;corrected and preserved."
+    },
+    {
+      "actual_exit_code": 1,
+      "scope": "Sandbox LSan ptrace refusal after calculation;preserved and rerun outside sandbox without disabling LSan."
+    }
+  ],
+  "production_changed": false,
+  "policy_promoted": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "original_Mini_task_retried": false,
+  "quality_fix_proven": false,
+  "performance_claimed": false,
+  "original_mini": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "item_updated": "TB-A01"
+  },
+  "limits": [
+    "One actual GPU-logit row,not a natural generated continuation.",
+    "The identical-token history extensions are synthetic;later neural logits may change.",
+    "The candidate deliberately changes the target distribution after repetition;it is a configuration comparison,not original-law equivalence.",
+    "No claim that JSON syntax,task success,empty-final behavior or throughput improves.",
+    "A fresh natural-continuation and task-quality qualification is needed before any policy promotion.",
+    "Existing full-generation/RNG/cache causality gaps stay open under TB-A01/A02."
+  ],
+  "next": "Separately qualify the no-quote-breaker candidate in real generation,keeping weights/thinking/MTP/harness unchanged and preserving the original17/19baseline. Do not promote from fixed-row results alone.",
+  "future_grant": false,
+  "additional_actual_state_comparison": {
+    "actual_dense_rows": 74,
+    "ordinary_draw_rows": 33,
+    "verification_rows": 41,
+    "unique_logit_history_pairs": 8,
+    "unique_initial_distributions_changed": 1,
+    "occurrence_weighted_changed_distributions": 8,
+    "initial_maximum_changed": 0,
+    "source_capture_sha256": [
+      "b3ac4a5f57436b99ef4184aeb244c8513634da4e4dd1a05f10d24a7a21024f0c",
+      "b5c73ae63b925bd752e49c17256ae6cf3e8aab71626aa4cc611dce52ea6face9",
+      "370612fd4a3b9e2f246d11522c3494bdfd9ea2976b9c740d1226d984527d5aac"
+    ],
+    "report_sha256": "195fb7f3e83e74e58bac419834652adc303be27509a02caa1092bd3348ada1f8",
+    "all_rows_actual_exit_code": 0,
+    "sanitizer_scope": "The first row and malformed-input paths were executed under ASan/UBSan/default LSan;the additional unique-row sweep used the normal executable.",
+    "by_case_class": {
+      "short-empty": {
+        "actual_dense_rows": 11,
+        "changed_distributions": 0
+      },
+      "long-empty": {
+        "actual_dense_rows": 35,
+        "changed_distributions": 0
+      },
+      "before-repetition": {
+        "actual_dense_rows": 28,
+        "changed_distributions": 8
+      }
+    }
+  }
+}

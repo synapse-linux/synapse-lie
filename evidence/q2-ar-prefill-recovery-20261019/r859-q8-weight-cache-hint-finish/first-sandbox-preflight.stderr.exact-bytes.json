@@ -1,0 +1,8 @@
+{
+  "schema": "lie.frozen-output-exact-bytes.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/first-sandbox-preflight.stderr",
+  "bytes": 86,
+  "sha256": "2cd5459f168575b6ec4a95c97dc31e629a8693841ff47db242e8df5f8a2e2cf5",
+  "text_utf8": "socket: Operation not permitted\r\nssh: connect to host 192.168.5.157 port 22: failure\r\n",
+  "reason": "Unmodified original tool output, reversibly stored for Git formatting."
+}

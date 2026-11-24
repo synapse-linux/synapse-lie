@@ -1,0 +1,40 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-weight-address-qualifier-r583/fixture-build
+    Start 1: iq2-weight-graph-current-normal
+1/7 Test #1: iq2-weight-graph-current-normal ..........   Passed    0.00 sec
+    Start 2: iq2-weight-graph-legacy-normal
+2/7 Test #2: iq2-weight-graph-legacy-normal ...........   Passed    0.00 sec
+    Start 3: test-iq2-feature-wide-review.py
+3/7 Test #3: test-iq2-feature-wide-review.py ..........   Passed    0.37 sec
+    Start 4: test-iq2-feature-wave-output-review.py
+4/7 Test #4: test-iq2-feature-wave-output-review.py ...   Passed    0.41 sec
+    Start 5: test-iq2-feature-half-stage-review.py
+5/7 Test #5: test-iq2-feature-half-stage-review.py ....   Passed    0.37 sec
+    Start 6: test-iq2-weight-address-review.py
+6/7 Test #6: test-iq2-weight-address-review.py ........   Passed   24.32 sec
+    Start 7: test-iq2-weight-raw-review.py
+7/7 Test #7: test-iq2-weight-raw-review.py ............***Failed    0.04 sec
+..E.
+======================================================================
+ERROR: test_full_original_tuples_and_last_record (__main__.RawReader.test_full_original_tuples_and_last_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2_weight_address_component/../test-iq2-weight-raw-review.py", line 18, in test_full_original_tuples_and_last_record
+    tuples=reader.expected_tuples()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2_weight_address_component/../review-iq2-weight-raw.py", line 17, in expected_tuples
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+FAILED (errors=1)
+
+
+86% tests passed, 1 tests failed out of 7
+
+Total Test time (real) =  25.52 sec
+
+The following tests FAILED:
+	  7 - test-iq2-weight-raw-review.py (Failed)
+Errors while running CTest

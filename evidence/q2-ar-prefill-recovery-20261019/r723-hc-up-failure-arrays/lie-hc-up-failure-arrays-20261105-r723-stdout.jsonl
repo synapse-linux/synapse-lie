@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-hc-up-failure-arrays-20261105-r723", "plan_sha256": "89b052e85afc0ad9aa8b1a1b64fb63276bc3602f43c721838d6f1f37d5845a0a"}
+{"case": "numerical", "index": 0, "actual_exit_code": 1}
+{"passed": false, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-arrays-20261105-r723", "error": "RuntimeError('case 0/numerical exited 1')"}

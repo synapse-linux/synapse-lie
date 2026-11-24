@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_objects_recompiled": false,
+  "fixture": {
+    "path": "build/q2-tile32-component-r572/qualifier/lie-q2-tile32-qualify",
+    "sha256": "ed02b9bf1b366d75d81b556d26014a7f6f61c8486c50b22fb40d86a9af473e1d",
+    "bytes": 3386424
+  },
+  "objects": {
+    "PARENT": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-routed.hip.o",
+      "sha256": "be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c"
+    },
+    "CANDIDATE": {
+      "path": "build/q2-tile32-r571/CMakeFiles/q2_tile32_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-probe.hip.o",
+      "sha256": "3273bb990772265ad44a32ee587e8bc6d0e91705ace936095aa353e4843f2a96"
+    },
+    "MAP": {
+      "path": "build/q2-tile32-component-r572/CMakeFiles/q2_tile32_map.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-device-map.hip.o",
+      "sha256": "a5ca8cd70a8df7ac7cac2cbcf003d20322cc185b54fc2ba5b119c2d60098b7cc"
+    }
+  },
+  "images": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-images/co00.hsaco",
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/candidate-images/co00.hsaco",
+      "sha256": "f5c018e87e310ff319d43474dceb2a12b9f4324594c8d8d00d90562ee3e19dd7",
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi32ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "4f2fc0e438c3b9e9597163fa134d270992deb866e6015014e3447205fcfb8fd3"
+    },
+    "carry": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/map-images/co00.hsaco",
+      "sha256": "93a131371a58fa93ada2921ed4c1835b729c6502d4a8e936e5054b569b4674f6",
+      "bytes": 42856,
+      "symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+      "function_sha256": "59201fb1bded9a8b53e3d04299f5d6f4dfd29e9ea5e148aeda233d6ce1809726"
+    }
+  },
+  "linked_images": {
+    "parent": {
+      "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "expected_image_bytes": 2173616,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+      "function_bytes": 15056
+    },
+    "candidate": {
+      "expected_image_sha256": "f5c018e87e310ff319d43474dceb2a12b9f4324594c8d8d00d90562ee3e19dd7",
+      "expected_image_bytes": 91664,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi32ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "4f2fc0e438c3b9e9597163fa134d270992deb866e6015014e3447205fcfb8fd3",
+      "function_bytes": 12000
+    },
+    "carry": {
+      "expected_image_sha256": "93a131371a58fa93ada2921ed4c1835b729c6502d4a8e936e5054b569b4674f6",
+      "expected_image_bytes": 42856,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/linked-images/co02.hsaco"
+      ],
+      "reached_symbol": "_ZN12_GLOBAL__N_117Q2Tile32MapKernelEPKiPiPjj",
+      "function_sha256": "59201fb1bded9a8b53e3d04299f5d6f4dfd29e9ea5e148aeda233d6ce1809726",
+      "function_bytes": 4216
+    }
+  },
+  "exact_three_whole_images": true,
+  "carry_role": "mandatory integer descriptor preparation",
+  "actual_host_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "CPU_map_contract_receipt": [
+    {
+      "label": "configure-map",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/q2_tile32_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DLIE_Q2_TILE32_MAP_OBJECT=ON",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-map",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest-graph",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "CPU_reader_controls": 5,
+  "CPU_reader_thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "/usr/bin/python3",
+      "-B",
+      "tools/qualification/test-q2-tile32-review.py",
+      "-v"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 68.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 95.25
+    },
+    "elapsed_s": 1.0583912580041215
+  },
+  "actual_GPU_numerics_qualified": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "commands": [
+    {
+      "label": "configure-fixture",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/q2_tile32_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DLIE_Q2_TILE32_COMPONENT=ON",
+        "-DLIE_Q2_T32_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/q2-tile32-symbols.h",
+        "-DLIE_Q2_T32_HEADER_SHA256=c4dc80768aaf073b39f5d7e58d5d07528d9be619c2b492e441b5dd2da52569dc",
+        "-DLIE_Q2_T32_PARENT_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-routed.hip.o",
+        "-DLIE_Q2_T32_PARENT_SHA256=be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+        "-DLIE_Q2_T32_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571/CMakeFiles/q2_tile32_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-probe.hip.o",
+        "-DLIE_Q2_T32_CANDIDATE_SHA256=3273bb990772265ad44a32ee587e8bc6d0e91705ace936095aa353e4843f2a96",
+        "-DLIE_Q2_T32_MAP_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/CMakeFiles/q2_tile32_map.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-device-map.hip.o",
+        "-DLIE_Q2_T32_MAP_SHA256=a5ca8cd70a8df7ac7cac2cbcf003d20322cc185b54fc2ba5b119c2d60098b7cc"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-fixture",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier",
+        "--target",
+        "lie-q2-tile32-qualify",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "masked-preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier/lie-q2-tile32-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/q2-tile32-gpu.cpp": "d5fc94dede743f144afcb3d67e1a9aa8115e806da64c563a39da406f1f3385e7",
+    "tools/qualification/q2-tile32-device-map.hip": "fc7fb4dd8c56e6b876ee2785c4b1b23ba0846ac94fda42f9e47f0ae9643fdd14",
+    "tools/qualification/q2-tile32-device-map.h": "2b0799f4401394a4ceeade17daa6981417e9af2ccb386ce82856dcd16406e0f9",
+    "tools/qualification/q2-tile32-graph.h": "64aa4013035d768dd31a7be84a4116e73eeff28f648a4073c4ae77cda72b42e4",
+    "tools/qualification/test-q2-tile32-graph.c": "6114134a8e5c4f92675c5ccd0b74f52ddacc230496215ac6ef33f3dfb9573c39",
+    "tools/qualification/q2_tile32_component/CMakeLists.txt": "5b348d34f1ea9a803ee08c89bbb67d8b652973aae1f53ed5edd38749e50a188c",
+    "tools/qualification/q2-tile32-fixture-prepare.py": "5ae6677564904428aed574cad2a1a399ca55a44dd1b58ad43ad0a0100d5a6cb8",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-q2-tile32.py": "e7b1b773b86b5bd594fb58a4afc4eb1d9f2d5700d2e674381b63375d2a9dddf2",
+    "tools/qualification/test-q2-tile32-review.py": "ae461e286b1441b92461a9278eb63a92983866f72d69cc2a184516925a7dbcff"
+  },
+  "future_grant": false
+}

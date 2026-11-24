@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "original_failed_window_preserved": true,
+  "artifact_hashes_verified": 7226,
+  "external_retirement_passed": true,
+  "full_source_and_build_trees_retained_locally": true,
+  "source_inventory": "workspace-inputs.json",
+  "collected_inventory": "strong-closure.json",
+  "archives_retained_outside_git": {
+    "workspace.tar.gz": {
+      "bytes": 14418932,
+      "sha256": "8e4d98797688b52b2008d3ea2ccfc7b44ab93c39ba2d9ae34c6e21e87659c82d"
+    },
+    "collected.tar.zst": {
+      "bytes": 25942040,
+      "sha256": "f9c5ca1f0f8ce7c34b9f925c9f10046bd59abcaa08f18f2bcd3ea7c4930aa4ef"
+    }
+  },
+  "lossless_text_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/contracts/CMakeCache.txt",
+      "sha256": "4dfd9c4e34ced385541d002213b7aad9b4b0362d18f25b13503300dbd1a27066",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/contracts/CMakeCache.txt.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/linked-key/CMakeCache.txt",
+      "sha256": "3e61fcf6976b03dd1cb44dd4dbd093714582cd2c46661aa502a5d30d0d3f7d5a",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/linked-key/CMakeCache.txt.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/runtime/CMakeCache.txt",
+      "sha256": "4ff6d9124ea222bfecc70a2b60a0922cdacd811b226b50fc9e5b8f4a03e2064b",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build/runtime/CMakeCache.txt.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build-linked-key.stdout",
+      "sha256": "e7f7f092dcf90174d92afb44b5033e5fefa70c4ffdea4df3f252e1ed9ff65bc0",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/lie-attention-uniform-keys-normal-build-20261106-r783/workspace/build-linked-key.stdout.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r783-attention-uniform-keys-normal-build-r2/owned-build-helpers.py.raw.json"
+    }
+  ],
+  "raw_deleted": false,
+  "new_GPU_work": false
+}

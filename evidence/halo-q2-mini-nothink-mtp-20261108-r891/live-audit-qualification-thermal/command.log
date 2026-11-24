@@ -1,0 +1,1 @@
+{"passed": true, "audit_controls": 5, "original_trajectory_replays": 2, "repeated_actions_and_feedback": 136, "repeated_full_roundtrips": 127, "root_cause_isolated": false, "new_GPU_window": false}

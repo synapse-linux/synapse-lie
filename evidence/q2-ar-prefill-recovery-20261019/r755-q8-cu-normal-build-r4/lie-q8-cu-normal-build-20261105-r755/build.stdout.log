@@ -1,0 +1,5 @@
+{"label": "canonical-provider-source", "actual_exit_code": 0}
+{"label": "configure-public-runtime", "actual_exit_code": 0}
+{"label": "build-public-objects", "actual_exit_code": 0}
+{"label": "configure-contracts", "actual_exit_code": 0}
+{"label": "build-contracts", "actual_exit_code": 0}

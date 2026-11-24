@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "decision": "RETAIN_NATIVE_PRIVATE_PACKED_WIDE_OFF",
+  "normal_default_changed": false,
+  "selected_normal": "R654",
+  "actual_GPU_test": true,
+  "model_inference": false,
+  "model_PP_TG_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "comparisons": [
+    {
+      "comparison": "native-wide",
+      "parent_ms": 0.7313178911458333,
+      "candidate_ms": 0.7758508852430556,
+      "latency_delta_percent": 6.0894167415277645,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "orders": [
+        {
+          "comparison": "native-wide",
+          "order": "AB",
+          "parent_ms": 0.7302235496527777,
+          "candidate_ms": 0.7818003760416666,
+          "latency_delta_percent": 7.06315571627536,
+          "pairs": 6
+        },
+        {
+          "comparison": "native-wide",
+          "order": "BA",
+          "parent_ms": 0.7324122326388889,
+          "candidate_ms": 0.7699013944444445,
+          "latency_delta_percent": 5.118587611580683,
+          "pairs": 6
+        }
+      ]
+    },
+    {
+      "comparison": "matched-wide",
+      "parent_ms": 0.7316986852430555,
+      "candidate_ms": 0.7692909635416667,
+      "latency_delta_percent": 5.137671975742841,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "orders": [
+        {
+          "comparison": "matched-wide",
+          "order": "AB",
+          "parent_ms": 0.7289819319444444,
+          "candidate_ms": 0.7645176909722222,
+          "latency_delta_percent": 4.874710534044624,
+          "pairs": 6
+        },
+        {
+          "comparison": "matched-wide",
+          "order": "BA",
+          "parent_ms": 0.7344154385416667,
+          "candidate_ms": 0.7740642361111111,
+          "latency_delta_percent": 5.398687920855161,
+          "pairs": 6
+        }
+      ]
+    }
+  ],
+  "complete_array_pairs": 240,
+  "private_shape_array_pairs": 208,
+  "native_fallback_array_pairs": 32,
+  "FP64_witnesses": 432,
+  "timed_complete_arrays": 336,
+  "actual_graphs": 6,
+  "actual_graph_nodes": 16,
+  "actual_explicit_arguments": 64,
+  "full_loaded_images_match": true,
+  "artifact_hashes_verified": 53,
+  "local_artifact_hashes_verified": 51,
+  "exact_full_saved_CPU_replay": true,
+  "all28_pairs_preserved": true,
+  "minimum_gain_threshold": null,
+  "original_ggml_algorithm_and_K16_order": true,
+  "no_new_quantization_or_precision_narrowing": true,
+  "raw_archives_kept_remotely": true,
+  "raw_archives_collected_locally": false,
+  "source_operand_requests_reduced_one_third": true,
+  "physical_DRAM_traffic_or_occupancy_measured": false,
+  "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+  "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+  "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+  "released_at": "2026-10-31T19:32:19.468434+00:00",
+  "external_two_scans_passed": true,
+  "external_scans_before_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "waived_leases": [],
+  "waived_ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "peaks_C": {
+    "k10temp/temp1_input": 76.0,
+    "amdgpu/temp1_input": 61.0
+  },
+  "original_driver_exit": 0,
+  "original_driver_elapsed_s": 77.45501115400111,
+  "method_controls": 49,
+  "preparation_CPU_CTests": 8,
+  "qualifier_CPU_CTests": 4,
+  "actual_local_preparation_failure_preserved": "R679 wrong copied build source;initial helper/log/exit1 retained,no GPU;corrected source/build and8tests pass",
+  "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
+}

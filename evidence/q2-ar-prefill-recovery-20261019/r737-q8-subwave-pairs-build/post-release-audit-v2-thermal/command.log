@@ -1,0 +1,1 @@
+{"passed": true, "actual_CTests": 5, "reader_refusals": 10, "artifact_hashes_verified": 618, "GPU_used": false, "candidate_VGPR": 91, "candidate_LDS": 0, "candidate_spill_bytes": 0}

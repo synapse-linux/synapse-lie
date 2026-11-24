@@ -1,0 +1,6 @@
+{
+  "names": [
+    "lie::qwen_hip::planar::PackQ8PlanarKernel(lie::hip_formats::block_q8_0 const*, int*, unsigned short*, unsigned int)"
+  ],
+  "CPU_only": true
+}

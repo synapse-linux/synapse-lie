@@ -1,0 +1,20 @@
+test_actual_graph_roles (__main__.ReaderControls.test_actual_graph_roles) ... ok
+test_all_declared_operand_patterns (__main__.ReaderControls.test_all_declared_operand_patterns) ... ok
+test_archive_envelope_scope (__main__.ReaderControls.test_archive_envelope_scope) ... ok
+test_archive_header_defects (__main__.ReaderControls.test_archive_header_defects) ... ok
+test_complete_synthetic_archive_reader (__main__.ReaderControls.test_complete_synthetic_archive_reader) ... ok
+test_full_destinations_and_fp64 (__main__.ReaderControls.test_full_destinations_and_fp64) ... ok
+test_graph_defects (__main__.ReaderControls.test_graph_defects) ... ok
+test_loaded_image_roles_and_rejections (__main__.ReaderControls.test_loaded_image_roles_and_rejections) ... ok
+test_lost_special_case_pattern (__main__.ReaderControls.test_lost_special_case_pattern) ... ok
+test_one_bit_every_destination_and_guard (__main__.ReaderControls.test_one_bit_every_destination_and_guard) ... ok
+test_optional_outputs_and_origins (__main__.ReaderControls.test_optional_outputs_and_origins) ... ok
+test_shape_type_nonfinite_and_disabled_write (__main__.ReaderControls.test_shape_type_nonfinite_and_disabled_write) ... ok
+test_shared_wrong_outputs_not_only_pair_equivalence (__main__.ReaderControls.test_shared_wrong_outputs_not_only_pair_equivalence) ... ok
+test_signed_zero_bit_change (__main__.ReaderControls.test_signed_zero_bit_change) ... ok
+test_timing_orders_and_all_samples (__main__.ReaderControls.test_timing_orders_and_all_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.646s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/qualifier-CTest.log",
+      "sha256": "ceb28f92d5f559e87d57b83742dbb3c8a7e4af17a7eed44c8b0c030230d392ca",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/qualifier-CTest.log.raw.json"
+    }
+  ],
+  "excluded_build_and_binary_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r696-ssm-grid8-preparation/images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/expected-numerical.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/lie-ssm-grid8-20261031-r697/numerical/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/metadata.tar.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r697-ssm-grid8-component/qualifier-images/co00.hsaco"
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "raw_arrays_and_GPU_objects_not_staged": true,
+  "files": 141,
+  "new_GPU_work": false
+}

@@ -1,0 +1,40 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "numerical_owner": "kernels/hip/qwen_flash/attention_wmma.hpp",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "eeeac277dd1ff6fb2f4823cb5d820fcfb0dfa28496f34b796c4923e91ac635af",
+    "kernels/hip/qwen_flash/attention_qk_tile_visibility.h": "af56479e4ec2a1791face5e17020834f543dc57a084430df6d3a8fb11e0eddcb",
+    "tools/qualification/attention-qk-prune.h": "9beb3b2578f1e73f41c3982d66d85d06a55cb893a6679bed65c2496688f07df1",
+    "tools/qualification/attention-qk-prune.hip": "e1b283c7085cfc67a1b75a022017ffefb2b3b2cd41159da29904a2bdc57d5b9c",
+    "tools/qualification/attention-qk-prune-entry.inc": "0b8830f216fcfb26b7e8e846e569ec82f779fd357c194b0584178bd6cc606330",
+    "tools/qualification/test-attention-qk-tile-visibility.c": "f8834de73712a380b406e20bc8a4a20088e2d01764f07291357e00b1bc5c2bb5",
+    "tools/qualification/test-attention-qk-entry.cpp": "8a05f7a24207c00bce9e62c1324da9a1204c5a34b81de93dcc9cd5570f9221d8",
+    "tools/qualification/attention_qk_prune/CMakeLists.txt": "48f3918a377e697900ac2bcff29ee9ffc184395cd8455eb478e0359de4b9ffec",
+    "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6"
+  },
+  "candidate": "tools/qualification/attention-qk-prune.hip:WmmaQkPrunedAttentionKernel",
+  "integer_adapter": "kernels/hip/qwen_flash/attention_qk_tile_visibility.h",
+  "caller": "lie_diag_attention_qk_prune_submit;shared C17 view-plan admission;no model caller",
+  "target": "gfx1151/wave32",
+  "shape": {
+    "query_heads": 24,
+    "KV_heads": 2,
+    "dim": 256,
+    "queries_per_CTA": 4,
+    "keys_per_tile": 16
+  },
+  "source_arithmetic_and_precision_retained": true,
+  "model_caller_connected": false,
+  "default_enabled": false,
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
+  "operator_performance_measured": true,
+  "model_performance_measured": false,
+  "preparation": "docs/development/validation/qwen-attention-qk-prune-preparation-r710-2026-11-01.json",
+  "GPU_qualification": "docs/development/validation/qwen-attention-qk-prune-component-r711-2026-11-01.json",
+  "decision": "EXACT_NUMERICS_COMPLETE_OPERATOR_REGRESSION_ALL_EIGHT_CELLS"
+}

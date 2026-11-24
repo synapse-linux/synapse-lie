@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/qualified-diagnostic-products.tar.zst",
+    "bytes": 44175153,
+    "sha256": "20e7d36a3faca980e8cb55bb3a07e9b9b7b9ecb4bacb391267d1f8e5ebd35d79"
+  },
+  "files": {
+    "build/q2-iq2-global32-model-r588/synapse-lie-bench": {
+      "bytes": 55730712,
+      "sha256": "cf97af56c5de6716142f52f934d8ba8881c09e50602b2fdec171e4054dcd18d3",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/synapse-lie-server": {
+      "bytes": 55823544,
+      "sha256": "6a7b85ec93a35a640ed3b0f3dc4e082c4191a6620e89e752b172b8c7bc3dd279",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/synapse-lie-bench-captured": {
+      "bytes": 55747944,
+      "sha256": "42c22fffaec94b5b0575b6d2f91bf39a546265157995139b4100a5e7503b5a54",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/libgufo_qwen38_flash_next.a": {
+      "bytes": 25490308,
+      "sha256": "42cb3fc0f053eb4bd03f43f0096ac81e6e5b06edd271005786daaea843e3dc36",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/fallback.o": {
+      "bytes": 211056,
+      "sha256": "90ae6aad1bfe16fa4045e25b8a60fdbb54d7de82606eb4fb2208a8b5cd4639ee",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/diagnostic.o": {
+      "bytes": 213024,
+      "sha256": "2d6c5c3896bc30795ad7ba6cf3be98b984709780e1f6e5618a1561c7e0ac62f4",
+      "archive_stream_verified": true
+    },
+    "build/q2-iq2-global32-model-r588/global32.o": {
+      "bytes": 211672,
+      "sha256": "85f80a412e2162f369ca84d55b41f40a8f99b637438ca5c913b4db541bd1b44c",
+      "archive_stream_verified": true
+    }
+  }
+}

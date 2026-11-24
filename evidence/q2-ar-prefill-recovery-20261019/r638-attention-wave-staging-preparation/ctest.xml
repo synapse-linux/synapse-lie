@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-cc"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="0"
+	timestamp="2026-10-31T01:22:54"
+	>
+	<testcase name="attention_staging_plan_normal" classname="attention_staging_plan_normal" time="0.0207668" status="run">
+		<properties/>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_staging_plan_sanitized" classname="attention_staging_plan_sanitized" time="0.057766" status="run">
+		<properties/>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+</testsuite>

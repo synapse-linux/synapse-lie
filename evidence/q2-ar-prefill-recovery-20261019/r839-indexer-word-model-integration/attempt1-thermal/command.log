@@ -1,0 +1,1 @@
+{"passed": true, "actual_commands": 45, "CPU_test_executions": 28, "normal_exit": 0, "ASan_UBSan_LSan_exit": 0, "HIP_compiled": false, "full_model_compiled": false, "GPU_used": false, "numerical_outputs_qualified": false, "performance_measured": false, "normal_default_changed": false, "future_grant": false}

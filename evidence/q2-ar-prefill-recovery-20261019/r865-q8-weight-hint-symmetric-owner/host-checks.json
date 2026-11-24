@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_commands": 32,
+  "actual_compile_commands": 2,
+  "actual_C17_test_executions": 30,
+  "numerical_leaf_mocked": true,
+  "actual_model_callsite_source_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+  "actual_selected_executor_semantic_gates_unchanged": true,
+  "actual_CMake_CTest_unrun_locally": true,
+  "real_selected_C17_owner_linked": true,
+  "same_host_owner_path_in_both_arms": true,
+  "numerical_recompiled": false,
+  "source_sha256": {
+    "tools/qualification/test-q8-weight-cache-hint-model.c": "186ad42fdb51c9490e696d1e08e9794340dd360d1ac006fed67da77f9cae23d3",
+    "tools/qualification/q8-weight-cache-hint-model-submit.c": "9e1da5022265d4864231431385d320dcc3e58fef9bebb96063506d80eab43c34",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "src/models/qwen_q8_cu_submit.c": "1b9c7539563a72d03c09ac35bc7f1ed7832b54085484d87c1f2c2eecc6535575"
+  },
+  "model_link_verified": false,
+  "model_selection_verified": false,
+  "model_performance_measured": false,
+  "default_changed": false
+}

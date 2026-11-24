@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_GPU_work": false,
+  "all53_hashes_verified": true,
+  "all28_timing_pairs_and_four_orders_independently_recomputed": true,
+  "frozen_sources_and_commands_unchanged": true,
+  "original_local_failures_retained": true,
+  "normal_R654_three_binaries_exact": true,
+  "architecture_refusals": [
+    {
+      "target": "",
+      "actual_exit_code": 1,
+      "log_sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1"
+    },
+    {
+      "target": "gfx1100",
+      "actual_exit_code": 1,
+      "log_sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1"
+    },
+    {
+      "target": "gfx1151;gfx1100",
+      "actual_exit_code": 1,
+      "log_sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1"
+    }
+  ],
+  "latest_state_aliases_agree": true,
+  "model_benchmark_or_quality_claim": false,
+  "goal_achieved": false,
+  "MTP_paused": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/verify-publication.py": "18d1337e53ec80cf56eff984e2e2d1b1872e1998e3ba0bcda33559748b8e4fd9",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680-SAMPLES.csv": "9b1769f839a47f549d76697b55242da676b3a0ae7a7265cbad39374bfafe26c7",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680-ORDERS.csv": "6e6e178502fafbfe18099e24a801c8ebb7c9b8b05de787d06cf7c661fc5df667",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680.md": "34ae019a58e7d3ac450905af57bc1fc5497dbcf25cb35f5bc983ddd903c90f14",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md": "28f907611a17411c984fbe0298571b2fd4648d6ca37ffada366999a5cb29c76a",
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": "e7c7b91a355d02540bcd8122e4026b31ed56a0613f0ad5fc5e62cab0af7d4a9a"
+  }
+}

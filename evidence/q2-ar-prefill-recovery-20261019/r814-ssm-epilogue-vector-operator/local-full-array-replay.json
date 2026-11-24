@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "identical_to_frozen_review": true,
+  "full_array_pairs": 22,
+  "fp64_witness_pairs": 44,
+  "graph_replays": 3,
+  "timed_complete_array_comparisons": 48,
+  "input_artifact_hashes_reverified": 31,
+  "array_archive_sha256": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+  "independent_review_sha256": "605cb3609f4fd10a772dc76648a083c6efe8ebcdbe6ddf91023531608c30d6be",
+  "elapsed_seconds": 24.189468779979507,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

@@ -1,0 +1,28 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private fixed6144 screen only; carry existing explicit non-MTP ordinary-session semantics to SSM/attention output. No change to prompt/MTP/tail fallbacks or quantization.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_vector.h\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"lie/qwen_q8_fixed6144.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const int vector_status = planar_bound\n",
+      "new": "#if defined(LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC\n    static const bool fixed6144_enabled = [] {\n      const char* p = std::getenv(\"LIE_DIAG_Q8_FIXED6144\");\n      return p && std::strcmp(p, \"1\") == 0;\n    }();\n    lie_qwen_vector_plan fixed6144_plan{};\n    if (fixed6144_enabled &&\n        lie_qwen_q8_fixed6144_plan_make(&request, ordinary_decode, &fixed6144_plan)) {\n      const lie_qwen_q8_fixed6144_binding binding{\n          w.data, q.data, out, std::size_t(w.rows) * (w.cols / 32) * 34,\n          std::size_t(fixed6144_plan.input_stride) * 36, std::size_t(w.rows) * sizeof(float)};\n      if (lie_hip_qwen_q8_fixed6144(&binding, &request, ordinary_decode, stream_) != 0) {\n        AssignError(error_msg, \"Q8 fixed6144 enqueue failed\");\n        return false;\n      }\n      lie_gufo::observe_dense(w.lie_matrix_plan, request.storage_type, w.cols,\n          w.rows, q.n, prefill_phase, request.max_half_cols, LIE_QWEN_DENSE_Q8_VEC);\n      return true;\n    }\n#endif\n    const int vector_status = planar_bound\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "Dense(l.ssm_out, s_.gdn_out, out, n_tokens, error_msg);",
+      "new": "Dense(l.ssm_out, s_.gdn_out, out, n_tokens, error_msg, ordinary_input_decode);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "Dense(l.attn_out, s_.ctx, out, n_tokens, error_msg);",
+      "new": "Dense(l.attn_out, s_.ctx, out, n_tokens, error_msg, ordinary_input_decode);",
+      "count": 2
+    }
+  ]
+}

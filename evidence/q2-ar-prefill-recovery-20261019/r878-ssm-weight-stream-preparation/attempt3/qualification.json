@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "source_anchor_refusals": 7,
+  "command_count": 15,
+  "actual_host_executions": 2,
+  "ASan_UBSan_LSan_requested": true,
+  "load_instruction_witnesses": [
+    {
+      "family": "scale",
+      "native": [
+        "s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)",
+        "s_mov_b32 s4, exec_lo",
+        "s_delay_alu instid0(SALU_CYCLE_1)",
+        "s_mov_b32 s5, s4",
+        "v_readfirstlane_b32 s0, v0",
+        "v_readfirstlane_b32 s1, v1",
+        "v_readfirstlane_b32 s2, v2",
+        "v_readfirstlane_b32 s3, v3",
+        "s_delay_alu instid0(VALU_DEP_3) | instskip(NEXT) | instid1(VALU_DEP_2)",
+        "v_cmpx_eq_u64_e32 s[0:1], v[0:1]",
+        "v_cmpx_eq_u64_e32 s[2:3], v[2:3]",
+        "buffer_load_u16 v5, v4, s[0:3], 0 offen",
+        "s_and_not1_wrexec_b32 s5, s5",
+        "s_cbranch_execnz .LBB_1",
+        "s_mov_b32 exec_lo, s4",
+        "s_waitcnt vmcnt(0)",
+        "v_mov_b32_e32 v0, v5",
+        "s_setpc_b64 s[30:31]"
+      ],
+      "candidate": [
+        "s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)",
+        "s_mov_b32 s4, exec_lo",
+        "s_delay_alu instid0(SALU_CYCLE_1)",
+        "s_mov_b32 s5, s4",
+        "v_readfirstlane_b32 s0, v0",
+        "v_readfirstlane_b32 s1, v1",
+        "v_readfirstlane_b32 s2, v2",
+        "v_readfirstlane_b32 s3, v3",
+        "s_delay_alu instid0(VALU_DEP_3) | instskip(NEXT) | instid1(VALU_DEP_2)",
+        "v_cmpx_eq_u64_e32 s[0:1], v[0:1]",
+        "v_cmpx_eq_u64_e32 s[2:3], v[2:3]",
+        "buffer_load_u16 v5, v4, s[0:3], 0 offen slc",
+        "s_and_not1_wrexec_b32 s5, s5",
+        "s_cbranch_execnz .LBB_1",
+        "s_mov_b32 exec_lo, s4",
+        "s_waitcnt vmcnt(0)",
+        "v_mov_b32_e32 v0, v5",
+        "s_setpc_b64 s[30:31]"
+      ],
+      "only_SLC_differs": true
+    },
+    {
+      "family": "codes",
+      "native": [
+        "s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)",
+        "s_mov_b32 s4, exec_lo",
+        "s_delay_alu instid0(SALU_CYCLE_1)",
+        "s_mov_b32 s5, s4",
+        "v_readfirstlane_b32 s0, v0",
+        "v_readfirstlane_b32 s1, v1",
+        "v_readfirstlane_b32 s2, v2",
+        "v_readfirstlane_b32 s3, v3",
+        "s_delay_alu instid0(VALU_DEP_3) | instskip(NEXT) | instid1(VALU_DEP_2)",
+        "v_cmpx_eq_u64_e32 s[0:1], v[0:1]",
+        "v_cmpx_eq_u64_e32 s[2:3], v[2:3]",
+        "buffer_load_b128 v[5:8], v4, s[0:3], 0 offen",
+        "s_and_not1_wrexec_b32 s5, s5",
+        "s_cbranch_execnz .LBB_1",
+        "s_mov_b32 exec_lo, s4",
+        "s_waitcnt vmcnt(0)",
+        "v_dual_mov_b32 v0, v5 :: v_dual_mov_b32 v1, v6",
+        "v_dual_mov_b32 v2, v7 :: v_dual_mov_b32 v3, v8",
+        "s_setpc_b64 s[30:31]"
+      ],
+      "candidate": [
+        "s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)",
+        "s_mov_b32 s4, exec_lo",
+        "s_delay_alu instid0(SALU_CYCLE_1)",
+        "s_mov_b32 s5, s4",
+        "v_readfirstlane_b32 s0, v0",
+        "v_readfirstlane_b32 s1, v1",
+        "v_readfirstlane_b32 s2, v2",
+        "v_readfirstlane_b32 s3, v3",
+        "s_delay_alu instid0(VALU_DEP_3) | instskip(NEXT) | instid1(VALU_DEP_2)",
+        "v_cmpx_eq_u64_e32 s[0:1], v[0:1]",
+        "v_cmpx_eq_u64_e32 s[2:3], v[2:3]",
+        "buffer_load_b128 v[5:8], v4, s[0:3], 0 offen slc",
+        "s_and_not1_wrexec_b32 s5, s5",
+        "s_cbranch_execnz .LBB_1",
+        "s_mov_b32 exec_lo, s4",
+        "s_waitcnt vmcnt(0)",
+        "v_dual_mov_b32 v0, v5 :: v_dual_mov_b32 v1, v6",
+        "v_dual_mov_b32 v2, v7 :: v_dual_mov_b32 v3, v8",
+        "s_setpc_b64 s[30:31]"
+      ],
+      "only_SLC_differs": true
+    }
+  ],
+  "helper_only_AMDGPU_codegen": true,
+  "complete_HIP_operator_compiled": false,
+  "CTest_executed": false,
+  "GPU_executed": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "composition": {
+    "schema": "synapse-lie.ssm-weight-stream-source.v1",
+    "source_axis": "original Q8 weight raw-buffer cache policy: aux0 to aux2",
+    "native_body_sha256": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+    "selected_geometry": {
+      "BM": 256,
+      "BN": 128,
+      "BK": 2,
+      "WM": 8,
+      "WN": 1,
+      "threads": 256
+    },
+    "reached_shape": {
+      "features": 16384,
+      "K": 2560,
+      "tokens": 2048,
+      "channels": 10240,
+      "taps": 4
+    },
+    "cache_policy": {
+      "native": 0,
+      "candidate": 2,
+      "changed_bit": "SLC",
+      "GLC": 0,
+      "DLC": 0
+    },
+    "reversible_weight_load_edits": 3,
+    "numerical_values_or_order_changed": false,
+    "resource_or_address_or_load_width_changed": false,
+    "WMMA_or_barriers_or_geometry_changed": false,
+    "original_two_launch_entry_preserved": true,
+    "native_input_and_convolution_staging_preserved": true,
+    "quantization_or_persistent_mirror_changed": false,
+    "normal_default_changed": false,
+    "HIP_compiled": false,
+    "launch_verified": false,
+    "GPU_tested": false,
+    "performance_measured": false,
+    "inherited_source_isolation": {
+      "passed": true,
+      "numerical_source_values_or_order_changed": false,
+      "body_proof": {
+        "canonical_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+        "reversible_coordinate_edits": 1,
+        "reverse_projection_exact": true,
+        "numerical_values_or_order_changed": false,
+        "no_guard_removed": true,
+        "no_persistent_numerical_copy": true,
+        "grid": [
+          16,
+          64,
+          1
+        ],
+        "rows": 2048
+      },
+      "complete_two_launch_entry_preserved": true,
+      "original_C17_owner_and_borrowed_arguments_preserved": true,
+      "mode_scope": "Complete SSM projection and convolution-boundary kernels only",
+      "native_exports_recompiled": false,
+      "normal_default_changed": false,
+      "HIP_compiled": false,
+      "GPU_tested": false,
+      "performance_measured": false,
+      "source_sha256": {
+        "owner": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+        "body": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+        "declaration": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+        "entry": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+        "test": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3"
+      },
+      "generated_sha256": {
+        "ssm-cu-mode-preamble.inc": "2a577f5f309814b8a0cf4e09f733a18e05b8a5eaebfd29b3af0f73c6ea841b9c",
+        "ssm-cu-mode-body.inc": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+        "ssm-cu-mode-kernel.inc": "e748d6053505c9c1fd0bd5f4ea2ca2eaf1c4507c0014b9d5e5fb0893c34fb477",
+        "ssm-cu-mode-entry.inc": "ef97bd3650c88effe29df04910ed350cd859c437f244df1d9e3f40b48463b473",
+        "test-entry.cpp": "428919654df6f1d813571a4cfdec3f367bb59e85dccd27c3f2d1b129ac86d532"
+      }
+    },
+    "generated_sha256": {
+      "ssm-weight-stream-preamble.inc": "8024b1da6d6c5a644ff4e1eb86646017e8dac4e5fe4c7c5aaa55886ef539676f",
+      "ssm-weight-stream-body.inc": "cb6aa4a5e0db585912d23c65203c4f5026821c77df60816b7700f2710f864bc6",
+      "ssm-weight-stream-kernel.inc": "ffc8a5ba30ada267c1717a9155a405cda612708d121a53ef8a430ae3e40d42a7",
+      "ssm-weight-stream-entry.inc": "4b0ee51f9d7fd377bb95f6d4fe73c1732c38f6f4457ff7acaf23a6f24a0c212c",
+      "test-entry.cpp": "3ad68284118b71ebc1888113eb31047a9e013b0bf3806a3a6816c153f5609f13"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-compose.py": "eb4e7fd6ba7aff1f5b448df24873c73f9d964614f23401908160f97586dc1f94",
+    "tools/qualification/ssm-weight-stream-loads.hpp": "05bddbb7b2f2ccb708fbc28d95025bca000a0e99e1516bc99573ee0f28b3136e",
+    "tools/qualification/ssm-weight-stream-probe.hip": "a859cb982899c1b85740c27d9db58348f56f37cdc108f231e6ba65e39652cd6d",
+    "tools/qualification/ssm-weight-stream-compiler-probe.cpp": "6edc8e8209ea4289b0ba3f8587c74ccac02a88389c4f9720e2b47ca75e73cba2",
+    "tools/qualification/test-ssm-weight-stream.py": "35433b76a92794973ad9abf95a7d7041931aaaed814be0f3bd125c49474b84ac",
+    "tools/qualification/ssm-cu-mode-compose.py": "0b12d8972a5854754eee19cf68c1c8b81aa570946a288a6f62a4fef8dcba2b1f",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115"
+  }
+}

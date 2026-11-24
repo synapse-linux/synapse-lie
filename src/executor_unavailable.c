@@ -21,6 +21,10 @@ lie_status lie_model_get_reasoning_format(lie_model *m UNUSED,
     lie_reasoning_format *f UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_reasoning_close_tokens(lie_model *m UNUSED, int32_t *p UNUSED,
     size_t c UNUSED, size_t *n UNUSED, lie_error *e) { return unavailable(e); }
+lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    (void)s; (void)position; (void)e;
+    return LIE_UNSUPPORTED;
+}
 lie_status lie_sequence_force_next_token(lie_sequence *s UNUSED, int32_t t UNUSED,
     lie_error *e) { return unavailable(e); }
 lie_status lie_model_activation_geometry(lie_model *m UNUSED,lie_activation_geometry *out UNUSED,lie_error *e) {
@@ -97,6 +101,9 @@ lie_status lie_backend_open_mtp(const char *p UNUSED,const lie_model_options *o 
 lie_status lie_sequences_decode_mtp(lie_sequence *const *s UNUSED,const uint32_t *l UNUSED,size_t n UNUSED,lie_mtp_outcome *o UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_decode_mtp_observed(lie_sequence *s UNUSED,uint32_t n UNUSED,
     const lie_sampling_observer *v UNUSED,lie_mtp_outcome *o UNUSED,lie_error *e){return unavailable(e);}
+lie_status lie_sequences_sampling_observed(lie_sequence *const *s UNUSED,size_t n UNUSED,
+    const lie_sampling_scope_observer *v UNUSED,lie_sampling_observed_operation f UNUSED,
+    void *c UNUSED,lie_sampling_scope_info *o UNUSED,lie_error *e){return unavailable(e);}
 
 lie_status lie_model_mtp_info(lie_model *m UNUSED,lie_mtp_info *i UNUSED,lie_error *e){return unavailable(e);}
 

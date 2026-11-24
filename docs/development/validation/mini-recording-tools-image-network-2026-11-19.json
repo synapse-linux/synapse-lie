@@ -1,0 +1,429 @@
+{
+  "method": "Default Docker bridge on .157, three locally cached task images by ID, requested per-task CPU and memory. Index-only run followed by a new container for index update and apt-get --download-only -y install tmux asciinema. Dpkg status bytes matched across each download. The probes used only CPU and fetched archives without installing packages or invoking Harbor.",
+  "source_sha256": {
+    "index-probe.jsonl": "9250694b1e74e053ea4014f11dbdae92ab6f9a1373b2197838bb544bbaeb684b",
+    "download-retry.jsonl": "1efeb27d5b088c293fc4272dffa431824cd83a3cc06827cd0913f2bbf9c6aa8b",
+    "index-probe.py": "f1196e07d2b2a8977868fbe031822a51a286cd0d157275195d04f6abc575840c"
+  },
+  "source_limits": "Current image IDs and current mirror state. The historical containers and network are gone. The first SSH attempt for the download diagnostic exited 255 before delivering any results. The second succeeded.",
+  "images": {
+    "overfull-hbox": {
+      "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+      "tag": "alexgshaw/overfull-hbox:20260403",
+      "apt_source_file_hashes": [
+        "8ce6407d5487bed332b5fcb4aab26dacf3f516d811c26792efb0c67f06f1958b",
+        "9a4af756e974a7a6b0a447705d1d12366cfa4d860d8722b652d69d8e1b44e34f"
+      ],
+      "index_only": {
+        "index_seconds": 5.779,
+        "downloads_reported": [
+          "Fetched 34.0 MB in 5s (6444 kB/s)"
+        ],
+        "initial_index_bytes": 0,
+        "exit_code": 0,
+        "removed": true
+      },
+      "index_and_download": {
+        "index_seconds": 5.828,
+        "downloads_reported": [
+          "Fetched 34.0 MB in 5s (6667 kB/s)",
+          "Fetched 11.1 MB in 2s (5890 kB/s)"
+        ],
+        "initial_index_bytes": 0,
+        "exit_code": 0,
+        "removed": true,
+        "download_only_seconds": 2.762,
+        "combined_seconds": 8.593,
+        "dpkg_status_identical": true
+      }
+    },
+    "fix-ocaml-gc": {
+      "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+      "tag": "alexgshaw/fix-ocaml-gc:20251031",
+      "apt_source_file_hashes": [
+        "8ce6407d5487bed332b5fcb4aab26dacf3f516d811c26792efb0c67f06f1958b",
+        "9a4af756e974a7a6b0a447705d1d12366cfa4d860d8722b652d69d8e1b44e34f"
+      ],
+      "index_only": {
+        "index_seconds": 3.438,
+        "downloads_reported": [
+          "Fetched 12.2 MB in 3s (4776 kB/s)"
+        ],
+        "initial_index_bytes": 55821407,
+        "exit_code": 0,
+        "removed": true
+      },
+      "index_and_download": {
+        "index_seconds": 2.87,
+        "downloads_reported": [
+          "Fetched 12.2 MB in 2s (5184 kB/s)",
+          "Fetched 9118 kB in 3s (3462 kB/s)"
+        ],
+        "initial_index_bytes": 55821407,
+        "exit_code": 0,
+        "removed": true,
+        "download_only_seconds": 3.558,
+        "combined_seconds": 6.431,
+        "dpkg_status_identical": true
+      }
+    },
+    "extract-elf": {
+      "image": "sha256:6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed",
+      "tag": "alexgshaw/extract-elf:20251031",
+      "apt_source_file_hashes": [
+        "8ce6407d5487bed332b5fcb4aab26dacf3f516d811c26792efb0c67f06f1958b",
+        "9a4af756e974a7a6b0a447705d1d12366cfa4d860d8722b652d69d8e1b44e34f"
+      ],
+      "index_only": {
+        "index_seconds": 2.644,
+        "downloads_reported": [
+          "Fetched 12.2 MB in 2s (5685 kB/s)"
+        ],
+        "initial_index_bytes": 55967241,
+        "exit_code": 0,
+        "removed": true
+      },
+      "index_and_download": {
+        "index_seconds": 4.817,
+        "downloads_reported": [
+          "Fetched 12.2 MB in 4s (3063 kB/s)",
+          "Fetched 647 kB in 0s (3306 kB/s)"
+        ],
+        "initial_index_bytes": 55967241,
+        "exit_code": 0,
+        "removed": true,
+        "download_only_seconds": 1.102,
+        "combined_seconds": 5.921,
+        "dpkg_status_identical": true
+      }
+    }
+  },
+  "original_archived_setups": {
+    "overfull-hbox": {
+      "trials": 13,
+      "reached_agent": 12,
+      "recording_install_timeouts": 1,
+      "successful_setup_seconds": {
+        "min": 30.247956,
+        "median": 33.0398945,
+        "max": 37.497418
+      }
+    },
+    "fix-ocaml-gc": {
+      "trials": 15,
+      "reached_agent": 13,
+      "recording_install_timeouts": 2,
+      "successful_setup_seconds": {
+        "min": 25.230979,
+        "median": 27.27899,
+        "max": 32.989747
+      }
+    },
+    "extract-elf": {
+      "trials": 13,
+      "reached_agent": 13,
+      "recording_install_timeouts": 0,
+      "successful_setup_seconds": {
+        "min": 22.80466,
+        "median": 25.035071,
+        "max": 130.631012
+      }
+    }
+  },
+  "native_trials": {
+    "overfull-hbox": [
+      {
+        "scope": "halo-q2-mini-dry-no-quote-20261113-r1035",
+        "receipt_sha256": "882687a49880cd8c7558bc6ebff40dbe42ee7d8291ce4adc810de32233cfe219",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 34.445091,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 127.077166,
+        "reached_agent": false
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "receipt_sha256": "a1bf494b463eacb614459159e8dcd437215c76fdbf007762ac291dcea0e906f0",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 37.497418,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "receipt_sha256": "7c06618b950c302a4bfbe8304f3a38f321032336b474c3856ab317604d3e3347",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 33.512888,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+        "receipt_sha256": "6baea44514395145b4ad0adff520624920708f1338fbb1c4426504bb6f4959d7",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 30.247956,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-native-rope-20261112-r959",
+        "receipt_sha256": "7aca9f5f00f0efff510867385b9467ed78607b04a904b690bb03059547cfcfb7",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 32.106097,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261106-r792",
+        "receipt_sha256": "950d97fc32a21c1806b49f95ed9cd12b38d999730365c9832c12a5bf53da6ec3",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 35.387237,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r848",
+        "receipt_sha256": "bbf061761dc0c3ddf3cfb6af6dcbd52c9079d9edc1099ecea7d6adb88d4a69a8",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 31.065349,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r867",
+        "receipt_sha256": "1e0ae96ba72ca867a5a7fb6cf3ccbe34726ba53a775033e7512812fca18c1aaf",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 31.821954,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r871",
+        "receipt_sha256": "1864422decb8ad6c4d68a87c7f36475dbd0502cf04c5f788b4ff22020a39e6a3",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 31.153628,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261108-r893",
+        "receipt_sha256": "713685d4c223ced990c94a1c08df5b7565618615666ec5cbc5362b541394be16",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 32.566901,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-20261108-r895",
+        "receipt_sha256": "224ea406b2627b5b97b70bfe7d8a0965cb81e0a07e2f9c3038dea8a7a4f1cbda",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 35.484749,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+        "receipt_sha256": "03e0d2a7f4bae3c747909053927c5320c075742121ab7cb2ea0112622be2cf5d",
+        "checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "setup_seconds": 36.479251,
+        "reached_agent": true
+      }
+    ],
+    "fix-ocaml-gc": [
+      {
+        "scope": "halo-q2-mini-dry-no-quote-20261113-r1035",
+        "receipt_sha256": "bc2920ce0b03c787f1dfadff63599ddcb2cc92db44fd96bfeedee8a1caa8c6a4",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.926042,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 127.065004,
+        "reached_agent": false
+      },
+      {
+        "scope": "halo-q2-mini-dry-qualified-20261112-r943",
+        "receipt_sha256": "bb44e6e573503cad727733d2e3ae1aabe953421d82e4395cd0008da86c5c0838",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.163872,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-dry-qualified-20261112-r945",
+        "receipt_sha256": "89fe6c69aae00a78fdd8a02a848428b3ee5541a85035527cfc1b98296e5a2ede",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.637871,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "receipt_sha256": "eea281283cfe60d51456dc53b13d186170a585a0c40a4137a515b5fc04d2ee7c",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 25.838893,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "receipt_sha256": "3121c849dc9ae6b081478266970386f86b187b51dd5cbb801a8bc6820949c041",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.27899,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+        "receipt_sha256": "1aa1327252c665e5700da96d8b699dabc663f8867fe2b39f32d056fa748d7c9b",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 127.033349,
+        "reached_agent": false
+      },
+      {
+        "scope": "halo-q2-mini-native-rope-20261112-r959",
+        "receipt_sha256": "eddfdf2cb44a69f77ba31efc929c549a0f3a0a4f767e03578615c4978d2c7e17",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.296981,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261106-r792",
+        "receipt_sha256": "25ef643e68bb9af226ad72ec55b77fbedfe62f3e9477d704e5ad3a70b90b2df5",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 26.607661,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r848",
+        "receipt_sha256": "a34dbf9d254744dc00aca77171aee593705c6a9804d5f16b1c058df960df774f",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.077482,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r867",
+        "receipt_sha256": "c43a955ab9e868096bef1cd8152cd19661ff9d0f924c7a31568015ecc34b8955",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 26.539201,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r871",
+        "receipt_sha256": "0e27937ddc719b5041ee4a5df9188b4a224b0da200985f4a1e108c49a0ef22bb",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 25.230979,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261108-r893",
+        "receipt_sha256": "c423b1fd1718867da5813560088da87190e4306c52b8b2fd7b530d0608ba0e97",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 28.384169,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-20261108-r895",
+        "receipt_sha256": "d0dad723cf0a960c584339004b2c21924f0637eeefb27ef0947a844ab74c077b",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 27.878225,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+        "receipt_sha256": "8668c7a8ff5856464df427c476a7c4bf35b53bb000785cb5ce090cb78c6d4e9a",
+        "checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "setup_seconds": 32.989747,
+        "reached_agent": true
+      }
+    ],
+    "extract-elf": [
+      {
+        "scope": "halo-q2-mini-dry-no-quote-20261113-r1035",
+        "receipt_sha256": "1987344af0999113ac58de8d8c064238dd7703402e1afe4fb580d0a1efd0d775",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 25.035071,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 54.378189,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "receipt_sha256": "f6d365d3b74d70004dc179f8c34cc3b54cdf2ded8b945725c6f2b33be7daf357",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 26.386639,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "receipt_sha256": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 22.80466,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+        "receipt_sha256": "295bd7a85010504958e62bbc7d90730b794746173e2bd0082a36780960dbdfd4",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 130.631012,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-native-rope-20261112-r959",
+        "receipt_sha256": "da6ee3e023cd7ebd0739168b2b53150d5cd7c6f1149cc0a166d35b960f7e9b0c",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 26.350837,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261106-r792",
+        "receipt_sha256": "2681f93bf29431a1eca3c38c2cfd40aa17b90abde0fa02134eec6aa5c16c5991",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 24.154264,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r848",
+        "receipt_sha256": "e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 23.59261,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r867",
+        "receipt_sha256": "5e6e04350f2a62508b7795ed1b6140b1b0ea26349a5989dcc13db54f9f700dc4",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 23.339075,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261107-r871",
+        "receipt_sha256": "0abb52a5dea1ca4df5b50499f2107420f4775bdb99ef7a69aea8ca0005111942",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 24.109567,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-nothink-mtp-20261108-r893",
+        "receipt_sha256": "2cd4d3900e99568b838a8d2e5d6ab61ea57e63a2c1c902cf20573964410beceb",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 23.826411,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-20261108-r895",
+        "receipt_sha256": "58cca7215c688b493df981fb5e701f2011cf2902619ac97449b2353217cdd94c",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 73.87194,
+        "reached_agent": true
+      },
+      {
+        "scope": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+        "receipt_sha256": "ba41e89d6e56bf4ed4b47eec85d2036d339975b2ecc74f2a2dc0426006d88d93",
+        "checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "setup_seconds": 25.244666,
+        "reached_agent": true
+      }
+    ]
+  },
+  "conclusion": "At measurement time all three images could update indexes and fetch recording-tool packages. Overfull-hbox began with empty index lists and fetched 34.0 MB. Its previous 120 s index-update timeout is intermittent. The original transport and mirror timings were not retained."
+}

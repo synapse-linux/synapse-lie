@@ -35,10 +35,21 @@ bool lie_core_cache_render_prompt(lie_core *w,lie_job *j){
  */
 void lie_core_cache_checkpoint_targets(lie_core *w,lie_job *j){
     const lie_cache_policy *p=&w->options.cache_policy;
+    j->prompt_cache_frontier=0;
     if(j->explicit_checkpoint||(!w->options.prefix_cache_bytes&&!w->store)){j->checkpoint=j->next_continued=0;return;}
     if(!p->enabled){j->checkpoint=j->tokens>=j->prefill.chunk_tokens?j->tokens-j->tokens%j->prefill.chunk_tokens:j->tokens;return;}
     size_t anchor=0;
     uint32_t n=(uint32_t)j->tokens;
+    j->prompt_cache_frontier=j->tokens;
+    if(!j->request.image_count&&!j->request.cache.text_bytes&&
+       (j->request.kind==LIE_INPUT_TEXT||j->request.kind==LIE_INPUT_MESSAGES)){
+        /* A following turn can retokenize the generation suffix. Prefer the
+         * configured earlier checkpoint only when ordinary prefill reaches
+         * that frontier. Do not invent an unaligned cut: changing numerical
+         * batch boundaries can change model state even with identical tokens.
+         * Below the minimum aligned frontier, preserve the complete prompt. */
+        j->prompt_cache_frontier=lie_cache_store_len(p,n);
+    }
     if(!j->fed&&!j->request.image_count&&lie_cache_cold_checkpoint(p,n,0)&&
        j->request.kind==LIE_INPUT_MESSAGES){lie_error error={0};
         if(lie_model_chat_anchor(w->model,j->prompt,j->tokens,&anchor,&error)!=LIE_OK)anchor=0;
@@ -81,6 +92,13 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
     lie_cache_metadata metadata={.reason=reason,.flags=j->request.cache.flags&~6u,.trailer=j->request.cache.trailer,.trailer_bytes=j->request.cache.trailer_bytes};
     if(j->text_complete&&j->text_offsets&&frontier<=w->options.context){metadata.text=j->rendered;metadata.text_bytes=j->text_offsets[frontier];}
     if(frontier==j->tokens&&j->request.cache.text_bytes){metadata.text=j->request.cache.text;metadata.text_bytes=j->request.cache.text_bytes;metadata.flags=j->request.cache.flags;}
+    size_t keep=w->options.cache_policy.enabled&&frontier>j->prompt_cache_frontier?
+        j->prompt_cache_frontier:0;
+    uint32_t keep_flags=j->request.cache.flags;
+    if(j->prompt_cache_frontier<j->tokens)keep_flags&=~6u;
+    size_t complete=keep&&keep<j->tokens&&frontier>j->tokens?j->tokens:0;
+    uint32_t complete_flags=j->request.cache.text_bytes?j->request.cache.flags:
+        j->request.cache.flags&~6u;
     pthread_mutex_lock(&w->gate);
     w->dispatch=j;j->executing=true;
     w->info.executor_phase=restore?LIE_EXECUTOR_RESTORE:LIE_EXECUTOR_CAPTURE;
@@ -89,8 +107,8 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
     pthread_mutex_unlock(&w->gate);
     uint64_t start=0,end=0;bool a=lie_worker_clock_ns(&start);unsigned reused=0;
     lie_status rc=restore?lie_prefix_cache_restore_scope(&w->cache,j->sequence,j->prompt,lie_core_cache_steering_restore_limit(j),w->options.cache_policy.enabled?1:j->prefill.chunk_tokens,j->request.cache.flags,j->cache_scope,&reused,error):
-        lie_prefix_cache_capture_scope(&w->cache,j->sequence,tokens,frontier,w->options.cache_policy.enabled?&metadata:NULL,
-                                        w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags,j->cache_scope,error);
+        lie_prefix_cache_capture_anchors_scope(&w->cache,j->sequence,tokens,frontier,w->options.cache_policy.enabled?&metadata:NULL,
+                                        keep,keep_flags,complete,complete_flags,j->cache_scope,error);
     if(!restore&&rc==LIE_OK&&w->store){
         lie_state *state=lie_prefix_cache_find_scope(&w->cache,tokens,frontier,j->cache_scope),*temporary=NULL;
         if(!state){lie_state_layout layout;uint64_t bytes=0;
@@ -105,8 +123,8 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
                 state=temporary;
             }
         }
-        if(state)(void)lie_store_write_prompt(w->store,state,&metadata,
-                                             w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags);
+        if(state)(void)lie_store_write_anchors(w->store,state,&metadata,
+                                             keep,keep_flags,complete,complete_flags);
         lie_state_destroy(&temporary);
     }
     bool b=lie_worker_clock_ns(&end);

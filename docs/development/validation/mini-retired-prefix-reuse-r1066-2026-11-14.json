@@ -1,0 +1,946 @@
+{
+  "schema": "synapse-lie.retired-Mini-prefix-reuse-attribution.v1",
+  "passed": true,
+  "task_count": 19,
+  "complete_physical_requests": 492,
+  "unscored_admission_captures_excluded": 4,
+  "missing_cancelled_physical_output_not_reconstructed": true,
+  "original_full_review_passed": false,
+  "counts": {
+    "complete_physical_requests": 492,
+    "prompt_tokens": 14758171,
+    "cached_tokens": 5347328,
+    "live_cached_tokens": 0,
+    "prefill_tokens": 9410843,
+    "zero_reuse_calls": 141,
+    "consecutive_prompt_pairs": 473,
+    "previous_prompt_full_prefix_pairs": 0,
+    "same_prefix_with_only_one_or_two_tail_tokens_changed": 473,
+    "stable_previous_prefix_ahead_of_recorded_reuse_calls": 354,
+    "stable_previous_prefix_extra_tokens_pointwise": 8460288,
+    "existing_type_frontier_ahead_of_recorded_reuse_calls": 254,
+    "existing_type_frontier_extra_tokens_pointwise": 7155712,
+    "cancelled_output_without_physical_vector": 1
+  },
+  "previous_tail_change_histogram": {
+    "one_token": 473
+  },
+  "timings": {
+    "prefill_seconds": 7663.544564227999,
+    "decode_seconds": 24559.362754862,
+    "cache_capture_seconds": 178.86190979,
+    "cache_restore_seconds": 3.4508600830000007
+  },
+  "cases": [
+    {
+      "task": "break-filter-js-from-html",
+      "counts": {
+        "complete_physical_requests": 9,
+        "prompt_tokens": 25636,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 25636,
+        "zero_reuse_calls": 9,
+        "consecutive_prompt_pairs": 8,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 8,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 7,
+        "stable_previous_prefix_extra_tokens_pointwise": 14336,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 8
+      },
+      "timings": {
+        "prefill_seconds": 20.251504452,
+        "decode_seconds": 244.69498417400004,
+        "cache_capture_seconds": 0.636091272,
+        "cache_restore_seconds": 0.0008013010000000001
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 9,
+        "hits": 0,
+        "misses": 9,
+        "reused_tokens": 0,
+        "captures": 26,
+        "evictions": 25,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "counts": {
+        "complete_physical_requests": 21,
+        "prompt_tokens": 227712,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 227712,
+        "zero_reuse_calls": 21,
+        "consecutive_prompt_pairs": 20,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 20,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 18,
+        "stable_previous_prefix_extra_tokens_pointwise": 188416,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 11,
+        "existing_type_frontier_extra_tokens_pointwise": 112640
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 20
+      },
+      "timings": {
+        "prefill_seconds": 175.997273586,
+        "decode_seconds": 219.81678288299997,
+        "cache_capture_seconds": 2.852430651,
+        "cache_restore_seconds": 0.001914269
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 21,
+        "hits": 0,
+        "misses": 21,
+        "reused_tokens": 0,
+        "captures": 71,
+        "evictions": 72,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "pypi-server",
+      "counts": {
+        "complete_physical_requests": 7,
+        "prompt_tokens": 29194,
+        "cached_tokens": 12288,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 16906,
+        "zero_reuse_calls": 4,
+        "consecutive_prompt_pairs": 6,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 6,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 2,
+        "stable_previous_prefix_extra_tokens_pointwise": 4096,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 6
+      },
+      "timings": {
+        "prefill_seconds": 13.905069053000002,
+        "decode_seconds": 73.517166522,
+        "cache_capture_seconds": 0.43682341599999996,
+        "cache_restore_seconds": 0.014003864000000001
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 7,
+        "hits": 3,
+        "misses": 4,
+        "reused_tokens": 12288,
+        "captures": 17,
+        "evictions": 14,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "counts": {
+        "complete_physical_requests": 3,
+        "prompt_tokens": 7457,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 7457,
+        "zero_reuse_calls": 3,
+        "consecutive_prompt_pairs": 2,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 2,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 1,
+        "stable_previous_prefix_extra_tokens_pointwise": 2048,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 2
+      },
+      "timings": {
+        "prefill_seconds": 6.047656156,
+        "decode_seconds": 50.807284197,
+        "cache_capture_seconds": 0.192963581,
+        "cache_restore_seconds": 0.000270994
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 3,
+        "hits": 0,
+        "misses": 3,
+        "reused_tokens": 0,
+        "captures": 8,
+        "evictions": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "git-leak-recovery",
+      "counts": {
+        "complete_physical_requests": 14,
+        "prompt_tokens": 55156,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 55156,
+        "zero_reuse_calls": 14,
+        "consecutive_prompt_pairs": 13,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 13,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 10,
+        "stable_previous_prefix_extra_tokens_pointwise": 36864,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 13
+      },
+      "timings": {
+        "prefill_seconds": 43.10611508099999,
+        "decode_seconds": 266.01841357300003,
+        "cache_capture_seconds": 1.0978153449999999,
+        "cache_restore_seconds": 0.001284847
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 14,
+        "hits": 0,
+        "misses": 14,
+        "reused_tokens": 0,
+        "captures": 39,
+        "evictions": 40,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "fix-git",
+      "counts": {
+        "complete_physical_requests": 8,
+        "prompt_tokens": 45525,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 45525,
+        "zero_reuse_calls": 8,
+        "consecutive_prompt_pairs": 7,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 7,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 6,
+        "stable_previous_prefix_extra_tokens_pointwise": 30720,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 7
+      },
+      "timings": {
+        "prefill_seconds": 35.443505221,
+        "decode_seconds": 87.375833089,
+        "cache_capture_seconds": 0.723618256,
+        "cache_restore_seconds": 0.000745771
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 8,
+        "hits": 0,
+        "misses": 8,
+        "reused_tokens": 0,
+        "captures": 23,
+        "evictions": 23,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "cobol-modernization",
+      "counts": {
+        "complete_physical_requests": 22,
+        "prompt_tokens": 239442,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 239442,
+        "zero_reuse_calls": 22,
+        "consecutive_prompt_pairs": 21,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 21,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 20,
+        "stable_previous_prefix_extra_tokens_pointwise": 198656,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 11,
+        "existing_type_frontier_extra_tokens_pointwise": 112640
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 21
+      },
+      "timings": {
+        "prefill_seconds": 184.74981018699998,
+        "decode_seconds": 673.9235663399999,
+        "cache_capture_seconds": 3.244134575,
+        "cache_restore_seconds": 0.0020421199999999997
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 22,
+        "hits": 0,
+        "misses": 22,
+        "reused_tokens": 0,
+        "captures": 77,
+        "evictions": 78,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "regex-log",
+      "counts": {
+        "complete_physical_requests": 20,
+        "prompt_tokens": 254877,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 254877,
+        "zero_reuse_calls": 20,
+        "consecutive_prompt_pairs": 19,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 19,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 17,
+        "stable_previous_prefix_extra_tokens_pointwise": 206848,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 10,
+        "existing_type_frontier_extra_tokens_pointwise": 133120
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 19
+      },
+      "timings": {
+        "prefill_seconds": 197.404536648,
+        "decode_seconds": 3573.108200762,
+        "cache_capture_seconds": 4.0495005289999995,
+        "cache_restore_seconds": 0.0018532040000000002
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 20,
+        "hits": 0,
+        "misses": 20,
+        "reused_tokens": 0,
+        "captures": 83,
+        "evictions": 82,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "headless-terminal",
+      "counts": {
+        "complete_physical_requests": 24,
+        "prompt_tokens": 325162,
+        "cached_tokens": 256000,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 69162,
+        "zero_reuse_calls": 3,
+        "consecutive_prompt_pairs": 23,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 23,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 7,
+        "stable_previous_prefix_extra_tokens_pointwise": 22528,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 5,
+        "existing_type_frontier_extra_tokens_pointwise": 14336
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 23
+      },
+      "timings": {
+        "prefill_seconds": 57.447752949,
+        "decode_seconds": 953.6187353789999,
+        "cache_capture_seconds": 3.027366424,
+        "cache_restore_seconds": 0.175132289
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 24,
+        "hits": 21,
+        "misses": 3,
+        "reused_tokens": 256000,
+        "captures": 67,
+        "evictions": 64,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "mailman",
+      "counts": {
+        "complete_physical_requests": 36,
+        "prompt_tokens": 757556,
+        "cached_tokens": 196608,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 560948,
+        "zero_reuse_calls": 4,
+        "consecutive_prompt_pairs": 35,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 35,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 33,
+        "stable_previous_prefix_extra_tokens_pointwise": 487424,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 30,
+        "existing_type_frontier_extra_tokens_pointwise": 378880
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 35
+      },
+      "timings": {
+        "prefill_seconds": 441.06967253799996,
+        "decode_seconds": 1884.6044550089998,
+        "cache_capture_seconds": 9.005360403999997,
+        "cache_restore_seconds": 0.19882348800000002
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 36,
+        "hits": 32,
+        "misses": 4,
+        "reused_tokens": 196608,
+        "captures": 158,
+        "evictions": 160,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "counts": {
+        "complete_physical_requests": 18,
+        "prompt_tokens": 92559,
+        "cached_tokens": 51200,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 41359,
+        "zero_reuse_calls": 4,
+        "consecutive_prompt_pairs": 17,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 17,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 5,
+        "stable_previous_prefix_extra_tokens_pointwise": 12288,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 17
+      },
+      "timings": {
+        "prefill_seconds": 34.334276251,
+        "decode_seconds": 85.406162153,
+        "cache_capture_seconds": 1.3440689849999996,
+        "cache_restore_seconds": 0.063021012
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 18,
+        "hits": 14,
+        "misses": 4,
+        "reused_tokens": 51200,
+        "captures": 44,
+        "evictions": 41,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "sparql-university",
+      "counts": {
+        "complete_physical_requests": 21,
+        "prompt_tokens": 256442,
+        "cached_tokens": 157696,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 98746,
+        "zero_reuse_calls": 10,
+        "consecutive_prompt_pairs": 20,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 20,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 11,
+        "stable_previous_prefix_extra_tokens_pointwise": 57344,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 1,
+        "existing_type_frontier_extra_tokens_pointwise": 10240
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 20
+      },
+      "timings": {
+        "prefill_seconds": 78.215981047,
+        "decode_seconds": 6374.960618166999,
+        "cache_capture_seconds": 8.589455155999998,
+        "cache_restore_seconds": 0.10573499800000001
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 21,
+        "hits": 11,
+        "misses": 10,
+        "reused_tokens": 157696,
+        "captures": 88,
+        "evictions": 80,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "counts": {
+        "complete_physical_requests": 115,
+        "prompt_tokens": 8589765,
+        "cached_tokens": 2762752,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 5827013,
+        "zero_reuse_calls": 2,
+        "consecutive_prompt_pairs": 114,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 114,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 92,
+        "stable_previous_prefix_extra_tokens_pointwise": 5593088,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 92,
+        "existing_type_frontier_extra_tokens_pointwise": 5230592,
+        "cancelled_output_without_physical_vector": 1
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 114
+      },
+      "timings": {
+        "prefill_seconds": 4832.693755755999,
+        "decode_seconds": 4401.992375797997,
+        "cache_capture_seconds": 107.38621467400002,
+        "cache_restore_seconds": 1.5527915060000006
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 116,
+        "hits": 114,
+        "misses": 2,
+        "reused_tokens": 2789376,
+        "captures": 845,
+        "evictions": 839,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "configure-git-webserver",
+      "counts": {
+        "complete_physical_requests": 11,
+        "prompt_tokens": 106612,
+        "cached_tokens": 79872,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 26740,
+        "zero_reuse_calls": 3,
+        "consecutive_prompt_pairs": 10,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 10,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 0,
+        "stable_previous_prefix_extra_tokens_pointwise": 0,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 0,
+        "existing_type_frontier_extra_tokens_pointwise": 0
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 10
+      },
+      "timings": {
+        "prefill_seconds": 22.758770434,
+        "decode_seconds": 181.523031194,
+        "cache_capture_seconds": 1.095596819,
+        "cache_restore_seconds": 0.059668391999999994
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 11,
+        "hits": 8,
+        "misses": 3,
+        "reused_tokens": 79872,
+        "captures": 29,
+        "evictions": 23,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "counts": {
+        "complete_physical_requests": 68,
+        "prompt_tokens": 2545966,
+        "cached_tokens": 1261568,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 1284398,
+        "zero_reuse_calls": 3,
+        "consecutive_prompt_pairs": 67,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 67,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 60,
+        "stable_previous_prefix_extra_tokens_pointwise": 1157120,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 53,
+        "existing_type_frontier_extra_tokens_pointwise": 917504
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 67
+      },
+      "timings": {
+        "prefill_seconds": 1021.1234613949999,
+        "decode_seconds": 1783.5047177910003,
+        "cache_capture_seconds": 20.981331128000004,
+        "cache_restore_seconds": 0.754558756
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 68,
+        "hits": 65,
+        "misses": 3,
+        "reused_tokens": 1261568,
+        "captures": 259,
+        "evictions": 258,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "extract-elf",
+      "counts": {
+        "complete_physical_requests": 22,
+        "prompt_tokens": 298880,
+        "cached_tokens": 169984,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 128896,
+        "zero_reuse_calls": 3,
+        "consecutive_prompt_pairs": 21,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 21,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 14,
+        "stable_previous_prefix_extra_tokens_pointwise": 79872,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 11,
+        "existing_type_frontier_extra_tokens_pointwise": 55296
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 21
+      },
+      "timings": {
+        "prefill_seconds": 102.269279886,
+        "decode_seconds": 2043.5749106439998,
+        "cache_capture_seconds": 3.583033995,
+        "cache_restore_seconds": 0.131135758
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 22,
+        "hits": 19,
+        "misses": 3,
+        "reused_tokens": 169984,
+        "captures": 76,
+        "evictions": 72,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "counts": {
+        "complete_physical_requests": 25,
+        "prompt_tokens": 440360,
+        "cached_tokens": 208896,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 231464,
+        "zero_reuse_calls": 2,
+        "consecutive_prompt_pairs": 24,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 24,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 20,
+        "stable_previous_prefix_extra_tokens_pointwise": 180224,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 9,
+        "existing_type_frontier_extra_tokens_pointwise": 92160
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 24
+      },
+      "timings": {
+        "prefill_seconds": 183.39564770399997,
+        "decode_seconds": 641.4765711850001,
+        "cache_capture_seconds": 4.414528313999999,
+        "cache_restore_seconds": 0.16922405100000001
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 25,
+        "hits": 23,
+        "misses": 2,
+        "reused_tokens": 208896,
+        "captures": 82,
+        "evictions": 81,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "counts": {
+        "complete_physical_requests": 23,
+        "prompt_tokens": 246230,
+        "cached_tokens": 147456,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 98774,
+        "zero_reuse_calls": 2,
+        "consecutive_prompt_pairs": 22,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 22,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 13,
+        "stable_previous_prefix_extra_tokens_pointwise": 57344,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 12,
+        "existing_type_frontier_extra_tokens_pointwise": 24576
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 22
+      },
+      "timings": {
+        "prefill_seconds": 79.548078272,
+        "decode_seconds": 663.1064943669999,
+        "cache_capture_seconds": 3.137076022,
+        "cache_restore_seconds": 0.13035168000000003
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 23,
+        "hits": 21,
+        "misses": 2,
+        "reused_tokens": 147456,
+        "captures": 75,
+        "evictions": 72,
+        "skipped": 0
+      }
+    },
+    {
+      "task": "mteb-retrieve",
+      "counts": {
+        "complete_physical_requests": 25,
+        "prompt_tokens": 213640,
+        "cached_tokens": 43008,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 170632,
+        "zero_reuse_calls": 4,
+        "consecutive_prompt_pairs": 24,
+        "previous_prompt_full_prefix_pairs": 0,
+        "same_prefix_with_only_one_or_two_tail_tokens_changed": 24,
+        "stable_previous_prefix_ahead_of_recorded_reuse_calls": 18,
+        "stable_previous_prefix_extra_tokens_pointwise": 131072,
+        "existing_type_frontier_ahead_of_recorded_reuse_calls": 9,
+        "existing_type_frontier_extra_tokens_pointwise": 73728
+      },
+      "previous_tail_change_histogram": {
+        "one_token": 24
+      },
+      "timings": {
+        "prefill_seconds": 133.78241761200002,
+        "decode_seconds": 356.332451635,
+        "cache_capture_seconds": 3.064500244,
+        "cache_restore_seconds": 0.08750178300000003
+      },
+      "cache_policy": {
+        "kind": "ds4",
+        "text_prefix": true,
+        "capture_finish": true,
+        "min_tokens": 512,
+        "cold_max_tokens": 30000,
+        "continued_interval_tokens": 10000,
+        "boundary_trim_tokens": 32,
+        "boundary_align_tokens": 2048
+      },
+      "cache_snapshot_delta": {
+        "lookups": 25,
+        "hits": 21,
+        "misses": 4,
+        "reused_tokens": 43008,
+        "captures": 78,
+        "evictions": 77,
+        "skipped": 0
+      }
+    }
+  ],
+  "hypothetical_prefix_counts_are_not_measured_speedup": true,
+  "actual_cache_entries_or_eviction_sequence_replayed": false,
+  "production_or_original_harness_changed": false,
+  "active_task_packets_read": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "source_sha256": {
+    "evidence/mini-retired-prefix-reuse-20261114-r1066/audit.py": "a3ed2bd6d5bdcf0c3d3310dcd4096fd709d6d1969125de395575fe2b092469fb",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/collection-verification.json": "c6885f7ed9c33fae5cde22620552d03f03cbd1cb04cd77fcedefb67531bcd019",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/halo-q2-mini-dry-no-quote-20261113-r1035/plan.json": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/halo-q2-mini-dry-no-quote-20261113-r1035/strong-closure.json": "d550a314aa887b026e5e9950b0963573beb522ba0a0203e46a3b266c45020f38",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/halo-q2-mini-dry-no-quote-20261113-r1035/release.json": "706c7b0095eace122575f97dc629fea8c233ae56a323a44b94b8bd706d9da5f3",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/halo-q2-mini-dry-no-quote-20261113-r1035/external-check.json": "afd00f52f7a13191bd4708808ec063b96dd35f843e437bfae2202c894f3efbaf"
+  },
+  "rehashed_input_count": 1027,
+  "date": "2026-11-14",
+  "classification": "Read-only exact-token attribution from a completely retired suite; not a new model run",
+  "source_and_receipt_sha256": {
+    "evidence/mini-retired-prefix-reuse-20261114-r1066/audit.py": "a3ed2bd6d5bdcf0c3d3310dcd4096fd709d6d1969125de395575fe2b092469fb",
+    "evidence/mini-retired-prefix-reuse-20261114-r1066/result.json": "02c87ddd2966c4b70dd5994ffa0b639532a15b22c0f1f18b7a2bfdba04d14202",
+    "evidence/mini-retired-prefix-reuse-20261114-r1066/input-hashes.json": "c45ca331ca135aa4b282640b0d72c528358f21cea0ea6ca1534dccd8536afa4a",
+    "evidence/mini-retired-prefix-reuse-20261114-r1066/thermal/result.json": "002715928624f4a5251192dbd039ee30f5ee651633f36de1cdfa19e5fecb8658"
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "The measured one-token divergence is not independently decoded here. The synthetic regression models an LF merge, not a claim that this is the actual changed token.",
+    "Pointwise prefix opportunities do not replay retained entries, quota/evictions or actual changed generation, and are not measured latency savings.",
+    "The failed original full review and all original task outcomes remain unchanged."
+  ]
+}

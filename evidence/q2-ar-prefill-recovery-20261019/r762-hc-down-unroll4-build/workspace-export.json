@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GPU_work_started": false,
+  "model_payload_access": false,
+  "native_numerical_recompile_planned": true,
+  "native_control_copy_required_exact": true,
+  "inputs": 1255,
+  "unpacked_bytes": 31101306,
+  "archive_sha256": "19fe970831cc6bf97a95e09cafb88e95e3ab2d23103f53dfa1ab5cc24700e65f",
+  "manifest_sha256": "279cc4a4325666ed20fc84e4baf992baca91fdb7c6b4b563195d086674038784",
+  "original_native_archive_sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+  "runtime_frozen": false
+}

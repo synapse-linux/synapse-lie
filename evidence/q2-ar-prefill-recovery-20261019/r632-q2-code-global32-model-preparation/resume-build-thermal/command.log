@@ -1,0 +1,14 @@
+compile-C17-core 0
+copy-core 0
+replace-core 0
+compile-C17-matrix 0
+copy-matrix 0
+replace-matrix 0
+copy-model 0
+add-private-entry 0
+link-bench 0
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r632-q2-code-global32-model-preparation/resume-build.py", line 69, in <module>
+    for needle in [str(archive)+'(executor.cpp.o)',str(archive)+'(q2_code_address.hip.o)','LieQ2CodeModelEnqueue','lie_hip_qwen_q2_code_global32_resident','lie_qwen_routed_code_global32_eligible']:assert needle in m,needle
+                                                                                                                                                                                                            ^^^^^^^^^^^
+AssertionError: LieQ2CodeModelEnqueue

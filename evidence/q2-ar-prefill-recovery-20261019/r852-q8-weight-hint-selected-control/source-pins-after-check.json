@@ -1,0 +1,53 @@
+{
+  "recorded_after_actual_checks": true,
+  "sources": {
+    "tools/qualification/q8-weight-cache-hint-client-compose.py": {
+      "bytes": 3494,
+      "sha256": "7a5ba851a77c4b9a618f7966906c643f427e22637258a4c7f0f207b13e2e3ee1"
+    },
+    "tools/qualification/test-q8-weight-cache-hint-client.py": {
+      "bytes": 7055,
+      "sha256": "8c17ddda7bd0cc7248f88f8259644eb6f23166be6d4e7872cdbea4c43cd01835"
+    },
+    "tools/qualification/review-q8-weight-cache-hint.py": {
+      "bytes": 3022,
+      "sha256": "8a5e03292f29811f6642675c31f0c3bada478f29eb5eb79c30e8dee759d360ce"
+    },
+    "tools/qualification/test-q8-weight-cache-hint-review.py": {
+      "bytes": 8204,
+      "sha256": "fc598961f66b6bc2e1771e875c05160d20e5d6a13a4714b95d43b9a5fa267d38"
+    },
+    "tools/qualification/q8_weight_cache_hint_component/CMakeLists.txt": {
+      "bytes": 197,
+      "sha256": "9a60f8dc2503cf21f7e2ecad943d57ecf10304324406aa8a062350bc245b833d"
+    },
+    "tools/qualification/q8_subwave_pairs_component/CMakeLists.txt": {
+      "bytes": 7906,
+      "sha256": "0027010e901ac96f48364e2b3f06f66cecc039c7c21887854d98f47e7b161b1c"
+    },
+    "tools/qualification/test-q8-subwave-qualifier-cli.py": {
+      "bytes": 1479,
+      "sha256": "f176b00b99b4710980497015e39761e859d598e2f40482c9bd2d8062c65d63f0"
+    },
+    "tools/qualification/q8-k-row-pairs-gpu.cpp": {
+      "bytes": 20553,
+      "sha256": "74cd6d44c80a16bff5e353798f273f88b84c349b78121428ce692779fdfebe44"
+    },
+    "tools/qualification/q8-qualification-common.hpp": {
+      "bytes": 2969,
+      "sha256": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754"
+    },
+    "tools/qualification/review-q8-k-row-pairs.py": {
+      "bytes": 10800,
+      "sha256": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380"
+    },
+    "tools/qualification/review-q8-subwave-pairs.py": {
+      "bytes": 4957,
+      "sha256": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04"
+    },
+    "tools/qualification/review-q8-fixed-k.py": {
+      "bytes": 4422,
+      "sha256": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3"
+    }
+  }
+}

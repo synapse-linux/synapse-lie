@@ -1,0 +1,30 @@
+{
+  "schema": "lie.native-trajectory-projection-source.v1",
+  "parent_path": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/task19-native-metadata-reader.py",
+  "parent_sha256": "fb7df9974e327a1494b2d435903efcb3f7d2e068389f50e6f98e67ca6a8d9b77",
+  "source_path": "evidence/halo-q2-mini-nothink-mtp-20261107-r871/task02-native-metadata-reader.py",
+  "source_sha256": "2e5c6e886727bab7871f6e36448976c9e7e0b5b1a3e7859bd851ad5f2903c6d3",
+  "changes": [
+    {
+      "before": "halo-q2-mini-nothink-mtp-20261107-r867",
+      "after": "halo-q2-mini-nothink-mtp-20261107-r871"
+    },
+    {
+      "before": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+      "after": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b"
+    },
+    {
+      "before": "x['name']=='runner-19'",
+      "after": "x['name']=='runner-02'"
+    },
+    {
+      "before": "j['task']=='mteb-retrieve'",
+      "after": "j['task']=='fix-ocaml-gc'"
+    }
+  ],
+  "projection_unchanged": true,
+  "raw_trajectory_export": false,
+  "raw_logs_export": false,
+  "model_or_GPU_operation": false,
+  "remote_executed": false
+}

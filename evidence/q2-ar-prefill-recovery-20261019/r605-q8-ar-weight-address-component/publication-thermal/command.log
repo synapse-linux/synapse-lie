@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r605-q8-ar-weight-address-component/publish-result.py", line 33, in <module>
+    prep=dict(schema='lie.qwen.q8-ar-weight-address-qualifier.v1',**build,
+        build_proof_sha256=sha(Q/'build-result.json'),CPU_raw_protocol=read(Q/'CPU-raw-protocol.json'),
+        original_numeric_oracles_unchanged=True,actual_GPU_evidence='qwen-q8-ar-weight-address-component-2026-10-30.json',
+        provenance='Shared original numerical body and retained Gufo-derived Q8 qualification; upstream licenses/pins retained in those source files. New raw transport/oracle and host harness are MIT.',
+        selected='R584',future_grant=False)
+TypeError: dict() got multiple values for keyword argument 'future_grant'

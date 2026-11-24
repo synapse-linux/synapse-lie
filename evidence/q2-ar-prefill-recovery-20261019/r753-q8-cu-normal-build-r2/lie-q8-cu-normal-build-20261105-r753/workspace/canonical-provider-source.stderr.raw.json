@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r753-q8-cu-normal-build-r2/lie-q8-cu-normal-build-20261105-r753/workspace/canonical-provider-source.stderr",
+  "sha256": "0de38df74293dcac93120e14e27514fa40cc978e3b31b57ce35e15baa589e665",
+  "utf8": "CMake Warning (author) at cmake/provider/Source.cmake:79 (file):\n  Given path:\n\n    /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r753/workspace/config/q2-prefill-chunks-source.json\n\n  does not refer to an existing path on disk.\nCall Stack (most recent call first):\n  cmake/provider/Source.cmake:513 (lie_safe_file)\n  tests/qwen_q8_k_cooperative_recipe.cmake:17 (lie_variant_files)\nThis warning is for project developers.  Use -Wno-author to suppress it.\n\nCMake Error at cmake/provider/Source.cmake:82 (message):\n  Missing, linked or escaping source file:\n  config/q2-prefill-chunks-source.json\nCall Stack (most recent call first):\n  cmake/provider/Source.cmake:513 (lie_safe_file)\n  tests/qwen_q8_k_cooperative_recipe.cmake:17 (lie_variant_files)\n\n\n",
+  "unchanged_frozen_source": true
+}

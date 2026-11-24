@@ -1,0 +1,403 @@
+{
+  "schema": "synapse-lie.ssm-stage-diagnostic-preparation.v1",
+  "date": "2026-10-21",
+  "checkpoint": "R185",
+  "status": "local-only; no frozen GPU window",
+  "purpose": "Separate current SSM setup/fetch/matrix/barrier interval from convolution/store-issue epilogue before proposing a new schedule.",
+  "target": {
+    "operator": "native SSM Q8_0/F16 projection plus four-tap F32 convolution",
+    "m": 16384,
+    "k": 2560,
+    "rows": 2048,
+    "bm": 256,
+    "bn": 128,
+    "bk": 2,
+    "waves_per_block": 8,
+    "prior_R176_ms": 149.279041,
+    "prior_R176_kernel_share_pct": 12.0475
+  },
+  "build": {
+    "selected_unchanged_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+    "diagnostic_fixture_sha256": "98fffcb1301756799158909e12eb498d0794ac7d786e2a17ee7022f5924beda6",
+    "normal_device_functions_identical": 22,
+    "normal_metadata_identical": true,
+    "normal_host_functions_identical": 9,
+    "private_probe_functions_added": 1,
+    "fixture_binding_exact": true,
+    "resources": {
+      "native": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 80,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 88,
+            ".size": 72,
+            ".value_kind": "by_value"
+          }
+        ],
+        ".group_segment_fixed_size": 49152,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 160,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 19,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 220,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "probe": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 72,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 76,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 80,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 84,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 86,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 88,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 90,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 92,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 94,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 112,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 120,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 128,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 136,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 49152,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 328,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmStageProbeKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_Pm",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 25,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmStageProbeKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_Pm.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 222,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      }
+    },
+    "static_counts": {
+      "native": {
+        "instructions": 3877,
+        "wmma": 64,
+        "lds_load128": 232,
+        "static_cta_barriers": 2,
+        "realtime_samples": 0,
+        "compiler_store_waits": 0
+      },
+      "probe": {
+        "instructions": 3933,
+        "wmma": 64,
+        "lds_load128": 232,
+        "static_cta_barriers": 2,
+        "realtime_samples": 3,
+        "compiler_store_waits": 3
+      }
+    }
+  },
+  "checks": {
+    "provider-v2-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r185-ssm-stages/rebuild-provider.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 53.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 84.625
+      },
+      "elapsed_s": 8.242109932936728
+    },
+    "fixture-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r185-ssm-stages/build-fixture.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.25
+      },
+      "elapsed_s": 3.0649145478382707
+    },
+    "validate-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r185-ssm-stages/validate.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.5
+      },
+      "elapsed_s": 1.056671665981412
+    },
+    "host-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r185-ssm-stages/host-check.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.25
+      },
+      "elapsed_s": 2.0427432786673307
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "08e7426f266db0914c7cb10624c686507b6e7f5c38afc0e63c7b9cd6f85f0067",
+    "tools/qualification/ssm-stage-probe.h": "9aa83bd7d4c588faedd1fddcec389e686e1569a2916bde0ac59ee1952e6665bd",
+    "tools/qualification/ssm-stage-probe.hip": "d92d9f43d705a53f7498959b6e7c4d9778073f64de96926bcca2c19dd40cf0a9",
+    "tools/qualification/ssm-stage-capture.hpp": "da1a7c72f7f8cf855b51f9faf15b3da5926486f9822971aea1f347d4fc7aec97",
+    "tools/qualification/ssm-wave16-gpu.cpp": "c77851aa6db6278c1a69f76837061655895a64fafce0edf8292744baba735fbf",
+    "tools/qualification/ssm_stages/CMakeLists.txt": "b260783e03c3802fb3602267b6e9c73aab1e38b978c9cbbfea62b656514167e9",
+    "tools/qualification/review-ssm-stages.py": "bf82976a926fee3dc68f3090577605ed9d77d5ffcc6e727a54c292f77752b770",
+    "tools/qualification/review-ssm-wave16.py": "05d3f8faecfcb42012a21f9288ce507d26aa23d787b3914064622b1fa7687ffc",
+    "tools/qualification/test-ssm-stages.py": "dc78abd6258e0ef5fb4d74f24482db090fedace1b23bbe0743fd4ccabe823d92",
+    "tools/qualification/test-ssm-reviewer-dispatch.py": "ad2fc501bed351d41980570febe2f8495a98fa36f43ac6035099a58560e7bd77",
+    "tools/qualification/test-ssm-stage-capture.cpp": "db4c7ca3150ecea1cef416a167d728fe2b5d3925b28ca2fd449fde04603903ce"
+  },
+  "gpu_executed": false,
+  "numerical_qualification": false,
+  "timer_calibration_qualified": false,
+  "instrumentation_perturbation_measured": false,
+  "resource_cause_qualified": false,
+  "performance_claim": false,
+  "model_selector_changed": false,
+  "fixture_scope": {
+    "full_guarded_array_pairs": 22,
+    "fp64_witness_pairs": 44,
+    "changed_input_graph_replays": 3,
+    "binding_refusals": 22,
+    "timing_pairs": 8,
+    "timing_warmups": 2,
+    "calls_per_arm": 3,
+    "stage_records": 19,
+    "physical2k_waves_sampled": 8192
+  },
+  "limitations": [
+    "Timestamp 0 includes compiler-scheduled setup.",
+    "Timestamp 2 precedes global-output store retirement.",
+    "Wave durations overlap and are not additive kernel latency.",
+    "Markers change register allocation, scheduling and add three store waits.",
+    "Event envelope bound is not independent clock calibration.",
+    "Complete operator includes the separate boundary kernel.",
+    "Full device arrays, clock calibration and perturbation must pass before causal interpretation."
+  ],
+  "preserved_failures": [
+    "Initial non-template wrapper compilation rejected assertions in discarded template branches; replaced with the exact constrained template.",
+    "First ISA audit found three matching SSM template variants; corrected to the full native template identity."
+  ],
+  "device_status": "Last connection attempt: SSH No route to host before any stage. Current availability unobserved; last observed actual GPU window R183 is closed.",
+  "existing_roadmap_item": "Dominant-family resource/dependency discriminator; P01/P02/P05 still open",
+  "next_gate": [
+    "Complete independent timer calibration for the exact target.",
+    "Fresh .157 connectivity and live admission checks before freezing a bounded fixture window.",
+    "Run/review full arrays, sample identity and complete-operator marker overhead. No performance candidate promotion from this diagnostic."
+  ]
+}

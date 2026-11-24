@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "Private SSM weight-policy build requires gfx1151")
+endif()
+project(lie_ssm_weight_stream_build LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(Q "${LIE_ROOT}/tools/qualification")
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+# Import the candidate recipe unchanged. It owns its original host tests.
+add_subdirectory("${Q}/ssm_weight_stream" "${CMAKE_CURRENT_BINARY_DIR}/candidate")
+set(SENTINEL "${CMAKE_CURRENT_BINARY_DIR}/sentinel")
+execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+  "${Q}/ssm-weight-stream-sentinel-compose.py" "${SENTINEL}" RESULT_VARIABLE composed)
+if(NOT composed EQUAL 0)
+  message(FATAL_ERROR "Selected SSM native-policy extraction control changed")
+endif()
+add_library(ssm_weight_stream_sentinel OBJECT ../ssm-weight-stream-probe.hip)
+target_include_directories(ssm_weight_stream_sentinel PRIVATE
+  "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip/qwen_flash" "${SENTINEL}")
+# Identical actual compiler policy; only the generated body's cache bit differs.
+foreach(property IN ITEMS COMPILE_DEFINITIONS COMPILE_OPTIONS)
+  get_target_property(value ssm_weight_stream ${property})
+  if(NOT value)
+    message(FATAL_ERROR "Candidate ${property} was not bound")
+  endif()
+  set_target_properties(ssm_weight_stream_sentinel PROPERTIES ${property} "${value}")
+endforeach()
+enable_testing()
+add_test(NAME ssm-weight-stream-qualification-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${Q}/test-ssm-weight-stream-qualification.py")
+add_test(NAME ssm-weight-stream-audit-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${Q}/test-ssm-weight-stream-audit.py")

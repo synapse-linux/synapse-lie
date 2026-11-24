@@ -1,0 +1,23 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-r694
+    Start 1: ssm-current-stages-binding-normal
+1/9 Test #1: ssm-current-stages-binding-normal ......   Passed    0.00 sec
+    Start 2: ssm-current-stages-entry-normal
+2/9 Test #2: ssm-current-stages-entry-normal ........   Passed    0.00 sec
+    Start 3: ssm-current-stages-mark-normal
+3/9 Test #3: ssm-current-stages-mark-normal .........   Passed    0.10 sec
+    Start 4: ssm-current-stages-capture-normal
+4/9 Test #4: ssm-current-stages-capture-normal ......   Passed    0.00 sec
+    Start 5: ssm-current-stages-binding-sanitized
+5/9 Test #5: ssm-current-stages-binding-sanitized ...   Passed    0.01 sec
+    Start 6: ssm-current-stages-entry-sanitized
+6/9 Test #6: ssm-current-stages-entry-sanitized .....   Passed    0.01 sec
+    Start 7: ssm-current-stages-mark-sanitized
+7/9 Test #7: ssm-current-stages-mark-sanitized ......   Passed    0.13 sec
+    Start 8: ssm-current-stages-capture-sanitized
+8/9 Test #8: ssm-current-stages-capture-sanitized ...   Passed    0.01 sec
+    Start 9: ssm-current-stages-composition
+9/9 Test #9: ssm-current-stages-composition .........   Passed    0.04 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.31 sec

@@ -1,0 +1,27 @@
+{
+  "schema": "lie.original-F32-build-review-method-delivery.v1",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/qwen_f32_stack_build_review.py": "3a43682e893766813b409beb0cbea703e9604613d492bef10afcbf14b396e900",
+    "tools/qualification/test-qwen-f32-stack-build-review.py": "afca4fd2bd0812b6180df4b390c60870d2a4d924f4930b71d83694ab832dd595"
+  },
+  "unchanged_builder_source_sha256": "2721f2c046d88c0dc215b71d755a6e6e85a37f4280ff6fd9c15d6d59036e1aa3",
+  "thermal_result_sha256": "7aafc9b592e56f13f81be3d0a56a5126bde1d762fd2d9377a279ec8d126953ee",
+  "CPU_unit_methods": 5,
+  "CPU_unit_exit_code": 0,
+  "peak_local_cpu_sensor_c": 53.625,
+  "exact_pinned_recipe_command_projection_sha256": "fa8aa5efee778f4eb18a30e34892e25fbd5900bd778b86560de0ded20d6b6435",
+  "projected_explicit_commands": 254,
+  "projected_host_loader_compiles": 2,
+  "projected_C17_client_compiles": 1,
+  "projected_model_links": 6,
+  "projected_numerical_client_links": 1,
+  "projected_numerical_GPU_compiles": 0,
+  "projected_commands_executed": false,
+  "actual_F32_build_review_qualified": false,
+  "keeper_and_freezer_wired": false,
+  "old_passed_tests_or_compiles_repeated": false,
+  "new_target_access_or_GPU_work": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

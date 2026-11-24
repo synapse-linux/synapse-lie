@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "functions": {
+    "normal": {
+      "passed": true,
+      "full_function": {
+        "symbol": "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+        "address": 11264,
+        "byte_size": 3400,
+        "code_sha256": "b47f00c99ee96f0da0cd1d3c70435c9c75561ba26fe9903b597ad0b341e9b818",
+        "instruction_packets": 567,
+        "instructions": {
+          "v_cmp_gt_u32_e32": 2,
+          "s_cmpk_lt_u32": 1,
+          "s_cselect_b32": 3,
+          "s_delay_alu": 65,
+          "s_and_b32": 3,
+          "s_and_saveexec_b32": 5,
+          "s_cbranch_execz": 7,
+          "s_load_b256": 1,
+          "v_lshrrev_b32_e32": 2,
+          "v_and_b32_e32": 3,
+          "v_lshl_or_b32": 2,
+          "v_lshlrev_b32_e32": 8,
+          "v_mul_lo_u32": 1,
+          "v_add_nc_u32_e32": 3,
+          "s_waitcnt": 80,
+          "v_add_co_u32": 31,
+          "v_add_co_ci_u32_e64": 31,
+          "s_clause": 14,
+          "global_load_b64": 20,
+          "global_load_b128": 5,
+          "v_mbcnt_lo_u32_b32": 1,
+          "s_load_b128": 1,
+          "s_mov_b32": 1,
+          "v_xor_b32_e32": 5,
+          "v_cvt_f32_f16_e32": 8,
+          "v_mul_f32_e32": 15,
+          "v_fma_mix_f32": 72,
+          "v_dual_add_f32": 9,
+          "v_cmp_lt_i32_e32": 4,
+          "v_cndmask_b32_e32": 6,
+          "v_add_f32_e32": 36,
+          "ds_bpermute_b32": 36,
+          "v_mov_b32_e32": 2,
+          "v_cmpx_eq_u32_e32": 1,
+          "v_lshlrev_b64": 3,
+          "global_load_b32": 24,
+          "v_exp_f32_e32": 4,
+          "v_dual_mul_f32": 2,
+          "v_rcp_f32_e32": 4,
+          "v_fmac_f32_e32": 15,
+          "global_store_b32": 2,
+          "s_or_b32": 6,
+          "s_cmp_eq_u64": 1,
+          "s_cmp_gt_u32": 1,
+          "s_cbranch_vccnz": 1,
+          "v_cmp_gt_i32_e32": 5,
+          "v_dual_cndmask_b32": 3,
+          "v_cmp_eq_u32_e32": 1,
+          "ds_store_b32": 4,
+          "s_waitcnt_vscnt": 1,
+          "s_barrier": 1,
+          "buffer_gl0_inv": 1,
+          "v_mad_u32_u24": 1,
+          "ds_load_b128": 2,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      },
+      "original_chain_terms": [
+        12,
+        8
+      ],
+      "first_reduction_streams": [
+        {
+          "shuffle_address": 12500,
+          "add_address": 12388,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              11784,
+              "v67"
+            ],
+            [
+              11792,
+              "v68"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 12524,
+          "add_address": 12496,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              11796,
+              "v69"
+            ],
+            [
+              11800,
+              "v70"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 12540,
+          "add_address": 12520,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              11804,
+              "v71"
+            ],
+            [
+              11808,
+              "v72"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 12584,
+          "add_address": 12568,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              11812,
+              "v5"
+            ],
+            [
+              11816,
+              "v9"
+            ]
+          ]
+        }
+      ],
+      "distinct_multiply_seeds": 8,
+      "chain_FMAs": 72,
+      "separate_boundary_adds": 4,
+      "instruction_scheduling_independent": true,
+      "complete_numerical_equivalence_proven": false,
+      "GPU_used": false,
+      "actual_original_bad_module_refused": "Flattened/missing chain boundary",
+      "changed_ISA_refused": true
+    },
+    "witness": {
+      "passed": true,
+      "full_function": {
+        "symbol": "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+        "address": 7680,
+        "byte_size": 3512,
+        "code_sha256": "ac5e3ab57501e718de75d59d502f7f886fb0da771ecd3527d351182bc7b0ba66",
+        "instruction_packets": 579,
+        "instructions": {
+          "v_cmp_gt_u32_e32": 2,
+          "s_cmpk_lt_u32": 1,
+          "s_cselect_b32": 3,
+          "s_delay_alu": 65,
+          "s_and_b32": 3,
+          "s_and_saveexec_b32": 5,
+          "s_cbranch_execz": 7,
+          "s_load_b256": 2,
+          "v_lshrrev_b32_e32": 2,
+          "v_and_b32_e32": 3,
+          "s_mov_b32": 1,
+          "v_lshl_or_b32": 2,
+          "v_lshlrev_b32_e32": 8,
+          "v_mul_lo_u32": 1,
+          "v_add_nc_u32_e32": 3,
+          "s_waitcnt": 82,
+          "v_add_co_u32": 35,
+          "v_add_co_ci_u32_e64": 35,
+          "s_clause": 13,
+          "global_load_b64": 20,
+          "global_load_b128": 5,
+          "v_mbcnt_lo_u32_b32": 1,
+          "v_xor_b32_e32": 5,
+          "v_cvt_f32_f16_e32": 8,
+          "v_mul_f32_e32": 15,
+          "v_fma_mix_f32": 72,
+          "v_dual_add_f32": 10,
+          "v_cmp_lt_i32_e32": 4,
+          "v_cndmask_b32_e32": 6,
+          "v_add_f32_e32": 34,
+          "ds_bpermute_b32": 36,
+          "v_mov_b32_e32": 2,
+          "v_cmpx_eq_u32_e32": 1,
+          "v_lshlrev_b64": 3,
+          "global_store_b32": 6,
+          "global_load_b32": 24,
+          "v_dual_mul_f32": 2,
+          "v_exp_f32_e32": 4,
+          "v_rcp_f32_e32": 4,
+          "v_fmac_f32_e32": 15,
+          "s_or_b32": 6,
+          "s_cmp_eq_u64": 1,
+          "s_cmp_gt_u32": 1,
+          "s_cbranch_vccnz": 1,
+          "v_cmp_gt_i32_e32": 5,
+          "v_dual_cndmask_b32": 3,
+          "v_cmp_eq_u32_e32": 1,
+          "ds_store_b32": 4,
+          "s_waitcnt_vscnt": 1,
+          "s_barrier": 1,
+          "buffer_gl0_inv": 1,
+          "v_mad_u32_u24": 1,
+          "ds_load_b128": 2,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      },
+      "original_chain_terms": [
+        12,
+        8
+      ],
+      "first_reduction_streams": [
+        {
+          "shuffle_address": 8916,
+          "add_address": 8804,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              8200,
+              "v67"
+            ],
+            [
+              8208,
+              "v68"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 8940,
+          "add_address": 8912,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              8212,
+              "v69"
+            ],
+            [
+              8216,
+              "v70"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 8956,
+          "add_address": 8936,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              8220,
+              "v71"
+            ],
+            [
+              8224,
+              "v72"
+            ]
+          ]
+        },
+        {
+          "shuffle_address": 9000,
+          "add_address": 8984,
+          "terms": [
+            12,
+            8
+          ],
+          "multiply_seeds": [
+            [
+              8228,
+              "v5"
+            ],
+            [
+              8232,
+              "v9"
+            ]
+          ]
+        }
+      ],
+      "distinct_multiply_seeds": 8,
+      "chain_FMAs": 72,
+      "separate_boundary_adds": 4,
+      "instruction_scheduling_independent": true,
+      "complete_numerical_equivalence_proven": false,
+      "GPU_used": false,
+      "actual_original_bad_module_refused": "Flattened/missing chain boundary",
+      "changed_ISA_refused": true
+    }
+  }
+}

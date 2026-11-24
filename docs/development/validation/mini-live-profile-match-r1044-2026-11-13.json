@@ -1,0 +1,293 @@
+{
+  "schema": "synapse-lie.original-Mini-matched-provider-and-trace-limits.v1",
+  "date": "2026-11-13",
+  "parent_commit": "104a177e9",
+  "implementation": {
+    "startup_options": [
+      "--debug-sampling-max-mb",
+      "--debug-sampling-max-events"
+    ],
+    "requires_private_trace_directory": true,
+    "requires_model": true,
+    "duplicate_or_invalid_or_oversized_limits_refused": true,
+    "defaults_unchanged": {
+      "max_bytes": 2147483648,
+      "max_events": 4096,
+      "scratch_bytes": 8388608
+    },
+    "maximum": {
+      "max_bytes": 68719476736,
+      "max_events": 4194304
+    },
+    "wire_or_public_observer_ABI_changed": false,
+    "generation_or_runtime_policy_changed": false,
+    "limits_reserve_disk": false,
+    "HTTP_can_enable_or_change_capture": false
+  },
+  "HOST_checks": {
+    "focused_CTests_per_mode": 12,
+    "modes": [
+      "normal",
+      "ASan+UBSan+default-LSan"
+    ],
+    "focused_CTest_combinations": 24,
+    "suppressions_added": false,
+    "synthetic_HTTP_servers_per_mode": 7,
+    "valid_HTTP_requests_per_mode": 12,
+    "unknown_diagnostic_field_refusals_per_mode": 18,
+    "CLI_refusals_per_mode": 25,
+    "configured_maximums_in_actual_wire_header": true,
+    "event_cap_preserves_HTTP_output_and_counts": true,
+    "event_cap_marks_capture_incomplete_and_server_exit_nonzero": true,
+    "checks": {
+      "build-limits-v2-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 2.054165481007658,
+        "peak_C": 94.375,
+        "receipt_sha256": "7859ab8ff596e5ae52b706583754fd157ef2609f00c09a082954987461fe191b"
+      },
+      "test-limits-v2-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 20.569299370981753,
+        "peak_C": 94.25,
+        "receipt_sha256": "9ba4e4510c535c5b91384fd2ab2f7c879f3e8024742292117c536b117ea91b8a"
+      },
+      "build-limits-v2-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 7.487704818951897,
+        "peak_C": 91.75,
+        "receipt_sha256": "2894bfe17ef7d24e9fad2ea143aff90d535af0622fcd543fd0b88a0724c1f17a"
+      },
+      "test-limits-v2-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 21.562104386044666,
+        "peak_C": 91.625,
+        "receipt_sha256": "901c2d2b47a606dff30543072edcbf1121680be023dec0ff1f6bd50d07e9bca6"
+      },
+      "compile-matched-v2-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 6.480451846029609,
+        "peak_C": 93.875,
+        "receipt_sha256": "dc84c64f0bfb9f4f5c5dd5023d54867a16cea220ee6d4115cfe7e09a0cd9ea09"
+      },
+      "rebuild-core-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1781090820441023,
+        "peak_C": 91.375,
+        "receipt_sha256": "5d52fc54f05fbcede766af97a5aa1b58734b664da974802faeaace9de2dac23a"
+      },
+      "link-matched-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1774356440873817,
+        "peak_C": 94.0,
+        "receipt_sha256": "75c1059c7615d354a05da4379417ef29b3dbf830958a28271e313ce880b41170"
+      }
+    }
+  },
+  "profile_matching": {
+    "selected_engine_source": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/engine.cpp",
+    "selected_engine_source_sha256": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+    "selected_engine_byte_unchanged": true,
+    "selected_engine_header_byte_unchanged": true,
+    "exact_selected_engine_defines": [
+      "-DENGINE_ENABLE_HIP=1",
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=1",
+      "-DLIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_Q2_FORMATS=1",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_VISION_WEIGHT_DECODE=1",
+      "-DQFN_ROCM_BUILD=1",
+      "-DUSE_PROF_API=1",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DNDEBUG",
+      "-DWITH_GZFILEOP"
+    ],
+    "exact_selected_adapter_defines": [
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_BUILD_ID=\"unrecorded\"",
+      "-DLIE_C17_CHAT_TEMPLATE=1",
+      "-DLIE_C17_QWEN_TOKENIZER=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_CACHE_UTILITY=1",
+      "-DLIE_CHECKPOINT_COMPRESSION=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_DS4_RUNTIME_CACHE=1",
+      "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+      "-DLIE_GUFO_STATE_ACCESS=1",
+      "-DLIE_HIP_ARCHITECTURE=\"gfx1151\"",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_MTP=1",
+      "-DLIE_PROVIDER_NUMERICAL_ID=\"q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe/mtp-cache-replay-82f372cfe65a6447f71e20384480f8ec0823f1943c73e74da3dfc30e38dae2ce/mtp-cached-vector-41f906ecffec6b2736beccce6f75c8fecf955d2be5beddbca72a0f5b49933d6d\"",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_ROW_RANDOM_ACCESS=0",
+      "-DLIE_VISION=1",
+      "-DUSE_PROF_API=1",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DWITH_GZFILEOP"
+    ],
+    "actual_HC_panel_default": true,
+    "actual_cached_vector_MTP_profile": true,
+    "actual_existing_cache_identity_preserved": true,
+    "R1043_candidate_quarantined_not_run": true,
+    "R1043_difference_caused_current_task_failures": false,
+    "selected_profile_source_receipts_sha256": "7b68cc677abee575b5d9758266a519a27fa7b33ab9f9aec9a4f09da7b0a15f32"
+  },
+  "passive_source_equivalence": {
+    "sampler_C17_units": 43,
+    "unchanged_Qwen_model_owner_units": 104,
+    "only_five_additive_diagnostic_source_normalizations": true,
+    "normal_sampling_math_policy_and_RNG_source_unchanged": true,
+    "proof_sha256": "9c0b4c22ab5ec6b55f8faaa9a9427037dabc8583acbe01f8169e2c41c8ec2879"
+  },
+  "HOST_link": {
+    "passed": true,
+    "server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "server_bytes": 56936288,
+    "canonical_server_objects": 37,
+    "unchanged_model_members": 56,
+    "all_HIP_object_bytes_preserved": true,
+    "old_embedded_sampling_members_loaded": [],
+    "server_executed": false,
+    "transitive_runtime_loader_qualified": false,
+    "link_allows_unresolved_transitive_SDK_symbols": true
+  },
+  "completed_original_request_facts": [
+    {
+      "ordinal": 0,
+      "prompt_tokens": 999,
+      "output_tokens": 14114,
+      "reasoning_tokens": 14114,
+      "cached_tokens": 0,
+      "live_cached_tokens": 0,
+      "forced_reasoning_tokens": 0,
+      "reasoning_token_limit": 0,
+      "output_token_limit": 261145,
+      "terminal_token_recorded": true,
+      "seed_present": false,
+      "message_count": 1,
+      "request_body_sha256": "98840f570506b4e4ae41df561a4526353213ae419e88ad9ccb2fa8d4aa693902",
+      "witness_sha256": "c4fdbad121332ac02019ddec266502d691db21126b271d662c4adbf41d825bf5"
+    },
+    {
+      "ordinal": 3,
+      "prompt_tokens": 5744,
+      "output_tokens": 426,
+      "reasoning_tokens": 426,
+      "cached_tokens": 0,
+      "live_cached_tokens": 0,
+      "forced_reasoning_tokens": 0,
+      "reasoning_token_limit": 0,
+      "output_token_limit": 256400,
+      "terminal_token_recorded": true,
+      "seed_present": false,
+      "message_count": 7,
+      "request_body_sha256": "f12930a45bfebd728a094a257e2609393c80310cab487d626cbd6c31335aeee0",
+      "witness_sha256": "76e94af26a24bbb6a5afd78d14c5a367279511dc5bcc1dec6440266b34f82443"
+    }
+  ],
+  "request_capture": {
+    "original_requests_unchanged": true,
+    "physical_inputs_and_outputs_retained_privately": true,
+    "completed_only": true,
+    "original_parser_and_physical_proof": "mini-live-provider-host-r1043-2026-11-13.json",
+    "original_tokens_or_prompts_exported": false,
+    "new_HTTP_replay_performed": false,
+    "original_RNG_seed_not_recorded": true,
+    "future_replay_is_not_exact_original_RNG_or_trajectory_reproduction": true
+  },
+  "reported_suite_checkpoint": {
+    "at": "2026-11-13T21:28:09.789292+00:00",
+    "completed": 11,
+    "passes": 10,
+    "failures": 1,
+    "exceptions": 0,
+    "active_command_names": [
+      "runner-12"
+    ],
+    "global_thinking_only_stops": 7,
+    "keeper_and_server_currently_live": true,
+    "original_suite_or_saved_binary_changed": false,
+    "full_suite_complete": false
+  },
+  "retained_failures": [
+    {
+      "exit_code": 1,
+      "reason": "Optional current native/cached source recomposition fails its exact patch-count check;not bypassed or claimed repaired. The independently pinned actual selected source is used for this diagnostic profile.",
+      "receipt_sha256": "e381662e2486e3c5322a327e8e207f97f3f76f54f971c10ae90d036c95bab42c"
+    },
+    {
+      "exit_code": 1,
+      "reason": "Initial helper added adapter warning-as-error flags to the retained engine;restored its recorded original compiler warning policy without source changes or suppression flags.",
+      "receipt_sha256": "1d28098df7934f3411ecd1efe77d1ca0c5a61eb2fb099d765db035d17cd43061"
+    },
+    {
+      "exit_code": 8,
+      "reason": "New CLI fixture incorrectly rejected plus/leading-space integer forms already supported by the shared parser;corrected only new expectations and preserved supported spelling.",
+      "receipt_sha256": "e4751648b6e8470d0ccebf07b77a443056e96119cb7e0e48e8bcc49437472cf7"
+    }
+  ],
+  "source_sha256": {
+    "src/http/server_options.h": "c6e7bac23a0934786f89a12903d3ee8e6db4b415251c41a066c6dcd2551b2f9b",
+    "src/http/server_options.c": "9d717b1c478e67260b30e57b9b13b49c87ddaf067d0c644ae0aa360a702b5874",
+    "src/server.c": "e27f274e0f6bad6c205ac6aa9fe873dec6d83518ebfb62153eee8d9aa9273f12",
+    "tests/test_sampling_trace_http.py": "9f55082ebcb89895652e977e36ef7bb44b21e2cfb4b1644d3f402562467781c2",
+    "include/lie/sampling_trace.h": "3b17328a65dcfd5b7a8d03a6ec87bb24c2d7bcb1aad6f9179551f5763fcb8abc",
+    "src/sampling_trace.c": "b0ae9dc9a1c3db48ffe3bbc32db44b12a5362ebb481d2a45151f8302cf29e0e1"
+  },
+  "receipt_sha256": {
+    "evidence/mini-live-profile-match-20261113-r1044/profile-match.json": "7b68cc677abee575b5d9758266a519a27fa7b33ab9f9aec9a4f09da7b0a15f32",
+    "evidence/mini-live-profile-match-20261113-r1044/profile-compiles.json": "cebfbbdb355fdfcacd75a99b6504465b7179523a0371297af7cb9f2500c3bf67",
+    "evidence/mini-live-profile-match-20261113-r1044/profile-compiles-v2.json": "6d3898b0234a7a09ecb7ff0b727573eaeb2a3cb3286b986dd29f6a76624a61ac",
+    "evidence/mini-live-profile-match-20261113-r1044/limit-checks.json": "481ee282f6eddb050ea60f0883dc5be6fb14372e7a1523a0a8f4929afb1743ab",
+    "evidence/mini-live-profile-match-20261113-r1044/limit-v2-checks.json": "cfe5eb1a53e9e8802daab73970eb439c2094d4440569282db3a09515b1ed0f75",
+    "evidence/mini-live-profile-match-20261113-r1044/policy-equivalence.json": "9c0b4c22ab5ec6b55f8faaa9a9427037dabc8583acbe01f8169e2c41c8ec2879",
+    "evidence/mini-live-profile-match-20261113-r1044/model-member-proof.json": "26685a14ffd23e24e93983e90d5c224cccf735484f4910b2bb2950a51b4e0e0c",
+    "evidence/mini-live-profile-match-20261113-r1044/real-provider-link-result.json": "4bd3658fef3ece329f33eff5baa85f2f48c672748a9bf0d5b8d8c53e1186077a",
+    "evidence/mini-live-profile-match-20261113-r1044/static-link-audit.json": "be61006f543f427eabb783b2e2cc2237a110339654785ca74efcb73d84818fc1",
+    "evidence/mini-live-profile-match-20261113-r1044/replay-inputs.exit.json": "067cbab4f397d7e39f454682d8fd7d7b4b179a0f4c07ff92fdde5bef09b49fee",
+    "evidence/mini-live-profile-match-20261113-r1044/replay-inputs-summary.json": "f3c10da74bc8a42abe1075e816fb853477812e1f451e329b2ee4908439cb85a3",
+    "evidence/mini-live-profile-match-20261113-r1044/suite-observation.json": "7ab9920d9d545a04e5f1781727d95c9da88db6ef6708f33f4cca276619323d87"
+  },
+  "method_sha256": {
+    "evidence/mini-live-profile-match-20261113-r1044/profile-match.py": "875bcff8eb5ff0e03f2a7f8982b8264f6b835bcdd8308de7255cbe8dbdfb46f7",
+    "evidence/mini-live-profile-match-20261113-r1044/compile-matched.py": "4896f2d59b268c28c5ff6d7bbccc2fb5ce1b49a2a954998ec1e1bc195e96f7c9",
+    "evidence/mini-live-profile-match-20261113-r1044/compile-matched-v2.py": "6b6374bf29f0c916fd4a6118dead68f3b7c55c1e1fecedf1605c7f5e0dd45e49",
+    "evidence/mini-live-profile-match-20261113-r1044/qualify-limits.py": "ba15dde40e52a95d9d4d771d013b135c7f5be3d89690c22f209f7e63acf9af83",
+    "evidence/mini-live-profile-match-20261113-r1044/qualify-limits-v2.py": "169b250416ed0148ece85c10f0ce3df0d7151367c5fafbca60cfa702df667f68",
+    "evidence/mini-live-profile-match-20261113-r1044/link-matched.py": "1269c1ca6b5ed21518b4fe91655c69649d280cfc8809ffccf63b019d9b81fb12",
+    "evidence/mini-live-profile-match-20261113-r1044/static-link-audit.py": "0ea12866cbf0439bfe60b72b6bb0e5957dc2f61465ac9b196cb267d338027958",
+    "evidence/mini-live-profile-match-20261113-r1044/policy-equivalence.py": "3eb05caf30fd2059c3c9d3429d61ecda171562732258e8ada0fec55bce716709",
+    "evidence/mini-live-profile-match-20261113-r1044/read-replay-inputs.py": "4f7d266327c9445da935eedcbc8ebe5238c55d59c9ec1bac3b9e9615183b26ca",
+    "evidence/mini-live-profile-match-20261113-r1044/record.py": "6d77a9d8d63e0596bb81997142d68d2b3e8876bc3e928e953c3b00a8166a85d4"
+  },
+  "new_GPU_work": false,
+  "new_neural_forward": false,
+  "original_Mini_Harbor_parser_verifier_modified": false,
+  "original_task_retried_or_rescored": false,
+  "production_runtime_deployed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "The local cross-link still allows unresolved transitive SDK DSOs;target loading,dispatch and real HTTP/MTP observation are not yet qualified.",
+    "A failing optional canonical cached-profile recipe remains a build-maintenance item;retaining the already-qualified source does not claim that producer is repaired.",
+    "Reported zero cached-token counters and an unexhausted output budget narrow these two completed empty finals only;they do not prove universal cache correctness or the cause of EOS.",
+    "Original requests contain no seed;future fresh captured replay cannot be called exact RNG/trajectory reproduction.",
+    "The64GiB explicit diagnostic budget is a cap,not a guarantee that a longer run will capture its terminal event;limits and failed I/O must remain failures.",
+    "All normal sampler/kernel policies remain unchanged;no EOS mask,answer repair,reasoning cap,task patch or quality promotion is introduced."
+  ],
+  "next": "Wait for verified original-suite strong closure/release;then qualify target loading and a separately frozen bounded normal-HTTP replay with actual sampling rows,controls,history,proposals and RNG. Diagnose that evidence before choosing a generation correction.",
+  "future_grant": false
+}

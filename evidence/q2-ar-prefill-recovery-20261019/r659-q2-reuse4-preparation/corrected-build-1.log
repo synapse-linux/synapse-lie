@@ -1,0 +1,3 @@
+[1/3] Building HIP object CMakeFiles/q2_reuse4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-reuse4-probe.hip.o
+[2/3] Building HIP object CMakeFiles/lie-q2-reuse4-qualify.dir/q2-reuse4-gpu.cpp.o
+[3/3] Linking HIP executable lie-q2-reuse4-qualify

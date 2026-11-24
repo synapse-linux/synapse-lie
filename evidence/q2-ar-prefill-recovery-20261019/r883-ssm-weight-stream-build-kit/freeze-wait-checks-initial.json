@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "actual_CPU_unittest_cases": 2,
+  "no_target_access_on_incomplete_predecessor": true,
+  "GPU_used": false,
+  "future_grant": false,
+  "source_sha256": {
+    "freeze-build.py": "c909254d533563aea415de9b6b610fe04b008d64f28bab22aabc3faa85dc7f3b",
+    "predecessor.py": "1cc44a11f42f9ddb3ab81db5b166c737e742feb9d589ddf08676b3cd30e2d15d",
+    "test-freeze.py": "999cafafea932032c2e621228e391c62319277765c567afed2e72961a206c408"
+  }
+}

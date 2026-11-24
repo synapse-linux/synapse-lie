@@ -1,0 +1,1 @@
+{"original_tasks": 19, "off_reward_one": 10, "on_reward_one": 18, "fail_to_pass": 9, "pass_to_fail": 1, "mode_attribution_eligible_pairs": 15, "infrastructure_confounded_pairs": 4, "comparable_fail_to_pass": 5, "comparable_pass_to_fail": 1}

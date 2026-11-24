@@ -1,0 +1,95 @@
+{
+  "selected_build": "build/ssm-grid4-normal-r654",
+  "selected_normal_build": {
+    "build_root": "build/ssm-grid4-normal-r654",
+    "binaries": {
+      "bench": {
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench",
+        "sha256": "4254184f12603242e7eed57b681599d727806259672b72665e1c54f36aa30359"
+      },
+      "server": {
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-server",
+        "sha256": "3c63437d380072ff9826103a2043232ca3d5a851f865dd91908ec6b204192c63"
+      },
+      "captured": {
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench-captured",
+        "sha256": "a03dda7bf1aeaf8b42cf60e0a2d69360241668e8babb719e4ea718078aba4d9c"
+      }
+    },
+    "hip_fatbin_sha256": "36ff024cf22693392c05bd5e467184e74e34eb173208f55f1595df4e1f68ed22",
+    "preparation": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
+    "qualification": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/decision.json",
+    "normal_GPU_delivery_measured_through": 8192,
+    "fresh_normal_256K_curve": false,
+    "accepted_same_body_model_envelope_through": 262144,
+    "full_256K_envelope_evidence": "R647 HC and R653 SSM same-body complete comparisons;not a fresh normal R654256Kcurve.",
+    "ordinary_AR_dispatch_changed": false,
+    "all_context_PP_noninferiority_proven": false,
+    "all_context_AR_noninferiority_proven": false,
+    "HTTP_qualification_new": false,
+    "MTP_optimization_paused": true,
+    "root_build_policy": {
+      "include/lie/qwen_f16_projection.h": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14",
+      "include/lie/qwen_ssm_component.h": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0",
+      "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+      "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad",
+      "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+      "cmake/qwen-ssm-delivery.cmake": "3b85c7ef1b5ef428b493778a285324683fdf32fd655568935f452b413c1bbe49",
+      "cmake/gufo-runtime/CMakeLists.txt": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
+      "cmake/qwen-matrix.cmake": "ecfa21f7268bde626069d3f1ee61a485ae79420339920d3af7db2bdc7a5cbead"
+    }
+  },
+  "selected_artifacts": {
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench",
+    "binary_sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-server",
+    "server_binary_sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25",
+    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
+    "captured_binary_sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d",
+    "qualification_captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal8k-r649/synapse-lie-bench-captured",
+    "qualification_captured_binary_sha256": "b3fd9b2f73dcff76139f1dafc1ac2ecf548e03e9fb4d67f9f134b3bf8a26f794",
+    "hip_fatbin_sha256": "807fd389374c03ef55248097cee4b83a8de118f4936215439140236e90fa2486",
+    "normal_qualification": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/decision.json",
+    "reference_for_future_experiments": "R648 automatic HC accepted by R649normal8K;R627 retained. Full256Ksame numerical-body evidence is R647,not a fresh normal256Kcurve."
+  },
+  "latest_canonical_C1_AR_points": [
+    {
+      "context": 2048,
+      "PP_tps": 1708.4571660814347,
+      "AR_tps": 27.76241162033634
+    },
+    {
+      "context": 4096,
+      "PP_tps": 1604.6298391015682,
+      "AR_tps": 27.768949469505635
+    },
+    {
+      "context": 6144,
+      "PP_tps": 1577.2314764017906,
+      "AR_tps": 27.78173467634827
+    },
+    {
+      "context": 8192,
+      "PP_tps": 1573.6124886543394,
+      "AR_tps": 27.75980031903714
+    }
+  ],
+  "latest_canonical_C1_AR_points_scope": {
+    "label": "lie-hc-up-panel-normal8k-20261031-r649",
+    "build": "build/hc-up-panel-normal-r648",
+    "PP": 2048,
+    "TG": 128,
+    "chunk": 2048,
+    "C": 1,
+    "mode": "AR",
+    "MTP": false,
+    "ctx_max": 8192,
+    "capacity": 262273,
+    "rope": "yarn2",
+    "cache": "RAM0/liveOFF/SSD0;temporary snapshotsauto",
+    "rates": "total tokens / summed phase time;four ABBAwalks/two repetitions per arm",
+    "fresh_normal256K_curve": false
+  }
+}

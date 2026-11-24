@@ -1,0 +1,1 @@
+{"passed": true, "full_prefill_function_audits": 3, "resources": [{"vgpr": 211, "LDS": 49152, "scratch": 0, "packets": 3868}, {"vgpr": 96, "LDS": 18560, "scratch": 0, "packets": 2641}, {"vgpr": 232, "LDS": 34944, "scratch": 0, "packets": 2367}]}

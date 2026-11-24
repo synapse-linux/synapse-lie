@@ -1,0 +1,135 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-host-r654
+      Start  1: ssm-buffer-entry-selected-normal-unset
+ 1/65 Test  #1: ssm-buffer-entry-selected-normal-unset .................   Passed    0.01 sec
+      Start  2: ssm-buffer-entry-selected-normal-0
+ 2/65 Test  #2: ssm-buffer-entry-selected-normal-0 .....................   Passed    0.01 sec
+      Start  3: ssm-buffer-entry-selected-normal-1
+ 3/65 Test  #3: ssm-buffer-entry-selected-normal-1 .....................   Passed    0.00 sec
+      Start  4: ssm-buffer-entry-selected-normal-invalid
+ 4/65 Test  #4: ssm-buffer-entry-selected-normal-invalid ...............   Passed    0.01 sec
+      Start  5: ssm-buffer-entry-selected-normal-empty
+ 5/65 Test  #5: ssm-buffer-entry-selected-normal-empty .................   Passed    0.00 sec
+      Start  6: ssm-buffer-entry-diagnostic-normal-unset
+ 6/65 Test  #6: ssm-buffer-entry-diagnostic-normal-unset ...............   Passed    0.00 sec
+      Start  7: ssm-buffer-entry-diagnostic-normal-0
+ 7/65 Test  #7: ssm-buffer-entry-diagnostic-normal-0 ...................   Passed    0.00 sec
+      Start  8: ssm-buffer-entry-diagnostic-normal-1
+ 8/65 Test  #8: ssm-buffer-entry-diagnostic-normal-1 ...................   Passed    0.00 sec
+      Start  9: ssm-buffer-entry-diagnostic-normal-invalid
+ 9/65 Test  #9: ssm-buffer-entry-diagnostic-normal-invalid .............   Passed    0.01 sec
+      Start 10: ssm-buffer-entry-diagnostic-normal-empty
+10/65 Test #10: ssm-buffer-entry-diagnostic-normal-empty ...............   Passed    0.00 sec
+      Start 11: ssm-buffer-entry-fallback-normal-unset
+11/65 Test #11: ssm-buffer-entry-fallback-normal-unset .................   Passed    0.01 sec
+      Start 12: ssm-buffer-entry-fallback-normal-0
+12/65 Test #12: ssm-buffer-entry-fallback-normal-0 .....................   Passed    0.00 sec
+      Start 13: ssm-buffer-entry-fallback-normal-1
+13/65 Test #13: ssm-buffer-entry-fallback-normal-1 .....................   Passed    0.00 sec
+      Start 14: ssm-buffer-entry-fallback-normal-invalid
+14/65 Test #14: ssm-buffer-entry-fallback-normal-invalid ...............   Passed    0.00 sec
+      Start 15: ssm-buffer-entry-fallback-normal-empty
+15/65 Test #15: ssm-buffer-entry-fallback-normal-empty .................   Passed    0.00 sec
+      Start 16: ssm-buffer-entry-layout-selected-normal-unset
+16/65 Test #16: ssm-buffer-entry-layout-selected-normal-unset ..........   Passed    0.00 sec
+      Start 17: ssm-buffer-entry-layout-selected-normal-0
+17/65 Test #17: ssm-buffer-entry-layout-selected-normal-0 ..............   Passed    0.01 sec
+      Start 18: ssm-buffer-entry-layout-selected-normal-1
+18/65 Test #18: ssm-buffer-entry-layout-selected-normal-1 ..............   Passed    0.00 sec
+      Start 19: ssm-buffer-entry-layout-selected-normal-invalid
+19/65 Test #19: ssm-buffer-entry-layout-selected-normal-invalid ........   Passed    0.00 sec
+      Start 20: ssm-buffer-entry-layout-selected-normal-empty
+20/65 Test #20: ssm-buffer-entry-layout-selected-normal-empty ..........   Passed    0.01 sec
+      Start 21: ssm-buffer-entry-layout-diagnostic-normal-unset
+21/65 Test #21: ssm-buffer-entry-layout-diagnostic-normal-unset ........   Passed    0.00 sec
+      Start 22: ssm-buffer-entry-layout-diagnostic-normal-0
+22/65 Test #22: ssm-buffer-entry-layout-diagnostic-normal-0 ............   Passed    0.00 sec
+      Start 23: ssm-buffer-entry-layout-diagnostic-normal-1
+23/65 Test #23: ssm-buffer-entry-layout-diagnostic-normal-1 ............   Passed    0.00 sec
+      Start 24: ssm-buffer-entry-layout-diagnostic-normal-invalid
+24/65 Test #24: ssm-buffer-entry-layout-diagnostic-normal-invalid ......   Passed    0.00 sec
+      Start 25: ssm-buffer-entry-layout-diagnostic-normal-empty
+25/65 Test #25: ssm-buffer-entry-layout-diagnostic-normal-empty ........   Passed    0.00 sec
+      Start 26: ssm-buffer-entry-grid-selected-normal-unset
+26/65 Test #26: ssm-buffer-entry-grid-selected-normal-unset ............   Passed    0.00 sec
+      Start 27: ssm-buffer-entry-grid-selected-normal-0
+27/65 Test #27: ssm-buffer-entry-grid-selected-normal-0 ................   Passed    0.00 sec
+      Start 28: ssm-buffer-entry-grid-selected-normal-1
+28/65 Test #28: ssm-buffer-entry-grid-selected-normal-1 ................   Passed    0.00 sec
+      Start 29: ssm-buffer-entry-grid-selected-normal-invalid
+29/65 Test #29: ssm-buffer-entry-grid-selected-normal-invalid ..........   Passed    0.00 sec
+      Start 30: ssm-buffer-entry-grid-selected-normal-empty
+30/65 Test #30: ssm-buffer-entry-grid-selected-normal-empty ............   Passed    0.01 sec
+      Start 31: ssm-lds-layout-normal
+31/65 Test #31: ssm-lds-layout-normal ..................................   Passed    0.01 sec
+      Start 32: ssm-buffer-offset-normal
+32/65 Test #32: ssm-buffer-offset-normal ...............................   Passed    0.01 sec
+      Start 33: ssm-buffer-entry-selected-sanitized-unset
+33/65 Test #33: ssm-buffer-entry-selected-sanitized-unset ..............   Passed    0.01 sec
+      Start 34: ssm-buffer-entry-selected-sanitized-0
+34/65 Test #34: ssm-buffer-entry-selected-sanitized-0 ..................   Passed    0.01 sec
+      Start 35: ssm-buffer-entry-selected-sanitized-1
+35/65 Test #35: ssm-buffer-entry-selected-sanitized-1 ..................   Passed    0.01 sec
+      Start 36: ssm-buffer-entry-selected-sanitized-invalid
+36/65 Test #36: ssm-buffer-entry-selected-sanitized-invalid ............   Passed    0.01 sec
+      Start 37: ssm-buffer-entry-selected-sanitized-empty
+37/65 Test #37: ssm-buffer-entry-selected-sanitized-empty ..............   Passed    0.01 sec
+      Start 38: ssm-buffer-entry-diagnostic-sanitized-unset
+38/65 Test #38: ssm-buffer-entry-diagnostic-sanitized-unset ............   Passed    0.01 sec
+      Start 39: ssm-buffer-entry-diagnostic-sanitized-0
+39/65 Test #39: ssm-buffer-entry-diagnostic-sanitized-0 ................   Passed    0.01 sec
+      Start 40: ssm-buffer-entry-diagnostic-sanitized-1
+40/65 Test #40: ssm-buffer-entry-diagnostic-sanitized-1 ................   Passed    0.01 sec
+      Start 41: ssm-buffer-entry-diagnostic-sanitized-invalid
+41/65 Test #41: ssm-buffer-entry-diagnostic-sanitized-invalid ..........   Passed    0.01 sec
+      Start 42: ssm-buffer-entry-diagnostic-sanitized-empty
+42/65 Test #42: ssm-buffer-entry-diagnostic-sanitized-empty ............   Passed    0.01 sec
+      Start 43: ssm-buffer-entry-fallback-sanitized-unset
+43/65 Test #43: ssm-buffer-entry-fallback-sanitized-unset ..............   Passed    0.01 sec
+      Start 44: ssm-buffer-entry-fallback-sanitized-0
+44/65 Test #44: ssm-buffer-entry-fallback-sanitized-0 ..................   Passed    0.01 sec
+      Start 45: ssm-buffer-entry-fallback-sanitized-1
+45/65 Test #45: ssm-buffer-entry-fallback-sanitized-1 ..................   Passed    0.01 sec
+      Start 46: ssm-buffer-entry-fallback-sanitized-invalid
+46/65 Test #46: ssm-buffer-entry-fallback-sanitized-invalid ............   Passed    0.01 sec
+      Start 47: ssm-buffer-entry-fallback-sanitized-empty
+47/65 Test #47: ssm-buffer-entry-fallback-sanitized-empty ..............   Passed    0.01 sec
+      Start 48: ssm-buffer-entry-layout-selected-sanitized-unset
+48/65 Test #48: ssm-buffer-entry-layout-selected-sanitized-unset .......   Passed    0.01 sec
+      Start 49: ssm-buffer-entry-layout-selected-sanitized-0
+49/65 Test #49: ssm-buffer-entry-layout-selected-sanitized-0 ...........   Passed    0.01 sec
+      Start 50: ssm-buffer-entry-layout-selected-sanitized-1
+50/65 Test #50: ssm-buffer-entry-layout-selected-sanitized-1 ...........   Passed    0.01 sec
+      Start 51: ssm-buffer-entry-layout-selected-sanitized-invalid
+51/65 Test #51: ssm-buffer-entry-layout-selected-sanitized-invalid .....   Passed    0.01 sec
+      Start 52: ssm-buffer-entry-layout-selected-sanitized-empty
+52/65 Test #52: ssm-buffer-entry-layout-selected-sanitized-empty .......   Passed    0.01 sec
+      Start 53: ssm-buffer-entry-layout-diagnostic-sanitized-unset
+53/65 Test #53: ssm-buffer-entry-layout-diagnostic-sanitized-unset .....   Passed    0.01 sec
+      Start 54: ssm-buffer-entry-layout-diagnostic-sanitized-0
+54/65 Test #54: ssm-buffer-entry-layout-diagnostic-sanitized-0 .........   Passed    0.01 sec
+      Start 55: ssm-buffer-entry-layout-diagnostic-sanitized-1
+55/65 Test #55: ssm-buffer-entry-layout-diagnostic-sanitized-1 .........   Passed    0.01 sec
+      Start 56: ssm-buffer-entry-layout-diagnostic-sanitized-invalid
+56/65 Test #56: ssm-buffer-entry-layout-diagnostic-sanitized-invalid ...   Passed    0.01 sec
+      Start 57: ssm-buffer-entry-layout-diagnostic-sanitized-empty
+57/65 Test #57: ssm-buffer-entry-layout-diagnostic-sanitized-empty .....   Passed    0.01 sec
+      Start 58: ssm-buffer-entry-grid-selected-sanitized-unset
+58/65 Test #58: ssm-buffer-entry-grid-selected-sanitized-unset .........   Passed    0.01 sec
+      Start 59: ssm-buffer-entry-grid-selected-sanitized-0
+59/65 Test #59: ssm-buffer-entry-grid-selected-sanitized-0 .............   Passed    0.01 sec
+      Start 60: ssm-buffer-entry-grid-selected-sanitized-1
+60/65 Test #60: ssm-buffer-entry-grid-selected-sanitized-1 .............   Passed    0.01 sec
+      Start 61: ssm-buffer-entry-grid-selected-sanitized-invalid
+61/65 Test #61: ssm-buffer-entry-grid-selected-sanitized-invalid .......   Passed    0.01 sec
+      Start 62: ssm-buffer-entry-grid-selected-sanitized-empty
+62/65 Test #62: ssm-buffer-entry-grid-selected-sanitized-empty .........   Passed    0.01 sec
+      Start 63: ssm-lds-layout-sanitized
+63/65 Test #63: ssm-lds-layout-sanitized ...............................   Passed    0.02 sec
+      Start 64: ssm-buffer-offset-sanitized
+64/65 Test #64: ssm-buffer-offset-sanitized ............................   Passed    0.01 sec
+      Start 65: ssm-buffer-build-eligibility
+65/65 Test #65: ssm-buffer-build-eligibility ...........................   Passed    0.01 sec
+
+100% tests passed out of 65
+
+Total Test time (real) =   0.45 sec

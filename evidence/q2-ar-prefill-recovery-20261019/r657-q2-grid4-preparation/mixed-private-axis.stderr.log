@@ -1,0 +1,4 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-grid4-probe.hip:13:2: error: "Do not combine the private grid permutation with another Q2 axis"
+   13 | #error "Do not combine the private grid permutation with another Q2 axis"
+      |  ^
+1 error generated when compiling for host.

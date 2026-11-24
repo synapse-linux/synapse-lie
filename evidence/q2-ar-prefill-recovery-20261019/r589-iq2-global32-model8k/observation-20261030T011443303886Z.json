@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1\", \"admission\": {\"at\": \"2026-10-30T01:13:53.359096+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 163579, \"supervisor_start_ticks\": 72393838}, \"progress\": [{\"event\": \"admitted\", \"label\": \"lie-iq2-global32-model8k-20261030-r589\", \"plan_sha256\": \"8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-16384\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-16384\", \"event\": \"case_complete\", \"index\": 1}], \"current_case\": \"control-warmup\", \"current_log_tail\": \"LIE_QWEN_ROW_STORAGE status=2 selected=0 reused=0 bytes=0 copy_ns=0 verify_ns=0 scratch_bytes=0 reader_status=0 close_status=0\\n\", \"release\": null, \"release_sha256\": null, \"strong_exists\": false, \"kfd\": [\"163741\"]}\n",
+  "stderr": "",
+  "metadata_only": true
+}

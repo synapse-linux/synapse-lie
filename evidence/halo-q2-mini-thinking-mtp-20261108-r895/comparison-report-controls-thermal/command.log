@@ -1,0 +1,9 @@
+test_actual_draft_geometry_and_unrelated_changes_refused (__main__.Comparison.test_actual_draft_geometry_and_unrelated_changes_refused) ... ok
+test_incomplete_collections_never_publish (__main__.Comparison.test_incomplete_collections_never_publish) ... ok
+test_missing_reordered_duplicate_false_verdict_or_invalid_time_refused (__main__.Comparison.test_missing_reordered_duplicate_false_verdict_or_invalid_time_refused) ... ok
+test_paired_native_outcomes_slower_rows_timeout_and_privacy (__main__.Comparison.test_paired_native_outcomes_slower_rows_timeout_and_privacy) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

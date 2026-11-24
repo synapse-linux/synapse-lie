@@ -52,6 +52,17 @@ lie_composition_status lie_composition_reasoning(
 lie_composition_status lie_composition_reasoning_marker(
   const lie_composition_description *, const lie_grammar_program *, bool,
   const char *marker, size_t marker_bytes, lie_grammar_composition **output);
+/* Plain answer: natural stop is eligible after the declared marker and the
+ * first non-ASCII-whitespace answer byte. All subsequent bytes remain legal. */
+lie_composition_status lie_composition_reasoning_text(
+  const lie_composition_description *, const char *marker, size_t marker_bytes,
+  lie_grammar_composition **output);
+/* After the reasoning marker, allow prose up to the first opening brace.
+ * The supplied object grammar owns the entire JSON object. Subsequent text
+ * is unconstrained. The natural stop becomes eligible only after the object. */
+lie_composition_status lie_composition_reasoning_object(
+  const lie_composition_description *, const lie_grammar_program *object,
+  const char *marker, size_t marker_bytes, lie_grammar_composition **output);
 /* base is the answer, or the caller's generic object grammar when plain=true.
  * Nonempty tools are required. The base's first256 classes must be literal
  * byte singletons. Repeated argument program identities are imported once;

@@ -1,0 +1,19 @@
+{
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_fixed6144ILi1EEEvPKvPKNS_11hip_formats10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00"
+    },
+    "parent": {
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00"
+    }
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.q8-fixed6144-component.v1",
+  "staged_sha256": {}
+}

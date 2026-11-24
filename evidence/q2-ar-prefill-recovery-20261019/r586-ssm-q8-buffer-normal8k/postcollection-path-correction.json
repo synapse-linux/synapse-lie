@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "initial_collection_exit_code": 1,
+  "reason": "External checker retained withdrawnR585path; actualR586workload/review0 and archive transfer0.",
+  "frozen_checker_changed": false,
+  "frozen_checker_sha256": "9f557057a0ebbc434f613a03c4531e9b85338e45af51d1e8487ffa169623885d",
+  "new_readonly_checker_sha256": "168f8b90a1281525fb305fb0b0b64e04281da91350da08b12f859929539057e1",
+  "only_base_scope_label_changed": true,
+  "actual_new_checker_exit_code": 0,
+  "new_GPU_work": false,
+  "original_error_retained": true,
+  "benchmark_and_frozen_review_unchanged": true
+}

@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "state": "PRIVATE_NATIVE_LOADER_HOST_AND_ISA_QUALIFIED_GPU_PENDING",
+  "hypothesis": "Read original scalar Q2/Q8 operands directly from the existing lossless weight panel without changing the dot/reduction body.",
+  "target": "gfx1151",
+  "language": {
+    "core": "C17",
+    "numeric": "C++20/HIP"
+  },
+  "real_shape": {
+    "experts": 512,
+    "active_slots": 10,
+    "model_rows": 1,
+    "stored_k": 768,
+    "logical_k": 640,
+    "m": 2560,
+    "input_Q8_block_stride": 32
+  },
+  "source_contract": {
+    "stored_weights": "Q2_K",
+    "activation": "Q8_1",
+    "weight_block_bytes": 84,
+    "original_blocks_per_row": 3,
+    "source_bytes": 330301440,
+    "fields": "Raw code words, affine scales and original half2 bits; no requantization"
+  },
+  "source_adaptation": {
+    "original_dot": "kernels/hip/quantized_dot.hpp::vec_dot_q2_K_q8_1",
+    "original_kernel": "kernels/hip/qwen_flash/moe_vector.hpp::Q2DownRowsKernel<10,4,false>",
+    "original_launcher": "kernels/hip/qwen_flash/moe_vector.hip::launch",
+    "candidate": "tools/qualification/q2-panel-native-decode-probe.hip",
+    "current_model_caller": "Experts -> lie_hip_qwen_moe_vector -> fixed Q2 down",
+    "private_entry_selected_by_model": false,
+    "upstream_ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a"
+  },
+  "CPU_tests": 4,
+  "CPU_address_checks_per_case": 70778880,
+  "CPU_loader_input_pairs_per_case": 737280,
+  "wrong_field_mutants_per_case": 3,
+  "refusals_per_entry_test": 48,
+  "launches_per_entry_test": 8,
+  "actual_arguments": 14,
+  "actual_C17_planner": true,
+  "host_dot_arithmetic_replaced_by_argument_recorder": true,
+  "normal_and_ASan_UBSan_LSan_passed": true,
+  "selected_parent_scalar_machine_body_exact": true,
+  "complete_original_image_bound_to_R558_measured_client": true,
+  "same_static_arithmetic_operations_including_both_VOPD_slots": true,
+  "resources": {
+    "control": {
+      "VGPR": 78,
+      "SGPR": 22,
+      "LDS": 0,
+      "scratch": 0,
+      "wave": 32,
+      "kernarg": 336,
+      "packets": 473
+    },
+    "candidate": {
+      "VGPR": 79,
+      "SGPR": 22,
+      "LDS": 0,
+      "scratch": 0,
+      "wave": 32,
+      "kernarg": 336,
+      "packets": 527
+    },
+    "selected_parent": {
+      "VGPR": 78,
+      "SGPR": 22,
+      "LDS": 0,
+      "scratch": 0,
+      "wave": 32,
+      "kernarg": 336,
+      "packets": 473
+    }
+  },
+  "generic_map_packets": 1742,
+  "compact_map_packets": 527,
+  "failed_attempts": [
+    "Host compiler rejected unchanged HIP pragma",
+    "Host fixture omitted original HC planner dependency",
+    "Initial ISA checker counted one VOPD operation slot instead of both"
+  ],
+  "CPU_limit_c": 98,
+  "CPU_peak_c": 93.875,
+  "GPU_visibility": "masked",
+  "max_jobs": 2,
+  "nice": 10,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "GPU_graph_qualified": false,
+  "GPU_runtime_timing_measured": false,
+  "bandwidth_measured": false,
+  "model_inference": false,
+  "numerical_accuracy_or_quality_change": false,
+  "model_memory_saving_bytes": 0,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "next": [
+    "Full GPU output/encoded FP64 and rejecting oracle qualification",
+    "Captured graph arguments, changed activations/routes/weights and retirement/failure checks",
+    "Matched complete native/panel consumer timings and loaded image proof",
+    "Other reached Q2 consumers before single-copy upload, lifetime and shared-plan admission"
+  ],
+  "receipts": {
+    "CPU-receipt.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/CPU-receipt.json",
+      "sha256": "50df5f6b49db9f0780b3d9f2bbaf3314bc85c0466f647ce824fbdc1c0b7b6af8"
+    },
+    "HIP-receipt.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/HIP-receipt.json",
+      "sha256": "58f2af6a4613d258f0d3eea323d236f8ff6a29e8a76616eba6ad9200f42a6d39"
+    },
+    "ISA-proof.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/ISA-proof.json",
+      "sha256": "46cccd7aee0b301d656c6638bb7b71b1a66b8b6e83c0025090dc11e4ffcd00bd"
+    },
+    "selected-parent-binding.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/selected-parent-binding.json",
+      "sha256": "8ddf8798a4918be894f1811133818ae7688101d20d859f8eb9fcdb9609ec3051"
+    },
+    "CPU-and-compiler-logs.raw.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/CPU-and-compiler-logs.raw.json",
+      "sha256": "003333aec9a3d0441392cc367ecd5020e8108872e2c567b8eeb595ce93d10fab"
+    },
+    "frozen-objects.json": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/frozen-objects.json",
+      "sha256": "fbcd93ede72e50887798cb4c3f88cf7ed3ddd7184edd5b2f36555cf7ab34a13f"
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/prepare-q2-panel-native-dot.py": "7bc2d1a71b894084bed3699e77f02815629712efaa905c875bf3e15bf2416b84",
+    "tools/qualification/q2-panel-native-load.h": "23e49f2062ec4d035aedfb44c834fb610a9e3a266342f9358c550185e6e5af58",
+    "tools/qualification/test-q2-panel-native-dot.cpp": "e537a2c5162ee75595cd92e71430aae863fce646a91cf8ef09bc7375add93541",
+    "tools/qualification/test-q2-panel-native-binding.cpp": "0d8ec36394da3c90d8d2f12e30e1c0717d1dcdf0173e13befc205d94249ce083",
+    "tools/qualification/q2-panel-native-decode-probe.h": "82a1d32984a1164736290e2eb65742b7a7156f77f581fe530e13ee5e658dd831",
+    "tools/qualification/q2-panel-native-decode-probe.hip": "44fd698e411df8e25ac1f1421204a248cd46daae15e83ac71701218ed89639fa",
+    "tools/qualification/q2_panel_native_decode/CMakeLists.txt": "1ddad2758d11a376d9897ca2944b964e2079ddb8871ec31bb4a7120f4ccafd6c",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "tools/qualification/q2-panel-native-map.h": "1d6eb00b1181b866818d8c063957a260d1194617199c8911e403e4395674cc4e",
+    "tools/qualification/test-q2-panel-native-map.c": "f088dcd47e0bdfe1e12ce206dad478f2ba32871e48b1382df29f7f71e89b1491",
+    "tools/qualification/q2_panel_native_layout/CMakeLists.txt": "47f7fc935597ca35c6a52113b8240865eed777c249308d2b04bcafc39008eb92",
+    "tools/qualification/q2-weight-panel-map.h": "cad262e2d6ee87fb2ec5ec25727d2c0d91e8277d4b95d35f4ebbfa242489f6cd",
+    "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+    "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+    "kernels/hip/qwen_flash/moe_vector.hpp": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+    "kernels/hip/qwen_flash/moe_vector.hip": "288859516962ce74003c5bcc08b1ac3b680893e94b97ce7cbd0ee3c420e7cc59",
+    "kernels/hip/qwen_flash/routed.hpp": "bea51b4f9c2b70c0288886b9b1cef5be6b306d6c702149fbd96cf27e890f1e54",
+    "src/models/qwen_q2_panel_owner.c": "ec04db35a4c1b6c3198c61232465c36359e235d4e9110944689626644f02e388",
+    "adapters/hip/qwen-q2-panel-model.inc": "78a03bc5b1ff4a696213d5210fbef59b75d1cd916f2be3bad1eb1eab3f5224b2",
+    "adapters/hip/qwen-q2-panel-executor.inc": "2ab9553443acd06562a26e4f705820c9df9122154bcb7fd956dc031456000d0c"
+  },
+  "future_grant": false
+}

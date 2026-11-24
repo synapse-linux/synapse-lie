@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Generated reader alignment postcondition had inconsistent indentation; AST gate refused it before compilation.",
+  "GPU_used": false,
+  "source_numeric_oracles_changed": false
+}

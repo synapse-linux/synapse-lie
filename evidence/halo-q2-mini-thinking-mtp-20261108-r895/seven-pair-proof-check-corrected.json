@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "original_19_task_setup_compared": true,
+  "continuation_source_artifacts_verified": true,
+  "whole_reader_and_transformed_remote_body_verified": true,
+  "corrected_initial_18_task_plan_selection": true,
+  "native_task_failed": false,
+  "new_model_request": false
+}

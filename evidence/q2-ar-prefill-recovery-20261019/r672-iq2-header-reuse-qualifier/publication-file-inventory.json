@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/CPU-CTest.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/CPU-CTest.log",
+      "sha256": "ce6cc29c4981e5c867852c579ca0e5031a9d3038cfcb38a359e957bb7abb992f",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-result.json",
+      "sha256": "0842a4d08df7bbd68dfbc0b2fa69a5fb1199a02a5c6409fc7f32edb962996e6c",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/command.log",
+      "sha256": "ae94b7df80069e24810d9948627cdd97924c70c74cfa9cfb309a6d57fffac0c8",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/plan.json",
+      "sha256": "16936c6c9eefda7c6caa1d0e78deef718795123dd0dbdfae2e17eec060c1de68",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/result.json",
+      "sha256": "7a84a6394d24e170ae7634412c19497466e9361c243eb98f16f466ea7f9aad1e",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-thermal/temperatures.jsonl",
+      "sha256": "eb48eb89651464d7ca6dd810f4189a0108f403a173616491cd7ac6bbb90c82c7",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build.log",
+      "sha256": "e32a40bfa475384c8e714fd1fec9eda75dae525b3e68aca3dfa97d74ab1a7737",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build.py",
+      "sha256": "fb0ec1ba91399f475aec9e89603b5c465b163ddeb2b5a98643b708d2e7d23967",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/commands.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/commands.json",
+      "sha256": "1e4642f303ff15debe6973e178fc7307ebf5d4efe89c0c5235f0c8f2672b5032",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/configure.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/configure.log",
+      "sha256": "081915f102a9c8c60ccad2badbd8221c07725a60467827404b044a093b6e1adb",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/legacy-source-contract.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/legacy-source-contract.json",
+      "sha256": "e037cd8c70e1877b0d2c6a02147ff599f4d3a8209a586fd6acac53cecdc655bb",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/masked-build-info.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/masked-build-info.log",
+      "sha256": "ddf0befcf2e9f102c6801f6b831e8ac28250e2ea60c08f7390b49e39d434f5f1",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-iq2-feature-wide-real-graph.hpp",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-iq2-feature-wide-real-graph.hpp",
+      "sha256": "adfff6b689e82a90629ab4e7a3254011b14ab6cdc77844329b50ffeede9847ab",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-iq2-real-route-gpu.hpp",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-iq2-real-route-gpu.hpp",
+      "sha256": "7fdbecf8c59bcfe18affc7870d86c9d013a217980b96a9c37097a3e8c44e88b4",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-review-iq2-feature-wide.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/parent-review-iq2-feature-wide.py",
+      "sha256": "47fcd71dc955d63cfe46d9118f97a313dab4d08920effceb343ed6dd44730fd1",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/command.log",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/command.log",
+      "sha256": "5a983216e52d086ba53f0d36601ce151b42a53afe6502c59f8b035847daedf97",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/plan.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/plan.json",
+      "sha256": "fff94061336650c88eea0291a27cbe5d3590e3104146703f571f38b42845db65",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/result.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/result.json",
+      "sha256": "9d6786591fbd9b31f0517c555b223483e9fc2b4b21d7ab3451dbda72e7dcafee",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/temperatures.jsonl",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publication-thermal/temperatures.jsonl",
+      "sha256": "6610e0b243efb32b25132605f25925ee8b39416eb002663db7a6d068d8822f90",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publish.py",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/publish.py",
+      "sha256": "37dba09c13979df8fb3845c2ac67b934575fb3479d8c063c6b47b1a9ee2fdcc5",
+      "lossless_wrapper": false
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/route-binding.json",
+      "publication_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/route-binding.json",
+      "sha256": "1cc59859d71f6e65872faf1d16461ae1c51a5d910743a5f79b1d4b03450a5748",
+      "lossless_wrapper": false
+    }
+  ],
+  "excluded_nontext_or_binary": [
+    "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/expected-carry.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/expected-parent.hsaco"
+  ],
+  "no_binary_artifacts_staged": true
+}

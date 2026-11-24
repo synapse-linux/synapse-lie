@@ -1,0 +1,72 @@
+{
+  "schema": "lie.shared-serving-sampling-policy.v1",
+  "date": "2026-11-12",
+  "CPU_qualification_passed": true,
+  "model_GPU_qualification": false,
+  "core_request_ABI": 14,
+  "generation_policy_ABI": 4,
+  "executor_ABI_unchanged": 6,
+  "generic_defaults": {
+    "temperature": 0,
+    "top_k": 0,
+    "top_p": 1
+  },
+  "numeric_defaults_auto_promoted": false,
+  "controls": [
+    "omitted versus explicit zero",
+    "Chat and Responses null handling",
+    "private copied mask",
+    "policy captured at admission",
+    "direct core/bench values unchanged",
+    "partial field inheritance",
+    "unknown mask rejection",
+    "nonfinite policy rejection",
+    "full HTTP configured defaults",
+    "HTTP lifetime/MTP/repetition regressions"
+  ],
+  "normal_CTests": 8,
+  "sanitized_CTests": 8,
+  "ASan": true,
+  "UBSan": true,
+  "LSan_enabled": true,
+  "remote_peak_CPU_mc": 63375,
+  "local_native_sanitized_core_checks": 3,
+  "local_peak_CPU_mc": 90500,
+  "CLI_boundary_cases": 19,
+  "preserved_failures": [
+    {
+      "name": "local CORE_ONLY target selection",
+      "exit_code": 2,
+      "cause": "test-chat target unavailable in CORE_ONLY configuration"
+    },
+    {
+      "name": "local sandbox sanitizer execution",
+      "exit_code": 8,
+      "cause": "LSan refuses ptrace; native rerun retained with LSan enabled and all three checks passed"
+    }
+  ],
+  "source_sha256": {
+    "include/lie/core.h": "68f8a3be741e4ef4ff8ea5ff9f92c033e471c30b68b8bc0af0b7c4abe1e0f378",
+    "include/lie/chat.h": "67ded6347eb7d701fa2bf26cd75040c2cfec6d3209ccff243fc27c8688af509a",
+    "src/chat.c": "7727abd0f6344db9cabca61f18efc8b173540e66ec7efa15a0a73f28204f978a",
+    "src/worker_http.c": "74b4f7f581f551dd6a95d79c2af6499c6f5acc4657156ebd9f2c596a51b3d8e1",
+    "src/core_control.c": "c8d4f2418d3c2d58689e4b94b93b8e7df1369aef9225a4609b2feba49b5a27ce",
+    "src/core_input.c": "dca357b0f08e323c007558ede3716c0d96a142487864117c2dd8ca0e7caee239",
+    "src/core_submit.c": "72ae93e6c469ae15a8aad63c5158b4af42418b1014ab58be012beb0d5e183f39",
+    "src/http/server_options.c": "d04ec2644264d43deafd8c16cab432c8e1560db5c956dd10729149cabdba9884",
+    "src/http/telemetry.c": "3c2c20ee2485d0572c7962d55611d136dc528c65f7a9ac0e1ed21b550e8f0cf0",
+    "src/config/cli.c": "2ced089af9f5f9cfba61f025b83a02e2500a7d76e6fb03c70dad6fc3cc8808bf",
+    "tests/test_core.c": "dea9329bc160a74c5edf49908c3add0974d2d679a334acbe1682ef2da0ea0018",
+    "tests/test_chat.c": "be89f2bf23a77950d558f8b6a48749e10ba85bca05c93cfc2a5f6fbf69e1865a",
+    "tests/test_openai_http.c": "b6c72aad91c00bc6aa3701b65f89d5f61fa582c7af7867eaad53bcc5e70852a1",
+    "CMakeLists.txt": "b0ac542359e0d2f8effb2d76541e673c7146dfc84e02555308671df2ad0fb15f"
+  },
+  "source_manifest_sha256": "3a33659b6e382d7a6130dde1dd13656f4b73000b5f3ad85d6e7c59ddf0f68768",
+  "CPU_plan_sha256": "7b965b43344dc92425490dad69416ca456cf4ef646054c864a4008ecd9100dc8",
+  "evidence_inventory_sha256": "bd7c435995b600772c1b34e2624881f25049393bd38c060c19f9771e1d7b8dda",
+  "evidence_hashes_verified": 14,
+  "GPU_used": false,
+  "model_accessed": false,
+  "benchmark_or_harness_modified": false,
+  "original_task_qualification_pending": true
+}

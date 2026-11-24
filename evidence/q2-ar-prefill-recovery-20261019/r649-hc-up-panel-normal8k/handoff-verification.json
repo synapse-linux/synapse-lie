@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "selected_artifacts_verified": true,
+  "previous_R627_artifacts_preserved": true,
+  "all169artifact_hashes_reverified": true,
+  "exact_canonical_frontiers": true,
+  "test_index_links_and_status_verified": true,
+  "frozen_source_fingerprints_unchanged": true,
+  "closure_bound": true,
+  "MTP_paused": true,
+  "goal_complete": false
+}

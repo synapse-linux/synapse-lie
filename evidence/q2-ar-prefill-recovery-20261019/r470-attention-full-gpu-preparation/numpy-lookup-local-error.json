@@ -1,0 +1,6 @@
+{
+  "actual_local_exit_code": 1,
+  "error": "NameError: json not imported in local result formatter",
+  "GPU_used": false,
+  "remote_stage": false
+}

@@ -1,0 +1,44 @@
+{
+  "label": "lie-q8-weight-hint-normal-build-20261108-r886",
+  "plan_sha256": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+  "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "release_sha256": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_tail": {
+    "at": "2026-11-08T00:38:06.383291+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-weight-hint-normal-build-20261108-r886",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/release.json",
+    "receipt_sha256": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc",
+    "strong_closure_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536"
+  },
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886",
+  "supervisor_pid": 1701601,
+  "supervisor_start_ticks": 149928071,
+  "owned_identities": [
+    {
+      "pid": 1701603,
+      "process_group": 1701603,
+      "start_ticks": 149928360
+    },
+    {
+      "pid": 1703152,
+      "process_group": 1703152,
+      "start_ticks": 149945366
+    }
+  ],
+  "original_operational_passed": true,
+  "live_process_absence_verified_by_this_CPU_function": false,
+  "future_grant": false,
+  "local_terminal_receipt_sha256": {
+    "plan.json": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+    "strong-closure.json": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+    "release.json": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc",
+    "admission.json": "a85ad653b91a30a03e271c1c0f757847407d5f17cd67a9e3c08ea5c8976befaf",
+    "independent-review.json": "3a000d75abe94100366e2f091754c0ea965932112dbdcedd0e82b7f1a657ce51"
+  },
+  "collection_verification_sha256": "645cee35978770f8271c55fb741d61add13f2cd5854b05f307155b1379fb648a"
+}

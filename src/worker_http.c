@@ -11,6 +11,7 @@ void lie_chat_core_request(const lie_chat_request *r, lie_core_request *input) {
                           0,
                           {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   input->chat.reasoning = r->reasoning;
+  input->reasoning_history_set = r->reasoning_history_set;
   input->images = r->image_count ? r->images : NULL;
   input->image_count = r->image_count;
   input->max_tokens = r->max_tokens;
@@ -25,8 +26,10 @@ void lie_chat_core_request(const lie_chat_request *r, lie_core_request *input) {
   for (size_t i = 0; i < r->stop_count; ++i)
     input->stop[i] = r->stop[i];
   /* Preserve default generation for legacy programmatic HTTP fixtures. */
-  if (r->generation.abi_version)
+  if (r->generation.abi_version) {
     input->generation = r->generation;
+    input->sampling_inherit = r->sampling_inherit;
+  }
 }
 int lie_worker_submit(lie_worker *w, lie_chat_request *r, lie_job **out) {
   if (!r)

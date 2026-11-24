@@ -1,0 +1,508 @@
+{
+  "schema": "synapse-lie.q2-compact-real-counts-method.v1",
+  "passed": true,
+  "plan_sha256": "eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273",
+  "frozen_scope": {
+    "MTP_optimization_paused": true,
+    "analysis_source_sha256": {
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/collect.py": "be44ab2e1fe10b1e98fbebc606e826042b3c9b562f67961cc9606b21ef701534",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/external-check.py": "b7a5ba34da87033e5f996f39f0ba0daeca561ba8427dc9cf8385c7e690c92d97",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/freeze-plan.py": "4bc0fb01329aae6c3130ef53b06a722c0569353c7a076fa192e1dbc8d47899df",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/initial-prepare-method.py": "77314d36751811e1ad9e1b328321277e64f0277c626d05203b31aebeddcaf659",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/initial-test-method.py": "80af96a133a9e37f4340ccf051f6d2b3575c6b75031a28c2c8e10ddbc02fac91",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/initial-window-runner.py": "62e9e184d443f7d47479c4b178b1c89122e6548c8ee21114f3e95fd568003e6d",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/prepare-method.py": "4dacd5237f332d82ac0ba2b718f6e0b1139699314f21b7d9fa83b35d2bfe01f0",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/test-method.py": "81013de7956a231d37041b19c2d42554381fd204b39a27240ba295ed29f7af47",
+      "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/window-runner.py": "779387761c3bf293b13878f1b96c926f770f81c9c13035c58c491dbafe5edd31"
+    },
+    "array_archive_uncompressed_bytes": 10702288044,
+    "authorization": "Standing direct .157 authorization with owner-waived five FDs and repetitive declarations; fresh boot/registry/KFD/model-stat/resource gates remain mandatory. No locks claimed, foreign cleanup, future reservation, model payload access or model inference.",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "build_proof_sha256": "1b93b8474f26e941cb1a1a19d7e48b2ed3072fc07db1abb91b9a854a34375bb3",
+    "case_seconds": {
+      "fixture": 900
+    },
+    "cases": [
+      "fixture"
+    ],
+    "comparison_contract": {
+      "cohort": "All48retained_real_counts;synthetic_Q2_operands;distinct_banks",
+      "complete_operators_per_pass": 48,
+      "conditioning_passes_per_arm": 2,
+      "discard_slow_samples": false,
+      "measured_pairs": 6,
+      "minimum_gain_threshold": null,
+      "predeclared_warmups": 2,
+      "rounds": 8,
+      "timing_passes_per_arm": 3,
+      "timing_scope": "Same-process complete eager48-operator passes plus stream synchronization wall time;copies/oracles/archive/graphs/code capture excluded"
+    },
+    "cpu_limit_mc": 100000,
+    "expected_image_sha256": {
+      "candidate": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+      "parent": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+    },
+    "fixed_environment": {},
+    "fixture_argv": [
+      "./fixture",
+      "--qualify",
+      "arrays.bin.gz"
+    ],
+    "future_grant": false,
+    "graph_symbols": {
+      "candidate": "_ZN3lie8qwen_hip6routed30RoutedQ2CompactCodeStageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "parent": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    },
+    "hypothesis": "R525 compact transport unchanged,over all48retained counts/maps and distinct synthetic encoded banks;original numerical objects/rounding retained. Full48operator balanced timing decides before any model admission.",
+    "installed_files": [],
+    "label": "lie-q2-compact-real-counts-20261028-r527",
+    "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "loaded_images": {
+      "candidate": {
+        "bytes": 107584,
+        "sha256": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76"
+      },
+      "parent": {
+        "bytes": 2173616,
+        "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+      }
+    },
+    "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "local_inputs": {
+      "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r527-q2-compact-real-counts-component/core-case.py",
+      "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r524-q2-compact-code-stage-preparation/expected-candidate.hsaco",
+      "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r524-q2-compact-code-stage-preparation/expected-parent.hsaco",
+      "fixture": "build/q2-compact-real-counts-r526/fixture/lie-q2-compact-real-counts-qualify",
+      "q2-array-oracle.py": "tools/qualification/q2-array-oracle.py",
+      "real-routes.json": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-ROUTE-ENVELOPE.json",
+      "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+      "review-q2-code-reuse.py": "tools/qualification/review-q2-code-reuse.py",
+      "review-q2-compact-real-counts.py": "tools/qualification/review-q2-compact-real-counts.py"
+    },
+    "method_checks_sha256": "21b75949ae72771b372db77d54a01616b59673dcba346e54cc41d8f1bf81a658",
+    "method_only_draft": false,
+    "min_disk_free_bytes": 68719476736,
+    "min_memory_available_kib": 67108864,
+    "model_assets": {
+      "qwen": {
+        "exists": true,
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "stat": {
+          "bytes": 147207127040,
+          "ctime_ns": 1790245042601989314,
+          "device": 52,
+          "inode": 3116203,
+          "mtime_ns": 1789830972390000000
+        }
+      }
+    },
+    "model_inference": false,
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "numerical_contract": {
+      "actual_arguments_per_function": 12,
+      "fixture_binary_sha256": "b39279a7dc326d877f14cb079eb7e29408aec48f7112d28e82db1cc738d78cf6",
+      "graph_edges": 95,
+      "graph_grids": [
+        [
+          20,
+          705,
+          1
+        ],
+        [
+          20,
+          639,
+          1
+        ],
+        [
+          20,
+          653,
+          1
+        ],
+        [
+          20,
+          619,
+          1
+        ],
+        [
+          20,
+          608,
+          1
+        ],
+        [
+          20,
+          613,
+          1
+        ],
+        [
+          20,
+          673,
+          1
+        ],
+        [
+          20,
+          660,
+          1
+        ],
+        [
+          20,
+          616,
+          1
+        ],
+        [
+          20,
+          651,
+          1
+        ],
+        [
+          20,
+          647,
+          1
+        ],
+        [
+          20,
+          634,
+          1
+        ],
+        [
+          20,
+          612,
+          1
+        ],
+        [
+          20,
+          584,
+          1
+        ],
+        [
+          20,
+          620,
+          1
+        ],
+        [
+          20,
+          656,
+          1
+        ],
+        [
+          20,
+          667,
+          1
+        ],
+        [
+          20,
+          627,
+          1
+        ],
+        [
+          20,
+          602,
+          1
+        ],
+        [
+          20,
+          597,
+          1
+        ],
+        [
+          20,
+          591,
+          1
+        ],
+        [
+          20,
+          574,
+          1
+        ],
+        [
+          20,
+          613,
+          1
+        ],
+        [
+          20,
+          670,
+          1
+        ],
+        [
+          20,
+          585,
+          1
+        ],
+        [
+          20,
+          636,
+          1
+        ],
+        [
+          20,
+          605,
+          1
+        ],
+        [
+          20,
+          578,
+          1
+        ],
+        [
+          20,
+          602,
+          1
+        ],
+        [
+          20,
+          563,
+          1
+        ],
+        [
+          20,
+          633,
+          1
+        ],
+        [
+          20,
+          651,
+          1
+        ],
+        [
+          20,
+          649,
+          1
+        ],
+        [
+          20,
+          612,
+          1
+        ],
+        [
+          20,
+          576,
+          1
+        ],
+        [
+          20,
+          551,
+          1
+        ],
+        [
+          20,
+          563,
+          1
+        ],
+        [
+          20,
+          535,
+          1
+        ],
+        [
+          20,
+          586,
+          1
+        ],
+        [
+          20,
+          580,
+          1
+        ],
+        [
+          20,
+          563,
+          1
+        ],
+        [
+          20,
+          583,
+          1
+        ],
+        [
+          20,
+          546,
+          1
+        ],
+        [
+          20,
+          552,
+          1
+        ],
+        [
+          20,
+          541,
+          1
+        ],
+        [
+          20,
+          527,
+          1
+        ],
+        [
+          20,
+          503,
+          1
+        ],
+        [
+          20,
+          505,
+          1
+        ]
+      ],
+      "graph_nodes": 96,
+      "images": {
+        "candidate": {
+          "bytes": 107584,
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2CompactCodeStageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "sha256": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+          "symbol": "_ZN3lie8qwen_hip6routed30RoutedQ2CompactCodeStageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+        },
+        "parent": {
+          "bytes": 2173616,
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+          "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+        }
+      },
+      "logical_k": 640,
+      "m": 2560,
+      "operator": "q2-compact-real-counts",
+      "physical_k": 768,
+      "real_route_source_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "target": "gfx1151",
+      "threads": 256,
+      "tile_rows": 48
+    },
+    "operation_contract": {
+      "BK": 2,
+      "BM": 128,
+      "BN": 48,
+      "FP64_witnesses": 1632,
+      "actual_graph_arguments": 1152,
+      "actual_graph_dependency_edges": 95,
+      "actual_graph_nodes": 96,
+      "changed_input_graph_replays": 3,
+      "complete_operators_per_pass": 48,
+      "conditioning_passes": 2,
+      "count_banks": 48,
+      "exact_references": 384,
+      "experts": 512,
+      "full_array_pairs": 51,
+      "full_zero_input_case": 50,
+      "invalid_refusals": 18,
+      "logical_k": 640,
+      "m": 2560,
+      "measured_pairs": 6,
+      "numerical_axis": "R525 compact raw-code LDS transport unchanged;retained48counts with synthetic operands",
+      "original_model_inference": false,
+      "physical_k": 768,
+      "predeclared_warmup_pairs": 2,
+      "slots": 20480,
+      "storage_type": 10,
+      "threads": 256,
+      "timing_pairs": 8,
+      "timing_passes_per_arm": 3,
+      "wave": 32
+    },
+    "operator_performance_planned": true,
+    "per_command_seconds": 900,
+    "performance_assessed": false,
+    "ports": [],
+    "predecessor": {
+      "actual_exit_code": 0,
+      "independent_retirement_verified": true,
+      "label": "lie-q2-compact-code-stage-20261028-r525",
+      "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
+      "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0",
+      "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
+      "workload_passed": true
+    },
+    "previous_registry_event": {
+      "at": "2026-10-28T14:40:23.171289+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-compact-code-stage-20261028-r525",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-compact-code-stage-20261028-r525/release.json",
+      "receipt_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0",
+      "strong_closure_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3"
+    },
+    "previous_registry_sha256": "6e79b7254cec187ae54ffa3a1ddbbff7c191a9ff08fc95b10ec7db44bd9f640f",
+    "prior_CPU_static_preparation_sha256": "6ca14b80f2c63d62159328029e28132cbdfab0bdd9085ca4386d3b21446f5c98",
+    "production_default_changed": false,
+    "quality_assessed": false,
+    "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "runner_source_sha256": "779387761c3bf293b13878f1b96c926f770f81c9c13035c58c491dbafe5edd31",
+    "runtime_min_memory_available_kib": 16777216,
+    "schema": "synapse-lie.q2-compact-real-counts.v1",
+    "source_commit": "c285f781d84618804048da5f5ca4fb666c186496",
+    "source_has_frozen_uncommitted_qualification_updates": true,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/routed.hpp": "c14d77800c79aa2ca351d710380685259b99f37962a1d90d62f5f3a48c488b8f",
+      "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+      "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+      "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+      "tools/qualification/generate-q2-compact-real-counts.py": "19b0554934e7a7612e6410eb43fc6ae7241ea55e4198730df79ff0150523d570",
+      "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+      "tools/qualification/iq2-real-route-fixture.h": "a2ebd1d085b02380a953476f491a82ab54985c3e233870826f453dd528999415",
+      "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "tools/qualification/q2-compact-code-stage-probe.h": "9daff3ed06659af4b855d01ecd2136e188d71a17b3c2db776e7383727bae6558",
+      "tools/qualification/q2-compact-real-counts-gpu.cpp": "1c53c030c16114d9650ecf20515d8f036c62df19a1dd62695580ad071f9ac932",
+      "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+      "tools/qualification/q2_compact_real_counts/CMakeLists.txt": "fad25e56865c6a767401d5a6668fce82135055acd0c0d4e79d06db733c7be206",
+      "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "tools/qualification/review-q2-code-reuse.py": "1bf8ae13a6cb7b8276132784e990c75b053792ccf863c300df0854b9445098d6",
+      "tools/qualification/review-q2-compact-real-counts.py": "3332556e75f68d802d1beac186dbe9fd75863dce3349822bbece8db09f5124c1",
+      "tools/qualification/test-q2-code-reuse-review.py": "e0acfc063a57904047f47479cefaabe15c1d9368b0f8b2384f1b9f9441768cc9",
+      "tools/qualification/test-q2-compact-real-counts-review.py": "0dfb0e00531f5a20f797dc34d7a9428fd3969570858c61377281931131848202",
+      "tools/qualification/test-q2-compact-real-counts.c": "98a31384d62de684dbec9d481f502bc24733f2d79e3d145a7a727f5317a6dc6f"
+    },
+    "staged_sha256": {
+      "core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+      "expected-candidate.hsaco": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+      "expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "fixture": "b39279a7dc326d877f14cb079eb7e29408aec48f7112d28e82db1cc738d78cf6",
+      "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "real-routes.json": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "review-q2-code-reuse.py": "1bf8ae13a6cb7b8276132784e990c75b053792ccf863c300df0854b9445098d6",
+      "review-q2-compact-real-counts.py": "3332556e75f68d802d1beac186dbe9fd75863dce3349822bbece8db09f5124c1"
+    },
+    "staged_sizes": {
+      "core-case.py": 1288,
+      "expected-candidate.hsaco": 107584,
+      "expected-parent.hsaco": 2173616,
+      "fixture": 3566784,
+      "q2-array-oracle.py": 2036,
+      "real-routes.json": 322617,
+      "review-attention-mask-union-run.py": 8144,
+      "review-q2-code-reuse.py": 13782,
+      "review-q2-compact-real-counts.py": 14741
+    },
+    "whole_seconds": 1800
+  },
+  "CPU_scope_archive_preflight_refusals": 61,
+  "fresh_state_refusals": 16,
+  "actual_result": "docs/development/validation/qwen-q2-compact-real-counts-component-2026-10-28.json",
+  "owned_helpers_preserved": true,
+  "fixture_nonzero_exit_preserved": true,
+  "initial_two_pattern_comparison_description_corrected_and_bound_before_freeze": true,
+  "numerical_objects_or_fixture_changed_in_policy_repair": false,
+  "scope_comparison_policy": {
+    "cohort": "All48retained_real_counts;synthetic_Q2_operands;distinct_banks",
+    "complete_operators_per_pass": 48,
+    "conditioning_passes_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds": 8,
+    "timing_passes_per_arm": 3,
+    "timing_scope": "Same-process complete eager48-operator passes plus stream synchronization wall time;copies/oracles/archive/graphs/code capture excluded"
+  }
+}

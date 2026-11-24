@@ -1,0 +1,69 @@
+{
+  "scope": "halo-q2-sqlite-nextn-reference-20261120-r1286",
+  "plan_sha256": "a7b7f1e48bb5fe335e1aaf49ac05fd4d379fd3826d7cc3cf7e77b24df84f4767",
+  "boot": "5304f1d2-9922-4478-b897-e460b8983e5e",
+  "cases": [
+    {
+      "name": "control-a",
+      "exit": 0,
+      "wall_seconds": 36.67651624999996
+    },
+    {
+      "name": "readback-a",
+      "exit": 0,
+      "wall_seconds": 27.535377046000008
+    },
+    {
+      "name": "readback-b",
+      "exit": 0,
+      "wall_seconds": 27.418900878999978
+    },
+    {
+      "name": "control-b",
+      "exit": 0,
+      "wall_seconds": 27.422181801000022
+    }
+  ],
+  "frozen_remote_review_passed": true,
+  "replayed_review_identical": true,
+  "hashes_verified": 68,
+  "all_four_logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+  "observed_stop_minus_use": -5.94886589050293,
+  "typed_residual_qualified": false,
+  "reason": "The exported suffix is an exact copy of the start of the output logits in both readbacks.",
+  "probes": {
+    "readback-a": {
+      "exported_sha256": "3a1ec94fcc3347151128271f61964967acf52f7383adc1405bde2795236f9d44",
+      "matches_logits_start_at_coordinate": 2560,
+      "logit_prefix_sha256": "eac1768d76b06dcb3c3e24c6f04a2ceebe87f50666be714a2fb807808d33f00b",
+      "exported_suffix_sha256": "eac1768d76b06dcb3c3e24c6f04a2ceebe87f50666be714a2fb807808d33f00b",
+      "identical_float_count": 7680,
+      "projected_margin_if_incorrectly_used_as_four_residuals": 1.283004842181981
+    },
+    "readback-b": {
+      "exported_sha256": "3a1ec94fcc3347151128271f61964967acf52f7383adc1405bde2795236f9d44",
+      "matches_logits_start_at_coordinate": 2560,
+      "logit_prefix_sha256": "eac1768d76b06dcb3c3e24c6f04a2ceebe87f50666be714a2fb807808d33f00b",
+      "exported_suffix_sha256": "eac1768d76b06dcb3c3e24c6f04a2ceebe87f50666be714a2fb807808d33f00b",
+      "identical_float_count": 7680,
+      "projected_margin_if_incorrectly_used_as_four_residuals": 1.283004842181981
+    }
+  },
+  "original_task_attempts_added": 0,
+  "external_exit": 0,
+  "strong_sha256": "6d82b7bebdf8c859cecbe01c53368b58e65e8e233b44a855ad20fc1beb1b447f",
+  "release_sha256": "f88d33e9148aebedc8bc7faac66727674ae1f4c7aab6c3eb96a8f87612e7333d",
+  "external_sha256": "5a126ea11343a3822f0d3133639b063fc2ddc0cac8cef8ea3138de0a894e0760",
+  "comfy_check": {
+    "utc": "2026-11-20T21:51:12.490395+00:00",
+    "units": {
+      "systemctl list-unit-files --no-pager --no-legend --all": [],
+      "systemctl list-units --no-pager --no-legend --all": [],
+      "systemctl --user list-unit-files --no-pager --no-legend --all": [],
+      "systemctl --user list-units --no-pager --no-legend --all": []
+    },
+    "comfy_pids": [],
+    "ports": "",
+    "kfd": []
+  }
+}

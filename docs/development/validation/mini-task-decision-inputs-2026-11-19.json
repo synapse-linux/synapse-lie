@@ -1,0 +1,355 @@
+{
+  "qualification": "CPU replay of retained input and sampler evidence",
+  "requests": 69,
+  "physical_input_ids": 385930,
+  "runs": [
+    {
+      "task": "configure-git-webserver",
+      "original_suite": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "original_plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "all_turns": 14,
+      "total_physical_tokens": 34932,
+      "total_bytes": 122958,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        14
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "reference_tokenizer_source": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "audit_sha256": "5fc4a8506ff3ecc3eabb594b9019698a85f4222ab0e7415e800ee6113f2c6d53",
+      "raw_original_content_exported": false,
+      "new_model_inference": false,
+      "row_evidence_sha256": "2dca05e03150345c572168861058a9ab01f6a1028ba08e27e050c1fdedba91ff"
+    },
+    {
+      "task": "mteb-retrieve",
+      "original_suite": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "original_plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "all_turns": 25,
+      "total_physical_tokens": 191139,
+      "total_bytes": 626030,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        25
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "reference_tokenizer_source": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "audit_sha256": "5fc4a8506ff3ecc3eabb594b9019698a85f4222ab0e7415e800ee6113f2c6d53",
+      "raw_original_content_exported": false,
+      "new_model_inference": false,
+      "row_evidence_sha256": "1a2ba223692acfe30d1e7b7ebe0dc2fdf00b58117c8547237060a4252e00b4be"
+    },
+    {
+      "task": "configure-git-webserver",
+      "original_suite": "halo-q2-mini-length8-full-20261114-r1094",
+      "original_plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "all_turns": 10,
+      "total_physical_tokens": 40822,
+      "total_bytes": 132733,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        10
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "reference_tokenizer_source": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "audit_sha256": "5fc4a8506ff3ecc3eabb594b9019698a85f4222ab0e7415e800ee6113f2c6d53",
+      "raw_original_content_exported": false,
+      "new_model_inference": false,
+      "row_evidence_sha256": "34a57f3a14b2b419a391b25104b0fa29c8c4a42a6ce8a53b8b204bbb6762c97d"
+    },
+    {
+      "task": "mteb-retrieve",
+      "original_suite": "halo-q2-mini-length8-full-20261114-r1094",
+      "original_plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "all_turns": 20,
+      "total_physical_tokens": 119037,
+      "total_bytes": 414626,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        20
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "reference_tokenizer_source": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "audit_sha256": "5fc4a8506ff3ecc3eabb594b9019698a85f4222ab0e7415e800ee6113f2c6d53",
+      "raw_original_content_exported": false,
+      "new_model_inference": false,
+      "row_evidence_sha256": "0cd2f66c7783759842e55d7a2d0a248fa7ab31984ee2b7f83a840719e672deda"
+    }
+  ],
+  "effective_inputs": {
+    "mteb": "Both lists, including both fifth-ranked titles and scores, reached each model input on turns 20 through 25 of the selected trial. The original template trims the final newline of this message.",
+    "git": "The SSH clone URL and the instruction about login reached every turn in both trials. The passing agent checked for the account. The failing agent assumed SSH access was already handled."
+  },
+  "dry": {
+    "positions": 22,
+    "profiles": [
+      {
+        "allowed_length": 8,
+        "multiplier": 1
+      },
+      {
+        "allowed_length": 11,
+        "multiplier": 5.359375
+      }
+    ],
+    "history": 64,
+    "candidates_with_deduction_at_inspected_positions": 0,
+    "spans": [
+      {
+        "task": "mteb-retrieve",
+        "profile": "failing",
+        "turn": 19,
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "span": "default-ranking",
+        "reasoning": false,
+        "witness_sha256": "96d31132916bced74fcd6d02015911fcdf9aed87f8336fa84257759ed35b4916",
+        "output_ids_sha256": "357f8649082ec6cd247f5ffe788b9099f935694036c50268e73220450f61c8f5",
+        "measured_positions": 2,
+        "first_output_position": 366,
+        "last_output_position": 367
+      },
+      {
+        "task": "mteb-retrieve",
+        "profile": "failing",
+        "turn": 19,
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "span": "role-ranking",
+        "reasoning": false,
+        "witness_sha256": "96d31132916bced74fcd6d02015911fcdf9aed87f8336fa84257759ed35b4916",
+        "output_ids_sha256": "357f8649082ec6cd247f5ffe788b9099f935694036c50268e73220450f61c8f5",
+        "measured_positions": 7,
+        "first_output_position": 395,
+        "last_output_position": 401
+      },
+      {
+        "task": "mteb-retrieve",
+        "profile": "failing",
+        "turn": 23,
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "span": "written-default",
+        "reasoning": false,
+        "witness_sha256": "bdafddf5f0b5e13528796e78efc58950e987fce1af857a65d2c8c9055a96f501",
+        "output_ids_sha256": "175c013a2d89a7ea8befd7990b9dc7c526590029894bf09adcbcce5466050cfb",
+        "measured_positions": 2,
+        "first_output_position": 1807,
+        "last_output_position": 1808
+      },
+      {
+        "task": "mteb-retrieve",
+        "profile": "passing",
+        "turn": 16,
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "span": "written-role",
+        "reasoning": false,
+        "witness_sha256": "a6a77ac320e854a0737b37b0eff5020443cf6048de95e8e994eb1c96bc7ae49f",
+        "output_ids_sha256": "227247079ec925618cab7ffd3aaefbc51bae7e5111c46872431df645831ed1a1",
+        "measured_positions": 7,
+        "first_output_position": 946,
+        "last_output_position": 952
+      },
+      {
+        "task": "configure-git-webserver",
+        "profile": "failing",
+        "turn": 1,
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "span": "interprets-login",
+        "reasoning": true,
+        "witness_sha256": "7d6e6e42556d502bab66847422766fe163f3da98a1d666720cedf4e3f10cb3dc",
+        "output_ids_sha256": "0b48fc174d771608e493573e53a578246a941ccb271cefb3de94632759acf5cf",
+        "measured_positions": 2,
+        "first_output_position": 283,
+        "last_output_position": 284
+      },
+      {
+        "task": "configure-git-webserver",
+        "profile": "passing",
+        "turn": 2,
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "span": "observes-account",
+        "reasoning": true,
+        "witness_sha256": "2b4fe52ddebc466d57a4392fd6f6a0360b1e6ffe8c5accb0b2db8f7cc2988e9e",
+        "output_ids_sha256": "70e722c2a5fa283ab7066cef1d8fdd160d9719c09f87dea23a21bdba244a80a4",
+        "measured_positions": 2,
+        "first_output_position": 47,
+        "last_output_position": 48
+      }
+    ],
+    "interpretation": "The measured policies give identical adjustments at these positions on the fixed histories. The original logits, draws and influence of earlier decisions are unknown.",
+    "independent_replay_sha256": "58657909c2cec30092a24a0252851465293c310d4a98594118d6da3682a56244",
+    "rows_sha256": "439c9f9ba4be403a2887014b304eb3727159cf2d34b6b50c8a69b675a3326289"
+  },
+  "mteb_archive": {
+    "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+    "retained_trials": 16,
+    "passed": 11,
+    "failed": 5,
+    "identical_failed_assertion": "All five failing trials wrote HumanEval in place of MTEB. The correct file existed in all five.",
+    "trials": [
+      {
+        "run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+        "trial": "mteb-retrieve__P6zn4Lj",
+        "reward": 1.0,
+        "receipt_sha256": "0f618a5786816e2ac466f3633c90733af6726988e60493820aef1db7bf6a261f",
+        "verifier_stdout_sha256": "adb9378a78b2cff201ae5aec466dde96a6d6dcf0fb92d4c422d83557be38c101",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "d550a314aa887b026e5e9950b0963573beb522ba0a0203e46a3b266c45020f38"
+      },
+      {
+        "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "trial": "mteb-retrieve__QCvamDM",
+        "reward": 0.0,
+        "receipt_sha256": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+        "verifier_stdout_sha256": "e26fa7fcdd5b6c7eb7541040b4c9de27485cdc56d984d01e8867f26a76c2e0ee",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227"
+      },
+      {
+        "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "trial": "mteb-retrieve__527P9GQ",
+        "reward": 0.0,
+        "receipt_sha256": "5ae7096b8d3892f5eddc59662073460bc974b53376c0b27313613fd8be94e4e0",
+        "verifier_stdout_sha256": "f1b8ac463a6c63ead76cb539768437912158223ed9c562b2c7bbf5a75dfda013",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b"
+      },
+      {
+        "run": "halo-q2-mini-high-thinking-rocm10-20261110-r912",
+        "trial": "mteb-retrieve__pGPxa43",
+        "reward": 1.0,
+        "receipt_sha256": "2ee13180533894e20379f20d97edc43406072e9575e9defd804987c48caa25b9",
+        "verifier_stdout_sha256": "ece89c4ba00dae64be215646b3337894e15ea7243c45a62ce5f7c3115e3643e3",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "974241ed38e3c4389966f67fc5e4c5e40636a5398b4139ae5bfec8c1e652e84d"
+      },
+      {
+        "run": "halo-q2-mini-length8-full-20261114-r1094",
+        "trial": "mteb-retrieve__YyoFb7G",
+        "reward": 1.0,
+        "receipt_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+        "verifier_stdout_sha256": "c53dbd26b4199c455c761885cb29269de2eb176e7384ba5de0db36633add7a49",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7"
+      },
+      {
+        "run": "halo-q2-mini-low-thinking-rocm10-20261110-r910",
+        "trial": "mteb-retrieve__p4H4vGm",
+        "reward": 0.0,
+        "receipt_sha256": "189d872606e93d2a680e6f761ff71f549c0fa028133b9777ea541834613651f5",
+        "verifier_stdout_sha256": "c779bb89e09da803cf272a8f2647fb3f9bfaff627d7292f193e34fcbdaa31b6e",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "c6f01b2fecbd96e7fe2a4cc05ec84f920a4b507ee464d6ad5ec8a7855033ebde"
+      },
+      {
+        "run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+        "trial": "mteb-retrieve__v9kfkbK",
+        "reward": 1.0,
+        "receipt_sha256": "e21a66b118ccdecd25b7c8558c446db54aad7891df556c285f455c6a0d69ea4b",
+        "verifier_stdout_sha256": "62f7b085f29a350549c8987d3a30d59a351d0a507ff409d1b3c157f0f13ba8c4",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "bda893eeb6207612d716b414f3cf7469358457a1d7e23670f77f895d227d4164"
+      },
+      {
+        "run": "halo-q2-mini-medium-thinking-rocm10-20261110-r911",
+        "trial": "mteb-retrieve__kLDBTy7",
+        "reward": 1.0,
+        "receipt_sha256": "2df52a44746137e9fd6c2524e354e8ff553e9466b45d4c9bc181e17428c22f65",
+        "verifier_stdout_sha256": "e8d1891f4ccba472d496cf5434ae826151ade4e7c115e5cc6e54ec8c1d4bcdea",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "7aaa01ec5497e2f568f155cd34b34a6e804f794294db81a1a21107300988a29d"
+      },
+      {
+        "run": "halo-q2-mini-native-rope-20261112-r959",
+        "trial": "mteb-retrieve__m9wWnVq",
+        "reward": 1.0,
+        "receipt_sha256": "aa00b5ff6483d1b0b1885e30efca1ae758e6cb99e15c5efa4a065ddb289db852",
+        "verifier_stdout_sha256": "f59272cc6dcf2b0b58dafc80dd541668cf2e33eff4b5083de049410eb9379b4c",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "4f19ec46fcca84b8077d569f7656a099a03f8946c188d3796f4cfaed7cdf5790"
+      },
+      {
+        "run": "halo-q2-mini-nothink-mtp-20261106-r792",
+        "trial": "mteb-retrieve__ikXbY4M",
+        "reward": 1.0,
+        "receipt_sha256": "7bf699d9a3a8b9503b0bee323da330b8ea37b72c6156406f584fcea69679d4d9",
+        "verifier_stdout_sha256": "306d7c865fa84cf05dfaf8eba848c707b9c614719fbf74d91e1bd299db6d8898",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb"
+      },
+      {
+        "run": "halo-q2-mini-nothink-mtp-20261107-r848",
+        "trial": "mteb-retrieve__PdQwTTW",
+        "reward": 0.0,
+        "receipt_sha256": "23989527db6632aa10582e49d5f4ca8ba4ddf09e41ead7d54f923e17ec39c9fa",
+        "verifier_stdout_sha256": "abe85f269b90c25d6dc82823b7f42c857508f1bb75de87b7daae1f8e74b459f8",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44"
+      },
+      {
+        "run": "halo-q2-mini-nothink-mtp-20261107-r867",
+        "trial": "mteb-retrieve__rQwU2xc",
+        "reward": 1.0,
+        "receipt_sha256": "693dd86e4b3afc535cb700ecbbd62e7ec65f584e8935a2b3b13bf00cf10d397f",
+        "verifier_stdout_sha256": "77be9cd61026dc0643288103dc95fcffc20df936fcc3e2072b5050fe9b14bc84",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "94bfbfdfeb4ed3e5c6a893ceda3212cf7d1832ca260c82ee71b8fc8ed0412193"
+      },
+      {
+        "run": "halo-q2-mini-nothink-mtp-20261107-r871",
+        "trial": "mteb-retrieve__eg6mtp6",
+        "reward": 1.0,
+        "receipt_sha256": "d691642ccd1ef8341ad856fe71e1206323663f7771dd9fcb3377aecbc971f2e0",
+        "verifier_stdout_sha256": "2711b5f27b727291243d766cec8e5e4f1b0ee6a9253cec6362462f12605432df",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "ac884f2bcf9a5191199e48aad0b936dbe7fee47d604b5554db64fb76db7fc62d"
+      },
+      {
+        "run": "halo-q2-mini-nothink-mtp-20261108-r893",
+        "trial": "mteb-retrieve__BhjXXtG",
+        "reward": 1.0,
+        "receipt_sha256": "079ca643f677da7198efc1f043f9d584c1b2566c7ce15fe5b230cf3713cf8f9c",
+        "verifier_stdout_sha256": "3827dfd9237fd011efedbb12159dec15f95dba0bc1403860e607579e75d8f40d",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "ad4e3e36792585f93b144d4f737de6a5952826f8c70bd06149c7779c7116534d"
+      },
+      {
+        "run": "halo-q2-mini-thinking-mtp-20261108-r895",
+        "trial": "mteb-retrieve__TmtqBFT",
+        "reward": 1.0,
+        "receipt_sha256": "4de732c430803d0ede3fef0a1a789e446472df9fe45adda19127daa8512244d0",
+        "verifier_stdout_sha256": "9248f56f2834fbd048f2c7a88d077e00d5c4d74a99ad4db568f380f3be01980c",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa"
+      },
+      {
+        "run": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+        "trial": "mteb-retrieve__WA8kniX",
+        "reward": 0.0,
+        "receipt_sha256": "56d58281afd7413f28a8f484b4ac70c3956f0536e0826ffdcc6c74764f15f2a8",
+        "verifier_stdout_sha256": "8f21ead3f6e967ccf7df949be629e48b3dbdd50ef1e3b83a1b1389e731a7ed47",
+        "verifier_script_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b",
+        "strong_sha256": "060d2238c52fb8fe6301d42bc0191da080aeeb66111b382a5acdf39d97d09fd3"
+      }
+    ]
+  },
+  "new_model_runs": 0
+}

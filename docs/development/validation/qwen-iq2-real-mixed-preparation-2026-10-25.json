@@ -1,0 +1,128 @@
+{
+  "schema": "synapse-lie.iq2-real-mixed-component-preparation.v1",
+  "status": "preparation_followed_by_R349_GPU_and_remote_review_pass_local_collection_pending",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "CPU_checks": {
+    "passed": true,
+    "GPU_used": false,
+    "CPU_CTests": 3,
+    "ASan_UBSan_LSan": true,
+    "actual_maps": 48,
+    "gather_modes": 2,
+    "synthetic_top10_token_slots_valid": true,
+    "source_sha256": {
+      "include/lie/qwen_route.h": "6a058eb2d1add49dc3a5c38bf9e45a38ac099d13650a1750db54effa8a7bce68",
+      "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+      "tools/qualification/iq2-real-route-fixture.h": "a2ebd1d085b02380a953476f491a82ab54985c3e233870826f453dd528999415",
+      "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+      "tools/qualification/test-iq2-real-route-fixture.c": "96ef7c8480af9d5872f954b4b8fa5779cce6f46dab7fa3a873f870a9e4fb7315",
+      "tools/qualification/iq2_real_route_host/CMakeLists.txt": "502840a4678c14ae698e3c8280dd87c132a0f008c0d6484b513c37c58c70dbb2",
+      "tools/qualification/review-iq2-real-route.py": "333596a6ba0de637aed256ba8b96d50a93970bd3bfe5a1741507131bc19dc3cb",
+      "tools/qualification/test-iq2-real-route-review.py": "2c1d414e4685787ae9e5bc069317f86e7cb8fea2838c9241859e5b2f5a1273b0"
+    }
+  },
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "binary": {
+      "path": "build/iq2-real-mixed-paired-r348/lie-iq2-paired-wave-qualify",
+      "sha256": "64ad68cd0c05c30d1a8ee7dd08a96f1afcd2fdb98f282ad234e6330af3799e4a"
+    },
+    "all_original_numerical_objects_unchanged": true,
+    "numerical_objects_sha256": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-paired-wave-r341/parent-routed.hip.o": "de1822d88e64053cb3611b08f1dc994c9116d9c16cc59754a4a9e03f8ec4071c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-paired-wave-r341/parent-iq2_direct_commit.hip.o": "3d4ae0a0b4a4f68c3168b9dc524c56cde46bee30c120a5b13d500613fdbb7688",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-paired-wave-r341/paired64.o": "d719568c8fc12d89a13b4c2d148542d6e795c2c2f97c56953a018f07eec82cfb"
+    },
+    "source_sha256": {
+      "tools/qualification/iq2-real-route-gpu.hpp": "8ec7c579a8b10a7aa8c3fd7b0780d2d28c660d16ff14497fcb68eb8005321d9b",
+      "tools/qualification/iq2-halfwave-gpu.cpp": "d1130a743749ae9422ddb833df79845dfe77f250f0c8d8c5332d88e65e3fe581",
+      "tools/qualification/iq2_live_epilogue/CMakeLists.txt": "5142ea5090192d8b3b1b7e08b9fc35a740e1804c11b7719d12dc51f299847962",
+      "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+      "tools/qualification/iq2-real-route-fixture.h": "a2ebd1d085b02380a953476f491a82ab54985c3e233870826f453dd528999415",
+      "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+      "tools/qualification/review-iq2-real-route.py": "333596a6ba0de637aed256ba8b96d50a93970bd3bfe5a1741507131bc19dc3cb",
+      "tools/qualification/test-iq2-real-route-review.py": "2c1d414e4685787ae9e5bc069317f86e7cb8fea2838c9241859e5b2f5a1273b0",
+      "tools/qualification/iq2_real_route_host/CMakeLists.txt": "502840a4678c14ae698e3c8280dd87c132a0f008c0d6484b513c37c58c70dbb2",
+      "tools/qualification/test-iq2-real-route-fixture.c": "96ef7c8480af9d5872f954b4b8fa5779cce6f46dab7fa3a873f870a9e4fb7315"
+    },
+    "data_header_sha256": "649c996ab9b939fe67c4265da745a9af58643711a5c81749d1ce49a736a262bb",
+    "data_source_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+    "CPU_checks_sha256": "7fcdd416710598a751ff7056947019979f19d1cf3902cf1a6df4508ab755d6fa",
+    "whole_image_binding_pending": false,
+    "initial_build_receipt_sha256": "b99e2656a9b188e7bbc3b952fe4d1af2d9a836e05a8b2a929a61b6e6e91beb75",
+    "CPU_final_tests": 3,
+    "pre_admission_CPU_reader_extension": "Initial2C17 tests extended with the independent metadata/profile reader test; numerical objects and private executable unchanged."
+  },
+  "whole_image_audit": {
+    "passed": true,
+    "GPU_used": false,
+    "binary": {
+      "path": "build/iq2-real-mixed-paired-r348/lie-iq2-paired-wave-qualify",
+      "sha256": "64ad68cd0c05c30d1a8ee7dd08a96f1afcd2fdb98f282ad234e6330af3799e4a"
+    },
+    "all_three_complete_numerical_images_exact": true,
+    "all_native_and_candidate_bodies_unchanged": true,
+    "normal_product_unchanged": true,
+    "roles": {
+      "parent": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r348-iq2-real-route-component-preparation/expected-parent.hsaco",
+        "sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+        "symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917"
+      },
+      "candidate": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r348-iq2-real-route-component-preparation/expected-candidate.hsaco",
+        "sha256": "4ee4a6a45b15f770f39d12b99c0e28a15be1a13e146a3e3509253bd610a361f1",
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedIq2PairedWaveKernelILi64EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+        "function_sha256": "0348a5f4446479b1542bc862784d396c4dec5cf8ef934c1ff5f10112abae0580"
+      },
+      "carry": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r348-iq2-real-route-component-preparation/expected-carry.hsaco",
+        "sha256": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+        "symbol": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "5dcc65f4f7e790211211a620490c0bc51f0fb2199aace7ff139f2c3f09d084ca"
+      }
+    },
+    "build_receipt_sha256": "ff803cc902d74116a69dc420ac74d484f86815d76391b1ad6b48fc13de230f81",
+    "initial_complete_image_audit_sha256": "dda0e7fb53d6d3ce63de7d2ec9a5b6b9ab6f50a3487aada42ea37d3c6b768601",
+    "only_extension_since_initial_audit": "Final CPU reader coverage and receipt; same executable and three numerical objects."
+  },
+  "legacy_default_source_proof": {
+    "passed": true,
+    "old_default_main_and_helpers_byte_identical": true,
+    "comparison_parent_commit": "28656ec4b62cd3be5c519c7ed4c2532feaf0212c",
+    "old_sha256": "e567f5648e32a013f1b8be0c17cde1c8c2c2b4f6f7aacc283c88f86462f473fe",
+    "new_sha256": "d1130a743749ae9422ddb833df79845dfe77f250f0c8d8c5332d88e65e3fe581"
+  },
+  "scope": "Retained48real C17 count/map shapes and wide128-before-tail64 order; explicitly synthetic weights/activations/gather. One paired-wave axis; unchanged original numerical objects.",
+  "planned_resources": {
+    "synthetic_distinct_weight_banks": 48,
+    "encoded_weight_bytes": 20761807872,
+    "GPU_output_banks": 96,
+    "output_bytes": 5036372736,
+    "host_reference_banks": 48,
+    "local_GPU_masked": true
+  },
+  "planned_GPU_checks": {
+    "base_complete_array_pairs": 48,
+    "changed_graph_complete_array_pairs": 3,
+    "exact_timed_references": 384,
+    "encoded_FP64_witnesses": 1632,
+    "mixed_graph_nodes": 192,
+    "unprofiled_pairs": 8,
+    "declared_warm_pairs": 2,
+    "measured_pairs": 6,
+    "profiled_passes": 2,
+    "complete_images": 3
+  },
+  "qualification_limits": "No original-model data/throughput/quality or real gather-locality claim; native already skips dead WMMA tiles. Product/default stays unchanged until independent GPU and model gates.",
+  "next": "Freeze bounded R349 native/paired component plus separate attribution trace after fresh live .157 gates. Broader P01/P02/P05 and current active-cache qualification remain open.",
+  "successor_progress": "qwen-iq2-real-mixed-paired-progress-2026-10-25.json",
+  "qualification_follow_up": "R349qualified negatively, all60hashes/full archive/exact local replay/external release pass; see qwen-iq2-real-mixed-paired-2026-10-25.json. Original CPU preparation and GPU-source identities remain unchanged."
+}

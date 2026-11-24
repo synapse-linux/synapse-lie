@@ -1,0 +1,198 @@
+{
+  "schema": "synapse-lie.original-mini-observed-repetition-breaker.v1",
+  "date": "2026-11-13",
+  "classification": "RETIRED-OUTPUT-AND-RECORDED-HISTORY-POLICY-ANALYSIS-NOT-A-GENERATION-FIX",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "original_task": "build-cython-ext",
+  "observed_at": "2026-11-13T06:52:30.214254+00:00",
+  "completed_original_tasks": 14,
+  "original_task_verdict_pending": true,
+  "observation_actual_exit_code": 0,
+  "retired_metadata_and_physical_read_actual_exit_code": 0,
+  "token_loop_policy": {
+    "mode": "report",
+    "max_period": 256,
+    "min_repetitions": 4,
+    "min_tokens": 128
+  },
+  "token_loop_counter_deltas": {
+    "observed_tokens": 59079,
+    "detected_jobs": 1,
+    "episodes": 1,
+    "stopped_jobs": 0,
+    "reasoning_episodes": 0,
+    "answer_episodes": 1
+  },
+  "last_episode": {
+    "mode": "report",
+    "phase": "answer",
+    "start_offset": 1371,
+    "detected_at": 1499,
+    "end_offset": 9509,
+    "period_tokens": 1,
+    "repetitions": 8138,
+    "active_suffix": true,
+    "job_retired": true,
+    "live_active_suffix": false,
+    "stopped": false,
+    "observed_repeated_span_tokens": 8138,
+    "threshold_detection_span_tokens": 128,
+    "retired_call_ordinal_within_task": 62
+  },
+  "retired_output": {
+    "witness_sha256": "1eb6d7278b65ec2d1090f7faa625914b396d604594a557908b116a5b2be66ba3",
+    "output_sha256": "02055dc119ad4e7318054eefef162a83e52c209f370949db80120b2e45b49547",
+    "output_tokens": 9509,
+    "reasoning_tokens": 1139,
+    "prompt_tokens": 56904,
+    "cached_tokens": 16384,
+    "live_cached_tokens": 0,
+    "output_token_limit": 205240,
+    "reasoning_token_limit": 0,
+    "forced_reasoning_tokens": 0,
+    "terminal_token_present": true,
+    "terminal_equals_repeated_token": false,
+    "native_turn_ordinal": 62,
+    "native_parser_rejected": true,
+    "native_tool_calls": 0,
+    "canonical_answer_sha256": "1615f2c7de1babcd2e3766d1b5d7e9cc7207f6e93956aab4652fec80831728d5",
+    "canonical_answer_matches_native_message": true,
+    "exact_repeated_suffix_tokens": 8138,
+    "run_start_offset": 1371
+  },
+  "finish_name": "LIE_FINISH_STOP",
+  "output_limit_reached": false,
+  "repeated_piece_categories": {
+    "decoded_bytes": 2,
+    "decoded_characters": 2,
+    "all_ascii": true,
+    "all_whitespace": false,
+    "only_linebreaks": false,
+    "unicode_categories": [
+      "Po"
+    ],
+    "contains_default_breaker": {
+      "newline": false,
+      "colon": false,
+      "quotation_mark": true,
+      "asterisk": false
+    },
+    "piece_sha256": "1ad070bb285bc0fd762522584ce502efa24749d6734857332a928804c2907aab"
+  },
+  "original_C17_DRY_reference": {
+    "configured_DRY_defaults": {
+      "allowed_length": 2,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ]
+    },
+    "matched_single_token_default_breaker_records": 1,
+    "original_saved_default_records_sha256": "0c29586c0e38eea8a618ec58db2fd6215bdc9a830e6237be368f0990a6a48112",
+    "original_reference_library_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "qualified_reference_reader_sha256": "b6e7f2c3d494d1876eaafd40515af6b4279001cccdfd265205f3cd40a11b87a9",
+    "rows": [
+      {
+        "physical_prefix_end_offset": 1374,
+        "history_count": 64,
+        "reference_C17_default_adjusted_bits_identical": true,
+        "default_DRY_penalty_zero": true,
+        "no_breaker_reference_C17_bits_identical": true,
+        "no_breaker_DRY_penalty_positive": true
+      },
+      {
+        "physical_prefix_end_offset": 1499,
+        "history_count": 64,
+        "reference_C17_default_adjusted_bits_identical": true,
+        "default_DRY_penalty_zero": true,
+        "no_breaker_reference_C17_bits_identical": true,
+        "no_breaker_DRY_penalty_positive": true
+      },
+      {
+        "physical_prefix_end_offset": 2048,
+        "history_count": 64,
+        "reference_C17_default_adjusted_bits_identical": true,
+        "default_DRY_penalty_zero": true,
+        "no_breaker_reference_C17_bits_identical": true,
+        "no_breaker_DRY_penalty_positive": true
+      },
+      {
+        "physical_prefix_end_offset": 9509,
+        "history_count": 64,
+        "reference_C17_default_adjusted_bits_identical": true,
+        "default_DRY_penalty_zero": true,
+        "no_breaker_reference_C17_bits_identical": true,
+        "no_breaker_DRY_penalty_positive": true
+      }
+    ]
+  },
+  "actual_recorded_token_and_history_used": true,
+  "synthetic_scalar_logit_used": true,
+  "actual_model_logits_or_RNG_captured": false,
+  "physical_decode_thermal": {
+    "actual_exit_code": 0,
+    "elapsed_s": 2.3010838381014764,
+    "peak_C": 91.375,
+    "CPU_limit_C": 98
+  },
+  "observed_history_reference_thermal": {
+    "actual_exit_code": 0,
+    "elapsed_s": 1.226046219933778,
+    "peak_C": 92.0,
+    "CPU_limit_C": 98
+  },
+  "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "canonical_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "current_source_matches_saved_R924": {
+    "src/dry.c": true,
+    "src/penalties.c": true,
+    "include/lie/core.h": true,
+    "src/token_loop.c": true,
+    "include/lie/token_loop.h": true,
+    "src/http/token_loop_wire.c": true
+  },
+  "source_sha256": {
+    "evidence/mini-r959-cython-loop-observation-20261113-r992/read-loop-counts.py": "a245d96faad873c73f1d95460779e5fcee39506979047b45ed938ec07aa16715",
+    "evidence/mini-r959-cython-loop-observation-20261113-r992/read-retired-metadata.py": "4289268cae2569630df9f71a7af0402190666d4f4f5a5f18f536beeba0bd6df6",
+    "evidence/mini-r959-cython-loop-observation-20261113-r992/read-retired-physical.py": "1ee031f8858634cb868be3903407d67dad1705f3700ff8001e83f64b72059e52",
+    "evidence/mini-r959-cython-loop-observation-20261113-r992/replay-observed-history.py": "c13cff047908955cfae6dd7874e3eebfcd2bc5e292bf67185b4f955eb3e02332",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd",
+    "include/lie/core.h": "68f8a3be741e4ef4ff8ea5ff9f92c033e471c30b68b8bc0af0b7c4abe1e0f378",
+    "src/token_loop.c": "28ecd9d70c4385b4381bd2508b327acdf9af0d0d3089e5fd8e216932f019c7ef",
+    "include/lie/token_loop.h": "5e161da1b3b2c9f66f2504ad27935b7b7c7a2feb24461456b41e64c91cf8ea81",
+    "src/http/token_loop_wire.c": "9daccb3fa3cbefc88e3694cb4224a6894698d272685a4852fa1f80b601b3af93"
+  },
+  "closed_observation_sha256": "da180735a1b9587da852ae986d6ae409ba6931d11124701a96f4ee402249dbba",
+  "closed_physical_result_sha256": "743182316adc65538261659a255aba45709f61efedeabd1d919232fa67b7bae6",
+  "history_reference_result_sha256": "e2d2bb709af91da098d05732bef4a1fe8ddc7ff14f122e8bd7119c8747965747",
+  "physical_decode_thermal_result_sha256": "a680c6ac31ff6c4dd62120e2f3f2a38b517d0db12d9d1bd9bf1116bb52ba8902",
+  "history_reference_thermal_result_sha256": "0acd0ae482853e0b0d98fd94cceada386e899e17b5ebcb63e162bbf03844caca",
+  "physical_to_native_mutation_evidence": false,
+  "new_model_forward": false,
+  "new_GPU_work": false,
+  "production_source_changed": false,
+  "original_task_or_harness_changed": false,
+  "active_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "sampling_policy_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "The episode belongs to one retired response in the still-active fifteenth original task; this is not the final task result or final full-suite inventory.",
+    "The report-mode detector does not terminate generation. Its active_suffix remains historical after retirement; live_active_suffix is false.",
+    "Canonical C17 decoding matches the native parser input for this turn. A nonempty malformed final exists before HTTP/native parsing; no tool command was executed for that rejected turn.",
+    "The repeated punctuation token contains a default quote separator and is a single-token breaker. Both the original DRY algorithm and C17 leave its scalar score unchanged under the configured policy.",
+    "The alternative without breakers is only an offline scalar-logit control. It is not an executed generation, policy promotion or proof that changing breakers repairs the model output.",
+    "Actual target/draft logits, runtime DRY history and RNG for this retired response were not captured; model/numerical causes remain open. The separate prepared independent-state capture is still required after the suite releases.",
+    "Earlier zero exact command/feedback cycles cover only the first fourteen completed tasks; they do not exclude this within-response token repetition in task fifteen.",
+    "Raw token IDs, generated text, command content and logical job/request identities remain private. No original task is retried or rescored; seven issue IDs remain open."
+  ]
+}

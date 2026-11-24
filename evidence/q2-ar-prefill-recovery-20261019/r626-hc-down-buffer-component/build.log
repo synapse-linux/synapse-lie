@@ -1,0 +1,16 @@
+[1/16] Building CXX object CMakeFiles/lie-hc-down-buffer-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[2/16] Building C object CMakeFiles/lie-hc-down-buffer-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[3/16] Building C object CMakeFiles/lie-hc-down-buffer-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_state.c.o
+[4/16] Building C object CMakeFiles/lie-hc-down-buffer-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[5/16] Building C object CMakeFiles/hc-down-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-buffer-graph.c.o
+[6/16] Building C object CMakeFiles/hc-down-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[7/16] Building C object CMakeFiles/hc-down-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_state.c.o
+[8/16] Building C object CMakeFiles/hc-down-buffer-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[9/16] Building C object CMakeFiles/hc-down-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-buffer-graph.c.o
+[10/16] Building C object CMakeFiles/hc-down-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[11/16] Building C object CMakeFiles/hc-down-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_state.c.o
+[12/16] Building C object CMakeFiles/hc-down-buffer-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[13/16] Linking C executable hc-down-buffer-graph-normal
+[14/16] Linking C executable hc-down-buffer-graph-sanitized
+[15/16] Building HIP object CMakeFiles/lie-hc-down-buffer-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-buffer-gpu.cpp.o
+[16/16] Linking HIP executable lie-hc-down-buffer-qualify

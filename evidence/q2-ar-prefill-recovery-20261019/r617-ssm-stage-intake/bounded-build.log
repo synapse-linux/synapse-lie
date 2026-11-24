@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/ssm-buffer-stages-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-entry.cpp.o
+[2/5] Building CXX object CMakeFiles/ssm-buffer-stages-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-entry.cpp.o
+[3/5] Linking CXX executable ssm-buffer-stages-entry-normal
+[4/5] Linking CXX executable ssm-buffer-stages-entry-sanitized
+[5/5] Building HIP object CMakeFiles/ssm_buffer_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-probe.hip.o

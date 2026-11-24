@@ -1,0 +1,21 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Checker assumed16explicit kernarg bytes were the full metadata frame; actual272 includes256HIP implicit bytes",
+  "commands_sha256": "b3763d3d57b52c0bb730170bdcc7e3234ce59485b60b07a5c9584eb1d6187a39",
+  "source_sha256": {
+    "tools/qualification/ssm-q8-address.h": "2e765ce79af2e9929d9a757f13dc738e0b604a3d21150a3db656c99af21ee5ed",
+    "tools/qualification/ssm-q8-buffer-load.hpp": "980f39f66e56dcb021a4181e5836ed20ad5cb5712fd0bb3eb2cbd9de7c36ed25",
+    "tools/qualification/ssm-q8-address-compile.hip": "5d92b8a5740cbe39e7c4044793f1dfcbdfe8da4bc8d882bc589d5db571058f64",
+    "tools/qualification/test-ssm-q8-address.c": "0feffbd88d5ccd4de785be1610d8f97daf8e923528260d59a83c559c68b2a413",
+    "tools/qualification/ssm_q8_address/CMakeLists.txt": "eb56ccda25a109f80941755581a8e58f705ae3813a15d1d92adff457801d9b52"
+  },
+  "object": {
+    "path": "build/q2-ssm-q8-address-r575/CMakeFiles/ssm_q8_address_probe.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-address-compile.hip.o",
+    "sha256": "d1cd48a531d310165e82a621b4feaf2f6fe8e27c2f745c746505501f1d4cd333"
+  },
+  "image_sha256": "cabf31f7c2637d0f8de9885720a2c594edebeff7d00093048285172cc54f34e5",
+  "IR_sha256": "35758e05c9ef76f5c30d0bd62573e5380abdfc7f0dc81afebd9b400787f110cf",
+  "first_thermal_result_sha256": "dbda80fd7a8de99b00324c4813bd2f13881e7fea82ae92137ef9f173928b4674",
+  "compilation_and_CPU_tests_passed": true,
+  "GPU_used": false
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "all_35_parent_GPU_images_exact": true,
+  "private_function_and_full_metadata_exact_R456": true,
+  "added_private_GPU_images": 1,
+  "total_GPU_images": 36,
+  "shared_bench_server_capture_GPU_image": true,
+  "normal_parent_source_exact": true,
+  "normal_header_exact": true,
+  "source_delta_is_one_shared_entry_edit": true,
+  "one_existing_immutable_phase_scope": true,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "build_receipt_sha256": "e4cb922f15945066b2c2de6b30c8ebdf6a973ca9ceff1a37a3b92219b504190c",
+  "control_binary_sha256": "843abbefbb39923191f4a6e6a08f2b66e20883b9bfbcd2bda5c5452974389b8b",
+  "candidate_binary_sha256": "843abbefbb39923191f4a6e6a08f2b66e20883b9bfbcd2bda5c5452974389b8b",
+  "same_binary": true,
+  "native_hc_kernel": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+  "candidate_hc_kernel": "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)",
+  "expected_image": {
+    "parent": {
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "bytes": 61544
+    },
+    "candidate": {
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "bytes": 49864
+    }
+  },
+  "original_build_receipt": "evidence/q2-ar-prefill-recovery-20261019/r461-hc-fixed-surface-model-preparation/build-receipt.json",
+  "actual_host_call_chain_audit_sha256": "e9c184c2857d93cdc51955ccbca4de554b61a4ae2843fe1cacbc437c31d985f9"
+}

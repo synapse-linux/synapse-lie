@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "error": "AssertionError({'actual_child_exit_code': 1, 'timeout': False, 'error': None, 'elapsed_s': 5627.1012835729925, 'identity': {'pid': 2222988, 'start_ticks': 16224400}, 'heartbeats': 282, 'future_grant': False})",
+  "GPU_used": false,
+  "new_admission": false,
+  "restart_attempted": false
+}

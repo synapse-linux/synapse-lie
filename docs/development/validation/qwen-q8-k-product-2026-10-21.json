@@ -1,0 +1,754 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "decision": "Enable the exact qualified gfx1151 singleton ordinary-AR Q8 input route automatically. R166 selection/output/MTP checks and R167 paired normal/diagnostic delivery checks pass; retain the slower R166 unprofiled observations as an unresolved timing anomaly.",
+  "default_enabled": true,
+  "binary": "build/q2-q8-k-product-r165/synapse-lie-bench",
+  "binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "hip_fatbin_sha256": "2bb3e6c8c005e6016dcf34a5f60eec3066a1e84587f60f9eec4d2c034123a628",
+  "normal_compile": {
+    "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC": 0,
+    "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED": 1,
+    "architecture": "gfx1151",
+    "LIE_DIAG_Q8_K_COOPERATIVE": "unset;0 retains diagnostic native override"
+  },
+  "scope": "original Q8_0 x Q8_1 singleton ordinary AR K2560/M16384-or13312 stacked SSM/attention inputs; native prefill/MTP/speculation/batch/other-shape fallback",
+  "algorithm_unchanged": true,
+  "complete_GPU_audit": {
+    "passed": true,
+    "parent_device_functions": 1234,
+    "all_parent_functions_identical": true,
+    "initial_extraction_failure_preserved": false,
+    "extractor_correction": "Use the qualified local bounded extractor; padded module cursor/truncation checks preserved.",
+    "new_device_functions": [],
+    "hip_fatbin_sha256": "2bb3e6c8c005e6016dcf34a5f60eec3066a1e84587f60f9eec4d2c034123a628",
+    "selected_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+    "parent_binary_sha256": "dbac8fd49cd30771c3b5fdc422aeba4734520a8bc351262a0a40ccef8d2aa4bd"
+  },
+  "complete_kernel_metadata_audit": {
+    "passed": true,
+    "identical_kernel_metadata": 1037,
+    "compared": "Complete amdhsa kernel dictionaries, arguments, kernarg, resources, wave and workgroup limits",
+    "GPU_used": false
+  },
+  "linked_C17_owner_audit": {
+    "passed": true,
+    "all_qualified_C17_owner_bodies_identical": true,
+    "owner_functions_sha256": {
+      "lie_qwen_matrix_observer_record": "451fd3e3958bdd06341505a143961ca19935cafe254b842adc2074e83b2c9a92",
+      "lie_qwen_vector_k_cooperative_eligible": "187f49c2ac89a3d5157c4bdde49ac2398142040303458b8a85f3e3eebc644905",
+      "lie_qwen_vector_k_cooperative_plan_make": "8530c53485439beb0562b5d82014605a2652d8bd70cb4945ef119833cebba6bb"
+    },
+    "actual_archive_order_verified": true,
+    "private_observer_linked": false,
+    "GPU_used": false
+  },
+  "shared_bench_server_binding": {
+    "passed": true,
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-k-product-r165/synapse-lie-server",
+    "server_binary_sha256": "9a54d4397bcfeac1d74f3c3f0feca9b8f8436e6c034b3e3ff6ce793c13e9dcde",
+    "bench_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+    "common_archives_sha256": {
+      "liblie_runtime.a": "f55397f76381cf5a9a0db8f755086c400760a83a8da5ac9a70ec6f188865e0b4",
+      "liblie_model_config.a": "18bf4ab5fd1ac4737ae71aa40a505b8f49cd680ad8588caab53e011a96d57e4b",
+      "liblie_kernel_plan_json.a": "b0152d1dfbaedadf908cc7cd4c34098e00cb4a6defb5ba3203fd8e2c3e656211",
+      "liblie_gufo.a": "387d4bf97ced453bfc7b3253d147f1a9be7d94c62ff67c4f4cfcbccc206e4218",
+      "liblie_core.a": "b3804e222f7943e648a74d22258604590363a92c709dfd4f79b66b0e0f0dc64a",
+      "liblie_inference.a": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8",
+      "liblie_flow.a": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309",
+      "liblie_scheduler.a": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c",
+      "liblie_reasoning.a": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53",
+      "liblie_memory_live.a": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0",
+      "liblie_prompt_policy.a": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7",
+      "liblie_rope.a": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538",
+      "liblie_qwen_tokenizer.a": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6",
+      "liblie_qwen35_split.a": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6",
+      "liblie_byte_bpe.a": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756",
+      "liblie_qwen_kvc.a": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97",
+      "liblie_kvc.a": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb",
+      "libgufo_qwen38_flash_next.a": "a72eabe84bffb4a7269b568e3db610945e9430f7379679bc6b189a112fb7db43",
+      "libgufo_qwen38_flash_next_mmq.a": "aec98a32912743701085a060f397ee8f3e2b97ef796ad20e27509f9c98a6933e",
+      "libgufo_core.a": "8791dd5ec9f0285f174380c83891918d42b7a8fdb5de224c2062a909a3202c67",
+      "liblie_weight_upload.a": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7",
+      "liblie_qwen_gguf_catalog.a": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f",
+      "liblie_qwen_session_control.a": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e",
+      "liblie_qwen_mtp_batch.a": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a",
+      "liblie_vision_image_decode.a": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b",
+      "liblie_qwen_matrix.a": "8b2a54b1c400bcb517b3c328aca6d32a11adf11aead68209f787786c110674bf",
+      "liblie_gguf.a": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db",
+      "liblie_weights.a": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428",
+      "liblie_row_gather.a": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f",
+      "liblie_release_plan.a": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992",
+      "liblie_gguf_reader.a": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5",
+      "liblie_file_mapping.a": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69",
+      "liblie_gguf_tensors.a": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde",
+      "liblie_gguf_geometry.a": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa",
+      "liblie_gguf_metadata.a": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2",
+      "liblie_session_storage.a": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f",
+      "liblie_sequence_policy.a": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3",
+      "liblie_qwen_chat.a": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed",
+      "liblie_vision.a": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27",
+      "liblie_chat_history.a": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201",
+      "liblie_tool_arguments.a": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c",
+      "liblie_text.a": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69",
+      "liblie_sampling.a": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a",
+      "liblie_grammar_unicode.a": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983",
+      "liblie_prompt.a": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5",
+      "liblie_model_root.a": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b",
+      "liblie_model_open.a": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401",
+      "liblie_resource_slot.a": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0",
+      "liblie_model_files.a": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873",
+      "liblie_qwen_model_construction.a": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b",
+      "liblie_steering_state.a": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc",
+      "liblie_steering.a": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734",
+      "liblie_dispatch.a": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8",
+      "liblie_qwen_state.a": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016",
+      "liblie_qwen_ngram.a": "3d625d2b902808c5baf2fc96276beddf9a933bf9c8e3202be4853b5714fa432b",
+      "liblie_row_reader.a": "7a729d8e597eb3d31944695839877b3afeeb2596e21092e08d589ea7c04765dc",
+      "liblie_weight_decode.a": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785",
+      "liblie_store.a": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b",
+      "liblie_retention.a": "30e71123da2c72a0bcf8b7e2234a91ebf3824a4268f8fe16e4d84ea83f682a1c",
+      "liblie_state.a": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908",
+      "liblie_memory_live_linux.a": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374"
+    },
+    "identical_common_libraries": true,
+    "identical_complete_HIP_fatbin": true,
+    "hip_fatbin_sha256": "2bb3e6c8c005e6016dcf34a5f60eec3066a1e84587f60f9eec4d2c034123a628",
+    "masked_help_only": true,
+    "GPU_used": false,
+    "HTTP_or_model_serving_qualified": false
+  },
+  "source_contracts": {
+    "passed": true,
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+          "-P",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_q8_k_cooperative_recipe.cmake"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "argv": [
+          "cmake",
+          "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+          "-DQ8_NATIVE_SIGNATURE=ON",
+          "-P",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_q8_k_cooperative_recipe.cmake"
+        ],
+        "actual_exit_code": 0
+      }
+    ],
+    "GPU_used": false
+  },
+  "local_failures": {
+    "GPU_used": false,
+    "errors": [
+      {
+        "check": "metadata function-count expectation",
+        "actual_exit_code": 1,
+        "error": "AssertionError: expected1234 kernel metadata entries, actual1037 entries in both images",
+        "correction": "Compare all1037 complete kernel dictionaries;1234 is device function count including helper functions.",
+        "resolved_by": "metadata-comparison.json"
+      },
+      {
+        "check": "first source-parent expected replacement",
+        "actual_exit_code": null,
+        "error": "Expected-source comparison changed unrelated generic selector expressions; actual recipe remained correctly anchored.",
+        "correction": "Scope expected replacement to LIE_DIAG_Q8_K_COOPERATIVE lambda.",
+        "resolved_by": "source-parent-comparison.json"
+      },
+      {
+        "check": "initial build attempt",
+        "actual_exit_code": null,
+        "error": "Missing source-parent-comparison receipt before configure; exact parent relink only.",
+        "retained_command": "build-thermal/command.log",
+        "resolved_by": "build-retry-thermal/result.json"
+      }
+    ]
+  },
+  "delivery_plan_sha256": "3d20a81024c84e63689cb4c814f070a519480cc21825cdfb6118aa3a855282d7",
+  "delivery_review": {
+    "passed": true,
+    "plan_sha256": "3d20a81024c84e63689cb4c814f070a519480cc21825cdfb6118aa3a855282d7",
+    "original_model_jobs": 8,
+    "points": [
+      {
+        "context": 2048,
+        "PP": 1669.0839084723054,
+        "AR": 22.39530740374222
+      },
+      {
+        "context": 4096,
+        "PP": 1269.2087477629902,
+        "AR": 23.52186800761249
+      },
+      {
+        "context": 6144,
+        "PP": 1296.2913628827428,
+        "AR": 25.050443392887196
+      },
+      {
+        "context": 8192,
+        "PP": 1257.4537296675956,
+        "AR": 26.43379721046521
+      }
+    ],
+    "profiles": [
+      {
+        "case": "profile-default-ar",
+        "path": "2-profile-default-ar-profile/cachyos-x8664/1563191_kernel_trace.csv",
+        "sha256": "bdaebdd6957cffc6c43a5b13d8b4d07af95a1d8236fd3b446ead25ecb891a4e8",
+        "prefill_counts": {
+          "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": 6,
+          "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)": 3,
+          "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)": 96,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 50,
+          "void lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int)": 2,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 36,
+          "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)": 36,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 84,
+          "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": 37,
+          "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": 37,
+          "lie::qwen_hip::recurrent::GdnPrepKqKernel(float const*, float*, unsigned int, unsigned int, unsigned int, float)": 36,
+          "lie::qwen_hip::recurrent::GdnPrepAbKernel(float const*, float const*, float const*, float*, unsigned long, unsigned int)": 36,
+          "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)": 36,
+          "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": 36,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 36,
+          "lie::qwen_hip::hc::HcCombineNextInjectKernel(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*)": 48,
+          "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": 48,
+          "__amd_rocclr_fillBufferAligned": 144,
+          "lie::qwen_hip::token_ops::ExpertCountsKernel(int const*, unsigned int*, unsigned long)": 48,
+          "__amd_rocclr_copyBuffer": 98,
+          "void lie::qwen_hip::q8_gemm::(anonymous namespace)::SharedQ8PairKernel<128, 128, 2, 4, 2>(void const*, void const*, void const*, __half*, unsigned long, unsigned long, unsigned long)": 48,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 50,
+          "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)": 48,
+          "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)": 48,
+          "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 48,
+          "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 48,
+          "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)": 48,
+          "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 48,
+          "void lie::qwen_hip::token_ops::MoeEpilogueVec4Kernel<__half>(__half const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": 1,
+          "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)": 1,
+          "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": 1,
+          "lie::qwen_hip::hc::HcCombineMoeHalfDeferredNormKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*)": 47,
+          "lie::qwen_hip::hc::HcMixDeferredNormKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)": 46,
+          "void lie::qwen_hip::hc::HcInjectDeferredNormKernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int, float const*, float const*)": 46,
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 12,
+          "lie::qwen_hip::q8_stage::(anonymous namespace)::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)": 24,
+          "void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)": 12,
+          "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 12,
+          "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": 12,
+          "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12,
+          "void lie::qwen_hip::q8_wave64::WKQuantA8BlockedWmmaGEMMKernel<128, 128, 2, 4, 1, (lie::qwen_hip::q8_wave64::WeightFormat)0, 64>(void const*, void const*, float*, unsigned long, unsigned long, unsigned long)": 12,
+          "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 1,
+          "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": 1,
+          "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": 1,
+          "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 1,
+          "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 1
+        },
+        "decode_counts": {
+          "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": 18,
+          "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 97,
+          "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": 97,
+          "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": 97,
+          "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 266,
+          "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)": 48,
+          "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)": 84,
+          "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)": 36,
+          "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": 36,
+          "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)": 36,
+          "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": 36,
+          "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 122,
+          "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)": 96,
+          "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": 48,
+          "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 48,
+          "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)": 48,
+          "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 48,
+          "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)": 48,
+          "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": 48,
+          "__amd_rocclr_copyBuffer": 1,
+          "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": 1,
+          "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": 1,
+          "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": 1,
+          "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)": 12,
+          "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 12,
+          "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": 12,
+          "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)": 12,
+          "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 12,
+          "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 12,
+          "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 12,
+          "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)": 12,
+          "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)": 12,
+          "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)": 1
+        },
+        "target_calls": 48,
+        "target_shape_counts": {
+          "16384": 36,
+          "13312": 12
+        },
+        "target_ns": 8693190,
+        "prefill": {
+          "kernel_ns": 1231135296,
+          "union_ns": 1231135296,
+          "span_ns": 1732158902,
+          "gap_ns": 501023606,
+          "overlap_ns": 0
+        },
+        "decode": {
+          "kernel_ns": 33048238,
+          "union_ns": 33048238,
+          "span_ns": 42602359,
+          "gap_ns": 9554121,
+          "overlap_ns": 0
+        },
+        "candidate_launch_verified": true,
+        "native_launch_verified": false
+      },
+      {
+        "case": "profile-default-mtp",
+        "path": "3-profile-default-mtp-profile/cachyos-x8664/1563247_kernel_trace.csv",
+        "sha256": "0da7fe46f596bcad27417f6f74fe915afc6e09e5e479344429d279a07673452c",
+        "cooperative_Q8_calls": 0,
+        "native_HC_calls": 96,
+        "MTP_native_exclusion_verified": true
+      }
+    ],
+    "all_output_IDs_exact": true,
+    "normal_default_actual_launch_verified": true,
+    "MTP_native_exclusion_verified": true,
+    "private_selector_unset": true,
+    "host_route_snapshots": 4,
+    "previous_paired_gain_repeated": false,
+    "MTP_optimization_paused": true,
+    "MTP_performance_assessed": false,
+    "quality_assessed": false
+  },
+  "delivery_replay": {
+    "passed": true,
+    "identical_to_frozen_review": true,
+    "original_model_jobs": 8,
+    "host_route_snapshots": 4,
+    "normal_default_actual_launch_verified": true,
+    "MTP_native_exclusion_verified": true,
+    "private_selector_unset": true,
+    "GPU_used": false
+  },
+  "delivery_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 51,
+    "strong_sha256": "e43f3ec4ed909933d93c426ae4d7faf57634407df715237d0abc9c5308acd387",
+    "release_sha256": "519b08b0f3dd9709b496b045f43a9ab8aaeda592f373660e7b17eaf9c49aafd2",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "slower_delivery_assessment": {
+    "correctness_and_default_selection_passed": true,
+    "performance_promotion": false,
+    "unprofiled_delivery_points": [
+      {
+        "context": 2048,
+        "PP": 1669.0839084723054,
+        "AR": 22.39530740374222
+      },
+      {
+        "context": 4096,
+        "PP": 1269.2087477629902,
+        "AR": 23.52186800761249
+      },
+      {
+        "context": 6144,
+        "PP": 1296.2913628827428,
+        "AR": 25.050443392887196
+      },
+      {
+        "context": 8192,
+        "PP": 1257.4537296675956,
+        "AR": 26.43379721046521
+      }
+    ],
+    "reason": "Unprofiled AR22.40..26.43 below previous R164 approximately28.28. No promotion before paired default/diagnostic investigation; all samples retained.",
+    "profile_Q8_target_ns": 8693190,
+    "prior_candidate_profile_Q8_target_ns": 8690297,
+    "profile_all_decode_kernel_ns": 33048238,
+    "prior_candidate_profile_all_decode_kernel_ns": 32994557,
+    "profile_does_not_establish_unprofiled_cause": true,
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 51,
+      "strong_sha256": "e43f3ec4ed909933d93c426ae4d7faf57634407df715237d0abc9c5308acd387",
+      "release_sha256": "519b08b0f3dd9709b496b045f43a9ab8aaeda592f373660e7b17eaf9c49aafd2",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    }
+  },
+  "paired_delivery_plan_sha256": "5bc5988bc53c40a60aa8cc0fecb677689f92891680474fb9417e2719cdb0f22a",
+  "paired_delivery_review": {
+    "passed": true,
+    "plan_sha256": "5bc5988bc53c40a60aa8cc0fecb677689f92891680474fb9417e2719cdb0f22a",
+    "runs": [
+      {
+        "case": "control-a",
+        "candidate": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1379.162757321635,
+            "tg_tps": 28.155242806272827,
+            "prefill_ns": 1484958892,
+            "decode_ns": 4546222559,
+            "job_prefill_ns": 1484950562,
+            "job_decode_ns": 4545862177,
+            "total_ns": 6209524958
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1335.2494301744819,
+            "tg_tps": 27.886882439631588,
+            "prefill_ns": 1533795824,
+            "decode_ns": 4589971657,
+            "job_prefill_ns": 1533787234,
+            "job_decode_ns": 4589623270,
+            "total_ns": 6293853401
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1282.4802020891725,
+            "tg_tps": 28.27861353311514,
+            "prefill_ns": 1596905743,
+            "decode_ns": 4526388815,
+            "job_prefill_ns": 1596897913,
+            "job_decode_ns": 4526070317,
+            "total_ns": 6303470699
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1526.7892985024027,
+            "tg_tps": 28.269473459644896,
+            "prefill_ns": 1341376968,
+            "decode_ns": 4527852285,
+            "job_prefill_ns": 1341369358,
+            "job_decode_ns": 4527571238,
+            "total_ns": 6030191135
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-a",
+        "candidate": true,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1669.2087828031506,
+            "tg_tps": 28.272897002056443,
+            "prefill_ns": 1226928603,
+            "decode_ns": 4527304011,
+            "job_prefill_ns": 1226913053,
+            "job_decode_ns": 4526976581,
+            "total_ns": 5933866976
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1569.9885899622693,
+            "tg_tps": 28.264356495387215,
+            "prefill_ns": 1304468079,
+            "decode_ns": 4528672005,
+            "job_prefill_ns": 1304460609,
+            "job_decode_ns": 4528342831,
+            "total_ns": 6003901543
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1544.9349551907608,
+            "tg_tps": 28.263304804617697,
+            "prefill_ns": 1325622152,
+            "decode_ns": 4528840519,
+            "job_prefill_ns": 1325613823,
+            "job_decode_ns": 4528547343,
+            "total_ns": 6034937588
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1524.343106276833,
+            "tg_tps": 28.262956600718734,
+            "prefill_ns": 1343529545,
+            "decode_ns": 4528896315,
+            "job_prefill_ns": 1343520725,
+            "job_decode_ns": 4528585433,
+            "total_ns": 6033642641
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "candidate-b",
+        "candidate": true,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1664.3499316535676,
+            "tg_tps": 28.26447854885938,
+            "prefill_ns": 1230510460,
+            "decode_ns": 4528652449,
+            "job_prefill_ns": 1230501010,
+            "job_decode_ns": 4528288056,
+            "total_ns": 5937626452
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1568.7267267747188,
+            "tg_tps": 28.287589396644453,
+            "prefill_ns": 1305517376,
+            "decode_ns": 4524952558,
+            "job_prefill_ns": 1305508986,
+            "job_decode_ns": 4524675285,
+            "total_ns": 6002093716
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1543.0598672984336,
+            "tg_tps": 28.28354375113613,
+            "prefill_ns": 1327233015,
+            "decode_ns": 4525599802,
+            "job_prefill_ns": 1327224935,
+            "job_decode_ns": 4525286494,
+            "total_ns": 6032670985
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1525.99036955674,
+            "tg_tps": 28.271671710026624,
+            "prefill_ns": 1342079243,
+            "decode_ns": 4527500224,
+            "job_prefill_ns": 1342071363,
+            "job_decode_ns": 4527190361,
+            "total_ns": 6038683969
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      },
+      {
+        "case": "control-b",
+        "candidate": false,
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1661.894289984561,
+            "tg_tps": 28.296507886578073,
+            "prefill_ns": 1232328682,
+            "decode_ns": 4523526384,
+            "job_prefill_ns": 1232319082,
+            "job_decode_ns": 4523200821,
+            "total_ns": 5934255997
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1572.332783972696,
+            "tg_tps": 28.293753210072744,
+            "prefill_ns": 1302523245,
+            "decode_ns": 4523966794,
+            "job_prefill_ns": 1302514895,
+            "job_decode_ns": 4523673578,
+            "total_ns": 5997135720
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1541.883699062864,
+            "tg_tps": 28.27204391435443,
+            "prefill_ns": 1328245445,
+            "decode_ns": 4527440619,
+            "job_prefill_ns": 1328238685,
+            "job_decode_ns": 4527125466,
+            "total_ns": 6038574923
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1525.3051820069552,
+            "tg_tps": 28.29391117931547,
+            "prefill_ns": 1342682123,
+            "decode_ns": 4523941536,
+            "job_prefill_ns": 1342675693,
+            "job_decode_ns": 4523638376,
+            "total_ns": 6028281780
+          }
+        ],
+        "host_observation": {
+          "roles": [
+            "attn.qkv.stack",
+            "ssm.input.stack"
+          ],
+          "host_observation_only": true
+        }
+      }
+    ],
+    "points": [
+      {
+        "context": 2048,
+        "control_PP": 1507.385541078546,
+        "candidate_PP": 1666.7758162026091,
+        "PP_delta_pct": 10.573955420191838,
+        "control_AR": 28.225698595282495,
+        "candidate_AR": 28.268687148701243,
+        "AR_delta_pct": 0.1523028855198394,
+        "control_PP_samples": [
+          1379.162757321635,
+          1661.894289984561
+        ],
+        "candidate_PP_samples": [
+          1669.2087828031506,
+          1664.3499316535676
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          21.03058714004078,
+          0.14776160456206888
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          0.41787668674411194,
+          -0.11319183924418663
+        ]
+      },
+      {
+        "context": 4096,
+        "control_PP": 1444.1252554297869,
+        "candidate_PP": 1569.3574047139662,
+        "PP_delta_pct": 8.671834303383118,
+        "control_AR": 28.08884450738321,
+        "candidate_AR": 28.27596817369817,
+        "AR_delta_pct": 0.6661849912187545,
+        "control_PP_samples": [
+          1335.2494301744819,
+          1572.332783972696
+        ],
+        "candidate_PP_samples": [
+          1569.9885899622693,
+          1568.7267267747188
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          17.580172998621933,
+          -0.2293444005451617
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          1.3535900134149736,
+          -0.02178506818281134
+        ]
+      },
+      {
+        "context": 6144,
+        "control_PP": 1400.2695029245783,
+        "candidate_PP": 1543.996841950475,
+        "PP_delta_pct": 10.26426260985549,
+        "control_AR": 28.275328342130994,
+        "candidate_AR": 28.273420655969,
+        "AR_delta_pct": -0.006746822314174228,
+        "control_PP_samples": [
+          1282.4802020891725,
+          1541.883699062864
+        ],
+        "candidate_PP_samples": [
+          1544.9349551907608,
+          1543.0598672984336
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          20.464624145779943,
+          0.07628125495355853
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.05413535737711639,
+          0.04067564699792303
+        ]
+      },
+      {
+        "context": 8192,
+        "control_PP": 1526.0468794202118,
+        "candidate_PP": 1525.166293133235,
+        "PP_delta_pct": -0.05770375070727196,
+        "control_AR": 28.281687040427784,
+        "candidate_AR": 28.267313483632787,
+        "AR_delta_pct": -0.050822840852637885,
+        "control_PP_samples": [
+          1526.7892985024027,
+          1525.3051820069552
+        ],
+        "candidate_PP_samples": [
+          1524.343106276833,
+          1525.99036955674
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          -0.1602180620449256,
+          0.04492134150382299
+        ],
+        "adjacent_AR_pair_delta_pct": [
+          -0.02305263639050814,
+          -0.07860160848000008
+        ]
+      }
+    ],
+    "original_model_jobs": 16,
+    "same_physical_and_all_output_IDs": true,
+    "all_numerical_parent_functions_unchanged": true,
+    "excluded_samples": 0,
+    "quality_assessed": false,
+    "normal_default_delivery": true,
+    "previous_R166_anomaly_retained": true,
+    "MTP_optimization_paused": true,
+    "MTP_performance_assessed": false
+  },
+  "paired_delivery_replay": {
+    "passed": true,
+    "identical_to_frozen_review": true,
+    "original_model_jobs": 16,
+    "all_4_host_route_snapshots_checked": true,
+    "normal_default_delivery": true,
+    "all_samples_retained": true,
+    "MTP_optimization_paused": true,
+    "GPU_used": false
+  },
+  "paired_delivery_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 49,
+    "strong_sha256": "78fbd27936cc1e6ded69e15ef8530bd543423b16df4a89e50c5a5c6a01496229",
+    "release_sha256": "14284c3a1881ee7c988111dac86e712925bd96a9439368ed4bd95ed8dfae54ee",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "retained_actual_model_gain_record": "docs/development/validation/qwen-q8-k-model-2026-10-21.json",
+  "new_gain_over_previous_selected_algorithm_claimed": false,
+  "MTP_optimization_paused": true,
+  "MTP_performance_assessed": false,
+  "quality_assessed": false,
+  "HTTP_serving_qualified": false,
+  "new_composition_full_context_and_concurrency_qualified": false,
+  "unprofiled_R166_slowdown_cause_identified": false,
+  "overall_targets_achieved": false
+}

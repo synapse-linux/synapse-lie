@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="13"
+	timestamp="2026-11-05T23:50:13"
+	>
+	<testcase name="hc-down-unroll4-graph-normal" classname="hc-down-unroll4-graph-normal" time="0.000889459" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"two_exact_four_pointer_arms":true,"refused":46}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-unroll4-origin-normal" classname="hc-down-unroll4-origin-normal" time="0.00138277" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"aligned_views":1536,"refusals":6,"original_allocation_identity_retained":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-unroll4-graph-sanitized" classname="hc-down-unroll4-graph-sanitized" time="0.006945" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"two_exact_four_pointer_arms":true,"refused":46}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-unroll4-origin-sanitized" classname="hc-down-unroll4-origin-sanitized" time="0.00579808" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"aligned_views":1536,"refusals":6,"original_allocation_identity_retained":true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-unroll4-fixture-composition" classname="hc-down-unroll4-fixture-composition" time="0.0388063" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "kinds": 4, "reversible_protocol_edits": 11, "refused_controls": 31, "full_array_FP64_graph_and_timing_oracles_preserved": true}
+</system-out>
+	</testcase>
+	<testcase name="hc-down-unroll4-real-reader" classname="hc-down-unroll4-real-reader" time="13.4833" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "real_inner_reader_exercised": true, "full_CPU_reader_array_pairs": 120, "FP64_witnesses": 216, "deliberate_array_faults": 36, "invalid_graph_or_protocol_controls": 98, "old_schema_omission_reproduced": true, "axis": "original-F16-K16-unroll4", "original_full_reader_test_reused": true, "aligned_payload_scope_checked": true, "consistent_misaligned_graph_rejected": true, "GPU_numerics_claimed": false}
+</system-out>
+	</testcase>
+</testsuite>

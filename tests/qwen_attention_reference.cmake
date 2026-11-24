@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+
+# Isolated legacy comparisons intentionally exclude newer automatic variants.
+# Normalize only their expected source inventory, not a compiler input or the
+# production selection. Their own exact-edit/unrelated-file checks still run.
+# The new automatic caller is independently checked by its normal recipe test.
+function(lie_test_native_attention_reference output inventory)
+  set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+  string(JSON code GET "${inventory}" "${executor}")
+  file(READ "${REPOSITORY}/adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json" manifest)
+  string(JSON count LENGTH "${manifest}" edits)
+  math(EXPR last "${count}-1")
+  set(found 0)
+  foreach(index RANGE 0 ${last})
+    string(JSON old GET "${manifest}" edits ${index} old)
+    string(JSON new GET "${manifest}" edits ${index} new)
+    string(REPLACE "${new}" "" without "${code}")
+    string(LENGTH "${code}" before)
+    string(LENGTH "${without}" after)
+    string(LENGTH "${new}" size)
+    math(EXPR occurrences "(${before}-${after})/${size}")
+    if(occurrences GREATER 1)
+      message(FATAL_ERROR "Duplicated automatic attention reference edit")
+    elseif(occurrences EQUAL 1)
+      math(EXPR found "${found}+1")
+      string(REPLACE "${new}" "${old}" code "${code}")
+    endif()
+  endforeach()
+  if(NOT found EQUAL 0 AND NOT found EQUAL count)
+    message(FATAL_ERROR "Partial automatic attention reference edits")
+  endif()
+  lie_json_quote(quoted "${code}")
+  string(JSON inventory SET "${inventory}" "${executor}" "${quoted}")
+  set(${output} "${inventory}" PARENT_SCOPE)
+endfunction()

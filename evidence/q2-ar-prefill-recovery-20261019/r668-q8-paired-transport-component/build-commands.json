@@ -1,0 +1,69 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_k_paired_transport_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-qualifier-r668",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_VECTOR_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667/CMakeFiles/q8_paired_transport.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-k-paired-transport-probe.hip.o",
+      "-DLIE_VECTOR_OBJECT_SHA256=bdbf9559b85de8acae9376adbdf2e8b36da25b2a70d6d21d3025cf432274d73e",
+      "-DLIE_Q8_PAIRED_TRANSPORT_SYMBOL=_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-qualifier-r668",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-qualifier-r668",
+      "--output-on-failure",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "wrong-object-refusal",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_k_paired_transport_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-qualifier-r668-wrong-object",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_VECTOR_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667/CMakeFiles/q8_paired_transport.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-k-paired-transport-probe.hip.o",
+      "-DLIE_VECTOR_OBJECT_SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+      "-DLIE_Q8_PAIRED_TRANSPORT_SYMBOL=_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  }
+]

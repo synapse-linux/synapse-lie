@@ -1,0 +1,410 @@
+{
+  "MTP_optimization_paused": true,
+  "authorization": "Standing user authorization for necessary .157 tests and original-five-FD/peer-declaration waiver. Fresh live gates and owned closure remain mandatory; no future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "case_seconds": {
+    "fixture": 180
+  },
+  "cases": [
+    "fixture"
+  ],
+  "cpu_limit_mc": 100000,
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./lie-attention-union-qualify",
+    "--qualify",
+    "."
+  ],
+  "fixture_build_info": {
+    "graph_replays": 3,
+    "model_inference": false,
+    "operator": "attention-mask-union-diagnostic",
+    "performance_assessed": false,
+    "records": 35,
+    "synthetic": true,
+    "target": "gfx1151",
+    "threads": 32
+  },
+  "future_grant": false,
+  "installed_files": [],
+  "label": "lie-q2-attention-mask-union-20261026-r426",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "parent": {
+      "bytes": 44088,
+      "sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/core-case.py",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r424-attention-union-oracle-preparation/compiled-images/co00.hsaco",
+    "lie-attention-union-qualify": "build/attention-union-qualifier-r424/lie-attention-union-qualify",
+    "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+    "review-attention-mask-union.py": "tools/qualification/review-attention-mask-union.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "no_foreign_cleanup": true,
+  "no_install": true,
+  "no_model_hash": true,
+  "no_remote_build": true,
+  "no_tuning": true,
+  "numeric_cases": [
+    {
+      "index": 0,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 1,
+      "seed": 2654435769,
+      "start_pos": 8191
+    },
+    {
+      "index": 1,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 1,
+      "seed": 2654435768,
+      "start_pos": 32767
+    },
+    {
+      "index": 2,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 1,
+      "seed": 2654435771,
+      "start_pos": 262143
+    },
+    {
+      "index": 3,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 2,
+      "seed": 2654435770,
+      "start_pos": 8190
+    },
+    {
+      "index": 4,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 2,
+      "seed": 2654435773,
+      "start_pos": 32766
+    },
+    {
+      "index": 5,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 2,
+      "seed": 2654435772,
+      "start_pos": 262142
+    },
+    {
+      "index": 6,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 3,
+      "seed": 2654435775,
+      "start_pos": 8189
+    },
+    {
+      "index": 7,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 3,
+      "seed": 2654435774,
+      "start_pos": 32765
+    },
+    {
+      "index": 8,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 3,
+      "seed": 2654435761,
+      "start_pos": 262141
+    },
+    {
+      "index": 9,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 4,
+      "seed": 2654435760,
+      "start_pos": 8188
+    },
+    {
+      "index": 10,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 4,
+      "seed": 2654435763,
+      "start_pos": 32764
+    },
+    {
+      "index": 11,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 4,
+      "seed": 2654435762,
+      "start_pos": 262140
+    },
+    {
+      "index": 12,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 5,
+      "seed": 2654435765,
+      "start_pos": 8187
+    },
+    {
+      "index": 13,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 5,
+      "seed": 2654435764,
+      "start_pos": 32763
+    },
+    {
+      "index": 14,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 5,
+      "seed": 2654435767,
+      "start_pos": 262139
+    },
+    {
+      "index": 15,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 7,
+      "seed": 2654435766,
+      "start_pos": 8185
+    },
+    {
+      "index": 16,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 7,
+      "seed": 2654435753,
+      "start_pos": 32761
+    },
+    {
+      "index": 17,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 7,
+      "seed": 2654435752,
+      "start_pos": 262137
+    },
+    {
+      "index": 18,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 8,
+      "seed": 2654435755,
+      "start_pos": 8184
+    },
+    {
+      "index": 19,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 8,
+      "seed": 2654435754,
+      "start_pos": 32760
+    },
+    {
+      "index": 20,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 8,
+      "seed": 2654435757,
+      "start_pos": 262136
+    },
+    {
+      "index": 21,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 9,
+      "seed": 2654435756,
+      "start_pos": 8183
+    },
+    {
+      "index": 22,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 9,
+      "seed": 2654435759,
+      "start_pos": 32759
+    },
+    {
+      "index": 23,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 9,
+      "seed": 2654435758,
+      "start_pos": 262135
+    },
+    {
+      "index": 24,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 17,
+      "seed": 2654435745,
+      "start_pos": 8175
+    },
+    {
+      "index": 25,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 17,
+      "seed": 2654435744,
+      "start_pos": 32751
+    },
+    {
+      "index": 26,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 17,
+      "seed": 2654435747,
+      "start_pos": 262127
+    },
+    {
+      "index": 27,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 33,
+      "seed": 2654435746,
+      "start_pos": 8159
+    },
+    {
+      "index": 28,
+      "mask_words": 2050,
+      "pattern": 0,
+      "rows": 33,
+      "seed": 2654435749,
+      "start_pos": 32735
+    },
+    {
+      "index": 29,
+      "mask_words": 2050,
+      "pattern": 1,
+      "rows": 33,
+      "seed": 2654435748,
+      "start_pos": 262111
+    },
+    {
+      "index": 30,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 2048,
+      "seed": 2654435751,
+      "start_pos": 6144
+    },
+    {
+      "index": 31,
+      "mask_words": 2050,
+      "pattern": 3,
+      "rows": 2048,
+      "seed": 2654435750,
+      "start_pos": 260096
+    },
+    {
+      "index": 32,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 9,
+      "seed": 2654435737,
+      "start_pos": 32759
+    },
+    {
+      "index": 33,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 9,
+      "seed": 2654435736,
+      "start_pos": 32759
+    },
+    {
+      "index": 34,
+      "mask_words": 2050,
+      "pattern": 2,
+      "rows": 9,
+      "seed": 2654435739,
+      "start_pos": 32759
+    }
+  ],
+  "operation_contract": {
+    "changed_input_graph_replays": 3,
+    "complete_counts": 7798,
+    "count_dtype": "uint32",
+    "counters_per_quad": 7,
+    "full_masks_immutable": true,
+    "guards": true,
+    "integer_only": true,
+    "mask_dtype": "uint32",
+    "model_hook": false,
+    "performance_assessed": false,
+    "records": 35,
+    "threads": 32,
+    "wave_size": 32
+  },
+  "per_command_seconds": 180,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-q2-indexer-query-reuse4-model256k-20261026-r421",
+  "predecessor_pending_plan_sha256": "0ab6eaf5e05b66ccf6904d3d39b7aea3e6bce8a7cc96575bb3d3659694f1bc30",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Complete72MB arrays.bin collected and replayed locally after release; no performance claim.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "8064fcf25d84f497a34e447b03c7a7a24f885cbfb07f7eb2e1fc8dc5fd44346e",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.attention-mask-union-qualification.v1",
+  "selected_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "source_commit": "567fd92691d1969f649232df7f37b961b6635631",
+  "source_sha256": {
+    "tools/qualification/attention-mask-union-gpu.cpp": "7d576710b78a234350aaf5fa38cd370b248e39e73cadbd0e8e1937f0c85194fa",
+    "tools/qualification/attention-mask-union-plan.c": "2eda102d6e5c6fb4d145f777f6a397f2f9d67d807e078c542f92246f6d2c17c6",
+    "tools/qualification/attention-mask-union.h": "f9993ec0749ad4e0d9dd8b29d058576ca78a6adbef6e0728a943ba4eb70c5aae",
+    "tools/qualification/attention-mask-union.hip": "22e5b24a61b0afff0e5fae36062d4b0665bdd32213a0ce3a3d07e921b7fff89f",
+    "tools/qualification/attention_mask_union/CMakeLists.txt": "a44345a598f41f6e8f41bd32650aaf007be7a7d0457d00bd1cd0da9aa83aba9f",
+    "tools/qualification/attention_mask_union_qualification/CMakeLists.txt": "8bf3f7689b70a7108bde7d0f914cbbcfd988bef03787c064409906c0534ddc3f",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-attention-mask-union.py": "1b8525cd536a4b70d02823cc0f658f9e5935092ad833465c8373ae3d554a0861",
+    "tools/qualification/test-attention-mask-union-review.py": "16cd79cb60ae8f8a7eb6c2fe38825ea7dbc72c569cf7246f7aba7b055c596a02",
+    "tools/qualification/test-attention-mask-union-run-review.py": "3212f21802024798b12ae9522c1e91119850fd63afe9f73b4f9b91260ef5e62f",
+    "tools/qualification/test-attention-mask-union.c": "52af9613ec058f8fbe6b3e0547607056de31d4e4fb97d25fb889b6043593eb92"
+  },
+  "staged_sha256": {
+    "core-case.py": "3d1f142252062562c06b9e98b1030fa5755de2441913a5aa6566353051706553",
+    "expected-parent.hsaco": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+    "lie-attention-union-qualify": "4513075159471cf7e592d5406ec0ed7b16c196b882fe55bfd44aa2148640d57d",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-attention-mask-union.py": "1b8525cd536a4b70d02823cc0f658f9e5935092ad833465c8373ae3d554a0861"
+  },
+  "staged_sizes": {
+    "core-case.py": 1249,
+    "expected-parent.hsaco": 44088,
+    "lie-attention-union-qualify": 506736,
+    "review-attention-mask-union-run.py": 8144,
+    "review-attention-mask-union.py": 5941
+  },
+  "whole_seconds": 1200
+}

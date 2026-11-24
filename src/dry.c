@@ -53,6 +53,15 @@ void lie_dry_destroy(lie_dry_state *s) {
 }
 size_t lie_dry_bytes(const lie_dry_state *s) { return s ? s->bytes : 0; }
 uint32_t lie_dry_vocabulary(const lie_dry_state *s) { return s ? s->vocab : 0; }
+lie_dry_history_view lie_dry_history(const lie_dry_state *s) {
+  lie_dry_history_view view={0};
+  if(!s||!s->count)return view;
+  size_t cap=s->options.penalty_last_n,start=s->count==cap?s->next:0;
+  size_t first=s->count<cap-start?s->count:cap-start;
+  view.spans[0]=s->history+start;view.counts[0]=first;
+  if(first<s->count){view.spans[1]=s->history;view.counts[1]=s->count-first;}
+  return view;
+}
 void lie_dry_breakers_free(lie_dry_breaker *p) { free(p); }
 static lie_dry_status append_breaker(lie_dry_breaker **p, size_t *n, size_t *cap,
                                     size_t max, const lie_dry_breaker *b) {

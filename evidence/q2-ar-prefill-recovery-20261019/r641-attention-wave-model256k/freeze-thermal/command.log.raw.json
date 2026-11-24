@@ -1,0 +1,7 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-thermal/command.log",
+  "bytes": 361,
+  "sha256": "adc64d2b08e9b1deacd432ca585a80ade59aeff765b19547504976091e02e46c",
+  "encoding": "base64",
+  "data": "eyJsYWJlbCI6ICJsaWUtcTItYXR0ZW50aW9uLXdhdmUtbW9kZWwyNTZrLTIwMjYxMDMxLXI2NDEiLCAicGxhbl9zaGEyNTYiOiAiMzE4MzMyMzdjMjU4MTQ0NjY5MjNiZTE3NjlmY2Y4MzEyMDM0ZTQ0NjRhMDdlMGY2NGQ2MmJlZDQ2YTMxMTkzMiIsICJHUFVfc3RhcnRlZCI6IGZhbHNlLCAicHJlZGVjZXNzb3JfcmVsZWFzZV92ZXJpZmllZCI6IHRydWUsICJjYXNlcyI6IFsicHJvZmlsZS1jb250cm9sLTI2MjE0NCIsICJwcm9maWxlLWNhbmRpZGF0ZS0yNjIxNDQiLCAiY29udHJvbC13YXJtdXAiLCAiY2FuZGlkYXRlLXdhcm11cCIsICJjb250cm9sLWEiLCAiY2FuZGlkYXRlLWEiLCAiY2FuZGlkYXRlLWIiLCAiY29udHJvbC1iIl19Cg=="
+}

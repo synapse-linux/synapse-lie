@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_kernel_plan.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_kernel_plan-normal.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_dense.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_dense-normal.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_q8_planar-normal.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Iadapters",
+        "tests/test_qwen_matrix_scope.cpp",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_kernel_plan-normal.o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_dense-normal.o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_q8_planar-normal.o",
+        "-Wl,--gc-sections",
+        "-pthread",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/scope-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r788-matrix-view-l63opu34/scope-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_kernel_plan.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_kernel_plan-sanitized.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_dense.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_dense-sanitized.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_q8_planar-sanitized.o"
+      ],
+      "actual_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Iadapters",
+        "tests/test_qwen_matrix_scope.cpp",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_kernel_plan-sanitized.o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_dense-sanitized.o",
+        "/tmp/lie-r788-matrix-view-l63opu34/qwen_q8_planar-sanitized.o",
+        "-Wl,--gc-sections",
+        "-pthread",
+        "-no-pie",
+        "-o",
+        "/tmp/lie-r788-matrix-view-l63opu34/scope-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r788-matrix-view-l63opu34/scope-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "ASan_UBSan_LSan_enabled": true,
+  "reproduced_stale_parent_failure": true,
+  "parent_validation_still_strict": true,
+  "original_kernel_bytes_changed": false,
+  "arithmetic_changed": false,
+  "actual_runtime_fix_qualified": false,
+  "source_sha256": {
+    "adapters/gufo_matrix_observer.hpp": "fda4de586917f0c26a4874734cf14f98faa1a68b142a61fb78028f3ea3d3331a",
+    "tests/test_qwen_matrix_scope.cpp": "5b6a00a9e4dfbb6f966310e90ac21c48a5b5f2b1abf5e6827d087b49f7706bef",
+    "adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json": "82f372cfe65a6447f71e20384480f8ec0823f1943c73e74da3dfc30e38dae2ce",
+    "adapters/gufo-state/qwen-mtp-draft-vocab-candidate-edits.json": "78233eab7875b334b810d15d27aaea136d2b3ceff3d087bb849ba964061b0ddf",
+    "src/models/qwen_kernel_plan.c": "e8596294967d0127d8c8fdc065fa1e6a2079b9e58dff6bb41bc7d8edbc6f59e9",
+    "src/models/qwen_dense.c": "2980db6595f3bb7b6553932dfa8ca3f4870fa9445cbb15fdcbdf44532e9f1bca",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  }
+}

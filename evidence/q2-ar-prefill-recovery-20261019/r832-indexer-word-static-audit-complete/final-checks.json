@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "original_R830_actual_exit_code": 1,
+  "original_R831_actual_exit_code": 1,
+  "corrected_offline_static_audit_passed": true,
+  "actual_HIP_compilations": 2,
+  "actual_CTests": 7,
+  "original_successful_build_substeps_reused": true,
+  "artifact_hashes_verified": 109,
+  "external_retirement_passed": true,
+  "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
+  "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
+  "released_at": "2026-11-06T22:09:33.475988+00:00",
+  "resources": {
+    "native": {
+      "image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+      "bytes": 6328,
+      "instruction_packets": 1270,
+      "VGPR": 45,
+      "SGPR": 32,
+      "LDS": 17456,
+      "scratch": 0,
+      "instruction_prefetch_blocks_128B": 48
+    },
+    "sentinel": {
+      "image_sha256": "e87c1e403d7161436d4fe1c4480c49c2ba459d7acb733586491d9aee2dc3ca47",
+      "function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+      "bytes": 6328,
+      "instruction_packets": 1270,
+      "VGPR": 45,
+      "SGPR": 32,
+      "LDS": 17456,
+      "scratch": 0,
+      "instruction_prefetch_blocks_128B": 48
+    },
+    "candidate": {
+      "image_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "function_sha256": "fa94f3c6c5f8303651666ac1d7b5e531600748b35a92e946f3b161b0812d2c9f",
+      "bytes": 6584,
+      "instruction_packets": 1325,
+      "VGPR": 45,
+      "SGPR": 32,
+      "LDS": 17456,
+      "scratch": 0,
+      "instruction_prefetch_blocks_128B": 50
+    }
+  },
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_selected": "R757",
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

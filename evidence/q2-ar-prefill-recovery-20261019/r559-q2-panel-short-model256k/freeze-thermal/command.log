@@ -1,0 +1,1 @@
+{"label": "lie-q2-panel-short-model256k-20261029-r559", "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

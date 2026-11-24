@@ -1,0 +1,50 @@
+{
+  "schema": "lie.original-weight-policy-source-crosscheck.v1",
+  "at": "2026-11-08T09:14:20.186712+00:00",
+  "passed": true,
+  "source_audit_only": true,
+  "spark": {
+    "commit": "5c58c51bdfa1dfe9e200172626551db6f2f3503b",
+    "file": "src/qwen4exp_execution_policy.c",
+    "sha256": "185184156b9ef81c6bd5cb049b541a7a08391133b9a2e4107421c46181720bb2",
+    "extra_Q8_to_FP8_default_disabled": true,
+    "nonzero_override_rejected": true,
+    "all_other_quality_removals_audited": false
+  },
+  "rocm": {
+    "build_label": "lie-q8-weight-hint-normal-build-20261108-r886",
+    "plan_sha256": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+    "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+    "server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04",
+    "source_inventory_verified": {
+      "workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade",
+      "workspace/build/runtime/compile_commands.json": "b57658e9279b03f32619050796597a5341409cb9c50604f1a419c93236814691",
+      "workspace/src/qwen4exp_execution_policy.c": "712c584e1a1078512b793317d7290bbf944626556ac441cd82141cc944d1f731"
+    },
+    "actual_compilation_recipe": {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/runtime",
+      "command": "/usr/bin/c++ -DENGINE_ENABLE_HIP=1 -DHIPBLASLT_USE_ROCROLLER -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_C17_ROW_READER=1 -DLIE_C17_SAMPLING=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=1 -DLIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 -DLIE_QWEN_Q2_FORMATS=1 -DLIE_QWEN_Q2_OPTIMIZED=1 -DLIE_VISION_WEIGHT_DECODE=1 -DQFN_ROCM_BUILD=1 -DUSE_PROF_API=1 -D__HIP_PLATFORM_AMD__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/adapters -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/kernels/hip -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/runtime/lie-ssm-grid4 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/tools -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/tools/qualification -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/kernels/hip/qwen_flash -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/runtime/lie-hc-up-panel -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include -isystem /opt/rocm/include -isystem /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/mmq -O2 -g -DNDEBUG -std=c++20 -O2 -DWITH_GZFILEOP -o src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/device_model.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/runtime/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/device_model.cpp.o"
+    },
+    "F32_to_F16_stack_source_present": true,
+    "stacks": [
+      "router+shared_gate_input",
+      "ssm_alpha+ssm_beta"
+    ],
+    "CUDA_policy_is_not_the_HIP_stack_conversion": true
+  },
+  "historical_precision_witness": {
+    "path": "docs/development/validation/qwen-original-stack-precision-2026-10-21.json",
+    "sha256": "7b1ff4689ab8398843bfe541148056c665ab4587b999a09cc73ad636d3104af6",
+    "scope": "Previously read original tensors; not a new value or quality measurement of the active server"
+  },
+  "live_controller_inputs_unchanged": true,
+  "live_binary_or_harness_changed": false,
+  "model_payload_read": false,
+  "new_GPU_work": false,
+  "precision_fix_applied": false,
+  "native_task_failure_cause_established": false,
+  "thinking_comparison_is_not_an_original_F32_control": true,
+  "future_grant": false
+}

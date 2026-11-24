@@ -1,0 +1,9 @@
+[1/9] Building CXX object CMakeFiles/ssm-k32-entry-normal.dir/test-entry.cpp.o
+[2/9] Building C object CMakeFiles/ssm-k32-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[3/9] Building C object CMakeFiles/ssm-k32-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[4/9] Building CXX object CMakeFiles/ssm-k32-entry-sanitized.dir/test-entry.cpp.o
+[5/9] Building C object CMakeFiles/ssm-k32-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[6/9] Building C object CMakeFiles/ssm-k32-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[7/9] Building HIP object CMakeFiles/ssm_k32_loop.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-k32-loop-probe.hip.o
+[8/9] Linking CXX executable ssm-k32-entry-normal
+[9/9] Linking CXX executable ssm-k32-entry-sanitized

@@ -1,0 +1,106 @@
+{
+  ".args": [
+    {
+      ".actual_access": "read_only",
+      ".address_space": "global",
+      ".offset": 0,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".actual_access": "read_only",
+      ".address_space": "global",
+      ".offset": 8,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".actual_access": "write_only",
+      ".address_space": "global",
+      ".offset": 16,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".offset": 24,
+      ".size": 8,
+      ".value_kind": "by_value"
+    },
+    {
+      ".offset": 32,
+      ".size": 8,
+      ".value_kind": "by_value"
+    },
+    {
+      ".offset": 40,
+      ".size": 8,
+      ".value_kind": "by_value"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 48,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 56,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 64,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 72,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 80,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".offset": 88,
+      ".size": 72,
+      ".value_kind": "by_value"
+    },
+    {
+      ".address_space": "global",
+      ".offset": 160,
+      ".size": 8,
+      ".value_kind": "global_buffer"
+    },
+    {
+      ".offset": 168,
+      ".size": 4,
+      ".value_kind": "by_value"
+    }
+  ],
+  ".group_segment_fixed_size": 49152,
+  ".kernarg_segment_align": 8,
+  ".kernarg_segment_size": 172,
+  ".language": "OpenCL C",
+  ".language_version": [
+    2,
+    0
+  ],
+  ".max_flat_workgroup_size": 256,
+  ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16SsmBufferStagesKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputEPmj",
+  ".private_segment_fixed_size": 1084,
+  ".sgpr_count": 28,
+  ".sgpr_spill_count": 0,
+  ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16SsmBufferStagesKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputEPmj.kd",
+  ".uniform_work_group_size": 1,
+  ".uses_dynamic_stack": false,
+  ".vgpr_count": 256,
+  ".vgpr_spill_count": 390,
+  ".wavefront_size": 32,
+  ".workgroup_processor_mode": 1
+}

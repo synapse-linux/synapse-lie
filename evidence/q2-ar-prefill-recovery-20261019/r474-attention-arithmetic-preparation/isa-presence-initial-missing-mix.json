@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "static_instruction_presence_only": true,
+  "GPU_runtime_capture_verified_by": "r475",
+  "image_sha256": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+  "functions": [
+    {
+      "symbol": "_ZN12_GLOBAL__N_114OriginalDecodeEPKhP6__half",
+      "WMMA_instructions": 0,
+      "F32_FMA_instructions": 0,
+      "text_sha256": "1f6aa3d8dd19b7e1fc0c48c99aaed69a2a890a751564596f5dc91e883fab0db2"
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_19WmmaChainEPK6__halfS2_Pf",
+      "WMMA_instructions": 5,
+      "F32_FMA_instructions": 0,
+      "text_sha256": "cebce39513b79a46cb2cd215bf326e556eca96e9d0ae30a2a447b6e2574f69b9"
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_111ScalarChainEPK6__halfS2_Pf",
+      "WMMA_instructions": 0,
+      "F32_FMA_instructions": 0,
+      "text_sha256": "6ab184e9e1b1e38cb7173f5f235fa3c6f88d1fa8e3ca7dc5bd8c3010083db613"
+    }
+  ],
+  "performance_assessed": false
+}

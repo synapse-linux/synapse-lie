@@ -1,0 +1,388 @@
+{
+  "schema": "synapse-lie.hc-local-chain-component-result.v1",
+  "passed": true,
+  "run": "lie-hc-local-chain-20261028-r545",
+  "plan_sha256": "3ad5c0c23ec7ad6df808b8e5ba9110ce4490a96095d590e2f38294a8600298b3",
+  "state": "MATCHED_SIGNAL_NATIVE_REGRESSION_PRIVATE",
+  "GPU_numerics_qualified": true,
+  "actual_GPU_launch_verified": true,
+  "operator_performance_assessed": true,
+  "operator_performance_admitted": false,
+  "native_operator_gain_observed": false,
+  "matched_operator_gain_observed": true,
+  "matched_positive_signal_retained": true,
+  "model_qualification_pending_for_this_instance": false,
+  "normal_default_changed": false,
+  "normal_reference": "build/q2-hc-moe-normal-candidate-r509",
+  "normal_artifact_sha256": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "MTP_optimization_paused": true,
+  "new_precision_conversion": false,
+  "full_output_pairs": 544,
+  "FP64_summaries": 6256,
+  "graph_nodes": 48,
+  "actual_arguments": 592,
+  "graph_edges": 42,
+  "changed_input_replays": 6,
+  "invalid_enqueue_refusals": 24,
+  "cross_comparison_arrays_identical": true,
+  "corrupt_array_controls": 544,
+  "common_mode_corrupt_controls": 1224,
+  "timing": [
+    {
+      "comparison": "native-local",
+      "order": "all",
+      "pairs": 6,
+      "parent_ms_per_call": 3.3801636684027776,
+      "candidate_ms_per_call": 3.719864895833333,
+      "latency_delta_pct": 10.04984553280741,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.35779221875,
+      "parent_max_ms": 3.4261506354166666,
+      "candidate_min_ms": 3.661168416666667,
+      "candidate_max_ms": 3.8020165729166666
+    },
+    {
+      "comparison": "native-local",
+      "order": "AB",
+      "pairs": 3,
+      "parent_ms_per_call": 3.3695077881944444,
+      "candidate_ms_per_call": 3.727903576388889,
+      "latency_delta_pct": 10.636443383515415,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.35779221875,
+      "parent_max_ms": 3.3904304479166663,
+      "candidate_min_ms": 3.6869541770833334,
+      "candidate_max_ms": 3.8020165729166666
+    },
+    {
+      "comparison": "native-local",
+      "order": "BA",
+      "pairs": 3,
+      "parent_ms_per_call": 3.390819548611111,
+      "candidate_ms_per_call": 3.7118262152777777,
+      "latency_delta_pct": 9.466934529091997,
+      "faster_pairs": 0,
+      "parent_min_ms": 3.368992489583333,
+      "parent_max_ms": 3.4261506354166666,
+      "candidate_min_ms": 3.661168416666667,
+      "candidate_max_ms": 3.792461708333333
+    },
+    {
+      "comparison": "matched-local",
+      "order": "all",
+      "pairs": 6,
+      "parent_ms_per_call": 3.823117626736111,
+      "candidate_ms_per_call": 3.778426699652778,
+      "latency_delta_pct": -1.1689655262186238,
+      "faster_pairs": 6,
+      "parent_min_ms": 3.8168872187500003,
+      "parent_max_ms": 3.8322324791666666,
+      "candidate_min_ms": 3.7668625520833334,
+      "candidate_max_ms": 3.794645625
+    },
+    {
+      "comparison": "matched-local",
+      "order": "AB",
+      "pairs": 3,
+      "parent_ms_per_call": 3.823008642361111,
+      "candidate_ms_per_call": 3.776613763888889,
+      "latency_delta_pct": -1.2135698035871667,
+      "faster_pairs": 3,
+      "parent_min_ms": 3.8192663229166666,
+      "parent_max_ms": 3.8253243749999997,
+      "candidate_min_ms": 3.7668625520833334,
+      "candidate_max_ms": 3.794645625
+    },
+    {
+      "comparison": "matched-local",
+      "order": "BA",
+      "pairs": 3,
+      "parent_ms_per_call": 3.823226611111111,
+      "candidate_ms_per_call": 3.7802396354166667,
+      "latency_delta_pct": -1.1243637918169735,
+      "faster_pairs": 3,
+      "parent_min_ms": 3.8168872187500003,
+      "parent_max_ms": 3.8322324791666666,
+      "candidate_min_ms": 3.7751814479166668,
+      "candidate_max_ms": 3.78994496875
+    }
+  ],
+  "all_samples": [
+    {
+      "comparison": "native-local",
+      "round": 0,
+      "warmup": true,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3772382708333333,
+      "candidate_ms_per_call": 3.78885046875,
+      "latency_delta_pct": 12.187834109054485
+    },
+    {
+      "comparison": "native-local",
+      "round": 1,
+      "warmup": true,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3605229062500004,
+      "candidate_ms_per_call": 3.7869682291666664,
+      "latency_delta_pct": 12.689850205262697
+    },
+    {
+      "comparison": "native-local",
+      "round": 2,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.35779221875,
+      "candidate_ms_per_call": 3.8020165729166666,
+      "latency_delta_pct": 13.22965583415514
+    },
+    {
+      "comparison": "native-local",
+      "round": 3,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.377315520833333,
+      "candidate_ms_per_call": 3.792461708333333,
+      "latency_delta_pct": 12.292194346045736
+    },
+    {
+      "comparison": "native-local",
+      "round": 4,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3603006979166667,
+      "candidate_ms_per_call": 3.6947399791666666,
+      "latency_delta_pct": 9.95265933960454
+    },
+    {
+      "comparison": "native-local",
+      "round": 5,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.4261506354166666,
+      "candidate_ms_per_call": 3.661168416666667,
+      "latency_delta_pct": 6.859528557226402
+    },
+    {
+      "comparison": "native-local",
+      "round": 6,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.3904304479166663,
+      "candidate_ms_per_call": 3.6869541770833334,
+      "latency_delta_pct": 8.745902141979457
+    },
+    {
+      "comparison": "native-local",
+      "round": 7,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.368992489583333,
+      "candidate_ms_per_call": 3.681848520833333,
+      "latency_delta_pct": 9.286338043712682
+    },
+    {
+      "comparison": "matched-local",
+      "round": 0,
+      "warmup": true,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.82401403125,
+      "candidate_ms_per_call": 3.772952083333333,
+      "latency_delta_pct": -1.3352970857163804
+    },
+    {
+      "comparison": "matched-local",
+      "round": 1,
+      "warmup": true,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8305648125,
+      "candidate_ms_per_call": 3.7645009375,
+      "latency_delta_pct": -1.7246510171142093
+    },
+    {
+      "comparison": "matched-local",
+      "round": 2,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8253243749999997,
+      "candidate_ms_per_call": 3.794645625,
+      "latency_delta_pct": -0.8019908115635244
+    },
+    {
+      "comparison": "matched-local",
+      "round": 3,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8322324791666666,
+      "candidate_ms_per_call": 3.78994496875,
+      "latency_delta_pct": -1.103469339257368
+    },
+    {
+      "comparison": "matched-local",
+      "round": 4,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.824435229166667,
+      "candidate_ms_per_call": 3.768333114583333,
+      "latency_delta_pct": -1.4669385470428842
+    },
+    {
+      "comparison": "matched-local",
+      "round": 5,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8205601354166667,
+      "candidate_ms_per_call": 3.7755924895833335,
+      "latency_delta_pct": -1.1769909185954774
+    },
+    {
+      "comparison": "matched-local",
+      "round": 6,
+      "warmup": false,
+      "order": "AB",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8192663229166666,
+      "candidate_ms_per_call": 3.7668625520833334,
+      "latency_delta_pct": -1.3720899880402593
+    },
+    {
+      "comparison": "matched-local",
+      "round": 7,
+      "warmup": false,
+      "order": "BA",
+      "calls": 96,
+      "conditioning_calls": 24,
+      "parent_ms_per_call": 3.8168872187500003,
+      "candidate_ms_per_call": 3.7751814479166668,
+      "latency_delta_pct": -1.092664478752714
+    }
+  ],
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "artifact_hashes_verified": 50,
+  "local_artifact_hashes_verified": 48,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "raw_array_sha256": {
+    "matched-local/arrays.bin.gz": "4521ad9f09eb3bc26ae544f7052f03a218b3c5f5dc89a34c26ac3238b7f164d1",
+    "native-local/arrays.bin.gz": "4521ad9f09eb3bc26ae544f7052f03a218b3c5f5dc89a34c26ac3238b7f164d1"
+  },
+  "raw_array_gzip_bytes": 20600840368,
+  "raw_array_uncompressed_bytes": 20900907056,
+  "exact_full_array_CPU_replay": true,
+  "arrays_hash_verified_after_CPU_replay": true,
+  "admission": {
+    "at": "2026-10-28T23:00:36.919925+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "3ad5c0c23ec7ad6df808b8e5ba9110ce4490a96095d590e2f38294a8600298b3",
+    "preflight_exits": {
+      "fixture-matched-local": 0,
+      "fixture-native-local": 0
+    },
+    "supervisor_pid": 146097,
+    "supervisor_start_ticks": 62960482
+  },
+  "released_at": "2026-10-28T23:04:15.950919+00:00",
+  "strong_sha256": "64611c2727ebf078b4aeed4a4183e9eab0ddad5ba537c89d18515f070246f8ba",
+  "release_sha256": "b93f889e32f10d0b4f1d5fdba4ccfc7aa5df805d4185c6ee57f575550be9fde1",
+  "external_scans": 2,
+  "external_scans_precede_CPU_replay": true,
+  "actual_exit_codes": {
+    "native_local": 0,
+    "matched_local": 0,
+    "independent_review": 0,
+    "driver": 0,
+    "external": 0,
+    "CPU_replay": 0
+  },
+  "owned_identities": [
+    {
+      "pid": 146105,
+      "process_group": 146105,
+      "start_ticks": 62960674
+    },
+    {
+      "pid": 146137,
+      "process_group": 146137,
+      "start_ticks": 62968354
+    },
+    {
+      "pid": 146151,
+      "process_group": 146151,
+      "start_ticks": 62976033
+    }
+  ],
+  "owned_GPU_work_remaining": false,
+  "remote_peak_temperature_mC": {
+    "amdgpu/temp1_input": 56000,
+    "k10temp/temp1_input": 74625
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "CPU_method_refusals": 79,
+  "fresh_state_refusals": 16,
+  "source_sha256": {
+    "tools/qualification/hc-local-chain.cpp": "7bf64902647b6261a9c0b673c9d97968ba3079a8d40e4a8d8868ad49ccf6eaf8",
+    "tools/qualification/hc-local-chain.h": "6d5abdfccb74022152591a4858cf3cf29265369565478af9c12c83c0ccda1e63",
+    "tools/qualification/hc-register-chain-gpu.cpp": "362bab156932f3511b04c1fb319c4cbae5a3fd4df40c84434339f61d34f2580f",
+    "tools/qualification/hc_local_chain/CMakeLists.txt": "44ad1ae0ceac0473e8fe4750b17779ff11ea52a0c1caae723ce36aad9a1d8d4b",
+    "tools/qualification/review-hc-local-chain.py": "ffdd6e666d6e7b9954137ce919e1dd99f876767da324567bf7887d48130a3ad3",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/test-hc-local-chain-review.py": "e4c30909bd43f583087fe937f04cc07a2445be64837f006dfc19c44ab2c96196",
+    "tools/qualification/test-hc-local-chain.c": "ad5fc596c9d48f40cabe5362cf96c726515e6a4600b2d16fff0de0e422a596cf"
+  },
+  "fixture_sha256": {
+    "matched-local": "685d6e14d1a38429f3132f87e1d34f3b6c7492b22f91a0b036e127b49426dbc7",
+    "native-local": "96244d71020c063d16cff5993ebb32f4df68b9e00aec9b3f85243811b752930e"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r545-hc-local-chain-component",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md",
+  "report_sha256": "1b6c33c44ba7385cb267716334e694b4ce2bf681df23e5a9940ac8f936ca5565",
+  "evidence_sha256": {
+    "window-plan.json": "3ad5c0c23ec7ad6df808b8e5ba9110ce4490a96095d590e2f38294a8600298b3",
+    "verification.json": "ace60ece57b5037cd4ad1978cc82adcbbdf1d6286ae60f43ba78334c3d6771af",
+    "external-check.json": "ed4791886ac14a01985598be28d44158312758870e7f63cfd4374b4e7165abec",
+    "remote-full-array-replay.json": "9a037dcc55a88465b0a4328e2c49aefcfed9e76351d446cb8c730d02b3e6518c",
+    "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "actual-window-driver-result.json": "8e95388a630eb7bd40a75f358c084238e3115bf3a33a64d1909387cba3eecb5f",
+    "publish-result.py": "891cc2bfa3dd03e774db7f3ce02f2e3fbf5e87d4491d7f8db51a57baf81f66e3"
+  },
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545-SAMPLES.csv": "b9d7a75a35a8d0c9a93ef2c4091a40c5a37857866545723aacd7827d1eaed84e",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545-TIMES.csv": "e947348995fb0e6e98bde0ea8a88f479e63439206514d93262cd83b0e075a8b3"
+  }
+}

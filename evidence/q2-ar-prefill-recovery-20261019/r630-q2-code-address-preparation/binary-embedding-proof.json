@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_launch_verified": false,
+  "runtime_module_capture": false,
+  "complete_numerical_images_embedded": true,
+  "full_function_and_metadata_preservation_from_audit": true,
+  "clients": {
+    "global32": {
+      "parent": {
+        "expected_image_sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+        "expected_image_bytes": 2174496,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-embedded-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "function_bytes": 15056
+      },
+      "candidate": {
+        "expected_image_sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+        "expected_image_bytes": 107184,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-embedded-images/co01.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "8eb19027f250832515e75da4cedcf52855e938d012ecf94016e9b7e27dd4a5cc",
+        "function_bytes": 15028
+      }
+    },
+    "buffer128": {
+      "parent": {
+        "expected_image_sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+        "expected_image_bytes": 2174496,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-embedded-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "function_bytes": 15056
+      },
+      "candidate": {
+        "expected_image_sha256": "d42adad35aaadaaeff5a4a079a979a0cb95937af4eaf14ccc930843aeac003f3",
+        "expected_image_bytes": 107808,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-embedded-images/co01.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed27RoutedQ2CodeBuffer128KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "121c6c3a2306bad055fd2ff87c6015729b1b5a27bdba7e1e8220cbbc8b20d4ca",
+        "function_bytes": 15072
+      }
+    }
+  },
+  "source_audit_sha256": "2c86be421d650670be9071b2579fdd04caddde53ecb6909db57201149cc1ecb5"
+}

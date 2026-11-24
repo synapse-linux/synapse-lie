@@ -1,0 +1,26 @@
+{
+  "schema": "synapse-lie.attention-gate-diagnostic-method.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_admission": false,
+  "normal_default_changed": false,
+  "same_full_seven_shape_scope": true,
+  "literal_gate_relaxed": false,
+  "candidate_binary_sha256": "098ab8bd82abc9d2899430994ef12405928d497c059f07a54b9ed9e1e50b76bf",
+  "scope_refusals": 86,
+  "fresh_refusals": 17,
+  "stage_files": 8,
+  "explicit_label_and_plan_SHA_external_checker": true,
+  "failed_predecessor": {
+    "passed": true,
+    "GPU_used": false,
+    "label": "lie-attention-fixed-shape-20261027-r471",
+    "workload_passed": false,
+    "retirement_passed": true,
+    "strong_sha256": "da667c21bb8073a0fa877fa60644462a9c8eb23491061a8f6627f9d309f0af32",
+    "release_sha256": "202a558c63086a9c6ed461ffb9162d9d0ba7259824b4397d6a346d00461b45e5"
+  },
+  "initial_local_reader_receipt_path_failure_preserved": true,
+  "future_grant": false
+}

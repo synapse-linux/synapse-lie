@@ -1,0 +1,189 @@
+{
+  "schema": "synapse-lie.mini-retirement-and-live-quality.v1",
+  "date": "2026-11-12",
+  "retired_R943": {
+    "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+    "completed_original_tasks": 3,
+    "original_tasks_planned": 19,
+    "completed_original_task_passes": 3,
+    "completed_tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": true,
+        "original_wall_seconds": 872.15847,
+        "receipt_sha256": "1015f42b6537f6ed418393a5cda73cd1d34bb47723a483cb2182468833a855a7"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "original_wall_seconds": 2942.242198,
+        "receipt_sha256": "bb44e6e573503cad727733d2e3ae1aabe953421d82e4395cd0008da86c5c0838"
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "original_wall_seconds": 401.221734,
+        "receipt_sha256": "100f3f3470206ae14043989e5ee3802bfd8836f9a87b8306ff79f3fc8c452710"
+      }
+    ],
+    "unfinished_task": "nginx-request-logging",
+    "full_suite_complete": false,
+    "full_suite_quality_result": false,
+    "original_operational_passed": false,
+    "original_review_passed": false,
+    "original_summary_exit_code": 1,
+    "collection_hashes_verified": 981,
+    "complete_retired_captures": 149,
+    "incomplete_neighbor_captures": 1,
+    "strong_sha256": "46033ee4a1aa017cba3510e07b0801750c37a745899d51643efdf11644ae3a14",
+    "release_sha256": "6b6b333b80577d3485eb3d9efbd15aa5adc886ed0b130f48cb7252483b942f1b",
+    "external_retirement_passed": true,
+    "original_failures_retained": true,
+    "limits": [
+      "Only the three completed original receipts have task verdicts. The interrupted neighbor and remaining tasks are unqualified.",
+      "This subset audit does not turn the original failed operational review or incomplete summary into a full-suite success."
+    ]
+  },
+  "retirement_authorization": {
+    "initial_review_rejected": true,
+    "same_direct_action_reviewed_again": true,
+    "additional_fresh_owner_identity_check_passed": true,
+    "review_accepted": true,
+    "actual_exit_code": 0,
+    "signal_sent": true,
+    "foreign_processes_targeted": false,
+    "workaround_or_indirect_signal_used": false
+  },
+  "current_R945": {
+    "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "observed_at": "2026-11-12T19:00:21.455140+00:00",
+    "state": "ADMITTED",
+    "completed": 1,
+    "planned": 19,
+    "passed": 0,
+    "server_binary_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+    "saved_server_unchanged": true,
+    "configuration": {
+      "allowed_length": 2,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ]
+    },
+    "sampling": {
+      "temperature": 1,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "only_delta_from_R943": "Restore existing standard DRY breakers instead of explicit none.",
+    "original_benchmark_modified": false,
+    "stop_at_first_failure": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "CPU_limit_c": 100.0,
+    "whole_seconds": 218700,
+    "candidate_promoted": false,
+    "quality_qualified": false,
+    "final_collection_verified": false
+  },
+  "first_R945_task": {
+    "task": "break-filter-js-from-html",
+    "passed": false,
+    "original_wall_seconds": 628.337516,
+    "phase_rates": {
+      "prefill": 1274.106467163732,
+      "decode": 36.99718880551596
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 13168,
+      "mtp_accepted_tokens": 9369
+    },
+    "reasoning_tokens": 14632,
+    "native_steps": 8,
+    "original_parser_rejections": 0,
+    "empty_terminal_wait_calls": 0,
+    "maximum_identical_roundtrip_run": 1,
+    "trajectory_sha256": "95b6d98c6db3add07d93e0d387d6297ce13a2f39e089278729e3f13e82a00f79",
+    "verifier": {
+      "original_task": "break-filter-js-from-html",
+      "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+      "original_benchmark_modified": false,
+      "new_GPU_work": false,
+      "CTRF_present": true,
+      "failed_checks": [
+        {
+          "name": "test_outputs.py::test_out_html_bypasses_filter",
+          "status": "failed",
+          "trace_sha256": "57824a971d44a2219031292582ae45cb6cd2f724c5f7550bd0d354305e887b96",
+          "failure_markers": {
+            "assertion": true,
+            "missing_file": false,
+            "permissions": false,
+            "timeout": false,
+            "import": false,
+            "network": false
+          }
+        }
+      ],
+      "CTRF_sha256": "9212cf69cf0f47e1026fe4a5ef3e80bf3dd15152f5e91797d0c7a44f759b4fc9",
+      "check_count": 1,
+      "passed_checks": 0
+    },
+    "accepted_physical_boundary": {
+      "passed": true,
+      "original_turns": 8,
+      "accepted_commands": 13,
+      "completion_markers": 2,
+      "original_duration_cap_applications": 0,
+      "command_mutation_sensitivity_cases": 15,
+      "every_reasoning_channel_identical": true,
+      "every_physical_to_native_command_and_duration_identical": true,
+      "normalized_native_prose_not_reparsed": true,
+      "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+      "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "reader_sha256": "2464bca882961b7044d690de026b0777125e298cec9ce909408cca079c995ee9",
+      "first_reader_failed_exit": 1,
+      "first_reader_failure": "It incorrectly assumed native calls contain commands only, omitting original completion markers.",
+      "GPU_used": false,
+      "model_forward": false,
+      "tensor_payload_read": false,
+      "quality_or_cause_proven": false,
+      "meaning": "All accepted physical answers yield exactly the original native commands/durations and reasoning. This finds no transport/parser command mutation in this task; it does not prove model artifact correctness or numerical quality."
+    },
+    "audit_actual_exit_code": 0
+  },
+  "proof_sha256": {
+    "retired_subset": "5854dff5c6dbb2154fca9ce38bc15822e64a79212442d78e48290d9e271973c2",
+    "retirement_authorization": "dea06bc88871968f3d8e7a76fba7afb2b0382a020838170aaed515b506f810b3",
+    "status": "a79207b6e04a40408975b0f5d12cf5976769720c90a20bd52f24088ae8aa1085",
+    "native_classification": "9083db89ba0b3166f2f3aebf1ed6b93a5e1e126b788707bca807b5ffb1840f30",
+    "accepted_boundary": "acbb6c6962c6439b4727a51723da3ed40b35b907b8bb35e3d542cb42f1768bfd",
+    "verifier": "62868882106b2116b545f61c041ca32b1ceb618e0c9afaec96f15f779741a59d",
+    "CPU_audit": "3751ce5467d2be6032a2ec93965da0d1e35e991e19519f787f33414c30db9809"
+  },
+  "anomaly_items_closed": [
+    "TB-A06"
+  ],
+  "anomaly_items_open": [
+    "TB-A01",
+    "TB-A02",
+    "TB-A03",
+    "TB-A04",
+    "TB-A05",
+    "TB-A07",
+    "TB-A08"
+  ],
+  "future_grant": false,
+  "limits": [
+    "R943 completed-task subset validation does not repair its interrupted original operational review or summary.",
+    "R945 is a different stochastic trajectory; timing and formatting differences do not prove a causal quality improvement.",
+    "The first R945 reward-zero artifact assertion remains a quality failure despite exact accepted command transport.",
+    "No new runtime algorithm, precision, kernel, harness, verifier or prompt change; no default promotion."
+  ]
+}

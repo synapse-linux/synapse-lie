@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "future_grant": false,
+  "plan_sha256": "b4d8ff53a4f49ce69923c8f28ac18e8fae30179c639b743e351586b83268ce0a",
+  "new_image_sha256": "6160aefae9b1824ad0bf6bb4bdff9c95e74a2ac8dad51761387d3073f2c437a4",
+  "original_numerical_images_preserved": true,
+  "new_numerical_images": 1,
+  "compile_units": 2,
+  "client_links": 2,
+  "GPU_masked": true,
+  "model_inference": false,
+  "actual_GPU_launch": false,
+  "numerical_GPU_qualified": false,
+  "speed_measured": false,
+  "normal_default_changed": false
+}

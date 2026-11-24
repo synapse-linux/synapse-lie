@@ -1,0 +1,308 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-preparation.v1",
+  "status": "private_CPU_static_preparation_complete_GPU_numerics_timing_model_pending",
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r350-hc-q8-register-even",
+  "GPU_used": false,
+  "model_selected": false,
+  "performance_measured": false,
+  "normal_product_changed": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "9a5698d23ae2a23f8a9a6e42ccfaeb05883b741ab16044608755b5ce16bcf4d2",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "tools/qualification/hc-q8-register-even-probe.h": "1f47b8758b80b3cd220d8c05ddaabe2b3799dfdf48b578c0223a6c3addd15bcc",
+    "tools/qualification/hc-q8-register-even-probe.hip": "5d6db41ea586f555993e174629d0ed557369397ee5db7b8ce44edf359aaf5f48",
+    "include/lie/qwen_hc_q8_norm_view.h": "484cef04baffc641690796ae7631c162948c93922862bc337253495daf9083ce"
+  },
+  "object_sha256": {
+    "native.o": "3ecbcd513a70b8fdf88786eb89756c984c16ef330f01cc8db9f3801d3fda4c5a",
+    "private.o": "90ace2120e5eddbf3bbaecabfff31c8debc55b02464ad0c9f8fa971287629881",
+    "qualified-hc.hip.o": "9900df055ee2968e233de6a3a25ab0eec52cbc83161561cae274aa2739ecaf8d"
+  },
+  "target": {
+    "source_table": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL-PREFILL-KERNELS.csv",
+    "sha256": "8a5042181d65c5ece80e55e69ad6f761ee1b3495a0a02f883dd45e78f5ca48e1",
+    "retained_trace_rows": [
+      {
+        "case": "profile-control-ar",
+        "phase": "prefill",
+        "family": "HC projection and mixing",
+        "kernel_name": "void lie::qwen_hip::hc::HcQ8NormViewProducer<false>(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)",
+        "calls": "48",
+        "kernel_ns": "62583968",
+        "share_percent": "5.047930085990602"
+      },
+      {
+        "case": "profile-candidate-ar",
+        "phase": "prefill",
+        "family": "HC projection and mixing",
+        "kernel_name": "void lie::qwen_hip::hc::HcQ8NormViewProducer<false>(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)",
+        "calls": "48",
+        "kernel_ns": "62665168",
+        "share_percent": "5.0774112406783924"
+      }
+    ],
+    "caller": "Executor::CombinePrepared -> lie_hip_qwen_hc_q8_norm_view_produce",
+    "shape": {
+      "rows": 2048,
+      "hidden": 2560,
+      "streams": 4,
+      "inject_parts": 3,
+      "threads": 256,
+      "wave_size": 32
+    },
+    "storage": "F32 residual/block/gamma/injection; existing F16 normalized publication; existing downstream F16 down/up and Q8 mixed publication unchanged",
+    "phase": "ordinary prefill only; no selector/model hookup yet"
+  },
+  "hypothesis": "Keep normalized streams0/2 in their existing per-thread float4 registers, publish streams1/3 in LDS. Same three CTA barriers, native F32 rounding/dot/reduction order, full-span validation and exact in-place injection order. Compiler costs and complete operator latency decide, not the static LDS saving.",
+  "shared_mapping": "kernels/hip/qwen_flash/hc_moe_register_even_map.h; same hidden2560/four-stream/three-part producer-consumer permutation as R325; its performance is not evidence for this producer",
+  "CPU_checks": {
+    "map_normal_and_ASan_UBSan_LSan": true,
+    "scalar_coordinates": 10240,
+    "unique_odd_stores": 5120,
+    "tail_threads": 128,
+    "incorrect_chunk_maps_refused": 10,
+    "borrowed_binding_normal_and_ASan_UBSan_LSan": true,
+    "malformed_bindings_refused_per_mode": 184,
+    "all_admitted_row_counts_checked": true,
+    "ISA_parser_tests": 5,
+    "native_body_ABI_resource_refusals": 3,
+    "peak_C": 81.0,
+    "thermal_limit_C": 98
+  },
+  "static": {
+    "selected_native_functions": 22,
+    "native_recompile_exact": true,
+    "private_all_native_functions_exact": true,
+    "added_functions": [
+      "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_"
+    ],
+    "rows": {
+      "native": {
+        "code_sha256": "77a7a5e4f82cb08e2d99bdbdbb9812b4a92f38665c131789173adab12e76ad96",
+        "instruction_packets": 2609,
+        "byte_size": 13392,
+        "full_function_byte_coverage": true,
+        "resources": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 60,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 41472,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 88,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 37,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 73,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "CTA_barrier_opcodes": 3
+      },
+      "candidate": {
+        "code_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+        "instruction_packets": 2704,
+        "byte_size": 13992,
+        "full_function_byte_coverage": true,
+        "resources": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 60,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 88,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 37,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 73,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "CTA_barrier_opcodes": 3
+      }
+    }
+  },
+  "normal_binaries_unchanged": {
+    "bench": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench",
+      "sha256": "513acbd31eba4e5aef44da094ca16210137ec1855369f4b17fd1e74b4e02146f"
+    },
+    "server": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-server",
+      "sha256": "853da691696d229200cfcc1fa22cacccf9f15ec6125579d6a6f6ab38b1d8f4fa"
+    },
+    "captured": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench-captured",
+      "sha256": "d00465dc0838a4cc42a113ff89a9c9483e692cea8b64c793cb0b1a81b96d77ed"
+    }
+  },
+  "remaining": [
+    "Build a complete producer/down/mixer numerical qualifier comparing selected current view against this private producer, including actual shared half arena and in-place next-injection.",
+    "Independently validate all GPU output/state/scale bytes, poisoned omitted F32 publication, FP64 witnesses, changed-input graph pointer/function/scalar/dependency identities and complete loaded code images.",
+    "Measure paired complete-chain cost with all warm/slow samples; producer savings alone cannot promote the chain.",
+    "Only a qualified useful component proceeds to shared C17 model selection, actual launches and canonical PP2048/TG128 corpus-walk/ordinary AR guards; no phase/context threshold is admitted by preparation."
+  ],
+  "scope_limits": [
+    "No numerical GPU result, model inference, model quality, current-build cache256K or throughput gain.",
+    "No measured DRAM/occupancy/bandwidth classification follows from LDS or register metadata.",
+    "The selected R334 normal build and ongoing frozen R349 source/reviewer are unchanged."
+  ]
+}

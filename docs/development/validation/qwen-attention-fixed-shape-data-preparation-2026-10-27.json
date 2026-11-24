@@ -1,0 +1,60 @@
+{
+  "schema": "synapse-lie.attention-fixed-shape-data-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "full_GPU_qualifier_complete": false,
+  "numerical_QKV_outputs_qualified": false,
+  "normal_default_changed": false,
+  "tests": 4,
+  "languages": [
+    "C17",
+    "C++20"
+  ],
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "actual_CTest_exit_code": 0,
+  "maximum_CPU_C": 79.0,
+  "per_test": {
+    "passed": true,
+    "synthetic_host_fixture": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "full_weight_banks": 3,
+    "weight_codes_covered": 256,
+    "signed_scale_classes": 8,
+    "input_values": 11,
+    "independent_literal_dots": 486,
+    "changed_input_witnesses": 486
+  },
+  "raw_dot_denominator": 524288,
+  "maximum_absolute_integer_partial_sum_bound": 13107200,
+  "exact_F16_operands_and_F32_raw_sums": true,
+  "norm_RoPE_KV_rounding_qualified": false,
+  "independent_literal_half_and_Q8_decoder": true,
+  "prior_binding_source_pins_unchanged": true,
+  "active_R463_source_pins_unchanged": 47,
+  "source_sha256": {
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/test-attention-fixed-shape-data.c": "7405632669e4fb3aa290aa6bbf938db3bd3078b0671668e7557e17372bcd6f79",
+    "tools/qualification/test-attention-fixed-shape-data.cpp": "edb6a80aa63e6847446f9c71cb8c37fc0e699af09c0d2371c26766dd153a28a6",
+    "tools/qualification/attention_fixed_shape_data/CMakeLists.txt": "de75a2b126601d3fa459c7c2519dd24bbcf82fe0bc8d014d3b77161927d923f7",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5",
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_device_rope.h": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9"
+  },
+  "build_receipt_sha256": "6ca83354629c36b925d6d76a66ca0c93b509ac4159aca326a4a7e0e1c5c22ec4",
+  "builder_sha256": "473ede4b913a4c4e056f85bd8770a49e7ab20cc348f9f1f466a178176b31646f",
+  "thermal_result_sha256": "cad1e82fcfa40b1483fc8f64e0ecd8f48d1e3bdd5b48159ec3d769eb141ec198",
+  "future_grant": false,
+  "initial_pass_CPU_peak_C": 64.0,
+  "initial_cached_diff_whitespace_refusal_preserved": true,
+  "terminal_blank_lines_only_normalized": true
+}

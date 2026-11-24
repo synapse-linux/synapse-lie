@@ -1,0 +1,16 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r629-selected-kernel-costs/audit-q2.py",
+  "source_sha256": "2d203de8822330369ceadc6ee7e28a9ed3bfbfd5a36a3c50ab736b247c3b359d",
+  "generated_sha256": "2aa969f0b8c9b853959093e3593afe39064a11138f3eff0403c6e56da00ab9ee",
+  "edits": [
+    {
+      "before": "Q = H.parent / 'r627-ssm-lds-layout-normal-preparation'",
+      "after": "Q = H.parent / 'r654-ssm-grid4-normal-preparation'"
+    },
+    {
+      "before": "build['other35_complete_GPU_images_exact']",
+      "after": "build['other36_complete_images_exact']"
+    }
+  ],
+  "GPU_used": false
+}

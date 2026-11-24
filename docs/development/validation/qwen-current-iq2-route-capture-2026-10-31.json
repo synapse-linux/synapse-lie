@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "current original-model route metadata diagnostic only",
+  "model_performance": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
+  "verification_sha256": "4fcd48878d854ff27d8f1f50c40f29646950c5b933c3183a578697e79ab55fdc",
+  "analysis_path": "evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/analysis.json",
+  "analysis_sha256": "1ef7c4f8e547af72338ec1c9eed687bbf9fa5817ab783da5693da0f31b3a81a1",
+  "report_path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CURRENT-ROUTE-CAPTURE-R670.md",
+  "report_sha256": "5c8824b6e8459315c362b4407932d416981e9c1b889f6fb0c9e29f3e0751accf",
+  "full_envelope_sha256": "1ef7c4f8e547af72338ec1c9eed687bbf9fa5817ab783da5693da0f31b3a81a1",
+  "independent_C17_and_Python": true,
+  "events": 48,
+  "artifact_hashes_verified": 34,
+  "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
+  "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
+  "goal_complete": false,
+  "future_grant": false
+}

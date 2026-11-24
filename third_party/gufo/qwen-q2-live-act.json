@@ -1,0 +1,49 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected original Q2_K routed WMMA family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "f09480da7",
+  "adaptation": "First-party activation LDS-store liveness specialization. Suppress writes only for wholly dead16token fragments, preserving every zero needed by the final live fragment, original input/code values,affine/palette,F16 rounding,K16 WMMA order,barriers and output ownership. No paired-code transport combined.",
+  "candidate_file": "kernels/hip/qwen_flash/q2_live_act.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "C17_eligibility": "lie_qwen_routed_q2_down_diagnostic_eligible with shared original binding/grid plans; old pair eligibility remains compatible",
+  "compiled_gate": "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1 in standalone qualifier or opt-in optimized gfx1151 shared executor; OFF by default",
+  "scope": "Q2_K down logicalK640/physicalK768,M2560,BM128/BN48/BK2,256threads",
+  "default_enabled": false,
+  "model_selector": true,
+  "selected_parent_GPU_bodies_identical": 42,
+  "static_candidate_resources": {
+    "VGPR": 96,
+    "SGPR": 38,
+    "LDS_bytes": 18560,
+    "private_bytes": 0
+  },
+  "GPU_qualified": true,
+  "performance_claim": false,
+  "numerical_GPU_qualified": true,
+  "component_latency_assessed": true,
+  "performance_promoted": false,
+  "qualification": "docs/development/validation/qwen-q2-live-act-2026-10-21.json",
+  "component_latency_delta_pct": {
+    "8": {
+      "7": 0.06634864439991617,
+      "8": -0.17244736123924742
+    },
+    "64": {
+      "7": 0.029272907795419023,
+      "8": -0.06756588903398253
+    }
+  },
+  "decision": "Retain diagnostic only; no normal promotion. PP balanced means are negative at2K/4K/8K and positive at6K. The small6K signal is preserved with all raw pairs; no magnitude threshold rejects it, but stable original-model no-regression benefit over the reached envelope is not established. No ad hoc benchmark-context selector is inferred.",
+  "model_selector_scope": "Internal diagnostic only; ordinary non-MTP2048-row prefill semantic/caller and exact-shape gates; no model launch yet",
+  "model_launch_verified": true,
+  "model_performance_assessed": true,
+  "shared_model_integration": "docs/development/validation/qwen-q2-live-act-model-integration-2026-10-21.json",
+  "model_qualification": "docs/development/validation/qwen-q2-live-act-model-2026-10-21.json",
+  "model_PP_delta_pct": {
+    "2048": -0.183651121390227,
+    "4096": -0.11993089864846818,
+    "6144": 0.028793835027385306,
+    "8192": -0.06543790923432269
+  }
+}

@@ -1,0 +1,17 @@
+round,warmup,role,first,calls,milliseconds,milliseconds_per_call
+0,True,native,native,2,3.70089698,1.85044849
+0,True,candidate,native,2,3.45974398,1.72987199
+1,True,candidate,candidate,2,3.48172307,1.740861535
+1,True,native,candidate,2,3.63037896,1.81518948
+2,False,native,native,2,3.70745707,1.853728535
+2,False,candidate,native,2,3.48590302,1.74295151
+3,False,candidate,candidate,2,3.48962307,1.744811535
+3,False,native,candidate,2,3.62165904,1.81082952
+4,False,native,native,2,3.68441796,1.84220898
+4,False,candidate,native,2,3.45794296,1.72897148
+5,False,candidate,candidate,2,3.46582389,1.732911945
+5,False,native,candidate,2,3.67497706,1.83748853
+6,False,native,native,2,3.564821,1.7824105
+6,False,candidate,native,2,3.470783,1.7353915
+7,False,candidate,candidate,2,3.47194409,1.735972045
+7,False,native,candidate,2,3.6162591,1.80812955

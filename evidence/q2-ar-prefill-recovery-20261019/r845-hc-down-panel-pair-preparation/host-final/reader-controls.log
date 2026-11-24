@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "GPU_used": false, "real_inner_reader_exercised": true, "full_CPU_reader_array_pairs": 120, "FP64_witnesses": 216, "deliberate_array_faults": 36, "invalid_graph_or_protocol_controls": 105, "numerical_GPU_parity_claimed": false}

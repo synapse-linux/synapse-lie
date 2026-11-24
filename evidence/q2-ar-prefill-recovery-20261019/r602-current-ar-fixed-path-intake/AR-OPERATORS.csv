@@ -1,0 +1,29 @@
+operator,source_format,runtime_format,logical_weight_bytes,case,calls,kernel_ms,logical_GB_s_proxy
+SSM Q8 input stack,Q8_0,Q8_0,1604321280,profile-control-8192,36,6.915106,232.00241326741775
+SSM Q8 input stack,Q8_0,Q8_0,1604321280,profile-candidate-8192,36,6.922262,231.76257703045624
+Attention Q8 input stack,Q8_0,Q8_0,434503680,profile-control-8192,12,1.876552,231.54363961137236
+Attention Q8 input stack,Q8_0,Q8_0,434503680,profile-candidate-8192,12,1.879592,231.16914734687103
+Q8 output projections,Q8_0,Q8_0,892682240,profile-control-8192,97,4.179376,213.59223003625422
+Q8 output projections,Q8_0,Q8_0,892682240,profile-candidate-8192,97,4.180376,213.54113601264575
+Shared expert Q8 gate/up,Q8_0,Q8_0,167116800,profile-control-8192,48,0.894211,186.88743484479613
+Shared expert Q8 gate/up,Q8_0,Q8_0,167116800,profile-candidate-8192,48,0.886853,188.43799366975136
+Q8 vocabulary,Q8_0,Q8_0,675430400,profile-control-8192,1,2.858767,236.26633440220905
+Q8 vocabulary,Q8_0,Q8_0,675430400,profile-candidate-8192,1,2.863767,235.853824700124
+HC F16 down,F16,F16,635699200,profile-control-8192,97,2.952369,215.31834265974206
+HC F16 down,F16,F16,635699200,profile-candidate-8192,97,2.95464,215.15284433975035
+HC F16 up/mix,F16,F16,635699200,profile-control-8192,97,3.19248,199.12394126196563
+HC F16 up/mix,F16,F16,635699200,profile-candidate-8192,97,3.189195,199.329046985211
+PLE Q8 key,Q8_0,Q8_0,27852800,profile-control-8192,1,0.150956,184.50939346564562
+PLE Q8 key,Q8_0,Q8_0,27852800,profile-candidate-8192,1,0.129876,214.45686654963197
+Indexer Q8 query,Q8_0,Q8_0,16711680,profile-control-8192,12,0.098039,170.45951101092422
+Indexer Q8 query,Q8_0,Q8_0,16711680,profile-candidate-8192,12,0.09832,169.97233523189584
+Indexer Q8 key,Q8_0,Q8_0,4177920,profile-control-8192,12,0.056359,74.13048492698593
+Indexer Q8 key,Q8_0,Q8_0,4177920,profile-candidate-8192,12,0.05596,74.6590421729807
+Router/shared-gate existing prepared stack,F32,existing F16 mirror,126074880,profile-control-8192,48,1.360201,92.68841884397968
+Router/shared-gate existing prepared stack,F32,existing F16 mirror,126074880,profile-candidate-8192,48,1.369721,92.04420462269323
+SSM alpha/beta existing prepared stack,F32,existing F16 mirror,17694720,profile-control-8192,36,0.532988,33.19909641492867
+SSM alpha/beta existing prepared stack,F32,existing F16 mirror,17694720,profile-candidate-8192,36,0.528586,33.47557445713659
+IQ2_XXSrouted selected experts,IQ2_XXS,IQ2_XXS,405504000,profile-control-8192,48,2.570447,157.75621905450686
+IQ2_XXSrouted selected experts,IQ2_XXS,IQ2_XXS,405504000,profile-candidate-8192,48,2.544891,159.3404196879159
+Q2_Krouted selected experts,Q2_K,Q2_K,309657600,profile-control-8192,48,2.231544,138.76383347135436
+Q2_Krouted selected experts,Q2_K,Q2_K,309657600,profile-candidate-8192,48,2.1291,145.44060870790474

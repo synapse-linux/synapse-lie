@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "GPU_work_started": true,
+  "scope_retention_only": true,
+  "model_result_complete": false,
+  "immutable_prepared_and_admission_artifacts_retained": true,
+  "live_logs_not_staged": true,
+  "raw_deleted": false,
+  "original_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/replay.py.raw.json"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/actual-window-stderr.log",
+      "reason": "live_launcher_or_remote_journal",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/actual-window-stdout.log",
+      "reason": "live_launcher_or_remote_journal",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715-stderr.log",
+      "reason": "live_launcher_or_remote_journal",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715-stdout.jsonl",
+      "reason": "live_launcher_or_remote_journal",
+      "deleted": false
+    }
+  ],
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "future_grant": false
+}

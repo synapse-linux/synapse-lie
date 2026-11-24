@@ -1,0 +1,5 @@
+{"event":"admitted","label":"lie-q2-code-global32-model8k-20261030-r634","plan_sha256":"ffb6a6ae0608528490542edf9cc73d6a60cb428b7840a7624c488e8e09560199"}
+{"actual_exit_code":0,"case":"profile-control-8192","event":"case_complete","index":0}
+{"actual_exit_code":0,"case":"profile-candidate-8192","event":"case_complete","index":1}
+{"actual_exit_code":1,"case":"control-warmup","event":"case_complete","index":2}
+{"admitted":true,"error":"RuntimeError('case 2/control-warmup exited 1')","event":"window_complete","passed":false}

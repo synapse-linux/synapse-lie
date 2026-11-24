@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "observation_at": "2026-11-07T11:30:30.870667+00:00",
+  "admission": {
+    "at": "2026-11-07T11:29:31.125572+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "masked_preflights_exit": [
+      0,
+      0
+    ],
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "supervisor_pid": 1102428,
+    "supervisor_start_ticks": 145214081
+  },
+  "active_task": "break-filter-js-from-html",
+  "first_task_started_at": "2026-11-07T11:29:59.309930+00:00",
+  "actual_MTP_drafted_tokens": 366,
+  "actual_MTP_accepted_tokens": 363,
+  "actual_reasoning_tokens": 0,
+  "ready": true,
+  "task_verdict_pending": true,
+  "future_grant": false
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "546ce670fa7d479e0bba82c88e8abe66d34faa1b910035c32c8a1caad5357f60",
+  "runner_source_sha256": "c4fd85dd41974d6ea12d00d387868b487efa773e7bbe2e3bb1654594d0e51196",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r855-hc-down-panel-pair-client-build/lie-hc-down-panel-pair-client-build-20261107-r855-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

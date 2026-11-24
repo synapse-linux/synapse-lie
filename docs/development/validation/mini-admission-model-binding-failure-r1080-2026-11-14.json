@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.Mini-admission-identity-failure.v1",
+  "date": "2026-11-14",
+  "run_label": "halo-q2-mini-dry-length4-cache-20261114-r1080",
+  "plan_sha256": "019af3824b239d44d97ad5e09d3bf6b29baecdf7a109c243c4a65f2d31b362e5",
+  "original_tasks_started": 0,
+  "original_task_outcomes": [],
+  "error": "Admission request used the previous server model ID; HTTP400 before original task execution.",
+  "product_or_model_quality_failure_claimed": false,
+  "original_harness_modified": false,
+  "native_failure_retained": true,
+  "collection_artifact_hashes_verified": 265,
+  "external_retirement_passed": true,
+  "strong_sha256": "c5ad9847d0497f84a4a4799172dc09f03c1c2fd65a4b12b3558d72b1feb56f4e",
+  "release_sha256": "859c4e7e243d6d26d8cf2b961c7dcd25f8156eeb20cf0c27df3b1b401033db7d",
+  "remedy": "Fresh R1081 plan binds admission model ID to the bound server and rejects a mismatch before stage.",
+  "frozen_failed_plan_rewritten": false,
+  "hidden_original_task_retry": false,
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/window-plan.json": "019af3824b239d44d97ad5e09d3bf6b29baecdf7a109c243c4a65f2d31b362e5",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/collection-verification.json": "8f484ca640156486ab0c6edcdececc05d4b4f6575eb5eea81005181453fb5f36",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/halo-q2-mini-dry-length4-cache-20261114-r1080/q2/session.json": "a541d4c41baf85ef146275582dadebdb908fac9a43036c4c9ceb5393396ba23c",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/halo-q2-mini-dry-length4-cache-20261114-r1080/strong-closure.json": "c5ad9847d0497f84a4a4799172dc09f03c1c2fd65a4b12b3558d72b1feb56f4e",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/halo-q2-mini-dry-length4-cache-20261114-r1080/release.json": "859c4e7e243d6d26d8cf2b961c7dcd25f8156eeb20cf0c27df3b1b401033db7d",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/halo-q2-mini-dry-length4-cache-20261114-r1080/external-check.json": "63495a579a0a2c2f21a15011eb865a6b3d36be9d741211e7f1b5af0f0f8669ce",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1080/halo-q2-mini-dry-length4-cache-20261114-r1080/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828"
+  }
+}

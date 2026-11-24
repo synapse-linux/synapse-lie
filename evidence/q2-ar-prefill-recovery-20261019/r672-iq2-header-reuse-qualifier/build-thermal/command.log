@@ -1,0 +1,5 @@
+{"completed": "configure", "actual_exit_code": 0}
+{"completed": "build", "actual_exit_code": 0}
+{"completed": "CPU-CTest", "actual_exit_code": 0}
+{"completed": "masked-build-info", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "fixture": {"path": "build/iq2-header-reuse-qualifier-r672/fixture-build/lie-iq2-header-reuse-qualify", "sha256": "076fbd989f7060bd61dae05d7693b8018bf19b8c3f12438911b853378f51c29a", "bytes": 2993224, "build_info": {"synthetic": true, "model_inference": false, "real_route_records": 48, "operator": "iq2-feature-header-reuse-real", "target": "gfx1151", "candidate_tile_rows": 128, "candidate_features": 128, "native_features": 128, "native_tail_features": 64, "threads": 256, "weight_banks": 48, "performance_assessed": false}}, "numerical_recompiled": false}

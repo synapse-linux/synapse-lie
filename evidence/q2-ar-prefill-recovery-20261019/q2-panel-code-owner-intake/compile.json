@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "cc",
+    "-std=c17",
+    "-O2",
+    "-shared",
+    "-fPIC",
+    "-Itools/qualification",
+    "tools/qualification/q2-panel-code-owner-addresses.c",
+    "-o",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/addresses.so"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

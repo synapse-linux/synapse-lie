@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "actual_exit_code": 0,
+  "bytes": 47155798,
+  "sha256": "640c18c42f47b066eab8df57c4da28e14b86254a4b46ffb7472b21778f23c26a",
+  "expected_sha256": "640c18c42f47b066eab8df57c4da28e14b86254a4b46ffb7472b21778f23c26a",
+  "GPU_used": false,
+  "model_forward": false,
+  "remote_data_modified": false
+}

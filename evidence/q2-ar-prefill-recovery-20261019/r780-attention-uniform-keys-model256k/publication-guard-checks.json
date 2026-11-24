@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "active_model_outputs_read": false,
+  "actual_premature_publication_refusals": [
+    {
+      "program": "collect.py",
+      "actual_exit_code": 1,
+      "expected_refusal": "keeper has not terminated"
+    },
+    {
+      "program": "replay.py",
+      "actual_exit_code": 1,
+      "expected_refusal": "verification.json"
+    },
+    {
+      "program": "analyze-result.py",
+      "actual_exit_code": 1,
+      "expected_refusal": "actual-window-driver-result.json"
+    },
+    {
+      "program": "publish-result.py",
+      "actual_exit_code": 1,
+      "expected_refusal": "verification.json"
+    },
+    {
+      "program": "per-call-attribution.py",
+      "actual_exit_code": 1,
+      "expected_refusal": "analysis.json"
+    }
+  ],
+  "no_partial_report_or_collection_written": true,
+  "source_sha256": {
+    "collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+    "replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+    "analyze-result.py": "db51ab94d8fb5f983dd5be9521ea2629be7a25ccc19bc206f620ec5624073dca",
+    "publish-result.py": "4416f77d43744f2e39925f7ec57b41df279de0e3e376c6ba9ed091fd40ec1ac2",
+    "per-call-attribution.py": "56c9b40863dfd1e448ef8cdcd5e293b2240bc2de335205ece5f0aeb28671ed06"
+  }
+}

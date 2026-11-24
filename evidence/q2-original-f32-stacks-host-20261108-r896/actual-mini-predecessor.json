@@ -1,0 +1,84 @@
+{
+  "label": "halo-q2-mini-thinking-mtp-20261108-r895",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-thinking-mtp-20261108-r895",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "registry_tail": {
+    "at": "2026-11-09T05:15:08.402252+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "halo-q2-mini-thinking-mtp-20261108-r895",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-thinking-mtp-20261108-r895/release.json",
+    "receipt_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "strong_closure_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa"
+  },
+  "previous_registry_event": {
+    "at": "2026-11-08T14:28:17.996526+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "halo-q2-mini-nothink-mtp-20261108-r893",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r893/release.json",
+    "receipt_sha256": "d525c036096b8defc969d588acb6f41e63612c57aa78cd64021b147338bc5dd0",
+    "strong_closure_sha256": "ad4e3e36792585f93b144d4f737de6a5952826f8c70bd06149c7779c7116534d"
+  },
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "supervisor_pid": 2526635,
+  "supervisor_start_ticks": 154944691,
+  "owned_identities": [
+    {
+      "pid": 2526642,
+      "process_group": 2526642,
+      "start_ticks": 154944706
+    },
+    {
+      "pid": 2760131,
+      "process_group": 2760131,
+      "start_ticks": 160247562
+    },
+    {
+      "pid": 2760133,
+      "process_group": 2760133,
+      "start_ticks": 160247664
+    }
+  ],
+  "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa",
+  "release_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+  "original_operational_passed": true,
+  "local_terminal_receipt_sha256": {
+    "plan.json": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "admission.json": "4002947c41e07c575a68448d70b18e7a0af67d0225b34f001fa4a193d0839046",
+    "independent-review.json": "e97f9529e1e2516c508fa097f5e791695b558acfc1b1c3a34c00569dc7f0b625",
+    "strong-closure.json": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa",
+    "release.json": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "external-check.json": "cd42859649120cf6fade59e10202d93aa877af1b310c2bbb4ba6f52b1e762b2d",
+    "external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "external-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collection_verification_sha256": "5e03609894651d5fa5b4f2f439913c1495dda9f772d16bbd3c3a24a4a973d14b",
+  "final_comparison_sha256": "226c8474379e4673295fdd87a09221c3dd4b619316610d2ca59f3faf206d6765",
+  "final_comparison_csv_sha256": "b3769f120e8ea0401ae39906ac96f2034c6733fe43168f05b8edfbc94ac85fc4",
+  "original_tasks": 19,
+  "reward_one": 18,
+  "native_exceptions": 0,
+  "native_failures_preserved": true,
+  "original_first_timeout_preserved": true,
+  "quality_promoted": false,
+  "future_grant": false
+}

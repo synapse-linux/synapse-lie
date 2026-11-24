@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/binding-QUALIFIED-symlink.stderr.log",
+  "sha256": "4bf9cfc2cb0a66e754d1232a8139630738b19f66fafdb9084a680b096da0a0c8",
+  "utf8": "CMake Error at cmake/qwen-output-complete-tile-model.cmake:13 (message):\n  Complete-tile comparison requires retained QUALIFIED object\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/object-check.cmake:6 (lie_qwen_output_complete_tile_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

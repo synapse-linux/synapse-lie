@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r742-q8-cu-mode-build/lie-q8-cu-mode-build-20261105-r742/workspace/command-0.stderr",
+  "sha256": "5080763d851ef37ae2ed232a4026a09e4f212b618955b70a5795159c7265dbf6",
+  "utf8": "CMake Warning (author) in CMakeLists.txt:\n  No project() command is present.  The top-level CMakeLists.txt file must\n  contain a literal, direct call to the project() command.  Add a line of\n  code such as\n\n    project(ProjectName)\n\n  near the top of the file, but after cmake_minimum_required().\n\n  CMake is pretending there is a \"project(Project)\" command on the first\n  line.\nThis warning is for project developers.  Use -Wno-author to suppress it.\n\nCMake Warning (author) in CMakeLists.txt:\n  cmake_minimum_required() should be called prior to this top-level project()\n  call.  Please see the cmake-commands(7) manual for usage documentation of\n  both commands.\nThis warning is for project developers.  Use -Wno-author to suppress it.\n\n",
+  "unchanged_frozen_source": true
+}

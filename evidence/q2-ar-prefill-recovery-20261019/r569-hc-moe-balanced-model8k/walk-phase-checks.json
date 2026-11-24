@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "synthetic": true,
+  "actual_model_evidence": false,
+  "correct4suffixes_512decode_embeds": true,
+  "interleaved_TG_excluded_from_PP_span": true,
+  "frontier_phase_ledgers": 8,
+  "negative_controls": [
+    "missing decode token",
+    "extra decode token",
+    "PP/decode overlap",
+    "last suffix fallback",
+    "prefill producer in final decode",
+    "last decode geometry",
+    "last decode ledger",
+    "aggregate PP ledger",
+    "wrong frontier",
+    "wrong arm"
+  ],
+  "reader_sha256": "821c2a4d472448d406c186378152c439339b1fe18ec721d6326746765ae51830",
+  "test_sha256": "4dca7a9535e245e6f70f8ec88c8d27ee93cf765c2ecbbf08c8d6012b420e9720"
+}

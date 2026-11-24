@@ -1,0 +1,7 @@
+{
+  "original_exit_code": 1,
+  "original_source_sha256": "a7204bb210c0702304a51eb6bdddd327c71155dcf28984305ac38d6ec0f6d164",
+  "error": "Assumed kernels.hip.cpp.o;actual HC-down caller is executor.cpp.o,matching the retained source recipe.",
+  "numerical_or_runtime_code_changed": false,
+  "GPU_used": false
+}

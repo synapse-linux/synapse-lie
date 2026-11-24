@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "actual_sustained_AR_measured": false,
+  "six_actual_hash_bound_cold_profiles": [
+    {
+      "depth": 8192,
+      "candidate": false,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "40c235ae7712a88e26715a53b3998e24079ed030be79cd4f2d3932056fb352f9"
+    },
+    {
+      "depth": 8192,
+      "candidate": true,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "6394911f3a52c5b4680a81c7423a611d976b036024e9d6404b9a0e8b8faac9c2"
+    },
+    {
+      "depth": 16384,
+      "candidate": false,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "f2aa0a9045680741752912878b4f45849b28fe3c1168e94863fca821c2a686d3"
+    },
+    {
+      "depth": 16384,
+      "candidate": true,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "c7814229a87f44fcbf1f97e80fecf3463c5d4af749226de486e740545ac9cf21"
+    },
+    {
+      "depth": 262144,
+      "candidate": false,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "4267e90f6e596f5c884621a2011420a3be9542a822ee6df03d3b6d630fa74d93"
+    },
+    {
+      "depth": 262144,
+      "candidate": true,
+      "phases": 4,
+      "family_rows": 74,
+      "unknown_calls": 0,
+      "unknown_ns": 0,
+      "trace_sha256": "fefd8bb11a05024a0b3e5cc372dc37c59be27347fef6681f91469624b4c86216"
+    }
+  ],
+  "missing_current_closure_refused": true,
+  "full128_step_divisor_and_127_remainder_checked": true,
+  "explicitly_synthetic_200ms_gap_preserved": true,
+  "wrong127_step_divisor_refused": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r466-sustained-ar-profile/attribute-sustained.py": "9a05836127a479f77803175304270da6caeff14fdff9b626a6d6f04333eff7e6",
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/analyze.py": "72c2e1550481a2e4820caa379edab094a9d5c271407fb8ccab1a8db605e0be42",
+    "evidence/q2-ar-prefill-recovery-20261019/r363-current-normal-stage-costs/analyze.py": "1f2ff1242d209d05d2b0011a3fe2f7e4187f969f6bdaee023e96d372328ef04c",
+    "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814"
+  }
+}

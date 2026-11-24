@@ -1,5 +1,35 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+R872 adds Q8 matrix-plan policy14/observed route13 for weight-hint delivery.
+These provider-scoped IDs distinguish static selection and successful host
+submissions from the old CU leaf. Native MTP/batch/prefill observations remain
+valid. Metric names, units and PP/TG token/time boundaries are unchanged;
+host dispatch counts, including graph construction, do not count replayed GPU
+kernels. Normal GPU delivery remains unverified by the local CPU checks.
+
+R556 adds the explicit `consumer` field (`native` or `panel`) to the private
+ready diagnostic. Prepared-native pays the same allocation/preparation/loan
+accounting but does not claim a panel consumer launch. The field is metadata,
+not a new public metric or throughput denominator;actual launch requires a trace.
+
+The R553 private model comparison emits one `LIE_Q2_PANEL_MODEL` JSON diagnostic
+at load:ready slots/pack calls,additional mirror bytes,preparation wall ns and
+validity,full future-session/deferred scratch reservation and observed memory
+headroom. A native reason is explicit for unsupported or unavailable views.
+This is not a public metric or a token-throughput denominator. CPU fake-SDK
+fixture values are not model load,pack performance or physical memory evidence.
+
+The private Q2 panel owner's introspection reports additional allocated bytes,
+budget,ready publications,pack/reuse counts,borrowers and preparation wall ns.
+Allocation accounting includes failed partial allocations and remaining storage
+after a partial close. Ready publications are historical once closing begins;
+they are not accessible views or a live-memory counter. Preparation includes
+allocation/enqueue/drain,including failed attempts;it is not GPU kernel time or
+PP/TG. A failed/nonmonotonic host clock invalidates preparation timing explicitly.
+These fields are not exported as HTTP/Prometheus metrics. R555 records actual
+model preparation/allocation and sampled memory;an exact device high-water
+claim is separate. Existing public metric names/timing boundaries are unchanged.
+
 Actuator metric registration and projections are owned by
 `src/http/telemetry.c`. Its reactor-owned state holds metric handles,
 publication cursors and debug observation flags. `server.c` reports response,
@@ -86,6 +116,13 @@ the core job ID, captured mode, phase at detection, zero-based start and
 exclusive detection/end offsets. `active_suffix` describes the last generated
 suffix; it does not imply the job is still running. One continuing run counts
 once; after a mismatch the next run must independently meet the thresholds.
+`last.job_retired` explicitly marks retirement of that same recorded job,
+including cancellation and failure. `last.live_active_suffix` is true only
+when its last suffix matches and that job has not retired. A later unrelated
+completion cannot retire a still-live repeating job; a new detection resets
+the recorded lifetime. Historical `active_suffix`, offsets and cumulative
+counters remain intact after retirement. These fields come from one core
+snapshot, rather than joining independently sampled completion/job counters.
 Snapshots retain these observations after retirement while the job is pinned.
 `--debug-loops` prints the same core snapshot without logging prompt/output text.
 Requests explicitly stopped by this guard count as cancellations, not natural
@@ -121,6 +158,35 @@ Prometheus exports these five counters as
 names). Logs, API and metrics share the core snapshot. The log prints the
 latest record at each update, not a lossless per-request journal. No output
 text, sampling override or extra inference worker is introduced.
+
+## Prompt-preparation budget observation
+
+`/actuator/llm.prompt_budget` projects the shared C17
+`lie_core_prompt_budget_snapshot` (ABI1). It retains the latest retired job's
+prompt-preparation result, including refusals. `job_id` identifies that job;
+match it before joining the separately sampled `completions.last`. Neither
+snapshot is a complete per-request journal. Before a retirement, job_id is0.
+
+`observed` says preparation reached the tokenizer/context check. Early refusals
+can have a job ID with observed=false; unavailable budget/status fields are
+JSON null. `prompt_tokens_valid` is true only for the provider's returned OK
+or BUFFER_SMALL requirement. `prompt_tokens_required` can exceed allocated
+prompt storage; it never grants access to unprepared physical token IDs.
+
+`context_tokens` is the configured core capacity. `requested_output_tokens`
+preserves zero for an automatic request; `automatic_output` distinguishes it
+from an explicit caller reservation. `output_limit` is the captured cap on a
+refusal and the resolved cap after successful context preparation. Automatic
+clamping, explicit-budget refusal and opt-in history truncation are unchanged.
+`tokenizer_status` is the numeric LIE status, not a new HTTP error code.
+
+`fits_context_budget` describes this preparation check only: subsequent
+sequence creation, inference, cancellation or retirement can still fail.
+The field contains no prompt, token IDs, error text or client identity and
+does not run tokenization on GET. It is available only in a newly built server;
+the active R871 Mini and frozen R874 source capsule do not contain this block.
+Synthetic CPU validation does not establish a rejected original-model prompt's
+physical count or solve the observed R871 recovery cycle.
 
 ## Optional pipeline diagnostics
 
@@ -326,6 +392,28 @@ to diagnostic runs, separately from unprofiled performance comparisons.
 The ring retains 128 records and drops excess records without blocking the
 device owner. Disabled tracing performs no additional trace clock read or
 per-token allocation. No HTTP/Actuator projection is added by this slice.
+
+## Private initial-target diagnostic counts
+
+R1180 keeps source callbacks separate from serialized records: the source
+ceiling becomes16777216 after rebuild, while the record ceiling remains4194304.
+`source_max_events` records the actual immutable budget. Source overflow,
+missing callbacks and final I/O faults still invalidate capture and cause a
+nonzero diagnostic exit. Existing historical failed receipts stay failed; no
+public metric or throughput claim is added.
+[Executed HOST checks and qualification limits](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
+`--debug-sampling-initial-targets` is off by default and requires a private
+sampling directory. `--debug-sampling-initial-only` selects the same records
+as a standalone capture. In both modes the close line reports anchor/job counts, source
+coverage, final-close status and numeric status. IDs, seeds, RNG words, row
+fingerprints and prompt content stay in owner-only artifacts; no Actuator,
+Prometheus or HTTP download projection is added. Capture source/cap/I/O failure
+makes the diagnostic process exit nonzero without vetoing or retrying inference.
+A footer can precede a later fsync/close failure: bind the actual server exit,
+close log and artifact inventory independently. First-target hashing and I/O add
+diagnostic overhead; these runs cannot qualify a throughput improvement.
+[HOST qualification and remaining original-model gate](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 
 ## Prefill configuration
 
@@ -1287,3 +1375,40 @@ counts as real physical work in core throughput/diagnostic counters. For these
 explicit requests, `prompt_tokens = cached_tokens + checkpoint_replayed_tokens
 + prefill_tokens`; replayed tokens must never be labeled cache hits. Historical
 non-checkpoint requests have zero added counters and unchanged accounting.
+
+## Automatic host snapshot budget
+
+The cache snapshot publishes `budget_mode` (`auto`, `explicit`, `off`),
+`budget_status`, `desired_bytes`, `largest_state_bytes`, `observed_tokens` and
+`context_tokens` alongside effective `budget_bytes` and retained bytes. Auto
+status distinguishes waiting, sized, pressure, unknown memory, unsupported
+complete state and overflow. Core bench identity stores a null
+`prefix_cache_bytes` for automatic requests and numeric zero for explicit off;
+samples carry the effective budget and status. Cached tokens never contribute
+to measured new-token prefill rate; full hits report no prefill rate.
+
+## Private encoded-row request-retention counters
+
+Qualification-only `lie_row_request_retention_info` copies bounded-request,
+successful-publication and bypassed-publication totals under the reader's
+existing mutex. A bounded request may hit above the bound or bypass nothing;
+the request count is not a count of useful speedups. Totals do not attribute
+hits,service time or physical I/O to a phase/context. No public metrics ABI,
+HTTP field or benchmark clock changes. Normal builds omit these private fields.
+
+The private C17model owner also counts accepted limited/native plans and records
+two128-depth bitsets. These are requested policy choices,not effective cache
+publications or t/s: a plan below1024distinct rows is native at the reader.
+Lookahead records once at admission,not again on promotion. A later original-
+model qualification must reconcile owner choices and reader-effective counts;
+neither counter attributes physical I/O,wait time or phase hit rates by itself.
+
+R557records separate three-state load/preparation,72measured frontier timings,
+12predeclared warmup frontiers and3diagnostic profiles. Allsixpair samples and
+slow runs are retained. The measured short-context PP benefit does not change
+public timing fields,normal admission or claim exact device highwater.
+
+R558private load diagnostics may identify `consumer:short-prefill`. This declares
+the fixed context policy,not a claim that every later forward uses panels.
+Actual short and native-late call counts need separate GPU launch qualification.
+No public metric/timer field or numerical count definition changes.

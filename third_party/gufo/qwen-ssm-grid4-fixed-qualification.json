@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.numerical-port-provenance.v1",
+  "candidate": "DenseF16SsmGrid4FixedKernel",
+  "numerical_source": "Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "canonical_source": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "canonical_control": "DenseF16SsmLdsColourKernel",
+  "canonical_control_code_sha256": "660801756161908b816fe70b12aae0e35b9d853c42111cb083380644c984c796",
+  "mechanism": "Fixed16x64 block-grid mapping;4feature tiles grouped. Original Q8 buffer loads,K32 LDS colour,WMMA/conv source retained. Static coordinate specialization also changes compiler scheduling; no isolated cache cause claimed.",
+  "reference_functions": {
+    "normal_enqueue": "kernels/hip/qwen_flash/ssm_q8_model_entry.inc:LieSsmQ8BufferEnqueue<true>",
+    "normal_C17_policy": "src/models/qwen_ssm_component.c:lie_qwen_ssm_lds_layout_plan",
+    "private_candidate": "tools/qualification/ssm-grid4-fixed-probe.hip:DenseF16SsmGrid4FixedKernel",
+    "private_enqueue": "tools/qualification/ssm-grid4-fixed-entry.inc:lie_qualify_ssm_grid4_fixed",
+    "normal_model_selects_candidate": false
+  },
+  "source_sha256": {
+    "include/lie/qwen_ssm_grid.h": "9c6f6217fa4a820968c205fecbd783dca34202f2f214d2710322918c8c6a3015",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "f6e06fc8615cf9493f182fb584d0a72dae42be104bc43884c12070a27e3d1eb3",
+    "tools/qualification/ssm-grid4-fixed-entry.inc": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+    "tools/qualification/ssm-grid4-fixed-probe.hip": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "tools/qualification/ssm_grid4_fixed/CMakeLists.txt": "767fa3c63c6782b8d26ad517806d057cdaafea0703c192d0b396ad9f899fc10b",
+    "tools/qualification/test-ssm-grid4-fixed-entry.cpp": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3",
+    "tools/qualification/test-ssm-grid4-fixed-map.c": "438ecf7b0d00fdc609462a189ef26dbc6ee9e2f4b4aade1733b79b46087cc1f8",
+    "tools/qualification/test-ssm-grid4-fixed-compose.py": "09541a6fd3d239d612916c250cb2493dabc3c7785a07fefbf8b26034610600f3",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "5d8c66bf6a76c67b2e04521ca3f8d6f1cb11e1491bd365255459b3cdc7aec4bd",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "qualification": "docs/development/validation/qwen-ssm-grid4-fixed-preparation-r650-2026-10-31.json",
+  "GPU_numerical_qualified": true,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "original_weight_file_changed": false,
+  "new_precision_conversion": false,
+  "actual_GPU_followup": "docs/development/validation/qwen-ssm-grid4-fixed-component-r651-2026-10-31.json",
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false
+}

@@ -1,0 +1,546 @@
+{
+  "CPU_review_requires": [
+    "Python standard library",
+    "libm.so.6:fmaf"
+  ],
+  "MTP_optimization_paused": true,
+  "archive_limits": {
+    "compressed_bytes": 8589934592,
+    "total_collected_bytes": 10737418240
+  },
+  "array_archive_uncompressed_bytes": 6574391526,
+  "authorization": "Standing owner .157 optimization test authorization,CPU100C,GLM off,owner-waived FDs/ports. One saved-client bounded synthetic indexer complete-operator qualification and four-depth timing;no model forward/build/install/tuning/cleanup/default change/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "57090c7eff34ca4f263ac0955add9d33765470890823591aac54334f9e727d25",
+  "case_image_files": {
+    "candidate": "expected-candidate.hsaco",
+    "carry": "expected-carry.hsaco",
+    "parent": "expected-parent.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "985f3d30338b9021adc3c57d26c458d8e3bba0bb5e2f0f1ccb6d282932e5c2e1"
+  },
+  "child_plans": {
+    "numerical": {
+      "array_encoding": "LIEIXW01-interleaved16k",
+      "cases": [
+        "fixture"
+      ],
+      "expected_images": {
+        "candidate": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+        "carry": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+        "parent": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8"
+      },
+      "numeric_cases": [
+        [
+          2,
+          0,
+          0,
+          4,
+          512,
+          1024,
+          0
+        ],
+        [
+          3,
+          2050,
+          0,
+          4,
+          512,
+          1024,
+          0
+        ],
+        [
+          17,
+          4096,
+          11,
+          4,
+          512,
+          2048,
+          0
+        ],
+        [
+          31,
+          8190,
+          17,
+          4,
+          512,
+          4096,
+          0
+        ],
+        [
+          32,
+          8191,
+          3,
+          4,
+          512,
+          4096,
+          0
+        ],
+        [
+          33,
+          16360,
+          0,
+          4,
+          512,
+          8192,
+          0
+        ],
+        [
+          127,
+          32641,
+          19,
+          4,
+          512,
+          16384,
+          0
+        ],
+        [
+          128,
+          65408,
+          7,
+          4,
+          512,
+          32768,
+          0
+        ],
+        [
+          129,
+          130943,
+          5,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          511,
+          130561,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          512,
+          130560,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          513,
+          130559,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          17,
+          32751,
+          0,
+          4,
+          512,
+          16384,
+          1
+        ],
+        [
+          17,
+          32751,
+          0,
+          4,
+          512,
+          16384,
+          2
+        ],
+        [
+          17,
+          32751,
+          0,
+          4,
+          512,
+          16384,
+          3
+        ],
+        [
+          17,
+          32751,
+          0,
+          4,
+          512,
+          16384,
+          4
+        ],
+        [
+          129,
+          262015,
+          5,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          511,
+          261633,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          512,
+          261632,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          513,
+          261631,
+          0,
+          4,
+          512,
+          65600,
+          0
+        ],
+        [
+          17,
+          262127,
+          0,
+          4,
+          512,
+          65600,
+          1
+        ],
+        [
+          17,
+          262127,
+          0,
+          4,
+          512,
+          65600,
+          2
+        ],
+        [
+          17,
+          262127,
+          0,
+          4,
+          512,
+          65600,
+          3
+        ],
+        [
+          17,
+          262127,
+          0,
+          4,
+          512,
+          65600,
+          4
+        ]
+      ],
+      "operator_performance_planned": true,
+      "performance_assessed": false,
+      "schema": "synapse-lie.indexer-word-component.v1"
+    }
+  },
+  "comparison_contract": {
+    "balanced_AB_BA": true,
+    "calls_per_timing_arm": 12,
+    "contexts": [
+      8192,
+      32768,
+      131072,
+      262144
+    ],
+    "discard_slow_samples": false,
+    "distinct_input_banks": 3,
+    "measured_pairs_per_depth": 12,
+    "minimum_gain_threshold": null,
+    "timing_rounds_per_depth": 14,
+    "timing_scope": "Same-process GPU events over the complete shared scorer plus native or word mark;three rotating banks and graph replay;full array comparisons and copies outside events;not model PP/TG",
+    "warmup_rounds_per_depth": 2
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+    "expected-carry.hsaco": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+    "expected-parent.hsaco": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8"
+  },
+  "external_checker_sha256": "5a22320d9816d107254f3c8cb707b492e49bd9df10105efcd8135b96b0e108a6",
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "hypothesis": "Publish complete mask words from wave ballots without changing scorer,ranking,histograms,threshold arithmetic,causal tail or barriers. Measure the complete operator at four declared context frontiers after complete numeric/graph/image qualification.",
+  "image_role_purpose": {
+    "numerical": "Exact selected four-query F32 scorer reused in both arms;native versus word-publication mark only;all three complete actual loaded images required"
+  },
+  "installed_files": [
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 13161048,
+      "path": "/usr/bin/ctest",
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-indexer-word-operator-20261107-r838",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 57704,
+        "sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3"
+      },
+      "carry": {
+        "bytes": 200800,
+        "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527"
+      },
+      "parent": {
+        "bytes": 101728,
+        "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r838-indexer-word-operator/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/inputs/expected-candidate.hsaco",
+    "expected-carry.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/inputs/expected-carry.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/inputs/expected-parent.hsaco",
+    "fixture-numerical": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/build/client/lie-indexer-word-qualify",
+    "prove-indexer-query-pair.py": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/prove-indexer-query-pair.py",
+    "review-indexer-float-carry.py": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-float-carry.py",
+    "review-indexer-query-pair.py": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-query-pair.py",
+    "review-indexer-word.py": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-word.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r838-indexer-word-operator/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 34359738368,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "numerical_contract": {
+    "budget": 512,
+    "keys": "F16",
+    "mask": "uint32 bitset",
+    "maximum_blocks": 65600,
+    "new_precision_narrowing": false,
+    "numerical_objects_recompiled": false,
+    "operator": "F32 indexer score plus exact stable top-k mask",
+    "queries": "F32",
+    "ratio": 4,
+    "same_four_query_scorer": true,
+    "score_arithmetic_changed": false,
+    "scores": "F32",
+    "sole_delta": "Mask publication through one wave owner per complete word instead of global atomicOR",
+    "stable_lowest_index_ties": true,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "captured_edges": 43,
+    "captured_graphs": 9,
+    "captured_nodes": 52,
+    "changed_input_graph_replays": 3,
+    "contexts": [
+      8192,
+      32768,
+      131072,
+      262144
+    ],
+    "distinct_timing_input_banks": 3,
+    "encoded_operand_records": 39,
+    "full_output_pairs": 78,
+    "graph_argument_values": 442,
+    "logical_records": 207,
+    "measured_pairs_per_depth": 12,
+    "numerical_cases": 24,
+    "original_model_inference": false,
+    "timed_complete_array_comparisons": 672,
+    "timing_rounds_per_depth": 14,
+    "warmup_rounds_per_depth": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-indexer-word-client-link-20261107-r837",
+  "predecessor_pending_plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "arms": [
+        "selected-four-native-mark",
+        "selected-four-word-mark"
+      ],
+      "contexts": [
+        8192,
+        32768,
+        131072,
+        262144
+      ],
+      "distinct_marks": true,
+      "model_inference": false,
+      "numeric_cases": 24,
+      "operator": "indexer-word-mark",
+      "performance_assessed": false,
+      "pooled_keys": "F16",
+      "queries": "F32",
+      "same_scorer": true,
+      "scores": "F32",
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "All39complete operand records and168timed lossless references;6574391526uncompressed bytes including headers;collect compressed original arrays",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "b75c26f91d4cfeda2634f33a6c380a600da383b98112f059574264bbd0cdba08",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.indexer-word-window.v1",
+  "source_commit": "7601552ce5135040f8bb53756f5b4dc2c66cc62a",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-float-carry.py": "d69288d26a04fc04ca835eedf9cc928b2a17b0e5b655ba9b89bb75f3cdaad82b",
+    "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/lie-indexer-word-client-link-20261107-r837/workspace/tools/qualification/review-indexer-word.py": "853bb8752a283ba60d2ce365f89259824d675e42947de14208b45868a939fbf8",
+    "evidence/q2-ar-prefill-recovery-20261019/r838-indexer-word-operator/core-case.py": "c6169c75c525ad15e66a8cfc5a5dc6ae1699faa8241fa8cf89712fc2b5fd5274",
+    "evidence/q2-ar-prefill-recovery-20261019/r838-indexer-word-operator/review.py": "b8b2d27a9f3f720afbf88497bf0b38b795ab9faa7e8ae14fd8c79f96b06327f6"
+  },
+  "staged_sha256": {
+    "core-case.py": "c6169c75c525ad15e66a8cfc5a5dc6ae1699faa8241fa8cf89712fc2b5fd5274",
+    "expected-candidate.hsaco": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+    "expected-carry.hsaco": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+    "expected-parent.hsaco": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+    "fixture-numerical": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+    "prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "review-indexer-float-carry.py": "d69288d26a04fc04ca835eedf9cc928b2a17b0e5b655ba9b89bb75f3cdaad82b",
+    "review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "review-indexer-word.py": "853bb8752a283ba60d2ce365f89259824d675e42947de14208b45868a939fbf8",
+    "review.py": "b8b2d27a9f3f720afbf88497bf0b38b795ab9faa7e8ae14fd8c79f96b06327f6"
+  },
+  "staged_sizes": {
+    "core-case.py": 1703,
+    "expected-candidate.hsaco": 57704,
+    "expected-carry.hsaco": 200800,
+    "expected-parent.hsaco": 101728,
+    "fixture-numerical": 560280,
+    "prove-indexer-query-pair.py": 3806,
+    "review-indexer-float-carry.py": 10315,
+    "review-indexer-query-pair.py": 10709,
+    "review-indexer-word.py": 9488,
+    "review.py": 2588
+  },
+  "whole_seconds": 2400
+}

@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-10-30T22:35:52.968126+00:00",
+  "supervisor_live": true,
+  "pid": 179058,
+  "start_ticks": 79780153,
+  "read_only": true,
+  "GPU_requests_started": 0,
+  "cases": [
+    {
+      "index": 0,
+      "case": "profile-control-262144",
+      "written_frontiers": 1,
+      "last_context": 262144,
+      "case_exit_receipt_present": true
+    },
+    {
+      "index": 1,
+      "case": "profile-candidate-262144",
+      "written_frontiers": 1,
+      "last_context": 262144,
+      "case_exit_receipt_present": true
+    },
+    {
+      "index": 2,
+      "case": "control-warmup",
+      "written_frontiers": 128,
+      "last_context": 262144,
+      "case_exit_receipt_present": true
+    },
+    {
+      "index": 3,
+      "case": "candidate-warmup",
+      "written_frontiers": 128,
+      "last_context": 262144,
+      "case_exit_receipt_present": true
+    },
+    {
+      "index": 4,
+      "case": "control-a",
+      "written_frontiers": 128,
+      "last_context": 262144,
+      "case_exit_receipt_present": true
+    },
+    {
+      "index": 5,
+      "case": "candidate-a",
+      "written_frontiers": 10,
+      "last_context": 20480,
+      "case_exit_receipt_present": false
+    }
+  ]
+}

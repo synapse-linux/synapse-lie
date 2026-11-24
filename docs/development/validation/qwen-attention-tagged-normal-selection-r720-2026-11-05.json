@@ -1,0 +1,103 @@
+{
+  "schema": "lie.qwen.attention-tagged-normal-artifact-selection.v1",
+  "passed": true,
+  "state": "NORMAL_PREFILL_DELIVERED",
+  "normal_selected_artifact_changed": true,
+  "selected": "R718",
+  "selected_build": "build/attention-tagged-normal-r718",
+  "qualified_candidate_binaries": {
+    "bench": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-bench",
+      "sha256": "0ca0fd9c24be96caa1abbc8f3e638d601e65f8fac21e7c5ae2a5319894f89318"
+    },
+    "server": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-server",
+      "sha256": "5aad02af0bd2d3a2a26d6964f079733957e71e14e1d6c796817b7e0b3208826e"
+    },
+    "captured": {
+      "path": "build/attention-tagged-normal-r718/synapse-lie-bench-captured",
+      "sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4"
+    }
+  },
+  "qualified_candidate_archives": {
+    "core": {
+      "path": "build/attention-tagged-normal-r718/libgufo_core.a",
+      "sha256": "d23f5888e86b502462ef241daf961ad62763251d585e301eb317b8b48fe34c55",
+      "changed_members": [],
+      "other_existing_members_exact": true
+    },
+    "matrix": {
+      "path": "build/attention-tagged-normal-r718/liblie_qwen_matrix.a",
+      "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf",
+      "changed_members": [],
+      "other_existing_members_exact": true
+    },
+    "model": {
+      "path": "build/attention-tagged-normal-r718/libgufo_qwen38_flash_next.a",
+      "sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+      "changed_members": [
+        "executor.cpp.o",
+        "attention-qk-tagged-qualified.o",
+        "qwen_attention_tagged_submit.c.o",
+        "attention_tagged_residency.hip.o",
+        "attention-query-group-plan.c.o"
+      ],
+      "other_existing_members_exact": true
+    }
+  },
+  "actual_model_frontend": "synapse-lie-bench-captured",
+  "public_bench_server_shared_static_composition_verified": true,
+  "control_retained": true,
+  "control_build": "build/ssm-grid4-normal-r654",
+  "actual_automatic_normal_model_GPU_verified": true,
+  "normal_contexts_through": 262144,
+  "complete_unprofiled_samples": 768,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1391.6876861739338,
+      "candidate_tps": 1396.8997372959893,
+      "delta_percent": 0.37451298691768586,
+      "control_ns": 376728202174,
+      "candidate_ns": 375322570405,
+      "tokens_per_arm": 524288
+    },
+    "AR": {
+      "control_tps": 26.580512006495727,
+      "candidate_tps": 26.606093191296114,
+      "delta_percent": 0.09624037638604686,
+      "control_ns": 1232782874611,
+      "candidate_ns": 1231597580464,
+      "tokens_per_arm": 32768
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.7102799907496679,
+      "b": 0.03902486576227463
+    },
+    "AR": {
+      "a": 0.15061681949576594,
+      "b": 0.04194579974699972
+    }
+  },
+  "PP_supported_both_orders": true,
+  "AR_negative_both_orders": false,
+  "ordinary_AR_dispatch_changed": false,
+  "ordinary_AR_noninferiority_proven": false,
+  "quality_assessed": false,
+  "minimum_gain_threshold": null,
+  "post_hoc_context_selector": false,
+  "new_quantization": false,
+  "MTP_optimization_paused": true,
+  "new_GPU_work": false,
+  "internal_artifact_selection_only": true,
+  "deployment_performed": false,
+  "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee",
+  "model_result_sha256": "6acd2a16504a3c796c8ce07768797fb0544edc2372ef30af60d14daf2b302233",
+  "publication_verification_sha256": "7b038f2e5e3786de397bd6dd974bd3b1cc3b428bbe19ef95d103bd92b30c96f2",
+  "build_receipt_sha256": "7d8503bad6e8f008dd3caa2cd53c97c6f7d35dae6673b64fbe5d36437d6aa7d2",
+  "strong_sha256": "3dad55a9968d9b165a9c70e8ec126203b48334099fafa41d91fd947015fe8d8a",
+  "release_sha256": "407e1b81cf10b950881fb71c64150675ebf0c7abd05ad2b74ef4b7f7950b0f1e",
+  "future_grant": false,
+  "goal_complete": false
+}

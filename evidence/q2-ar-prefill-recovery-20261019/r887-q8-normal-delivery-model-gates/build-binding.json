@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "build_label": "lie-q8-weight-hint-normal-build-20261108-r886",
+  "build_plan_sha256": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+  "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "release_sha256": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc",
+  "build_receipt_sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac",
+  "artifact_hashes_reverified": 7662,
+  "normal_captured_binary_sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+  "complete_images": 39,
+  "remote_access": false,
+  "actual_model_request": false,
+  "future_grant": false
+}

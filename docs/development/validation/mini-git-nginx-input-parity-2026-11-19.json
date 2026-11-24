@@ -1,0 +1,38 @@
+{
+  "schema": "lie.original-mini-two-template-parity.v1",
+  "source_plan_sha256": "560b2c8afd1ccff14f4828e84308e8550e9f6467c4ad14840096cc988078f436",
+  "source_strong_sha256": "945407e83f1b2bc6261161374b7dbec7dce0a2960150070773ba22dc1cd837eb",
+  "tasks": {
+    "nginx-request-logging": {
+      "all_turns": 5,
+      "total_physical_tokens": 23547,
+      "total_bytes": 73203,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        5
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "private_review_sha256": "d16b63e71604f9e902619ca607d8477a3c050b74a27758f8847e78973a891ddf"
+    },
+    "fix-git": {
+      "all_turns": 11,
+      "total_physical_tokens": 61264,
+      "total_bytes": 194207,
+      "negative_controls_changed_prompt_on_turns": [
+        1,
+        3,
+        11
+      ],
+      "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+      "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+      "private_review_sha256": "d66525f5bdcad09bc01313be655bc50310517f6466468b052ae425b837378138"
+    }
+  },
+  "nginx_turn_3_prompt_bound_to_r1259": true,
+  "audit_sha256": "dd1b5807235e4a9ca40c932d63380717c30bd5d77b41e9a993936099c11660da",
+  "scope": "Rendered the original GGUF template with the pinned upstream compiler and independently encoded every rendered byte. All scored prompt bytes and physical IDs match. No generated command executed, no new benchmark score."
+}

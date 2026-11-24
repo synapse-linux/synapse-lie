@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-05T20:30:23"
+	>
+	<testcase name="ssm-cu-mode-qualification-composition" classname="ssm-cu-mode-qualification-composition" time="0.144063" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="ssm-cu-mode-audit-controls" classname="ssm-cu-mode-audit-controls" time="0.0561911" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

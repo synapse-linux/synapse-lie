@@ -1,0 +1,397 @@
+{
+  "CPU_neural_forward": false,
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "default_off_parity": {
+      "GPU_used": false,
+      "default_off_preprocessed_bytes": 421107,
+      "passed": true,
+      "sha256": "bf6e23121e37244e58db6f07ccf5deb505bfbe5e66eb4ad406570a72e0ea78b7"
+    },
+    "device_ISA": {
+      "FP64_add_instructions": 58,
+      "FP64_multiply_instructions": 61,
+      "GPU_used": false,
+      "code_object_sha256": "29a9b2d683650d3b21859d395db537f42d0eb4fffbc3f0eec842a2254ea4a8fe",
+      "passed": true,
+      "shared_production_kernels": false,
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "undefined_symbols": 0
+    },
+    "input_controls": {
+      "GPU_used": false,
+      "actual_normal_and_sanitized_CTest_exit0": true,
+      "checks_sha256": "f56f999a8b0627b941d88e58ddbbfea4c7d8913ff84497e1e7d083b8cf2bfe89",
+      "input_cases_per_mode": 10,
+      "passed": true
+    },
+    "input_reader_cases_per_mode": 10,
+    "normal_sanitized_CTests": 6,
+    "oracle_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "oracle_owner_cases_per_mode": 13,
+    "review_controls": {
+      "CPU_model_forward": false,
+      "GPU_used": false,
+      "cases": [
+        "valid",
+        "wrong-moe-selected-last4.i32",
+        "wrong-moe-combine-weights-last4.f32",
+        "wrong-routed-pair-last4.f32",
+        "wrong-routed-output-last4.f16",
+        "wrong-moe-output-last4.f32",
+        "wrong-routed-scaled-last4.f16",
+        "wrong-routed-inverse-last4.f32",
+        "nonfinite",
+        "size"
+      ],
+      "passed": true,
+      "synthetic_cases": 10
+    },
+    "runtime_receipt_binding": {
+      "GPU_used": false,
+      "expected_receipt": "moe-routed-fp64-runtime.json",
+      "passed": true,
+      "role": "moe-routed-fp64"
+    },
+    "source_equations": {
+      "CPU_neural_forward": false,
+      "equations": {
+        "IQ2": "scale=half(d*(2*header_scale+1)/8); weight=half(scale*signed_codebook); gate/up sum in independent FP64; separate unrounded-weight diagnostic axis",
+        "Q2": "weight=half(float(d*(scale&15)*code-dmin*(scale>>4))); scaled native half input; native inverse; compare output with F32 accumulation plus F16 rounding envelope",
+        "combine": "sum10 native weights times captured F16 experts plus sigmoid(captured shared gate)*native shared F32",
+        "pack": "per-slot maxabs determines clamped exponent shift, power-of-two F32 multiplication then half RNE",
+        "routing": "stable top10 on captured F32 logits, smaller ID breaks ties; FP64 exp normalized over selected logits"
+      },
+      "grid_pin": "official Gufo f783fedb",
+      "original_table_only": true,
+      "passed": true,
+      "production_kernel_reuse": false,
+      "scope": "four last rows of first2048-token prefill block only",
+      "source_sha256": {
+        "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+        "kernels/hip/qwen_flash/router_moe.hpp": "39397efa77dbfd72fe5601f4bdf5da6a378ecc361f7a16cd50509865ef9a1776",
+        "tools/qualification/iq2_oracle_grid.hpp": "35beda7d97bc2c7279bc667d3ceb01469e669af0918e4c66f511d571b1f9c444",
+        "tools/qualification/moe-routed-fp64-reference.hip": "1d43fa16c36a19e6042bbc8b599a05258c59cc5cce7a99d48a4be66a0093076b"
+      }
+    },
+    "transport_cases_per_mode": 331,
+    "transport_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ]
+  },
+  "R1212": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "frontier": {
+      "RMS": 0.0,
+      "centered_RMS": 0.0,
+      "different_F32_elements": 0,
+      "max_abs": 0.0,
+      "mean_offset": 0.0
+    },
+    "future_grant": false,
+    "independent_arithmetic_pending": true,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_routing_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "quality_fix_proven": false,
+    "receipts_sha256": {
+      "external-check.json": "d79c5219b40b6c969f044358df45203bce0d0efb6cec05bd659dc91154ca24f1",
+      "independent-review.json": "81d569fb6c3eafad19ccbb58474fc416101e4ebea9efc09ad93062eecf0d85f2",
+      "plan.json": "e53007fbf9ce6138ce657b86c1e4e82e5407cc273d0fdb3840742e52d5bc080a",
+      "release.json": "a42e9d213a26a17b671ed994a391f2641d9b4ae0615d3864be46bfb45832b360",
+      "strong-closure.json": "477abd0d357cb541810c1dd61210c34f70e731f49b6a28ba802bd1067c7bd0e7"
+    },
+    "routing": {
+      "actual_F16_input_and_shared_topk_anchors_match": true,
+      "all_20480_slots_bound": true,
+      "down_half": 1,
+      "final_kind": 1,
+      "independent_arithmetic_pending": true,
+      "pair_and_down_tiles_cover_all_padded_slots_once": true,
+      "pair_calls": 2,
+      "passed": true,
+      "quality_fix_proven": false,
+      "routed_bytes": 60373936,
+      "routed_expert_operands_observed": true,
+      "routed_records": 23
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 130
+  },
+  "R1214": {
+    "GPU_synthetic_known_answer_cases": 2,
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "receipts_sha256": {
+      "external-check.json": "7274bbc9e8ff46ee4576098fd93e5d87eacf1ff09709a8b18e329c4d934225c4",
+      "independent-review.json": "b013b6068415fcfbf142122f0279fbe1b25e94bf23ffa5ef13db87ac98f64e66",
+      "plan.json": "873034985f7b4f082b66a95dc40ca766a60c4fe18a5a6544bf8ca37bf7d6bc83",
+      "release.json": "592ee215133e8afc16717e981a35b9c8e63f1efc476206da20a39caa73780f26",
+      "strong-closure.json": "1390abaf0c7eec4b301289dd559f7aefa80c596b0589a9e32fb7a4c6ff4d4566"
+    },
+    "review": {
+      "CPU_neural_forward": false,
+      "declared_sigmoid_absolute_envelope": 9.5367431640625e-07,
+      "final_uses_native_half_expert_output": true,
+      "full_graph_or_generation_quality_claim": false,
+      "isolated_down_uses_native_scaled_input": true,
+      "original_native_operand_boundaries": true,
+      "pack_controls": {
+        "wrong_half_scale": true,
+        "wrong_inverse": true
+      },
+      "passed": true,
+      "performance_claim": false,
+      "power_of_two_pack_exact": true,
+      "representation_axes": {
+        "iq2_reconstructed_half_vs_raw": {
+          "RMS": 1.888969167228151e-05,
+          "elements": 25600,
+          "max_absolute": 0.00037811337975934833,
+          "maximum_bound_fraction": 0.0,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 0.00020045419225891742
+        },
+        "q2_reconstructed_half_vs_raw": {
+          "RMS": 6.155308802673329e-06,
+          "elements": 102400,
+          "max_absolute": 8.968687586730084e-05,
+          "maximum_bound_fraction": 0.0,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 0.00018859704821737967
+        }
+      },
+      "stages": {
+        "iq2_gate_up": {
+          "measured": {
+            "RMS": 1.3868129000920344e-06,
+            "elements": 25600,
+            "max_absolute": 8.853707420986012e-05,
+            "maximum_bound_fraction": 0.012098185946012655,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 1.4716829728503823e-05
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "moe_combine": {
+          "measured": {
+            "RMS": 3.319537224401169e-09,
+            "elements": 10240,
+            "max_absolute": 3.831728828673775e-08,
+            "maximum_bound_fraction": 0.18820167770607799,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 5.308153747781189e-08
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "q2_down": {
+          "measured": {
+            "RMS": 6.715159372677633e-06,
+            "elements": 102400,
+            "max_absolute": 0.00010720035078293222,
+            "maximum_bound_fraction": 0.7972322732759927,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 0.0002057505797880132
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "topk_weights": {
+          "measured": {
+            "RMS": 1.3913474544012417e-08,
+            "elements": 40,
+            "max_absolute": 4.5673272497381845e-08,
+            "maximum_bound_fraction": 0.004816282358364347,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 8.873276873843744e-08
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        }
+      },
+      "topk_exact_IDs": true,
+      "topk_order_control_rejected": true
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 58
+  },
+  "actual_routes": {
+    "combine": "separate epilogue kind1; native weights times native F16 experts plus gated native shared F32",
+    "compaction": "20480 physical slots; padded maps and pair/down tile maps cover exactly once; selected original weight pointers and input ownership bound",
+    "down": "one original Q2 call, K640 physical768/M2560, F16 output",
+    "pack": "actual per-slot power-of-two scaled F16 and F32 inverse",
+    "pair": "2 original IQ2 paired calls, M640/K2560, F16 input, F32 pair output",
+    "router": "captured F32 logits, stable top10 lower-ID tie break, selected weights independently normalized in FP64"
+  },
+  "classification": "PASSIVE_ACTUAL_ROUTED_BINDING_AND_INDEPENDENT_FP64_GPU",
+  "date": "2026-11-18",
+  "evidence_roots": [
+    "evidence/mini-moe-routed-capture-20261118-r1211",
+    "evidence/mini-moe-routed-original-20261118-r1212",
+    "evidence/mini-moe-routed-fp64-20261118-r1213",
+    "evidence/mini-moe-routed-fp64-original-20261118-r1214"
+  ],
+  "future_grant": false,
+  "next_boundary": "First observed GDN/HC/MoE interval now complete within recorded rows. Stop repeating first-block local qualification. Audit existing full-prefix precision/dispatch variants and select one causally isolated change for the retained failed prefix, using unchanged raw logits/entropy and preserving failures; require an observed defect or causal improvement before production change. Later layers and whole-graph accuracy remain open.",
+  "original_Mini_Harbor_or_task_modified": false,
+  "precise_limits": [
+    "Last4rows of first2048-token prefill block only; later layers and final generation frontier unqualified",
+    "Independent references isolate each stage on captured native operands; no chained whole-graph FP64 accuracy claim",
+    "IQ2 reconstructed F16 weight and Q2 affine/F32/F16 reconstruction follow the reached native contract; raw reconstruction axes are diagnostic only",
+    "Sigmoid absolute2^-20 envelope is predefined diagnostic tolerance, not a formal libm proof",
+    "Two tiny GPU synthetic cases cover positive and negative signs, scale/min and stable routing tie; not exhaustive device math qualification",
+    "Final248320original logits unchanged by observation; no task retry, EOS mask, output repair, precision/default promotion or performance claim",
+    "R1212 independent_arithmetic_pending flags describe the earlier capture stage; R1214 completes this bounded comparison without rewriting R1212"
+  ],
+  "preserved_failures": [
+    "R1212 first collection refused locally before contact because copied method proof named an older run; separate collector/proof-r2 qualified and original failure retained",
+    "R1213 initial synthetic reviewer list/array comparison failed; fixed and ten synthetic controls passed before original GPU qualification",
+    "Initial strict wrapper compilation found misleading indentation; corrected before HOST qualification and model capture"
+  ],
+  "production_numerical_objects_recompiled": false,
+  "production_server_replaced": false,
+  "quality_fix_proven": false,
+  "schema": "synapse-lie.original-moe-routed-qualification.v1",
+  "score_unchanged": "16/19 original high and medium;3 stable anomaly IDs closed/5 open",
+  "source_sha256": {
+    "tests/moe_routed_fp64/CMakeLists.txt": "3f71053fefea15d6b846cfceafe87fa5bf75c6ab89a8248a6cf87b7d776b1ede",
+    "tests/moe_routed_fp64/input_controls.py": "b512aec0d8461318deffb664bd00b3712c9a1a7c91133b41df0a63c833c69e0c",
+    "tests/moe_routed_fp64/review_controls.py": "48d7fecc8eda4673dd3f0fc33989773420a4526ceb30e9b2103f920315065e09",
+    "tests/moe_routed_trace/CMakeLists.txt": "76d8b2eed73ec154cec88bae18575c3cd2587121629c7f5a4e23581b1701750e",
+    "tools/qualification/hc_ffn_fp64_review.py": "6c1c3782ba360fcb06deec3d8d7370a778aa9ada9953e181c24cacb7895f0764",
+    "tools/qualification/iq2_oracle_grid.hpp": "35beda7d97bc2c7279bc667d3ceb01469e669af0918e4c66f511d571b1f9c444",
+    "tools/qualification/moe-routed-fp64-reference.c": "5b3a9b482e733e3e224aa3aa01fc5427d076db7cf73c9aa54195a5eaf7560fbc",
+    "tools/qualification/moe-routed-fp64-reference.hip": "1d43fa16c36a19e6042bbc8b599a05258c59cc5cce7a99d48a4be66a0093076b",
+    "tools/qualification/moe_routed_fp64.c": "8c7d29a2ca0f0c9541a0afbb0f0999c4a3fa4f56f698e89c03bb262a270efed1",
+    "tools/qualification/moe_routed_fp64.h": "59302420f9a26dcb94a29b322654657ea751ad52cfa7f50ce28f573ae889218d",
+    "tools/qualification/moe_routed_fp64_review.py": "0ca17a8af50f67de7fd64b4a50bf65735136b9731e48967a7692b7579417ba19",
+    "tools/qualification/moe_routed_trace.c": "02d973853f7f17ff73da1cab1b6113b4f8c7a01fb19398998513a7f0f8f7f232",
+    "tools/qualification/moe_routed_trace.h": "c9d9182bdab4c14766deae5789ecbdf6f06ae2b6660f4629b6f9d2592ed06a5c",
+    "tools/qualification/moe_routed_wrap.c": "49138207c509d5d73cd1e8414124117dd294fa6a2466b7cb6367afd9f9171200",
+    "tools/qualification/mtp-frontier-capture.c": "a8ae4302f75c8bdbc81f46d0acb7358676745df7de12e66023fb6512ad924663",
+    "tools/qualification/qual_gpu_module.h": "a4d71a80bd35f44b068e4adba3811ca26af3461d9e675fcc50f099fcc590a8b9",
+    "tools/qualification/ssm_fp64_review.py": "811e365ac5661cfc1d44de641dded9dc9119087c45eb66d11c083af245a8cfe6",
+    "tools/qualification/test-moe-routed-fp64.c": "a7d81eea7ed619cd01a980e1dc17b778a2a376239e6a1d4396727d3a494da298",
+    "tools/qualification/test-moe-routed-trace.c": "c06c1c73099864bade7e63d78fb5d84f24d77c5c46e442a7978a1d25b2497060"
+  }
+}

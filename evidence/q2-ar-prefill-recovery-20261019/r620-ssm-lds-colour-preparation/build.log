@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/ssm-lds-colour-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[2/13] Building CXX object CMakeFiles/ssm-lds-colour-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-lds-colour-entry.cpp.o
+[3/13] Building C object CMakeFiles/ssm-lds-colour-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[4/13] Building CXX object CMakeFiles/ssm-lds-colour-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-lds-colour-layout.cpp.o
+[5/13] Building C object CMakeFiles/ssm-lds-colour-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[6/13] Building CXX object CMakeFiles/ssm-lds-colour-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-lds-colour-layout.cpp.o
+[7/13] Building C object CMakeFiles/ssm-lds-colour-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[8/13] Building CXX object CMakeFiles/ssm-lds-colour-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-lds-colour-entry.cpp.o
+[9/13] Linking CXX executable ssm-lds-colour-entry-normal
+[10/13] Linking CXX executable ssm-lds-colour-layout-normal
+[11/13] Linking CXX executable ssm-lds-colour-entry-sanitized
+[12/13] Linking CXX executable ssm-lds-colour-layout-sanitized
+[13/13] Building HIP object CMakeFiles/ssm_lds_colour.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-lds-colour-probe.hip.o

@@ -1,0 +1,146 @@
+{
+  "schema": "synapse-lie.original-Mini-scheduler-timeout-r1051.v1",
+  "date": "2026-11-14",
+  "parent_commit": "35ef63ad7",
+  "original_scope": "halo-q2-mini-dry-no-quote-20261113-r1035",
+  "original_task": "llm-inference-batching-scheduler",
+  "original_task_index": 12,
+  "original_reward": 0,
+  "original_exception_type": "AgentTimeoutError",
+  "original_task_wall_seconds": 10868.352214,
+  "agent_budget_seconds": 10800,
+  "completed_native_replies": 115,
+  "physical_native_boundaries_identical": 115,
+  "independent_whole_buffer_channel_splits": 115,
+  "invalid_raw_UTF8_cases": 0,
+  "parser_rejections": 58,
+  "rejection_categories": {
+    "NO_JSON_OBJECT": 43,
+    "COMMAND_SCHEMA": 2,
+    "EMPTY_FINAL": 13
+  },
+  "syntax_categories": {
+    "UNTERMINATED_JSON_STRING": 27,
+    "UNBALANCED_JSON_OBJECT": 16,
+    "VALID_JSON_INVALID_COMMAND_SCHEMA": 2,
+    "EMPTY_FINAL": 13
+  },
+  "rejected_terminal_categories": {
+    "stop": 58
+  },
+  "longest_consecutive_rejected_responses": 35,
+  "rejected_turns_execute_no_tools": true,
+  "costs_by_parser_result": {
+    "rejected": {
+      "responses": 58,
+      "prefill_seconds": 3561.418575141,
+      "decode_seconds": 1428.096506921,
+      "cache_restore_seconds": 0.846111761,
+      "cache_capture_seconds": 77.603991425,
+      "prompt_tokens": 5802584,
+      "output_tokens": 54620,
+      "reasoning_tokens": 39820
+    },
+    "accepted": {
+      "responses": 57,
+      "prefill_seconds": 1271.275180615,
+      "decode_seconds": 2973.895868877,
+      "cache_restore_seconds": 0.706679745,
+      "cache_capture_seconds": 29.782223249,
+      "prompt_tokens": 2787181,
+      "output_tokens": 119329,
+      "reasoning_tokens": 75300
+    }
+  },
+  "phase_deltas": {
+    "prefill": {
+      "calls": 2942,
+      "tokens": 5911674,
+      "duration_ns": 4904125324230,
+      "failed_calls": 0,
+      "seconds": 4904.12532423
+    },
+    "decode": {
+      "calls": 61570,
+      "tokens": 174619,
+      "duration_ns": 4422117719843,
+      "failed_calls": 1,
+      "seconds": 4422.117719843
+    }
+  },
+  "cache_restore_seconds_completed_replies": 1.552791506,
+  "cache_capture_seconds_completed_replies": 107.386214674,
+  "cancelled_final_call": {
+    "retirement_proven_by_counter_and_last_identity": true,
+    "HTTP_response_not_in_native_primary_steps": true,
+    "physical_IDs_not_available": true,
+    "output_tokens_counted": 670,
+    "reasoning_tokens_counted": 670,
+    "finish": "cancel",
+    "unassigned_early_witness_metadata_not_falsely_joined": true
+  },
+  "post_task_core_active": 0,
+  "post_task_core_queued": 0,
+  "original_failed_collector": {
+    "actual_exit_code": 1,
+    "reason": "Retirement interval has 116 jobs but only 115 complete physical output witnesses; the cancelled job has no retained physical IDs.",
+    "failure_preserved": true,
+    "original_collector_modified": false,
+    "separate_closed_only_projection_used": true,
+    "latest_snapshot_log_omissions_in_this_packet": 0,
+    "unassigned_early_witness_not_falsely_bound_to_cancelled_job": true
+  },
+  "cycle_projection": {
+    "maximum_exact_native_roundtrip_cycles": 4,
+    "nonempty_command_feedback_three_cycle": null,
+    "absence_of_exact_command_cycle_does_not_prove_semantic_progress": true
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T01:49:05.731443+00:00",
+    "state": "ADMITTED",
+    "completed": 14,
+    "passes": 11,
+    "failures": 3,
+    "exceptions": 1,
+    "active_commands": [
+      "runner-15"
+    ],
+    "global_thinking_only_stops": 21
+  },
+  "receipt_sha256": {
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/reconciliation.json": "8aa8a06a615eb403242bec409277e9a20a3f89542bc1a4ca312f77b6757ce3f9",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/json-syntax.json": "ff9f2f52f2f00d6a702a76931262bb1c8700932c51b336f34062c133021d3975",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/closed-summary.json": "d826e1ded0b11bb939035e38cd3a8bb2090487ad92cc249fbb6952c1b51104fc",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/closed-private.json": "bf63495946a7eaf973651416823a6ca5b752883686b3e2d77b9c946b067eae91",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/reconcile.py": "6d9d9cd4834cf535849e5e0a3b917c29884504fcb5a7d199a6e92791a99a5426",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/classify-json.py": "a76c054864b411ba2d93c96fe71f96a69045087df5c03b12ea5326e204a2e0ff",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/read-closed.py": "57e5014b2d7cef29972d1b7fb93c9aef6e15cb791ccbafab61d3b83cf2ada1f8",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/reconcile-thermal/result.json": "4cace0368fcbb11f568dca0bc7a3e2b48640fd94572a03f9a025cbddcb9c88c7",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/json-syntax-v2-thermal/result.json": "c066eab6029176e0dc83a340cad60dd576ceb16252262a77bff50c36a6f34c18",
+    "evidence/mini-scheduler-timeout-audit-20261114-r1051/suite-observation.stdout": "5868d48ff03db6f477d72ddc73f941907f0a452d87134638a6ed9f2d5f76e3be"
+  },
+  "original_trajectory_sha256": "e7f50b6ff76c382e1724b2be2ae2208523d03d152cb60c0a8ae9c6fb8428fc69",
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "CPU_peak_C": 92.25,
+  "harness_parser_or_runtime_modified": false,
+  "answer_repaired": false,
+  "original_task_retried_or_rescored": false,
+  "active_output_inspected": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "quality_fix_proven": false,
+  "DRY_MTP_or_numerical_cause_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "The audit proves the observed malformed/empty output already exists before the unchanged native parser.",
+    "It does not establish the numerical, DRY, MTP or neural cause of premature STOP or malformed JSON.",
+    "The final cancelled call is counted and retired, but its 670 physical output IDs are unavailable and no native primary response is invented.",
+    "Core phase timers are not wall-time partitions or hardware profiles; task/tool/framework work and unattributed time remain separate.",
+    "The current original suite remains active; its later failures and exceptions must be retained without overlapping new GPU work."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "scored_trials": [
+    {
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4",
+      "receipt_sha256": "731c78acc208e7fb074995f42f3657d1f282edc70f914ecc375eac5fd5a707a7",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "loop_policy": "report",
+      "physical_requests": 31,
+      "max_mtp_burst": 8,
+      "reasoning_episodes": 4,
+      "original_first_alert_bounds": {
+        "job": 11,
+        "earliest_end": 28838,
+        "latest_end": 28845,
+        "original_output_tokens": 246432,
+        "remaining_at_latest": 217587
+      },
+      "observed_interventions": []
+    },
+    {
+      "scope": "halo-q2-mini-cython-dry256-20261121-r1334",
+      "plan_sha256": "4d95ab8ef019b891b0f1b766b06872ae5fc899a514ad7df21a4227ae6e362c82",
+      "receipt_sha256": "9e0c52b36aa0116ccbc5c3ce0b1abc324459deeb242bbf12749931d25d5d3a64",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "loop_policy": "report",
+      "physical_requests": 32,
+      "max_mtp_burst": 8,
+      "reasoning_episodes": 0,
+      "original_first_alert_bounds": null,
+      "observed_interventions": []
+    }
+  ],
+  "forced_prefix_diagnostic_controls": [
+    {
+      "seed": 42,
+      "committed_tokens_before_close": 520,
+      "period": 130,
+      "close_tokens": 3,
+      "subsequent_output_tokens": 336
+    },
+    {
+      "seed": 19,
+      "committed_tokens_before_close": 520,
+      "period": 130,
+      "close_tokens": 3,
+      "subsequent_output_tokens": 139
+    }
+  ]
+}

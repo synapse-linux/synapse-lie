@@ -1,0 +1,5 @@
+[1/5] Generating lie-output-complete-tile/output-complete-tile-qualified.o
+[2/5] Generating lie-output-complete-tile/f16_projection.hip.o
+[3/5] Building C object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_complete_tile_submit.c.o
+[4/5] Building C object CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_q8_address.c.o
+[5/5] Building HIP object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/output_complete_tile_residency.hip.o

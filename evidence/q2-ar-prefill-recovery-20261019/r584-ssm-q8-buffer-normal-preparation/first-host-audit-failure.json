@@ -1,0 +1,24 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Host audit expected wrapper plus variant to change; actual wrapper remains exact, only the shared variant changes. Numerical/body gates already passed.",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "6e00e6c3e0e2a382d8b88b9d293c4fe56d6078a1e9731a105e224ba6062bf7c0",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "7e15e651ae85e6c5baa837c0d5665d4d0182ca514e6e93b4161eefc88dcf8bc2",
+    "cmake/gufo-runtime/CMakeLists.txt": "bf9f00b325293eaf14d0858afa54e011f526b4b15cb53455c4e974ab8ff37f5c",
+    "cmake/qwen-matrix.cmake": "18eabf0255a4686873a85d7ab77f13923cb7bf727799bc72fdfd700b0f91a12b",
+    "cmake/qwen-ssm-delivery.cmake": "3e7ab7ff1fe39b8250d3fe2d83fe9bba1a051ac3456226e52cf81083bda7e981",
+    "tests/test_ssm_q8_model_entry.cpp": "d8f6ed58483aae7bb88c8514aac545432f9d9bf44d49aa9c2f6367c73dd25d90",
+    "tools/qualification/ssm_q8_buffer_model/CMakeLists.txt": "255a2adfe2b0877c1e885ce46001246c746b3c966309782eda8368948e3eb53e",
+    "tests/qwen_ssm_buffer_delivery_policy.cmake": "3626c4ab377cb7af46dac710352c8ee9dce3a940d2e68d3b558d365041abc621"
+  },
+  "object_sha256": {
+    "build/q2-ssm-q8-buffer-normal-r584/normal-f16.hip.o": "8c8d7ec7b76bdcbc6b7f0f22847bb334f4c80a51fb3daaf975c36bc2bdf834c0",
+    "build/q2-ssm-q8-buffer-normal-r584/fallback-f16.hip.o": "dde15f8d9dc97dfb8498ff08b24fbfb56a5da2be4d0351a0c60e72fdc91759fc",
+    "build/q2-ssm-q8-buffer-normal-r584/diagnostic-f16.hip.o": "a2f072828166c70d7fd82e9c3e702060dc8b23c36f61ca2c708a46421b9d9071"
+  },
+  "compiled_commands_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}

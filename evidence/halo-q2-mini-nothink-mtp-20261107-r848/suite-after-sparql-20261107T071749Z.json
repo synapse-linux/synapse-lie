@@ -1,0 +1,264 @@
+{
+  "schema": "synapse-lie.original-mini-partial-suite.v1",
+  "observed_at": "2026-11-07T07:17:49.032519+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "source_status": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/status-20261107T071749083453Z.json",
+  "source_status_sha256": "82b4c9fd591cf3e812b5b492c7914b424975b99fd054a23101bee2caf42996ff",
+  "quality_source_scope": "Read-only original-suite session projection; full raw suite collection remains pending.",
+  "keeper_live": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server_live": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-13",
+      "live_identity": {
+        "pid": 1017977,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 143699187
+      },
+      "started_at": "2026-11-07T07:17:02.046556+00:00"
+    }
+  ],
+  "terminal": 12,
+  "passed": 8,
+  "verifier_failed": 2,
+  "exceptions": 2,
+  "pending": 7,
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "rewards": {},
+      "original_wall_seconds": 7411.0307,
+      "phase_rates": {
+        "prefill": 756.584928437587,
+        "decode": 51.877409169222624
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 92847,
+        "mtp_accepted_tokens": 91647
+      },
+      "reasoning_tokens": 0,
+      "exception": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded"
+      }
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1545.588259,
+      "phase_rates": {
+        "prefill": 857.0092875256115,
+        "decode": 43.934457121214635
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 5338,
+        "mtp_accepted_tokens": 4176
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 246.072999,
+      "phase_rates": {
+        "prefill": 671.6132710699453,
+        "decode": 48.00799110597749
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1775,
+        "mtp_accepted_tokens": 1472
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 263.582442,
+      "phase_rates": {
+        "prefill": 934.9319968798669,
+        "decode": 47.761570543419076
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2350,
+        "mtp_accepted_tokens": 1972
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 159.568669,
+      "phase_rates": {
+        "prefill": 750.209176857302,
+        "decode": 45.6504062922388
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1251,
+        "mtp_accepted_tokens": 999
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 199.778592,
+      "phase_rates": {
+        "prefill": 795.7211491659754,
+        "decode": 44.86120203314798
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1945,
+        "mtp_accepted_tokens": 1515
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 895.191032,
+      "phase_rates": {
+        "prefill": 1047.337569878311,
+        "decode": 48.16310639329287
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 15872,
+        "mtp_accepted_tokens": 13747
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 480.572098,
+      "phase_rates": {
+        "prefill": 1155.0107545804733,
+        "decode": 50.68231678318838
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 12363,
+        "mtp_accepted_tokens": 11149
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "headless-terminal",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 219.335046,
+      "phase_rates": {
+        "prefill": 722.6915141249491,
+        "decode": 44.23758782460779
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2253,
+        "mtp_accepted_tokens": 1737
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "mailman",
+      "passed": false,
+      "rewards": {},
+      "original_wall_seconds": 3632.146483,
+      "phase_rates": {
+        "prefill": 822.2173389584129,
+        "decode": 51.270817324688124
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 50256,
+        "mtp_accepted_tokens": 49224
+      },
+      "reasoning_tokens": 0,
+      "exception": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded"
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 321.186248,
+      "phase_rates": {
+        "prefill": 1006.1768343121812,
+        "decode": 45.37952307943515
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1812,
+        "mtp_accepted_tokens": 1420
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    },
+    {
+      "task": "sparql-university",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 345.245374,
+      "phase_rates": {
+        "prefill": 946.9092418175877,
+        "decode": 45.940356469380774
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 3810,
+        "mtp_accepted_tokens": 3097
+      },
+      "reasoning_tokens": 0,
+      "exception": null
+    }
+  ],
+  "full_suite_complete": false,
+  "released": false,
+  "new_GPU_work": false,
+  "restarted": false
+}

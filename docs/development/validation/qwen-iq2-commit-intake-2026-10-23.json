@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "scope": "Saved current-normal profiles and source/object intake; no new GPU/model run",
+  "profiles": [
+    {
+      "case": "profile-control-ar",
+      "trace_sha256": "e32154e5ed5fec3d908ed969ba881d99244edf5772fd1e8c95797197e805aebb",
+      "targets": [
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 137640622
+        },
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 83693115
+        },
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 152918914
+        }
+      ]
+    },
+    {
+      "case": "profile-candidate-ar",
+      "trace_sha256": "b9dc10c1e53bc528fb354add44d426c61e1a90d33b1f5d8e56032007d7e358c0",
+      "targets": [
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 137596496
+        },
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 85216833
+        },
+        {
+          "symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "calls": 48,
+          "GPU_ns": 153090387
+        }
+      ]
+    }
+  ],
+  "profile_verification_sha256": "1f291bf1157313fec48c075a2333787e2d87379e391f5d0a27a5ccc14a2da216",
+  "archives": {
+    "current": {
+      "path": "build/q2-hc-q8-norm-default-r223/libgufo_qwen38_flash_next.a",
+      "routed_object_sha256": "de1822d88e64053cb3611b08f1dc994c9116d9c16cc59754a4a9e03f8ec4071c",
+      "bytes": 2353056
+    },
+    "half_wave_control": {
+      "path": "build/q2-q8-k-product-r165/libgufo_qwen38_flash_next.a",
+      "routed_object_sha256": "de1822d88e64053cb3611b08f1dc994c9116d9c16cc59754a4a9e03f8ec4071c",
+      "bytes": 2353056
+    }
+  },
+  "current_parent_routed_object_identical_to_prior_halfwave_control": true,
+  "source_sha256": "04a3805daa14e16920451a556f5217326c8523c4e6384efeb84e15323c49734e",
+  "shape": {
+    "storage": "original IQ2_XXS",
+    "M": 640,
+    "K": 2560,
+    "experts": 512,
+    "bytes_per_row": 660,
+    "weight_bytes_per_expert_projection": 422400,
+    "gate_plus_up_weight_bytes_all_experts": 432537600
+  },
+  "actual_entry": "RoutedIq2FixedBoundsKernel for both BN128 andBN64; changing only general RoutedF16GEMMKernel would not change these reached launches",
+  "ABI_note": "Saved R223trace has7explicit template arguments; current source has an added default half-wave parameter. Pin actual selected routed object and its full symbols for the control; do not infer source/binary identity from current header name alone.",
+  "next_distinct_axis": "Typed IQ2 commit-stage decode ownership at unchanged wide fixed bounds: compare four-peer transpose against each original group owner decoding/storing its own4parts. Keep compact bytes/scales/K16/output math and global10bytefetch intact. Price lane exchanges versus LDS/codebook access before qualification.",
+  "removed_work_hypothesis": "Avoid8source group-word shuffles per producer stage and peer-row address formation; possible two vector16byte writes instead of four8byte writes. Static compiler and complete operator must verify.",
+  "risks": [
+    "LDS bank/store coalescing may worsen without cooperative transpose",
+    "Codebook lookup/register scheduling may grow despite fewer source shuffles",
+    "Real expert-row distribution is not available from kernel counts and must not be invented"
+  ],
+  "historical_scope": "Cooperative transpose comes from original owned-port commit3d33c9509; within-wave half reconstruction R178 is a different mechanism and remains a measured negative.",
+  "implementation_started": false,
+  "performance_claim": false,
+  "model_selected": false,
+  "no_future_grant": true
+}

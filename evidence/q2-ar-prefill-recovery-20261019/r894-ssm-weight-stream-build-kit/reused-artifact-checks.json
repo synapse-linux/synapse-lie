@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "reused_unchanged_CPU_checks": true,
+  "new_unittest_run": false,
+  "original_record": "evidence/q2-ar-prefill-recovery-20261019/r892-ssm-weight-stream-build-kit/artifact-checks.json",
+  "original_record_sha256": "11d953d70e2a4b5d9dd5fa0b62874c7aec40b01ff7c503cf40c7d885888e1b06",
+  "source_sha256": {
+    "artifact.py": "f0cb3585077d20cdadc61f2eac1bb7868ae920c29fd615dcfcdc4b78ad8ffd57",
+    "test-artifact.py": "1e43843ce9c13396bb75ec6e3492bf93625f2d5256a3fe22fe1a10c77209da97"
+  }
+}

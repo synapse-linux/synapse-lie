@@ -1,0 +1,14 @@
+{
+  "initial_nullable_field_inspection_exit_code": 1,
+  "initial_exception_type": "TypeError",
+  "correction": "The latency field is a hard-coded null placeholder, not implemented per-request timing; prior observers labeled its non-null test incorrectly. No duration was obtained from it.",
+  "affected_initial_observers": [
+    "inspect-completed-task-1-timing.py",
+    "inspect-completed-task-1-phase-timing.py"
+  ],
+  "final_observer": "inspect-completed-task-1-phase-timing-qualified.py",
+  "source_contract": "src/http/telemetry.c unknown memory/speculation/latency projections",
+  "original_phase_durations_changed": false,
+  "original_task_verdict_changed": false,
+  "new_GPU_work": false
+}

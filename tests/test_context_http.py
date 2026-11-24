@@ -63,8 +63,16 @@ def main():
                 assert events[-1]['response']['usage']['input_tokens']==262112
                 before=state()['scheduler']['executor']['prefill_started']
                 for n in [262113,262145]:
-                    status,body=call(a,'/v1/chat/completions',payload(f'FIXTURE-TOKENS:{n}\n'))
-                    assert status==400 and 'context_budget_exceeded' in body,(status,body)
+                    text=f'FIXTURE-TOKENS:{n}\n'
+                    for stream in [False,True]:
+                        chat=payload(text);chat['stream']=stream
+                        response={'model':MODEL,'input':text,'max_output_tokens':32,'stream':stream}
+                        for path,request in [('/v1/chat/completions',chat),('/v1/responses',response)]:
+                            status,body=call(a,path,request)
+                            assert status==400 and 'context_budget_exceeded' in body,(status,body)
+                            error=json.loads(body)['error']
+                            assert error['code']=='context_length_exceeded',error
+                            assert error['type']=='invalid_request_error',error
                 assert state()['scheduler']['executor']['prefill_started']==before
                 q=payload('')
                 padding=BODY-len(json.dumps(q,separators=(',',':')).encode())

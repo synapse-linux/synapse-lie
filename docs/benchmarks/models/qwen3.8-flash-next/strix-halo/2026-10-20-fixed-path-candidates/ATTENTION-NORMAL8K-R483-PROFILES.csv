@@ -1,0 +1,5 @@
+case,candidate,depth,phase,kernel_ns,union_ns,span_ns,gap_ns,overlap_ns
+profile-control-8192,False,8192,prefill,5139159703,5139159703,5167618592,28458889,0
+profile-control-8192,False,8192,decode,34265392,34265392,43176048,8910656,0
+profile-candidate-8192,True,8192,prefill,5137794458,5137794458,5166825302,29030844,0
+profile-candidate-8192,True,8192,decode,33955747,33955747,43127737,9171990,0

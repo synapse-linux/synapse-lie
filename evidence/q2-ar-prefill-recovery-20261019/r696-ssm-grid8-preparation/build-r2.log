@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/ssm-grid8-entry-normal.dir/test-entry.cpp.o
+[2/5] Building CXX object CMakeFiles/ssm-grid8-entry-sanitized.dir/test-entry.cpp.o
+[3/5] Building HIP object CMakeFiles/ssm_grid8.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid8-probe.hip.o
+[4/5] Linking CXX executable ssm-grid8-entry-normal
+[5/5] Linking CXX executable ssm-grid8-entry-sanitized

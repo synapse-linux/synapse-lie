@@ -1,0 +1,618 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "decision": "Positive exact complete GPU component retained for actual-caller integration; no production/model promotion yet",
+  "default_enabled": false,
+  "model_selector": false,
+  "selected_product": "R153",
+  "source_parent_commit": "57981ac49",
+  "plan_sha256": "5f66473ab86fc1bfdbb49630c7d8ab2a4c04823b57c55657bbbcd58f1a281834",
+  "source_sha256": {
+    "include/lie/hip_qwen_vector.h": "5dd6a27f4cf507ad955921a3857fd2b00fbcc9ff20fa2f944fc3d7f5d36b49a4",
+    "include/lie/qwen_vector.h": "46072891a3be06ff248118ad5ebb29e2b8303f869f417cc138e2c6f9e3ad679a",
+    "kernels/hip/qwen_flash/q8_ahead_body.inc": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad",
+    "kernels/hip/qwen_flash/vector.hip": "0b25c66630f3c2a87966b35b60f03615dc1f8ffee0d07a1e304606b1eef9067c",
+    "src/models/qwen_vector.c": "91ebc8d8d0d0ade3622eb9875f0e401b96badb246069e4bed9a7aa656d5564d9",
+    "tests/test_qwen_vector.c": "1c564a9a3f5b417fdd3239361b56713d5500bd2da271f808ffaf4fb2218bcfb1",
+    "tools/qualification/q8-fixed-k-gpu.cpp": "c19da626f0bd21f197a174b99969cf40e2bb1dff415e6b3ecd3a62a302a66a07",
+    "tools/qualification/q8_k_cooperative/CMakeLists.txt": "4719ffe9a58aac0a8c3a0a9795a81e7ab4a8b1212b3b7edb6e1d7862f5555d1d",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3"
+  },
+  "fixture_sha256": "2681d9a1feb7b91c0784aa88d5e1bd7d5750a0f62997a7897cee1128881d9e77",
+  "design_audit": {
+    "passed": true,
+    "source_parent_commit": "57981ac49",
+    "axis": "K-cooperative original-product delivery, not independent output-row waves",
+    "hypothesis": "Two producer waves each fetch five original K groups before dot4; transport individual rounded products and scales, then wave0 executes original ten FMA updates and32lane butterfly. Same stored Q8_0/Q8_1, no partial-sum reassociation.",
+    "risk": "Twice the waves/output plus one barrier and2560B LDS; smaller producer live ranges need actual compiler and complete-operator timing evidence.",
+    "rows": [
+      {
+        "m": 16384,
+        "k": 2560,
+        "encoded_weight_bytes": 44564480,
+        "unique_input_bytes": 2880,
+        "parent_and_candidate_weight_load_payload_equal": true,
+        "parent_CTAs": 16384,
+        "candidate_CTAs": 16384,
+        "parent_wave_count": 16384,
+        "candidate_wave_count": 32768,
+        "LDS_bytes_per_CTA": 2560,
+        "source_LDS_read_plus_write_bytes_per_CTA": 5120,
+        "extra_CTA_barriers": 1,
+        "partial_dot_products": 320,
+        "dot4_instructions_logical_per_output": 640,
+        "all_K_codes_once": true,
+        "same_original_lane_FMA_chain_and_final_butterfly": true,
+        "no_DRAM_traffic_or_bandwidth_measurement": true,
+        "source_input_code_payload_bytes": 41943040,
+        "source_scale_half_consumers": 5242880,
+        "scale_load_instruction_width_unmeasured": true
+      },
+      {
+        "m": 13312,
+        "k": 2560,
+        "encoded_weight_bytes": 36208640,
+        "unique_input_bytes": 2880,
+        "parent_and_candidate_weight_load_payload_equal": true,
+        "parent_CTAs": 13312,
+        "candidate_CTAs": 13312,
+        "parent_wave_count": 13312,
+        "candidate_wave_count": 26624,
+        "LDS_bytes_per_CTA": 2560,
+        "source_LDS_read_plus_write_bytes_per_CTA": 5120,
+        "extra_CTA_barriers": 1,
+        "partial_dot_products": 320,
+        "dot4_instructions_logical_per_output": 640,
+        "all_K_codes_once": true,
+        "same_original_lane_FMA_chain_and_final_butterfly": true,
+        "no_DRAM_traffic_or_bandwidth_measurement": true,
+        "source_input_code_payload_bytes": 34078720,
+        "source_scale_half_consumers": 4259840,
+        "scale_load_instruction_width_unmeasured": true
+      }
+    ],
+    "IQ2_followup": "Current RoutedIq2FixedBoundsKernel already decodes one A fragment then reuses it over live token tiles. No duplicate proposal admitted; cross-CTA reuse needs a distinct lifetime/traffic design.",
+    "GPU_used": false,
+    "model_inference": false,
+    "MTP_optimization_paused": true,
+    "post_window_payload_clarification": "The frozen design used36bytes/block for repeated Q8_1 input payload, conflating stored block size with repeated scale consumers. Corrected to code bytes plus separately counted scale-half consumers; compiler load width and actual DRAM traffic remain unmeasured. No code, qualification result or equal-parent/candidate-load conclusion changes."
+  },
+  "resources": {
+    "parent": [
+      {
+        ".group_segment_fixed_size": 0,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 28,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 32,
+        ".name": "_ZN3lie8qwen_hip6vectorL20mul_mat_vec_q8_aheadILi10EEEvPKvPKNS_11hip_formats10block_q8_1EPfj",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 14,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip6vectorL20mul_mat_vec_q8_aheadILi10EEEvPKvPKNS_11hip_formats10block_q8_1EPfj.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 68,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      }
+    ],
+    "candidate": [
+      {
+        ".group_segment_fixed_size": 2560,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 24,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 64,
+        ".name": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 11,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 36,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      {
+        ".group_segment_fixed_size": 0,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 28,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 32,
+        ".name": "_ZN3lie8qwen_hip6vectorL20mul_mat_vec_q8_aheadILi10EEEvPKvPKNS_11hip_formats10block_q8_1EPfj",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 14,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip6vectorL20mul_mat_vec_q8_aheadILi10EEEvPKvPKNS_11hip_formats10block_q8_1EPfj.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 68,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      }
+    ]
+  },
+  "native_audit": {
+    "passed": true,
+    "original_device_functions_identical": 95,
+    "all_original_host_function_bodies_identical": 124,
+    "candidate_entry_absent": true,
+    "actual_compile_exit_code": 0,
+    "normal_object_sha256": "183ead6c1b257847bef597f4505121fbbb1db6d7fc346446a69ebd358a27957e",
+    "GPU_execution": false
+  },
+  "actual_fixture_code_audit": {
+    "passed": true,
+    "fixture_sha256": "2681d9a1feb7b91c0784aa88d5e1bd7d5750a0f62997a7897cee1128881d9e77",
+    "actual_device_functions": 96,
+    "native_functions_identical": 95,
+    "exact_candidate_function_sha256": "396525e3ce4a093d1dd4bf4cdd4d9647f2b676f72d795e660ca5625d67b14dd3",
+    "source_profile": "evidence/q2-ar-prefill-recovery-20261019/r154-hc-down-chain-product/lie-q2-hc-down-chain-product-20261021-r154/10-profile-default-ar-profile/cachyos-x8664/1560216_kernel_trace.csv",
+    "source_profile_sha256": "ce03eb6f20c3c8f7ae1abd0f9b8bed8c8a193bec4ad7e6117ddf523c95f7b28d",
+    "exact_reached_symbol": "void lie::qwen_hip::vector::mul_mat_vec_q8_ahead<10>(void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+    "source_profile_target_dispatches": {
+      "16384": {
+        "dispatches": 36,
+        "time_ns": 7049420,
+        "grid_size_is_global_workitems": true
+      },
+      "13312": {
+        "dispatches": 12,
+        "time_ns": 1915752,
+        "grid_size_is_global_workitems": true
+      }
+    },
+    "scope": "Current selected-product TG1 diagnostic attribution, not throughput; static resources are not measured bandwidth or occupancy",
+    "GPU_execution": false
+  },
+  "normal_sanitizer_tests": {
+    "passed": true,
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-vector"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r161-q8-k-cooperative/functional-retry-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--output-on-failure",
+          "-R",
+          "^qwen-q8-vector-policy$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r161-q8-k-cooperative/functional-retry-test.log"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-vector"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r161-q8-k-cooperative/functional-retry-asan-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--output-on-failure",
+          "-R",
+          "^qwen-q8-vector-policy$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r161-q8-k-cooperative/functional-retry-asan-test.log"
+      }
+    ],
+    "test_executions": 2,
+    "GPU_used": false
+  },
+  "earlier_sanitizer_environment_failure": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r161-q8-k-cooperative/functional-result.json",
+    "actual_ctest_exit": 8,
+    "reason": "LeakSanitizer ptrace inspection denied in sandbox; repeat outside sandbox passes without disabling leak checks"
+  },
+  "reviewer_controls": {
+    "passed": true,
+    "legacy_timing_replay_identical": true,
+    "negative_controls_rejected": [
+      "NaN timing",
+      "missing sample",
+      "wrong call count",
+      "wrong ordering",
+      "wrong candidate identity",
+      "one-bit difference",
+      "matching unwritten NaN",
+      "matching infinity",
+      "guard overwrite"
+    ],
+    "GPU_used": false
+  },
+  "frozen_review": {
+    "passed": true,
+    "plan_sha256": "5f66473ab86fc1bfdbb49630c7d8ab2a4c04823b57c55657bbbcd58f1a281834",
+    "exact_bits": true,
+    "full_array_pairs": 103,
+    "encoded_operand_cases": 19,
+    "negative_controls": 19,
+    "fp64_witnesses": 76,
+    "fp64_max_abs": 0.47426700592041016,
+    "timed_complete_arrays": 168,
+    "compared_parent_bytes": 6763392,
+    "guards": true,
+    "timing": {
+      "16384": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "m": 16384,
+            "warmup": true,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.2521877,
+            "k_cooperative_ms": 18.7462044
+          },
+          {
+            "timing_round": 1,
+            "m": 16384,
+            "warmup": true,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0952682,
+            "k_cooperative_ms": 18.7356434
+          },
+          {
+            "timing_round": 2,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.093668,
+            "k_cooperative_ms": 18.6928806
+          },
+          {
+            "timing_round": 3,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0860672,
+            "k_cooperative_ms": 18.7331161
+          },
+          {
+            "timing_round": 4,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0844288,
+            "k_cooperative_ms": 18.7024384
+          },
+          {
+            "timing_round": 5,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.1034679,
+            "k_cooperative_ms": 18.7487164
+          },
+          {
+            "timing_round": 6,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0890675,
+            "k_cooperative_ms": 18.7115974
+          },
+          {
+            "timing_round": 7,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0925484,
+            "k_cooperative_ms": 18.7348385
+          },
+          {
+            "timing_round": 8,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.2039433,
+            "k_cooperative_ms": 18.6903992
+          },
+          {
+            "timing_round": 9,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0932274,
+            "k_cooperative_ms": 18.7383156
+          },
+          {
+            "timing_round": 10,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.1004677,
+            "k_cooperative_ms": 18.790556
+          },
+          {
+            "timing_round": 11,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0900688,
+            "k_cooperative_ms": 18.7448769
+          },
+          {
+            "timing_round": 12,
+            "m": 16384,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 19.0835075,
+            "k_cooperative_ms": 18.7047596
+          },
+          {
+            "timing_round": 13,
+            "m": 16384,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 19.0832272,
+            "k_cooperative_ms": 18.7314377
+          }
+        ],
+        "parent_ms_per_call": 0.19896153619791665,
+        "k_cooperative_ms_per_call": 0.1950728579861111,
+        "latency_delta_percent": -1.9544874281314795,
+        "improving_pairs": 12,
+        "measured_pairs": 12,
+        "model_throughput_claim": false
+      },
+      "13312": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "m": 13312,
+            "warmup": true,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.8689737,
+            "k_cooperative_ms": 15.4226456
+          },
+          {
+            "timing_round": 1,
+            "m": 13312,
+            "warmup": true,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.8599911,
+            "k_cooperative_ms": 15.3788471
+          },
+          {
+            "timing_round": 2,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7116756,
+            "k_cooperative_ms": 15.3640451
+          },
+          {
+            "timing_round": 3,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.709075,
+            "k_cooperative_ms": 15.3673248
+          },
+          {
+            "timing_round": 4,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7070761,
+            "k_cooperative_ms": 15.3648052
+          },
+          {
+            "timing_round": 5,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7105951,
+            "k_cooperative_ms": 15.3673248
+          },
+          {
+            "timing_round": 6,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7076759,
+            "k_cooperative_ms": 15.3802853
+          },
+          {
+            "timing_round": 7,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7129946,
+            "k_cooperative_ms": 15.3789654
+          },
+          {
+            "timing_round": 8,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7157555,
+            "k_cooperative_ms": 15.3580046
+          },
+          {
+            "timing_round": 9,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7124748,
+            "k_cooperative_ms": 15.371685
+          },
+          {
+            "timing_round": 10,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.714716,
+            "k_cooperative_ms": 15.3663654
+          },
+          {
+            "timing_round": 11,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7153559,
+            "k_cooperative_ms": 15.3749237
+          },
+          {
+            "timing_round": 12,
+            "m": 13312,
+            "warmup": false,
+            "first": 0,
+            "calls": 96,
+            "parent_ms": 15.7213554,
+            "k_cooperative_ms": 15.3587646
+          },
+          {
+            "timing_round": 13,
+            "m": 13312,
+            "warmup": false,
+            "first": 1,
+            "calls": 96,
+            "parent_ms": 15.7162762,
+            "k_cooperative_ms": 15.3653641
+          }
+        ],
+        "parent_ms_per_call": 0.16367623793402777,
+        "k_cooperative_ms_per_call": 0.16008494618055555,
+        "latency_delta_percent": -2.194143633066492,
+        "improving_pairs": 12,
+        "measured_pairs": 12,
+        "model_throughput_claim": false
+      }
+    },
+    "model_inference": false,
+    "quality_assessed": false
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 20,
+    "local_artifact_hashes_verified": 19,
+    "remote_only_artifact_hashes_verified": 1,
+    "all_raw_arrays_collected_locally": false,
+    "raw_arrays_retained_remote": true,
+    "remote_complete_array_cpu_replay": true,
+    "strong_sha256": "75e09dc38b0c824a29f97207a1ebf083708a1831cc9c090856131041f18989d0",
+    "release_sha256": "c3bb691c8fc1fafcf44438b8f621bb0157edc2fb5dbad14e164f1f29039153c3",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "full_array_CPU_replay": {
+    "passed": true,
+    "identical_to_frozen_review": true,
+    "raw_arrays_retained_at": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-k-cooperative-20261021-r162/arrays.bin.gz",
+    "raw_arrays_bytes": 719534664,
+    "gpu_execution": false
+  },
+  "external_verification": {
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "registry_tail": {
+      "at": "2026-10-21T07:12:34.238655+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-q8-k-cooperative-20261021-r162",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-k-cooperative-20261021-r162/release.json",
+      "receipt_sha256": "c3bb691c8fc1fafcf44438b8f621bb0157edc2fb5dbad14e164f1f29039153c3",
+      "strong_closure_sha256": "75e09dc38b0c824a29f97207a1ebf083708a1831cc9c090856131041f18989d0"
+    },
+    "release_sha256": "c3bb691c8fc1fafcf44438b8f621bb0157edc2fb5dbad14e164f1f29039153c3",
+    "scans": [
+      {
+        "groups": {
+          "1561411": [],
+          "1561418": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "1561411": [],
+          "1561418": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "model_inference": false,
+  "MTP_optimization_paused": true,
+  "remaining": [
+    "Shared executor integration must propagate ordinary non-MTP session semantics into both LinearAttention and Attention Dense calls; ordinary_decode currently reaches the output head only.",
+    "Trace actual K-cooperative launches on both stacked input shapes, prove prefill and MTP exclusions.",
+    "Matched canonical PP2048/TG128 corpus-walk AR comparison through8K with every sample retained.",
+    "Promote automatically for qualified shape/phase/device envelope only after actual-model guards; keep native fallbacks."
+  ],
+  "bandwidth_or_occupancy_ceiling_measured": false,
+  "post_window_static_budget_clarification": "The frozen design used36bytes/block for repeated Q8_1 input payload, conflating stored block size with repeated scale consumers. Corrected to code bytes plus separately counted scale-half consumers; compiler load width and actual DRAM traffic remain unmeasured. No code, qualification result or equal-parent/candidate-load conclusion changes."
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "lie.mini.live-token-repetition-followup.v1",
+  "task": "overfull-hbox",
+  "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "first_observation_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-observation.json",
+  "first_observation_sha256": "07f30876fe5f4c4c4cd72886e3776e8408ef5f1c562bad34f9722a8ee36ccfa1",
+  "observed_at": "2026-11-06T14:01:27.415775+00:00",
+  "observation_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
+  "observation_sha256": "d858e01536246c70aac17e3e505a80b94a048b5807640bcbf6be39f0154435b5",
+  "original_keeper": {
+    "pid": 292953,
+    "state": "S",
+    "parent": 1,
+    "group": 292953,
+    "start_ticks": 134940193
+  },
+  "active_commands": [
+    {
+      "name": "runner-18",
+      "live_identity": {
+        "pid": 681825,
+        "state": "S",
+        "parent": 292957,
+        "group": 292957,
+        "start_ticks": 137226587
+      },
+      "started_at": "2026-11-06T13:18:16.049578+00:00"
+    }
+  ],
+  "before_episode_count": 1,
+  "observed_episode_count": 21,
+  "new_episodes_within_active_task_interval": 20,
+  "before_detected_jobs": 1,
+  "observed_detected_jobs": 20,
+  "current_repetition": {
+    "job_id": 978,
+    "mode": "report",
+    "phase": "answer",
+    "start_offset": 61,
+    "detected_at": 189,
+    "end_offset": 2397,
+    "period_tokens": 30,
+    "repetitions": 77,
+    "active_suffix": true,
+    "stopped": false
+  },
+  "stopped_jobs": 0,
+  "normal_stop_repetition": {
+    "observation_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T135737745144Z.json",
+    "observation_sha256": "c423652a4dd720bdf039157fa28c45c2650a96b7713867d5e7622b92438ed206",
+    "completion": {
+      "finish": "stop",
+      "job_id": 974,
+      "output_tokens": 2838,
+      "reasoning_tokens": 0,
+      "pending_close_bytes": 0,
+      "thinking": false,
+      "reasoning_open": false,
+      "close_seen": false,
+      "has_answer": true,
+      "stop_string": false,
+      "answer_whitespace_only": false,
+      "terminal_token": 248046
+    },
+    "token_repetition": {
+      "job_id": 974,
+      "mode": "report",
+      "phase": "answer",
+      "start_offset": 61,
+      "detected_at": 189,
+      "end_offset": 2838,
+      "period_tokens": 30,
+      "repetitions": 92,
+      "active_suffix": true,
+      "stopped": false
+    }
+  },
+  "thinking": false,
+  "MTP": true,
+  "reasoning_tokens": 0,
+  "quality_assessed": false,
+  "causal_attribution_proven": false,
+  "original_harness_or_stop_policy_changed": false,
+  "GPU_requests_started": 0,
+  "new_GPU_work": false
+}

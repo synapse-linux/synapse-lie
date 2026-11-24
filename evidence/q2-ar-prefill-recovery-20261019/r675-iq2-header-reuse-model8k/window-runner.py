@@ -1,0 +1,522 @@
+# SPDX-License-Identifier: MIT
+"""Frozen original Q2 model comparison with latest owned retirement; no future grant."""
+import datetime
+import fcntl
+import struct
+import shutil
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import resource
+import subprocess
+import sys
+import tarfile
+import time
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha_file(path):
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def save(path, value):
+    with open(path, "x") as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+
+
+def receive_plan():
+    size = int.from_bytes(sys.stdin.buffer.read(8), "big")
+    if not 0 < size <= 1048576:
+        raise RuntimeError("invalid frozen plan length")
+    data = sys.stdin.buffer.read(size)
+    if len(data) != size or digest(data) != sys.argv[1]:
+        raise RuntimeError("frozen plan SHA mismatch")
+    return data, json.loads(data)
+
+
+def stage_bundle(root, plan):
+    """The caller invokes this only after the fresh owner-waived live admission check."""
+    expected = plan["staged_sha256"]
+    if set(expected) != {'binding.json', 'expected-parent.hsaco', 'window_progress.py', 'qwen-bench', 'reference-frontiers.json', 'profile-review.py', 'storage-inspect.py', 'walk-review.py', 'core-case.py', 'review.py', 'tokens.json', 'expected-candidate.hsaco', 'created-storage.json'}:
+        raise RuntimeError("unexpected stage inventory")
+    seen = set()
+    with tarfile.open(fileobj=sys.stdin.buffer, mode="r|") as archive:
+        for member in archive:
+            name = member.name
+            if (name not in expected or name in seen or not member.isfile() or member.size < 1 or
+                    member.size != plan["staged_sizes"].get(name)):
+                raise RuntimeError("unexpected stage member")
+            source = archive.extractfile(member)
+            if source is None:
+                raise RuntimeError("stage member unreadable")
+            destination = root / name
+            fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            try:
+                with os.fdopen(fd, "wb") as output:
+                    remaining = member.size
+                    while remaining:
+                        chunk = source.read(min(1048576, remaining))
+                        if not chunk:
+                            raise RuntimeError("short stage member")
+                        output.write(chunk)
+                        remaining -= len(chunk)
+                    output.flush()
+                    os.fsync(output.fileno())
+            finally:
+                source.close()
+            if sha_file(destination) != expected[name]:
+                raise RuntimeError("stage member SHA mismatch")
+            destination.chmod(0o500 if name.endswith('.py') or name.startswith('qwen-') else 0o400)
+            seen.add(name)
+    if seen != set(expected):
+        raise RuntimeError("stage inventory incomplete")
+
+
+def abort_signal(number, _frame):
+    raise RuntimeError(f"keeper received signal {number}")
+
+
+def stat(path):
+    s = Path(path).stat()
+    return {"device": s.st_dev, "inode": s.st_ino, "bytes": s.st_size,
+            "mtime_ns": s.st_mtime_ns, "ctime_ns": s.st_ctime_ns}
+
+
+def kfd():
+    root = Path("/sys/class/kfd/kfd/proc")
+    if not root.is_dir():
+        raise RuntimeError("KFD process directory missing")
+    return sorted(int(p.name) for p in root.iterdir())
+
+
+def proc_group(pid):
+    try:
+        raw = Path(f"/proc/{pid}/stat").read_text()
+        return int(raw.rsplit(") ", 1)[1].split()[2])
+    except FileNotFoundError:
+        return None
+
+
+def proc_start(pid):
+    try:
+        raw = Path(f"/proc/{pid}/stat").read_text()
+    except FileNotFoundError:
+        return None  # The owned CPU child already retired.
+    return int(raw.rsplit(") ", 1)[1].split()[19])
+
+
+def group_members(group):
+    found = []
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdecimal():
+            continue
+        try:
+            fields = (proc / "stat").read_text().rsplit(") ", 1)[1].split()
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            continue
+        if fields[0] != "Z" and int(fields[2]) == group:
+            found.append(int(proc.name))
+    return sorted(found)
+
+
+def retire_group(group):
+    """Retire only a process group created by this keeper."""
+    if not group_members(group):
+        return
+    for sig, duration in ((signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+        try:
+            os.killpg(group, sig)
+        except ProcessLookupError:
+            return
+        until = time.monotonic() + duration
+        while group_members(group) and time.monotonic() < until:
+            time.sleep(0.1)
+        if not group_members(group):
+            return
+    raise RuntimeError(f"owned group {group} remains after retirement")
+
+
+def thermal(limit):
+    rows = []
+    for device in Path("/sys/class/hwmon").glob("hwmon*"):
+        try:
+            name = (device / "name").read_text().strip()
+        except FileNotFoundError:
+            continue
+        if name not in ("k10temp", "amdgpu"):
+            continue
+        for path in device.glob("temp*_input"):
+            value = int(path.read_text())
+            bound = limit if name == "k10temp" else None
+            strict = False
+            for suffix in ("crit", "max"):
+                exposed = path.with_name(path.name.removesuffix("input") + suffix)
+                if exposed.exists():
+                    candidate = int(exposed.read_text())
+                    if candidate > 0 and (bound is None or candidate <= bound):
+                        bound, strict = candidate, True
+            if not -20000 <= value <= 150000 or (bound is not None and
+                    (value >= bound if strict else value > bound)):
+                raise RuntimeError(f"thermal bound at {path}: {value}/{bound}")
+            rows.append({"device": name, "path": str(path), "value_mc": value,
+                         "limit_mc": bound})
+    if not {"k10temp", "amdgpu"}.issubset({row["device"] for row in rows}):
+        raise RuntimeError("required CPU/GPU thermal sensors absent")
+    return rows
+
+
+def precheck(p, registry_bytes=None):
+    if Path("/proc/sys/kernel/random/boot_id").read_text().strip() != p["boot_id"]:
+        raise RuntimeError("boot identity changed")
+    raw = Path(p["registry_path"]).read_bytes()
+    if registry_bytes is None:
+        if digest(raw) != p['previous_registry_sha256']:
+            raise RuntimeError('registry changed before admission')
+        tail = json.loads(raw.splitlines()[-1])
+        if (tail != p['previous_registry_event'] or tail.get('event') != 'window_release' or
+                tail.get('boot_id') != p['boot_id'] or
+                sha_file(tail['receipt']) != tail['receipt_sha256'] or
+                sha_file(Path(tail['receipt']).parent/'strong-closure.json') != tail['strong_closure_sha256']):
+            raise RuntimeError('predecessor release/strong receipt differs')
+    elif raw != registry_bytes:
+        raise RuntimeError("registry changed during admission")
+    if kfd():
+        raise RuntimeError("KFD occupied")
+    if any(stat(row["path"]) != row["stat"] for row in p["model_assets"].values()):
+        raise RuntimeError("model metadata changed")
+    if "ryzen ai max+ 395" not in Path("/proc/cpuinfo").read_text().lower():
+        raise RuntimeError("unexpected target CPU")
+    available = next(int(line.split()[1]) for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
+    if available < p['min_memory_available_kib']:
+        raise RuntimeError('available memory below frozen admission floor')
+    thermal(p["cpu_limit_mc"])
+    return raw
+
+
+def event(p, kind, receipt, fields=None):
+    row = {"event": kind, "owner": "synapse-lie-root", "label": p["label"],
+           "at": now(), "boot_id": p["boot_id"], "receipt": str(receipt),
+           "receipt_sha256": sha_file(receipt), "future_grant": False}
+    row.update(fields or {})
+    data = (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    fd = os.open(p["registry_path"], os.O_WRONLY | os.O_APPEND | os.O_CLOEXEC)
+    try:
+        if os.write(fd, data) != len(data):
+            raise RuntimeError("short registry write")
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    return row
+
+
+def observe():
+    sample = {'at': now(), 'monotonic': time.monotonic(), 'sensors': {}}
+    for hw in Path('/sys/class/hwmon').glob('hwmon*'):
+        try: name = (hw/'name').read_text().strip()
+        except OSError: continue
+        if name not in ('amdgpu','k10temp'): continue
+        for pattern in ('temp*_input','freq*_input','power*_average'):
+            for path in hw.glob(pattern):
+                try: sample['sensors'][name+'/'+path.name] = int(path.read_text())
+                except (OSError,ValueError): pass
+    for card in Path('/sys/class/drm').glob('card[0-9]*/device'):
+        for name in ('gpu_busy_percent','mem_busy_percent','pp_dpm_sclk','pp_dpm_mclk'):
+            try: sample['sensors'][str(card)+'/'+name] = (card/name).read_text().strip()
+            except OSError: pass
+    return sample
+
+
+def owned_kfd_snapshot(group, known, expired):
+    rows=[]
+    for pid in kfd():
+        proc=Path(f"/proc/{pid}")
+        try:
+            fields=(proc/'stat').read_text().rsplit(") ",1)[1].split()
+            current={"pid":pid,"start_ticks":int(fields[19]),"group":int(fields[2])}
+            if current['group'] != group or (pid in known and known[pid] != current['start_ticks']):
+                raise RuntimeError("foreign or reused live KFD identity: "+json.dumps(current))
+            known[pid]=current['start_ticks'];expired.pop(pid,None)
+            current['ownership']='live-current-group';rows.append(current)
+        except FileNotFoundError:
+            # Only an identity already witnessed in THIS command's group may
+            # receive the existing bounded retirement wait. Never admit an
+            # unknown/foreign PID, reuse, or a subsequent command with KFD live.
+            if proc.exists() or pid not in known:
+                raise RuntimeError(f"unidentified KFD identity: {pid}")
+            until=expired.setdefault(pid,time.monotonic()+5.0)
+            if time.monotonic()>until:raise RuntimeError(f"owned KFD retirement overdue: {pid}")
+            rows.append({'pid':pid,'start_ticks':known[pid],'group':group,
+                         'ownership':'witnessed-own-process-now-absent'})
+    return rows
+
+
+def run_command(argv, log_path, seconds, p, owned, gpu_masked=False):
+    started = time.monotonic()
+    observations = []
+    known_gpu = {}
+    retiring_gpu = {}
+    usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    env = os.environ.copy()
+    env.update(LC_ALL="C", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+    for key in ("HIP_VISIBLE_DEVICES", "ROCR_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES"):
+        if gpu_masked:
+            env[key] = "-1"
+        else:
+            env.pop(key, None)
+    with open(log_path, "xb") as log, open(str(log_path)+".stderr", "xb") as errors:
+        child = subprocess.Popen(argv, stdout=log, stderr=errors,
+                                 env=env, start_new_session=True)
+        owned.append({"pid": child.pid, "start_ticks": proc_start(child.pid),
+                      "process_group": child.pid})
+        try:
+            while child.poll() is None:
+                if time.monotonic() - started > seconds:
+                    raise TimeoutError("bounded benchmark command timed out")
+                thermal(p["cpu_limit_mc"])
+                observation=observe()
+                available=next(int(line.split()[1]) for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
+                observation['memory_available_kib']=available
+                observations.append(observation)
+                if available < p['runtime_min_memory_available_kib']:
+                    raise RuntimeError('available memory below frozen runtime floor')
+                observation['kfd_identities']=owned_kfd_snapshot(child.pid,known_gpu,retiring_gpu)
+                time.sleep(0.5)
+            retirement_deadline = time.monotonic() + 5.0
+            while group_members(child.pid) or kfd():
+                owned_kfd_snapshot(child.pid,known_gpu,retiring_gpu)
+                if time.monotonic() >= retirement_deadline:
+                    raise RuntimeError("command child or GPU client remains")
+                time.sleep(0.1)
+        except BaseException as exc:
+            save(log_path.with_suffix(".kfd-failure.json"), {'error':repr(exc),
+                'current_kfd':kfd(),'known_gpu':known_gpu,'observations':observations})
+            retire_group(child.pid)
+            child.wait(timeout=5)
+            raise
+    save(log_path.with_suffix(".observations.json"), observations)
+    usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    save(log_path.with_suffix(".usage.json"), {
+        "actual_exit_code": child.returncode,
+        "wall_seconds": time.monotonic() - started,
+        "user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
+        "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
+        "scope": "Whole synthetic fixture process including output checks; not model throughput"})
+    return child.returncode
+
+
+# SPDX-License-Identifier: MIT
+
+
+def identity(s):
+    return dict(device=s.st_dev,inode=s.st_ino,bytes=s.st_size,
+                mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns)
+
+
+def inventory(base):
+    root=Path(base)
+    return {str(p.relative_to(root)):identity(p.stat(follow_symlinks=False))
+            for p in sorted(root.rglob('*')) if p.is_file()}
+
+
+def inspect(p):
+    path=p['model_path'];start=44806635520;length=102400491520;end=start+length
+    fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW)
+    try:
+        source=identity(os.fstat(fd))
+        assert source==p['model_assets']['qwen']['stat']
+        pos=start;covered=0
+        while pos<end:
+            buf=bytearray(32+64*56)
+            struct.pack_into('<QQIIII',buf,0,pos,end-pos,0,0,64,0)
+            fcntl.ioctl(fd,0xC020660B,buf,True)
+            n=struct.unpack_from('<I',buf,20)[0];assert 0<n<=64
+            previous=pos
+            for i in range(n):
+                logical,physical,size=struct.unpack_from('<QQQ',buf,32+i*56)
+                flags=struct.unpack_from('<I',buf,32+i*56+40)[0]
+                assert size and physical and logical<=pos and logical+size>pos
+                assert not flags&~(1|0x1000|0x2000)
+                covered+=max(0,min(end,logical+size)-max(start,logical))
+                pos=min(end,logical+size)
+            assert pos>previous
+        assert covered==length and identity(os.fstat(fd))==source
+    finally:
+        os.close(fd)
+    cache=inventory(p['normal_cache']['root'])
+    assert cache==p['normal_cache']['inventory_before'], 'new/changed persistent copy'
+    return dict(passed=True,path=path,source_stat=source,source_offset=start,
+                source_bytes=length,unencoded_coverage_bytes=covered,
+                persistent_copy_created=False,cache_inventory=cache)
+
+
+def expected_specs():
+    return [{'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': False, 'name': 'profile-control-8192', 'profiled': True, 'start': 8192, 'tg': 1, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': False, 'name': 'profile-candidate-8192', 'profiled': True, 'start': 8192, 'tg': 1, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': False, 'name': 'control-warmup', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': True}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': False, 'name': 'candidate-warmup', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': True}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': True, 'name': 'control-a', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': True, 'name': 'candidate-a', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': True, 'name': 'candidate-b', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': True, 'name': 'control-b', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}]
+
+
+
+def validate_preflight(info,p,name):
+    if name not in ('qwen-control','qwen-candidate')or info!=p['expected_build_info'][name]:
+        raise RuntimeError('masked model identity differs')
+
+
+def validate_scope(p,root,method_only=False):
+    def equal(a,b):
+        if type(a)is not type(b):return False
+        if isinstance(a,dict):return set(a)==set(b)and all(equal(a[k],b[k])for k in a)
+        if isinstance(a,list):return len(a)==len(b)and all(equal(x,y)for x,y in zip(a,b))
+        return a==b
+    fixed = {'MTP_optimization_paused': True, 'allow_prior_mutation': False, 'authorization': 'Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.', 'backing': None, 'base_acceptance_receipt': 'docs/development/validation/qwen-iq2-header-reuse-component-2026-10-31.json', 'base_preparation_receipt': 'evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/build-receipt.json', 'binary_or_kernel_rebuilt': False, 'binary_source_sha256_at_build': {'include/lie/hip_qwen_iq2_header_reuse_model.h': 'b1055fe59c05d15f7c508e1d5605b764a805cc67b4eef21a06791759400644a6', 'src/models/qwen_iq2_header_reuse_submit.c': 'b3e47a7f9bd325449294dd9e8260b70fe87c59e13b0cf8873303d0c6612c100f', 'kernels/hip/qwen_flash/iq2_header_reuse_residency.hip': '10beb186e0862430210bc3f82603766fbddf62d9ba49731d74156559f60feea0', 'tests/test_qwen_iq2_header_reuse_model.c': '559ca1a02be01eaf9eda937d526ac7cf4a8ba181d20bf1c91045f2792c4d3054', 'tests/qwen_iq2_header_reuse_model_recipe.cmake': '4004982f803130359b53c4b12cf19cdfc102f262398ce1f6fb476418d9ad6c34', 'tools/qualification/iq2_header_reuse_model/CMakeLists.txt': '278c87ea4e9697db0f7eb954ee39ef5b63e56264d434be21a12e671c9658feb4', 'adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json': 'a1d32980250d1a71290fd8bafde063b571f14032fcfa7b672e4e63b6ec36f921', 'cmake/qwen-iq2-header-reuse-model.cmake': 'a6343f89542f946140370123efd0c756e2405869c2802291facd52f4eea13c60', 'cmake/provider/Source.cmake': 'c5607fb71b8d5cda9c9d3066168f459784cef1613642c9244973d69f325d374e', 'cmake/provider/Build.cmake': 'aba453062c25a1fa2ef00ee7e2df382516d7cdfed433055348fe7edec2b8315b', 'cmake/gufo-runtime/CMakeLists.txt': '82f9ea8636e4fa8ed635293df34cb3b1f4d61ccfcf27a7f8b69e380713247ec3', 'cmake/qwen-matrix.cmake': '0330e448d279328c49b03f99ca2948661900f4a933d9b8be529ec0dc3fdc6824'}, 'boot_id': 'eb0ad9dd-3e32-48aa-9916-c7e71fc3a597', 'build_receipt_sha256': 'fe1330394dfced47cf06ff0153f21a5ec410a76ec730e5d76dcf4959fd37aebe', 'candidate_binary_sha256': 'f5aa0a673da2cb7133101cc668096aabb83d98f789710e38043b5a715da49bae', 'candidate_is_normal_default': False, 'case_seconds': {'candidate-a': 300, 'candidate-b': 300, 'candidate-warmup': 300, 'control-a': 300, 'control-b': 300, 'control-warmup': 300, 'profile-candidate-8192': 180, 'profile-control-8192': 180}, 'case_specs': [{'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': False, 'name': 'profile-control-8192', 'profiled': True, 'start': 8192, 'tg': 1, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': False, 'name': 'profile-candidate-8192', 'profiled': True, 'start': 8192, 'tg': 1, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': False, 'name': 'control-warmup', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': True}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': False, 'name': 'candidate-warmup', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': True}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': True, 'name': 'control-a', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': True, 'name': 'candidate-a', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': True, 'maximum': 8192, 'measured': True, 'name': 'candidate-b', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}, {'binary': 'qwen-bench', 'candidate': False, 'maximum': 8192, 'measured': True, 'name': 'control-b', 'profiled': False, 'start': 2048, 'tg': 128, 'warmup': False}], 'cases': ['profile-control-8192', 'profile-candidate-8192', 'control-warmup', 'candidate-warmup', 'control-a', 'candidate-a', 'candidate-b', 'control-b'], 'chunk': 2048, 'comparison_has_explicit_observer_gap': False, 'complete_loaded_module_inventory_proven': False, 'complete_model_overhead_included': True, 'component_verification_sha256': 'eddbc04df619f488490b570b02a183f8bc6a87ac6caf5940226f8b2088a2c6ec', 'context': 262273, 'control_binary_sha256': 'f5aa0a673da2cb7133101cc668096aabb83d98f789710e38043b5a715da49bae', 'control_hip_fatbin_sha256': '7a11c1e6ef34daed12366ff0180875902177289c067b89815d6d7ff18a2ac3a4', 'cpu_limit_mc': 100000, 'current_source_sha256': {'include/lie/hip_qwen_iq2_header_reuse_model.h': 'b1055fe59c05d15f7c508e1d5605b764a805cc67b4eef21a06791759400644a6', 'src/models/qwen_iq2_header_reuse_submit.c': 'b3e47a7f9bd325449294dd9e8260b70fe87c59e13b0cf8873303d0c6612c100f', 'kernels/hip/qwen_flash/iq2_header_reuse_residency.hip': '10beb186e0862430210bc3f82603766fbddf62d9ba49731d74156559f60feea0', 'tests/test_qwen_iq2_header_reuse_model.c': '559ca1a02be01eaf9eda937d526ac7cf4a8ba181d20bf1c91045f2792c4d3054', 'tests/qwen_iq2_header_reuse_model_recipe.cmake': '4004982f803130359b53c4b12cf19cdfc102f262398ce1f6fb476418d9ad6c34', 'tools/qualification/iq2_header_reuse_model/CMakeLists.txt': '278c87ea4e9697db0f7eb954ee39ef5b63e56264d434be21a12e671c9658feb4', 'adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json': 'a1d32980250d1a71290fd8bafde063b571f14032fcfa7b672e4e63b6ec36f921', 'cmake/qwen-iq2-header-reuse-model.cmake': 'a6343f89542f946140370123efd0c756e2405869c2802291facd52f4eea13c60', 'cmake/provider/Source.cmake': 'c5607fb71b8d5cda9c9d3066168f459784cef1613642c9244973d69f325d374e', 'cmake/provider/Build.cmake': 'aba453062c25a1fa2ef00ee7e2df382516d7cdfed433055348fe7edec2b8315b', 'cmake/gufo-runtime/CMakeLists.txt': '82f9ea8636e4fa8ed635293df34cb3b1f4d61ccfcf27a7f8b69e380713247ec3', 'cmake/qwen-matrix.cmake': '0330e448d279328c49b03f99ca2948661900f4a933d9b8be529ec0dc3fdc6824', 'third_party/gufo/qwen-iq2-header-reuse-model.json': '176649d43f8f46713330d56c82367a640d679a831adddbe0460b3cda8d2e93cc', 'kernels/hip/qwen_flash/iq2_paired_owner.inc': '0e6118d09b86acfc3cb2ba767dc3f78c5c1cf3bbc1b21b1bb97b598200158114', 'kernels/hip/qwen_flash/iq2_feature_wide.hip': 'b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71', 'tools/qualification/iq2-feature-header-reuse-probe.hip': '65aa0f6eb7fafb1d1f381dad902362d63544a36d79304ef78254b07694776008', 'tools/qualification/iq2-feature-header-reuse-probe.h': 'cd9161afe6ec63a5143e9ad529d2ebfedf2754784b194b20718c6f1bdf66e4d0'}, 'depths': [2048, 4096, 6144, 8192], 'execute_case_indices': [0, 1, 2, 3, 4, 5, 6, 7], 'expected_build_info': {'qwen-control': {'event': 'identity', 'schema': 'synapse-lie.core-bench.v1', 'suite': 'core', 'execution': 'shared-reactive-core', 'cohort_kind': 'independent-users', 'mode': 'ar', 'vision_model': '', 'mtp_model': '', 'mtp_draft_tokens_requested': 0, 'provider': 'gufo-embedded-f783fedb', 'build_id': 'unrecorded', 'ownership': 'delegated', 'source_pin': 'f783fedb9bea2ec7de941f6da4e02f4a4596b29e', 'dense_sampling': 'lie-c17-dense', 'loop_detection': 'report', 'loop_max_period': 256, 'loop_min_repeats': 4, 'loop_min_tokens': 128, 'reasoning_mode': 'on', 'reasoning_effort': 5, 'reasoning_budget_tokens': 0, 'reasoning_discard_history': False, 'eos_policy': 'stop', 'generation': {'temperature': 0.0, 'top_p': 1.0, 'top_k': 0, 'min_p': 0.0, 'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'repeat_penalty': 1.0, 'repeat_last_n': 64, 'dry_multiplier': 0.0, 'dry_base': 1.75, 'dry_allowed_length': 2, 'dry_penalty_last_n': 64, 'dry_sequence_breakers': ['\n', ':', '"', '*'], 'seed': -1}, 'steering': {'requested': False, 'ffn': 0.0, 'attention': 0.0, 'vector_budget_bytes': 16777216, 'schedule': []}, 'synthetic': False, 'scope': 'core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP', 'cache_policy': 'ram', 'cache_budget_mode': 'auto', 'prefix_cache_bytes': None, 'live_session_cache': True, 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'checkpoint_compression': True, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'state_format': 'ds4-kvc-payload', 'checkpoint_policy': 'ds4', 'cache_min_tokens': 512, 'cache_cold_max_tokens': 30000, 'cache_continued_tokens': 10000, 'cache_trim_tokens': 32, 'cache_align_tokens': 2048, 'cache_text_prefix': True, 'cache_capture_finish': True, 'ssd_quota_bytes': 0, 'ssd_staging_bytes': 0, 'context_capacity': 4096, 'prefill_chunk': 2048, 'prefill_capacity': 2048, 'users': 1, 'rope_scaling': 'native', 'output_limit': 128, 'warmups': 0, 'repetitions': 3, 'progress_interval_ms': 0, 'diagnostics_enabled': False}, 'qwen-candidate': {'event': 'identity', 'schema': 'synapse-lie.core-bench.v1', 'suite': 'core', 'execution': 'shared-reactive-core', 'cohort_kind': 'independent-users', 'mode': 'ar', 'vision_model': '', 'mtp_model': '', 'mtp_draft_tokens_requested': 0, 'provider': 'gufo-embedded-f783fedb', 'build_id': 'unrecorded', 'ownership': 'delegated', 'source_pin': 'f783fedb9bea2ec7de941f6da4e02f4a4596b29e', 'dense_sampling': 'lie-c17-dense', 'loop_detection': 'report', 'loop_max_period': 256, 'loop_min_repeats': 4, 'loop_min_tokens': 128, 'reasoning_mode': 'on', 'reasoning_effort': 5, 'reasoning_budget_tokens': 0, 'reasoning_discard_history': False, 'eos_policy': 'stop', 'generation': {'temperature': 0.0, 'top_p': 1.0, 'top_k': 0, 'min_p': 0.0, 'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'repeat_penalty': 1.0, 'repeat_last_n': 64, 'dry_multiplier': 0.0, 'dry_base': 1.75, 'dry_allowed_length': 2, 'dry_penalty_last_n': 64, 'dry_sequence_breakers': ['\n', ':', '"', '*'], 'seed': -1}, 'steering': {'requested': False, 'ffn': 0.0, 'attention': 0.0, 'vector_budget_bytes': 16777216, 'schedule': []}, 'synthetic': False, 'scope': 'core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP', 'cache_policy': 'ram', 'cache_budget_mode': 'auto', 'prefix_cache_bytes': None, 'live_session_cache': True, 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'checkpoint_compression': True, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'state_format': 'ds4-kvc-payload', 'checkpoint_policy': 'ds4', 'cache_min_tokens': 512, 'cache_cold_max_tokens': 30000, 'cache_continued_tokens': 10000, 'cache_trim_tokens': 32, 'cache_align_tokens': 2048, 'cache_text_prefix': True, 'cache_capture_finish': True, 'ssd_quota_bytes': 0, 'ssd_staging_bytes': 0, 'context_capacity': 4096, 'prefill_chunk': 2048, 'prefill_capacity': 2048, 'users': 1, 'rope_scaling': 'native', 'output_limit': 128, 'warmups': 0, 'repetitions': 3, 'progress_interval_ms': 0, 'diagnostics_enabled': False}}, 'expected_event_counts': {'complete': 1, 'core_ready': 1, 'identity': 1, 'input': 4, 'job': 4, 'kernel_dispatch': 1, 'sample': 4, 'walk_point': 4}, 'expected_identity': {'build_id': 'unrecorded', 'cache_align_tokens': 2048, 'cache_budget_mode': 'off', 'cache_capture_finish': True, 'cache_cold_max_tokens': 30000, 'cache_continued_tokens': 10000, 'cache_min_tokens': 512, 'cache_policy': 'off', 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'cache_text_prefix': True, 'cache_trim_tokens': 32, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'checkpoint_compression': True, 'checkpoint_policy': 'ds4', 'checkpoint_timing': 'capture and restore/replay excluded from new-suffix PP and TG; retained in job total and separate counters', 'cohort_kind': 'independent-users', 'context_capacity': 262273, 'ctx_max': 8192, 'ctx_start': 2048, 'dense_sampling': 'lie-c17-dense', 'diagnostics_enabled': False, 'eos_policy': 'ignore', 'event': 'identity', 'execution': 'shared-reactive-core', 'frontier_count': 4, 'generation': {'dry_allowed_length': 2, 'dry_base': 1.75, 'dry_multiplier': 0.0, 'dry_penalty_last_n': 64, 'dry_sequence_breakers': ['\n', ':', '"', '*'], 'frequency_penalty': 0.0, 'min_p': 0.0, 'presence_penalty': 0.0, 'repeat_last_n': 64, 'repeat_penalty': 1.0, 'seed': -1, 'temperature': 0.0, 'top_k': 0, 'top_p': 1.0}, 'input_kind': 'physical-tokens', 'live_session_cache': False, 'loop_detection': 'report', 'loop_max_period': 256, 'loop_min_repeats': 4, 'loop_min_tokens': 128, 'measurement_contract': 'core-corpus-walk-v2', 'mode': 'ar', 'mtp_draft_tokens_requested': 0, 'mtp_model': '', 'output_limit': 128, 'ownership': 'delegated', 'prefill_capacity': 2048, 'prefill_chunk': 2048, 'prefill_measurement': 'new physical tokens after temporary core checkpoint restore or untimed prefix replay', 'prefix_cache_bytes': 0, 'progress_interval_ms': 0, 'provider': 'gufo-embedded-f783fedb', 'reactive_probe': False, 'reasoning_budget_tokens': 0, 'reasoning_discard_history': False, 'reasoning_effort': 5, 'reasoning_mode': 'on', 'repetitions': 1, 'rope_scaling': 'yarn2', 'schema': 'synapse-lie.core-bench.v1', 'scope': 'core client submit through confirmed output; per-job executor durations overlap in batches; cache transfer timing is separate; no HTTP', 'source_pin': 'f783fedb9bea2ec7de941f6da4e02f4a4596b29e', 'ssd_quota_bytes': 0, 'ssd_staging_bytes': 0, 'state_format': 'ds4-kvc-payload', 'steering': {'attention': 0.0, 'ffn': 0.0, 'requested': False, 'schedule': [], 'vector_budget_bytes': 16777216}, 'step_incr': 2048, 'suite': 'corpus-walk-core', 'synthetic': False, 'temporary_checkpoint_max_payload_bytes': 18446744073709551615, 'temporary_checkpoint_policy': 'snapshot-auto', 'users': 1, 'vision_model': '', 'warmups': 0}, 'expected_image': {'parent': {'bytes': 131304, 'sha256': '74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641'}, 'candidate': {'bytes': 131408, 'sha256': '42f1791b5e07e3fe58b67838c9ecc8a022b8aa0a0f1b71283dc0efac9f2cd4ab'}}, 'expected_reader_owned_bytes': 6053424, 'expected_source_storage': {'cache_inventory': {}, 'passed': True, 'path': '/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf', 'persistent_copy_created': False, 'source_bytes': 102400491520, 'source_offset': 44806635520, 'source_stat': {'bytes': 147207127040, 'ctime_ns': 1790245042601989314, 'device': 52, 'inode': 3116203, 'mtime_ns': 1789830972390000000}, 'unencoded_coverage_bytes': 102400491520}, 'fixed_environment': {'LIE_QWEN_AR_Q8_REGISTER_ROWS': '0', 'LIE_QWEN_AR_Q8_ROW_WAVES': '0', 'LIE_QWEN_AR_Q8_SHARED_INPUT': '0', 'LIE_QWEN_MTP_EXACT_DOWN': '1', 'LIE_QWEN_MTP_GROUPED_GATE': '1', 'LIE_QWEN_MTP_HC_DOWN8': '1', 'LIE_QWEN_MTP_HC_PAIR': '1', 'LIE_QWEN_MTP_ROUTER_ROWS': '1', 'LIE_QWEN_MTP_SHARED_ROWS': '1', 'LIE_QWEN_MTP_TOPK_ROWS': '1', 'LIE_QWEN_PLE_CACHE64K': '0', 'LIE_QWEN_PREFILL_OUTPUT_TILE128': '0', 'LIE_QWEN_PREFILL_Q2_STAGE4': '0', 'LIE_QWEN_PREFILL_SSM_SCHEDULE': '0', 'LIE_QWEN_PREFILL_SSM_TILE128': '0'}, 'fresh_process_warmups': 2, 'future_grant': False, 'hip_fatbin_sha256': '7a11c1e6ef34daed12366ff0180875902177289c067b89815d6d7ff18a2ac3a4', 'hypothesis': 'Reuse the original raw F16 IQ2 header across four BK2 stages of the current BN128 wide128 producer; exact R671/R673 object through shared C17 owner.', 'input_prefix_provenance': {'GPU_used': False, 'every_previous_128K_prefix_identical': True, 'full_array_and_TG_fit_capacity': True, 'sha256': 'c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e', 'source': 'evidence/q2-ar-prefill-recovery-20261019/r267-prefill-boundary-model256k/lie-q2-prefill-boundary-model256k-20261023-r267/tokens.json', 'token_count': 262144}, 'installed_files': [{'path': '/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0', 'sha256': '20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a'}], 'isolation': 'Same executable/path/fatbin;sole LIE_DIAG_IQ2_HEADER_REUSE OFF/ON. Existing ordinary2K..8K eligibility and native64 tails remain. Two8K diagnostic traces,two warmups,four C1AR PP2048/TG128 ABBA walks.', 'label': 'lie-iq2-header-reuse-model8k-20261031-r675', 'lease_policy': 'owner-waived-five-fds', 'leases': [], 'loaded_image_scope_by_arm': {'OFF': ['parent', 'candidate'], 'ON': ['parent', 'candidate']}, 'loaded_image_sources_by_arm': {'OFF': {'candidate': 'candidate', 'parent': 'parent'}, 'ON': {'candidate': 'candidate', 'parent': 'parent'}}, 'loaded_module_audit_scope': 'Actual complete current native wide128 and exact R671/R673 private images in both arms;other36 normal images statically exact,not a full runtime census.', 'loaded_module_audit_sha256': '42f1791b5e07e3fe58b67838c9ecc8a022b8aa0a0f1b71283dc0efac9f2cd4ab', 'min_disk_free_bytes': 17179869184, 'min_memory_available_kib': 16777216, 'model_assets': {'qwen': {'exists': True, 'path': '/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf', 'stat': {'bytes': 147207127040, 'ctime_ns': 1790245042601989314, 'device': 52, 'inode': 3116203, 'mtime_ns': 1789830972390000000}}}, 'model_path': '/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf', 'new_model_processes': 8, 'no_cache_eviction': True, 'no_feature_override': False, 'no_foreign_cleanup': True, 'no_install': True, 'no_model_hash': True, 'no_model_mutation': True, 'no_remote_build': True, 'no_tuning': True, 'normal_cache': {'bytes': 102400491520, 'home': '/home/paperboy', 'inventory_before': {}, 'root': '/home/paperboy/.cache/synapse-lie/encoded-rows-v1', 'xdg_cache_home': ''}, 'normal_default_changed': False, 'normal_selected': 'R654', 'normal_selected_runtime_unchanged': True, 'observer_optional_after_admission': True, 'output_witness': [[11, 198, 1789, 11, 198, 1789, 11, 198, 1789, 11, 248046, 198, 248045, 74455, 198, 248068, 198, 760, 1156, 682, 3106, 1092, 7701, 310, 381, 264, 16421, 47739, 4691, 277, 36412, 1414, 303, 14382, 13, 1049, 5686, 1040, 77796, 318, 20711, 908, 15174, 46013, 8, 2468, 494, 264, 45867, 2128, 11, 466, 10451, 264, 1414, 421, 682, 978, 33654, 19510, 1472, 10845, 5787, 11, 38645, 362, 4562, 11, 466, 1010, 975, 1304, 314, 20600, 13, 271, 9764, 728, 1380, 310, 22903, 1092, 411, 2493, 381, 25, 271, 16, 13, 1049, 7701, 310, 381, 14382, 1414, 11, 10451, 494, 264, 30333, 944, 466, 13263, 2128, 198, 17, 13, 2532, 513, 14619, 310, 5587, 1040, 328, 7751, 1288, 328, 217796, 35991, 1288, 328, 38, 51795, 1288, 328, 34, 526, 335], [198, 1789, 11, 198, 1789, 11, 198, 1789, 11, 198, 248046, 198, 248045, 74455, 198, 248068, 198, 760, 1156, 682, 3162, 290, 264, 1546, 1248, 11, 7132, 36412, 1414, 421, 7701, 310, 381, 47739, 466, 68097, 14382, 1414, 13, 1049, 5686, 1040, 424, 2493, 381, 494, 264, 13263, 11183, 466, 30333, 944, 303, 14382, 11, 10451, 5265, 310, 187423, 213613, 20149, 579, 328, 40, 17058, 159174, 326, 936, 72, 1, 466, 2361, 11088, 14382, 1414, 11, 2574, 14619, 310, 328, 7751, 1288, 328, 57229, 5475, 1288, 328, 7037, 451, 1288, 328, 1642, 32192, 1288, 328, 37, 66415, 1288, 328, 38, 51795, 1288, 328, 40682, 1288, 328, 1277, 1, 318, 7949, 2493, 381, 328, 1277, 1, 430, 303, 264, 3542, 69052, 681, 321, 5090, 14382, 4105, 35742, 6600, 13], [11, 198, 1789, 11, 198, 1789, 11, 198, 1789, 11, 198, 1789, 11, 248046, 198, 248045, 74455, 198, 248068, 198, 760, 1156, 682, 3162, 290, 264, 1546, 1248, 11, 7132, 36412, 1414, 421, 7701, 310, 381, 47739, 466, 68097, 14382, 1414, 13, 1049, 5686, 1040, 424, 2493, 381, 494, 264, 13263, 11183, 466, 30333, 944, 471, 10451, 2414, 5265, 310, 328, 40, 17058, 159174, 326, 936, 72, 1, 318, 760, 165286, 75587, 8, 539, 187423, 213613, 20149, 11, 2574, 14619, 310, 5587, 1040, 4179, 11, 4179, 75109, 11, 4179, 25143, 2043, 789, 11, 321, 32726, 314, 37473, 11, 44153, 11, 11342, 44153, 11, 321, 13263, 4842, 15394, 14712, 5728, 11, 44383, 193798, 22205, 6439, 78, 11, 4831, 13, 271, 760, 1414, 369, 16421, 47739, 440, 25, 198, 12], [11, 198, 11, 198, 11, 198, 248068, 271, 248069, 271, 11707, 175723, 207908, 11094, 632, 172452, 1789, 2972, 5816, 168191, 21133, 69003, 332, 296, 1789, 632, 999, 1789, 175723, 27053, 37575, 211490, 4189, 318, 2085, 9531, 216565, 328, 11816, 20026, 1414, 1, 296, 328, 6154, 73, 564, 706, 1, 303, 5862, 51507, 553, 271, 36, 55727, 632, 6, 191915, 1789, 172695, 2920, 77659, 378, 58902, 2397, 11094, 176606, 40046, 25, 271, 13962, 220, 16, 13, 235678, 1538, 179501, 1481, 198, 9, 256, 2972, 43, 286, 4144, 64700, 1900, 46652, 57627, 468, 344, 20187, 228559, 2972, 2105, 12711, 332, 318, 287, 13, 328, 2653, 298, 487, 328, 221152, 487, 328, 196982, 487, 328, 7506, 451, 487, 328, 57229, 5475, 487, 328, 267, 10465, 487, 328, 1277, 26340, 487, 328]], 'per_command_seconds': 300, 'performance_assessed': False, 'ports': [], 'private_OFF_module_residency_proven': False, 'profile_depths': [8192], 'profile_tg': 1, 'profiled': True, 'profiler_path': '/opt/rocm/bin/rocprofv3', 'profiler_sha256': 'ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc', 'qualification': 'R673870full pairs/3264FP64/current48maps/actual images and mixed-route timing;R6743C17/ASan/UBSan/LSan/recipe tests,actual runtime binding and three client links. Model launch/rates pending.', 'quality_assessed': False, 'reference_is_retained_qualified_control': True, 'reference_output_contract': 'First four hash-bound retained native vectors at identical capacity/input/checkpoint protocol;no reference timings reused and no task-quality claim.', 'registry_path': '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl', 'reuse_previous_measurements': False, 'review_seconds': 300, 'runtime_min_memory_available_kib': 16777216, 'same_binary': True, 'same_executable_path': True, 'schema': 'synapse-lie.iq2-header-reuse-model8k.v1', 'selected_normal_build_unchanged': 'build/ssm-grid4-normal-r654', 'selector': 'Private shared C17 existing gfx1151 BN128 ordinary2048-token/realIQ2_XXS/M640/K2560 gate,normalphysical2K..8K only;equal module residency,no retry.', 'source_policy': 'Original Q2 GGUF and mathematical values unchanged. No payload hash,conversion,remote build,install,tuning,cleanup or MTP resumption.', 'tg': 128, 'variant_environment_by_arm': {'OFF': '0', 'ON': '1'}, 'walk_ctx_max': 8192, 'walk_step': 2048, 'whole_seconds': 2400, 'expected_control_2k_counts': {'__amd_rocclr_copyBuffer': 98, '__amd_rocclr_fillBufferAligned': 144, 'lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)': 1, 'lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)': 12, 'lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)': 12, 'lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)': 36, 'lie::qwen_hip::hc::HcCombineMoeHalfDeferredNormKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*)': 1, 'lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)': 46, 'lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)': 46, 'lie::qwen_hip::hc::HcQ8NormViewRegisterEvenProducer(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)': 48, 'lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)': 96, 'lie::qwen_hip::q8_stage::(anonymous namespace)::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)': 24, 'lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)': 37, 'lie::qwen_hip::recurrent::GdnPrepAbKernel(float const*, float const*, float const*, float*, unsigned long, unsigned int)': 36, 'lie::qwen_hip::recurrent::GdnPrepKqKernel(float const*, float*, unsigned int, unsigned int, unsigned int, float)': 36, 'lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)': 37, 'lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)': 1, 'lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)': 1, 'lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)': 1, 'lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)': 48, 'lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)': 48, 'lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)': 48, 'lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)': 1, 'lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)': 1, 'lie::qwen_hip::token_ops::ExpertCountsKernel(int const*, unsigned int*, unsigned long)': 48, 'lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)': 6, 'void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)': 1, 'void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)': 3, 'void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)': 12, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionFixedShapeKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, __half const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 12, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 50, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 2, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 36, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 84, 'void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)': 36, 'void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)': 48, 'void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)': 1, 'void lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int)': 2, 'void lie::qwen_hip::q8_gemm::(anonymous namespace)::SharedQ8PairKernel<128, 128, 2, 4, 2>(void const*, void const*, void const*, __half*, unsigned long, unsigned long, unsigned long)': 48, 'void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)': 12, 'void lie::qwen_hip::q8_wave64::WKQuantA8BlockedWmmaGEMMKernel<128, 128, 2, 4, 1, (lie::qwen_hip::q8_wave64::WeightFormat)0, 64>(void const*, void const*, float*, unsigned long, unsigned long, unsigned long)': 12, 'void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)': 36, 'void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)': 36, 'void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)': 48, 'void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)': 48, 'void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)': 48, 'void lie::qwen_hip::token_ops::MoeEpilogueVec4Kernel<__half>(__half const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)': 1, 'void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)': 48, 'void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)': 1, 'void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)': 1}, 'normal_HC_panel_preserved_both': True, 'HC_mirror_bytes_both': 629145600, 'pack_kernel': 'lie::qwen_hip::hc_panel::HcUpPanelPackKernel(unsigned short const*, unsigned short*)', 'native_iq2_kernel': 'void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)', 'candidate_iq2_kernel': 'void lie::qwen_hip::routed::RoutedIq2FeatureHeaderReuseKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)', 'native_tail_kernel': 'void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)', 'expected_iq2_dispatch_counts': {'wide_per_chunk': 48, 'native_tail_per_chunk': 48, 'chunks_per_profile': 4, 'complete_IQ2_calls_per_profile': 384}, 'iq2_max_compact_rows': 28160}
+    for key,value in fixed.items():
+        if not equal(p.get(key),value):raise RuntimeError('frozen scope differs: '+key)
+    if root.exists():raise RuntimeError('scope already exists')
+    if p.get('method_only_draft')is not method_only:raise RuntimeError('draft cannot admit')
+    names = {'binding.json', 'expected-parent.hsaco', 'window_progress.py', 'qwen-bench', 'reference-frontiers.json', 'profile-review.py', 'storage-inspect.py', 'walk-review.py', 'core-case.py', 'review.py', 'tokens.json', 'expected-candidate.hsaco', 'created-storage.json'}
+    for key in ('local_inputs','staged_sha256','staged_sizes'):
+        if set(p[key])!=names:raise RuntimeError('stage inventory differs')
+    for name in names:
+        d=p['staged_sha256'][name]
+        if type(d)is not str or len(d)!=64 or any(c not in '0123456789abcdef'for c in d):raise RuntimeError('bad stage hash')
+        if type(p['staged_sizes'][name])is not int or p['staged_sizes'][name]<=0:raise RuntimeError('bad stage size')
+    for name,key in [('qwen-bench','control_binary_sha256')]:
+        if p['staged_sha256'][name]!=p[key]:raise RuntimeError('model binding differs')
+    for role in ['parent','candidate']:
+        n='expected-'+role+'.hsaco'
+        if p['staged_sha256'][n]!=p['expected_image'][role]['sha256']or p['staged_sizes'][n]!=p['expected_image'][role]['bytes']:raise RuntimeError('image binding differs')
+
+
+def main():
+    plan_bytes, p = receive_plan()
+    signal.signal(signal.SIGHUP, abort_signal)
+    signal.signal(signal.SIGTERM, abort_signal)
+    root = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run') / p['label']
+    validate_scope(p, root)
+    if sha_file(p['profiler_path'])!=p['profiler_sha256']:
+        raise RuntimeError('installed profiler changed')
+    for item in p['installed_files']:
+        if sha_file(item['path']) != item['sha256']:
+            raise RuntimeError('installed ROCtx library changed')
+    if inspect(p)!=p['expected_source_storage']:raise RuntimeError('storage metadata changed')
+    if shutil.disk_usage(root.parent).free<p['min_disk_free_bytes']:raise RuntimeError('storage below floor')
+    before = precheck(p)
+    for port in p['ports']:
+        import socket
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', port))
+    owned = []
+    admitted = False
+    progress = None
+    result = {'plan_sha256': sys.argv[1], 'label': p['label'], 'commands': [],
+              'future_grant': False, 'passed': False}
+    try:
+        precheck(p, before)
+        root.mkdir(mode=0o700)
+        (root / 'plan.json').write_bytes(plan_bytes)
+        stage_bundle(root, p)
+        sys.path.insert(0, str(root))
+        from window_progress import WindowProgress
+        progress = WindowProgress(root)
+        masked = os.environ.copy()
+        masked.update(HIP_VISIBLE_DEVICES='-1', ROCR_VISIBLE_DEVICES='-1', CUDA_VISIBLE_DEVICES='-1')
+        masked.update(p['fixed_environment'])
+        for key in list(masked):
+            if key.startswith('LIE_DIAG_'):masked.pop(key)
+        preflights = {}
+        for name in ('qwen-control','qwen-candidate'):
+            check = subprocess.run([str(root / 'qwen-bench'), '--suite', 'core', '--build-info'], env=masked,
+                                   capture_output=True, timeout=20)
+            (root / (name + '-preflight.log')).write_bytes(check.stdout + check.stderr)
+            preflights[name] = check.returncode
+            if check.returncode==0:validate_preflight(json.loads(check.stdout),p,name)
+            if check.returncode or kfd():
+                raise RuntimeError('masked preflight failed: ' + name)
+        precheck(p, before)
+        save(root / 'admission.json', {'plan_sha256': sys.argv[1], 'at': now(),
+             'supervisor_pid': os.getpid(), 'supervisor_start_ticks': proc_start(os.getpid()),
+             'lease_policy': p['lease_policy'], 'preflight_exits': preflights})
+        event(p, 'window_admit', root / 'admission.json')
+        admitted = True
+        progress.emit({'event':'admitted','label':p['label'],'plan_sha256':sys.argv[1]})
+        deadline = time.monotonic() + p['whole_seconds']
+        for index in p['execute_case_indices']:
+            case = p['cases'][index]
+            tail = json.loads(Path(p['registry_path']).read_bytes().splitlines()[-1])
+            if kfd() or tail['label'] != p['label'] or tail['event'] != 'window_admit':
+                raise RuntimeError('window ownership changed')
+            remaining = min(p['case_seconds'][case], int(deadline-time.monotonic()))
+            if remaining < 1:
+                raise TimeoutError('whole window deadline')
+            argv = [sys.executable, '-B', str(root / 'core-case.py'), str(root), str(index)]
+            code = run_command(argv, root / (f'case-{index}-{case}.log'), remaining, p, owned)
+            result['commands'].append({'case': case, 'index': index, 'actual_exit_code': code})
+            progress.emit({'event':'case_complete','case':case,'index':index,'actual_exit_code':code})
+            if code != 0:
+                raise RuntimeError(f'case {index}/{case} exited {code}')
+        review_code = run_command([sys.executable, '-B', str(root / 'review.py'), str(root), sys.argv[1]],
+                    root / 'independent-review.log', min(p['review_seconds'], int(deadline-time.monotonic())),
+                    p, owned, gpu_masked=True)
+        result['independent_review_exit_code'] = review_code
+        if review_code != 0:
+            raise RuntimeError(f'independent reviewer exited {review_code}')
+        review = json.loads((root / 'independent-review.json').read_text())
+        if review.get('passed') is not True or review.get('plan_sha256') != sys.argv[1]:
+            raise RuntimeError('independent review failed')
+        result['independent_review_sha256'] = sha_file(root / 'independent-review.json')
+        result['passed'] = True
+    except BaseException as exc:
+        result['error'] = repr(exc)
+    finally:
+        if root.exists():
+            result['owned_identities'] = owned
+            for row in owned:
+                try:
+                    retire_group(row['process_group'])
+                except BaseException as exc:
+                    result['passed'] = False
+                    result.setdefault('retirement_errors', []).append(repr(exc))
+            result['scans'] = []
+            for _ in range(2):
+                scan = {'groups': {str(row['process_group']): group_members(row['process_group'])
+                                   for row in owned}, 'kfd': kfd()}
+                result['scans'].append(scan)
+                if any(scan['groups'].values()) or scan['kfd']:
+                    result['passed'] = False
+                    result['closure_error'] = scan
+                time.sleep(.2)
+            if any(stat(row['path']) != row['stat'] for row in p['model_assets'].values()):
+                result['passed'] = False
+                result['model_error'] = 'model metadata changed'
+            if progress is not None:
+                try:
+                    progress.emit({'event':'window_complete','passed':result['passed'],
+                                   'admitted':admitted,'error':result.get('error')})
+                except BaseException as exc:
+                    result['passed'] = False
+                    result['progress_journal_error'] = repr(exc)
+                result['observer_error'] = progress.observer_error
+            result['artifact_hashes'] = {str(path.relative_to(root)): sha_file(path)
+                for path in sorted(root.rglob('*')) if path.is_file() and not path.is_symlink()}
+            result['strong_at'] = now()
+            save(root / 'strong-closure.json', result)
+            if admitted:
+                release = {'passed': result['passed'], 'plan_sha256': sys.argv[1],
+                           'strong_closure_sha256': sha_file(root / 'strong-closure.json'),
+                           'released_at': now(), 'future_grant': False, 'lease_policy': p['lease_policy']}
+                save(root / 'release.json', release)
+                event(p, 'window_release', root / 'release.json',
+                      {'strong_closure_sha256': release['strong_closure_sha256']})
+    return 0 if result['passed'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

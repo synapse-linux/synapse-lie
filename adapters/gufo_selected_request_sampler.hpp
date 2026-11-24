@@ -52,6 +52,9 @@ public:
     return copy;
   }
   std::span<const TokenId> history() const noexcept { return state_.tokens(); }
+  lie_dry_history_view SamplingObservationDryHistory() const noexcept {
+    return lie_dry_history(state_.dry());
+  }
   std::span<const gufo::sampling::TokenPenalty> penalties() const noexcept {
     return state_.penalties();
   }
@@ -84,6 +87,10 @@ public:
   void ResetHistory(std::span<const TokenId> ids) { state_.reset(ids); }
   void Accept(TokenId id) { Accept(std::span<const TokenId>(&id, 1)); }
   void Accept(std::span<const TokenId> ids) { state_.accept(ids); }
+  std::uint64_t DiagnosticTag() const noexcept { return state_.diagnosticTag(); }
+  bool SetDiagnosticTag(std::uint64_t tag) noexcept {
+    return state_.setDiagnosticTag(tag);
+  }
   void DeferSample(TokenId id) {
     if (!lie_sampling_draw_defer(state_.draw(), id))
       throw std::logic_error("a sampled token is already pending");
@@ -92,7 +99,7 @@ public:
   SamplingDistribution Distribution(std::span<const float> logits) const {
     struct Loan {
       const SelectedRequestSampler* owner;
-      std::vector<float> masked;
+      std::shared_ptr<const std::vector<std::uint8_t>> allowed;
       SamplingDistribution distribution;
       std::exception_ptr exception;
     } loan{this, {}, {}, {}};
@@ -108,8 +115,9 @@ public:
                  const float** prepared) -> bool {
         auto& l = *static_cast<Loan*>(p);
         try {
-          l.masked = l.owner->ConstrainedLogits(std::span(row, count));
-          *prepared = l.masked.data();
+          l.allowed = l.owner->SamplingObservationAllowed();
+          if (count != l.allowed->size()) grammar_check(LIE_GRAMMAR_INVALID);
+          *prepared = row;
           return true;
         } catch (...) { l.exception = std::current_exception(); return false; }
       };
@@ -127,14 +135,13 @@ public:
                           bool was_masked) -> bool {
       auto& l = *static_cast<Loan*>(p);
       try {
-        if (was_masked) {
-          l.distribution = l.owner->WithoutConstraint().Distribution(
-              std::span(row, count));
-        } else {
-          l.distribution = SamplingDistribution::FromOwned(dense_distribution(
-              std::span(row, count), l.owner->config_,
-              l.owner->state_.penalties(), l.owner->state_.dry()));
-        }
+        // Keep the vocabulary mask alive while C17 ranks the original logits.
+        if (was_masked) l.owner->config_.Validate();
+        const std::span<const std::uint8_t> allowed =
+            l.allowed ? std::span(*l.allowed) : std::span<const std::uint8_t>{};
+        l.distribution = SamplingDistribution::FromOwned(dense_distribution(
+            std::span(row, count), l.owner->config_,
+            l.owner->state_.penalties(), l.owner->state_.dry(), allowed));
         return true;
       } catch (...) { l.exception = std::current_exception(); return false; }
     };
@@ -171,15 +178,10 @@ public:
                           const TokenId* ids, std::size_t id_count) -> bool {
       auto& l = *static_cast<Loan*>(p);
       try {
-        if (l.owner->config_.constraint) {
-          l.distribution = l.owner->WithoutConstraint().Distribution(
-              std::span(row, count), std::span(ids, id_count));
-        } else {
-          l.distribution = SamplingDistribution::FromOwned(distribution_ranked(
-              std::span(row, count), l.owner->config_,
-              l.owner->state_.penalties(), std::span(ids, id_count),
-              l.owner->state_.dry()));
-        }
+        l.distribution = SamplingDistribution::FromOwned(distribution_ranked(
+            std::span(row, count), l.owner->config_,
+            l.owner->state_.penalties(), std::span(ids, id_count),
+            l.owner->state_.dry()));
         return true;
       } catch (...) { l.exception = std::current_exception(); return false; }
     };

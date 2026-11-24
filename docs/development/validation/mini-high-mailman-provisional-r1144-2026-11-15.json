@@ -1,0 +1,89 @@
+{
+  "schema": "synapse-lie.mini-provisional-mailman-observation.v1",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "mailman",
+  "observed_at": "2026-11-15T13:29:15.611802+00:00",
+  "original_task_active_at_observation": true,
+  "provisional": true,
+  "task_verdict_inferred": false,
+  "configured_reasoning_effort": "high",
+  "original_template_reasoning_value": "xhigh",
+  "native_saved_replies": 38,
+  "native_parser_rejections": 2,
+  "rejection_categories": [
+    "NO_JSON_OBJECT",
+    "NO_JSON_OBJECT"
+  ],
+  "empty_terminal_waits": 0,
+  "observed_backend_counters": {
+    "completed": 38,
+    "generated_tokens": 202860,
+    "reasoning_tokens": 192609,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0
+  },
+  "reasoning_share_of_generated_tokens": 94.94676131322095,
+  "exact_action_period_checks": {
+    "native_full_roundtrip": {
+      "agent_turns": 38,
+      "strongest_observed_period": null
+    },
+    "nonempty_bash_full_args": {
+      "agent_turns": 38,
+      "strongest_observed_period": null
+    },
+    "nonempty_bash_without_duration": {
+      "agent_turns": 38,
+      "strongest_observed_period": null
+    },
+    "nonempty_bash_feedback_without_duration": {
+      "agent_turns": 38,
+      "strongest_observed_period": null
+    }
+  },
+  "semantic_loop_freedom_proven": false,
+  "reported_phase_seconds": {
+    "prefill": 77.271924943,
+    "decode": 6123.548442161
+  },
+  "runner_wall_seconds_so_far": 6541.348289,
+  "phase_rates_are_partial_free_generation_not_fixed_input_benchmark": true,
+  "retained_configuration_read_at": "2026-11-15T12:47:51.334882Z",
+  "retained_global_configurations": {
+    "1": {
+      "bytes": 11115,
+      "sha256": "3ee0cee3cd4a06e09e8d7f0b6186cc4fa44f986b9858dc4af966f8359fad8dee",
+      "two_read_hashes_equal": true
+    },
+    "2": {
+      "bytes": 1336,
+      "sha256": "aa80cc2dc384352b9843e16af4750ff695f7efe2a13b31df219f9503eff57da5",
+      "two_read_hashes_equal": true
+    }
+  },
+  "configurations_are_final": false,
+  "list_level_settings_or_verifier_result_claimed": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T132915683871Z.json": "f005398d9e23e83ae1c481d4fc71165021c031134016e6ccae195b5f903afa8e",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/mini-mailman-passive-config-20261115-r1144/retain-progress.py": "10c3ca15461b6b1f3a86b578126f489e067532d41a8726b702e3d884f19c9de8",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/binding.json": "98d120354ddadf8e32f06ca8912620aded463be308a2f786a6c71e52cbf9370a",
+    "evidence/mini-mailman-passive-config-20261115-r1144/20261115T124751334882Z/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+  },
+  "new_GPU_work": false,
+  "original_task_or_harness_changed": false,
+  "original_task_attempts_added": 0,
+  "quality_fix_claimed": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "future_grant": false,
+  "interpretation": [
+    "Most generated tokens in this active snapshot are reasoning tokens.",
+    "The two parser rejections are native failures replayed with the original parser.",
+    "No exact action period was detected; semantic or unproductive cycles are not excluded.",
+    "No verdict, causal model-state defect, throughput benchmark or final configuration is established."
+  ]
+}

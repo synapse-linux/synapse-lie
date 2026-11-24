@@ -1,0 +1,309 @@
+{
+  "replay_sha256": "1068410a19a4b08d304a386b035d27f4d9788e363717f5bb9b9c6ef9eaa7a889",
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "physical_requests": 547,
+      "matched_native_turns": 546,
+      "unjoined_jobs": [
+        225
+      ],
+      "stop_and_room": 547,
+      "hits": [
+        {
+          "task": "cobol-modernization",
+          "turn": 44,
+          "job": 130,
+          "prompt": 80679,
+          "cached": 77824,
+          "tokens": 9385,
+          "reasoning_tokens": 9385,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 234.0515772,
+          "output_ids_sha256": "c49e8a056e007ebc9171fb8fcb1cfeb817471078d0398d8c7e9ac3ae6ba82cf7"
+        },
+        {
+          "task": "regex-log",
+          "turn": 10,
+          "job": 148,
+          "prompt": 18376,
+          "cached": 16384,
+          "tokens": 646,
+          "reasoning_tokens": 646,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 15.458558209,
+          "output_ids_sha256": "b1a623f1f015b29c96292bb0be0ee67691e6ddbc9330db2d9afc84b579d2e803"
+        },
+        {
+          "task": "headless-terminal",
+          "turn": 28,
+          "job": 179,
+          "prompt": 63382,
+          "cached": 61440,
+          "tokens": 281,
+          "reasoning_tokens": 281,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 7.5981356,
+          "output_ids_sha256": "fc737efa2f4a7b207db2193f28cadb94c8fe9f74b6680e7635aaf19424d7e4d0"
+        },
+        {
+          "task": "headless-terminal",
+          "turn": 47,
+          "job": 198,
+          "prompt": 95252,
+          "cached": 92160,
+          "tokens": 2038,
+          "reasoning_tokens": 2038,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 45.990180563,
+          "output_ids_sha256": "9e74d5e24682e8ef226e6e4ac6c9b6ff20c72c8e0daeb381662e28dc9af2fab2"
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 8,
+          "job": 335,
+          "prompt": 20078,
+          "cached": 12288,
+          "tokens": 4519,
+          "reasoning_tokens": 4519,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 126.004841562,
+          "output_ids_sha256": "1483575c33313a654f3e9cd3f73183946b07394b0e642d42d5fca559ba3d8aa9"
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 11,
+          "job": 338,
+          "prompt": 32675,
+          "cached": 26624,
+          "tokens": 13835,
+          "reasoning_tokens": 13835,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 375.682974096,
+          "output_ids_sha256": "136267e56ffe1c3d5fbce778fc95295f93e20c7bfd9588fb3d53758c54ce57eb"
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 13,
+          "job": 340,
+          "prompt": 33657,
+          "cached": 30720,
+          "tokens": 99,
+          "reasoning_tokens": 99,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 3.123204738,
+          "output_ids_sha256": "62d3a5de12fb7847d34c01270d612dbf2703baa4c029ebe575ecaa62ded9e448"
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 25,
+          "job": 352,
+          "prompt": 43623,
+          "cached": 43008,
+          "tokens": 190,
+          "reasoning_tokens": 190,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 5.367404234,
+          "output_ids_sha256": "8c3e5ab12f491ea79fda4ba7be86d2cf82ebfaafc48dd0cbc2aa22c4afe14644"
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 26,
+          "job": 353,
+          "prompt": 43674,
+          "cached": 43008,
+          "tokens": 220,
+          "reasoning_tokens": 220,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 6.298943893,
+          "output_ids_sha256": "75171e9b1390f7728e743c6f59ee47093289943d990904162d3fd7826e99ac23"
+        },
+        {
+          "task": "configure-git-webserver",
+          "turn": 6,
+          "job": 362,
+          "prompt": 8962,
+          "cached": 6144,
+          "tokens": 2379,
+          "reasoning_tokens": 2379,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 63.788614671,
+          "output_ids_sha256": "e4f0d846c2c91a404a3c568c560b18a33c10d7aca6c8cc5227d71488db431b59"
+        },
+        {
+          "task": "build-cython-ext",
+          "turn": 19,
+          "job": 391,
+          "prompt": 30652,
+          "cached": 28672,
+          "tokens": 261,
+          "reasoning_tokens": 261,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 7.270767682,
+          "output_ids_sha256": "03d715bbe17ac65920da230510f79ab468531f425aefefde92d3a99cbdf1d53f"
+        },
+        {
+          "task": "build-cython-ext",
+          "turn": 25,
+          "job": 397,
+          "prompt": 33626,
+          "cached": 32768,
+          "tokens": 301,
+          "reasoning_tokens": 301,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 7.697334999,
+          "output_ids_sha256": "e70015ab878982174d89bf521c5ac7a8c8248671a8d9552250ddb44db8efb499"
+        },
+        {
+          "task": "extract-elf",
+          "turn": 16,
+          "job": 456,
+          "prompt": 24888,
+          "cached": 22528,
+          "tokens": 63,
+          "reasoning_tokens": 63,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": true,
+          "decode_seconds": 1.599814446,
+          "output_ids_sha256": "119a4359030b266471fb0cf7502754584fad0a503b4dac7c794f92d277dc7f51"
+        }
+      ],
+      "other_empty_replies": [
+        {
+          "task": "llm-inference-batching-scheduler",
+          "turn": 17,
+          "job": 344,
+          "sampled_tokens": 42,
+          "visible_bytes": 2,
+          "reasoning_tokens": 41,
+          "finish": 1,
+          "stop_id": 248046,
+          "room": 222451,
+          "separator_seen": true
+        },
+        {
+          "task": "build-cython-ext",
+          "turn": 21,
+          "job": 393,
+          "sampled_tokens": 0,
+          "visible_bytes": 0,
+          "reasoning_tokens": 0,
+          "finish": 1,
+          "stop_id": 248046,
+          "room": 230960,
+          "separator_seen": false
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "physical_requests": 401,
+      "matched_native_turns": 401,
+      "unjoined_jobs": [],
+      "stop_and_room": 401,
+      "hits": [
+        {
+          "task": "headless-terminal",
+          "turn": 10,
+          "job": 103,
+          "prompt": 5517,
+          "cached": 4096,
+          "tokens": 31,
+          "reasoning_tokens": 31,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 1.323236835,
+          "output_ids_sha256": "c7363a4f2ebb8816a85c3eb64722f890e60447adee1bdb1e66c59324112966da"
+        },
+        {
+          "task": "mteb-retrieve",
+          "turn": 4,
+          "job": 389,
+          "prompt": 3217,
+          "cached": 0,
+          "tokens": 67,
+          "reasoning_tokens": 67,
+          "visible_bytes": 0,
+          "native_parser": "EMPTY_FINAL",
+          "draft_only_hit": false,
+          "decode_seconds": 2.134001991,
+          "output_ids_sha256": "2fd357da397a20764b874a37f532c30e62250ffd3e0417df68621f3c07af3685"
+        }
+      ],
+      "other_empty_replies": []
+    }
+  ],
+  "scored_tasks": 0,
+  "commands_executed": 0,
+  "original_task_scores_changed": false,
+  "candidate_server_sha256": "2616aaf11f085188c47a974a8e743652ee2e04551d222a66cc2e3bd00ed0ff41",
+  "build_info": {
+    "build_id": "mini-stable-cache-r1070",
+    "engine": "gufo-embedded-f783fedb",
+    "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "ownership": "delegated",
+    "dense_sampling": "lie-c17-dense",
+    "hardware_qualified": false,
+    "cache_retention_policy": "ds4-time-token-byte-utility-v1",
+    "checkpoint_compression": true,
+    "checkpoint_codec": "byte-plane4-zstd1-v1",
+    "ds4_cache_policy": true,
+    "state_format": "ds4-kvc-payload"
+  },
+  "qualification": {
+    "normal": {
+      "passed": 4,
+      "tests": [
+        "core-token-loop-lifecycle",
+        "reasoning-draft-boundary",
+        "yaml-model-profile-resolution",
+        "model-config-frontend-parity"
+      ],
+      "log_sha256": "eb0b6098d94c34eed8f6659d4de0e81fd7c87e4ecfb5403ab2b8ee38f6d71651"
+    },
+    "asan_ubsan": {
+      "passed": 4,
+      "tests": [
+        "core-token-loop-lifecycle",
+        "reasoning-draft-boundary",
+        "yaml-model-profile-resolution",
+        "model-config-frontend-parity"
+      ],
+      "log_sha256": "cb123426e6d9d54003a56ba0935d780daeca1b6b9738bb521d1993477fb879be"
+    },
+    "initial_runs": "First CTest runs hit restricted local sockets and LeakSanitizer tracing. Repeated the identical tests outside the sandbox."
+  },
+  "matched_positions_only": true,
+  "unseeded_suite_scores": {
+    "medium": "16/19",
+    "high": "16/19"
+  }
+}

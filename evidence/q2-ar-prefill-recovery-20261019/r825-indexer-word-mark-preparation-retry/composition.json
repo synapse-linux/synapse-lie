@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "parent_sha256": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+  "generated_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89",
+  "changes": 3,
+  "inverse_exact": true,
+  "histogram_and_score_arithmetic_changed": false,
+  "block_barriers_preserved": true,
+  "existing_C17_plan_validation_reused": true,
+  "numerical_control_rebuilt": false,
+  "provider_or_selector_changed": false,
+  "private_default_off": true,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

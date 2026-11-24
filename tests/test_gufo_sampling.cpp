@@ -11,6 +11,17 @@
 #include <string>
 #include <type_traits>
 #include <utility>
+#ifdef LIE_TEST_SAMPLER_CLONE_COUNT
+static size_t clone_count;
+extern "C" lie_request_sampler_result __real_lie_request_sampler_clone(
+    const lie_request_sampler*, lie_request_sampler**);
+extern "C" lie_request_sampler_result __wrap_lie_request_sampler_clone(
+    const lie_request_sampler* source, lie_request_sampler** out) {
+  ++clone_count;
+  return __real_lie_request_sampler_clone(source, out);
+}
+#endif
+
 int main() {
   using namespace gufo::sampling;
   namespace qfn = gufo::models::qwen38_flash_next;
@@ -288,7 +299,14 @@ int main() {
       constrained_config, std::span<const TokenId>(tokens, 2));
   SamplerState reference(constrained_config, std::span<const TokenId>(tokens, 2));
   assert(selected.ReportingLogits(report_row) == reference.ReportingLogits(report_row));
+#ifdef LIE_TEST_SAMPLER_CLONE_COUNT
+  clone_count = 0;
+#endif
   const auto selected_distribution = selected.Distribution(report_row);
+  const auto selected_compact = selected.Distribution(compact_logits, compact_ids);
+#ifdef LIE_TEST_SAMPLER_CLONE_COUNT
+  assert(clone_count == 0);
+#endif
   const auto reference_distribution = reference.Distribution(report_row);
   assert(selected_distribution.entries().size() == reference_distribution.entries().size());
   for (std::size_t i = 0; i < selected_distribution.entries().size(); ++i) {
@@ -297,7 +315,6 @@ int main() {
     assert(selected_distribution.entries()[i].value ==
            reference_distribution.entries()[i].value);
   }
-  const auto selected_compact = selected.Distribution(compact_logits, compact_ids);
   const auto reference_compact = reference.Distribution(compact_logits, compact_ids);
   assert(selected_compact.entries().size() == reference_compact.entries().size());
   for (std::size_t i = 0; i < selected_compact.entries().size(); ++i) {

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T04:42:39"
+	>
+	<testcase name="hc-panel-normal" classname="hc-panel-normal" time="0.0138399" status="run">
+		<properties/>
+		<system-out>PASS: 3276800 coordinates, all65536 raw half patterns, guards, roundtrip and seven refusals; no GPU or model forward
+</system-out>
+	</testcase>
+	<testcase name="hc-panel-sanitized" classname="hc-panel-sanitized" time="0.0411532" status="run">
+		<properties/>
+		<system-out>PASS: 3276800 coordinates, all65536 raw half patterns, guards, roundtrip and seven refusals; no GPU or model forward
+</system-out>
+	</testcase>
+</testsuite>

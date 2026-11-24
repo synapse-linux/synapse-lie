@@ -1,0 +1,133 @@
+{
+  "schema": "lie.qwen.q2-reuse4-model-preparation.v1",
+  "passed": true,
+  "source_commit": "8f8fed7b99bfb4b250870ca62845487b6f1479ee",
+  "source_has_uncommitted_qualification_updates": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "actual_model_launch_verified": false,
+  "normal_default_changed": false,
+  "private_instance": "R659/R660 original Q2_K reuse-aware CTA traversal",
+  "reference_source": "kernels/hip/qwen_flash/routed.hpp:RoutedQ2HalfStorageKernel",
+  "runtime_caller": "shared Executor::Moe -> lie_qwen_q2_reuse4_model_submit -> retained lie_qualify_q2_reuse4",
+  "model_source_recipe": "adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json",
+  "shared_C17_owner": true,
+  "bench_and_server_use_same_model_archive": true,
+  "exact_borrowed_bindings_and_stream": true,
+  "no_allocation_wait_or_new_thread": true,
+  "equal_candidate_module_residency_both_arms": true,
+  "no_fallback_after_accepted_failure": true,
+  "ordinary_2048_row_phase_shape_gate_reused": true,
+  "session_signatures_unchanged": true,
+  "MTP_vision_and_speculative_guards_preserved": true,
+  "concurrent_throughput_qualified": false,
+  "actual_CTests": 3,
+  "normal_and_sanitized_C17_owner": true,
+  "native_fallback_recordings_per_mode": 30,
+  "missing_binding_refusals_per_mode": 9,
+  "source_recipe_refusals": 3,
+  "object_pin_refusals": 5,
+  "actual_runtime_CMake_binding": true,
+  "clean_full_product_build_claimed": false,
+  "all37_current_GPU_images_exact": true,
+  "extra_GPU_images": 1,
+  "extra_image_exact_R660": true,
+  "host_residency_wrapper_has_no_device_module": true,
+  "numerical_GPU_object_recompiled": false,
+  "public_execution_ABI": 6,
+  "source_finalization": {
+    "changed_after_initial_compile_checks": [
+      "cmake/gufo-runtime/CMakeLists.txt",
+      "cmake/qwen-matrix.cmake"
+    ],
+    "compiled_source_bytes_unchanged": true,
+    "binding_only_changes": "Explicit existing numerical include directory and provenance receipt membership; finalized actual runtime configure passes",
+    "final_binding_sha256": "61d9ac9d3792c926147b9efef897204e9dee9c6522c5202710463b7a7380bb39"
+  },
+  "retained_setup_failures": [
+    "initial-binding-failure.json",
+    "second-binding-failure.json"
+  ],
+  "build_receipt_sha256": "64201772e37f1bee05bc4e2f31ee685d1abde23ea3268e0e2949dadc19660225",
+  "integration_tests_sha256": "afe11b60732ac4cb8675ca4a7aa9130efe7cf960e2b76c4d116f101d02f97eac",
+  "binding_checks_sha256": "61d9ac9d3792c926147b9efef897204e9dee9c6522c5202710463b7a7380bb39",
+  "source_sha256": {
+    "include/lie/hip_qwen_q2_reuse4_model.h": "f84afdd6a674387e113fb3304be3b9ca739ca25554582036b8fdefdfcfbf4acd",
+    "src/models/qwen_q2_reuse4_submit.c": "022236d4283b965c5212a8b566c93a20b14cfb0fa5193113378682f2c2d159a5",
+    "kernels/hip/qwen_flash/q2_reuse4_residency.hip": "409031b3179b6483d25916d38f88a5146698e92e047f4ee4789fbd4f4314f71b",
+    "tests/test_qwen_q2_reuse4_model.c": "1af8daceb44e594503ccc3b06bde4fc70953aa403f5932683ad0a281e10cdb06",
+    "tests/qwen_q2_reuse4_model_recipe.cmake": "422caaae4ec4603d0ec8ab8e7aea408f9da1d83720137fec5e9d4d9f01a6bb1b",
+    "tools/qualification/q2_reuse4_model/CMakeLists.txt": "07c1288d0f6254e0540029320ce2fdaf5c2f449b35bce33c35f2611170d1df57",
+    "adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json": "27d9ad4957bf2960956d3cdade8407103c58d0aec507312b34e46781d4f0b97c",
+    "cmake/qwen-q2-reuse4-model.cmake": "42339671aa00cb01d2a40b1cdcd380be5f26d6d4cdcc22700d95235d8a093cd5",
+    "cmake/provider/Source.cmake": "f048be02e064d26188b9694ff32b54488fe11d10fc79904a30a607fc350bca7c",
+    "cmake/provider/Build.cmake": "b47717d98ac1e166e3a6f2f00ca88921325fa5e8db94c1a41edba36445ac096c",
+    "cmake/gufo-runtime/CMakeLists.txt": "534a621f363dd82280344b16350aa1071f4b699a9441802426e9ee8a13b8c884",
+    "cmake/qwen-matrix.cmake": "70072811d301514cdb84a1c1d387847f575f60214f5375cb7134d8ff5d039576",
+    "third_party/gufo/qwen-q2-reuse4-model.json": "827e67a4812578ad717bc74edd7a1f136474869d0f5e7addfee1d6b1da710230"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-reuse4-model-r661/synapse-lie-bench",
+      "sha256": "f27f352f0df8c4e0f5eefe12e6b1d226c007e7d2eb951fdec862dedb717c7f0c"
+    },
+    "server": {
+      "path": "build/q2-reuse4-model-r661/synapse-lie-server",
+      "sha256": "e3364b37edf134241ebb74b0c21e5bc9afab5f46a096310de5bb60d13a986f1b"
+    },
+    "captured": {
+      "path": "build/q2-reuse4-model-r661/synapse-lie-bench-captured",
+      "sha256": "acd25d85ef86e534aff27d0b3b72e96410e0b32f2428df8d9fa2f8c0d6d48232"
+    }
+  },
+  "archives": {
+    "core": {
+      "path": "build/ssm-grid4-normal-r654/libgufo_core.a",
+      "sha256": "a79192b4a9659c0ebc0e12d2caccf563e85410eac68087b9f456cf089eff7312",
+      "changed_members": [
+        "qwen_ssm_component.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/ssm-grid4-normal-r654/liblie_qwen_matrix.a",
+      "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf",
+      "changed_members": [
+        "qwen_ssm_component.c.o"
+      ]
+    },
+    "model": {
+      "path": "build/q2-reuse4-model-r661/libgufo_qwen38_flash_next.a",
+      "sha256": "a126f6f2cf391bd58679f77b15cdb89c779cd1f27be37de5f274d4b587509a3c",
+      "changed_members": [
+        "executor.cpp.o"
+      ],
+      "added_members": [
+        "qwen_q2_reuse4_submit.c.o",
+        "q2_reuse4_residency.hip.o",
+        "q2-reuse4-probe.hip.o"
+      ]
+    }
+  },
+  "candidate_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/private-complete-images/co00.hsaco",
+    "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915"
+  },
+  "qualified_object": {
+    "path": "build/q2-reuse4-model-r661/q2-reuse4-probe.hip.o",
+    "sha256": "638cc759dc84719fdd6ee520e4d7f25b80058af86069f9db5ef25343342905c3"
+  },
+  "hip_fatbin_sha256": "a7ee79f73493da6c91c549fe2a481320aafb3bb3676b835d99ff744b5fb3475c",
+  "selected_normal_build": "build/ssm-grid4-normal-r654",
+  "MTP_optimization_paused": true,
+  "open_gates": [
+    "Fresh frozen GPU original-model scope and live gates",
+    "Trace actual private OFF/ON model launches and both loaded images",
+    "Original-model PP2048/chunk2048/TG128 C1 AR corpus-walk ABBA with all phase/context counterevidence",
+    "Full-context qualification and automatic shared normal delivery of a measured benefit"
+  ],
+  "future_grant": false,
+  "goal_complete": false,
+  "actual_compiled_executor_sha256": "e242358f3bbb4919cc54a0cd17a49b45d5b9d458c9d6156cac791ca3e4b8ed6a",
+  "canonical_private_executor_sha256": "e242358f3bbb4919cc54a0cd17a49b45d5b9d458c9d6156cac791ca3e4b8ed6a"
+}

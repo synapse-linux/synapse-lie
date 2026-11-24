@@ -1,0 +1,32 @@
+{
+  "same_frozen_plan_sha256": "b4d8ff53a4f49ce69923c8f28ac18e8fae30179c639b743e351586b83268ce0a",
+  "same_source_bytes": true,
+  "new_local_transport_directory": "evidence/q2-ar-prefill-recovery-20261019/r905-original-f32-tiled-build-transport2",
+  "earlier_SSH_connect_exit_code": 255,
+  "read_only_connection_recovery_exit_code": 0,
+  "remote_admission_claimed": false,
+  "source_sha256": {
+    "core-case.py": "d128da2b0b3ab5abbe7a3b37b113603ce444c554bb092e47c87bb8047ee388d4",
+    "review.py": "8a56d6f8d5ab9cb8797cad7dbfb1215456340651bc85c817171eab985681877b",
+    "qualify.py": "9b277dafae3988dad838e0e4bfff6704b7b9026401a02496a25ed6131c3c96fe",
+    "prepare.py": "6c76ee9bafaabb5bd4704a52faa7abce8ca5100ee6fa5518998711da4ff65d36",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "launch-window.py": "4f128570de82595f77bde9508746df2cd43eeb2a310c0f2276b721828494cfb4",
+    "drive-window.py": "37e82c324cc4792c4e53138a7442b956d4a81c55031e0b3150496d2b63c2d06a",
+    "collect.py": "11e01117a46b0db071a5b560136481ce78f44f441267ef0f99d41e6b87dc9e1a",
+    "external-check.py": "c500bb9dda9dfbbc5ae53cfac6a61d3ae6d26d8607ede3b2879f1aba9ba1f247",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "window-runner.py": "ff6dd20e76d0072e3def4e961405e93a5738cbe2870c8fe262c3b7eaf2074dfd",
+    "freeze-plan.py": "f3b427d3bffa6dab3d357d5506a8e0e4aa5388f3c0e0690fe7c8825d8af5e839",
+    "qwen_f32_projection.h": "b1e7c5020193fda5b7ffe7c8378f9d37b05301e2b5d0309749f021040bed5fa6",
+    "hip_qwen_f32_projection.h": "9e1bdf01c62680583ab96b26f7d3c215d8de715f8fa4b64be409ed5277d675c8",
+    "f32_projection.hip": "d0ce847b2edd09e9c7a7888e6e3529d947530da9be325f97bdd497fadbc7ec74",
+    "matrix_runtime.cpp": "3cf5359c8bbd4dea3e35fd0f4ea942dfd974e0881001cac678a88dc3c5c69ca5",
+    "window-plan.json": "b4d8ff53a4f49ce69923c8f28ac18e8fae30179c639b743e351586b83268ce0a",
+    "window-plan.sha256": "3f821fa102e79aea2583bc041bf231e70b40e2b815ae26a8496600846a6af237",
+    "launcher-inputs.json": "b9ac4d778ffd882ca94ae03f095a86b10b2c46e8d1dec10f5e008c317bd3f42d",
+    "scope-method-checks.json": "f2edc95d99636b9eb75f90413ea78b0878557a4d03e38349842b764cb56318a4"
+  },
+  "future_grant": false
+}

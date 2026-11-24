@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #define _XOPEN_SOURCE 700
 #include "internal.h"
+#include "lie/reasoning.h"
 
 static int parse_cache_policy(yaml_document_t *document, yaml_node_t *node,
                               lie_model_profile *profile, char *error,
@@ -234,22 +235,28 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
                         &out->profile.kv_live_sessions,
                         &out->profile.kv_live_sessions_set, error,
                         error_capacity) < 0) return -1;
-        uint64_t value = 0;
-        int present = lie_config_scalar_uint(document, cache, "ram_mb", "kv_cache",
-                                  1048576, &value,
-                                  &out->profile.kv_cache_ram_set, error,
-                                  error_capacity);
-        if (present < 0) return -1;
-        if (present) out->profile.kv_cache_ram_bytes = value * UINT64_C(1048576);
+        yaml_node_t *ram=lie_config_mapping_value(document,cache,"ram_mb");
+        if(ram){
+            if(ram->type!=YAML_SCALAR_NODE||
+               strlen((const char*)ram->data.scalar.value)!=ram->data.scalar.length||
+               !lie_cache_ram_parse_mb((const char*)ram->data.scalar.value,
+                                      &out->profile.kv_cache_ram_bytes)){
+                lie_config_set_error(error,error_capacity,
+                    "kv_cache.ram_mb must be auto or integer MiB in 0..1048576");
+                return -1;
+            }
+            out->profile.kv_cache_ram_set=true;
+        }
         if (parse_cache_policy(document, lie_config_mapping_value(document, cache, "policy"),
                                &out->profile, error, error_capacity)) return -1;
     }
 
     yaml_node_t *generation = lie_config_mapping_value(document, root, "generation");
     if (generation) {
-        static const char *const keys[] = {"max_output_tokens", "thinking",
-                                           "reasoning_budget"};
-        if (lie_config_validate_mapping(document, generation, keys, 3, "generation", error,
+        static const char *const keys[] = {"max_output_tokens", "thinking", "reasoning_effort",
+                                           "reasoning_budget", "preserve_thinking", "require_reasoning_answer",
+                                           "require_reasoning_object", "reasoning_answer_reserve", "close_repeated_reasoning_object", "recover_reasoning_draft_eos", "recover_reasoning_eos"};
+        if (lie_config_validate_mapping(document, generation, keys, sizeof(keys) / sizeof(keys[0]), "generation", error,
                              error_capacity)) return -1;
         uint64_t value = 0;
         int present = lie_config_scalar_uint(document, generation, "max_output_tokens",
@@ -268,6 +275,35 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
                               error_capacity);
         if (present < 0) return -1;
         if (present) out->profile.reasoning_budget = (int32_t)value;
+        present = lie_config_scalar_uint(document, generation, "reasoning_answer_reserve",
+                              "generation", LIE_CORE_MAX_OUTPUT, &value,
+                              &out->profile.reasoning_answer_reserve_set, error, error_capacity);
+        if (present < 0) return -1;
+        if (present) out->profile.reasoning_answer_reserve = (uint32_t)value;
+        if (lie_config_scalar_bool(document, generation, "recover_reasoning_eos",
+                    "generation", &out->profile.recover_reasoning_eos,
+                    &out->profile.recover_reasoning_eos_set, error, error_capacity) < 0)
+            return -1;
+        if (lie_config_scalar_bool(document, generation, "recover_reasoning_draft_eos",
+                    "generation", &out->profile.recover_reasoning_draft_eos,
+                    &out->profile.recover_reasoning_draft_eos_set, error, error_capacity) < 0)
+            return -1;
+        if (lie_config_scalar_bool(document, generation, "close_repeated_reasoning_object",
+                    "generation", &out->profile.close_repeated_reasoning_object,
+                    &out->profile.close_repeated_reasoning_object_set, error, error_capacity) < 0)
+            return -1;
+        if (lie_config_scalar_bool(document, generation, "require_reasoning_object",
+                    "generation", &out->profile.require_reasoning_object,
+                    &out->profile.require_reasoning_object_set, error, error_capacity) < 0)
+            return -1;
+        if (lie_config_scalar_bool(document, generation, "require_reasoning_answer",
+                    "generation", &out->profile.require_reasoning_answer,
+                    &out->profile.require_reasoning_answer_set, error, error_capacity) < 0)
+            return -1;
+        if (lie_config_scalar_bool(document, generation, "preserve_thinking",
+                    "generation", &out->profile.preserve_thinking,
+                    &out->profile.preserve_thinking_set, error, error_capacity) < 0)
+            return -1;
         char *thinking = NULL;
         if (lie_config_scalar_string(document, generation, "thinking", "generation",
                           &thinking, false, error, error_capacity) < 0) return -1;
@@ -281,6 +317,26 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
             }
             out->profile.thinking_mode_set = true;
             free(thinking);
+        }
+        char *effort = NULL;
+        if (lie_config_scalar_string(document, generation, "reasoning_effort", "generation",
+                                     &effort, false, error, error_capacity) < 0) return -1;
+        if (effort) {
+            lie_reasoning_options options = {0};
+            lie_status rc = lie_reasoning_set_effort(&options, effort);
+            free(effort);
+            if (rc != LIE_OK) {
+                lie_config_set_error(error, error_capacity, "invalid generation.reasoning_effort");
+                return -1;
+            }
+            if (out->profile.thinking_mode_set && (lie_thinking_mode)out->profile.thinking_mode != options.mode) {
+                lie_config_set_error(error, error_capacity, "generation.thinking conflicts with generation.reasoning_effort");
+                return -1;
+            }
+            out->profile.thinking_mode = options.mode;
+            out->profile.thinking_mode_set = true;
+            out->profile.reasoning_effort = options.effort;
+            out->profile.reasoning_effort_set = true;
         }
     }
 

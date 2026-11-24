@@ -1,0 +1,9 @@
+test_actual_first_failure_and_distinct_original_coverage (__main__.Retirement.test_actual_first_failure_and_distinct_original_coverage) ... ok
+test_incomplete_tail_refuses_before_hashing_or_importing_first_reader (__main__.Retirement.test_incomplete_tail_refuses_before_hashing_or_importing_first_reader) ... ok
+test_strict_tail_metadata_retains_native_reward_zero (__main__.Retirement.test_strict_tail_metadata_retains_native_reward_zero) ... ok
+test_tail_cannot_hide_incomplete_or_unsafe_retirement (__main__.Retirement.test_tail_cannot_hide_incomplete_or_unsafe_retirement) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.059s
+
+OK

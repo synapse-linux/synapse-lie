@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 1,
+  "dependent_method_actual_exit_code": 1,
+  "reason": "Literal closure included an unselected reuse-header generated symbol file; exporter now records generated include roles explicitly. No export/freeze/stage/GPU work occurred in that failed attempt."
+}

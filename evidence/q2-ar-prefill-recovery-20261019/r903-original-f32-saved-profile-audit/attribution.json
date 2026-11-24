@@ -1,0 +1,931 @@
+{
+  "passed": true,
+  "saved_profile_only": true,
+  "new_GPU_run": false,
+  "new_model_read": false,
+  "inputs": {
+    "parent": {
+      "0-profile-normal-ar-8192-profile/cachyos-x8664/1703791_kernel_trace.csv": "73192921e8db4dc90c9c67e8abf5c900aa650ffae2e3038dd7beeef5a9665cf5",
+      "0-profile-normal-ar-8192-case-review.json": "a80417fe8121aaa1b287fdbbdc74661d67c54e2e3b4208c64576f69d2f8337a2",
+      "indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5"
+    },
+    "original-f32": {
+      "0-ar-profile/cachyos-x8664/2762167_kernel_trace.csv": "d8fccbe4ab0d69e624d39cb3c22561363985d6eaf901665deea64b52a1399cfe",
+      "independent-review.json": "f2330e91fde8c68b7ec5727b18aeb1ad26857bb1b9b9d7023926d054a3150c51",
+      "indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5"
+    }
+  },
+  "taxonomy_source_sha256": "ebd5d9961ac9170a7c76fa11ecf4bea105b7116b9e8e3c108ad64ca0b8a9c92d",
+  "phase_reader_sha256": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+  "physical_prefix_tokens": 8192,
+  "chunk_tokens": 2048,
+  "AR_forwards": 4,
+  "groups": {
+    "parent": {
+      "prefill": {
+        "kernel_ns": 5094419304,
+        "span_ns": 5263941329,
+        "gap_ns": 169522025,
+        "calls": 6552,
+        "families": 52,
+        "rows": 14291,
+        "all_names_and_duration_accounted": true,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 599231831,
+            "share_percent": 11.76251492548914,
+            "calls": 192
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 584156980,
+            "share_percent": 11.466605811997763,
+            "calls": 144
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 519724948,
+            "share_percent": 10.20184866981652,
+            "calls": 192
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 430587678,
+            "share_percent": 8.452144440916245,
+            "calls": 688
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 350109451,
+            "share_percent": 6.872411360507831,
+            "calls": 384
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 336120661,
+            "share_percent": 6.597820888753447,
+            "calls": 144
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 332205440,
+            "share_percent": 6.520967752677156,
+            "calls": 36
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 330194212,
+            "share_percent": 6.481488709434272,
+            "calls": 192
+          },
+          {
+            "family": "HcMoeHalfIssueFenceKernel",
+            "kernel_ns": 289492173,
+            "share_percent": 5.68253525524879,
+            "calls": 184
+          },
+          {
+            "family": "HcQ8NormViewRegisterEvenProducer",
+            "kernel_ns": 219426860,
+            "share_percent": 4.307200622997639,
+            "calls": 192
+          },
+          {
+            "family": "AttentionFixedShapeKernel",
+            "kernel_ns": 186406213,
+            "share_percent": 3.659027690430564,
+            "calls": 48
+          },
+          {
+            "family": "HcQ8NormViewPanelMix",
+            "kernel_ns": 170227229,
+            "share_percent": 3.3414451940840872,
+            "calls": 192
+          }
+        ]
+      },
+      "decode": {
+        "kernel_ns": 136374239,
+        "span_ns": 181799883,
+        "gap_ns": 45425644,
+        "calls": 5901,
+        "families": 34,
+        "rows": 14291,
+        "all_names_and_duration_accounted": true,
+        "top_families": [
+          {
+            "family": "mul_mat_vec_q8_k_weight_hint",
+            "kernel_ns": 34920850,
+            "share_percent": 25.606632349383815,
+            "calls": 192
+          },
+          {
+            "family": "mul_mat_vec_q8",
+            "kernel_ns": 21582684,
+            "share_percent": 15.826071080770614,
+            "calls": 680
+          },
+          {
+            "family": "HcScalarUpMixKernel",
+            "kernel_ns": 12958517,
+            "share_percent": 9.502173647326458,
+            "calls": 388
+          },
+          {
+            "family": "HcDownF16VecKernel",
+            "kernel_ns": 12000622,
+            "share_percent": 8.799771927599904,
+            "calls": 388
+          },
+          {
+            "family": "Q8PlanarVocabularyKernel",
+            "kernel_ns": 11444780,
+            "share_percent": 8.392186151814201,
+            "calls": 4
+          },
+          {
+            "family": "mul_mat_vec_q_moe",
+            "kernel_ns": 9810555,
+            "share_percent": 7.193847659160906,
+            "calls": 192
+          },
+          {
+            "family": "Q2DownRowsKernel",
+            "kernel_ns": 8568656,
+            "share_percent": 6.283192531692148,
+            "calls": 192
+          },
+          {
+            "family": "SmallGemmKernel",
+            "kernel_ns": 7331247,
+            "share_percent": 5.3758298148963455,
+            "calls": 336
+          },
+          {
+            "family": "GdnKernel",
+            "kernel_ns": 3787383,
+            "share_percent": 2.777198265429001,
+            "calls": 144
+          },
+          {
+            "family": "AttentionKernel",
+            "kernel_ns": 3642065,
+            "share_percent": 2.670640017283616,
+            "calls": 48
+          },
+          {
+            "family": "HcCombineKernel",
+            "kernel_ns": 3251040,
+            "share_percent": 2.383910644590288,
+            "calls": 384
+          },
+          {
+            "family": "quantize_q8_1",
+            "kernel_ns": 1777753,
+            "share_percent": 1.3035841761874103,
+            "calls": 1256
+          }
+        ]
+      }
+    },
+    "original-f32": {
+      "prefill": {
+        "kernel_ns": 5582308527,
+        "span_ns": 5690702418,
+        "gap_ns": 108393891,
+        "calls": 6552,
+        "families": 53,
+        "rows": 14207,
+        "all_names_and_duration_accounted": true,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 605690583,
+            "share_percent": 10.850181068825757,
+            "calls": 192
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 596774611,
+            "share_percent": 10.690462702188084,
+            "calls": 144
+          },
+          {
+            "family": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            "kernel_ns": 519765083,
+            "share_percent": 9.310934364986236,
+            "calls": 336
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 512899416,
+            "share_percent": 9.187944620388768,
+            "calls": 192
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 354462648,
+            "share_percent": 6.349750220461077,
+            "calls": 384
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 349734981,
+            "share_percent": 6.265060042963118,
+            "calls": 352
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 349615078,
+            "share_percent": 6.262912132301784,
+            "calls": 144
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 334968327,
+            "share_percent": 6.000534104839526,
+            "calls": 36
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 333628352,
+            "share_percent": 5.9765301467365495,
+            "calls": 192
+          },
+          {
+            "family": "HcMoeHalfIssueFenceKernel",
+            "kernel_ns": 291431730,
+            "share_percent": 5.220631009383118,
+            "calls": 184
+          },
+          {
+            "family": "HcQ8NormViewRegisterEvenProducer",
+            "kernel_ns": 220136651,
+            "share_percent": 3.943469801700554,
+            "calls": 192
+          },
+          {
+            "family": "AttentionFixedShapeKernel",
+            "kernel_ns": 190608406,
+            "share_percent": 3.414508622697629,
+            "calls": 48
+          }
+        ]
+      },
+      "decode": {
+        "kernel_ns": 135995463,
+        "span_ns": 164595197,
+        "gap_ns": 28599734,
+        "calls": 5901,
+        "families": 34,
+        "rows": 14207,
+        "all_names_and_duration_accounted": true,
+        "top_families": [
+          {
+            "family": "mul_mat_vec_q8_k_weight_hint",
+            "kernel_ns": 34921859,
+            "share_percent": 25.67869414878936,
+            "calls": 192
+          },
+          {
+            "family": "mul_mat_vec_q8",
+            "kernel_ns": 21477157,
+            "share_percent": 15.792554050130335,
+            "calls": 680
+          },
+          {
+            "family": "HcScalarUpMixKernel",
+            "kernel_ns": 12815983,
+            "share_percent": 9.423831293548373,
+            "calls": 388
+          },
+          {
+            "family": "HcDownF16VecKernel",
+            "kernel_ns": 11858647,
+            "share_percent": 8.719884280257203,
+            "calls": 388
+          },
+          {
+            "family": "Q8PlanarVocabularyKernel",
+            "kernel_ns": 11431626,
+            "share_percent": 8.405887775829697,
+            "calls": 4
+          },
+          {
+            "family": "mul_mat_vec_q_moe",
+            "kernel_ns": 9822659,
+            "share_percent": 7.222784336562757,
+            "calls": 192
+          },
+          {
+            "family": "Q2DownRowsKernel",
+            "kernel_ns": 8500576,
+            "share_percent": 6.250632052335452,
+            "calls": 192
+          },
+          {
+            "family": "SmallGemmKernel",
+            "kernel_ns": 7664350,
+            "share_percent": 5.635739480514876,
+            "calls": 336
+          },
+          {
+            "family": "GdnKernel",
+            "kernel_ns": 3696899,
+            "share_percent": 2.7183987748179512,
+            "calls": 144
+          },
+          {
+            "family": "AttentionKernel",
+            "kernel_ns": 3651147,
+            "share_percent": 2.6847564760303806,
+            "calls": 48
+          },
+          {
+            "family": "HcCombineKernel",
+            "kernel_ns": 3314242,
+            "share_percent": 2.4370239468944637,
+            "calls": 384
+          },
+          {
+            "family": "quantize_q8_1",
+            "kernel_ns": 1771909,
+            "share_percent": 1.3029177304245805,
+            "calls": 1256
+          }
+        ]
+      }
+    }
+  },
+  "target_family_proxies": {
+    "parent": {
+      "prefill": {
+        "symbols": [
+          "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)"
+        ],
+        "kernel_ns": 80532143,
+        "calls": 336,
+        "share_percent": 1.580791414965948,
+        "geometry": [
+          [
+            "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+            256,
+            1,
+            1,
+            8192,
+            2,
+            1,
+            144
+          ],
+          [
+            "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+            256,
+            1,
+            1,
+            8192,
+            9,
+            1,
+            192
+          ]
+        ]
+      },
+      "decode": {
+        "symbols": [
+          "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)"
+        ],
+        "kernel_ns": 7331247,
+        "calls": 336,
+        "share_percent": 5.3758298148963455,
+        "geometry": [
+          [
+            "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+            128,
+            1,
+            1,
+            3072,
+            1,
+            1,
+            144
+          ],
+          [
+            "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+            128,
+            1,
+            1,
+            16512,
+            1,
+            1,
+            192
+          ]
+        ]
+      }
+    },
+    "original-f32": {
+      "prefill": {
+        "symbols": [
+          "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8"
+        ],
+        "kernel_ns": 519765083,
+        "calls": 336,
+        "share_percent": 9.310934364986236,
+        "geometry": [
+          [
+            "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            256,
+            1,
+            1,
+            768,
+            64,
+            1,
+            144
+          ],
+          [
+            "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            256,
+            1,
+            1,
+            4352,
+            64,
+            1,
+            192
+          ]
+        ]
+      },
+      "decode": {
+        "symbols": [
+          "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)0, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)"
+        ],
+        "kernel_ns": 7664350,
+        "calls": 336,
+        "share_percent": 5.635739480514876,
+        "geometry": [
+          [
+            "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)0, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+            128,
+            1,
+            1,
+            3072,
+            1,
+            1,
+            144
+          ],
+          [
+            "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)0, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+            128,
+            1,
+            1,
+            16512,
+            1,
+            1,
+            192
+          ]
+        ]
+      }
+    }
+  },
+  "per_chunk": [
+    {
+      "frontier": 2048,
+      "parent": {
+        "all_kernel_ns": 1206585332,
+        "target_kernel_ns": 20210629,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 149851410
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 146085904
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 130480434
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 107369387
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 87149079
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 84367717
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 80930080
+          },
+          {
+            "family": "HcMoeHalfIssueFenceKernel",
+            "kernel_ns": 72484913
+          }
+        ]
+      },
+      "original-f32": {
+        "all_kernel_ns": 1332207365,
+        "target_kernel_ns": 130660916,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 153493365
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 149429787
+          },
+          {
+            "family": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            "kernel_ns": 130660916
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 129156627
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 87801942
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 87771931
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 86656966
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 82840182
+          }
+        ]
+      }
+    },
+    {
+      "frontier": 4096,
+      "parent": {
+        "all_kernel_ns": 1280975197,
+        "target_kernel_ns": 20046196,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 149733010
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 146092745
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 130253755
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 107475273
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 91761524
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 87644353
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 83924285
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 83187225
+          }
+        ]
+      },
+      "original-f32": {
+        "all_kernel_ns": 1406080380,
+        "target_kernel_ns": 130197078,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 151448577
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 149044239
+          },
+          {
+            "family": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            "kernel_ns": 130197078
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 128697364
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 92395378
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 89900639
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 88197325
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 87748461
+          }
+        ]
+      }
+    },
+    {
+      "frontier": 6144,
+      "parent": {
+        "all_kernel_ns": 1304594986,
+        "target_kernel_ns": 20151202,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 149902320
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 146168501
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 129958884
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 113106083
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 108325460
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 88160217
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 84141523
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 82515689
+          }
+        ]
+      },
+      "original-f32": {
+        "all_kernel_ns": 1422036257,
+        "target_kernel_ns": 129582465,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 150638837
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 149276866
+          },
+          {
+            "family": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            "kernel_ns": 129582465
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 127834550
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 113020007
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 88442321
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 87503506
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 87369869
+          }
+        ]
+      }
+    },
+    {
+      "frontier": 8192,
+      "parent": {
+        "all_kernel_ns": 1302263789,
+        "target_kernel_ns": 20124116,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 149745091
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 145809830
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 129031875
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 127337833
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 107417558
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 87155802
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 83687136
+          },
+          {
+            "family": "RoutedIq2FixedBoundsKernel",
+            "kernel_ns": 83561218
+          }
+        ]
+      },
+      "original-f32": {
+        "all_kernel_ns": 1421984525,
+        "target_kernel_ns": 129324624,
+        "target_calls": 84,
+        "top_families": [
+          {
+            "family": "RoutedQ2HalfStorageKernel",
+            "kernel_ns": 150109804
+          },
+          {
+            "family": "DenseF16SsmGrid4FixedKernel",
+            "kernel_ns": 149023719
+          },
+          {
+            "family": "WmmaQkTaggedAttentionKernel",
+            "kernel_ns": 129552942
+          },
+          {
+            "family": "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8",
+            "kernel_ns": 129324624
+          },
+          {
+            "family": "RoutedIq2FeatureWideKernel",
+            "kernel_ns": 127210875
+          },
+          {
+            "family": "HcDownFixedSurfaceKernel",
+            "kernel_ns": 88347757
+          },
+          {
+            "family": "DenseF16GEMMKernel",
+            "kernel_ns": 87377184
+          },
+          {
+            "family": "GdnRowSplitKernel",
+            "kernel_ns": 86694806
+          }
+        ]
+      }
+    }
+  ],
+  "profile_delta_ledgers": {
+    "prefill": {
+      "per_symbol_delta_ns": {
+        "(anonymous namespace)::IndexerQueryFloatCarry4Score(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 293845,
+        "Cijk_Alik_Bljk_SB_MT32x32x8_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS0_ELFLR0_EMLL0_FSSC10_FL0_GLVWA1_GLVWB1_GRCGA1_GRCGB1_GRPM1_GRVW1_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA0_LBSPPB0_LPA0_LPB0_LDL1_LRVW1_LWPMn1_LDW0_FMA_MIAV0_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR0_PLR1_PKA0_SIA1_SLW1_SS0_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW4_SNLL0_TSGRA0_TSGRB0_TT2_2_TLDS0_UMLDSA0_UMLDSB0_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA0_WSGRB0_WS64_WG16_16_1_WGM8": 519765083,
+        "__amd_rocclr_copyBuffer": -1968,
+        "__amd_rocclr_fillBufferAligned": -52663,
+        "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": 320,
+        "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": 17721,
+        "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)": 9758,
+        "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 207475,
+        "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 1769535,
+        "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 12639,
+        "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)": -33996,
+        "lie::qwen_hip::hc::HcCombineMoeHalfDeferredNormKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*)": 43,
+        "lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)": 5140889,
+        "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)": 1939557,
+        "lie::qwen_hip::hc::HcQ8NormViewRegisterEvenProducer(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)": 709791,
+        "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)": 4353197,
+        "lie::qwen_hip::q8_stage::(anonymous namespace)::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)": 122389,
+        "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": 17480,
+        "lie::qwen_hip::recurrent::GdnPrepAbKernel(float const*, float const*, float const*, float*, unsigned long, unsigned int)": 56191,
+        "lie::qwen_hip::recurrent::GdnPrepKqKernel(float const*, float*, unsigned int, unsigned int, unsigned int, float)": -3106068,
+        "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": 805,
+        "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 30001,
+        "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": 42363,
+        "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": 11640,
+        "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)": 235854,
+        "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)": 32931,
+        "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)": 1557,
+        "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 7082,
+        "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": 65118,
+        "lie::qwen_hip::token_ops::ExpertCountsKernel(int const*, unsigned int*, unsigned long)": -157,
+        "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": 255881,
+        "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": -1239,
+        "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)": -27726,
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 1543617,
+        "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 2762887,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionFixedShapeKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, __half const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 4202193,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 96059,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": -1319,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": -415294,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": -80532143,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 12617631,
+        "void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)": 71854,
+        "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)": 12800,
+        "void lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int)": 31400,
+        "void lie::qwen_hip::q8_gemm::(anonymous namespace)::SharedQ8PairKernel<128, 128, 2, 4, 2>(void const*, void const*, void const*, __half*, unsigned long, unsigned long, unsigned long)": -1306545,
+        "void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)": 261273,
+        "void lie::qwen_hip::q8_wave64::WKQuantA8BlockedWmmaGEMMKernel<128, 128, 2, 4, 1, (lie::qwen_hip::q8_wave64::WeightFormat)0, 64>(void const*, void const*, float*, unsigned long, unsigned long, unsigned long)": -353872,
+        "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": 528914,
+        "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)": 13494417,
+        "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": -6825532,
+        "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 3434140,
+        "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 6458752,
+        "void lie::qwen_hip::token_ops::MoeEpilogueVec4Kernel<__half>(__half const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": 7802,
+        "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": -123422,
+        "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 47523,
+        "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 760
+      },
+      "kernel_delta_ns": 487889223,
+      "gap_delta_ns": -61128134,
+      "span_delta_ns": 426761089,
+      "closure_residual_ns": 0
+    },
+    "decode": {
+      "per_symbol_delta_ns": {
+        "__amd_rocclr_copyBuffer": -7240,
+        "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)": 9161,
+        "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": -35071,
+        "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 9082,
+        "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)": 812,
+        "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": -1000,
+        "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)": 798,
+        "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 2958,
+        "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": -767,
+        "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 238,
+        "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)": -13154,
+        "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": -5040,
+        "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": -8719,
+        "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": -8880,
+        "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": -13798,
+        "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": -4120,
+        "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": -141975,
+        "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": 1321,
+        "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": -49427,
+        "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": -54438,
+        "lie::qwen_hip::vector::mul_mat_vec_q8_k_weight_hint(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)": 1009,
+        "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": -142534,
+        "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)": -1482,
+        "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)": 63202,
+        "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)": -68080,
+        "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)": 12104,
+        "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": -8727,
+        "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)": -90484,
+        "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": -10593,
+        "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)": -15873,
+        "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)0, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)": 7664350,
+        "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)": -7331247,
+        "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": -19791,
+        "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": -46186,
+        "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": -59341,
+        "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 12874,
+        "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": -18718
+      },
+      "kernel_delta_ns": -378776,
+      "gap_delta_ns": -16825910,
+      "span_delta_ns": -17204686,
+      "closure_residual_ns": 0
+    }
+  },
+  "phase_duration_closure_exact": true,
+  "unlabelled_other_duration_ns": 0,
+  "profile_pair_is_fresh_matched_ABBA": false,
+  "profiled_8K_delta_closes_R902_unprofiled_2K": false,
+  "byte_bandwidth_or_hardware_ceiling_claimed": false,
+  "model_quality_assessed": false,
+  "future_grant": false
+}

@@ -1,0 +1,395 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "scope": "Read-only installed profiler metadata and existing current-parent attribution audit; no new GPU workload",
+  "profile_sha256": "f4117fe3cdcf1173f4b306180e49631bf1d89903633afebf34b37f7e7b41ce64",
+  "binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "physical_prompt": 2048,
+  "chunk": 2048,
+  "TG": 1,
+  "profile_only": true,
+  "families": [
+    {
+      "family": "routed experts and preparation",
+      "ms": 378.52966,
+      "share_pct": 30.54914136849118,
+      "calls": 288
+    },
+    {
+      "family": "dense F16 matrix projection",
+      "ms": 341.367397,
+      "share_pct": 27.54997024419923,
+      "calls": 268
+    },
+    {
+      "family": "HC projection and mixing",
+      "ms": 290.924102,
+      "share_pct": 23.47895675995204,
+      "calls": 288
+    },
+    {
+      "family": "GDN PLE recurrent state",
+      "ms": 123.725836,
+      "share_pct": 9.98526259447874,
+      "calls": 257
+    },
+    {
+      "family": "attention and indexer",
+      "ms": 43.05707,
+      "share_pct": 3.4749100462643283,
+      "calls": 36
+    },
+    {
+      "family": "Q8 dense projection",
+      "ms": 42.655197,
+      "share_pct": 3.4424769864898854,
+      "calls": 72
+    },
+    {
+      "family": "Q8 activation quantization",
+      "ms": 5.431231,
+      "share_pct": 0.4383261370428191,
+      "calls": 25
+    },
+    {
+      "family": "normalization",
+      "ms": 4.50261,
+      "share_pct": 0.36338201190676067,
+      "calls": 6
+    },
+    {
+      "family": "Q8 vocabulary projection",
+      "ms": 3.052805,
+      "share_pct": 0.24637586263500916,
+      "calls": 1
+    },
+    {
+      "family": "expert router",
+      "ms": 2.827936,
+      "share_pct": 0.22822786633165146,
+      "calls": 48
+    },
+    {
+      "family": "activation and casts",
+      "ms": 1.335647,
+      "share_pct": 0.10779305648440109,
+      "calls": 4
+    },
+    {
+      "family": "expert combine and counts",
+      "ms": 0.787139,
+      "share_pct": 0.06352585577482298,
+      "calls": 49
+    },
+    {
+      "family": "embedding",
+      "ms": 0.567026,
+      "share_pct": 0.04576169125983438,
+      "calls": 1
+    },
+    {
+      "family": "runtime buffer operations",
+      "ms": 0.320793,
+      "share_pct": 0.02588951868929476,
+      "calls": 242
+    }
+  ],
+  "unclassified_share_pct": 0.0,
+  "installed_counter_intake": {
+    "counter_defs.yaml": {
+      "exists": true,
+      "bytes": 285385,
+      "sha256": "a4f129653c1f1ea35458a09c81eb8f6e2be3be62661ec5bbd4b5aadceb11a2e5",
+      "explicit_gfx1151_metric_names": [
+        "CU_NUM",
+        "SIMD_NUM",
+        "FETCH_SIZE",
+        "GL2C_EA_RDREQ_128B",
+        "GL2C_EA_RDREQ_128B_sum",
+        "GL2C_EA_RDREQ_32B",
+        "GL2C_EA_RDREQ_32B_sum",
+        "GL2C_EA_RDREQ_64B",
+        "GL2C_EA_RDREQ_64B_sum",
+        "GL2C_EA_RDREQ_96B",
+        "GL2C_EA_RDREQ_96B_sum",
+        "GL2C_EA_WRREQ_64B",
+        "GL2C_EA_WRREQ_64B_sum",
+        "GL2C_HIT",
+        "GL2C_HIT_sum",
+        "GL2C_MC_RDREQ",
+        "GL2C_MC_RDREQ_sum",
+        "GL2C_MC_WRREQ",
+        "GL2C_MC_WRREQ_STALL",
+        "GL2C_MC_WRREQ_sum",
+        "GL2C_MISS",
+        "GL2C_MISS_sum",
+        "GL2C_WRREQ_STALL_max",
+        "GPUBusy",
+        "GPU_UTIL",
+        "GRBM_COUNT",
+        "GRBM_GUI_ACTIVE",
+        "L2CacheHit",
+        "LDSBankConflict",
+        "MAX_WAVE_SIZE",
+        "MeanOccupancyPerActiveCU",
+        "MeanOccupancyPerCU",
+        "OccupancyPercent",
+        "MemUnitBusy",
+        "SALUInsts",
+        "SE_NUM",
+        "SFetchInsts",
+        "SQC_LDS_BANK_CONFLICT",
+        "SQC_LDS_IDX_ACTIVE",
+        "SQ_ACCUM_PREV",
+        "SQ_BUSY_CYCLES",
+        "SQ_INSTS_FLAT",
+        "SQ_INSTS_LDS",
+        "SQ_INSTS_SALU",
+        "SQ_INSTS_SMEM",
+        "SQ_INSTS_TEX_LOAD",
+        "SQ_INSTS_TEX_STORE",
+        "SQ_INSTS_VALU",
+        "SQ_INSTS_WAVE32",
+        "SQ_INSTS_WAVE32_LDS",
+        "SQ_INSTS_WAVE32_VALU",
+        "SQ_WAVE32_INSTS",
+        "SQ_WAVE64_INSTS",
+        "SQ_WAVES",
+        "SQ_WAVES_sum",
+        "SQ_WAVE_CYCLES",
+        "TA_BUSY_avr",
+        "TA_BUSY_max",
+        "TA_BUSY_min",
+        "TA_TA_BUSY",
+        "VALUInsts",
+        "WRITE_SIZE",
+        "Wavefronts",
+        "WriteUnitStalled"
+      ],
+      "generic_gfx11_metric_names": [
+        "ALUStalledByLDS",
+        "CU_NUM",
+        "SIMD_NUM",
+        "FETCH_SIZE",
+        "GDSInsts",
+        "GL2C_EA_RDREQ_128B",
+        "GL2C_EA_RDREQ_128B_sum",
+        "GL2C_EA_RDREQ_32B",
+        "GL2C_EA_RDREQ_32B_sum",
+        "GL2C_EA_RDREQ_64B",
+        "GL2C_EA_RDREQ_64B_sum",
+        "GL2C_EA_RDREQ_96B",
+        "GL2C_EA_RDREQ_96B_sum",
+        "GL2C_EA_WRREQ_64B",
+        "GL2C_EA_WRREQ_64B_sum",
+        "GL2C_HIT",
+        "GL2C_HIT_sum",
+        "GL2C_MC_RDREQ",
+        "GL2C_MC_RDREQ_sum",
+        "GL2C_MC_WRREQ",
+        "GL2C_MC_WRREQ_STALL",
+        "GL2C_MC_WRREQ_sum",
+        "GL2C_MISS",
+        "GL2C_MISS_sum",
+        "GL2C_WRREQ_STALL_max",
+        "GPUBusy",
+        "GPU_UTIL",
+        "GRBM_COUNT",
+        "GRBM_GUI_ACTIVE",
+        "L2CacheHit",
+        "LDSBankConflict",
+        "LdsLatency",
+        "MAX_WAVE_SIZE",
+        "MeanOccupancyPerActiveCU",
+        "MeanOccupancyPerCU",
+        "OccupancyPercent",
+        "MemUnitBusy",
+        "SALUInsts",
+        "SE_NUM",
+        "SFetchInsts",
+        "SQC_LDS_BANK_CONFLICT",
+        "SQC_LDS_IDX_ACTIVE",
+        "SQ_ACCUM_PREV",
+        "SQ_BUSY_CYCLES",
+        "SQ_INSTS_FLAT",
+        "SQ_INSTS_GDS",
+        "SQ_INSTS_LDS",
+        "SQ_INSTS_SALU",
+        "SQ_INSTS_SMEM",
+        "SQ_INSTS_TEX_LOAD",
+        "SQ_INSTS_TEX_STORE",
+        "SQ_INSTS_VALU",
+        "SQ_INSTS_WAVE32",
+        "SQ_INSTS_WAVE32_LDS",
+        "SQ_INSTS_WAVE32_VALU",
+        "SQ_INST_CYCLES_VMEM",
+        "SQ_INST_LEVEL_GDS",
+        "SQ_INST_LEVEL_LDS",
+        "SQ_WAIT_ANY",
+        "SQ_WAIT_INST_ANY",
+        "SQ_WAIT_INST_LDS",
+        "SQ_WAVE32_INSTS",
+        "SQ_WAVE64_INSTS",
+        "SQ_WAVES",
+        "SQ_WAVES_sum",
+        "SQ_WAVE_CYCLES",
+        "TA_BUFFER_LOAD_WAVEFRONTS",
+        "TA_BUFFER_LOAD_WAVEFRONTS_sum",
+        "TA_BUFFER_STORE_WAVEFRONTS",
+        "TA_BUFFER_STORE_WAVEFRONTS_sum",
+        "TA_BUSY_avr",
+        "TA_BUSY_max",
+        "TA_BUSY_min",
+        "TA_TA_BUSY",
+        "VALUInsts",
+        "WAVE_DEP_WAIT",
+        "WAVE_ISSUE_WAIT",
+        "WRITE_SIZE",
+        "Wavefronts",
+        "WriteUnitStalled"
+      ],
+      "selected_definitions": {
+        "ALUStalledByLDS": [
+          {
+            "explicit_gfx1151": false,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "expression: 400*reduce(SQ_WAIT_INST_LDS,sum)/reduce(SQ_WAVES,sum)/reduce(GRBM_GUI_ACTIVE,max)"
+            ]
+          }
+        ],
+        "FETCH_SIZE": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "expression: (GL2C_EA_RDREQ_32B_sum*32+GL2C_EA_RDREQ_64B_sum*64+GL2C_EA_RDREQ_96B_sum*96+GL2C_EA_RDREQ_128B_sum*128)/1024"
+            ]
+          }
+        ],
+        "GRBM_COUNT": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "block: GRBM",
+              "event: 0"
+            ]
+          }
+        ],
+        "GRBM_GUI_ACTIVE": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "block: GRBM",
+              "event: 2"
+            ]
+          }
+        ],
+        "LDSBankConflict": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "expression: 100*reduce(SQC_LDS_BANK_CONFLICT,sum)/reduce(SQC_LDS_IDX_ACTIVE,sum)"
+            ]
+          }
+        ],
+        "MemUnitBusy": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "expression: 100*reduce(TA_TA_BUSY,max)/reduce(GRBM_GUI_ACTIVE,max)"
+            ]
+          }
+        ],
+        "SQ_LDS_BANK_CONFLICT": [],
+        "SQ_WAIT_INST_LDS": [
+          {
+            "explicit_gfx1151": false,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "block: SQ",
+              "event: 29"
+            ]
+          }
+        ],
+        "SQ_WAVES": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "block: SQ",
+              "event: 4"
+            ]
+          }
+        ],
+        "SQ_WAVES_sum": [
+          {
+            "explicit_gfx1151": true,
+            "generic_gfx11": true,
+            "definition_lines": [
+              "expression: reduce(SQ_WAVES,sum)"
+            ]
+          }
+        ],
+        "VALUUtilization": []
+      }
+    },
+    "basic_counters.xml": {
+      "exists": true,
+      "bytes": 107538,
+      "sha256": "8a048361cf43880181fca1fbf939d875dbf45f3a5fa0e422021b2da0cd0032dd"
+    },
+    "derived_counters.xml": {
+      "exists": true,
+      "bytes": 95215,
+      "sha256": "8aad9313b1084e791dc04b5cc06a6d94cda614042f492d20cc65239dc143b161"
+    },
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "registry_tail": {
+      "at": "2026-10-21T11:43:06.504416+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-iq2-halfwave-20261021-r178",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-iq2-halfwave-20261021-r178/release.json",
+      "receipt_sha256": "ae2cc4261ccba224061934c76a433474736ee4362884c08b3367c2382ff9c4fd",
+      "strong_closure_sha256": "b3f86cc4b11df17cc28c3ea320908315f8a1fafd342d86acfba292cf5e4e08a0"
+    },
+    "KFD_clients": [],
+    "GPU_work_started": false,
+    "runtime_counter_availability_proven": false
+  },
+  "installed_counter_intake_sha256": "6ca0aa3e97886a4c60a9401ab2353c17feb9f6e85a12c84fcb50072013aba733",
+  "runtime_counter_availability_proven": false,
+  "runtime_counter_values_validated": false,
+  "resource_cause_identified": false,
+  "achieved_bandwidth_measured": false,
+  "current_occupancy_measured": false,
+  "counter_contract_findings": {
+    "raw_SQ_LDS_BANK_CONFLICT_not_an_admitted_name": "No gfx1151/gfx11 definition in installed YAML; do not assume older architecture metric spelling",
+    "actual_gfx1151_LDS_metric": "LDSBankConflict = 100*reduce(SQC_LDS_BANK_CONFLICT,sum)/reduce(SQC_LDS_IDX_ACTIVE,sum)",
+    "FETCH_SIZE_unit": "KiB; installed expression sums 32/64/96/128-byte GL2C external read requests then divides by1024",
+    "generic_stall_metric": "ALUStalledByLDS and SQ_WAIT_INST_LDS have gfx11 generic entries but no explicit gfx1151 entry; live availability/validity unproven",
+    "known_wave_control": "Existing q2_counter_wave_probe has16384threads/32 =512waves per launch; validate raw per-dispatch counts before interpreting more complex values",
+    "empty_or_zero_counter_data": "Unverified, not a zero-cost stage or proven bandwidth limit"
+  },
+  "next_required": [
+    "Fresh bounded ownership plan for actual runtime counter capability/calibration; no remote build or installation",
+    "Validate known waves and nonzero known-work read behavior; bind unit/schema/kernel identity and retain unavailable/zero/error cases",
+    "Select HC or dense/expert current-parent discriminator from validated resource data; if counters unsupported, use an explicit controlled reuse/dependency test",
+    "Qualification of the current selected composition through256K,C1-C8 and current task-quality behavior remains open"
+  ],
+  "deprioritized_microvariant": "R179 two terminal HC barriers; locally retained, no GPU plan until dominant-family diagnosis",
+  "GPU_work_started": false,
+  "model_inference": false,
+  "model_assets_read": false,
+  "default_changed": false,
+  "no_future_grant": true,
+  "overall_goal_complete": false
+}

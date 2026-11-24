@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "full_inverse_exact": true,
+  "tensor_mixer_layer_ABI_unchanged": true,
+  "recipe_refusals": 28,
+  "files": {
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "parent_sha256": "497f46c2a317fa57647b0904827ec1497a2d66b02ff2cd6656f42d4564dc4913",
+      "candidate_sha256": "b701dc80839cb4e743be689cf2c4c0631a1871a011b23f810c1a661265977cc9"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "parent_sha256": "590c14f5e2f48300d8201f99bc9b87ba93914dae1b9002a2ff08b6d7054afe7e",
+      "candidate_sha256": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": {
+      "parent": "build/attention-fixed-surface-normal-tests-r482/executor.cpp",
+      "parent_sha256": "c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201",
+      "candidate_sha256": "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7"
+    },
+    "src/models/qwen38_flash_next/engine.cpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/engine.cpp",
+      "parent_sha256": "db9b13a55081fbb47a65d68631c75719de9f79fe8accac0c88e24f72bc1c5a61",
+      "candidate_sha256": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a"
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": {
+      "parent": "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "parent_sha256": "eddcf2381b482aed399f5c09f80b2993c3a249597d02b4b87c2efa7cdbdf2826",
+      "candidate_sha256": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11"
+    }
+  }
+}

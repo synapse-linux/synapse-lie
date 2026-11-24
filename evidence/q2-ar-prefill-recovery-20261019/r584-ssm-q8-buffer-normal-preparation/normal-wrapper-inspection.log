@@ -1,0 +1,41 @@
+
+build/q2-ssm-q8-buffer-normal-r584/normal-f16.hip.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000025c0 <lie_hip_qwen_f16_ssm>:
+    25c0:	41 57                	push   %r15
+    25c2:	41 56                	push   %r14
+    25c4:	53                   	push   %rbx
+    25c5:	4c 89 c8             	mov    %r9,%rax
+    25c8:	4d 89 c1             	mov    %r8,%r9
+    25cb:	49 89 c8             	mov    %rcx,%r8
+    25ce:	48 89 d1             	mov    %rdx,%rcx
+    25d1:	48 89 f2             	mov    %rsi,%rdx
+    25d4:	48 89 fe             	mov    %rdi,%rsi
+    25d7:	44 8b 54 24 20       	mov    0x20(%rsp),%r10d
+    25dc:	44 8b 5c 24 28       	mov    0x28(%rsp),%r11d
+    25e1:	8b 5c 24 30          	mov    0x30(%rsp),%ebx
+    25e5:	44 8b 74 24 38       	mov    0x38(%rsp),%r14d
+    25ea:	44 8b 7c 24 40       	mov    0x40(%rsp),%r15d
+    25ef:	48 83 ec 08          	sub    $0x8,%rsp
+    25f3:	31 ff                	xor    %edi,%edi
+    25f5:	ff 74 24 50          	push   0x50(%rsp)
+    25f9:	41 57                	push   %r15
+    25fb:	41 56                	push   %r14
+    25fd:	53                   	push   %rbx
+    25fe:	41 53                	push   %r11
+    2600:	41 52                	push   %r10
+    2602:	50                   	push   %rax
+    2603:	e8 00 00 00 00       	call   2608 <lie_hip_qwen_f16_ssm+0x48>
+			2604: R_X86_64_PLT32	lie_hip_qwen_f16_ssm_variant-0x4
+    2608:	48 83 c4 40          	add    $0x40,%rsp
+    260c:	5b                   	pop    %rbx
+    260d:	41 5e                	pop    %r14
+    260f:	41 5f                	pop    %r15
+    2611:	c3                   	ret
+
+Disassembly of section .text._ZN3lie8qwen_hip6hc_mix37__device_stub__HcMixEpilogueF16KernelILb0EEEvPK6__halfPKfS7_PfPS3_PvS8_j:
+
+Disassembly of section .text._ZN3lie8qwen_hip6hc_mix38__device_stub__HcMixEpilogueVec4KernelIfLb0EEEvPKT_PKfS7_PfS8_j:

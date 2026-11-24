@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "report_depths": 128,
+  "samples": 768,
+  "artifact_hashes_verified_in_frozen_replay": 148,
+  "numeric_scope_reverified": true,
+  "archive_sha256": "a76bd40c5b551098065c7fd27bab2df02982e61468120ff676fe14e3b574774d",
+  "model_record_sha256": "d29aeb5e2e8344d89213e5fc42be810f1dc08592d317135d595e7aded1fbdacb",
+  "report_sha256": "65724e2576a0e62763c14fa194f7e64c201b909a0d642a76c4563e6b1a513a68",
+  "decision_sha256": "d95d0d9c6384076c9722923c6fe617f0a0a9c46079ea29be37efddb0d1962058",
+  "normal_default_changed": false,
+  "GPU_used": false
+}

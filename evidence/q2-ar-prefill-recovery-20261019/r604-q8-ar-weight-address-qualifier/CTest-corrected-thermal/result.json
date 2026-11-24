@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    "build/q2-q8-ar-weight-address-qualifier-r604",
+    "--output-on-failure",
+    "--parallel",
+    "1"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 26.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 26.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 71.125
+  },
+  "elapsed_s": 2.164922062016558
+}

@@ -1,0 +1,39 @@
+task,mode,native_passed,agent_turns,exact_periodic_roundtrips,token_repeat_episodes,empty_open,reasoning_only_stops,length_in_reasoning,length_in_answer,traceback_text_markers
+break-filter-js-from-html,off,False,919,"{'period_turns': 1, 'start_agent_index': 481, 'end_agent_index_exclusive': 919, 'span_turns': 438, 'complete_cycles': 438, 'partial_final_cycle_turns': 0, 'pattern_sha256': '94d99b6a5253acdfbd2837c20a8105a4a5c0d73c517dc49a90a137fc8a8e9092'}",0,0,0,0,1,2
+break-filter-js-from-html,on,True,22,"{'period_turns': 1, 'start_agent_index': 1, 'end_agent_index_exclusive': 4, 'span_turns': 3, 'complete_cycles': 3, 'partial_final_cycle_turns': 0, 'pattern_sha256': 'd9b97fc8b82adf9fae86939a3e89978bcd4b2ec09d15a5a0469c67d4cdf4ee05'}",15,6,6,4,0,2
+fix-ocaml-gc,off,True,44,,0,0,0,0,0,0
+fix-ocaml-gc,on,True,27,,0,1,1,0,0,0
+pypi-server,off,True,12,,0,0,0,0,0,0
+pypi-server,on,True,13,,0,1,1,0,0,0
+nginx-request-logging,off,True,6,,0,0,0,0,0,0
+nginx-request-logging,on,False,5,,0,0,0,0,0,0
+git-leak-recovery,off,True,6,,0,0,0,0,0,0
+git-leak-recovery,on,True,8,,0,0,0,0,0,0
+fix-git,off,True,11,,0,0,0,0,0,0
+fix-git,on,True,11,,0,0,0,0,0,0
+cobol-modernization,off,True,56,,0,0,0,0,0,0
+cobol-modernization,on,True,43,,0,0,0,3,0,1
+regex-log,off,False,512,"{'period_turns': 1, 'start_agent_index': 39, 'end_agent_index_exclusive': 512, 'span_turns': 473, 'complete_cycles': 473, 'partial_final_cycle_turns': 0, 'pattern_sha256': '35bc378203be8927aa442e11d00debb9c5ea9f7727e6c8e0b783193d8167cabe'}",0,0,0,0,0,4
+regex-log,on,True,4,,0,0,0,0,0,0
+headless-terminal,off,True,9,,0,0,0,0,0,0
+headless-terminal,on,True,40,,0,1,1,0,0,1
+mailman,off,False,558,"{'period_turns': 1, 'start_agent_index': 458, 'end_agent_index_exclusive': 558, 'span_turns': 100, 'complete_cycles': 100, 'partial_final_cycle_turns': 0, 'pattern_sha256': '94d99b6a5253acdfbd2837c20a8105a4a5c0d73c517dc49a90a137fc8a8e9092'}",0,0,0,0,1,492
+mailman,on,True,61,,3,1,1,3,0,2
+sqlite-with-gcov,off,False,14,,0,0,0,0,0,0
+sqlite-with-gcov,on,True,13,,0,0,0,0,0,0
+sparql-university,off,False,18,,0,0,0,0,0,2
+sparql-university,on,True,14,,0,0,0,0,0,1
+llm-inference-batching-scheduler,off,False,19,,0,0,0,0,0,1
+llm-inference-batching-scheduler,on,True,38,,1,1,1,9,0,3
+configure-git-webserver,off,False,17,,0,0,0,0,0,0
+configure-git-webserver,on,True,15,,0,1,1,0,0,0
+build-cython-ext,off,True,42,,0,0,0,0,0,4
+build-cython-ext,on,True,58,,1,3,2,0,0,5
+extract-elf,off,False,23,,0,0,0,0,0,1
+extract-elf,on,True,28,,0,1,1,3,0,2
+openssl-selfsigned-cert,off,True,6,,0,0,0,0,0,1
+openssl-selfsigned-cert,on,True,9,,0,0,0,0,0,0
+overfull-hbox,off,False,512,,0,0,0,0,0,0
+overfull-hbox,on,True,15,,0,0,0,0,0,0
+mteb-retrieve,off,True,33,,0,0,0,0,0,9
+mteb-retrieve,on,True,31,,0,0,0,0,0,6

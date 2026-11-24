@@ -1,0 +1,77 @@
+{
+  "artifact_hashes": {
+    "admission.json": "2f77df6639fbc09d89d3c1fc861d2971cc22f7ec29f7cb88f42c758e785dede5",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "14151e69d35d468b9c84d5bc6d71131a334941e8e61e29d215d160f4fc1ddc9f",
+    "case-0-numerical.usage.json": "4bccbff7ab04a3be2cf8058df22ec409e57cf340290bca531b7b30410ddf2050",
+    "core-case.py": "3fe3680780ea51e6d688287c799d4e4afbd677f9a03ad86cdf954eb9f9210ef9",
+    "expected-candidate.hsaco": "bcc1589dced37a7bf4f69b690884aa8b52e14a9f4360813d28f8cf1f2c5570d5",
+    "expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "fixture-numerical": "bdedb2e51c793209fce2e4d27f1f5d4353b2f6d04eb3a45ce414e0fc896946b3",
+    "fixture-numerical-preflight.log": "324c7a3a4eb46ae634baf12e9c0c0d8ed25d44ee2504dbba2515c9a4d520dbac",
+    "independent-review.json": "94cbb34a2cbd6838c3a4e19493727d01a0a74c5e29b9e1f08aaecc238f8728a3",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "48f7871b7144b70ec4e9b3935b160a695a69d8274ceaeed4b63d175956072911",
+    "independent-review.usage.json": "30b874a5742689ee8d5fbdb9c0ce65b01d8569c16dd9d2e9d713b0a7184d1e40",
+    "numerical/arrays.bin.gz": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+    "numerical/arrays.bin.gz.witness.jsonl": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.jsonl": "e3735e17042d559e6e2a353003470fe26dda771cac4693d0561f2cb20d4e213a",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/loaded-images/expected-candidate.hsaco": "bcc1589dced37a7bf4f69b690884aa8b52e14a9f4360813d28f8cf1f2c5570d5",
+    "numerical/loaded-images/expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "numerical/loaded-images/loaded-candidate-storage.hsaco": "bcc1589dced37a7bf4f69b690884aa8b52e14a9f4360813d28f8cf1f2c5570d5",
+    "numerical/loaded-images/loaded-codeobjects.json": "da21d9e9dde424c10e653ef956d1aae005602ac22a090a7e085d71dc08077bfb",
+    "numerical/loaded-images/loaded-parent-storage.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "numerical/plan.json": "2bbb43b23411e64bec3891037ea46998ebb5108b5c2f63ba5f2163d2a3deb914",
+    "plan.json": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+    "review-ssm-register-b.py": "c7f477f6dd5af08507469bd9b1ba083bb73e9797a81d27d129b44a71bdc42e4b",
+    "review-ssm-stage32.py": "1067f996b12673024e09a3c945e6d26b26571c96eded0e7a04f11af413f972fe",
+    "review-ssm-wave16.py": "dc2a5ef023a80b8880be27e8d010e20b1afa39d871f1797c53b80277c4289f3c",
+    "review.py": "cb2059461db700046b0093f4631d0a06e2bf5b469a3556bbb4ead13822cac6eb"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "94cbb34a2cbd6838c3a4e19493727d01a0a74c5e29b9e1f08aaecc238f8728a3",
+  "label": "lie-ssm-stage32-20261106-r773",
+  "owned_identities": [
+    {
+      "pid": 271783,
+      "process_group": 271783,
+      "start_ticks": 132563899
+    },
+    {
+      "pid": 271791,
+      "process_group": 271791,
+      "start_ticks": 132565005
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
+  "scans": [
+    {
+      "groups": {
+        "271783": [],
+        "271791": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "271783": [],
+        "271791": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-06T00:21:44.868137+00:00"
+}

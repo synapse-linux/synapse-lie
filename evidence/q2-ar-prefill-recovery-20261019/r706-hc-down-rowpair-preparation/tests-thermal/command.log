@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706
+    Start 1: hc-down-rowpair-normal
+1/2 Test #1: hc-down-rowpair-normal ...........   Passed    0.00 sec
+    Start 2: hc-down-rowpair-sanitized
+2/2 Test #2: hc-down-rowpair-sanitized ........   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.01 sec

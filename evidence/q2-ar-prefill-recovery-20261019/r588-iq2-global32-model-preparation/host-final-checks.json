@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unique_CTests_passed": 27,
+  "initial_CTest_passed": 25,
+  "initial_CTest_exit_code": 8,
+  "initial_source_timeouts": 2,
+  "only_failed_source_checks_retested": true,
+  "retested_source_contracts_passed": 2,
+  "summary_spelling_assertion_exit1_retained": true,
+  "no_extra_CTest_rerun_for_summary_parser": true,
+  "all_invalid_configuration_guards_preserved": true,
+  "source_contract_sha256": {
+    "tests/qwen_iq2_weight_global32_recipe.cmake": "a2f0d76da4ab7e95b52a554855b448ace26670f5a0772b4c58113fb2168807b2",
+    "tests/qwen_iq2_feature_wide_recipe.cmake": "c93f594019d0ee4fda30afa8828d639844ad7badd76e2715e84155358b889375"
+  }
+}

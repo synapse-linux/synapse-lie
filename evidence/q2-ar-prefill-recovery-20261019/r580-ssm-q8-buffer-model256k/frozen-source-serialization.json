@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "reason": "Frozen inherited source contains trailing blank lines; preserve exact bytes in base64 instead of changing a frozen plan.",
+  "sources": {
+    "profile-review.py": {
+      "retained_at": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/profile-review.py.raw.json",
+      "sha256": "dc1b86b33d422b36592b5dccc7b48f24b1e1e9da4406c5ff81ba7117cd097149",
+      "frozen_bytes_unchanged": true
+    },
+    "replay.py": {
+      "retained_at": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/replay.py.raw.json",
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "frozen_bytes_unchanged": true
+    }
+  }
+}

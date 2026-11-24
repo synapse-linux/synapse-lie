@@ -1,0 +1,158 @@
+{
+  "schema": "synapse-lie.ssm-clock-preparation.v1",
+  "date": "2026-10-21",
+  "checkpoint": "R186",
+  "status": "Local implementation and validation complete; target execution pending",
+  "diagnostic_plan_schema": "synapse-lie.ssm-stages-component.v2",
+  "algorithm": {
+    "work": "Unsigned 32-bit affine recurrence",
+    "seed": "0x12345000 + lane",
+    "multiplier": 1664525,
+    "increment": 1013904223,
+    "modulus": "2^32",
+    "iterations": [
+      65536,
+      1048576
+    ],
+    "wave_threads": 32,
+    "cases": 16,
+    "warmup_cases": 4,
+    "measured_paired_differences": 6,
+    "retained_checksum_values": 512,
+    "guard_words_per_side": 16,
+    "invalid_bindings_refused": 6,
+    "oracle": "CPU affine composition by exponentiation"
+  },
+  "calibration_contract": {
+    "timer": "wall_clock64",
+    "runtime_rate_unit": "kHz",
+    "comparison": "Long-minus-short differences of device timestamps and HIP events",
+    "max_pair_relative_scale_error": 0.1,
+    "all_six_pairs_required": true,
+    "all_samples_including_warmups_retained": true,
+    "host_steady_clock_envelope_checked": true,
+    "absolute_clock_accuracy_claim": false
+  },
+  "perturbation_contract": {
+    "max_abs_mean_delta_pct": 5,
+    "max_abs_individual_delta_pct": 10,
+    "pairs": 6,
+    "complete_operator_includes_boundary": true,
+    "minimum_product_gain_threshold": false
+  },
+  "evidence": {
+    "audit_sha256": "2ecc90eb701a6d955e8612a2b6997b2fba5a1c4bfea02616d8f95108e849e307",
+    "checks": {
+      "build-thermal": {
+        "argv": [
+          "python3",
+          "evidence/q2-ar-prefill-recovery-20261019/r186-ssm-clock/build-all.py"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 77.5
+        },
+        "elapsed_s": 18.304853981360793
+      },
+      "validation-thermal": {
+        "argv": [
+          "python3",
+          "evidence/q2-ar-prefill-recovery-20261019/r186-ssm-clock/validate.py"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 60.125
+        },
+        "elapsed_s": 1.048798443749547
+      },
+      "host-thermal": {
+        "argv": [
+          "python3",
+          "evidence/q2-ar-prefill-recovery-20261019/r186-ssm-clock/host-check.py"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 63.375
+        },
+        "elapsed_s": 2.0483573395758867
+      }
+    },
+    "source_sha256": {
+      "tools/qualification/ssm-stage-probe.h": "199335dc813ec1e9b53d1246aff721f4f2b52ebc1400d4eaf3bcccb34482a82c",
+      "tools/qualification/ssm-stage-probe.hip": "c0742f8384f64b49416d994e97d2ebb6081d1815f5adefb2a07b3e064b1c86d9",
+      "tools/qualification/ssm-stage-capture.hpp": "e53c9ac5d7ce4b07916f99e048cc560042402e7e5a026f29d4f999bdc51be1ad",
+      "tools/qualification/ssm-wave16-gpu.cpp": "2e5f229e0ee80afceef89c3341ec36352d4ffad6d619795bb70f36b92085c58d",
+      "tools/qualification/review-ssm-wave16.py": "e958741ef73110175b4d275126354faf6cef614a4ccdf401377d881ef36f3bdd",
+      "tools/qualification/review-ssm-stages.py": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+      "tools/qualification/test-ssm-stage-capture.cpp": "d1114dbb1a14f87c8ad3f2b7aa3f2bc49380169af7a04598f6e7e1ac9cb5f292",
+      "tools/qualification/test-ssm-stages.py": "7d0f3c202eeef09d706a85ce70e80131a0693c39cc6525ea3432c0e63a0f7a5d",
+      "tools/qualification/test-ssm-reviewer-dispatch.py": "fcbff026bb600bc307d297c5cceb8921ad75cc1dffa5b87d66008c58bc130038",
+      "tools/qualification/ssm_stages/CMakeLists.txt": "b260783e03c3802fb3602267b6e9c73aab1e38b978c9cbbfea62b656514167e9",
+      "kernels/hip/qwen_flash/f16_projection_body.inc": "08e7426f266db0914c7cb10624c686507b6e7f5c38afc0e63c7b9cd6f85f0067"
+    },
+    "fixture_sha256": "8c7ddaf76d19f9b5e34afb84177a86d18fd5b7ed09637bccfbc8ff04caddfc14",
+    "selected_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777"
+  },
+  "machine_audit": {
+    "normal_device_bodies_identical": 22,
+    "normal_metadata_identical": true,
+    "normal_host_entries_identical": 9,
+    "ssm_probe_unchanged_from_R185": true,
+    "additional_calibration_kernel_only": true,
+    "clock_static_instruction_count": 24,
+    "clock_hardware_reads": 2,
+    "serial_recurrence_loop_present": true,
+    "model_selector_changed": false
+  },
+  "GPU_used": false,
+  "timer_calibration_executed": false,
+  "numerical_qualification": false,
+  "perturbation_measured": false,
+  "performance_gain_claim": false,
+  "reviewer_contract": {
+    "collection_pass_separate_from_clock_qualification": true,
+    "clock_pass_separate_from_perturbation_qualification": true,
+    "stage_intervals_require_both": true,
+    "resource_cause_remains_unproven": true,
+    "wave_intervals_not_additive": true,
+    "final_sample_excludes_output_store_retirement": true
+  },
+  "connectivity": {
+    "date": "2026-10-21",
+    "command": [
+      "ssh",
+      "-F",
+      "/dev/null",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ConnectionAttempts=1",
+      "paperboy@192.168.5.157",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "actual_exit_code": 255,
+    "stderr": "ssh: connect to host 192.168.5.157 port 22: No route to host",
+    "stage_started": false,
+    "GPU_used": false,
+    "availability_unknown": true
+  },
+  "next_action": "Fresh connectivity/live checks, then freeze and run the bounded synthetic fixture. Do not infer a stall cause or select a variant before qualified intervals exist.",
+  "existing_roadmap_item": "Dominant-family resource/dependency discriminator; ordinary AR and current-composition acceptance remain separate open work"
+}

@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/q8-fixed6144-r704/CMakeFiles/q8_fixed6144.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+    "sha256": "5a2b7cf3cdf7eedd40e29ba346b5b3108f7cdcb8f433560dd33de892a80b9185"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/fixed6144-uniform-images/co00.hsaco",
+    "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "bytes": 1240096
+  },
+  "binary": {
+    "path": "build/q8-fixed6144-qualifier-r705/lie-q8-fixed6144-qualify",
+    "sha256": "c8b2af71c9489c4845ae0c7b5ae5cc732e0097eda8407db7a103a70d03ff323a",
+    "bytes": 2119448,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q8-fixed6144",
+      "m": 2560,
+      "k": 6144,
+      "rows": 1,
+      "threads": 32,
+      "conditioning_replays": 8
+    }
+  },
+  "graph_symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+    "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_fixed6144ILi1EEEvPKvPKNS_11hip_formats10block_q8_1EPf"
+  },
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "expected_image_bytes": 1240096,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/binary-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+      "function_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+      "function_bytes": 464
+    },
+    "candidate": {
+      "expected_image_sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "expected_image_bytes": 1240096,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/binary-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_fixed6144ILi1EEEvPKvPKNS_11hip_formats10block_q8_1EPf",
+      "function_sha256": "2a34aa184f2e59c7865c8df536e79663f6fb1535ed5576b1ae1403bdeae8bfbe",
+      "function_bytes": 452
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/q8-fixed6144-gpu.cpp": "3b141175ad41ba11dd936caac941dd0b7d2778e11da4805d57061494eb8d8bc8",
+    "tools/qualification/q8_fixed6144_component/CMakeLists.txt": "54555c4ea2b835fabc3f50dfe5584bff915623a2c0033537a45df39f57a8ad48",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "include/lie/qwen_q8_fixed6144.h": "6071b17e430b62d41a09a9afa9d687aaddf451932ce1877fd8fabcb569cafcf2"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "operator_performance_measured": false,
+  "model_inference": false,
+  "future_grant": false
+}

@@ -1,0 +1,13 @@
+{
+  "actual_exit_code": 0,
+  "timed_out": false,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification/qwen_f32_stack_build.py",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace"
+  ],
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

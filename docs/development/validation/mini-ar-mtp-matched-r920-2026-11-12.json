@@ -1,0 +1,100 @@
+{
+  "schema": "lie.mini-matched-result.v1",
+  "plan_sha256": "605391dc93c9cd1324de86945f30410d7919732f5aaacffd6200d4e68a68d1aa",
+  "strong_sha256": "91bde0ab7178a85c32d12482b67a6fe430cf5ecccf4cab5b6a6b478fa5744855",
+  "release_sha256": "006d99e8900611bd98aec79f946ff1b3bed5ce6616d5e1e06d51f8c26e3f11bd",
+  "artifact_hashes_verified": 63,
+  "rows": [
+    {
+      "arm": "ar",
+      "name": "warmup",
+      "output_tokens": 223,
+      "reasoning_tokens": 71,
+      "finish": "stop",
+      "final_present": true,
+      "HTTP_seconds": 8.899922444999902,
+      "output_sha256": "13220d8bc0d47a524c555747b55b2d3856d19582079141b97bb9c847e3d2dc86",
+      "canonical_loops": {
+        "observed_tokens": 223,
+        "episodes": 0,
+        "last_start": 0,
+        "last_end": 0,
+        "last_period_tokens": 0,
+        "last_repetitions": 0,
+        "last_suffix_active": false,
+        "policy_max_period": 256
+      }
+    },
+    {
+      "arm": "ar",
+      "name": "target",
+      "output_tokens": 16384,
+      "reasoning_tokens": 16384,
+      "finish": "length",
+      "final_present": false,
+      "HTTP_seconds": 590.3124643250012,
+      "output_sha256": "7b5691b9feb32b2742f6f6b54db27ea110f240fa56e329a15ba0eee7809373b9",
+      "canonical_loops": {
+        "observed_tokens": 16384,
+        "episodes": 0,
+        "last_start": 0,
+        "last_end": 0,
+        "last_period_tokens": 0,
+        "last_repetitions": 0,
+        "last_suffix_active": false,
+        "policy_max_period": 256
+      }
+    },
+    {
+      "arm": "mtp",
+      "name": "warmup",
+      "output_tokens": 223,
+      "reasoning_tokens": 71,
+      "finish": "stop",
+      "final_present": true,
+      "HTTP_seconds": 6.226927580002666,
+      "output_sha256": "13220d8bc0d47a524c555747b55b2d3856d19582079141b97bb9c847e3d2dc86",
+      "canonical_loops": {
+        "observed_tokens": 223,
+        "episodes": 0,
+        "last_start": 0,
+        "last_end": 0,
+        "last_period_tokens": 0,
+        "last_repetitions": 0,
+        "last_suffix_active": false,
+        "policy_max_period": 256
+      }
+    },
+    {
+      "arm": "mtp",
+      "name": "target",
+      "output_tokens": 16384,
+      "reasoning_tokens": 16384,
+      "finish": "length",
+      "final_present": false,
+      "HTTP_seconds": 320.88019517299836,
+      "output_sha256": "7b5691b9feb32b2742f6f6b54db27ea110f240fa56e329a15ba0eee7809373b9",
+      "canonical_loops": {
+        "observed_tokens": 16384,
+        "episodes": 0,
+        "last_start": 0,
+        "last_end": 0,
+        "last_period_tokens": 0,
+        "last_repetitions": 0,
+        "last_suffix_active": false,
+        "policy_max_period": 256
+      }
+    }
+  ],
+  "AR_MTP_common_prefix_tokens": 16384,
+  "AR_MTP_all_output_IDs_equal": true,
+  "AR_original_common_prefix_tokens": 16384,
+  "MTP_original_common_prefix_tokens": 16384,
+  "same_anomaly_without_MTP": true,
+  "original_task_score_changed": false,
+  "numerical_cause_proven": false,
+  "recorded_at": "2026-11-12T01:40:36.691819+00:00",
+  "goal_complete": false,
+  "scope": "Controlled exact-input HTTP diagnosis, no original-task score or general numerical-equivalence claim",
+  "next_action": "Separate output cap from sampling defaults in R921; preserve MTP and numerical kernels"
+}

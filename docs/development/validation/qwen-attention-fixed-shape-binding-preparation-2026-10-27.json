@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.attention-fixed-shape-binding-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "numerical_GPU_fixture_complete": false,
+  "actual_graph_observed": false,
+  "normal_default_changed": false,
+  "current_HC_scope_changed": false,
+  "current_HC_source_pins_verified": 47,
+  "tests": 4,
+  "languages": [
+    "C17",
+    "C++20"
+  ],
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "per_test": {
+    "passed": true,
+    "synthetic_host_fixture": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "valid_bindings": 28916,
+    "binding_refusals": 204,
+    "graph_refusals": 784,
+    "argument_byte_refusals": 640
+  },
+  "actual_CTest_exit_code": 0,
+  "maximum_CPU_C": 81.125,
+  "initial_cpp_class_memaccess_build_exit_code": 2,
+  "initial_failure_preserved": true,
+  "initialization_corrected_without_warning_suppression": true,
+  "source_sha256": {
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/test-attention-fixed-shape-binding.c": "df2418fed2bc814e2fa18a840572b503ae0f8d8ea8253b7faee0df0895ad2789",
+    "tools/qualification/test-attention-fixed-shape-binding.cpp": "901874fe8eeee5c6e6c49df1251099c270ee16d175e3f74254824efc8f0cf71c",
+    "tools/qualification/attention_fixed_shape_binding/CMakeLists.txt": "f186c567ac45d4c40a0dcc20713d8a42f8192adcd60cdcd3e1916d699a533384",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5",
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_device_rope.h": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9"
+  },
+  "build_receipt_sha256": "99e12b2bb7c8c1590415cd68bafbd23cd3bd3897d79a444440d402acffac4836",
+  "builder_sha256": "1a3ce32f2a51d56d69a569d4250cbac4a4589ad67208c09aeadeb4906134fc75",
+  "thermal_result_sha256": "2c7c3deda2023e210b0cf4487935d90390c2c90115694784846a170fdeb59d07",
+  "remaining": [
+    "Complete GPU array fixture, independent numerical references, changed-input graph inspection/replay, and actual loaded-module binding.",
+    "Full original-format operator timing in a separate frozen window after R463 closure; no model selector before qualification."
+  ],
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "final_pass_CPU_peak_C": 62.25,
+  "refusal_counter_labels_corrected": true
+}

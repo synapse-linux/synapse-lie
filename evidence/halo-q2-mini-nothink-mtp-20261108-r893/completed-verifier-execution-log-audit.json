@@ -1,0 +1,234 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "8012133f12d30f06cd6e78b4f25ef173cf4d6174d5d694c1c79892f04f1aaf23",
+  "sent_source_sha256": "18ffbe1d5aa28a920f48ac3e2d3c37df8ab71f7c0ffc961deb2d8bb6b61525cb",
+  "prior_verifier_audit_sha256": "715fdd772776cb5d0d4af8e66561b050e6f4418a3110db9bb6d6c544890385a2",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T11:45:38.493560+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "tasks": [
+      {
+        "task": "sqlite-with-gcov",
+        "native_result_sha256": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+        "native_verifier_directory_exists": true,
+        "native_verifier_result_keys": [
+          "rewards"
+        ],
+        "files": [
+          {
+            "name": "reward.txt",
+            "symlink": false,
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "original_reward_literal": 0.0
+          },
+          {
+            "name": "test-stdout.txt",
+            "symlink": false,
+            "bytes": 6746,
+            "sha256": "711bed3773dfaee56b55c7e18861f6139d7e1f8359feb119d6ce4ad9771f5867",
+            "closed_tag_occurrences": {
+              "assertion": 0,
+              "no_space": 0,
+              "read_only_filesystem": 0,
+              "permission_error": 0,
+              "missing_file": 1,
+              "module_import_error": 0,
+              "test_collection_error": 0,
+              "dependency_resolution_error": 1,
+              "command_not_found": 1,
+              "python_download_error": 0,
+              "network_error": 0,
+              "TLS_error": 0,
+              "timeout": 0,
+              "syntax_error": 0,
+              "no_tests_ran": 0
+            },
+            "pytest_status_literals": [
+              {
+                "count": 503,
+                "status": "failed"
+              }
+            ],
+            "reported_HTTP_status_literals": {},
+            "public_dependency_host_occurrences": {
+              "astral.sh": 0,
+              "github.com": 1,
+              "pypi.org": 0,
+              "files.pythonhosted.org": 0
+            }
+          }
+        ]
+      },
+      {
+        "task": "sparql-university",
+        "native_result_sha256": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+        "native_verifier_directory_exists": true,
+        "native_verifier_result_keys": [
+          "rewards"
+        ],
+        "files": [
+          {
+            "name": "reward.txt",
+            "symlink": false,
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "original_reward_literal": 0.0
+          },
+          {
+            "name": "test-stdout.txt",
+            "symlink": false,
+            "bytes": 9332,
+            "sha256": "ab140bb4d5f174e5926d8dd1b034fb82e42ae4d084e428ffcd5d8465cabb17d8",
+            "closed_tag_occurrences": {
+              "assertion": 0,
+              "no_space": 0,
+              "read_only_filesystem": 0,
+              "permission_error": 0,
+              "missing_file": 1,
+              "module_import_error": 0,
+              "test_collection_error": 0,
+              "dependency_resolution_error": 1,
+              "command_not_found": 1,
+              "python_download_error": 0,
+              "network_error": 0,
+              "TLS_error": 0,
+              "timeout": 0,
+              "syntax_error": 0,
+              "no_tests_ran": 0
+            },
+            "pytest_status_literals": [
+              {
+                "count": 503,
+                "status": "failed"
+              }
+            ],
+            "reported_HTTP_status_literals": {},
+            "public_dependency_host_occurrences": {
+              "astral.sh": 0,
+              "github.com": 1,
+              "pypi.org": 0,
+              "files.pythonhosted.org": 0
+            }
+          }
+        ]
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "native_result_sha256": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+        "native_verifier_directory_exists": true,
+        "native_verifier_result_keys": [
+          "rewards"
+        ],
+        "files": [
+          {
+            "name": "reward.txt",
+            "symlink": false,
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "original_reward_literal": 0.0
+          },
+          {
+            "name": "test-stdout.txt",
+            "symlink": false,
+            "bytes": 6763,
+            "sha256": "99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588",
+            "closed_tag_occurrences": {
+              "assertion": 0,
+              "no_space": 0,
+              "read_only_filesystem": 0,
+              "permission_error": 0,
+              "missing_file": 1,
+              "module_import_error": 0,
+              "test_collection_error": 0,
+              "dependency_resolution_error": 1,
+              "command_not_found": 1,
+              "python_download_error": 0,
+              "network_error": 0,
+              "TLS_error": 0,
+              "timeout": 0,
+              "syntax_error": 0,
+              "no_tests_ran": 0
+            },
+            "pytest_status_literals": [
+              {
+                "count": 503,
+                "status": "failed"
+              }
+            ],
+            "reported_HTTP_status_literals": {},
+            "public_dependency_host_occurrences": {
+              "astral.sh": 0,
+              "github.com": 1,
+              "pypi.org": 0,
+              "files.pythonhosted.org": 0
+            }
+          }
+        ]
+      },
+      {
+        "task": "configure-git-webserver",
+        "native_result_sha256": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+        "native_verifier_directory_exists": true,
+        "native_verifier_result_keys": [
+          "rewards"
+        ],
+        "files": [
+          {
+            "name": "reward.txt",
+            "symlink": false,
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "original_reward_literal": 0.0
+          },
+          {
+            "name": "test-stdout.txt",
+            "symlink": false,
+            "bytes": 479,
+            "sha256": "48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b",
+            "closed_tag_occurrences": {
+              "assertion": 0,
+              "no_space": 0,
+              "read_only_filesystem": 0,
+              "permission_error": 0,
+              "missing_file": 1,
+              "module_import_error": 0,
+              "test_collection_error": 0,
+              "dependency_resolution_error": 1,
+              "command_not_found": 1,
+              "python_download_error": 0,
+              "network_error": 0,
+              "TLS_error": 0,
+              "timeout": 0,
+              "syntax_error": 0,
+              "no_tests_ran": 0
+            },
+            "pytest_status_literals": [
+              {
+                "count": 503,
+                "status": "failed"
+              }
+            ],
+            "reported_HTTP_status_literals": {},
+            "public_dependency_host_occurrences": {
+              "astral.sh": 0,
+              "github.com": 1,
+              "pypi.org": 0,
+              "files.pythonhosted.org": 0
+            }
+          }
+        ]
+      }
+    ],
+    "counts_are_literal_markers_not_distinct_causes": true,
+    "files_missing_from_expected_path_are_not_assumed_missing_everywhere": true,
+    "raw_private_text_exported": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_or_runtime_modified": false,
+    "quality_verdicts_changed": false,
+    "future_grant": false
+  }
+}

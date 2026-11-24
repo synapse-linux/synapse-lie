@@ -1,0 +1,31 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "99672e15b90652f8acf81ab861a44fc994ea00e9b940aec277720294033e4c9e",
+  "tail": {
+    "at": "2026-10-27T18:09:12.819536+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-hc-fixed-surface-normal8k-20261027-r468",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-fixed-surface-normal8k-20261027-r468/release.json",
+    "receipt_sha256": "d5afa08c426c7f93c80b35b1ae039da4a995db73ef43e9edc0b60808fd6f8f40",
+    "strong_closure_sha256": "4f89ed953a792ef2e9ee5b4e09e9368a44011a6003bd235472931be6848cedaa"
+  },
+  "strong_sha256": "4f89ed953a792ef2e9ee5b4e09e9368a44011a6003bd235472931be6848cedaa",
+  "release_sha256": "d5afa08c426c7f93c80b35b1ae039da4a995db73ef43e9edc0b60808fd6f8f40",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127810716,
+  "disk_free_bytes": 468198920192,
+  "CPU_mC": [
+    37625
+  ],
+  "numpy_available": true
+}

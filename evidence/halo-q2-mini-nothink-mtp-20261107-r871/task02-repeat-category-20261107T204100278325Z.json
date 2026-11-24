@@ -1,0 +1,39 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "358a66a1f4533309b2d9d0068d71188e3ad32a4783c2ec769b1579b4f5116f30",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "schema": "lie.Mini-repeat-fixed-category-projection.v1",
+    "observed_at": "2026-11-07T20:41:00.260050+00:00",
+    "task": "fix-ocaml-gc",
+    "trajectory_sha256": "b14babbd86435e6b8a4c09395206601872876f8913dbc3872fc79aa849f5da45",
+    "repeat_sha256": "3dd4496679b168921827b3d81ecf99977b28d4a7dc5ec8ddc913ee38abed7a35",
+    "matching_recorded_turns": 275,
+    "first_step": 24,
+    "last_step": 298,
+    "command_categories": {
+      "file_reader": 275
+    },
+    "unique_command_hashes": 1,
+    "command_bytes_min": 40,
+    "command_bytes_max": 40,
+    "command_newline_count": 275,
+    "literal_interrupt_count": 0,
+    "symbolic_interrupt_count": 0,
+    "symbolic_return_count": 0,
+    "feedback_records": 275,
+    "distinct_feedback_hashes": 14,
+    "largest_exact_feedback_repeat": 177,
+    "feedback_bytes_min": 1232,
+    "feedback_bytes_max": 4740,
+    "feedback_parse_error_prefixes": 0,
+    "feedback_warning_prefixes": 0,
+    "feedback_no_tmux_server_mentions": 0,
+    "category_scope": "Closed textual categories only; unknown nonempty commands stay unclassified. No command execution or terminal progress verdict.",
+    "raw_text_exported": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "name": "normal-compile",
+      "argv": [
+        "/usr/bin/clang",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-Isrc",
+        "-O2",
+        "src/http/response.c",
+        "tests/test_http_errors.c",
+        "-Wl,--gc-sections",
+        "-ljson-c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "normal-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-compile",
+      "argv": [
+        "/usr/bin/clang",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-Isrc",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "src/http/response.c",
+        "tests/test_http_errors.c",
+        "-Wl,--gc-sections",
+        "-ljson-c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-sanitized"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "actual_C_serializations_per_binary": 16,
+  "full_response_translation_unit_compiled": true,
+  "unused_output_helpers_linker_discarded": true,
+  "sanitizers": [
+    "address",
+    "undefined",
+    "leak"
+  ],
+  "predicate_replays": [
+    {
+      "case": 0,
+      "harbor_recognized": true,
+      "litellm_recognized": true
+    },
+    {
+      "case": 1,
+      "harbor_recognized": true,
+      "litellm_recognized": true
+    },
+    {
+      "case": 2,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 3,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 4,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 5,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 6,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 7,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 8,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 9,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 10,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 11,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 12,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 13,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 14,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    },
+    {
+      "case": 15,
+      "harbor_recognized": false,
+      "litellm_recognized": false
+    }
+  ],
+  "predicate_scope": "Exact unchanged saved function ASTs, minimal exception fixture; not complete SDK integration.",
+  "source_sha256": {
+    "src/http/response.c": "b33930f613a12acab32c8d5ae88e78e0df92975fae3e7c72cb756a9ab7f01dfa",
+    "tests/test_http_errors.c": "6ad4b2b73a9036b8395d88679d25b016a66131b58d8437f0967870ed302c8b5c",
+    "tests/test_context_http.py": "21ee5e66af2318ffdbb93cd90bd4f800fe53e6e90d9b7645a5a487ea9bc7fa45",
+    "CMakeLists.txt": "b1016da1a75e7d1451447bbe1373ec1d55729d48c58d549d7722434015efa9be"
+  },
+  "CTest_run": false,
+  "CTest_reason": "cmake and ctest are not installed locally; direct compiler execution above.",
+  "socket_context_fixture_run": false,
+  "GPU_work": false,
+  "live_run_changed": false,
+  "live_harness_patched": false,
+  "context_recovery_or_task_success_proven": false
+}

@@ -17,7 +17,23 @@ static uint32_t decode_step_budget(lie_job *j,
           : 1;
   if (boundary - j->position < steps)
     steps = (uint32_t)(boundary - j->position);
-  if (j->reasoning_close_count && j->reasoning.active && !j->forcing_reasoning) {
+  if (j->close_repeated_reasoning_object && j->reasoning.active && j->reasoning_close_count &&
+      !j->reasoning_close_offset && !j->forcing_reasoning &&
+      j->output_limit - j->info.output_tokens > j->reasoning_close_count) {
+    if (!j->reasoning.pending_bytes && lie_reasoning_draft_matched(j->reasoning_draft))
+      j->forcing_reasoning = true;
+    else if (lie_reasoning_draft_single_step(j->reasoning_draft))
+      steps = 1;
+  }
+  /* A burst can break a detected cycle or finish reasoning after the alert.
+   * Act only on the committed suffix, with room for the close and an answer. */
+  if (j->loop_options.mode == LIE_LOOP_CLOSE_REASONING &&
+      j->loop_report.active && j->loop_report.reasoning && j->reasoning.active &&
+      j->reasoning_close_count && !j->reasoning_close_offset &&
+      j->output_limit - j->info.output_tokens > j->reasoning_close_count)
+    j->forcing_reasoning = true;
+  if (j->request.chat.reasoning.budget_tokens && j->reasoning_close_count &&
+      j->reasoning.active && !j->forcing_reasoning) {
     unsigned close_at = j->request.chat.reasoning.budget_tokens -
                         (unsigned)j->reasoning_close_count;
     if (j->info.reasoning_tokens >= close_at) {

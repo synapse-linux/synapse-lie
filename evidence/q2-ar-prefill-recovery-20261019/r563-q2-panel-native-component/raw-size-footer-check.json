@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "actual_exit_code": 0,
+  "compressed_bytes": 854031217,
+  "gzip_magic": "1f8b",
+  "footer_crc32": 670868506,
+  "uncompressed_mod32": 810856004,
+  "bytes_read": 10,
+  "GPU_used": false
+}

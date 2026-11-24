@@ -10,6 +10,41 @@
 #include "iq2_signs.hpp"
 #include "lie/gguf.h"
 #include <type_traits>
+#if defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY) || \
+    (LIE_QWEN_Q2_CODE_ADDRESS_MODE != 1 && LIE_QWEN_Q2_CODE_ADDRESS_MODE != 2)
+#error "Q2 code addressing requires a private explicit transport instance"
+#endif
+#if (defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private Q2 code transport and numerical/layout axes"
+#endif
+#include "q2_code_address.hpp"
+#endif
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+#include "q2_palette_stage.hpp"
+#endif
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+#error "Compact-code transport is private qualification only"
+#endif
+#if (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private numerical axes"
+#endif
+#endif
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+#error "Global Q2 weight panels are private qualification only"
+#endif
+#if (defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private global-panel and numerical axes"
+#endif
+#endif
 namespace lie::qwen_hip::routed {
 enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS};
 using scalar::kThreads;
@@ -986,7 +1021,11 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 // SPDX-License-Identifier: MIT
 // Official-Gufo-derived fixed geometry; original arithmetic unchanged.
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false>
+         bool kPacked = false, bool kScaled = false
+#if defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+         , bool kHalfWaveDecode = false
+#endif
+         >
 __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -998,8 +1037,14 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t input_m, std::size_t input_k,
     const void* __restrict__ w_up) {
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+  // Keep the qualified generic entry's ABI. Extra experiment parameters
+  // belong to isolated instances, including the admitted direct-commit body.
+  constexpr bool kHalfWaveDecode = false;
+#endif
   static_assert(kType == WeightType::kIQ2_XXS && kPair && !kPacked && !kScaled);
   static_assert(BM == 128 && (BN == 64 || BN == 128) && BK == 2);
+  static_assert(!kHalfWaveDecode || BN == 128);
   // Only the guarded 640x2560 launcher may enter this private body.
   constexpr std::size_t m = 640, k = 2560;
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
@@ -1281,6 +1326,30 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
       if constexpr (kIQ2) {
         const uint2 group = f_iq2_group[u];
         const __half d = f_iq2_d[u];
+#if defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
+        // Original group ownership, same compact high-byte LDS representation.
+        // This retained historical delivery alternative is qualified separately
+        // on the actual fixed-bounds entry; it changes neither K16 arithmetic
+        // nor the original ten-byte prefetch and half-rounded scale boundary.
+        uint2 signed_codes[4];
+#pragma unroll
+        for (int part = 0; part < 4; ++part) {
+          const unsigned code = (group.x >> (8 * part)) & 255U;
+          const unsigned sign = (group.y >> (7 * part)) & 127U;
+          const uint2 magnitude =
+              reinterpret_cast<const uint2*>(kIq2HalfHighGrid)[code];
+          const uint2 mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+          signed_codes[part] = make_uint2(
+              magnitude.x ^ (mask.x & 0x80808080U),
+              magnitude.y ^ (mask.y & 0x80808080U));
+        }
+        s_codes[swizzle(row, 2 * f_c)] =
+            make_uint4(signed_codes[0].x, signed_codes[0].y,
+                       signed_codes[1].x, signed_codes[1].y);
+        s_codes[swizzle(row, 2 * f_c + 1)] =
+            make_uint4(signed_codes[2].x, signed_codes[2].y,
+                       signed_codes[3].x, signed_codes[3].y);
+#else
         // SPDX-License-Identifier: MIT
         // Each lane retains its original ten-byte prefetch and scale owner.
         // Four lanes transpose decode ownership: each writes one eight-value
@@ -1305,6 +1374,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
           reinterpret_cast<uint2*>(
               s_codes + swizzle(peer_row, chunk))[part & 1] = decoded;
         }
+#endif
         const float scale =
             __half2float(d) * float(2 * (group.y >> 28) + 1) * 0.125F;
         const std::uint32_t dm =
@@ -1410,6 +1480,30 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
         const int row = (wave_id * 16) + (u * 128) + sub_lane;
+        if constexpr (kHalfWaveDecode) {
+          // Paired half-waves address the same weight row. Reconstruct each
+          // K16 operand only once, then exchange its already-rounded bits.
+          // Compact LDS bytes,scale boundary and WMMA K order stay original.
+          const __half2 sb = __builtin_bit_cast(__half2, s_scale[kb * BM + row]);
+          const __half2 scale2 = __low2half2(sb), bias2 = __high2half2(sb);
+          const uint4 raw_half = s_codes[swizzle(row, 2 * kb + half_id)];
+          const std::uint32_t words[4] = {raw_half.x, raw_half.y, raw_half.z, raw_half.w};
+          __half2 h[8];
+#pragma unroll
+          for (int i = 0; i < 4; ++i)
+            Iq2HalfBytesToHalves(words[i], scale2, bias2, h[2 * i], h[2 * i + 1]);
+          std::uint32_t lo[8], hi[8];
+#pragma unroll
+          for (int i = 0; i < 8; ++i) {
+            const auto own = __builtin_bit_cast(std::uint32_t, h[i]);
+            const auto peer = __builtin_amdgcn_permlanex16(
+                own, own, 0x76543210U, 0xFEDCBA98U, false, false);
+            lo[i] = half_id == 0 ? own : peer;
+            hi[i] = half_id == 0 ? peer : own;
+          }
+          __builtin_memcpy(&a_lo[u], lo, 32);
+          __builtin_memcpy(&a_hi[u], hi, 32);
+        } else {
         const __half2 sb =
             kQ2 ? __float2half2_rn(0.0F)
                 : __builtin_bit_cast(__half2, s_scale[(kb * BM) + row]);
@@ -1513,6 +1607,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
         }
         __builtin_memcpy(&a_lo[u], &h[0], 32);
         __builtin_memcpy(&a_hi[u], &h[8], 32);
+        }
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {
@@ -1592,6 +1687,14 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     float* scratch = base + wave_id * plane;
 #pragma unroll
     for (int j = 0; j < kTokTiles; ++j) {
+#if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+      // Private exact-shape probe only. Bounds and tile descriptors are CTA-
+      // uniform, so every thread skips the same wholly dead 16-token tile.
+      // The final compute-stage barrier and both barriers of every live
+      // epilogue tile remain. No lane in a dead tile has a valid output.
+      if (j >= live_tok_tiles)
+        continue;
+#endif
 #pragma unroll
       for (int l = 0; l < 8; ++l) {
         scratch[sub_lane * stride + 2 * l + half_id] = acc[0][j][l];
@@ -1753,6 +1856,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
 
 /// Compacts the routed assignments by expert with 16-row padded buckets.
 /// One block: exclusive scan of the padded counts into pad_bounds[0..E].
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
 __global__ void RoutedPadBoundsKernel(const std::uint32_t* __restrict__ counts,
                                       std::int32_t* __restrict__ pad_bounds,
                                       std::int32_t* __restrict__ cursors,
@@ -1797,24 +1901,47 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 
 
 // SPDX-License-Identifier: MIT
+#endif // Header-defined common kernels; templates remain usable independently.
+
 // Isolated experiment derived from the retained official Gufo provider.
 // Encoded weights and ordered F32 arithmetic stay intact; the down
 // result is explicitly rounded to F16 before the original combine.
 // Existing F32 specializations remain available as literal controls.
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false>
+         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false
+#if defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+         , bool kPairedCodeLoad = false, bool kLiveActStores = false,
+         bool kTemporalCodeReuse = false
+#endif
+         >
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
                              __half>* __restrict__ x,
     const std::int32_t* __restrict__ tiles,
     const std::int32_t* __restrict__ pad_bounds,
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+    const std::int32_t* __restrict__ rows_out,
+    __half* __restrict__ output_half, const float* __restrict__ inverse) {
+  constexpr std::size_t m = 2560, k = 640;
+  const std::int32_t* const rows_in = rows_out;
+  const float* const swiglu_gate = nullptr;
+  __half* const out_half = nullptr;
+  float* const out = reinterpret_cast<float*>(output_half);
+  const void* const w_up = inverse;
+#else
     const std::int32_t* __restrict__ rows_in,
     const std::int32_t* __restrict__ rows_out,
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t m, std::size_t k,
     const void* __restrict__ w_up) {
+#endif
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+  constexpr bool kPairedCodeLoad = false;
+  constexpr bool kLiveActStores = false;
+  constexpr bool kTemporalCodeReuse = false;
+#endif
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
   static_assert(!kPair || BM == 128);
   static_assert(BN % 16 == 0 && BN / 16 <= 8);
@@ -1828,6 +1955,36 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   constexpr bool kQ2 = kType == WeightType::kQ2_K;
   static_assert(kQ2 && kScaled && !kPair && !kPacked);
   static_assert(!kWmmaBanks || (BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kPairedCodeLoad || (BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kLiveActStores || (!kPairedCodeLoad && BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kTemporalCodeReuse ||
+                (!kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                 BM == 128 && BN == 48 && BK == 2));
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 &&
+                !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                !kTemporalCodeReuse, "One private palette-owner axis only");
+#endif
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+#error "Fixed runtime surface must retain the native palette construction"
+#endif
+  static_assert(BM == 128 && BN == 48 && BK == 2 &&
+                !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                !kTemporalCodeReuse, "One private parameter-surface axis only");
+#endif
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                !kPair && !kPacked && !kWmmaBanks && !kPairedCodeLoad &&
+                !kLiveActStores && !kTemporalCodeReuse,
+                "One private compact-code stage axis only");
+#endif
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                !kPair && !kPacked && !kWmmaBanks && !kPairedCodeLoad &&
+                !kLiveActStores && !kTemporalCodeReuse,
+                "One private original-byte global-panel axis only");
+#endif
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -1842,7 +1999,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   // lane) covers all bank groups; the activation plane is
   // [kb][16-element quarter][token][16 B] so a fragment read is 256
   // contiguous bytes; the epilogue reuses it all.
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  constexpr int kCodeBytes = BM * 2 * 16;
+#else
   constexpr int kCodeBytes = BM * kChunks * 16;
+#endif
   constexpr int kHighBytes = (kQ5 || kQ5K) ? BK * BM * 4 : 0;
   constexpr int kScaleBytes = (kQ2 ? 4 : 1) * BK * BM * 4;
   // One slot of padding per activation quarter plane: the eight chunks of
@@ -1928,6 +2089,19 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   uint4 q2_codes_hi[kStagePairs][kWaveRowTiles];
   std::uint32_t q2_dm[kStagePairs][kWaveRowTiles];
   std::uint32_t q2_high[kStagePairs][kWaveRowTiles];
+  // Private Q2 transport experiment: two consecutive BK2 stages select
+  // different two-bit planes of the same32 raw bytes. Retain only those
+  // bytes, independently in each original fetch lane. No inter-lane exchange,
+  // coefficient caching, extra LDS/barrier or numerical change.
+  uint4 q2_raw_cache[kTemporalCodeReuse ? kWaveRowTiles : 1][2];
+#if defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+  static_assert(kQ2 && kScaled && !kPair && !kPacked && BM == 128 && BN == 48 && BK == 2 &&
+                !kWmmaBanks && !kPairedCodeLoad && !kLiveActStores && !kTemporalCodeReuse,
+                "One private original-code address/transport axis only");
+#if LIE_QWEN_Q2_CODE_ADDRESS_MODE == 2
+  const auto q2_code_resource = lie_q2_code_resource(w_expert);
+#endif
+#endif
   uint4 a_data[kActFetch];
   uint4 a_residual[kActFetch];
 
@@ -1955,14 +2129,21 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     // have no LDS reader. Decide this once, outside the stage loop.
     const bool store_live =
         chunk < kActChunks &&
-        (!(kIQ2 && kPair && kTokTiles > 1) || t < live_tok_tiles * 16);
+        (!(kIQ2 && kPair && kTokTiles > 1) || t < live_tok_tiles * 16) &&
+        // Every live16token WMMA fragment still needs its zero-padded
+        // quarters. Suppress only complete fragments with no reader.
+        (!kLiveActStores || t < live_tok_tiles * 16);
     // s_act[(kb * 4 + quarter) * kActStride + t]
     a_slot[i] = store_live ? (sub * kActStride) + t : -1;
   }
 
   const auto swizzle = [](int row, int c) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+    return int(::lie_q2_compact_code_slot(unsigned(row), unsigned(c)));
+#else
     return (row * kChunks) +
            (c ^ (kChunks == 4 ? ((row >> 1) & 3) : ((row >> 2) & 1)));
+#endif
   };
 
   const auto fetch_stage = [&](int kb0) {
@@ -1992,13 +2173,77 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 #pragma unroll
         for (int pair = 0; pair < kStagePairs; ++pair) {
           const int sb32 = kb0 + 2 * pair + f_c;
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+          const unsigned weight_row = unsigned(r_block) + unsigned(tid >> 1);
+          // Only source addresses change. The exact original raw words,
+          // affine construction, shifts, LDS, WMMA and epilogue stay below.
+          __builtin_memcpy(&q2_codes[pair][u],w_expert +
+              lie_q2_weight_panel_code(weight_row,unsigned(sb32),0),16);
+          __builtin_memcpy(&q2_codes_hi[pair][u],w_expert +
+              lie_q2_weight_panel_code(weight_row,unsigned(sb32),1),16);
+          __builtin_memcpy(&q2_dm[pair][u],w_expert +
+              lie_q2_weight_panel_dm(weight_row,unsigned(sb32)),4);
+          const auto* packed_scale = w_expert +
+              lie_q2_weight_panel_scale(weight_row,unsigned(sb32));
+          q2_high[pair][u] = packed_scale[0] | (std::uint32_t(packed_scale[1]) << 8U);
+#else
           const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
           const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
-          __builtin_memcpy(&q2_codes[pair][u], codes, 16);
-          __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          // Adjacent producers own disjoint raw halves. Publish before the
+          // original barrier;no inter-lane register exchange or new buffer.
+          __builtin_memcpy(&q2_codes[pair][u], codes + 16 * f_c, 16);
+#elif defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+          const auto source_row = static_cast<std::uint32_t>(f_live[u] ?
+              r_block + (tid >> 1) + u * 128 : m_i - 1);
+          const auto code_offset = lie_q2_code_offset(source_row,
+              static_cast<std::uint32_t>(sb32), 0);
+#if LIE_QWEN_Q2_CODE_ADDRESS_MODE == 1
+          // Generality-matched global-address control for the same offset.
+          __builtin_memcpy(&q2_codes[pair][u], w_expert + code_offset, 16);
+          __builtin_memcpy(&q2_codes_hi[pair][u], w_expert + code_offset + 16, 16);
+#else
+          // A four-byte-aligned original Q2 source is sufficient; no weight
+          // repacking, new mirror, early unpack or changed affine follows.
+          q2_codes[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset);
+          q2_codes_hi[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset + 16);
+#endif
+#else
+          if constexpr (kTemporalCodeReuse) {
+            if ((kb0 & 3) == 0) {
+              __builtin_memcpy(&q2_raw_cache[u][0], codes, 16);
+              __builtin_memcpy(&q2_raw_cache[u][1], codes + 16, 16);
+            }
+            q2_codes[pair][u] = q2_raw_cache[u][0];
+            q2_codes_hi[pair][u] = q2_raw_cache[u][1];
+          } else if constexpr (kPairedCodeLoad) {
+            // The two adjacent fetch lanes own the same output row and raw
+            // 32-byte code group, but later use different two-bit shifts.
+            // Fetch disjoint halves, then exchange them before either shift.
+            // Every lane participates, including padded output rows; f_ptr
+            // already redirects those rows to the same last valid row.
+            uint4 own;
+            __builtin_memcpy(&own, codes + 16 * f_c, 16);
+            // Adjacent pairs are inside each four-lane quad. A literal
+            // DPP quad permutation [1,0,3,2] avoids the general shuffle's
+            // LDS permute pipe; all rows and bank masks participate.
+            const uint4 peer = make_uint4(
+                __builtin_amdgcn_mov_dpp(own.x, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.y, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.z, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.w, 0xB1, 0xF, 0xF, false));
+            q2_codes[pair][u] = f_c ? peer : own;
+            q2_codes_hi[pair][u] = f_c ? own : peer;
+          } else {
+            __builtin_memcpy(&q2_codes[pair][u], codes, 16);
+            __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
+          }
+#endif
           __builtin_memcpy(&q2_dm[pair][u], blk + 80, 4);
           q2_high[pair][u] = blk[2 * (sb32 % 8)] |
                       (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
+#endif
+#if !(defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC)
           const unsigned shift = 2U * unsigned(sb32 % 4);
           const auto unpack = [shift](uint4 v) {
             return make_uint4(
@@ -2007,6 +2252,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           };
           q2_codes[pair][u] = unpack(q2_codes[pair][u]);
           q2_codes_hi[pair][u] = unpack(q2_codes_hi[pair][u]);
+#endif
         }
       } else if constexpr (kQ8) {
         // block_q8_0 is 34 bytes, so the code loads are 2-byte aligned.
@@ -2139,9 +2385,13 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
       } else if constexpr (kQ2) {
 #pragma unroll
         for (int pair = 0; pair < kStagePairs; ++pair) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          s_codes[swizzle(row, f_c)] = q2_codes[pair][u];
+#else
           const int column = 2 * pair + f_c;
           s_codes[swizzle(row, 2 * column)] = q2_codes[pair][u];
           s_codes[swizzle(row, 2 * column + 1)] = q2_codes_hi[pair][u];
+#endif
         }
       } else if constexpr (kSigned) {
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
@@ -2167,8 +2417,20 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
             // to F16 amplifies cancellation in small routed outputs.
             auto* affine = reinterpret_cast<float*>(s_scale) +
                            2 * (((2 * (2 * pair + f_c) + part) * BM) + row);
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+            // The native LDS publication rounds both coefficients to F32
+            // before consumer FMAs. Retain that boundary in registers before
+            // publishing the four already-rounded half values, in the same
+            // eight-byte slot. No coefficient is independently narrowed.
+            float exact_d = d, exact_b = b;
+            asm volatile("" : "+v"(exact_d), "+v"(exact_b));
+            reinterpret_cast<uint2*>(s_scale)[
+                lie_q2_palette_producer_slot(static_cast<unsigned>(tid), part)] =
+                q2_palette_stage::Rounded(exact_d, exact_b);
+#else
             affine[0] = d;
             affine[1] = b;
+#endif
           }
         }
       } else if constexpr (kSigned) {
@@ -2227,7 +2489,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 
   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
                                           kSigned ? -1152.0F : -1024.0F);
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  const auto compute_stage = [&](int stage_kb) {
+#else
   const auto compute_stage = [&]() {
+#endif
     uint4 raw[kWaveRowTiles][BK];
     if constexpr (!kSigned && !kQ2) {
 #pragma unroll
@@ -2246,6 +2512,16 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
         const int row = (wave_id * 16) + (u * 128) + sub_lane;
+#if defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC
+        static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                      !kPair && !kPacked && !kWmmaBanks &&
+                      !kPairedCodeLoad && !kLiveActStores);
+        q2_half_fragment::Decode(
+            s_codes[swizzle(row, 2 * kb + half_id)],
+            reinterpret_cast<const float*>(s_scale) +
+                2 * (((2 * kb + half_id) * BM) + row),
+            half_id, a_lo[u], a_hi[u]);
+#else
         const __half2 sb =
             kQ2 ? __float2half2_rn(0.0F)
                 : __builtin_bit_cast(__half2, s_scale[(kb * BM) + row]);
@@ -2256,13 +2532,22 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           // Q8_0: the block's 32 signed bytes are chunks 2 kb and 2 kb + 1;
           // flipping the sign bit carries q + 128, which the 1152 magic
           // takes back out.
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          const uint4 c0 = s_codes[swizzle(row, 0)];
+          const uint4 c1 = s_codes[swizzle(row, 1)];
+#else
           const uint4 c0 = s_codes[swizzle(row, 2 * kb)];
           const uint4 c1 = s_codes[swizzle(row, (2 * kb) + 1)];
+#endif
           const std::uint32_t words[8] = {c0.x, c0.y, c0.z, c0.w,
                                           c1.x, c1.y, c1.z, c1.w};
 #pragma unroll
           for (int i = 0; i < 8; ++i) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+            nib[i] = ::lie_q2_compact_code_word(words[i],unsigned(stage_kb),unsigned(kb));
+#else
             nib[i] = (kSigned && !kIQ2) ? words[i] ^ 0x80808080U : words[i];
+#endif
           }
         } else if constexpr (kQ5) {
           // Q5_1: K block kb's 16 bytes are chunk kb; elements 0-15 take
@@ -2303,6 +2588,10 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           // half bits instead of repeating the affine for every element.
 #pragma unroll
           for (int part = 0; part < 2; ++part) {
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+            palette[part] = reinterpret_cast<const uint2*>(s_scale)[
+                lie_q2_palette_consumer_slot(wave_id, lane_id, kb, part)];
+#else
             const auto* affine = reinterpret_cast<const float*>(s_scale) +
                                  2 * (((2 * kb + part) * BM) + row);
             const float d = affine[0], bias = affine[1];
@@ -2313,6 +2602,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
                 __builtin_bit_cast(std::uint32_t,
                                    __floats2half2_rn(fmaf(2.0F, d, bias),
                                                      fmaf(3.0F, d, bias))));
+#endif
           }
         }
 #pragma unroll
@@ -2349,6 +2639,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         }
         __builtin_memcpy(&a_lo[u], &h[0], 32);
         __builtin_memcpy(&a_hi[u], &h[8], 32);
+#endif
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {
@@ -2410,7 +2701,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     if (kb0 + BK < num_kb) {
       fetch_stage(kb0 + BK);
     }
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+    compute_stage(kb0);
+#else
     compute_stage();
+#endif
     __syncthreads();
   }
 
@@ -2729,6 +3024,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 
 // SPDX-License-Identifier: MIT
 // Experimental activation representation; original encoded weights stay intact.
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
 __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
                                            float* inverse, std::uint32_t rows) {
   constexpr unsigned cols = 640;
@@ -2788,5 +3084,6 @@ __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
 
 
 #include "q2_wave.hpp"
+#endif // Header-defined common kernels.
 }
 #endif

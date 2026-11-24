@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "Original completed task1 audit and dated task2 observation; full-window review pending",
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/inspect-completed-task-1.py": "244ff81a08cd4fc809bbc8c79db1b9f97f087ef643bd8ce47a15f5ba7b3177c0",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/compare-prior-mini.py": "db69feb18d2bdc562c790cdff5fc97b5bd53a242627c0b58c150ac19ab3137ff",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/compare-prior-mini-initial.py": "d52fce1f5c0e4cb96b202fa4e29596457d5e23d493a555fc8d21897c5d7c989a"
+  },
+  "completed_task_1_receipt_audit_sha256": "266b0a36e0a0818bcb388bbe1d30288ceffdc3f41a9bd84569e5c43ee5e7dee9",
+  "prior_comparison_sha256": "22eca0c895a54ec3ffdccf3186391c56f6a88acc668a6184f02fa8dede4427cc",
+  "dated_task_observation_path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/automatic-observe-59.json",
+  "dated_task_observation_sha256": "bdb02fefa471a6d399c72a403db9816bf0dc9c2fc37dc1db5dd4cce1ef6d7f09",
+  "observed_at": "2026-11-08T06:34:36.782345+00:00",
+  "continuation_completed": 2,
+  "continuation_reward_one": 2,
+  "original_first_timeout_preserved": true,
+  "complete_window_collected": false,
+  "final_independent_window_review_pending": true,
+  "model_payload_opened": false,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "harness_modified": false,
+  "future_grant": false,
+  "public_count_projection_path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/native-results-20261108T063436-counts.json",
+  "public_count_projection_sha256": "74637050436b1cc7820520b2e1caec425d65b79914f2c84109852629042c9849",
+  "full_live_telemetry_kept_private": true
+}

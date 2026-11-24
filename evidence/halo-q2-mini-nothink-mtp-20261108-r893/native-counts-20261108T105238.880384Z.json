@@ -1,0 +1,153 @@
+{
+  "observed_at": "2026-11-08T10:52:38.880384+00:00",
+  "source_snapshot_sha256": "38ce9c213336ddaf3ae970b6743eb36a4ba8c5ddbf8955dd630c138f26486dff",
+  "local_private_source": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/automatic-observe-539.json",
+  "completed": 10,
+  "passed": 7,
+  "exceptions": 2,
+  "session_state": "RUNNER-11",
+  "tasks": [
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 1560.700709,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 5084,
+        "mtp_accepted_tokens": 3976
+      }
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 268.519238,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2054,
+        "mtp_accepted_tokens": 1658
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 186.101387,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1599,
+        "mtp_accepted_tokens": 1334
+      }
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 147.710022,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1040,
+        "mtp_accepted_tokens": 791
+      }
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 181.311662,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1778,
+        "mtp_accepted_tokens": 1403
+      }
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 1136.542423,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 23603,
+        "mtp_accepted_tokens": 20496
+      }
+    },
+    {
+      "task": "regex-log",
+      "passed": false,
+      "rewards": {},
+      "exception_type": "BadRequestError",
+      "original_wall_seconds": 2164.031225,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 40104,
+        "mtp_accepted_tokens": 38282
+      }
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 196.841309,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2148,
+        "mtp_accepted_tokens": 1773
+      }
+    },
+    {
+      "task": "mailman",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": "AgentTimeoutError",
+      "original_wall_seconds": 10881.064097,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 111233,
+        "mtp_accepted_tokens": 103645
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 493.249061,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1674,
+        "mtp_accepted_tokens": 1316
+      }
+    }
+  ],
+  "source_harness_unmodified": true,
+  "raw_private_text_exported": false,
+  "new_model_request": false,
+  "future_grant": false
+}

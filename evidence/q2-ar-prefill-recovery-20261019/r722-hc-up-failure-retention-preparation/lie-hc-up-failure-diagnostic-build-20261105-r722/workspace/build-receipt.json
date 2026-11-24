@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "GPU_masked": true,
+  "model_inference": false,
+  "host_translation_units_compiled": 1,
+  "numerical_translation_units_compiled": 0,
+  "numerical_objects_unchanged": true,
+  "complete_embedded_images_exact": true,
+  "binary": {
+    "path": "fixture",
+    "sha256": "bd898bde05639f0871185db665e274e43d8ab81b54cea130b289b97e225c21d3"
+  },
+  "complete_images": [
+    {
+      "path": "numerical-images/co00.hsaco",
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+    },
+    {
+      "path": "numerical-images/co01.hsaco",
+      "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+    }
+  ],
+  "graph_definitions": {
+    "LIE_HCU_NATIVE_NORMAL": "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+    "LIE_HCU_NATIVE_WITNESS": "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+    "LIE_HCU_PRIVATE_NORMAL": "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+    "LIE_HCU_PRIVATE_WITNESS": "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+  },
+  "input_sha256": {
+    "fixture.cpp": "d53fd7d09a1626b723bab3af8f43562af31ef30a060b1d9a6cda33f365682715",
+    "hc-up-subwave-binding.h": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703",
+    "q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "build-diagnostic.py": "0faa1bd5a574f41ea213b2d5b169fe5b32f5fd81b8d6ea9d8bd30ff1d8a77b76",
+    "native.o": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280",
+    "candidate.o": "4f9410871d545c7281f2553b560d2e7ec9c5e92d73f68489626e6e8bf11dc52b",
+    "entry.o": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8",
+    "capture.o": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+  },
+  "actual_GPU_numerics": false,
+  "actual_operator_timing": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

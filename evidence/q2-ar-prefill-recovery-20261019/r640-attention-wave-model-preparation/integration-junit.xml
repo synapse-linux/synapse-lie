@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-cc"
+	tests="5"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="40"
+	timestamp="2026-10-31T02:16:33"
+	>
+	<testcase name="attention_wave_model_normal" classname="attention_wave_model_normal" time="0.000387478" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 1130 checks, 65 accepted, 106 refused, 4 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_wave_compatibility_normal" classname="attention_wave_compatibility_normal" time="0.0219219" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_wave_model_sanitized" classname="attention_wave_model_sanitized" time="0.00476624" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 1130 checks, 65 accepted, 106 refused, 4 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_wave_compatibility_sanitized" classname="attention_wave_compatibility_sanitized" time="0.0596998" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_wave_source_recipe" classname="attention_wave_source_recipe" time="40.6627" status="fail">
+		<failure message="Failed"/>
+		<properties>
+			<property name="cmake_labels" value="host;not-inference;source-contract"/>
+		</properties>
+		<system-out>CMake Error at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_attention_wave_model_recipe.cmake:125 (message):
+  Invalid attention envelope refusal failed TARGET: 1: CMake Error at
+  /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/qwen-attention-wave-model.cmake:8
+  (message):
+
+    Attention wave-staging model comparison requires isolated native-WMMA
+    optimized gfx1151
+
+  Call Stack (most recent call first):
+
+    /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/provider/Source.cmake:108 (lie_qwen_attention_wave_model_check)
+    /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/qwen_attention_wave_model_recipe.cmake:28 (lie_variant_files)
+
+
+
+
+
+
+
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 148,
+  "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
+  "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
+  "external_passed": true,
+  "actual_launch_exit": 0,
+  "quality_assessed": false,
+  "external_checker_sha256": "17642eb23ffb90b4f7144e168632c1839354eff748244f932bfa1c55e56f6f1f",
+  "frozen_external_checker_exit_code": 1,
+  "frozen_external_checker_unchanged": true,
+  "separate_corrected_external_check_changes_base_path_only": true,
+  "external_result_file": "external-check-r591.json",
+  "no_GPU_or_model_command_repeated": true,
+  "collection_transport": {
+    "archive_bytes": 1434374,
+    "archive_sha256": "25e1a70be779e6dcfe61e31a78b5cba462cdf1f7f1dc1263598f7a6a6b32218f",
+    "codec": "zstd3-long27-single-thread",
+    "archive_retransferred": false,
+    "frozen_workload_changed": false,
+    "original_transport_record": "{\"collection_transport\": true, \"actual_child_exit_code\": 0, \"error\": null, \"elapsed_s\": 0.5014598600100726, \"maximum_CPU_C\": 46.0, \"argv\": [\"nice\", \"-n\", \"10\", \"tar\", \"-I\", \"/usr/bin/zstd -q -T1 -3 --long=27\", \"-cf\", \"-\", \"--exclude=qwen-control\", \"--exclude=qwen-rebuilt\", \"--exclude=qwen-candidate\", \"-C\", \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run\", \"lie-iq2-global32-normal8k-20261030-r591\"], \"stderr\": \"\", \"GPU_used\": false}\n"
+  }
+}

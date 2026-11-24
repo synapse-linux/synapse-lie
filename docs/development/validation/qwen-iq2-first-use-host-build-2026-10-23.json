@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_forward_executed": false,
+  "normal_default_changed": false,
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "numerical_module_identical": true,
+    "hip_fatbin_sha256": "71c62caddaf14d273600eb4fdbc81b74c0f5a0f4b5fd6426f87b94cd3868fb9e",
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r256-iq2-first-use-host/qwen-host-observed",
+    "binary_sha256": "3953c8371393ce9d1f02f3f14846c6dce2539c09e1c63324f1eefc685eff41f4",
+    "parent_candidate_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-commit-model-r252/synapse-lie-bench",
+    "parent_candidate_binary_sha256": "bb205765964d5a3f1697d23f2e6466290677e0e43269e8ebebc3f1c53c42c56e",
+    "source_sha256": {
+      "tools/qualification/hip-launch-host-log.c": "d3e8747194918544bfa996702a871aa3c53b62d3b3e6b9584e9baff9b9985612",
+      "tools/qualification/hip-launch-host-wrap.cpp": "1417bb6d22e4eac3f8a9b861d78f54ef20047154bd79177fa9748de86b866294",
+      "tools/qualification/test-hip-launch-host.cpp": "85533a83583def31cd664a730e37aead0570d86c604ec95d9eb530d0e857b043",
+      "tools/qualification/hip-launch-host-log.h": "d7c3cc86cc8cf603fd2e776020fa9e59e88f2b8c2ff9e398eb2ad332b86c4c4c",
+      "tools/qualification/review-hip-launch-host.py": "507af988e8cef92ea0608106abcc17975c97e8f7bc7621d3da32ad846269dfa3",
+      "tools/qualification/test-hip-launch-host-review.py": "ed9467bfdb62dd86ec99823a1eea524ba9b2d2337d4037b4fbc18dd6143a8c89"
+    },
+    "PIE_image_base_recorded": true,
+    "normal_CPU_mock_tests_passed": true,
+    "sanitizer_execution_pending": false,
+    "scope": "Link-only host launch/sync clocks; same numerical bytes. No preload, extra GPU call or synchronization, runtime tuning, source or model change.",
+    "ASan_UBSan_LSan_CPU_mock_tests_passed": true,
+    "initial_non_PIE_assumption_rejected": true,
+    "host_kernel_registration_addresses": {
+      "candidate": {
+        "symbol": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "offset": 36699888
+      },
+      "native": {
+        "symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "offset": 36700632
+      },
+      "embedding": {
+        "symbol": "_ZN3lie8qwen_hip9token_ops11EmbedKernelEPKvNS1_10WeightTypeEPKiPfjj",
+        "offset": 36700672
+      }
+    }
+  },
+  "checks": {
+    "corrected-build-thermal": {
+      "argv": [
+        "python3",
+        "evidence/q2-ar-prefill-recovery-20261019/r256-iq2-first-use-host/build-corrected.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 70.625
+      },
+      "elapsed_s": 2.052061568989302
+    },
+    "sanitizer-thermal": {
+      "argv": [
+        "build/hip-host-observer-r256/sanitized-test"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 75.375
+      },
+      "elapsed_s": 1.041687834993354
+    },
+    "reviewer-thermal": {
+      "argv": [
+        "python3",
+        "tools/qualification/test-hip-launch-host-review.py",
+        "evidence/q2-ar-prefill-recovery-20261019/r256-iq2-first-use-host/reviewer-fixture.json"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 83.125
+      },
+      "elapsed_s": 1.0571966499992413
+    }
+  },
+  "reviewer": {
+    "passed": true,
+    "positive_both_arms": true,
+    "negative_controls": [
+      "overflow",
+      "model failure",
+      "false timing claim",
+      "lost record",
+      "wrong image base",
+      "bad result",
+      "wrong target",
+      "wrong block",
+      "wrong grid",
+      "wrong ordinal",
+      "negative span",
+      "overlap",
+      "different boundary thread",
+      "bad prefix count",
+      "unfinished"
+    ],
+    "CPU_only": true,
+    "GPU_used": false
+  },
+  "prior_model_result": "docs/development/validation/qwen-iq2-direct-commit-model128k-2026-10-23.json",
+  "scope": "Link-only host launch/sync observation, bounded C17 recorder, HIP ABI C++ bridge; no new GPU call, device synchronization, model operation or numerical module change.",
+  "limits": [
+    "Only APIs referenced by the main executable are wrapped; library-internal calls and GPU execution durations are not measured.",
+    "HIP launch host duration does not separately identify code loading, queue submission, internal compilation or GPU waiting.",
+    "Initial wrong non-PIE assumption was rejected locally after a successful build; actual PIE image base is now recorded.",
+    "No new numerical/performance admission or GPU window."
+  ],
+  "next": "Frozen same-source OFF/ON original-model 2K diagnostic with unobserved pair and observed ABBA, fresh ownership and full closure. Context-specific admission retained as a future policy; distinguish first-use costs before selecting context thresholds."
+}

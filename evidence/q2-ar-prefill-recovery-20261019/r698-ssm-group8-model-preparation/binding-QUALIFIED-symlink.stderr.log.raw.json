@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-QUALIFIED-symlink.stderr.log",
+  "sha256": "3b337ae080aab92540beb68ce3a64f9330972f2beee0b358ba5ec873ec49203f",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:13 (message):\n  SSM group8 comparison requires retained QUALIFIED object\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:6 (lie_qwen_ssm_group8_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

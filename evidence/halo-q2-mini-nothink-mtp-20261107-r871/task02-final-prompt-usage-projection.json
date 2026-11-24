@@ -1,0 +1,202 @@
+{
+  "schema": "lie.Mini-final-prompt-usage-compact.v1",
+  "actual_exit_code": 0,
+  "source_sha256": "6cbfdae02b64539f6fb422edc367790cd45cb60a98bdd8485072c296c9417ce1",
+  "full_observation": {
+    "file": "task02-final-prompt-usage-20261107T213136532731Z.json",
+    "sha256": "0749934a595154fa5bc519ab327a7686df15433b4de996d01c723fec0c4ef388",
+    "bytes": 304814,
+    "retained_locally": true
+  },
+  "observed": {
+    "schema": "lie.Mini-native-prompt-usage-projection.v2",
+    "observed_at": "2026-11-07T21:31:36.499239+00:00",
+    "task": "fix-ocaml-gc",
+    "configured_context_tokens": 262144,
+    "serialized_agent_turns": 1193,
+    "recorded_numeric_prompt_fields": 1193,
+    "positive_recorded_prompt_fields": 298,
+    "zero_recorded_prompt_fields": 895,
+    "zero_recorded_prompt_and_completion_fields": 895,
+    "unknown_prompt_usage": 0,
+    "prompt_token_bounds": {
+      "count": 1193,
+      "minimum": 0,
+      "maximum": 261872
+    },
+    "first_positive": [
+      {
+        "segment": 0,
+        "step_id": 2,
+        "at": "2026-11-07T18:10:14.768488+00:00",
+        "prompt_tokens": 855,
+        "completion_tokens": 165,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 261289,
+        "context_minus_recorded_prompt_and_completion_tokens": 261124
+      },
+      {
+        "segment": 0,
+        "step_id": 3,
+        "at": "2026-11-07T18:10:23.521613+00:00",
+        "prompt_tokens": 1187,
+        "completion_tokens": 130,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 260957,
+        "context_minus_recorded_prompt_and_completion_tokens": 260827
+      },
+      {
+        "segment": 0,
+        "step_id": 4,
+        "at": "2026-11-07T18:10:35.209698+00:00",
+        "prompt_tokens": 3919,
+        "completion_tokens": 179,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 258225,
+        "context_minus_recorded_prompt_and_completion_tokens": 258046
+      }
+    ],
+    "last_positive": [
+      {
+        "segment": 0,
+        "step_id": 288,
+        "at": "2026-11-07T18:55:37.933433+00:00",
+        "prompt_tokens": 253821,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 8323,
+        "context_minus_recorded_prompt_and_completion_tokens": 8197
+      },
+      {
+        "segment": 0,
+        "step_id": 289,
+        "at": "2026-11-07T18:55:46.391553+00:00",
+        "prompt_tokens": 254323,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 7821,
+        "context_minus_recorded_prompt_and_completion_tokens": 7695
+      },
+      {
+        "segment": 0,
+        "step_id": 290,
+        "at": "2026-11-07T18:55:57.046833+00:00",
+        "prompt_tokens": 255807,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 6337,
+        "context_minus_recorded_prompt_and_completion_tokens": 6211
+      },
+      {
+        "segment": 0,
+        "step_id": 291,
+        "at": "2026-11-07T18:56:07.637120+00:00",
+        "prompt_tokens": 256309,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 5835,
+        "context_minus_recorded_prompt_and_completion_tokens": 5709
+      },
+      {
+        "segment": 0,
+        "step_id": 292,
+        "at": "2026-11-07T18:56:16.230847+00:00",
+        "prompt_tokens": 256811,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 5333,
+        "context_minus_recorded_prompt_and_completion_tokens": 5207
+      },
+      {
+        "segment": 0,
+        "step_id": 293,
+        "at": "2026-11-07T18:56:26.904941+00:00",
+        "prompt_tokens": 258296,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 3848,
+        "context_minus_recorded_prompt_and_completion_tokens": 3722
+      },
+      {
+        "segment": 0,
+        "step_id": 294,
+        "at": "2026-11-07T18:56:35.536648+00:00",
+        "prompt_tokens": 258798,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 3346,
+        "context_minus_recorded_prompt_and_completion_tokens": 3220
+      },
+      {
+        "segment": 0,
+        "step_id": 295,
+        "at": "2026-11-07T18:56:46.297584+00:00",
+        "prompt_tokens": 260282,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 1862,
+        "context_minus_recorded_prompt_and_completion_tokens": 1736
+      },
+      {
+        "segment": 0,
+        "step_id": 296,
+        "at": "2026-11-07T18:56:56.215732+00:00",
+        "prompt_tokens": 260784,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 1360,
+        "context_minus_recorded_prompt_and_completion_tokens": 1234
+      },
+      {
+        "segment": 0,
+        "step_id": 297,
+        "at": "2026-11-07T18:57:04.865971+00:00",
+        "prompt_tokens": 261286,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 858,
+        "context_minus_recorded_prompt_and_completion_tokens": 732
+      },
+      {
+        "segment": 0,
+        "step_id": 298,
+        "at": "2026-11-07T18:57:38.493850+00:00",
+        "prompt_tokens": 261695,
+        "completion_tokens": 126,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 449,
+        "context_minus_recorded_prompt_and_completion_tokens": 323
+      },
+      {
+        "segment": 0,
+        "step_id": 300,
+        "at": "2026-11-07T18:58:05.078591+00:00",
+        "prompt_tokens": 261872,
+        "completion_tokens": 190,
+        "cached_prompt_tokens": null,
+        "context_minus_recorded_prompt_tokens": 272,
+        "context_minus_recorded_prompt_and_completion_tokens": 82
+      }
+    ],
+    "source_files": [
+      {
+        "segment": 0,
+        "sha256": "da1e65462e8f2760138adfdfbb97b51c4d3cf46610636b67ac9a3779cfafddf7",
+        "bytes": 1648080
+      }
+    ],
+    "zero_usage_does_not_prove_empty_model_response": true,
+    "all_present_segments_covered": true,
+    "runner_exit_recorded": true,
+    "observations_are_recorded_native_usage_not_retokenization": true,
+    "rejected_request_physical_count_proven": false,
+    "same_request_client_estimate_available": false,
+    "raw_text_or_token_IDs_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false
+  },
+  "omitted_zero_metadata_rows": 895,
+  "omitted_rows_are_not_model_text": true,
+  "raw_values_changed": false
+}

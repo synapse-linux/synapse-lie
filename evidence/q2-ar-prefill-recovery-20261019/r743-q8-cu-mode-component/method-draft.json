@@ -1,0 +1,366 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "array_archive_uncompressed_bytes": 793509064,
+  "authorization": "Standing user .157 test authorization,CPU100C,owner-waived leases/ports. One bounded synthetic comparison,no model/build/install/tuning/cleanup/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "969f72c87e5631a9e48c7aeff37b8f2195d33477a6b7a32006ec89f3074cd992",
+  "case_image_files": {
+    "candidate": "expected-candidate.hsaco",
+    "parent": "expected-parent.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "9eb0292e8c7d8af3c51b79e3f9a8790d36309643b327ae001c1f4563fe0a66ad"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 56872,
+          "sha256": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c"
+        },
+        "parent": {
+          "bytes": 1245528,
+          "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+        }
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.q8-cu-mode-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 96,
+    "conditioning_graph_replays_per_arm": 8,
+    "discard_slow_samples": false,
+    "distinct_weight_banks_per_shape": 3,
+    "k": 2560,
+    "measured_pairs_per_shape": 12,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_shape": 14,
+    "shapes": [
+      16384,
+      13312
+    ],
+    "timing_scope": "Same-process GPU events over32three-bank graph replays/96complete Q8calls per arm,equal8graph conditioning. Copies/archive/oracle excluded;not modelPP/TG."
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  },
+  "external_checker_sha256": "00e7d0e8ac64109e5962de88dd92062e00020ffd121cf35d2d0a3566885531f0",
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "hypothesis": "CU versus WGP execution mode only over unchanged canonical two-wave native body,original Q8 bytes/products/tenFMAs/reduction tree,same64threads/2560LDS/barrier/three-pointerABI. No host settings changed;measure complete operator.",
+  "image_role_purpose": {
+    "numerical": "Exact selected R718 WGP96-function module and R742 private CU-mode one-function module;no numerical compilation in this GPU scope."
+  },
+  "installed_files": [
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    }
+  ],
+  "label": "lie-q8-cu-mode-20261105-r743",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 56872,
+        "sha256": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c"
+      },
+      "parent": {
+        "bytes": 1245528,
+        "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r743-q8-cu-mode-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r742-q8-cu-mode-build/lie-q8-cu-mode-build-20261105-r742/workspace/expected-candidate.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r742-q8-cu-mode-build/lie-q8-cu-mode-build-20261105-r742/workspace/expected-parent.hsaco",
+    "fixture-numerical": "build/q8-cu-mode-qualifier-r742/lie-q8-cu-mode-qualify",
+    "review-q8-cu-mode.py": "tools/qualification/review-q8-cu-mode.py",
+    "review-q8-fixed-k.py": "tools/qualification/review-q8-fixed-k.py",
+    "review-q8-k-row-pairs.py": "tools/qualification/review-q8-k-row-pairs.py",
+    "review-q8-subwave-pairs.py": "tools/qualification/review-q8-subwave-pairs.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r743-q8-cu-mode-component/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "candidate_rows_per_CTA": 1,
+    "candidate_threads": 64,
+    "exactness_class": "exact-to-parent",
+    "identical_ordered_FMA_and_butterfly": true,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "native_rows_per_CTA": 1,
+    "native_threads": 64,
+    "new_quantization": false,
+    "no_model_quality_claim": true,
+    "numerical_objects_recompiled": false,
+    "operator": "q8-cu-mode",
+    "original_Q8_0_weights": true,
+    "original_Q8_1_input": true,
+    "pair_abs": 0,
+    "pair_rel": 0,
+    "rows": 1,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_witnesses": 76,
+    "actual_graph_argument_values": 42,
+    "calls_per_timing_arm": 96,
+    "captured_edges": 9,
+    "captured_graphs": 5,
+    "captured_nodes": 14,
+    "conditioning_graph_replays_per_arm": 8,
+    "distinct_timing_weight_banks_per_shape": 3,
+    "encoded_operand_cases": 19,
+    "full_output_pairs": 103,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 21,
+    "measured_pairs_per_shape": 12,
+    "numerical_cases": 13,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_shape": 14
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-q8-cu-mode-build-20261105-r742",
+  "predecessor_pending_plan_sha256": "28d205f86d94b18052507921e293caa94a7100bc772740be3e74706decaacce4",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "candidate_CU_mode": true,
+      "candidate_output_rows": 1,
+      "candidate_threads": 64,
+      "conditioning_replays": 8,
+      "model_inference": false,
+      "native_output_rows": 1,
+      "native_threads": 64,
+      "operator": "q8-cu-mode",
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "prior_CPU_static_preparation_sha256": "7a4cd355c4f52fbc2c3cb649a26db7b5af8a09e1908842a370771567e368633e",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full arrays hash-bound on .157 and complete independent CPU replay after release;metadata/images local,raw arrays outside Git.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "f56fde5f7dbee77a1a741239b02ce68d31a6be129505142a69806bc55e92df07",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.q8-cu-mode-window.v1",
+  "source_commit": "006fc5cdae00acfb7782d6d8561b489b5a7aaa6f",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r743-q8-cu-mode-component/core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "evidence/q2-ar-prefill-recovery-20261019/r743-q8-cu-mode-component/review.py": "c20e2e837931b2650c9b3a7b06d62e9815472ca6e3bd819d6872f162d790778e",
+    "tools/qualification/review-q8-cu-mode.py": "3b28d53b6ce041156fd0a607c5726755ad06478dd6b4fa466065fb95f45bf433",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/review-q8-subwave-pairs.py": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04"
+  },
+  "staged_sha256": {
+    "core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "expected-candidate.hsaco": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "fixture-numerical": "727ab88e52c1fd05bef6cf6840679474faf358f3ec952d1113ad128a89484d31",
+    "review-q8-cu-mode.py": "3b28d53b6ce041156fd0a607c5726755ad06478dd6b4fa466065fb95f45bf433",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review-q8-subwave-pairs.py": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04",
+    "review.py": "c20e2e837931b2650c9b3a7b06d62e9815472ca6e3bd819d6872f162d790778e"
+  },
+  "staged_sizes": {
+    "core-case.py": 1719,
+    "expected-candidate.hsaco": 56872,
+    "expected-parent.hsaco": 1245528,
+    "fixture-numerical": 1624744,
+    "review-q8-cu-mode.py": 2280,
+    "review-q8-fixed-k.py": 4422,
+    "review-q8-k-row-pairs.py": 10800,
+    "review-q8-subwave-pairs.py": 4957,
+    "review.py": 2326
+  },
+  "whole_seconds": 2400
+}

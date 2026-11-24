@@ -1,0 +1,165 @@
+{
+  "schema": "synapse-lie.first-target-recorded-policy-binding.v1",
+  "date": "2026-11-15",
+  "classification": "HOST-DATA-BINDING-CORRECTION-NOT-INFERENCE",
+  "passed": true,
+  "corrected_source": "tools/qualification/qwen_actual_frontier/initial.py",
+  "original_observation": {
+    "retained_complete_prefix_records": 51,
+    "recorded_min_keep_counts": {
+      "0": 51
+    },
+    "decision_kind_counts": {
+      "2": 22,
+      "3": 24,
+      "1": 5
+    },
+    "target_decisions_included": true,
+    "final_original_source_inventory_reconciliation_pending": true
+  },
+  "diagnosed_preparation_issue": {
+    "previous_reader_required_min_keep": 1,
+    "actual_original_recorded_min_keep": 0,
+    "intended_server_data_would_have_been_refused": true,
+    "prior_unstarted_reader_failure_reproduced_with_HOST_fixture": true,
+    "fixed_reader_accepts_same_data_without_normalizing_it": true,
+    "configured_zero_is_later_normalized_to_effective_one_by_unchanged_sampler": true,
+    "changing_actual_scope_to_recorded_one_is_refused_by_regression": true
+  },
+  "qualified_checks": {
+    "Python_cases_per_mode": 17,
+    "normal_CTest": 1,
+    "sanitized_CTest": 1,
+    "ASan_UBSan_default_LeakSanitizer": true,
+    "sanitizer_options_overridden": false,
+    "closed_HTTP_data_controls": 15,
+    "new_min_keep_regression_cases": 1
+  },
+  "checks": [
+    {
+      "name": "HOST-qualification",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 94.875
+    },
+    {
+      "name": "HOST-recorded-policy",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 87.5
+    },
+    {
+      "name": "HOST-reviewer-controls",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 92.125
+    }
+  ],
+  "original_provider_source_inputs_unchanged": 585,
+  "six_client_and_preflight_source_files_reused_unchanged": {
+    "capture_helpers.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/capture_helpers.py",
+      "sha256": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd"
+    },
+    "session_validation.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/session_validation.py",
+      "sha256": "3764a5b84faf45fe791b41d6466f1289ec9fdf41b6d5145135953940b4717151"
+    },
+    "capture_session.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/capture_session.py",
+      "sha256": "4afe5e22e9123d24459aa44b241694b7007b17bdab59b2f697685e28efb62d89"
+    },
+    "client_prototype.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/client_prototype.py",
+      "sha256": "d3815d21e68db82af90fe92e40af35a9a72bfd36001ca2160c43ed7205c7a514"
+    },
+    "review_capture.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/review_capture.py",
+      "sha256": "c6f64ecf1cd56246c8577e2f2e4779060cb1172f546e02f8d8bb2cdff14b9538"
+    },
+    "preflight.py": {
+      "source": "evidence/mini-initial-target-owner-integration-20261115-r1135/preflight.py",
+      "sha256": "4c7ba38e0e693c017c504210ece921008a03b2b73c23dee417b60afe08f5e92c"
+    }
+  },
+  "six_offline_readers_bundled_with_current_source_bytes": {
+    "passed": true,
+    "byte_identical_readers": {
+      "sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+      "sampling_trace_witness.py": "c9c862b3aec58660b586a90c6957c79a0e446d900d86622253200cfbbc021c39",
+      "qwen_actual_frontier/__init__.py": "fad6c70479d069ae90eedfb6e052320176616cf44689091603f6a7515d4d39c1",
+      "qwen_actual_frontier/pair.py": "ddd02c2fb46b2dae1900bbdebe7a05c19b8e305a2e629ae2b871a6f9571aa4e0",
+      "qwen_actual_frontier/row_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+      "qwen_actual_frontier/initial.py": "ab8efdfad815c4b4e1e5577efa6a33572bacd738db16cee68918e3282a009d1e"
+    },
+    "bundle_sha256": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341",
+    "model_or_GPU_or_stage": false,
+    "new_frozen_plan_or_admission": false
+  },
+  "only_initial_reader_changed_in_bundle": true,
+  "actual_HTTP_or_model_or_GPU_executed": false,
+  "original_task_attempts_added": 0,
+  "runtime_kernel_sampling_model_or_state_ABI_changed": false,
+  "new_GPU_stage_or_admission": false,
+  "new_numerical_scope_frozen": false,
+  "actual_source_GPU_or_final_inventory_authenticated": false,
+  "model_cache_or_quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "original_suite_checkpoint": {
+    "observed_at": "2026-11-15T09:53:59.450426+00:00",
+    "completed": 8,
+    "passed": 8,
+    "exceptions": 0,
+    "state": "RUNNER-09",
+    "whole_suite_complete": false
+  },
+  "remaining": [
+    "Complete and source-reconcile unchanged R1118 through strong closure and external release.",
+    "Freeze and execute the first-target cold/RAM numerical comparison using this corrected data contract and the qualified owner bridge.",
+    "Authenticate actual runtime/process/final inventory independently; no HOST control qualifies inference or a quality fix.",
+    "Continue the separate short-empty/format/excessive-thinking/application and semantic-cycle investigations without original harness repair."
+  ],
+  "source_sha256": {
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/qualify.py": "6f59850e747e017a229024c9ffd0e2719cc789ee5ea3028839bab27e24c9b222",
+    "tests/initial_target_review/fixture.c": "0575196a69a528f28d52bd3515b0571ab754bbfaed9f15f90783f72bf7382be9",
+    "tests/initial_target_review/CMakeLists.txt": "32ce7cd5f845924c9cab626f1e8eeacc08558ec73bdb929dc12d83ada07f2467",
+    "tests/test_initial_target_review.py": "b2ccd00b0dcf0f15155fc1f04e0492bf395649485068384b37573cf120fcf684",
+    "tools/qualification/qwen_actual_frontier/initial.py": "ab8efdfad815c4b4e1e5577efa6a33572bacd738db16cee68918e3282a009d1e",
+    "tools/qualification/qwen_actual_frontier/pair.py": "ddd02c2fb46b2dae1900bbdebe7a05c19b8e305a2e629ae2b871a6f9571aa4e0",
+    "tools/qualification/qwen_actual_frontier/row_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "tools/qualification/sampling_trace_witness.py": "c9c862b3aec58660b586a90c6957c79a0e446d900d86622253200cfbbc021c39",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "src/sampling_trace.c": "1efb62144d79e7ae9a31af2ee627326eb76b634c3d7643a9890f551cd1076ce4",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/bind-recorded-policy.py": "fabd15973fa32338666f39dd1f76daa6a61c1e4d65f10975b0d52aac134f2510",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "evidence/mini-initial-target-data-review-20261115-r1134/initial-readers.zip": "08c7568451b33d868b403e0bd4d9645b14062b53d2d0aff14b962cce9ed5e5a4",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/binding.json": "64b3e90e8762410bd3584060d246511c106e0da8fe000e0d04719c3c48a34365",
+    "evidence/mini-high-ocaml-retired-stop-20261115-r1128/result.json": "469b00c9088d0e71ea80a8d1ddf31e65245fa1389376c3a5fee7f2d816c7e08b",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/reviewer-controls.py": "796c83eeba200fc6fe071f07f82383df74417fc2feb9275e661d26f31cf6b85a",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/review_capture.py": "c6f64ecf1cd56246c8577e2f2e4779060cb1172f546e02f8d8bb2cdff14b9538",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/initial-readers.zip": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/session_validation.py": "3764a5b84faf45fe791b41d6466f1289ec9fdf41b6d5145135953940b4717151",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/publish.py": "b724bae1a777b1646ace94d69765b4418397d94a50b3cb9f5f4dfc13b77bcf49"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/result.json": "efa480e29af0fbdefd31eb4179809ef151cbc2d82a379b6d4322330c156d1e73",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/recorded-policy-binding.json": "411f3274acf6b1ec14da29c3cfd108427f4d4a6b7e64ba0344beaea0df0e03ae",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/reviewer-controls.json": "2ce4571c306dd3c0f27eabfb3bd09474805651ddce27ccff9d51159c20899363",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/reader-bundle.json": "fee8d97a2737ef6c3b7e5f4ca7b7cae1c7d5eba4276fb6c58bd06a74b893148f",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/reused-input-sources.json": "edab3d587147071e19c53a0cdde530fa45c9fddbd1cc7da9065619304366b4de",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/status-checkpoint.json": "5b7c59059e2a05302c39832c23dbc378830738a6941ab3106a4ae298d4e599f0",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-qualification/plan.json": "f689251b9074bb22dc00512adedc804e716d83c32b93f61f1da3e73848532454",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-qualification/result.json": "4f03e4a939e0be5e09f8a5cbec131ed1c58461928531d3b4839bf1d84f9f4e1b",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-qualification/command.log": "37140c828700d1803973229496316083d88f9a9dd807cf37550dc0de75a9a7e8",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-recorded-policy/plan.json": "2ac3983e3c9b19a903ee21635c72000cf41d6dd696b32e030c84411c5163230e",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-recorded-policy/result.json": "f6a3e05123a87bea82d95f5949d3402b4c0ffc5e3d3ab21c9371b651a7d85f1a",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-recorded-policy/command.log": "2f325bd948a6f7c51bb3037f33973a04fe5d7f3cede0ec4546dbd6e7ec8484a0",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-reviewer-controls/plan.json": "cda3b238cc29a83ceefaecc2fd0e06ebc97053499c18a11f24a3312d2cf7a647",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-reviewer-controls/result.json": "1e1bdc73b760e7eeec240f98abb37a4f45e4ac81db05775f303077d11a922998",
+    "evidence/mini-first-target-recorded-policy-20261115-r1136/HOST-reviewer-controls/command.log": "c4fa71c091993cec68fbe64ccabb812716d5a31cf1fe3a975501ca764fcbbc5d"
+  },
+  "future_grant": false
+}

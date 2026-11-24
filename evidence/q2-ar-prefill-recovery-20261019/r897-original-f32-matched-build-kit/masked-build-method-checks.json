@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "future_grant": false,
+  "actual_capsule_members_verified": 35,
+  "actual_contract_sources_verified": true,
+  "immutable_recipes_and_original_F32_source_verified": true,
+  "fixture_and_oracle_source_recipe_pins_verified": true,
+  "unchanged_owned_lifecycle_functions": 18,
+  "exact_reused_function_ASTs": {
+    "launch-build.py": [
+      "run",
+      "sha256"
+    ],
+    "drive-build.py": [
+      "interrupted",
+      "proc_start",
+      "supervise"
+    ],
+    "collect-build.py": [
+      "extract_module",
+      "main",
+      "read",
+      "sha"
+    ],
+    "external-build-check.py": [],
+    "safe-extraction.py": [
+      "extract_archive",
+      "validate_member"
+    ]
+  },
+  "new_scope_mutations_refused": [
+    "schema",
+    "GPU_masked",
+    "model_inference",
+    "model_payload_access",
+    "future_grant",
+    "leases",
+    "ports",
+    "cpu_limit_mc",
+    "label",
+    "installed_files"
+  ],
+  "missing_admission_refused": true,
+  "expected_actual_build_commands": 254,
+  "actual_target_build": false,
+  "scope_frozen": false,
+  "admitted": false,
+  "numerical_or_quality_or_performance_qualified": false,
+  "source_sha256": {
+    "build-case.py": "5e1b1536695bcdee3d61007deef3cf0791c2d8288d5d63a247eecdae5d3459e0",
+    "build-controller.py": "b7b8737d41744e37dfbed33cde64d56818fae903cdc939104c6d25cc9d43d740",
+    "build-review.py": "3671d8d62ece9354483765177de571e23479707e6f9f14d887323ae8d259b714",
+    "collect-build.py": "b5b1e6391a3244de908d49d90e72e0886e5c47bc2444f3de87798bf94c75abc4",
+    "drive-build.py": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+    "external-build-check.py": "a3b52b78a6f23208893c240c16111b8c44c748520ded8eb49331e5dcb76b091f",
+    "launch-build.py": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "qualify.py": "9fbe54a1f716ed4de3df4641ec2f7840fb309e2aabe4a8c3dfa9737bb834d3b4",
+    "preparation.json": "ff30d654a6c312c422fa0f94f1a78a38070ffe47ef4b8795230bdbfa39ff061d",
+    "validation-fixture.json": "c8f6376c4e935bf05fd12b23879a6f462bbf64be875a4338fb4bf33be8457e09",
+    "workspace-inputs.json": "5cd6c932be6ae1f9418405b3e0320dcbeab225116db15f01826484f4219c1d55",
+    "workspace.tar.gz": "6a0490dde934c5971b4b6f8df9b691d727a0b1d9eae7b32adaeb0e63491be551"
+  }
+}

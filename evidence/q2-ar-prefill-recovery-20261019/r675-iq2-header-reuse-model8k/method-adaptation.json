@@ -1,0 +1,12 @@
+{
+  "CPU_only": true,
+  "GPU_used": false,
+  "keeper_donor": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k",
+  "keeper_changes": [
+    "validate_scope only"
+  ],
+  "numerical_build": false,
+  "current_parent": "R654 qualified by R655",
+  "normal_HC_and_SSM_and_native64_tails_preserved": true,
+  "future_grant": false
+}

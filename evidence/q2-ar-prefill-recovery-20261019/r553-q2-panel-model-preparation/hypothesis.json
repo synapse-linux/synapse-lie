@@ -1,0 +1,15 @@
+{
+  "proposal": "P03",
+  "parent": "R509/R520 normal selected;R552 C17 owner",
+  "axis": "original-byte global weight layout with load-once bounded model lifetime",
+  "changed_numerics": false,
+  "new_requantization": false,
+  "component": "R551 resident -10.193449/-11.363584%;cold per-call rejected",
+  "measured_stage_ms": 151.127138,
+  "stage_calls": 48,
+  "all48_mirror_bytes": 15854469120,
+  "cold_preparation_charged": true,
+  "normal_default": false,
+  "MTP_paused": true,
+  "required_next": "Actual caller/native fallback/loan lifetime proof,shared bench-server builds;then exact full-output original-model PP2048/TG128 through256K,load/memory and AR guards"
+}

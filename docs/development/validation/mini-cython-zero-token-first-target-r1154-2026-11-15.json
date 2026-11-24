@@ -1,0 +1,120 @@
+{
+  "schema": "synapse-lie.original-mini-zero-token-first-target.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "original_task": "build-cython-ext",
+  "original_reply_ordinal": 21,
+  "whole_task_verdict_claimed": false,
+  "actual_original_request": {
+    "prompt_tokens": 31184,
+    "generated_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_tokens": 28672,
+    "live_cached_tokens": 0,
+    "natural_stop": true,
+    "original_witness_retired": true,
+    "physical_prompt_and_output_counts_match_native": true,
+    "selected_native_turn_unchanged_on_reread": true,
+    "request_sha256": "3211af4b0bfe0e3e5ed7ce77a0769e74ae928712b6c260c551992bace24190bb",
+    "prompt_sha256": "eebffd69948335906b83c5db80de91ca456638ef519fab605d712257749fffca",
+    "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "first_target_decision": {
+    "decision_kind": 1,
+    "ordinary_target_before_any_emitted_token": true,
+    "proposal_or_MTP_verification_used_for_this_decision": false,
+    "physical_terminal_and_prompt_end_histories_match": true,
+    "independent_reference_and_C17_token_RNG_match": true,
+    "finite_raw_values": 248320,
+    "raw_terminal_rank": 3,
+    "raw_full_softmax_terminal_probability": 0.10552047840247024,
+    "filtered_terminal_probability": 0.11968013911560368,
+    "same_fixed_row_zero_DRY_terminal_probability": 0.11968013911560368,
+    "raw_row_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+    "corrupt_fragment_refused": true
+  },
+  "original_template": {
+    "exact_physical_original_xhigh_template": true,
+    "actual_bytes": 100273,
+    "messages": 41,
+    "assistant_messages": 20,
+    "selected_LIE_named_effort": "high",
+    "effective_original_template_effort": "xhigh",
+    "compiler_function_unmodified": true,
+    "medium_control_changes_prompt": true,
+    "discard_thinking_control_changes_prompt": true,
+    "literal_high_refused_by_original_template": true
+  },
+  "record_collection": {
+    "original_frame_fragment_bytes": 1007792,
+    "original_record_ordinal": 622,
+    "original_record_offset": 398500909,
+    "original_ordinal_preserved": true,
+    "selected_and_later_record_checksums_verified": true,
+    "unrelated_payload_checksums_verified": false,
+    "headers_scanned_without_exporting_unrelated_payloads": true,
+    "source_trace_bytes_at_open": 417769429,
+    "record_fragment_not_standalone_trace": true,
+    "full_trace_or_source_coverage_or_final_IO_claimed": false,
+    "footer_read_or_synthesized": false
+  },
+  "HOST_checks": {
+    "HOST-replay": {
+      "actual_exit_code": 0,
+      "peak_c": 90.375,
+      "GPU_visibility_masked": true
+    },
+    "HOST-template": {
+      "actual_exit_code": 0,
+      "peak_c": 86.75,
+      "GPU_visibility_masked": true
+    }
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-cython-zero-token-target-20261115-r1154/collect-retired-record.py": "e69080cf94a3884f16c8613451e0b65d9ca0cab53cd172b12dc8eb40eebb3d6f",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/replay-first-stop.py": "0faf436de5b8c016fb2ebc2495b92df2443e286593d24ae1c3e5e5de50dc852b",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/binding.json": "f06b3fd08d2b60919b54f4fed621b7eccd310a3295047b5d00e50b81c94c141b",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association.py": "7fe55231d9e4ef01ffddc2c471db5c5a8336e5cfc9362ba03f307e78857c6da9",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association-controls.json": "3f16d47197d9fc0993182e62b7f6dcc57f2611056b3ae0bf184acad2fff6939b",
+    "evidence/mini-length8-completed-audit-20261114-r1092/sampler-source-binding.json": "fb344a71b0694a44fc6fddc74628d685527fc28ea0857c0c2933d33dd7bed5b2",
+    "evidence/mini-dry-reference-20261113-r978/replay.py": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+    "evidence/mini-dry-reference-20261113-r978/build-v3/reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/audit-template.py": "426808f1b1d947b43ed12b615d2a84b41a6ea9225456314f06f187f4ea08197d",
+    "evidence/mini-original-template-parity-20261112-r956/original-template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "evidence/mini-native-capture-audit-20261112-r919/token-decode-utf8": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/result.json": "423e0bdb8caf015dc9b04bdbbe06224c55b190809cafb95cd9f695f2cd9ec85f",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/template-result.json": "0a7c9e0e4e6a4f728a9e1bb047ef4acf47ef6fd6eb0b18516424a14ee68b1653",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/template-reader-derivation.json": "0b6e9b35eacfde9cf3dacf6ce3bf31a011ad2517c342e89f9d9dfc1106c05c7a",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/prior-turn-context.json": "4c1a12997fbe99af5576daf6fc29db059cd46b832023f95033ac649ba301bf21",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/HOST-replay/result.json": "3525176e69c37f6100ad60f89c00c8cf5e8e1e754aab5f38e5b74a1551e9e3dd",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/HOST-template/result.json": "4c7a892889158a3587c4eff595cec02cc15a73b609b7ec1a10dc3579491638ac"
+  },
+  "source_files_and_data_stay_private": true,
+  "raw_dialogue_runtime_token_ID_RNG_or_logits_exported": false,
+  "original_task_or_harness_or_model_or_response_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_or_model_forward": false,
+  "numerical_state_or_quality_fix_proven": false,
+  "earlier_cache_or_MTP_state_correctness_proven": false,
+  "producer_math_runtime_replay_claimed": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_source_inventory": true,
+  "next_action": "After original suite release and inventory reconciliation, compare identical physical input initial target rows cold versus RAM-restored; retain the earlier R1142 case rather than replacing it.",
+  "limits": [
+    "This zero-token answer is a genuine ordinary target stop, not by itself an MTP verification or HTTP-content-loss defect.",
+    "The reference draw matches the captured numerical row and RNG; it does not prove that neural row correct for the original input.",
+    "Prior prefill/cache/MTP state can still affect that row; only the decision itself precedes a proposal verification.",
+    "Zero DRY uses the same fixed row; no complete alternate generation or quality improvement is measured.",
+    "This is one retired request inside an active original task, with no whole-task or full-suite verdict.",
+    "Only the selected record and a later record have payload checksum verification in the fast scan; no complete-prefix validation is claimed."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Final log flush after publication wrapper exited; source and binaries unchanged",
+  "publication_exit_code": 0,
+  "corrected_early_log_hashes": [
+    {
+      "path": "publication-run/temperatures.jsonl",
+      "early_sha256": "26c41b7b1ba8e7b419fb1b952e3c68a9cf413c0262cdc1b06e0b170b5d49fd8c",
+      "terminal_sha256": "653c0deefb4df228a60c4593a74ddc526419906b11f652cbea5857469d1f362a"
+    },
+    {
+      "path": "publication-run/command.log",
+      "early_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_sha256": "79ac724be430938b1af7dec80679f6390bf427a754b54e44689b251366e0889f"
+    }
+  ]
+}

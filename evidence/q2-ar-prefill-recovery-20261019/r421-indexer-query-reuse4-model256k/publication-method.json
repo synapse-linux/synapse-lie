@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_performance_result": false,
+  "saved_R407_rate_cells_exact": 128,
+  "saved_R407_samples": 768,
+  "saved_R407_review_sha256": "f5db3855555bda6934f6a9b79abdd535722526eb1e844dfac9085dd0ef103d36",
+  "saved_R407_csv_sha256": "d87b08473172af8882bc4910a8800fca7a6f441551d287151478e60d551567fe",
+  "synthetic_indexer_profile_chunks": 280,
+  "complete_score_mark_accounted": true,
+  "independent_closed_form_aggregate_checked": true,
+  "negative_controls": [
+    "changed raw duration",
+    "stale saved warmup rate",
+    "changed signs",
+    "lost warmup sample",
+    "partial aggregate",
+    "missing two-query score",
+    "missing four-query score",
+    "omitted mark",
+    "changed carry policy",
+    "incomplete interval ledger",
+    "changed other-kernel ledger"
+  ],
+  "source_sha256": {
+    "publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948",
+    "test-publication.py": "a0e5224af9cc00999c6aac493e4f2470c9716d76f0fd2db2fa0584a1c993dd30",
+    "profile-review.py": "5a71a1b2a134ef89708314c132e707e49732258bba433da996228c6bedd72f63"
+  },
+  "reused_R407_arithmetic_source_sha256": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8"
+}

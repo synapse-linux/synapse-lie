@@ -1,0 +1,27 @@
+[
+  {
+    "label": "runtime-leaf-configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-binding-r661/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-binding-r661/source",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DLIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC=ON",
+      "-DLIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659/CMakeFiles/q2_reuse4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-reuse4-probe.hip.o",
+      "-DLIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT_SHA256=638cc759dc84719fdd6ee520e4d7f25b80058af86069f9db5ef25343342905c3",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 0
+  }
+]

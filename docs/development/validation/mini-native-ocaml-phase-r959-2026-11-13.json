@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.original-ocaml-passive-exec-r959.v1",
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "passed": true,
+  "plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "completed_tasks": 2,
+  "planned_tasks": 19,
+  "original_task": "fix-ocaml-gc",
+  "task_receipt_sha256": "eddfdf2cb44a69f77ba31efc929c549a0f3a0a4f767e03578615c4978d2c7e17",
+  "trajectory_sha256": "c292fb4f38e3f1ad6eaca7b0fb7f4f1f7a3ec77dd3553102b91329913bf317ed",
+  "original_task_PASS": true,
+  "task_wall_seconds": 1823.545724,
+  "native_phase_seconds": {
+    "environment_setup": 7.591991,
+    "agent_setup": 27.296981,
+    "agent_execution": 1254.668202,
+    "verifier": 512.131106
+  },
+  "native_agent_turns": 26,
+  "native_parser_rejections": 1,
+  "empty_finals": 0,
+  "literal_loop_episodes": 0,
+  "longest_identical_full_roundtrip": 1,
+  "terminal_empty_wait_calls": 3,
+  "original_verifier": {
+    "category": "original-verifier-entry",
+    "elapsed_seconds": 507.96751996,
+    "exit_code": 0,
+    "start_UTC": "2026-11-12T23:24:59.509470+00:00",
+    "finish_UTC": "2026-11-12T23:33:27.476990+00:00"
+  },
+  "original_install": {
+    "category": "original-package-install",
+    "elapsed_seconds": 9.091830388,
+    "exit_code": 0,
+    "start_UTC": "2026-11-12T23:03:36.152774+00:00",
+    "finish_UTC": "2026-11-12T23:03:45.244604+00:00"
+  },
+  "all_verifier_related_execs": [
+    {
+      "category": "original-verifier-entry",
+      "elapsed_seconds": 507.96751996,
+      "exit_code": 0,
+      "start_UTC": "2026-11-12T23:24:59.509470+00:00",
+      "finish_UTC": "2026-11-12T23:33:27.476990+00:00"
+    },
+    {
+      "category": "original-verifier-entry",
+      "elapsed_seconds": 0.022584619,
+      "exit_code": 0,
+      "start_UTC": "2026-11-12T23:24:58.107529+00:00",
+      "finish_UTC": "2026-11-12T23:24:58.130113+00:00"
+    }
+  ],
+  "all_install_related_execs": [
+    {
+      "category": "original-package-install",
+      "elapsed_seconds": 9.091830388,
+      "exit_code": 0,
+      "start_UTC": "2026-11-12T23:03:36.152774+00:00",
+      "finish_UTC": "2026-11-12T23:03:45.244604+00:00"
+    },
+    {
+      "category": "original-package-install",
+      "elapsed_seconds": 0.023172871,
+      "exit_code": 0,
+      "start_UTC": "2026-11-12T23:03:34.767676+00:00",
+      "finish_UTC": "2026-11-12T23:03:34.790849+00:00"
+    }
+  ],
+  "selection_rule": "Longest duration per original verifier/install command category; short original helper execs remain explicit",
+  "verifier_phase_seconds_outside_observed_exec": 4.163586040000041,
+  "observed_snapshots": 157,
+  "unique_container_events": 341,
+  "paired_original_execs": 112,
+  "source_sha256": "1a5df858f6d5257d38c943e34f51c02a87a4bdd3a2158477548949b50725121a",
+  "observer_sha256": "3be9196074e7d5731c3b1441c81bc6a34a1a18551ee663faf6414f39a3ca54e1",
+  "scope_binding_sha256": "d9d1138f6136499405b4841d11e9b295cee19f6d1bd5a5f226ee74bfeee6eb15",
+  "completed_observation_sha256": "254bfdc400cf9fcc2f29e22117bad32a5b55da2b86814df83179f62b14524604",
+  "GPU_used_for_this_audit": false,
+  "new_model_forward_for_this_audit": false,
+  "container_exec_or_mutation": false,
+  "original_benchmark_modified": false,
+  "raw_prompt_reply_commands_or_logical_ID_exported": false,
+  "quality_suite_complete": false,
+  "phase_rates": {
+    "prefill": 1297.0944035435118,
+    "decode": 38.75398860362502
+  },
+  "phase_rates_are_instrumented_quality_scope_not_canonical_throughput": true,
+  "historical_setup_timeout_cause_proven": false,
+  "LIE_forward_absence_during_verifier_proven": false,
+  "initial_local_reader_failure_sha256": "2ee97953916623ee42ff7c447062c7de7d5c92342c63ef7dad53ca5c0ada25c9",
+  "limits": [
+    "The original verifier-related exec accounts for its measured duration; remaining phase time is unassigned and both short helper entries remain explicit.",
+    "Passive Docker event durations do not independently prove historical GPU idleness or locate individual operations inside the verifier.",
+    "The successful install does not retroactively explain or repair the old original120-second setup timeout.",
+    "This is an interim completed-task audit; the original19-task suite remains active and no task/test/container is patched."
+  ],
+  "future_grant": false,
+  "private_saved_observations_inventory_sha256": "b40bb1aabbcf97e85f1914788f48da3b240ef3c2d65d70f70d721c7d75e71c18",
+  "private_proof_sha256": "52da8424824a2ebed651079e16072aad7f007989c64fc14dc5e3cc75c01ee91f"
+}

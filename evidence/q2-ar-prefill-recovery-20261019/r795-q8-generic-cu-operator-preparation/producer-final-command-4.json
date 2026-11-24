@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/tmp/lie-r795-data-q7r7equ7/test-q8-generic-operator-data-normal"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\":true,\"GPU_used\":false,\"model_inference\":false,\"changed_graph_fixtures\":27,\"rotating_bank_fixtures\":18,\"positive_FP64_rows\":111453,\"variant_refusals\":27,\"actual_GPU_graphs_qualified\":false}\n",
+  "stderr": ""
+}

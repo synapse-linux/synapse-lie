@@ -1,0 +1,7 @@
+{
+  "pid": 4053995,
+  "start_ticks": 27477571,
+  "group": 4053995,
+  "role": "Observe only admitted R867; collect once after release; no new GPU/model request",
+  "future_grant": false
+}

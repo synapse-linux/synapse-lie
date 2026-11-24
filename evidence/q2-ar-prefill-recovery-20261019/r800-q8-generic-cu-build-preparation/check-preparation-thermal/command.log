@@ -1,0 +1,11 @@
+{"label": "actual-capsule-input-check", "actual_exit_code": 0}
+{"label": "driver-contract-controls", "actual_exit_code": 0}
+{"label": "compile-host-normal-0", "actual_exit_code": 0}
+{"label": "compile-host-normal-1", "actual_exit_code": 0}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/check-preparation.py", line 66, in <module>
+    assert not codeobject_spans(target.read_bytes())
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hip_codeobjects.py", line 26, in codeobject_spans
+    raise ValueError("Expected little-endian ELF64")
+ValueError: Expected little-endian ELF64

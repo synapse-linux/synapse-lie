@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.qwen-ssm-register-b-qualifier.v1",
+  "date": "2026-10-25",
+  "preparation_complete": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "model_default_changed": false,
+  "qualification": {
+    "passed": true,
+    "GPU_used": false,
+    "performance_assessed": false,
+    "model_selected": false,
+    "binary": "build/q2-ssm-register-b-qualifier-r379/lie-ssm-register-b-qualify",
+    "binary_sha256": "c4c8b9bcf00a5966396730cd03511cdf9125739089b0b76886ee39dd6044438c",
+    "whole_module_and_reached_functions": {
+      "parent": {
+        "expected_image_sha256": "b7deab85bccf0503b6a053065e2a263cba4428e873d961a1cb556abd0fd2e3fa",
+        "expected_image_bytes": 1732664,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r379-ssm-register-b-qualifier/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "function_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874",
+        "function_bytes": 21912
+      },
+      "candidate": {
+        "expected_image_sha256": "b7deab85bccf0503b6a053065e2a263cba4428e873d961a1cb556abd0fd2e3fa",
+        "expected_image_bytes": 1732664,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r379-ssm-register-b-qualifier/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmRegisterBKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+        "function_sha256": "cf45ddb0d26b78fa16e8d56f0f481e5bc8180e7bcba756ac478fc1d400dbd391",
+        "function_bytes": 25100
+      },
+      "boundary": {
+        "expected_image_sha256": "b7deab85bccf0503b6a053065e2a263cba4428e873d961a1cb556abd0fd2e3fa",
+        "expected_image_bytes": 1732664,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r379-ssm-register-b-qualifier/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+        "function_sha256": "5d0e63bee77ea0438e5cab9a7cffe4a607f6981b6490f2e78719cf390c6a1b07",
+        "function_bytes": 784
+      }
+    },
+    "all_original_23_native_entries_exact": true,
+    "new_entry_exact_to_R378": true,
+    "graph_C17_definitions_exact_to_prior": true,
+    "shared_array_and_FP64_and_graph_oracle_function_ASTs_unchanged": [
+      "chunk_check",
+      "compact_bindings",
+      "compact_edges",
+      "compact_graph_check",
+      "compact_nodes",
+      "compact_spans",
+      "header_check",
+      "pair_check",
+      "required_store_check",
+      "timing_check",
+      "witness_check"
+    ],
+    "schema_dispatch_changed_only": [
+      "check",
+      "log_check"
+    ],
+    "wrapper_unit_tests": 2,
+    "wrapper_method_log_sha256": "05a1641bef499cea1e23dbe8837c43f0ea21007bc97b7e23f310d56e1091a242",
+    "CPU_CTests": 4,
+    "ASan_UBSan_LSan": true,
+    "graph_refusals_per_normal_or_sanitized_mode": 435,
+    "actual_graph_nodes_required": 16,
+    "actual_graph_edges_required": 13,
+    "full_GPU_numerics_pending": true,
+    "actual_graph_explicit_argument_values_required": 136,
+    "explicit_argument_count_note": "Includes the complete native72-byte attention aggregate as one explicit argument, not only scalar/pointer arguments."
+  },
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "performance_assessed": false,
+    "binary": "build/q2-ssm-register-b-qualifier-r379/lie-ssm-register-b-qualify",
+    "binary_sha256": "c4c8b9bcf00a5966396730cd03511cdf9125739089b0b76886ee39dd6044438c",
+    "function_symbols": {
+      "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmRegisterBKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+      "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+    },
+    "post_main_capture_enabled": true,
+    "source_compilation_only": true,
+    "model_default_changed": false,
+    "full_GPU_numerics_pending": true
+  },
+  "shared_graph_definitions_extracted_without_changes": true,
+  "shared_array_and_FP64_oracles_unchanged": true,
+  "actual_runtime_gate_required": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r379-ssm-register-b-qualifier",
+  "initial_script_error_retained": {
+    "actual_exit_code": 1,
+    "error": "SyntaxError: unterminated string literal in local source-generator script",
+    "source_files_modified": false,
+    "GPU_used": false
+  }
+}

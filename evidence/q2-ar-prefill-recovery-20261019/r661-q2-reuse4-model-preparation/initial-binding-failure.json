@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "cause": "The R648 source overlay contains only three replacement files; it is not a complete provider tree",
+  "correction": "Copy the full retained R406 provider tree, overlay the exact R648 files and the private executor into a separate owned directory",
+  "evidence": "binding-thermal/command.log",
+  "original_scope_preserved": "build/q2-reuse4-binding-r661",
+  "numerical_or_model_failure": false
+}

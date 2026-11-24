@@ -1,0 +1,465 @@
+{
+  "schema": "synapse-lie.ssm-LDS-compiler-envelope.v1",
+  "status": "compiler_resource_envelope_observed_hardware_and_actual_SSM_unverified",
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope",
+  "source": "tools/qualification/lds-compiler-envelope-probe.hip",
+  "compiler": "/opt/rocm/lib/llvm/bin/clang++",
+  "target": "gfx1151",
+  "original_parent_flags": "Retained actual R336/R334 HIP compilation command, including C++20/-O3 and architecture flags",
+  "resource_probe": {
+    "passed": true,
+    "GPU_used": false,
+    "kernel_loaded": false,
+    "kernel_launched": false,
+    "original_SSM_kernel_compiled": false,
+    "original_model_performance_measured": false,
+    "production_sources_and_binaries_changed": false,
+    "actual_parent_HIP_flags_reused": true,
+    "source_sha256": "2b1f497513948aeb37ff86b3cc20398a2ceb1f15ca5bd14b923005abb8979ebc",
+    "parent_compiler_record_sha256": "1ef6ab508906eb3b6188b4808f8bba795fb897c48f36c3e12a39589ed52ba097",
+    "results": [
+      {
+        "requested_bytes": 49152,
+        "actual_compile_exit_code": 0,
+        "argv": [
+          "/opt/rocm/lib/llvm/bin/clang++",
+          "-DLIE_LDS_COMPILER_PROBE_BYTES=49152",
+          "-DENGINE_ENABLE_HIP=1",
+          "-DHIPBLASLT_USE_ROCROLLER",
+          "-DLIE_ATTENTION_DISPATCH_STATS=1",
+          "-DLIE_C17_ROW_READER=1",
+          "-DLIE_C17_SAMPLING=1",
+          "-DLIE_DIRECTIONAL_STEERING=1",
+          "-DLIE_LONG_CONTEXT_WMMA=1",
+          "-DLIE_QWEN_Q2_FORMATS=1",
+          "-DLIE_QWEN_Q2_OPTIMIZED=1",
+          "-DLIE_VISION_WEIGHT_DECODE=1",
+          "-DQFN_ROCM_BUILD=1",
+          "-DUSE_PROF_API=1",
+          "-D__HIP_PLATFORM_AMD__=1",
+          "-D__HIP_ROCclr__=1",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-isystem",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source/src/models/qwen38_flash_next/kernels/rocm/mmq",
+          "-include",
+          "chrono",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-std=c++20",
+          "--offload-arch=gfx1151",
+          "-O3",
+          "-ffast-math",
+          "-fno-finite-math-only",
+          "-Wno-unused-command-line-argument",
+          "-DWITH_GZFILEOP",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-lds-compiler-envelope-r356/lds-corrected-49152.o",
+          "-x",
+          "hip",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/lds-compiler-envelope-probe.hip"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-build",
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/compile-corrected-49152.log",
+        "metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 16,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_x"
+            },
+            {
+              ".offset": 28,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_y"
+            },
+            {
+              ".offset": 32,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_z"
+            },
+            {
+              ".offset": 36,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_x"
+            },
+            {
+              ".offset": 38,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_y"
+            },
+            {
+              ".offset": 40,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_z"
+            },
+            {
+              ".offset": 42,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_x"
+            },
+            {
+              ".offset": 44,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_y"
+            },
+            {
+              ".offset": 46,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_z"
+            },
+            {
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_x"
+            },
+            {
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_y"
+            },
+            {
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_z"
+            },
+            {
+              ".offset": 88,
+              ".size": 2,
+              ".value_kind": "hidden_grid_dims"
+            }
+          ],
+          ".group_segment_fixed_size": 49152,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 280,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "lie_qualify_lds_compiler_envelope",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 13,
+          ".sgpr_spill_count": 0,
+          ".symbol": "lie_qualify_lds_compiler_envelope.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 6,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "codeobjects": {
+          "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/code-corrected-49152/co00.hsaco": "9af9cade4e6f68191d09fea5af790bf875bdecc3c29a28168e54aeabeaa223cd"
+        },
+        "shared_memory_ISA_lowering": "volatile FLAT through src_shared_base",
+        "native_SSM_instruction_path_reproduced": false
+      },
+      {
+        "requested_bytes": 65536,
+        "actual_compile_exit_code": 0,
+        "argv": [
+          "/opt/rocm/lib/llvm/bin/clang++",
+          "-DLIE_LDS_COMPILER_PROBE_BYTES=65536",
+          "-DENGINE_ENABLE_HIP=1",
+          "-DHIPBLASLT_USE_ROCROLLER",
+          "-DLIE_ATTENTION_DISPATCH_STATS=1",
+          "-DLIE_C17_ROW_READER=1",
+          "-DLIE_C17_SAMPLING=1",
+          "-DLIE_DIRECTIONAL_STEERING=1",
+          "-DLIE_LONG_CONTEXT_WMMA=1",
+          "-DLIE_QWEN_Q2_FORMATS=1",
+          "-DLIE_QWEN_Q2_OPTIMIZED=1",
+          "-DLIE_VISION_WEIGHT_DECODE=1",
+          "-DQFN_ROCM_BUILD=1",
+          "-DUSE_PROF_API=1",
+          "-D__HIP_PLATFORM_AMD__=1",
+          "-D__HIP_ROCclr__=1",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-isystem",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source/src/models/qwen38_flash_next/kernels/rocm/mmq",
+          "-include",
+          "chrono",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-std=c++20",
+          "--offload-arch=gfx1151",
+          "-O3",
+          "-ffast-math",
+          "-fno-finite-math-only",
+          "-Wno-unused-command-line-argument",
+          "-DWITH_GZFILEOP",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-lds-compiler-envelope-r356/lds-corrected-65536.o",
+          "-x",
+          "hip",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/lds-compiler-envelope-probe.hip"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-build",
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/compile-corrected-65536.log",
+        "metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 16,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_x"
+            },
+            {
+              ".offset": 28,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_y"
+            },
+            {
+              ".offset": 32,
+              ".size": 4,
+              ".value_kind": "hidden_block_count_z"
+            },
+            {
+              ".offset": 36,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_x"
+            },
+            {
+              ".offset": 38,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_y"
+            },
+            {
+              ".offset": 40,
+              ".size": 2,
+              ".value_kind": "hidden_group_size_z"
+            },
+            {
+              ".offset": 42,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_x"
+            },
+            {
+              ".offset": 44,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_y"
+            },
+            {
+              ".offset": 46,
+              ".size": 2,
+              ".value_kind": "hidden_remainder_z"
+            },
+            {
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_x"
+            },
+            {
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_y"
+            },
+            {
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "hidden_global_offset_z"
+            },
+            {
+              ".offset": 88,
+              ".size": 2,
+              ".value_kind": "hidden_grid_dims"
+            }
+          ],
+          ".group_segment_fixed_size": 65536,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 280,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "lie_qualify_lds_compiler_envelope",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 13,
+          ".sgpr_spill_count": 0,
+          ".symbol": "lie_qualify_lds_compiler_envelope.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 6,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "codeobjects": {
+          "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/code-corrected-65536/co00.hsaco": "399a5414f8aae56c7dd691fa42d100dfe44cae41d3e4c22413221f87deaea248"
+        },
+        "shared_memory_ISA_lowering": "volatile FLAT through src_shared_base",
+        "native_SSM_instruction_path_reproduced": false
+      },
+      {
+        "requested_bytes": 98304,
+        "actual_compile_exit_code": 1,
+        "argv": [
+          "/opt/rocm/lib/llvm/bin/clang++",
+          "-DLIE_LDS_COMPILER_PROBE_BYTES=98304",
+          "-DENGINE_ENABLE_HIP=1",
+          "-DHIPBLASLT_USE_ROCROLLER",
+          "-DLIE_ATTENTION_DISPATCH_STATS=1",
+          "-DLIE_C17_ROW_READER=1",
+          "-DLIE_C17_SAMPLING=1",
+          "-DLIE_DIRECTIONAL_STEERING=1",
+          "-DLIE_LONG_CONTEXT_WMMA=1",
+          "-DLIE_QWEN_Q2_FORMATS=1",
+          "-DLIE_QWEN_Q2_OPTIMIZED=1",
+          "-DLIE_VISION_WEIGHT_DECODE=1",
+          "-DQFN_ROCM_BUILD=1",
+          "-DUSE_PROF_API=1",
+          "-D__HIP_PLATFORM_AMD__=1",
+          "-D__HIP_ROCclr__=1",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+          "-isystem",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-source/src/models/qwen38_flash_next/kernels/rocm/mmq",
+          "-include",
+          "chrono",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-std=c++20",
+          "--offload-arch=gfx1151",
+          "-O3",
+          "-ffast-math",
+          "-fno-finite-math-only",
+          "-Wno-unused-command-line-argument",
+          "-DWITH_GZFILEOP",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-lds-compiler-envelope-r356/lds-corrected-98304.o",
+          "-x",
+          "hip",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/lds-compiler-envelope-probe.hip"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-even-normal-r334/provider-build",
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/compile-corrected-98304.log"
+      }
+    ],
+    "limits": "This volatile initialized shared-memory probe tests compiler emission and exact metadata, not the original SSM arithmetic, occupancy, device acceptance or silicon ceiling. A resource compiler refusal is scoped to this toolchain and target, never an unmeasured physical bandwidth or speed limit."
+  },
+  "native_source_budget": {
+    "path": "kernels/hip/qwen_flash/f16_projection_body.inc",
+    "sha256": "51986a618c829ca71aa4819c376b3b711ca7484544310f6da5aeaa77359a464b",
+    "rows": [
+      {
+        "BM": 256,
+        "BN": 128,
+        "BK": 2,
+        "decoded_A_bytes": 32768,
+        "B_bytes": 16384,
+        "compute_panel_bytes": 49152,
+        "total_native_LDS_bytes": 49152,
+        "K32_blocks": 80,
+        "K_stage_iterations": 40,
+        "source_CTA_barriers_in_K_loop": 80
+      },
+      {
+        "BM": 256,
+        "BN": 128,
+        "BK": 4,
+        "decoded_A_bytes": 65536,
+        "B_bytes": 32768,
+        "compute_panel_bytes": 98304,
+        "total_native_LDS_bytes": 98304,
+        "K32_blocks": 80,
+        "K_stage_iterations": 20,
+        "source_CTA_barriers_in_K_loop": 40
+      }
+    ],
+    "formula": "LDS panel bytes = BK * (BM + BN) * 4 * sizeof(uint4); final size is max(panel, unchanged SSM transpose)",
+    "plain_BK4_not_compiler_admitted": true,
+    "native_epilogue_also_has_BK2_admission_assertion": true,
+    "actual_BK4_SSM_not_compiled": true
+  },
+  "initial_reader_failure": {
+    "GPU_used": false,
+    "actual_driver_exit_code": 1,
+    "compile_49152_succeeded": true,
+    "requested_LDS_metadata_exact": true,
+    "cause": "Reader required DS mnemonic spellings, but this volatile initialized probe is emitted as FLAT loads/stores through src_shared_base. Exact group LDS metadata already matched49152bytes.",
+    "kernel_launched": false,
+    "correction": "Accept only a verified shared-memory lowering: direct DS read/write, or paired FLAT load/store with two explicit src_shared_base operations, plus exact LDS metadata and barrier. Source and requested allocation unchanged; this is not native SSM instruction selection."
+  },
+  "thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r356-ssm-LDS-compiler-envelope/probe.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 45.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 70.875
+    },
+    "elapsed_s": 5.230703121982515
+  },
+  "normal_product_changed": false,
+  "hardware_GPU_execution_verified": false,
+  "original_model_performance_measured": false,
+  "one_axis_next_action": "A wider K stage needs an exact compact/shared operand design and current-parent ablation first; changing BK alone exceeds the observed compiler contract. Existing negative prepared-half, register-A and altered-wave instances remain scoped, without repeating them unchanged.",
+  "limits": [
+    "This probe only requests initialized volatile LDS and has no model or launch wrapper. It is not a new inference variant.",
+    "Its ISA uses FLAT through the explicit shared aperture; exact LDS metadata and barrier/read/write evidence are required. It does not reproduce native SSM instruction selection.",
+    "The96KiBcompiler error is a toolchain/target constraint, not a measured silicon capacity, occupancy, bandwidth or throughput ceiling.",
+    "Source loop/barrier arithmetic is not timing, and successful64KiBemission does not qualify that allocation on the device.",
+    "R355running model window and all frozen sources/binaries/reviewers remain unchanged. P01actual alternative/numerical/performance gates remain open."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-30T01:15:56.355458+00:00",
+  "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+  "admission_observed": true,
+  "local_driver_session": 72463,
+  "profile_case_exits": [
+    0,
+    0
+  ],
+  "new_admission": false,
+  "future_grant": false
+}

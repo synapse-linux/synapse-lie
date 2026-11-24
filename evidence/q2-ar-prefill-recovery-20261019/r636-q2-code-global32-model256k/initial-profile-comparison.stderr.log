@@ -1,0 +1,4 @@
+<stdin>:15: SyntaxWarning: invalid decimal literal
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+TypeError: compare_profiles() takes 2 positional arguments but 3 were given

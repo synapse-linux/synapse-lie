@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "configured_and_built_actual_public_target": true,
+  "qualified_object_refusals": 8,
+  "unknown_role_refusals": 1,
+  "unsupported_scope_refusals": 5,
+  "normal_OFF_does_not_touch_target": true,
+  "commands": [
+    {
+      "label": "NATIVE-pin",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=NATIVE",
+        "-DLIE_QWEN_SSM_GROUP8_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid4-normal-r654/f16_projection.hip.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "NATIVE-missing",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=NATIVE",
+        "-DLIE_QWEN_SSM_GROUP8_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/missing.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "NATIVE-relative",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=NATIVE",
+        "-DLIE_QWEN_SSM_GROUP8_NATIVE_OBJECT=relative.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "NATIVE-wrong",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=NATIVE",
+        "-DLIE_QWEN_SSM_GROUP8_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/unqualified-input.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "NATIVE-symlink",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=NATIVE",
+        "-DLIE_QWEN_SSM_GROUP8_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/native-linked.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "QUALIFIED-pin",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=QUALIFIED",
+        "-DLIE_QWEN_SSM_GROUP8_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid8-r696/CMakeFiles/ssm_grid8.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid8-probe.hip.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "QUALIFIED-missing",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=QUALIFIED",
+        "-DLIE_QWEN_SSM_GROUP8_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/missing.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "QUALIFIED-relative",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=QUALIFIED",
+        "-DLIE_QWEN_SSM_GROUP8_QUALIFIED_OBJECT=relative.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "QUALIFIED-wrong",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=QUALIFIED",
+        "-DLIE_QWEN_SSM_GROUP8_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/unqualified-input.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "QUALIFIED-symlink",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=QUALIFIED",
+        "-DLIE_QWEN_SSM_GROUP8_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/qualified-linked.o",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "unknown-role",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DROLE=other",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "scope-target",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1100",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "scope-format",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=OFF",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "scope-CPU",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=ON",
+        "-DENGINE_ENABLE_HIP=OFF",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "scope-conflict",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=ON",
+        "-DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=ON",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "scope-other-screen",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DENGINE_ENABLE_HIP=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=ON",
+        "-DLIE_QWEN_OUTPUT_COMPLETE_TILE_MODEL_SCREEN=ON",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "normal-OFF-no-target-access",
+      "argv": [
+        "cmake",
+        "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-DBIND=ON",
+        "-DLIE_QWEN_SSM_GROUP8_MODEL_SCREEN=OFF",
+        "-P",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "build_receipt_sha256": "36af3cf02f3868c29fa9d994feb739024486ea0f310200fe43fba858e4b06127",
+  "source_sha256": {
+    "include/lie/hip_qwen_ssm_group8_model.h": "ee93e21df418db0b0f515e44fcf26e2b7a563055ccb416377ae373591a0d637a",
+    "src/models/qwen_ssm_group8_submit.c": "fe1b1cf6b938d4ba36b81e8a926915643e3e7454a44415b56fd904c25b2c8d09",
+    "kernels/hip/qwen_flash/ssm_group8_residency.hip": "d3901b6a928b9fce53db833048bf21c41508055a3d63598abe7e167380a9bc2c",
+    "cmake/qwen-ssm-group8-model.cmake": "bfe933e1f4740dc02fa7237d571435d275bcc495e19abd0f66e4b5c6ba1b8687",
+    "cmake/gufo-runtime/CMakeLists.txt": "c34602c589aa5dc81ab1a01600da87140ae40330d892c66d71be325b848dbda6",
+    "tests/test_qwen_ssm_group8_model.c": "915532ebe9d8eb14ad00ef1b8d0877c25c1d029e343767d1a17758e8c19cbe5f",
+    "tests/test_qwen_ssm_group8_residency.cpp": "d4a3e827412a1f61cbc428e1ced16577ddd37c81d58f221a4fd38b9f4d122f04",
+    "tools/qualification/ssm_group8_model/CMakeLists.txt": "438e6d07fc33e37b7c10021ee0748042e2f621845cdbeb460134c58d374133bf"
+  },
+  "model_GPU_launch_verified": false,
+  "model_PP_TG_measured": false,
+  "goal_complete": false
+}

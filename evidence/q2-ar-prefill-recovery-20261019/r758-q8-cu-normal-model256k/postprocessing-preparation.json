@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_GPU_work": false,
+  "frozen_workload_changed": false,
+  "exact_integer_rate_functions_preserved": true,
+  "actual_R746_512_measured_samples_retotalled": true,
+  "result_sign_controls": [
+    "POSITIVE",
+    "NEGATIVE",
+    "MIXED",
+    "MIXED",
+    "MIXED"
+  ],
+  "normal_binary_pair_metadata_correct": true,
+  "source_sha256": {
+    "collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "replay.py": "2952afe0075b275a363218f117c82f8879cca81c5dc484a686cd28139fbf5f4e",
+    "publish-result.py": "0b485727e122a15fe17a53cdb2324f8b1acf36f07a24abae325c10ce946e6391",
+    "render-report.py": "12ef9ac6c4a7e5668a1e3286f8360d4f0adc8a3838868e827649851442d704b2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "benchmark_complete": false,
+  "all_frozen_inputs_rehashed": true,
+  "source_and_binary_unchanged": true,
+  "full_CPU_reader_controls_pass": true
+}

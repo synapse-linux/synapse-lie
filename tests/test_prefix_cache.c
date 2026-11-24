@@ -6,6 +6,13 @@
 #include <poll.h>
 #include <stdio.h>
 #include <time.h>
+#include <stdatomic.h>
+static atomic_uint_fast64_t auto_room=UINT64_MAX;
+static bool auto_supported=true;
+bool __wrap_lie_cache_ram_host_room(uint64_t retained,uint64_t *room){
+    (void)retained;*room=atomic_load(&auto_room);return *room!=UINT64_MAX-1;
+}
+int __wrap_lie_backend_prefix_state_supported(void){return auto_supported;}
 
 #define TEST_CACHE_BYTES (UINT64_C(16) * 1024u * 1024u)
 
@@ -114,14 +121,37 @@ int main(void){
     lie_job_cancel(j);fake_barrier_release();consume(j,LIE_FLOW_CANCELLED);
     i=run(c,a,4);assert(!i.cached_tokens);i=run(c,a,4);assert(i.cached_tokens==4);stop(c);
 
-    for(unsigned fault=1;fault<=3;++fault){
-        c=start(TEST_CACHE_BYTES);if(fault==3)run(c,a,4);
+    for(unsigned mode=0;mode<2;++mode)for(unsigned fault=1;fault<=3;++fault){
+        c=start(mode?LIE_CACHE_RAM_AUTO:TEST_CACHE_BYTES);if(fault==3)run(c,a,4);
         f=fake_calls_snapshot();fake_state_fault(fault);consume(submit(c,a,4),LIE_FLOW_ERROR);
         wait_state(c,LIE_FAILED);fake_calls after=fake_calls_snapshot();
         assert(after.decode==f.decode); /* Never decode a partial/invalid state. */
         if(fault==3)assert(after.prefill==f.prefill&&after.restore==f.restore+1); /* No fallback. */
         stop(c);
     }
+    /* Same core and complete provider state: default auto grows with the
+     * observed frontier, then evicts on pressure without mutating the model. */
+    c=start(LIE_CACHE_RAM_AUTO);
+    lie_core_snapshot(c,&ci);assert(ci.cache.budget_status==LIE_CACHE_RAM_WAITING);
+    i=run(c,a,4);assert(!i.cached_tokens);
+    lie_core_snapshot(c,&ci);one=ci.cache.largest_state_bytes;
+    assert(one&&ci.cache.desired_bytes==one*6&&ci.cache.budget_bytes==one*6);
+    assert(ci.cache.observed_tokens==4&&ci.cache.context_tokens==128);
+    assert(run(c,a,4).cached_tokens==4);
+    run(c,a,9);lie_core_snapshot(c,&ci);
+    assert(ci.cache.largest_state_bytes>one&&ci.cache.observed_tokens==8);
+    assert(ci.cache.desired_bytes==ci.cache.largest_state_bytes*6);
+    atomic_store(&auto_room,0);i=run(c,a,4);assert(!i.cached_tokens);
+    lie_core_snapshot(c,&ci);
+    assert(!ci.cache.retained_bytes&&!ci.cache.index_bytes&&ci.cache.evictions);
+    assert(ci.cache.budget_status==LIE_CACHE_RAM_PRESSURE);
+    atomic_store(&auto_room,UINT64_MAX-1);run(c,a,4);lie_core_snapshot(c,&ci);
+    assert(ci.cache.budget_status==LIE_CACHE_RAM_UNKNOWN&&!ci.cache.budget_bytes);
+    atomic_store(&auto_room,UINT64_MAX);run(c,a,4);assert(run(c,a,4).cached_tokens==4);stop(c);
+    auto_supported=false;c=start(LIE_CACHE_RAM_AUTO);run(c,a,4);run(c,a,4);
+    lie_core_snapshot(c,&ci);assert(ci.cache.budget_status==LIE_CACHE_RAM_UNSUPPORTED);
+    assert(ci.cache.requested_bytes==LIE_CACHE_RAM_AUTO&&!ci.cache.lookups&&!fake_calls_snapshot().capture);
+    stop(c);auto_supported=true;
     puts("RAM prefix cache ownership, budget, cancellation and fail-closed checks: PASS (NOT-INFERENCE)");
     return 0;
 }

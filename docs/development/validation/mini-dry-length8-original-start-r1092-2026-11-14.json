@@ -1,0 +1,162 @@
+{
+  "schema": "synapse-lie.original-mini-length8-candidate-admission.v1",
+  "date": "2026-11-14",
+  "state": "ADMITTED_NOT_COMPLETE",
+  "run_label": "halo-q2-mini-selected-terminal-length8-20261114-r1092",
+  "plan_sha256": "b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0",
+  "admitted_at": "2026-11-14T17:32:22.186997+00:00",
+  "keeper": {
+    "pid": 817232,
+    "start_ticks": 24728336
+  },
+  "original_task": "llm-inference-batching-scheduler",
+  "attempts": 1,
+  "full_suite_score_claimed": false,
+  "only_generation_delta": {
+    "flag": "--dry-allowed-length",
+    "control": 4,
+    "candidate": 8
+  },
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "server_rebuilt": false,
+  "numerical_kernels_weights_precision_changed": false,
+  "profile": {
+    "reasoning_effort": "medium",
+    "reasoning_budget": 0,
+    "thinking": "on",
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "DRY": {
+      "allowed_length": 8,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    },
+    "MTP": "embedded",
+    "context": 262144,
+    "chunk": 2048,
+    "KV": "F16",
+    "RoPE": "native",
+    "RAM_cache": "auto",
+    "live_session_cache": true,
+    "runtime": "ROCm10"
+  },
+  "original_Mini_Harbor_parser_tasks_changed": false,
+  "evaluation": {
+    "agent_timeout_seconds": 10800,
+    "attempts": 1,
+    "concurrency": 1,
+    "conditional_second_attempt": false,
+    "diagnostic_subset_not_full_score": true,
+    "harness": "Harbor0.20.0/Terminus-2v2.0.0",
+    "harness_history_policy_note": "Original Mini/Harbor configuration, prompt, history and recording behavior unchanged; no local Harbor entry or custom agent kwargs.",
+    "harness_interleaved_thinking": false,
+    "jobs": [
+      {
+        "job_name": "lie-q2-mini-selected-terminal-r1092-scheduler",
+        "task": "llm-inference-batching-scheduler"
+      }
+    ],
+    "max_output_tokens_server_cap": 262144,
+    "native_function_calls_exercised": false,
+    "order_note": "One original scheduler task once, sole generation delta DRY allowed length8; not a full-suite score.",
+    "per_task_synchronous_audit": true,
+    "selected_tasks": [
+      "llm-inference-batching-scheduler"
+    ],
+    "server_default_reasoning_budget": 0,
+    "server_default_reasoning_effort": "medium",
+    "stop_at_first_failure": false,
+    "suite": "core19",
+    "tasks_per_model": 1,
+    "thinking_mode": "on",
+    "truncate_and_infrastructure_errors_preserved": true,
+    "whole_window_seconds": 14400
+  },
+  "selected_capture": {
+    "max_MiB": 2048,
+    "max_records": 4096,
+    "source_callback_cap": 4194304,
+    "full_inference_coverage": false,
+    "selection": "same qualified EOS-only decision capture as R1088"
+  },
+  "HOST_scope_refusals": 42,
+  "HOST_actual_exit_code": 0,
+  "HOST_peak_C": 82.5,
+  "runner_function_bodies_changed": [
+    "predecessor_complete",
+    "validate"
+  ],
+  "other_runner_function_bodies_unchanged": 21,
+  "predecessor": {
+    "run": "halo-q2-mini-actual-terminal-reference-20261114-r1091",
+    "strong_sha256": "dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e",
+    "release_sha256": "da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241",
+    "external_positive": true
+  },
+  "closure_port_configuration": [
+    8000,
+    19880
+  ],
+  "closure_port_configuration_note": "Existing unchanged external checker now receives both actual service ports; earlier R1088 plan passed an empty list. This is closure configuration, not a generation delta.",
+  "one_observer_pid": 857892,
+  "observer_unified_exec_session": 11517,
+  "original_outcomes_pending": true,
+  "quality_or_performance_improvement_claimed": false,
+  "CPU_limit_C": 100,
+  "agent_timeout_seconds": 10800,
+  "whole_window_seconds": 14400,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/window-plan.json": "b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/prepared-source-binding.json": "fdfb32d16fd64c68490e90042767aaf299173b4c9387e197bad58f136199049b",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/host-controls-complete.json": "418d6dd86a54602c4b6f936ea74db47b68c04645819123c42eb08674d2393cf0",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/host-controls-thermal/result.json": "6df65dd555c96ba11fcc4de520c2a8cdb9fe10ffc81efcde7f0e0e8839181af7",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/observer-source-binding.json": "806b1a1cdbaeade8ae83a0a943e4639f2accbb3fcd673425831844cd584fba48",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/monitor-start.json": "d918e4eeda14620f0eeded15f629dfe05b74aaac0d94d0b057f300e3b08751b3",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/prepare.py": "0828b92ce3e894277affa4b58467eaad15c4f60c4a60be72a7c5f95ed0bf77be",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/window-runner.py": "44acf26c9d83fab4d04ffb003e75ac542de22c9459c4d73583f055ccb43f544f",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/started-status.json": "b7d055ba98ece8e3aa1011c8275907a9cc9b9bd7dd1f38ba804a9fc877f9553c",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retained.json": "5467546e5dba71eb6dfb3d466a389ed550cdad08ee64b65c1aca98a85a499269",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retention.json": "a690e541dd2233958f3c3874dc328d6b05c08536a60c33f5cae9a3f103316097"
+  },
+  "remaining": "Finish this single admitted attempt, collect only after release, compare parser/empty/repetition burden and native task time, then qualify more broadly before any policy promotion. This does not redefine the full anomaly-resolution objective.",
+  "doctor": {
+    "actual_exit_code": 0,
+    "seconds": 1.00298441000632
+  },
+  "original_runner_started_at": "2026-11-14T17:33:00.626328+00:00",
+  "original_runner_observed_PID_start": {
+    "pid": 817391,
+    "start_ticks": 24732248
+  },
+  "readiness_observed_at": "2026-11-14T17:34:44.111990+00:00",
+  "server_ready": true,
+  "embedded_MTP_observed": true,
+  "frozen_candidate_evidence_retained": {
+    "frozen_public_record_sha256": "5467546e5dba71eb6dfb3d466a389ed550cdad08ee64b65c1aca98a85a499269",
+    "original_git_revision": "c6630f85e87cad4098df5ced7156d3fef285e4bf",
+    "original_git_path": "docs/development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json",
+    "retained_path": "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retained.json",
+    "retained_bytes_identical_to_actual_frozen_binding": true,
+    "frozen_plan_or_runtime_source_changed": false
+  },
+  "final_state": "RELEASED_COLLECTED_AND_PHYSICALLY_AUDITED",
+  "admission_record_is_historical": true,
+  "final_result_path": "docs/development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json",
+  "final_result_sha256": "b4b510b566ff97920576038da005af572630d622a0270e1abd66b63a8e76cd5e"
+}

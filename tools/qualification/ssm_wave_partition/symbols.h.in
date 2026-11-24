@@ -1,0 +1,4 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the audited objects, not inferred from graph geometry. */
+#define LIE_SSM_WAVE_PARTITION_NATIVE_SYMBOL "@LIE_SSM_NATIVE_SYMBOL@"
+#define LIE_SSM_WAVE_PARTITION_CANDIDATE_SYMBOL "@LIE_SSM_CANDIDATE_SYMBOL@"

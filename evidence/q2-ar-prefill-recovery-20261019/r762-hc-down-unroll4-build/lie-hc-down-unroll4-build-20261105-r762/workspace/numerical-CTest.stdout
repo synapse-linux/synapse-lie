@@ -1,0 +1,13 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r762/workspace/numerical-build
+    Start 1: hc-down-unroll4-entry-normal
+1/4 Test #1: hc-down-unroll4-entry-normal ......   Passed    0.00 sec
+    Start 2: hc-down-unroll4-entry-sanitized
+2/4 Test #2: hc-down-unroll4-entry-sanitized ...   Passed    0.01 sec
+    Start 3: hc-down-unroll4-composition
+3/4 Test #3: hc-down-unroll4-composition .......   Passed    0.02 sec
+    Start 4: hc-down-unroll4-audit-controls
+4/4 Test #4: hc-down-unroll4-audit-controls ....   Passed    0.04 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.07 sec

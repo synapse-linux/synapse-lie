@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "artifact_hashes_verified": 1342,
+  "full_build_outputs_collected": true,
+  "GPU_masked": true,
+  "strong_sha256": "1a1ab33f636d7732251ccebc5001bbce2a7a6c8f3c08d40e805832886e36779a",
+  "release_sha256": "9b198fe41fa44fd94c11d0701611be94bd49efdf77bbc1b6dd64feddec3b4e46",
+  "external_passed": true,
+  "model_inference": false,
+  "quality_assessed": false,
+  "future_grant": false,
+  "archive_sha256": "761c0521ce62bf1535fec7f0d2dab3b0c84022752d57d2a66c5f42f2b29e26f0",
+  "archive_bytes": 3666006
+}

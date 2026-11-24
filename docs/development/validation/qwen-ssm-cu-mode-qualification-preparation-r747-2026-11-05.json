@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "source_composition": {
+    "passed": true,
+    "source_sha256": {
+      "ssm-wave16-gpu.cpp": "4508c9fb9e7d0ddedefede5e9a15c804dd3e18b926ffe52e0c5e0eef6e9d46fb",
+      "review-ssm-wave16.py": "d163eb2e0b6ce0217c185d87e4c7fede78d668f765c4999903d46bc5a2697a43",
+      "review-ssm-register-b.py": "26d023c7f61048699cc49fe92c4347aadf52a4536e67e2621a37484d93bd169f",
+      "review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5"
+    },
+    "generated_sha256": {
+      "review-ssm-wave16.py": "3186ec343bec943ddd45fed88221dd62046b78b931bebcb28db78ac505178350",
+      "review-ssm-register-b.py": "e9aed08ac5e9e82cb7ee4d58409cfefc56fe86f218d5dec77a0be7f95e3c77e0",
+      "ssm-cu-mode-gpu.cpp": "a17e5a10a1c61b05281ed91a62b47b076812b719f4b1f434934a1f2361bccd70",
+      "review-ssm-cu-mode.py": "75552d906428cc658e6de4a99ef93539b1339d2369693bfd88753120989077b1"
+    },
+    "unchanged_oracle_AST": [
+      "header_check",
+      "required_store_check",
+      "chunk_check",
+      "pair_check",
+      "witness_check",
+      "timing_check",
+      "conditioning_check",
+      "compact_spans",
+      "compact_edges"
+    ],
+    "reverse_projection_exact": true,
+    "native_entry": "lie_hip_qwen_f16_ssm",
+    "candidate_entry": "lie_qualify_ssm_cu_mode",
+    "distinct_projection_and_boundary_symbols_required": true,
+    "distinct_complete_loaded_images_required": true,
+    "numerical_values_or_event_scope_changed": false,
+    "HIP_compiled": false,
+    "GPU_tested": false,
+    "performance_measured": false
+  },
+  "CPU_test_programs": 5,
+  "actual_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "current_R746_frozen_sources_unchanged": true,
+  "native_numerical_archive_recompiled": false,
+  "canonical_oracles_modified": false,
+  "candidate_HIP_compiled": false,
+  "GPU_tested": false,
+  "performance_measured": false,
+  "CMake_configured": false,
+  "normal_default_changed": false,
+  "new_GPU_window": false,
+  "implementation_sha256": {
+    "tools/qualification/ssm-cu-mode-qualification-compose.py": "0d2bafbe951af0fcb565790994ad7e7a478b232e747c30debb9ca7f4b8e13854",
+    "tools/qualification/test-ssm-cu-mode-qualification.py": "d68f2262c53c3e21d4f0465209b05adc490af81340c087c34a7eca646e7887fe",
+    "tools/qualification/ssm_cu_mode_component/CMakeLists.txt": "5a4c779cbbfa68751283b71e3cbb5a1c2d02c12e11b973ee3906be126910d8f2",
+    "tools/qualification/ssm_cu_mode_component/symbols.h.in": "a4af1bac3e6c78d44eb9c23873e7ab8ffccb0beae88850715263215757beca5d"
+  },
+  "CPU_unittest_methods": 26,
+  "new_method_controls": 4,
+  "inherited_unittest_methods": 22,
+  "deliberately_wrong_graph_cases": 17,
+  "changed_composition_anchor_cases": 8,
+  "original_negative_test_failure_retained": true,
+  "failure_reason": "The first dependency corruption assigned its existing value;corrected test changes that value.",
+  "actual_local_peak_C": 62.375,
+  "CPU_limit_C": 98,
+  "frozen_R746_scope_changed": false,
+  "future_grant": false,
+  "native_archive_dependencies": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/qualification-archive-audit.json",
+    "sha256": "663d511eb89f0db66add002b63e90cee0dd609dd438d1c0049bd68425ce74554",
+    "selected_objects": 11,
+    "unresolved_LIE_symbols": [],
+    "actual_link_completed": false
+  }
+}

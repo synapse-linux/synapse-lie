@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "decision": "NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE",
+  "analysis_sha256": "8df79de93d7dbf5c1296e2fd6d8ee43fb59ca4f943e4549d3ac114f90ee5a46f",
+  "all_contexts_sha256": "272b0b7082cbb6b4490f12d795377a37b54b57c939d05750b7b5fdf163e6e639",
+  "all_samples_sha256": "2983ff8576e181e4eed624ae737ab70dc985f2d2799ce55b2878e0a6ae8fcb82",
+  "raw_report_sha256": "6920761241d778338de29b6dbe2f1a89ba8e6852cc4af5a5049021f5002672bf",
+  "strong_sha256": "202c77d74acec181caafdb163a25ba4ebb7adc84169ea9be5371379df8ca520e",
+  "release_sha256": "270d5bd7966e34016ee7a9aadcbbc4f57ad4c0a9a4c046c4bd1c421e14c0a3a0",
+  "artifact_hashes_verified": 109,
+  "model_selection_contexts": [
+    262144
+  ],
+  "selected_cell": {
+    "context": "262144",
+    "control_PP_tps": "1289.771387838872",
+    "candidate_PP_tps": "1289.8842016503697",
+    "PP_delta_percent": "0.008746806803250351",
+    "PP_positive_pairs": "1",
+    "control_AR_tps": "25.457361608637125",
+    "candidate_AR_tps": "25.437294633604026",
+    "AR_delta_percent": "-0.07882582390742465",
+    "AR_positive_pairs": "0",
+    "PP_pair_a_delta_percent": "0.09699620414245214",
+    "PP_pair_b_delta_percent": "-0.07939779125175628",
+    "all_output_IDs_equal": "True"
+  },
+  "minimum_gain_threshold": null,
+  "reason": "The only selected word-mask cell has opposing ABBA pair signs. Preserve the small positive mean and the R838 complete-operator gain; no normal-default admission follows. Other-context PP and every ordinary-AR delta are unchanged-path guards, not effects of the word kernel.",
+  "earlier_operator_positive_retained": "R838 256K complete-operator latency -0.65113%, both order strata positive",
+  "same_unmodified_candidate_model_rerun_planned": false,
+  "normal_selected": "R757",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "Mini_R848_unchanged": true,
+  "GPU_started": false,
+  "future_grant": false
+}

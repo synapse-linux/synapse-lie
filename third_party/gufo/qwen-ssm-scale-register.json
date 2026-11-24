@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "parent_provenance": [
+    "third_party/gufo/qwen-f16-projection-port.json",
+    "third_party/gufo/qwen-ssm-small-tile.json"
+  ],
+  "base_commit": "6cb3f369e904f88b9b41758e18ee876031040114",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "b909cab9b2247989736cc8781da20010987873f775833147853a2155f7086c0e",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+    "tools/qualification/ssm-scale-register-probe.hip": "404b5887f10d2de995eb819bf65648c275b21d70655c17ed40656d6e4ae9b53b",
+    "tools/qualification/ssm-scale-register-probe.h": "a637aa8b9849a1cba46a61718b1dea37cd95a602d6c631183ec4d119479b207d",
+    "tools/qualification/ssm-scale-register-entry.inc": "b2c512324f49077e900217efb1d10cadb82a6bece323b0b5c0466d95ea8f534a",
+    "tools/qualification/ssm-scale-register-map.h": "2baed9218e8c500dbfe7ab3838f4e3edc7e8dcc79a80b2b8ed6708001937f184",
+    "tools/qualification/ssm_scale_register/CMakeLists.txt": "d70076669e5bdf6e50f2317977275ef3c948015488751f8970e134fef7ce8a0f",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tests/test_ssm_scale_register_map.c": "028e1d8b5544050ef3e5884a1fe9b218d85e35850039c6c3c6214f44f972e85e",
+    "tests/test_ssm_scale_register_entry.cpp": "8bb0865dd0eef8386be89fcf4520f62abd3d6a0f2c36b1707498568f5f54d783",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "reference": "original native Q8/F16 SSM projection and fused convolution,complete R482160-byte ABI",
+  "candidate": "same native256x128 WM8/WN1 tile with compact original codes in LDS and lossless original-scale register ownership;BK2/BK4 matched arms plus compact-LDS control",
+  "receipt": "docs/development/validation/qwen-ssm-scale-register-preparation-2026-10-27.json",
+  "receipt_sha256": "eef58446fa60d1d3bbf173eb18f6cdd9900ed996ddf5fcdae32f788dcc91d230",
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "fallback_reason": "Preparation only;complete GPU arrays/FP64/graph/image and matched full-operator timing gates remain"
+}

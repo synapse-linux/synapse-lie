@@ -1,0 +1,24 @@
+{
+  "samples": 36,
+  "foreign_processes_read": 0,
+  "DRM_fdinfo_available": true,
+  "owned_client_sampled_peak_bytes": {
+    "drm-memory-gtt": 58596638720,
+    "drm-resident-gtt": 58596638720,
+    "drm-total-vram": 405504,
+    "drm-memory-vram": 405504,
+    "drm-total-memory": 67108864,
+    "drm-resident-vram": 405504,
+    "drm-total-gtt": 58596651008,
+    "drm-memory-cpu": 0,
+    "drm-total-cpu": 432173056
+  },
+  "model_process_status_peaks_bytes": {
+    "VmHWM": 752832512,
+    "VmRSS": 752832512,
+    "RssAnon": 638881792,
+    "RssFile": 127811584
+  },
+  "sampled_device_peak_is_not_allocator_peak": true,
+  "model_inference": true
+}

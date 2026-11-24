@@ -1,0 +1,354 @@
+{
+  "passed": true,
+  "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+  "comparisons": [
+    {
+      "case": "native-wide",
+      "component": {
+        "passed": true,
+        "exact_bits": true,
+        "full_array_pairs": 120,
+        "encoded_operand_cases": 18,
+        "half_round_checked_values": 8662720,
+        "negative_controls": 36,
+        "fp64_witnesses": 216,
+        "fp64_max_abs": 7.971531938366638e-05,
+        "timed_complete_arrays": 168,
+        "compared_parent_bytes": 236056320,
+        "guards": true,
+        "timing": {
+          "pairs": [
+            {
+              "timing_round": 0,
+              "warmup": true,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 33.5848808,
+              "fused_ms": 36.5608749
+            },
+            {
+              "timing_round": 1,
+              "warmup": true,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.5773048,
+              "fused_ms": 37.0175438
+            },
+            {
+              "timing_round": 2,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.0621147,
+              "fused_ms": 37.5098915
+            },
+            {
+              "timing_round": 3,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.5059853,
+              "fused_ms": 36.3312454
+            },
+            {
+              "timing_round": 4,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.2973137,
+              "fused_ms": 37.3526955
+            },
+            {
+              "timing_round": 5,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.3807068,
+              "fused_ms": 36.8300285
+            },
+            {
+              "timing_round": 6,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.2974701,
+              "fused_ms": 38.1414375
+            },
+            {
+              "timing_round": 7,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.6618195,
+              "fused_ms": 37.7398071
+            },
+            {
+              "timing_round": 8,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.8711586,
+              "fused_ms": 36.7445107
+            },
+            {
+              "timing_round": 9,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 34.7619629,
+              "fused_ms": 35.7714577
+            },
+            {
+              "timing_round": 10,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.7567253,
+              "fused_ms": 37.1475029
+            },
+            {
+              "timing_round": 11,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 34.8046837,
+              "fused_ms": 38.2871513
+            },
+            {
+              "timing_round": 12,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.0195999,
+              "fused_ms": 38.2624702
+            },
+            {
+              "timing_round": 13,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 34.8195648,
+              "fused_ms": 36.7719116
+            }
+          ],
+          "parent_ms_per_call": 0.7313178911458333,
+          "fused_ms_per_call": 0.7758508852430556,
+          "latency_delta_percent": 6.0894167415277645,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "model_throughput_claim": false
+        },
+        "model_inference": false,
+        "quality_assessed": false,
+        "graph": {
+          "actual_graphs": 3,
+          "kernel_nodes": 8,
+          "explicit_arguments": 32,
+          "dependency_edges": 5,
+          "distinct_timing_banks": 3
+        },
+        "changed_graph_inputs_checked": true,
+        "distinct_timing_operand_contents": 3,
+        "private_candidate_array_pairs": 104,
+        "native_fallback_array_pairs": 16,
+        "private_candidate_FP64_witnesses": 120,
+        "axis": "native-padded-BK256-vs-packed-wide-BK256",
+        "variant_pair": [
+          0,
+          2
+        ],
+        "conditioning": {
+          "idle_ms_per_arm": 500,
+          "graph_replays_per_arm": 64,
+          "complete_calls_per_arm": 192,
+          "excluded_from_events": true
+        }
+      },
+      "raw_archive": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-packed-20261031-r680/native-wide/arrays.bin.gz",
+        "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+        "bytes": 1065569544
+      }
+    },
+    {
+      "case": "matched-wide",
+      "component": {
+        "passed": true,
+        "exact_bits": true,
+        "full_array_pairs": 120,
+        "encoded_operand_cases": 18,
+        "half_round_checked_values": 8662720,
+        "negative_controls": 36,
+        "fp64_witnesses": 216,
+        "fp64_max_abs": 7.971531938366638e-05,
+        "timed_complete_arrays": 168,
+        "compared_parent_bytes": 236056320,
+        "guards": true,
+        "timing": {
+          "pairs": [
+            {
+              "timing_round": 0,
+              "warmup": true,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.7980461,
+              "fused_ms": 37.2629013
+            },
+            {
+              "timing_round": 1,
+              "warmup": true,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 34.751049,
+              "fused_ms": 36.2757683
+            },
+            {
+              "timing_round": 2,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.7268486,
+              "fused_ms": 36.2164497
+            },
+            {
+              "timing_round": 3,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.3672333,
+              "fused_ms": 37.0748253
+            },
+            {
+              "timing_round": 4,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.2697906,
+              "fused_ms": 37.1419029
+            },
+            {
+              "timing_round": 5,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.0401192,
+              "fused_ms": 37.3099785
+            },
+            {
+              "timing_round": 6,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.7618065,
+              "fused_ms": 36.2086067
+            },
+            {
+              "timing_round": 7,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.4366684,
+              "fused_ms": 36.9780273
+            },
+            {
+              "timing_round": 8,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 35.3969078,
+              "fused_ms": 37.3255386
+            },
+            {
+              "timing_round": 9,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.1747551,
+              "fused_ms": 37.4291344
+            },
+            {
+              "timing_round": 10,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.9552002,
+              "fused_ms": 36.7237968
+            },
+            {
+              "timing_round": 11,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 34.8650055,
+              "fused_ms": 37.0121498
+            },
+            {
+              "timing_round": 12,
+              "warmup": false,
+              "first": 0,
+              "calls": 48,
+              "parent_ms": 34.8362427,
+              "fused_ms": 36.5648003
+            },
+            {
+              "timing_round": 13,
+              "warmup": false,
+              "first": 1,
+              "calls": 48,
+              "parent_ms": 35.6278648,
+              "fused_ms": 37.1263847
+            }
+          ],
+          "parent_ms_per_call": 0.7316986852430555,
+          "fused_ms_per_call": 0.7692909635416667,
+          "latency_delta_percent": 5.137671975742841,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "model_throughput_claim": false
+        },
+        "model_inference": false,
+        "quality_assessed": false,
+        "graph": {
+          "actual_graphs": 3,
+          "kernel_nodes": 8,
+          "explicit_arguments": 32,
+          "dependency_edges": 5,
+          "distinct_timing_banks": 3
+        },
+        "changed_graph_inputs_checked": true,
+        "distinct_timing_operand_contents": 3,
+        "private_candidate_array_pairs": 104,
+        "native_fallback_array_pairs": 16,
+        "private_candidate_FP64_witnesses": 120,
+        "axis": "packed-token-reuse-BK256",
+        "variant_pair": [
+          1,
+          2
+        ],
+        "conditioning": {
+          "idle_ms_per_arm": 500,
+          "graph_replays_per_arm": 64,
+          "complete_calls_per_arm": 192,
+          "excluded_from_events": true
+        }
+      },
+      "raw_archive": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-packed-20261031-r680/matched-wide/arrays.bin.gz",
+        "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+        "bytes": 1065569544
+      }
+    }
+  ],
+  "complete_array_pairs": 240,
+  "explicit_selected_shape_array_pairs": 208,
+  "separately_labelled_native_fallback_array_pairs": 32,
+  "fp64_witnesses": 432,
+  "timed_complete_arrays": 336,
+  "actual_native_matched_and_wide_module_bound": true,
+  "fallback_module_runtime_capture_claimed": false,
+  "model_inference": false,
+  "quality_assessed": false,
+  "model_performance_assessed": false,
+  "operator_performance_assessed": true,
+  "normal_default_changed": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "ranked_kernel_rows": 638,
+  "object_archive_members_rehashed": 6,
+  "source_sha256_reverified": true,
+  "all_retained_raw_logs_match": true,
+  "canonical_normal_default_changed": false,
+  "record_sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a",
+  "report_sha256": "980f093ee37e17b35486dad5d22c22033634e1b1809cc49766d2d0ced1994704",
+  "archive_sha256": "91db8b2402b290a52c6d927a0447882bfe0c2c1842d4d058431f71491b47db25"
+}

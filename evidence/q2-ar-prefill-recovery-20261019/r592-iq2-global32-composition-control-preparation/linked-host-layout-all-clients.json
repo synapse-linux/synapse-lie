@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "clients": {
+    "bench": {
+      "functions": 7313,
+      "changed_functions": [
+        "lie_hip_qwen_iq2_feature_wide128"
+      ],
+      "remaining_functions_addresses_sizes_bytes_exact": true
+    },
+    "server": {
+      "functions": 7994,
+      "changed_functions": [
+        "lie_hip_qwen_iq2_feature_wide128"
+      ],
+      "remaining_functions_addresses_sizes_bytes_exact": true
+    },
+    "captured": {
+      "functions": 7321,
+      "changed_functions": [
+        "lie_hip_qwen_iq2_feature_wide128"
+      ],
+      "remaining_functions_addresses_sizes_bytes_exact": true
+    }
+  }
+}

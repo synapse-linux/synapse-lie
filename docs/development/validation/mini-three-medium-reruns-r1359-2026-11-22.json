@@ -1,0 +1,291 @@
+{
+  "server_sha256": "36b59ed65fec22f4aae59d6ec0a145bf581e1d57249eb6e8958006a0c34018c2",
+  "profile_signature": "003fbe1a0829272d6c69620dc8c2d04ef6ce172e054f220be85ae6e50b72f0e6",
+  "historical_failed": [
+    "headless-terminal",
+    "mailman",
+    "openssl-selfsigned-cert"
+  ],
+  "matched_isolated_attempts": 3,
+  "passed": 3,
+  "trials": [
+    {
+      "task": "headless-terminal",
+      "source": "halo-q2-mini-headless-object-20261121-r1353",
+      "plan_sha256": "bd1f38211a4e8b75b741a8737106b68ba7196883874d888b1cf8c9bd1fbad34b",
+      "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+      "release_sha256": "ac1db2ae8c279b11dc98dba75ab53cde10dcb059208dd9211781cfe7f0613ee9",
+      "artifact_hashes": 365,
+      "receipt_sha256": "afa726aaed9c7d072a52bfc56fcfd96387bbd624216dc72d265618f4eafb540f",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "original_checks": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "phase_seconds": {
+        "environment_setup": 7.537423,
+        "agent_setup": 24.944182,
+        "agent_execution": 388.681541,
+        "verifier": 15.294231
+      },
+      "elapsed_s": 458.084258,
+      "agent_turns": 9,
+      "parser_groups": {
+        "accepted": {
+          "output_tokens": 9295,
+          "reasoning_tokens": 3925,
+          "prefill_ns": 16514387248,
+          "decode_ns": 259323473199,
+          "turns": 9
+        }
+      },
+      "accepted_parser_warnings": 1,
+      "empty_waits": 0,
+      "repeated_action_and_observation": 0,
+      "empty_finishes": {
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      },
+      "token_loops": 0,
+      "baseline_wall_s": 3912.159976,
+      "baseline_rewards": {
+        "reward": 0.0
+      },
+      "gufo_q4_mtp7_pass": true,
+      "gufo_q4_mtp7_wall_s": 5029.657
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "source": "halo-q2-mini-openssl-object-20261122-r1354",
+      "plan_sha256": "3e4ac7a37effc3081f088336d6a36438f4683f9881cccd02798203011628ef63",
+      "strong_sha256": "38014116a297f8cb52057c3e42aeb832ce8cbc57bee094870f2bee7b54ff4b34",
+      "release_sha256": "08968e979af501c21e0e7b208a6cf344e3863cba529e536d251c5894397f2ab7",
+      "artifact_hashes": 376,
+      "receipt_sha256": "39e82963f980aeb7acc444876c0847e9214d9c73cce368044dc3423639fbab3d",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "original_checks": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "phase_seconds": {
+        "environment_setup": 7.524802,
+        "agent_setup": 26.462135,
+        "agent_execution": 273.440496,
+        "verifier": 12.059168
+      },
+      "elapsed_s": 340.913463,
+      "agent_turns": 11,
+      "parser_groups": {
+        "accepted": {
+          "output_tokens": 6154,
+          "reasoning_tokens": 1606,
+          "prefill_ns": 17156894403,
+          "decode_ns": 141823325220,
+          "turns": 10
+        },
+        "MISSING_FIELDS": {
+          "output_tokens": 938,
+          "reasoning_tokens": 54,
+          "prefill_ns": 2066832237,
+          "decode_ns": 22373076519,
+          "turns": 1
+        }
+      },
+      "accepted_parser_warnings": 0,
+      "empty_waits": 0,
+      "repeated_action_and_observation": 0,
+      "empty_finishes": {
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      },
+      "token_loops": 0,
+      "baseline_wall_s": 274.411448,
+      "baseline_rewards": {
+        "reward": 0.0
+      },
+      "gufo_q4_mtp7_pass": true,
+      "gufo_q4_mtp7_wall_s": 643.87
+    },
+    {
+      "task": "mailman",
+      "source": "halo-q2-mini-mailman-object-20261122-r1359",
+      "plan_sha256": "2d18cb418b0500bca958b37afc89d5f8986c386d337540a6f9a00a75c95d2c35",
+      "strong_sha256": "60079454f1067c645e9492172d0d0ce258344990125907adcd4c62192b8e8a39",
+      "release_sha256": "ff4520561cd2562d5e89831e3d46c90f7ac4db574991ab30cd93c4d477751dc1",
+      "artifact_hashes": 436,
+      "receipt_sha256": "29ea2a16fd9b601eff6e4b1eb58cd8fd3f20a8b614df7336429b408319f1cb45",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "original_checks": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "phase_seconds": {
+        "environment_setup": 7.619434,
+        "agent_setup": 29.0533,
+        "agent_execution": 932.216453,
+        "verifier": 32.904941
+      },
+      "elapsed_s": 1023.722114,
+      "agent_turns": 26,
+      "parser_groups": {
+        "accepted": {
+          "output_tokens": 21889,
+          "reasoning_tokens": 14035,
+          "prefill_ns": 48609087454,
+          "decode_ns": 573210196116,
+          "turns": 26
+        }
+      },
+      "accepted_parser_warnings": 0,
+      "empty_waits": 0,
+      "repeated_action_and_observation": 0,
+      "empty_finishes": {
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      },
+      "token_loops": 0,
+      "baseline_wall_s": 4142.358063,
+      "baseline_rewards": {
+        "reward": 0.0
+      },
+      "gufo_q4_mtp7_pass": true,
+      "gufo_q4_mtp7_wall_s": 3983.871
+    }
+  ],
+  "unseeded": true,
+  "new_complete_suite": false,
+  "full_medium_passed": 16,
+  "configuration": {
+    "source_commit": "e849ddbf08168284dd0e2857ed26c4447d2a28d6",
+    "engine": "ROCm 10, Qwen Q2, C1, embedded MTP",
+    "effort": "medium",
+    "context": 262144,
+    "prefill_chunk": 2048,
+    "require_reasoning_object": true,
+    "reasoning_budget": 0,
+    "per_task_attempts": 1,
+    "sampling_seed": "unspecified"
+  },
+  "mailman_native_task_metrics": {
+    "task": "mailman",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception_info": null,
+    "runner_exit": 0,
+    "original_task_seconds": 1023.722114,
+    "command_seconds": 1028.8369551669894,
+    "prefill_tps": 1157.0264521674721,
+    "decode_tps": 38.186689888486114,
+    "reasoning_tokens": 14035,
+    "mtp_drafted_tokens": 18217,
+    "mtp_accepted_tokens": 13702,
+    "result_sha256": "29ea2a16fd9b601eff6e4b1eb58cd8fd3f20a8b614df7336429b408319f1cb45"
+  },
+  "mailman_feedback": {
+    "native": {
+      "checks": {
+        "test_simple_local_delivery": "passed",
+        "test_mlist_exists": "passed",
+        "test_join_announce_leave_flow": "passed"
+      },
+      "ctrf_sha256": "2aa35aec4fcd2e9ba69827028411f814af82dafb8860bd4bb9751180c7d973f6"
+    },
+    "task_sources": {
+      "local_helper_sends": [
+        "JOIN_LIST"
+      ],
+      "native_verifier_sends": [
+        "JOIN_LIST",
+        "MAILING_LIST",
+        "LEAVE_LIST"
+      ],
+      "local_helper_sha256": "4dcf044f28a5656d3bffb35f81f8de9b7ad3dd15327d8e5f3dde65586beca827",
+      "native_test_sha256": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c"
+    },
+    "completion_turns": [
+      25,
+      26
+    ],
+    "rejected_recipient_feedback": {
+      "observed_on_turn": 23,
+      "checked_input_turn": 24,
+      "captured_prompt_tokens": 26515,
+      "complete_terminal_feedback_in_last_physical_user_message": true,
+      "prompt_ids_sha256": "73d75347c38cc3921f124de1739572dcb631a9aaa050d4273a732d4187b7772a",
+      "request_sha256": "811742fc51c2e089c7f4fffe4cf08ae0106f55819dbe5da04a9555368102b77c"
+    },
+    "join_confirmation_feedback": {
+      "observed_on_turn": 24,
+      "checked_input_turn": 25,
+      "captured_prompt_tokens": 28001,
+      "complete_terminal_feedback_in_last_physical_user_message": true,
+      "prompt_ids_sha256": "3c3301e61c359653c2fe339db817350be04f565abf77612bc084500b6c4b7805",
+      "request_sha256": "6961239fc22303363a6e649a2896aa341f0b24e98d024181705514276e25b0b4"
+    },
+    "postfix_recipient_maps_changed_and_reloaded_on_turn": 24
+  },
+  "mailman_closure": {
+    "plan": "2d18cb418b0500bca958b37afc89d5f8986c386d337540a6f9a00a75c95d2c35",
+    "strong": "60079454f1067c645e9492172d0d0ce258344990125907adcd4c62192b8e8a39",
+    "release": "ff4520561cd2562d5e89831e3d46c90f7ac4db574991ab30cd93c4d477751dc1",
+    "hashes": 436,
+    "original_review_passed": true,
+    "native_external_exit": 1,
+    "native_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_exit": 0,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "fresh_retirement_scans": [
+      {
+        "groups": {
+          "291216": [],
+          "303442": [],
+          "303453": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "291216": [],
+          "303442": [],
+          "303453": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ],
+    "model_metadata_unchanged": true,
+    "containers_remaining": [],
+    "keeper_absent": true
+  }
+}

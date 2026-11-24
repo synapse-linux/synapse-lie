@@ -1,0 +1,20 @@
+{
+  "parent_sha256": {
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "497f46c2a317fa57647b0904827ec1497a2d66b02ff2cd6656f42d4564dc4913",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "590c14f5e2f48300d8201f99bc9b87ba93914dae1b9002a2ff08b6d7054afe7e",
+    "src/models/qwen38_flash_next/engine.cpp": "db9b13a55081fbb47a65d68631c75719de9f79fe8accac0c88e24f72bc1c5a61",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "eddcf2381b482aed399f5c09f80b2993c3a249597d02b4b87c2efa7cdbdf2826",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201"
+  },
+  "compiled_sha256": {
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "50dddf5c572f5b76c573e4fa7acbea9c3a4de0738844551dd3f20da42651739e",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "00c2a8365ffd25521757874bd85b7f47128c28521c57c710aa6fbdd9e74454ce",
+    "src/models/qwen38_flash_next/engine.cpp": "f6037f9f38a53069832dc120ec1d087c32a67f6332d7bbef80e160b2b8323604",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "4583f8b6361f451ed96a4965054027a55b10e6ea36ab7487f992e2a9183c8574",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "71f8ddb09ac548ca7036c75333c3e2dcd7945e44bc9b90b39dcafeb81b5dba53"
+  },
+  "all_changes_reverse_exact": true,
+  "normal_numerical_sources_unchanged": true,
+  "overlay_files": 5,
+  "full_source_tree_not_copied": true
+}

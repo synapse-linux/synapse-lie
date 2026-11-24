@@ -5,9 +5,11 @@
 /* Private owner state shared by the worker and its direct C17 modules. */
 #include "core_events.h"
 #include "core_input.h"
+#include "reasoning_draft.h"
 #include "generation.h"
 #include "lie/core.h"
 #include "lie/core_checkpoint.h"
+#include "lie/core_sampling_observer.h"
 #include "lie/preparation.h"
 #include "lie/reasoning.h"
 #include "prefix_cache.h"
@@ -38,6 +40,8 @@ struct lie_job {
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
   lie_reasoning_format reasoning_format; /* Immutable admission copy. */
+  lie_reasoning_draft *reasoning_draft;
+  bool close_repeated_reasoning_object, recover_reasoning_eos;
   bool thinking_started;
   lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;
@@ -46,6 +50,8 @@ struct lie_job {
   int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
   size_t reasoning_close_count, reasoning_close_offset;
   bool forcing_reasoning, has_answer, answer_non_whitespace, reasoning_budget_inherited;
+  uint32_t reasoning_answer_reserve;
+  bool require_reasoning_answer, require_reasoning_object;
   lie_flow *flow;
   lie_event_stream *events;
   unsigned
@@ -78,6 +84,7 @@ struct lie_job {
   size_t replay_until;
   lie_core_checkpoint *resume_checkpoint, *prompt_checkpoint;
   size_t checkpoint, next_continued, last_capture;
+  size_t prompt_cache_frontier; /* Stable input state protected from later captures. */
   char *rendered;
   size_t rendered_bytes, rendered_capacity;
   size_t *text_offsets;
@@ -92,6 +99,7 @@ struct lie_job {
   bool executing;      /* Protected by owner gate; cancellation observation. */
   bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
   uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
+  lie_prompt_budget_info prompt_budget; /* Owner only, published at retirement. */
 };
 typedef struct {
   lie_sequence *sequence;
@@ -146,12 +154,16 @@ struct lie_core {
   lie_scheduler scheduler; /* State/trace protected by the core gate. */
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
+  lie_core_sampling_observer sampling_observer; /* Immutable while jobs exist. */
+  bool sampling_first_dispatch_only;
+  lie_core_sampling_info sampling_observation; /* Counters under core gate. */
   uint64_t diagnostics_revision;
   lie_preparation_api preparation; /* Owner-only immutable capability. */
   lie_preparation_info preparation_info; /* Owner-published under core gate. */
   uint32_t preparation_outstanding;
   lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
   lie_work_clock_info prefill_published;
+  lie_prompt_budget_info prompt_budget; /* Latest retirement; core gate. */
 };
 /* Owner-only admission data. Keep the public aggregate snapshot out of the
  * prefill/decode turn while reading every decision field under one core gate. */

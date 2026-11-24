@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "frozen_inputs_match_both_scopes": true,
+  "published_analysis_source_hash_matches": true,
+  "latest_build_and_operator_pointers_match": true,
+  "actual_GPU_qualification": true,
+  "new_GPU_work": false,
+  "goal_complete": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "lie.original-mini-regex-observation.v1",
+  "observed_at": "2026-11-08T07:42:24.590225+00:00",
+  "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "native_read_only_audit_sha256": "961caa288022842e984d28a8019bc3f52a3bf3c76eb8656f8edeed192761807d",
+  "native_result_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+  "unchanged_retained_parser_sources": {
+    "src/chat_tools.c": {
+      "retained_sha256": "a064fddca5006da736ba1445dcace5c98653b33b0ce50e2d4e1200a6824916b7",
+      "current_sha256": "a064fddca5006da736ba1445dcace5c98653b33b0ce50e2d4e1200a6824916b7",
+      "byte_equal": true
+    },
+    "include/lie/executor.h": {
+      "retained_sha256": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+      "current_sha256": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+      "byte_equal": true
+    }
+  },
+  "retained_max_messages": 1024,
+  "generic_invalid_messages_guard_present": true,
+  "actual_rejected_wire_message_array_observed": false,
+  "message_limit_primary_cause_proven": false,
+  "parser_warning_occurrences": 506,
+  "warning_markers_are_not_distinct_parse_errors": true,
+  "task_completed_core_jobs": 512,
+  "native_agent_steps": 512,
+  "task_verdict": {
+    "passed": false,
+    "exception_type": "BadRequestError",
+    "wall_seconds": 2164.031225
+  },
+  "task_phase_failures": {
+    "prefill": 0,
+    "decode": 0
+  },
+  "new_model_or_GPU_request": false,
+  "harness_or_server_modified": false,
+  "final_window_review_pending": true
+}

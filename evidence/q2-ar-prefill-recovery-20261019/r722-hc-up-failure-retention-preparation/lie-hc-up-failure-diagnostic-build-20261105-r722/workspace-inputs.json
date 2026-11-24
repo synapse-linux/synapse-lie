@@ -1,0 +1,54 @@
+{
+  "fixture.cpp": {
+    "bytes": 20121,
+    "sha256": "d53fd7d09a1626b723bab3af8f43562af31ef30a060b1d9a6cda33f365682715"
+  },
+  "hc-up-subwave-binding.h": {
+    "bytes": 911,
+    "sha256": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703"
+  },
+  "q8-qualification-common.hpp": {
+    "bytes": 2969,
+    "sha256": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754"
+  },
+  "capture-loaded-hip-code.hpp": {
+    "bytes": 6065,
+    "sha256": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "hip_codeobjects.py": {
+    "bytes": 5098,
+    "sha256": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9"
+  },
+  "build-diagnostic.py": {
+    "bytes": 3070,
+    "sha256": "0faa1bd5a574f41ea213b2d5b169fe5b32f5fd81b8d6ea9d8bd30ff1d8a77b76"
+  },
+  "native.o": {
+    "bytes": 26304,
+    "sha256": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280"
+  },
+  "candidate.o": {
+    "bytes": 150520,
+    "sha256": "4f9410871d545c7281f2553b560d2e7ec9c5e92d73f68489626e6e8bf11dc52b"
+  },
+  "entry.o": {
+    "bytes": 8896,
+    "sha256": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8"
+  },
+  "capture.o": {
+    "bytes": 717040,
+    "sha256": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45"
+  },
+  "expected-parent.hsaco": {
+    "bytes": 13296,
+    "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+  },
+  "expected-candidate.hsaco": {
+    "bytes": 73248,
+    "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+  },
+  "contract.json": {
+    "bytes": 2141,
+    "sha256": "0c5d77dfe34b1f71e1085dea702a12e6d3a04767f5a523579f23225fe79ae572"
+  }
+}

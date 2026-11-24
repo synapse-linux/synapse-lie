@@ -1,0 +1,2 @@
+                 U _ZN3lie8qwen_hip6routed20RoutedQ2Reuse4KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_j
+                 U hipFuncGetAttributes

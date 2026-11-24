@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "read_only": true,
+  "reason": "Live-only observer refused absent retired keeper; existing benchmark driver subsequently confirmed actual exit0 and collector independently passed",
+  "raw_stdout_bytes": 0,
+  "raw_stderr_retained_in_tool_output": true,
+  "workload_restarted": false,
+  "new_GPU_work": false
+}

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "source_sha256": "9a977404fe2baa9230ba147c8df598aff8fac3c465f8530a6775566704723545",
+  "failure": "Local predecessor rehash assumed staged binaries were copied into collected scope; R822 retains them at exact pinned local_inputs paths.",
+  "remote_preflight_started": false,
+  "remote_stage": false,
+  "GPU_admitted": false
+}

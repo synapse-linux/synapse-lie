@@ -2,6 +2,7 @@
 // Copyright (c) 2023-2026 ggml authors; Gufo/Synapse adaptations.
 // Unchanged selected Q8 numerical bodies; no upstream runtime/type dependency.
 #include "lie/hip_qwen_vector.h"
+#include "lie/qwen_q8_fixed6144.h"
 #include "vector_math.hpp"
 #include "q8_native_math.hpp"
 namespace lie::qwen_hip::vector {
@@ -26,86 +27,26 @@ __launch_bounds__(32 * token_waves * row_waves, 1) static __global__
                         float* __restrict__ output, const uint32_t ncols_x,
                         const uint32_t nrows_x, const uint32_t stride_col_y,
                         const uint32_t valid_tokens = ncols_dst) {
-  constexpr int qi = QI8_0;
-  constexpr int vdr = VDR_Q8_0_Q8_1_MMVQ;
-  constexpr int blocks_per_iter = vdr * 32 / qi;
-  static_assert(row_waves == 1 || (ncols_dst == 1 && !has_gate &&
-                token_waves == 1 && !ragged && !scatter && native));
-  const int lane = token_waves * row_waves > 1 ? threadIdx.x % 32 : threadIdx.x;
-  const int first_token = token_waves > 1 ? threadIdx.x / 32 * ncols_dst : 0;
-  const int row = blockIdx.x * row_waves +
-                  (row_waves > 1 ? threadIdx.x / 32 : 0);
-  const block_q8_1* consumer_input = input;
-  if constexpr (shared_input) {
-    static_assert(ncols_dst == 1 && !has_gate && token_waves == 1 &&
-                  !ragged && !scatter && native && row_waves == 8);
-    // C17 admits only K2560. Copy all code/scale/sum bits without conversion.
-    // All256 producer threads reach the barrier, before any row can return.
-    __shared__ __attribute__((aligned(16))) std::uint32_t staged[720];
-    static_assert(sizeof(staged) == 2880);
-    for (unsigned i = threadIdx.x; i < sizeof(staged) / 4; i += 256) {
-      std::uint32_t bits;
-      __builtin_memcpy(&bits,
-                       reinterpret_cast<const unsigned char*>(input) + i * 4, 4);
-      __builtin_memcpy(reinterpret_cast<unsigned char*>(staged) + i * 4,
-                       &bits, 4);
-    }
-    __syncthreads();
-    consumer_input = reinterpret_cast<const block_q8_1*>(staged);
-  }
-  // The staged path's uniform barrier precedes this wave-uniform bound.
-  if constexpr (row_waves > 1) { if (row >= nrows_x) return; }
-  const int blocks_per_row = ncols_x / QK8_0;
-  const int row_offset = row * blocks_per_row;
-  const int kqs = vdr * (lane % (qi / vdr));
-  float sum[ncols_dst] = {};
-  float gate_sum[ncols_dst] = {};
-  for (int kbx = lane / (qi / vdr); kbx < blocks_per_row;
-       kbx += blocks_per_iter) {
-#pragma unroll
-    for (int j = 0; j < ncols_dst; ++j) {
-      // The last wave may contain fewer than eight inputs. Its inactive
-      // columns reuse a valid row; their results are never stored.
-      const int token =
-          ragged ? min(first_token + j, int(valid_tokens) - 1) : first_token + j;
-      sum[j] += vec_dot_q8_0_q8_1(
-          weights, consumer_input + token * stride_col_y + kbx,
-          row_offset + kbx, kqs);
-      if constexpr (has_gate) {
-        gate_sum[j] += vec_dot_q8_0_q8_1(gate, consumer_input + j * stride_col_y + kbx,
-                                         row_offset + kbx, kqs);
-      }
-    }
-  }
-  if constexpr (scatter) {
-    static_assert(token_waves == 1 && !ragged);
-    constexpr int shift = 5 - ScatterLevels(ncols_dst);
-    // Both reductions run on the full wave; only the stores are per lane.
-    float value = scatter_reduce_sum(sum, lane);
-    float gate_value = 0.0f;
-    if constexpr (has_gate)
-      gate_value = scatter_reduce_sum(gate_sum, lane);
-    const int token = lane >> shift;
-    if ((lane & ((1 << shift) - 1)) == 0 && token < ncols_dst) {
-      if constexpr (has_gate)
-        value *= ggml_hip_op_silu_single(gate_value);
-      output[token * nrows_x + row] = value;
-    }
-    return;
-  }
-#pragma unroll
-  for (int j = 0; j < ncols_dst; ++j) {
-    sum[j] = reduce_sum<native,32>(sum[j]);
-    if constexpr (has_gate)
-      gate_sum[j] = reduce_sum<native,32>(gate_sum[j]);
-    if (lane == 0 && (token_waves == 1 || first_token + j < valid_tokens)) {
-      float value = sum[j];
-      if constexpr (has_gate)
-        value *= ggml_hip_op_silu_single(gate_sum[j]);
-      output[(first_token + j) * nrows_x + row] = value;
-    }
-  }
+#include "q8_vector_body.inc"
 }
+
+#if defined(LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC
+// Same numerical body as the generic one-wave path. Only its reached shape
+// and loop/address bounds become constants; no prefetch or reduction change.
+template<int row_waves>
+__launch_bounds__(32, 1) static __global__
+void mul_mat_vec_q8_fixed6144(const void* __restrict__ weights,
+    const block_q8_1* __restrict__ input, float* __restrict__ output) {
+  static_assert(row_waves==1);
+  constexpr int ncols_dst=1,token_waves=1;
+  constexpr bool has_gate=false,ragged=false,scatter=false,native=true,shared_input=false;
+  constexpr uint32_t ncols_x=6144,nrows_x=2560,stride_col_y=192,valid_tokens=1;
+  const void* gate=nullptr;
+#define LIE_QWEN_Q8_FIXED6144_GROUP_LOOP 1
+#include "q8_vector_body.inc"
+#undef LIE_QWEN_Q8_FIXED6144_GROUP_LOOP
+}
+#endif
 
 __device__ __forceinline__ float Q8Materialize(float v) {
   asm volatile("" : "+v"(v));
@@ -162,49 +103,36 @@ __launch_bounds__(32, 1) static __global__
                               const block_q8_1* __restrict__ input,
                               float* __restrict__ output,
                               const uint32_t ncols_x) {
-  constexpr int qi = QI8_0;
-  constexpr int vdr = VDR_Q8_0_Q8_1_MMVQ;
-  constexpr int blocks_per_iter = vdr * 32 / qi;
-  const int lane = threadIdx.x;
-  const int row = blockIdx.x;
-  const int blocks_per_row = ncols_x / QK8_0;
-  const block_q8_0* bx =
-      static_cast<const block_q8_0*>(weights) + row * blocks_per_row;
-  const int kqs = vdr * (lane % (qi / vdr));
-  float sum = 0.0f;
-  for (int kb = lane / (qi / vdr); kb < blocks_per_row;
-       kb += steps * blocks_per_iter) {
-    int v[steps][vdr];
-    int u[steps][vdr];
-    half d0[steps];
-    half d1[steps];
-#pragma unroll
-    for (int s = 0; s < steps; ++s) {
-      const block_q8_0* w = bx + kb + s * blocks_per_iter;
-      const block_q8_1* y = input + kb + s * blocks_per_iter;
-#pragma unroll
-      for (int i = 0; i < vdr; ++i) {
-        v[s][i] = get_int_b2(w->qs, kqs + i);
-        u[s][i] = get_int_b4(y->qs, kqs + i);
-      }
-      d0[s] = w->d;
-      d1[s] = __low2half(y->ds);
-    }
-#pragma unroll
-    for (int s = 0; s < steps; ++s) {
-      int sumi = 0;
-#pragma unroll
-      for (int i = 0; i < vdr; ++i)
-        sumi = ggml_hip_dp4a(v[s][i], u[s][i], sumi);
-      const float p =
-          Q8Materialize(__half2float(d0[s]) * static_cast<float>(sumi));
-      sum = Q8Materialize(__builtin_fmaf(p, __half2float(d1[s]), sum));
-    }
-  }
-  sum = native_q8::warp_reduce_sum<32>(sum);
-  if (lane == 0)
-    output[row] = sum;
+#include "q8_ahead_body.inc"
 }
+
+
+#if defined(LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC
+// Same ten encoded-load groups and scalar reduction as the selected parent.
+// C17 policy restricts the caller to ordinary AR K2560/M16384-or13312.
+__launch_bounds__(32, 1) static __global__
+void mul_mat_vec_q8_fixed_k(const void* __restrict__ weights,
+                          const block_q8_1* __restrict__ input,
+                          float* __restrict__ output) {
+  constexpr int steps = 10;
+  constexpr uint32_t ncols_x = 2560;
+#include "q8_ahead_body.inc"
+}
+#endif
+
+#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
+    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
+// Distribute the original ten K groups between two waves, without reducing
+// partial floating-point sums. LDS transports each rounded product and scale
+// back to its original lane; wave zero performs the original ordered FMA chain.
+__launch_bounds__(64, 1) static __global__
+void mul_mat_vec_q8_k_cooperative(const block_q8_0* __restrict__ weights,
+    const block_q8_1* __restrict__ input,float* __restrict__ output) {
+#define LIE_QWEN_Q8_K_PLANAR 0
+#include "q8_k_cooperative_body.inc"
+#undef LIE_QWEN_Q8_K_PLANAR
+}
+#endif
 
 // Integer matrix products reuse each Q8 weight across up to 48 inputs.
 // Keep four separate K8 sums per wave: merging them into a K32 integer sum
@@ -612,6 +540,22 @@ extern "C" int lie_hip_qwen_q8_vector_lookahead(const void* weights,
       request->rows,request->k,queue,p);
 }
 
+#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
+    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
+extern "C" int lie_hip_qwen_q8_vector_k_cooperative(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,
+    void* queue) {
+  lie_qwen_vector_plan p{};
+  if(!weights||!input||!output||reinterpret_cast<uintptr_t>(weights)%2||
+     reinterpret_cast<uintptr_t>(input)%4||reinterpret_cast<uintptr_t>(output)%4||
+     !lie_qwen_vector_k_cooperative_plan_make(request,&p))return -1;
+  using namespace lie::qwen_hip::vector;
+  mul_mat_vec_q8_k_cooperative<<<p.grid_x,p.threads,0,static_cast<hipStream_t>(queue)>>>(
+      static_cast<const block_q8_0*>(weights),static_cast<const block_q8_1*>(input),output);
+  return hipGetLastError()==hipSuccess?0:-3;
+}
+#endif
+
 extern "C" int lie_hip_qwen_q8_vector_shared_input(const void* weights,
     const void* input,float* output,const lie_qwen_dense_request* request,
     bool shared,void* queue) {
@@ -633,3 +577,22 @@ extern "C" int lie_hip_qwen_q8_vector_register_rows(const void* weights,
   return q8_vector_enqueue<true>(weights,nullptr,input,output,request->m,
       request->rows,request->k,queue,p);
 }
+
+#if defined(LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC
+extern "C" int lie_hip_qwen_q8_vector_fixed_k(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,
+    void* queue) {
+  lie_qwen_vector_plan p{};
+  if(!weights||!input||!output||reinterpret_cast<uintptr_t>(weights)%2||
+     reinterpret_cast<uintptr_t>(input)%4||reinterpret_cast<uintptr_t>(output)%4||
+     !lie_qwen_vector_lookahead_plan_make(request,10,&p))return -1;
+  using namespace lie::qwen_hip::vector;
+  mul_mat_vec_q8_fixed_k<<<p.grid_x,p.threads,0,static_cast<hipStream_t>(queue)>>>(
+      weights,static_cast<const block_q8_1*>(input),output);
+  return hipGetLastError()==hipSuccess?0:-3;
+}
+#endif
+
+#if defined(LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC
+#include "q8_fixed6144_entry.inc"
+#endif

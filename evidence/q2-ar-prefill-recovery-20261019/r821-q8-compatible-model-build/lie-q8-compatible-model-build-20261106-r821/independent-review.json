@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
+  "actual_CTests": 13,
+  "numerical_GPU_compilations": 0,
+  "actual_host_compilations": 9,
+  "complete_selected_and_candidate_images_exact": true,
+  "untouched_archive_members_exact": true,
+  "private_flag_and_shared_C17_link_verified": true,
+  "binaries": {
+    "control": {
+      "bench": {
+        "sha256": "a22e477eea5b4a675439f6d9d7e8a24ae3f3ae32f23fb736d76d2ea0f599f5a7",
+        "images": 40
+      },
+      "server": {
+        "sha256": "27a89ab168b4e40df5f6c2b2e10d28342ae1fc4a336de98455ef88719d373dbb",
+        "images": 40
+      },
+      "captured": {
+        "sha256": "fbaefb954e17742bcd2a965aa0941b04b237e2654bd82e51dc39b23ec607e914",
+        "images": 40
+      }
+    },
+    "candidate": {
+      "bench": {
+        "sha256": "0b7d4ae76739876c8698f71817ba825d0e3df8cfb143accf85427c39e2270d6f",
+        "images": 40
+      },
+      "server": {
+        "sha256": "40e7411ce1e1060252f728a0d038161a9c0e2e6a78c6a8fa5689f108faf9b8aa",
+        "images": 40
+      },
+      "captured": {
+        "sha256": "450e48cf96e3cbb0b34686836732423baa722db1d8bbc670637db8600a1bf966",
+        "images": 40
+      }
+    }
+  },
+  "full_CPP_header_inverse_verified": true,
+  "actual_source_expression_programs": 12,
+  "retained_old_executor_ABI_verified": true,
+  "actual_retained_signature_consumer_verified": true,
+  "actual_source_expression_cases_per_program": 96,
+  "semantic_leaf_mocked": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_model_launch_verified": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

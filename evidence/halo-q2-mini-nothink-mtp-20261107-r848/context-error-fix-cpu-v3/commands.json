@@ -1,0 +1,65 @@
+[
+  {
+    "name": "normal-compile",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Isrc",
+      "-O2",
+      "src/http/response.c",
+      "tests/test_http_errors.c",
+      "-Wl,--gc-sections",
+      "-ljson-c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-compile",
+    "argv": [
+      "/usr/bin/clang",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Isrc",
+      "-O1",
+      "-g",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=address,undefined",
+      "src/http/response.c",
+      "tests/test_http_errors.c",
+      "-Wl,--gc-sections",
+      "-ljson-c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-error-fix-cpu-v3/test-http-errors-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

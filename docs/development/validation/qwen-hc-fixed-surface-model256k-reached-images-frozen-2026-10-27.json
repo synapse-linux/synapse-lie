@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "label": "lie-hc-fixed-surface-model256k-20261027-r463",
+  "plan_sha256": "f52c2eccb9b27367a59851bd34f7588e96c52fe1da246e0b45f9f532d3cc6bca",
+  "source_commit": "eb11d980eb41dac708e074c9cb7994653785c75f",
+  "GPU_started": false,
+  "predecessor": {
+    "actual_exit_code": 1,
+    "independent_retirement_verified": true,
+    "label": "lie-hc-fixed-surface-model256k-20261027-r462",
+    "plan_sha256": "38e513f97412a5c09f789b3f1da836fdc417793fcead78cc307ea5e960826f92",
+    "release_sha256": "faf54bf4cfe8ee40d2f29ead291441467175818189a3c7293a8cc73fb7486f28",
+    "strong_sha256": "d268c81982774db5f354cfd710db6cb8936e1410ceda8dfbd59d62bfe44c1665",
+    "workload_passed": false
+  },
+  "predecessor_failure_diagnosis_sha256": "74ab11e6b3fa43cb97161c4d943536671bb3810e09a444c9e77593dfb4adb1bd",
+  "model_inference_planned": true,
+  "same_binary_sha256": "843abbefbb39923191f4a6e6a08f2b66e20883b9bfbcd2bda5c5452974389b8b",
+  "same_12case_protocol": true,
+  "loaded_image_sources_by_arm": {
+    "OFF": {
+      "candidate": "parent",
+      "parent": "parent"
+    },
+    "ON": {
+      "candidate": "candidate",
+      "parent": "candidate"
+    }
+  },
+  "fresh_readonly_gates_passed": true,
+  "CPU_mC": [
+    39125
+  ],
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

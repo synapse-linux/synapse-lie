@@ -1,0 +1,1 @@
+{"passed": true, "CPU_unit_methods": 9, "required_literal_file_inputs": 123, "model_expected_images": 39, "fixture_expected_images": 6, "actual_target_build": false, "initial_failed_binding_preserved": true, "passing_tests_rerun": false}

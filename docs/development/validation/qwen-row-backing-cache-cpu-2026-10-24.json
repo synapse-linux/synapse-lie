@@ -1,0 +1,152 @@
+{
+  "schema": "lie.private.row-backing-cache.cpu.v1",
+  "passed": true,
+  "scope": "Private C17 cold-load exact-range cache; no model/GPU work or normal product selection",
+  "normal_default_changed": false,
+  "model_performance_assessed": false,
+  "gpu_used": false,
+  "normal_cases": 25,
+  "sanitizer_cases": 25,
+  "asan": true,
+  "ubsan": true,
+  "lsan": true,
+  "checks": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/row-backing",
+        "-B",
+        "build/q2-row-backing-cache-r308-normal",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/q2-row-backing-cache-r308-normal",
+        "--target",
+        "test-row-backing-cache",
+        "-j",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/q2-row-backing-cache-r308-normal",
+        "-R",
+        "^backing-cache-",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/row-backing",
+        "-B",
+        "build/q2-row-backing-cache-r308-asan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/q2-row-backing-cache-r308-asan",
+        "--target",
+        "test-row-backing-cache",
+        "-j",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/q2-row-backing-cache-r308-asan",
+        "-R",
+        "^backing-cache-",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r308-row-backing-cache/build-host.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 35.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 35.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 66.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 88.5
+    },
+    "elapsed_s": 2.0277847940160427
+  },
+  "source_sha256": {
+    "tools/qualification/row-backing/cache.c": "7b12f4b60bfbba76b6d04cacf6d6135de04e792a26a2d18fba59284a0da547db",
+    "tools/qualification/row-backing/cache.h": "716c7262bb5c08e1895fa0a92801ae2d0f423782c1653d95b794fd617ebd8975",
+    "tools/qualification/row-backing/test-cache.c": "e77ea734ea118f344ca7c3b47eb8b617a2540cc59c4c5c052225790ee43d3448",
+    "tools/qualification/row-backing/CMakeLists.txt": "fce13975c5559cadc168357b64b5232b7c92c3b71844d0ff752a06f58a9ad2e1",
+    "src/artifact_sha256.c": "c5c947147fc8d324833b46240c0ee2b2744c8b63f7bde738a39f0e8f2e8c739a",
+    "src/artifact_sha256.h": "466ac24a0e71fd1554023a778b8e3e57dddf350ad537c6b641a783a47f43f0a4"
+  },
+  "contracts": [
+    "full byte comparison before atomic directory publication",
+    "source and backing inode/size/mtime/ctime plus range binding",
+    "all unencoded extent coverage verified before publication",
+    "read-only file lifetime independent of caller source descriptor",
+    "cache hit reads only 256-byte receipt and no source or backing payload",
+    "bounded disk allowance, free space floor and monotonic deadline",
+    "same-key competing builders refuse without waiting",
+    "partial, changed and symlinked files are rejected without replacement",
+    "checked close failure retains a failure and publishes no borrowed output",
+    "no numerical conversion, source advice or global cache mutation"
+  ],
+  "initial_attempt": {
+    "exit_code": 8,
+    "normal_cases": 22,
+    "lsan_unverified_reason": "LeakSanitizer fatal under sandbox ptrace; retained failure, then unsandboxed CPU-only replay with added close-error checks",
+    "evidence": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r308-row-backing-cache/host-r1-thermal/result.json"
+  },
+  "initial_extraction": {
+    "exit_code": 1,
+    "reason": "Summary expected a different CTest display string; inspected actual full result and required all 50 individual PASS entries"
+  },
+  "raw_evidence": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r308-row-backing-cache",
+  "actual_model_callers": [
+    "NgramTable::LieOpen via shared bench/server provider, not yet selected"
+  ],
+  "pending": [
+    "R306 complete matched 256K result",
+    "qualified model selection and cold-load cache directory/budget policy",
+    "original-model comparison of the actual shared automatic implementation"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private R369 exact half-only publication: same shared bench/server caller, C17 explicit phase/context/observer/half-consumer scope; no normal admission.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      lie_qwen_hqv_ticket* q8_view = nullptr) const;",
+      "new": "      lie_qwen_hqv_ticket* q8_view = nullptr,\n      const lie_qwen_hc_half_only_scope* half_only_scope = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     lie_qwen_hqv_ticket* q8_view) const {",
+      "new": "                     lie_qwen_hqv_ticket* q8_view,\n                     const lie_qwen_hc_half_only_scope* half_only_scope) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!lie_hip_qwen_hc_down_silu_half(&binding, stream_)) {",
+      "new": "#if defined(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC\n      static const bool half_only_enabled=lie_kernel_variant_enabled(false,\n          std::getenv(\"LIE_DIAG_HC_DOWN_HALF_ONLY\"));\n      const bool half_only=half_only_enabled&&\n          lie_qwen_hc_half_only_model_eligible(&projection_request,\n              epilogue_route.kind,half_only_scope);\n      const bool enqueued=half_only\n          ? lie_hip_qwen_hc_down_half_only(&binding,stream_)\n          : lie_hip_qwen_hc_down_silu_half(&binding,stream_);\n#else\n      const bool enqueued=lie_hip_qwen_hc_down_silu_half(&binding,stream_);\n#endif\n      if (!enqueued) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           std::string* error_msg) const {\n  const Config& c = config();\n  if (first_layer == 0) {",
+      "new": "                           std::string* error_msg) const {\n  const Config& c = config();\n  // This owner executes one Session; aggregated batch callers retain NULL.\n  const lie_qwen_hc_half_only_scope half_only_scope{\n      start_pos,n,session.max_context_,prefill_phase,session.mtp_enabled_,\n      speculative,false,session.VisionLayout().PrefixLength()!=0,\n      session.LieSteeringActive(),MtpTracePosition()!=UINT32_MAX||\n      lie_gufo::activation_observer!=nullptr};\n  if (first_layer == 0) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject)) {",
+      "new": "               prefill_phase && !session.mtp_enabled_ && !speculative,\n               &deferred_inject,nullptr,&half_only_scope)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               nullptr,allow_q8_view?&q8_norm_view:nullptr)) return false;",
+      "new": "               nullptr,allow_q8_view?&q8_norm_view:nullptr,&half_only_scope)) return false;"
+    }
+  ]
+}

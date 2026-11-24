@@ -194,11 +194,11 @@ static void automatic_output_http(const char *api) {
 /* An EOS-only thought remains a successful text response, never a fabricated
  * answer. Exercise both facades/transports, including a held delimiter prefix.
  */
-static void thought_only_http(const char *api) {
+static void thought_only_http(const char *api, bool optional_chat_tool) {
   const char *prompts[] = {"REASONING-UNCLOSED", "REASONING-PARTIAL"};
   const char *expected[] = {"Unclosed thought 🙂.", "🙂</thi"};
   for (unsigned k = 0; k < 2; ++k)
-    for (unsigned responses = 0; responses < 2; ++responses)
+    for (unsigned responses = 0; responses < (optional_chat_tool ? 1u : 2u); ++responses)
       for (unsigned stream = 0; stream < 2; ++stream) {
         char body[768];
         snprintf(body, sizeof(body),
@@ -211,6 +211,10 @@ static void thought_only_http(const char *api) {
                        "effort\":\"medium\",\"max_tokens\":128,\"stream\":%s}",
                  prompts[k], stream ? "true" : "false");
         json_object *request = json_tokener_parse(body);
+        if (optional_chat_tool)
+          json_object_object_add(request, "tools", json_tokener_parse(
+              "[{\"type\":\"function\",\"function\":{\"name\":\"read\","
+              "\"parameters\":{\"type\":\"object\",\"properties\":{}}}}]"));
         if (stream && !responses) {
           json_object *options = json_object_new_object();
           json_object_object_add(options, "include_usage",
@@ -354,7 +358,7 @@ static void reasoning_http(const char *api) {
                 "128,\"stream\":%s}"
               : "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":"
                 "\"user\",\"content\":\"REASONING\"}],\"reasoning_effort\":"
-                "\"xhigh\",\"stop\":\"STOP\",\"max_completion_tokens\":128,"
+                "\"xhigh\",\"stop\":[\"STOP\",\"Final answer.!\"],\"max_completion_tokens\":128,"
                 "\"stream_options\":{\"include_usage\":true},\"stream\":%s}",
           stream ? "true" : "false");
       json_object *request = json_tokener_parse(body);
@@ -681,7 +685,7 @@ static void budget_http(const char *api, const char *management) {
   }
   require(seen, "Prometheus and API share forced token ledger");
 }
-static void loop_http(const char *api,const char *management,bool stop){
+static void loop_http(const char *api,const char *management,bool stop,bool close_reasoning){
   json_object *before=json_transfer(management,"/actuator/llm","GET",NULL,200);
   uint64_t prior=json_object_get_uint64(field(field(before,"token_loops"),"episodes"));
   json_object_put(before);
@@ -690,7 +694,12 @@ static void loop_http(const char *api,const char *management,bool stop){
       "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"TOKEN-LOOP\"}],\"reasoning_effort\":\"%s\",\"max_tokens\":320}",reasoning?"medium":"none");
     json_object *response=json_transfer(api,"/chat/completions","POST",body,stop?503:200);
     if(stop)require(lie_json_literal(field(field(response,"error"),"message"),"generation_loop_detected"),"loop stop has an explicit cancellation cause");
-    else require(json_object_get_uint64(field(field(response,"usage"),"completion_tokens"))==256,"report mode preserves generated output");
+    else if(close_reasoning && reasoning) {
+      json_object *choice=json_object_array_get_idx(field(response,"choices"),0);
+      require(lie_json_literal(field(choice,"finish_reason"),"stop") &&
+              lie_json_literal(field(field(choice,"message"),"content"),"Budget answer."),
+              "thinking loop closes and the same chat job delivers its visible answer");
+    } else require(json_object_get_uint64(field(field(response,"usage"),"completion_tokens"))==256,"observed loop preserves generated output");
     json_object_put(response);
   }
   json_object *after=json_transfer(management,"/actuator/llm","GET",NULL,200);
@@ -698,7 +707,14 @@ static void loop_http(const char *api,const char *management,bool stop){
   require(json_object_get_uint64(field(loops,"episodes"))==prior+2,"one loop episode per repeated run");
   require(json_object_get_int(field(last,"period_tokens"))==4&&json_object_get_int(field(last,"detected_at"))==128,"physical period and exact first detection frontier");
   require(lie_json_literal(field(last,"phase"),"reasoning")&&json_object_get_boolean(field(last,"stopped"))==stop,"core loop phase and stop action");
+  require(json_object_get_boolean(field(last,"job_retired"))&&
+    !json_object_get_boolean(field(last,"live_active_suffix")),"retired loop is explicitly historical");
   require(json_object_get_int(field(field(loops,"policy"),"max_period"))==256,"reported detector policy");
+  if(close_reasoning) {
+    require(lie_json_literal(field(field(loops,"policy"),"mode"),"close-reasoning") &&
+            json_object_get_uint64(field(field(after,"scheduler"),"forced_reasoning_tokens"))==strlen("</think>"),
+            "only the thinking job used the model's forced close");
+  }
   char expected[128];snprintf(expected,sizeof(expected),"llm_loop_episodes_total %llu\n",(unsigned long long)(prior+2));
   char *prom=transfer(management,"/actuator/prometheus","GET",NULL,200);
   require(strstr(prom,expected)!=NULL&&strstr(prom,"llm_loop_last_period 4\n"),"Prometheus and API share loop observations");
@@ -1007,9 +1023,12 @@ static uint64_t response_sequences(const char *text, int64_t after) {
   return last;
 }
 int main(int argc, char **argv) {
-  require(argc == 2 || (argc == 3 && (!strcmp(argv[2], "mtp13")||!strcmp(argv[2],"loop-stop"))),
-          "server path and optional mtp13 or loop-stop");
   bool loop_stop=argc==3&&!strcmp(argv[2],"loop-stop");
+  bool loop_close=argc==3&&!strcmp(argv[2],"loop-close");
+  bool mtp=argc==3&&!strcmp(argv[2],"mtp13");
+  bool sampling_defaults=argc==3&&!strcmp(argv[2],"sampling-defaults");
+  require(argc==2 || mtp || loop_stop || loop_close || sampling_defaults,
+          "server path and optional mtp13, loop-stop, loop-close or sampling-defaults");
   atexit(cleanup);
   require(getcwd(witness_directory,sizeof(witness_directory)-32)!=NULL,"witness base directory");
   strcat(witness_directory,"/request-witness-XXXXXX");
@@ -1028,7 +1047,13 @@ int main(int argc, char **argv) {
   require(owned >= 0, "fork");
   if (!owned) {
     setenv("PATH", "/nonexistent-native-openai-test", 1);
-    if (argc == 3&&!loop_stop) {
+    if (sampling_defaults) {
+      execl(argv[1], argv[1], "--model", ":fixture:", "--model-id", "cpu-test-fixture",
+            "--host", "127.0.0.1", "--port", aps, "--management-port", mps,
+            "--context", "2048", "--temperature", "1", "--top-k", "20", "--top-p", "0.95", (char *)NULL);
+      _exit(127);
+    }
+    if (mtp) {
       execl(argv[1], argv[1], "--model", ":embedded-mtp-fixture:", "--mtp",
             "--model-id", "cpu-test-fixture", "--host",
             "127.0.0.1", "--port", aps, "--management-port", mps, "--context",
@@ -1040,7 +1065,7 @@ int main(int argc, char **argv) {
           "cpu-test-fixture", "--host", "127.0.0.1", "--port", aps,
           "--management-port", mps, "--context", "2048", "--prefill-chunk",
           "16", "--max-active", "8", "--kv-cache-ram-mb", "0",
-          "--loop-detection",loop_stop?"stop":"report","--debug-loops","--debug-completions","--diagnostics","--debug-request-dir",witness_directory,(char *)NULL);
+          "--loop-detection",loop_stop?"stop":loop_close?"close-reasoning":"report","--debug-loops","--debug-completions","--diagnostics","--debug-request-dir",witness_directory,(char *)NULL);
     _exit(127);
   }
   bool ready = false;
@@ -1057,14 +1082,33 @@ int main(int argc, char **argv) {
   require(ready, "readiness");
   char management[128];
   snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
-  loop_http(api,management,loop_stop);
+  if (sampling_defaults) {
+    json_object *status=json_transfer(management,"/actuator/llm","GET",NULL,200);
+    json_object *defaults=field(field(status,"backend"),"sampling_defaults");
+    require(defaults && json_object_get_double(field(defaults,"temperature"))==1 &&
+            json_object_get_int(field(defaults,"top_k"))==20 &&
+            json_object_get_double(field(defaults,"top_p"))==.95,"resolved core sampling defaults");
+    json_object_put(status);
+    const char *extra[]={",\"max_tokens\":4",",\"max_tokens\":4,\"temperature\":null,\"top_p\":null",
+                         ",\"max_tokens\":4,\"temperature\":0,\"top_k\":0,\"top_p\":1"};
+    for(unsigned i=0;i<3;++i) {
+      json_object *body=chat(extra[i]);
+      json_object *reply=json_transfer(api,"/chat/completions","POST",json_object_to_json_string(body),200);
+      require(field(reply,"choices")!=NULL,"configured sampling HTTP completion");
+      json_object_put(reply);json_object_put(body);
+    }
+    cleanup();puts("PASS: configured core sampling defaults and explicit request controls (CPU fixture).");return 0;
+  }
+  loop_http(api,management,loop_stop,loop_close);
+  if(loop_close){cleanup();puts("PASS: a reasoning loop continues into a visible answer (CPU fixture).");return 0;}
   if(loop_stop){cleanup();puts("PASS: explicit token loop cancellation and shared metrics (CPU fixture).");return 0;}
   completion_http(api,management);
   whitespace_http(api,management);
   request_witness_http(api);
   budget_http(api, management);
   reasoning_http(api);
-  thought_only_http(api);
+  thought_only_http(api, false);
+  thought_only_http(api, true);
   automatic_output_http(api);
   sampling_filters_http(api);
   json_object *j =

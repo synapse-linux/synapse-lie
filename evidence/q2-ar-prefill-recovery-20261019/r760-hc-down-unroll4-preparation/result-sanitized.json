@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "action": "sanitized",
+  "actual_commands": 1,
+  "C_standard": 17,
+  "CXX_standard": 20,
+  "HIP_compiled": false,
+  "GPU_numerical_qualified": false,
+  "performance_measured": false,
+  "commands_sha256": "e7c3caf78a7147a9781c211b5caef60897a9b854ac72742800c8da96586d9aaa"
+}

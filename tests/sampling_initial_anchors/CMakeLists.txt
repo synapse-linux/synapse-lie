@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+project(lie_initial_sampling_anchor_checks LANGUAGES C)
+get_filename_component(REPO "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+option(LIE_SANITIZERS "ASan/UBSan the complete native HOST anchor fixture" OFF)
+find_package(Threads REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_executable(initial-anchor-contract "${REPO}/tests/test_sampling_initial_anchors.c"
+  "${REPO}/src/sampling_initial_anchors.c" "${REPO}/src/sampling_trace.c")
+target_include_directories(initial-anchor-contract PRIVATE "${REPO}/include")
+target_compile_definitions(initial-anchor-contract PRIVATE _POSIX_C_SOURCE=200809L)
+target_compile_options(initial-anchor-contract PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+target_link_options(initial-anchor-contract PRIVATE -Wl,--wrap=write -Wl,--wrap=fsync -Wl,--wrap=close)
+target_link_libraries(initial-anchor-contract PRIVATE Threads::Threads)
+if(LIE_SANITIZERS)
+  target_compile_options(initial-anchor-contract PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(initial-anchor-contract PRIVATE -fsanitize=address,undefined)
+endif()
+include(CTest)
+add_test(NAME initial-target-anchors-contract-and-wire COMMAND "${Python3_EXECUTABLE}" -B
+  "${REPO}/tests/test_sampling_initial_anchors.py" $<TARGET_FILE:initial-anchor-contract>
+  "${CMAKE_CURRENT_BINARY_DIR}/qualification-output")
+set_tests_properties(initial-target-anchors-contract-and-wire PROPERTIES TIMEOUT 120)

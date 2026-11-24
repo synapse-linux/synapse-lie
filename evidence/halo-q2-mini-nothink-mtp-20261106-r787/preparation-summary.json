@@ -1,0 +1,115 @@
+{
+  "observed_at": "2026-11-06T05:00:08.898203+00:00",
+  "benchmark_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/smoke-r1/benchmark",
+  "matched_benchmark_files": 232,
+  "missing_benchmark_files": [],
+  "changed_benchmark_files": [],
+  "harbor_checks": {
+    "agents/terminus_2/terminus_2.py": {
+      "exists": true,
+      "expected": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "actual": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+    },
+    "agents/terminus_2/tmux_session.py": {
+      "exists": true,
+      "expected": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+      "actual": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976"
+    },
+    "environments/docker/docker.py": {
+      "exists": true,
+      "expected": "8afcb733fac3ff9d0df0d7e4c6c0583a59ae6c0df0be196094157af36c8ee22d",
+      "actual": "8afcb733fac3ff9d0df0d7e4c6c0583a59ae6c0df0be196094157af36c8ee22d"
+    },
+    "llms/chat.py": {
+      "exists": true,
+      "expected": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+      "actual": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1"
+    },
+    "llms/lite_llm.py": {
+      "exists": true,
+      "expected": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "actual": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8"
+    }
+  },
+  "server_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r757/workspace/build/model/synapse-lie-server",
+  "server_sha256": "de71fc030a77f3edbe5c1b982e2a388d51334c6ae541005683c9d38bf7d117d3",
+  "GPU_used": false,
+  "staged": false,
+  "model_loaded": false,
+  "commands": [
+    {
+      "name": "server-help",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r757/workspace/build/model/synapse-lie-server",
+        "--help"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "5953deb74624e84cca31a0ac31cfebe232ccc01def86f1b100ab5dbb752333b3",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "server-build-info",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r757/workspace/build/model/synapse-lie-server",
+        "--build-info"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "mini-run-help",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/smoke-r1/benchmark/terminal_bench.py",
+        "run",
+        "--help"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "d1e9848f0b5d8f0dd428e6224fc112e174fab19f1bd522441ad9e48f6326f49f",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "mini-doctor-help",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/smoke-r1/benchmark/terminal_bench.py",
+        "doctor",
+        "--help"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "44a11922e65f043c19062dad6a6e48a66c88a2c7930c44a54ce5034b4e1f96d1",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "docker-info",
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .ServerVersion}}"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "53453931d07359e927c13ed69259d13cbd3f9c1fb58c78893dc97b168165f04f",
+      "stderr": "",
+      "error": null
+    }
+  ],
+  "raw_read_path": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/preparation-read-20261106T050009324265Z.json",
+  "raw_read_sha256": "314770aa100581bab3d0ffaa1582788f02fd061a1d3f414e7d62f26891227907",
+  "raw_source_text_retained_locally": true,
+  "selected_normal_server": "R757",
+  "requested_thinking": "off",
+  "requested_MTP": "embedded --mtp",
+  "host_controls_sha256": "47c26550af5e6e579e1934b4b787dfc7eb1712ca7ecf5124ab1d39443c5ca3b4",
+  "continuation_start_sha256": "ab0d2e6844b32c3159944daf4216d04cbe09ed93bfb3abc93752443f997a2539",
+  "GPU_state": "NOT_ADMITTED: CPU observer waits for complete R785 closure before freezing exact predecessor and attempting one fresh admission",
+  "CPU_observer_tool_session": 85561,
+  "no_new_GPU_optimization_before_Mini": true
+}

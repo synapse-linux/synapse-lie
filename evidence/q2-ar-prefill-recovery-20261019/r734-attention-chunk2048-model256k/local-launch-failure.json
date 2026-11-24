@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "reason": "OSError E2BIG before spawning ssh;156482-byte runner cannot fit one shell argument",
+  "remote_stage": false,
+  "GPU_inference": false,
+  "plan_withdrawn_before_admission": true,
+  "retry": "R735 uses byte-identical successful R720 framed-stdin launcher"
+}

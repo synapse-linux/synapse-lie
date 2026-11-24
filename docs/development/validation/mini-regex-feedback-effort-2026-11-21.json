@@ -1,0 +1,255 @@
+{
+  "original_scope": "halo-q2-mini-regex-budget8192-20261121-r1317",
+  "original_turn": 3,
+  "original_request_sha256": "85b899394e47e71aba303fbebc090748d51f55f107186427d35a104dadbad129",
+  "original_prompt_ids_sha256": "6ed4ff4d161ac260139583e0636dcf3c9980ba0010283182a083e14d0c906e3c",
+  "original_budgeted_turns": [
+    {
+      "original_scope": "halo-q2-mini-regex-budget8192-20261120-r1280",
+      "physical_output_sha256": "cd493aec9aaa9572adbcc3990f79542becebc10b6baa9c252cff29847a39dfb9",
+      "first_full_rule_by_token": 1006,
+      "model_tokens_before_forced_close": 8189,
+      "observed_month_rule": "Lists all four 30-day months with a maximum of 30"
+    },
+    {
+      "original_scope": "halo-q2-mini-regex-budget8192-20261121-r1317",
+      "physical_output_sha256": "e9edd0557b73a054ea222019c9a4d61f9aa4aacc9631eb3e3f2a2f85a028ad4c",
+      "first_full_rule_by_token": 197,
+      "model_tokens_before_forced_close": 8189,
+      "observed_month_rule": "Allows up to 31 days in months other than February"
+    }
+  ],
+  "original_feedback_turn": {
+    "output_tokens": 2281,
+    "reasoning_tokens": 1780,
+    "forced_reasoning_tokens": 0,
+    "reasoning_token_limit": 8192,
+    "decode_ns": 51593414376,
+    "prefill_ns": 1034052549,
+    "cache_restore_ns": 3641477
+  },
+  "task": "regex-log",
+  "original_pass_seconds": 401.39902,
+  "reference_template_and_native_encoding": {
+    "minimal": {
+      "bytes": 8783,
+      "physical_tokens": 3233,
+      "rendered_sha256": "930a36ce415bfce98af40363821a76e2bca2f610f525713804285df6690ee3da",
+      "calendar_feedback_present": true,
+      "template_level": "low",
+      "all_native_ids_match": true
+    },
+    "low": {
+      "bytes": 8783,
+      "physical_tokens": 3233,
+      "rendered_sha256": "930a36ce415bfce98af40363821a76e2bca2f610f525713804285df6690ee3da",
+      "calendar_feedback_present": true,
+      "template_level": "low",
+      "all_native_ids_match": true
+    },
+    "medium": {
+      "bytes": 8617,
+      "physical_tokens": 3203,
+      "rendered_sha256": "92a7c0c083718a38b08c57708f94758a92452aa667fbcd6a23fe8f213c33b1de",
+      "calendar_feedback_present": true,
+      "template_level": "medium",
+      "all_native_ids_match": true
+    },
+    "high": {
+      "bytes": 8854,
+      "physical_tokens": 3245,
+      "rendered_sha256": "ed7ddb3c73019152cb7f06e7a74207a71928934b1938f00266131d224f947a3b",
+      "calendar_feedback_present": true,
+      "template_level": "xhigh",
+      "all_native_ids_match": true
+    },
+    "xhigh": {
+      "bytes": 8854,
+      "physical_tokens": 3245,
+      "rendered_sha256": "ed7ddb3c73019152cb7f06e7a74207a71928934b1938f00266131d224f947a3b",
+      "calendar_feedback_present": true,
+      "template_level": "xhigh",
+      "all_native_ids_match": true
+    }
+  },
+  "first_logits_sha256": {
+    "low": "0516fb61e98fb9095397913d7537a5c1142a6caf5fc5fd89d2fa158b00d94899",
+    "medium": "34aa145a5f6613199b33c4fea8e1c565d8a8132f390ec02385d84198d3ef7b46",
+    "xhigh": "68c3ff3642dd5d8380117c277124a41e9acba5c9f370f5008276f83680479fef"
+  },
+  "cases": [
+    {
+      "effort": "low",
+      "seed": 42,
+      "generated_tokens": 3020,
+      "process_wall_seconds": 78.34719279099954,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "loop_episodes": 0,
+      "visible_bytes": 1707,
+      "output_ids_sha256": "d02b726da3d4dc5b45c332beba1fba1f636b9f9d345cff6c56a75871384c76e3",
+      "accepted_by_original_parser": true,
+      "command_count": 2,
+      "parser_warning": false,
+      "marked_task_complete": false,
+      "visible_sha256": "6ec29fc13f918ced40778fc3877a97b62f30e0b15df88e6609790f570ee923b7",
+      "proposed_regex": {
+        "calendar": {
+          "pattern_sha256": "33d632397c414b659af5e6ee7cde3d8a793cbf3279effe886bce75e89c6f57c0",
+          "original_log_lines": 25,
+          "original_matches": 9,
+          "matches_original_expectation": true,
+          "total_calendar_cases": 396,
+          "valid_dates_matched": 366,
+          "valid_dates": 366,
+          "invalid_dates": 30,
+          "false_negative_dates": [],
+          "false_positive_dates": []
+        },
+        "ascii_cases": 2498,
+        "ascii_mismatches": 0
+      }
+    },
+    {
+      "effort": "low",
+      "seed": 43,
+      "generated_tokens": 2918,
+      "process_wall_seconds": 74.55971783800487,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "loop_episodes": 0,
+      "visible_bytes": 1884,
+      "output_ids_sha256": "a02e0af4fb6d7183cab28d903f742e7bf346a569ba3c215af2d369f8ec28427b",
+      "accepted_by_original_parser": true,
+      "command_count": 2,
+      "parser_warning": false,
+      "marked_task_complete": false,
+      "visible_sha256": "810b9d14c5c2b742317d4b464acf13742c9630ec05175ae8544bf4b761434b2f",
+      "proposed_regex": {
+        "calendar": {
+          "pattern_sha256": "c50ff38d1490d1002dacd491366db00170653cde9a2ccb1d35efcbd8a0b68e1d",
+          "original_log_lines": 25,
+          "original_matches": 9,
+          "matches_original_expectation": true,
+          "total_calendar_cases": 396,
+          "valid_dates_matched": 366,
+          "valid_dates": 366,
+          "invalid_dates": 30,
+          "false_negative_dates": [],
+          "false_positive_dates": []
+        },
+        "ascii_cases": 2498,
+        "ascii_mismatches": 0
+      }
+    },
+    {
+      "effort": "medium",
+      "seed": 42,
+      "generated_tokens": 2839,
+      "process_wall_seconds": 73.74246769900492,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "loop_episodes": 0,
+      "visible_bytes": 1846,
+      "output_ids_sha256": "74a07c17a2f01ef7f6c1b485372b06df109c26e901c53a8fa51ae4cdcdd6dc17",
+      "accepted_by_original_parser": true,
+      "command_count": 2,
+      "parser_warning": false,
+      "marked_task_complete": false,
+      "visible_sha256": "e2495e16c99852b06e2f1b1f3ca9d6d26579b37e15a9f0f6e1e04f0364c4e870",
+      "proposed_regex": {
+        "calendar": {
+          "pattern_sha256": "bd166963769cbc52937989b0ac8f5e010e1068278ea4ccdecb5f1448859a368e",
+          "original_log_lines": 25,
+          "original_matches": 9,
+          "matches_original_expectation": true,
+          "total_calendar_cases": 396,
+          "valid_dates_matched": 366,
+          "valid_dates": 366,
+          "invalid_dates": 30,
+          "false_negative_dates": [],
+          "false_positive_dates": []
+        },
+        "ascii_cases": 2498,
+        "ascii_mismatches": 0
+      }
+    },
+    {
+      "effort": "medium",
+      "seed": 43,
+      "generated_tokens": 1155,
+      "process_wall_seconds": 39.510671753996576,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "loop_episodes": 0,
+      "visible_bytes": 791,
+      "output_ids_sha256": "6d540b28a218b1d232b201665ef959c98633b2c02e299b2f20f0fbeec6984571",
+      "accepted_by_original_parser": true,
+      "command_count": 0,
+      "parser_warning": false,
+      "marked_task_complete": true,
+      "visible_sha256": "999480a191a03f0bffd53ebc34e9cb69abb45613ab946c2d91872bb63adcd9e8"
+    },
+    {
+      "effort": "xhigh",
+      "seed": 42,
+      "generated_tokens": 3856,
+      "process_wall_seconds": 118.47475539700099,
+      "natural_stop": true,
+      "reasoning_closed": true,
+      "loop_episodes": 0,
+      "visible_bytes": 1002,
+      "output_ids_sha256": "2c0752d1fc9aeff142b214ca1997edf6973fe1312d239fd88df91e651fcc76da",
+      "accepted_by_original_parser": true,
+      "command_count": 3,
+      "parser_warning": false,
+      "marked_task_complete": false,
+      "visible_sha256": "9b0d00fd00c070e94ed1e5d2d97e4af35a3882ecd707995d7c7f21c30ac6e218"
+    },
+    {
+      "effort": "xhigh",
+      "seed": 43,
+      "generated_tokens": 4096,
+      "process_wall_seconds": 126.39588374400046,
+      "natural_stop": false,
+      "reasoning_closed": false,
+      "loop_episodes": 0,
+      "visible_bytes": 0,
+      "output_ids_sha256": "2ada40481e27067fde88900b2c4b15c8891db67a6f9764c7acde51afd564a2ba",
+      "accepted_by_original_parser": false,
+      "command_count": null,
+      "parser_warning": true,
+      "marked_task_complete": null,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "receipts": {
+    "mini-regex-calendar-low-20261121-r1320": {
+      "plan_sha256": "27cb706f382c4913fb58945f59352c3335c3b0aab7c4bb767ff96f22263400f1",
+      "strong_sha256": "fa1dec4e370d0f5c38158e34c08e40805f55fd3391259e1b1ff139fc8bb3d2fa",
+      "release_sha256": "b263812ceac248422da4c1b7d67721033247544eaf83a0dcf1500d162e5788a3",
+      "released_at": "2026-11-21T08:17:24.174542+00:00",
+      "hashes": 46,
+      "review_sha256": "3ca4482bcfcfb0697bfe3da57cebd68aaed2d5aa5ad466b9ab1017985c5a715b",
+      "empty_external_scans": 2
+    },
+    "mini-regex-calendar-effort-20261121-r1319": {
+      "plan_sha256": "6d0d8c322a6b22643df51941f84b989edb35fd58d1bee361b2f2791c18439cd8",
+      "strong_sha256": "f342dfa83d5ef1e3869905bf66ab57b68b17291ee9386cce5f2f34e01160da9a",
+      "release_sha256": "8e78313318776469f8c8747fc5b919b271f30d7cf0905977b2e86e2a6696c276",
+      "released_at": "2026-11-21T08:11:20.423544+00:00",
+      "hashes": 60,
+      "review_sha256": "f55a5391965bb36a9db36e6158d953756bd9fadef4ff3eae27448f4d62411208",
+      "empty_external_scans": 2
+    }
+  },
+  "new_scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "original_seed_available": false,
+  "limitations": "Six independent original-weight responses to one archived feedback turn. Each used embedded MTP, cold prefill, a 4096-token diagnostic ceiling and a fresh explicit seed. The original request inherited the 8192 reasoning limit and used unrecorded entropy. Case seconds cover each diagnostic process, including setup and teardown.",
+  "feedback_interpretation": {
+    "medium/43": "Accepted the earlier expression as correct and marked the task complete.",
+    "xhigh/42": "Reported April 31 as rejected despite the terminal output and proposed only to inspect files.",
+    "xhigh/43": "Reached the diagnostic token ceiling before a visible reply."
+  }
+}

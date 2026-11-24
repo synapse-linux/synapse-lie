@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "R204 exact cooperative HC epilogue, internal ordinary2048-row prefill diagnostic; preserve injection reuse and stage publication, native decode/MTP/batch/other-shape fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_hc.h\"",
+      "new": "#include \"lie/hip_qwen_hc.h\"\n#include \"lie/hip_qwen_f16_projection.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16);\n  if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_SCALAR_UP) {",
+      "new": "  lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16);\n  bool parallel_mix=false;\n#if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC\n  static const bool parallel_enabled=[] {\n    const char* p=std::getenv(\"LIE_DIAG_HC_MIX_PARALLEL\");\n    return p && std::strcmp(p,\"1\")==0;\n  }();\n  const bool parallel_deferred=epilogue_route.kind==LIE_QWEN_HC_EPILOGUE_DEFERRED;\n  const bool parallel_q8=epilogue_route.kind==LIE_QWEN_HC_EPILOGUE_RAW_Q8;\n  if (parallel_enabled && lie_qwen_hmp_eligible(&projection_request,\n        ordinary_prefill,parallel_deferred,parallel_q8,\n        reused_inject && !fused_inject && epilogue_route.inject_parts==3)) {\n    const std::size_t rows=n_tokens,dim=c.HcDim(),hidden=c.hidden_size;\n    lie_qwen_hmp_binding b{n_tokens,parallel_deferred,parallel_q8,{}};\n    b.span[LIE_QWEN_HMP_UP]={const_cast<void*>(m.up.data),\n        std::size_t(m.up.rows)*m.up.cols*sizeof(__half)};\n    b.span[LIE_QWEN_HMP_LOW]={s_.hc_gate,rows*c.hc_low_rank*sizeof(__half)};\n    b.span[LIE_QWEN_HMP_NORM]={parallel_deferred?const_cast<float*>(res):s_.xn,\n        rows*dim*sizeof(float)};\n    if (parallel_deferred) {\n      b.span[LIE_QWEN_HMP_SCALES]={deferred.scales,rows*4*sizeof(float)};\n      b.span[LIE_QWEN_HMP_GAMMA]={const_cast<float*>(deferred.gamma),dim*sizeof(float)};\n    }\n    b.span[LIE_QWEN_HMP_MIX]={mixed,rows*hidden*sizeof(float)};\n    b.span[LIE_QWEN_HMP_HALF]={s_.x_half,rows*hidden*sizeof(__half)};\n    if (parallel_q8)\n      b.span[LIE_QWEN_HMP_Q8]={s_.x_q8t,((rows+15)/16)*(hidden/32)*576};\n    if (!lie_hip_qwen_hc_mix_parallel(&b,stream_)) {\n      AssignError(error_msg,\"parallel HC mixing failed\");\n      return false;  // An accepted enqueue must never retry the native branch.\n    }\n    parallel_mix=true;\n  }\n#endif\n  if (parallel_mix) {\n    lie_qwen_stage_publish(&stage_cache_,LIE_QWEN_STAGE_F16,mixed,n_tokens,c.hidden_size);\n    if (epilogue_route.kind==LIE_QWEN_HC_EPILOGUE_RAW_Q8)\n      lie_qwen_stage_publish(&stage_cache_,LIE_QWEN_STAGE_Q8_TILED,mixed,n_tokens,c.hidden_size);\n  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_SCALAR_UP) {"
+    }
+  ]
+}

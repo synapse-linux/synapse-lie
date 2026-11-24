@@ -1,0 +1,8 @@
+{
+  "CPU_only": true,
+  "GPU_used": false,
+  "old_owner_commit": "8fa4c8cec",
+  "actual_exit_code": -6,
+  "stderr": "terminate called after throwing an instance of 'std::runtime_error'\n  what():  Rejected schedule wrote stage samples\n",
+  "failure_reproduced": true
+}

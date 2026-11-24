@@ -1,0 +1,64 @@
+{
+  "schema": "lie.original-F32-existing-GPU-path-source-audit.v1",
+  "at": "2026-11-08T09:26:55.148295+00:00",
+  "passed": true,
+  "source_contract_only": true,
+  "build_label": "lie-q8-weight-hint-normal-build-20261108-r886",
+  "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "source_sha256": {
+    "src/models/qwen_dense.c": "2980db6595f3bb7b6553932dfa8ca3f4870fa9445cbb15fdcbdf44532e9f1bca",
+    "src/models/qwen_blas.c": "e933b92b37a2c75a252faee7b04ee8c97d147acc7c7d05256f0e3041063ab7ab",
+    "src/models/qwen_kernel_plan.c": "b8c00f127143bd3e61112f029b2e1259a04cf3d782eff5905b01ae21de9823b1",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "adapters/gufo_matrix_plan.hpp": "f612944df7d33fa7df6755d8d3c394f6313433bf5cbb9dd9302e532dad46ccab",
+    "vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "kernels/hip/qwen_flash/matrix_runtime.cpp": "29b2e00162fe5a0dd8e55ed769eb559bf90a986672c21b205d1bbf45e0aff6c2",
+    "kernels/hip/qwen_flash/small.hip": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115"
+  },
+  "callsites": [
+    {
+      "caller": "Uploader::Layer",
+      "role": "router+shared_gate_input",
+      "prepared_currently": "F16",
+      "consumer": "Executor::MoePrepare -> Executor::Dense"
+    },
+    {
+      "caller": "Uploader::Layer",
+      "role": "ssm_alpha+ssm_beta",
+      "prepared_currently": "F16",
+      "consumer": "Executor::LinearAttention(projections_ready=false) -> Executor::Dense"
+    }
+  ],
+  "F32_prefill_path": [
+    "lie_qwen_dense_route_make",
+    "LIE_QWEN_DENSE_F32_BLAS",
+    "lie_qwen_blas_plan_make(storage=0,cached=false)",
+    "lie_matrix_runtime_execute",
+    "hipblasSgemm(F32_weights,F32_input,F32_output)"
+  ],
+  "F32_small_batch_path": [
+    "LIE_QWEN_DENSE_SMALL",
+    "SmallGemm",
+    "lie_hip_qwen_small_gemm",
+    "SmallGemmForType<WeightType::kF32>"
+  ],
+  "observer_tracks_source_and_device_type_separately": true,
+  "MTP_router_row_reuse_guard_requires_F16": true,
+  "new_numerical_kernel_needed_to_prepare_a_control": false,
+  "open_gates": [
+    "Implement original-F32 stack pointer/type/tail/budget retention; keep original Q8 stacking and exact HC widening unchanged.",
+    "Bind actual source/device types and selected phase routes in the shared model owner.",
+    "Verify prefill, small AR and speculative/MTP consumers, graph lifecycle and F16-only opt-in fallbacks.",
+    "GPU full original-value arrays, FP64 error/guards/changed graph inputs/loaded images; compare against original values, not an already narrowed parent.",
+    "Measure allocation/peak memory, fixed-input PP2048/TG128 and original-model quality separately."
+  ],
+  "source_or_runtime_patch_applied": false,
+  "CPU_forward": false,
+  "model_payload_read": false,
+  "new_GPU_work": false,
+  "numerical_equivalence_qualified": false,
+  "new_PP_or_TG": false,
+  "quality_improved": false,
+  "active_comparison_inputs_changed": false,
+  "future_grant": false
+}

@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "failure_preserved": true,
+  "actual_CTests": 26,
+  "passed_CTests": 24,
+  "failed_CTests": [
+    "q8-cu-caller-OFF",
+    "q8-cu-caller-REPLAY"
+  ],
+  "failed_before_compile": false,
+  "numerical_compile_passed": true,
+  "qualified_CU_function_and_metadata_exact": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "cause": "The new base MoeExperts parameter suffix matches11 functions; the mandatory count guard refuses it. Grouped-only composition now passes.",
+  "fix": "Use complete named MoeExperts definition and declaration anchors for both base and grouped variants. Numerical source and selected normal composition remain unchanged.",
+  "future_grant": false
+}

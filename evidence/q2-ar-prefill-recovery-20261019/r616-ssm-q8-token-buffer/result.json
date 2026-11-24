@@ -1,0 +1,220 @@
+{
+  "schema": "lie.qwen.ssm-q8-token-buffer-component.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "run": "lie-ssm-q8-token-buffer-20261030-r616",
+  "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+  "actual_fixture_exit": 0,
+  "frozen_independent_review_exit": 0,
+  "actual_driver_exit": 0,
+  "immutable_numerical_object": {
+    "path": "build/q2-ssm-q8-token-buffer-r616/CMakeFiles/ssm_q8_token_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-token-buffer-probe.hip.o",
+    "sha256": "10baff269492d47b5bf2ca1b4e30b8f1fe248d20084e7cc80a1a103ebcbaf493"
+  },
+  "numerical_object_recompiled": false,
+  "binary": {
+    "path": "build/q2-ssm-q8-token-buffer-qualifier-r616/lie-ssm-q8-token-buffer-qualify",
+    "sha256": "32c10639eed8b3d9d191e13f68d463ed5acfa471b710aa79c6299d8cbd4ef075",
+    "bytes": 2422464,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-q8-token-buffer",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "loaded_complete_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r616-ssm-q8-token-buffer/images-final/co00.hsaco",
+    "sha256": "0731e97cd832e5c0cc60ad8d90978d77379b1ab89fdbaf0de0c0c80c466fe8d0",
+    "bytes": 2203560
+  },
+  "complete_output_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "full_output_exact_bits": true,
+  "compared_bytes": 2400316160,
+  "changed_input_graph_replays": 3,
+  "changed_coefficient_proof": {
+    "graph_replays": 3,
+    "coefficient_values": 122880,
+    "exact_bits": true,
+    "sha256": [
+      "159a9205c38f561bed7491823fc8f805d7382eb096b28fe6e72fd97067ddf4e9",
+      "6a97065e46494ccfd73a3b916859c34be5eb6fea68076de57584f94f5b530159",
+      "7929dcba4a39a60164d45ed11a3ad83adfe514ae069f4269fd482013751257ce"
+    ]
+  },
+  "timed_complete_output_pairs": 48,
+  "negative_array_controls": 22,
+  "graph_contract": {
+    "nodes": 4,
+    "argument_values": 38,
+    "dependency_edges": 3,
+    "exact_function_symbols": true,
+    "timing_nodes": 12,
+    "timing_argument_values": 114,
+    "timing_edges": 10,
+    "actual_token_grid_verified": [
+      16,
+      8
+    ],
+    "actual_block_verified": [
+      256,
+      512
+    ],
+    "retained_logs_modified": false
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.1170664,
+        "candidate_ms": 15.6665449
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.5217342,
+        "candidate_ms": 15.5985851
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5156946,
+        "candidate_ms": 15.5414267
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.5544939,
+        "candidate_ms": 15.7902203
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.6595707,
+        "candidate_ms": 15.7497416
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4295378,
+        "candidate_ms": 15.5973854
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.6219721,
+        "candidate_ms": 15.6025858
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.5640535,
+        "candidate_ms": 15.6756229
+      }
+    ],
+    "native_ms_per_call": 4.852517922222223,
+    "candidate_ms_per_call": 5.219832372222222,
+    "latency_delta_pct": 7.569564005480012,
+    "improving_pairs": 0,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10,
+      "actual_token_grid_verified": [
+        16,
+        8
+      ],
+      "actual_block_verified": [
+        256,
+        512
+      ],
+      "retained_logs_modified": false
+    }
+  },
+  "order_strata": [
+    {
+      "first": "parent",
+      "pairs": 3,
+      "parent_ms_per_call": 4.866359711111111,
+      "candidate_ms_per_call": 5.210417122222222,
+      "latency_delta_percent": 7.070118765070776
+    },
+    {
+      "first": "candidate",
+      "pairs": 3,
+      "parent_ms_per_call": 4.838676133333333,
+      "candidate_ms_per_call": 5.229247622222222,
+      "latency_delta_percent": 8.071866728138023
+    }
+  ],
+  "CPU_CTests": 17,
+  "ASan_UBSan_LSan": true,
+  "wrong_HIP_envelopes_rejected": 7,
+  "method_negative_controls": 60,
+  "fresh_state_negative_controls": 20,
+  "native_functions_exact": 25,
+  "original_quantized_values_preserved": true,
+  "new_precision_narrowing": false,
+  "additional_global_memory_bytes": 0,
+  "physical_DRAM_traffic_measured": false,
+  "occupancy_measured": false,
+  "model_caller_integrated": false,
+  "model_throughput_assessed": false,
+  "task_quality_assessed": false,
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "artifact_hashes_verified": 34,
+  "local_artifact_hashes_verified": 33,
+  "full_arrays_retained_remote": true,
+  "full_arrays_collected_locally": false,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "external_scans_precede_CPU_replay": true,
+  "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+  "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+  "released_at": "2026-10-30T13:58:18.809047+00:00",
+  "CPU_peak_C": 76.125,
+  "GPU_peak_C": 62.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "decision": "Numerical gate passes;all six measured complete-operator pairs and both order strata regress. This current-buffer256-token instance stays private OFF;no unchanged model retry.",
+  "next": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open."
+}

@@ -1,0 +1,73 @@
+{
+  "artifact_hashes": {
+    "admission.json": "da58f93d967a674850f153cc4f069dabc359fbe8d34ecaf56ba16d0d7fe2a93d",
+    "arrays.bin.gz": "783a129e5e8ef348bf4a94482c3f80db9cbd3e6a88c9c0e81802d1278c64253b",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "a1c122beb9472c8e2e6c7cf5a3c7965eae2af4f8b919a8516906b93186cf265c",
+    "case-0-fixture.usage.json": "d55a2c65faf8402e90a8ac5a933da7461eb3b685bc94469972fbd9735afd64ba",
+    "component.json": "82757979ad7072b38ef665d4286fb51c2d4a1414aca3a110db96f8f0676175aa",
+    "core-case.py": "da32ad2fdbc14859f0e0f79de78b687cec17e99e8f99e808c032f8cf18f5fa9e",
+    "expected-candidate.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "expected-parent.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "fixture": "a029ef66e0f7e542175cc782ca704b2121a78ee0c4fd878b1c22cb126690d010",
+    "fixture-exit.json": "ba9c59560f05e65648c37dd44d2101dd69ae702f958b80eb1e75f856a93edaad",
+    "fixture-preflight.log": "44ce8ef480ec28e08a2ec7d94fc00347788527aa621e314622dfebf1ff633b91",
+    "fixture.jsonl": "aa00aba1d46f46b95a12f3d11ef83b5108901ff890c1ba18eff2369eb9eeea31",
+    "fixture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.json": "20a0a07d3b1080180f633151e388722e1046823619ffcf6c2a050bbba0e077b9",
+    "independent-review.log": "37e957c791d40f9c84a936cf3dfb2347f007517300aa984d29860625bb4ad841",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "ba21262f66ba6ebb0a1e370dd0e20cb93928d57b0013ceaa33a50e1a9a904b8c",
+    "independent-review.usage.json": "07359de4f1f0cc6f98589a60e147afa57f56bf25ba044252cd2ed1c65aadff44",
+    "literal-reference.bin": "c4de97febd6f565c4c44009ba01cfcd34f523a7d61fb230620d2cd908d736337",
+    "loaded-candidate-storage.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "loaded-codeobjects.json": "ef1b2b040b0a6cfa4accfab02201645ea7500a20d5d573aec6eadf67776642a4",
+    "loaded-parent-storage.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "plan.json": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
+    "review-attention-fixed-shape.py": "701e4c6e5c626eedee720c72b90475cfb948cc2adb9feeeb2e0e4347a5a73478",
+    "review.py": "12efecf82946cbacc24a7782e1559f3332ba6d5b8d6a32058ecc81dad6f141a9"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "20a0a07d3b1080180f633151e388722e1046823619ffcf6c2a050bbba0e077b9",
+  "label": "lie-attention-guarded-full-20261027-r479",
+  "owned_identities": [
+    {
+      "pid": 127926,
+      "process_group": 127926,
+      "start_ticks": 53264063
+    },
+    {
+      "pid": 127942,
+      "process_group": 127942,
+      "start_ticks": 53267576
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
+  "scans": [
+    {
+      "groups": {
+        "127926": [],
+        "127942": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "127926": [],
+        "127942": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-27T20:05:14.314315+00:00"
+}

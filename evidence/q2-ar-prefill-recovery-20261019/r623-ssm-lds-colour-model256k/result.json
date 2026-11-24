@@ -1,0 +1,186 @@
+{
+  "schema": "lie.qwen.ssm-lds-colour-model256k.v1",
+  "passed": true,
+  "label": "lie-ssm-lds-colour-model256k-20261030-r623",
+  "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
+  "actual_GPU_test": true,
+  "actual_model_launch_verified": true,
+  "all770_frontiers_verified": true,
+  "unprofiled_frontiers": 768,
+  "measured_frontiers": 512,
+  "warmup_frontiers": 256,
+  "context_points": 128,
+  "target_calls_per_profile": 4608,
+  "actual_candidate_calls": [
+    0,
+    4608
+  ],
+  "same_binary_and_path_OFF_ON": true,
+  "binary_sha256": "7b786af8f24b99c5672bd4a4eb08d897d28a134fa4d7d121213707322071a7d7",
+  "numerical_kernel_recompiled": false,
+  "original_Q8_F16_and_F32_coefficient_values_preserved": true,
+  "new_precision_narrowing": false,
+  "ordinary_AR_dispatch_changed": false,
+  "AR_delta_is_noncausal_guard": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1380.0898801668986,
+      "candidate_tps": 1388.9380597998957,
+      "delta_percent": 0.6411306799762206
+    },
+    "AR": {
+      "control_tps": 26.579199102551737,
+      "candidate_tps": 26.585911504068598,
+      "delta_percent": 0.02525434077589317
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.09836252803718804,
+      "b": 1.1845397225032528
+    },
+    "AR": {
+      "a": -0.05297884016824961,
+      "b": 0.10347945471722575
+    }
+  },
+  "context_sign_counts": {
+    "PP_positive_context_means": 128,
+    "PP_positive_both_pairs": 101,
+    "AR_negative_context_means": 17
+  },
+  "decision": {
+    "reason": "Matched aggregate PP +0.6411307% and AR +0.0252543%; PP order pairs +0.0983625/+1.1845397%, AR order pairs -0.0529788/+0.1034795%. 128/128 PP means are positive; 101/128 are positive in both pairs. Retain every positive cell and all counterevidence; no minimum-gain threshold or post-hoc context cutoff. This private comparison does not automatically promote a rebuilt normal default.",
+    "small_positive_retained": true,
+    "all_positive_cells_retained": true,
+    "arbitrary_gain_floor": null,
+    "no_posthoc_context_cutoff": true,
+    "normal_default_promoted": false,
+    "unchanged_retry_planned": false,
+    "selected": "R584",
+    "causal_resource_explanation_established": false,
+    "task_quality_assessed": false,
+    "next": "Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.",
+    "prefill_candidate_accepted_for_normal_delivery": true,
+    "normal_delivery_integration_pending": true,
+    "acceptance_basis": "Same ordered math/original values,complete operator numerical qualification,all128model means positive,both whole-curve PP orders positive,reference IDs exact,unchanged AR dispatch and no resource increase;retain observed control drift and contrary profiled timings.",
+    "quantitative_gain_not_fully_attributed": true,
+    "default_promotion_not_claimed": true
+  },
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "original_model_physical_IDs_and_full_reference_output_IDs_verified": true,
+  "quality_assessed": false,
+  "artifact_hashes_verified": 148,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "source_commit": "5e8e5257e9fca2c7fa07634d6b1c2e02499a2036",
+  "source_sha256": {
+    "cmake/qwen-matrix.cmake": "d74c52bf9525561ca6b0db5b464e12567f11222c321b02cf0db408eca3c0189a",
+    "include/lie/qwen_ssm_component.h": "7728bf3ecc94d4beae54a2ab2404ca93565f9589aa04bf78dc1fd369e712cd6a",
+    "include/lie/qwen_ssm_tap_cache.h": "b8e2ea129e9073dc642d84b3e43c8006aa95b83586d149a4eba00b08df5258bf",
+    "src/models/qwen_ssm_component.c": "53e765c77097d3e1a54c993e8056a70aab046262f48884409301d482d50e5a0e",
+    "src/models/qwen_ssm_tap_cache.c": "be127e8d31fbd3d9e0524e33f63c90d0d3fdc03b31e397f7c903fba78ce44324",
+    "tools/qualification/ssm-lds-colour-model-entry.cpp": "d14505fd444a5a2948db3a9ffb5775397391b617845f151b2255e97137565764",
+    "tools/qualification/ssm-lds-colour-probe.h": "cefaace26d2827889eabdca7a115180331f1f90198217a27bc33b46cfc8d9f02",
+    "tools/qualification/ssm_tap_cache_model/CMakeLists.txt": "b05c055d30753354fce7ef533a08af9c24edaf2fca5e47db1b152144edfa4272",
+    "tools/qualification/test-ssm-tap-cache-model-entry.cpp": "e3815a84e794aa5c346a00f6a8c890e80c839440942a40a5df02f3c870dac3b5"
+  },
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "preflight_actual_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "admission": {
+    "at": "2026-10-30T16:32:30.336987+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 174759,
+    "supervisor_start_ticks": 77909259
+  },
+  "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
+  "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
+  "released_at": "2026-10-30T18:06:38.365800+00:00",
+  "CPU_peak_C": 88.25,
+  "GPU_peak_C": 85.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "method_negative_controls": 206,
+  "invalid_fresh_states_rejected": 21,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 5678.850915618008,
+    "identity": {
+      "pid": 1501476,
+      "start_ticks": 39939950
+    },
+    "heartbeats": 284,
+    "future_grant": false
+  },
+  "future_grant": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false,
+  "analysis_sha256": "14212ebfe1ceb37105be064cc874d8aa2e2e6b5e460a84a51c5f1af77389d212",
+  "profile_attribution_sha256": "e4481960bd4690d5253e5ef855f2311a0c4c2347b934aed8627c9a12b7cec2f3",
+  "large_raw_evidence": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/collected.tar.zst",
+    "sha256": "111be7a1814cf594cf9405a9606e3ff6e74cbb353834ac9804a07febe21716fe",
+    "bytes": 13828943,
+    "exact_archive_retained_locally": true,
+    "archive_in_git": false,
+    "note": "All collected large traces/output streams/full review/images remain in this exact archive and extracted local/remote evidence. Compact metadata,148 source hashes,all128 cells and all768 samples are source-controlled; no lossy rewriting or duplicate large payload is staged."
+  }
+}

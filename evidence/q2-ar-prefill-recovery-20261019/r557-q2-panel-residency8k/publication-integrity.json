@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "frozen_analysis_sources_unchanged": true,
+  "all84warmup_and_measured_samples_exact": true,
+  "all12state_context_cells_retained": true,
+  "CSV_LF": true,
+  "hashes_verified": 390,
+  "normal_default_changed": false
+}

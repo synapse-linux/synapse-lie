@@ -1,0 +1,31 @@
+{
+  "axis": "P01 compiler scheduling of next-stage prefetch at unchanged SSM tile",
+  "current_source": "R570 saved native original-model profile",
+  "first_2k_stage_ms": 153.688426,
+  "first_2k_stage_percent": 12.709,
+  "change": "Qualification-only removal of the compiler prefetch/WMMA scheduling fence",
+  "invariants": [
+    "original Q8 decoding and half rounding",
+    "native WMMA K16 order",
+    "same BM256 BN128 BK2 WM8 WN1",
+    "both CTA barriers per K64 stage",
+    "original convolution/tail/history",
+    "selected numerical functions and defaults unchanged"
+  ],
+  "matched_controls": "Private fenced/unfenced8-argument instances plus native160-byte ABI, all compiled together; ABI effects cannot be called fence effects",
+  "prior_distinct_trials": [
+    "input-late",
+    "A-row-serial",
+    "token-reuse",
+    "feature-reuse",
+    "wave-partition",
+    "compact-Q8",
+    "register-scale",
+    "B-striped",
+    "B-pingpong",
+    "full-token"
+  ],
+  "compile_gate": "Compare actual body/metadata/ISA, reject spills or absent effective change before any device window",
+  "GPU_used": false,
+  "performance_assessed": false
+}

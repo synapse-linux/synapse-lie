@@ -1,0 +1,64 @@
+{
+  "cases": [
+    "fixture"
+  ],
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "numerical_contract": {
+    "fixture_binary_sha256": "26720e6ccbaf492770631afaba2e6cffdfe441e25e9100c4a80a96f0881346df",
+    "graph_grid": [
+      20,
+      657,
+      1
+    ],
+    "images": {
+      "candidate": {
+        "bytes": 107184,
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2CodeGlobal32Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+        "symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      },
+      "parent": {
+        "bytes": 2174496,
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      }
+    },
+    "logical_k": 640,
+    "m": 2560,
+    "operator": "q2-code-global32",
+    "physical_k": 768,
+    "target": "gfx1151",
+    "threads": 256,
+    "tile_rows": 48
+  },
+  "operator": "q2-code-global32",
+  "quality_assessed": false,
+  "reference": "native",
+  "schema": "synapse-lie.q2-code-address-component.v1",
+  "staged_sha256": {
+    "expected-candidate.hsaco": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+    "expected-parent.hsaco": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+    "fixture": "26720e6ccbaf492770631afaba2e6cffdfe441e25e9100c4a80a96f0881346df",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-address.py": "fca15be346fc8c82c94b77a6a6445ae63c5980c6807e9a57995f3abf2bdf2c76",
+    "review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c"
+  },
+  "staged_sizes": {
+    "expected-candidate.hsaco": 107184,
+    "expected-parent.hsaco": 2174496,
+    "fixture": 3390656,
+    "q2-array-oracle.py": 2036,
+    "review-attention-mask-union-run.py": 8144,
+    "review-q2-code-address.py": 3779,
+    "review-q2-code-reuse.py": 13858
+  }
+}

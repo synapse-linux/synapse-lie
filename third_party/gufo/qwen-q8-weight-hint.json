@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo and ggml Q8 numerical contract",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_notice": "third_party/gufo/LICENSE; canonical body notices retained",
+  "reference_file": "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+  "candidate_file": "tools/qualification/q8-weight-cache-hint-probe.hip",
+  "adaptation": "Two original Q8 weight code/scale loads use non-temporal hints. CU mode, original codes/scales, activation loads, arithmetic, barriers, reduction and output precision are unchanged. No weight mirror.",
+  "target": "gfx1151 wave32, CU mode",
+  "phase": "ordinary non-MTP AR singleton K2560/M16384-or13312",
+  "component_record": "Q8-WEIGHT-HINT-OPERATOR-R861.md",
+  "model_route_record": "Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md",
+  "model_performance_record": "Q8-WEIGHT-HINT-MODEL256K-R870-DECISION.md",
+  "records_directory": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates",
+  "qualified_hint_image_sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+  "model_AR_both_orders_positive_contexts": 128,
+  "model_AR_delta_percent_range": [0.2400812470, 0.4610492046],
+  "PP_guard": "Unchanged dispatch; mixed timing guards, not proven invariant or explained as noise. Normal-delivery PP/AR guards remain required.",
+  "normal_delivery": {
+    "shared_provider": "cmake/qwen-q8-cu-mode.cmake",
+    "C17_owner": "src/models/qwen_q8_cu_submit.c",
+    "compiled_route": "src/models/qwen_q8_cu_policy.c",
+    "actual_caller": "Common Qwen Dense ordinary/non-MTP semantic gate in adapters/gufo-state/qwen-q8-cu-mode-owned-edits.json",
+    "selection_identity": "LIE_QWEN_POLICY_Q8_WEIGHT_HINT / LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT",
+    "normal_source_selected": true,
+    "normal_build_qualified": false,
+    "normal_GPU_launch_verified": false,
+    "normal_model_performance_qualified": false,
+    "default_artifact_changed": false
+  },
+  "future_grant": false
+}

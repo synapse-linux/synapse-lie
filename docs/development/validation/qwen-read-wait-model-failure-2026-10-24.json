@@ -1,0 +1,222 @@
+{
+  "artifact_hashes_verified": 28,
+  "artifact_sha256": {
+    "audit-failure.py": "fe41ab10963432edbf9a766697afa8c1c0a82f755fe7855186e6de9e49e87bfa",
+    "external-check.json": "97d96192d774e99a32190f17a4c877e0126548cf16f2548858ed4e3bb7aaf9f6",
+    "failure-audit.json": "04ed262d2a3b62587cb7f04f247954d4a00bdc69e7673c15fc96b3fe9c02f00e",
+    "kernel-call-audit.json": "9693e2f95a06e458ed83ff3d06ef9b6aa50b65ded1be5b666fa41e41a53e9497",
+    "kernel-hook-audit.json": "f0577652dedb761e39091fbf25831a50d13f0e26f4d9adf80a3d6922c16967ff",
+    "verification.json": "62c406b74aac08e6f741a6be4c72edb4a49f0e4a0b8d4612e954388b638b0244"
+  },
+  "collector_exit_code": 1,
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k",
+  "evidence_level": "Saved failed observer; independent native model and wrapper checks only",
+  "external_verification_passed": true,
+  "findings": [
+    "All eight original-model jobs and native output witnesses pass; the frozen independent observer review did not run after collector exit1.",
+    "The collector has 1507 pre-filter program misses, 46544 nested-entry errors, and seven selected frames without recorded completion.",
+    "Installed syscall hooks call the faultable/preemptible BPF path with per-CPU recursion protection. Raw syscall and fentry alternatives also retain a per-CPU guard; no causal kernel scheduling sequence is reconstructed.",
+    "ksys_pread64 is a separate emitted function, but the actual x86 syscall wrapper inlines its read body. A probe on the unused sibling would not qualify this path."
+  ],
+  "frozen_review_not_run": true,
+  "full_capture_qualified": false,
+  "lifecycle_final": {
+    "bytes": 56826408,
+    "clock_errors": 0,
+    "completed": 223348,
+    "end_ns": 217705866565836,
+    "entries": 1274066,
+    "entry_errors": 46544,
+    "exit_code": 1,
+    "frames_drained": false,
+    "links_closed": true,
+    "lost": 0,
+    "map_errors": 0,
+    "nested_errors": 46544,
+    "off_cpu_events": 37619,
+    "program_recursion_misses": 1507,
+    "program_stats": [
+      {
+        "id": 871,
+        "name": "read_switch",
+        "recursion_misses": 0,
+        "valid": true
+      },
+      {
+        "id": 872,
+        "name": "read_wakeup",
+        "recursion_misses": 0,
+        "valid": true
+      },
+      {
+        "id": 870,
+        "name": "read_leave",
+        "recursion_misses": 1022,
+        "valid": true
+      },
+      {
+        "id": 869,
+        "name": "read_enter",
+        "recursion_misses": 485,
+        "valid": true
+      }
+    ],
+    "program_stats_complete": true,
+    "read_errors": 0,
+    "read_events": 223348,
+    "reason": "inflight_timeout",
+    "rejected_device": 0,
+    "rejected_empty": 0,
+    "rejected_fd": 0,
+    "rejected_file": 0,
+    "rejected_inode": 2,
+    "rejected_range": 1004165,
+    "rejected_root": 0,
+    "rejected_stopping": 0,
+    "samples": 335406,
+    "selected": 223355,
+    "stack_errors": 0,
+    "switch_errors": 0,
+    "switch_in_events": 37612,
+    "switch_out_events": 37619,
+    "wakes": 36827,
+    "wakeup_events": 36827
+  },
+  "limitations": [
+    "Recursion counters precede the target filter, so misses are not a target-read count.",
+    "Missing records are not reconstructed or assigned wait durations.",
+    "Instrumented times are not throughput comparison results."
+  ],
+  "native_output_vectors_match": true,
+  "next_step": "Privately qualify FD-owned kprobe/kretprobe boundaries on __x64_sys_pread64, keeping program misses and adding kernel-hook miss/identity checks before a new original-model capture.",
+  "numerical_module_changed": false,
+  "original_model_exit_code": 0,
+  "original_model_jobs": 8,
+  "performance_assessed": false,
+  "plan_sha256": "482b4bbe5c1d29be467950158e5f93746a974f70e63584518b154c11edb9d791",
+  "points": [
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 2048,
+      "missing_recorded_reads": 0,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 32055,
+      "profiled_decode_ns": 4609279035,
+      "profiled_prefill_ns": 2082905331,
+      "recorded_read_identities": 32055,
+      "service_ns": 876632407
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 4096,
+      "missing_recorded_reads": 3717,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31991,
+      "profiled_decode_ns": 4609277925,
+      "profiled_prefill_ns": 1305301304,
+      "recorded_read_identities": 28274,
+      "service_ns": 17969299
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 6144,
+      "missing_recorded_reads": 3984,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31790,
+      "profiled_decode_ns": 4609636945,
+      "profiled_prefill_ns": 1330978052,
+      "recorded_read_identities": 27806,
+      "service_ns": 13597872
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 8192,
+      "missing_recorded_reads": 7524,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31891,
+      "profiled_decode_ns": 4618026930,
+      "profiled_prefill_ns": 1347077605,
+      "recorded_read_identities": 24367,
+      "service_ns": 18960495
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 10240,
+      "missing_recorded_reads": 7749,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31848,
+      "profiled_decode_ns": 4611564934,
+      "profiled_prefill_ns": 1352826514,
+      "recorded_read_identities": 24099,
+      "service_ns": 15480124
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 12288,
+      "missing_recorded_reads": 6672,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31938,
+      "profiled_decode_ns": 4614822391,
+      "profiled_prefill_ns": 1414491701,
+      "recorded_read_identities": 25266,
+      "service_ns": 81416576
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 14336,
+      "missing_recorded_reads": 7744,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31995,
+      "profiled_decode_ns": 4616934568,
+      "profiled_prefill_ns": 2057167644,
+      "recorded_read_identities": 24251,
+      "service_ns": 717164290
+    },
+    {
+      "ambiguous_recorded_reads": 0,
+      "complete_capture_qualified": false,
+      "context": 16384,
+      "missing_recorded_reads": 6779,
+      "native_decode_errors": 0,
+      "native_read_errors": 0,
+      "native_reads": 31730,
+      "profiled_decode_ns": 4619139743,
+      "profiled_prefill_ns": 2333069544,
+      "recorded_read_identities": 24951,
+      "service_ns": 988269538
+    }
+  ],
+  "quality_assessed": false,
+  "raw_kind_counts": {
+    "1": 223348,
+    "2": 37619,
+    "3": 37612,
+    "4": 36827
+  },
+  "release_sha256": "c111ca3b595a7ff7829d50dd5451aada1f58384ae8f2c7455aac8f31af08dcff",
+  "schema": "synapse-lie.read-wait-failed-model-audit.v1",
+  "source_checks": {
+    "installed_kernel_audits": [
+      "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/kernel-hook-audit.json",
+      "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/kernel-call-audit.json"
+    ],
+    "kernel_build_id": "8f95df4f779a817611a8b97fb6e508d3238138d4",
+    "same_boot_btf_sha256": "073c5065c75a58291ee3c7cac6e5f3fcd7086e93cc50b67fadff27ab7d59d008"
+  },
+  "strict_decoder_rejection": "incomplete capture or privilege drop",
+  "strong_sha256": "2ebc58660cbc2657d0997fa8222a427ebe60a9862640bec6e80fe3d844739e36"
+}

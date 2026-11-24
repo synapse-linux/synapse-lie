@@ -1,0 +1,177 @@
+{
+  "schema": "synapse-lie.original-mini-batching-closed-handoffs.v1",
+  "date": "2026-11-15",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "llm-inference-batching-scheduler",
+  "high": {
+    "passed": true,
+    "reward": 1.0,
+    "exception": null,
+    "task_wall_seconds": 5391.892073,
+    "phase_seconds": {
+      "environment_setup": 7.630219,
+      "agent_setup": 28.847097,
+      "agent_execution": 5320.385398,
+      "verifier": 13.450101
+    },
+    "native_replies": 29,
+    "backend_requests": 29,
+    "native_usage_matches_all_witnesses": true,
+    "native_parser_rejections": 13,
+    "parser_categories": {
+      "EMPTY_FINAL": 6,
+      "NO_JSON_OBJECT": 7
+    },
+    "exactly_empty_answers": 5,
+    "whitespace_only_answers": 1,
+    "reasoning_tokens": 162988,
+    "generated_tokens": 180992,
+    "generated_tokens_in_rejected_answers": 23265,
+    "reasoning_tokens_in_rejected_answers": 20310,
+    "generated_tokens_in_empty_or_whitespace_answers": 18905,
+    "empty_terminal_waits": 0,
+    "scheduler_deltas": {
+      "completed": 29,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 5
+    },
+    "completion_deltas": {
+      "retired_jobs": 29,
+      "empty_open": 5,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "stop_token_known": 29,
+      "stop_token_unknown": 0,
+      "whitespace_only": 1
+    },
+    "bounded_exact_nonempty_action_period": null
+  },
+  "handoff_evidence": {
+    "original_error_feedback_is_exact_next_user_message": 13,
+    "rejected_answer_is_exact_next_assistant_message": 13,
+    "original_recovery_steps_not_hidden_task_retries": true,
+    "raw_text_or_runtime_token_ID_exported": false
+  },
+  "provisional_count_gap": {
+    "observed_at": "2026-11-15T16:26:46.447059+00:00",
+    "saved_native_steps": 19,
+    "backend_retired_requests": 27,
+    "final_native_steps": 29,
+    "final_backend_requests": 29,
+    "provisional_19_step_prefix_matches_final": true,
+    "source_proof": {
+      "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "parsing_error_branch_lines": [
+        1355,
+        1397
+      ],
+      "branch_appends_step_then_continues": true,
+      "trajectory_dump_line": 1529,
+      "error_branch_does_not_dump_trajectory": true,
+      "source_unchanged": true
+    },
+    "seven_later_rejections": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "numerical_gap_resolved": true,
+    "auxiliary_compaction_calls_not_needed_to_explain_gap": true,
+    "HTTP_retries_or_transport_loss_not_demonstrated": true,
+    "all_accepted_raw_JSON_content_compared": false
+  },
+  "medium": {
+    "passed": true,
+    "task_wall_seconds": 2420.016974,
+    "native_replies": 27,
+    "native_parser_rejections": 0
+  },
+  "historical_Gufo": {
+    "passed": true,
+    "task_wall_seconds": 7339.84,
+    "agent_steps": 41,
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-llm-inference-batching-scheduler.json",
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "quantization": "UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "backend_version": "10.0",
+    "inference_profile": "mtp-7",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "stored_snapshot_only": true,
+    "matched_configuration_claimed": false
+  },
+  "source_retention": {
+    "early_eight_path_snapshot_retained": true,
+    "verifier_event_observed": true,
+    "verifier_event_timestamp": "2026-11-15T16:27:34.597480+00:00",
+    "final_source_snapshot_retained": false,
+    "late_collector_exit": 0,
+    "late_collector_state": "ORIGINAL_TASK_TRANSITIONED",
+    "no_later_task_container_inspected": true,
+    "first_local_collector_network_denial_exit": 255,
+    "network_denial_is_not_original_task_or_backend_failure": true
+  },
+  "original_closed_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-13-llm-inference-batching-scheduler/llm-inference-batching-scheduler__PjoPKgQ/result.json": "372255194d90319cba1188ce8a4fe4066cc602d785f00a61209ac7fdc0073384",
+    "q2/llm-inference-batching-scheduler-before.json": "fb3a1a52658f47622f98f55d8c77edbbc9f6b89863059ae90d956bbf502dd2d4",
+    "q2/llm-inference-batching-scheduler-after.json": "f6c23446b917dea33f3941cc2c4ec69f9673428b4bcf1768721c495b518e58db",
+    "q2/task-metrics/llm-inference-batching-scheduler-audit.json": "a7d4334c3d40074667e81d7f248015dcfde9609b55b8dba47b6d4651e562eea0",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-13-llm-inference-batching-scheduler/llm-inference-batching-scheduler__PjoPKgQ/agent/trajectory.json": "15f6772a4a62eb79f0a3bb999f1c80681743e34fe23f8d8f79e0b73b68a88124"
+  },
+  "suite_checkpoint": {
+    "observed_at": "2026-11-15T16:28:24.540825+00:00",
+    "completed": 13,
+    "passed": 12,
+    "failed": 1,
+    "exceptions": 1,
+    "next_task": "configure-git-webserver"
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-high-batching-completed-20261115-r1150/read-completed.py": "f38a8bb948b1c6e53201202eb081e99a57372598587ee97dd53f72fde85bfaa0",
+    "evidence/mini-high-batching-completed-20261115-r1150/reader-derivation.json": "da4139c29c2e6bcbbb1fb86ecbb161efa70434dd0596ff521ce3afbb9de13bb3",
+    "evidence/mini-high-batching-completed-20261115-r1150/coverage-result.json": "0b4b27c35fe15165ac15339b3e36a70bba89db3ce1177b99dd0cd23b29a53190",
+    "evidence/mini-high-batching-completed-20261115-r1150/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-empty-reply-handoffs-20261115-r1151/read-handoffs.py": "3b1fb39ec4bc4574446ca8cffa4c813e49b06d4255f86c21ad77eb997e9ce094",
+    "evidence/mini-empty-reply-handoffs-20261115-r1151/handoff-join.json": "99925a7b0a6b3faa61c3e1de9cc59d49fdbaf094fe8fb0e98337be052d2383e6",
+    "evidence/mini-empty-reply-handoffs-20261115-r1151/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T162646447059Z.json": "475c2ab8cfa67b7dd66cd3a547d86c164e7ed28e877f89514bfc00890ce8a94c",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-high-batching-completed-20261115-r1150/suite-checkpoint.json": "e702b981f0022fc0e793895c7e4c205d3909501df78afc9cb788b9b45b8c5fd2",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/verifier-wait-result.json": "214d36f40b952e497b028f30d8e4f40c64a3513f1a6b4ae57ad4eeb8dee33994",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/20261115T163620226064Z/binding.json": "2a5344b15911d6c040f7b8ef3e80bb8c618d2ba717aa247c2f1fb8e17824ae5b"
+  },
+  "original_task_or_harness_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "numerical_cause_fixed": false,
+  "quality_fix_or_high_promotion_claimed": false,
+  "semantic_loop_freedom_proven": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "future_grant": false,
+  "limits": [
+    "Count/usage matches do not compare accepted raw JSON bytes or establish neural correctness.",
+    "Original parser feedback is preserved; no benchmark patch, answer repair or EOS masking is introduced.",
+    "Different task trajectories and Q2 versus published Q4 context/profile prevent a matched throughput claim.",
+    "The verifier event was observed, but final container source was not captured; only the earlier private snapshot exists.",
+    "Five empty answers and one whitespace-only answer persist despite the original task PASS."
+  ]
+}

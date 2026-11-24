@@ -1,0 +1,135 @@
+{
+  "plan_sha256": "312341c4ec65aae6eddb8cdfeb5379bc59256fe68b4bcbf3be8cb3293526166e",
+  "scope": "halo-q2-mini-cython-dry-cycle-20261121-r1333",
+  "receipts": {
+    "strong_sha256": "02a258a64ec4db88c99fecdd9199ffb16ab59f29ede25b533885b60f730bd55c",
+    "release_sha256": "2dbba8ba71e3e2b3c58f461ac8635d3534136bdcadfdb4bad3a4e8cdfce1480e",
+    "released_at": "2026-11-21T15:07:49.239032+00:00",
+    "hashes": 58,
+    "review_sha256": "9584ca87ad52785b3b93e06748f74b268af65aec831d9dba607dee59693a0cfa",
+    "empty_external_scans": 2
+  },
+  "local_review_identical": true,
+  "model": "original Qwen Q2",
+  "runtime": "ROCm 10 gfx1151, embedded MTP",
+  "source": {
+    "native_scope": "halo-q2-mini-cython-object-20261121-r1332",
+    "job_id": 11,
+    "prompt_ids_sha256": "b0478c13b14ba64114a781ca7ecfe17f538dfca12fe938a61382139c26300165",
+    "output_ids_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+    "physical_prefix_i32le_sha256": "84c1cad9abf9ae62124b3b80408d43f74c239daef64f4dca31a18d0eab4b86a7",
+    "original_expected_continuation_i32le_sha256": "290f2bd1ffc2d5c4145e67cfe4397c799a8d808f6da73c0dd9afacf4a0c1832f",
+    "original_prompt_tokens": 15712,
+    "earlier_reasoning_prefilled": 34301,
+    "reasoning_teacher_forced": 1040,
+    "generation_offset": 35341,
+    "period": 130
+  },
+  "cases": [
+    {
+      "seed": 42,
+      "dry_window": 64,
+      "new_tokens": 1024,
+      "initial_original_cycle_tokens": 1024,
+      "aligned_identical_tokens": 1024,
+      "original_cycle_at_end": true,
+      "longest_exact_run_in_new_ids": {
+        "tokens": 1024,
+        "period": 130,
+        "start": 0
+      },
+      "generated_output_sha256": "290f2bd1ffc2d5c4145e67cfe4397c799a8d808f6da73c0dd9afacf4a0c1832f",
+      "raw_frontier_sha256": "c604d6a188fa3676f1b270ac25e739c83658e1461897807c26e74518a5eea846",
+      "closed_reasoning": false,
+      "answer_bytes": 0,
+      "natural_stop": false,
+      "model_process_wall_seconds": 109.703
+    },
+    {
+      "seed": 42,
+      "dry_window": 256,
+      "new_tokens": 1024,
+      "initial_original_cycle_tokens": 34,
+      "aligned_identical_tokens": 52,
+      "original_cycle_at_end": false,
+      "longest_exact_run_in_new_ids": {
+        "tokens": 0,
+        "period": 0,
+        "start": null
+      },
+      "generated_output_sha256": "a8719a0c3c4d484319f4e9e6ddf2906c36467905206234bdb21e22c315535e2f",
+      "raw_frontier_sha256": "c604d6a188fa3676f1b270ac25e739c83658e1461897807c26e74518a5eea846",
+      "closed_reasoning": false,
+      "answer_bytes": 0,
+      "natural_stop": false,
+      "model_process_wall_seconds": 113.047
+    },
+    {
+      "seed": 19,
+      "dry_window": 256,
+      "new_tokens": 1024,
+      "initial_original_cycle_tokens": 35,
+      "aligned_identical_tokens": 116,
+      "original_cycle_at_end": false,
+      "longest_exact_run_in_new_ids": {
+        "tokens": 0,
+        "period": 0,
+        "start": null
+      },
+      "generated_output_sha256": "c989bdf9c7ca83a8dfb8a05b0bc4263584debeaed422ec89fd7d50520b53dc5b",
+      "raw_frontier_sha256": "c604d6a188fa3676f1b270ac25e739c83658e1461897807c26e74518a5eea846",
+      "closed_reasoning": false,
+      "answer_bytes": 0,
+      "natural_stop": false,
+      "model_process_wall_seconds": 112.489
+    },
+    {
+      "seed": 19,
+      "dry_window": 64,
+      "new_tokens": 1024,
+      "initial_original_cycle_tokens": 1024,
+      "aligned_identical_tokens": 1024,
+      "original_cycle_at_end": true,
+      "longest_exact_run_in_new_ids": {
+        "tokens": 1024,
+        "period": 130,
+        "start": 0
+      },
+      "generated_output_sha256": "290f2bd1ffc2d5c4145e67cfe4397c799a8d808f6da73c0dd9afacf4a0c1832f",
+      "raw_frontier_sha256": "c604d6a188fa3676f1b270ac25e739c83658e1461897807c26e74518a5eea846",
+      "closed_reasoning": false,
+      "answer_bytes": 0,
+      "natural_stop": false,
+      "model_process_wall_seconds": 109.882
+    }
+  ],
+  "paired_identical_leading_tokens": {
+    "19": 35,
+    "42": 34
+  },
+  "native_accepted_turns_exposure": {
+    "task": "build-cython-ext",
+    "original_accepted_turns": 30,
+    "answer_touched_turns": 17,
+    "reasoning_touched_turns": 4,
+    "closed_marker_touched_turns": 0,
+    "totals": {
+      "independent_sample_checks": 172,
+      "tokens_reasoning": 8931,
+      "tokens_marker": 30,
+      "tokens_answer": 9085,
+      "changed_answer": 151,
+      "stronger_answer": 151,
+      "changed_reasoning": 98,
+      "stronger_reasoning": 98
+    },
+    "counts_are_adjustments_to_original_emitted_token": true,
+    "alternate_sample_or_score_measured": false
+  },
+  "new_scored_tasks": 0,
+  "original_RNG_restored": false,
+  "original_KV_restored": false,
+  "sampler_changed_only_between_paired_arms": true,
+  "server_default_changed": false,
+  "generated_commands_executed": false
+}

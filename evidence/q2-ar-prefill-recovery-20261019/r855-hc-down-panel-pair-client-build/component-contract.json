@@ -1,0 +1,22 @@
+{
+  "schema": "lie.hc-down-panel-pair-client-build.v1",
+  "numerical_build_plan_sha256": "d1c166bef67bbbb4b3ea20f2f86b4577f6da373abe78d727cc244883ebce7505",
+  "numerical_build_release_sha256": "061e07933f4391e812ba998b7d47146a881331f511d928fd85b46420082d1e8b",
+  "imported_sha256": {
+    "inputs/panel-pair.o": "0dd2dbd43d65044e8765eca97dcb58e20f65e3db7c560896503bf81f231baa73",
+    "inputs/panel-pair.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "inputs/fallback.o": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+  },
+  "function_symbols": {
+    "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+    "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half"
+  },
+  "function_sha256": {
+    "parent": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+    "candidate": "da5e8bda9459083240175cb0b25c30d3b6dcc18f1a962b3356103c5056b3f447"
+  },
+  "fallback_source_sha256": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+  "model_inference": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

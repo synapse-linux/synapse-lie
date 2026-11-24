@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "c++",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic-errors",
+    "-Itools/qualification",
+    "-fsyntax-only",
+    "/tmp/lie-r795-data-q7r7equ7/header.cpp"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

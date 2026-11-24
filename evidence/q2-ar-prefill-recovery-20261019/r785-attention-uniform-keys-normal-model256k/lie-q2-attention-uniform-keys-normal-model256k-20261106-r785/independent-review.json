@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/review.py\", line 143, in <module>\n    try:out.update(check(r,want))\n                   ~~~~~^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/review.py\", line 118, in check\n    assert p['cases']==[s['name']for s in expected_specs()]and p['candidate_is_normal_default']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

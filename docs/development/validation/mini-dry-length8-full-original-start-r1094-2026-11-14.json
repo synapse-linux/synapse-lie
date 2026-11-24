@@ -1,0 +1,178 @@
+{
+  "schema": "synapse-lie.original-Core19-length8-admission.v1",
+  "date": "2026-11-14",
+  "state": "ADMITTED_NOT_COMPLETE",
+  "run_label": "halo-q2-mini-length8-full-20261114-r1094",
+  "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "admitted_at": "2026-11-14T18:55:29.145212+00:00",
+  "keeper": {
+    "pid": 825937,
+    "start_ticks": 25227001
+  },
+  "server": {
+    "pid": 825957,
+    "start_ticks": 25227106
+  },
+  "original_tasks": [
+    "break-filter-js-from-html",
+    "fix-ocaml-gc",
+    "pypi-server",
+    "nginx-request-logging",
+    "git-leak-recovery",
+    "fix-git",
+    "cobol-modernization",
+    "regex-log",
+    "headless-terminal",
+    "mailman",
+    "sqlite-with-gcov",
+    "sparql-university",
+    "llm-inference-batching-scheduler",
+    "configure-git-webserver",
+    "build-cython-ext",
+    "extract-elf",
+    "openssl-selfsigned-cert",
+    "overfull-hbox",
+    "mteb-retrieve"
+  ],
+  "requested": 19,
+  "attempts_per_task": 1,
+  "concurrency": 1,
+  "stop_at_first_failure": false,
+  "conditional_retry": false,
+  "original_order_retained": true,
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "new_server_or_numerical_build": false,
+  "generation_profile_identical_to_R1092": true,
+  "profile": {
+    "thinking": "on",
+    "reasoning_effort": "medium",
+    "reasoning_budget": 0,
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "DRY": {
+      "allowed_length": 8,
+      "base": 1.75,
+      "multiplier": 1,
+      "penalty_last_n": 64,
+      "sequence_breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    },
+    "MTP": "embedded",
+    "context": 262144,
+    "chunk": 2048,
+    "KV": "F16",
+    "RoPE": "native",
+    "RAM_cache": "auto",
+    "live_session_retention": true,
+    "runtime": "ROCm10"
+  },
+  "diagnostics": {
+    "physical_request_witness": "on",
+    "EOS_only_selected_sampler_trace": "off",
+    "actual_original_weight_noninterference_qualification": "R1087; no current whole-neural/entropy trace claimed"
+  },
+  "original_Mini_Harbor_parser_or_tasks_changed": false,
+  "doctor": {
+    "actual_exit_code": 0,
+    "seconds": 1.0017395190079696
+  },
+  "first_original_runner_started_at": "2026-11-14T18:56:07.487042+00:00",
+  "first_original_runner_PID_start": {
+    "pid": 826088,
+    "start_ticks": 25230934
+  },
+  "original_task_results_pending": true,
+  "predecessor": {
+    "run": "halo-q2-mini-selected-terminal-length8-20261114-r1092",
+    "strong_sha256": "65a9a1a800f894b0e40363518a4e83073f69e84217ee3135a720dc9268cbd9e5",
+    "release_sha256": "28b73461f3e494e0a6636c7fcaa2c0474093a3b45feffc67b6e2c9e53bb40fae",
+    "native_failed_port_check_retained": true,
+    "unchanged_positive_checker_reconciliation_verified_before_stage": true
+  },
+  "withdrawn_attempt": {
+    "run": "halo-q2-mini-length8-full-20261114-r1093",
+    "plan_sha256": "421c4cb953e475b43cba9a413c091fc287f9be164663d28a4105c052332b8f61",
+    "actual_launch_exit_code": 127,
+    "stage_or_admission_created": false,
+    "original_task_attempts": 0,
+    "registry_and_KFD_unchanged_verified": true,
+    "cause": "POSIX source quoting does not preserve embedded escaped quotes through fish",
+    "fixed_by": "Byte-bound base64 transport with four real HOST shell checks and compile-only actual-native proof; argv/STDIN unchanged."
+  },
+  "HOST_checks": {
+    "scope": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1038089559879154,
+      "peak_C": 86.625,
+      "receipt_sha256": "c03706a699c90a8fdbe9796952d77af37b1705eac8b540d6349b38ccb415236e"
+    },
+    "HOST_transport": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1472020669607446,
+      "peak_C": 86.625,
+      "receipt_sha256": "481067ba40b718bddb0ee65a86bc8f6b7a3a739aecce6fd42b9f0d1e8d2f9884"
+    }
+  },
+  "HOST_scope_refusals": 41,
+  "HOST_shell_checks": 4,
+  "HOST_transport_refusals": 6,
+  "actual_native_transport_compile_only_exit_code": 0,
+  "first_party_runner_source_bytes_preserved": true,
+  "postrelease_collection_routing": {
+    "positive_paths": 2,
+    "status_refusals": 8,
+    "original_failed_receipts_preserved": true,
+    "prior_strict_port_only_reconciliation_qualification_reused_without_code_change": true
+  },
+  "observer": {
+    "unified_exec_session": 9846,
+    "pid": 949717,
+    "start_ticks": 90635649,
+    "launches_or_retries": false,
+    "source_pinned": true,
+    "observation_timeouts_repoll_same_scope": true
+  },
+  "agent_timeout_seconds": 10800,
+  "per_original_CLI_bound_seconds": 12600,
+  "whole_bound_seconds": 252000,
+  "whole_bound_note": "70h maximum, covering all19 worst-case CLI limits plus setup/review/closure margin; not an expected runtime or future reservation.",
+  "CPU_limit_C": 100,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "full_suite_outcome_or_quality_promotion_claimed": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/window-plan.json": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/prepared-source-binding.json": "1842ebfc78b0d505279cc58ded7b4c7a984e62f2f4fd1b75894ca11b0077007e",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/host-controls-complete.json": "c38a9ed2a5399780f2b3ebcc951ba44e1891b7e1c4ef881981dc24a54892f8e6",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/observer-source-binding.json": "bcf4b4b3768dce017a2e24bdc29a50d6e06be19a3c49ff7b38a226107e273b70",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/transport-HOST-controls.json": "b713345cb5ae3d0d5d91616e84e6784c8da5ba877868a9bb6c5acde7c1904706",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/transport-native-proof.json": "205e6841d844b9ef7ba7106971fda15ee81bf1ed42e788a5212d9130c88fca01",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/transport-native-probe-exit.json": "d5a3ff0daa0a111f6340214fd13a7a7ee87e1bd39a178e6701b1920893b8a0b2",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/transport-native-probe-source.txt": "a6e60e13bb16b215a0f9bfcc12e9fbeb896be9d388cc85382cb3a6311773340d",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/transport_command.py": "dde0f7e698a21f6718c817f076ceb2fb1d6a2f0ef3177ac997905814d826e8d8",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/launch-window.py": "8df8f76033fba070f6b59f62cadbb05cdde81b79ecb8c020fcbc05fb61d59df6",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/window-runner.py": "b1061288fd2864adf7c43625a00bc73346a1381afdfabc51360235d930800828",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/monitor-only.py": "a1461d3c0d46c4a2850200ea0da0b2edb52291ebfc53a733a1584411b4befdcd",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/monitor-start.json": "4c0b2ae4bcc73a751ad8f5c5b161bb5962fb4b7f3049a912e9efe9757c2c9856",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/started-status.json": "2e2fc705cc4ec7103555bc20723688441a4e78ccad052df52da5f3f5a04242d0",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/auto-collection-controls.json": "ae1250786040215b6a4c76299dcf44b53824a800df2d4007316b220a8f1eac76",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/candidate-qualification.json": "b4b510b566ff97920576038da005af572630d622a0270e1abd66b63a8e76cd5e",
+    "evidence/halo-q2-mini-length8-full-20261114-r1093/withdrawal-before-stage.json": "a701ff0b7e6048f47347bd8956087f593640dd15189a70ddb963e30c287b2abf",
+    "evidence/halo-q2-mini-length8-full-20261114-r1093/window-plan.json": "421c4cb953e475b43cba9a413c091fc287f9be164663d28a4105c052332b8f61",
+    "evidence/halo-q2-mini-length8-full-20261114-r1093/halo-q2-mini-length8-full-20261114-r1093-launch.json": "71257197cc4b108d5da169a80b57fe71d0fa6b63a5004c6c303c2784d1ef2a0f",
+    "docs/development/validation/mini-selected-sampling-original-result-r1087-2026-11-14.json": "021afc431b2dea56b037521fb48b7b6b5a3e818117164dea84cc3a7a164ad9d5"
+  }
+}

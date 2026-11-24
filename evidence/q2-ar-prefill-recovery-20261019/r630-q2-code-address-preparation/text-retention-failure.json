@@ -1,0 +1,7 @@
+{
+  "actual_retention_exit": 1,
+  "actual_dependent_stage_exit": 1,
+  "index_mutated": false,
+  "GPU_used": false,
+  "reason": "Attempted raw ISA text deduplication refused because the disassembler includes differing input-image paths. Both original text versions are retained without trimming or rewriting; complete ELF instruction bytes were already verified independently."
+}

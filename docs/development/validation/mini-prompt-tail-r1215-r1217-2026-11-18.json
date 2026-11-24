@@ -1,0 +1,152 @@
+{
+  "schema": "synapse-lie.prompt-tail-observer-qualification.v1",
+  "date": "2026-11-18",
+  "production_numerical_change": false,
+  "original_task_retry": false,
+  "original_harness_changed": false,
+  "quality_fix_proven": false,
+  "stable_anomalies": {
+    "closed": 3,
+    "open": 5
+  },
+  "original_suites": {
+    "high": "16/19",
+    "medium": "16/19"
+  },
+  "hypothesis": "Observe absolute token31183 after canonical15full2048chunks and464rowtail, without altering either retained final logitrow.",
+  "client_contract": {
+    "position": 31183,
+    "batch_start": 30720,
+    "batch_rows": 464,
+    "per_backend_activation_records": 96,
+    "stages_per_layer": [
+      "projected-attention",
+      "completed-FFN-residual"
+    ],
+    "physical_prompt": 31184,
+    "forced_prefix": 0,
+    "new_generated_tokens": 0,
+    "context": 262144,
+    "chunk": 2048,
+    "LIE_MTP_enabled_as_original": true
+  },
+  "HOST": {
+    "focused_CTests": 2,
+    "normal_and_ASan_UBSan": true,
+    "default_LeakSanitizer": true,
+    "tail_and_singleton_and_invalid_geometry_checked": true,
+    "unchanged_default_preprocessed_clients": true,
+    "unchanged_LIE_numerical_archives": 64,
+    "reference_C17_input_validation_sanitized": true,
+    "pinned_Crypto3_loader_check": true
+  },
+  "r1216": {
+    "plan_sha256": "cbf0786b02d253d8ca97b65732fe01391506e1801020f756228fa11f68bb6194",
+    "commands": [
+      {
+        "actual_exit_code": 1,
+        "role": "preflight"
+      }
+    ],
+    "failure": "Reference diagnostic frontend linked host libcrypto.so.4; target only pinned libcrypto.so.3. Failed masked preflight, no model process.",
+    "original_failure_retained": true,
+    "original_review_passed": false,
+    "external_exit_code": 0,
+    "strong_sha256": "84f0240061d982d5c8b216900ee89ef10e71953d952344467155d84bcd991f55",
+    "release_sha256": "0082328ef06c5dfb15f8bcade7bb833bb3598eade03ec626d703a13e4f4ea9a3",
+    "local_artifacts_verified": 30
+  },
+  "r1217": {
+    "plan_sha256": "4e6e9ee44b23541f22acdfde8dc0199dbd187685322872a38b1d5e6d7aa34495",
+    "commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 1,
+        "role": "review"
+      }
+    ],
+    "original_review_passed": false,
+    "original_review_error": "observer_changed_final_logits",
+    "local_review_matches": true,
+    "local_artifacts_verified": 238,
+    "strong_sha256": "1cbc4b89eb48a0ed973c7fc87e80030c1e4a6712828646e7672cfdb86bce2c4d",
+    "release_sha256": "f9d6ae13f8b32aa668ee9097be3a4c59a57a5260c54653dcbf85e92b8fcaa8f8",
+    "external_sha256": "4b344566b652b6d97b23a4785b61500d0600c46d6c5d63fb49cdeee8b7d9ff38",
+    "external_exit_code": 0,
+    "process_seconds": [
+      {
+        "name": "lie-tail",
+        "seconds": 36.126185706001706,
+        "actual_exit_code": 0
+      },
+      {
+        "name": "reference-f32-tail",
+        "seconds": 195.59058623202145,
+        "actual_exit_code": 0
+      }
+    ],
+    "throughput_comparison": false,
+    "final_rows": {
+      "lie-tail": {
+        "bit_identical": true,
+        "different_values": 0,
+        "max_abs": 0.0,
+        "centered_RMS": 0.0,
+        "mean_offset": 0.0,
+        "actual_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+        "retained_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+        "activation_rows": 96
+      },
+      "reference-f32-tail": {
+        "bit_identical": false,
+        "different_values": 248320,
+        "max_abs": 7.0011138916015625,
+        "centered_RMS": 0.7576902569301102,
+        "mean_offset": 0.21283445165341974,
+        "actual_sha256": "c94b5092c2c457de2939ecb330531d3c4dbbff12dc68ae6136c79087bbc732a4",
+        "retained_sha256": "9b2be0bf708b0236cbcba480a54348c9999fa9fdcdfbd47b7755d87fb072698d",
+        "activation_rows": 96
+      }
+    }
+  },
+  "conclusion": "LIE passive final-prefix capture is invariant. The reference graph callback is not neutral for this prompt; paired layer distances are not qualified for causal production decisions. Frozen review remains failed.",
+  "source_audit": {
+    "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+    "sources": {
+      "evidence/mini-independent-reference-admission-20261113-r1009/full-source/ggml/src/ggml-backend.cpp": "2dd6a572f087a1fddaa52dbf2378b777cd21752f4b2a1292c8da3bcb05fbcfd9",
+      "evidence/mini-independent-reference-admission-20261113-r1009/full-source/ggml/src/ggml-cuda/ggml-cuda.cu": "c3e4f6805d30347124bb337682fc7b309c3ad4680d0ef075726f6011e859cc79"
+    },
+    "backend": "ggml-backend.cpp:1798-1832 submits a full split graph without a callback, but graph views ending at requested tensors with a callback and synchronizes each.",
+    "fusion": "ggml-cuda.cu tries fusions inside the submitted graph view. Changing graph boundaries can change available fusions; the exact changed dispatch is not yet observed.",
+    "prior_known_failure": "R1112 also failed instrumented final-row invariance; R1115 no-callback BLAS observer reproduced retained rows.",
+    "causal_kernel_identified": false
+  },
+  "next_action": [
+    "Do not repeat first-block arithmetic or this failed reference graph-callback method.",
+    "Use invariant LIE tail captures as retained inputs, not as an independent correctness oracle.",
+    "Any reference internal capture must preserve original graph scheduling and selected fusion paths, or explicitly be treated as a different numerical variant; validate the observation method before another full-prefix capture.",
+    "No precision, EOS, sampler, MTP policy, task/parser/verifier change or quality promotion follows from this result."
+  ],
+  "future_grant": false,
+  "qualification_source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "04117e7daabaae6fedb5e7452b54e48484c7ee3098e1ac0667e0d10571ce69e3",
+    "tools/qualification/reference-prefix-logits.c": "479919785b6ea7232c461e94d4e97f55b20347a486a2679d5d7cbfef1a2a75bb",
+    "tools/qualification/reference_activation_trace.c": "fe5331f9856031cff7e4d7ad3d89c7c9718f2167dcd88405806ab5e74f1b2ec7",
+    "tools/qualification/reference_activation_trace.h": "ed382bc8c989627b88b1e38fc2b5ec82da0295fc2cadf14212937db6a9a550d0",
+    "tools/qualification/test-activation-frontier-trace.c": "39c19733adeaedee59acd54bedf9c68a28ef02de351f4732cb414fce2ce3b7ac"
+  },
+  "HOST_receipts_sha256": {
+    "evidence/mini-prompt-tail-activation-kit-20261118-r1215/result.json": "9eb88d5388468e0a237349f58aa703915cdf37fe35457fe969d2688dd88b9fdb",
+    "evidence/mini-prompt-tail-activation-kit-20261118-r1215/reference-crypto3/reference-readiness.json": "ebce7fc6ffd6e3c12cfeb51439a017516bc0fcb75770acd4b8e518945d80d6f5",
+    "evidence/mini-prompt-tail-activation-kit-20261118-r1215/lie-client-r2/result.json": "344d2a4e71a91f9beb456ac8b50bd5e4208fe97c942a7e0ebbf99da8adb04b57",
+    "evidence/mini-prompt-tail-activation-kit-20261118-r1215/thermal-host/result.json": "8f526df3fd99c306dd63eb99cbfa6d53e9b0bf8407014267faab3de7813ffc68",
+    "evidence/mini-prompt-tail-activation-kit-20261118-r1215/thermal-reference-crypto3/result.json": "4236dbab380bc1a22fe5b9a78933ae860b1d69184d62d70b3f52341c8448ddc5"
+  }
+}

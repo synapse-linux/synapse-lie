@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "actual_CPU_test_mode": "sanitized",
+  "C17_and_CXX20": true,
+  "actual_programs_run": 4,
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "numerical_GPU_qualified": false,
+  "commands": [
+    {
+      "name": "compile-address-sanitized",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-next-weights-address.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/address-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-address-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/address-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-binding-sanitized",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-moe-next-binding.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/binding-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-binding-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/binding-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-entry-sanitized",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/actual-next-weights-entry.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/entry-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-entry-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/entry-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-graph-sanitized",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/actual-next-weights-graph.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/graph-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-graph-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/graph-sanitized"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/hc-next-weights-address.h": "7126e312998e018946320601b8a2e338544819b6f1546882296cb81428828992",
+    "tools/qualification/hc-next-weights-buffer.hpp": "6290d5fb8858f375305c942d5eccda6b2bbc998f8a4edea07b1cb7c14d4c2ea9",
+    "tools/qualification/hc-next-weights-probe.h": "85e27390b48f5c52a7f7d05945b5f8bfecd858e6d6ab318802e74d8d0b5f6d7e",
+    "tools/qualification/hc-next-weights-probe.hip": "70da414829be1877be7969bf806e154785a1b2186b5c0ed4e392d689c37d4049",
+    "tools/qualification/hc-next-weights-compose.py": "9522d9d02d40b4d939739977fd4283aa9bc0ccc088b6df2a6466150c625fb38b",
+    "tools/qualification/prepare-hc-next-weights.py": "5091c955623441bd775ba2e22ffd9a38fa6b8ace2a8798719638500af11a1fda",
+    "tools/qualification/test-hc-next-weights-compose.py": "d66df0566c327bb86fab0dc736b6c133f421f36aad13ee4912b18f4a88903d6e",
+    "tools/qualification/test-hc-next-weights-address.c": "6e7310c8e9e23c9bc7f2544451ed8c6171e7ae9bfda56a925c71af95afa0f821",
+    "tools/qualification/hc_next_weights/CMakeLists.txt": "4fc25b9c5a51ef721da4b8df82ffb55999ae8428d55a406b1cb0b5a9dfd6b359"
+  }
+}

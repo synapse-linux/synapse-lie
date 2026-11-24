@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "decision": "NUMERICAL_GPU_PASS_OPERATOR_SLOWER_KEEP_OFF",
+  "actual_GPU_test": true,
+  "complete_array_pairs": 120,
+  "selected_shape_array_pairs": 104,
+  "native_fallback_array_pairs": 16,
+  "FP64_witnesses": 216,
+  "timed_complete_arrays": 168,
+  "all_elements_bit_exact_to_parent": true,
+  "actual_graphs": 3,
+  "actual_graph_arguments": 32,
+  "changed_input_graphs_checked": true,
+  "payload_alignment": 256,
+  "model_HC_pointer_alignment_measured": false,
+  "native_control_full_function_metadata_descriptor_exact": true,
+  "actual_CTests": 10,
+  "timing": {
+    "parent_ms_per_call": 0.7185348671875,
+    "candidate_ms_per_call": 0.7277718585069445,
+    "latency_delta_percent": 1.2855313974671878
+  },
+  "whole_order_strata": {
+    "0": {
+      "parent_ms_per_call": 0.717181907986111,
+      "candidate_ms_per_call": 0.7270054288194445,
+      "latency_delta_percent": 1.3697390751139515
+    },
+    "1": {
+      "parent_ms_per_call": 0.7198878263888889,
+      "candidate_ms_per_call": 0.7285382881944444,
+      "latency_delta_percent": 1.2016402401118675
+    }
+  },
+  "improving_pairs": 2,
+  "measured_pairs": 12,
+  "warmup_pairs_retained": 2,
+  "all_samples_retained": true,
+  "resources": {
+    "parent": {
+      "function_bytes": 3652,
+      "static_packets": 598,
+      "used_VGPR": 138,
+      "descriptor_reserved_VGPR": 248,
+      "SGPR": 17,
+      "LDS_bytes": 50688,
+      "scratch_bytes": 0
+    },
+    "candidate": {
+      "function_bytes": 3756,
+      "static_packets": 612,
+      "used_VGPR": 170,
+      "descriptor_reserved_VGPR": 248,
+      "SGPR": 17,
+      "LDS_bytes": 50688,
+      "scratch_bytes": 0
+    }
+  },
+  "resource_change_is_not_a_proven_silicon_cause": true,
+  "original_GPU_review_exit_code": 0,
+  "masked_build_original_review_exit_code": 1,
+  "corrected_saved_build_artifact_review_passed": true,
+  "all_build_and_postprocessing_failures_preserved": true,
+  "full_array_CPU_replay": true,
+  "identical_to_frozen_GPU_review": true,
+  "artifact_hashes_verified": 33,
+  "external_retirement_passed": true,
+  "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
+  "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
+  "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
+  "released_at": "2026-11-05T22:56:21.688435+00:00",
+  "arrays_remote": {
+    "k16-unroll4": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-20261105-r764/k16-unroll4/arrays.bin.gz",
+      "bytes": 1065569544,
+      "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda"
+    }
+  },
+  "normal_default_changed": false,
+  "model_PP_TG_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "new_quantization": false,
+  "future_grant": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false
+}

@@ -1,0 +1,414 @@
+{
+  "passed": true,
+  "schema": "lie.qwen.r656-current-operator-intake.v1",
+  "GPU_used": false,
+  "new_GPU_requests": 0,
+  "selected_build": "build/ssm-grid4-normal-r654",
+  "cost_receipt_sha256": "6b8b10be4b37818e2cbf8e4a4115bd5ef8045b972ec3211a9319a0f3a878f1cf",
+  "static_audit_sha256": "4b9cf47e2149cc9ddc68e1e5cd1dae4a06a03fb522addf3bbacb3e2e7e71751e",
+  "source_price": {
+    "M": 2560,
+    "K": 640,
+    "BM": 128,
+    "BN": 48,
+    "BK": 2,
+    "feature_tiles": 20,
+    "logical_row_elements": 640,
+    "padded_row_elements": 768,
+    "Q2_superblock_elements": 256,
+    "Q2_superblock_bytes": 84,
+    "source_row_bytes": 252,
+    "source_expert_bytes": 645120,
+    "feature_panel_storage_bytes": 32256,
+    "full512_expert_layer_bytes": 330301440,
+    "activation_48row_extent_bytes": 61440,
+    "derivation": "ceil(640/256)*84 bytes/row; multiply by actual 2560 output rows, or 128 feature rows. These are source extents, not measured DRAM traffic.",
+    "no_new_mirror_or_packing": true,
+    "physical_traffic_measured": false
+  },
+  "historical_group4_opportunity": {
+    "source": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-ROUTE-ENVELOPE.json",
+    "source_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+    "capture_scope": "Original Qwen Q2 PP2048 C1 at2048prefix; metadata only; timing invalid",
+    "historical_not_current_R655_routes": true,
+    "counts": {
+      "descriptors": 28956,
+      "distinct_expert_per_group4": 15859,
+      "groups": 7256,
+      "groups_one_expert": 3302
+    },
+    "per_layer": [
+      {
+        "sequence": 1,
+        "descriptors": 705,
+        "distinct_expert_per_group4": 504,
+        "groups": 177,
+        "groups_one_expert": 26
+      },
+      {
+        "sequence": 2,
+        "descriptors": 639,
+        "distinct_expert_per_group4": 394,
+        "groups": 160,
+        "groups_one_expert": 56
+      },
+      {
+        "sequence": 3,
+        "descriptors": 653,
+        "distinct_expert_per_group4": 415,
+        "groups": 164,
+        "groups_one_expert": 47
+      },
+      {
+        "sequence": 4,
+        "descriptors": 619,
+        "distinct_expert_per_group4": 349,
+        "groups": 155,
+        "groups_one_expert": 71
+      },
+      {
+        "sequence": 5,
+        "descriptors": 608,
+        "distinct_expert_per_group4": 344,
+        "groups": 152,
+        "groups_one_expert": 58
+      },
+      {
+        "sequence": 6,
+        "descriptors": 613,
+        "distinct_expert_per_group4": 357,
+        "groups": 154,
+        "groups_one_expert": 57
+      },
+      {
+        "sequence": 7,
+        "descriptors": 673,
+        "distinct_expert_per_group4": 432,
+        "groups": 169,
+        "groups_one_expert": 53
+      },
+      {
+        "sequence": 8,
+        "descriptors": 660,
+        "distinct_expert_per_group4": 414,
+        "groups": 165,
+        "groups_one_expert": 53
+      },
+      {
+        "sequence": 9,
+        "descriptors": 616,
+        "distinct_expert_per_group4": 339,
+        "groups": 154,
+        "groups_one_expert": 75
+      },
+      {
+        "sequence": 10,
+        "descriptors": 651,
+        "distinct_expert_per_group4": 388,
+        "groups": 163,
+        "groups_one_expert": 67
+      },
+      {
+        "sequence": 11,
+        "descriptors": 647,
+        "distinct_expert_per_group4": 381,
+        "groups": 162,
+        "groups_one_expert": 66
+      },
+      {
+        "sequence": 12,
+        "descriptors": 634,
+        "distinct_expert_per_group4": 359,
+        "groups": 159,
+        "groups_one_expert": 73
+      },
+      {
+        "sequence": 13,
+        "descriptors": 612,
+        "distinct_expert_per_group4": 339,
+        "groups": 153,
+        "groups_one_expert": 69
+      },
+      {
+        "sequence": 14,
+        "descriptors": 584,
+        "distinct_expert_per_group4": 304,
+        "groups": 146,
+        "groups_one_expert": 70
+      },
+      {
+        "sequence": 15,
+        "descriptors": 620,
+        "distinct_expert_per_group4": 346,
+        "groups": 155,
+        "groups_one_expert": 63
+      },
+      {
+        "sequence": 16,
+        "descriptors": 656,
+        "distinct_expert_per_group4": 398,
+        "groups": 164,
+        "groups_one_expert": 51
+      },
+      {
+        "sequence": 17,
+        "descriptors": 667,
+        "distinct_expert_per_group4": 411,
+        "groups": 167,
+        "groups_one_expert": 55
+      },
+      {
+        "sequence": 18,
+        "descriptors": 627,
+        "distinct_expert_per_group4": 351,
+        "groups": 157,
+        "groups_one_expert": 61
+      },
+      {
+        "sequence": 19,
+        "descriptors": 602,
+        "distinct_expert_per_group4": 332,
+        "groups": 151,
+        "groups_one_expert": 68
+      },
+      {
+        "sequence": 20,
+        "descriptors": 597,
+        "distinct_expert_per_group4": 321,
+        "groups": 150,
+        "groups_one_expert": 70
+      },
+      {
+        "sequence": 21,
+        "descriptors": 591,
+        "distinct_expert_per_group4": 324,
+        "groups": 148,
+        "groups_one_expert": 66
+      },
+      {
+        "sequence": 22,
+        "descriptors": 574,
+        "distinct_expert_per_group4": 297,
+        "groups": 144,
+        "groups_one_expert": 70
+      },
+      {
+        "sequence": 23,
+        "descriptors": 613,
+        "distinct_expert_per_group4": 352,
+        "groups": 154,
+        "groups_one_expert": 55
+      },
+      {
+        "sequence": 24,
+        "descriptors": 670,
+        "distinct_expert_per_group4": 400,
+        "groups": 168,
+        "groups_one_expert": 59
+      },
+      {
+        "sequence": 25,
+        "descriptors": 585,
+        "distinct_expert_per_group4": 302,
+        "groups": 147,
+        "groups_one_expert": 79
+      },
+      {
+        "sequence": 26,
+        "descriptors": 636,
+        "distinct_expert_per_group4": 368,
+        "groups": 159,
+        "groups_one_expert": 64
+      },
+      {
+        "sequence": 27,
+        "descriptors": 605,
+        "distinct_expert_per_group4": 336,
+        "groups": 152,
+        "groups_one_expert": 67
+      },
+      {
+        "sequence": 28,
+        "descriptors": 578,
+        "distinct_expert_per_group4": 300,
+        "groups": 145,
+        "groups_one_expert": 75
+      },
+      {
+        "sequence": 29,
+        "descriptors": 602,
+        "distinct_expert_per_group4": 325,
+        "groups": 151,
+        "groups_one_expert": 76
+      },
+      {
+        "sequence": 30,
+        "descriptors": 563,
+        "distinct_expert_per_group4": 285,
+        "groups": 141,
+        "groups_one_expert": 73
+      },
+      {
+        "sequence": 31,
+        "descriptors": 633,
+        "distinct_expert_per_group4": 365,
+        "groups": 159,
+        "groups_one_expert": 58
+      },
+      {
+        "sequence": 32,
+        "descriptors": 651,
+        "distinct_expert_per_group4": 381,
+        "groups": 163,
+        "groups_one_expert": 61
+      },
+      {
+        "sequence": 33,
+        "descriptors": 649,
+        "distinct_expert_per_group4": 381,
+        "groups": 163,
+        "groups_one_expert": 61
+      },
+      {
+        "sequence": 34,
+        "descriptors": 612,
+        "distinct_expert_per_group4": 337,
+        "groups": 153,
+        "groups_one_expert": 67
+      },
+      {
+        "sequence": 35,
+        "descriptors": 576,
+        "distinct_expert_per_group4": 293,
+        "groups": 144,
+        "groups_one_expert": 77
+      },
+      {
+        "sequence": 36,
+        "descriptors": 551,
+        "distinct_expert_per_group4": 264,
+        "groups": 138,
+        "groups_one_expert": 77
+      },
+      {
+        "sequence": 37,
+        "descriptors": 563,
+        "distinct_expert_per_group4": 276,
+        "groups": 141,
+        "groups_one_expert": 85
+      },
+      {
+        "sequence": 38,
+        "descriptors": 535,
+        "distinct_expert_per_group4": 245,
+        "groups": 134,
+        "groups_one_expert": 88
+      },
+      {
+        "sequence": 39,
+        "descriptors": 586,
+        "distinct_expert_per_group4": 311,
+        "groups": 147,
+        "groups_one_expert": 74
+      },
+      {
+        "sequence": 40,
+        "descriptors": 580,
+        "distinct_expert_per_group4": 291,
+        "groups": 145,
+        "groups_one_expert": 80
+      },
+      {
+        "sequence": 41,
+        "descriptors": 563,
+        "distinct_expert_per_group4": 268,
+        "groups": 141,
+        "groups_one_expert": 83
+      },
+      {
+        "sequence": 42,
+        "descriptors": 583,
+        "distinct_expert_per_group4": 295,
+        "groups": 146,
+        "groups_one_expert": 78
+      },
+      {
+        "sequence": 43,
+        "descriptors": 546,
+        "distinct_expert_per_group4": 251,
+        "groups": 137,
+        "groups_one_expert": 86
+      },
+      {
+        "sequence": 44,
+        "descriptors": 552,
+        "distinct_expert_per_group4": 257,
+        "groups": 138,
+        "groups_one_expert": 85
+      },
+      {
+        "sequence": 45,
+        "descriptors": 541,
+        "distinct_expert_per_group4": 246,
+        "groups": 136,
+        "groups_one_expert": 85
+      },
+      {
+        "sequence": 46,
+        "descriptors": 527,
+        "distinct_expert_per_group4": 235,
+        "groups": 132,
+        "groups_one_expert": 81
+      },
+      {
+        "sequence": 47,
+        "descriptors": 503,
+        "distinct_expert_per_group4": 198,
+        "groups": 126,
+        "groups_one_expert": 91
+      },
+      {
+        "sequence": 48,
+        "descriptors": 505,
+        "distinct_expert_per_group4": 198,
+        "groups": 127,
+        "groups_one_expert": 92
+      }
+    ],
+    "repeated_expert_descriptor_opportunities": 13097,
+    "repeated_opportunity_percent": 45.2306948473546,
+    "measured_cache_hits_or_DRAM_saving": false,
+    "predicted_speedup": null,
+    "caution": "A static working-set opportunity, not eliminated loads: activations for up to four descriptors are interleaved instead of one. Current route values were not captured."
+  },
+  "largest_reached_kernel": {
+    "short_name": "RoutedQ2HalfStorageKernel",
+    "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "ms_per_2048_chunk": 149.88525425,
+    "share_percent": 11.753542996839252,
+    "calls_per_chunk": 48.0
+  },
+  "hypothesis": "Permute the same 20-feature-by-descriptor grid in groups of at most four descriptors; keep the descriptor list/order/payload and numerical body unchanged. Test whether the changed temporal operand reuse improves complete operator latency.",
+  "axis": "L7 grouping/traversal; no reconstruction, tile width, precision or epilogue change",
+  "required_invariants": [
+    "bijection over every original (feature,descriptor) coordinate, including 1/2/3-descriptor last groups",
+    "arbitrary descriptor ordering and original tails remain valid",
+    "same complete output bits and input/guard preservation",
+    "same original12-argument prefix and grid/LDS; explicit uint32 descriptor count for partial groups, without implicit HSA grid arguments or spill regression",
+    "complete operator timings before model-rate claims"
+  ],
+  "bandwidth_ceiling_verdict": "unclassified: no current physical DRAM counter or matched machine-ceiling measurement",
+  "no_unchanged_retry": true,
+  "prior_negative_scopes_retained": [
+    "R434 temporal raw-code retention",
+    "R573 BN32",
+    "R455 fixed parameter surface",
+    "R636 global32 transport",
+    "R626 HC raw-buffer"
+  ],
+  "new_kernel": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}

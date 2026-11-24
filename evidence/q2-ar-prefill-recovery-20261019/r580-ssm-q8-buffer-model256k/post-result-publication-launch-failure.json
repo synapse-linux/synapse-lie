@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "stage": "thermal wrapper before child spawn",
+  "error": "Existing method publication-thermal directory; no child script ran or existing evidence was changed",
+  "new_GPU_work": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "lie.original-Mini-interim-task-projection.v1",
+  "observed_at": "2026-11-07T14:24:34.846343+00:00",
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/status-20261107T142434868303Z.json",
+  "source_sha256": "74e950a16344cd3102d38a2e09a7e2231c772203ecb023b95f75f65919a136e0",
+  "source_reader_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "keeper_live": {
+    "pid": 1102428,
+    "state": "S",
+    "parent": 1,
+    "group": 1102428,
+    "start_ticks": 145214081
+  },
+  "server_live": {
+    "pid": 1102433,
+    "state": "S",
+    "parent": 1102432,
+    "group": 1102432,
+    "start_ticks": 145214101
+  },
+  "active_commands": [
+    {
+      "name": "runner-15",
+      "live_identity": {
+        "pid": 1283683,
+        "state": "S",
+        "parent": 1102432,
+        "group": 1102432,
+        "start_ticks": 146251179
+      },
+      "started_at": "2026-11-07T14:22:21.963693+00:00"
+    }
+  ],
+  "terminal_tasks": 14,
+  "passes": 8,
+  "verifier_failures": 5,
+  "exceptions": 1,
+  "tasks": [
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 1080.429467,
+      "exception_type": null
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 221.190424,
+      "exception_type": null
+    }
+  ],
+  "new_remote_call": false,
+  "new_model_request": false,
+  "raw_interaction_transferred": false,
+  "final_collection_verified": false
+}

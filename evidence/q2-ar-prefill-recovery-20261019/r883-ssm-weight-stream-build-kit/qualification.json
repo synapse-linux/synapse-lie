@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "actual_final_CPU_unittest_cases": 8,
+  "actual_refused_transport_mutations": 48,
+  "earlier_test_fixture_failure_preserved": true,
+  "actual_wait_exit_code": 75,
+  "source_sha256": {
+    "prepare.py": "fb375b1bb5739355d4efd7e7765e4ed89e5b488b235d42aaf98963375629dac6",
+    "build-controller.py": "b0bdd090b334adcfba6663856bbf18e34c0fac615ad632b642ac224b183ba31e",
+    "launch-build.py": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+    "drive-build.py": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+    "collect-build.py": "950ce16c1ca44fa395e8b0a879784662bc90fb2b95ef1ab2f0a90b10aeefe173",
+    "external-build-check.py": "b0f761525a1871f20e3ba74ae8c9a3571751edbabc7da67374de52c1cdf1c8be",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "test-build-method.py": "7f83bfc5e20490f7a4f38e292b44f9f31d3bac00aab6a7af2b6aa050e5d8e34d",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "build-case.py": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+    "build-review.py": "fe156a8a81fc4912643b57aa71f0d7a96a1d0ab1a853d575ebf67d3bc933dd5a",
+    "predecessor.py": "1cc44a11f42f9ddb3ab81db5b166c737e742feb9d589ddf08676b3cd30e2d15d",
+    "freeze-build.py": "c909254d533563aea415de9b6b610fe04b008d64f28bab22aabc3faa85dc7f3b",
+    "test-predecessor.py": "d3b85d0fedcee9ca1f31f6336bcdf51cf530a2aa47e83fd78e9dfd98b93a0f15",
+    "test-freeze.py": "fd5b64b65b96d38b9bca5b6ab5632458767ecaf3cf3bdf7e88ccfbde94fd68c6",
+    "test-freeze-initial.py": "999cafafea932032c2e621228e391c62319277765c567afed2e72961a206c408",
+    "test-predecessor-initial.py": "f03c683de9423baa188c3a078af6c0cba14a99db99ee4e96260fda097a46d7bb",
+    "test-predecessor-file-check-failed.py": "6dd9d7da573a207ad6153d445cb9a5734a7eae669fd97b8680c27e57bc43bf47"
+  },
+  "exact_lifecycle_helpers": 18,
+  "SDK_file_pins": 141,
+  "review_function_bodies_identical": true,
+  "numerical_capsule_duplicated": false,
+  "scope_frozen": false,
+  "admitted": false,
+  "remote_access": false,
+  "actual_CMake_CTest_HIP": false,
+  "actual_GPU_used": false,
+  "model_inference": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "commands": {
+    "preparation-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 49.875,
+      "result_sha256": "23674cd89b5e0c1c642e889c14ae6d9d5f722cd1d822ae808b264ff250446ad9"
+    },
+    "transport-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 50.25,
+      "result_sha256": "7a268bb1d372c590183d81f9ebd14596c27879650bb76a49aa342c3ccc022c99"
+    },
+    "predecessor-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 52.5,
+      "result_sha256": "bafae77e5e76673e442f05eb16bfeb4a1abbc3c0ae0ff468582a9fb4d7723226"
+    },
+    "freeze-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 52.25,
+      "result_sha256": "2b5d2bd7638bd784ed990a3dbc94dd7506d4b50d8174ce6818dc41c3f143b154"
+    },
+    "full-freeze-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 50.125,
+      "result_sha256": "3e42b7c55aa66cd998cac19bd8d4ca4ed0f35e25163eff117ff67e526e8915d3"
+    },
+    "full-predecessor-method-thermal": {
+      "actual_child_exit_code": 1,
+      "actual_wrapper_exit_code": 1,
+      "CPU_peak_c": 49.875,
+      "result_sha256": "f334514533c8f082139442db43aec8cbb3d8ee8dedebc9d534a53c04dab73680"
+    },
+    "verified-predecessor-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 59.375,
+      "result_sha256": "acba1280992e4b48d4c444fe0c62d1e8e1172eea3baeffbbcc771553775b8979"
+    },
+    "verified-freeze-method-thermal": {
+      "actual_child_exit_code": 0,
+      "actual_wrapper_exit_code": 0,
+      "CPU_peak_c": 72.5,
+      "result_sha256": "1327ba2c222ef7511dc5704262a482f3cbf2718156cee41382ee7cc122bc54b1"
+    },
+    "actual-wait-thermal": {
+      "actual_child_exit_code": 75,
+      "actual_wrapper_exit_code": 75,
+      "CPU_peak_c": 49.625,
+      "result_sha256": "6bdda293da4d390c06c792044353888f90627cca8360e8d67bcc1e29a6081b2f"
+    }
+  }
+}

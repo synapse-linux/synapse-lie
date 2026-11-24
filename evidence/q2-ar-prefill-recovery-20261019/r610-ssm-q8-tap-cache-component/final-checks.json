@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "GPU_qualification": true,
+  "frozen_sources_unchanged": true,
+  "original_numeric_and_graph_oracles_verified_by_CTest": true,
+  "CPU_CTests": 10,
+  "method_negatives": 61,
+  "fresh_state_negatives": 20,
+  "actual_driver_exit": 0,
+  "artifact_hashes_verified": 33,
+  "exact_CPU_replay": true,
+  "external_two_scans": true,
+  "normal_default_changed": false,
+  "model_caller_gate_pending": true,
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

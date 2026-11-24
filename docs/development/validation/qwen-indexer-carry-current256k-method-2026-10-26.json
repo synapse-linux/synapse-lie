@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.qwen-indexer-carry-current256k-method.v1",
+  "at": "2026-10-26T09:09:42.863295+00:00",
+  "passed": true,
+  "scope": "CPU method and publication preparation only",
+  "GPU_used": false,
+  "model_inference_started": false,
+  "frozen_plan": false,
+  "new_performance_result": false,
+  "normal_default_changed": false,
+  "run_label": "lie-q2-indexer-carry-current256k-20261026-r401",
+  "parent_preparation": {
+    "path": "docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json",
+    "sha256": "df333b2d7ae6ef246a5563861f18a9018407c3c734dbfb6b68c097f3d0ee4697"
+  },
+  "same_binary": true,
+  "same_executable_path": true,
+  "sole_delta": "LIE_DIAG_INDEXER_FLOAT_CARRY=0/1",
+  "candidate_binary_sha256": "69fe562cf74654857cfb1cbde291a3af77bbad414e520b7564dc7113e8f59011",
+  "measured_geometry": {
+    "C1": true,
+    "AR": true,
+    "MTP": false,
+    "PP": 2048,
+    "chunk": 2048,
+    "TG": 128,
+    "context_max": 262144,
+    "step": 2048,
+    "measured_frontiers": 512,
+    "warmup_frontiers": 256,
+    "diagnostic_frontiers": 6,
+    "profile_depths": [
+      8192,
+      16384,
+      262144
+    ]
+  },
+  "CPU_method": {
+    "rejecting_controls": 143,
+    "trace_rejections": 29,
+    "saved_native_profiles": 3,
+    "synthetic_case_records": 12,
+    "archive_stage_files": 14,
+    "masked_build_info_exits": [
+      0,
+      0
+    ],
+    "unchanged_owner_helpers": 21,
+    "main_and_stage_exact_R399": true,
+    "CPU_peak_C": 89.375,
+    "actual_exit_code": 0
+  },
+  "publication": {
+    "saved_R397_rate_cells_exact": 128,
+    "saved_R397_samples": 768,
+    "synthetic_profile_chunks": 280,
+    "negative_controls": 5,
+    "actual_exit_code": 0,
+    "CPU_peak_C": 85.5
+  },
+  "failed_local_attempt": {
+    "actual_exit_code": 1,
+    "reason": "Copied aggregate dictionary used normal instead of candidate; fixed before any freeze/stage",
+    "evidence": "method-thermal/result.json",
+    "source_and_draft_preserved": "method-failure-rates-key"
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/collect.py": "27c9feaaefd305d168a604a2aee1fee501394d091c9f141bedf78b2582682df1",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/core-case.py": "6290f9fd0596aedf197401d9810574f67ab3fe880fa60110d8c0134b8de7463f",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/external-check.py": "88dacc19ccf9eedcf38576d43108826795557a90f58e2f70ff35fb2367260b1c",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/freeze-plan.py": "709f843ee79c7aa0e5be579940120a54af44baf16de2bbfbe74647c140363a00",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/observe.py": "ff3dc19047b53a3235cb21805f2e9f7bc66c0875961848041fedb53a0c34c9e4",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/prepare-cpu-draft.py": "d0a62529c3ec0ccc68a467668c10dbec86c5d3d5ac25f5e8c01cda6822e887c4",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/prepare-final-plan.py": "d6265e4fdba5b4d329d0b58bce9acbfc9be3bdf060730e8f52197c018d76786e",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/prepare-method-tests.py": "bf2d97c330cacdf51e3fa0800791e3bbff462d1e401a500912af0a1bb9519d5c",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/prepare-method.py": "6695638ccbac1ccc61d1cadaa083bc54358b68faf618637566fd65391f37b835",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/profile-review.py": "dfbd59f0b9902fe395cdf694b1b1d9cd2c0f0eb820cd54ef963934b9e2d4c939",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/publish-result.py": "61e69ed041814a2cbbcfb70379f7ebf207d99f7b932b25abf133b64b48c57e1a",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/review.py": "466b684a15e17cc35d81aaf4f582755f8369e54eb9b5864c67ccfd00705f699d",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/test-method.py": "01fcbf0da285c21dec595272be451aa328c68f144ed893d5f8f117d190a21671",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/test-profile-method.py": "7703e4de806b0c136d07b6bbb85de2aebbd543901d3bb1fb93005747d388edfc",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/test-publication.py": "9e983714160381c1130af1ef6d640586d84e116568e224f036570344ce4dfaff",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/window-runner.py": "20c7d0de2acec7b136f69a8ccffa59dee03825ac955a01f37e69168929b22478",
+    "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "evidence_sha256": {
+    "method-fixture.json": "b9222d635221463eb782be2fb4560c1e8dbd6024c88b0c1244ec4b0ad1bfe1f2",
+    "profile-method-checks.json": "f661240fdefd67e9f5c90ab9cd19ed67500349a7ecf203a92d9e0a8d8116efd6",
+    "publication-method.json": "725eb74bc7b78afec97a0b6604c18babe0378d0cbc339b5623e8ebbc6655c625",
+    "inherited-owner-method.json": "1d2baed47f44c18d8b6b18bd25f13a7e9a73505a05de0709e7d192e23974b353",
+    "method-thermal/result.json": "73638487c50f68831b72c571fbe87dd51e9974e0b8d307bbcf4578d55fab154d",
+    "method-thermal/command.log": "77255282802a2d915f49c5b4aaab076b42cb2cbe56fc53cacf986c8a70779e67",
+    "method-thermal-rates-fixed/result.json": "5b9a881ef87bf3eaa74068547faefc1c94072c782006b16b3531ad5cd06af9e7",
+    "method-thermal-rates-fixed/command.log": "3f0ebdbf875c428ce1bb5b17ef5f31d2c59384f0c4be9fd29284df1558f6e396",
+    "publication-thermal/result.json": "17367e266195ba3eebd7c3024c47c47132b3a5712043bccdf7ff956382c4b843",
+    "publication-thermal/command.log": "eb994bad6af5e10d7bb5806a051fc60e6d15117d1e6551d92a4f016c7fc4cdf5",
+    "method-failure-rates-key/receipt.json": "cb5c7f620986690b48456e632d9f306cf83c78fe93c773b9cae757d64d6cba5a",
+    "method-failure-rates-key/review.py": "c4588ac2d335f1c9d94e57ef345f6375d7f85c9d27a547a926eb776c2716fa92",
+    "method-failure-rates-key/prepare-method.py": "1c30b1f824c84bfced89363a3ce3f68697ede5462a02c85d3de7ed33fb4a97ad",
+    "method-failure-rates-key/test-method.py": "01fcbf0da285c21dec595272be451aa328c68f144ed893d5f8f117d190a21671",
+    "method-failure-rates-key/draft.json": "2828611a5f5ea2425be58d4cc9f8bb60ff4328f4db27b028bc5be02adb810321",
+    "method-rates-fix.json": "761258f14c40ce1ceabe7f57ed03af5a8232a527cae29e3d2de8a87e27bd8231"
+  },
+  "remaining": [
+    "Complete R399, verify frozen replay and decide normal full-context IQ2 delivery",
+    "Bind actual accepted R399 predecessor and perform fresh read-only remote lookup",
+    "Freeze/admit bounded R401; collect actual native/carry launches and model timings",
+    "Decide normal carry delivery using the complete 2K..256K evidence"
+  ],
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r401-indexer-carry-current256k",
+  "broader_targets_open": true,
+  "original_precision_and_task_quality_open": true,
+  "MTP_optimization_paused": true
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "model_inference": false,
+  "identical_to_frozen_review": true,
+  "full_output_pairs": 594,
+  "numerical_reference_pairs": 90,
+  "full_FP64_rows": 204408,
+  "timing_rows": 168,
+  "archive_sha256": "2c072d5cd09533d8ddbd293c41833dfe1bd437c377a74cb2799dc59e63d9c768",
+  "input_artifact_hashes_reverified": 29,
+  "actual_CPU_reader_needed": [
+    "libz.so.1",
+    "libm.so.6",
+    "libc.so.6"
+  ],
+  "CPU_reader_mode_restored": true,
+  "independent_review_sha256": "72350662e0f2733128fa4f3db35ae96561bebd7aac0edb19ee71fd84dee731ad",
+  "source_sha256": "765b95a31e932ff6d4baec6b00e9348cfeca99c062df38486a606f750e5f900c",
+  "new_model_qualification": false,
+  "future_grant": false
+}

@@ -1,0 +1,198 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"observed_at\": \"2026-11-06T07:22:45.592523+00:00\", \"label\": \"halo-q2-mini-nothink-mtp-20261106-r792\", \"registry_tail\": {\"at\": \"2026-11-06T06:57:12.233407+00:00\", \"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"event\": \"window_admit\", \"future_grant\": false, \"label\": \"halo-q2-mini-nothink-mtp-20261106-r792\", \"owner\": \"synapse-lie-root\", \"receipt\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/admission.json\", \"receipt_sha256\": \"3b34ba0137ad015ec1c16c4f987bf2dc259baf76b4bf6a8e7921676dd6224a4e\"}, \"stage_present\": true, \"new_GPU_work\": false, \"new_task\": false, \"restart_attempted\": false, \"plan_sha256\": \"41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3\", \"keeper_live\": {\"pid\": 292953, \"state\": \"S\", \"parent\": 1, \"group\": 292953, \"start_ticks\": 134940193}, \"admission\": {\"at\": \"2026-11-06T06:57:12.233246+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"masked_preflights_exit\": [0, 0], \"plan_sha256\": \"41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3\", \"supervisor_pid\": 292953, \"supervisor_start_ticks\": 134940193}, \"release\": null, \"session_state\": \"RUNNER-01\", \"server_live\": {\"pid\": 292958, \"state\": \"S\", \"parent\": 292957, \"group\": 292957, \"start_ticks\": 134940212}, \"active_commands\": [{\"name\": \"runner-01\", \"live_identity\": {\"pid\": 293087, \"state\": \"S\", \"parent\": 292957, \"group\": 292957, \"start_ticks\": 134943023}, \"started_at\": \"2026-11-06T06:57:40.409051+00:00\"}], \"completed_commands\": [{\"name\": \"doctor\", \"actual_exit_code\": 0, \"seconds\": 0.5020616189576685}], \"tasks\": [], \"live_core\": {\"ready\": true, \"MTP\": true, \"scheduler\": {\"mode\": \"single-owner-reactive-ready-batch\", \"queued\": 0, \"active\": 1, \"output_blocked\": 0, \"executor\": {\"scope\": \"owner_dispatch_intervals\", \"phase\": \"decode\", \"prefill_started\": 52, \"prefill_returned\": 52, \"decode_started\": 4227, \"decode_returned\": 4226, \"mtp_drafted_tokens\": 12065, \"mtp_accepted_tokens\": 11213, \"decode_batches\": 0, \"decode_batch_rows\": 0, \"decode_single_calls\": 4227, \"cancel_during_prefill\": 0, \"cancel_during_decode\": 0}, \"max_active\": 1, \"admission_capacity\": 8, \"generated_tokens\": 15436, \"reasoning_tokens\": 0, \"completed\": 43, \"cancelled\": 0, \"failed\": 0, \"output_validation_errors\": 0, \"reasoning_only_stops\": 0, \"length_in_reasoning\": 0, \"length_in_answer\": 2, \"forced_reasoning_tokens\": 0}, \"completions\": {\"retired_jobs\": 43, \"empty_open\": 0, \"empty_closed\": 0, \"empty_no_reasoning\": 0, \"stop_token_known\": 41, \"stop_token_unknown\": 0, \"whitespace_only\": 0, \"last\": {\"finish\": \"stop\", \"job_id\": 43, \"output_tokens\": 390, \"reasoning_tokens\": 0, \"pending_close_bytes\": 0, \"thinking\": false, \"reasoning_open\": false, \"close_seen\": false, \"has_answer\": true, \"stop_string\": false, \"answer_whitespace_only\": false, \"terminal_token\": 248046}}, \"token_loops\": {\"scope\": \"exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict\", \"policy\": {\"mode\": \"report\", \"max_period\": 256, \"min_repetitions\": 4, \"min_tokens\": 128}, \"observed_tokens\": 15436, \"detected_jobs\": 1, \"episodes\": 1, \"stopped_jobs\": 0, \"reasoning_episodes\": 0, \"answer_episodes\": 1, \"last\": {\"job_id\": 9, \"mode\": \"report\", \"phase\": \"answer\", \"start_offset\": 121, \"detected_at\": 249, \"end_offset\": 563, \"period_tokens\": 14, \"repetitions\": 31, \"active_suffix\": true, \"stopped\": false}}, \"throughput\": {\"scope\": \"per_phase\", \"mean_scope\": \"core_lifetime\", \"instant_scope\": \"current_one_second_service_chunk\", \"prefill\": {\"calls\": 52, \"tokens\": 18146, \"duration_ns\": 21907380181, \"failed_calls\": 0, \"chunk_calls\": 1, \"chunk_tokens\": 214, \"chunk_ns\": 357446692, \"active\": 0, \"valid\": true, \"scope\": \"prepared_phase_union\", \"instant_tokens_per_second\": 598.690671335126, \"mean_tokens_per_second\": 828.3053404869379}, \"decode\": {\"calls\": 4226, \"tokens\": 15436, \"duration_ns\": 301267710916, \"failed_calls\": 0, \"chunk_calls\": 8, \"chunk_tokens\": 32, \"chunk_ns\": 580966850, \"active\": 0, \"valid\": true, \"scope\": \"completed_executor_calls\", \"instant_tokens_per_second\": 55.080595390253336, \"mean_tokens_per_second\": 51.23682173926662}, \"cached_tokens\": 541043, \"cache_count_valid\": true}}, \"state\": \"ADMITTED\"}\n",
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "source_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "observed": {
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
+    "registry_tail": {
+      "at": "2026-11-06T06:57:12.233407+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_admit",
+      "future_grant": false,
+      "label": "halo-q2-mini-nothink-mtp-20261106-r792",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/admission.json",
+      "receipt_sha256": "3b34ba0137ad015ec1c16c4f987bf2dc259baf76b4bf6a8e7921676dd6224a4e"
+    },
+    "stage_present": true,
+    "new_GPU_work": false,
+    "new_task": false,
+    "restart_attempted": false,
+    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+    "keeper_live": {
+      "pid": 292953,
+      "state": "S",
+      "parent": 1,
+      "group": 292953,
+      "start_ticks": 134940193
+    },
+    "admission": {
+      "at": "2026-11-06T06:57:12.233246+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "masked_preflights_exit": [
+        0,
+        0
+      ],
+      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+      "supervisor_pid": 292953,
+      "supervisor_start_ticks": 134940193
+    },
+    "release": null,
+    "session_state": "RUNNER-01",
+    "server_live": {
+      "pid": 292958,
+      "state": "S",
+      "parent": 292957,
+      "group": 292957,
+      "start_ticks": 134940212
+    },
+    "active_commands": [
+      {
+        "name": "runner-01",
+        "live_identity": {
+          "pid": 293087,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 134943023
+        },
+        "started_at": "2026-11-06T06:57:40.409051+00:00"
+      }
+    ],
+    "completed_commands": [
+      {
+        "name": "doctor",
+        "actual_exit_code": 0,
+        "seconds": 0.5020616189576685
+      }
+    ],
+    "tasks": [],
+    "live_core": {
+      "ready": true,
+      "MTP": true,
+      "scheduler": {
+        "mode": "single-owner-reactive-ready-batch",
+        "queued": 0,
+        "active": 1,
+        "output_blocked": 0,
+        "executor": {
+          "scope": "owner_dispatch_intervals",
+          "phase": "decode",
+          "prefill_started": 52,
+          "prefill_returned": 52,
+          "decode_started": 4227,
+          "decode_returned": 4226,
+          "mtp_drafted_tokens": 12065,
+          "mtp_accepted_tokens": 11213,
+          "decode_batches": 0,
+          "decode_batch_rows": 0,
+          "decode_single_calls": 4227,
+          "cancel_during_prefill": 0,
+          "cancel_during_decode": 0
+        },
+        "max_active": 1,
+        "admission_capacity": 8,
+        "generated_tokens": 15436,
+        "reasoning_tokens": 0,
+        "completed": 43,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 2,
+        "forced_reasoning_tokens": 0
+      },
+      "completions": {
+        "retired_jobs": 43,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 41,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 43,
+          "output_tokens": 390,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "throughput": {
+        "scope": "per_phase",
+        "mean_scope": "core_lifetime",
+        "instant_scope": "current_one_second_service_chunk",
+        "prefill": {
+          "calls": 52,
+          "tokens": 18146,
+          "duration_ns": 21907380181,
+          "failed_calls": 0,
+          "chunk_calls": 1,
+          "chunk_tokens": 214,
+          "chunk_ns": 357446692,
+          "active": 0,
+          "valid": true,
+          "scope": "prepared_phase_union",
+          "instant_tokens_per_second": 598.690671335126,
+          "mean_tokens_per_second": 828.3053404869379
+        },
+        "decode": {
+          "calls": 4226,
+          "tokens": 15436,
+          "duration_ns": 301267710916,
+          "failed_calls": 0,
+          "chunk_calls": 8,
+          "chunk_tokens": 32,
+          "chunk_ns": 580966850,
+          "active": 0,
+          "valid": true,
+          "scope": "completed_executor_calls",
+          "instant_tokens_per_second": 55.080595390253336,
+          "mean_tokens_per_second": 51.23682173926662
+        },
+        "cached_tokens": 541043,
+        "cache_count_valid": true
+      }
+    },
+    "state": "ADMITTED"
+  }
+}

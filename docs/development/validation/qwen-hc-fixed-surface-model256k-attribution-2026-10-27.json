@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "schema": "synapse-lie.hc-closed-profile-attribution.v1",
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_profile": false,
+  "new_model_run": false,
+  "new_throughput": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "plan_sha256": "f52c2eccb9b27367a59851bd34f7588e96c52fe1da246e0b45f9f532d3cc6bca",
+  "strong_sha256": "2e2c4d1ba0e39e1d5c6674f1fc362a1ea7b0db8d44a3a3c53d2a381619783032",
+  "release_sha256": "d32b1fb25800570a301214420df2768ee418f31cc0019b99766ae1e8ad0c8608",
+  "exact_CPU_replay_required": true,
+  "interim_summaries_match_closed_inventory": true,
+  "traces": [
+    {
+      "case": "profile-control-8192",
+      "summary_sha256": "3d2f3538af876365bd15e7ef9cbdbc0e67625c207b25561d79bfca95150258cd",
+      "trace_sha256": "40c235ae7712a88e26715a53b3998e24079ed030be79cd4f2d3932056fb352f9"
+    },
+    {
+      "case": "profile-candidate-8192",
+      "summary_sha256": "de7d603778925e96784784efbd156360e126e75e8dd88ab262ca0809deea9c9d",
+      "trace_sha256": "6394911f3a52c5b4680a81c7423a611d976b036024e9d6404b9a0e8b8faac9c2"
+    },
+    {
+      "case": "profile-control-16384",
+      "summary_sha256": "2889016e03543c923b9a718094d469514e0f882586d943ef1fc6154cb76a4927",
+      "trace_sha256": "f2aa0a9045680741752912878b4f45849b28fe3c1168e94863fca821c2a686d3"
+    },
+    {
+      "case": "profile-candidate-16384",
+      "summary_sha256": "25fd19bbf5b383d4c1180d76c4b14203512bb26f7cbb85b9b476de4405db3173",
+      "trace_sha256": "c7814229a87f44fcbf1f97e80fecf3463c5d4af749226de486e740545ac9cf21"
+    },
+    {
+      "case": "profile-control-262144",
+      "summary_sha256": "3c7d38892d83769179a02fd8b01e2a0c52bfeef14ad4b1fadacc2f9e7a150393",
+      "trace_sha256": "4267e90f6e596f5c884621a2011420a3be9542a822ee6df03d3b6d630fa74d93"
+    },
+    {
+      "case": "profile-candidate-262144",
+      "summary_sha256": "90f9e465586a3cc42ef51ce24c714bca63fab296aa6cdec574a0404b961707f8",
+      "trace_sha256": "fefd8bb11a05024a0b3e5cc372dc37c59be27347fef6681f91469624b4c86216"
+    }
+  ],
+  "phase_rows": 18,
+  "family_rows": 342,
+  "kernel_rows": 4468,
+  "unclassified_duration_ns": 0,
+  "unclassified_dispatches": 0,
+  "all_phase_intervals_and_family_sums_close": true,
+  "output_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PHASES.csv": "4b8f27beecb0decc6db9419d292cf92d678d280c1ca5b1ea6a36c735e2d20e22",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-STAGES.csv": "2eefe39c218ea7f977bafe579d0ede63853408ee7e0681ffdb83701aecfa711e",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-KERNELS.csv": "c15abbf7f3a1a965b533de9b51b0c646c38dedc091f9f208fd57849254996836"
+  },
+  "classifier_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/analyze.py": "72c2e1550481a2e4820caa379edab094a9d5c271407fb8ccab1a8db605e0be42",
+    "evidence/q2-ar-prefill-recovery-20261019/r363-current-normal-stage-costs/analyze.py": "1f2ff1242d209d05d2b0011a3fe2f7e4187f969f6bdaee023e96d372328ef04c",
+    "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814"
+  },
+  "analysis_source_sha256": "231f5fbfb470279ba517b004cda01e3a9caa4f835a132c75e8b5663c31dd9936",
+  "limitations": [
+    "Cumulative prefill and final chunk remain separate.",
+    "Diagnostic decode is one cold step, not sustained TG128.",
+    "Per-family intervals overlap other families; their spans/gaps are not additive.",
+    "Traced times do not establish unprofiled throughput or hardware cause."
+  ],
+  "closed_local_record_sha256": "1b3a03d741fb71375bb1049eb2518b1f2933eace8124bc0f5448bb0a3c5adfd3"
+}

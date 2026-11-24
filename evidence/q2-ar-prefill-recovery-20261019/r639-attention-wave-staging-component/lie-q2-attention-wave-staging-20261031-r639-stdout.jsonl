@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-q2-attention-wave-staging-20261031-r639", "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56"}
+{"case": "fixture", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-wave-staging-20261031-r639", "error": null}

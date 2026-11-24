@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="8"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="1"
+	timestamp="2026-11-05T17:25:09"
+	>
+	<testcase name="q8-subwave-reader" classname="q8-subwave-reader" time="0.0453716" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-original-array-reader" classname="q8-original-array-reader" time="1.34704" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 1.309s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-mode-reader" classname="q8-cu-mode-reader" time="0.0484245" status="run">
+		<properties/>
+		<system-out>..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-client-CLI" classname="q8-subwave-client-CLI" time="0.040995" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "exact_identity": true, "invalid_CLI_exit_code": 2}
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-graph-normal" classname="q8-subwave-graph-normal" time="0.000905306" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-graph-sanitized" classname="q8-subwave-graph-sanitized" time="0.00587701" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-mode-entry-normal" classname="q8-cu-mode-entry-normal" time="0.00115129" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-mode-entry-sanitized" classname="q8-cu-mode-entry-sanitized" time="0.00422744" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+</system-out>
+	</testcase>
+</testsuite>

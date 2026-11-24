@@ -11,6 +11,11 @@ bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *r) {
         r->heads==24 && r->kv_heads==2 && r->head_dim==256 &&
         r->rotary_dim==64;
 }
+bool lie_qwen_attention_fixed_surface_select(
+        const lie_qwen_fused_qkv_request *r, bool ordinary_prefill) {
+    return ordinary_prefill && r && r->matrix.prefill &&
+        r->matrix.rows==2048 && lie_qwen_attention_fused_qkv_select(r);
+}
 lie_qwen_attention_host_route lie_qwen_attention_host_route_make(
         uint32_t rows,uint32_t max_context,uint32_t ratio,
         bool prefill,bool sparse,bool last_only) {

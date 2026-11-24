@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-11-06T05:10:09.512043+00:00",
+  "identity": {
+    "pid": 2276321,
+    "start_ticks": 16556785
+  },
+  "source_sha256": {
+    "after-r785.py": "510352e03c105565bc7fa3cb683067da3c30527f2c694669f32c712bed1fbe33",
+    "freeze.py": "08391defedd5a6901dd2e56da968362a366b422904c7dfc4b2fcad331c891c9e",
+    "launch-window.py": "42dbca8038c5ddf5a4b12a5ddce151581858740c5f85d38b2d1c75fa71327f42",
+    "host-controls.json": "47c26550af5e6e579e1934b4b787dfc7eb1712ca7ecf5124ab1d39443c5ca3b4",
+    "plan-draft.json": "545d8592094a57db89bde9decb4f1af3dc4e52a0e9e20a8f4a8c6aed2f9e970f"
+  },
+  "waiting_for": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/finish-closed-result.json",
+  "scope": "halo-q2-mini-nothink-mtp-20261106-r787",
+  "GPU_admitted": false,
+  "future_grant": false
+}

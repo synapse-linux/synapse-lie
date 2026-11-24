@@ -1,0 +1,363 @@
+{
+  "tasks": [
+    {
+      "task": "regex-log",
+      "source": "mini-regex-budget-r1280-2026-11-20.json",
+      "source_sha256": "4fb6198749deb978b9e5768b5bad94e72076b594863e3fc2e77a99ae3dc4d084",
+      "pair_dry_policy": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\"",
+          "["
+        ]
+      },
+      "gufo_seconds": 1003.946,
+      "gufo_passed": true,
+      "gufo_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+      "gufo_replies": 7,
+      "gufo_rejection_counts": {},
+      "control": {
+        "scope": "halo-q2-mini-regex-bracket-20261120-r1270",
+        "receipt_sha256": "b53fc24a373d8b93eeadae406983bc7eed4f1b3264e5a0e9c0d1381ae4b56d7a",
+        "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 991.696437,
+        "rejected_responses": [],
+        "rejected_core_seconds": 0,
+        "core_prefill_seconds": 9.851066556,
+        "core_decode_seconds": 871.089076406,
+        "wall_outside_core_phases_seconds": 110.75629403799996,
+        "calls": 5,
+        "output_tokens": 35767,
+        "reasoning_tokens": 32877,
+        "rejections": 0,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": []
+      },
+      "candidate": {
+        "scope": "halo-q2-mini-regex-budget8192-20261120-r1280",
+        "receipt_sha256": "87cafc6811f5581564686045d128b569780f05700b8582b7e1b784021732bc65",
+        "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 412.146702,
+        "rejected_responses": [],
+        "rejected_core_seconds": 0,
+        "core_prefill_seconds": 8.200588348,
+        "core_decode_seconds": 295.601169309,
+        "wall_outside_core_phases_seconds": 108.34494434300001,
+        "calls": 4,
+        "output_tokens": 12078,
+        "reasoning_tokens": 9524,
+        "rejections": 0,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": [
+          1
+        ]
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "source": "mini-scheduler-budget-r1285-2026-11-20.json",
+      "source_sha256": "781a57a528a431d9a178657ae3b5f5be40635774eeeb02c81e0366d76fb7202d",
+      "pair_dry_policy": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      },
+      "gufo_seconds": 7339.84,
+      "gufo_passed": true,
+      "gufo_transcript_sha256": "b2e20bc4c62d68d6387f3ab66b60c588b1f37540002c6e91b3ce8ca61edbf4bc",
+      "gufo_replies": 41,
+      "gufo_rejection_counts": {},
+      "control": {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+        "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 4655.499398,
+        "rejected_responses": [
+          {
+            "turn": 29,
+            "category": "INVALID_JSON",
+            "output_tokens": 2111,
+            "core_seconds": 50.952672284
+          }
+        ],
+        "rejected_core_seconds": 50.952672284,
+        "core_prefill_seconds": 112.48674886,
+        "core_decode_seconds": 3302.380815971,
+        "wall_outside_core_phases_seconds": 1240.631833169,
+        "calls": 32,
+        "output_tokens": 134563,
+        "reasoning_tokens": 83032,
+        "rejections": 1,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": []
+      },
+      "candidate": {
+        "scope": "halo-q2-mini-scheduler-budget8192-20261120-r1285",
+        "receipt_sha256": "857ee5097eae42ef83142448ecaf1e6eed06ed2998d535fc8c46f10def2ec3e6",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 1518.768369,
+        "rejected_responses": [],
+        "rejected_core_seconds": 0,
+        "core_prefill_seconds": 48.967464739,
+        "core_decode_seconds": 1164.945045602,
+        "wall_outside_core_phases_seconds": 304.855858659,
+        "calls": 20,
+        "output_tokens": 47766,
+        "reasoning_tokens": 32947,
+        "rejections": 0,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": [
+          13
+        ]
+      }
+    },
+    {
+      "task": "mailman",
+      "source": "mini-mailman-budget-r1290-2026-11-21.json",
+      "source_sha256": "15e389d5ecf7db3788754197c0a19143975238af2d28ce03841232e75d78c055",
+      "pair_dry_policy": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      },
+      "gufo_seconds": 3983.871,
+      "gufo_passed": true,
+      "gufo_transcript_sha256": "6c721cef90e9cea7ed1fce847a9cdabc859c682f47e7e5fe8f3b9541f5e8aceb",
+      "gufo_replies": 64,
+      "gufo_rejection_counts": {
+        "NO_JSON_OBJECT": 4
+      },
+      "control": {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+        "receipt_sha256": "729e82ccf3b1a246581151eda48c0375e9db5790948e39654d9c848e2236e0aa",
+        "task_checksum": "a25f06d61b7aabc6d7a3e5c7de447c20ffdbc3f650a2f311aea0b160fb31cd52",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 2848.066581,
+        "rejected_responses": [],
+        "rejected_core_seconds": 0,
+        "core_prefill_seconds": 59.652666745,
+        "core_decode_seconds": 1895.003231508,
+        "wall_outside_core_phases_seconds": 893.410682747,
+        "calls": 30,
+        "output_tokens": 71965,
+        "reasoning_tokens": 62220,
+        "rejections": 0,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": []
+      },
+      "candidate": {
+        "scope": "halo-q2-mini-mailman-budget8192-20261120-r1290",
+        "receipt_sha256": "609d869c91b3adc3383577f783d1bb5e6cf763bd3b54db2b5b40f2ffe15baf45",
+        "task_checksum": "a25f06d61b7aabc6d7a3e5c7de447c20ffdbc3f650a2f311aea0b160fb31cd52",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 1102.980463,
+        "rejected_responses": [
+          {
+            "turn": 6,
+            "category": "NO_JSON_OBJECT",
+            "output_tokens": 2155,
+            "core_seconds": 60.542885065
+          },
+          {
+            "turn": 8,
+            "category": "NO_JSON_OBJECT",
+            "output_tokens": 2484,
+            "core_seconds": 69.353437967
+          }
+        ],
+        "rejected_core_seconds": 129.896323032,
+        "core_prefill_seconds": 46.339136065,
+        "core_decode_seconds": 627.726638725,
+        "wall_outside_core_phases_seconds": 428.91468821,
+        "calls": 25,
+        "output_tokens": 24050,
+        "reasoning_tokens": 16211,
+        "rejections": 2,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": []
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "source": "mini-cython-budget-r1293-2026-11-21.json",
+      "source_sha256": "f5d0ad67d4beb5809b23b3d9d595aed13ad54967b3c4935c9f9ba0a2a4a22f71",
+      "pair_dry_policy": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      },
+      "gufo_seconds": 5646.987,
+      "gufo_passed": true,
+      "gufo_transcript_sha256": "aeba3ef0a7c4bbca9277d4bd75d3849152ddd7181a5f481703c842b0c89a3b21",
+      "gufo_replies": 58,
+      "gufo_rejection_counts": {
+        "EMPTY_FINAL": 1
+      },
+      "control": {
+        "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+        "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+        "task_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 2600.083839,
+        "rejected_responses": [
+          {
+            "turn": 36,
+            "category": "EMPTY_FINAL",
+            "output_tokens": 62,
+            "core_seconds": 3.343379823
+          }
+        ],
+        "rejected_core_seconds": 3.343379823,
+        "core_prefill_seconds": 77.319263017,
+        "core_decode_seconds": 1305.706364664,
+        "wall_outside_core_phases_seconds": 1217.058211319,
+        "calls": 40,
+        "output_tokens": 53928,
+        "reasoning_tokens": 39670,
+        "rejections": 1,
+        "empty_replies": 1,
+        "loop_episodes": 0,
+        "forced_turns": []
+      },
+      "candidate": {
+        "scope": "halo-q2-mini-cython-budget8192-20261121-r1293",
+        "receipt_sha256": "3232db63d23edd324897064e14f7142f0eccf1c79a8ac273d6e34b2ee247386c",
+        "task_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+        "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+        "reward": {
+          "reward": 1.0
+        },
+        "exception": null,
+        "wall_seconds": 2072.355467,
+        "rejected_responses": [
+          {
+            "turn": 8,
+            "category": "NO_JSON_OBJECT",
+            "output_tokens": 2725,
+            "core_seconds": 67.866229261
+          },
+          {
+            "turn": 17,
+            "category": "MISSING_FIELDS",
+            "output_tokens": 114,
+            "core_seconds": 5.751701896
+          }
+        ],
+        "rejected_core_seconds": 73.617931157,
+        "core_prefill_seconds": 74.085397981,
+        "core_decode_seconds": 872.518046425,
+        "wall_outside_core_phases_seconds": 1125.7520225939998,
+        "calls": 35,
+        "output_tokens": 36167,
+        "reasoning_tokens": 22125,
+        "rejections": 2,
+        "empty_replies": 0,
+        "loop_episodes": 0,
+        "forced_turns": [
+          6
+        ]
+      }
+    }
+  ],
+  "sums": {
+    "control": {
+      "wall_seconds": 11095.346255,
+      "core_prefill_seconds": 259.309745178,
+      "core_decode_seconds": 7374.179488549,
+      "wall_outside_core_phases_seconds": 3461.857021273,
+      "calls": 107,
+      "output_tokens": 296223,
+      "reasoning_tokens": 217799,
+      "rejections": 2,
+      "rejected_core_seconds": 54.296052107,
+      "empty_replies": 1,
+      "loop_episodes": 0,
+      "passed": 4,
+      "forced_replies": 0
+    },
+    "candidate": {
+      "wall_seconds": 5106.251001,
+      "core_prefill_seconds": 177.592587133,
+      "core_decode_seconds": 2960.790900061,
+      "wall_outside_core_phases_seconds": 1967.8675138059998,
+      "calls": 84,
+      "output_tokens": 120061,
+      "reasoning_tokens": 80807,
+      "rejections": 4,
+      "rejected_core_seconds": 203.51425418899998,
+      "empty_replies": 0,
+      "loop_episodes": 0,
+      "passed": 4,
+      "forced_replies": 3
+    }
+  },
+  "gufo_seconds": 17974.644,
+  "comparison_source_sha256": "2b551f6c854e780c110da185450addeef6ceb3ad39f7389558453223f7cfd3db",
+  "gufo_audit_sha256": "3e38276d639ac9ecb44df62c51682a23a56a910b968ece8ef89c013209df3a53",
+  "gufo_total_rejections": 5,
+  "selected_first_attempts": 17,
+  "original_suite_size": 19,
+  "first_attempt_result_changed": false,
+  "selection": "Four historical long-reasoning tasks. Each control and each budgeted run is a distinct original attempt. The bracket breaker was set in both arms of the regex and scheduler pairs only. The time differences are descriptive, and first-attempt suite rewards remain separate."
+}

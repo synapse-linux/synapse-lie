@@ -1,0 +1,524 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "source_run": "lie-ssm-group8-model8k-20261101-r701",
+  "source_plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
+  "source_review_sha256": "fd77ab7bd4e5f353b61a79ce9cab947f5da2ed0c28bb63c0529fa127a84a1331",
+  "original_R701_review_replay_retirement_verified": true,
+  "sources_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/lie-ssm-group8-model8k-20261101-r701/0-profile-control-8192.jsonl": "47ea223eb279b0a40ff97602295dd10e05d0c10b061b23d98b658444a6b995c9",
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/lie-ssm-group8-model8k-20261101-r701/0-profile-control-8192-profile/cachyos-x8664/199293_kernel_trace.csv": "9a9a6659f4082699b4ff6a096df21fb33f1bf63ddeeb42321d7e6988a96cb8a5",
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/lie-ssm-group8-model8k-20261101-r701/1-profile-candidate-8192.jsonl": "54f9098c43aa61040720770512600230706e09b36dc5598ede8d1f3befb95770",
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/lie-ssm-group8-model8k-20261101-r701/1-profile-candidate-8192-profile/cachyos-x8664/199355_kernel_trace.csv": "5cdd97753b0e875941cd712eb5f6bf828110d4534cde7ee2cf690ab8736a8366",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/q8_planar.hip": "b8b1fc4beac7a241d2d3ae382653600fb40bd063b58b42ede71cf79ec36a8963",
+    "kernels/hip/qwen_flash/q8_native_math.hpp": "21d7bf1fe1eee0855fc85259a59515292d3249a4736f0ccd99c8e3db527e7f52",
+    "kernels/hip/quantized_formats.hpp": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "src/models/qwen_kernel_plan.c": "a7eba4c9c8b20959adf729b862ebefe80cff9f2f2f89b5e622f97f84e021b22f",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72",
+    "include/lie/qwen_matrix.h": "a180d2f420a03a7664b358b9da5bd256f48de16fd03d82ae9d8cdca5299b72f5",
+    "adapters/gufo_matrix_observer.hpp": "88570c0cdc266caea6d8a8a26dd28d3eabd3588b203733fd2c036bd02fd10e3b",
+    "adapters/gufo-state/matrix-plan-edits.json": "8678a0545981584598395cc7d062140efc64841dc210d1400bf3802c31b1b6a5"
+  },
+  "diagnostic_decode_steps": 1,
+  "static_catalog_not_mistaken_for_GPU_launch": true,
+  "shapes": [
+    {
+      "arm": "OFF",
+      "role": "output",
+      "route": "planar-vocabulary",
+      "M": 248320,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 675430400,
+      "original_Q8_0_weight_bytes_all_calls": 675430400,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 993280
+    },
+    {
+      "arm": "OFF",
+      "role": "ssm.input.stack",
+      "route": "K2560-cooperative",
+      "M": 16384,
+      "K": 2560,
+      "calls": 36,
+      "original_Q8_0_weight_bytes_per_call": 44564480,
+      "original_Q8_0_weight_bytes_all_calls": 1604321280,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 65536
+    },
+    {
+      "arm": "OFF",
+      "role": "ssm.output",
+      "route": "generic",
+      "M": 2560,
+      "K": 6144,
+      "calls": 36,
+      "original_Q8_0_weight_bytes_per_call": 16711680,
+      "original_Q8_0_weight_bytes_all_calls": 601620480,
+      "input_used_Q8_1_bytes_per_call": 6912,
+      "input_allocation_Q8_1_bytes_per_call": 6912,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "OFF",
+      "role": "shared.down",
+      "route": "generic",
+      "M": 2560,
+      "K": 640,
+      "calls": 48,
+      "original_Q8_0_weight_bytes_per_call": 1740800,
+      "original_Q8_0_weight_bytes_all_calls": 83558400,
+      "input_used_Q8_1_bytes_per_call": 720,
+      "input_allocation_Q8_1_bytes_per_call": 1152,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "OFF",
+      "role": "ple.key",
+      "route": "generic",
+      "M": 10240,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 27852800,
+      "original_Q8_0_weight_bytes_all_calls": 27852800,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 40960
+    },
+    {
+      "arm": "OFF",
+      "role": "ple.value",
+      "route": "generic",
+      "M": 2560,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 6963200,
+      "original_Q8_0_weight_bytes_all_calls": 6963200,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "OFF",
+      "role": "attn.qkv.stack",
+      "route": "K2560-cooperative",
+      "M": 13312,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 36208640,
+      "original_Q8_0_weight_bytes_all_calls": 434503680,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 53248
+    },
+    {
+      "arm": "OFF",
+      "role": "attn.output",
+      "route": "generic",
+      "M": 2560,
+      "K": 6144,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 16711680,
+      "original_Q8_0_weight_bytes_all_calls": 200540160,
+      "input_used_Q8_1_bytes_per_call": 6912,
+      "input_allocation_Q8_1_bytes_per_call": 6912,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "OFF",
+      "role": "indexer.q",
+      "route": "generic",
+      "M": 512,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 1392640,
+      "original_Q8_0_weight_bytes_all_calls": 16711680,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 2048
+    },
+    {
+      "arm": "OFF",
+      "role": "indexer.k",
+      "route": "generic",
+      "M": 128,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 348160,
+      "original_Q8_0_weight_bytes_all_calls": 4177920,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 512
+    },
+    {
+      "arm": "ON",
+      "role": "output",
+      "route": "planar-vocabulary",
+      "M": 248320,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 675430400,
+      "original_Q8_0_weight_bytes_all_calls": 675430400,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 993280
+    },
+    {
+      "arm": "ON",
+      "role": "ssm.input.stack",
+      "route": "K2560-cooperative",
+      "M": 16384,
+      "K": 2560,
+      "calls": 36,
+      "original_Q8_0_weight_bytes_per_call": 44564480,
+      "original_Q8_0_weight_bytes_all_calls": 1604321280,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 65536
+    },
+    {
+      "arm": "ON",
+      "role": "ssm.output",
+      "route": "generic",
+      "M": 2560,
+      "K": 6144,
+      "calls": 36,
+      "original_Q8_0_weight_bytes_per_call": 16711680,
+      "original_Q8_0_weight_bytes_all_calls": 601620480,
+      "input_used_Q8_1_bytes_per_call": 6912,
+      "input_allocation_Q8_1_bytes_per_call": 6912,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "ON",
+      "role": "shared.down",
+      "route": "generic",
+      "M": 2560,
+      "K": 640,
+      "calls": 48,
+      "original_Q8_0_weight_bytes_per_call": 1740800,
+      "original_Q8_0_weight_bytes_all_calls": 83558400,
+      "input_used_Q8_1_bytes_per_call": 720,
+      "input_allocation_Q8_1_bytes_per_call": 1152,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "ON",
+      "role": "ple.key",
+      "route": "generic",
+      "M": 10240,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 27852800,
+      "original_Q8_0_weight_bytes_all_calls": 27852800,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 40960
+    },
+    {
+      "arm": "ON",
+      "role": "ple.value",
+      "route": "generic",
+      "M": 2560,
+      "K": 2560,
+      "calls": 1,
+      "original_Q8_0_weight_bytes_per_call": 6963200,
+      "original_Q8_0_weight_bytes_all_calls": 6963200,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "ON",
+      "role": "attn.qkv.stack",
+      "route": "K2560-cooperative",
+      "M": 13312,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 36208640,
+      "original_Q8_0_weight_bytes_all_calls": 434503680,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 53248
+    },
+    {
+      "arm": "ON",
+      "role": "attn.output",
+      "route": "generic",
+      "M": 2560,
+      "K": 6144,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 16711680,
+      "original_Q8_0_weight_bytes_all_calls": 200540160,
+      "input_used_Q8_1_bytes_per_call": 6912,
+      "input_allocation_Q8_1_bytes_per_call": 6912,
+      "output_F32_bytes_per_call": 10240
+    },
+    {
+      "arm": "ON",
+      "role": "indexer.q",
+      "route": "generic",
+      "M": 512,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 1392640,
+      "original_Q8_0_weight_bytes_all_calls": 16711680,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 2048
+    },
+    {
+      "arm": "ON",
+      "role": "indexer.k",
+      "route": "generic",
+      "M": 128,
+      "K": 2560,
+      "calls": 12,
+      "original_Q8_0_weight_bytes_per_call": 348160,
+      "original_Q8_0_weight_bytes_all_calls": 4177920,
+      "input_used_Q8_1_bytes_per_call": 2880,
+      "input_allocation_Q8_1_bytes_per_call": 2880,
+      "output_F32_bytes_per_call": 512
+    }
+  ],
+  "groups": [
+    {
+      "arm": "OFF",
+      "route": "generic",
+      "calls": 122,
+      "elapsed_ns": 4437160,
+      "source_logical_weight_bytes": 941424640,
+      "source_weight_bytes_per_kernel_interval_GB_s": 212.16828782374313,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    },
+    {
+      "arm": "OFF",
+      "route": "K2560-cooperative",
+      "calls": 48,
+      "elapsed_ns": 8821373,
+      "source_logical_weight_bytes": 2038824960,
+      "source_weight_bytes_per_kernel_interval_GB_s": 231.12331379706993,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    },
+    {
+      "arm": "OFF",
+      "route": "planar-vocabulary",
+      "calls": 1,
+      "elapsed_ns": 2856686,
+      "source_logical_weight_bytes": 675430400,
+      "source_weight_bytes_per_kernel_interval_GB_s": 236.43844650759655,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    },
+    {
+      "arm": "ON",
+      "route": "generic",
+      "calls": 122,
+      "elapsed_ns": 4447646,
+      "source_logical_weight_bytes": 941424640,
+      "source_weight_bytes_per_kernel_interval_GB_s": 211.66806890656315,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    },
+    {
+      "arm": "ON",
+      "route": "K2560-cooperative",
+      "calls": 48,
+      "elapsed_ns": 8827254,
+      "source_logical_weight_bytes": 2038824960,
+      "source_weight_bytes_per_kernel_interval_GB_s": 230.96933202556536,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    },
+    {
+      "arm": "ON",
+      "route": "planar-vocabulary",
+      "calls": 1,
+      "elapsed_ns": 2865006,
+      "source_logical_weight_bytes": 675430400,
+      "source_weight_bytes_per_kernel_interval_GB_s": 235.75182739582397,
+      "physical_DRAM_counter": false,
+      "hardware_ceiling_measured": false
+    }
+  ],
+  "trace_geometry_groups": [
+    {
+      "arm": "OFF",
+      "route": "generic",
+      "M": 128,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 54437,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "OFF",
+      "route": "generic",
+      "M": 512,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 96156,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "OFF",
+      "route": "generic",
+      "M": 2560,
+      "calls": 97,
+      "K_values": [
+        640,
+        2560,
+        6144
+      ],
+      "elapsed_ns": 4154971,
+      "per_K_time_resolved": false
+    },
+    {
+      "arm": "OFF",
+      "route": "generic",
+      "M": 10240,
+      "calls": 1,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 131596,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "OFF",
+      "route": "K2560-cooperative",
+      "M": 13312,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 1895511,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "OFF",
+      "route": "K2560-cooperative",
+      "M": 16384,
+      "calls": 36,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 6925862,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "OFF",
+      "route": "planar-vocabulary",
+      "M": 248320,
+      "calls": 1,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 2856686,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "generic",
+      "M": 128,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 54000,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "generic",
+      "M": 512,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 96516,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "generic",
+      "M": 2560,
+      "calls": 97,
+      "K_values": [
+        640,
+        2560,
+        6144
+      ],
+      "elapsed_ns": 4164693,
+      "per_K_time_resolved": false
+    },
+    {
+      "arm": "ON",
+      "route": "generic",
+      "M": 10240,
+      "calls": 1,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 132437,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "K2560-cooperative",
+      "M": 13312,
+      "calls": 12,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 1887272,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "K2560-cooperative",
+      "M": 16384,
+      "calls": 36,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 6939982,
+      "per_K_time_resolved": true
+    },
+    {
+      "arm": "ON",
+      "route": "planar-vocabulary",
+      "M": 248320,
+      "calls": 1,
+      "K_values": [
+        2560
+      ],
+      "elapsed_ns": 2865006,
+      "per_K_time_resolved": true
+    }
+  ],
+  "generic_K6144_weight_share_percent": 85.20710059171599,
+  "generic_K6144_fused_with_other_K_in_M2560_timing": true,
+  "physical_bandwidth_bound_verdict": "UNVERIFIED",
+  "paired_gate_and_small_non_Q8_family_time_not_priced": true,
+  "next_hypothesis": "Preserve the original Q8 dot/scale/F32 update and butterfly; evaluate a separate fixed K6144 ordinary-AR specialization rather than repeating the K2560 transport axis",
+  "candidate_implemented": false,
+  "performance_assessed": false,
+  "normal_R654_unchanged": true,
+  "MTP_paused": true,
+  "R702_not_restarted": true,
+  "future_grant": false
+}

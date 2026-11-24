@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-11-07T12:43:54.276666+00:00",
+  "unified_exec_session_id": 84325,
+  "pid": 4134682,
+  "start_ticks": 27916156,
+  "group": 4134682,
+  "live": true,
+  "source_sha256": "f14a054f7feaa1167eb3551fd04544deaf1e79dabcb7ba916f7c55263a846b72",
+  "inputs_sha256": "8910d12ab8fec8dd674f0cec6f4044a8f08428955bcc4086069d63eab043e740",
+  "source_commit": "c5fb210110829585d6578cbd48b50d53c2b55fe7",
+  "last_event": {
+    "at": "2026-11-07T12:43:53.208653+00:00",
+    "state": "WAITING_FOR_ORIGINAL_MINI_COLLECTION",
+    "GPU_ownership": false,
+    "remote_calls": 0,
+    "model_inference": false,
+    "numerical_compilation": false,
+    "future_grant": false
+  },
+  "masked_build_plan_exists": false,
+  "GPU_visibility_masked": true,
+  "remote_stage": false,
+  "new_model_request": false,
+  "future_grant": false
+}

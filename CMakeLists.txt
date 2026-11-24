@@ -48,6 +48,8 @@ option(LIE_ATTENTION_DISPATCH_STATS "Record completed prefill attention dispatch
 option(LIE_LONG_CONTEXT_WMMA "Enable sparse WMMA workspace through 1M tokens in the owned provider variant" ON)
 option(LIE_QWEN_Q2_FORMATS "Enable original IQ2/Q2 Qwen storage support in the owned provider variant" ON)
 option(LIE_QWEN_Q2_OPTIMIZED "Integrate the complete retained Q2 numerical provider" ON)
+option(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
+  "Build the private qualified original-IQ2 global32 address comparison" OFF)
 option(LIE_QWEN_F32_PREFILL_ATTENTION "Preserve F32 Q/softmax/context arithmetic in Qwen prefill attention" ON)
 option(LIE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 option(LIE_GUFO_HEADER_CHECK "Compile opt-in transitional Gufo adapter (object only; no link/inference)" OFF)
@@ -189,6 +191,9 @@ function(lie_python_test name script)
     set_tests_properties(${name} PROPERTIES TIMEOUT 60)
   endif()
 endfunction()
+if(BUILD_TESTING)
+  lie_python_test(hip-codeobject-extraction-cpu "${CMAKE_CURRENT_SOURCE_DIR}/tests/hip_codeobjects_test.py")
+endif()
 function(lie_enable_test_assertions)
   # Test assertions contain oracle checks and fixture setup. Keep them active
   # in optimized configurations without changing production library flags.
@@ -448,7 +453,7 @@ if(LIE_CHECKPOINT_COMPRESSION)
   target_include_directories(lie_state PRIVATE "${ZSTD_INCLUDE_DIR}")
   target_link_libraries(lie_state PUBLIC "${ZSTD_LIBRARY}")
 endif()
-add_library(lie_retention STATIC src/retention.c src/cache_policy.c)
+add_library(lie_retention STATIC src/retention.c src/cache_policy.c src/cache_ram.c)
 target_include_directories(lie_retention PUBLIC include PRIVATE src)
 target_compile_definitions(lie_retention PUBLIC LIE_CACHE_UTILITY=$<BOOL:${LIE_CACHE_UTILITY}>)
 target_link_libraries(lie_retention PUBLIC m)
@@ -611,15 +616,34 @@ add_library(lie_row_reader STATIC src/row_reader.c src/row_stage.c)
 target_include_directories(lie_row_reader PUBLIC include)
 target_compile_definitions(lie_row_reader PUBLIC LIE_ROW_RANDOM_ACCESS=0)
 target_link_libraries(lie_row_reader PUBLIC lie_weight_decode Threads::Threads)
-add_library(lie_qwen_ngram STATIC src/models/qwen_ngram.c src/models/qwen_preparation.c)
+add_library(lie_row_backing STATIC src/row_backing.c src/artifact_sha256.c)
+target_include_directories(lie_row_backing PUBLIC include PRIVATE src)
+add_library(lie_qwen_ngram STATIC src/models/qwen_ngram.c src/models/qwen_preparation.c
+  src/models/qwen_row_backing.c src/models/qwen_row_storage.c)
 target_include_directories(lie_qwen_ngram PUBLIC include)
-target_link_libraries(lie_qwen_ngram PUBLIC lie_row_reader)
+target_link_libraries(lie_qwen_ngram PUBLIC lie_row_reader lie_row_backing)
 if(BUILD_TESTING)
+  set(LIE_ROW_STORAGE_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
+  include(cmake/qwen-row-storage-tests.cmake)
+  add_executable(test-qwen-ngram-io tests/test_qwen_ngram_io.c)
+  target_link_libraries(test-qwen-ngram-io PRIVATE lie_qwen_ngram)
+  target_compile_options(test-qwen-ngram-io PRIVATE -UNDEBUG)
+  add_test(NAME qwen-ngram-io-policy COMMAND test-qwen-ngram-io)
   add_executable(test-qwen-ngram-cache tests/test_qwen_ngram_cache.c)
   target_link_libraries(test-qwen-ngram-cache PRIVATE lie_qwen_ngram)
   target_compile_options(test-qwen-ngram-cache PRIVATE -UNDEBUG)
   add_test(NAME qwen-ngram-cache-capacity COMMAND test-qwen-ngram-cache)
   set_tests_properties(qwen-ngram-cache-capacity PROPERTIES TIMEOUT 30)
+  # Private link-only row-history capacity qualification, never a client default.
+  add_executable(test-row-history-probe tools/qualification/test-row-history-probe.c
+    tools/qualification/row-history-probe.c)
+  target_include_directories(test-row-history-probe PRIVATE tools/qualification)
+  target_link_libraries(test-row-history-probe PRIVATE lie_row_reader)
+  target_compile_options(test-row-history-probe PRIVATE -UNDEBUG)
+  target_link_options(test-row-history-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close,--wrap=malloc,--wrap=calloc)
+  add_test(NAME core-row-history-capacity COMMAND test-row-history-probe)
+  set_tests_properties(core-row-history-capacity PROPERTIES TIMEOUT 60)
   add_executable(test-qwen-ngram-chunks tests/test_qwen_ngram_chunks.c)
   target_link_libraries(test-qwen-ngram-chunks PRIVATE lie_qwen_ngram)
   target_compile_options(test-qwen-ngram-chunks PRIVATE -UNDEBUG)
@@ -630,7 +654,166 @@ if(BUILD_TESTING)
   target_link_options(test-row-reader PRIVATE -Wl,--wrap=malloc,--wrap=calloc,--wrap=posix_memalign,--wrap=pthread_create,--wrap=pthread_join,--wrap=pread,--wrap=posix_fadvise)
   add_test(NAME core-row-reader-reactive COMMAND test-row-reader)
   set_tests_properties(core-row-reader-reactive PROPERTIES TIMEOUT 30)
+  add_executable(test-row-cache-first tests/test_row_cache_first.c src/row_reader.c)
+  target_include_directories(test-row-cache-first PRIVATE include)
+  target_compile_definitions(test-row-cache-first PRIVATE LIE_ROW_CACHE_FIRST_DIAGNOSTIC=1)
+  target_compile_options(test-row-cache-first PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-cache-first PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-cache-first PRIVATE -Wl,--wrap=pread)
+  add_test(NAME core-row-cache-first-diagnostic COMMAND test-row-cache-first)
+  set_tests_properties(core-row-cache-first-diagnostic PROPERTIES TIMEOUT 30)
+  add_executable(test-row-request-retention
+    tools/qualification/test-row-request-retention.c src/row_reader.c src/row_stage.c)
+  target_include_directories(test-row-request-retention PRIVATE include)
+  target_compile_definitions(test-row-request-retention PRIVATE
+    LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-request-retention PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-request-retention PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-request-retention PRIVATE -Wl,--wrap=pread)
+  foreach(retention_case native bounded limits mixed cancel cached stage stage-cancel interrupted io-error minimum)
+    add_test(NAME core-row-request-retention-${retention_case}
+      COMMAND test-row-request-retention ${retention_case})
+    set_tests_properties(core-row-request-retention-${retention_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  set(LIE_CONTEXT_RETENTION_FIXTURE_SOURCES
+    tools/qualification/test-qwen-context-retention.c src/models/qwen_ngram.c
+    src/models/qwen_row_retention.c src/models/qwen_preparation.c src/row_reader.c src/row_stage.c)
+  set(LIE_CONTEXT_RETENTION_FIXTURE_CASES policy boundaries fallbacks cold reader-used submit legacy unconfigured
+      disabled lower-outside upper-boundary upper-outside multiple-sequences mtp vision width ar
+      unknown-layout lookahead-lower lookahead-upper scope-mismatch restore cancel io-error duplicate-minimum)
+  foreach(retention_profile context-retention context-envelope)
+    set(retention_target test-qwen-${retention_profile})
+    add_executable(${retention_target} ${LIE_CONTEXT_RETENTION_FIXTURE_SOURCES})
+    target_include_directories(${retention_target} PRIVATE include)
+    target_compile_definitions(${retention_target} PRIVATE
+      LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+    target_compile_options(${retention_target} PRIVATE -UNDEBUG)
+    target_link_libraries(${retention_target} PRIVATE lie_weight_decode Threads::Threads)
+    target_link_options(${retention_target} PRIVATE -Wl,--wrap=pread)
+    set(retention_cases ${LIE_CONTEXT_RETENTION_FIXTURE_CASES})
+    if(retention_profile STREQUAL "context-envelope")
+      target_compile_definitions(${retention_target} PRIVATE LIE_QWEN_ROW_RETENTION_CAPACITY128K=1)
+      list(APPEND retention_cases automatic large-capacity)
+    endif()
+    foreach(retention_case IN LISTS retention_cases)
+      add_test(NAME qwen-${retention_profile}-${retention_case}
+        COMMAND ${retention_target} ${retention_case})
+      set_tests_properties(qwen-${retention_profile}-${retention_case} PROPERTIES TIMEOUT 30)
+    endforeach()
+  endforeach()
+  add_executable(test-preparation-snapshot-probe
+    tools/qualification/test-preparation-snapshot-probe.c
+    tools/qualification/preparation-snapshot-probe.c)
+  target_include_directories(test-preparation-snapshot-probe PRIVATE include)
+  target_compile_options(test-preparation-snapshot-probe PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  foreach(snapshot_case normal large unavailable invalid-time untimed error null-output
+      null-core abi short-info closed-stderr)
+    add_test(NAME core-preparation-snapshot-probe-${snapshot_case}
+      COMMAND test-preparation-snapshot-probe ${snapshot_case})
+    set_tests_properties(core-preparation-snapshot-probe-${snapshot_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-phase-admission
+    tools/qualification/test-row-phase-admission.c src/row_reader.c)
+  target_include_directories(test-row-phase-admission PRIVATE include)
+  target_compile_definitions(test-row-phase-admission PRIVATE
+    LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-phase-admission PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-phase-admission PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-phase-admission PRIVATE -Wl,--wrap=pread)
+  foreach(admission_case native phase prefetch concurrent cached-high other-shape
+      duplicates limits cancel short-interrupted io-error)
+    add_test(NAME core-row-phase-admission-${admission_case}
+      COMMAND test-row-phase-admission ${admission_case})
+    set_tests_properties(core-row-phase-admission-${admission_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-phase-admission-probe
+    tools/qualification/test-row-phase-admission-probe.c
+    tools/qualification/row-phase-admission-probe.c src/row_reader.c)
+  target_include_directories(test-row-phase-admission-probe PRIVATE include)
+  target_compile_definitions(test-row-phase-admission-probe PRIVATE
+    LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-phase-admission-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-phase-admission-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-phase-admission-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close)
+  add_test(NAME core-row-phase-admission-probe COMMAND test-row-phase-admission-probe)
+  set_tests_properties(core-row-phase-admission-probe PROPERTIES TIMEOUT 30)
+  # The link-only observer is never part of a production library or client.
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_executable(test-row-residency-probe tools/qualification/test-row-residency-probe.c
+    tools/qualification/row-residency-probe.c src/row_reader.c)
+  target_include_directories(test-row-residency-probe PRIVATE include)
+  target_compile_options(test-row-residency-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-residency-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-residency-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close,--wrap=pread,--wrap=mincore)
+  foreach(residency_case normal known-masks mincore-error overlap forward-errors disabled)
+    add_test(NAME core-row-residency-${residency_case}
+      COMMAND ${Python3_EXECUTABLE} -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools/qualification/test_row_residency.py
+        $<TARGET_FILE:test-row-residency-probe> ${residency_case})
+    set_tests_properties(core-row-residency-${residency_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  foreach(row_advice_policy 0 1)
+    add_executable(test-row-advice-${row_advice_policy}
+      tools/qualification/test-row-advice-probe.c
+      tools/qualification/row-advice-probe.c src/row_reader.c)
+    target_include_directories(test-row-advice-${row_advice_policy} PRIVATE include)
+    target_compile_definitions(test-row-advice-${row_advice_policy} PRIVATE
+      LIE_ROW_RANDOM_ACCESS=${row_advice_policy})
+    target_compile_options(test-row-advice-${row_advice_policy} PRIVATE -UNDEBUG)
+    target_link_libraries(test-row-advice-${row_advice_policy} PRIVATE lie_weight_decode Threads::Threads)
+    target_link_options(test-row-advice-${row_advice_policy} PRIVATE
+      -Wl,--wrap=lie_row_reader_create,--wrap=posix_fadvise)
+    add_test(NAME core-row-advice-${row_advice_policy}
+      COMMAND ${Python3_EXECUTABLE} -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools/qualification/test_row_advice.py
+        $<TARGET_FILE:test-row-advice-${row_advice_policy}> ${row_advice_policy})
+    set_tests_properties(core-row-advice-${row_advice_policy} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-parallelism-probe
+    tools/qualification/test-row-parallelism-probe.c
+    tools/qualification/row-parallelism-probe.c src/row_reader.c)
+  target_include_directories(test-row-parallelism-probe PRIVATE include)
+  target_compile_options(test-row-parallelism-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-parallelism-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-parallelism-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=pread)
+  foreach(row_parallelism 32 64)
+    foreach(row_case normal cancel short)
+      add_test(NAME core-row-parallelism-${row_parallelism}-${row_case}
+        COMMAND test-row-parallelism-probe ${row_parallelism} ${row_case})
+      set_tests_properties(core-row-parallelism-${row_parallelism}-${row_case}
+        PROPERTIES TIMEOUT 30)
+    endforeach()
+  endforeach()
   add_executable(test-row-retirement tests/test_row_retirement.c)
+  add_executable(test-row-service-credits
+    tools/qualification/test-row-service-credits.c src/row_reader.c)
+  target_include_directories(test-row-service-credits PRIVATE include)
+  target_compile_definitions(test-row-service-credits PRIVATE
+    LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-service-credits PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-service-credits PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-service-credits PRIVATE
+    -Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=pread,--wrap=sysconf,--wrap=clock_gettime)
+  foreach(service_case disabled small normal priority global-cap other-shape
+      cancel close-held short error budget limits create-failure join-failure clock-failure ticket-reuse)
+    add_test(NAME core-row-service-credits-${service_case}
+      COMMAND test-row-service-credits ${service_case})
+    set_tests_properties(core-row-service-credits-${service_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-service-credits-probe tools/qualification/test-row-service-credits-probe.c
+    tools/qualification/row-service-credits-probe.c src/row_reader.c)
+  target_include_directories(test-row-service-credits-probe PRIVATE include)
+  target_compile_definitions(test-row-service-credits-probe PRIVATE
+    LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-service-credits-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-service-credits-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-service-credits-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close)
+  add_test(NAME core-row-service-credits-probe COMMAND test-row-service-credits-probe)
+  set_tests_properties(core-row-service-credits-probe PROPERTIES TIMEOUT 30)
   target_link_libraries(test-row-retirement PRIVATE lie_row_reader)
   target_compile_options(test-row-retirement PRIVATE -UNDEBUG)
   target_link_options(test-row-retirement PRIVATE -Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=close,--wrap=pthread_cond_destroy,--wrap=pthread_mutex_destroy,--wrap=lie_row_reader_cancel,--wrap=lie_row_reader_wait)
@@ -655,7 +838,7 @@ include(cmake/release-plan.cmake)
 include(cmake/session-storage.cmake)
 add_library(lie_qwen_matrix STATIC ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES})
 target_include_directories(lie_qwen_matrix PUBLIC include)
-target_link_libraries(lie_qwen_matrix PUBLIC lie_gguf lie_dispatch Threads::Threads lie_release_plan lie_session_storage OpenSSL::Crypto m)
+target_link_libraries(lie_qwen_matrix PUBLIC lie_gguf lie_dispatch Threads::Threads lie_release_plan lie_session_storage lie_memory_live OpenSSL::Crypto m)
 if(BUILD_TESTING)
   add_executable(test-qwen-vision-sidecar tests/test_qwen_vision_sidecar.cpp)
   target_compile_features(test-qwen-vision-sidecar PRIVATE cxx_std_20)
@@ -782,9 +965,15 @@ endif()
 include(cmake/weight-upload.cmake)
 target_include_directories(lie_qwen_chat PUBLIC include)
 target_link_libraries(lie_qwen_chat PUBLIC lie_chat_history lie_sampling lie_tool_arguments lie_prompt lie_vision)
-add_library(lie_reasoning STATIC src/reasoning.c src/reasoning_format.c)
+add_library(lie_reasoning STATIC src/reasoning.c src/reasoning_format.c src/reasoning_effort.c)
 target_include_directories(lie_reasoning PUBLIC include)
 target_link_libraries(lie_reasoning PUBLIC lie_text)
+if(BUILD_TESTING)
+  add_executable(test-reasoning-effort tests/test_reasoning_effort.c)
+  target_link_libraries(test-reasoning-effort PRIVATE lie_reasoning)
+  target_compile_options(test-reasoning-effort PRIVATE -UNDEBUG)
+  add_test(NAME reasoning-effort-presets COMMAND test-reasoning-effort)
+endif()
 if(BUILD_TESTING)
   add_executable(test-weight-upload tests/test_weight_upload.cpp kernels/hip/weight_upload.cpp)
   target_compile_features(test-weight-upload PRIVATE cxx_std_20)
@@ -883,6 +1072,10 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-route PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-route-original-map-and-call-limits COMMAND test-qwen-route)
+  add_executable(test-qwen-route-tail16 tests/test_qwen_route_tail16.c)
+  target_link_libraries(test-qwen-route-tail16 PRIVATE lie_qwen_matrix)
+  target_compile_options(test-qwen-route-tail16 PRIVATE -UNDEBUG)
+  add_test(NAME qwen-route-native-tail16-metadata COMMAND test-qwen-route-tail16)
   add_executable(test-qwen-moe-wide-down tests/test_qwen_moe_wide_down.c)
   target_link_libraries(test-qwen-moe-wide-down PRIVATE lie_qwen_matrix)
   target_compile_options(test-qwen-moe-wide-down PRIVATE -UNDEBUG)
@@ -891,6 +1084,18 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-moe-vector PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-moe-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-moe-vector-original-dispatch COMMAND test-qwen-moe-vector)
+  add_executable(test-qwen-f32-stack-oracle tests/test_qwen_f32_stack_oracle.c)
+  target_compile_features(test-qwen-f32-stack-oracle PRIVATE c_std_17)
+  target_compile_options(test-qwen-f32-stack-oracle PRIVATE -fno-fast-math -ffp-contract=off)
+  target_link_libraries(test-qwen-f32-stack-oracle PRIVATE m)
+  add_test(NAME qwen-f32-stack-numerical-oracle COMMAND test-qwen-f32-stack-oracle)
+  add_executable(test-qwen-f32-stack-client tests/test_qwen_f32_stack_client.c)
+  target_compile_features(test-qwen-f32-stack-client PRIVATE c_std_17)
+  target_include_directories(test-qwen-f32-stack-client PRIVATE include tools/qualification)
+  target_compile_options(test-qwen-f32-stack-client PRIVATE -fno-fast-math -ffp-contract=off -ffunction-sections -fdata-sections)
+  target_link_options(test-qwen-f32-stack-client PRIVATE -Wl,--gc-sections)
+  target_link_libraries(test-qwen-f32-stack-client PRIVATE m)
+  add_test(NAME qwen-f32-stack-client-input-output COMMAND test-qwen-f32-stack-client)
   add_executable(test-qwen-expert-host-route tests/test_qwen_expert_host_route.cpp)
   target_compile_features(test-qwen-expert-host-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-expert-host-route PRIVATE lie_qwen_matrix)
@@ -909,6 +1114,23 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-routed-plan PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-routed-plan PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-routed-original-launches COMMAND test-qwen-routed-plan)
+  add_executable(test-qwen-iq2-commit tests/test_qwen_iq2_commit.c)
+  target_link_libraries(test-qwen-iq2-commit PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-iq2-commit-shared-policy COMMAND test-qwen-iq2-commit)
+  add_executable(test-qwen-hc-moe-register-even tests/test_qwen_hc_moe_register_even.c)
+  target_include_directories(test-qwen-hc-moe-register-even PRIVATE include)
+  add_test(NAME qwen-hc-moe-register-even-shape COMMAND test-qwen-hc-moe-register-even)
+  add_executable(test-qwen-iq2-narrow-commit tests/test_qwen_iq2_narrow_commit.c)
+  target_link_libraries(test-qwen-iq2-narrow-commit PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-iq2-narrow-commit-shared-policy COMMAND test-qwen-iq2-narrow-commit)
+  add_executable(test-qwen-iq2-paired-wave tests/test_qwen_iq2_paired_wave.c)
+  target_link_libraries(test-qwen-iq2-paired-wave PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-iq2-paired-wave-shared-policy COMMAND test-qwen-iq2-paired-wave)
+  add_executable(test-qwen-q2-pair-load tests/test_qwen_q2_pair_load.c)
+  target_link_libraries(test-qwen-q2-pair-load PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-q2-pair-load-host-gate COMMAND test-qwen-q2-pair-load)
+  add_executable(test-qwen-q2-half-fragment tests/test_qwen_q2_half_fragment.c)
+  add_test(NAME qwen-q2-half-fragment-coordinate-proof COMMAND test-qwen-q2-half-fragment)
   add_executable(test-qwen-recurrent-plan tests/test_qwen_recurrent_plan.cpp)
   target_compile_features(test-qwen-recurrent-plan PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-recurrent-plan PRIVATE lie_qwen_matrix)
@@ -935,6 +1157,25 @@ if(BUILD_TESTING)
   add_executable(test-qwen-hc tests/test_qwen_hc.c)
   target_link_libraries(test-qwen-hc PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-hc-launch-and-state-contract COMMAND test-qwen-hc)
+  add_executable(test-qwen-hc-q8-norm-view tools/qualification/test-hc-q8-norm-view-binding.c)
+  target_link_libraries(test-qwen-hc-q8-norm-view PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-hc-q8-normalized-view-lifetime COMMAND test-qwen-hc-q8-norm-view)
+  foreach(hqv_language IN ITEMS c cpp)
+    if(hqv_language STREQUAL "c")
+      set(hqv_source tests/test_qwen_hqv_clear.c)
+    else()
+      set(hqv_source tests/test_qwen_hqv_cpp.cpp)
+    endif()
+    add_executable(test-qwen-hqv-clear-${hqv_language} ${hqv_source})
+    target_include_directories(test-qwen-hqv-clear-${hqv_language} PRIVATE include)
+    target_compile_options(test-qwen-hqv-clear-${hqv_language} PRIVATE -UNDEBUG)
+    if(hqv_language STREQUAL "cpp")
+      target_compile_features(test-qwen-hqv-clear-${hqv_language} PRIVATE cxx_std_20)
+      set_target_properties(test-qwen-hqv-clear-${hqv_language} PROPERTIES
+        CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+    endif()
+    add_test(NAME qwen-hqv-clear-${hqv_language}-contract COMMAND test-qwen-hqv-clear-${hqv_language})
+  endforeach()
   add_executable(test-qwen-hc-projection-route tests/test_qwen_hc_projection_route.cpp)
   target_compile_features(test-qwen-hc-projection-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-hc-projection-route PRIVATE lie_qwen_matrix)
@@ -946,12 +1187,99 @@ if(BUILD_TESTING)
   add_executable(test-qwen-vector tests/test_qwen_vector.c)
   target_link_libraries(test-qwen-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-vector-policy COMMAND test-qwen-vector)
+  add_executable(test-qwen-q8-cu-automatic tests/test_qwen_q8_cu_automatic.c
+    src/models/qwen_q8_cu_submit.c)
+  target_compile_definitions(test-qwen-q8-cu-automatic PRIVATE LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1)
+  target_compile_options(test-qwen-q8-cu-automatic PRIVATE -UNDEBUG)
+  target_include_directories(test-qwen-q8-cu-automatic PRIVATE tools/qualification)
+  target_link_libraries(test-qwen-q8-cu-automatic PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q8-cu-automatic COMMAND test-qwen-q8-cu-automatic)
+  add_test(NAME qwen-q8-cu-sticky-residency COMMAND test-qwen-q8-cu-automatic failed-residency)
+  foreach(q8_delivery IN ITEMS off native hint)
+    add_executable(test-qwen-q8-cu-policy-${q8_delivery}
+      tests/test_qwen_q8_cu_policy.c src/models/qwen_q8_cu_policy.c)
+    target_compile_options(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE -UNDEBUG)
+    target_include_directories(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE include)
+    if(q8_delivery STREQUAL "hint")
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_QWEN_Q8_CU_MODE_ENABLED=1 LIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT)
+    elseif(q8_delivery STREQUAL "native")
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_QWEN_Q8_CU_MODE_ENABLED=1
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_CU_MODE)
+    else()
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_VEC)
+    endif()
+    add_test(NAME qwen-q8-linked-policy-${q8_delivery} COMMAND test-qwen-q8-cu-policy-${q8_delivery})
+  endforeach()
+  add_executable(test-qwen-q8-weight-hint-plan tests/test_qwen_q8_weight_hint_plan.c)
+  target_compile_options(test-qwen-q8-weight-hint-plan PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen-q8-weight-hint-plan PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-q8-weight-hint-plan COMMAND test-qwen-q8-weight-hint-plan)
+  add_executable(test-qwen-q8-generic-cu-context tests/test_qwen_q8_generic_cu_context.c
+    src/models/qwen_q8_generic_cu_submit.c)
+  target_compile_options(test-qwen-q8-generic-cu-context PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen-q8-generic-cu-context PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q8-generic-cu-owned-context COMMAND test-qwen-q8-generic-cu-context)
+  add_test(NAME qwen-q8-generic-cu-sticky-residency
+    COMMAND test-qwen-q8-generic-cu-context failed-residency)
+  add_test(NAME qwen-q8-cu-automatic-policy COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_cu_default.cmake)
+  add_executable(test-qwen-q8-fixed6144 tests/test_qwen_q8_fixed6144.cpp)
+  target_compile_features(test-qwen-q8-fixed6144 PRIVATE cxx_std_20)
+  target_compile_definitions(test-qwen-q8-fixed6144 PRIVATE LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC=1)
+  target_link_libraries(test-qwen-q8-fixed6144 PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-q8-fixed6144-private-binding COMMAND test-qwen-q8-fixed6144)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+    add_test(NAME qwen-q8-fixed6144-recipe-native COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DNATIVE_SIGNATURE=ON
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_fixed6144_recipe.cmake)
+  endif()
+  add_test(NAME qwen-q8-fixed6144-guard-refusals COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_fixed6144_guards.cmake)
   add_executable(test-qwen-q8-planar tests/test_qwen_q8_planar.c)
   target_link_libraries(test-qwen-q8-planar PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-planar-contract COMMAND test-qwen-q8-planar)
   add_executable(test-qwen-q8-planar-owner tests/test_qwen_q8_planar_owner.c)
   target_link_libraries(test-qwen-q8-planar-owner PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-planar-owner-contract COMMAND test-qwen-q8-planar-owner)
+  add_executable(test-qwen-hc-up-panel-model tests/test_qwen_hc_up_panel_model.c)
+  target_link_libraries(test-qwen-hc-up-panel-model PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-hc-up-panel-model-host-contract COMMAND test-qwen-hc-up-panel-model)
+  add_executable(test-qwen-hc-up-panel-adapter tests/test_qwen_hc_up_panel_adapter.cpp)
+  target_compile_features(test-qwen-hc-up-panel-adapter PRIVATE cxx_std_20)
+  target_include_directories(test-qwen-hc-up-panel-adapter PRIVATE
+    adapters tools/qualification kernels/hip/qwen_flash)
+  target_link_libraries(test-qwen-hc-up-panel-adapter PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-hc-up-panel-adapter-host-contract COMMAND test-qwen-hc-up-panel-adapter)
+  add_executable(test-qwen-hc-up-panel-automatic tests/test_qwen_hc_up_panel_adapter.cpp)
+  target_compile_features(test-qwen-hc-up-panel-automatic PRIVATE cxx_std_20)
+  target_include_directories(test-qwen-hc-up-panel-automatic PRIVATE
+    adapters tools/qualification kernels/hip/qwen_flash)
+  target_compile_definitions(test-qwen-hc-up-panel-automatic PRIVATE
+    LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=1)
+  target_link_libraries(test-qwen-hc-up-panel-automatic PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-hc-up-panel-automatic-host-contract COMMAND test-qwen-hc-up-panel-automatic)
+  add_test(NAME qwen-hc-up-panel-delivery-build-policy COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_up_panel_delivery_policy.cmake)
+  lie_python_test(qwen-hc-up-panel-owning-build-binding
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_hc_up_panel_build_binding.py"
+    "${CMAKE_CURRENT_BINARY_DIR}/hc-up-panel-binding")
+  add_executable(test-qwen-q2-panel-owner tests/test_qwen_q2_panel_owner.c)
+  target_link_libraries(test-qwen-q2-panel-owner PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q2-panel-owner-contract COMMAND test-qwen-q2-panel-owner)
+  add_test(NAME qwen-q2-panel-owner-build-contract COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q2_panel_owner_build_contract.cmake)
+  add_executable(test-qwen-q2-panel-model tests/test_qwen_q2_panel_model.cpp)
+  target_compile_features(test-qwen-q2-panel-model PRIVATE cxx_std_20)
+  target_link_libraries(test-qwen-q2-panel-model PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q2-panel-model-host-contract COMMAND test-qwen-q2-panel-model)
   add_executable(test-qwen-ssm-operand tests/test_qwen_ssm_operand.c)
   target_link_libraries(test-qwen-ssm-operand PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-ssm-operand-contract COMMAND test-qwen-ssm-operand)
@@ -959,6 +1287,10 @@ if(BUILD_TESTING)
   target_link_libraries(test-matrix-runtime PRIVATE lie_qwen_matrix Threads::Threads)
   add_test(NAME matrix-runtime-cache-and-lifetime COMMAND test-matrix-runtime)
   set_tests_properties(matrix-runtime-cache-and-lifetime PROPERTIES TIMEOUT 20)
+  add_executable(test-qwen-f32-projection tests/test_qwen_f32_projection.c)
+  target_include_directories(test-qwen-f32-projection PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+  add_test(NAME qwen-f32-projection-borrowed-span-contract COMMAND test-qwen-f32-projection)
+  set_tests_properties(qwen-f32-projection-borrowed-span-contract PROPERTIES TIMEOUT 20)
   add_executable(test-qwen-f16-projection tests/test_qwen_f16_projection.c tests/test_qwen_device_rope.cpp)
   target_compile_features(test-qwen-f16-projection PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-f16-projection PRIVATE lie_qwen_matrix)
@@ -1078,19 +1410,53 @@ if(BUILD_TESTING)
     set_tests_properties(core-prompt-real-tokenizer-fixture PROPERTIES TIMEOUT 30)
   endif()
 endif()
-add_library(lie_core STATIC src/worker.c src/core_owner_wait.c src/core_owner_schedule.c src/core_observation.c src/core_event_client.c src/core_owner_step.c src/core_owner_cache.c src/core_model_admission.c src/core_kernel_plan.c src/core_control.c src/core_cache.c src/core_checkpoint.c src/core_retire.c src/core_retirement.c src/core_decode.c src/core_decode_dispatch.c src/core_decode_validate.c src/core_decode_publish.c src/core_preparation.c src/core_prefill_execute.c src/core_admission.c src/core_resident.c src/live_session.c src/core_sequence_configure.c src/core_prompt.c src/core_steering.c src/core_submit.c src/core_config.c src/core_clock.c src/work_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/generation.c src/records.c src/choices.c
-  src/output_json.c src/output_schema.c src/models/qwen_output.c src/prefix_cache.c)
+add_library(lie_core STATIC src/worker.c src/core_owner_wait.c src/core_owner_schedule.c src/core_observation.c src/core_event_client.c src/core_owner_step.c src/core_owner_cache.c src/core_model_admission.c src/core_kernel_plan.c src/core_control.c src/core_cache.c src/core_checkpoint.c src/core_retire.c src/core_retirement.c src/core_decode.c src/core_decode_dispatch.c src/core_sampling_observer.c src/core_decode_validate.c src/reasoning_draft.c src/core_decode_publish.c src/core_preparation.c src/core_prefill_execute.c src/core_admission.c src/core_resident.c src/live_session.c src/core_sequence_configure.c src/core_prompt.c src/core_steering.c src/core_submit.c src/core_config.c src/core_clock.c src/work_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/generation.c src/records.c src/choices.c
+  src/output_json.c src/output_schema.c src/models/qwen_output.c src/prefix_cache.c src/core_cache_memory.c)
 target_include_directories(lie_core PUBLIC include)
 target_compile_definitions(lie_core PUBLIC LIE_DS4_CACHE_POLICY=$<BOOL:${LIE_DS4_CACHE_POLICY}>)
 target_compile_definitions(lie_core PRIVATE LIE_MTP_CREDIT_WINDOW_CANDIDATE=$<BOOL:${LIE_MTP_CREDIT_WINDOW_CANDIDATE}>)
 target_link_libraries(lie_core PUBLIC lie_text lie_tool_arguments lie_chat_history lie_dispatch lie_rope lie_sampling lie_steering_state lie_weight_decode lie_vision lie_store lie_state lie_inference lie_flow lie_scheduler lie_row_reader lie_reasoning Threads::Threads m)
-target_link_libraries(lie_core PUBLIC lie_memory_live lie_prompt_policy)
+target_link_libraries(lie_core PUBLIC lie_memory_live lie_memory_live_linux lie_prompt_policy)
+add_library(lie_sampling_trace STATIC src/sampling_trace.c)
+target_include_directories(lie_sampling_trace PUBLIC include)
+target_link_libraries(lie_sampling_trace PUBLIC Threads::Threads)
+add_library(lie_sampling_initial_anchors STATIC src/sampling_initial_anchors.c)
+target_include_directories(lie_sampling_initial_anchors PUBLIC include)
+target_link_libraries(lie_sampling_initial_anchors PUBLIC Threads::Threads)
 if(BUILD_TESTING)
+  add_executable(test-sampling-initial-anchors tests/test_sampling_initial_anchors.c)
+  target_link_libraries(test-sampling-initial-anchors PRIVATE lie_sampling_initial_anchors lie_sampling_trace)
+  target_compile_options(test-sampling-initial-anchors PRIVATE -UNDEBUG)
+  target_link_options(test-sampling-initial-anchors PRIVATE -Wl,--wrap=write,--wrap=fsync,--wrap=close)
+  add_executable(test-sampling-trace tests/test_sampling_trace.c)
+  target_link_libraries(test-sampling-trace PRIVATE lie_sampling_trace)
+  target_compile_options(test-sampling-trace PRIVATE -UNDEBUG)
+  target_link_options(test-sampling-trace PRIVATE -Wl,--wrap=write,--wrap=fsync,--wrap=close)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME sampling-initial-target-anchors-contract COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sampling_initial_anchors.py"
+    $<TARGET_FILE:test-sampling-initial-anchors> "${CMAKE_CURRENT_BINARY_DIR}/initial-anchor-contract-output")
+  set_tests_properties(sampling-initial-target-anchors-contract PROPERTIES TIMEOUT 120)
+  add_test(NAME sampling-trace-private-wire-contract COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sampling_trace.py" $<TARGET_FILE:test-sampling-trace>)
+  set_tests_properties(sampling-trace-private-wire-contract PROPERTIES TIMEOUT 60)
+  add_executable(test-core-sampling-observer tests/test_core_sampling_observer.c)
+  target_include_directories(test-core-sampling-observer PRIVATE src)
+  target_link_libraries(test-core-sampling-observer PRIVATE lie_core)
+  target_compile_options(test-core-sampling-observer PRIVATE -UNDEBUG)
+  add_test(NAME core-passive-sampling-observation COMMAND test-core-sampling-observer)
+  set_tests_properties(core-passive-sampling-observation PROPERTIES TIMEOUT 30)
   add_executable(test-core-preparation-owner tests/test_core_preparation_owner.c tests/preparation_executor.c)
   target_link_libraries(test-core-preparation-owner PRIVATE lie_core)
   target_compile_options(test-core-preparation-owner PRIVATE -UNDEBUG)
   add_test(NAME core-preparation-owner-retirement COMMAND test-core-preparation-owner)
   set_tests_properties(core-preparation-owner-retirement PROPERTIES TIMEOUT 30)
+  add_executable(test-cache-ram tests/test_cache_ram.c src/core_cache_memory.c)
+  target_include_directories(test-cache-ram PRIVATE src)
+  target_link_libraries(test-cache-ram PRIVATE lie_retention lie_memory_live_linux)
+  target_compile_options(test-cache-ram PRIVATE -UNDEBUG)
+  target_link_options(test-cache-ram PRIVATE -Wl,--wrap=fopen -Wl,--wrap=lie_memory_live_read_host)
+  add_test(NAME cache-ram-auto-admission COMMAND test-cache-ram)
   add_executable(test-core-config tests/test_core_config.c)
   target_link_libraries(test-core-config PRIVATE lie_core)
   target_compile_options(test-core-config PRIVATE -UNDEBUG)
@@ -1099,6 +1465,14 @@ if(BUILD_TESTING)
   add_executable(test-token-loop tests/test_token_loop.c src/token_loop.c)
   target_include_directories(test-token-loop PRIVATE include)
   add_test(NAME token-loop-exact-periods COMMAND test-token-loop)
+  if(TARGET lie_qwen_tokenizer AND NOT LIE_CORE_ONLY)
+    add_executable(replay-reasoning-draft EXCLUDE_FROM_ALL tools/qualification/replay_reasoning_draft.c)
+    target_link_libraries(replay-reasoning-draft PRIVATE lie_core lie_qwen_tokenizer PkgConfig::JSON)
+  endif()
+  add_executable(test-reasoning-draft tests/test_reasoning_draft.c)
+  target_link_libraries(test-reasoning-draft PRIVATE lie_core)
+  target_compile_options(test-reasoning-draft PRIVATE -UNDEBUG)
+  add_test(NAME reasoning-draft-boundary COMMAND test-reasoning-draft)
   add_executable(test-core-token-loop tests/test_core_token_loop.c tests/fake_executor.c)
   target_link_libraries(test-core-token-loop PRIVATE lie_core)
   add_test(NAME core-token-loop-lifecycle COMMAND test-core-token-loop)
@@ -1774,6 +2148,136 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_next_norm_recipe.cmake)
   set_tests_properties(qwen-hc-next-norm-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-hc-moe-next-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_moe_next_recipe.cmake)
+  add_test(NAME qwen-hc-mix-parallel-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_mix_parallel_recipe.cmake)
+  add_test(NAME qwen-hc-q8-norm-view-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_q8_norm_view_recipe.cmake)
+  add_test(NAME qwen-hc-q8-register-even-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_q8_register_even_recipe.cmake)
+  set_tests_properties(qwen-hc-q8-register-even-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-indexer-pair-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_indexer_pair_recipe.cmake)
+  add_test(NAME qwen-indexer-word-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_indexer_word_recipe.cmake)
+  set_tests_properties(qwen-indexer-word-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-iq2-commit-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_commit_recipe.cmake)
+  add_test(NAME qwen-iq2-global32-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_weight_global32_recipe.cmake)
+  set_tests_properties(qwen-iq2-global32-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-iq2-global32-delivery-policy COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_global32_delivery_policy.cmake)
+  set_tests_properties(qwen-iq2-global32-delivery-policy PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
+  set_tests_properties(qwen-iq2-commit-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-hc-register-even-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_moe_register_even_recipe.cmake)
+  set_tests_properties(qwen-hc-register-even-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-iq2-narrow-commit-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_narrow_commit_recipe.cmake)
+  add_test(NAME qwen-iq2-paired-wave-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_paired_wave_recipe.cmake)
+  set_tests_properties(qwen-iq2-paired-wave-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  set_tests_properties(qwen-iq2-narrow-commit-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  set_tests_properties(qwen-indexer-pair-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  set_tests_properties(qwen-hc-q8-norm-view-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  set_tests_properties(qwen-hc-moe-next-source-contract qwen-hc-mix-parallel-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-hc-down-chain-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_down_chain_recipe.cmake)
+  set_tests_properties(qwen-hc-down-chain-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_executable(test-qwen-attention-fixed-surface tests/test_qwen_attention_fixed_surface.c)
+  target_link_libraries(test-qwen-attention-fixed-surface PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-attention-fixed-surface-policy COMMAND test-qwen-attention-fixed-surface)
+  add_test(NAME qwen-attention-fixed-surface-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_fixed_surface_recipe.cmake)
+  set_tests_properties(qwen-attention-fixed-surface-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-attention-fixed-surface-build-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/attention-fixed-build-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_fixed_surface_build_contract.cmake)
+  set_tests_properties(qwen-attention-fixed-surface-build-contract PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-hc-fixed-surface-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_recipe.cmake)
+  set_tests_properties(qwen-hc-fixed-surface-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-hc-fixed-surface-selection-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/hc-fixed-selection
+    -DCXX=${CMAKE_CXX_COMPILER}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_selection.cmake)
+  set_tests_properties(qwen-hc-fixed-surface-selection-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference;sanitizer")
+  add_test(NAME qwen-hc-fixed-surface-build-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/hc-fixed-build-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_build_contract.cmake)
+  set_tests_properties(qwen-hc-fixed-surface-build-contract PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-q8-k-cooperative-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+  set_tests_properties(qwen-q8-k-cooperative-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-q8-k-cooperative-native-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DQ8_NATIVE_SIGNATURE=ON
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+  set_tests_properties(qwen-q8-k-cooperative-native-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  foreach(signature IN ITEMS replay grouped)
+    string(TOUPPER "${signature}" signature_option)
+    add_test(NAME qwen-q8-k-cooperative-${signature}-source-contract COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DQ8_${signature_option}_SIGNATURE=ON
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+    set_tests_properties(qwen-q8-k-cooperative-${signature}-source-contract PROPERTIES TIMEOUT 180
+      LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  endforeach()
+  foreach(q2_entry IN ITEMS live_act fixed_surface)
+    add_test(NAME qwen-q2-${q2_entry}-source-contract COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q2_${q2_entry}_recipe.cmake)
+    set_tests_properties(qwen-q2-${q2_entry}-source-contract PROPERTIES TIMEOUT 180
+      LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  endforeach()
+  add_test(NAME qwen-attention-tagged-model-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_tagged_model_recipe.cmake)
+  set_tests_properties(qwen-attention-tagged-model-source-contract PROPERTIES TIMEOUT 240
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-attention-tagged-automatic-policy COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_tagged_default.cmake)
+  set_tests_properties(qwen-attention-tagged-automatic-policy PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-attention-wave-model-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_wave_model_recipe.cmake)
+  set_tests_properties(qwen-attention-wave-model-source-contract PROPERTIES TIMEOUT 240
+    LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-gdn-host-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_gdn_host_recipe.cmake)
   set_tests_properties(qwen-gdn-host-source-contract PROPERTIES TIMEOUT 180
@@ -3756,6 +4260,20 @@ if(BUILD_TESTING)
   target_link_libraries(test-core-scheduler PRIVATE lie_core)
   add_test(NAME core-scheduler-mixed-arrival COMMAND test-core-scheduler)
   set_tests_properties(core-scheduler-mixed-arrival PROPERTIES TIMEOUT 20)
+  add_executable(test-prompt-budget tests/test_prompt_budget.c tests/fake_executor.c)
+  target_link_libraries(test-prompt-budget PRIVATE lie_core)
+  add_test(NAME core-prompt-budget-observation COMMAND test-prompt-budget)
+  set_tests_properties(core-prompt-budget-observation PROPERTIES TIMEOUT 20)
+  if(NOT LIE_CORE_ONLY)
+    add_executable(test-http-prompt-budget tests/test_http_prompt_budget.c src/http/prompt_budget_wire.c)
+    target_include_directories(test-http-prompt-budget PRIVATE include src/http)
+    target_link_libraries(test-http-prompt-budget PRIVATE PkgConfig::JSON)
+    add_test(NAME http-prompt-budget-numeric-projection COMMAND test-http-prompt-budget)
+    add_executable(test-http-token-loop tests/test_http_token_loop.c src/http/token_loop_wire.c src/token_loop.c)
+    target_include_directories(test-http-token-loop PRIVATE include src/http)
+    target_link_libraries(test-http-token-loop PRIVATE PkgConfig::JSON)
+    add_test(NAME http-token-loop-lifetime-projection COMMAND test-http-token-loop)
+  endif()
   add_executable(test-core-prefill tests/test_core_prefill.c tests/fake_executor.c)
   target_link_libraries(test-core-prefill PRIVATE lie_core)
   add_test(NAME core-prefill-runtime COMMAND test-core-prefill)
@@ -3767,6 +4285,7 @@ if(BUILD_TESTING)
   set_tests_properties(core-prefill-kvc-runtime PROPERTIES TIMEOUT 20)
   add_executable(test-prefix-cache tests/test_prefix_cache.c tests/fake_executor.c)
   target_link_libraries(test-prefix-cache PRIVATE lie_core)
+  target_link_options(test-prefix-cache PRIVATE -Wl,--wrap=lie_cache_ram_host_room -Wl,--wrap=lie_backend_prefix_state_supported)
   add_test(NAME core-prefix-cache COMMAND test-prefix-cache)
   set_tests_properties(core-prefix-cache PROPERTIES TIMEOUT 30)
   add_executable(test-state tests/test_state.c tests/fake_executor.c)
@@ -3789,6 +4308,8 @@ add_compile_definitions(LIE_BUILD_ID="${LIE_BUILD_ID}")
 configure_file(tools/bench-report.py synapse-lie-bench-report.py COPYONLY)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME qwen-original-f32-stack-input-files-cpu COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test-qwen-f32-stack-inputs.py)
+  set_tests_properties(qwen-original-f32-stack-input-files-cpu PROPERTIES TIMEOUT 30)
   add_test(NAME cuda-bench-report-cpu COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_cuda_bench_report.py)
   lie_python_test(quantization-recipes-cpu ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_quantization_recipes.py)
   add_test(NAME memory-gate-original-cpu COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tools/check-memory-gate-original.py --binary $<TARGET_FILE:test-memory-gate> --source-root ${CMAKE_CURRENT_SOURCE_DIR})
@@ -3840,7 +4361,7 @@ add_library(lie_model_config STATIC
   src/config/cli.c
   src/config/cli_options.c)
 target_include_directories(lie_model_config PUBLIC include)
-target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML PkgConfig::JSON lie_retention lie_rope)
+target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML PkgConfig::JSON lie_retention lie_rope PRIVATE lie_reasoning)
 if(BUILD_TESTING)
   add_executable(test-model-config tests/test_model_config.c)
   target_compile_options(test-model-config PRIVATE -UNDEBUG)
@@ -3861,7 +4382,7 @@ if(BUILD_TESTING)
 endif()
 add_library(lie_runtime STATIC src/responses.c src/chat.c src/chat_tools.c src/tools.c src/worker_http.c src/wire.c src/wire_options.c src/wire_history.c)
 target_include_directories(lie_runtime PUBLIC include)
-target_link_libraries(lie_runtime PUBLIC lie_core PkgConfig::JSON Threads::Threads m)
+target_link_libraries(lie_runtime PUBLIC lie_core lie_sampling_trace lie_sampling_initial_anchors PkgConfig::JSON Threads::Threads m)
 find_package(PNG REQUIRED)
 add_library(lie_bench_native STATIC tools/native/common.c tools/native/http_transport.c
   tools/native/gufo_workload.c tools/native/prompt_catalog.c tools/native/http_curve.c
@@ -3912,6 +4433,8 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/actuator.c
   src/http/telemetry.c
   src/http/telemetry_detail.c
+  src/http/token_loop_wire.c
+  src/http/prompt_budget_wire.c
   src/http/telemetry_registration.c
   src/http/telemetry_bridge.c
   src/http/url.c)
@@ -3996,6 +4519,8 @@ if(LIE_GUFO_RUNTIME)
   add_executable(lie-sampling-capture tools/sampling-capture.c)
   target_include_directories(lie-sampling-capture PRIVATE include)
   target_link_libraries(lie-sampling-capture PRIVATE lie_gufo lie_core PkgConfig::JSON OpenSSL::Crypto m)
+  add_executable(lie-mtp-frontier-capture tools/qualification/mtp-frontier-capture.c)
+  target_link_libraries(lie-mtp-frontier-capture PRIVATE lie_gufo lie_core PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(lie-steering-build tools/steering-build.c)
   target_link_libraries(lie-steering-build PRIVATE lie_gufo lie_steering lie_rope PkgConfig::JSON OpenSSL::Crypto m)
   if(LIE_GUFO_STATE_ACCESS)
@@ -4233,6 +4758,7 @@ if(BUILD_TESTING)
   endif()
   add_executable(test-chat tests/test_chat.c src/executor_unavailable.c)
   target_link_libraries(test-chat PRIVATE lie_runtime)
+  target_compile_options(test-chat PRIVATE -UNDEBUG)
   add_test(NAME chat-parser-wire COMMAND test-chat)
   add_executable(test-tools tests/test_tools.c src/executor_unavailable.c)
   target_link_libraries(test-tools PRIVATE lie_runtime)
@@ -4299,6 +4825,15 @@ if(BUILD_TESTING)
       -Wl,--wrap=uv_timer_start
       -Wl,--wrap=uv_tcp_bind)
   endif()
+  add_executable(test-sampling-trace-http-server ${LIE_SERVER_HTTP_SOURCES}
+    tests/sampling_trace_executor.c tests/server_poll_fault.c tests/sampling_initial_anchor_fault.c)
+  target_link_options(test-sampling-trace-http-server PRIVATE -Wl,--wrap=uv_poll_start,--wrap=fsync,--wrap=close)
+  target_link_libraries(test-sampling-trace-http-server PRIVATE lie_metrics lie_runtime lie_uv
+    lie_model_config lie_kernel_plan_json PkgConfig::HTTP lie_mdns_publication)
+  add_test(NAME sampling-trace-core-http-lifetime COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sampling_trace_http.py"
+    $<TARGET_FILE:test-sampling-trace-http-server> "${CMAKE_CURRENT_BINARY_DIR}/sampling-trace-http-output")
+  set_tests_properties(sampling-trace-core-http-lifetime PROPERTIES TIMEOUT 60)
   add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
     tests/fake_executor.c src/http/connection_transport.c
     src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)
@@ -4307,6 +4842,11 @@ if(BUILD_TESTING)
   target_link_libraries(test-http-write-lifetime PRIVATE lie_runtime lie_metrics lie_uv PkgConfig::HTTP)
   add_test(NAME http-write-lifetime COMMAND test-http-write-lifetime)
   set_tests_properties(http-write-lifetime PROPERTIES TIMEOUT 30)
+  add_executable(test-http-errors tests/test_http_errors.c src/http/response.c)
+  target_compile_options(test-http-errors PRIVATE -UNDEBUG)
+  target_link_libraries(test-http-errors PRIVATE lie_runtime PkgConfig::JSON)
+  add_test(NAME http-error-classification COMMAND test-http-errors)
+  set_tests_properties(http-error-classification PROPERTIES TIMEOUT 10)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
     if(LIE_MDNS)
@@ -4323,6 +4863,9 @@ if(BUILD_TESTING)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_routes.py $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)
+    add_test(NAME http-receipt-deadlines COMMAND ${Python3_EXECUTABLE} -B
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_timeouts.py $<TARGET_FILE:test-synthetic-server>)
+    set_tests_properties(http-receipt-deadlines PROPERTIES TIMEOUT 35)
     add_test(NAME model-config-frontend-parity COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_model_config_frontends.py
       $<TARGET_FILE:test-steered-lie-bench> $<TARGET_FILE:test-synthetic-server>)
@@ -4483,8 +5026,11 @@ if(BUILD_TESTING)
   add_executable(test-openai-http tests/test_openai_http.c)
   target_link_libraries(test-openai-http PRIVATE lie_bench_native lie_runtime)
   add_test(NAME openai-generation-state-http COMMAND test-openai-http $<TARGET_FILE:test-synthetic-server>)
+  add_test(NAME openai-sampling-defaults-http COMMAND test-openai-http $<TARGET_FILE:test-synthetic-server> sampling-defaults)
+  set_tests_properties(openai-sampling-defaults-http PROPERTIES TIMEOUT 30)
   add_test(NAME token-loop-stop-http COMMAND test-openai-http $<TARGET_FILE:test-synthetic-server> loop-stop)
-  set_tests_properties(token-loop-stop-http PROPERTIES TIMEOUT 30)
+  add_test(NAME token-loop-close-reasoning-http COMMAND test-openai-http $<TARGET_FILE:test-synthetic-server> loop-close)
+  set_tests_properties(token-loop-stop-http token-loop-close-reasoning-http PROPERTIES TIMEOUT 30)
   set_tests_properties(openai-generation-state-http PROPERTIES TIMEOUT 45)
   if(LIE_MTP)
     add_test(NAME openai-generation-state-mtp-http COMMAND test-openai-http $<TARGET_FILE:test-synthetic-server> mtp13)

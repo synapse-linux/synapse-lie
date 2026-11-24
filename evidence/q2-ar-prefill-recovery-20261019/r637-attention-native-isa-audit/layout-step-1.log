@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/attention_k_layout.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-k-wave-layout.c.o
+[ 50%] Building C object CMakeFiles/attention_k_layout_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-k-wave-layout.c.o
+[ 75%] Linking C executable attention_k_layout
+[ 75%] Built target attention_k_layout
+[100%] Linking C executable attention_k_layout_sanitized
+[100%] Built target attention_k_layout_sanitized

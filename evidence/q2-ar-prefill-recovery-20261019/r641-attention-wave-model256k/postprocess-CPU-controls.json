@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "postprocessing_only": true,
+  "actual_postprocessor_sha256": "c5b74927aad1d139ee013c2e80065547c1833e25fed6755e1be544d2908f5e72",
+  "reference_frozen_review_sha256": "09c9aae5d5576a485e9023d0d8a5afbc47b59068e333c416ed8c6364560db21b",
+  "actual_historical_samples_checked": 768,
+  "scope": "Exact metric arithmetic/CSV; excludes startup and GPU-module policy gates,which remain unchanged and independently required",
+  "matched_cells_checked": 128,
+  "all_CSV_rows_recomputed_from_saved_raw_points": true,
+  "CSV_LF_line_count": 769,
+  "negative_controls": [
+    "missing-frontier",
+    "duplicate-frontier",
+    "zero-time",
+    "negative-time",
+    "boolean-time",
+    "float-time",
+    "nonfinite-time"
+  ],
+  "historical_timings_reused_as_current_results": false,
+  "new_R641_performance_result": false
+}

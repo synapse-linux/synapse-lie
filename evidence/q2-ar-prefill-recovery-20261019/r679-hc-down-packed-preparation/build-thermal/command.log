@@ -1,0 +1,7 @@
+configure 0
+build 0
+CTest 0
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/prepare.py", line 35, in <module>
+    obj = next(B.glob('CMakeFiles/hc_down_packed.dir/**/*.hip.o'))
+StopIteration

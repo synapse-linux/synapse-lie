@@ -1,0 +1,6 @@
+[1/6] Building C object CMakeFiles/hc-up-panel-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-entry.c.o
+[2/6] Building C object CMakeFiles/hc-up-panel-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-up-panel-entry.c.o
+[3/6] Building C object CMakeFiles/hc-up-panel-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-entry.c.o
+[4/6] Linking C executable hc-up-panel-entry-normal
+[5/6] Building C object CMakeFiles/hc-up-panel-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-up-panel-entry.c.o
+[6/6] Linking C executable hc-up-panel-entry-sanitized

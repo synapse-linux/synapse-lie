@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.hc-register-even-normal8k-plan.v1",
+  "state": "closed-verified",
+  "run": "lie-q2-hc-register-even-normal8k-20261025-r335",
+  "plan_sha256": "3f24ce06d2bdec54111f6827c9034d3e301ccc0bd7b5976258ca5b51a2ad2284",
+  "source_commit": "103450d62d5677a113cafb1507e96cd343907ffa",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r335-hc-register-even-normal8k",
+  "cases": [
+    "profile-control-ar",
+    "profile-candidate-ar",
+    "control-warmup",
+    "candidate-warmup",
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "normal_HC_default": true,
+  "HC_environment_override": false,
+  "protocol": "Two profile jobs precede six unprofiled walks through8K;26 total jobs,16 measured/8warmup/2diagnostic. Canonical PP2048/TG128/C1AR/chunk2048/capacity262273/YARN2/RAM0/liveOFF/SSD0; snapshots outside PP/TG retained.",
+  "cpu_limit_mc": 100000,
+  "case_seconds": {
+    "candidate-a": 240,
+    "candidate-b": 240,
+    "candidate-warmup": 240,
+    "control-a": 240,
+    "control-b": 240,
+    "control-warmup": 240,
+    "profile-candidate-ar": 240,
+    "profile-control-ar": 240
+  },
+  "whole_seconds": 2400,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "strong_sha256": "a891bde63c326b860e417d2c641f5297fcc0cf872a896634d7f5635c374c8823",
+  "release_sha256": "2566179506cd2f288ed9ed752a7d7355c94f2e8bdbb26c7f1cb7afc945586bcc",
+  "external_passed": true,
+  "exact_CPU_replay": true,
+  "artifact_hashes_verified": 148,
+  "ordinary_AR_guard_resolved": false
+}

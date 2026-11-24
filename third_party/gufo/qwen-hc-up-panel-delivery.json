@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Shared ordinary-prefill delivery of the qualified lossless original-F16 HC weight panel",
+  "reference_functions": [
+    "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+    "lie::qwen_hip::f16_projection::HcQ8NormViewMix"
+  ],
+  "qualified_consumers": [
+    "lie::qwen_hip::hc::HcMixDeferredPanelKernel",
+    "lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix"
+  ],
+  "source_format": "Original and uploaded F16; raw 16-bit permutation, no new conversion or quantization",
+  "scope": {
+    "target": "gfx1151",
+    "wave": 32,
+    "ordinary_prefill_rows": 2048,
+    "weight_rows": 10240,
+    "weight_columns": 320,
+    "model_tensors": 96,
+    "additional_resident_bytes": 629145600,
+    "MTP": false,
+    "vision": false,
+    "decode": "Native unchanged"
+  },
+  "ownership": "Shared C17 immutable GPU mirror owner, source pins, budget, borrow and sticky failure/retirement; same model and executor for bench and server",
+  "composition": "Two reversible weight-address edits from each canonical numerical body; no numerical copy maintained separately",
+  "evidence": {
+    "operator": "docs/development/validation/qwen-hc-up-panel-component-r644-2026-10-31.json",
+    "model_8k": "docs/development/validation/qwen-hc-up-panel-model8k-r646-2026-10-31.json",
+    "model_256k": "docs/development/validation/qwen-hc-up-panel-model256k-r647-2026-10-31.json"
+  },
+  "normal_delivery": "Current shared source and binaries prepared; actual normal GPU caller qualification remains pending before selected-artifact promotion",
+  "new_precision_narrowing": false,
+  "model_files_modified": false
+}

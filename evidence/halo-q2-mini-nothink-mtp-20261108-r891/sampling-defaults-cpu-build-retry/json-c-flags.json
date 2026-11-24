@@ -1,0 +1,12 @@
+{
+  "name": "json-c-flags",
+  "argv": [
+    "pkg-config",
+    "--cflags",
+    "--libs",
+    "json-c"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "-I/usr/include/json-c -ljson-c\n",
+  "stderr": ""
+}

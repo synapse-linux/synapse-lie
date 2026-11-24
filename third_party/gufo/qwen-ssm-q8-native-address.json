@@ -1,0 +1,49 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "source": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "private_entry": "tools/qualification/ssm-q8-native-address-entry.inc",
+  "scope": "Original Gufo numerical body with isolated Synapse original-Q8 address delivery; no CK dependency or copied SDK implementation",
+  "qualification": "docs/development/validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json",
+  "qualification_sha256": "d02b0d4d992730249e38e9c78d3406974ac1bc141ac320231fc484792f887ff0",
+  "GPU_used": false,
+  "default_enabled": false,
+  "GPU_component_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-address-component-2026-10-29.json",
+    "sha256": "9c7aa82e7a1bcee05874c0ac2d69bfc6cd39ae68e051c81e11b82eed8946bd8d",
+    "buffer_latency_delta_pct": -0.6891768979483515,
+    "normal_default_changed": false,
+    "model_performance_assessed": false
+  },
+  "shared_model_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model-preparation-2026-10-29.json",
+    "sha256": "b74cf6f8a69a0b155d833730a15d561883841c6748442eb372f3cd3150ba45e9",
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "C17_owner": "src/models/qwen_f16_projection.c",
+    "HIP_entry": "kernels/hip/qwen_flash/ssm_q8_model_entry.inc"
+  },
+  "normal_delivery_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+    "sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1",
+    "source_automatic_prefill_enabled": true,
+    "selected_normal_artifact_changed": false,
+    "actual_normal_GPU_caller_pending": true,
+    "algorithm_and_original_formats_unchanged": true
+  },
+  "normal_delivery_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-delivery-2026-10-30.json",
+    "sha256": "722b4cf8a9792bece563c14e87e671ae56f6524d4d15debf7f00ad4d28b797d0",
+    "GPU_used": true,
+    "normal_selected_artifact_changed": true,
+    "automatic_normal_prefill_enabled": true,
+    "actual_normal_GPU_caller_pending": false,
+    "normal_delivery_measured_through": 8192,
+    "accepted_same_body_model_envelope_through": 262144,
+    "algorithm_and_original_formats_unchanged": true,
+    "native_AR_and_unsupported_fallbacks_preserved": true,
+    "current_selected_build": "build/q2-ssm-q8-buffer-normal-r584",
+    "historical_preparation_fields_above_retained": true
+  }
+}

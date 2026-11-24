@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.indexer-reuse8-model-delivery-decision.v1",
+  "at": "2026-10-28T10:03:39.418886+00:00",
+  "passed": true,
+  "decision": "PROCEED_TO_NORMAL_DELIVERY_QUALIFICATION",
+  "normal_promoted": false,
+  "selected_normal_build": "build/q2-hc-moe-normal-candidate-r509",
+  "selected_normal_indexer_reuse": 4,
+  "candidate_indexer_reuse": 8,
+  "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+  "summary": {
+    "cells": 128,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1383.522270567063,
+        "candidate_tps": 1388.4168630987976,
+        "delta_percent": 0.35377764679771495,
+        "paired_delta_percent": [
+          -0.13417336853069894,
+          0.8435827654172501
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 26.586688634940185,
+        "candidate_tps": 26.59701434500302,
+        "delta_percent": 0.03883789442384877,
+        "paired_delta_percent": [
+          -0.024336815398084966,
+          0.10202167485882097
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_positive_cells": 128,
+    "PP_negative_cells": 0,
+    "PP_positive_cell_pairs": 152,
+    "PP_both_pairs_positive": 24
+  },
+  "all_cell_noninferiority_proven": false,
+  "causal_AR_optimization": false,
+  "task_quality_assessed": false,
+  "new_precision_narrowing": false,
+  "numerical_and_integration_qualification_passed": true,
+  "reason": "Small positive full-curve mean and all cell means, supported by the complete-operator result; opposing model pairs remain. Qualify automatic shared-client delivery before changing the selected build.",
+  "next_gate": "Normal automatic gfx1151 ordinary-prefill build, original C17 phase/context/span fallback, no private runtime override; complete instruction/ABI identity, focused CPU/sanitizer/build checks and actual normal model comparison.",
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "proof_sha256": {
+    "docs/development/validation/qwen-indexer-reuse8-model256k-result-2026-10-28.json": "709dcde8cf060bcee648b47f6596352ac605f60d9024c9bfeab836de065b0a20",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/postprocess-result.json": "7d544b6cbc2c99b2359ae5f8d95df627e40e7d381995b86472e6d8256d74129c",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/verification.json": "38a12a21e7e78faff15aa0cf1baea0309b85071686c62ce65d11b3260999f9e4",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/external-check.json": "61a9da413d9bf5a3ab6d6c82d8c95fb14c5e57630178e4ac940699abf139c0e5",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/independent-exact-CPU-replay.json": "a056df77dde73f5eaffd5d5242230d93447cfcc5cb9064e665732dd138be7a22",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/same-module-residency.json": "b896e750f24086ab818563bb92bd126efe5be91d6a84cad696932973e829fd17",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518.csv": "b72e449cb3685cde364c048b4e072d1412fa5ad6256a04a009a6d086c6ecb88f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518-SAMPLES.csv": "0d96e3dedb64c0dd12a09bd64e0473ce2675695f5944bc442f0c3914e74ab855",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518.md": "ec9b2a21c86470bfd6b109561cd8315f6454b3e03d13769a20fbbdabb7fc0e91"
+  },
+  "future_grant": false
+}

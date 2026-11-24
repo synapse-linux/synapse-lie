@@ -1,0 +1,3 @@
+{"event": "local_launcher_active", "pid": 10, "start_ticks": 43180610, "elapsed_s": 0.001}
+{"actual_child_exit_code": 7, "timeout": false, "error": null, "elapsed_s": 0.2011570250033401, "identity": {"pid": 10, "start_ticks": 43180610}, "heartbeats": 1, "future_grant": false}
+{"passed": true, "negative_controls": 51, "stage_controls": 6, "trace_controls": 8, "owned_helpers": 22, "GPU_used": false}

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "state": "NORMAL_PREFILL_DELIVERED",
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "normal_selected_artifact_changed": true,
+  "normal_delivery_GPU_verified": true,
+  "measured_normal_through": 8192,
+  "accepted_same_body_model_envelope_through": 262144,
+  "fresh_normal_256K_curve": false,
+  "accepted_full256K_receipt": "docs/development/validation/qwen-ssm-lds-colour-model256k-2026-10-30.json",
+  "full256K_PP_delta_percent": 0.6411306799762206,
+  "normal8K_PP_delta_percent": 0.34924811482006657,
+  "normal8K_PP_order_pair_delta_percent": {
+    "a": 0.2109690548056875,
+    "b": 0.48768581139475575
+  },
+  "normal8K_all8_observed_PP_pairs_positive": true,
+  "ordinary_AR_dispatch_changed": false,
+  "AR_delta_is_noncausal_guard": true,
+  "quantitative_resource_cause_established": false,
+  "minimum_gain_cutoff": null,
+  "posthoc_context_cutoff": false,
+  "normal_runtime_selection_with_private_overrides_OFF": true,
+  "native_buffer_AR_tail_unsupported_fallbacks_preserved": true,
+  "supported_regime": "Optimized gfx1151;exact2048-row/M16384/K2560/channels10240/taps4;original Q8 buffer span,16B I/Oalignment,checked disjoint spans;other shapes retain existing route.",
+  "no_new_quantization_or_precision_narrowing": true,
+  "quality_assessed": false,
+  "new_HTTP_qualification": false,
+  "MTP_paused": true,
+  "goal_complete": false,
+  "broader_targets_open": true,
+  "next": "Reprice the actual selected R627prefill profiles by reached role/kernel,then investigate the next largest measured fixed/routed cost;retain R626HCaddress negative,MTPpaused. No unchanged SSM/full256Kretry."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "2df5d1f9242dbfd3203d32688d64e66734124469d6222cbd29bc587e93a96bf6",
+  "runner_source_sha256": "19da8d15f2e8ec4752f3b03b4a5990e7584cec22831f5cbd56bf9a0e35953b9c",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/lie-hc-up-ordered-component-20261105-r726-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

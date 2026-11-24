@@ -1,0 +1,27 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "b30f80c9494fb251e84044b5bed10dcf7195a406988a2ba60ebb414eebeaa965",
+  "sent_source_sha256": "5df1ec9a82a51ebb8e73944573ca9c64c4ad8ae3399b3f9a6c9a1b1f7d25a2f8",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T14:33:43.398269+00:00",
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "proof_sha256": "4759f02507eb1d95a2c8be130ee8afa05d9d85647f14adc6d8193d069f93ff6f",
+    "proof": {
+      "passed": true,
+      "MTP_capability": true,
+      "actual_MTP_drafts": true,
+      "thinking_enabled": true,
+      "actual_reasoning_tokens": true,
+      "quality_gate": false,
+      "unscored_prefix_requests": 3,
+      "actual_cached_tokens": 22062,
+      "exact_internal_KV_only_branch_capture_claimed": false
+    },
+    "read_only": true,
+    "raw_private_text_exported": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  }
+}

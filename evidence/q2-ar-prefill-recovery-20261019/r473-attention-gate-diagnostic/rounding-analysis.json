@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "numerical_qualification_claimed": false,
+  "gate_expected_zero_values": 342,
+  "gate_zero_nonzero_residual_values": 342,
+  "gate_expected_zero_max_abs_residual": 6.984919309616089e-10,
+  "gate_worst_abs_error": {
+    "index": [
+      0,
+      2,
+      237
+    ],
+    "actual": 0.06710432469844818,
+    "expected": 0.06710433959960938,
+    "error": -1.4901161193847656e-08
+  },
+  "V_different_bits": 5462,
+  "V_differences_at_exact_half_midpoints": 5462,
+  "V_differences_away_from_half_midpoints": 0,
+  "V_max_abs_output_difference": 3.0517578125e-05,
+  "raw_arithmetic_cause_established": false,
+  "normal_default_changed": false
+}

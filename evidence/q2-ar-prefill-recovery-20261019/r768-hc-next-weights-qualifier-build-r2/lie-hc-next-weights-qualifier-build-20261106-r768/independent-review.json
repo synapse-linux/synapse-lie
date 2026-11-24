@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "plan_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+  "GPU_used": false,
+  "actual_GPU_numerics": false,
+  "original_inputs_verified": 1262,
+  "numerical_translation_units_compiled": 0,
+  "complete_linked_pair_image_exact": true,
+  "original_numerical_object_unchanged": true,
+  "inherited_actual_CTests": 10,
+  "new_CTests_executed": 0,
+  "binary": {
+    "path": "client-build/lie-hc-next-weights-qualify",
+    "sha256": "0b52d6f1af9fcc0edb3a794e2d8baaff7a262ff1201634b6b03bcea7714a1edc",
+    "bytes": 886456,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "hc-next-weights",
+      "gate_stride": 513,
+      "performance_assessed": false
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

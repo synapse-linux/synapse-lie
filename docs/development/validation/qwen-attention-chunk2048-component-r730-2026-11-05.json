@@ -1,0 +1,315 @@
+{
+  "passed": true,
+  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
+  "cells": [
+    {
+      "index": 15,
+      "context": 8192,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 10.34205485,
+      "candidate_ms": 10.339294175,
+      "latency_delta_percent": -0.026693679738122835,
+      "order_delta_percent": {
+        "AB": 0.2154681052148412,
+        "BA": -0.2683109892237548
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.2626034565490471
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.3006027220549205
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.16822604545783912
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.834151605446177
+        }
+      ],
+      "improving_pairs": 1
+    },
+    {
+      "index": 16,
+      "context": 8192,
+      "mask": "identical",
+      "native_ms": 6.0079559075,
+      "candidate_ms": 6.0106757875,
+      "latency_delta_percent": 0.04527130428178829,
+      "order_delta_percent": {
+        "AB": 0.692245171083944,
+        "BA": -0.6007448728673402
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.3002599297853174
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.8714112312147118
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 1.0831011616009898
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.33043123270274277
+        }
+      ],
+      "improving_pairs": 2
+    },
+    {
+      "index": 17,
+      "context": 32768,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 14.084378475,
+      "candidate_ms": 14.0941782,
+      "latency_delta_percent": 0.06957868263334921,
+      "order_delta_percent": {
+        "AB": -0.32803929529332976,
+        "BA": 0.4685268617342695
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -0.16187442295088006
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.26453222601973636
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -0.493671265091169
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.6716939122286095
+        }
+      ],
+      "improving_pairs": 2
+    },
+    {
+      "index": 18,
+      "context": 32768,
+      "mask": "identical",
+      "native_ms": 6.023985745,
+      "candidate_ms": 6.005545855,
+      "latency_delta_percent": -0.30610779607679833,
+      "order_delta_percent": {
+        "AB": -0.9100311689669803,
+        "BA": 0.30267117581847464
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -2.0757168005277165
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.25940538949199904
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.27922627236761
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.34591302970437243
+        }
+      ],
+      "improving_pairs": 1
+    },
+    {
+      "index": 19,
+      "context": 131072,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 17.2405877,
+      "candidate_ms": 17.25665665,
+      "latency_delta_percent": 0.09320418932122598,
+      "order_delta_percent": {
+        "AB": 0.09942845687226148,
+        "BA": 0.08696723691198795
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -0.1303892976650084
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.03082854603516565
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.32878169891973513
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.20520702560250886
+        }
+      ],
+      "improving_pairs": 2
+    },
+    {
+      "index": 20,
+      "context": 131072,
+      "mask": "identical",
+      "native_ms": 6.27319908,
+      "candidate_ms": 6.258909225,
+      "latency_delta_percent": -0.22779214907364298,
+      "order_delta_percent": {
+        "AB": 0.13331925743394998,
+        "BA": -0.5902946138257581
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.1282924495679234
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.8350672849725724
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.13836667707496508
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.34928786731382655
+        }
+      ],
+      "improving_pairs": 2
+    },
+    {
+      "index": 21,
+      "context": 262144,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 16.5208063,
+      "candidate_ms": 16.4866066,
+      "latency_delta_percent": -0.20700987215133682,
+      "order_delta_percent": {
+        "AB": -0.16902447675982432,
+        "BA": -0.24492878949893757
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -0.05870922814596018
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.3819494943366181
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -0.27909086250027815
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.10790114614116283
+        }
+      ],
+      "improving_pairs": 4
+    },
+    {
+      "index": 22,
+      "context": 262144,
+      "mask": "identical",
+      "native_ms": 6.458414555,
+      "candidate_ms": 6.379036545,
+      "latency_delta_percent": -1.2290634074975386,
+      "order_delta_percent": {
+        "AB": -1.07162701003533,
+        "BA": -1.3861744650288808
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -1.0146646555588
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -1.709799092144981
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -1.1282692544492507
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -1.0610426763787395
+        }
+      ],
+      "improving_pairs": 4
+    }
+  ],
+  "actual_GPU_launch_verified": true,
+  "full_output_pairs": 29,
+  "full_output_elements": 176615424,
+  "changed_input_graph_replays": 9,
+  "timing_samples": 96,
+  "artifact_hashes_verified": 37,
+  "independent_exact_saved_CPU_replay": true,
+  "raw_arrays_bytes": {
+    "numerical": 1894500292
+  },
+  "raw_arrays_collected_locally": false,
+  "imported_images": {
+    "candidate": {
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc"
+    },
+    "parent": {
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+    }
+  },
+  "numerical_objects_recompiled": false,
+  "host_qualifier_build": "R729",
+  "all23_original_numerical_cases_and96_samples_retained": true,
+  "additional_full2048_graph_cases": 6,
+  "complete_original_FP64_witnesses_retained": true,
+  "additional_full_chunk_graph_FP64_rows": [
+    0,
+    1024,
+    2047
+  ],
+  "no_precision_or_arithmetic_change": true,
+  "sampled_whole_fixture_peaks_C": {
+    "k10temp/temp1_input": 53.875,
+    "amdgpu/temp1_input": 57.0
+  },
+  "receipt": {
+    "label": "lie-attention-chunk2048-20261105-r730",
+    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
+    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
+    "released_at": "2026-11-05T11:29:51.571837+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "default_enabled": false,
+  "normal_model_caller_connected": false,
+  "selected_normal": "R718",
+  "model_inference": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "no_fitted_context_cutoff": true,
+  "no_arbitrary_minimum_gain_floor": true,
+  "all_warmups_and_slow_samples_retained": true,
+  "cause_of_timing_delta_identified": false,
+  "next": "Integrate only the exact qualified object behind explicit shared-core ordinary-prefill semantics, then one canonical original-Q2 PP2048/chunk2048/TG128 comparison through256K. Retain every loss and order. No default promotion from static packets/operator timing or fitted context cutoff."
+}

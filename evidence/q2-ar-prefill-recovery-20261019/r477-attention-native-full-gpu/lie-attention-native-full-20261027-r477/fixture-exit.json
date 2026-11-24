@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-native-full-20261027-r477/fixture",
+    "--qualify",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-native-full-20261027-r477/arrays.bin.gz"
+  ]
+}

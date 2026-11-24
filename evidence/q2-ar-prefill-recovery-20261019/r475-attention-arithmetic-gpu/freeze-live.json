@@ -1,0 +1,31 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "52ab379043a491845014903911fc9d0481d37b0a0b254d925088487879df3e41",
+  "tail": {
+    "at": "2026-10-27T19:14:29.960488+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-attention-gate-diagnostic-20261027-r473",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-gate-diagnostic-20261027-r473/release.json",
+    "receipt_sha256": "9ded72e94490f31bc704f30524527ff1fd689cf53013c8cf804eb9b0a867fe57",
+    "strong_closure_sha256": "f50df65f5f1c9fc2bfc19aca00bde568a706082ce978eaff5ebe1315097eaed5"
+  },
+  "strong_sha256": "f50df65f5f1c9fc2bfc19aca00bde568a706082ce978eaff5ebe1315097eaed5",
+  "release_sha256": "9ded72e94490f31bc704f30524527ff1fd689cf53013c8cf804eb9b0a867fe57",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127802392,
+  "disk_free_bytes": 468167770112,
+  "CPU_mC": [
+    38875
+  ],
+  "numpy_available": true
+}

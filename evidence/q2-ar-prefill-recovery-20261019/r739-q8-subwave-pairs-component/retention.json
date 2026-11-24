@@ -1,0 +1,881 @@
+{
+  "passed": true,
+  "paths": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/actual-masked-build-driver-result.json",
+      "bytes": 218,
+      "sha256": "e285ef5f11c15079db57991fc88cb82c0d63b38faec45c5e474fead94fe7f18c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/actual-masked-build-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/actual-masked-build-stdout.log",
+      "bytes": 605,
+      "sha256": "eee1b35a1b90f901e74e4d1b33c136085559bd81b72ac1390c6b4504d5f910ee"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/build-case.py",
+      "bytes": 3636,
+      "sha256": "d8ffde7c917de52c985f991e8259a55b7f71f0d3b5c0258dfc9e04261c5d8859"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/build-controller-base.py",
+      "bytes": 9535,
+      "sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/build-controller.py",
+      "bytes": 21412,
+      "sha256": "3ee26265532fdd1387565917a37265c1b5b5a2b207f9d484fb91c49cbff9e3c1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/build-qualifier.py",
+      "bytes": 4336,
+      "sha256": "8b33eea487d023e9ec7491adc5bf3f863f6c1b7e1f83c8388b6a4cef975f389f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/build-review.py",
+      "bytes": 3680,
+      "sha256": "2794110f261f7b8f484ef85e97ce7728b09442773ea14dee75e2d273b090551b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/collect-build.py",
+      "bytes": 5619,
+      "sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/collection-transport-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/collection-transport.stderr",
+      "bytes": 127,
+      "sha256": "82fcf720d7a97df568d65ac48e6e5dbd1ea879bb5d794cec7e6c52be815dd6b0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/drive-build.py",
+      "bytes": 2856,
+      "sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/external-build-check.py",
+      "bytes": 3471,
+      "sha256": "28fceea1bf55d361b097baff3c588cefe59ad48d8fa98d929adc7afed29bda93"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/external-check-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/external-check.json",
+      "bytes": 929,
+      "sha256": "89a8a23b189a51a460578e236323088691336491dab2452fa8453d39af3e7c76"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/freeze-build.py",
+      "bytes": 6992,
+      "sha256": "b05aac9bc15073cd8c3e01a7f29ed4c61d5394ee21f37ae65d901d439c642589"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/helper-preservation.json",
+      "bytes": 1897,
+      "sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/launch-build.py",
+      "bytes": 4097,
+      "sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/launcher-inputs.json",
+      "bytes": 663,
+      "sha256": "e0192b9821b97dfba78bc1843c80fea3d5957e1cf0725c98a545e0071a192a20"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/admission.json",
+      "bytes": 292,
+      "sha256": "d00adcb6f8cc2a17c1942811b5671c2308315875fff2ddbb9860a0f3a075b6b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build-case-result.json",
+      "bytes": 326,
+      "sha256": "325433967f132de18b5faf6de81b06b762cacd6366e5e68a46e3653aea694fe5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build-case.py",
+      "bytes": 3636,
+      "sha256": "d8ffde7c917de52c985f991e8259a55b7f71f0d3b5c0258dfc9e04261c5d8859"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build-controller.py",
+      "bytes": 21412,
+      "sha256": "3ee26265532fdd1387565917a37265c1b5b5a2b207f9d484fb91c49cbff9e3c1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build-review.py",
+      "bytes": 3680,
+      "sha256": "2794110f261f7b8f484ef85e97ce7728b09442773ea14dee75e2d273b090551b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build.log",
+      "bytes": 296,
+      "sha256": "2731f7cd1b2d4a0c8e0e032e2a7ad5c3dd5695149042d65ce35801dfd7617869"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build.observations.json",
+      "bytes": 5632,
+      "sha256": "bf615ac5f6ef0eed786876175f49a34e55dab1924acdc1b374ebd3d96be2014d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build.stdout.log",
+      "bytes": 95,
+      "sha256": "d46c7baea1765dc3f509b9aba8491ae5e9c10274006178da3bcc565c4ceccb8e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/build.usage.json",
+      "bytes": 223,
+      "sha256": "dc86e85a61326e836a7ca3f4a0f50edca2e932e3bc54c34f52dafdc1038ad4ff"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/independent-review.json",
+      "bytes": 1176,
+      "sha256": "31a3acc656568e4e360dc1ff328786a3ff67f8ca50709e95c352ac5f022302d5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/owned-build-helpers.py.raw.json",
+      "bytes": 12282,
+      "sha256": "e2755b3becd467f8c35e4fb2f4dcb4fa8d095410d20f7cc0b7e06c643e13bd32"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/plan.json",
+      "bytes": 8446,
+      "sha256": "7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/release.json",
+      "bytes": 322,
+      "sha256": "759959d746b3911cf76e5668eb197e7ad07a8aad6da3d714d2ef6415f6b6a6ca"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/review.log",
+      "bytes": 32,
+      "sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/review.observations.json",
+      "bytes": 566,
+      "sha256": "852189b28dc7235b2e3cc02efd5b1fee165c315e1524e14a4f40a1c48e2a42f8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/review.usage.json",
+      "bytes": 247,
+      "sha256": "29c05328bc8e20e77c84b74166e9b2ecacb1133ff707e8ae81b78677c7374270"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/strong-closure.json",
+      "bytes": 73140,
+      "sha256": "e6bb320457573980019afc6cf65a3c6c93207900009e42df940418519bd25819"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build/Testing/Temporary/LastTest.log",
+      "bytes": 4713,
+      "sha256": "4b80a60c7cc52ba554ce1e474e6cb907ad505dd770214c2c2e8f9a0adf0ad0cb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build/compile_commands.json",
+      "bytes": 10517,
+      "sha256": "c12e0b8108736a69255de184e65de3f00a913425bdf2039a55b666aba35254b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build-receipt.json",
+      "bytes": 62768,
+      "sha256": "a7de0ca31003c511914954a9756367adec40777d875fd3cc623b56e4dcdd84c2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-0.stdout",
+      "bytes": 1147,
+      "sha256": "28258473554de235d09d3b81fcaeadf2d7b40af0dc3c06c10593d383cc9a24e3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-1.stdout",
+      "bytes": 1784,
+      "sha256": "a271992750e3bd523bc81055b5462f8ee736b500494231b3677e7e94bcda98c3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/command-2.stdout",
+      "bytes": 735,
+      "sha256": "f06c42d25e6010845f98eab07c780d299490e822a01e42211486170ab10aabb2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/commands.json",
+      "bytes": 2118,
+      "sha256": "56bc24c519d5108a54d550e0fea381dff287e16cc8a393fe0c2245a03b92f2cb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/contract.json",
+      "bytes": 59466,
+      "sha256": "6733dbd3bbd34fcf5da7eec8a56f3fbb4155af7aacfedf8ad0913dec746822d2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/ctest.xml",
+      "bytes": 1466,
+      "sha256": "5c8e1702192d4da45a27612701ed75f563a1de3ce8f2827b3fbc5bdf46bbd8e8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/masked-build-info.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/masked-build-info.stdout.json",
+      "bytes": 234,
+      "sha256": "b743ddd8753d66774c84ad160cb6c1ebdb4b4afb22da005049a0475bd3891922"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace-inputs.json",
+      "bytes": 77354,
+      "sha256": "b89cdaaaf48bfed1a8be7b31a3b14c1fc4cacab64c2fa03af3093916627c84fa"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738-launch.json",
+      "bytes": 627,
+      "sha256": "f99cfcbf6a57995937789c87fc71cef1ca3eaf5df11f6da29f23b8dbafe4ac6d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/lie-q8-subwave-pairs-qualifier-build-20261105-r738-stdout.jsonl",
+      "bytes": 269,
+      "sha256": "31047d466bfc14c3267914377bdea595f17c42e73cb191137050dfe0a183ce43"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-checks.json",
+      "bytes": 2412,
+      "sha256": "31e52ced2a1cb990571127eec2be1bc950f818f80256870d31b47d996225f481"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-checks.py",
+      "bytes": 2303,
+      "sha256": "c3429a3daca4a5dc20cf886401ab451331cb6dc4bb18f27f9519e25bd7f0a9ca"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-thermal/command.log",
+      "bytes": 84,
+      "sha256": "5288c411d73b60660a8df2d409786c4aa5b4bba7c546118b4753d225fc083e0a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-thermal/plan.json",
+      "bytes": 972,
+      "sha256": "20e1565b93e77b863c9085e88cca8383ec9b49a9ebb1083113b5b97f340a63b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-thermal/result.json",
+      "bytes": 457,
+      "sha256": "478b6129d4ec1d4e8c4b5787f6a6e1384b3f8c6ff658350ba37ae975418e1fee"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-graph-thermal/temperatures.jsonl",
+      "bytes": 1837,
+      "sha256": "a33a51c69942066afd6f3e376650548bc24467f5e69b289847349cc17cd7ef24"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-reader-thermal/command.log",
+      "bytes": 102,
+      "sha256": "af55efa5c3ceb122f8184c380aa405d3f3b4e7e0c1e892773d0eff31d0645c8a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-reader-thermal/plan.json",
+      "bytes": 1006,
+      "sha256": "b808e39cf2e0ea91749f7015d6f592a06243f10990a48e1ec58ac8574b7f9cc0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-reader-thermal/result.json",
+      "bytes": 498,
+      "sha256": "1c4d54497cfddb9548d2618d732beae64d931d3ddb6f427a133cb3142e25adbc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/local-reader-thermal/temperatures.jsonl",
+      "bytes": 1838,
+      "sha256": "1564329b314f563a58c7d1c91dade71b07838f1c42598b5f0101ee5881c6067e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-method-checks.json",
+      "bytes": 778,
+      "sha256": "fcf5494ef7b5879cfab22dec15c46207dbfaea7a0a1f52a0f1f9d7a3efba56fb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-plan.json",
+      "bytes": 8446,
+      "sha256": "7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-plan.sha256",
+      "bytes": 65,
+      "sha256": "288f6aa0fbf9be2a431acd3704d843fa608f519be83b8f2d3358ba8753119279"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-preflight-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/masked-build-preflight.stdout.json",
+      "bytes": 4315,
+      "sha256": "e9184ffe7dab0c1f5d789d1d92bee31eee3317e6d23383b7e8143f52de7dac6c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/method-thermal/command.log",
+      "bytes": 734,
+      "sha256": "fa9c57a4bbee1d7dd5cadf620df9dddfd4caf676f09cb159a6a9f36dcaf769bf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/method-thermal/plan.json",
+      "bytes": 965,
+      "sha256": "e3510776fc0b80626d30a981701429771cd287ddfa6268b4b52d7c36d86a90ce"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/method-thermal/result.json",
+      "bytes": 457,
+      "sha256": "1de2f7d9d261178eeb5d76fdcfbf6d74577ed8c00e3b909eb37c3539309ebfc6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/method-thermal/temperatures.jsonl",
+      "bytes": 1840,
+      "sha256": "fa616e202b1101b6eca201c5eeb448436ba6f67d56466b6ca40bc5cc6bce443b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/normal-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/normal-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/normal-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/normal-1.stdout",
+      "bytes": 74,
+      "sha256": "abe66b222317815687689c8bae30bfb7cb6bdf4dbc92b6b787f27048e58477c5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/owned-build-helpers.py.raw.json",
+      "bytes": 12231,
+      "sha256": "ba80e5ad4c03579bc93f439cf145405158a8dc6892329aed33f5bcebb1c48240"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/package-thermal/command.log",
+      "bytes": 120,
+      "sha256": "a63dec455da8ee93306b4c3508b15e990fd832fabe38351ea6e9a65c1f892985"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/package-thermal/plan.json",
+      "bytes": 964,
+      "sha256": "7387f59d175d179e5e5a986a30fdadf9214db85f0cd660785d0455540890485d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/package-thermal/result.json",
+      "bytes": 455,
+      "sha256": "bb7502749ac85d883be2293419551f54dfb11c47387fe4b4de836b1b1d5d264a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/package-thermal/temperatures.jsonl",
+      "bytes": 1839,
+      "sha256": "c6e9a9682afa63505faa7bbf7c03ea1dfb03a6da604108f61a129e51479917a8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/prepare-package.py",
+      "bytes": 7278,
+      "sha256": "cddf8d53da5711829aeff0df6a0041b51dd242ba0e068b7df63a6501133181b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/sanitized-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/sanitized-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/sanitized-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/sanitized-1.stdout",
+      "bytes": 74,
+      "sha256": "abe66b222317815687689c8bae30bfb7cb6bdf4dbc92b6b787f27048e58477c5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/test-build-method.py",
+      "bytes": 5551,
+      "sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/verification.json",
+      "bytes": 518,
+      "sha256": "5cb2b7fe891ceb4c93c217330a38a4c41d718c71fb15720b8b23330ceca066e4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/workspace-export.json",
+      "bytes": 58252,
+      "sha256": "d36d57038d3deb19e87d2f9e017d76207f7f94ac3eb49a708b3815eda341f98a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r738-q8-subwave-pairs-qualifier/workspace-inputs.json",
+      "bytes": 77354,
+      "sha256": "b89cdaaaf48bfed1a8be7b31a3b14c1fc4cacab64c2fa03af3093916627c84fa"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/actual-window-driver-result.json",
+      "bytes": 217,
+      "sha256": "639569f97182e816923c3a16874535aa1dc285d1a7526ec7333d66f8a3991edf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/actual-window-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/actual-window-stdout.log",
+      "bytes": 546,
+      "sha256": "bf220b1f121893f759b48802b18768481fa2aadb18a9e130cb9e02be4638defa"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/collect.py",
+      "bytes": 5498,
+      "sha256": "906c566f5cab6cfd07ae8600d9d85e919fa2d8cee6efd2699be5a27657e84d3c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/core-case.py",
+      "bytes": 1719,
+      "sha256": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/download-failure.py",
+      "bytes": 2456,
+      "sha256": "196123572dc1fb3d1ec9715579f324e610f4b1e2e65ba199811f2c131e446b03"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/drive-window.py",
+      "bytes": 2771,
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check.json",
+      "bytes": 869,
+      "sha256": "c53f9d09619f5065c094488c0c663c3f399b0052f0f153f7d74e1134c7e45f5a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check.py",
+      "bytes": 3455,
+      "sha256": "cb823ee7e0e8ba6da97806362da0c5a031d892e55854f9bb0cfe74dceb4bbb4c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failed-array-download.json",
+      "bytes": 316,
+      "sha256": "ddaf6a7950fa6c307a7576b7db966526a61920f57baa29eb99500e29514881ef"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failed-array-download.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failure-replay-result.json",
+      "bytes": 4283,
+      "sha256": "3c3a18598b0f098164d94a48c31cf2bd757963940070e9606470dd390cad1543"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failure-replay-thermal/command.log",
+      "bytes": 1377,
+      "sha256": "0e50989c7f1dfd724558a95525fb0f57ac70437520475b99fb4c2bdf36c2a6ab"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failure-replay-thermal/plan.json",
+      "bytes": 968,
+      "sha256": "cb97e6c0306484b117f6c3f258c451ca53bb9e9106500141cf76922d72dc04b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failure-replay-thermal/result.json",
+      "bytes": 455,
+      "sha256": "21b964fc12f9e46e56e75aed5888b7f198f003c0bc2ca2e8f1a7c5ad039c9e32"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/failure-replay-thermal/temperatures.jsonl",
+      "bytes": 1840,
+      "sha256": "72c34c213cef481a8d1d57cb5f695a86250ade22faab9f363f3101ee3dcef6f4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/finalize.py",
+      "bytes": 11880,
+      "sha256": "f34d5dbf21e2c7cb9659045808085a9fe28d68cedc7673a4d16d125ffac15dce"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/freeze-live.json",
+      "bytes": 5194,
+      "sha256": "82a7024d048047c13b0d37d291925249802b2643b109384f6d301f089e28e606"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/freeze-lookup.json",
+      "bytes": 4779,
+      "sha256": "f8ab1434735185f44b4c91d43019891694b98daafdbc80d8f253119d386830b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/freeze-plan.py",
+      "bytes": 4896,
+      "sha256": "42080b37c43079285921171ccc5fc942f5be91d5b5790570ee56ceae4bb639e1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/launch-window.py",
+      "bytes": 3524,
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/admission.json",
+      "bytes": 297,
+      "sha256": "fb439a754b63c2d6ab7ff8e699ac7cd536aae65ded652f175fd4ca0acea37151"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/case-0-numerical.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/case-0-numerical.observations.json",
+      "bytes": 1272,
+      "sha256": "9f6c80a6fc58f2e019df068932afa853fa3e4ac8ec7004ba30a3f5cd5c09f5db"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/case-0-numerical.usage.json",
+      "bytes": 235,
+      "sha256": "23d3a71529d809d41fdecb9f14a9cc8a87533f312c29f3d2a4f251df0f79f035"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/core-case.py",
+      "bytes": 1719,
+      "sha256": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/fixture-numerical-preflight.log",
+      "bytes": 234,
+      "sha256": "b743ddd8753d66774c84ad160cb6c1ebdb4b4afb22da005049a0475bd3891922"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/numerical/fixture-exit.json",
+      "bytes": 108,
+      "sha256": "942ac67a13d72326154457aa7ad46078da2992e955f8be2fc2951cfce5a773e8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/numerical/fixture.stderr.log",
+      "bytes": 38,
+      "sha256": "1627adb6c78fe5f9c08187588a8bd1423f41cfdfb74e4122071dc3646d6d8cfc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/numerical/fixture.stdout.jsonl",
+      "bytes": 207,
+      "sha256": "da21f833e16088d6cf456ea9d4e9f07c1c49fac16718f1da9f452284519931d2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/numerical/loaded-codeobjects.json",
+      "bytes": 217,
+      "sha256": "2298ab0301080911de76fd675c269cd16b3ee8650ff1e6cb6b05e522c8810fe9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/numerical/plan.json",
+      "bytes": 680,
+      "sha256": "7a751de56884235ac11a76d5d87349f3f66532e57f0f86b58708fc0b21d9209d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/plan.json",
+      "bytes": 17085,
+      "sha256": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/release.json",
+      "bytes": 323,
+      "sha256": "97d5051e298e2c92fad079a9b469a26e4b9b0c06b95bfe28dd5274c9303fcad5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/review-q8-fixed-k.py",
+      "bytes": 4422,
+      "sha256": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/review-q8-k-row-pairs.py",
+      "bytes": 10800,
+      "sha256": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/review-q8-subwave-pairs.py",
+      "bytes": 4957,
+      "sha256": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/review.py",
+      "bytes": 2275,
+      "sha256": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739/strong-closure.json",
+      "bytes": 3233,
+      "sha256": "43386a48d1b572fbfa5a4fedff6e0ddc5f8f768c05ef48325007688b201e7496"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739-launch.json",
+      "bytes": 564,
+      "sha256": "322d50f7d996ab4591290baffb51c072cea3f054690bcce011499f40f416db48"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/lie-q8-subwave-pairs-20261105-r739-stdout.jsonl",
+      "bytes": 405,
+      "sha256": "d05dd8e95a8e5d461ae9b53bb97822af7e42e2da7b569173320cff8707468768"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-checks.json",
+      "bytes": 3046,
+      "sha256": "59f605d5ccb25087647addc61cb49492bd4fcca0a83a660faa792f13d17b4604"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-draft.json",
+      "bytes": 14076,
+      "sha256": "33b8fd8f7ce995fb7b78123d6da542bfd22a90a46e95f5ec3ddc5d86b09ca3ba"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-r2-thermal/command.log",
+      "bytes": 80,
+      "sha256": "4b6a83fa1a4a96065134c62c88b5b3c22c572533052e9cfcc075be0ec25a273a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-r2-thermal/plan.json",
+      "bytes": 960,
+      "sha256": "e8d4066c57d34c211d650edce43e76603616e8d2d33a172823d04a4b9f9cb60b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-r2-thermal/result.json",
+      "bytes": 451,
+      "sha256": "62b00199b056e4bf42474efe5a2f16fdbb012b76eb6973a2d0eea23f7f6d100f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-r2-thermal/temperatures.jsonl",
+      "bytes": 1840,
+      "sha256": "d2196c7fb18d584dc3e8a5a0864ea9e260b14474e9074d63c79af15240fccf19"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-thermal/command.log",
+      "bytes": 444,
+      "sha256": "6baf69cba4f8cc0a5868cf154c9b0fa543fe227dcb5da4581da7f8e9d6bcebf6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-thermal/plan.json",
+      "bytes": 960,
+      "sha256": "e8d4066c57d34c211d650edce43e76603616e8d2d33a172823d04a4b9f9cb60b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-thermal/result.json",
+      "bytes": 452,
+      "sha256": "5c426d3840aeded2d6032c03666cc7acb9c1c5b7b68e235db9a7f7bb5d6b9b60"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/method-thermal/temperatures.jsonl",
+      "bytes": 1839,
+      "sha256": "162875292890b93e1c7036487e7804aeb22dfb9dc94bfeee190fc5bbc8dd94df"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/normal-failure-replay-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/normal-failure-replay-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/normal-failure-replay-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/normal-failure-replay-1.stdout",
+      "bytes": 1208,
+      "sha256": "05b27e61b3fb8faa614bc9457e19e24ede8cc1273a1b23b97232a160e73eccec"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/ordered-epilogue-source-thermal/command.log",
+      "bytes": 278,
+      "sha256": "cfae649cb3c1275022d3c73f62cd62782c0e9630baa988bf2ace0ddc5b6d8b21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/ordered-epilogue-source-thermal/plan.json",
+      "bytes": 924,
+      "sha256": "93bcade3cc1d5bbaea10e3e1dfa6535a8df6ff8b3c6205265459e63a0780537a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/ordered-epilogue-source-thermal/result.json",
+      "bytes": 416,
+      "sha256": "7cf03ede05b4caec1e7e593308d044797042e81dacfc93470a9dd4409a56e758"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/ordered-epilogue-source-thermal/temperatures.jsonl",
+      "bytes": 1838,
+      "sha256": "deb13353b83375395d53c501e9c31691f6c727b757db9a40c17598aeafccc45b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-method.py",
+      "bytes": 8806,
+      "sha256": "9f77bd5af339b1c2de18934b796e77a7eaf01f04b2bfd457b398cf5452fb4ce8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-thermal/command.log",
+      "bytes": 89,
+      "sha256": "867fb679343897fa29a58921ac5e2f4e1bc401276a9c55b2fe93a8e2cce6baf4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-thermal/plan.json",
+      "bytes": 963,
+      "sha256": "1e20df56b41453578a81afcdfae441e67bc12193a76edb1954b2c5a809af60bb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-thermal/result.json",
+      "bytes": 454,
+      "sha256": "4bd791042092a29eb4e2ad6777750db2dff1f9e5732b9f9a4186ee68831ea7e3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/prepare-thermal/temperatures.jsonl",
+      "bytes": 1839,
+      "sha256": "d38a4ed817765be69906d80d15772c95cba0667bc3120574597456b613768b4f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/replay-failure.py",
+      "bytes": 2378,
+      "sha256": "b6526e919f51f1b653e781bac615fdcebbc2b61b568aeb72b9137bc3dbd29175"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/replay.py",
+      "bytes": 104,
+      "sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/review.py",
+      "bytes": 2275,
+      "sha256": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/sanitized-failure-replay-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/sanitized-failure-replay-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/sanitized-failure-replay-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/sanitized-failure-replay-1.stdout",
+      "bytes": 1208,
+      "sha256": "05b27e61b3fb8faa614bc9457e19e24ede8cc1273a1b23b97232a160e73eccec"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/test-method-v1-executed.py",
+      "bytes": 6606,
+      "sha256": "8729e9e3e0c6b74164a7df245ef1bc2984f37e9d1b22f40ca124fa0cffb47164"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/test-method.py",
+      "bytes": 6497,
+      "sha256": "a9be4677b8d234d8bafd1c62aaccc0f9a893f85c27ce502c984112a178d6dbbc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/verification.json",
+      "bytes": 598,
+      "sha256": "6b8c8c9d6713c6531a0c4caecbd1c97704f4ebbd4418347ea5d212f94edd217c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/window-plan.json",
+      "bytes": 17085,
+      "sha256": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/window-plan.sha256",
+      "bytes": 65,
+      "sha256": "987e2d35aa0c2e780374ef1164103cf5f925f352542e8f6767aaf5e0263912b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/window-runner.py",
+      "bytes": 30352,
+      "sha256": "760795977aaf1d0701de4efadf90ac394729d0190e38ab86d5b25321fef56c86"
+    }
+  ],
+  "retained_bytes": 833234,
+  "raw_array_bytes": 47155798,
+  "raw_array_sha256": "640c18c42f47b066eab8df57c4da28e14b86254a4b46ffb7472b21778f23c26a",
+  "raw_array_in_Git": false,
+  "complete_build_archive_retained_outside_Git": true,
+  "deleted_files": []
+}

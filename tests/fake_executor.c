@@ -13,6 +13,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include "lie/state.h"
 #include "lie/store.h"
 #include "lie/steering_state.h"
+#include "lie/sampling_observer.h"
 #include "fake_executor.h"
 #include <assert.h>
 #include <math.h>
@@ -23,6 +24,12 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+lie_status lie_sequences_sampling_observed(lie_sequence *const *rows,size_t n,
+    const lie_sampling_scope_observer *observer,lie_sampling_observed_operation operation,
+    void *context,lie_sampling_scope_info *info,lie_error *e) {
+    (void)rows;(void)n;(void)observer;(void)operation;(void)context;(void)info;(void)e;
+    return LIE_UNSUPPORTED;
+}
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp, close_fault; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
   bool retained_close_fault;
   unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
@@ -44,12 +51,22 @@ struct lie_sequence {
   atomic_bool cancelled;
   lie_eos_policy eos_policy;
   const char *constrained_output;
+  bool preserve_constraint;
   bool forced;
   int32_t forced_token;
   float bias[2048];
 };
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t condition=PTHREAD_COND_INITIALIZER;
+static atomic_bool mtp_short_first_burst;
+static atomic_uint mtp_second_burst_limit;
+void fake_mtp_short_first_burst(bool enabled) {
+    atomic_store(&mtp_short_first_burst,enabled);
+    atomic_store(&mtp_second_burst_limit,0);
+}
+unsigned fake_mtp_second_burst_limit(void) {
+    return atomic_load(&mtp_second_burst_limit);
+}
 static lie_generation_options last_generation;
 lie_generation_options fake_generation_snapshot(void) {
   pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
@@ -101,6 +118,8 @@ void fake_chat_anchor(size_t position){atomic_store(&chat_anchor,position);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
 static atomic_bool control_tokenizer;
+static atomic_bool tokenizer_fault;
+void fake_tokenizer_fault(bool enabled){atomic_store(&tokenizer_fault,enabled);}
 void fake_tokenizer_controls(bool enabled){atomic_store(&control_tokenizer,enabled);}
 void fake_state_padding(unsigned bytes){atomic_store(&state_padding,bytes);}
 void fake_state_fault(unsigned value){atomic_store(&state_fault,value);}
@@ -134,6 +153,8 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    fake_mtp_short_first_burst(false);
+    fake_tokenizer_fault(false);
     fake_retained_sequence_close(0,false);fake_retained_model_close(0,false);
     fake_partial_sequence_create(false);fake_configure_fault(false);
     atomic_store(&model_close_calls,0);
@@ -287,6 +308,10 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOOL-JSON"))mode=109;
     if(!strcmp(text,"TOOL-ABSENT"))mode=121;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
+    if(!strcmp(text,"LONG-TOKEN-LOOP"))mode=122;
+    if(!strcmp(text,"REPEATED-OBJECT"))mode=123;
+    if(!strcmp(text,"HIDDEN-OBJECT-EOS"))mode=124;
+    if(!strcmp(text,"STALE-HIDDEN-OBJECT"))mode=125;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
     if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
@@ -311,6 +336,18 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
 }
 lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
     owner(m); assert(t && t->count && t->count<=LIE_CHAT_MAX_MESSAGES && t->tool_count<=LIE_CHAT_MAX_TOOLS);
+    if (t->messages[0].role == LIE_CHAT_SYSTEM &&
+        !strcmp(t->messages[0].content, "REASONING-HISTORY-FIXTURE")) {
+        assert(t->count == 4 && t->messages[2].role == LIE_CHAT_ASSISTANT);
+        const char *previous = t->details[2].reasoning_content;
+        assert(previous && !strcmp(previous, "prior"));
+        size_t bytes = t->reasoning.discard_history ? 0 : strlen(previous);
+        *needed = 4 + bytes;
+        if (*needed > cap) return error(e, LIE_BUFFER_SMALL, "fixture_history_bound");
+        for (size_t i = 0; i < 4; ++i) out[i] = i ? 10 : 0;
+        for (size_t i = 0; i < bytes; ++i) out[4 + i] = 128 + (unsigned char)previous[i];
+        return LIE_OK;
+    }
     if(t->messages[0].role==LIE_CHAT_SYSTEM&&!strcmp(t->messages[0].content,"TRUNCATION-FIXTURE")){
         *needed=4;for(size_t i=1;i<t->count;++i)*needed+=t->messages[i].bytes;
         if(*needed>cap)return error(e,LIE_BUFFER_SMALL,"fixture_history_bound");
@@ -332,6 +369,9 @@ lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, in
     return lie_model_chat_tokens(m,t->messages,t->count,out,cap,needed,e);
 }
 lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
+    if(atomic_load(&tokenizer_fault)){
+        owner(m);return error(e,LIE_INVALID,"synthetic_tokenizer_failure");
+    }
     owner(m);bool merged=atomic_load(&merge_tokenizer)&&n>=5&&s[0]=='a'&&s[1]=='b';
     if(atomic_load(&merge_tokenizer)&&n>=2&&s[0]=='x'){
         size_t count=0;
@@ -416,17 +456,24 @@ lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     --(*s)->model->sequences; lie_steering_policy_release(&(*s)->steering_policy);free((*s)->prompt);free(*s); *s=NULL;
     return fault ? error(e,LIE_BACKEND_FAILED,"synthetic_sequence_close_failure") : LIE_OK;
 }
+static void select_fixture_output(lie_sequence *s) {
+    /* Scripted raw tool/reasoning fixtures deliberately bypass sampling,
+     * including configured constraints. Exercise the parser independently
+     * with exact valid/malformed streams; these are not model mask tests. */
+    if (s->mode >= 100 && s->mode <= 121 && (s->mode != 110 || !s->preserve_constraint))
+      s->constrained_output = NULL;
+    if (s->mode == 124) s->constrained_output = "{\"action\":1}";
+    if (s->mode == 125) s->constrained_output = "{\"action\":1}more";
+    if (s->mode == 123)
+      s->constrained_output = "{\"answer\":1}\n{\"answer\":2}more words</think>{\"ok\":true}";
+    if (s->mode == 121) s->constrained_output = NULL;
+}
 static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t count, lie_error *e) {
     owner(s->model); assert(!s->model->failed && count>s->position && count-s->position<=s->model->chunk);
     atomic_fetch_add(&prefill_calls,1); barrier(FAKE_PREFILL);
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     s->live_configuring=false;s->mode=tokens[0];
-    /* Scripted raw tool/reasoning fixtures deliberately bypass sampling,
-     * including configured constraints. Exercise the parser independently
-     * with exact valid/malformed streams; these are not model mask tests. */
-    if (s->mode >= 100 && s->mode <= 121)
-      s->constrained_output = NULL;
-    if (s->mode == 121) s->mode = 0; /* Explicit faulty provider: plain output despite required tool. */
+    select_fixture_output(s);
     if (s->mode==8) { struct timespec t={0,500000000}; nanosleep(&t,NULL); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if (s->mode==PREFILL_REFUSAL) return error(e,LIE_INVALID,"synthetic_prefill_refusal");
@@ -434,6 +481,10 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
     memcpy(s->prompt,tokens,count*sizeof(*tokens));s->position=(unsigned)count;s->predictor_position=(unsigned)count-1; return LIE_OK;
 }
 static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_error *e) {
+    if (s->live_configuring) {
+      select_fixture_output(s);
+      s->live_configuring = false;
+    }
     owner(s->model); assert(!s->model->failed); atomic_fetch_add(&decode_calls,1); barrier(FAKE_DECODE);
     if (s->mode==9) { struct timespec t={0,50000000}; nanosleep(&t,NULL); }
     if (s->mode==DECODE_REFUSAL) return error(e,LIE_INVALID,"synthetic_decode_refusal");
@@ -442,6 +493,10 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
     if (s->forced) {
       s->forced = false;
       s->prompt[s->position++] = s->forced_token;
+      if (s->model->mtp) s->predictor_position = s->position - 1;
+      /* Generic diagnostic IDs advance this synthetic continuation counter;
+       * byte-coded reasoning-close fixtures retain their existing semantics. */
+      if(s->forced_token<128||s->forced_token>=384)++s->step;
       *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
       /* Synthetic model continuation after a real accepted close marker. */
       size_t close_bytes = strlen(s->model->reasoning_format.close_marker);
@@ -468,11 +523,18 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
-    if(s->mode==114){
-      bool done=s->step==256;
+    if(s->mode==114 || s->mode==122){
+      bool done=s->step==(s->mode==122 ? 4*817+16 : 256);
       *out=(lie_decode_result){.stop=done,.position=s->position};
       if(!done){
-        out->token=128+(unsigned char)"abc "[s->step++%4];
+        if (s->mode == 122) {
+          /* One 817-token period, written as interleaved upper/lower digits. */
+          unsigned k = s->step % 817;
+          out->token = 128 + (k % 2 ? 'a' + (k / 2) % 26 : 'A' + k / 52);
+        } else {
+          out->token = 128 + (unsigned char)"abc "[s->step % 4];
+        }
+        ++s->step;
         s->prompt[s->position]=out->token;out->emitted=1;out->position=++s->position;
       }
       return LIE_OK;
@@ -503,11 +565,12 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
         if (!done) { out->token=128+(unsigned char)text[s->step++];s->prompt[s->position]=out->token;out->emitted=1;out->position=++s->position; }
         return LIE_OK;
     }
-    bool done=s->eos_policy==LIE_EOS_STOP && (s->mode==6 || (s->mode==0 && s->step==8));
+    const int mode = s->mode == 121 ? 0 : s->mode;
+    bool done=s->eos_policy==LIE_EOS_STOP && (mode==6 || (mode==0 && s->step==8));
     *out=(lie_decode_result){.stop=done,.position=s->position};
     if (!done) {
-        out->token=s->mode==0?(int)s->step:s->mode==3?1001:s->mode==4?1002:s->mode==10?1003:1000;
-        if(s->mode==0){float best=2+s->bias[out->token];int32_t selected=out->token;
+        out->token=mode==0?(int)s->step:s->mode==3?1001:s->mode==4?1002:s->mode==10?1003:1000;
+        if(mode==0){float best=2+s->bias[out->token];int32_t selected=out->token;
             for(int32_t t=0;t<2048;++t){float value=-10+s->bias[t];if(value>best){best=value;selected=t;}}
             out->token=selected;
         }
@@ -579,7 +642,7 @@ lie_status lie_sequence_live_check(lie_sequence *s,const int32_t *tokens,size_t 
 lie_status lie_sequence_live_begin(lie_sequence *s,const int32_t *tokens,size_t n,lie_error *e) {
     lie_status rc=lie_sequence_live_check(s,tokens,n,e);if(rc!=LIE_OK)return rc;
     s->step=0;s->terminal_selected=false;s->eos_policy=LIE_EOS_STOP;
-    s->constrained_output=NULL;s->forced=false;s->forced_token=-1;
+    s->constrained_output=NULL;s->preserve_constraint=false;s->forced=false;s->forced_token=-1;
     s->prefill_chunk=0;memset(s->scope,0,sizeof(s->scope));
     memset(s->bias,0,sizeof(s->bias));s->live_configuring=true;return LIE_OK;
 }
@@ -617,6 +680,19 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   snprintf(last_constraints.first_name,sizeof(last_constraints.first_name),"%s",
       o->tool_count ? o->tools[0].name : "");
   pthread_mutex_unlock(&gate);
+  s->preserve_constraint = o->required_answer_close || o->format != LIE_FORMAT_TEXT;
+  if (o->required_answer_close) {
+    if (!o->thinking || (o->format != LIE_FORMAT_TEXT && o->format != LIE_FORMAT_JSON_OBJECT) || o->tool_count ||
+        strcmp(o->required_answer_close, s->model->reasoning_format.close_marker))
+      return error(e, LIE_INVALID, "invalid plain thinking answer constraint");
+    if (o->format == LIE_FORMAT_JSON_OBJECT)
+      s->constrained_output = s->model->reasoning_alternative
+          ? "Check.[[/reason]]Result: {}" : "Check.</think>Result: {}";
+    else
+      s->constrained_output = s->model->reasoning_alternative
+          ? "Check.[[/reason]]Free text." : "Check.</think>Free text.";
+    return LIE_OK;
+  }
   if (o->format != LIE_FORMAT_TEXT)
     s->constrained_output = "{\"ok\":true}";
   if (o->tool_count)
@@ -656,9 +732,17 @@ lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
   for (size_t i = 0; i < *required; ++i) p[i] = 128 + close[i];
   return LIE_OK;
 }
+lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    owner(s->model);
+    if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
+    if (!s->terminal_selected || s->position != position || s->forced)
+        return error(e, LIE_INVALID, "invalid synthetic terminal frontier");
+    s->terminal_selected = false;
+    return LIE_OK;
+}
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {
   owner(s->model);
-  if (!s->position || s->forced || token < 128 || token >= 384)
+  if (!s->position || s->forced || token < 0 || token >= 2047)
     return error(e, LIE_INVALID, "invalid fixture forced token");
   s->forced = true; s->forced_token = token; return LIE_OK;
 }
@@ -771,7 +855,9 @@ static lie_status fixture_state_write(lie_sequence *s,const lie_state_layout *l,
         if(p->role==LIE_STATE_MODEL_COMPONENT+9){unsigned predictor[4];memcpy(predictor,(const char *)bytes+p->offset,sizeof(predictor));assert(predictor[1]==(unsigned)recurrent[1]);}
         else if(p->role!=LIE_STATE_CACHE_SCOPE)for(uint64_t i=0;i<p->bytes;++i)assert(((const unsigned char *)bytes)[p->offset+i]==0x5a);
     }
-    s->mode=recurrent[0];s->step=(unsigned)recurrent[1];return LIE_OK;
+    s->mode=recurrent[0];s->step=(unsigned)recurrent[1];
+    select_fixture_output(s);
+    return LIE_OK;
 }
 
 static uint32_t fixture_state_format(lie_sequence *s){
@@ -833,7 +919,15 @@ lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const uint32_t *li
     for(size_t i=0;i<n;++i){
         out[i]=(lie_mtp_outcome){.status=LIE_OK};
         if(!limits[i]||limits[i]>LIE_MTP_MAX_OUTPUT)return LIE_INVALID;
-        for(uint32_t k=0;k<limits[i];++k){lie_decode_result d={0};lie_status rc=lie_sequence_decode(rows[i],&d,e);
+        uint32_t emission_limit=limits[i];
+        if(atomic_load(&mtp_short_first_burst)) {
+            if(rows[i]->step==0)emission_limit=1;
+            else if(rows[i]->step==1) {
+                atomic_store(&mtp_second_burst_limit,limits[i]);
+                barrier(FAKE_MTP_SECOND_BURST);
+            }
+        }
+        for(uint32_t k=0;k<emission_limit;++k){lie_decode_result d={0};lie_status rc=lie_sequence_decode(rows[i],&d,e);
             if(rc!=LIE_OK){out[i]=(lie_mtp_outcome){.status=rc};if(rc!=LIE_CANCELLED)return rc;break;}
             out[i].stop=d.stop;out[i].position=d.position;
             if(d.emitted){out[i].tokens[out[i].emitted++]=d.token;if(d.emitted>1)out[i].emitted=limits[i]+1;}

@@ -1,0 +1,279 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "run": "lie-hc-moe-next-20261021-r197",
+  "plan_sha256": "a4f64b53c813da9852e5cf7cbd5cf330233c19cde2f7dbc28fc77ef3055cc0d4",
+  "selected_product_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "fd8d10844c77e4c66d788db520bb6c257818bf8dcc4d348867198a750fa60ff4",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "dae3a04d6f3699dd05af2080413f95a9e8dd675582b0674ede0219efe9b22509",
+    "tools/qualification/hc-moe-next-gpu.cpp": "55a345c8d8ced11d759e7a505ffeef7d8b81515cccfb0f85834e8087780198f6",
+    "tools/qualification/hc-moe-next-probe.h": "52174c9af0c43f23f01dc999b7c8ea1a9e7b41e91fb7c53cf1af625204b95fdd",
+    "tools/qualification/hc-moe-next-probe.hip": "d852015f8bab83a370913e1254e82ee4b8ce612252363a9b5a6dcc1eb41ebb45",
+    "tools/qualification/hc_moe_next/CMakeLists.txt": "8e9a3a43780291a7355ce085f9638273b895c2265a942376f225c6db0a2bdc64",
+    "tools/qualification/review-hc-moe-next.py": "bbef12738ebcc474358cda505d7624bba8a0c918bd8d4b124bed34ec5b221641"
+  },
+  "artifact_sha256": {
+    "build/q2-hc-moe-next-r197/parent-hc.o": "7eba7dd4ca7155b7b6b5a3b45306bff3b12f33dddb49685403dab1b334f8b618",
+    "build/q2-hc-moe-next-r197/normal.o": "8107c8e3e7f15f593480ae918a777a3ed168256ea90ca78634d02d2f6f65b5ac",
+    "build/q2-hc-moe-next-r197/diagnostic.o": "abe023b26dc2034a1132bea4db4755f777f46e216ca39672131d3f0dddb677dc",
+    "build/q2-hc-moe-next-r197/fixture/lie-hc-moe-next-qualify": "97430663e8f0f26a5f2dd32e9458f4603a34fd19b9beb0cb51c9b7b218298647"
+  },
+  "native_gpu_functions_byte_identical": 19,
+  "resource_metadata": {
+    "native": {
+      ".group_segment_fixed_size": 10368,
+      ".name": "_ZN3lie8qwen_hip2hc34HcCombineMoeHalfDeferredNormKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_",
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 34,
+      ".vgpr_count": 84,
+      ".wavefront_size": 32
+    },
+    "inject": {
+      ".group_segment_fixed_size": 128,
+      ".name": "_ZN3lie8qwen_hip2hc26HcInjectDeferredNormKernelIfLb0EEEvPKT_PKfS7_PfS8_jS7_S7_",
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 22,
+      ".vgpr_count": 42,
+      ".wavefront_size": 32
+    },
+    "candidate": {
+      ".group_segment_fixed_size": 41472,
+      ".name": "_ZN3lie8qwen_hip2hc24HcMoeHalfNextInjectProbeEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 38,
+      ".vgpr_count": 92,
+      ".wavefront_size": 32
+    }
+  },
+  "independent_review": {
+    "passed": true,
+    "plan_sha256": "a4f64b53c813da9852e5cf7cbd5cf330233c19cde2f7dbc28fc77ef3055cc0d4",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "scope": "Complete native MoE half/deferred norm plus next injection versus fused reuse",
+    "exact_parent_array_pairs": 72,
+    "fp64_witnesses": [
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 3.414988059002866e-08,
+          "scales": 2.024938479117111e-07,
+          "half": 0.0009762049654007399,
+          "injection": 2.963998224636555e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 9.139325030105283e-08,
+          "scales": 2.700545769229734e-07,
+          "half": 0.0009742997434627476,
+          "injection": 3.0601560752074874e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 0.0,
+          "scales": 0.0,
+          "half": 0.0,
+          "injection": 0.0
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 4.578452794667953e-08,
+          "scales": 2.0928230393124636e-07,
+          "half": 0.0009762988454529165,
+          "injection": 2.9445329320643143e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 7.276433655611925e-08,
+          "scales": 1.5856842550121542e-07,
+          "half": 0.0009756389284349964,
+          "injection": 3.1121672439127224e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 6.929306306524552e-08,
+          "scales": 2.3236295021433762e-07,
+          "half": 0.0009762718238044421,
+          "injection": 2.8364134641023497e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 5.951182990848736e-08,
+          "scales": 1.7592505852093154e-07,
+          "half": 0.0009754797453891406,
+          "injection": 3.5904219219951017e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 5.231832700403061e-08,
+          "scales": 3.9629952874875585e-07,
+          "half": 0.000973881435655688,
+          "injection": 8.069178476510785e-07
+        }
+      },
+      {
+        "witness_values": 61488,
+        "max_absolute_error": {
+          "residual": 5.846112205443177e-08,
+          "scales": 2.578257034535625e-07,
+          "half": 0.0009766880891546315,
+          "injection": 2.807503005908263e-07
+        }
+      }
+    ],
+    "graph_replays": 3,
+    "timed_complete_array_checks": 32,
+    "in_place_injection": true,
+    "arrays_sha256": "0f1f55da615c2a6dcffc87986a88147bfce99f903a733ff209e863bda02ed38a",
+    "model_inference": false,
+    "default_promoted": false,
+    "samples_ms": {
+      "native": [
+        2.24976945,
+        2.210820915,
+        2.217595575,
+        2.203660965,
+        2.21333599,
+        2.206960915
+      ],
+      "candidate": [
+        1.91123152,
+        1.9138515,
+        1.90647197,
+        1.9086715,
+        1.908591985,
+        1.91023147
+      ]
+    },
+    "means_ms": {
+      "native": 2.2170239683333333,
+      "candidate": 1.9098416575
+    },
+    "latency_change_percent": -13.855615240112185,
+    "paired_change_percent": [
+      -15.047672107024123,
+      -13.432540509505731,
+      -14.029772087726133,
+      -13.386336178079006,
+      -13.768537916378442,
+      -13.445160853698212
+    ],
+    "favorable_pairs": 6,
+    "discarded_samples": 0
+  },
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 19,
+    "artifact_hashes_verified": 20,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "6b5321459aca4a70266aef83cffa9dd12cf9562b761cfb18df7c645cb0100384",
+    "release_sha256": "d01ef86b789f0c808911adb350db073d7c0ba979d14685188285d2b969450b1b",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "preserved_failures": [
+    {
+      "run": "lie-hc-moe-next-20261021-r195",
+      "plan_sha256": "a6abec759a26c8771888b33a4c5dfd3952760ddc823d37056b3a63c72f71c908",
+      "first_failure": {
+        "case": 0,
+        "rows": 16,
+        "used": 1,
+        "pass": 0,
+        "output_slot": 3,
+        "element": 0
+      },
+      "cause": "Native injection and half producer use different F32 normalization rounding; reuse changed injection bits.",
+      "performance_assessed": false,
+      "timing_started": false,
+      "verification": {
+        "passed": false,
+        "local_artifact_hashes_verified": 14,
+        "artifact_hashes_verified": 14,
+        "raw_arrays_retained_remote": true,
+        "raw_arrays_collected_locally": false,
+        "full_array_CPU_replay": false,
+        "actual_launch_exit": 1,
+        "external_passed": true,
+        "strong_sha256": "1677cde0022fe1830231072a3f9dea170528c4b1f37fbca3e46b90b3a96c50bb",
+        "release_sha256": "8c5861b6a6cca60f0b5ac5c0c1bb6221cc2c288a003a6e17f56255ab664fbe0e",
+        "quality_assessed": false,
+        "performance_assessed": false,
+        "error": "RuntimeError('case 0/fixture exited 1')"
+      },
+      "source_sha256": {
+        "kernels/hip/qwen_flash/hc_deferred.hpp": "fd8d10844c77e4c66d788db520bb6c257818bf8dcc4d348867198a750fa60ff4",
+        "kernels/hip/qwen_flash/hc_moe_half_body.inc": "eba702ed2e9d89c388602e441d7d281ce4191a27cbfdecd179aacaad84ff829b",
+        "tools/qualification/hc-moe-next-gpu.cpp": "55a345c8d8ced11d759e7a505ffeef7d8b81515cccfb0f85834e8087780198f6",
+        "tools/qualification/hc-moe-next-probe.h": "52174c9af0c43f23f01dc999b7c8ea1a9e7b41e91fb7c53cf1af625204b95fdd",
+        "tools/qualification/hc-moe-next-probe.hip": "d852015f8bab83a370913e1254e82ee4b8ce612252363a9b5a6dcc1eb41ebb45",
+        "tools/qualification/hc_moe_next/CMakeLists.txt": "8e9a3a43780291a7355ce085f9638273b895c2265a942376f225c6db0a2bdc64",
+        "tools/qualification/review-hc-moe-next.py": "bbef12738ebcc474358cda505d7624bba8a0c918bd8d4b124bed34ec5b221641"
+      },
+      "source_capsule": "evidence/q2-ar-prefill-recovery-20261019/r195-hc-moe-next/source"
+    },
+    {
+      "run": "lie-hc-moe-next-20261021-r196",
+      "plan_sha256": "0783cc725d327c6d8748399da96b1705394c8647a67ba035546d18af56c8159d",
+      "first_failure": {
+        "case": 0,
+        "rows": 16,
+        "used": 1,
+        "pass": 0,
+        "output_slot": 2,
+        "element": 20678
+      },
+      "cause": "Fast-math reassociated the retained half producer while adding the injection graph.",
+      "performance_assessed": false,
+      "timing_started": false,
+      "verification": {
+        "passed": false,
+        "local_artifact_hashes_verified": 14,
+        "artifact_hashes_verified": 14,
+        "raw_arrays_retained_remote": true,
+        "raw_arrays_collected_locally": false,
+        "full_array_CPU_replay": false,
+        "actual_launch_exit": 1,
+        "external_passed": true,
+        "strong_sha256": "0d129914ecf4d93441e306a306e8826b3dfbe9834e99f220b64cee4eb246a829",
+        "release_sha256": "3f8428c373a58b6fc7f4f2e3b76f960dcfa74e3534f368d8e112980e8b698839",
+        "quality_assessed": false,
+        "performance_assessed": false,
+        "error": "RuntimeError('case 0/fixture exited 1')"
+      },
+      "source_sha256": {
+        "kernels/hip/qwen_flash/hc_deferred.hpp": "fd8d10844c77e4c66d788db520bb6c257818bf8dcc4d348867198a750fa60ff4",
+        "kernels/hip/qwen_flash/hc_moe_half_body.inc": "fe763b65507167bce17ddef7e9a4817c8f75d35b6adcaedecb54f8b25d5b8a65",
+        "tools/qualification/hc-moe-next-gpu.cpp": "55a345c8d8ced11d759e7a505ffeef7d8b81515cccfb0f85834e8087780198f6",
+        "tools/qualification/hc-moe-next-probe.h": "52174c9af0c43f23f01dc999b7c8ea1a9e7b41e91fb7c53cf1af625204b95fdd",
+        "tools/qualification/hc-moe-next-probe.hip": "d852015f8bab83a370913e1254e82ee4b8ce612252363a9b5a6dcc1eb41ebb45",
+        "tools/qualification/hc_moe_next/CMakeLists.txt": "8e9a3a43780291a7355ce085f9638273b895c2265a942376f225c6db0a2bdc64",
+        "tools/qualification/review-hc-moe-next.py": "bbef12738ebcc474358cda505d7624bba8a0c918bd8d4b124bed34ec5b221641"
+      },
+      "source_capsule": "evidence/q2-ar-prefill-recovery-20261019/r196-hc-moe-next/source"
+    }
+  ],
+  "actual_model_launch_verified": false,
+  "model_performance_measured": false,
+  "default_promoted": false,
+  "next": "Integrate through the shared model owner and typed adjacent deferred-norm ticket; qualify original-weight caller and matched corpus-walk before automatic admission."
+}

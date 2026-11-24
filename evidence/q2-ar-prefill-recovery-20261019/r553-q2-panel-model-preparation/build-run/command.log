@@ -1,0 +1,22 @@
+compile-device_model.cpp 0
+compile-executor.cpp 0
+compile-batch.cpp 0
+compile-engine.cpp 0
+compile-gufo.cpp 0
+compile-C17-gpu_resources 0
+compile-C17-qwen_q2_panel_owner 0
+compile-C17-qwen_q2_panel_model 0
+copy-qualified-numerical 0
+copy-model_archive 0
+replace-model_archive 0
+copy-core_archive 0
+replace-core_archive 0
+copy-matrix_archive 0
+replace-matrix_archive 0
+copy-adapter_archive 0
+replace-adapter_archive 0
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r553-q2-panel-model-preparation/build.py", line 77, in <module>
+    expected={p.name for p in updates};assert changed|added==expected,(key,changed,added,expected)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('adapter_archive', set(), set(), {'gufo.cpp.o'})

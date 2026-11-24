@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "error_type": "SyntaxError",
+  "scope": "local metadata-only assertion inspection",
+  "qualified_comparison_reader_changed": false,
+  "Mini_or_model_rerun": false,
+  "new_GPU_work": false
+}

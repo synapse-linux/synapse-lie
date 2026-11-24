@@ -1,0 +1,1 @@
+{"passed": true, "verified_retained_CTests": 2, "GPU_used": false, "latest_actual_GPU_test": "R636", "R637_GPU_tests": "not run", "receipt": "docs/development/validation/qwen-attention-native-isa-layout-r637-2026-10-31.json", "receipt_sha256": "befbdb20c64bf8586a9a450d035b61f275492bde088f1691670704e2d65bc294"}

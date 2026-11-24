@@ -1,0 +1,26 @@
+{
+  "schema": "lie.hc-down-panel-pair-composition.v1",
+  "native_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+  "candidate_sha256": "416add1c564c1dff0c9d8afb3c2cc5702fc0e4b5e1226b465fff35c4f1f111c8",
+  "edits": [
+    "pair-origin",
+    "second-panel-load-bank",
+    "independent-two-chain-states",
+    "initialize-both-states",
+    "retained-B-two-panel-WMMA",
+    "unchanged-per-panel-epilogues"
+  ],
+  "inverse_native_exact": true,
+  "retained_K16_chains_per_panel": 2,
+  "native_BK": 256,
+  "native_BN": 32,
+  "panels_per_group": [
+    2,
+    2,
+    1
+  ],
+  "original_F32_and_F16_publications": true,
+  "native_source_changed": false,
+  "GPU_compiled": false,
+  "GPU_used": false
+}

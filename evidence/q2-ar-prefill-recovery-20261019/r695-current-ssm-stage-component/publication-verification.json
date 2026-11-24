@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all37_local_artifacts_rehashed": true,
+  "full_remote_array_replay_and_all38_hashes_verified": true,
+  "fraction_timing_arithmetic": true,
+  "all8_timing_pairs_and19_stage_records_preserved": true,
+  "interval_medians_independently_verified": true,
+  "original13_numerical_graph_timing_helpers_AST_exact": true,
+  "original_clock_coefficient_capture_and_marker_sources_exact": true,
+  "native_module_and_resource_envelope_verified": true,
+  "normal_binaries_selection_and_canonical_rates_unchanged": true,
+  "latest_model_and_speed_candidate_unchanged": true,
+  "frozen_source_unchanged": true,
+  "source_sha256": {
+    "verify.py": "5275b5731ce313af2450229b56d52f16fef4a7d170183d5b7b8b3ec6b3fe6841",
+    "publish.py": "9c868e357eb35d095a6cc08c5e09dde0b6966fbadf7f1f18bea4a6eeb7be3397"
+  }
+}

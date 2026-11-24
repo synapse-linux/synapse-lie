@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-panel-pair-audit.py", line 141, in <module>
+    result = run(args.reference, args.readelf, args.objdump, args.output)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-panel-pair-audit.py", line 44, in run
+    assert audit.validate_descriptors(native_descriptor, native_descriptor, original, candidate) == [144, 144]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

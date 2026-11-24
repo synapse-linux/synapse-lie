@@ -1,0 +1,10 @@
+[
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-verification-thermal/command.log",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-verification-thermal/plan.json",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-verification-thermal/result.json",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-verification-thermal/temperatures.jsonl",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-retention-thermal/command.log",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-retention-thermal/plan.json",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-retention-thermal/result.json",
+  "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/result-retention-thermal/temperatures.jsonl"
+]

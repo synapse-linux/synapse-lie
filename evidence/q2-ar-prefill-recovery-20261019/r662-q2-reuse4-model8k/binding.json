@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "64201772e37f1bee05bc4e2f31ee685d1abde23ea3268e0e2949dadc19660225",
+  "binary_sha256": "acd25d85ef86e534aff27d0b3b72e96410e0b32f2428df8d9fa2f8c0d6d48232",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_q2_kernel": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "candidate_q2_kernel": "void lie::qwen_hip::routed::RoutedQ2Reuse4Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2173616,
+      "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+    },
+    "candidate": {
+      "bytes": 107640,
+      "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915"
+    }
+  }
+}

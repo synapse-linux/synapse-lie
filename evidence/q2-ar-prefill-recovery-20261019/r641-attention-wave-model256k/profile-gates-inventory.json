@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "interim": true,
+  "final_model_throughput_assessed": false,
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/read-profile-gates.py",
+      "sha256": "5dfb5b88388d173bae6c043c50c5197418102af6222293594fdb638414bdfa1f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/profile-gates-observation.json",
+      "sha256": "513495c24c18c192cf5b2503ef066a8d2f5cfd0b5dab24617349d0ee3dba5039"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0005.json",
+      "sha256": "16feb3e7ed596604767c6d6f3db2cc3d88d394b9f8dbf6a0280b72ca85e5defa"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"passed": true, "GPU_used": false, "model_processes": 4, "new_builds": 0, "staged_files": 10}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r842-indexer-word-model-route/test-method.py", line 118, in <module>
+    assert review.case(fixture,0,p)['passed']
+           ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r842-indexer-word-model-route/review.py", line 64, in case
+    assert [x['name']for x in loaded['targets']]==['parent','candidate']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

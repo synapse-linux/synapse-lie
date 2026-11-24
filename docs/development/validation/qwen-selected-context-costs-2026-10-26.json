@@ -1,0 +1,290 @@
+{
+  "schema": "synapse-lie.selected-context-costs-publication.v1",
+  "passed": true,
+  "new_GPU_work": false,
+  "selected_build": "build/q2-indexer-carry-normal-r406",
+  "new_throughput_claim": false,
+  "performance_target_complete": false,
+  "MTP_optimization_paused": true,
+  "profile_attribution_only": true,
+  "analysis": "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/analysis.json",
+  "analysis_sha256": "9aa1bbf53598a43e8512afc93e29198cdb6b17696ee8a8db2ad2e5561dbeca7b",
+  "traces": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/1-profile-candidate-8192-profile/cachyos-x8664/104504_kernel_trace.csv",
+      "sha256": "42478f009c22c0be53525acc7e836088553092be65e532b612cdcb33ff5a3495",
+      "depth": 8192,
+      "chunks": 4,
+      "all_frozen_profile_checks_reproduced": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/3-profile-candidate-16384-profile/cachyos-x8664/104622_kernel_trace.csv",
+      "sha256": "2f099cd8941e2cec7db37cc5ddb5a85b51609a7a6f15b3b67114f88525b739d1",
+      "depth": 16384,
+      "chunks": 8,
+      "all_frozen_profile_checks_reproduced": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/5-profile-candidate-262144-profile/cachyos-x8664/104752_kernel_trace.csv",
+      "sha256": "aed645369d7d2b9c9b05431b91e106f5b3eb7d0215ebd78bf8a7040482853ee3",
+      "depth": 262144,
+      "chunks": 128,
+      "all_frozen_profile_checks_reproduced": true
+    }
+  ],
+  "source_qualification_sha256": "b7f58335025f351ce6ca62fe6a9388ac2f44f54dca86b83eece30bd1d504b231",
+  "strong_sha256": "95741e44e30d47ddd32cb4f1659ef8500843e77c268c26758a861bea0a6b5c8f",
+  "release_sha256": "0f846cf852697ec5b77759c53af454eacfc4f0975ff19c1b799412845a56431b",
+  "selected_captured": {
+    "path": "build/q2-indexer-carry-normal-r406/synapse-lie-bench-captured",
+    "sha256": "a350d79d28ceef52f7f5f67ac17c0be5a5466511b15382ce65c203e1461c9542"
+  },
+  "all_classified_dispatches": 243189,
+  "prefill_chunks": 140,
+  "diagnostic_decode_steps": 3,
+  "independent_negative_controls": 14,
+  "source_pin_count_preserved_for_running_R416": 94,
+  "signed_context_deltas": [
+    {
+      "from_context": 8192,
+      "to_context": 262144,
+      "signed_family_delta_ns": {
+        "Attention WMMA": 104953754,
+        "Attention key/value pooling": 8518,
+        "Attention row storage and RoPE": 24802,
+        "F16-stored dense projections": 1545915,
+        "GDN PLE recurrent state": 2557499,
+        "HC projection and mixing": 5453942,
+        "Indexer score and mark": 217755714,
+        "Q8 activation quantization": -29411,
+        "Q8 dense projection": 3818060,
+        "Q8 vocabulary projection": -6480,
+        "Q8-stored SSM input projection/convolution": 11486717,
+        "Q8-stored attention projections": 5295347,
+        "Q8-stored generic dense projections": 3822144,
+        "activation and casts": -87198,
+        "embedding": 91078,
+        "expert combine and counts": 30041,
+        "expert router": 319669,
+        "normalization": 4199,
+        "routed experts and preparation": 11879626,
+        "runtime buffer operations": -8202
+      },
+      "interval_delta_ns": {
+        "kernel_ns": 368915734,
+        "union_ns": 368915734,
+        "span_ns": 367175255,
+        "gap_ns": -1740479,
+        "overlap_ns": 0
+      },
+      "closure_residual_ns": 0,
+      "indexer_share_of_kernel_time_increase_percent": 59.02586795064696
+    },
+    {
+      "from_context": 131072,
+      "to_context": 262144,
+      "signed_family_delta_ns": {
+        "Attention WMMA": 651463,
+        "Attention key/value pooling": 1960,
+        "Attention row storage and RoPE": 11600,
+        "F16-stored dense projections": -12841,
+        "GDN PLE recurrent state": 260596,
+        "HC projection and mixing": -238034,
+        "Indexer score and mark": 119842221,
+        "Q8 activation quantization": 15514,
+        "Q8 dense projection": 89871,
+        "Q8 vocabulary projection": 5360,
+        "Q8-stored SSM input projection/convolution": 421515,
+        "Q8-stored attention projections": 1303447,
+        "Q8-stored generic dense projections": -1049139,
+        "activation and casts": -56839,
+        "embedding": 8919,
+        "expert combine and counts": 16599,
+        "expert router": 10803,
+        "normalization": -150156,
+        "routed experts and preparation": 2976146,
+        "runtime buffer operations": -16640
+      },
+      "interval_delta_ns": {
+        "kernel_ns": 124092365,
+        "union_ns": 124092365,
+        "span_ns": 115957326,
+        "gap_ns": -8135039,
+        "overlap_ns": 0
+      },
+      "closure_residual_ns": 0,
+      "indexer_share_of_kernel_time_increase_percent": 96.57501571510866
+    }
+  ],
+  "points": [
+    {
+      "context": 2048,
+      "HC_ms": 310.232899,
+      "Q8_SSM_ms": 154.825977,
+      "routed_ms": 378.705535,
+      "WMMA_ms": 44.282447,
+      "indexer_ms": 0.0,
+      "all_kernel_ms": 1227.026235
+    },
+    {
+      "context": 8192,
+      "HC_ms": 310.096781,
+      "Q8_SSM_ms": 154.439705,
+      "routed_ms": 380.1089,
+      "WMMA_ms": 127.860381,
+      "indexer_ms": 15.192573,
+      "all_kernel_ms": 1328.949901
+    },
+    {
+      "context": 16384,
+      "HC_ms": 312.260195,
+      "Q8_SSM_ms": 158.031098,
+      "routed_ms": 374.413454,
+      "WMMA_ms": 163.548319,
+      "indexer_ms": 20.856834,
+      "all_kernel_ms": 1372.614661
+    },
+    {
+      "context": 32768,
+      "HC_ms": 310.21418,
+      "Q8_SSM_ms": 158.396249,
+      "routed_ms": 375.678532,
+      "WMMA_ms": 185.994633,
+      "indexer_ms": 31.171296,
+      "all_kernel_ms": 1405.519518
+    },
+    {
+      "context": 65536,
+      "HC_ms": 315.157009,
+      "Q8_SSM_ms": 164.997523,
+      "routed_ms": 388.127094,
+      "WMMA_ms": 209.417723,
+      "indexer_ms": 57.471227,
+      "all_kernel_ms": 1491.258828
+    },
+    {
+      "context": 131072,
+      "HC_ms": 315.788757,
+      "Q8_SSM_ms": 165.504907,
+      "routed_ms": 389.01238,
+      "WMMA_ms": 232.162672,
+      "indexer_ms": 113.106066,
+      "all_kernel_ms": 1573.77327
+    },
+    {
+      "context": 196608,
+      "HC_ms": 317.33796,
+      "Q8_SSM_ms": 165.940782,
+      "routed_ms": 390.528029,
+      "WMMA_ms": 232.907533,
+      "indexer_ms": 168.746862,
+      "all_kernel_ms": 1633.873796
+    },
+    {
+      "context": 262144,
+      "HC_ms": 315.550723,
+      "Q8_SSM_ms": 165.926422,
+      "routed_ms": 391.988526,
+      "WMMA_ms": 232.814135,
+      "indexer_ms": 232.948287,
+      "all_kernel_ms": 1697.865635
+    }
+  ],
+  "indexer_source_budgets": [
+    {
+      "context": 8192,
+      "score_calls_per_chunk": 48,
+      "live_queries_per_call": 512,
+      "heads": 4,
+      "dim": 128,
+      "ratio": 4,
+      "maximum_live_key_bytes_per_layer": 524288,
+      "unique_query_bytes_per_layer": 4194304,
+      "score_scratch_allocation_bytes": 134348800,
+      "mask_view_bytes_per_panel": 4198400,
+      "mask_allocation_bytes_per_chunk": 16793600,
+      "logical_score_write_bytes_per_chunk": 176136192,
+      "source_FMA_terms_per_chunk": 22545432576,
+      "source_key_read_bytes_pair": 5637144576,
+      "hypothetical_source_key_read_bytes_four": 2819358720,
+      "source_key_request_reduction_percent": 49.98604910714286,
+      "actual_physical_traffic_measured": false,
+      "hypothetical_four_query_GPU_measured": false
+    },
+    {
+      "context": 131072,
+      "score_calls_per_chunk": 48,
+      "live_queries_per_call": 512,
+      "heads": 4,
+      "dim": 128,
+      "ratio": 4,
+      "maximum_live_key_bytes_per_layer": 8388608,
+      "unique_query_bytes_per_layer": 4194304,
+      "score_scratch_allocation_bytes": 134348800,
+      "mask_view_bytes_per_panel": 4198400,
+      "mask_allocation_bytes_per_chunk": 16793600,
+      "logical_score_write_bytes_per_chunk": 3196035072,
+      "source_FMA_terms_per_chunk": 409092489216,
+      "source_key_read_bytes_pair": 102273908736,
+      "hypothetical_source_key_read_bytes_four": 51137740800,
+      "source_key_request_reduction_percent": 49.99923105314961,
+      "actual_physical_traffic_measured": false,
+      "hypothetical_four_query_GPU_measured": false
+    },
+    {
+      "context": 262144,
+      "score_calls_per_chunk": 48,
+      "live_queries_per_call": 512,
+      "heads": 4,
+      "dim": 128,
+      "ratio": 4,
+      "maximum_live_key_bytes_per_layer": 16777216,
+      "unique_query_bytes_per_layer": 4194304,
+      "score_scratch_allocation_bytes": 134348800,
+      "mask_view_bytes_per_panel": 4198400,
+      "mask_allocation_bytes_per_chunk": 16793600,
+      "logical_score_write_bytes_per_chunk": 6417260544,
+      "source_FMA_terms_per_chunk": 821409349632,
+      "source_key_read_bytes_pair": 205353123840,
+      "hypothetical_source_key_read_bytes_four": 102677348352,
+      "source_key_request_reduction_percent": 49.99961703431373,
+      "actual_physical_traffic_measured": false,
+      "hypothetical_four_query_GPU_measured": false
+    }
+  ],
+  "limitations": [
+    "Profile timings are not the separate unprofiled PP2048/TG128 throughput.",
+    "One diagnostic trace per depth; within-trace context progression is not a set of independent repetitions.",
+    "Exactly one cold decode step is verified by three independent once-per-layer call counts; do not infer sustained AR scheduling cost.",
+    "All initialization GPU work remains separate; packing is not silently omitted or amortized.",
+    "Stage shares use sums; total busy uses interval union and retains overlap, interchunk gaps and idle.",
+    "No physical transaction counters or measured DRAM ceiling; no hardware saturation verdict.",
+    "R416 is still an independent live experiment; its result is not inferred from this R406 analysis."
+  ],
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/analyze.py": "72c2e1550481a2e4820caa379edab094a9d5c271407fb8ccab1a8db605e0be42",
+    "evidence/q2-ar-prefill-recovery-20261019/r363-current-normal-stage-costs/analyze.py": "1f2ff1242d209d05d2b0011a3fe2f7e4187f969f6bdaee023e96d372328ef04c",
+    "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814",
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/profile-review.py": "302eb63fbaf07c4a18d68819ee82f0b01ba0223715397b3fc994aebb27e4c4cb",
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/publish.py": "17d80fc912153613540996301d5af80e04e9878ed846a65513d7cfc7ad802b23",
+    "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "05fc58e63c931698199be401fd89e3c197a61211c10496218f0cef29fc913b2e",
+    "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "eddcf2381b482aed399f5c09f80b2993c3a249597d02b4b87c2efa7cdbdf2826",
+    "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "80b1e9bb5914dc515185a77cd07310d2fc21625997429ed7e05963c9115a6299",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "99c59156af3b985d66f687c0ac484b0b55c305e1795b0dd9dd11ebe6454cc03e",
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "src/models/qwen_indexer_pair.c": "74c5410aeea28e16c8f9db01a5f4ae14aa3a369e7db1ca9ca943c6ed201c711f"
+  },
+  "analysis_artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/PHASES.csv": "7391c8a5c7ef368e0b57fe7406fa25a04c622687afe4a594a306fdf1c4eeeb2e",
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/STAGES.csv": "17bbf8f0916094e32aa5fdb311fa03a3642078b9c4c5dd01eef58de4750d0dd8",
+    "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/KERNELS.csv": "1b3f7cc63e4b0199a331d6d7ce0688eec86d69c66e175b6f86998ff8ddf5f60c"
+  },
+  "method_sha256": "5f2d8093298ff6092d4a4b913360aee8019b4914bd4ec362d62b3767df76d911",
+  "thermal_result_sha256": "48459c46db7ab3627d2305afaab6770e3d32f3c77f3cfc9118dd2e35f2044918",
+  "CPU_peak_C": 94.75,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md",
+  "report_sha256": "f7e94b8dbd222ce6ec5986318a90d15d2ba4d8d9d8279216e2b70fb01ad952cd",
+  "summary_csv_sha256": "e7e4b3f834269a28e78b349dfa8b1577d7b5c33a2363856c764960bbaf241af8",
+  "next_scope": "Existing P07: private wider-query-reuse source/ISA/numerical qualification; no GPU admission or selected-route change."
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "restored_executor_exact": true,
+  "session_header_exact": true,
+  "numerical_body_exact": true,
+  "gate_C17_unchanged": true,
+  "normal_source_sha256": "774dd3e2f0d69b2c09b864fa829d9c0ebf7a9dcf36994e19fee466f205c93309",
+  "native_source_sha256": "05fc58e63c931698199be401fd89e3c197a61211c10496218f0cef29fc913b2e"
+}

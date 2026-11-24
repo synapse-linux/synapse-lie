@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "source_checkpoint_commit": "45b43bacb",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.json",
+  "initial_bytes_retained_at": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.pre-collection.json",
+  "initial_sha256": "3d480c93aea554a17427157e25ec34531026c16066dff8248ff6ae96dc371195",
+  "current_sha256": "6d0e271e084f51d3069d16fb02008c4a78cae8c0a398cd9f17d34d157f068165",
+  "numerical_profiles_and_inputs_unchanged": true,
+  "change_scope": "Post-collection inventory crosscheck fields only; original pending-checkpoint bytes retained exactly"
+}

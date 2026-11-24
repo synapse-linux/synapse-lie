@@ -1,0 +1,15 @@
+{
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-build.py": {
+      "bytes": 13023,
+      "sha256": "d2e30bbbf4690c531ddc946d4af28105160fa2dd9498a7b08ef3689d4f4d9f4c"
+    },
+    "tools/qualification/test-ssm-weight-stream-build.py": {
+      "bytes": 7961,
+      "sha256": "327a1c879e276ed8b6c05840eff485440b0292eab838fb90c256a27c610986b9"
+    }
+  },
+  "CPU_tests": 5,
+  "actual_CPU_exit": 0,
+  "actual_CMake_or_HIP": false
+}

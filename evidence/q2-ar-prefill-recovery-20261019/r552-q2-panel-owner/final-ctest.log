@@ -1,0 +1,19 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-owner-r552
+    Start 1: q2-panel-owner-shared-build-contract
+1/7 Test #1: q2-panel-owner-shared-build-contract ...   Passed    0.01 sec
+    Start 2: q2-panel-owner-normal
+2/7 Test #2: q2-panel-owner-normal ..................   Passed    0.00 sec
+    Start 3: q2-panel-owner-sanitized
+3/7 Test #3: q2-panel-owner-sanitized ...............   Passed    0.01 sec
+    Start 4: q8-planar-owner-normal
+4/7 Test #4: q8-planar-owner-normal .................   Passed    0.00 sec
+    Start 5: gpu-resources-normal
+5/7 Test #5: gpu-resources-normal ...................   Passed    0.01 sec
+    Start 6: q8-planar-owner-sanitized
+6/7 Test #6: q8-planar-owner-sanitized ..............   Passed    0.00 sec
+    Start 7: gpu-resources-sanitized
+7/7 Test #7: gpu-resources-sanitized ................   Passed    0.02 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   0.04 sec

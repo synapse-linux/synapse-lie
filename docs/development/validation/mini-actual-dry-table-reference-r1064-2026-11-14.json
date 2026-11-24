@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.actual-DRY-table-reference-validation.v1",
+  "date": "2026-11-14",
+  "classification": "HOST metadata-only; exact two retired EOS tables versus pinned independent overlap reference",
+  "passed": true,
+  "reference_commit": "f2918cabbffe8abf8e2a90c1c089085fa116c2cf",
+  "reference_original_tokenizer_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_overlap_body_unchanged": true,
+  "vocabulary": 248320,
+  "tables": [
+    {
+      "name": "original_default",
+      "unique_records": 1914,
+      "all_single_token": true,
+      "canonical_sha256": "3a7ba837b4b79fd3a54ba878474f749a2da73bf5712dd53c3efc4dfd6def1bbf",
+      "reference_and_C17_records_equal": true
+    },
+    {
+      "name": "actual_R1057_no_quote",
+      "unique_records": 1064,
+      "all_single_token": true,
+      "canonical_sha256": "7d221ba696e4a514792a22871daaf07c28ba9825e2e0c35c652514a9ab2d9bb7",
+      "reference_and_C17_records_equal": true
+    },
+    {
+      "name": "planned_R1060_no_newline",
+      "unique_records": 1714,
+      "all_single_token": true,
+      "canonical_sha256": "67be573db39c85b74705d8cc72cf16f1fcbbbd75cc4f0eee02063a0039adcd3c",
+      "reference_and_C17_records_equal": true
+    }
+  ],
+  "two_actual_closed_EOS_tables_match_independent_reference": true,
+  "active_R1060_table_independently_captured": false,
+  "six_intended_record_defects_detected": true,
+  "actual_command_exits": {
+    "compile-current-0": 0,
+    "compile-current-1": 0,
+    "compile-current-2": 0,
+    "compile-current-3": 0,
+    "compile-current-4": 0,
+    "compile-current-5": 0,
+    "compile-current-6": 0,
+    "compile-current-7": 0,
+    "compile-current-8": 0,
+    "compile-check": 0,
+    "relink-original-reference": 0,
+    "link-check": 0,
+    "dependencies": 0,
+    "compare-tables": 0
+  },
+  "thermal_exit": 0,
+  "HOST_peak_C": 87.375,
+  "GPU_used": false,
+  "new_model_forward": false,
+  "original_tensor_payload_read": false,
+  "active_task_packets_read": false,
+  "production_or_harness_changed": false,
+  "all_actual_trace_policies_independently_reconstructed": false,
+  "whole_neural_state_or_entropy_reconstructed": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "limits": [
+    "The reference executes the unchanged pinned overlap algorithm with the independently qualified original Gufo tokenizer; this is not the complete llama.cpp tokenizer.",
+    "The 1064-record table is bound to two actual EOS frames from the completely retired R1057 run, not every trace observation.",
+    "The 1714-record table is a HOST construction for the active R1060 plan. No active trajectory or sampler packet is read.",
+    "This rules out this compiled-table mismatch for the two observed decisions; it does not prove correct neural state or repair generated content."
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/mini-actual-breaker-table-20261114-r1064/build-and-check.py": "5179bf3dfeb8a2134d9cc1f55443e64808a93e4cef6cdef040e29bbc71680526",
+    "evidence/mini-actual-breaker-table-20261114-r1064/check.cpp": "02f8a991e9418b54501226ec9a8123c85d0d62e05ff8c8f21bcc679ab15608a6",
+    "evidence/mini-actual-breaker-table-20261114-r1064/original-overlap.inc": "ea6372d859a0ab78b08ae900968717ccbf3867516a782ca810189ec24ed9c5bd",
+    "evidence/mini-actual-breaker-table-20261114-r1064/LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "evidence/mini-actual-breaker-table-20261114-r1064/result.json": "b7d7d9486f86f4499f7b3bc65a2ab81ebf4cf5b9d916003f343bd4e7e4cc16a2",
+    "evidence/mini-actual-breaker-table-20261114-r1064/commands.json": "6621288b0a2164239f74c0ba8790a8e20803024bc1332cdbabc84b7687c5b7b4",
+    "evidence/mini-actual-breaker-table-20261114-r1064/thermal/result.json": "5482ab48544c65fd3eafce743165af52e203ee01934b7cb00ab0f357b9b0ad7b",
+    "evidence/mini-dry-breaker-reference-20261113-r980/result.json": "5598a3544c9e288a62dd9cdff99628013c373221bc6c355f00f821b1f9c5b53a",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-v2.stdout": "05d60eeab7a015bc3b669dcf26bf8cb721ead263b7b504483a1eef140fce0110",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-v2-exit.json": "099b037e5fb48e4437b1f68ed915d71457128c7ed4efb83f82c3bef1c648a116"
+  }
+}

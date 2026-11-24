@@ -1,0 +1,1 @@
+{"passed": true, "native_ms": 4.596427061111111, "candidate_ms": 4.600020255555555, "latency_delta_pct": 0.0781736421936241, "decision": "mixed_order_no_gain_demonstrated_native_retained", "model_tps_measured": false}

@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 2,
+  "source_unchanged": true,
+  "reason": "git whitespace gate refused inherited replay.py blank EOF; exact bytes retained reversibly as raw JSON instead of trimming frozen source."
+}

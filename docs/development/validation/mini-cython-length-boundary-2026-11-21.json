@@ -1,0 +1,98 @@
+{
+  "scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "task": "build-cython-ext",
+  "job": 11,
+  "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+  "prompt_file_sha256": "b0478c13b14ba64114a781ca7ecfe17f538dfca12fe938a61382139c26300165",
+  "output_file_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+  "context": 262144,
+  "original_prompt_tokens": 15712,
+  "original_reasoning_tokens": 246432,
+  "original_cached_tokens": 12288,
+  "original_core_decode_seconds": 5395.237901234,
+  "first_intervention_offset": 245917,
+  "original_output_tokens_after_boundary": 515,
+  "answer_reserve": 512,
+  "replay_cold_prefill_includes_earlier_reasoning": true,
+  "original_rng_restored": false,
+  "historical_loop_policy": "report",
+  "original_model_requests_executed": 0,
+  "cases": [
+    {
+      "file": "cython-42-continue.case.json",
+      "sha256": "374563fa95e1ac1fffd4e1c9879a2405e71d623d9e3181c8b49cd7f02890c98e",
+      "seed": 42,
+      "forced_close_ids": [],
+      "prefilled": 261565,
+      "forced_prefix": 64,
+      "remaining_tokens": 515
+    },
+    {
+      "file": "cython-42-close.case.json",
+      "sha256": "58969f8c54dd95ac57967e07ec1ddf15da7ae8ae2f182a4c7b60f0a234a7fa04",
+      "seed": 42,
+      "forced_close_ids": [
+        198,
+        248069,
+        271
+      ],
+      "prefilled": 261565,
+      "forced_prefix": 67,
+      "remaining_tokens": 512
+    },
+    {
+      "file": "cython-19-continue.case.json",
+      "sha256": "8da937d943504b295ce69cb0f488a9bcf9ec044a245d50417e8b625c873e23f4",
+      "seed": 19,
+      "forced_close_ids": [],
+      "prefilled": 261565,
+      "forced_prefix": 64,
+      "remaining_tokens": 515
+    },
+    {
+      "file": "cython-19-close.case.json",
+      "sha256": "ec33813850f18bcce9f24c7d4f7126c27c67896f490f939e6a39741c9e3605c4",
+      "seed": 19,
+      "forced_close_ids": [
+        198,
+        248069,
+        271
+      ],
+      "prefilled": 261565,
+      "forced_prefix": 67,
+      "remaining_tokens": 512
+    }
+  ],
+  "masked_input_checks": {
+    "old_binary_sha256": "8c49eaadd76155c24fc9723d56a604def03a47620d66305b0ffbc97af74efd79",
+    "old_exit": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "binary_sha256": "d004cbce9b970877081b4dc738130025a73242daaee4501c7973d735f0ca196d",
+    "exact_fit_exit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "one_past_end_exit": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "fixture_tests": {
+    "debug": {
+      "passed": 4,
+      "log_sha256": "7563b769aa863023825c5a0b90f8d81e085cd660b90af05b86a73f7765c4dd29"
+    },
+    "asan_ubsan": {
+      "passed": 4,
+      "log_sha256": "288ab5a56cb6a3dd7e19b1357494a288952107bd12d129b88f58a489b1ffc88b"
+    }
+  }
+}

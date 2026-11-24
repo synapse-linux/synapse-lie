@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "CPU-only exact exported workspace replay",
+  "inventory_sha256": "9ba61bfd5d83fba74660efd122e88a49dc9902e5c375f04a04076fd81e0523e7",
+  "package_sha256": "636fd33471ef2d909ebe13168f3fe890aa8032c392b53c9cee1516a5511abc30",
+  "input_files": 112,
+  "actual_CPU_programs": 5,
+  "actual_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "both_composers_executed": true,
+  "native_archives_unchanged": true,
+  "actual_HIP_configure_or_build": false,
+  "GPU_tested": false,
+  "GPU_admission": false,
+  "performance_measured": false,
+  "future_grant": false
+}

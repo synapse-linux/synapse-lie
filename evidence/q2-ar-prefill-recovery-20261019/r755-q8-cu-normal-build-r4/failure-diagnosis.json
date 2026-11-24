@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "failure_preserved": true,
+  "actual_CTests": 25,
+  "passed_CTests": 23,
+  "failed_CTests": [
+    "q8-cu-caller-OFF",
+    "q8-cu-caller-REPLAY"
+  ],
+  "failed_before_compile": false,
+  "numerical_compile_passed": true,
+  "qualified_CU_function_and_metadata_exact": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "cause": "The IQ2 borrowed prefill scope recipe assumed the optional exact-down MoeExperts signature. Base and replay-only compositions lack gated_ready/down_ready.",
+  "fix": "Adapt only borrowed-scope argument coordinates for base/grouped/exact-down signatures; add grouped-only coverage. The selected normal/native source remains byte-identical.",
+  "verification": "verification.json",
+  "future_grant": false
+}

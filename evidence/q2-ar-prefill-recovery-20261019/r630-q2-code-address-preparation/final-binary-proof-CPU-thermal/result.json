@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/qualification/q2-code-address-binary-proof.py",
+    "--home",
+    "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation",
+    "--build",
+    "build/q2-code-address-r630",
+    "--audit-dir",
+    "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 28.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 46.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 56.125
+  },
+  "elapsed_s": 1.0183530389913358
+}

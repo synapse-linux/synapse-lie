@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-window-review.py", line 39, in <module>
+    result=m.check(root,want);assert result['passed'] and result['all_three_complete_loaded_images_exact']
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-hc-up-panel-window.py", line 41, in check
+    assert capture['passed'] is True and [x['name'] for x in capture['targets']]==['parent','candidate','carry']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

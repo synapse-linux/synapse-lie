@@ -1,0 +1,63 @@
+{
+  "schema": "lie.normal-q8.first-AB-pair.v1",
+  "partial": true,
+  "comparison_complete": false,
+  "artifact_promoted": false,
+  "source_sha256": "7181f6cc688b6f4f1537f106ae92c2e2cf8e080d1e8d356b630f2a74fef431af",
+  "source_path": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
+  "source_cases": [
+    "c68cec9c3f7021fdb42d61944579bceeeb9689f78d8be3d4c4a4bb45a7d59628",
+    "9b9d30b1a3841f84dfd36762cf22cdf57501ca30dcebd234eb569bcf49a54d97"
+  ],
+  "aggregate": {
+    "PP": {
+      "control_tps": 1397.842228947383,
+      "candidate_tps": 1395.2962137885283,
+      "delta_percent": -0.1821389500281434
+    },
+    "AR": {
+      "control_tps": 26.596725888788626,
+      "candidate_tps": 26.62782292656795,
+      "delta_percent": 0.11692054845153788
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "PP_control": 1709.282320151912,
+      "PP_candidate": 1707.5604963233025,
+      "AR_control": 27.786062347839792,
+      "AR_candidate": 27.8098176690802
+    },
+    {
+      "context": 8192,
+      "PP_control": 1576.5671268345613,
+      "PP_candidate": 1571.1690395322526,
+      "AR_control": 27.77505905879703,
+      "AR_candidate": 27.809277239891415
+    },
+    {
+      "context": 32768,
+      "PP_control": 1494.2877447221506,
+      "PP_candidate": 1493.4046474498866,
+      "AR_control": 27.576681381853156,
+      "AR_candidate": 27.600103191610813
+    },
+    {
+      "context": 131072,
+      "PP_control": 1387.968315063516,
+      "PP_candidate": 1381.686758580257,
+      "AR_control": 26.61855054215522,
+      "AR_candidate": 26.655068796342107
+    },
+    {
+      "context": 262144,
+      "PP_control": 1288.7584199423566,
+      "PP_candidate": 1284.3716229175147,
+      "AR_control": 25.42108740369628,
+      "AR_candidate": 25.45355626282274
+    }
+  ],
+  "no_slow_sample_removed": true,
+  "requires_reverse_order_and_final_review": true
+}

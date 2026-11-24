@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.collection-scope-reconciliation.v1",
+  "original_verification_sha256": "31c4d8a94a0d4edd35b514d1dcbb34ffbd3a317d1bf12f919cde7bee7f42a101",
+  "original_operator_performance_assessed": true,
+  "frozen_review_sha256": "b2a47ae6ad3a3a7e205a74e7a56cd2cd98ab354ea51af1d9baa7b5c0ef2cbf31",
+  "frozen_review_operator_performance_assessed": false,
+  "operator_performance_assessed": false,
+  "observation_perturbation_assessed": true,
+  "optimization_speedup_claim": false,
+  "reason": "Legacy collector inferred operator-performance scope from reviewer success;the frozen reviewer explicitly distinguishes observation perturbation from optimization.",
+  "original_artifact_unchanged": true
+}

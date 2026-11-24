@@ -1,0 +1,12 @@
+{
+  "schema": "lie.saved-observation-analysis-initial-error.v1",
+  "actual_command_exit_code": 1,
+  "exception_type": "KeyError",
+  "missing_field": "plan_sha256",
+  "source": "automatic-observe-697.json",
+  "source_sha256": "d69830e9aba8477b1ee00a1a3b64b902d739b66c89338ab396102dd41088d674",
+  "successful_analysis_file_created": false,
+  "native_task_failure": false,
+  "cause": "A saved observation-command failure has no admitted snapshot identity; the initial analyzer incorrectly expected every file to be a normal snapshot.",
+  "correction": "Retain and count failed observation commands separately; require unchanged exact plan/keeper/server identities for every successful snapshot used."
+}

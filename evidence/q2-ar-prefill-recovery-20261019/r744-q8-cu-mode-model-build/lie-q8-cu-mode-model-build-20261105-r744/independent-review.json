@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "plan_sha256": "fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff",
+  "GPU_used": false,
+  "actual_CTests": 13,
+  "all38_selected_images_exact": true,
+  "qualified_CU_image_exact": true,
+  "shared_bench_server_captured_composition": true,
+  "model_inference": false,
+  "future_grant": false
+}

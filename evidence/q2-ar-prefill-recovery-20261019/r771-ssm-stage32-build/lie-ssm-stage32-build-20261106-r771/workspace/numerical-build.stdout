@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/ssm-stage32-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/src/models/qwen_f16_projection.c.o
+[2/13] Building C object CMakeFiles/ssm-stage32-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/src/models/qwen_ssm_component.c.o
+[3/13] Building CXX object CMakeFiles/ssm-stage32-entry-normal.dir/test-entry.cpp.o
+[4/13] Building C object CMakeFiles/ssm-stage32-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/src/models/qwen_f16_projection.c.o
+[5/13] Building C object CMakeFiles/ssm-stage32-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/src/models/qwen_ssm_component.c.o
+[6/13] Building C object CMakeFiles/ssm-stage32-address-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/tools/qualification/test-ssm-stage32-address.c.o
+[7/13] Building C object CMakeFiles/ssm-stage32-address-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/tools/qualification/test-ssm-stage32-address.c.o
+[8/13] Building CXX object CMakeFiles/ssm-stage32-entry-sanitized.dir/test-entry.cpp.o
+[9/13] Linking CXX executable ssm-stage32-entry-normal
+[10/13] Linking CXX executable ssm-stage32-entry-sanitized
+[11/13] Linking C executable ssm-stage32-address-normal
+[12/13] Linking C executable ssm-stage32-address-sanitized
+[13/13] Building HIP object CMakeFiles/ssm_stage32.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r771/workspace/tools/qualification/ssm-stage32-probe.hip.o

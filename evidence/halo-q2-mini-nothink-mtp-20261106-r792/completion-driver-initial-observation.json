@@ -1,0 +1,50 @@
+{
+  "schema": "lie.mini.completion-driver-start-observation.v1",
+  "local_driver_source_sha256": "60e1141e03613349ef17abe24e76de93ffb55b175cae22d09c3827522743f561",
+  "local_start_receipt_sha256": "6615d444f93f26ad574ead324c921569cbabf6b34669a7f44ab869df76526e13",
+  "first_actual_remote_observation": {
+    "event": "original_scope_observed",
+    "wall_time_ns": 1793975177938663438,
+    "observed_at": "2026-11-06T14:26:17.838652+00:00",
+    "state": "ADMITTED",
+    "session_state": "RUNNER-18",
+    "original_keeper": {
+      "pid": 292953,
+      "state": "S",
+      "parent": 1,
+      "group": 292953,
+      "start_ticks": 134940193
+    },
+    "server": {
+      "pid": 292958,
+      "state": "S",
+      "parent": 292957,
+      "group": 292957,
+      "start_ticks": 134940212
+    },
+    "active_commands": [
+      {
+        "name": "runner-18",
+        "live_identity": {
+          "pid": 681825,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 137226587
+        },
+        "started_at": "2026-11-06T13:18:16.049578+00:00"
+      }
+    ],
+    "completed": 17,
+    "passed": 10,
+    "release_present": false,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "original_Mini_restarted": false
+  },
+  "collection_actually_executed": false,
+  "summary_actually_executed": false,
+  "new_GPU_work": false,
+  "new_build_or_model_scope": false,
+  "future_grant": false
+}

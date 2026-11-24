@@ -1,0 +1,46 @@
+{
+  "scope": "halo-q2-mini-cython-dry256-20261121-r1334",
+  "strong_sha256": "1fb2087a5926c8e4e4e3a0fc8b0847747e558a6c485245c57c96ca2ae0a673ad",
+  "trajectory_sha256": "9f19669a90825313e824dd326f407049a6c3caeebd56c971b482d6ebb61f989a",
+  "windows": [
+    64,
+    256
+  ],
+  "window_sensitive_control_passed": true,
+  "turns": [
+    {
+      "turn": 18,
+      "job_id": 22,
+      "native_rejection": true,
+      "native_commands": 0,
+      "commands_type": "dict",
+      "opener_byte_offset": 485,
+      "output_token_index": 183,
+      "inspected_draws": 184,
+      "rows_with_penalty_64": 0,
+      "rows_with_penalty_256": 0,
+      "differing_rows": 0,
+      "first_differing_index": null,
+      "differing_sampled_penalties": 0,
+      "opener_any_penalty_64": false,
+      "opener_any_penalty_256": false
+    },
+    {
+      "turn": 19,
+      "job_id": 23,
+      "native_rejection": false,
+      "native_commands": 1,
+      "commands_type": "list",
+      "opener_byte_offset": 638,
+      "output_token_index": 167,
+      "inspected_draws": 168,
+      "rows_with_penalty_64": 0,
+      "rows_with_penalty_256": 0,
+      "differing_rows": 0,
+      "first_differing_index": null,
+      "differing_sampled_penalties": 0,
+      "opener_any_penalty_64": false,
+      "opener_any_penalty_256": false
+    }
+  ]
+}

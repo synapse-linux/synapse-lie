@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "symbol_identifier_length": 25,
+  "host_demangler": [
+    {
+      "symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+      "demangled": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "actual_exit_code": 0
+    },
+    {
+      "symbol": "_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+      "demangled": "void lie::qwen_hip::vector::mul_mat_vec_q8_generic_cu<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "actual_exit_code": 0
+    }
+  ],
+  "actual_HIP_candidate_emission_verified": false,
+  "actual_loaded_image_verified": false
+}

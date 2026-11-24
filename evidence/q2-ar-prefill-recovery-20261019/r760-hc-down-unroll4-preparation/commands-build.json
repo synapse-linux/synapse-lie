@@ -1,0 +1,191 @@
+[
+  {
+    "name": "composition",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/qualification/test-hc-down-unroll4-compose.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compose",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/qualification/hc-down-unroll4-compose.py",
+      "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/hc-down-unroll4-body.inc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_hc-normal",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-c",
+      "src/models/qwen_hc.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-normal.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_hc_state-normal",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-c",
+      "src/models/qwen_hc_state.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-normal.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_token_ops-normal",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-c",
+      "src/models/qwen_token_ops.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-normal.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "link-normal",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "tools/qualification/test-hc-down-unroll4-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-normal.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-normal.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-normal.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/hc-down-unroll4-entry-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_hc-sanitized",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-c",
+      "src/models/qwen_hc.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-sanitized.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_hc_state-sanitized",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-c",
+      "src/models/qwen_hc_state.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-sanitized.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-qwen_token_ops-sanitized",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-c",
+      "src/models/qwen_token_ops.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-sanitized.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "link-sanitized",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "tools/qualification/test-hc-down-unroll4-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc-sanitized.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_hc_state-sanitized.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/qwen_token_ops-sanitized.o",
+      "-fsanitize=address,undefined",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/hc-down-unroll4-entry-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "entry-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-host-r760/hc-down-unroll4-entry-normal"
+    ],
+    "actual_exit_code": 0
+  }
+]

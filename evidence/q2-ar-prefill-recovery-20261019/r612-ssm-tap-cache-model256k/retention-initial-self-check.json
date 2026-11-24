@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "mismatches": [
+    "result.json",
+    "retention-thermal/command.log",
+    "retention-thermal/temperatures.jsonl"
+  ],
+  "numerical_or_frozen_artifact_changed": false
+}

@@ -11,8 +11,28 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0, false, false, 0, false, false, false};
 }
+lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *request,
+                                                 const lie_generation_policy *policy,
+                                                 bool *budget_inherited) {
+  lie_reasoning_options result = request->chat.reasoning;
+  if (result.mode == LIE_THINKING_DEFAULT)
+    result.mode = policy->reasoning.mode;
+  if (result.effort == LIE_REASONING_DEFAULT)
+    result.effort = policy->reasoning.effort;
+  if (!request->reasoning_history_set && !result.discard_history)
+    result.discard_history = policy->reasoning.discard_history;
+  bool inherit = result.mode == LIE_THINKING_ON &&
+                 !result.budget_set && !result.budget_tokens;
+  if (inherit)
+    result.budget_tokens = policy->reasoning.budget_tokens;
+  if (budget_inherited)
+    *budget_inherited = inherit && (result.budget_tokens || policy->reasoning_answer_reserve);
+  result.budget_set = 1;
+  return result;
+}
+
 void lie_job_completion_info_init(lie_job_completion_info *i){
   if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,
     .struct_bytes=sizeof(*i),.terminal_token=-1};
@@ -35,6 +55,27 @@ lie_status lie_core_completion_snapshot(lie_core *w,lie_completion_info *out,lie
   }
   pthread_mutex_lock(&w->gate);*out=w->completions;pthread_mutex_unlock(&w->gate);return LIE_OK;
 }
+void lie_prompt_budget_info_init(lie_prompt_budget_info *out) {
+  if (out)
+    *out = (lie_prompt_budget_info){.abi_version = LIE_PROMPT_BUDGET_ABI,
+                                  .struct_bytes = sizeof(*out)};
+}
+lie_status lie_core_prompt_budget_snapshot(lie_core *w,
+                                           lie_prompt_budget_info *out,
+                                           lie_error *error) {
+  if (!w || !out || out->abi_version != LIE_PROMPT_BUDGET_ABI ||
+      out->struct_bytes != sizeof(*out)) {
+    if (error)
+      snprintf(error->message, sizeof(error->message), "invalid prompt budget snapshot");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&w->gate);
+  *out = w->prompt_budget;
+  out->abi_version = LIE_PROMPT_BUDGET_ABI;
+  out->struct_bytes = sizeof(*out);
+  pthread_mutex_unlock(&w->gate);
+  return LIE_OK;
+}
 lie_status lie_core_set_loop_policy(lie_core *w,const lie_loop_options *o,lie_error *e){
   if(!w||!lie_loop_options_valid(o)){
     if(e)snprintf(e->message,sizeof(e->message),"invalid token loop policy");
@@ -46,7 +87,7 @@ lie_status lie_core_set_loop_policy(lie_core *w,const lie_loop_options *o,lie_er
   pthread_mutex_unlock(&w->gate);return rc;
 }
 lie_status lie_core_loop_snapshot(lie_core *w,lie_loop_info *out,lie_error *e){
-  if(!w||!out||out->abi_version!=LIE_TOKEN_LOOP_ABI||out->struct_bytes!=sizeof(*out)){
+  if(!w||!out||out->abi_version!=LIE_TOKEN_LOOP_INFO_ABI||out->struct_bytes!=sizeof(*out)){
     if(e)snprintf(e->message,sizeof(e->message),"invalid token loop snapshot");
     return LIE_INVALID;
   }
@@ -64,12 +105,15 @@ lie_status lie_core_set_generation_policy(lie_core *w,
                                           lie_error *e) {
   if (!w || !p || p->abi_version != LIE_GENERATION_POLICY_ABI ||
       p->struct_bytes != sizeof(*p) || !p->max_output_tokens ||
+      !isfinite(p->temperature) || p->temperature < 0 || p->temperature > 2 ||
+      !isfinite(p->top_p) || p->top_p < 0 || p->top_p > 1 || p->top_k < 0 ||
       p->max_output_tokens > LIE_CORE_MAX_OUTPUT ||
       (p->reasoning.mode != LIE_THINKING_ON &&
        p->reasoning.mode != LIE_THINKING_OFF) ||
       p->reasoning.effort > LIE_REASONING_XHIGH ||
       p->reasoning.discard_history > 1 || p->reasoning.budget_set > 1 ||
       p->reasoning.budget_tokens >= p->max_output_tokens ||
+      p->reasoning_answer_reserve > LIE_CORE_MAX_OUTPUT ||
       (p->reasoning.mode == LIE_THINKING_OFF && p->reasoning.budget_tokens)) {
     if (e)
       snprintf(e->message, sizeof(e->message), "invalid generation policy");

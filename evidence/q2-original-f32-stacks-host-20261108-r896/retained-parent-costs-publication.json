@@ -1,0 +1,14 @@
+{
+  "schema": "lie.parent-costs-CSV-publication.v1",
+  "initial_git_diff_check_exit_code": 2,
+  "cause": "Default CSV writer uses CRLF; Git flags CR as trailing whitespace.",
+  "original_CRLF_sha256": "d4c62a16b9fabbe4b265b1680a8ad25a75fc24b07f48010070c3a9ba901e7b9c",
+  "published_LF_sha256": "f1eeed78833461cf127e8310f8597fbe2d0d435ef2645e3d1a1cb3d5470713fe",
+  "original_retained_locally": "retained-parent-costs-original-crlf.csv",
+  "original_exactly_reconstructable_from_LF": true,
+  "data_rows": 86,
+  "headers_and_all_field_values_identical": true,
+  "source_program_or_result_JSON_changed": false,
+  "analysis_or_tests_or_GPU_rerun": false,
+  "future_grant": false
+}

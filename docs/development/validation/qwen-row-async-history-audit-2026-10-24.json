@@ -1,0 +1,738 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "preserved_slow_samples": true,
+  "reviewed_scopes": [
+    {
+      "plan_sha256": "1e848bac6b859531f95cff6afe289b5c6de480ccc718812e71ecb51ef179a623",
+      "review_sha256": "48b77bb67c2170cb78f76dee7dca1d7622506c82663155201f2223465f008b17",
+      "strong_sha256": "df3d08ff871194d94b2a4bc5c52a115ad880e9caaf40d6d0fd67ba04ad1408ab",
+      "release_sha256": "564223a7f459498d21e9e54937bf0242a1774ee2e182cd7eac09d097dbed15a7"
+    },
+    {
+      "plan_sha256": "dac1753c2149453f47bcad9142b431e3a5abca32f8753cd9a42682f81725b985",
+      "review_sha256": "7dd2f1248faa24f47c784ab6314cf24fc4c587a4a1cca04ee435c2c71d72513c",
+      "strong_sha256": "a010f7f0c0547e8d09973cc08824efc06bc23e8f2145593fccb3c2511bc46975",
+      "release_sha256": "f4cb8a2fe2ddff1f8a697ce0636eeded2dd0ae265ab059b8ef37ef7057c2ff02"
+    }
+  ],
+  "fixed_plan_fields": [
+    "boot_id",
+    "candidate_policy",
+    "context",
+    "chunk",
+    "tg",
+    "walk_step",
+    "fixed_environment",
+    "model_assets",
+    "hip_fatbin_sha256",
+    "cases",
+    "fresh_process_warmups",
+    "no_cache_eviction",
+    "expected_image",
+    "expected_reader_owned_bytes",
+    "retained_normal_reader_owned_bytes"
+  ],
+  "expected_identity_fields_changed": [
+    "ctx_max",
+    "frontier_count"
+  ],
+  "cross_window_prefix_output_matches": 384,
+  "equal_checkpoint_payloads": 378,
+  "terminal_checkpoint_differences": [
+    {
+      "case": "control-warmup",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 203832115
+    },
+    {
+      "case": "candidate-warmup",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 187640485
+    },
+    {
+      "case": "control-a",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 215754372
+    },
+    {
+      "case": "candidate-a",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 182185334
+    },
+    {
+      "case": "candidate-b",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 155982423
+    },
+    {
+      "case": "control-b",
+      "context": 131072,
+      "R287_payload": 0,
+      "R293_payload": 4248848476,
+      "R287_capture_ns": 0,
+      "R293_capture_ns": 150470314
+    }
+  ],
+  "binaries_and_numerical_images_identical": true,
+  "full_process_contexts": [
+    131072,
+    262144
+  ],
+  "same_capacity": 262273,
+  "matched_first128K_PP": {
+    "control": {
+      "R287_tps": 1108.7005355123183,
+      "R293_tps": 891.6741013032089,
+      "change_percent": -19.574847062631196
+    },
+    "candidate": {
+      "R287_tps": 1183.5552999092663,
+      "R293_tps": 950.6983792027273,
+      "change_percent": -19.674359172265987
+    }
+  },
+  "same_window_PP_gains": [
+    6.751576462652142,
+    6.619489992279992
+  ],
+  "whole_process_history_comparisons": [
+    {
+      "case": "control-warmup",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 941.7124669334196,
+        "R293_tps": 1048.4390298785836,
+        "cross_window_delta_percent": 11.333243075002187
+      },
+      "AR": {
+        "R287_tps": 27.14885827743719,
+        "R293_tps": 27.23130199749329,
+        "cross_window_delta_percent": 0.303672880876249
+      }
+    },
+    {
+      "case": "candidate-warmup",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 970.4184764516357,
+        "R293_tps": 840.787101812082,
+        "cross_window_delta_percent": -13.358296218097031
+      },
+      "AR": {
+        "R287_tps": 27.03143146258542,
+        "R293_tps": 27.019490621595782,
+        "cross_window_delta_percent": -0.044173912899014844
+      }
+    },
+    {
+      "case": "control-a",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 962.702482473441,
+        "R293_tps": 871.2395983256259,
+        "cross_window_delta_percent": -9.500638651395432
+      },
+      "AR": {
+        "R287_tps": 27.202957998966045,
+        "R293_tps": 27.13899090938667,
+        "cross_window_delta_percent": -0.235147551166337
+      }
+    },
+    {
+      "case": "candidate-a",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 1035.5813356813694,
+        "R293_tps": 943.4121700345399,
+        "cross_window_delta_percent": -8.900234339023305
+      },
+      "AR": {
+        "R287_tps": 27.22256007753179,
+        "R293_tps": 27.10621536689817,
+        "cross_window_delta_percent": -0.42738342867922885
+      }
+    },
+    {
+      "case": "candidate-b",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 1380.867056484388,
+        "R293_tps": 958.0980108081976,
+        "cross_window_delta_percent": -30.61620187772003
+      },
+      "AR": {
+        "R287_tps": 27.213663330807588,
+        "R293_tps": 27.232539085358223,
+        "cross_window_delta_percent": 0.06936131428239012
+      }
+    },
+    {
+      "case": "control-b",
+      "scope": "first 64 frontiers in each distinct full-process history",
+      "PP": {
+        "R287_tps": 1306.897231592474,
+        "R293_tps": 913.090189638529,
+        "cross_window_delta_percent": -30.132976980453563
+      },
+      "AR": {
+        "R287_tps": 27.247112304358346,
+        "R293_tps": 26.961097901376803,
+        "cross_window_delta_percent": -1.0497053771668652
+      }
+    }
+  ],
+  "first_eight_frontiers": [
+    {
+      "context": 2048,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1662.674607665541,
+          "AR_tps": 27.73592468274809
+        },
+        "candidate-warmup": {
+          "PP_tps": 653.663416080632,
+          "AR_tps": 26.752591565450373
+        },
+        "control-a": {
+          "PP_tps": 750.0976497667575,
+          "AR_tps": 27.003774308463512
+        },
+        "candidate-a": {
+          "PP_tps": 794.4522804520154,
+          "AR_tps": 23.696206241601605
+        },
+        "candidate-b": {
+          "PP_tps": 829.0161698976509,
+          "AR_tps": 27.778604366079616
+        },
+        "control-b": {
+          "PP_tps": 788.7854411418499,
+          "AR_tps": 27.781097425995895
+        }
+      },
+      "comparison": {
+        "context": 2048,
+        "PP": {
+          "control_tps": 768.9552365168915,
+          "candidate_tps": 811.36628995153,
+          "change_percent": 5.515412526058916,
+          "control_ns": [
+            2730311181,
+            2596396806
+          ],
+          "candidate_ns": [
+            2577876671,
+            2470398135
+          ],
+          "adjacent_pair_changes_percent": [
+            5.913180863724876,
+            5.100338654522174
+          ]
+        },
+        "AR": {
+          "control_tps": 27.38692128619738,
+          "candidate_tps": 25.575520546519574,
+          "change_percent": -6.614108686217046,
+          "control_ns": [
+            4740078129,
+            4607449376
+          ],
+          "candidate_ns": [
+            5401708556,
+            4607862883
+          ],
+          "adjacent_pair_changes_percent": [
+            -12.248539885867915,
+            -0.008973943246570748
+          ]
+        }
+      }
+    },
+    {
+      "context": 4096,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1565.2709159666256,
+          "AR_tps": 27.79421054984624
+        },
+        "candidate-warmup": {
+          "PP_tps": 685.1557564530963,
+          "AR_tps": 27.24499255916691
+        },
+        "control-a": {
+          "PP_tps": 738.80994080579,
+          "AR_tps": 27.6623801190111
+        },
+        "candidate-a": {
+          "PP_tps": 764.9934771419221,
+          "AR_tps": 24.745746894639886
+        },
+        "candidate-b": {
+          "PP_tps": 827.0588451451611,
+          "AR_tps": 27.781382677453795
+        },
+        "control-b": {
+          "PP_tps": 801.2533922307472,
+          "AR_tps": 27.795289365018412
+        }
+      },
+      "comparison": {
+        "context": 4096,
+        "PP": {
+          "control_tps": 768.7657495451747,
+          "candidate_tps": 794.816367391335,
+          "change_percent": 3.3886288328496272,
+          "control_ns": [
+            2772025506,
+            2555995419
+          ],
+          "candidate_ns": [
+            2677147010,
+            2476244601
+          ],
+          "adjacent_pair_changes_percent": [
+            3.54401516411309,
+            3.220635714573339
+          ]
+        },
+        "AR": {
+          "control_tps": 27.72867547758985,
+          "candidate_tps": 26.17584740380104,
+          "change_percent": -5.600080231180882,
+          "control_ns": [
+            4627222945,
+            4605096868
+          ],
+          "candidate_ns": [
+            5172606046,
+            4607402068
+          ],
+          "adjacent_pair_changes_percent": [
+            -10.543681389031113,
+            -0.050032533865673745
+          ]
+        }
+      }
+    },
+    {
+      "context": 6144,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1539.9542691631116,
+          "AR_tps": 27.811266248095144
+        },
+        "candidate-warmup": {
+          "PP_tps": 702.6966662215625,
+          "AR_tps": 26.513865624053533
+        },
+        "control-a": {
+          "PP_tps": 744.7387056850683,
+          "AR_tps": 27.472135455673556
+        },
+        "candidate-a": {
+          "PP_tps": 761.8519203317252,
+          "AR_tps": 27.42098121283285
+        },
+        "candidate-b": {
+          "PP_tps": 819.7726118251779,
+          "AR_tps": 27.791717839279894
+        },
+        "control-b": {
+          "PP_tps": 791.6297602468794,
+          "AR_tps": 27.1571447749586
+        }
+      },
+      "comparison": {
+        "context": 6144,
+        "PP": {
+          "control_tps": 767.4686588551159,
+          "candidate_tps": 789.7517088997814,
+          "change_percent": 2.9034475593969544,
+          "control_ns": [
+            2749957783,
+            2587067974
+          ],
+          "candidate_ns": [
+            2688186438,
+            2498253748
+          ],
+          "adjacent_pair_changes_percent": [
+            2.297881728990414,
+            3.5550522468384527
+          ]
+        },
+        "AR": {
+          "control_tps": 27.31373200222619,
+          "candidate_tps": 27.60510483372518,
+          "change_percent": 1.066763163214901,
+          "control_ns": [
+            4659266485,
+            4713308452
+          ],
+          "candidate_ns": [
+            4667958415,
+            4605688671
+          ],
+          "adjacent_pair_changes_percent": [
+            -0.18620410096348294,
+            2.336670771466487
+          ]
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1523.010154252268,
+          "AR_tps": 27.794202951408174
+        },
+        "candidate-warmup": {
+          "PP_tps": 680.5011862262091,
+          "AR_tps": 27.13326363120114
+        },
+        "control-a": {
+          "PP_tps": 743.2427863425478,
+          "AR_tps": 27.562672722296114
+        },
+        "candidate-a": {
+          "PP_tps": 826.1606699989411,
+          "AR_tps": 27.72619715916327
+        },
+        "candidate-b": {
+          "PP_tps": 819.6859229300877,
+          "AR_tps": 27.77908305708844
+        },
+        "control-b": {
+          "PP_tps": 739.913201830022,
+          "AR_tps": 27.796456815791473
+        }
+      },
+      "comparison": {
+        "context": 8192,
+        "PP": {
+          "control_tps": 741.5742567406805,
+          "candidate_tps": 822.9105606634423,
+          "change_percent": 10.968059258184848,
+          "control_ns": [
+            2755492603,
+            2767892227
+          ],
+          "candidate_ns": [
+            2478936694,
+            2498517960
+          ],
+          "adjacent_pair_changes_percent": [
+            11.156231204668266,
+            10.781362043921439
+          ]
+        },
+        "AR": {
+          "control_tps": 27.679071128673836,
+          "candidate_tps": 27.75261491306163,
+          "change_percent": 0.26570177895748337,
+          "control_ns": [
+            4643961828,
+            4604903454
+          ],
+          "candidate_ns": [
+            4616572524,
+            4607783480
+          ],
+          "adjacent_pair_changes_percent": [
+            0.593282220903335,
+            -0.06250350114107572
+          ]
+        }
+      }
+    },
+    {
+      "context": 10240,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1512.3649350944033,
+          "AR_tps": 27.736803963337056
+        },
+        "candidate-warmup": {
+          "PP_tps": 712.4620581644499,
+          "AR_tps": 27.215921590371973
+        },
+        "control-a": {
+          "PP_tps": 749.1032476061466,
+          "AR_tps": 27.186419962518872
+        },
+        "candidate-a": {
+          "PP_tps": 825.4404310226159,
+          "AR_tps": 27.761344345164666
+        },
+        "candidate-b": {
+          "PP_tps": 820.7648916823688,
+          "AR_tps": 27.756708929802222
+        },
+        "control-b": {
+          "PP_tps": 786.5780237171695,
+          "AR_tps": 27.786601458899646
+        }
+      },
+      "comparison": {
+        "context": 10240,
+        "PP": {
+          "control_tps": 767.3833927197808,
+          "candidate_tps": 823.0960216375611,
+          "change_percent": 7.260077484909089,
+          "control_ns": [
+            2733935551,
+            2603683218
+          ],
+          "candidate_ns": [
+            2481099693,
+            2495233435
+          ],
+          "adjacent_pair_changes_percent": [
+            10.19047556667445,
+            4.3462780467271145
+          ]
+        },
+        "AR": {
+          "control_tps": 27.483234396079975,
+          "candidate_tps": 27.759026443969134,
+          "change_percent": 1.0034919613700621,
+          "control_ns": [
+            4708233014,
+            4606536722
+          ],
+          "candidate_ns": [
+            4610727723,
+            4611497722
+          ],
+          "adjacent_pair_changes_percent": [
+            2.1147484054113264,
+            -0.10757893203183766
+          ]
+        }
+      }
+    },
+    {
+      "context": 12288,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1502.3314566707108,
+          "AR_tps": 27.764573921314042
+        },
+        "candidate-warmup": {
+          "PP_tps": 712.806785640767,
+          "AR_tps": 27.24070936905583
+        },
+        "control-a": {
+          "PP_tps": 748.7857062307576,
+          "AR_tps": 27.5753884060672
+        },
+        "candidate-a": {
+          "PP_tps": 825.3131453065755,
+          "AR_tps": 27.73949145235397
+        },
+        "candidate-b": {
+          "PP_tps": 818.1680466064187,
+          "AR_tps": 27.750098590084157
+        },
+        "control-b": {
+          "PP_tps": 780.0758692267999,
+          "AR_tps": 21.979433284830122
+        }
+      },
+      "comparison": {
+        "context": 12288,
+        "PP": {
+          "control_tps": 764.1105905585326,
+          "candidate_tps": 821.7250641586019,
+          "change_percent": 7.540070025459977,
+          "control_ns": [
+            2735094945,
+            2625385659
+          ],
+          "candidate_ns": [
+            2481482346,
+            2503153244
+          ],
+          "adjacent_pair_changes_percent": [
+            10.220205652835212,
+            4.8831375103777
+          ]
+        },
+        "AR": {
+          "control_tps": 24.46145053472221,
+          "candidate_tps": 27.744794007412953,
+          "change_percent": 13.422521563184265,
+          "control_ns": [
+            4641820384,
+            5823626039
+          ],
+          "candidate_ns": [
+            4614360008,
+            4612596225
+          ],
+          "adjacent_pair_changes_percent": [
+            0.5951069260393904,
+            26.254841198461932
+          ]
+        }
+      }
+    },
+    {
+      "context": 14336,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1495.610851719431,
+          "AR_tps": 27.749296166364257
+        },
+        "candidate-warmup": {
+          "PP_tps": 722.9559286687174,
+          "AR_tps": 26.896139785266563
+        },
+        "control-a": {
+          "PP_tps": 755.3065703345914,
+          "AR_tps": 27.63314604728249
+        },
+        "candidate-a": {
+          "PP_tps": 830.2954358517184,
+          "AR_tps": 27.51124904775668
+        },
+        "candidate-b": {
+          "PP_tps": 827.350217060056,
+          "AR_tps": 27.752042744827133
+        },
+        "control-b": {
+          "PP_tps": 674.3969811393642,
+          "AR_tps": 25.70833992156408
+        }
+      },
+      "comparison": {
+        "context": 14336,
+        "PP": {
+          "control_tps": 712.5623634958906,
+          "candidate_tps": 828.8202099999168,
+          "change_percent": 16.315462682263405,
+          "control_ns": [
+            2711481775,
+            3036787022
+          ],
+          "candidate_ns": [
+            2466591904,
+            2475372530
+          ],
+          "adjacent_pair_changes_percent": [
+            9.928268661016414,
+            22.680000088713914
+          ]
+        },
+        "AR": {
+          "control_tps": 26.63601505592344,
+          "candidate_tps": 27.631121302093227,
+          "change_percent": 3.7359426478792646,
+          "control_ns": [
+            4632118246,
+            4978929032
+          ],
+          "candidate_ns": [
+            4652642262,
+            4612273092
+          ],
+          "adjacent_pair_changes_percent": [
+            -0.4411260278407325,
+            7.949571343378725
+          ]
+        }
+      }
+    },
+    {
+      "context": 16384,
+      "samples": {
+        "control-warmup": {
+          "PP_tps": 1486.9537423124673,
+          "AR_tps": 27.726924918698227
+        },
+        "candidate-warmup": {
+          "PP_tps": 724.787498374864,
+          "AR_tps": 27.47960702778524
+        },
+        "control-a": {
+          "PP_tps": 764.836072122612,
+          "AR_tps": 27.45316007297701
+        },
+        "candidate-a": {
+          "PP_tps": 839.2795875476523,
+          "AR_tps": 27.73175559333554
+        },
+        "candidate-b": {
+          "PP_tps": 834.9721431746026,
+          "AR_tps": 27.732188064683342
+        },
+        "control-b": {
+          "PP_tps": 685.61904993789,
+          "AR_tps": 26.946114382926446
+        }
+      },
+      "comparison": {
+        "context": 16384,
+        "PP": {
+          "control_tps": 723.064330845335,
+          "candidate_tps": 837.1203243553497,
+          "change_percent": 15.773975930560935,
+          "control_ns": [
+            2677697973,
+            2987081529
+          ],
+          "candidate_ns": [
+            2440188026,
+            2452776439
+          ],
+          "adjacent_pair_changes_percent": [
+            9.733264177569566,
+            21.783684868476506
+          ]
+        },
+        "AR": {
+          "control_tps": 27.197274187871045,
+          "candidate_tps": 27.731971827323378,
+          "change_percent": 1.9659971648584795,
+          "control_ns": [
+            4662486929,
+            4750221059
+          ],
+          "candidate_ns": [
+            4615647198,
+            4615575219
+          ],
+          "adjacent_pair_changes_percent": [
+            1.014803103241868,
+            2.9172060601619254
+          ]
+        }
+      }
+    }
+  ],
+  "supported_conclusion": "Absolute rates depend on run conditions/history even with identical code, capacity, common inputs and outputs; both matched within-window PP comparisons remain positive.",
+  "causal_limit": "The longer sweep changes both prior warmups and later process history. At 128K R287 is terminal without capture, while R293 captures its next prefix; all six differences remain explicit. Time and unmeasured machine state differ. These observations do not isolate filesystem history, compression, clocks, or kernel-worker interference.",
+  "counter_limit": "public_preparation observed_wait_ns includes overlapping compute; it is not isolated I/O wait or AR attribution.",
+  "admission": "Keep the positive candidate and all adverse cells. Do not fit a context cutoff to cross-window rates; normal AR/history qualification remains open.",
+  "source_audit_path": "evidence/q2-ar-prefill-recovery-20261019/r293-row-async-model256k/history-audit.json",
+  "source_audit_sha256": "dbee59f099785fe680425fb00420f192e25eeb35e6cc6479dd19d6dca5d7a2e8",
+  "initial_failed_assertion_retained": "history-audit-thermal/result.json: exit1; terminal checkpoint equality assumption",
+  "corrected_audit_result": "history-audit-r2-thermal/result.json: exit0; six terminal checkpoint differences explicitly recorded"
+}

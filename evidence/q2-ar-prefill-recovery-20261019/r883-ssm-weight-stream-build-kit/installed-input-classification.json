@@ -1,0 +1,10 @@
+{
+  "total_installed_build_inputs": 141,
+  "SDK_and_system_files": 31,
+  "retained_LIE_code_artifacts": 110,
+  "existing_SDK_named_metadata_fields_include_retained_link_inputs": true,
+  "validation_fixture_sha256": "8fb72a8f024dfb2031eb070a3bb64681754e6251270b98fef78655685fcccd65",
+  "actual_remote_revalidation": false,
+  "GPU_used": false,
+  "future_grant": false
+}

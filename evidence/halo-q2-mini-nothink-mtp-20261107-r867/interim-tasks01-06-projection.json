@@ -1,0 +1,88 @@
+{
+  "schema": "lie.original-Mini-interim-verdicts.v1",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "observed_at": "2026-11-07T13:14:27.390328+00:00",
+  "source_status": "status-20261107T131427411610Z.json",
+  "source_status_sha256": "ca5c34f23024be002f1e8d75054dcea0804a90a24a2a250772f1f0e9a691d4c6",
+  "source_reader_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "completed_projected_tasks": 6,
+  "passed_projected_tasks": 5,
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "reward": null,
+      "exception_type": "BadRequestError",
+      "task_wall_seconds": 3770.375963
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "reward": 1.0,
+      "exception_type": null,
+      "task_wall_seconds": 1389.715931
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "reward": 1.0,
+      "exception_type": null,
+      "task_wall_seconds": 241.666558
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "reward": 1.0,
+      "exception_type": null,
+      "task_wall_seconds": 271.158616
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "reward": 1.0,
+      "exception_type": null,
+      "task_wall_seconds": 206.877741
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "reward": 1.0,
+      "exception_type": null,
+      "task_wall_seconds": 174.361892
+    }
+  ],
+  "keeper": {
+    "pid": 1102428,
+    "state": "S",
+    "parent": 1,
+    "group": 1102428,
+    "start_ticks": 145214081
+  },
+  "server": {
+    "pid": 1102433,
+    "state": "S",
+    "parent": 1102432,
+    "group": 1102432,
+    "start_ticks": 145214101
+  },
+  "active_commands": [
+    {
+      "name": "runner-07",
+      "live_identity": {
+        "pid": 1210344,
+        "state": "S",
+        "parent": 1102432,
+        "group": 1102432,
+        "start_ticks": 145825608
+      },
+      "started_at": "2026-11-07T13:11:26.257967+00:00"
+    }
+  ],
+  "read_only": true,
+  "new_remote_calls": 0,
+  "new_model_requests": 0,
+  "raw_interaction_transferred": false,
+  "final_inventory_verified": false,
+  "scope": "Partial original observer projection. Full collection/inventory review remains after release; task wall time is not canonical PP/TG.",
+  "future_grant": false
+}

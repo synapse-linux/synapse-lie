@@ -1,0 +1,916 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "8bc3dbdea48adb6798c3c414cfbc8d99aef640c36bcca4c89b4b542c5c8ee681",
+  "sent_source_sha256": "0fc2fb9f1a29a9ca901936ad76d1a8d240edd29a4c861ea5b5e7a26ed4b6ec6a",
+  "previous_parser_audit_sha256": "699f71383a87353a423a6bbe97900c41011b29a74bd74010341a193833335ca6",
+  "read_only": true,
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T07:48:17.639077+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "regex-log",
+    "public_warning_category_counts": [
+      {
+        "source": "agents/terminus_2/terminus_json_plain_parser.py",
+        "line": 208,
+        "public_literal": "Extra text detected before JSON object",
+        "literal_occurrences": 1
+      }
+    ],
+    "public_logging_code": {
+      "agents/terminus_2/terminus_2.py": {
+        "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "selected_public_source": [
+          {
+            "line": 339,
+            "text": "        )"
+          },
+          {
+            "line": 340,
+            "text": "        self._linear_history = self._trajectory_config.get(\"linear_history\", False)"
+          },
+          {
+            "line": 341,
+            "text": "        # Optional: include full chat messages in TrialResult metadata (can be large)"
+          },
+          {
+            "line": 342,
+            "text": "        self._store_all_messages = store_all_messages"
+          },
+          {
+            "line": 343,
+            "text": "        self._interleaved_thinking = interleaved_thinking"
+          },
+          {
+            "line": 344,
+            "text": "        self._llm_kwargs = llm_kwargs"
+          },
+          {
+            "line": 345,
+            "text": ""
+          },
+          {
+            "line": 346,
+            "text": "    def _resolve_model_info("
+          },
+          {
+            "line": 378,
+            "text": "        self._session = TmuxSession("
+          },
+          {
+            "line": 379,
+            "text": "            session_name=self.name(),"
+          },
+          {
+            "line": 380,
+            "text": "            environment=environment,"
+          },
+          {
+            "line": 381,
+            "text": "            logging_path=EnvironmentPaths.agent_dir / \"terminus_2.pane\","
+          },
+          {
+            "line": 382,
+            "text": "            local_asciinema_recording_path=local_recording_path,"
+          },
+          {
+            "line": 383,
+            "text": "            remote_asciinema_recording_path=remote_recording_path,"
+          },
+          {
+            "line": 384,
+            "text": "            pane_width=self._tmux_pane_width,"
+          },
+          {
+            "line": 385,
+            "text": "            pane_height=self._tmux_pane_height,"
+          },
+          {
+            "line": 581,
+            "text": ""
+          },
+          {
+            "line": 582,
+            "text": "            # Remove the most recent pair of messages (user + assistant)"
+          },
+          {
+            "line": 583,
+            "text": "            if len(chat.messages) >= 2:"
+          },
+          {
+            "line": 584,
+            "text": "                chat._messages = chat.messages[:-2]"
+          },
+          {
+            "line": 585,
+            "text": "            else:"
+          },
+          {
+            "line": 586,
+            "text": "                break"
+          },
+          {
+            "line": 587,
+            "text": ""
+          },
+          {
+            "line": 588,
+            "text": "        chat.reset_response_chain()"
+          },
+          {
+            "line": 662,
+            "text": "    async def _run_subagent("
+          },
+          {
+            "line": 663,
+            "text": "        self,"
+          },
+          {
+            "line": 664,
+            "text": "        prompt: str,"
+          },
+          {
+            "line": 665,
+            "text": "        message_history: list[dict[str, Any]],"
+          },
+          {
+            "line": 666,
+            "text": "        steps: list[Step],"
+          },
+          {
+            "line": 667,
+            "text": "        session_id: str,"
+          },
+          {
+            "line": 668,
+            "text": "        agent_name: str,"
+          },
+          {
+            "line": 669,
+            "text": "        filename_suffix: str,"
+          },
+          {
+            "line": 683,
+            "text": ""
+          },
+          {
+            "line": 684,
+            "text": "        Args:"
+          },
+          {
+            "line": 685,
+            "text": "            prompt: The prompt to send to the LLM"
+          },
+          {
+            "line": 686,
+            "text": "            message_history: The message history to provide context"
+          },
+          {
+            "line": 687,
+            "text": "            steps: The trajectory steps (will be modified to include prompt and response steps)"
+          },
+          {
+            "line": 688,
+            "text": "            session_id: Session ID for the subagent"
+          },
+          {
+            "line": 689,
+            "text": "            agent_name: Name of the subagent (e.g., \"terminus-2-summarization-summary\")"
+          },
+          {
+            "line": 690,
+            "text": "            filename_suffix: Suffix for trajectory filename (e.g., \"summary\", \"questions\", \"answers\")"
+          },
+          {
+            "line": 709,
+            "text": "        start_time = time.time()"
+          },
+          {
+            "line": 710,
+            "text": "        response: LLMResponse = await self._llm.call("
+          },
+          {
+            "line": 711,
+            "text": "            prompt=prompt,"
+          },
+          {
+            "line": 712,
+            "text": "            message_history=message_history,"
+          },
+          {
+            "line": 713,
+            "text": "            **self._llm_call_kwargs,"
+          },
+          {
+            "line": 714,
+            "text": "        )"
+          },
+          {
+            "line": 715,
+            "text": "        self._track_api_request_time(start_time)"
+          },
+          {
+            "line": 716,
+            "text": ""
+          },
+          {
+            "line": 825,
+            "text": ""
+          },
+          {
+            "line": 826,
+            "text": "        summary_response, summary_trajectory_ref = await self._run_subagent("
+          },
+          {
+            "line": 827,
+            "text": "            prompt=summary_prompt,"
+          },
+          {
+            "line": 828,
+            "text": "            message_history=chat.messages,"
+          },
+          {
+            "line": 829,
+            "text": "            steps=summary_steps,"
+          },
+          {
+            "line": 830,
+            "text": "            session_id=summary_session_id,"
+          },
+          {
+            "line": 831,
+            "text": "            agent_name=\"terminus-2-summarization-summary\","
+          },
+          {
+            "line": 832,
+            "text": "            filename_suffix=\"summary\","
+          },
+          {
+            "line": 859,
+            "text": ""
+          },
+          {
+            "line": 860,
+            "text": "        questions_response, questions_trajectory_ref = await self._run_subagent("
+          },
+          {
+            "line": 861,
+            "text": "            prompt=question_prompt,"
+          },
+          {
+            "line": 862,
+            "text": "            message_history=[],"
+          },
+          {
+            "line": 863,
+            "text": "            steps=questions_steps,"
+          },
+          {
+            "line": 864,
+            "text": "            session_id=questions_session_id,"
+          },
+          {
+            "line": 865,
+            "text": "            agent_name=\"terminus-2-summarization-questions\","
+          },
+          {
+            "line": 866,
+            "text": "            filename_suffix=\"questions\","
+          },
+          {
+            "line": 916,
+            "text": "        )"
+          },
+          {
+            "line": 917,
+            "text": ""
+          },
+          {
+            "line": 918,
+            "text": "        # The answer subagent should see: unwound chat history + summary prompt + summary response"
+          },
+          {
+            "line": 919,
+            "text": "        answers_message_history = chat.messages + ["
+          },
+          {
+            "line": 920,
+            "text": "            {\"role\": \"user\", \"content\": summary_prompt},"
+          },
+          {
+            "line": 921,
+            "text": "            {\"role\": \"assistant\", \"content\": summary_response.content},"
+          },
+          {
+            "line": 922,
+            "text": "        ]"
+          },
+          {
+            "line": 923,
+            "text": ""
+          },
+          {
+            "line": 924,
+            "text": "        answers_response, answers_trajectory_ref = await self._run_subagent("
+          },
+          {
+            "line": 925,
+            "text": "            prompt=answer_request_prompt,"
+          },
+          {
+            "line": 926,
+            "text": "            message_history=answers_message_history,"
+          },
+          {
+            "line": 927,
+            "text": "            steps=answers_steps,"
+          },
+          {
+            "line": 928,
+            "text": "            session_id=answers_session_id,"
+          },
+          {
+            "line": 929,
+            "text": "            agent_name=\"terminus-2-summarization-answers\","
+          },
+          {
+            "line": 930,
+            "text": "            filename_suffix=\"answers\","
+          },
+          {
+            "line": 936,
+            "text": "        # Update chat history with the handoff context"
+          },
+          {
+            "line": 937,
+            "text": "        # Note: We only include questions, not answers. The answers will be provided"
+          },
+          {
+            "line": 938,
+            "text": "        # via the handoff_prompt to the next agent iteration."
+          },
+          {
+            "line": 939,
+            "text": "        chat._messages = ["
+          },
+          {
+            "line": 940,
+            "text": "            chat.messages[0],"
+          },
+          {
+            "line": 941,
+            "text": "            {\"role\": \"user\", \"content\": question_prompt},"
+          },
+          {
+            "line": 942,
+            "text": "            {\"role\": \"assistant\", \"content\": model_questions},"
+          },
+          {
+            "line": 943,
+            "text": "        ]"
+          }
+        ]
+      },
+      "llms/chat.py": {
+        "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "selected_public_source": [
+          {
+            "line": 8,
+            "text": "class Chat:"
+          },
+          {
+            "line": 9,
+            "text": "    def __init__(self, model: BaseLLM, interleaved_thinking: bool = False):"
+          },
+          {
+            "line": 10,
+            "text": "        self._model = model"
+          },
+          {
+            "line": 11,
+            "text": "        self._messages = []"
+          },
+          {
+            "line": 12,
+            "text": "        self._cumulative_input_tokens = 0"
+          },
+          {
+            "line": 13,
+            "text": "        self._cumulative_output_tokens = 0"
+          },
+          {
+            "line": 14,
+            "text": "        self._cumulative_cache_tokens = 0"
+          },
+          {
+            "line": 15,
+            "text": "        self._cumulative_cost = 0.0"
+          },
+          {
+            "line": 83,
+            "text": "    async def chat("
+          },
+          {
+            "line": 84,
+            "text": "        self,"
+          },
+          {
+            "line": 85,
+            "text": "        prompt: str,"
+          },
+          {
+            "line": 86,
+            "text": "        logging_path: Path | None = None,"
+          },
+          {
+            "line": 87,
+            "text": "        **kwargs,"
+          },
+          {
+            "line": 88,
+            "text": "    ) -> LLMResponse:"
+          },
+          {
+            "line": 89,
+            "text": "        llm_response: LLMResponse = await self._model.call("
+          },
+          {
+            "line": 90,
+            "text": "            prompt=prompt,"
+          },
+          {
+            "line": 91,
+            "text": "            message_history=self._messages,"
+          },
+          {
+            "line": 92,
+            "text": "            logging_path=logging_path,"
+          },
+          {
+            "line": 93,
+            "text": "            previous_response_id=self._last_response_id,"
+          },
+          {
+            "line": 94,
+            "text": "            **kwargs,"
+          },
+          {
+            "line": 95,
+            "text": "        )"
+          },
+          {
+            "line": 96,
+            "text": ""
+          },
+          {
+            "line": 114,
+            "text": "        if self._interleaved_thinking and llm_response.reasoning_content:"
+          },
+          {
+            "line": 115,
+            "text": "            assistant_message[\"reasoning_content\"] = llm_response.reasoning_content"
+          },
+          {
+            "line": 116,
+            "text": ""
+          },
+          {
+            "line": 117,
+            "text": "        self._messages.extend("
+          },
+          {
+            "line": 118,
+            "text": "            ["
+          },
+          {
+            "line": 119,
+            "text": "                {\"role\": \"user\", \"content\": prompt},"
+          },
+          {
+            "line": 120,
+            "text": "                assistant_message,"
+          },
+          {
+            "line": 121,
+            "text": "            ]"
+          }
+        ]
+      },
+      "llms/lite_llm.py": {
+        "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "selected_public_source": [
+          {
+            "line": 226,
+            "text": "            case _:"
+          },
+          {
+            "line": 227,
+            "text": "                return str(value)"
+          },
+          {
+            "line": 228,
+            "text": ""
+          },
+          {
+            "line": 229,
+            "text": "    def _init_logger_fn(self, logging_path: Path):"
+          },
+          {
+            "line": 230,
+            "text": "        def logger_fn(model_call_dict: dict[str, Any]):"
+          },
+          {
+            "line": 231,
+            "text": "            clean_dict = self._clean_value(model_call_dict)"
+          },
+          {
+            "line": 232,
+            "text": "            if isinstance(clean_dict, dict) and \"api_key\" in clean_dict:"
+          },
+          {
+            "line": 233,
+            "text": "                hash_key = hashlib.sha256(clean_dict[\"api_key\"].encode()).hexdigest()"
+          },
+          {
+            "line": 241,
+            "text": ""
+          },
+          {
+            "line": 242,
+            "text": "            # Only save post_api_call (response) to preserve logprobs"
+          },
+          {
+            "line": 243,
+            "text": "            # logger_fn is called multiple times with different event types, and"
+          },
+          {
+            "line": 244,
+            "text": "            # write_text() overwrites the file each time. By filtering for"
+          },
+          {
+            "line": 245,
+            "text": "            # post_api_call only, we ensure the response with logprobs is saved."
+          },
+          {
+            "line": 246,
+            "text": "            log_event_type = clean_dict.get(\"log_event_type\", \"unknown\")"
+          },
+          {
+            "line": 247,
+            "text": "            if log_event_type == \"post_api_call\":"
+          },
+          {
+            "line": 248,
+            "text": "                logging_path.write_text("
+          },
+          {
+            "line": 249,
+            "text": "                    json.dumps("
+          },
+          {
+            "line": 250,
+            "text": "                        clean_dict,"
+          },
+          {
+            "line": 251,
+            "text": "                        indent=4,"
+          },
+          {
+            "line": 252,
+            "text": "                    )"
+          },
+          {
+            "line": 253,
+            "text": "                )"
+          },
+          {
+            "line": 275,
+            "text": "    async def call("
+          },
+          {
+            "line": 276,
+            "text": "        self,"
+          },
+          {
+            "line": 277,
+            "text": "        prompt: str,"
+          },
+          {
+            "line": 278,
+            "text": "        message_history: list[dict[str, Any] | Message] = [],"
+          },
+          {
+            "line": 279,
+            "text": "        response_format: dict[str, Any] | type[BaseModel] | None = None,"
+          },
+          {
+            "line": 280,
+            "text": "        logging_path: Path | None = None,"
+          },
+          {
+            "line": 281,
+            "text": "        **kwargs,"
+          },
+          {
+            "line": 282,
+            "text": "    ) -> LLMResponse:"
+          },
+          {
+            "line": 283,
+            "text": "        if self._use_responses_api:"
+          },
+          {
+            "line": 284,
+            "text": "            return await self._call_responses("
+          },
+          {
+            "line": 285,
+            "text": "                prompt, message_history, response_format, logging_path, **kwargs"
+          },
+          {
+            "line": 286,
+            "text": "            )"
+          },
+          {
+            "line": 287,
+            "text": ""
+          },
+          {
+            "line": 288,
+            "text": "        if response_format is not None and not self._supports_response_format:"
+          },
+          {
+            "line": 289,
+            "text": "            if isinstance(response_format, dict):"
+          },
+          {
+            "line": 290,
+            "text": "                schema = json.dumps(response_format, indent=2)"
+          },
+          {
+            "line": 291,
+            "text": "            else:"
+          },
+          {
+            "line": 292,
+            "text": "                schema = json.dumps(response_format.model_json_schema(), indent=2)"
+          },
+          {
+            "line": 293,
+            "text": "            prompt = self._structured_response_prompt_template.format("
+          },
+          {
+            "line": 294,
+            "text": "                schema=schema, prompt=prompt"
+          },
+          {
+            "line": 295,
+            "text": "            )"
+          },
+          {
+            "line": 296,
+            "text": "            response_format = None"
+          },
+          {
+            "line": 297,
+            "text": ""
+          },
+          {
+            "line": 298,
+            "text": "        # Prepare messages with caching for Anthropic models"
+          },
+          {
+            "line": 299,
+            "text": "        messages = message_history + [{\"role\": \"user\", \"content\": prompt}]"
+          },
+          {
+            "line": 300,
+            "text": "        messages = add_anthropic_caching(messages, self._model_name)"
+          },
+          {
+            "line": 301,
+            "text": ""
+          },
+          {
+            "line": 302,
+            "text": "        try:"
+          },
+          {
+            "line": 303,
+            "text": "            # Build completion_kwargs with all parameters"
+          },
+          {
+            "line": 304,
+            "text": "            completion_kwargs = {"
+          },
+          {
+            "line": 305,
+            "text": "                **self._build_base_kwargs(logging_path),"
+          },
+          {
+            "line": 306,
+            "text": "                \"messages\": messages,"
+          },
+          {
+            "line": 307,
+            "text": "                \"response_format\": response_format,"
+          },
+          {
+            "line": 308,
+            "text": "                \"reasoning_effort\": self._reasoning_effort,"
+          },
+          {
+            "line": 309,
+            "text": "            }"
+          },
+          {
+            "line": 640,
+            "text": "                raise ContextLengthExceededError from e"
+          },
+          {
+            "line": 641,
+            "text": "        raise e"
+          },
+          {
+            "line": 642,
+            "text": ""
+          },
+          {
+            "line": 643,
+            "text": "    def _build_base_kwargs(self, logging_path: Path | None = None) -> dict[str, Any]:"
+          },
+          {
+            "line": 644,
+            "text": "        \"\"\"Build the base kwargs shared by both completion and responses API calls.\"\"\""
+          },
+          {
+            "line": 645,
+            "text": "        logger_fn = ("
+          },
+          {
+            "line": 646,
+            "text": "            self._init_logger_fn(logging_path) if logging_path is not None else None"
+          },
+          {
+            "line": 647,
+            "text": "        )"
+          },
+          {
+            "line": 648,
+            "text": "        return {"
+          },
+          {
+            "line": 649,
+            "text": "            **self._llm_kwargs,"
+          },
+          {
+            "line": 650,
+            "text": "            \"model\": self._model_name,"
+          },
+          {
+            "line": 678,
+            "text": "    async def _call_responses("
+          },
+          {
+            "line": 679,
+            "text": "        self,"
+          },
+          {
+            "line": 680,
+            "text": "        prompt: str,"
+          },
+          {
+            "line": 681,
+            "text": "        message_history: list[dict[str, Any] | Message] = [],"
+          },
+          {
+            "line": 682,
+            "text": "        response_format: dict[str, Any] | type[BaseModel] | None = None,"
+          },
+          {
+            "line": 683,
+            "text": "        logging_path: Path | None = None,"
+          },
+          {
+            "line": 684,
+            "text": "        **kwargs,"
+          },
+          {
+            "line": 685,
+            "text": "    ) -> LLMResponse:"
+          },
+          {
+            "line": 686,
+            "text": "        \"\"\"Call the OpenAI Responses API via litellm.aresponses()."
+          },
+          {
+            "line": 687,
+            "text": ""
+          },
+          {
+            "line": 688,
+            "text": "        When previous_response_id is provided (via kwargs), uses server-side"
+          },
+          {
+            "line": 689,
+            "text": "        state chaining \u2014 only the new user prompt is sent. Otherwise, builds"
+          },
+          {
+            "line": 690,
+            "text": "        the full input from message_history + prompt."
+          },
+          {
+            "line": 691,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 692,
+            "text": "        previous_response_id = kwargs.pop(\"previous_response_id\", None)"
+          },
+          {
+            "line": 693,
+            "text": ""
+          },
+          {
+            "line": 694,
+            "text": "        try:"
+          },
+          {
+            "line": 695,
+            "text": "            # Build responses_kwargs"
+          },
+          {
+            "line": 696,
+            "text": "            responses_kwargs: dict[str, Any] = self._build_base_kwargs(logging_path)"
+          },
+          {
+            "line": 697,
+            "text": ""
+          },
+          {
+            "line": 698,
+            "text": "            if self._reasoning_effort is not None:"
+          },
+          {
+            "line": 699,
+            "text": "                responses_kwargs[\"reasoning\"] = {"
+          },
+          {
+            "line": 700,
+            "text": "                    \"effort\": self._reasoning_effort,"
+          },
+          {
+            "line": 719,
+            "text": "            else:"
+          },
+          {
+            "line": 720,
+            "text": "                # Build full input from message history + new prompt"
+          },
+          {
+            "line": 721,
+            "text": "                input_items = []"
+          },
+          {
+            "line": 722,
+            "text": "                for msg in message_history:"
+          },
+          {
+            "line": 723,
+            "text": "                    role = ("
+          },
+          {
+            "line": 724,
+            "text": "                        msg.get(\"role\", \"user\")"
+          },
+          {
+            "line": 725,
+            "text": "                        if isinstance(msg, dict)"
+          },
+          {
+            "line": 726,
+            "text": "                        else getattr(msg, \"role\", \"user\")"
+          }
+        ]
+      }
+    },
+    "original_wire_requests_observed": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false,
+    "original_agent_artifact_shapes": [
+      {
+        "name_shape": "other_filename_shape",
+        "count": 2,
+        "example_size_bytes": 37167
+      },
+      {
+        "name_shape": "trajectory.json",
+        "count": 1,
+        "example_size_bytes": 448282
+      }
+    ]
+  }
+}

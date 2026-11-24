@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 5,
+  "objects": {
+    "original": {
+      "path": "build/q8-paired-transport-r667/CMakeFiles/q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+      "sha256": "f687267eff55bd42ebeddb19518fb184d0fb9ac51665ad8a25544ebc8d7459b3"
+    },
+    "paired_transport": {
+      "path": "build/q8-paired-transport-r667/CMakeFiles/q8_paired_transport.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-k-paired-transport-probe.hip.o",
+      "sha256": "bdbf9559b85de8acae9376adbdf2e8b36da25b2a70d6d21d3025cf432274d73e"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_k_paired_transport",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-paired-transport-r667",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="0"
+	timestamp="2026-10-30T21:10:35"
+	>
+	<testcase name="q2-code-address-normal" classname="q2-code-address-normal" time="0.00194617" status="run">
+		<properties/>
+		<system-out>Original Q2 code addresses: 102400 packets, every byte, bounds/alignment/refusals; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-binding1-normal" classname="q2-code-binding1-normal" time="0.000673247" status="run">
+		<properties/>
+		<system-out>Actual private entry: 12 arguments, geometry/stream, 20 refusals, propagated error; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-binding2-normal" classname="q2-code-binding2-normal" time="0.000563593" status="run">
+		<properties/>
+		<system-out>Actual private entry: 12 arguments, geometry/stream, 20 refusals, propagated error; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-address-sanitized" classname="q2-code-address-sanitized" time="0.00801694" status="run">
+		<properties/>
+		<system-out>Original Q2 code addresses: 102400 packets, every byte, bounds/alignment/refusals; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-binding1-sanitized" classname="q2-code-binding1-sanitized" time="0.0059611" status="run">
+		<properties/>
+		<system-out>Actual private entry: 12 arguments, geometry/stream, 20 refusals, propagated error; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q2-code-binding2-sanitized" classname="q2-code-binding2-sanitized" time="0.00619416" status="run">
+		<properties/>
+		<system-out>Actual private entry: 12 arguments, geometry/stream, 20 refusals, propagated error; CPU only
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T05:08:06"
+	>
+	<testcase name="hc-up-panel-entry-normal" classname="hc-up-panel-entry-normal" time="0.00143162" status="run">
+		<properties/>
+		<system-out>PASS: 409600 vector coordinates, 42 accepted consumer dispatches, 2997 no-enqueue consumer refusals; pack refusals and launch-failure propagation; no GPU
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-entry-sanitized" classname="hc-up-panel-entry-sanitized" time="0.00625823" status="run">
+		<properties/>
+		<system-out>PASS: 409600 vector coordinates, 42 accepted consumer dispatches, 2997 no-enqueue consumer refusals; pack refusals and launch-failure propagation; no GPU
+</system-out>
+	</testcase>
+	<testcase name="hc-up-panel-composition" classname="hc-up-panel-composition" time="0.0352183" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>E
+======================================================================
+ERROR: test_both_canonical_bodies_and_anchor_refusals (__main__.Composition.test_both_canonical_bodies_and_anchor_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_panel/../test-hc-up-panel-compose.py", line 13, in test_both_canonical_bodies_and_anchor_refusals
+    body,proof=module.compose(raw,kind)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_panel/../hc-up-panel-compose.py", line 29, in compose
+    raise ValueError('HC panel weight-address anchor changed: ' + kind)
+ValueError: HC panel weight-address anchor changed: view
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
+  "runner_source_sha256": "be5d0e53d45bd208df4c72d2b7135d87144bdeea455487206242150c9023077a",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/lie-hc-down-unroll4-20261105-r764-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

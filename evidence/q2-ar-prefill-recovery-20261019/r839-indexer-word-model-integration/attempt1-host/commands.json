@@ -1,0 +1,708 @@
+[
+  {
+    "label": "composition-controls",
+    "argv": [
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-compose.py",
+      "--root",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "--parent",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/canonical-executor.cpp"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-qwen_indexer",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-qwen_indexer_pair",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer_pair.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-qwen_indexer_mark",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer_mark.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-policy-link",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-normal.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_indexer_mark.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-policy-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-entry-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-normal.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-entry-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-private-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-O0",
+      "-DLIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1",
+      "-DLIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC=1",
+      "-DTEST_CARRY_ENTRY=1",
+      "-DTEST_WORD_ENTRY=1",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-private-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-private-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-private-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-private-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-O0",
+      "-DLIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1",
+      "-DTEST_CARRY_ENTRY=1",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-normal-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-unqualified-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O3",
+      "-O0",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-unqualified-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-unqualified-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-unqualified-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "normal-unqualified-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-qwen_indexer",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-qwen_indexer_pair",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer_pair.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-qwen_indexer_mark",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer_mark.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-policy-link",
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-sanitized.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_indexer_mark.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-policy-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-entry-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-sanitized.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-entry.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-entry-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-private-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-O0",
+      "-DLIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1",
+      "-DLIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC=1",
+      "-DTEST_CARRY_ENTRY=1",
+      "-DTEST_WORD_ENTRY=1",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-private-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-private-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-private-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-private-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-O0",
+      "-DLIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1",
+      "-DTEST_CARRY_ENTRY=1",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-normal-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-unqualified-link",
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-O0",
+      "-DLIE_INDEXER_WORD_MODEL_CALLER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc\"",
+      "-MD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-model-dispatch.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o",
+      "-no-pie",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-unqualified-unset",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified",
+      "unset"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-unqualified-0",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified",
+      "0"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-unqualified-1",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "sanitized-unqualified-invalid",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified",
+      "invalid"
+    ],
+    "actual_exit_code": 0
+  }
+]

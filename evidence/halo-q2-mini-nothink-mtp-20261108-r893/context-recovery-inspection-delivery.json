@@ -1,0 +1,46 @@
+{
+  "schema": "lie.context-recovery-inspection-delivery.v1",
+  "observed_at": "2026-11-08T11:06:32.562477+00:00",
+  "passed": true,
+  "artifact_sha256": {
+    "inspect-mailman-recovery-codes.py": "20808f9d79b51c42b8836cb68446230162d0383dd761aa07205ab8b219cfcd8a",
+    "completed-mailman-recovery-codes-audit.json": "4773bc1decbe5bc0e0ec2ad5f228ee87c7107d99225fc9c3004255e9fabf8beb",
+    "inspect-public-context-policy.py": "42bfa442f0d626b8166f885fe0694189e38cb34d918e552ec4c7709d250ef367",
+    "original-context-policy-source-audit.json": "141862e9183de1d5c27e4ed2b4cb0e22fca83af3b48a8dcf70e334432dfba340",
+    "completed-mailman-unwind-estimates-audit.json": "74f0e395d303680024f86e5ee4db9fbaa1cd9bb606f73173b256619f1e606ecd",
+    "context-recovery-mechanism-binding.json": "963e3f73a5935e3529bbe0bc92fcef9074b83b73c3c33d8c4cdb81a41d2e235f",
+    "mailman-recovery-codes-thermal/command.log": "ff677cab648db2591902192573ea8d24b0c3b2646c630c687ed645cee5ff2fc3",
+    "mailman-recovery-codes-thermal/plan.json": "d0d9a2b054b9ea7a5c4c423c833a95642d8af59eac6c71f8f9dafff29e5e392a",
+    "mailman-recovery-codes-thermal/result.json": "b951456dc6388089adcee77b8db5c194706faa40606276fda4aea0eaad106ff5",
+    "mailman-recovery-codes-thermal/temperatures.jsonl": "3bdc7123b049ac08d73a7ef563c99fb03539d50e4ed565c74ba47dc528cfb5d5",
+    "original-context-policy-source-thermal/command.log": "0249847355cd0e456e1d6c6f222f9b629f49fa0ebc27001605fcea85b7078eac",
+    "original-context-policy-source-thermal/plan.json": "daadae4f78e3cec14c417e467c40514a42d8ffbac4ea707e9c35540b0300af9a",
+    "original-context-policy-source-thermal/result.json": "288063461a26219ddcbab99a4d03257c0da4b4b72b3052b7cdb7f24ee0c7edab",
+    "original-context-policy-source-thermal/temperatures.jsonl": "32ea1fb13ecae20ccb09df564b327ff219df66727675506919d21ae025b6d723",
+    "native-counts-20261108T105238.880384Z.json": "f113883888826d8fe49ac5f842bc80cb27985e7d90c2eba21a50156675cd0d78",
+    "native-counts-20261108T110724.740484Z.json": "7757d8029eb48f1e19d14e903b9e073f7d09a0595babe8a51446d22a1f0eb0c8"
+  },
+  "original_data_and_public_source_only": true,
+  "native_SQLite_verifier_FAIL_preserved": true,
+  "original_controllers_and_harness_unchanged": true,
+  "GPU_work_or_model_request_started": false,
+  "initial_local_validator": {
+    "actual_exit_code": 1,
+    "category": "IndentationError before validation execution; no SSH or runtime action"
+  },
+  "corrected_local_validator": {
+    "actual_exit_code": 0
+  },
+  "future_grant": false,
+  "native_SPARQL_verifier_FAIL_preserved": true,
+  "controller_source_pins": {
+    "halo-q2-mini-nothink-mtp-20261108-r893": {
+      "source_pins_checked": 9,
+      "start_when_ready_sha256": "49492453257633d3dfa2ab3f11dd6c311d48b396a0beb5034d3281f5f6ac1768"
+    },
+    "halo-q2-mini-thinking-mtp-20261108-r895": {
+      "source_pins_checked": 10,
+      "start_when_ready_sha256": "07db0db5128148913ed5b5d98d49660884b785c9f57bfcd1d43133a2861f9f22"
+    }
+  }
+}

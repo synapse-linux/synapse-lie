@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private shared-core original-Q2 global32 address screen; equal candidate-module residency in both arms; no normal admission.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_vector.h\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"q2_code_model_entry.hpp\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!gate_ok ||\n        !PackQ2ScaledRows",
+      "new": "    const auto compact_down = [&] {\n#if defined(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_Q2_SCALED_HALF,\n          static_cast<std::uint32_t>(l.ffn_down_exps.type),\n          route_.tile_rows, route_.down_tiles, c.hidden_size, c.expert_ff, false};\n      static const bool code_enabled = [] {\n        const char* value = std::getenv(\"LIE_DIAG_Q2_CODE_GLOBAL32\");\n        return value && std::strcmp(value, \"1\") == 0;\n      }();\n      if (lie_qwen_routed_code_global32_eligible(\n              &request, n_tokens, iq2_scope && iq2_scope->ordinary_prefill)) {\n        lie_qwen_routed_bindings binding{};\n        binding.weights = l.ffn_down_exps.data;\n        binding.input = scaled;\n        binding.inverse = inverse;\n        binding.tiles = s_.routed_tiles;\n        binding.bounds = s_.routed_bounds;\n        binding.rows_in = s_.rows_slot;\n        binding.rows_out = s_.rows_slot;\n        binding.output_half = reinterpret_cast<__half*>(s_.down_e);\n        return LieQ2CodeModelEnqueue(&request, &binding, n_tokens,\n            iq2_scope->ordinary_prefill, code_enabled, stream_);\n      }\n#endif\n      return RoutedQ2ScaledHalfGemm(\n          l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n          route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n          s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n          c.hidden_size, c.expert_ff, stream_);\n    };\n    if (!gate_ok ||\n        !PackQ2ScaledRows"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "              ? RoutedQ2ScaledHalfGemm(\n                    l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n                    route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n                    s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n                    c.hidden_size, c.expert_ff, stream_)",
+      "new": "              ? compact_down()"
+    }
+  ]
+}

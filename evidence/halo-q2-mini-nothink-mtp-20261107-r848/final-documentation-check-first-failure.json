@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "check": "whole-report task-row count",
+  "expected_rows": 19,
+  "observed_rows": 32,
+  "reason": "Initial selector also included preserved historical partial-result tables; final table unchanged.",
+  "new_GPU_work": false
+}

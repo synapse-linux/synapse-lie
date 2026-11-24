@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "plan_sha256": "22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c",
+  "label": "lie-q2-code-reuse-20261027-r434",
+  "GPU_started": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "production_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "goal_complete": false,
+  "source_sha256": {
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-wave-gpu.cpp": "ab7f70e89ed1f1c174572a1b55dd37a579ac285d41d644b7b5d980a2ffc19083",
+    "tools/qualification/q2_code_reuse_qualification/CMakeLists.txt": "853bb14b1682e8695cf16335576b8c3189551ca19bc09f9384f2633769f51073",
+    "tools/qualification/q2_code_reuse_review/CMakeLists.txt": "e4a5e41601d64576c3ca1283d25c53478823918097f1e58c28a981a6ad925cb3",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "011696f907b0ca86889295a11b1caec9b6f9051b5ef1aa7dde860f7325147f01",
+    "tools/qualification/test-q2-code-reuse-review.py": "e0acfc063a57904047f47479cefaabe15c1d9368b0f8b2384f1b9f9441768cc9"
+  },
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q2-code-reuse",
+      "timing_conditioning_calls": 2,
+      "timing_repeats": 8,
+      "performance_assessed": false
+    },
+    "fixture": "build/q2-code-reuse-qualifier-r434/lie-q2-code-reuse-qualify-captured",
+    "fixture_sha256": "8100410eb7854faa599f13ee15a35b912b6cee4098f8cf7b1cc3bccc01ac3179",
+    "fatbin_sha256": "553b582cf277ef82aa998cad50f52c9cfc5017d3a3daeffdc891cb745af79429",
+    "numerical_fatbin_unchanged_by_capture": true,
+    "complete_composed_images": {
+      "parent": {
+        "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+        "expected_image_bytes": 2173616,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r434-q2-code-reuse-component/composed-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "function_bytes": 15056
+      },
+      "candidate": {
+        "expected_image_sha256": "7fbb062f29fd623fb971c0ba6d0feb438993e9027b900eae50e7e535fa3ce931",
+        "expected_image_bytes": 106744,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r434-q2-code-reuse-component/composed-images/co01.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip6routed23RoutedQ2CodeReuseKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "function_sha256": "1767bfccb62f4962d42cd7d4da5d65b32c1a4764f1cd4d952833f4fac668c5b3",
+        "function_bytes": 15100
+      }
+    },
+    "objects": {
+      "native": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r433-q2-code-reuse-preparation/native-routed.hip.o",
+        "sha256": "be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c"
+      },
+      "rebuilt": {
+        "path": "build/q2-code-reuse-r433/CMakeFiles/q2_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hip.o",
+        "sha256": "4c927d9be145240f456e1890fe245ababb063e4a356d7d5ac008addf073f34d7"
+      },
+      "candidate": {
+        "path": "build/q2-code-reuse-r433/CMakeFiles/q2_code_reuse.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_reuse.hip.o",
+        "sha256": "0ad5995a069999e9dc8bf2b2ddbb11947a81dee33dcf97d4a00ee610a2125cd2"
+      }
+    },
+    "images": {
+      "native": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r433-q2-code-reuse-preparation/native-images-final/co00.hsaco",
+        "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+      },
+      "rebuilt": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r433-q2-code-reuse-preparation/rebuilt-images-final/co00.hsaco",
+        "sha256": "fc1eb6f9be45895e8bb4cb2beefaa92b89e06d08e4a627066bdfcd6a26bf8ebd"
+      },
+      "candidate": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r433-q2-code-reuse-preparation/candidate-images-final/co00.hsaco",
+        "sha256": "7fbb062f29fd623fb971c0ba6d0feb438993e9027b900eae50e7e535fa3ce931"
+      }
+    },
+    "graph_argument_count": 12,
+    "CPU_static_preparation_receipt_sha256": "3dbfae047fc77b225e3014c7e8d93193fee4c6a63ac0eb5c7d1581ab371b7565"
+  },
+  "reader_negative_controls": 76,
+  "keeper_negative_controls": 55,
+  "fresh_state_refusals": 16,
+  "unchanged_owned_helpers": 18,
+  "actual_child_exit7_preserved": true,
+  "numerical_contract": {
+    "fixture_binary_sha256": "8100410eb7854faa599f13ee15a35b912b6cee4098f8cf7b1cc3bccc01ac3179",
+    "graph_grid": [
+      20,
+      657,
+      1
+    ],
+    "images": {
+      "candidate": {
+        "bytes": 106744,
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2CodeReuseKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, true>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "sha256": "7fbb062f29fd623fb971c0ba6d0feb438993e9027b900eae50e7e535fa3ce931",
+        "symbol": "_ZN3lie8qwen_hip6routed23RoutedQ2CodeReuseKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      },
+      "parent": {
+        "bytes": 2173616,
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+        "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+      }
+    },
+    "logical_k": 640,
+    "m": 2560,
+    "operator": "q2-code-reuse",
+    "physical_k": 768,
+    "target": "gfx1151",
+    "threads": 256,
+    "tile_rows": 48
+  },
+  "operation_contract": {
+    "BK": 2,
+    "BM": 128,
+    "BN": 48,
+    "FP64_witnesses": 1056,
+    "actual_graph_arguments": 12,
+    "calls_per_timing_arm": 8,
+    "changed_input_graph_replays": 3,
+    "conditioning_calls": 2,
+    "experts": 512,
+    "full_array_pairs": 33,
+    "invalid_refusals": 112,
+    "logical_k": 640,
+    "m": 2560,
+    "measured_pairs": 12,
+    "numerical_axis": "Temporal raw-code reuse only",
+    "original_model_inference": false,
+    "physical_k": 768,
+    "predeclared_warmup_pairs": 4,
+    "storage_type": 10,
+    "threads": 256,
+    "timing_pairs": 16,
+    "wave": 32
+  },
+  "archive_uncompressed_bytes": 3806766372,
+  "stage_files": 7,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r434-q2-code-reuse-component",
+  "evidence_sha256": {
+    "window-plan.json": "22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c",
+    "method-draft.json": "5ff613e11f46385ca2b34a4b3522b03b42d5402baf9a9153e4c76d754b976d6d",
+    "build-receipt.json": "b19027c51af8e6cd5c80b48d180f14ac6d9d3b86ffb2185bd373152cd1b0bafe",
+    "method-checks.json": "6f7ebe48cc3ded80a335678467a928f7f9528782af3fd11b5c275b5b31a15c2c",
+    "freeze-checks.json": "4eadda74942b692853f683ce98af25ff22dba0424b027b0257a68460b4ce0281",
+    "freeze-live.json": "af5a0f36712df9412f40bcc51eebab899cbffabaa66395901797673deb8c8222",
+    "freeze-lookup.json": "91f8b18fb2352dc96590c60bdb215866624a7c64d9325997f513617e37c71d3c",
+    "method-final-thermal/result.json": "5448e79edf060aea89f925bf0240842ba5a4abc3f0d20b3f206f0467bc36c07f",
+    "freeze-test-thermal/result.json": "0f167a2f80a452cfdd1a2c42affd2361aebe057d5feef7b9635a5f97dbf8fbe9",
+    "build-thermal/result.json": "1e8c8f4f5b10529cb08a28143ecfd2e224a0b70a05cd0e17b4684a9460f36ec0"
+  },
+  "report_sha256": "bbf91f05dc98d6a492373d19d799e2929eae35fd011663e5f9bfbdc286acdd7a",
+  "remaining": [
+    "Actual bounded GPU fixture and independent full-array review",
+    "Strong closure/release/complete collection and independent post-release CPU replay/external checks",
+    "Complete operator decision; original-model gates precede normal admission"
+  ]
+}

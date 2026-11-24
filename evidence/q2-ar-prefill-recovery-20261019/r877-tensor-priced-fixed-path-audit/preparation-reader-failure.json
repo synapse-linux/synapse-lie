@@ -1,0 +1,13 @@
+{
+  "actual_exploratory_tool_exit_code": 1,
+  "read_only": true,
+  "new_model_or_GPU_work": false,
+  "failure": "TG1-only partitioner rejects the second one-token Embed in the TG4 diagnostic",
+  "helper_path": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/analyze.py",
+  "helper_sha256": "d8f8984c0b662f2a0dcfdde99f9b78a3ca22a1cd9b2cb6825e534523ad51e932",
+  "helper_was_not_modified": true,
+  "full_original_stderr_file_retained": false,
+  "corrected_method": "Qualified TG4 phase oracle and exact independent census/interval agreement",
+  "expected_refusal_control": "TG1-only-partitioner-cannot-price-TG4",
+  "new_pricer_actual_exit_code": 0
+}

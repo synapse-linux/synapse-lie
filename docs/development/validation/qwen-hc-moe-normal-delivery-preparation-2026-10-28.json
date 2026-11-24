@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.hc-moe-normal-delivery-preparation.v1",
+  "passed": true,
+  "at": "2026-10-28T04:40:32.126962+00:00",
+  "source_parent_commit": "204cfca1ceb45dfac39dd9a854434a00184fe12f",
+  "GPU_used": false,
+  "new_model_inference": false,
+  "normal_candidate_only": true,
+  "root_CMake_activation": false,
+  "selected_normal_R482_changed": false,
+  "pending_R508_full_curve": true,
+  "pending_normal_delivery_GPU_qualification": true,
+  "CPU_tests": 39,
+  "ASan_UBSan_LSan": true,
+  "actual_CTest_exit": 0,
+  "initial_outer_summary_parser_exit": 1,
+  "actual_test_exits_preserved": true,
+  "CPU_checks_sha256": "d2c30d5f082caf0951d1299846bd0cb10534109b7cbe2d474d1f5f791065f329",
+  "build_receipt_path": "evidence/q2-ar-prefill-recovery-20261019/r509-hc-moe-normal-delivery-preparation/build-receipt.json",
+  "build_receipt_sha256": "066e481a489ff5f1c839743ac0b57e1db6e88506abc3bdb1c2884c1321a4773d",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench",
+      "sha256": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd"
+    },
+    "server": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server",
+      "sha256": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0"
+    },
+    "captured": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured",
+      "sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+    }
+  },
+  "all24_R504_numerical_functions_and_metadata_exact": true,
+  "other35_GPU_images_unchanged": true,
+  "all20_disabled_host_bodies_exact": true,
+  "other19_normal_host_bodies_exact": true,
+  "changed_host_entry": "lie_hip_qwen_hc_moe_register_even",
+  "C17_selector_and_core_matrix_archives_unchanged": true,
+  "actual16_argument_entry_verified": true,
+  "normal_has_no_override_string": true,
+  "normal_and_diagnostic_policies_mutually_exclusive": true,
+  "no_new_public_CLI_switch": true,
+  "new_quantization": false,
+  "new_activation_narrowing": false,
+  "default_enabled": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "source_sha256": {
+    "tests/qwen_hc_moe_issue_fence_policy_conflict.cmake": "93de9000098fe0c2e1e3276cee6c327cd435bf7c97f195d41cbde7bd52211da8",
+    "kernels/hip/qwen_flash/hc.hip": "681a424eb2a39190b0b694b699a8cf2b6c6f7d372b198ce05771218ddba95fbb",
+    "kernels/hip/qwen_flash/hc_moe_model_entry.inc": "25449d59c5712251b7a0e4ba1c95679fde68d1f2434cdba604352e80250597da",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "include/lie/qwen_hc_moe_next.h": "aa8297ff141be78ce8e120a3e5201408bc6620055a00632ff3cd46c3e1e4ae17",
+    "src/models/qwen_hc.c": "8fb1456e7c2d3b79619e6ad24d3915df5717bc5d9396fca42f3fb4f5694bcf08",
+    "tests/test_hc_moe_model_entry.cpp": "2f853ea2367e150795e7e9f8561eb500e0acfc8b7c7c0b81d7838b130ee9a3c7",
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "41474ef5c8d15f7c8493c6044345fa8068bff8795ad863eee6fa75311d56f03d"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "current_R715_model_results_read": false,
+  "closed_reference": "R702",
+  "reference_review_sha256": "2a6bce376b68c4babeb2c4a251f07d42f2e3ef8d27ff4aa5d9ea7cedfd0f19b3",
+  "all128_context_rates_and_orders_match": true,
+  "all768_samples_accounted": true,
+  "unequal_duration_rate_witness": true,
+  "all9_order_sign_pairs": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "negative_controls": [
+    "wrong-warmup-candidate",
+    "wrong-warmup-performance_assessed",
+    "wrong-warmup-predeclared_process_warmup",
+    "bad-prefill-duration-0",
+    "bad-prefill-duration--1",
+    "bad-prefill-duration-True",
+    "bad-prefill-duration-1.0",
+    "bad-prefill-duration-None",
+    "missing-prefill_ns",
+    "missing-decode_ns",
+    "missing-long-context",
+    "duplicate-context",
+    "wrong-ABBA-order",
+    "missing-command",
+    "fitted-frontier-subset"
+  ],
+  "source_sha256": {
+    "tools/qualification/model_walk_rates.py": "f71811e8376af69819533a60c4ca4e642d8f51edeaeb2638ecca106efe8b51eb",
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/check-postprocessing.py": "7a7a34ecfda2631615bf45dad435a7119a71635b4ac64a94be4eac1266de3bc5"
+  },
+  "new_model_qualification": false
+}

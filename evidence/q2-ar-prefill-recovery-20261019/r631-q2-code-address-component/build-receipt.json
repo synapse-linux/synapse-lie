@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "clients": {
+    "global32": {
+      "path": "build/q2-code-address-component-r631/lie-q2-code-global32-component",
+      "sha256": "26720e6ccbaf492770631afaba2e6cffdfe441e25e9100c4a80a96f0881346df",
+      "bytes": 3390656,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "q2-code-global32",
+        "timing_conditioning_calls": 2,
+        "timing_repeats": 8,
+        "performance_assessed": false
+      },
+      "images": {
+        "parent": {
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/original-images/co00.hsaco",
+          "sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+          "bytes": 2174496,
+          "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        "candidate": {
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/global32-images/co00.hsaco",
+          "sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+          "bytes": 107184,
+          "symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2CodeGlobal32Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        }
+      },
+      "embedded_images": {
+        "parent": {
+          "expected_image_sha256": "3c49ca286661efda45508c4e929017653573f2d592ab1162a4ed97ad889b99d2",
+          "expected_image_bytes": 2174496,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/global32-composed-images/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+          "function_bytes": 15056
+        },
+        "candidate": {
+          "expected_image_sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+          "expected_image_bytes": 107184,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/global32-composed-images/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "8eb19027f250832515e75da4cedcf52855e938d012ecf94016e9b7e27dd4a5cc",
+          "function_bytes": 15028
+        }
+      },
+      "composed_source_sha256": "a2ec8d8e5442c73d19cd00794d93ba96577c24133d8d628c5c4ecae9db410ace",
+      "parent_kind": "native"
+    },
+    "buffer128": {
+      "path": "build/q2-code-address-component-r631/lie-q2-code-buffer128-component",
+      "sha256": "766492794c744d977e5f002ba87ff8a182ecdbef6e7ed4fcfa26b4c801cbb859",
+      "bytes": 1262184,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "q2-code-buffer128",
+        "timing_conditioning_calls": 2,
+        "timing_repeats": 8,
+        "performance_assessed": false
+      },
+      "images": {
+        "parent": {
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/global32-images/co00.hsaco",
+          "sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+          "bytes": 107184,
+          "symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2CodeGlobal32Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        "candidate": {
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/buffer128-images/co00.hsaco",
+          "sha256": "d42adad35aaadaaeff5a4a079a979a0cb95937af4eaf14ccc930843aeac003f3",
+          "bytes": 107808,
+          "symbol": "_ZN3lie8qwen_hip6routed27RoutedQ2CodeBuffer128KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2CodeBuffer128Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        }
+      },
+      "embedded_images": {
+        "parent": {
+          "expected_image_sha256": "45682fe0024e71abad6ec3aa71439b36ab954df7ac9b3533741eadfc8e22ea59",
+          "expected_image_bytes": 107184,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/buffer128-composed-images/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2CodeGlobal32KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "8eb19027f250832515e75da4cedcf52855e938d012ecf94016e9b7e27dd4a5cc",
+          "function_bytes": 15028
+        },
+        "candidate": {
+          "expected_image_sha256": "d42adad35aaadaaeff5a4a079a979a0cb95937af4eaf14ccc930843aeac003f3",
+          "expected_image_bytes": 107808,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r631-q2-code-address-component/buffer128-composed-images/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip6routed27RoutedQ2CodeBuffer128KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+          "function_sha256": "121c6c3a2306bad055fd2ff87c6015729b1b5a27bdba7e1e8220cbbc8b20d4ca",
+          "function_bytes": 15072
+        }
+      },
+      "composed_source_sha256": "71dc43ec7055f5ba027a1aa2aee10977ef15cf565fa2d55d589cabcf84d5bc11",
+      "parent_kind": "global32"
+    }
+  },
+  "numerical_objects_reused_exact": true,
+  "native_functions_preserved": 42,
+  "prior_preparation_sha256": "82bb433eee708b0dd251e1621f1fcf58245eaa7c3c55ef99f0a920cbcd010544",
+  "source_sha256": {
+    "tools/qualification/q2_code_address_component/CMakeLists.txt": "ef7c85676e786582559fcbda4acfe8e728ab2421b1054ee8cc5b1436ae9031fd",
+    "tools/qualification/q2-code-address-compose.py": "ea0b993a651cbe1957d417a858a3bca90318d7d9da332fd9d3faa0d97d75925a",
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-q2-code-address.py": "fca15be346fc8c82c94b77a6a6445ae63c5980c6807e9a57995f3abf2bdf2c76",
+    "tools/qualification/review-q2-code-address-window.py": "d1a210bdeddbcd740840f642b756a36da8a02115afa0dfaea539e65d990be0b5",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/test-q2-code-address-review.py": "c4b063b533f15cadb4b3d0acef54a88320056780ad471bb107120208c67364c4"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2_code_address_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-component-r631",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_Q2_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hip.o",
+        "-DLIE_Q2_GLOBAL32_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_global32.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip.o",
+        "-DLIE_Q2_BUFFER128_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630/CMakeFiles/q2_buffer128.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-component-r631",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "actual_loaded_module_capture": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false
+}

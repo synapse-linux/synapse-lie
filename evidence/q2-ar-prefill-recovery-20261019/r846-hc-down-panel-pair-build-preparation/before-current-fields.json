@@ -1,0 +1,342 @@
+{
+  "latest_completed_block": {
+    "record": "evidence/q2-ar-prefill-recovery-20261019/r845-hc-down-panel-pair-preparation/preparation.json",
+    "sha256": "493e048eeb82cce4380dc25a1db421e450cddee1bed44189256371effe9b1ed7",
+    "status": "PRIVATE_IMPLEMENTATION_CPU_QUALIFIED_GPU_PENDING",
+    "CPU_only": true,
+    "GPU_compiled": false,
+    "performance_measured": false,
+    "normal_default_changed": false
+  },
+  "latest_local_qualifier_preparation": {
+    "record": "evidence/q2-ar-prefill-recovery-20261019/r845-hc-down-panel-pair-preparation/preparation.json",
+    "sha256": "493e048eeb82cce4380dc25a1db421e450cddee1bed44189256371effe9b1ed7",
+    "status": "PRIVATE_IMPLEMENTATION_CPU_QUALIFIED_GPU_PENDING",
+    "CPU_only": true,
+    "GPU_compiled": false,
+    "performance_measured": false,
+    "normal_default_changed": false
+  },
+  "current_work": "R843 live canonical model ABBA; R845 paired-feature HC private implementation and CPU controls complete",
+  "next_action": "Complete and collect the same R843. After its actual strong/release/external retirement, freeze a fresh masked HC panel build and full static/resource audit; no new GPU stage before then.",
+  "current_goal_turn_classification": "progress: implemented private HC numerical/entry/graph/reader path and executed19CPU controls;R843 verified live",
+  "updated_at": "2026-11-07T02:04:28.871440+00:00",
+  "active_runtime": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "runtime": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "active_window": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "active_gpu_window": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "latest_remote_window": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "latest_window": {
+    "label": "lie-indexer-word-model256k-20261107-r843",
+    "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
+    "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+    "observed_at": "2026-11-07T02:02:18.790912+00:00",
+    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "admission": {
+      "at": "2026-11-07T01:18:24.012948+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+      "preflight_exits": {
+        "0-fixture-model": 0,
+        "1-fixture-model": 0
+      },
+      "supervisor_pid": 724666,
+      "supervisor_start_ticks": 141546978
+    },
+    "keeper_live": true,
+    "KFD": [
+      "725204"
+    ],
+    "case_exits": {
+      "0-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.5550583109725
+      },
+      "1-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.5178248030134
+      },
+      "2-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.9449232730549
+      }
+    },
+    "released": false,
+    "owned_GPU_work_remaining": true,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  }
+}

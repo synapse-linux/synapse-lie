@@ -1,0 +1,152 @@
+{
+  "schema": "synapse-lie.q8-scale-publication-component-plan.v1",
+  "passed": true,
+  "run": "lie-q8-scale-publication-20261027-r440",
+  "plan_sha256": "1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb",
+  "frozen_source_sha256": {
+    "include/lie/hip_qwen_vector.h": "80e5f7a5898d83742eb993a81fe2d05dac9becc8cf3dbf7412aade7bfce6adbb",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q8-compact-scales-graph.h": "60eb0f4b304fca619bcc0c64b0d9359eb57225836483451a6dc9216e169b19e6",
+    "tools/qualification/q8-k-row-pairs-gpu.cpp": "be5167751d8722d795c158ef8622f0f13258dbf6c37ddaa752762dfa34b4b251",
+    "tools/qualification/q8-k-row-pairs-probe.h": "eb418568414f979d2fd38aa61f44ce2c5dc25c1deb3ca74faf3d452f38c84ee3",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/q8_compact_scales_component/CMakeLists.txt": "4541d71c9b609a9705e2eb6c2f65ab8c829e927df31336e194bffb0e5c8ec37e",
+    "tools/qualification/review-q8-compact-scales.py": "7d99b72572a2764443cdfd5496bb7b998e25c63006df82fb2296624813b5ddc5",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/test-q8-compact-scales-review.py": "abfa6009a2728d523d9236e02651f2470a3d7aab4b5ef7c45fb939d50f6a50b6",
+    "tools/qualification/test-q8-k-parallel-pairs-review.py": "5e8284d5c96362bcb320f19d07b34ca88d54978fb6848f3467bf1a1442aa52ef",
+    "tools/qualification/test-q8-k-row-pairs-review.py": "4aed5fd521556b04a24f0a165c4c82eca808131be8f64f4c70073d80bf9f784b"
+  },
+  "binary": {
+    "path": "build/q2-q8-scale-publication-component-r440/lie-q8-compact-scales-qualify",
+    "sha256": "2ea29f6a259c2c201c7a8d9e86f3d14531f0821f0d050ff7d73e3a1ded0b2673"
+  },
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "4df00c4b666abb815f41b8a33908be8c0b370e0baf13a68dd2378e43b1a8b2ba",
+      "expected_image_bytes": 1261968,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r440-q8-scale-publication-component/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "function_sha256": "396525e3ce4a093d1dd4bf4cdd4d9647f2b676f72d795e660ca5625d67b14dd3",
+      "function_bytes": 1036
+    },
+    "candidate": {
+      "expected_image_sha256": "4df00c4b666abb815f41b8a33908be8c0b370e0baf13a68dd2378e43b1a8b2ba",
+      "expected_image_bytes": 1261968,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r440-q8-scale-publication-component/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL34mul_mat_vec_q8_k_scale_publicationEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "function_sha256": "65ddc4c150f30c6caa1b0a418c2951ecef96271d566aa927533664b68194e93c",
+      "function_bytes": 1132
+    }
+  },
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL34mul_mat_vec_q8_k_scale_publicationEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "operation_contract": {
+    "FP64_witnesses": 76,
+    "actual_graph_argument_values": 42,
+    "calls_per_timing_arm": 96,
+    "captured_edges": 9,
+    "captured_graphs": 5,
+    "captured_nodes": 14,
+    "conditioning_graph_replays_per_arm": 8,
+    "distinct_timing_weight_banks_per_shape": 3,
+    "encoded_operand_cases": 19,
+    "full_output_pairs": 103,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 21,
+    "measured_pairs_per_shape": 12,
+    "numerical_cases": 13,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_shape": 14
+  },
+  "CPU_reader_CTests": 3,
+  "scope_archive_negative_controls": 57,
+  "fresh_state_negative_controls": 16,
+  "owned_helpers_preserved": 18,
+  "actual_nonzero_child_exit_preserved": true,
+  "staged_files": 7,
+  "local_CPU_peak_C": 82.75,
+  "GPU_started": false,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "production_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q8-compact-scales-20261027-r438",
+    "plan_sha256": "311ff07d83ad72cc2978e9078346a11a34bf406399b3634d255b2ef947107ebb",
+    "release_sha256": "6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f",
+    "strong_sha256": "4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d",
+    "workload_passed": true
+  },
+  "fresh_freeze": {
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "registry_sha256": "bf32e3803ef6907b32a9abd75326f98f9fecb32cea9a08c5e4b131afd16aef00",
+    "tail": {
+      "at": "2026-10-27T03:58:53.845766+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q8-compact-scales-20261027-r438",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-compact-scales-20261027-r438/release.json",
+      "receipt_sha256": "6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f",
+      "strong_closure_sha256": "4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d"
+    },
+    "strong_sha256": "4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d",
+    "release_sha256": "6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f",
+    "kfd": [],
+    "model_stat": {
+      "device": 52,
+      "inode": 3116203,
+      "bytes": 147207127040,
+      "mtime_ns": 1789830972390000000,
+      "ctime_ns": 1790245042601989314
+    },
+    "memory_available_kib": 127860916,
+    "disk_free_bytes": 477412757504,
+    "CPU_mC": [
+      39375
+    ]
+  },
+  "report_sha256": "b837810075f055957365d4c2dc0e186d8f195e6ef1f0757b0e610472cad72378",
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r440-q8-scale-publication-component",
+  "evidence_sha256": {
+    "build-result.json": "08223d03965a9c477b3e2f8f99c40d9fc52b08b790c035b0c3690809430b2bfd",
+    "commands.json": "82ba3565a3fa185ea82126a3a232f5d3483be76c54dbede9d5e44f7c1e2ce386",
+    "method-draft.json": "a27f22af830e7dfcece707a81e581030bada15f9c3a254ccd91942349cf621c2",
+    "method-checks.json": "ecbcf1abd582a4ec7e5c7a79db51980af594c07669c7b813bb1fc89159c9f5b7",
+    "freeze-checks.json": "813950447887bc8121d879271187cc45fe8aaa573b9c6dbda826f66d95105fc8",
+    "freeze-live.json": "1470e1ef57cbecd85992066dfb2fb092652ab80b714da253d1489a24dc9a83ab",
+    "window-plan.json": "1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb",
+    "window-plan.sha256": "759bcacc15a2993f9cad73937a04e65a5983933c05671c6bdec330c467746648",
+    "build-thermal/result.json": "4cb3d02068719823cc0ce005099f9b3006affd8779a926f7e51b3126a7927052",
+    "method-verified-thermal/result.json": "d22ffb99f9e367944fab880ba1eaf99334ef3a3258fea46bd871efb0f8476e74",
+    "freeze-verified-thermal/result.json": "cbd308b18198201008e2abd29e05de96a3d5d1e0907675371fc92eda400a6079"
+  },
+  "remaining": [
+    "Actual full-output/encoded FP64/actual graph arguments/complete loaded-image GPU gate and balanced two-shape operator timing",
+    "Complete hash inventory, independent masked full-array CPU replay and strong/release/external retirement",
+    "If beneficial, shared model caller and PP2048/TG128 corpus-walk/AR guards before normal delivery"
+  ]
+}

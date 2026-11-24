@@ -1,0 +1,98 @@
+{
+  "schema": "synapse-lie.independent-reference-prefix-client.v1",
+  "date": "2026-11-13",
+  "classification": "COMPILED-INPUT-AND-CAPABILITY-CHECKS-NOT-GPU-MODEL-QUALIFICATION",
+  "reference_repository": "https://github.com/holden093/llama.cpp-qwen3.8-flash-next",
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "source_sha256": {
+    "tools/qualification/reference-prefix-logits.c": "6e1e0cc8a9343f80cdfee33cf3e53d0adedb23bb03a53d25abff2b651a3ddf3e",
+    "tools/qualification/reference_cpu_guard.c": "3b21003c6012c168eade2666dd6fc250ad8ce1fd743d6b9350fb93656cde0a69",
+    "tools/qualification/reference_cpu_guard.h": "b9bdc23abf2e0b41e6b8a871ecb78d31177c37a6823eb25523f273a0258437c4"
+  },
+  "build_results": [
+    {
+      "mode": "normal",
+      "actual_build_exit": 0
+    },
+    {
+      "mode": "sanitized",
+      "actual_build_exit": 0
+    }
+  ],
+  "actual_checks": [
+    {
+      "mode": "normal",
+      "input_checks": 17,
+      "model_open_or_forward": false,
+      "GPU_work": false,
+      "actual_saved_case_input_validated": true,
+      "CPU_only_reference_refuses_model_path_before_open": true
+    },
+    {
+      "mode": "sanitized",
+      "input_checks": 17,
+      "model_open_or_forward": false,
+      "GPU_work": false,
+      "actual_saved_case_input_validated": true,
+      "CPU_only_reference_refuses_model_path_before_open": true
+    }
+  ],
+  "synthetic_input_checks_per_mode": 17,
+  "actual_saved_case_prompt_tokens": 4633,
+  "actual_saved_case_forced_prefix_tokens": 963,
+  "actual_case_sha256": "fdf9262cafa8d1a38f3e1f9571352219996633ee22b7efe9cfbd79d8d14731d1",
+  "focused_CTests": 2,
+  "default_LeakSanitizer": true,
+  "third_party_reference_libraries_instrumented": false,
+  "model_opened": false,
+  "model_forward": false,
+  "GPU_work": false,
+  "new_GPU_scope_frozen": false,
+  "production_runtime_or_original_benchmark_changed": false,
+  "future_grant": false,
+  "intended_execution_contract": {
+    "context": 262144,
+    "chunk": 2048,
+    "KV_type": "F16",
+    "RoPE": "native",
+    "flash_attention": false,
+    "model_weights": "unchanged original GGUF; read-only mmap; lazy PLE row access",
+    "target_layers": 48,
+    "vocabulary": 248320,
+    "prefill": "chunked original prompt",
+    "accepted_prefix": "singleton teacher-forced target forwards",
+    "new_generation_or_sampling": false,
+    "MTP_predictor": false,
+    "CPU_graph_execution": "unconditional failure",
+    "input_embedding_placement": "explicit GPU buffer; upstream arithmetic unchanged"
+  },
+  "limits": [
+    "These executed checks use the CPU-only metadata library. The model branch refuses missing GPU before opening the supplied model path; no actual weight or model context is opened.",
+    "The same pinned saved case is parsed and hash-verified. No prompt text, accepted token IDs, output text or logits are exported by these checks.",
+    "No CPU neural graph is allowed. The independent upstream lazy PLE row reader performs data access/format decoding; this is not an alternative CPU model executor.",
+    "Actual independent HIP build, ROCm10 dynamic-link binding, graph placement, memory fit and target logits remain unqualified. Existing LIE forward kernels and original Mini are unchanged."
+  ],
+  "local_runs": {
+    "build-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 86.125,
+      "result_sha256": "036d11f74d6073e167125ad2185492e4a3dd87a6b7faf83efa7dab3dcbf07221"
+    },
+    "test-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 82.875,
+      "result_sha256": "c8a2587dd2cfedab4846da69681d227a0779850c71503b17cf74ca87fce77955"
+    },
+    "ctest-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 86.125,
+      "result_sha256": "933d6f7f0368ce5a333126eb0c5764eb4b032a9f9b244a40a585860e5173a929"
+    }
+  },
+  "method_sha256": {
+    "build-local.py": "e7bf574734e19594b460a290e4809b8c62b5c0744e3042bfb4483114b6925cb9",
+    "test-client.py": "b9cdd3846e9b752a7f5fd124fbe051720f55af3d733260ebaf5ed8fd65a5416a",
+    "ctest/check-one.py": "d9a05395a338949b8b451ee66414b16bde7679da16ae2817e03b426c35066331",
+    "ctest/CTestTestfile.cmake": "8885439354056538bc264b9cc5d5bdfa4ec89a816efc09cc6c1dbdda0254dade"
+  }
+}

@@ -1,5 +1,733 @@
+## 2026-11-22 — Generation policy ABI 10
+
+`lie_generation_policy.recover_reasoning_eos` enables recovery after a natural
+stop with at least one reasoning token in an open frame. The core requires
+a complete token boundary outside any partial closing marker, a validated
+separator and room for at least one answer token. It resumes the same provider
+sequence once. Client stop matches, output exhaustion, already closed frames,
+and required-answer or explicit tool/format policies retain their own handling.
+When both recovery flags are set the wider policy applies. Only the narrower
+policy needs a hidden-object scanner. Rebuild callers allocating the generation
+policy and model profile.
+
+## 2026-11-21 — Generation policy ABI 9
+
+`lie_generation_policy.recover_reasoning_draft_eos` enables per-job recovery
+for ordinary text chat with thinking and native end-of-turn stopping. Rebuild
+callers that allocate the generation policy or model profile. Explicit required
+answer policies take precedence. A bounded JSON object must finish on the last
+committed reasoning token. The budget must accommodate the model's full
+separator and at least one answer token.
+
+The additive owner-only `lie_sequence_resume_after_terminal(sequence, position, error)`
+requires a sampled stop excluded from the physical history. The Qwen HIP adapter
+checks the committed position before clearing the stop. The sampler, KV and
+physical token history carry forward. Providers without the capability return
+`LIE_UNSUPPORTED`. The core then publishes their ordinary stop.
+
+## 2026-11-21 — Generation policy ABI 8
+
+`lie_generation_policy.close_repeated_reasoning_object` opts plain thinking chat into the existing object-answer constraint and the adjacent-draft close. The server captures the setting on admission to the shared core. Each eligible job owns a bounded scanner until retirement. Raw completions, requests with tools, explicit response formats, and chat with thinking off bypass it. Rebuild callers that allocate the generation policy or model profile. Forced close tokens use the existing provider and accounting contracts.
+
+## 2026-11-21 — Generation policy ABI 7
+
+`lie_generation_policy.reasoning_answer_reserve` sets the requested number
+of generation slots after the provider's complete reasoning-close sequence.
+`lie_model_profile` stores the reserve and its presence flag. Rebuild users
+of these structures. Each thinking chat without an explicit reasoning budget
+uses the policy captured at admission. After prompt preparation,
+`lie_job_info.reasoning_token_limit` reports the effective cap. The request
+ABI and provider's forced-token interface are unchanged.
+
+## 2026-11-21 — JSON object in a plain thinking answer
+
+Generation policy ABI 6 adds `require_reasoning_object`, initialized to false.
+The startup profile stores the value and a presence flag. Rebuild clients that
+allocate either structure. In executor ABI 7, a nonnull `required_answer_close`
+with `LIE_FORMAT_JSON_OBJECT` asks the provider to recognize the first object
+after that marker and permits surrounding prose. The C17 composition imports
+the provider's existing object grammar. Explicit JSON response formats have a
+null marker pointer in this field and keep the existing response-format grammar.
+
+## 2026-11-21 — plain thinking answer policy
+
+Generation policy ABI 5 adds `require_reasoning_answer`, initialized to false.
+Executor ABI 7 adds a trailing borrowed `required_answer_close` pointer to
+`lie_generation_constraints`. The provider compiles the model-specific
+marker during sequence configuration. The profile has two new trailing
+boolean fields for this setting and its presence. Rebuild native providers
+and callers together. The shared core validates the executor ABI at model
+admission. The persisted KV representation and HTTP request schema are unchanged.
+
+## 2026-11-21 — named effort in startup profiles
+
+`lie_reasoning_set_effort` sets the mode and effort together on a
+`lie_reasoning_options` value. An invalid name returns `LIE_INVALID` and
+preserves the destination. The startup configuration structure
+`lie_model_profile` gained two trailing fields, `reasoning_effort` and
+`reasoning_effort_set`. Native consumers that embed or allocate the profile
+or its enclosing configuration must rebuild with the updated header.
+
+## 2026-11-14 — additive cache-anchor store entry, unchanged layouts
+
+`lie_store_write_anchors` adds capture-local protection of stable and exact
+complete-input records to the existing bounded asynchronous store ticket.
+`write_prompt`, `write_ex` and `write` keep their old signatures and delegate
+without an extra anchor. No public structure, executor/state ABI, KVC wire
+version, model/provider ownership or metrics layout changes. The core uses this
+same policy for HTTP and bench; generated captures can be skipped under quota.
+[R1077 native HOST qualification](../development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+is not original-weight numerical or performance qualification.
+The subsequent [R1079 actual-weight RAM comparison](../development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json)
+passes the current cache numerical/reuse contract with the same ABI and unchanged
+numerical archives; this is not a task-quality or canonical performance result.
+
+## 2026-11-10 — shared named reasoning effort parser
+
+`lie_reasoning_effort_parse` is an additive C17 function. It accepts the exact
+protocol spellings none/minimal/low/medium/high/xhigh; invalid text or pointers
+return LIE_INVALID without changing the destination. The none spelling maps
+to DEFAULT effort and requires the caller to select THINKING_OFF. HTTP and
+server startup use the same mapping. Existing enums, structures, ABI versions
+and default generation policy are unchanged. Named effort is a model prompt
+policy and does not imply a fixed reasoning-token cap.
+
+## 2026-11-07 — additive C17 prompt-budget observation
+
+`lie/prompt_budget.h` defines version1 `lie_prompt_budget_info`, initialized by
+`lie_prompt_budget_info_init`. `lie_core_prompt_budget_snapshot` validates the
+version and complete structure size before copying the latest retired job's
+observation under the existing core gate; invalid output headers remain
+unchanged. It adds no pointer borrow, thread, tokenizer invocation or model
+forward. Existing request/completion/executor/state ABI layouts are unchanged;
+private core/job layouts require their normal coherent rebuild.
+
+The preparation owner records the provider's required physical token count
+and status, configured context, original explicit/automatic output request
+and current output cap. BUFFER_SMALL may report a count larger than the prompt
+allocation. Existing prepared-ID access stays invalid on such a refusal;
+never use the requirement as a readable token array length. Non-counting
+provider failures publish prompt_tokens_valid=false, not a fabricated zero.
+
+Retirement publishes one bounded record even for early failures, with observed
+false when preparation was not reached. The stable job ID must match any
+separately sampled completion before correlation. Budget fit does not imply
+successful inference or successful resource closure. No refusal, truncation,
+automatic-output, cache, MTP, numerical or error-classification policy changes.
+
+R875 compiles all43 current core sources in two configurations and runs eight
+actual CPU fixture executables (normal and ASan/UBSan, LeakSanitizer enabled).
+The seven budget cases include full/overflow prompts, explicit output refusal,
+automatic clamping, opt-in truncation and a provider error; JSON and ABI
+refusals and original scheduler/context regressions pass. Unchanged24 CPU
+helper archives are digest-bound but not all sanitizer-instrumented. CMake
+registers two focused CTests; actual CMake/CTest, final server link and live
+original-model observations remain pending. This block is excluded from the
+already frozen R874 capsule and active R871 server. No GPU qualification or
+throughput improvement is claimed by these fixtures.
+
+## 2026-11-06 — retained C++helper ABI and C17 ownership preserved
+
+R819 shows an additional boundary:appending a private Moe argument removes
+the old link symbol consumed by the untouched batch object. Preserve that
+failed link rather than treating passing source tests as client compatibility.
+R820 keeps all three legacy helper signatures as default-false delegates to
+one new implementation. No numerical body or public C17 ABI is duplicated.
+R821's actual full executor objects retain all61original strong exported
+methods plus three overloads;all six clients link,13CTest/full images/member
+review pass. This establishes host/link ABI compatibility,not actual GPU
+selection or model performance. R757 remains selected.
+
+## 2026-11-06 — Q8 caller semantics are an additional runtime boundary
+
+R817 shows that policy admission and a linked key do not establish reached
+execution:three admitted CU roles still execute native because their actual
+callers omit the ordinary-AR argument. The frozen loaded-image gate rejects
+the candidate before throughput tests. R818 repairs the private CPP/helper
+header argument chain,keeping default false for other MTP/speculative/prefill
+callers. Public C17 and the eight-argument numerical ABI remain unchanged.
+Source-expression normal/sanitizer probes reproduce the old default-argument
+failure;they mock the numerical leaf and do not establish actual model launch.
+A fresh full matched model compile/header inverse/12CTest/image gate and a
+separate actual GPU model gate remain required. R757 selection is unchanged.
+
+## 2026-11-06 — actual selective Q8 host-delivery qualification
+
+R816 compiles the shared C17 context/selector/admission and complete private
+control/candidate executor/adapter. Actual imported HIP key/status/resource
+and normal/sanitized ownership tests pass:10CTest,all40expected complete images
+in each of six clients,unchanged selected archive members. Neither the kernel
+body nor its eight-argument ABI is recompiled or changed. This proves host
+delivery,not actual model launch,PP/TG or a normal-profile promotion.
+[Actual build and remaining model witness](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-BUILD-R816.md).
+
+## 2026-11-06 — shared graph-body observation and private Q8 binding
+
+The additive C17 `lie_gpu_graphs_current_body_route(stream)` reports UNKNOWN,
+EAGER or CAPTURE only for the synchronous current creator-thread body and its
+borrowed stream. Nested bodies restore the outer observation after return;
+failed capture retirement remains owned but is not an active body. No backend
+query, allocator, registry or owner reentry occurs. Existing graph/request
+structures and `LIE_GPU_GRAPHS_ABI` are unchanged.
+
+The private generic-Q8 model composition retains existing native call/fallback
+and ordinary-AR semantics. Successful qualified submissions have additive
+observed route12; only exact original-Q8 indexer key/query and shared-down
+decode bindings admit it. Private pre-dispatch admission records policy13 in
+their fingerprint; unadmitted observations, empty admission and late binding
+are refused. Existing IDs remain unchanged. Normal R757 is not
+rebuilt or promoted by source/host checks. Actual linked key/images, model
+selection and model PP/TG remain required; see
+[R815](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-CORE-CONTEXT-R815.md).
+
+## 2026-10-31 — private HC packed-layout GPU qualification
+
+The new qualifier reuses the C17 fixed-surface span/shape owner. Three
+private four-pointer entries retain borrowed buffers/stream and32-byte ABI,
+original F16 operands,ordered K16/F32 chains,SiLU and F32/RN-half outputs.
+Actual graph checks observe each distinct grid and symbol before argument
+decoding. All normal bench/server dispatch and public session/model contracts
+remain unchanged;R680 numerical pass and performance regression do not admit
+a production path. No new precision conversion or model packing.
+
+## 2026-10-31 — Shared IQ2 caller actually model-qualified
+
+R677 verifies R676's host-only native/candidate module residency in both arms
+and the unchanged C17 borrowed-buffer/stream contract on original-model8K
+profiles and PP2048/TG128 C1AR walks. All native tails/other dispatch geometry,
+complete images and full outputs pass. This closes functional integration,
+not normal performance admission:the private PP result has opposing order
+signs and stays OFF. No public execution ABI/session/precision change.
+
+## 2026-10-31 — Private IQ2 header-reuse model submission
+
+The shared C17 `lie_qwen_iq2_header_reuse_model_submit` borrows the existing
+feature-wide request/scope/bindings/stream after common executor admission.
+Both eligible OFF/ON arms resolve the exact retained candidate module; accepted
+failure never retries. Native tails and unsupported phase/context/shape paths
+keep their existing owner. No public execution ABI,session signature,precision,
+model format or normal default changes. Three focused CTests/sanitizers and
+actual bench/server/captured links pass;original-model GPU/rate gate remains
+open in R674. The host residency bridge has no device module.
+
+## 2026-10-31 — IQ2 header lifetime actual GPU qualification
+
+R673 verifies the unchanged original-format header lifetime on GPU:870full
+array pairs,3264FP64,two graphs/384nodes/4608arguments,42refusals and actual
+three complete images. Private same-feature protocol is explicit;normal model
+ABI/selection remain unchanged. Keep exact object for later shared C17 model
+delivery,not a production admission or model-quality result. All numerical
+objects are reused without recompilation. No new lossy conversion or copy.
+
+## 2026-10-31 — private IQ2 wide-header lifetime probe
+
+The R671 qualifier-only entry preserves the existing C17 routed request and
+borrowed binding contract, twelve numerical arguments, wave32/256threads and
+the current wide128 geometry. The raw F16 header survives four BK2 fetches;
+commit consumes it before the next fetch. No production ABI or selector changes.
+Current control bytes/full metadata and other preprocessing modes are exact.
+CPU transport and compiler checks do not qualify GPU arrays/graphs or timing.
+
+## 2026-10-31 — current-model route observer qualification
+
+R670 executes the existing R669 private C17 wrapper without numerical change.
+One C1physical2048/chunk2048/TG1 shared-core request yields48bounded metadata
+records;every count/state/expert-major map agrees with independent Python and
+original C17 replay. Production ABI and concurrency contracts are unchanged;
+this C1 diagnostic serialization is not a thread-safe production observation
+API or a performance measurement. The actual wide128codeobject is observed;
+the two identical image roles are not a complete loaded-module inventory.
+NormalR654andMTPstate unchanged. No new GPUcopy/event/sync or model mutation.
+
+## 2026-10-31 — current private C17 route observation,public ABI unchanged
+
+R669 reuses the existing lie_qwen_route_prepare boundary and serializer;
+no state structure,model route,scheduling/resource policy or production
+callback changes. The private C1observer calls the original encoder once,
+serializes only already-owned host counts/state/maps and preserves refusal.
+It has a48-event/131072-byte bound,explicit overflow/log failure and no
+production concurrency contract. It adds no GPU readback,event or wait.
+Four CPU/sanitizer groups and the actual current host call binding pass;
+all original archives/GPU code remain exact. Actual model capture is pending.
+
+## 2026-10-31 — actual Q8 paired LDS qualification,public ABI unchanged
+
+R668 verifies both actual3-pointer graph bindings,64threads,one output/CTA,
+full loaded97-function image and full numerical outputs at both reached
+shapes. This closes R667's separate GPU qualification gate. The complete
+operator supplies no supported gain,so no model caller or normal selector
+is introduced. Session/reactive/public provider ABI and stored weights stay
+unchanged;the opt-in qualifier reuses original oracles and lifetime checks.
+
+## 2026-10-31 — private Q8 paired LDS qualification,public ABI unchanged
+
+R667 reuses the existing C17 vector shape policy,checked borrowed disjoint
+Q8_0/Q8_1/output spans and actual three-original-pointer enqueue/error path.
+Only a private qualification symbol and reversible LDS-layout recipe are
+added. Its static24-byte frame,64threads,one barrier and current native
+functions/metadata are verified;actual GPU/graph/model gates remain open.
+No provider/session/reactive/metrics ABI,normal selector or stored weight
+format changes. Product and scale stay F32;MTP and prefill remain native.
+
+## 2026-10-31 — private SSM K32 qualification,public ABI unchanged
+
+R664/R665 reuse the existing C17 SSM span/shape/alias owner and the complete
+160-byte/12-argument HIP frame. Only an isolated compiler-unroll variant and
+its qualification kind are added;no normal model selector,session state,
+reactive completion owner,public provider ABI or production metrics change.
+The shared fixed-row fixture routes2048 control calls to the exact current
+fixed-grid enqueue and separate neighbor controls to the original dynamic
+path. Complete arrays,graph functions/arguments and loaded images verify that
+binding. Actual latency regresses,so the instance remains private OFF.
+
 # Experimental transitional execution ABI 6
 
+## Private reuse-aware Q2 shared model owner — R661
+
+`lie_qwen_q2_reuse4_model_submit` uses LIE-owned routed request/binding types,
+rows,ordinary-phase and candidate flags,and the borrowed stream. The C17 owner
+reuses the existing exact ordinary-prefill policy and binding validation.
+Both comparison arms pay the same candidate-module residency query;an accepted
+submission failure is sticky with no native retry. No session,model tensor,
+scratch,graph lifetime or public execution-ABI layout changes. The new entry
+exists only in explicitly enabled private qualification builds. The numerical
+entry is the exact retained13-argument/100-byte R660 object. All clients link
+the same owner and fatbin;actual model launches remain a separate pending gate.
+
+## Private reuse-aware Q2 qualifier — R659
+
+The private `lie_qualify_q2_reuse4` entry reuses the existing C17 routed
+plan/binding/error owner and the same 100-byte private frame: original12
+arguments followed by a typed uint32 descriptor count. The public execution
+ABI remains6. Expert equality is evaluated from current device descriptor
+contents per physical group; no new mutable host state or borrowed buffer is
+added. The fixture preserves addresses while changing descriptor order between
+graph replays. CPU/static checks pass; actual GPU contents/replays, loaded
+images and timing were pending at that checkpoint. R660 subsequently verifies
+all three changed-descriptor GPU graph replays,complete arrays,typed count and
+both complete actually loaded images. This remains a private numerical ABI,
+not a normal-model admission or a public execution-ABI change.
+
+## Private Q2 coordinate qualifier — R657
+
+There is no change to the public execution ABI, routed request/binding contract
+or normal model dispatch. The standalone `lie_qualify_q2_grid4` fixture reuses
+the shared C17 exact-shape plan and validation. Its private numerical kernel
+keeps the original 12-argument prefix and appends one uint32 descriptor count;
+the checked device frame is 100 bytes, without implicit HSA grid arguments.
+The native control remains byte-identical. CPU/static qualification does not
+establish actual GPU numerical correctness, runtime image selection or speed.
+R658 subsequently verifies complete GPU arrays, all original borrowed argument
+values, the typed 13th count, graph edge/replays and both full loaded images.
+Its timing is routing-dependent; this private frame is not a public model ABI
+or a normal-dispatch promotion.
+
+## Shared automatic SSM traversal — R654
+
+The additive C17 `lie_qwen_ssm_grid4_fixed_plan` shares the existing checked
+2048-row tensor/span owner. `LIE_QWEN_F16_CONV_GRID4_FIXED` is appended after
+all existing route values; the32-byte projection plan layout is preserved.
+Normal optimized gfx1151 builds select the qualified traversal without an
+environment override. Existing tail/tile/native fallbacks and sticky enqueue
+failure remain. The same owner links once for bench and server; numerical
+argument frames, session/KV/reactive state, metrics and public execution ABI6
+are unchanged. CPU/sanitizer, CMake binding, actual HIP compilation and three
+links pass. R655 now verifies actual automatic original-model launches,
+loaded images, outputs and PP/AR guards, selecting normal R654. No ABI or
+numerical argument changes accompany that qualification.
+
+## Shared automatic HC panel selection — R648
+
+The additive C17 `lie_qwen_hc_up_panel_mode_resolve` selects the qualified
+load-once mode. Normal builds ignore diagnostic environment settings; internal
+comparison builds retain the strict parser. Existing mirror options, tickets,
+views and enum values are unchanged. Actual original/uploaded F16 identity,
+target, memory and ordinary-2048-row consumer checks still apply. Bench and
+server share this model owner. No numerical argument, session/KV/reactive
+contract, metrics schema, CLI option or public execution ABI version changes.
+R648 verifies current source generation, host contracts, three product links
+and all 37 complete unchanged GPU images. R649 completes its actual normal
+model/launch/performance qualification; R655 preserves the HC route while
+qualifying the subsequent SSM traversal. These are separate delivery tests.
+
+## Private shared immutable weight mirrors — R645
+
+The additive C17 `gpu_weight_mirror_owner.h` version1 contract extracts the
+existing Q2 model lifetime into one format-neutral owner. The Q2 public names
+remain typed policy wrappers/aliases with their previous options, view, info
+and ticket layouts. Q2 retains its 48-slot policy; the common owner can also
+hold the separate original-F16 HC inventory. Preparation validates registered
+source extents, completes on the source-compatible queue before publication,
+then seals immutable descriptors. Borrowed executor/graph tickets prevent
+mirror retirement and source-root release. Failed preparation or close keeps
+resources for explicit cleanup; no failed consumer is retried natively.
+
+`gpu_weight_mirror_budget.h` shares the previous integrated-host reserve,
+future-session and deferred-scratch accounting. HC adds an original-F16-only
+source policy; it does not accept F32/BF16 narrowing. Its two private model
+modes pay identical preparation/residency and borrow lifetimes. Original
+DeviceTensor/DeviceMixer/DeviceLayer layouts stay exact; private model and
+executor metadata is appended and their actual constructors/users recompile.
+Bench/server/captured link the same C17 owner and exact qualified numerical
+images. Forward lookup is device-free over a sealed source-address index.
+
+Public execution ABI6, session/KV/reactive state and metrics schemas do not
+change. R645 is CPU/source/link qualification only; original-model memory fit,
+actual device launches, outputs and PP/TG are the remaining GPU milestone.
+
+
+## Private shared attention staging model entry — R640
+
+The additive C17 borrowed view preserves the qualified historical private ABI:
+112-byte descriptor, 60-byte plan, exact checked field offsets/alignment. The
+old typedefs and plan entry remain aliases/shim to one owned validator. A new
+scalar request validates ordinary prefill and existing late-V/scratch/context
+bounds; the shared submit owner validates loans, equal residency and exactly
+one enqueue. Accepted failure never retries another producer. No C++ class,
+session signature, CLI/HTTP contract, metrics schema or public ABI version
+changes. Both clients link the exact retained R639 GPU object. Host tests and
+builds pass; actual model dispatch/residency/performance remain pending.
+
+## Private short-prefill Q2 policy — R558
+
+Additive C17 mode resolution and consumer-context eligibility reuse the shared
+kernel_plan frontier/overflow contract. Inputs are the existing actual core
+prefix,chunk,capacity and ordinary-prefill facts;no retained duplicate counter.
+A private build may select short-prefill by default;normal builds remain OFF.
+Explicit diagnostic full/prepared-native/short overrides are strict and read
+only at model finish. Allfive C++class users rebuild coherently;no class-layout
+or public ABI version change. Actual model/launch/normal-plan guards are pending.
+
+## Private matched Q2 residency control — R556
+
+The additive C17 model-mode parser accepts disabled,prepared-native and panel
+qualification states,with strict unknown inputs disabled. Model finish reads
+the private environment choice once. Both resident states use the same typed
+source validation,48packs,byte budget,immutable owner and executor loan. Only
+the eligible consumer differs. Bench/server/captured rebuild all class users
+against this one binding;no public CLI/HTTP or external ABI version changes.
+The prepared-native control is host-qualified and R557verifies the actual
+three-state GPU comparison through8K;R555panel launches/successful model retirement are qualified,
+but that observed whole-model performance does not admit a normal default.
+
+## Private shared Q2 model binding — October29,2026
+
+`qwen_q2_panel_model.h` separates stored tensor K768 from logical consumer FF640.
+Its C17 validator and memory plan refuse before allocation on swapped dimensions,
+unknown observations,overflow or insufficient headroom. Reserve calculation uses
+the existing `memory_live` contract. No original kernel arguments or numerical
+body change;the saved R551 pack/consumer C ABI is reused directly.
+
+The private model adapter prepares/seals once after executor allocation. Five
+C++ class users are rebuilt together. The executor acquires the view loan at
+finish and drops it only after successful resource close;the original Model
+live-session guard closes sessions/graphs before executor/model retirement.
+Normal builds do not select this private path. Public CLI/HTTP,session/KV and
+reactive ABIs are unchanged. R555 verifies panel model launches/fit/successful
+retirement;normal performance admission and real-device fault gates remain open.
+
+## Private Q2 panel lifetime contract — October29,2026
+
+`lie/qwen_q2_panel_owner.h` defines an additive,version1 C17 host contract.
+An empty matching-device/queue child resource root transfers only on successful
+open;the owner pins the original model root until all mirror cleanup succeeds.
+Original Q2_K2560x640/stored768/512expert descriptors retain330301440bytes per
+mirror;no numerical arguments,coefficient representation or decode order change.
+Preparation publishes a view only after successful pack and queue completion.
+Seal freezes pointers and generations. Owner/generation/ticket loans outlive
+every executor/graph use;close refuses them and retains failed cleanup for retry.
+The additive resource-span query validates registered device/pinned extents
+without reading their contents or establishing GPU accessibility/completion.
+
+The common C17 source is in both the product and transitional-provider source
+and fingerprint lists. Normal numerical selection and all public CLI/HTTP,
+session/KV/reactive ABIs remain unchanged. R552 qualifies host behavior only;
+R553/R555 extend actual model/root/caller qualification. Normal performance
+admission and real-device fault/retry qualification remain open.
+
+## Private shared indexer model comparison — October 28, 2026
+
+R517 adds a C17 reuse planner over the unchanged borrowed-span binding. It
+validates the original binding once and changes only score-grid x for qualified
+512-row subcalls. The existing model selector still owns phase, context and
+native fallback. The private HIP entry retains nine score/eight mark arguments,
+one stream and two ordered enqueues, with no allocation or synchronization.
+Four/eight-query bodies share one module and exactly match R516 instructions
+and metadata. A private process-static diagnostic selects the arm; normal builds
+retain four queries without that override. No public CLI, session, KV, reactive
+or client ABI changes. CPU/sanitizer launch recorders pass; actual model GPU
+launch and throughput qualification are pending.
+
+## Private complete indexer graph qualification — October 28, 2026
+
+R516 keeps the9argument scorer and8argument mark ABI. The private C17 host
+checker compares all captured values and exact launch geometry without reading
+device pointers:51joint values/5edges,153timing values/15edges per context.
+GPU arrays,changed-input replay and complete image/review qualification pass;
+normal indexer selection and shared client/session/KV/reactive ABI are unchanged.
+R517 subsequently builds the shared private model comparison; its actual
+model GPU launch and default admission remain pending. Source/provenance:
+`third_party/gufo/qwen-indexer-query-reuse8.json`.
+
+## Normal HC delivery policy — October 28, 2026
+
+R513 qualifies the R509 automatic normal body and selects its shared artifacts.
+An internal build policy enables it only for optimized gfx1151 without either
+HC private comparison. The unchanged C17 owner retains phase/context/shape,
+borrowed spans,alias/epsilon validation and native fallback before enqueue.
+No16argument/112byte numerical ABI,session,KV,reactive or public CLI changes.
+Normal mode has no issue-fence environment read.32policy cases and7actual
+CMake configurations qualify build admission;existing normal/ASan/UBSan/LSan
+entry recorders retain all arguments/refusals. Actual normal runtime evidence
+is through8K;R508same-body256K evidence remains a separate lineage. No HTTP
+or all-cell AR noninferiority claim. R514's eight-query scorer is private
+preparation only;the four-query indexer ABI and automatic choice are unchanged.
+
+## Private matched-binary HC policy — October 28, 2026
+
+R504 preserves the original binding and112byte/16argument kernel contracts.
+The private diagnostic reads its exact-string override once before capture and
+feeds the cached bool to the same C17 shape selector for either body. Normal
+mode excludes that override. Actual-entry CPU/sanitizer recorders verify both
+arms,invalid/empty/default values,all arguments/refusals/alias and stable policy
+after environment changes. All24device functions/full metadata and existing
+C17 archives remain exact. No new public CLI,session/KV/reactive ABI or GPU
+qualification. Same-executable actual-corpus-walk qualification is pending.
+R505now verifies that actual path through32frontiers/32full128-ID vectors and
+16whole loaded HCimages. PP+0.226226%has opposing aggregate pairs;normal R482
+remains selected until full-context/delivery qualification. Actual-walk ledgers
+separate each restored suffix and TG128;readiness timestamps remain CPU row
+completion data,not an H2D/GPU-ready signal. PLEwait/upload correlation is next.
+
+## Private shared C17 HC variant selection — October 28, 2026
+
+R502 adds an internal C17 enum/selector over the existing HC MoE binding;
+no binding layout or16argument numerical ABI changes. The model caller owns
+phase/context/storage eligibility. Shape selection does not validate GPU loans;
+the unchanged shared enqueue separately checks spans, aliases and epsilon.
+Actual model C entry and native256thread launch are preserved. Both build modes
+exercise that production entry in normal/sanitizer CPU recorders. HIP sticky
+error handling stays with the existing caller. No new scheduler/session/KV ABI.
+Private build diagnostic is optimized-gfx1151-only and defaults OFF. Bench,
+server and captured bench link identical numerical/core archives and fatbins;
+runtime model selection and speed still require the planned GPU comparison.
+R503 now verifies184actual replacements and unchanged other dispatch geometry,
+all26frontiers/full128-ID witnesses and loaded images. The model observation
+regresses PP2.870%/ARguard1.163%;the private path remains unselected. No ABI,
+session,KV,reactive or task-quality change is inferred;same-binary isolation
+is required before a further performance/default decision.
+
+## Private clock-free HC issue-boundary control — October 28, 2026
+
+R500 retains the original112byte/16argument HC MoE contract, actual256thread
+launch, shared C17 borrowed-span validator and exact INJECT/NEXT alias. No
+marker pointer, diagnostic buffer or hidden argument is added. Existing entry
+and actual graph validator are reused by symbol aliases;normal/sanitizer CPU
+recorders pass every original value/refusal. All11private-parent functions
+and metadata remain exact. R501now passes actual GPU numerical/graph/image/
+timing gates:32argument values/22pointers across2distinct native256thread
+nodes,whole12function loaded image,96complete arrays and exact CPUreplay.
+Component latency improves5.913%; no public ABI, model caller, default,
+session/KV or reactive change is inferred. Shared model integration is next.
+
+## Private HC MoE issued-work diagnostic — October 28, 2026
+
+R498 adds six private timestamps to the selected register-even producer through
+one explicit output pointer: original112-byte/16argument prefix is exact,
+marked120-byte/17argument ABI. Actual launch remains rows x256/wave32;
+metadata1024 is an inherited maximum. All numerical borrowed-span/alias/error
+checks remain; markers reject overlap and require rows16..2049/capacity98352
+64-bit words with external guards. Calibration uses actual12-byte/twoargument
+ABI and one32thread wave. No hidden grid arguments remain in the HC marker.
+All23normal HC functions/full metadata and11private-parent functions stay
+exact. Actual entry/graph CPU/sanitizer checks pass; device arguments, loaded
+image, numerical arrays and clock/perturbation qualification now pass R499.
+Two actual graph nodes bind all33argument values/23pointers; original16and
+marked17remain explicit. Complete13-function loaded image includes the clock
+probe;512independent checksum values/actual12-byte clock entry qualify. All
+96complete numerical pairs/32stamp records and exact saved review replay pass.
+Qualified issued-work intervals do not admit a new product route/default.
+Shared SSM file/span and marker helpers preserve its strict three-mark policy;
+all25old/new diagnostic function bodies and metadata match. No public ABI,
+state/session/KV, reactive owner, model caller or default change.
+
+## Private HC-down reuse qualification — October 28, 2026
+
+R496 keeps the selected 32-byte/four-pointer ABI and original F16/F32/RN-half
+values. The private C17 plan reuses the existing fixed-surface span validator,
+rejects every row count except 2048 and selects exact grids 5x64 or 2x32 with
+256 threads. Actual included-entry CPU/sanitizer tests check all values,
+geometry, refusing inputs and launch-error propagation. No public executor
+ABI, state ownership, normal model selector or default changes. R497 now
+verifies actual graphs for all three comparisons: 24 nodes, 96 four-pointer
+argument values and 15 edges, with both native-fallback and comparison images
+bound. Complete numerical arrays/replay pass, but both private variants lose
+to selected. The new four-pointer qualification policy is explicit; existing
+10/4 and 10/10 policies retain their original strict behavior.
+
+## Private shared MoE final-scale fold — October 28, 2026
+
+R494 retains selected register-even MoE112-byte/16argument ABI and the same
+C17borrowed-span,alias and phase/shape policy. Its shared private C++ entry
+passes all values and256thread geometry;normal/sanitizer fixtures preserve
+in-place injection and pre-enqueue/error behavior. Inherited metadata maximum
+1024is not actual geometry. No public ABI/state/reactive-owner/model default
+change. R495 now qualifies complete numerical arrays/FP64,actual graph nodes
+with all16values/11borrowed pointers per arm,256thread geometry and loaded
+12-function image identity. Complete latency1.815407to1.815697ms supplies no
+measured benefit;the private variant remains unselected. No public ABI change.
+
+## Private register-scale SSM GPU qualification — October 27, 2026
+
+[R492](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-R492.md)
+now verifies all four actual full160-byte projection ABIs,12arguments including
+72zero attention bytes,borrowed pointers,native grids/boundary and all loaded
+images. Complete GPU arrays/CPU replay pass;all private variants are slower
+than their matched controls. No public ABI,model caller or default changes.
+
+## Private native-output SSM scale-register preparation — October 27, 2026
+
+R490 adds three private full160-byte entries over the native borrowed binding:
+compact-scale-LDS BK2 and register-scale BK2/BK4. The actual shared C++ entry
+retains original pointers,native128-token projection/32-token boundary grids,
+all refusing inputs and sticky-error semantics. CPU launch-recorder checks
+pass;actual GPU argument/image/numerical and timing gates remain open.
+No public executor ABI,state,K-cache,model caller or automatic route changes.
+
+## Private complete SSM tile and K-stage qualification — October 27, 2026
+
+The [R489 SSM qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-R489.md)
+checks actual full160-byte projection ABIs,all12arguments including72zero
+attention bytes,borrowed pointers,grids and native boundary in all three
+comparisons. Both smaller tiles preserve outputs but are slower than native;
+no public ABI or normal caller/default changes.
+
+## Private wider-feature context qualifier — October 26, 2026
+
+The additive `lie_qwen_iq2_feature_wide_context_select` is a pure C17 eligibility
+predicate over the existing borrowed scope. It retains the normal2K..8K range
+regardless of the extension flag; the flag may only add validated ordinary
+PP2048 frontiers after8K through256K. Invalid metadata remains refused. This is
+private qualification, not a wider-context performance/default admission.
+No public executor ABI, session/KV/state layout or GPU argument changes.
+Normal generated CPP/header remain exactR393. Private composition replaces one
+host helper, without changing any model caller, batch interface or numerical
+object. R395 CPU/static preparation passes; actual model qualification is pending.
+
+
+## Internal ordinary-prefill IQ2 context — October 26, 2026
+
+`lie_qwen_iq2_prefill_scope` carries borrowed prefix/chunk/capacity/phase metadata
+only during the synchronous host invocation. It is not retained in a session,
+GPU argument, graph binding or TLS. A NULL scope preserves batch/draft native
+selection. The C17 wider-feature predicate validates overflow/capacity and the
+measured normal2K..8K/PP2048 envelope; private wider-range qualification is
+separate. The geometry contract reuses native IQ2 binding/refusal checks,
+leaves the plan unchanged on refusal and adds no allocation or wait.
+
+Private C++ Moe/MoeExperts signatures replace the old boolean with this typed
+pointer. Every consumer in executor.cpp and batch.cpp must rebuild together;
+public C execution ABI, model/session layout, KV/snapshots and numerical GPU
+arguments are unchanged. R393 verifies normal source/build preparation;
+R394 verifies no-override original-model selection at2K..8K and native fallback
+through16K, full output vectors and independent retirement. Wider feature
+eligibility, actual HTTP/serving/concurrency and original precision stay separate.
+
+
+## Internal routed native16 metadata adapter — October 25, 2026
+
+`lie_qwen_route_tail16_prepare` is an additive internal C17 host contract,
+registered in the shared matrix library. It changes no existing request,
+session, checkpoint, KV, metrics or public execution ABI layout. It is not a
+normal model/phase selector and submits no GPU work.
+
+The source is a canonical expert-major stride48 down prefix followed by an
+opaque appended map. Success writes stable native48 then rebased native16
+subsets, preserving the appended map at its original offset. A native16 tail
+has exactly16padded remaining rows and uses old tile index times3. Because
+the original device decodes signedint32 descriptors, a rebased index over32767
+stays native48. Counts conserve tokens timesused; expert, row, capacity,
+alignment, source order and integer limits are validated before writes.
+
+All host spans, including request/result, are caller-owned and disjoint.
+No allocation, readback, wait, conversion or retained pointer occurs. Failure
+leaves destination/result unchanged; success leaves extra capacity unchanged.
+Asynchronous uploads/graphs must retain the resulting workspace through their
+last consumer. That GPU lifetime and numerical/cost admission remain unverified.
+[Preparation and limits](../development/validation/qwen-q2-native-tail16-preparation-2026-10-25.json).
+
+## Prospective encoded-row capacity admission — October 23, 2026
+
+The private C17model-owner profile may be built for exactly context capacity
+131201and chunk2048. In that profile only, an absent diagnostic mode admits
+supported resources automatically; explicit0disables and1never bypasses the
+metadata/target/resource/capacity predicate. The legacy262273diagnostic profile
+keeps its original explicit opt-in behavior. Neither profile alters public C
+ABI/state/KV layouts. Existing construction-before-work,immutable per-ticket
+scope/hints and cancellation/restore/borrow rules are unchanged.
+
+The real bench/server provider binding delegates both creation and request
+selection to this same C17owner. No caller/HTTP/benchmark identity enters the
+predicate. Larger unsupported capacities remain native from their first
+request; actual eligible-model/performance and retained-reference qualification
+must precede normal delivery. The compile profile remains private; this is
+not an enabled product feature or new user option. Numerical GPU modules and
+the current shared HTTPdeadline/cache-parser fixes are preserved.
+[Qualification and outstanding gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md).
+
+## HTTP receipt and execution deadlines — October 23, 2026
+
+The shared C17 transport uses `--request-timeout-ms` as two independent total
+budgets. Receipt starts at TCP acceptance; complete-request processing starts
+at the parser's message-complete event. Headers and body share the receipt
+budget. The default remains600000ms. Read progress updates observed idle time
+without extending the configured total bound; there is no separate five-second
+receive cutoff. Background stored jobs keep their admission-time deadline.
+
+An incomplete request that expires before a response starts receives HTTP408,
+`error.code=request_receive_timeout`. Started responses and expired execution
+use the existing asynchronous close/cancel path. A pending write keeps its
+event loan until its callback. Timeout-response writes close on completion or
+at the next timer observation; no successful terminal event is fabricated.
+Each expiry emits one `http_timeout` JSON record with phase (`headers`, `body`,
+`inference`, `response`), connection start, elapsed/idle/limit nanoseconds,
+wire/body byte counts, declared length (null when unknown/chunked), and
+response/management flags. Request content, headers and URLs are excluded.
+HTTP408 uses the existing4xxmetrics; core/provider ABI, KV format and public C
+layouts are unchanged. Private connection layout changes require every HTTP/
+server translation unit to rebuild together. HIP, CUDA and future backends
+share this transport policy.
+
+The isolated source correction is integrated from first-party MIT commit
+`37dc8c5018cff9c30150072fab762244889d23da`, preserving this branch's automatic
+KV-RAM parser and existing CMake targets. All35current HTTP/server source units
+rebuild in normal and sanitizer compositions. Seven focused HTTP tests pass
+in both, including pending-write lifetime and actual socket uploads over6s.
+These use CPU fixtures, not model serving or throughput evidence. No service
+deployment or numerical binary changes accompany this integration.
+[Exact tests, failures and source provenance](../development/validation/http-deadlines-core-integration-2026-10-23.json).
+
+## Internal exact HC normalized view — October 22, 2026
+
+The additive `lie_qwen_hqv_binding` describes borrowed GPU spans only. Its
+single-use stack ticket is shared by the composed bench/server executor; it
+adds no persistent model/session field and changes no public execution ABI,
+HTTP protocol, snapshot format or KV policy. Both new numerical entries validate
+before enqueue and report HIP errors; an accepted producer failure cannot fall
+back on its already mutated residual. The adjacent consumer requires the exact
+binding and existing half-stage identity, including shared half-arena reuse.
+The qualified functions retain the original F16 down input and native F32/F16/Q8
+outputs while omitting one F32 materialization. R221 qualifies the diagnostic
+actual-model path through8K; R222 confirms it through128K with all output IDs
+and actual dispatches verified. Normal automatic caller delivery is prepared
+with the identical numerical module and admitted by R224 actual-model
+launch/output/PP/AR review. No new public ABI or configuration switch is needed.
+The internal C17 enablement policy accepts the build's qualified
+device/profile predicate. A diagnostic may disable it, never enable an
+unqualified target. Normal builds do not read that environment override.
+MTP stage tracing keeps the original normalized F32 materialization. Ordinary
+activation observation reads the unchanged projected block/residual; profiler
+tracing itself does not disable the qualified view.
 ## Shared tool constraints — October22, 2026
 
 The additive owner query `lie_model_tool_syntax_supported` opts a provider into
@@ -94,7 +822,7 @@ versions are unchanged; callers must keep a record reference while reading
 visibility and must not use these calls from another thread.
 
 At model admission, the shared owner requires `lie_model_get_info` to report
-executor ABI 6, at least the requested context, a nonzero vocabulary and
+the current executor ABI, at least the requested context, a nonzero vocabulary and
 native batch capacity, and `speculative_supported` as zero or one. A provider
 that violates these conditions enters FAILED before accepting a job. The
 `lie_model_info` layout and ABI version are unchanged; both product clients
@@ -198,7 +926,7 @@ these controls disables the active sequence's attention KV. The options
 structure changed and all static callers/providers must rebuild together; no
 numerical state format changed.
 
-The current source uses executor ABI 6, core request ABI 13 and Qwen chat
+This revision introduced executor ABI 6 with core request ABI 15 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string
@@ -210,6 +938,23 @@ The legacy Gufo-backed vision renderer accepts only arguments safe in its
 native XML-like tool frame; it refuses embedded NUL and frame delimiters until
 that media path uses the common C17 renderer. Ordinary text rendering uses the
 common renderer and its JSON fallback for those spans.
+
+Core request ABI 15 adds `reasoning_history_set` for message inputs. Set it
+when specifying `chat.reasoning.discard_history` explicitly, including zero
+for preserve. An initialized request inherits the policy when this flag and
+`discard_history` are both zero. Existing C callers that set `discard_history`
+to one continue to select discard. Rebuild callers with the matching header.
+
+Core request ABI14 adds `sampling_inherit`: a closed three-bit mask for omitted
+temperature/top-k/top-p. `lie_core_request_init` leaves zero, preserving direct
+client and bench numeric values. Chat/Responses parsing marks absent controls;
+null temperature/top-p count as absent, while explicit zero remains explicit.
+Generation policy ABI4 adds the corresponding numeric defaults, initialized to
+the previous greedy0/top-k0/top-p1. Admission captures and resolves the policy
+once, clears the inherited mask on its private request, and preserves queued
+job settings across subsequent policy changes. Unknown bits and nonfinite or
+out-of-range policy values refuse. Executor/generation numerical ABI and KV/MTP
+formats are unchanged; all C17 core/protocol callers must rebuild coherently.
 This is a host contract change; it has no original-weight GPU qualification or
 performance claim. The focused source originated in this repository's MIT
 `feature/sampling-penalties` commit `5d6eb848`; unrelated sampling and prompt
@@ -338,6 +1083,18 @@ These CPU checks cover the real row consumer and lifecycle rules, not model
 continuation, GPU faults, C2 numerical parity or throughput gains.
 
 ## Row preparation ABI 1
+
+The additive `lie_qwen_ngram_reader_io` C17 policy selects buffered reads at
+cold open for the qualified gfx1151 BF16/160 table geometry when the caller
+requests DIRECT_AUTO. Explicit BUFFERED/DIRECT_REQUIRED policies, other
+formats/shapes and unknown architectures are preserved. This changes no
+row-reader/ticket struct ABI, encoded values, request ordering, borrowing,
+retirement, pool size or cache budget. The transitional HIP table owner calls
+it for both bench and server; its owning translation unit receives the verified
+target explicitly. Generic reader defaults and CUDA table owners are unchanged.
+Performance and model qualification are recorded separately in the Qwen row-I/O
+validation record; source integration is not other-device/long-context evidence.
+
 
 `lie/row_reader.h` is a model-neutral C17 component shared by the core and the
 transitional provider. It owns a reopened regular-file descriptor, encoded-row
@@ -624,17 +1381,25 @@ Completion observations and [prefill diagnostics ABI 3](METRICS.md#optional-pipe
 have CPU fixture/sanitizer coverage. Original-weight observation and overhead
 still require qualification; they are not repairs for Q2 numerical drift.
 
-## Token-loop observation ABI 1
+## Token-loop policy/report ABI 1; core-total snapshot ABI 2
 
 `lie/token_loop.h` supplies a model-neutral C17 exact-period detector and tagged
-policy/report/core-total structures. Core access uses `lie_core_set_loop_policy`,
+policy/report/core-total structures. Policy and per-job report remain tagged
+`LIE_TOKEN_LOOP_ABI=1`; the extended core totals use
+`LIE_TOKEN_LOOP_INFO_ABI=2` and `lie_loop_info_init`. Core access uses `lie_core_set_loop_policy`,
 `lie_core_loop_snapshot` and `lie_job_loop_snapshot`. Existing request, options
-and info layouts are unchanged. Invalid tagged destinations remain unchanged.
+and per-job report layouts are unchanged. Old core-total tags/sizes are refused
+without writing the destination. `last_job_retired` belongs to `last_job_id`,
+not to the most recently completed unrelated job. Retirement preserves the
+last detected suffix and counters; a new recorded detection clears retirement.
+The existing worker gate publishes this state with no new thread or provider
+call. Invalid tagged destinations remain unchanged.
 Policies are copied during admission; changing one never mutates queued jobs.
 
 The device owner feeds accepted output IDs after a completed decode operation.
 Prompts, restored prefixes and rejected MTP drafts are excluded. One fixed
-allocation at job admission holds two arrays of 512 entries plus metadata;
+allocation at job admission holds one token and one match count per configured
+period, up to 2,048 entries, plus metadata;
 feeding needs at most the configured period's exact comparisons per token.
 No model-specific type, provider call, token-time allocation or extra thread
 is introduced. Metadata snapshots use existing gates without nesting them.
@@ -973,6 +1738,107 @@ also passes complete target masks, probability/RNG/controller replay and all
 six natural-EOS calls. Proposals intentionally borrow no grammar mask; target
 verification enforces it. Wider tool/quality/fault/resource/cost acceptance
 remains open; greedy is host-head only.
+
+Sampling-scope ABI 2, additive in the same header, lends passive observation
+around a caller-owned operation through `lie_sequences_sampling_observed`.
+It preserves ordinary AR, MTP and batch dispatch. Complete owner/row/ABI
+validation precedes the one operation invocation. Admission refusal preserves
+the info structure and executes no operation. Actual policy, DRY breaker
+records and bias accompany each borrowed decision. Capture/allocation/callback
+failure marks the separate scope info incomplete; it cannot replace a sampled
+token, consume another RNG draw, retry work or change the operation's status.
+Its separate two-span DRY view borrows the actual effective window, which can
+differ from ordinary repeat/frequency history. The additive `lie_dry_history`
+getter performs no allocation, preparation or numerical-state change. ABI 2
+supersedes R1041's unqualified scope ABI 1; legacy observation ABI 1 is unchanged.
+An opaque C17 integer tag correlates root samplers and their MTP clones without
+retaining a scope pointer. Roots restore their previous tags on exit; stale
+clones cannot acquire a later scope's identity. Classic samplers and other
+providers explicitly report unsupported observation.
+
+Core-sampling-observer ABI 1 (`lie/core_sampling_observer.h`) adds owner-only
+configure/snapshot entry points without changing public core/request options.
+The copied callback configuration can be installed or removed only with no
+admitted, preparing or executing jobs. A new configuration resets counters and
+increments its revision; removal preserves counters. Borrowed BEGIN, DECISION,
+MISSED and END records correlate immutable job/output identities, initial
+position/reasoning state, forced status and actual reservation width. END is
+an executor-cycle outcome, not request retirement or successful HTTP delivery.
+The observer is disabled by default; both bench and server share the same C17
+dispatch boundary. No HTTP request can enable it.
+
+Event-cap drops, absent provider observation and capture failure invalidate
+the diagnostic scope while ordinary inference proceeds exactly once. The
+core never retries an operation that has been invoked, including failure.
+`missed_events` includes unavailable provider decisions and undelivered trace
+records; it is not a count of missing output tokens. Writer I/O errors must
+also be recorded by the eventual capture client. Callback pointers/data remain
+borrowed and callbacks cannot submit, cancel, close or reenter executor work.
+The focused HOST controls pass normally and with ASan/UBSan/default LSan.
+The R1042 bounded C17 writer and explicit server startup attachment serialize
+the borrowed data to private, exclusive files; output caps and I/O failures
+cannot veto numerical work. The context outlives the joined core owner, and
+final diagnostic status includes capture completeness and final I/O. The
+[wire/lifetime contract](../development/SAMPLING-TRACE.md) distinguishes a footer
+from successful fsync/close and requires the independent final receipt.
+Actual HIP/provider linkage and original HTTP/MTP capture remain pending.
+No throughput or original-model qualification is claimed by HOST checks.
+[R1041 source-bound validation](../development/validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+[R1042 scope-ABI2/writer/HTTP HOST qualification](../development/validation/mini-sampling-trace-writer-r1042-2026-11-13.json)
+supersedes that unqualified scope layout without changing legacy observation.
+
+R1084 adds `lie_sampling_trace_open_selectedat` and
+`lie_sampling_trace_close_selected` without changing public structures, callback
+ABIs or legacy wire bytes. An immutable 1..16-token selection is copied before
+observer installation; a distinct exclusive owner-only policy sidecar declares
+partial coverage and separate source/selected-record bounds. Only selected
+DECISION records are serialized with their original raw data. The full
+`info.complete` flag always stays false in this mode. Typed close supplies a
+separate selection-completeness boolean; the wrong close API refuses without
+consuming its handle or modifying output. Source gaps/caps, writer faults and
+failed owner retirement are never hidden. Full-mode strict completion remains
+unchanged. The separate reader requires the sidecar and hash-bound actual
+server close log/exit before accepting selection completeness. Zero matching
+decisions establish no inference; a selected proposal is not an actual terminal
+token. Four normal and four native sanitizer HOST tests plus 16 byte-identical
+legacy files qualify this diagnostic block only. Real-provider capture and
+physical terminal binding require fresh independent qualification.
+[R1084 HOST contract](../development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
+
+R1180 adds `lie_sampling_trace_open_selected_boundedat` with an explicit
+1..16777216 source-callback budget. The existing selected opener now defaults
+to that source ceiling; serialized trace records remain bounded at4194304.
+Public structure layouts, callback ABI1, wire versions, default record/byte/
+scratch allocations and full-trace semantics remain unchanged. The sidecar
+retains its actual source budget and old failed captures remain failed.
+Initial-anchor source budgets share the raised core ceiling. This is a HOST
+diagnostic change, not model/server requalification or a generation-quality fix.
+[Source-budget checks and HTTP qualification limit](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
+Initial-anchor ABI 1 (`lie/sampling_initial_anchors.h`) is a separate optional
+C17 diagnostic consumer of the unchanged core observer. Tagged options/info
+and open/observer/snapshot/close entry points use caller-owned output records.
+The wrapper copies an optional downstream observer and forwards every borrowed
+callback exactly once, including after its own capture failure. Downstream
+context lifetime extends through wrapper close; close requires an idle/detached
+or stopped and joined source owner plus its real final sampling snapshot.
+Invalid close arguments preserve handle/output; a valid close frees the writer
+even on final I/O failure. Neither a footer nor source coverage proves producer
+exit, prompt binding, full entropy coverage or model correctness.
+
+The server enables this writer with an owner-private `--debug-sampling-dir`.
+Select `--debug-sampling-initial-targets` to include a trace or
+`--debug-sampling-initial-only` to configure first-dispatch capture with
+`lie_core_sampling_observer_configure_initial`. This additive API takes the
+existing observer structure. It observes the whole selected batch when at
+least one selected job has no published output. Snapshot counters cover those
+batches. The existing configure function still observes every decode batch.
+The default is off. HTTP request fields cannot
+enable it. It preserves the existing selected/full trace schema and closes the
+wrapper before its downstream writer. Failed owner retirement retains both
+contexts and emits no false terminal footer. This adds no core/request/executor
+ABI fields or sampler algorithm; original-model qualification remains separate.
+[Server lifecycle and HOST checks](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 
 Prefill ABI 1 (`lie/prefill.h`) adds tagged `lie_prefill_options` and
 `lie_prefill_info` without changing executor ABI 3, request ABI 8 or existing
@@ -3816,6 +4682,19 @@ Open cannot return a retained root and therefore fail fast on retirement error.
 Final C17 mapped-model/session ownership and hardware fault qualification remain
 open; CPU temporary-file tests are not original-weight inference.
 
+The R286 private asynchronous batch does not change that public ABI. With
+`LIE_ROW_ASYNC_BATCH_DIAGNOSTIC=1` only, each reader may own an eight-entry
+io_uring and encoded-byte buffers. Completion order does not define output
+order. The kernel never borrows caller-owned float output. Infrastructure
+failure poisons the ring; checked close must finish or synchronously cancel
+issued operations before freeing kernel-visible storage or the backing FD.
+Failed retirement retains the owner for an explicit retry. Mapped ring and
+encoded-buffer bytes count against reader ownership; kernel metadata/stacks
+are separately excluded from that accounting. The private describe contract
+reports selection and batch/failure counts without changing public metrics.
+The candidate is CPU-qualified and privately linked to both model clients;
+actual model selection and performance remain open.
+
 `lie/file_mapping.h` owns a read-only descriptor and optional MAP_PRIVATE view
 for both model compositions. It preserves caller open flags, duplicates with
 F_DUPFD_CLOEXEC, and applies sequential advice only when explicitly requested.
@@ -4290,3 +5169,451 @@ control these explicit handles. Numerical state/wire versions and request ABI
 are unchanged. `lie_job_info` gains additive checkpoint counters/timers and
 therefore grows: static core clients must be rebuilt with the matching header.
 See [contract and qualification](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
+
+## Automatic RAM retention request (October21)
+
+`lie_core_options.prefix_cache_bytes` accepts `LIE_CACHE_RAM_AUTO` (`UINT64_MAX`)
+as the default policy request; it is resolved before any allocation. Zero is
+explicit off. `lie_prefix_cache_info` appends requested/desired byte counters,
+largest complete state size, observed/context frontiers and budget status.
+Rebuild consumers of this source API; no provider state, disk envelope or
+GPU ABI changes. See [STATE](STATE.md#automatic-ram-budget-october21).
+
+
+## Experimental SSM panel descriptor (October21)
+
+`lie_qwen_ssm_panel_plan` is an additive, nonowning C17 source API with
+`abi_version=1`, fixed16384x2560shape, eight blocks per272-byte panel and
+44,564,480-byte source/mirror budgets. Planning allocates nothing; invalid
+shape/budget/fields/spans/alignment/overlap refuse without publishing outputs.
+This layout is distinct from the planar descriptor and cannot be substituted
+for it. HIP pack/apply symbols are compiled only with
+`LIE_QWEN_SSM_PANEL8_DIAGNOSTIC=1`;0means enqueued,not completed,-1invalid
+binding before enqueue,-3HIP error. The caller owns storage, successful
+preparation completion and every consumer/graph retirement. Original encoded
+weights remain available. There is no automatic model selector, persisted-state
+change or product metric field. Synthetic `panel_ms` is a separate qualified
+operator timer, not owner PP/TG. [Negative qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).
+
+
+## HC-down chain descriptor and qualified normal route (October21)
+
+The additive `lie_qwen_hc_down_chain_bindings`/`plan` source API borrows separate
+originalF16 weights/input and activatedF32/half destinations. C17 accepts only
+rows96..8192,M320,K10240,four streams, sufficient aligned nonoverlapping spans;
+invalid input leaves the plan unchanged. Planning allocates nothing and fixes
+the scale at0.25f. `lie_hip_qwen_hc_down_silu_half` was initially diagnostic-only under
+`LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC=1` in the earlier component builds. The normal
+qualified build additionally compiles it under `LIE_QWEN_HC_DOWN_CHAIN_ENABLED=1`;
+true means enqueue success, not completed
+output publication. The caller retains every buffer/graph lifetime and checks
+completion. Existing ABI structs and state/cache/metrics formats are unchanged.
+The initial component receipt selects no model route. Synthetic timing covers down/SiLU/
+narrow only, not downstream HC up/mix or owner PP/TG.
+[Exact numerical/component receipt](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).
+
+
+The additive `lie_qwen_hc_down_chain_eligible(request, ordinary_prefill)` helper
+adds semantic admission for the diagnostic original-model caller: the owner
+must establish ordinary, non-MTP, non-speculative prefill; C17 checks2048rows
+and the existing original-F16 raw HC projection contract. Passing a row count
+alone is insufficient. Unsupported scopes retain the parent; accepted enqueue
+failure is propagated without retry. No allocation, wire/state/cache layout or
+public metrics change. A diagnostic wrapper counts accepted C17 calls at process
+exit and requires its private comparison mode; it is not a product API, GPU
+completion signal, or device-launch trace. Production selection remained native
+at that earlier diagnostic checkpoint; normal R154 admission is specified below.
+
+
+R149's private link-only C17 observers preserve arguments,return values and
+buffer ownership of preparation submit,prefill androw-copy finish. Their
+monotonic host intervals and owned-process `/proc/self/io` deltas are diagnostic
+records,not new public metrics or GPU durations. They add no completion/state
+publication and change no product ABI. R150 separately verifies actual96fused
+GPU launches and removal of the two scalar consumer passes; the model launch
+gate is closed without claiming that observer call counts alone prove it.
+
+
+R151–R154 admit the same entry automatically in the normal shared executor on
+gfx1151 for ordinary non-MTP/non-speculative2048-row original-F16 raw HC prefill,
+M320/K10240/fourstreams, with max_half_cols>=10240. Both attention/FFN callers
+supply semantic session ownership; unrelated callers default to native. Decode,
+MTP sessions, other shapes and other targets keep their parent path. The
+existing PrepareHalfInput/cache identity, buffers and downstream consumer are
+retained; accepted enqueue failure never retries another kernel.
+
+`LIE_QWEN_DENSE_HC_DOWN_SILU_HALF` is an appended provider-scoped observed-route
+ID9 (mask0x200), not a new ABI layout or a claim that the normal F16 policy uses
+BLAS. The normal C17 matrix observer records successful fused host enqueues only
+for bound `hc.attn.down`/`hc.ffn.down` semantic-prefill entries at the exact
+qualified shape/rows/staging capacity. Invalid role/phase/shape/type is sticky.
+The selected static F16 storage-policy ID remains unchanged. No private
+diagnostic observer is linked or private selector needed for normal operation;
+actual96GPU launches and MTP exclusion are separately trace-verified. Host
+counters are not GPU completion or graph-replay counts. Bench and server share
+the same common archives/device module; masked server startup is not HTTP/model
+serving qualification. [Normal-product receipt](../development/validation/qwen-hc-down-chain-product-2026-10-21.json).
+
+
+## Diagnostic SSM input-delivery lifetime (October21)
+
+`lie_qwen_f16_ssm_input_late_plan_make` is an additive C17 source helper for
+M16384/K2560,1024..8192rows. It preserves native launch geometry and the
+existing plan structure; a distinct appended diagnostic route ID does not
+change existing enum values. Invalid inputs leave output unchanged. Actual
+GPU numerical qualification covers1024..2049rows, not the whole descriptor
+range. No normal model selector is added.
+
+`lie_hip_qwen_f16_ssm_input_late` exists only with
+`LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC=1`. It borrows original Q8_0/F16 buffers and
+stream, validates shape/channels/taps/alignment, and enqueues the one candidate
+projection plus original boundary kernel. It allocates/synchronizes nothing;
+true is enqueue success, not publication/completion. The complete operator is
+12.810%slower, so no product route is admitted. The ordinary build retains22
+original device and9public host functions exactly, with no candidate entry.
+No wire,state/cache,metrics or request layout changes. The numerical checker
+uses the same complete archived arrays and additionally rejects matching
+unwritten/nonfinite required stores; no benchmark/Harbor behavior is patched.
+[Qualification](../development/validation/qwen-ssm-input-late-2026-10-21.json).
+
+## Diagnostic SSM useful-feature reuse (October21)
+
+`lie_qwen_f16_ssm_feature_reuse_plan_make` appends a C17 diagnostic route
+without changing existing enum values or the plan layout. Original M16384/K2560
+at1024..8192rows uses512threads,grid_y32 and native token/boundary geometry;
+refusal leaves output unchanged. GPU qualification covers1024..2049rows only.
+`lie_hip_qwen_f16_ssm_feature_reuse` exists only under
+`LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC=1`. Borrowed buffers/stream, alignment,
+channels/taps and enqueue-error semantics match the original contract. One
+candidate projection and the original boundary are enqueued; no allocation,
+host synchronization or fallback after an accepted enqueue is introduced.
+No normal model selector or wire/state/cache/metrics/request layout changes.
+
+The checked-in compiler scheduling anchor emits no extra device barrier.
+The unfenced experiment binds a separately retained immutable source/object
+image. Both pass exact arrays/graphs but regress latency and remain excluded.
+Ordinary builds preserve22GPU/9public host functions byte for byte.
+[Qualification](../development/validation/qwen-ssm-feature-reuse-2026-10-21.json).
+
+## Diagnostic original-product Q8 K cooperation (October21)
+
+`lie_qwen_vector_k_cooperative_plan_make` is an additive pure C17 descriptor
+for original Q8_0 singleton non-prefill K2560/M16384-or13312. It appends a route
+without changing existing values/layout; invalid inputs leave output intact.
+One CTA remains one output row,64threads,grid_y1,input_stride80. The only HIP
+entry `lie_hip_qwen_q8_vector_k_cooperative` is compiled under
+`LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=1`. It borrows original Q8_0/Q8_1 spans
+and stream, validates pointers/alignment, enqueues once and propagates actual
+HIP error. No allocation,host drain or fallback after enqueue. Two wave
+producers publish individual products/scales; the original lane FMA sequence
+and32lane reduction remain exact. No model selector is added yet.
+
+Full component qualification is positive on both real shapes. Actual session
+semantic propagation,model launch/exclusion and canonical AR timing remain
+open. Ordinary objects preserve95device/124host bodies,excluding the diagnostic
+entry. No wire/cache/state/metrics/request layout change or MTP optimization.
+[Qualification](../development/validation/qwen-q8-k-cooperative-2026-10-21.json).
+
+## Shared Q8 K-cooperative input-caller binding (October21)
+
+`lie_qwen_vector_k_cooperative_eligible(request,ordinary_decode)` is a C17
+semantic gate separate from the numeric launch planner. The shared executor
+passes only explicit ordinary/non-MTP/non-speculative/non-prefill session state
+through both stacked-input methods. Base/native-MTP private signatures retain
+false defaults; their batch caller is recompiled without changing its math.
+The internal build/command selector remains diagnostic pending normal admission.
+
+Dense route10 appends `LIE_QWEN_DENSE_Q8_K_COOPERATIVE`, preserving existing enum
+values and request/plan layouts. The observer permits bit10 only for original
+Q8 semantic-decode `ssm.input.stack` M16384 or `attn.qkv.stack` M13312 at K2560,
+one row,matching role/device/source dtype and declared model capacity. The
+existing Q8 storage policy remains unchanged. Host submission masks/counters
+are not GPU completion or graph-replay counts; R164 separately traces the
+48actual launches and prefill/MTP exclusion. No wire/cache/session/metrics
+layout changes. Bench/server share common archives/module; no HTTP serving
+qualification is inferred. Normal-default delivery remains a separate gate.
+[Actual-model qualification](../development/validation/qwen-q8-k-model-2026-10-21.json).
+
+
+## Automatic original-Q8 input decode selection (October21)
+
+The qualified normal gfx1151 source sets `LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1`
+on executor/vector compilation; `LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC` remains
+OFF. The entry/header guards accept either capability. Normal selection needs
+no environment flag; internal `LIE_DIAG_Q8_K_COOPERATIVE=0` can retain native
+for diagnosis. Existing C17 request/session/role gates still own eligibility.
+Only singleton ordinary non-MTP/non-speculative stacked input Q8_0 x Q8_1
+K2560/M16384-or13312 takes this path. Other architectures/shapes, prefill,
+MTP and batch callers retain native selection. No request/wire/cache/state/
+metrics layout or numerical-order change. All1234device function bodies and
+1037kernel metadata entries match the qualified diagnostic image.
+
+R166 proves48actual AR calls and zero in prefill/MTP without the private
+selector; exact128output IDs,automatic-RAM MTP cold/hot behavior and host
+route10 snapshots pass. Its slower unprofiled delivery is retained. R167
+paired normal/diagnostic delivery returns normal AR to28.27through8K without
+reproducing the marked slowdown; small negative cells remain reported. The
+shared bench/server binding is verified, not HTTP/model-serving qualification.
+[Normal qualification](../development/validation/qwen-q8-k-product-2026-10-21.json).
+
+
+## Isolated Q2 paired raw-code transport qualifier (October21)
+
+`lie_qwen_routed_pair_load_eligible` is an additive pure C17 diagnostic shape
+gate for the existing scaled-half Q2 request,M2560/logicalK640/BN48. Existing
+request/plan/enum layouts and binding/grid validation remain unchanged. The
+standalone gfx1151 qualifier compiles `lie_hip_qwen_routed_pair_load` only with
+`LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC=1`; it borrows bindings/stream,allocates/waits
+for nothing and propagates the actual HIP last error after a single enqueue.
+No executor,phase/session/model selector is added. The numerical template adds
+an explicitly false-by-default private paired-code parameter; public wire/cache/
+state/metrics layouts do not change. A templates-only include suppresses common
+header-defined kernel emission in the isolated instance,not in normal builds.
+
+The actual selected parent object supplies all42unchanged GPU bodies/metadata.
+Candidate transports the same original raw halves through DPP[1,0,3,2]before
+the original shifts,affine/palette/half rounding and ordered WMMA. Full30array/
+960FP64/3graph qualification passes,but complete operator latency+5.192%/+2.938%
+blocks promotion. It remains qualifier-only; normal R165 product is retained.
+[Qualification](../development/validation/qwen-q2-pair-load-2026-10-21.json).
+
+
+## Q2 activation-fragment diagnostic contract (October21)
+
+`lie_qwen_routed_q2_down_diagnostic_eligible` centralizes the existing exact
+scaled-half Q2 shape gate; `lie_qwen_routed_pair_load_eligible` remains a
+compatibility entry delegating to it. No request/plan/enum/wire/cache/state/
+metrics layout changes. The isolated gfx1151 qualifier adds borrowed-stream
+`lie_hip_qwen_routed_live_act` only under
+`LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1`. It uses the common binding/grid validators,
+enqueues once and propagates the actual last error without allocation/wait or
+post-enqueue fallback. No executor/model selector is added at this checkpoint.
+
+The private numerical-template live-store flag defaults false and excludes
+combination with paired-code transport. It omits only t>=live_fragments*16
+activation stores; zero padding inside the final live fragment remains defined
+for padded and nonpadded buckets. The actual API's null alternate output binds
+an epilogue that uses disjoint prefix scratch. Code values/affine/half rounding,
+WMMA order,barriers and output maps remain unchanged. Static resources equal
+native96VGPR/18560LDS/0private; all42selected parent bodies/metadata remain intact.
+
+33fullarray/1056FP64/3graph/112refusal qualification passes. The64call internal
+qualifier confirmation changes no kernel (all43bodies/ABI identical) or public
+synapse-lie-bench measurement contract. Small mixed component means/order
+correlation are retained; actual ordinary non-MTP prefill caller,matched model
+comparison and launch/MTP-exclusion gates remain open before normal admission.
+[Qualification](../development/validation/qwen-q2-live-act-2026-10-21.json).
+
+
+## Q2 store-liveness shared diagnostic caller (R175, October21)
+
+`lie_qwen_routed_live_act_eligible(request, rows, ordinary_prefill)` is an
+additive C17 entry: it admits only the original exact-down shape and rows2048
+with explicit ordinary non-MTP prefill semantics. It changes no request, plan,
+enum, state, cache or metrics layout. ForwardBody derives semantics from its
+session and speculative state; Moe and MoeExperts carry a default-false private
+argument after all existing flags. Predictor, verifier, catchup, batched and
+ordinary decode callers retain native defaults, including MTP trunk prefill.
+
+The source composition and HIP instance require the internal compile option
+`LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=ON`, default OFF and optimized gfx1151 only.
+The private `LIE_DIAG_Q2_LIVE_ACT=1` comparison override is not a public CLI or
+auto-tuning policy. The actual scaled-half caller preserves every original
+weight/input/inverse/tile/bounds/slot/output binding. A failed candidate enqueue
+is propagated without replaying a native fallback. Existing packing/epilogue
+ownership, stream ordering and all kernels' arithmetic remain unchanged.
+
+All four base/grouped/exact/native compositions,normal/sanitized C17 gates and
+actual linked-owner checks pass. Parent GPU bodies/ABI entries and shared bench/
+server fatbin are checked in the linked binaries. This is static/CPU integration
+evidence: no model launch, MTP-exclusion trace, HTTP qualification or model speed
+claim follows from it. Normal R165 remains selected pending the actual-model gate.
+[Record](../development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+
+
+R176 subsequently verifies the actual Q2 diagnostic caller on the original model:
+48new ordinary-prefill launches,identical other prefill/decode inventories,
+48native/0new MTP Q2 launches and exact same-input outputs across39jobs. The
+normal compile/default remains unchanged because matched PP means are mixed
+(negative2K/4K/8K,positive6K); no per-checkpoint policy is inferred. The additive
+C17 gate and default-false private arguments remain diagnostic-only.
+[Actual-model record](../development/validation/qwen-q2-live-act-model-2026-10-21.json).
+
+
+## IQ2 half-wave qualifier contract (R177, October21)
+
+Additive C17 `lie_qwen_routed_iq2_halfwave_eligible` admits only the original
+unpacked IQ2 pair,fixed640x2560,BN128 and nonempty original grid. Request,plan,
+enum,state,wire/cache and metrics layouts remain unchanged. The opt-in standalone
+gfx1151 HIP entry `lie_hip_qwen_routed_iq2_halfwave` requires
+`LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC=1`,borrows original gate/up/input/maps/output/
+stream and retains the original IQ2 deferred last-error query by its caller.
+No allocation,wait,new stream or normal model selector exists.
+
+Private template flag kHalfWaveDecode defaults false. Only duplicate within-wave
+F16 reconstruction is split; permlanex16 exchanges original rounded bits.
+Compact LDS layout,scale/codebook/half arithmetic,K16 WMMA/barriers and paired
+F32 SwiGLU remain. CPU/source/static/linked-image checks pass. Subsequent R178
+executes the exact linked fixture:30logical full-output pairs,960independent
+FP64witnesses,3graph replays and110refusals pass, including local full replay.
+Complete component latency regresses0.989%/1.310%; no model selector/default
+is admitted. The selected R165 product is unchanged. No shared ABI changed.
+[Build record](../development/validation/qwen-iq2-halfwave-build-2026-10-21.json).
+[GPU record](../development/validation/qwen-iq2-halfwave-2026-10-21.json).
+
+## HC-down final-stage retirement diagnostic (R179, October21)
+
+`lie_hip_qwen_hc_down_silu_half_retired` is an opt-in standalone diagnostic entry
+under `LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC=1`. It uses the existing C17
+`lie_qwen_hc_down_chain_bindings` and `lie_qwen_hc_down_chain_plan_make` without
+changing their shape/span/alias/grid or successful-enqueue/lifetime contract.
+There is no allocation,new stream,wait or normal model selector. The same
+selected640WMMA K16terms,SiLU F32 publication and half narrowing are retained;
+only terminal shared-stage reuse barriers are bypassed. Local source/CPU/static
+checks are not device numerical or latency qualification. Normal parent machine
+code and complete ABI remain identical. No public layout/state/cache/metrics
+change or automatic promotion.
+[Build record](../development/validation/qwen-hc-down-retire-build-2026-10-21.json).
+
+## Private row-service credits qualification (October 22)
+
+`LIE_ROW_READER_ABI` remains2 with unchanged options/info/ticket/completion
+layouts. `row_service_credits.h` supplies only opt-in qualification declarations
+under `LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1`; normal builds omit the added
+implementation fields/code and expose no new product CLI or environment key.
+The copied generic policy owns bounded resident workers; global credits span
+all requests, including nonmatching/small requests. Maximum pool allocation is
+budgeted before creation; existing accounting excludes pthread stacks. Describe
+copies under the existing mutex. Exclusive checked close and partial-create
+retirement retain ownership on errors; no pointer into private state escapes.
+Normal flag-zero machine bodies/relocation records match the retained source.
+Actual-model qualification and any normal admission are separate gates.
+
+## Private request-retention qualification (October 23)
+
+`row_request_retention.h` is available only with
+`LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1`. Reader/stage ABI2 and their public
+records remain unchanged. A retained submit takes a copied private hint with
+uint64 publication limit and minimum unique-row count;zero limit is native.
+The reader checks the minimum against its existing dedup plan. No pointer to
+a mutable policy is borrowed. The staging
+variant preserves exact key/row and checked-retirement contracts. This private
+variant rejects compilation with the older reader-wide cold-admission variant.
+Flag0 omits all added implementation fields/code. Complete before/after object
+bytes match for normal and both retained cold/service private configurations.
+R273adds private `qwen_row_retention.h`: copied cold model/resource policy,
+per-plan phase/width/MTP/vision scope and source/CPU-qualified context choice
+in the shared preparation owner. Unscoped public submission remains native;
+no public ABI changes. Both private clients are statically linked,while actual
+GPU/performance selection and normal admission remain unqualified.
+[Contract and remaining binding](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).
+
+
+## Shared kernel eligibility helpers — R334
+
+`lie_kernel_context_scope` and static inline overflow-safe context/override
+helpers are shared by HC and the existing IQ2 policy. Kernel-plan ABI remains2;
+no plan-entry/info layout, existing IQ2 external signature or borrowed GPU-span
+contract changes. IQ2's existing context-scope type aliases the same two uint32
+fields. Normal/sanitized boundary tests and actual old/new object differential
+checks pass. This is selector reuse, not a complete live HC plan observer.
+
+## Private Q8 local product transport qualification
+
+The private R484 `lie_qualify_q8_local_owner` reuses the existing borrowed
+Q8 one-row binding: two valid K2560 output widths16384/13312,three device
+pointers,one64thread CTA per output row,no allocation/synchronization inside
+the entry. Only peer products/scales use LDS; all values remain F32 and the
+consumer preserves native source order. Sticky launch-error/refusal behavior
+and the normal public ABI are unchanged. This is not a normal model selector
+or GPU/performance qualification.
+
+R485 subsequently qualifies that private entry on the GPU with complete
+arrays/FP64/graphs and loaded-image identity. Its measured latency regresses
+on both reached shapes; it remains outside normal model selection. See
+`docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json`.
+
+## Private SSM tile and K-stage qualification
+
+R487 preserves the original160-byte numerical kernel ABI and the shared C17
+SSM borrowed-buffer/refusal envelope. Its private plan only changes grid_x to
+ceil(rows/64),grid_y to128;the existing32-token boundary grid remains exact.
+The two included entries select BK2orBK4 over BM128/BN64/WM4/WN2,then enqueue
+the same native boundary with sticky-error propagation. There is no allocation,
+model selection or production/public ABI change. GPU qualification remains open.
+
+R506 PLE diagnostic preparation: private C17 wait/upload observer, ten cases
+in three normal/sanitizer/CPU-marker tests, original return/loan contracts
+and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
+open; no speed or GPU qualification claim. NormalR482 remains selected. See
+`docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.
+
+R507 actual PLE correlation passes8frontiers/69hashes/exact review replay.
+All eight20MiB transfers bound through real HIP→HSA ancestry, pointers/stream
+and25rejecting controls. Owner waits are hidden before preceding GPU completion;
+observed0.328–0.335ms gap mostly H2Dcopy,12–15us residual. Historical long gaps
+not reproduced/cause open. No throughput/default change;normalR482selected.
+Receipt: `docs/development/validation/qwen-ple-wait-profile8k-2026-10-28.json`.
+
+R509normal HCdelivery prepared only:39CPU tests,actual C17/16argument entry,
+normal policy independent of diagnostic environment;24numerical bodies/metadata,
+35other images and core/matrix unchanged. Shared bench/server/capture built.
+No root CMake activation or normal-default/new GPU result;R508full256K and
+normal delivery qualification remain. Receipt:
+`docs/development/validation/qwen-hc-moe-normal-delivery-preparation-2026-10-28.json`.
+
+
+R510 prepares an exact2048-token SSM projection variant without changing the
+normal selector or numerical formats. Six CPU tests (normal and ASan/UBSan/LSan)
+pass. All24 existing device functions/full metadata and12 native host entries
+are byte-identical. The private variant keeps48 KiB LDS/220 VGPR/no spills after
+correcting an initially observed compiler promotion to64 KiB LDS. Complete GPU
+arrays/FP64/graph/image and matched operator/model timing remain pending; fewer
+static instructions are not a measured speedup. R482 remains selected and the
+active R508 benchmark is unchanged. Receipt:
+`docs/development/validation/qwen-ssm-full-token-preparation-2026-10-28.json`.
+
+
+R511 prepares the complete SSM verifier over the exact R510 image:15 CPU CTests
+pass, including full-ABI graph/refusal parsers and ASan/UBSan/LSan. The shared
+complete-array/FP64/timing oracles and GPU helper source remain exact. Five
+private2048 cases and six native-only tail controls are distinguished; all25
+invalid bindings will be checked on poisoned output buffers before timing.
+No GPU numeric/timing qualification or normal selection is claimed. Receipt:
+`docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json`.
+
+SSM full-token qualification manifests now distinguish planned operator timing
+(operator_performance_planned=true) from a pre-run outcome flag
+(performance_assessed=false). Legacy numerical schemas retain their original
+contract. R512 froze the new flags but used the inherited old assertion; its
+review/window1 remains retained. A separate read-only CPU analysis uses the
+corrected metadata contract with every numerical helper and nonmetadata checker
+statement unchanged. This fixes qualification metadata only, with no executor,
+model, numerical ABI, precision or normal selection change. Receipt:
+`docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.
+
+
+### Qwen HC balanced-producer qualification
+
+The internal HC variant enum appends `BALANCED_PREPARE`;existing values remain
+0/1/2. The new C17 selector and private model comparison reuse the original
+borrowed-span structure and16argument HIP enqueue. Public structure layouts,
+persisted State,HTTP and metrics contracts are unchanged. Core and numerical
+consumers must rebuild together to resolve the additive C symbol. Host/link and
+component evidence do not establish original-model dispatch or serving parity.
+## 2026-11-07 — shared Q8 weight-hint delivery identity
+
+The additive pure C17 provider query `lie_qwen_model_q8_cu_route()` reports the
+leaf compiled into the linked model provider. It performs no GPU work and is
+not inferred from bench/server adapter flags. The normal provider always binds
+this symbol, including OFF builds. Its shared owner and numerical entry ABI
+remain unchanged; old provider artifacts require a new coherent build.
+
+Pre-dispatch observer admission adds policy14 and successful host route13 for
+the original-Q8 stacked input roles. Existing IDs and ABI2 structures retain
+their values/layout. No eligible role returns UNSUPPORTED without mutation;
+late admission and unadmitted observations fail. Ordinary/non-MTP semantic
+selection remains in the actual caller. Native MTP, batch and prefill paths
+remain valid observations of their existing route. Host counts are not GPU
+execution proof. R872 local normal/sanitized checks pass; actual normal provider
+link, CTest, GPU route and performance qualification remain pending.

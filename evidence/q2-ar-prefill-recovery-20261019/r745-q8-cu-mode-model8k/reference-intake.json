@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "current_reference": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/reference-frontiers.json",
+  "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+  "first_four_output_ID_streams_equal_legacy": true,
+  "legacy_container_differs_only_in_additional_fields": true,
+  "current_first_chunk_trace": "evidence/q2-ar-prefill-recovery-20261019/r720-attention-tagged-normal-model256k/lie-q2-attention-tagged-normal-model256k-20261105-r720/1-profile-candidate-262144-profile/cachyos-x8664/250160_kernel_trace.csv",
+  "current_trace_sha256": "328620d829edb44feed6b76951aad568bc74688b5871bfe7ce298530b619d566",
+  "current_first_chunk_dispatches": 1539,
+  "numerical_recompilation": false,
+  "GPU_work_started": false
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "synapse-lie.ssm-b-pingpong-qualifier.v1",
+  "date": "2026-10-28",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "numerical_schema": "synapse-lie.ssm-b-pingpong-component.v1",
+  "CTests_passed": [
+    "ssm_review_dispatch",
+    "ssm_stage_reader_regression",
+    "ssm_graph_normal",
+    "ssm_original_loaded_reader",
+    "ssm_b_pingpong_reader",
+    "ssm_b_striped_reader",
+    "ssm_full_token_reader",
+    "ssm_graph_sanitized"
+  ],
+  "graph_refusals_per_mode": 435,
+  "sanitized_executions": 1,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "CMake_refusal_controls": 5,
+  "original_oracle_functions_AST_exact": [
+    "chunk_check",
+    "compact_bindings",
+    "compact_edges",
+    "compact_graph_check",
+    "compact_nodes",
+    "compact_spans",
+    "conditioning_check",
+    "header_check",
+    "pair_check",
+    "required_store_check",
+    "timing_check",
+    "witness_check"
+  ],
+  "original_complete_array_FP64_suffix_literal": true,
+  "original_CPP_full_numerical_verify_lambda_literal": true,
+  "original_loaded_module_checker_AST_exact": true,
+  "all25_linked_function_metadata_exact": true,
+  "complete_image": {
+    "bytes": 1953304,
+    "sha256": "88047f7b2aaf71a4049c891ec412fc2c5950ec0d6e7ff8919598a9bab4a6427c"
+  },
+  "expected_images": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/expected-parent.hsaco",
+      "sha256": "88047f7b2aaf71a4049c891ec412fc2c5950ec0d6e7ff8919598a9bab4a6427c"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/expected-candidate.hsaco",
+      "sha256": "88047f7b2aaf71a4049c891ec412fc2c5950ec0d6e7ff8919598a9bab4a6427c"
+    }
+  },
+  "object": {
+    "path": "build/q2-ssm-b-buffer-r537/CMakeFiles/ssm_b_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-b-pingpong-probe.hip.o",
+    "sha256": "470845904e81b148aa273c28949555be8fa20346413f61fbed11e6682a17d847"
+  },
+  "fixture": {
+    "path": "build/q2-ssm-b-pingpong-qualifier-r538/lie-ssm-b-pingpong-qualify",
+    "sha256": "f1e3a48e7978c56ecd7314a60d2604fa19cde8cd61eed484f536d21290b73f9d"
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmBPingpongKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "ccda274ce146364637b4c018c43b69fcc340f6541df2de1714a36d2d07278198",
+    "tools/qualification/review-ssm-wave16.py": "80d59ddecb4e3ae0f2db1cc6ccef39c3b8f4c22ea8efcf8dd7c0b1fe7e60416e",
+    "tools/qualification/review-ssm-register-b.py": "caccd3fb0dbd9b26ebd571882a8d5e1466bfb3f7db4719f221e01864cc1d69d2",
+    "tools/qualification/review-ssm-b-pingpong.py": "4737f1f1bd2d7520fb84ed46e491e11bb7a0d213f0fe6f6cff3439c9c0953384",
+    "tools/qualification/test-ssm-b-pingpong-review.py": "f065112ffe33c73ef254a7fd8ae5ef5112b04a0e930456dcf4808342f410b2a9",
+    "tools/qualification/ssm_b_pingpong_component/CMakeLists.txt": "e33ac0830b0064bc43de529dc4d54aad6faab5f5e3c5854da46572366d2722c9"
+  },
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/audit-linked.py": "db96ff538208c9becf6a2b2efee8e6cbbb5f7a9374361073651542f6b37ad8f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/audit-thermal/command.log": "96ef61dc4e8c8e8c604833d4f5f599731464f7b564a4026c16179c2faa54cc05",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/audit-thermal/plan.json": "86704ac8024fa7dd1c52eef3e2a0d7cdb8eb40e6beb5b5130ba3100d3e2e4d7d",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/audit-thermal/result.json": "164036cd46509e040c18306546e578fc467a6cc6486c16b60cbddac81b013328",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/audit-thermal/temperatures.jsonl": "3605359182f46ebb6186005728d583105ecc1e4854f75152a17a080e7ec01239",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-contracts.json": "3434e9558eb0696a1aa59a406d1521c21c82e40ad7b70fbdd82853fb242b60f9",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-result.json": "f7e883ab966a66301877ab97a445f43421a948c0e3f6c07f7730cc2e0ca215ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-thermal/command.log": "6367e7cbedab85dfcced642a51de816787442d03f6963954df9c7a3bfa40b120",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-thermal/plan.json": "b103df03da7a3d1cc2cb96decad5b9becb7ef04adddbb91974aa1ddc74be04d0",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-thermal/result.json": "0d85e56d42392dc0341a509f79f4e244ee988b31d680fea4f2762b6a3ade54f6",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build-thermal/temperatures.jsonl": "a63763382884590a0072743fb686fcdb42edaf5951b301ddfbe8758b553612e2",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build.log": "f38ddff895996d5dc42f801dd75a6375967c0607575e7a671573239d06c09aef",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/build.py": "4d96d8e4712aa86b1b16d7760f33a73217fde906c9e519313d3601f1b8799c07",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/check-build-contract.py": "dc43717fb55a2a3ef25002b8bf02d2a032ef3dfd48c30a54e62a390f66997b38",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/commands.json": "ce0701a77b911f675851c0d49c9d5c7b157609e46c4bb9edebcf43d83468898a",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/configure.log": "6fb885a594c636f9377306203601341cae62a6a12afe96dc3d5bed2a0764378d",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/contracts-thermal/command.log": "8a18ab6e3ec6b7e51f35dea9f39d70df7f4fcfa5d4c3b4d0c2033552e17207f2",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/contracts-thermal/plan.json": "a2189ad1a659261a3ade811de1df5d2a0124ba208325367bf4360befe1748a15",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/contracts-thermal/result.json": "1ba3d7d03e5f5fca04ea04bb7e7e7a7169ef2d46b56efb8a360d146fc6070c68",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/contracts-thermal/temperatures.jsonl": "832862ce1099c289394d357dd23214ffb8239b9c99c38f40151d1f5e77483d97",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/expected-candidate.hsaco": "88047f7b2aaf71a4049c891ec412fc2c5950ec0d6e7ff8919598a9bab4a6427c",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/expected-parent.hsaco": "88047f7b2aaf71a4049c891ec412fc2c5950ec0d6e7ff8919598a9bab4a6427c",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/linked-audit.json": "6040cdcbcac7b6acbdbf0958c3fadf54d7027fcb60b1365f300c61c975048e86",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/masked-build-info.json": "c124c3f03add5c1c964c87446806261e10ee948c5c007a115983fe1c58b71f15",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/normal-ctest.xml": "7ede9e563c7b0e0e239e81efb9b63182845982f5a42dec443054509a30844332",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/normal-tests.log": "0a88fd731440e90673b4cddce16726135996a449de1769c4e20926f3d7bddc21",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/publish.py": "7588ec0a2a770f7cb596da9ab16aa67bff54ed47c6bd9a16ced5c8712ddf9660",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/refused-architecture.log": "2afb009ca9ac450c61cfb508d2dcc53ee873ece920d25679a61965e11f25a19d",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/refused-object-sha.log": "a9d588394bf5b7175c05480c41090904bc7ab88d45471ed96cd20492e7ec1214",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/refused-relative-object.log": "7c52ef1d5d9e8fe4982f5f4a0c576e1b9f07c27ea2657623706e135cb387680b",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/refused-short-sha.log": "a9d588394bf5b7175c05480c41090904bc7ab88d45471ed96cd20492e7ec1214",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/refused-symbol.log": "c82e6cdac173b17d660003266ba86d4d1776a11860df38386b6c428e05b7148a",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/sanitizer-ctest.xml": "92ebeb0c95e8b154822b09469ea4521681ce158b629ab426f191c12c1bb5aa4c",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/sanitizer-thermal/command.log": "9498bfd158daf2677ddbc1320c0b3ac407b0a3fe14861a710d8d61877406a823",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/sanitizer-thermal/plan.json": "353e56ba3cd9f8edc056a77b0abb05fa9c454874cc7ff9cc0e111545c9596537",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/sanitizer-thermal/result.json": "0e52ccefee9d834753c6afa956915a086bef0a855972fa8d59dadbfc63558275",
+    "evidence/q2-ar-prefill-recovery-20261019/r538-ssm-b-pingpong-qualifier/sanitizer-thermal/temperatures.jsonl": "7bb3c81bfb459ded52ddea32ffa8bf4e16a237c73ea26c91c0a236fddf3fb90f"
+  },
+  "requirements": {
+    "cases": 11,
+    "full_pairs": 22,
+    "FP64_witnesses": 44,
+    "changed_graphs": 3,
+    "device_refusals": 19,
+    "timed_array_checks": 48,
+    "actual_graph_nodes": 16,
+    "explicit_arguments": 136,
+    "graph_edges": 13
+  },
+  "peak_local_CPU_C": 81.625,
+  "local_CPU_limit_C": 98,
+  "actual_GPU_numerics_qualified": false,
+  "actual_runtime_launch_verified": false,
+  "actual_loaded_image_verified": false,
+  "performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-QUALIFIER-R538.md",
+  "report_sha256": "8ba53767831606c95950e018771577422fdad406f3c3de84fb6debfbe964fa49",
+  "future_grant": false
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "lie.exact-text-bytes.v1",
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/source-variant-matched-thermal/command.log",
+  "sha256": "1ee627e38208317b8f1adaf5751210383fd416d739d8b1a7cf04aec05db18491",
+  "bytes": 367,
+  "base64": "Q01ha2UgRXJyb3IgYXQgY21ha2UvcHJvdmlkZXIvU291cmNlLmNtYWtlOjU1MiAobWVzc2FnZSk6CiAgU3RhdGUgcmVwbGFjZW1lbnQgY291bnQgbWlzbWF0Y2ggaW4gcXdlbi1tdHAtbmF0aXZlLWNhbmRpZGF0ZS1lZGl0cy5qc29uOgogIHNyYy9tb2RlbHMvcXdlbjM4X2ZsYXNoX25leHQva2VybmVscy9yb2NtL2V4ZWN1dG9yLmNwcDogMCAhPSAxCkNhbGwgU3RhY2sgKG1vc3QgcmVjZW50IGNhbGwgZmlyc3QpOgogIGV2aWRlbmNlL3EyLWFyLXByZWZpbGwtcmVjb3ZlcnktMjAyNjEwMTkvcjY0OC1oYy11cC1wYW5lbC1ub3JtYWwtcHJlcGFyYXRpb24vY2hlY2stc291cmNlLXZhcmlhbnQuY21ha2U6MTMgKGxpZV92YXJpYW50X2ZpbGVzKQoKCg=="
+}

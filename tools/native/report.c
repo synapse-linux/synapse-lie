@@ -538,6 +538,10 @@ static json_object *core(json_object *rows, nb_error *e) {
              *format = nb_string(id, "state_format");
   bool ram = !strcmp(cache, "ram") || !strcmp(cache, "ram+ssd"),
        disk = !strcmp(cache, "ssd") || !strcmp(cache, "ram+ssd");
+  bool ram_auto=eqs(id,"cache_budget_mode","auto");
+  CHECK(!nb_get(id,"cache_budget_mode")||ram_auto||
+        eqs(id,"cache_budget_mode","explicit")||eqs(id,"cache_budget_mode","off"),
+        "Invalid RAM budget mode");
   json_object *live_session_value = nb_get(id, "live_session_cache");
   CHECK(!live_session_value ||
             json_object_is_type(live_session_value, json_type_boolean),
@@ -547,9 +551,12 @@ static json_object *core(json_object *rows, nb_error *e) {
                                 ? json_object_get_boolean(live_session_value)
                                 : nb_number(id, "prefix_cache_bytes") > 0;
   CHECK(ram || disk || !strcmp(cache, "off"), "Invalid cache declaration");
-  CHECK((!nb_get(id, "prefix_cache_bytes") ||
+  CHECK((!eqs(id,"cache_budget_mode","off")||!nb_number(id,"prefix_cache_bytes"))&&
+        (!eqs(id,"cache_budget_mode","explicit")||ram)&&
+        ((ram_auto&&ram&&!nb_get(id,"prefix_cache_bytes"))||
+        (!ram_auto&&(!nb_get(id, "prefix_cache_bytes") ||
          nonnegative(id, "prefix_cache_bytes")) &&
-            ram == (nb_number(id, "prefix_cache_bytes") > 0),
+            ram == (nb_number(id, "prefix_cache_bytes") > 0))),
         "Invalid RAM budget declaration");
   for (unsigned i = 0; i < 2; i++) {
     const char *k = i ? "ssd_staging_bytes" : "ssd_quota_bytes";
@@ -689,16 +696,30 @@ static json_object *core(json_object *rows, nb_error *e) {
       hits += cached && !ssd && !live;
       live_hits += live > 0;
     }
+    bool unavailable=ram_auto&&eqs(s,"cache_budget_status","unsupported-state");
     CHECK(!ram || (nb_number(s, "cache_hits") == hits &&
                    nb_number(s, "cache_misses") ==
-                       (int64_t)users - hits - live_hits),
+                       (unavailable?0:(int64_t)users - hits - live_hits)),
           "Core cache cohort accounting");
     if (ram)
-      CHECK(nb_number(s, "cache_budget_bytes") ==
-                    nb_number(id, "prefix_cache_bytes") &&
+      CHECK(nonnegative(s,"cache_budget_bytes")&&
+                (ram_auto||nb_number(s, "cache_budget_bytes") ==
+                    nb_number(id, "prefix_cache_bytes")) &&
                 nb_count(s, "cache_retained_bytes", 0,
-                         nb_number(id, "prefix_cache_bytes"), NULL),
+                         nb_number(s, "cache_budget_bytes"), NULL),
             "Core retained RAM budget");
+    if(ram_auto){
+      CHECK(nonnegative(s,"cache_desired_bytes")&&nonnegative(s,"cache_largest_state_bytes")&&
+            nonnegative(s,"cache_observed_tokens")&&nonnegative(s,"cache_context_tokens"),
+            "Invalid automatic RAM state observation");
+      int64_t budget=nb_number(s,"cache_budget_bytes"),desired=nb_number(s,"cache_desired_bytes");
+      bool sized=eqs(s,"cache_budget_status","automatic"),pressure=eqs(s,"cache_budget_status","memory-pressure");
+      bool empty=eqs(s,"cache_budget_status","memory-unknown")||eqs(s,"cache_budget_status","waiting-for-state")||
+                 unavailable||eqs(s,"cache_budget_status","size-overflow");
+      CHECK((sized||pressure||empty)&&budget<=desired&&
+            (!sized||(nb_number(s,"cache_largest_state_bytes")>0&&budget==desired))&&
+            (!pressure||budget<desired)&&(!empty||!budget),"Invalid automatic RAM budget");
+    }
     const char *optional[] = {
         "cache_expanded_bytes", "cache_compressed_captures",
         "cache_skipped",        "ssd_evictions",
@@ -737,7 +758,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_num(point,"prefill_capacity",capacity);
   fields(point, id,
          "mode mtp_model mtp_draft_tokens_requested vision_model image_sha256 image_bytes image_inputs users context_capacity prefill_chunk input_kind output_limit rope_scaling "
-         "repetitions cache_policy prefix_cache_bytes cache_retention_policy "
+         "repetitions cache_policy cache_budget_mode prefix_cache_bytes cache_retention_policy "
          "checkpoint_compression checkpoint_codec checkpoint_policy "
          "state_format ssd_quota_bytes ssd_staging_bytes");
   nb_str(point, "cache_policy", cache);
@@ -746,7 +767,8 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_num(point, "progress_interval_ms", nb_number(id,"progress_interval_ms"));
   json_object_object_add(point,"diagnostics_enabled",json_object_new_boolean(diagnostics_declared&&json_object_get_boolean(diagnostics_value)));
   nb_str(point, "rope_scaling", nb_get(id, "rope_scaling") ? nb_string(id, "rope_scaling") : "native");
-  nb_num(point, "prefix_cache_bytes", nb_number(id, "prefix_cache_bytes"));
+  if(ram_auto)json_object_object_add(point,"prefix_cache_bytes",NULL);
+  else nb_num(point, "prefix_cache_bytes", nb_number(id, "prefix_cache_bytes"));
   nb_num(point, "ssd_quota_bytes", nb_number(id, "ssd_quota_bytes"));
   nb_num(point, "ssd_staging_bytes", nb_number(id, "ssd_staging_bytes"));
   nb_str(point, "checkpoint_codec", codec);

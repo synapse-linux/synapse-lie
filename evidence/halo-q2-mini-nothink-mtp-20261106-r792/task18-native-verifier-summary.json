@@ -1,0 +1,33 @@
+{
+  "schema": "lie.mini.original-task-verifier-summary.v1",
+  "task": "overfull-hbox",
+  "read_only_snapshot_receipt_sha256": "af025ace08ba36ef1571f09e352a8830e4adaee85091b110f3a4487f1fbebc33",
+  "native_result_sha256": "950d97fc32a21c1806b49f95ed9cd12b38d999730365c9832c12a5bf53da6ec3",
+  "verifier_stdout_sha256": "92cdbffabfd7819e4ada47cbf33b71b5742e2bd067f5585c3a6732a332e13a47",
+  "original_reward": {
+    "reward": 0.0
+  },
+  "original_exception": null,
+  "original_started_at": "2026-11-06T13:18:19.544703Z",
+  "original_finished_at": "2026-11-06T14:48:19.386113Z",
+  "task_wall_seconds": 5399.84141,
+  "original_verifier_tests_passed": [
+    "test_main_synonyms_not_modified",
+    "test_compilation_successful",
+    "test_no_overfull_hboxes"
+  ],
+  "original_verifier_tests_failed": [
+    "test_input_file_matches"
+  ],
+  "original_verifier_failure": "Disallowed synonym substitution",
+  "failed_substitution": {
+    "original": "confidences",
+    "replacement": "exposures"
+  },
+  "grader_changed_or_rerun": false,
+  "task_retried": false,
+  "full_suite_collected": false,
+  "new_GPU_work": false,
+  "sampler_or_kernel_cause_proven": false,
+  "future_grant": false
+}

@@ -11,8 +11,16 @@
 #include <cstdio>
 #include <new>
 #include <type_traits>
+#if defined(LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC) && LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC
+#include "lie/hip_qwen_f32_projection.h"
+#include <cstring>
+#endif
 namespace {
-struct Context {hipblasHandle_t blas{};hipblasLtHandle_t lt{};hipStream_t stream{};};
+struct Context {hipblasHandle_t blas{};hipblasLtHandle_t lt{};hipStream_t stream{};
+#if defined(LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC) && LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC
+  bool f32_stack_tiled{};
+#endif
+};
 struct Plan {
   hipblasLtMatmulDesc_t operation{};
   hipblasLtMatrixLayout_t weights{},input{},output{};
@@ -28,6 +36,13 @@ lie_status open(void* storage,void* stream,lie_error* e) {
   if(hipblasCreate(&c->blas)!=HIPBLAS_STATUS_SUCCESS||hipblasSetStream(c->blas,c->stream)!=HIPBLAS_STATUS_SUCCESS)
     return fail(e,"hipblasCreate failed");
   if(hipblasLtCreate(&c->lt)!=HIPBLAS_STATUS_SUCCESS)return fail(e,"hipblasLtCreate failed");
+#if defined(LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC) && LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC
+  int device=0;hipDeviceProp_t properties{};
+  if(hipGetDevice(&device)!=hipSuccess||hipGetDeviceProperties(&properties,device)!=hipSuccess)
+    return fail(e,"F32 diagnostic target query failed");
+  c->f32_stack_tiled=std::strncmp(properties.gcnArchName,"gfx1151",7)==0&&
+    (properties.gcnArchName[7]=='\0'||properties.gcnArchName[7]==':');
+#endif
   return LIE_OK;
 }
 bool selected(const lie_matrix_plan& key) {
@@ -79,6 +94,17 @@ lie_status execute(void* context,void* storage,const lie_matrix_plan* key,const 
   if(!selected(*key))return fail(e,"Invalid selected matrix implementation");
   const float one=1.0F,zero=0.0F;
   if(key->variant==LIE_QWEN_BLAS_F32){
+#if defined(LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC) && LIE_QWEN_F32_STACK_TILED_DIAGNOSTIC
+    if(c->f32_stack_tiled&&n==2048&&k==2560&&(m==96||m==513)) {
+      const lie_qwen_f32_projection_binding binding{
+        static_cast<const float*>(weights),static_cast<const float*>(input),out,
+        std::size_t(m)*k*sizeof(float),std::size_t(n)*k*sizeof(float),
+        std::size_t(n)*m*sizeof(float),key->storage,key->n,key->m,key->k};
+      if(!lie_hip_qwen_f32_stack_tiled(&binding,c->stream))
+        return fail(e,"Original F32 tiled projection failed");
+      return LIE_OK;
+    }
+#endif
     if(hipblasSgemm(c->blas,HIPBLAS_OP_T,HIPBLAS_OP_N,m,n,k,&one,static_cast<const float*>(weights),
       k,static_cast<const float*>(input),k,&zero,out,m)!=HIPBLAS_STATUS_SUCCESS)return fail(e,"hipBLAS GEMM failed");
   }else if(key->variant==LIE_QWEN_BLAS_HALF){

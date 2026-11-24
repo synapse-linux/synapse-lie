@@ -1,0 +1,599 @@
+{
+  "schema": "lie.qwen.hc-down-buffer-preparation.v1",
+  "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
+  "passed_CPU_static": true,
+  "actual_GPU_test": false,
+  "actual_model_test": false,
+  "target": "gfx1151",
+  "phase": "prefill",
+  "shape": {
+    "M": 320,
+    "K": 10240,
+    "T": 2048
+  },
+  "axis": "Original F16 operands through raw-buffer128 resources and 32-bit byte offsets",
+  "current_stage_cost_reference": "docs/development/validation/qwen-fixed-path-intake-r624-2026-10-30.json",
+  "measured_stage_ms_per_chunk": 88.020458,
+  "measured_stage_calls_per_chunk": 96,
+  "stage_reference_scope": "Closed R622 control diagnostic, 2048-token chunk",
+  "performance_delta": null,
+  "performance_eligible": false,
+  "normal_default_changed": false,
+  "bytes_per_second_not_measured": true,
+  "occupancy_not_measured": true,
+  "original_F16_bits": true,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "composition": {
+    "canonical_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "reversible_edits": 9,
+    "reverse_projection_exact": true,
+    "no_persistent_numerical_copy": true,
+    "numerical_values_or_order_changed": false,
+    "geometry_or_barriers_changed": false,
+    "original_operand_byte_extents": true
+  },
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "object": {
+      "path": "build/q2-hc-down-buffer-r625/CMakeFiles/hc_down_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-buffer-probe.hip.o",
+      "sha256": "a70d2dcbbc44887e5fd00ff9c379098826ca488034270a6481b622228c755981"
+    },
+    "CPU_CTests": 7,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "R623_frozen_sources_unchanged": true,
+    "normal_default_changed": false,
+    "commands": [
+      {
+        "label": "configure",
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-r625",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+          "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-r625",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "CTest",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-r625",
+          "-V",
+          "--output-on-failure"
+        ],
+        "actual_exit_code": 0
+      }
+    ]
+  },
+  "resources": {
+    "parent": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          }
+        ],
+        ".group_segment_fixed_size": 50688,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 32,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 17,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 138,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "ISA": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        "address": 7424,
+        "byte_size": 3652,
+        "code_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+        "instruction_packets": 598,
+        "instructions": {
+          "s_load_b128": 2,
+          "v_or_b32_e32": 27,
+          "v_lshrrev_b32_e32": 9,
+          "s_lshl_b32": 3,
+          "v_lshlrev_b32_e32": 12,
+          "v_min_i32_e32": 12,
+          "v_and_b32_e32": 3,
+          "s_waitcnt": 18,
+          "v_mad_i64_i32": 20,
+          "s_delay_alu": 75,
+          "v_add_co_u32": 40,
+          "v_add_co_ci_u32_e64": 40,
+          "s_clause": 5,
+          "global_load_b128": 24,
+          "v_mad_u32_u24": 8,
+          "v_cmp_gt_u32_e32": 1,
+          "v_cndmask_b32_e32": 2,
+          "v_cmp_lt_i32_e64": 6,
+          "ds_store_b128": 25,
+          "s_and_saveexec_b32": 25,
+          "s_cbranch_execz": 20,
+          "s_or_b32": 24,
+          "v_cmp_gt_u32_e64": 2,
+          "v_cndmask_b32_e64": 4,
+          "v_dual_mov_b32": 5,
+          "v_add_nc_u32_e32": 4,
+          "s_mov_b32": 4,
+          "v_mov_b32_e32": 9,
+          "v_and_or_b32": 2,
+          "v_lshl_add_u32": 3,
+          "v_mul_u32_u24_e32": 1,
+          "s_barrier": 3,
+          "buffer_gl0_inv": 3,
+          "s_branch": 3,
+          "s_cmp_eq_u32": 2,
+          "s_cbranch_scc1": 3,
+          "s_add_i32": 2,
+          "s_cmp_lg_u32": 1,
+          "s_cselect_b32": 1,
+          "s_nop": 11,
+          "ds_load_b128": 8,
+          "s_cmpk_lt_u32": 1,
+          "v_wmma_f32_16x16x16_f16": 2,
+          "s_and_not1_b32": 1,
+          "s_cbranch_vccnz": 1,
+          "s_cbranch_execnz": 5,
+          "v_cmp_gt_i32_e32": 1,
+          "v_ashrrev_i32_e32": 1,
+          "v_cmp_gt_i32_e64": 8,
+          "s_and_b32": 8,
+          "v_add_f32_e32": 16,
+          "v_mul_f32_e32": 24,
+          "v_exp_f32_e32": 8,
+          "v_lshlrev_b64": 16,
+          "v_rcp_f32_e32": 8,
+          "v_cvt_f16_f32_e32": 8,
+          "global_store_b32": 8,
+          "global_store_b16": 8,
+          "s_sendmsg": 1,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      },
+      "descriptor_hex": "00c6000000000000200000000000000000110000000000000000000000000000000000000000000000000000d00100001e00afe0840100000804000000000000",
+      "reserved_VGPR": 248,
+      "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/parent-ISA.txt",
+      "disassembly_sha256": "85db0ab8b4a7c2af33dce0c5da5e2622f9c3a6225a73a0b80b0a158704ad6cd9",
+      "occupancy_measured": false,
+      "runtime_module_captured": false
+    },
+    "candidate": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+      "metadata": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          }
+        ],
+        ".group_segment_fixed_size": 50688,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 32,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 25,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 126,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "ISA": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+        "address": 11264,
+        "byte_size": 3396,
+        "code_sha256": "97fa099345529da447392dfde95d345da106747dca956edde06166ad7a86cbf5",
+        "instruction_packets": 577,
+        "instructions": {
+          "v_or_b32_e32": 39,
+          "s_lshl_b32": 3,
+          "v_lshrrev_b32_e32": 9,
+          "v_cmp_gt_u32_e32": 1,
+          "v_lshlrev_b32_e32": 23,
+          "v_min_i32_e32": 12,
+          "v_and_b32_e32": 3,
+          "v_mul_lo_u32": 12,
+          "s_load_b128": 2,
+          "s_mov_b32": 9,
+          "s_waitcnt": 18,
+          "s_mov_b64": 1,
+          "s_and_b32": 10,
+          "s_clause": 5,
+          "buffer_load_b128": 24,
+          "v_mad_u32_u24": 8,
+          "v_cndmask_b32_e32": 2,
+          "v_cmp_lt_i32_e64": 6,
+          "ds_store_b128": 25,
+          "s_and_saveexec_b32": 25,
+          "s_cbranch_execz": 20,
+          "s_or_b32": 24,
+          "v_cmp_gt_u32_e64": 2,
+          "s_delay_alu": 56,
+          "v_cndmask_b32_e64": 4,
+          "v_dual_mov_b32": 5,
+          "v_add_nc_u32_e32": 16,
+          "v_mov_b32_e32": 9,
+          "v_and_or_b32": 2,
+          "v_lshl_add_u32": 3,
+          "v_mul_u32_u24_e32": 1,
+          "s_barrier": 3,
+          "buffer_gl0_inv": 3,
+          "s_branch": 3,
+          "s_cmp_eq_u32": 2,
+          "s_cbranch_scc1": 3,
+          "s_add_i32": 2,
+          "s_cmp_lg_u32": 1,
+          "s_cselect_b32": 1,
+          "s_nop": 14,
+          "ds_load_b128": 8,
+          "s_cmpk_lt_u32": 1,
+          "v_wmma_f32_16x16x16_f16": 2,
+          "s_and_not1_b32": 1,
+          "s_cbranch_vccnz": 1,
+          "s_cbranch_execnz": 5,
+          "v_cmp_gt_i32_e32": 1,
+          "v_ashrrev_i32_e32": 1,
+          "v_cmp_gt_i32_e64": 8,
+          "v_add_f32_e32": 16,
+          "v_mul_f32_e32": 24,
+          "v_mad_i64_i32": 8,
+          "v_exp_f32_e32": 8,
+          "v_lshlrev_b64": 16,
+          "v_add_co_u32": 16,
+          "v_add_co_ci_u32_e64": 16,
+          "v_rcp_f32_e32": 8,
+          "v_cvt_f16_f32_e32": 8,
+          "global_store_b32": 8,
+          "global_store_b16": 8,
+          "s_sendmsg": 1,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+      },
+      "descriptor_hex": "00c60000000000002000000000000000c01f0000000000000000000000000000000000000000000000000000b00100001e00afe0840100000804000000000000",
+      "reserved_VGPR": 248,
+      "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/candidate-ISA.txt",
+      "disassembly_sha256": "4b6299f95ad58854623556afda85ead61638bcc60a371d64630b54826b4df402",
+      "occupancy_measured": false,
+      "runtime_module_captured": false
+    }
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/images-audited/co00.hsaco",
+    "sha256": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "bytes": 63192
+  },
+  "exact_native_control_function_and_metadata": true,
+  "exact_native_descriptor_resources": true,
+  "independently_resolved_code_entries": true,
+  "original_descriptor_checker_failure": {
+    "original_actual_exit_code": 1,
+    "original_source_sha256": "f72484b889d25877ac67f625d73af89461fdd212c2e169642f6b7cf55e272316",
+    "reason": "Raw 64-byte descriptors include a module-relative code entry displacement. Exact native function bytes and full metadata already match; compare all descriptor resource bytes and independently resolve each displacement to its ELF function.",
+    "original_thermal_log": "audit-thermal/command.log",
+    "numerical_source_or_binary_changed": false,
+    "new_GPU_work": false
+  },
+  "CPU_CTests": 7,
+  "CPU_static_self_check": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "CPU_CTests": 7,
+    "complete_packet_coordinates": 39321600,
+    "original_raw_half_patterns": 65536,
+    "actual_entry_pre_enqueue_refusals_per_mode": 164,
+    "canonical_C17_binding_refusals_per_mode": 8212,
+    "composition_negatives": 20,
+    "architecture_refusals": [
+      {
+        "target": "",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-0",
+          "-DCMAKE_HIP_ARCHITECTURES="
+        ],
+        "actual_exit_code": 1,
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-0.log"
+      },
+      {
+        "target": "gfx1100",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-1",
+          "-DCMAKE_HIP_ARCHITECTURES=gfx1100"
+        ],
+        "actual_exit_code": 1,
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-1.log"
+      },
+      {
+        "target": "gfx1151;gfx1100",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-2",
+          "-DCMAKE_HIP_ARCHITECTURES=gfx1151;gfx1100"
+        ],
+        "actual_exit_code": 1,
+        "log": "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/refused-target-2.log"
+      }
+    ],
+    "native_control_exact": true,
+    "descriptor_checker_original_exit1_retained": true,
+    "active_R623_frozen_sources_and_inputs_unchanged": true,
+    "source_sha256": {
+      "tools/qualification/hc-down-buffer-compose.py": "7674cdf1b9d6ebbc8de1115e7f876cb58b645489643f69de428bcc1db313b92f",
+      "tools/qualification/hc-down-buffer-entry.inc": "888b497ca1f7328473c775dfa3a178cba3f1ffeb306cba83a886fe8b05bb21a1",
+      "tools/qualification/hc-down-buffer-layout.h": "7e45bf660d43714b593cadce31f621f2426ca1781914fcbfddd1274840d14295",
+      "tools/qualification/hc-down-buffer-probe.h": "d1fcc355c6be8bd1b08d9d41533ea87887b2d3b27ac9ea6dce028768f23c8603",
+      "tools/qualification/hc-down-buffer-probe.hip": "175be8c25d6cf4ffdc6d2a5ba07ea750382e3e9dd9d8e77e38d90344ba909062",
+      "tools/qualification/test-hc-down-buffer-compose.py": "9c113b42bfd3338b2dac6f7fa97b205cba4139b6cd9aa64b885deb6cd1e1fb13",
+      "tools/qualification/test-hc-down-buffer-entry.cpp": "61d89d39182f6bed6f1ef9bf7263aa0bd4fc6c916adcdabeab5795b057735f73",
+      "tools/qualification/test-hc-down-buffer-layout.c": "8c814127f08e440475ebb9bebad93732294ff44e0e4a17b776a868d6b697afce",
+      "tools/qualification/hc_down_buffer/CMakeLists.txt": "4fa1e9110653454446e04c89cbe426907b6c3c74316b678555ecbb30bd0e1c69",
+      "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+      "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+      "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+      "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+      "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+      "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+      "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+      "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a"
+    },
+    "no_numerical_GPU_or_performance_claim": true,
+    "selected": "R584",
+    "MTP_paused": true
+  },
+  "thermal_results": {
+    "build-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/usr/bin/python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/prepare.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 86.0
+      },
+      "elapsed_s": 6.322514739993494
+    },
+    "audit-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/usr/bin/python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/audit.py"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 86.125
+      },
+      "elapsed_s": 1.1323699509957805
+    },
+    "audit-corrected-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/usr/bin/python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/audit.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 88.5
+      },
+      "elapsed_s": 1.0574543020338751
+    },
+    "verify-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/usr/bin/python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/verify.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 27.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 27.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 58.625
+      },
+      "elapsed_s": 1.0589465239900164
+    }
+  },
+  "source_provenance": {
+    "canonical": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+    "canonical_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "original_license_source": "kernels/hip/qwen_flash/hc_down_f16.hip",
+    "upstream": "Aristo94/GSQHalo.cpp",
+    "upstream_pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+    "upstream_file": "ggml/src/ggml-cuda/mmb.cu",
+    "upstream_license": "MIT",
+    "persistent_numerical_body_copy": false,
+    "existing_model_selection_unchanged": true
+  },
+  "next_gate": "Full GPU arrays/FP64/changed-input graphs and loaded-module identity before operator timing; use the existing native control and compare both outputs, then model caller only on numerical acceptance.",
+  "active_R623_observation": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T173510283360Z.json",
+    "sha256": "f95a08fae3f553fefc7a0a8903a02d70ea48731c8f96fa52f8bab15a0490d450",
+    "current_case": "candidate-a",
+    "last_completed_model_point": {
+      "point": 109,
+      "context": 225280,
+      "model_points_observed": 110,
+      "output_tokens": 128,
+      "review_pending": true
+    },
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
+      }
+    ],
+    "progress_is_not_performance": true
+  },
+  "new_GPU_scope_admitted": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "future_grant": false
+}

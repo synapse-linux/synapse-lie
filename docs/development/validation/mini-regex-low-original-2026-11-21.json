@@ -1,0 +1,227 @@
+{
+  "distinct_original_receipts": 19,
+  "historical_outcomes": {
+    "pass": 15,
+    "fail": 2,
+    "exception": 2
+  },
+  "task": "regex-log",
+  "original_runs_added": 1,
+  "reasoning_effort": "low",
+  "reasoning_budget": 8192,
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "plan_sha256": "f79ef5fda4d3f5e16d725246d0570d7e2b963b5d18e6711c3c13653fd8428ecf",
+  "native_harness_unchanged": true,
+  "changed_generation_options": {
+    "--reasoning-effort": [
+      "medium",
+      "low"
+    ]
+  },
+  "elapsed_decomposition_vs_latest_medium_seconds": {
+    "seconds": 147.68382000000003,
+    "generated_token_count_component": 144.97941654616133,
+    "decode_time_per_token_component": -6.959276211161354,
+    "outside_core_decode": 9.663679665000075
+  },
+  "source_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "native_result": {
+    "scope": "halo-q2-mini-regex-budget8192-low-20261121-r1321",
+    "plan_sha256": "f79ef5fda4d3f5e16d725246d0570d7e2b963b5d18e6711c3c13653fd8428ecf",
+    "receipt_sha256": "7d1c88e0e7d67206ee309fe388a5a0f8c46f8af9d1fb8c92a8ef652ff2e85a1e",
+    "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+    "wall_seconds": 549.08284,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "core_phases": {
+      "prefill": {
+        "calls": 8,
+        "tokens": 11715,
+        "duration_ns": 9485662413,
+        "failed_calls": 0,
+        "tokens_per_second": 1235.0218139689134
+      },
+      "decode": {
+        "calls": 6111,
+        "tokens": 17628,
+        "duration_ns": 432475087328,
+        "failed_calls": 0,
+        "tokens_per_second": 40.760729384234985
+      }
+    },
+    "loop_episodes": 0,
+    "empty_replies": 0,
+    "proof": {
+      "strong_sha256": "53d2a09c5ea9b706822f24a0cbe4818422c7c2ec7c38c9f14bc0cd83309434bd",
+      "release_sha256": "aa79a6afdc178ed02827253c7f8384109b6c8ba9b6ca16feb8b8e706da72a309",
+      "artifact_hashes_verified": 344,
+      "original_review_passed": true,
+      "external_passed": true
+    },
+    "original_external_exit": 1,
+    "native_phase_seconds": {
+      "environment_setup": 7.527086,
+      "agent_setup": 31.730457,
+      "agent_execution": 465.497735,
+      "verifier": 22.679343
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 1,
+        "longest_consecutive": 2
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "agent_replies": 4,
+    "first_completion_tokens": 9534,
+    "first_interval_seconds": 243.923544,
+    "output_tokens": 17628,
+    "native_rejections": 0,
+    "warnings_only": 0,
+    "rejected_with_warnings": 0,
+    "empty_terminal_polls": 0,
+    "core_turns": [
+      {
+        "prompt_tokens": 1027,
+        "cached_tokens": 0,
+        "output_tokens": 9534,
+        "reasoning_tokens": 8191,
+        "forced_reasoning_tokens": 3,
+        "prefill_ns": 915758182,
+        "decode_ns": 236558039659,
+        "finish": 1
+      },
+      {
+        "prompt_tokens": 4694,
+        "cached_tokens": 0,
+        "output_tokens": 6853,
+        "reasoning_tokens": 5780,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3677483509,
+        "decode_ns": 162883563300,
+        "finish": 1
+      },
+      {
+        "prompt_tokens": 8019,
+        "cached_tokens": 4096,
+        "output_tokens": 219,
+        "reasoning_tokens": 107,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 3177502322,
+        "decode_ns": 6098749062,
+        "finish": 1
+      },
+      {
+        "prompt_tokens": 8215,
+        "cached_tokens": 6144,
+        "output_tokens": 1022,
+        "reasoning_tokens": 905,
+        "forced_reasoning_tokens": 0,
+        "prefill_ns": 1714918400,
+        "decode_ns": 26934735307,
+        "finish": 1
+      }
+    ]
+  },
+  "official_tests": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "trajectory_sha256": "79b59c529f8bf03b94e408750f73876b09532e3d1265151800ea78d7b7432610",
+  "matched_medium_receipts": [
+    "87cafc6811f5581564686045d128b569780f05700b8582b7e1b784021732bc65",
+    "fe6eb522876d1d41a05298ce283a02ab9fc4801e4c9926aa3ce4df332df9abd8"
+  ],
+  "matched_medium_seconds": [
+    412.146702,
+    401.39902
+  ],
+  "published_gufo": {
+    "wall_seconds": 1003.946,
+    "passed": true,
+    "first_completion_tokens": 4824,
+    "public_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+    "reference": "docs/development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json"
+  },
+  "differences_seconds": {
+    "vs_latest_medium": 147.68382000000003,
+    "vs_gufo": -454.86316
+  },
+  "final_external_passed": true,
+  "original_api_result_reports_one_attempt": true,
+  "submitted_expression": {
+    "calendar": {
+      "pattern_sha256": "46139a9d249fabda1b5ea9e1d7155fc2c83331d8fc478408169ca2f30df9be6e",
+      "original_log_lines": 25,
+      "original_matches": 9,
+      "matches_original_expectation": true,
+      "total_calendar_cases": 396,
+      "valid_dates_matched": 366,
+      "valid_dates": 366,
+      "invalid_dates": 30,
+      "false_negative_dates": [],
+      "false_positive_dates": []
+    },
+    "ascii_cases": 2498,
+    "ascii_mismatches": 0
+  },
+  "expression_provenance": "Native terminal read-back immediately after cat /app/regex.txt matched the statically reconstructed literal. The remaining Python command only read the file and the final two actions confirmed completion.",
+  "additional_tests_change_official_score": false,
+  "original_release_scan": {
+    "19880": false,
+    "8000": false
+  },
+  "first_fresh_check_exit": 1,
+  "later_fresh_check_exit": 0,
+  "agent_self_checks": {
+    "first_examples": 15,
+    "reported_failures": 9,
+    "empty_list_compared_to_none": 6,
+    "incorrect_example_expectations": 3,
+    "source_warning": "Python SyntaxWarning for the backslash in a non-raw string literal.",
+    "second_turn_reported_all_passed": true,
+    "second_turn_changed_regex": false,
+    "second_turn_generated_tokens": 6853,
+    "second_turn_core_decode_seconds": 162.8835633
+  },
+  "release_verification": {
+    "original_external_sha256": "869a223a4e485b03568e090ec505373de2ec636e38d5e6c1e54eb90f89edc299",
+    "first_recheck_receipt_sha256": "8eb2f2a6a809913d28eb0b2a8f3a8e291cd90c0a6537962dcbc7b3102c927c50",
+    "checker_sha256": "5ad0317cdbae20d899173e0508e730cfc7fa253baea6a348657538cc95702f83",
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "fresh_scans": [
+      {
+        "groups": {
+          "108415": [],
+          "114563": [],
+          "114564": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "108415": [],
+          "114563": [],
+          "114564": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ],
+    "released_at": "2026-11-21T08:32:13.580221+00:00"
+  }
+}

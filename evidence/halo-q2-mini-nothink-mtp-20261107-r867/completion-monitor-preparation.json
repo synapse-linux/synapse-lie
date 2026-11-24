@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "original_monitor_sha256": "1e931a775528ff6fd1e3400c887036ec342e4b6fb19c96bf91e1205295dfc28b",
+  "source_sha256": "582552a36041c13045394a29680c4fb8869673666057098b0f1336f1792866dc",
+  "sole_changes": [
+    "frozen plan SHA256",
+    "observed keeper PID/start identity"
+  ],
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "new_GPU_work": false,
+  "new_task_authorized_by_monitor": false
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "P01 original-Q8 SSM weight-address delivery; source intake only",
+  "GPU_used": false,
+  "shader_implemented": false,
+  "performance_assessed": false,
+  "current_operator": {
+    "stored_dtype": "Q8_0",
+    "M": 16384,
+    "K": 2560,
+    "tokens": 2048,
+    "BM": 256,
+    "BN": 128,
+    "BK": 2,
+    "WM": 8,
+    "WN": 1,
+    "unique_weight_bytes": 44564480,
+    "logical_weight_requests_per_projection": 713031680
+  },
+  "original_block": {
+    "bytes": 34,
+    "scale_offset": 0,
+    "scale_bytes": 2,
+    "codes_offsets": [
+      2,
+      18
+    ],
+    "codes_vector_bytes": 16,
+    "minimum_alignment": 2
+  },
+  "prospective_change": "Uniform bounded resource base plus per-lane32bit offsets for weight scale/code loads only; original encoded bytes, decoder, WMMA, B staging and epilogue stay",
+  "constraints": [
+    "All source accesses wholly in bounds; do not rely on partial OOB hardware behavior",
+    "No assumed16byte alignment for Q8_0 codes; preserve actual2byte alignment",
+    "Resource extent44,564,480bytes below2^32; exact checked arithmetic at every coordinate",
+    "No new precision conversion or weight mirror",
+    "No host cache/clock/power/driver tuning",
+    "Do not reuse CDNA descriptor configuration for gfx1151",
+    "Confirm installed compiler lowering before any inference or GPU scope"
+  ],
+  "current_whole_function_static_counts": {
+    "global_load_b128": 144,
+    "global_load_u16": 2,
+    "v_add_co_u32": 122,
+    "v_add_co_ci_u32_e64": 122
+  },
+  "count_limit": "Whole-function static packets,not weight-only dynamic executions or measured DRAM traffic",
+  "official_sources": [
+    {
+      "url": "https://llvm.org/docs/AMDGPUUsage.html",
+      "scope": "Buffer resource/fat pointer address spaces and componentwise alignment"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ROCm/composable_kernel/develop/include/ck/ck.hpp",
+      "scope": "gfx1151 classified as gfx11; raw buffer word3 value0x31004000 in consulted source"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ROCm/composable_kernel/develop/include/ck/utility/amd_buffer_addressing.hpp",
+      "scope": "Legacy raw-buffer LLVM load declarations and bounded wave resource pattern; no source copied"
+    },
+    {
+      "url": "https://rocm-handbook.amd.com/projects/amd-rocm-optimization-guide/en/develop/compiler-builtins/cross-arch/direct-to-lds-builtins.html",
+      "scope": "Buffer direct-to-LDS builtins are not supported on RDNA3.5; ordinary buffer loads are a separate question"
+    }
+  ],
+  "consultation_date": "2026-10-29",
+  "external_code_copied": false,
+  "source_pin_gate": "Pin any reused source before actual adaptation; mutable documentation/source consultation does not admit a kernel",
+  "next": "Compile a tiny gfx1151 load-lowering probe before changing the numerical body; then qualify complete raw-byte transport/2byte alignment/in-range tails and original arrays prior to timing",
+  "future_grant": false
+}

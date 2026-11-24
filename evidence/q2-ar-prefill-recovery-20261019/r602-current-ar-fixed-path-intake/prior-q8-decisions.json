@@ -1,0 +1,50 @@
+[
+  {
+    "experiment": "R366",
+    "receipt": "docs/development/validation/qwen-q8-input-planar-component-2026-10-25.json",
+    "sha256": "76f785dabfa951ebfebb135de4a3dc1ccbeef604e44529eaee92157af178f012",
+    "decision": "private-unselected; retain M16384 signal and all slower/order-dependent evidence",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  },
+  {
+    "experiment": "R377",
+    "receipt": "docs/development/validation/qwen-q8-k-row-pairs-component-2026-10-25.json",
+    "sha256": "04411b9ceb75318ebefcd12cf96f269b1326b8ac98995172854ef03269baaf53",
+    "decision": "Both supported shapes regress in all12 measured pairs and both order strata. Retain source and every sample as negative evidence; no shared model caller/default or model benchmark is admitted.",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  },
+  {
+    "experiment": "R386",
+    "receipt": "docs/development/validation/qwen-q8-k-parallel-pairs-component-2026-10-25.json",
+    "sha256": "9530c936fffb0c5f0c1fc6e97d02c09b5eadecf92f5e57a1a3e9a43b359badc9",
+    "decision": "Both supported shapes regress in all12measured pairs and both order strata. Keep the current native one-row/two-wave entry. This parallel-output instance stays private; no model test or unchanged retry.",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  },
+  {
+    "experiment": "R438",
+    "receipt": "docs/development/validation/qwen-q8-compact-scales-component-2026-10-27.json",
+    "sha256": "7557016129734b80ff6519164c2193c3294b53e6f837bc2f2b1f15eebec2477e",
+    "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  },
+  {
+    "experiment": "R440",
+    "receipt": "docs/development/validation/qwen-q8-scale-publication-component-2026-10-27.json",
+    "sha256": "73ce7ff990133aa8aec340bb6e70b315713d43a668a351012db37c1f258ff6f7",
+    "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  },
+  {
+    "experiment": "R485",
+    "receipt": "docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json",
+    "sha256": "10268813bc149d43250f063fb538e32be58526f8ab397eda76342e58dc3ce463",
+    "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+    "replayed_now": false,
+    "unchanged_retry_admitted": false
+  }
+]

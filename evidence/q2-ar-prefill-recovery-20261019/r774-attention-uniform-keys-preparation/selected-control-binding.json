@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "selected_build": "R757",
+  "bench_sha256": "be91e9f83c160e31e5843291d05f4ad7ea3fcde8ab53377a212656adfb424ada",
+  "whole_image_sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+  "exact_occurrences_in_selected_normal_bench": 1
+}

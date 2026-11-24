@@ -1,0 +1,1 @@
+{"passed": true, "original_control_GPU_functions_exact": 42, "used_VGPR": 96, "reserved_VGPR": 96, "SGPR": 38, "static_LDS_bytes": 18560, "scratch_bytes": 0, "native_instruction_packets": 2641, "numerical_opcode_multiset_exact": true}

@@ -47,6 +47,17 @@ typedef struct {
     bool reasoning_budget_set;
     int thinking_mode;
     bool thinking_mode_set;
+    bool preserve_thinking;
+    bool preserve_thinking_set;
+    lie_reasoning_effort reasoning_effort;
+    bool reasoning_effort_set;
+    bool require_reasoning_answer, require_reasoning_answer_set;
+    bool close_repeated_reasoning_object, close_repeated_reasoning_object_set;
+    bool require_reasoning_object, require_reasoning_object_set;
+    bool recover_reasoning_draft_eos, recover_reasoning_draft_eos_set;
+    bool recover_reasoning_eos, recover_reasoning_eos_set;
+    uint32_t reasoning_answer_reserve;
+    bool reasoning_answer_reserve_set;
 } lie_model_profile;
 
 typedef struct {

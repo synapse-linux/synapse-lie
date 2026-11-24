@@ -1,0 +1,8 @@
+configure 0
+build 0
+CTest 0
+compile-output-loan-capture.c 0
+compile-output-loan-capture-wrap.c 0
+link-current-captured 0
+masked-build-info 0
+{"passed": true, "focused_CTests": 12, "GPU_used": false, "all_normal_GPU_bytes_exact": true}

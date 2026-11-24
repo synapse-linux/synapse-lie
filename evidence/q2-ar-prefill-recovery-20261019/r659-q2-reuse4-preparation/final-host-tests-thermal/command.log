@@ -1,0 +1,55 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+    Start 1: q2-reuse4-map-normal
+1/6 Test #1: q2-reuse4-map-normal .............   Passed    0.05 sec
+    Start 2: q2-reuse4-entry-normal
+2/6 Test #2: q2-reuse4-entry-normal ...........   Passed    0.00 sec
+    Start 3: q2-reuse4-map-sanitized
+3/6 Test #3: q2-reuse4-map-sanitized ..........   Passed    0.18 sec
+    Start 4: q2-reuse4-entry-sanitized
+4/6 Test #4: q2-reuse4-entry-sanitized ........   Passed    0.01 sec
+    Start 5: q2-reuse4-composition
+5/6 Test #5: q2-reuse4-composition ............   Passed    0.04 sec
+    Start 6: q2-reuse4-reader
+6/6 Test #6: q2-reuse4-reader .................***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-review.py", line 8, in <module>
+    with contextlib.redirect_stdout(io.StringIO()):old=load('reuse4_inherited_controls',P/'test-q2-grid4-review.py')
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-review.py", line 7, in load
+    s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-review.py", line 9, in <module>
+    with contextlib.redirect_stdout(io.StringIO()):old=load('grid4_inherited_controls',HERE/'test-q2-code-reuse-review.py')
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-review.py", line 8, in load
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-code-reuse-review.py", line 7, in <module>
+    r=importlib.util.module_from_spec(s);s.loader.exec_module(r)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q2-code-reuse.py", line 11, in <module>
+    oracle=module('q2_original_encoded_oracle',HERE/'q2-array-oracle.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-q2-code-reuse.py", line 9, in module
+    value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-array-oracle.py", line 5, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+83% tests passed, 1 tests failed out of 6
+
+Total Test time (real) =   0.31 sec
+
+The following tests FAILED:
+	  6 - q2-reuse4-reader (Failed)
+Errors while running CTest

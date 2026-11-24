@@ -1,0 +1,10 @@
+{
+  "actual_driver_source_sha256": "c4692b0d254677a88249c4d3f0b8bc8780210946857f112982dafa9941cd3c50",
+  "actual_compile_exit_code": 1,
+  "failure": "Missing LIE_DIRECTIONAL_STEERING compile definition in direct fixture recipe",
+  "actual_result_sha256": "720484b061e3e2af476579c2babd0f63142078ac9a2fed0952f74513feb2bcca",
+  "thermal_result_sha256": "d70f16b2a45a904e147f8349ddcdf4ff26df26c3f3a7ae2f38c03de2e93f51f7",
+  "compiler_stderr_sha256": "e198314fa3b8bdf615e114a6433278708fae81ce50efe85bd9c4937b60dd6dea",
+  "product_or_inference_result": false,
+  "original_failure_relabelled": false
+}

@@ -106,6 +106,12 @@ function(lie_verify_gufo source build state_access kvc)
     endif()
     string(JSON owned_sampling GET "${receipt}" owned_sampling_files)
     string(JSON owned_count LENGTH "${owned_sampling}")
+    # The sampling-scope helper extended each supported inventory by one.
+    # Normalize against the historical inventory before checking its features.
+    string(JSON scope_hash ERROR_VARIABLE scope_absent GET "${owned_sampling}" adapters/gufo_sampling_scope.hpp)
+    if(NOT scope_absent)
+      math(EXPR owned_count "${owned_count} - 1")
+    endif()
     if(NOT owned_count EQUAL 135 AND NOT owned_count EQUAL 139 AND
        NOT owned_count EQUAL 140 AND NOT owned_count EQUAL 141 AND
        NOT owned_count EQUAL 142 AND NOT owned_count EQUAL 143 AND
@@ -159,10 +165,10 @@ function(lie_verify_gufo source build state_access kvc)
   endif()
   string(JSON owned_rows GET "${receipt}" owned_row_reader_files)
   string(JSON owned_rows_count LENGTH "${owned_rows}")
-  if(NOT owned_rows_count EQUAL 14)
+  if(NOT owned_rows_count EQUAL 21)
     message(FATAL_ERROR "C17 row reader file inventory mismatch")
   endif()
-  foreach(name IN ITEMS include/lie/row_stage.h src/row_stage.c include/lie/prefill.h include/lie/qwen_ngram.h include/lie/row_reader.h src/models/qwen_ngram.c src/row_reader.c adapters/gufo_ngram.hpp adapters/gufo-state/ngram-reader-edits.json include/lie/qwen_preparation.h src/models/qwen_preparation.c adapters/gufo_preparation.hpp include/lie/preparation.h adapters/gufo-state/access.hpp)
+  foreach(name IN ITEMS include/lie/row_stage.h src/row_stage.c include/lie/prefill.h include/lie/qwen_ngram.h include/lie/row_reader.h src/models/qwen_ngram.c src/row_reader.c adapters/gufo_ngram.hpp adapters/gufo-state/ngram-reader-edits.json include/lie/qwen_preparation.h src/models/qwen_preparation.c adapters/gufo_preparation.hpp include/lie/preparation.h adapters/gufo-state/access.hpp include/lie/row_backing.h src/row_backing.c include/lie/qwen_row_backing.h src/models/qwen_row_backing.c src/models/qwen_row_storage.c src/artifact_sha256.c src/artifact_sha256.h)
     string(JSON hash GET "${owned_rows}" "${name}")
   endforeach()
   lie_verify_files("${LIE_SOURCE_ROOT}" "${owned_rows}")

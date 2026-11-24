@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "existing_C17_phase_view_owner_reused": true,
+  "canonical_C17_source_included": true,
+  "identity_and_include_relocation_only": true,
+  "no_new_request_policy": true,
+  "original_device_object_import_required": true,
+  "no_numerical_compilation": true,
+  "generated_sha256": {
+    "attention-uniform-keys-model.h": "552ebba7b83722d7990a87a2e292498f19baaee060ad4e029cd049cbd9fe7752",
+    "attention-uniform-keys-model-submit.c": "54d371dfe2492828284987bddbd7b17b8ef14e9044926019a5bd99a5af6511bf",
+    "attention-uniform-keys-model-residency.hip": "d98a9990051e36f62fa9c89ffca5e863b21856c1095363ab5f7c9fd1499254fc",
+    "test-attention-uniform-keys-model.c": "10b18fc7fba673f24309fdee86f1a77c2ed3351fd73c92b403f871d6d27aecd6",
+    "test-attention-uniform-keys-residency.cpp": "d4cd5c39c0b5b935eaed230f71da19d70b8b7919cd1a5aef48cd7b7fb748f8b3",
+    "attention-uniform-keys.h": "bce785db2838414e3247b0e43f27f32cf4782871133333d6f0b2be15622649d4",
+    "attention-uniform-keys-plan.c": "ff77206f40b71ba9d85b66f3d36560861db88ecf4270622758e19089e44465ea"
+  },
+  "GPU_used": false,
+  "normal_default_changed": false
+}

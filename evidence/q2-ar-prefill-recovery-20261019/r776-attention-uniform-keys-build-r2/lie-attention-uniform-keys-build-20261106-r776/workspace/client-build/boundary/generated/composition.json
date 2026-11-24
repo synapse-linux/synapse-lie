@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_sha256": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384",
+  "axis": "Wave-uniform key IDs,count and visibility flags after each gather",
+  "source_reverse_projection_exact": true,
+  "FP_arithmetic_mask_order_barriers_unchanged": true,
+  "logical_KV_bytes_changed": false,
+  "full_32_lane_collective_required": true,
+  "generated_sha256": {
+    "attention-uniform-keys-body.hpp": "4736a4662b862ae07f0aa087c286fe7427c684e64b11a27f3a220551ec05c62b",
+    "attention-uniform-keys.h": "bce785db2838414e3247b0e43f27f32cf4782871133333d6f0b2be15622649d4",
+    "attention-uniform-keys-plan.c": "ff77206f40b71ba9d85b66f3d36560861db88ecf4270622758e19089e44465ea",
+    "attention-uniform-keys-entry.inc": "879823dc29b7dcbe7c33a4147c56a83e60c98412a148fdd947aa160830cc4502",
+    "test-attention-uniform-keys-entry.cpp": "e2559ab246d4a6e7b54f753e2281ca07475d6e48e0c334df77a9df5442a9a4fb"
+  },
+  "GPU_used": false,
+  "performance_measured": false,
+  "normal_default_changed": false
+}

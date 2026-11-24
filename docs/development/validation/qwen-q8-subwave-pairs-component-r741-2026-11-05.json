@@ -1,0 +1,409 @@
+{
+  "schema": "lie.qualification.v1",
+  "experiment": "R741",
+  "passed": true,
+  "GPU_used": true,
+  "numerical_test_passed": true,
+  "full_output_pairs": 103,
+  "fp64_witnesses": 76,
+  "negative_output_controls": 19,
+  "timed_complete_arrays": 168,
+  "changed_input_graph_replays": 3,
+  "exact_loaded_modules": {
+    "parent": {
+      "expected_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "actual_storage_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "actual_storage_bytes": 1245528
+    },
+    "candidate": {
+      "expected_sha256": "499d928969d8c74f6b808bc748d421d97f488b18175b885c24e66a8fedb1b8c3",
+      "actual_storage_sha256": "499d928969d8c74f6b808bc748d421d97f488b18175b885c24e66a8fedb1b8c3",
+      "actual_storage_bytes": 71712
+    }
+  },
+  "graph_contract": {
+    "graphs": 5,
+    "nodes": 14,
+    "edges": 9,
+    "explicit_pointer_arguments": 42,
+    "native_rows_per_CTA": 1,
+    "candidate_rows_per_CTA": 2,
+    "native_threads": 64,
+    "candidate_threads": 32,
+    "actual_geometry_checked_before_projection": true
+  },
+  "timing": {
+    "16384": {
+      "native_us": 191.77431197916667,
+      "candidate_us": 202.96828272569445,
+      "latency_delta_percent": 5.837054311916306,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 5.834502331305247
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 5.839607085473664
+        }
+      ]
+    },
+    "13312": {
+      "native_us": 156.784921875,
+      "candidate_us": 166.7099875,
+      "latency_delta_percent": 6.33036997837902,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 6.285236996446186
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 6.37553921664511
+        }
+      ]
+    }
+  },
+  "all_pairs": {
+    "16384": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 16384,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3976841,
+          "candidate_ms": 19.4757748
+        },
+        {
+          "timing_round": 1,
+          "m": 16384,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4027596,
+          "candidate_ms": 19.4822521
+        },
+        {
+          "timing_round": 2,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4254398,
+          "candidate_ms": 19.4924126
+        },
+        {
+          "timing_round": 3,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4179192,
+          "candidate_ms": 19.4853325
+        },
+        {
+          "timing_round": 4,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4190407,
+          "candidate_ms": 19.4994926
+        },
+        {
+          "timing_round": 5,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4028015,
+          "candidate_ms": 19.4893723
+        },
+        {
+          "timing_round": 6,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4072399,
+          "candidate_ms": 19.4762115
+        },
+        {
+          "timing_round": 7,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4074802,
+          "candidate_ms": 19.4712124
+        },
+        {
+          "timing_round": 8,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4169617,
+          "candidate_ms": 19.4736919
+        },
+        {
+          "timing_round": 9,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3942413,
+          "candidate_ms": 19.4903717
+        },
+        {
+          "timing_round": 10,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4037209,
+          "candidate_ms": 19.4964123
+        },
+        {
+          "timing_round": 11,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4122829,
+          "candidate_ms": 19.48353
+        },
+        {
+          "timing_round": 12,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4067593,
+          "candidate_ms": 19.4868507
+        },
+        {
+          "timing_round": 13,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.41012,
+          "candidate_ms": 19.4745712
+        }
+      ],
+      "native_ms_per_call": 0.19177431197916667,
+      "latency_delta_percent": 5.837054311916301,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 5.834502331305247
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 5.839607085473664
+        }
+      ],
+      "candidate_ms_per_call": 0.20296828272569445
+    },
+    "13312": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 13312,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0425768,
+          "candidate_ms": 16.0055904
+        },
+        {
+          "timing_round": 1,
+          "m": 13312,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0476561,
+          "candidate_ms": 16.0119095
+        },
+        {
+          "timing_round": 2,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.036417,
+          "candidate_ms": 16.019268
+        },
+        {
+          "timing_round": 3,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0454969,
+          "candidate_ms": 15.9973898
+        },
+        {
+          "timing_round": 4,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0404568,
+          "candidate_ms": 15.9980278
+        },
+        {
+          "timing_round": 5,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0498571,
+          "candidate_ms": 16.0103893
+        },
+        {
+          "timing_round": 6,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0530949,
+          "candidate_ms": 16.0092297
+        },
+        {
+          "timing_round": 7,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0432549,
+          "candidate_ms": 16.0109081
+        },
+        {
+          "timing_round": 8,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.118494,
+          "candidate_ms": 15.9921894
+        },
+        {
+          "timing_round": 9,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0507364,
+          "candidate_ms": 16.0035496
+        },
+        {
+          "timing_round": 10,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.045496,
+          "candidate_ms": 16.0001888
+        },
+        {
+          "timing_round": 11,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0488558,
+          "candidate_ms": 16.0137882
+        },
+        {
+          "timing_round": 12,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.050415,
+          "candidate_ms": 16.003828
+        },
+        {
+          "timing_round": 13,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0336552,
+          "candidate_ms": 15.9911489
+        }
+      ],
+      "native_ms_per_call": 0.156784921875,
+      "latency_delta_percent": 6.3303699783790135,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 6.285236996446186
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 6.37553921664511
+        }
+      ],
+      "candidate_ms_per_call": 0.1667099875
+    }
+  },
+  "all_samples_published": true,
+  "artifact_hashes_verified": 30,
+  "full_array_CPU_replay": true,
+  "external_retirement_passed": true,
+  "strong_sha256": "3cebb6026b2f36a30a839a867119e92bf59b86e7276e438cbc0705d31a8a88ba",
+  "release_sha256": "80f4cdc0153896b08ecd40d77867735878f3c9dfdb5583fab23d53c6d8c0a62d",
+  "source_compiler_reassociation_fixed": true,
+  "operator_performance_measured": true,
+  "model_inference": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "performance_accepted": false,
+  "normal_default_changed": false,
+  "normal_selected": "R718",
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "goal_complete": false,
+  "decision": "Private OFF: both reached shapes slower in every measured pair;no unchanged model retry"
+}

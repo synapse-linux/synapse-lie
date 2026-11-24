@@ -1,0 +1,1 @@
+{"passed": true, "CPU_units": 2, "composition_methods": 3, "native_image_bound": true, "host_fixture_compiled": true, "actual_GPU_or_HIP": false}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "receipt_sha256": "43fb1f9f4a5ea8574a1e772fa798a1018b4689ce12fd9ff1b92e565846e025be",
+  "frozen_sources_and_inputs_unchanged": true,
+  "all_32_samples_retained": true,
+  "measured_pairs": 24,
+  "positive_pairs": 0,
+  "normal_default_unchanged": true,
+  "future_grant": false
+}

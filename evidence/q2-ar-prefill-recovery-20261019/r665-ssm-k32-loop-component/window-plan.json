@@ -1,0 +1,311 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/build-qualifier-initial.py": "f1b8161b369f0426de67980177cf7e747d7527d93c10b1d345b02ad2a79bcbbd",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/build-qualifier-r2.py": "6d7fe6faf034d6e133120cc4a8a98d9b63bc0ec8274ca02705d4c12e491b8a2b",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/build-qualifier.py": "f1b8161b369f0426de67980177cf7e747d7527d93c10b1d345b02ad2a79bcbbd",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/collect.py": "cd67c997af432b92c1668570861a47ef0d51195b7ccba9a99ddfab472bbb2167",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/core-case.py": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/external-check.py": "f471fc854551493b12d12dbdecb42bd70821a64c6438d8da6726fc93f0e19b2c",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/freeze-plan-initial.py": "6c5f9f77e51847062c69559bb1bff1b4189469870e5c2e4e3f276e57d822cb32",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/freeze-plan.py": "013760293c83371b1a60070242b90ba35d0eaf1440cc692803b2ebad15e7ab40",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/prepare-method.py": "9332473d019fc95ea2967a546146202e2312af3b3fad452a89919093052b88f5",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/review.py": "b2bb7c61c52f162ecb3c21a4701554c7562f24d36ee0e30f91497f68a03b655a",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/test-freeze.py": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/test-method.py": "7e6f6f6b8a5d5f0040a8f0338ca83a20893570911397b714d323d8543ebe86e3",
+    "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/window-runner.py": "d34c1913823a7b823d74d990aa2504b04f29ce8dbf98cfff0bcad516724b17a9"
+  },
+  "array_archive_uncompressed_bytes": 4800633024,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "6a342547511d9fe06142654a040bf39b3c053fb9c44401fc4c3ec36b9088e3fd",
+  "case_image_files": {
+    "numerical": "expected-numerical.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "17d7d128a31f5cbee1d8f28a5953d8ebc788ad0ede802485f1ce828def37f65a"
+  },
+  "child_plans": {
+    "numerical": {
+      "array_encoding": "interleaved-16k-v1",
+      "cases": [
+        "fixture"
+      ],
+      "comparison_id": 1,
+      "function_symbols": {
+        "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+        "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_124DenseF16SsmK32LoopKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 2426664,
+          "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+        },
+        "parent": {
+          "bytes": 2426664,
+          "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+        }
+      },
+      "operator_performance_planned": true,
+      "performance_assessed": false,
+      "schema": "synapse-lie.ssm-k32-loop-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 3,
+    "conditioning_complete_calls_per_arm": 24,
+    "discard_slow_samples": false,
+    "distinct_weight_banks": 3,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "rows": 2048,
+    "timing_rounds": 8,
+    "timing_scope": "Same-process GPU events over complete projection plus boundary;3distinct-weight-bank calls per arm,24equal conditioning calls per round;copies/archive/oracles outside events;not model PP/TG",
+    "warmup_rounds": 2
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-numerical.hsaco": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+  },
+  "external_checker_sha256": "f471fc854551493b12d12dbdecb42bd70821a64c6438d8da6726fc93f0e19b2c",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_124DenseF16SsmK32LoopKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "hypothesis": "Keep the current Q8 buffer,LDS colour,grid4,256x128/BK2/8wave SSM numerical body and complete160byte ABI. Change only K32 compiler unroll policy to one uniform two-iteration loop. Current static packets3551to3415,code19936to19304bytes,VGPR211to210,no spills;dynamic WMMA work/order,loads,CTA barriers,convolution and formats unchanged. Static counts are not speed:full numerical/graph/image and both-order complete-operator timings are required before any model selection.",
+  "image_role_purpose": {
+    "numerical": "exactR664whole29functionmodule;all28 current native functions preserved;current normal fixed-grid control and private K32 loop"
+  },
+  "installed_files": [],
+  "label": "lie-ssm-k32-loop-20261031-r665",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 2426664,
+        "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+      },
+      "parent": {
+        "bytes": 2426664,
+        "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/core-case.py",
+    "expected-numerical.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r664-ssm-k32-loop-preparation/images-final-r4/co00.hsaco",
+    "fixture-numerical": "build/ssm-k32-loop-qualifier-r665/lie-ssm-k32-loop-qualify",
+    "review-ssm-k32-loop.py": "tools/qualification/review-ssm-k32-loop.py",
+    "review-ssm-register-b.py": "tools/qualification/review-ssm-register-b.py",
+    "review-ssm-wave16.py": "tools/qualification/review-ssm-wave16.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component/review.py"
+  },
+  "method_checks_sha256": "d6694450764d07228fb7e0f8ea64e53dbe458a8855b0b61b93f1512ab3fdf443",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "activation_addressing": [
+      "flat64",
+      "flat64"
+    ],
+    "both_weight_buffer_mode": 2,
+    "candidate_tile": [
+      256,
+      128,
+      2,
+      8,
+      1
+    ],
+    "channels": 10240,
+    "convolution_history_tail_unchanged": true,
+    "k": 2560,
+    "m": 16384,
+    "numerical_object_recompiled": false,
+    "operator": "SSM original-Q8 input projection and fused convolution",
+    "original_Q8_0_bytes_and_F16_reconstruction": true,
+    "original_kernel_argument_bytes": 160,
+    "parent_tile": [
+      256,
+      128,
+      2,
+      8,
+      1
+    ],
+    "same_K16_WMMA_F32_accumulation": true,
+    "taps": 4,
+    "threads": [
+      256,
+      256
+    ],
+    "token_tile": [
+      128,
+      128
+    ]
+  },
+  "operation_contract": {
+    "FP64_witness_pairs": 44,
+    "captured_edges": 13,
+    "captured_graphs": 3,
+    "captured_nodes": 16,
+    "changed_input_graph_replays": 3,
+    "complete_calls_per_arm": 3,
+    "conditioning_complete_calls_per_arm": 24,
+    "distinct_timing_weight_banks": 3,
+    "full_output_pairs": 22,
+    "graph_argument_values": 152,
+    "invalid_bindings_refused": 25,
+    "measured_pairs": 6,
+    "native_tail_control_cases": 6,
+    "numerical_cases": 11,
+    "original_model_inference": false,
+    "private_full_array_pairs": 10,
+    "private_rows": [
+      2048
+    ],
+    "timed_complete_array_comparisons": 48,
+    "timing_rounds": 8,
+    "warmup_rounds": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q2-reuse4-model8k-20261031-r662",
+    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
+    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
+    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
+    "workload_passed": true
+  },
+  "preflight_identities": {
+    "fixture-numerical": {
+      "full_kernel_ABI": true,
+      "model_inference": false,
+      "native_tail_cases_separate": true,
+      "operator": "ssm-k32-loop",
+      "performance_assessed": false,
+      "rows": 2048,
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-10-31T15:43:25.477499+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-reuse4-model8k-20261031-r662",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-reuse4-model8k-20261031-r662/release.json",
+    "receipt_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
+    "strong_closure_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5"
+  },
+  "previous_registry_sha256": "fd5f15b883c7eb32af7bd1db0693c85f61ef1b31e866d92412f00749d0add50e",
+  "prior_CPU_static_preparation_sha256": "6a342547511d9fe06142654a040bf39b3c053fb9c44401fc4c3ec36b9088e3fd",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "d34c1913823a7b823d74d990aa2504b04f29ce8dbf98cfff0bcad516724b17a9",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.ssm-k32-loop-window.v1",
+  "source_commit": "bc4aa51802ff3b50f51a55e5c889ff6aa9c6f126",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-up-panel-view.hip": "f5be8296ae0eff9b53cb60524277ce8d4593848f9b15e564f93ff416fbd92813",
+    "tools/qualification/review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5",
+    "tools/qualification/review-ssm-k32-loop.py": "a1bc03f0b14526feb244d4290a9b30ead35b59d428d77c68d8501665ccfaebe7",
+    "tools/qualification/review-ssm-register-b.py": "bc290470c82c1b478de4321c4087006169c1f3c9509892a15bf867d2e69445cd",
+    "tools/qualification/review-ssm-wave16.py": "07a9196d864d828d007ed1d0f49180c55f0fe8cb1c67b3d189cd7a60293a8353",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115",
+    "tools/qualification/ssm-grid4-fixed-entry.inc": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+    "tools/qualification/ssm-grid4-fixed-probe.h": "6faaaa579efc461aa5cac42a0dd4511a45533180a29ab73a29906858461d0597",
+    "tools/qualification/ssm-grid4-fixed-probe.hip": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "tools/qualification/ssm-k32-loop-compose.py": "5588e192d0e0e0173b81c416e2a046c005cee657dbb756f5beb8c6505abbcad5",
+    "tools/qualification/ssm-k32-loop-probe.h": "7ae8e96127642eeae7e1d16a7ede0cc165aaf9ae8d7a87f47aeebec51db1e019",
+    "tools/qualification/ssm-k32-loop-probe.hip": "bbaddfed19c2d7e8fdaf506f2f926ea4a6cecc07fd25ad66e3c7bd2064948a95",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/ssm-wave16-gpu.cpp": "703dcf0d6921a694f43c1cb0049af5fa64db28ce3c45aa1a01475882b4463c4f",
+    "tools/qualification/ssm_full_tokens_component/CMakeLists.txt": "ae81116773b8bf731bdffedee52904eadbe2d84ffb3b34b6d6b76dd9a3ce42ee",
+    "tools/qualification/ssm_k32_loop/CMakeLists.txt": "3b5155f4548b8b8aa532a92647b50c02cb4750f9b260223854d753bed147fcf6",
+    "tools/qualification/test-ssm-grid4-fixed-entry.cpp": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3",
+    "tools/qualification/test-ssm-grid4-fixed-review.py": "a24820721260d89ae492c61e5a600c01f5714a05d063caf3f88e752223ece417",
+    "tools/qualification/test-ssm-k32-loop-compose.py": "87a2457a9bd0c10838ae86790165a22ad4629124157ce4fab4c251ac979177dd"
+  },
+  "staged_sha256": {
+    "core-case.py": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+    "expected-numerical.hsaco": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6",
+    "fixture-numerical": "629f5df727f506bb2c49f049c7ca39cff1104f314c3f8d1a43a7fa2e68b55c4f",
+    "review-ssm-k32-loop.py": "a1bc03f0b14526feb244d4290a9b30ead35b59d428d77c68d8501665ccfaebe7",
+    "review-ssm-register-b.py": "bc290470c82c1b478de4321c4087006169c1f3c9509892a15bf867d2e69445cd",
+    "review-ssm-wave16.py": "07a9196d864d828d007ed1d0f49180c55f0fe8cb1c67b3d189cd7a60293a8353",
+    "review.py": "b2bb7c61c52f162ecb3c21a4701554c7562f24d36ee0e30f91497f68a03b655a"
+  },
+  "staged_sizes": {
+    "core-case.py": 1632,
+    "expected-numerical.hsaco": 2426664,
+    "fixture-numerical": 2649480,
+    "review-ssm-k32-loop.py": 1925,
+    "review-ssm-register-b.py": 3792,
+    "review-ssm-wave16.py": 26023,
+    "review.py": 2496
+  },
+  "whole_seconds": 2400
+}

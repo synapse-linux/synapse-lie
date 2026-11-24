@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/ssm-input-buffer-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[2/13] Building CXX object CMakeFiles/ssm-input-buffer-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-layout.cpp.o
+[3/13] Building CXX object CMakeFiles/ssm-input-buffer-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-entry.cpp.o
+[4/13] Building C object CMakeFiles/ssm-input-buffer-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[5/13] Building C object CMakeFiles/ssm-input-buffer-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[6/13] Building CXX object CMakeFiles/ssm-input-buffer-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-layout.cpp.o
+[7/13] Building C object CMakeFiles/ssm-input-buffer-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[8/13] Building CXX object CMakeFiles/ssm-input-buffer-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-input-buffer-entry.cpp.o
+[9/13] Linking CXX executable ssm-input-buffer-entry-normal
+[10/13] Linking CXX executable ssm-input-buffer-layout-normal
+[11/13] Linking CXX executable ssm-input-buffer-entry-sanitized
+[12/13] Linking CXX executable ssm-input-buffer-layout-sanitized
+[13/13] Building HIP object CMakeFiles/ssm_input_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-probe.hip.o

@@ -1,0 +1,45 @@
+{
+  "array_encoding": "hc-chain-typed-v1",
+  "axis": "original-F16-K16-unroll4",
+  "cases": [
+    "fixture"
+  ],
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_119HcDownUnroll4KernelEPKtS4_PfP6__half",
+    "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+  },
+  "future_grant": false,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 62104,
+      "sha256": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60"
+    },
+    "parent": {
+      "bytes": 62104,
+      "sha256": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.hc-down-unroll4-component.v1",
+  "staged_sha256": {
+    "fixture": "2e853d970d4a37d20964ac29f2f3b33865feb878081952076d92e55fcc063648",
+    "loaded-images/expected-candidate.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "loaded-images/expected-parent.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "review-hc-down-unroll4.py": "845fe45bfc23d250424afcd9f54965d7e7f5566df2f4e40dcfe556f9aa6654f4"
+  },
+  "staged_sizes": {
+    "fixture": 303872,
+    "loaded-images/expected-candidate.hsaco": 62104,
+    "loaded-images/expected-parent.hsaco": 62104,
+    "review-hc-down-unroll4-base.py": 17261,
+    "review-hc-down-unroll4.py": 2391
+  },
+  "variant_pair": [
+    0,
+    1
+  ]
+}

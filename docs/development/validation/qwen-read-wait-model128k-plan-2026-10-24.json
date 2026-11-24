@@ -1,0 +1,175 @@
+{
+  "GPU_admitted": false,
+  "MTP_optimization_paused": true,
+  "authorization": "Owner authorized .157 for all tests and requested investigation of historical fast versus slow prefill and possible generic kernels after8K. Existing original-five-FD/GLM-off waivers only; fresh live checks, bounded owned closure and external verification remain. This is one read-only model diagnostic with no changed numerical kernel or cache/file policy.",
+  "binary_sha256": "89a282602474db157797dbeeb5e6ea296298014e7ad5c55f49eb105bebe7dd83",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "case_seconds": {
+    "read-wait": 1300
+  },
+  "cases": [
+    "read-wait"
+  ],
+  "chunk": 2048,
+  "context": 262273,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "historical_observer_source_sha256": {
+    "tools/qualification/row-dependency-probe.c": "e8a0b4f7d2818f8b885539e2a0e8e686a7b6f636d422fac66353904c4257d371",
+    "tools/qualification/row-service-probe.c": "38b92329c890ea0dc3a3f58428abde708c3304037fe277f6be1dc11b1b895cec"
+  },
+  "installed_files": [
+    {
+      "path": "/usr/lib/libbpf.so.1",
+      "sha256": "929f640642596dcd187718f0d7df5183c052d456d77ae0623e27a6f94fbc76d5"
+    },
+    {
+      "path": "/usr/lib/libelf.so.1",
+      "sha256": "13d3e3cb54d6120d87a0569ac67be05c029f8cd2e4bf44e75936b2721c8e08af"
+    },
+    {
+      "path": "/usr/lib/libz.so.1",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "path": "/usr/lib/libzstd.so.1",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "path": "/usr/lib/libc.so.6",
+      "sha256": "4c8eb6d2e4c3459f5100e44330067db455b7cb873742d8d8f820ee5d6a142080"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so.1.18.0",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    }
+  ],
+  "label": "lie-q2-read-wait-model128k-20261024-r284",
+  "launcher_sha256": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "binding.json": "evidence/q2-ar-prefill-recovery-20261019/r242-decompression-model128k/build-receipt.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/core-case.py",
+    "qwen-bench": "build/q2-decompression-model-observed-r241/synapse-lie-bench-observed",
+    "read-wait-capture": "build/q2-read-wait-r283/normal/read-wait-capture",
+    "read-wait-decode.py": "tools/qualification/read-wait-decode.py",
+    "read-wait-probe.bpf.o": "build/q2-read-wait-r283/normal/read-wait-probe.bpf.o",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/review.py",
+    "service-records.py": "tools/qualification/row_service_records.py",
+    "tokens.json": "evidence/q2-ar-prefill-recovery-20261019/r282-context-envelope-model128k/tokens.json"
+  },
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "no_foreign_cleanup": true,
+  "no_install": true,
+  "no_model_hash": true,
+  "no_remote_build": true,
+  "no_tuning": true,
+  "output_witness_rows": 64,
+  "parent_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+  "per_command_seconds": 1300,
+  "plan_path": "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/window-plan.json",
+  "plan_sha256": "96ceea302668d7001f7c6c1978d292e0658006cb9d6725050bf2316bf16e3fe0",
+  "ports": [],
+  "previous_registry_event": {
+    "at": "2026-10-23T23:27:38.924855+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-row-capacity-envelope-model128k-20261024-r282",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-row-capacity-envelope-model128k-20261024-r282/release.json",
+    "receipt_sha256": "c03aea8dcdbcf662527215dda54a3b9b7ab28a822c1211293ccdb7a99747ba78",
+    "strong_closure_sha256": "a0298118973b58c79cba8d4e8d8cb869d8af8b782acdaf0eac78910cc3c0f40c"
+  },
+  "previous_registry_sha256": "c7ef78045f59dbe726ca9e9145e50f972894816f676654e91cc13cb5f29d930c",
+  "private_qualification_sha256": "6535837d19223ca6761de53d065bd4265323c28d32af59801d5fcd97412028f4",
+  "qualification": {
+    "default_changed": false,
+    "performance_assessed": false,
+    "quality_assessed": false,
+    "question": "Where do actual encoded-row readers block during canonical PP2048/TG128 through128K? Bind scheduler waits to the existing measured row-service intervals; keep upstream causes unassigned."
+  },
+  "read_wait_capture": {
+    "BTF_sha256": "073c5065c75a58291ee3c7cac6e5f3fcd7086e93cc50b67fadff27ab7d59d008",
+    "config": {
+      "begin": 44806635520,
+      "cookie": 28401,
+      "device": 34,
+      "end": 147207127040,
+      "inode": 3116203,
+      "root_id": 257
+    },
+    "max_events": 8000000,
+    "seconds": 1290,
+    "tgid_binding": "owned stopped child PID before exec; identity checked before SIGCONT"
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "8b4f89f04a1566b1253cfc61eeecef767d838f4665280b8941bf4bda8fd8addc",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.read-wait-model128k.v1",
+  "scope_fixture": {
+    "GPU_used": false,
+    "association_boundary_controls": 5,
+    "historical_64_output_vectors_passed": true,
+    "model_access": false,
+    "new_original_model_processes": 0,
+    "owned_gate_child_exit": 7,
+    "passed": true,
+    "rejected_model_controls": 13,
+    "unchanged_owned_keeper_functions": [
+      "precheck",
+      "thermal",
+      "run_command",
+      "owned_kfd_snapshot",
+      "retire_group",
+      "event",
+      "group_members"
+    ]
+  },
+  "scope_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/collect.py": "9f40785c6ec2853cd8dc133d919f2d012d22785ed2bdbd795758facc927e8ac8",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/core-case.py": "76319cc3e8b45d47997f0091c8db832d42efdcc3718133dd39a1dc97c50fb042",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/external-check.py": "5daaaa2f18de4120804f324e03daeaf296987a63e93cb22cd76608e9b1f955e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/freeze-plan-before-source-binding-fix.py": "b95319ef443c7b291433bb5e9bc7f8f4192cac4d36d0b8cbd0e1817f5d6acf14",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/freeze-plan.py": "2fcad7804d6051c406bc90ca1a607474eb271d1257a09c8baee020ce3d772eb0",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/review.py": "2cf840d596203d90966ede6a7ecbe1471c1eeee732d335c61f8f67f9086b603c",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/test-scope.py": "0bd82cdc389e5a649b6ebd9e098a2ef977e16ea315d0e55eb91c7417da0818c7",
+    "evidence/q2-ar-prefill-recovery-20261019/r284-read-wait-model128k/window-runner.py": "8b4f89f04a1566b1253cfc61eeecef767d838f4665280b8941bf4bda8fd8addc"
+  },
+  "source_commit": "c5cea86cd182f697ebb167e6de3eca389eabf11b",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "staged_sha256": {
+    "binding.json": "df3ae89c88a15ee99d2a4e1f22d7cb712a5fc3c22ae5b36ed5f55765d20e206d",
+    "core-case.py": "76319cc3e8b45d47997f0091c8db832d42efdcc3718133dd39a1dc97c50fb042",
+    "qwen-bench": "89a282602474db157797dbeeb5e6ea296298014e7ad5c55f49eb105bebe7dd83",
+    "read-wait-capture": "7045905b2bcc9bde2759ac86f20014ff6756b6dd65af4a017fffb96ff17c7e0c",
+    "read-wait-decode.py": "e87ef5c89fd91f934a90d71393cfdd31659d155ccf4b685de3d1b9393812e20e",
+    "read-wait-probe.bpf.o": "2950bcfb57bcfc5c44fb1b5f02874457d1f0abf8e86c7b87b6f45cbffa83e3e8",
+    "review.py": "2cf840d596203d90966ede6a7ecbe1471c1eeee732d335c61f8f67f9086b603c",
+    "service-records.py": "0f9390c908d6e09f7124ef233a52b0a89ee36698a35f8d612c50711c9a1f758c",
+    "tokens.json": "62707f24b5f13dca99c6fd4394eebeea9f9d423375439c5108c5775fc7d94bf1"
+  },
+  "tg": 128,
+  "walk_ctx_max": 131072,
+  "walk_step": 2048,
+  "whole_seconds": 2000
+}

@@ -1,0 +1,99 @@
+Start testing: Nov 01 05:22 CET
+----------------------------------------------------------
+1/6 Testing: attention_qk_visibility_normal
+1/6 Test: attention_qk_visibility_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_visibility_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_visibility_normal" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"integer_mask_only":true,"independent_key_checks":2803228,"partial_query_row_tiles_checked":12,"masked_row_tile_witnesses":8,"new_precision":false}
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_visibility_normal" end time: Nov 01 05:22 CET
+"attention_qk_visibility_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: attention_qk_plan_normal
+2/6 Test: attention_qk_plan_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_plan_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_plan_normal" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+attention query-group C17 checks: 76680365; GPU/model used: false
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_plan_normal" end time: Nov 01 05:22 CET
+"attention_qk_plan_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: attention_qk_entry_normal
+3/6 Test: attention_qk_entry_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_entry_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_entry_normal" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_entry_normal" end time: Nov 01 05:22 CET
+"attention_qk_entry_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/6 Testing: attention_qk_visibility_sanitized
+4/6 Test: attention_qk_visibility_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_visibility_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_visibility_sanitized" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"integer_mask_only":true,"independent_key_checks":2803228,"partial_query_row_tiles_checked":12,"masked_row_tile_witnesses":8,"new_precision":false}
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_visibility_sanitized" end time: Nov 01 05:22 CET
+"attention_qk_visibility_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: attention_qk_plan_sanitized
+5/6 Test: attention_qk_plan_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_plan_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_plan_sanitized" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+attention query-group C17 checks: 76680365; GPU/model used: false
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_plan_sanitized" end time: Nov 01 05:22 CET
+"attention_qk_plan_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: attention_qk_entry_sanitized
+6/6 Test: attention_qk_entry_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710/attention_qk_entry_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710
+"attention_qk_entry_sanitized" start time: Nov 01 05:22 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"attention_qk_entry_sanitized" end time: Nov 01 05:22 CET
+"attention_qk_entry_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 01 05:22 CET

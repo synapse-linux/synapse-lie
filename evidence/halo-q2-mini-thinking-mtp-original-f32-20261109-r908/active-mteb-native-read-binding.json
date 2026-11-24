@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "read_only": true,
+  "CPU_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "reference_observer_source_sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3",
+  "wrapper_sha256": "aa44344edd7cc845f1301d21ca529d03aba76fdd28ee59a9bcb2d96c297d78d0",
+  "actual_observation_sha256": "32c8fd5902dfee9b351ab74d28b79ea3a55c849a15f042392db98e444dd96225",
+  "observation_file": "active-periodic-task-audit-20261109T233036411454Z.json",
+  "thermal_result_sha256": "4b208003cf013f92c934ce16b2564e9ca819c519bc71d8f98f98a58027b2964d",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observed_at": "2026-11-09T23:30:36.341339+00:00",
+  "task": "mteb-retrieve",
+  "agent_steps": 16,
+  "distinct_exact_roundtrips": 16,
+  "tool_calls": 42,
+  "distinct_tool_calls": 39,
+  "maximum_tool_call_count": 2,
+  "empty_wait_calls": 0,
+  "strongest_exact_period": null,
+  "markers": {
+    "assertion_marker": 0,
+    "traceback_marker": 4,
+    "syntax_error_marker": 0,
+    "JSON_error_marker": 0,
+    "missing_file_marker": 0,
+    "connection_refused_marker": 0,
+    "timeout_marker": 0,
+    "tmux_absent_marker": 0
+  },
+  "task_counter_deltas": {
+    "scheduler": {
+      "completed": 16,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 14133
+    },
+    "token_loops": {
+      "episodes": 0,
+      "detected_jobs": 0,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0
+    },
+    "completions": {
+      "retired_jobs": 16,
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    }
+  },
+  "task_verdict_pending": true,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "future_grant": false
+}

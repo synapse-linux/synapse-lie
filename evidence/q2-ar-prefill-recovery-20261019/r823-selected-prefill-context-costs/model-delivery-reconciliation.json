@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "experiment": "R785",
+  "original_frozen_review_passed": false,
+  "original_frozen_review_exit": 1,
+  "separate_saved_CPU_review_passed": true,
+  "scope": "completed normal-artifact full256K original-model comparison; original failed verdict unchanged",
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/rates.json",
+  "source_sha256": "95e124a2cd68d6c7c6bb0c22e498d31d502ca015292ce9ac449cde49dd57f478",
+  "recovery_proof": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/recovery-proof.json",
+  "recovery_proof_sha256": "770f3c5ce820a2cd5a780b9d3c2145eeb8e215b315b69fe4df2435daccd4638f",
+  "aggregate": {
+    "PP": {
+      "control_tps": 1398.0057584907095,
+      "candidate_tps": 1397.6355069497765,
+      "delta_percent": -0.026484264366160488,
+      "control_ns": 375025636923,
+      "candidate_ns": 375124986016,
+      "tokens_per_arm": 524288
+    },
+    "AR": {
+      "control_tps": 26.631079929165246,
+      "candidate_tps": 26.654356307998803,
+      "delta_percent": 0.08740306024190117,
+      "control_ns": 1230442028155,
+      "candidate_ns": 1229367523318,
+      "tokens_per_arm": 32768
+    }
+  },
+  "order_pair_delta_percent": {
+    "PP": {
+      "a": -0.05921663488771776,
+      "b": 0.006261302369467576
+    },
+    "AR": {
+      "a": 0.05850471397626753,
+      "b": 0.11631050005173817
+    }
+  },
+  "source_declared_regime_cohorts": {
+    "first-native": {
+      "context_start": 2048,
+      "context_end": 2048,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1710.361746436683,
+          "candidate_tps": 1710.2937014844747,
+          "delta_percent": -0.003978395351167396
+        },
+        "AR": {
+          "control_tps": 27.809745943759587,
+          "candidate_tps": 27.83800262320739,
+          "delta_percent": 0.10160711106439457
+        }
+      },
+      "orders": {
+        "a": {
+          "PP": {
+            "control_tps": 1711.4039211429263,
+            "candidate_tps": 1710.1114967394908,
+            "delta_percent": -0.0755183733932463
+          },
+          "AR": {
+            "control_tps": 27.8182643819607,
+            "candidate_tps": 27.833930249472466,
+            "delta_percent": 0.05631504286776057
+          }
+        },
+        "b": {
+          "PP": {
+            "control_tps": 1709.3208402411638,
+            "candidate_tps": 1710.4759450597999,
+            "delta_percent": 0.06757682884583893
+          },
+          "AR": {
+            "control_tps": 27.801232720950416,
+            "candidate_tps": 27.842076188772182,
+            "delta_percent": 0.1469124345374384
+          }
+        }
+      }
+    },
+    "early": {
+      "context_start": 4096,
+      "context_end": 65536,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1505.6162071890997,
+          "candidate_tps": 1504.6015884257706,
+          "delta_percent": -0.06738893739881568
+        },
+        "AR": {
+          "control_tps": 27.576345082711416,
+          "candidate_tps": 27.599970731597125,
+          "delta_percent": 0.08567360473206165
+        }
+      },
+      "orders": {
+        "a": {
+          "PP": {
+            "control_tps": 1505.541034218737,
+            "candidate_tps": 1504.1187868994966,
+            "delta_percent": -0.09446752276521808
+          },
+          "AR": {
+            "control_tps": 27.58143858565675,
+            "candidate_tps": 27.5973299756483,
+            "delta_percent": 0.05761624776097207
+          }
+        },
+        "b": {
+          "PP": {
+            "control_tps": 1505.6913876667406,
+            "candidate_tps": 1505.0846999969172,
+            "delta_percent": -0.04029296274076222
+          },
+          "AR": {
+            "control_tps": 27.571253460667396,
+            "candidate_tps": 27.60261199297596,
+            "delta_percent": 0.11373633176778863
+          }
+        }
+      }
+    },
+    "late": {
+      "context_start": 67584,
+      "context_end": 262144,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1363.9319085941281,
+          "candidate_tps": 1363.7314230777915,
+          "delta_percent": -0.01469908542158782
+        },
+        "AR": {
+          "control_tps": 26.328031996299035,
+          "candidate_tps": 26.351147009181737,
+          "delta_percent": 0.08779620476742078
+        }
+      },
+      "orders": {
+        "a": {
+          "PP": {
+            "control_tps": 1364.1684205626436,
+            "candidate_tps": 1363.5032204585082,
+            "delta_percent": -0.048762315129757816
+          },
+          "AR": {
+            "control_tps": 26.331016288688602,
+            "candidate_tps": 26.34649897922148,
+            "delta_percent": 0.05880020111312945
+          }
+        },
+        "b": {
+          "PP": {
+            "control_tps": 1363.6954786216681,
+            "candidate_tps": 1363.9597020960919,
+            "delta_percent": 0.019375548175215584
+          },
+          "AR": {
+            "control_tps": 26.325048380297474,
+            "candidate_tps": 26.355796679435425,
+            "delta_percent": 0.11680244113421168
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+    "retain_PP_positive": false,
+    "AR_guard_negative_both_orders": false,
+    "retain_for_normal_delivery": false,
+    "normal_artifact_promoted": false,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_selector": false,
+    "all_signed_samples_retained": true
+  },
+  "prior_R780_positive_preserved": true,
+  "all768_samples_retained": true,
+  "measured_samples": 512,
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

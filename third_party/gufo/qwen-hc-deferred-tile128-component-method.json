@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-deferred-tile128-qualification.json"
+  ],
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixDeferredTile128Kernel",
+  "actual_runtime_caller": "R532 private qualifier; R533 not admitted or staged",
+  "staged_sha256": {
+    "core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+    "expected-candidate.hsaco": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+    "expected-parent.hsaco": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+    "fixture": "f6e8a67d974eaeba068966080143e68507f9d0b907e7fd57487c6126b2f83110",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-hc-deferred-surface.py": "b3f3201815d66694e434b61c4c7c45e8a283a28daf6137e3e98fe10df3642737",
+    "review-hc-deferred-tile.py": "8b479aba8ee19ad942bc3ca73500ff538e37322a36bef3fc39fd9cfe29955889",
+    "review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123"
+  },
+  "new_numerical_source": false,
+  "GPU_qualified": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-tile128-component-method-2026-10-28.json",
+  "qualification_record_sha256": "fa53c8004c4f6ed01e39d09728161c2c41bb3d40bde56ce06bf0b758a22de549"
+}

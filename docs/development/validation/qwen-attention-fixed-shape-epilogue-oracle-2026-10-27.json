@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "numerical_kernel_changed": false,
+  "normal_default_changed": false,
+  "actual_CTest_exit_code": 0,
+  "tests": 4,
+  "languages": [
+    "C17",
+    "C++20"
+  ],
+  "modes": [
+    "normal",
+    "ASan+UBSan+LSan"
+  ],
+  "source_sha256": {
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/attention-fixed-shape-oracle.h": "2a20c2d7cbf6af14bae73c3dc4eb67e5a57ac68d541d9219462e2fd1d21e9f64",
+    "tools/qualification/test-attention-fixed-shape-oracle.c": "98498a3576e71ce068baea762875efa8304839a421e1ebae2387f0c39f43e28e",
+    "tools/qualification/test-attention-fixed-shape-oracle.cpp": "96da9a145ddef123d7424f153a958ed87027114dc2eebba2414e762abf80f84d",
+    "tools/qualification/attention_fixed_shape_oracle/CMakeLists.txt": "a353bb5b78faca4e06e6341d1b9cfd15b5676e5234213c57a76f26966a886d6e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5",
+    "include/lie/hip_qwen_f16_projection.h": "6dbc3b92f49aa5ae1698455ff26d1123b2612825d062ce77260161ce77bb19ef",
+    "include/lie/qwen_device_rope.h": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9"
+  },
+  "model_caller_connected": false,
+  "actual_graph_observed": false,
+  "numerical_GPU_fixture_complete": false,
+  "future_grant": false,
+  "builder_sha256": "9796ed3648f7d984b7afc3aabf2bed5b62265fa41025e46f0820e9d62a812c30",
+  "synthetic_data_only": true,
+  "schema": "synapse-lie.attention-fixed-shape-epilogue-oracle.v1",
+  "projection_heads_per_test": 52,
+  "full_head_values_per_test": 13312,
+  "rotation_pairs_per_test": 160,
+  "deliberately_wrong_full_arrays_rejected_per_test": 2048,
+  "invalid_parameters_refused_per_test": 14,
+  "fp64_mathematical_reference": true,
+  "GPU_rsqrt_sincos_bit_reference": false,
+  "tolerance_automatically_selected": false,
+  "native_candidate_full_GPU_arrays_compared": false,
+  "CPU_peak_C": 64.25,
+  "actual_output_sha256": "40268ef40a5ab2ae1bb844475ff848f96d5f5aa8ba5f6ed0cbe2bd8ba4afdffe",
+  "read_only_native_contract_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+    "kernels/hip/qwen_flash/rope.hpp": "9bf385a9db433eca3521082a0ad631521c4e1ef9ed6e1ca87b3ead8d79afc2ee",
+    "third_party/gufo/qwen-f16-projection-port.json": "8569b8be37c59296d67924f3be7854cd06c8250b13155ca4fad6c78d805ae887"
+  },
+  "remaining": [
+    "Full GPU Q/gate/K/V allocations, sentinels and untouched-cache rows",
+    "All native/candidate outputs in full; native FP64 error calibration, no invented tolerance",
+    "Actual graph arguments, loaded native/private module identity and replay",
+    "Complete operator timing with all samples and matched phases",
+    "Normal shared model selection and canonical PP2048/TG128 guards"
+  ],
+  "all_preparation_CPU_peak_C": 67,
+  "asymmetric_norm_gamma_columns": 256,
+  "asymmetric_literal_square_sum": 1022,
+  "asymmetric_literal_denominator": "sqrt(8)",
+  "final_thermal_receipt_sha256": "3e1a9636eb18c348f34e728eed6f3f769b5f5f07fcedc890065d6f966df2811c",
+  "final_commands_sha256": "4f3ae8f54e59042d95e58bb93283e012b79016296b11ced4f48508b1c159a891"
+}

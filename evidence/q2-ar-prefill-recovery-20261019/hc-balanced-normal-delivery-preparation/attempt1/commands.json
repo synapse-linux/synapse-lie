@@ -1,0 +1,55 @@
+[
+  {
+    "label": "prepare",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/qualification/prepare-hc-balanced-delivery.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/qualification/hc_balanced_delivery",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+      "-DLIE_PROSPECTIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1",
+      "--output-on-failure",
+      "--timeout",
+      "120",
+      "-j",
+      "1"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "actual_exit_code": 8
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation": "third_party/gufo/qwen-q8-local-owner.json",
+  "preparation_sha256": "520a54a350198afda016944b2f60cf0654cf4a9d87ebd7f0f5dd144a70a47165",
+  "qualified_scope": "R485 synthetic complete ordinary-AR Q8 operators at M16384/13312,K2560",
+  "GPU_numerically_qualified": true,
+  "actual_candidate_launch_verified": true,
+  "performance_benefit_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "normal_reference_unchanged": true,
+  "receipt": "docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json",
+  "receipt_sha256": "10268813bc149d43250f063fb538e32be58526f8ab397eda76342e58dc3ce463",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_local_ownerEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "raw_arrays_sha256": "11b35c90c13910e85c1318bc01178a3cf01f6d21b88c780dd548dbdd53ea6714",
+  "fallback_reason": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry."
+}

@@ -1,0 +1,1 @@
+{"passed": true, "invalid_build_metadata_refusals": 15, "native_definitions": 16, "native_options": 12, "requested_candidate_options_match_original": true, "actual_HIP_compile": false, "GPU_work": false}

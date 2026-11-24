@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/HC-binding-cases/run-pawhdl66/missing-native-source/configure.log",
+  "sha256": "0b2d78c60a1ee3f7a3a4360603e97a751ab15e523a51b375fcadf85a65e3b797",
+  "utf8": "-- The C compiler identification is GNU 16.2.1\n-- The CXX compiler identification is GNU 16.2.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring incomplete, errors occurred!\nCMake Error at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/qwen-hc-up-panel-delivery.cmake:64 (message):\n  HC panel requires one owning native source:\n  /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc.hip\nCall Stack (most recent call first):\n  CMakeLists.txt:18 (lie_qwen_hc_up_panel_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

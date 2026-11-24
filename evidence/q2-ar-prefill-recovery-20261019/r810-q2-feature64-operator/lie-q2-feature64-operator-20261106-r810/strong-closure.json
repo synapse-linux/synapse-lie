@@ -1,0 +1,83 @@
+{
+  "artifact_hashes": {
+    "admission.json": "3966ef0ed09789ee936f2fada3b0941e812f755c4e76552448f55af4b27ffbcd",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "e80a11489f3cd20c8e982c0362e06f5b25bd25187035b8fa7c0c9176fc26d438",
+    "case-0-numerical.usage.json": "041d9aeee6460c3d61cfee9f297ad526fbae6edcf8d67765496ed264c180fdb2",
+    "core-case.py": "057e03bbfaa035ce56d8898d1493cd4840d8a295dffbaa75e492eea4757a3791",
+    "expected-candidate.hsaco": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d",
+    "expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "fixture-numerical": "09ac22d6eb0d463748b001b381ec440650673eae5c73a1a977385da9e83607fc",
+    "fixture-numerical-preflight.log": "89dfa97f27de149a16cd92161fe7e5c3c12671ebd57f097cac5bb0edf9981ea0",
+    "independent-review.json": "6ef64ba38adfe8552da09c4ff52214004119c03507eaa9e22e3715aa25548a3f",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "7a1a004a3de607754828b285eed571fad86754d72755d915c7dec7e1eae702cc",
+    "independent-review.usage.json": "09bdfa13cec11e0a17ae9d1aa6777465c70add43d820794a0aabc5a35a39e095",
+    "numerical/arrays.bin.gz": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+    "numerical/arrays.bin.gz.witness.jsonl": "65807ee9ae65215cd85dcd2c44954cab2c9b4603431561462354869500939651",
+    "numerical/expected-candidate.hsaco": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d",
+    "numerical/expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "numerical/fixture": "09ac22d6eb0d463748b001b381ec440650673eae5c73a1a977385da9e83607fc",
+    "numerical/fixture-exit.json": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "2a51ead6dde24d52ae4b6e0f04cde39fd20970409d59f8055e51f9ffb56fe3bd",
+    "numerical/loaded-candidate-storage.hsaco": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d",
+    "numerical/loaded-codeobjects.json": "fc52120706bf2d6d559c956132aa81468b12d960e52a886ffcee6a224945defe",
+    "numerical/loaded-parent-storage.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "numerical/plan.json": "03d6fa02e5465e03a373e11d638c765be50383314ed01fab510e30fc69a0746c",
+    "numerical/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "numerical/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "numerical/review-q2-code-reuse.py": "1f72d3c7226340e917f5cf78c32623171405bce35751f3b353d879e15f227d80",
+    "numerical/review-q2-feature64.py": "e82194de0158714b0721a7924997f9fe358c9b0749f6f482f5c856d6749df3b0",
+    "plan.json": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-reuse.py": "1f72d3c7226340e917f5cf78c32623171405bce35751f3b353d879e15f227d80",
+    "review-q2-feature64.py": "e82194de0158714b0721a7924997f9fe358c9b0749f6f482f5c856d6749df3b0",
+    "review.py": "9d8d1b3a2a345d236b568be27499e0780ac40832f20e88215797a0eec0d03ae4"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "6ef64ba38adfe8552da09c4ff52214004119c03507eaa9e22e3715aa25548a3f",
+  "label": "lie-q2-feature64-operator-20261106-r810",
+  "owned_identities": [
+    {
+      "pid": 712140,
+      "process_group": 712140,
+      "start_ticks": 138544139
+    },
+    {
+      "pid": 712150,
+      "process_group": 712150,
+      "start_ticks": 138545495
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
+  "scans": [
+    {
+      "groups": {
+        "712140": [],
+        "712150": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "712140": [],
+        "712150": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-06T16:58:13.970452+00:00"
+}

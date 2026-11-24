@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "scope": "Two distinct retained timing ledgers, not GPU event profiling or a matched throughput benchmark",
+  "source_sha256": "7dc87b472514ff896ff31daec4ab3f78beaa9aeec59061dda60a36b7e137b4ab",
+  "input_sha256": "a0dd9066c90f8e3584b25d815850aa14acb877180501ff8112cfd31f4d049c19",
+  "initial_report_unit_label_correction": {
+    "path": "task-1-timing-budget-initial.json",
+    "sha256": "b6ba3c291d8513f424124937b640a8be009ad25a9bb409c0230c3afbe98d8b61",
+    "note": "Initial report grouped owner_cpu_turns under CPU_ns; current report separates the count from nanoseconds"
+  },
+  "qualified_R886_source_sha256": {
+    "src/diagnostics.c": "8d3ed89fde0af41696dc9dd86cf4bdb6ae975d1c19e889d92b8c706f7000d500",
+    "src/core_owner_wait.c": "721bb20d1b127375774db273b681a260d9cf33fb89a0f9bf8d1b1c1e0c7ce194",
+    "include/lie/diagnostics.h": "1106180f6c4a8335f69c95fd3d1359b71085c3e5cfdb98002131bf6905d4809a",
+    "src/http/telemetry.c": "28ddc3761c71230b8e205f82de2c85f972fff15ebe0940764d7047c7cd93928a"
+  },
+  "native_task_wall_ns": 1560700709000,
+  "native_nonoverlapping_phases_ns": {
+    "environment_setup": 7559869000,
+    "agent_setup": 28384169000,
+    "agent_execution": 986190155000,
+    "verifier": 516150666000
+  },
+  "native_unclassified_setup_gaps_teardown_ns": 22415850000,
+  "native_phase_partition_residual_ns": 0,
+  "completed_owner_wall_ns": 175872734497,
+  "owner_service": {
+    "prefill": {
+      "calls": 56,
+      "tokens": 27779,
+      "duration_ns": 31103305024,
+      "failed_calls": 0
+    },
+    "decode": {
+      "calls": 1892,
+      "tokens": 5859,
+      "duration_ns": 132123138351,
+      "failed_calls": 0
+    },
+    "restore": {
+      "calls": 44,
+      "tokens": 935614,
+      "duration_ns": 561509025,
+      "failed_calls": 0
+    },
+    "capture": {
+      "calls": 100,
+      "tokens": 0,
+      "duration_ns": 4986210658,
+      "failed_calls": 0
+    }
+  },
+  "owner_other_ns": 7098571439,
+  "owner_partition_residual_ns": 0,
+  "canonical_model_phase_ns": {
+    "prefill": 31129536253,
+    "decode": 132123138351
+  },
+  "prefill_timer_scope_difference_ns": 26231229,
+  "completed_owner_poll_ns": {
+    "poll_active_ns": 74309,
+    "poll_idle_ns": 848742882211
+  },
+  "owner_thread_CPU_ns": {
+    "owner_cpu_ns": 173113155168,
+    "owner_snapshot_cpu_ns": 646423,
+    "owner_prepare_cpu_ns": 5866649173,
+    "owner_steering_cpu_ns": 533996,
+    "owner_slot_scan_cpu_ns": 882684,
+    "owner_store_cpu_ns": 388621
+  },
+  "owner_CPU_turns": 1996,
+  "restore_calls": 44,
+  "cache_captures": 100,
+  "cache_hits": 43,
+  "cache_misses": 1,
+  "SSD_enabled": false,
+  "SSD_read_ns": 0,
+  "SSD_write_ns": 0,
+  "completed_preparation_wait_ns": 31811578720,
+  "unimplemented_latency_placeholder_nonnull": false,
+  "cross_layer_HTTP_request_latency_measured": false,
+  "placeholder_scope_correction": "The old observer called this request_latency_recorded; src/http/telemetry.c emits hard-coded null for the unknown latency block. No request timing is inferred from it.",
+  "limits": [
+    "Native task timestamps and before/after core snapshots are different outer windows",
+    "Ongoing polls are not yet charged; poll durations do not partition native task wall",
+    "Owner other wall can include provider work; it is not pure scheduler cost",
+    "Thread CPU and selected call-site CPU counters overlap wall/provider work; do not add them",
+    "Preparation waits and decode gaps may overlap other work; do not add them",
+    "The latency top-level block is unimplemented hard-coded null; it is not a per-request latency measurement",
+    "Outside completed owner wall is not automatically outside LIE HTTP or attributed to Harbor",
+    "Canonical and diagnostic prefill clocks differ here by26231229ns; do not interchange them"
+  ],
+  "active_harness_changed": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "primary_slowdown_cause_identified": false,
+  "existing_native_task_verdict_changed": false,
+  "future_grant": false
+}

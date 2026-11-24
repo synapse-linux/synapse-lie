@@ -1,0 +1,226 @@
+{
+  "files": [
+    {
+      "path": "AR-OPERATORS.csv",
+      "bytes": 2803,
+      "sha256": "03f0a08816e10ddafcf81cbeb879cb12b2559527278914c6e5fe9afdfecd33e7"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 182717,
+      "sha256": "3d1cf4f67b7e568b53dc6ac2d5bfc54ecde9c6012fa0fdc4f36355ce7b483fff"
+    },
+    {
+      "path": "analyze.py",
+      "bytes": 17268,
+      "sha256": "bcffba37a520fbaabde51a10ff96b1e5d8667e7df466f9bfd35dbff67dff4442"
+    },
+    {
+      "path": "attempt1-analyze.py",
+      "bytes": 15802,
+      "sha256": "7602d02d6672486b7ae50a53f9beb371709a753390c2279fd593264d2b9b77db"
+    },
+    {
+      "path": "attempt1-audit-static.py",
+      "bytes": 4926,
+      "sha256": "4f576aa29f8f135928241f915c4b65c7e3231806a4224aab9b6056c9d892a4a6"
+    },
+    {
+      "path": "audit-static.py",
+      "bytes": 4937,
+      "sha256": "e2f38e3070c258e71f38f1f314736c218f0cba55770c43d7c09715a08b461954"
+    },
+    {
+      "path": "binding-diagnosis-thermal/command.log",
+      "bytes": 152,
+      "sha256": "01f3a864caf406de0852a6e0123dd5f0e899fb3cd583f3ebf805f1aa1899ad10"
+    },
+    {
+      "path": "binding-diagnosis-thermal/plan.json",
+      "bytes": 955,
+      "sha256": "70b79909821a843c8b772051c6b9fc77da7358e55bb302717f0bce321f6d4256"
+    },
+    {
+      "path": "binding-diagnosis-thermal/result.json",
+      "bytes": 450,
+      "sha256": "f7606fe59d6347682b45b540bf1a3efca63ff125eb7ab94de0dbe34385f07f52"
+    },
+    {
+      "path": "binding-diagnosis-thermal/temperatures.jsonl",
+      "bytes": 11551,
+      "sha256": "762381fb2a46c789127a4bc1f119eca5be367754c7815f0c88269494dd33fa32"
+    },
+    {
+      "path": "binding-diagnosis.json",
+      "bytes": 191,
+      "sha256": "5dc0391f6178748cb24f880f0f861cdce75fd811e53f1df24aba7a366a37d032"
+    },
+    {
+      "path": "corrected-thermal/command.log",
+      "bytes": 5809,
+      "sha256": "4b1bad996a5fd5bd647c8bcbfd5ddced8d54dc845852688bdb05998e04f51872"
+    },
+    {
+      "path": "corrected-thermal/plan.json",
+      "bytes": 945,
+      "sha256": "2ea205c5d70c7557fd68782fad4bb91ca56a6486ea54375b3a7ad4dafbaa698b"
+    },
+    {
+      "path": "corrected-thermal/result.json",
+      "bytes": 440,
+      "sha256": "1f30855b8c4b80e2e3679af3769974f1656647a9b034ae1ae91870bebf648e52"
+    },
+    {
+      "path": "corrected-thermal/temperatures.jsonl",
+      "bytes": 11553,
+      "sha256": "39cee17009b04bd7df1cf780d54cb362395be1891b6cc4895eff40913be65ee8"
+    },
+    {
+      "path": "diagnose-bindings.py",
+      "bytes": 1034,
+      "sha256": "5a92c8920d28846cd79a5965237aa44c346a7a35de9c2bf47d27ed2b582b8c6a"
+    },
+    {
+      "path": "isa-00.txt.raw.json",
+      "bytes": 22359,
+      "sha256": "655e7ef1e6b81f6536fab5c9bceeea4d9701464a7fb337e35911b350e2326f2e"
+    },
+    {
+      "path": "isa-01.txt.raw.json",
+      "bytes": 11350,
+      "sha256": "8f416ebb59f7a4160bcbb73fa2f318a5ae29d1c3fe736d911e157c4764fe441c"
+    },
+    {
+      "path": "isa-02.txt.raw.json",
+      "bytes": 64003,
+      "sha256": "6b211f8e04b5aa5c305560087fe1f375551c357dec3787edadefda4492d04d34"
+    },
+    {
+      "path": "isa-03.txt.raw.json",
+      "bytes": 16219,
+      "sha256": "670c36d80f1bac883b25c309e201b4538d15b32ba231e2ddd969221f4e2d69ae"
+    },
+    {
+      "path": "isa-04.txt.raw.json",
+      "bytes": 13102,
+      "sha256": "4acd8499c897ec6a20ed6b66274f6f698d04f0d5dbdf3800806b9deb272e4d93"
+    },
+    {
+      "path": "isa-05.txt.raw.json",
+      "bytes": 48359,
+      "sha256": "befb2fe48267038107dff9e2cf9661336d2ab4ce137212f7d219a7cb99f3d6a9"
+    },
+    {
+      "path": "isa-06.txt.raw.json",
+      "bytes": 58971,
+      "sha256": "c2c00b2f211eab14caf35c22ca424563485926e9bb83dbf6c09d2614814f4a78"
+    },
+    {
+      "path": "isa-07.txt.raw.json",
+      "bytes": 22719,
+      "sha256": "0dcb2de4ec71cfc9909b44b5f2dc6ce7c8b27ba5780d1b8a13d4d9985000f20d"
+    },
+    {
+      "path": "prior-q8-decisions.json",
+      "bytes": 2634,
+      "sha256": "0e204082283dabfd0260e7301029df5e29eeb502d1a730951eb54ab562c6a739"
+    },
+    {
+      "path": "publication-thermal/command.log",
+      "bytes": 214,
+      "sha256": "6f2cd234be1f2722f4fb1e8936d4cf80230d3ce87df0234dd6c76c87fe0e2b6c"
+    },
+    {
+      "path": "publication-thermal/plan.json",
+      "bytes": 945,
+      "sha256": "d820db1fc90f999ec567edba2e790381e8f8856fc1d72ea0587ab66c7d0857c0"
+    },
+    {
+      "path": "publication-thermal/result.json",
+      "bytes": 440,
+      "sha256": "6bfffef3d84219ec3c44de6a8cb13b20aa39cead046cefdb67137acdde61736d"
+    },
+    {
+      "path": "publication-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "9cf9556d30f3b12ad8e0e9766d935aad1d6b750c483fe174a98c12cbc35494cb"
+    },
+    {
+      "path": "publish.py",
+      "bytes": 11047,
+      "sha256": "02e4168fa981b2f372833d3ada5cdb5076a19c475ae8b1d64a46100013336e8a"
+    },
+    {
+      "path": "result.json",
+      "bytes": 17783,
+      "sha256": "57c208863c192ba4abb8a21dd6c827c1678bdcb2657e43adf07616d9233f9c70"
+    },
+    {
+      "path": "static-audit.json",
+      "bytes": 44541,
+      "sha256": "60734c770e587fb86c5e41224d58cbfec252fd55879248f2171fb136b290faf6"
+    },
+    {
+      "path": "static-corrected-thermal/command.log",
+      "bytes": 121,
+      "sha256": "0b28c42bc20ea8e7a98b060766dae461d7dca75f4af7a07cc4fbf16906bb36a3"
+    },
+    {
+      "path": "static-corrected-thermal/plan.json",
+      "bytes": 950,
+      "sha256": "b132266c2aa5e2326008a6c33e83f4f1677ffa5c8a4a14c218aec601fe453e6e"
+    },
+    {
+      "path": "static-corrected-thermal/result.json",
+      "bytes": 445,
+      "sha256": "e60cc60afa25b2d6ae386673a2e08fcc0d0e3f78f30a539c9e4bcbf5cb3dad24"
+    },
+    {
+      "path": "static-corrected-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "sha256": "1bd71bf15938565e605c072bfe5a8978d67a48adeff49a3255702a92f02923fb"
+    },
+    {
+      "path": "static-thermal/command.log",
+      "bytes": 364,
+      "sha256": "13b3c3a526204de2a11d8db50a0c831994e9eb93adefda030e84e2e46deceb2e"
+    },
+    {
+      "path": "static-thermal/plan.json",
+      "bytes": 950,
+      "sha256": "b132266c2aa5e2326008a6c33e83f4f1677ffa5c8a4a14c218aec601fe453e6e"
+    },
+    {
+      "path": "static-thermal/result.json",
+      "bytes": 445,
+      "sha256": "ea853a7cedc1322fad576206c182773a619b45a755d85dcbf6bc28299b00c9ab"
+    },
+    {
+      "path": "static-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "a8b181f7500d978800649653e39c312f84b7f305e146f80022d004b4be60fbbb"
+    },
+    {
+      "path": "thermal/command.log",
+      "bytes": 424,
+      "sha256": "1679c947d492c72773bbb81fe804c2d5e3cb0c1bf6f51a9323167b3c6e5b4e26"
+    },
+    {
+      "path": "thermal/plan.json",
+      "bytes": 945,
+      "sha256": "2ea205c5d70c7557fd68782fad4bb91ca56a6486ea54375b3a7ad4dafbaa698b"
+    },
+    {
+      "path": "thermal/result.json",
+      "bytes": 439,
+      "sha256": "c5d7ac06929c378dc1d768de2799c7b88fe4adec23993c6331c88b3e77a8483b"
+    },
+    {
+      "path": "thermal/temperatures.jsonl",
+      "bytes": 11556,
+      "sha256": "e6cc6c52e743859aeca0a5906e3d7efca910c2c75cbcb0243e036d4116ee3954"
+    }
+  ],
+  "generated_disassembly_preserved_in_raw_JSON": true,
+  "large_executable_images_reused_not_copied": true
+}

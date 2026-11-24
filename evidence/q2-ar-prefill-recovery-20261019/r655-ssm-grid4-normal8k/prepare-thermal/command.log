@@ -1,0 +1,1 @@
+{"prepared": true, "normal_comparison": true, "GPU_used": false, "predecessor": "lie-ssm-grid4-fixed-model256k-20261031-r653", "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

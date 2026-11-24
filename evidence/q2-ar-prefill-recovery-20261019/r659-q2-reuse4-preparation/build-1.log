@@ -1,0 +1,17 @@
+[1/17] Building HIP object CMakeFiles/q2_reuse4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-reuse4-probe.hip.o
+[2/17] Building HIP object CMakeFiles/lie-q2-reuse4-qualify.dir/q2-reuse4-gpu.cpp.o
+[3/17] Building C object CMakeFiles/lie-q2-reuse4-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[4/17] Building CXX object CMakeFiles/lie-q2-reuse4-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[5/17] Building C object CMakeFiles/q2-reuse4-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-map.c.o
+[6/17] Building C object CMakeFiles/q2-reuse4-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[7/17] Building CXX object CMakeFiles/q2-reuse4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[8/17] Building C object CMakeFiles/q2-reuse4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[9/17] Building C object CMakeFiles/q2-reuse4-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-reuse4-map.c.o
+[10/17] Building C object CMakeFiles/q2-reuse4-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[11/17] Building CXX object CMakeFiles/q2-reuse4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[12/17] Building C object CMakeFiles/q2-reuse4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[13/17] Linking HIP executable lie-q2-reuse4-qualify
+[14/17] Linking C executable q2-reuse4-map-normal
+[15/17] Linking CXX executable q2-reuse4-entry-normal
+[16/17] Linking C executable q2-reuse4-map-sanitized
+[17/17] Linking CXX executable q2-reuse4-entry-sanitized

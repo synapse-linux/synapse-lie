@@ -1,0 +1,1959 @@
+{
+  "schema": "lie.original-mini-build-quality.v1",
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 4277.194827,
+      "original_F32_seconds": 1954.37073,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 2194.495098,
+      "original_F32_seconds": 2130.753156,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "pypi-server",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 845.762461,
+      "original_F32_seconds": 1762.024521,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "reference_passed": false,
+      "original_F32_passed": true,
+      "reference_seconds": 359.39771,
+      "original_F32_seconds": 484.140961,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 276.072016,
+      "original_F32_seconds": 294.288969,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "fix-git",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 323.435446,
+      "original_F32_seconds": 286.370578,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "cobol-modernization",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 7409.135055,
+      "original_F32_seconds": 4864.720151,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "regex-log",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 729.789575,
+      "original_F32_seconds": 1374.592457,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "headless-terminal",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 3620.057114,
+      "original_F32_seconds": 9377.684135,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "mailman",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 4993.035493,
+      "original_F32_seconds": 9119.86921,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 641.13521,
+      "original_F32_seconds": 747.968221,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "sparql-university",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 1154.172654,
+      "original_F32_seconds": 1435.03379,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 9200.34527,
+      "original_F32_seconds": 5594.018054,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "configure-git-webserver",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 984.87968,
+      "original_F32_seconds": 806.55486,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "build-cython-ext",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 5897.725887,
+      "original_F32_seconds": 4510.555671,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "extract-elf",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 4903.675226,
+      "original_F32_seconds": 1726.456777,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 613.74541,
+      "original_F32_seconds": 716.271013,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "overfull-hbox",
+      "reference_passed": true,
+      "original_F32_passed": true,
+      "reference_seconds": 1076.629351,
+      "original_F32_seconds": 1228.113368,
+      "reference_exception": null,
+      "original_F32_exception": null
+    },
+    {
+      "task": "mteb-retrieve",
+      "reference_passed": true,
+      "original_F32_passed": false,
+      "reference_seconds": 3393.622197,
+      "original_F32_seconds": 1873.467848,
+      "reference_exception": null,
+      "original_F32_exception": null
+    }
+  ],
+  "totals": {
+    "reference": {
+      "completed": 19,
+      "reward_one": 18,
+      "exceptions": 0,
+      "exact_periodic_roundtrip_tasks": 1,
+      "counters": {
+        "scheduler": {
+          "completed": 477,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 1215253,
+          "reasoning_only_stops": 15,
+          "length_in_reasoning": 22,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 477,
+          "empty_open": 16,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 455,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 11,
+          "episodes": 20,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 20,
+          "answer_episodes": 0
+        }
+      }
+    },
+    "original_F32": {
+      "completed": 19,
+      "reward_one": 18,
+      "exceptions": 0,
+      "exact_periodic_roundtrip_tasks": 0,
+      "counters": {
+        "scheduler": {
+          "completed": 457,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 952887,
+          "reasoning_only_stops": 3,
+          "length_in_reasoning": 6,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 457,
+          "empty_open": 4,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 451,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 4,
+          "episodes": 4,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 3,
+          "answer_episodes": 1
+        }
+      }
+    }
+  },
+  "reference_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 4277.194827,
+      "command_seconds": 4282.3765113840345,
+      "PP_tps": 1332.485120739646,
+      "TG_tps": 40.27163578340081,
+      "counters": {
+        "scheduler": {
+          "completed": 26,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 148274,
+          "reasoning_only_stops": 6,
+          "length_in_reasoning": 4,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 26,
+          "empty_open": 6,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 22,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 7,
+          "episodes": 15,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 15,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "5dcbad0c3d8e3d38eabde9355201f0de1d0d1ac5209b0b87f2d6e845b307baa7",
+      "primary_trajectory_available": true,
+      "agent_turns": 22,
+      "exact_distinct_roundtrips": 17,
+      "strongest_exact_roundtrip_period": {
+        "period_turns": 1,
+        "start_agent_index": 1,
+        "end_agent_index_exclusive": 4,
+        "span_turns": 3,
+        "complete_cycles": 3,
+        "partial_final_cycle_turns": 0,
+        "pattern_sha256": "d9b97fc8b82adf9fae86939a3e89978bcd4b2ec09d15a5a0469c67d4cdf4ee05"
+      },
+      "traceback_text_markers": 2
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 2194.495098,
+      "command_seconds": 2199.6924408019986,
+      "PP_tps": 1385.233764116336,
+      "TG_tps": 41.29883610123122,
+      "counters": {
+        "scheduler": {
+          "completed": 27,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 27758,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 27,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 27,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "d0dad723cf0a960c584339004b2c21924f0637eeefb27ef0947a844ab74c077b",
+      "primary_trajectory_available": true,
+      "agent_turns": 27,
+      "exact_distinct_roundtrips": 27,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 845.762461,
+      "command_seconds": 851.3188081099652,
+      "PP_tps": 1318.6123709036078,
+      "TG_tps": 38.20755423370828,
+      "counters": {
+        "scheduler": {
+          "completed": 13,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 12298,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 13,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 13,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "67496d996a7808a2710df13fcb085571d42ccacb8d2af132a33cfead888fd5e5",
+      "primary_trajectory_available": true,
+      "agent_turns": 13,
+      "exact_distinct_roundtrips": 13,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": false,
+      "exception_type": null,
+      "task_seconds": 359.39771,
+      "command_seconds": 365.10102133918554,
+      "PP_tps": 1380.5799136506191,
+      "TG_tps": 40.986346955758485,
+      "counters": {
+        "scheduler": {
+          "completed": 5,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 7162,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 5,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 5,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "0965fc4edd217968883bb66d8d3ed5072df485120d36c9736b1c5b1e3a0fdd58",
+      "primary_trajectory_available": true,
+      "agent_turns": 5,
+      "exact_distinct_roundtrips": 5,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 276.072016,
+      "command_seconds": 281.07286809617653,
+      "PP_tps": 1361.0217027442745,
+      "TG_tps": 38.67989104235381,
+      "counters": {
+        "scheduler": {
+          "completed": 8,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 2283,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 8,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 8,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "599ea39ec3de9ddd1cb23a1d71a46aa7341afb14525bb4ef382962ead810ab47",
+      "primary_trajectory_available": true,
+      "agent_turns": 8,
+      "exact_distinct_roundtrips": 8,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 323.435446,
+      "command_seconds": 329.06692637503147,
+      "PP_tps": 1389.4096891404283,
+      "TG_tps": 42.18374994782956,
+      "counters": {
+        "scheduler": {
+          "completed": 11,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 2635,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 11,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 11,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "433f76846f0af58c823cf66e3671e371b15d32f42258eddb2745115828db1c18",
+      "primary_trajectory_available": true,
+      "agent_turns": 11,
+      "exact_distinct_roundtrips": 11,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 7409.135055,
+      "command_seconds": 7413.684396737022,
+      "PP_tps": 1357.50020851075,
+      "TG_tps": 40.61052040295711,
+      "counters": {
+        "scheduler": {
+          "completed": 46,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 196198,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 3,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 46,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 43,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "1f484547c95333b0ccbc8f1364df6bea07da3f5b666af65b4b50aaa12db65652",
+      "primary_trajectory_available": true,
+      "agent_turns": 43,
+      "exact_distinct_roundtrips": 43,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 729.789575,
+      "command_seconds": 735.1395667961333,
+      "PP_tps": 1361.4801787883707,
+      "TG_tps": 41.34560810638189,
+      "counters": {
+        "scheduler": {
+          "completed": 4,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 22211,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 4,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 4,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "36272b13771aa408aafafe2d64f1bfd0ab59ee374a4104b6f977851b6f10c74c",
+      "primary_trajectory_available": true,
+      "agent_turns": 4,
+      "exact_distinct_roundtrips": 4,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 3620.057114,
+      "command_seconds": 3625.5881497738883,
+      "PP_tps": 1353.5185988022977,
+      "TG_tps": 36.78449810545931,
+      "counters": {
+        "scheduler": {
+          "completed": 40,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 72290,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 40,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 40,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "976a80d4a87492b1808a814f81ece3599408f0668c4279fc4e3cd12c7bb18b1f",
+      "primary_trajectory_available": true,
+      "agent_turns": 40,
+      "exact_distinct_roundtrips": 40,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "mailman",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 4993.035493,
+      "command_seconds": 4997.986514804186,
+      "PP_tps": 1341.7773356814525,
+      "TG_tps": 39.12168435362617,
+      "counters": {
+        "scheduler": {
+          "completed": 64,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 137166,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 3,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 64,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 61,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 2,
+          "episodes": 3,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 3,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "89357e282965105cd70a529e3ac1919ab208fcc8c39308d1eeaf72db58f42a2f",
+      "primary_trajectory_available": true,
+      "agent_turns": 61,
+      "exact_distinct_roundtrips": 61,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 2
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 641.13521,
+      "command_seconds": 646.300599505892,
+      "PP_tps": 1334.569886603986,
+      "TG_tps": 39.14540537551592,
+      "counters": {
+        "scheduler": {
+          "completed": 13,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 3471,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 13,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 13,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "82ab2a7057b654fc9861b72dcb8b79e9df424ab61024a1ede638d7ce9991ca69",
+      "primary_trajectory_available": true,
+      "agent_turns": 13,
+      "exact_distinct_roundtrips": 13,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1154.172654,
+      "command_seconds": 1159.2917628542054,
+      "PP_tps": 1318.7556483155986,
+      "TG_tps": 41.03703215217955,
+      "counters": {
+        "scheduler": {
+          "completed": 14,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 31475,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 14,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 14,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "df3036a12f6cc125eeaecd6bd5c452c4540cfd471d61a16d5c4092d691699319",
+      "primary_trajectory_available": true,
+      "agent_turns": 14,
+      "exact_distinct_roundtrips": 14,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 9200.34527,
+      "command_seconds": 9206.08122074278,
+      "PP_tps": 1359.6965422128605,
+      "TG_tps": 39.640793036213125,
+      "counters": {
+        "scheduler": {
+          "completed": 47,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 226820,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 9,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 47,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 38,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 1,
+          "episodes": 1,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 1,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "ece922b244f26a194d07ed74e3cb5087621cb7f6634efba7ac4c21fb480edf61",
+      "primary_trajectory_available": true,
+      "agent_turns": 38,
+      "exact_distinct_roundtrips": 38,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 3
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 984.87968,
+      "command_seconds": 990.2928954579402,
+      "PP_tps": 1312.4819086241944,
+      "TG_tps": 37.3708875682143,
+      "counters": {
+        "scheduler": {
+          "completed": 15,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 17356,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 15,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 15,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "2d6c2ee3a806a9f69ff18357c2f4964b8e94cfb4b69bb05ebf0d9e131ca57b2b",
+      "primary_trajectory_available": true,
+      "agent_turns": 15,
+      "exact_distinct_roundtrips": 15,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 5897.725887,
+      "command_seconds": 5902.854605443077,
+      "PP_tps": 1341.095260823402,
+      "TG_tps": 38.79788977872524,
+      "counters": {
+        "scheduler": {
+          "completed": 58,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 79051,
+          "reasoning_only_stops": 2,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 58,
+          "empty_open": 3,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 58,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 1,
+          "episodes": 1,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 1,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "55d32be4324f3fe6d5bc0d6a52d4072b38fc82d70f0fd7ef76e92a3572d8b374",
+      "primary_trajectory_available": true,
+      "agent_turns": 58,
+      "exact_distinct_roundtrips": 56,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 5
+    },
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 4903.675226,
+      "command_seconds": 4908.9482840809505,
+      "PP_tps": 1342.2034882664157,
+      "TG_tps": 38.12439034800954,
+      "counters": {
+        "scheduler": {
+          "completed": 31,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 152103,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 3,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 31,
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 28,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "58cca7215c688b493df981fb5e701f2011cf2902619ac97449b2353217cdd94c",
+      "primary_trajectory_available": true,
+      "agent_turns": 28,
+      "exact_distinct_roundtrips": 28,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 2
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 613.74541,
+      "command_seconds": 619.1474080949556,
+      "PP_tps": 1337.449175376456,
+      "TG_tps": 42.619671924995224,
+      "counters": {
+        "scheduler": {
+          "completed": 9,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 9168,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 9,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 9,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "059ddaad039284c0e700d1d3f21628077674654a62a8016808e2b80bc682db53",
+      "primary_trajectory_available": true,
+      "agent_turns": 9,
+      "exact_distinct_roundtrips": 9,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1076.629351,
+      "command_seconds": 1081.318324976135,
+      "PP_tps": 1349.3487225185806,
+      "TG_tps": 37.9924387403457,
+      "counters": {
+        "scheduler": {
+          "completed": 15,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 19653,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 15,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 15,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "224ea406b2627b5b97b70bfe7d8a0965cb81e0a07e2f9c3038dea8a7a4f1cbda",
+      "primary_trajectory_available": true,
+      "agent_turns": 15,
+      "exact_distinct_roundtrips": 15,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 3393.622197,
+      "command_seconds": 3398.6492566019297,
+      "PP_tps": 1364.692370889925,
+      "TG_tps": 37.81726676273871,
+      "counters": {
+        "scheduler": {
+          "completed": 31,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 47881,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 31,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 31,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "4de732c430803d0ede3fef0a1a789e446472df9fe45adda19127daa8512244d0",
+      "primary_trajectory_available": true,
+      "agent_turns": 31,
+      "exact_distinct_roundtrips": 31,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 6
+    }
+  ],
+  "current_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1954.37073,
+      "command_seconds": 1958.9654014541302,
+      "PP_tps": 1284.862476305547,
+      "TG_tps": 36.93880862980304,
+      "counters": {
+        "scheduler": {
+          "completed": 12,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 54888,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 1,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 12,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 11,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 2,
+          "episodes": 2,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 2,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "41b77179d000a261a7d179887e1fa91952f2d16853bdf1f90f5ec61a3ee8bedd",
+      "primary_trajectory_available": true,
+      "agent_turns": 11,
+      "exact_distinct_roundtrips": 11,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 2130.753156,
+      "command_seconds": 2136.1993282588664,
+      "PP_tps": 1283.3899727579676,
+      "TG_tps": 41.52250388905346,
+      "counters": {
+        "scheduler": {
+          "completed": 24,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 26805,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 24,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 24,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "8668c7a8ff5856464df427c476a7c4bf35b53bb000785cb5ce090cb78c6d4e9a",
+      "primary_trajectory_available": true,
+      "agent_turns": 24,
+      "exact_distinct_roundtrips": 24,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1762.024521,
+      "command_seconds": 1767.3634111790452,
+      "PP_tps": 1275.7640353024585,
+      "TG_tps": 38.5874660895727,
+      "counters": {
+        "scheduler": {
+          "completed": 16,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 19659,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 16,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 16,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "6ec9857f5a73c67796410fc9dbe91f43f4880bf6d81f58ff7795e32cc5a5caa4",
+      "primary_trajectory_available": true,
+      "agent_turns": 16,
+      "exact_distinct_roundtrips": 16,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 484.140961,
+      "command_seconds": 489.1502105901018,
+      "PP_tps": 1216.8717051068854,
+      "TG_tps": 40.92169090920065,
+      "counters": {
+        "scheduler": {
+          "completed": 10,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 7313,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 10,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 10,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "6ba095c5864c21f2783464f188cb205d2dfc85f07f51237e51b9be3dc7fb6783",
+      "primary_trajectory_available": true,
+      "agent_turns": 10,
+      "exact_distinct_roundtrips": 10,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 294.288969,
+      "command_seconds": 300.0744055749383,
+      "PP_tps": 1220.4696297402427,
+      "TG_tps": 38.360207694043005,
+      "counters": {
+        "scheduler": {
+          "completed": 7,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 3384,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 7,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 7,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "6574dbedf2cbecea7ceadc4fe86ddd069324496797336087b7597752ccfab1ea",
+      "primary_trajectory_available": true,
+      "agent_turns": 7,
+      "exact_distinct_roundtrips": 7,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 286.370578,
+      "command_seconds": 292.06341289402917,
+      "PP_tps": 1296.6147446792147,
+      "TG_tps": 39.94027546189477,
+      "counters": {
+        "scheduler": {
+          "completed": 9,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 2607,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 9,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 9,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "2b8d53b4646c7a471346d7fca2e6d10a881a4fbd4b09e88e7a500476036f5c9c",
+      "primary_trajectory_available": true,
+      "agent_turns": 9,
+      "exact_distinct_roundtrips": 9,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 4864.720151,
+      "command_seconds": 4870.091698889155,
+      "PP_tps": 1280.9841405125853,
+      "TG_tps": 40.34027367761081,
+      "counters": {
+        "scheduler": {
+          "completed": 36,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 127682,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 2,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 36,
+          "empty_open": 2,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 34,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "249715ae5793024972d4b2e65576d88586e7e38c2f1d03478d7c722d1b0e2b7c",
+      "primary_trajectory_available": true,
+      "agent_turns": 34,
+      "exact_distinct_roundtrips": 33,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1374.592457,
+      "command_seconds": 1379.2756263939664,
+      "PP_tps": 1286.2320414956564,
+      "TG_tps": 39.767477392216485,
+      "counters": {
+        "scheduler": {
+          "completed": 7,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 37597,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 7,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 7,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "81903769ebe289975f8ff72ba647b2730e66d401626eec2eeefd71519a39ad0d",
+      "primary_trajectory_available": true,
+      "agent_turns": 7,
+      "exact_distinct_roundtrips": 7,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 9377.684135,
+      "command_seconds": 9382.580665407004,
+      "PP_tps": 1258.8086413587587,
+      "TG_tps": 37.279677405983975,
+      "counters": {
+        "scheduler": {
+          "completed": 86,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 118504,
+          "reasoning_only_stops": 2,
+          "length_in_reasoning": 1,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 86,
+          "empty_open": 2,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 85,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 2,
+          "episodes": 2,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 1,
+          "answer_episodes": 1
+        }
+      },
+      "native_receipt_sha256": "180cadba76fe0ba90d223f63e3b29521b982c1d2f65072a585ca905abd95259e",
+      "primary_trajectory_available": true,
+      "agent_turns": 85,
+      "exact_distinct_roundtrips": 84,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 13
+    },
+    {
+      "task": "mailman",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 9119.86921,
+      "command_seconds": 9124.900527166203,
+      "PP_tps": 1252.6853100576882,
+      "TG_tps": 35.63532897731261,
+      "counters": {
+        "scheduler": {
+          "completed": 63,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 209797,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 63,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 63,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "1023e80ea8a2a4cdb87ba1f35d9faff9569f9ef6649e497ac2d5c284ecf71415",
+      "primary_trajectory_available": true,
+      "agent_turns": 63,
+      "exact_distinct_roundtrips": 63,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 3
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 747.968221,
+      "command_seconds": 753.3417346780188,
+      "PP_tps": 1179.9051912572006,
+      "TG_tps": 38.58147772358204,
+      "counters": {
+        "scheduler": {
+          "completed": 16,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 4865,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 16,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 16,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "7cff3029b85db1f82c44057d8428d4f9c7034ce283838d70fa44d43ab98dadaa",
+      "primary_trajectory_available": true,
+      "agent_turns": 16,
+      "exact_distinct_roundtrips": 16,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1435.03379,
+      "command_seconds": 1440.8366783340462,
+      "PP_tps": 1290.375290811775,
+      "TG_tps": 39.85946874857882,
+      "counters": {
+        "scheduler": {
+          "completed": 10,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 39899,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 10,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 10,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "d63b2527b9cca8532946af98db850bee93ee86631f710f90f83d52603c1644cb",
+      "primary_trajectory_available": true,
+      "agent_turns": 10,
+      "exact_distinct_roundtrips": 10,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 5594.018054,
+      "command_seconds": 5599.238599803997,
+      "PP_tps": 1255.4964264951964,
+      "TG_tps": 38.75950823949255,
+      "counters": {
+        "scheduler": {
+          "completed": 30,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 140330,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 2,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 30,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 28,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "a9c4ca5f85a9352ada4bed71fe8b56bc6dc18f9dd9f13a27ee110417a8153b81",
+      "primary_trajectory_available": true,
+      "agent_turns": 28,
+      "exact_distinct_roundtrips": 28,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 4
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 806.55486,
+      "command_seconds": 812.2451672339812,
+      "PP_tps": 1221.149252501923,
+      "TG_tps": 37.53649937219831,
+      "counters": {
+        "scheduler": {
+          "completed": 13,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 11362,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 13,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 13,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "9f025b959c3b8b05046ab4271521d30fc623b0f0ae82d61d79c7965004e08e4f",
+      "primary_trajectory_available": true,
+      "agent_turns": 13,
+      "exact_distinct_roundtrips": 13,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 4510.555671,
+      "command_seconds": 4515.622843035031,
+      "PP_tps": 1255.235323608925,
+      "TG_tps": 39.256212662720415,
+      "counters": {
+        "scheduler": {
+          "completed": 57,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 53384,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 57,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 57,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "5f9c2e9367bfbe99d336ccb5dea29ee693d9a40f78f439e08c65fde2033b1d84",
+      "primary_trajectory_available": true,
+      "agent_turns": 57,
+      "exact_distinct_roundtrips": 57,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 2
+    },
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1726.456777,
+      "command_seconds": 1731.952860570047,
+      "PP_tps": 1256.2870836080276,
+      "TG_tps": 38.69918508924969,
+      "counters": {
+        "scheduler": {
+          "completed": 23,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 37548,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 23,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 23,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "ba41e89d6e56bf4ed4b47eec85d2036d339975b2ecc74f2a2dc0426006d88d93",
+      "primary_trajectory_available": true,
+      "agent_turns": 23,
+      "exact_distinct_roundtrips": 23,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 716.271013,
+      "command_seconds": 721.1429238230921,
+      "PP_tps": 1249.3441522907021,
+      "TG_tps": 42.29884784360117,
+      "counters": {
+        "scheduler": {
+          "completed": 9,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 16729,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 9,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 9,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "57aab36b528dbc2c2a4280709680ef9250b91cf02bad5f353d764a71b3f8c668",
+      "primary_trajectory_available": true,
+      "agent_turns": 9,
+      "exact_distinct_roundtrips": 9,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 0
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": true,
+      "exception_type": null,
+      "task_seconds": 1228.113368,
+      "command_seconds": 1233.8590964910109,
+      "PP_tps": 1269.5253955242804,
+      "TG_tps": 37.86026708293322,
+      "counters": {
+        "scheduler": {
+          "completed": 13,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 26401,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 13,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 13,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "03e0d2a7f4bae3c747909053927c5320c075742121ab7cb2ea0112622be2cf5d",
+      "primary_trajectory_available": true,
+      "agent_turns": 13,
+      "exact_distinct_roundtrips": 13,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 1
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": false,
+      "exception_type": null,
+      "task_seconds": 1873.467848,
+      "command_seconds": 1878.2613399911206,
+      "PP_tps": 1292.1157670709717,
+      "TG_tps": 38.57067326287405,
+      "counters": {
+        "scheduler": {
+          "completed": 16,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 14133,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0,
+          "forced_reasoning_tokens": 0
+        },
+        "completions": {
+          "retired_jobs": 16,
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0,
+          "stop_token_known": 16,
+          "stop_token_unknown": 0,
+          "whitespace_only": 0
+        },
+        "token_loops": {
+          "detected_jobs": 0,
+          "episodes": 0,
+          "stopped_jobs": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        }
+      },
+      "native_receipt_sha256": "56d58281afd7413f28a8f484b4ac70c3956f0536e0826ffdcc6c74764f15f2a8",
+      "primary_trajectory_available": true,
+      "agent_turns": 16,
+      "exact_distinct_roundtrips": 16,
+      "strongest_exact_roundtrip_period": null,
+      "traceback_text_markers": 4
+    }
+  ],
+  "source_receipts": {
+    "reference": {
+      "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+      "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa",
+      "release_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+      "server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04"
+    },
+    "current": {
+      "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+      "strong_sha256": "060d2238c52fb8fe6301d42bc0191da080aeeb66111b382a5acdf39d97d09fd3",
+      "release_sha256": "3016d272de3cd05be3fd1128dc3916eeef8e4f79eb6677bdc733c3001eaf3a0b",
+      "server_sha256": "b6ffc38b0b84c50a16718b9e6fe21f667e300abb128164f7ccc03bf6802d4f41"
+    }
+  },
+  "method_source_sha256": {
+    "mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6"
+  },
+  "reporter_source_sha256": "704d988af460753bece0a28a092d3c99e4804d73657bc2c4e6b3afd18ec5dc3b",
+  "fixed_PP2048_performance_comparison": false,
+  "statistical_or_causal_quality_gain_proven": false,
+  "raw_private_text_exported": false,
+  "raw_token_ID_values_exported": false,
+  "raw_job_ID_values_exported": false,
+  "native_verdict_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

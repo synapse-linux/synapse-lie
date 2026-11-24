@@ -1,0 +1,12 @@
+{
+  "schema": "lie.raw-command-output-publication.v1",
+  "raw_output_preserved": true,
+  "original_sha256": "91779531d7a332a461ecf9f1d86a19399710a73ce245baf4635dc50ebe97812d",
+  "published_json_sha256": "a953552ec2f1dd8242457113284853704be3f869cc1bcffd080fe45d5caaf4b5",
+  "original_bytes_reconstruct_exactly": true,
+  "initial_git_diff_check_exit_code": 2,
+  "reason": "Unmodified readelf Magic line has trailing spaces; publish reversible JSON without editing original command output.",
+  "actual_audit_or_commands_rerun": false,
+  "GPU_used": false,
+  "future_grant": false
+}

@@ -1,0 +1,713 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "sent_source_sha256": "0fce56baf074527925ed02ce9076c7e568d0ab8820fc1612b58ed9bfafb320ac",
+  "sent_public_probe_source": "import ast,collections,datetime,hashlib,json,re\nfrom pathlib import Path\nbase=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r893')\nraw=(base/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\njob=p['evaluation']['jobs'][8];assert job['task']=='mailman'\npaths=list((base/'q2/benchmark/jobs'/job['job_name']).glob('*__*/trial.log'));assert len(paths)==1\npath=paths[0];assert path.is_file()and not path.is_symlink()and path.stat().st_size<32*1024**2\nraw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f3737c94cb13f85c1af0029dae16ae428cff78ec741ea2f9f5268095b52c554'\nlog=raw.decode(errors='replace');matches=re.findall(r'Unwound messages\\. Remaining messages: ([0-9]{1,12}), Free tokens: approximately (-?[0-9]{1,12})',log)\ncounts=collections.Counter((int(messages),int(free))for messages,free in matches);assert len(matches)==100\npublic={}\nfor name,wanted in {'llms/lite_llm.py':{'__init__','_lookup_model_name','_handle_litellm_error','_build_base_kwargs'},'agents/terminus_2/terminus_2.py':{'_unwind_messages_to_free_tokens','_check_proactive_summarization','_count_total_tokens'}}.items():\n q=Path(p['harbor_original_source_root'])/name;assert q.is_file()and not q.is_symlink()and q.stat().st_size<512*1024\n data=q.read_bytes();assert hashlib.sha256(data).hexdigest()==p['harbor_original_sources'][name]\n text=data.decode();lines=text.splitlines();methods=[]\n for node in ast.walk(ast.parse(text)):\n  if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))and node.name in wanted:\n   assert node.end_lineno-node.lineno<220\n   methods.append(dict(name=node.name,first_line=node.lineno,last_line=node.end_lineno,public_source=[dict(line=i+1,text=lines[i])for i in range(node.lineno-1,node.end_lineno)]))\n assert {m['name']for m in methods}==wanted\n public[name]=dict(sha256=hashlib.sha256(data).hexdigest(),methods=methods)\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256=hashlib.sha256((base/'plan.json').read_bytes()).hexdigest(),\n native_log_sha256=hashlib.sha256(raw).hexdigest(),unwind_entries=len(matches),distinct_estimates=[dict(remaining_messages=k[0],estimated_free_tokens=k[1],count=v)for k,v in sorted(counts.items())],\n proactive_markers=log.count('Proactively summarizing. Free tokens: approximately'),public_sources=public,\n new_model_request=False,new_GPU_work=False,harness_modified=False,server_modified=False,raw_private_text_exported=False,primary_repetition_cause_established=False,future_grant=False)))\n",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T11:00:39.448202+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "native_log_sha256": "5f3737c94cb13f85c1af0029dae16ae428cff78ec741ea2f9f5268095b52c554",
+    "unwind_entries": 100,
+    "distinct_estimates": [
+      {
+        "remaining_messages": 918,
+        "estimated_free_tokens": 32556,
+        "count": 100
+      }
+    ],
+    "proactive_markers": 0,
+    "public_sources": {
+      "llms/lite_llm.py": {
+        "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "methods": [
+          {
+            "name": "__init__",
+            "first_line": 62,
+            "last_line": 130,
+            "public_source": [
+              {
+                "line": 62,
+                "text": "    def __init__("
+              },
+              {
+                "line": 63,
+                "text": "        self,"
+              },
+              {
+                "line": 64,
+                "text": "        model_name: str,"
+              },
+              {
+                "line": 65,
+                "text": "        temperature: float | None = None,"
+              },
+              {
+                "line": 66,
+                "text": "        api_base: str | None = None,"
+              },
+              {
+                "line": 67,
+                "text": "        session_id: str | None = None,"
+              },
+              {
+                "line": 68,
+                "text": "        collect_rollout_details: bool = False,"
+              },
+              {
+                "line": 69,
+                "text": "        max_thinking_tokens: int | None = None,"
+              },
+              {
+                "line": 70,
+                "text": "        reasoning_effort: str | None = None,"
+              },
+              {
+                "line": 71,
+                "text": "        model_info: dict[str, Any] | None = None,"
+              },
+              {
+                "line": 72,
+                "text": "        use_responses_api: bool = False,"
+              },
+              {
+                "line": 73,
+                "text": "        **kwargs,"
+              },
+              {
+                "line": 74,
+                "text": "    ):"
+              },
+              {
+                "line": 75,
+                "text": "        super().__init__()"
+              },
+              {
+                "line": 76,
+                "text": "        self._model_name = model_name"
+              },
+              {
+                "line": 77,
+                "text": "        self._llm_kwargs = kwargs"
+              },
+              {
+                "line": 78,
+                "text": "        self._temperature = temperature"
+              },
+              {
+                "line": 79,
+                "text": "        self._model_info = model_info"
+              },
+              {
+                "line": 80,
+                "text": "        self._logger = logger.getChild(__name__)"
+              },
+              {
+                "line": 81,
+                "text": ""
+              },
+              {
+                "line": 82,
+                "text": "        hosted_vllm_validation: tuple[str, dict[str, Any]] | None = None"
+              },
+              {
+                "line": 83,
+                "text": "        if \"hosted_vllm\" in model_name.lower():"
+              },
+              {
+                "line": 84,
+                "text": "            hosted_vllm_validation = validate_hosted_vllm_model_config("
+              },
+              {
+                "line": 85,
+                "text": "                model_name, self._model_info"
+              },
+              {
+                "line": 86,
+                "text": "            )"
+              },
+              {
+                "line": 87,
+                "text": ""
+              },
+              {
+                "line": 88,
+                "text": "        ("
+              },
+              {
+                "line": 89,
+                "text": "            self._provider_prefix,"
+              },
+              {
+                "line": 90,
+                "text": "            self._canonical_model_name,"
+              },
+              {
+                "line": 91,
+                "text": "        ) = split_provider_model_name(model_name)"
+              },
+              {
+                "line": 92,
+                "text": ""
+              },
+              {
+                "line": 93,
+                "text": "        if hosted_vllm_validation is not None:"
+              },
+              {
+                "line": 94,
+                "text": "            self._provider_prefix = \"hosted_vllm\""
+              },
+              {
+                "line": 95,
+                "text": "            self._canonical_model_name, self._model_info = hosted_vllm_validation"
+              },
+              {
+                "line": 96,
+                "text": ""
+              },
+              {
+                "line": 97,
+                "text": "        # Only use canonical model name for hosted_vllm; other providers like"
+              },
+              {
+                "line": 98,
+                "text": "        # openrouter need the full prefixed name for LiteLLM lookups"
+              },
+              {
+                "line": 99,
+                "text": "        self._litellm_model_name = ("
+              },
+              {
+                "line": 100,
+                "text": "            self._canonical_model_name"
+              },
+              {
+                "line": 101,
+                "text": "            if self._provider_prefix == \"hosted_vllm\""
+              },
+              {
+                "line": 102,
+                "text": "            else model_name"
+              },
+              {
+                "line": 103,
+                "text": "        )"
+              },
+              {
+                "line": 104,
+                "text": ""
+              },
+              {
+                "line": 105,
+                "text": "        # Register custom model if model_info is provided"
+              },
+              {
+                "line": 106,
+                "text": "        if self._model_info is not None:"
+              },
+              {
+                "line": 107,
+                "text": "            try:"
+              },
+              {
+                "line": 108,
+                "text": "                litellm.register_model({self._litellm_model_name: self._model_info})"
+              },
+              {
+                "line": 109,
+                "text": "                self._logger.debug("
+              },
+              {
+                "line": 110,
+                "text": "                    f\"Registered custom model '{model_name}' with info: {self._model_info}\""
+              },
+              {
+                "line": 111,
+                "text": "                )"
+              },
+              {
+                "line": 112,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 113,
+                "text": "                self._logger.warning("
+              },
+              {
+                "line": 114,
+                "text": "                    f\"Failed to register custom model '{model_name}': {e}\""
+              },
+              {
+                "line": 115,
+                "text": "                )"
+              },
+              {
+                "line": 116,
+                "text": ""
+              },
+              {
+                "line": 117,
+                "text": "        self._supported_params = get_supported_openai_params(self._litellm_model_name)"
+              },
+              {
+                "line": 118,
+                "text": "        self._api_base = api_base"
+              },
+              {
+                "line": 119,
+                "text": "        self._session_id = session_id"
+              },
+              {
+                "line": 120,
+                "text": "        self._collect_rollout_details = collect_rollout_details"
+              },
+              {
+                "line": 121,
+                "text": "        self._max_thinking_tokens = max_thinking_tokens"
+              },
+              {
+                "line": 122,
+                "text": "        self._reasoning_effort = reasoning_effort"
+              },
+              {
+                "line": 123,
+                "text": ""
+              },
+              {
+                "line": 124,
+                "text": "        if self._supported_params is not None:"
+              },
+              {
+                "line": 125,
+                "text": "            self._supports_response_format = \"response_format\" in self._supported_params"
+              },
+              {
+                "line": 126,
+                "text": "        else:"
+              },
+              {
+                "line": 127,
+                "text": "            self._supports_response_format = False"
+              },
+              {
+                "line": 128,
+                "text": ""
+              },
+              {
+                "line": 129,
+                "text": "        self._use_responses_api = use_responses_api"
+              },
+              {
+                "line": 130,
+                "text": "        self._structured_response_prompt_template = STRUCTURED_RESPONSE_PROMPT_TEMPLATE"
+              }
+            ]
+          },
+          {
+            "name": "_lookup_model_name",
+            "first_line": 133,
+            "last_line": 139,
+            "public_source": [
+              {
+                "line": 133,
+                "text": "    def _lookup_model_name(self) -> str:"
+              },
+              {
+                "line": 134,
+                "text": "        \"\"\"Get the model name to use for lookups in LiteLLM's model database."
+              },
+              {
+                "line": 135,
+                "text": ""
+              },
+              {
+                "line": 136,
+                "text": "        Returns the canonical model name (without provider prefix) if available,"
+              },
+              {
+                "line": 137,
+                "text": "        otherwise falls back to the original model name."
+              },
+              {
+                "line": 138,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 139,
+                "text": "        return self._litellm_model_name or self._model_name"
+              }
+            ]
+          },
+          {
+            "name": "_handle_litellm_error",
+            "first_line": 629,
+            "last_line": 641,
+            "public_source": [
+              {
+                "line": 629,
+                "text": "    def _handle_litellm_error(self, e: Exception) -> NoReturn:"
+              },
+              {
+                "line": 630,
+                "text": "        \"\"\"Translate litellm exceptions into harbor exceptions."
+              },
+              {
+                "line": 631,
+                "text": ""
+              },
+              {
+                "line": 632,
+                "text": "        Always re-raises; never returns normally."
+              },
+              {
+                "line": 633,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 634,
+                "text": "        if isinstance(e, LiteLLMContextWindowExceededError):"
+              },
+              {
+                "line": 635,
+                "text": "            raise ContextLengthExceededError"
+              },
+              {
+                "line": 636,
+                "text": "        if isinstance(e, LiteLLMAuthenticationError):"
+              },
+              {
+                "line": 637,
+                "text": "            raise e"
+              },
+              {
+                "line": 638,
+                "text": "        if isinstance(e, LiteLLMBadRequestError):"
+              },
+              {
+                "line": 639,
+                "text": "            if self._is_context_length_error(e):"
+              },
+              {
+                "line": 640,
+                "text": "                raise ContextLengthExceededError from e"
+              },
+              {
+                "line": 641,
+                "text": "        raise e"
+              }
+            ]
+          },
+          {
+            "name": "_build_base_kwargs",
+            "first_line": 643,
+            "last_line": 654,
+            "public_source": [
+              {
+                "line": 643,
+                "text": "    def _build_base_kwargs(self, logging_path: Path | None = None) -> dict[str, Any]:"
+              },
+              {
+                "line": 644,
+                "text": "        \"\"\"Build the base kwargs shared by both completion and responses API calls.\"\"\""
+              },
+              {
+                "line": 645,
+                "text": "        logger_fn = ("
+              },
+              {
+                "line": 646,
+                "text": "            self._init_logger_fn(logging_path) if logging_path is not None else None"
+              },
+              {
+                "line": 647,
+                "text": "        )"
+              },
+              {
+                "line": 648,
+                "text": "        return {"
+              },
+              {
+                "line": 649,
+                "text": "            **self._llm_kwargs,"
+              },
+              {
+                "line": 650,
+                "text": "            \"model\": self._model_name,"
+              },
+              {
+                "line": 651,
+                "text": "            \"drop_params\": True,"
+              },
+              {
+                "line": 652,
+                "text": "            \"logger_fn\": logger_fn,"
+              },
+              {
+                "line": 653,
+                "text": "            \"api_base\": self._api_base,"
+              },
+              {
+                "line": 654,
+                "text": "        }"
+              }
+            ]
+          }
+        ]
+      },
+      "agents/terminus_2/terminus_2.py": {
+        "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "methods": [
+          {
+            "name": "_count_total_tokens",
+            "first_line": 525,
+            "last_line": 529,
+            "public_source": [
+              {
+                "line": 525,
+                "text": "    def _count_total_tokens(self, chat: Chat) -> int:"
+              },
+              {
+                "line": 526,
+                "text": "        \"\"\"Count total tokens across all messages in the chat.\"\"\""
+              },
+              {
+                "line": 527,
+                "text": "        from litellm.utils import token_counter"
+              },
+              {
+                "line": 528,
+                "text": ""
+              },
+              {
+                "line": 529,
+                "text": "        return token_counter(model=self._model_name, messages=chat.messages)"
+              }
+            ]
+          },
+          {
+            "name": "_unwind_messages_to_free_tokens",
+            "first_line": 569,
+            "last_line": 593,
+            "public_source": [
+              {
+                "line": 569,
+                "text": "    def _unwind_messages_to_free_tokens("
+              },
+              {
+                "line": 570,
+                "text": "        self, chat: Chat, target_free_tokens: int = 4000"
+              },
+              {
+                "line": 571,
+                "text": "    ) -> None:"
+              },
+              {
+                "line": 572,
+                "text": "        \"\"\"Remove recent messages until we have enough free tokens.\"\"\""
+              },
+              {
+                "line": 573,
+                "text": "        context_limit = self._llm.get_model_context_limit()"
+              },
+              {
+                "line": 574,
+                "text": ""
+              },
+              {
+                "line": 575,
+                "text": "        while len(chat.messages) > 1:  # Keep at least the first message"
+              },
+              {
+                "line": 576,
+                "text": "            current_tokens = self._count_total_tokens(chat)"
+              },
+              {
+                "line": 577,
+                "text": "            free_tokens = context_limit - current_tokens"
+              },
+              {
+                "line": 578,
+                "text": ""
+              },
+              {
+                "line": 579,
+                "text": "            if free_tokens >= target_free_tokens:"
+              },
+              {
+                "line": 580,
+                "text": "                break"
+              },
+              {
+                "line": 581,
+                "text": ""
+              },
+              {
+                "line": 582,
+                "text": "            # Remove the most recent pair of messages (user + assistant)"
+              },
+              {
+                "line": 583,
+                "text": "            if len(chat.messages) >= 2:"
+              },
+              {
+                "line": 584,
+                "text": "                chat._messages = chat.messages[:-2]"
+              },
+              {
+                "line": 585,
+                "text": "            else:"
+              },
+              {
+                "line": 586,
+                "text": "                break"
+              },
+              {
+                "line": 587,
+                "text": ""
+              },
+              {
+                "line": 588,
+                "text": "        chat.reset_response_chain()"
+              },
+              {
+                "line": 589,
+                "text": "        free_tokens = context_limit - self._count_total_tokens(chat)"
+              },
+              {
+                "line": 590,
+                "text": "        self.logger.debug("
+              },
+              {
+                "line": 591,
+                "text": "            f\"Unwound messages. Remaining messages: {len(chat.messages)}, \""
+              },
+              {
+                "line": 592,
+                "text": "            f\"Free tokens: approximately {free_tokens}\""
+              },
+              {
+                "line": 593,
+                "text": "        )"
+              }
+            ]
+          },
+          {
+            "name": "_check_proactive_summarization",
+            "first_line": 957,
+            "last_line": 981,
+            "public_source": [
+              {
+                "line": 957,
+                "text": "    async def _check_proactive_summarization("
+              },
+              {
+                "line": 958,
+                "text": "        self, chat: Chat, original_instruction: str, session: TmuxSession"
+              },
+              {
+                "line": 959,
+                "text": "    ) -> tuple[str, list[SubagentTrajectoryRef] | None] | None:"
+              },
+              {
+                "line": 960,
+                "text": "        \"\"\"Check if we should proactively summarize due to token usage."
+              },
+              {
+                "line": 961,
+                "text": ""
+              },
+              {
+                "line": 962,
+                "text": "        Returns:"
+              },
+              {
+                "line": 963,
+                "text": "            tuple: (summary_prompt, subagent_trajectory_ref) if summarization occurred, None otherwise"
+              },
+              {
+                "line": 964,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 965,
+                "text": "        context_limit = self._llm.get_model_context_limit()"
+              },
+              {
+                "line": 966,
+                "text": "        current_tokens = self._count_total_tokens(chat)"
+              },
+              {
+                "line": 967,
+                "text": "        free_tokens = context_limit - current_tokens"
+              },
+              {
+                "line": 968,
+                "text": ""
+              },
+              {
+                "line": 969,
+                "text": "        if free_tokens < self._proactive_summarization_threshold:"
+              },
+              {
+                "line": 970,
+                "text": "            self.logger.debug("
+              },
+              {
+                "line": 971,
+                "text": "                f\"Proactively summarizing. Free tokens: approximately {free_tokens}\""
+              },
+              {
+                "line": 972,
+                "text": "            )"
+              },
+              {
+                "line": 973,
+                "text": "            try:"
+              },
+              {
+                "line": 974,
+                "text": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+              },
+              {
+                "line": 975,
+                "text": "                    chat, original_instruction, session"
+              },
+              {
+                "line": 976,
+                "text": "                )"
+              },
+              {
+                "line": 977,
+                "text": "                return (summary_prompt, subagent_trajectory_refs)"
+              },
+              {
+                "line": 978,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 979,
+                "text": "                self.logger.error(f\"Error in proactively summarizing: {e}\")"
+              },
+              {
+                "line": 980,
+                "text": ""
+              },
+              {
+                "line": 981,
+                "text": "        return None"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "server_modified": false,
+    "raw_private_text_exported": false,
+    "primary_repetition_cause_established": false,
+    "future_grant": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo; ggml Q8_0/Q8_1 scalar dot contract",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "57981ac49",
+  "adaptation": "First-party two-wave original-product transport along K. Native ten ordered FMA updates and32lane butterfly retained; no partial sum reassociation, altered encoding or requantization. Parent copyright/license preserved.",
+  "candidate_file": "kernels/hip/qwen_flash/vector.hip",
+  "candidate_function": "mul_mat_vec_q8_k_cooperative",
+  "actual_runtime_caller": "Shared executor LinearAttention/Attention stacked-input Dense calls through C17 ordinary-session eligibility and lie_hip_qwen_q8_vector_k_cooperative; native prefill/MTP/batch/other-shape fallback.",
+  "compiled_gate": "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1 only on configured gfx1151; diagnostic gate retained separately",
+  "default_enabled": true,
+  "model_selector": true,
+  "qualification": "docs/development/validation/qwen-q8-k-cooperative-2026-10-21.json",
+  "normal_original_device_functions_identical": 95,
+  "normal_original_host_function_bodies_identical": 124,
+  "phase": "ordinary AR singleton decode K2560/M16384-or13312",
+  "latency_delta_percent": {
+    "16384": -1.9544874281314795,
+    "13312": -2.194143633066492
+  },
+  "source_recipe_files": [
+    "adapters/gufo-state/qwen-q8-k-cooperative-candidate-edits.json",
+    "adapters/gufo-state/qwen-q8-k-cooperative-base-signature-edits.json",
+    "adapters/gufo-state/qwen-q8-k-cooperative-native-signature-edits.json"
+  ],
+  "actual_model_qualification": "docs/development/validation/qwen-q8-k-model-2026-10-21.json",
+  "normal_default_enabled": true,
+  "AR_gain_percent_by_context": {
+    "2048": 0.7471239129879015,
+    "4096": 0.7787748012539675,
+    "6144": 0.7599413404217437,
+    "8192": 0.7578776683778932
+  },
+  "selection_status": "Automatic normal gfx1151 singleton ordinary-AR default; selected launch and MTP exclusion verified. R166 slow timing observations retained and investigated with R167 paired delivery.",
+  "normal_default_qualification": "docs/development/validation/qwen-q8-k-product-2026-10-21.json"
+}

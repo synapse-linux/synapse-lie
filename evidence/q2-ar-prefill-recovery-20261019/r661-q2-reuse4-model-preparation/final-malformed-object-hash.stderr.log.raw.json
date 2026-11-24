@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-malformed-object-hash.stderr.log",
+  "sha256": "926cb2f313e3bd98876c0b493e0f0522868fb2059437972cd66c819796e1bea3",
+  "utf8": "CMake Error at cmake/qwen-q2-reuse4-model.cmake:29 (message):\n  Q2 reuse-aware comparison requires a pinned numerical object SHA256\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/object-check.cmake:4 (lie_qwen_q2_reuse4_model_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

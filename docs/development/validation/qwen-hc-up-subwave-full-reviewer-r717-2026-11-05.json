@@ -1,0 +1,83 @@
+{
+  "schema": "lie.hc-up-subwave-reviewer-CPU-checks.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "complete_reviewer_entrypoint_tests": 7,
+  "retained_reader_tests_reexecuted": 15,
+  "full_synthetic_archive_records": 263,
+  "graph_nodes": 34,
+  "graph_arguments": 238,
+  "graph_edges": 31,
+  "synthetic_FP64_rows_by_destination": [
+    99840,
+    1480,
+    215040
+  ],
+  "complete_module_bytes_used_as_CPU_fixture": true,
+  "actual_loaded_GPU_module_claim": false,
+  "tests": {
+    "full_entrypoint": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/qualification/test_hc_up_subwave_review.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 67.625
+      },
+      "elapsed_s": 6.516045754004153
+    },
+    "reader": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/qualification/test_hc_up_subwave_arrays.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 64.375
+      },
+      "elapsed_s": 3.275794164990657
+    }
+  },
+  "existing_SDK": {
+    "Python": "3.14.9 (main, Nov  2 2026, 11:50:11) [GCC 16.2.1 20260810]",
+    "Python_executable": "/usr/bin/python3",
+    "numpy_version": "2.4.6",
+    "numpy_source": "/home/paperboy/.cache/uv/archive-v0/9ux4cI6xDXwZMFfh/numpy/__init__.py",
+    "numpy_init_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+    "numpy_extension": "/home/paperboy/.cache/uv/archive-v0/9ux4cI6xDXwZMFfh/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+    "numpy_extension_sha256": "75eb7a6fdffcad459e89100b5102342ec49b33717cb0f593f1b7146b90ad18d6",
+    "already_present_package_cache": true,
+    "dependency_installation": false,
+    "GPU_used": false
+  },
+  "source_sha256": {
+    "tools/qualification/test_hc_up_subwave_review.py": "093fb886cf8fe6f42c74465f8523a33dcf4ed056e928f3426afd6b731cb5363f",
+    "tools/qualification/test_hc_up_subwave_arrays.py": "59012b26340f74559ab292d5f0753bff9d23a2f81438d23128922d54c0df2f52",
+    "tools/qualification/review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "tools/qualification/hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5"
+  },
+  "earlier_missing_numpy_import_preserved": true,
+  "dependency_installation": false,
+  "pending": [
+    "Frozen fixture/reviewer CLI and owned lifecycle method qualification",
+    "Actual GPU numerical/changed-input graph/whole-image/operator timing",
+    "Model integration and canonical PP/TG only after supported GPU evidence"
+  ],
+  "future_grant": false
+}

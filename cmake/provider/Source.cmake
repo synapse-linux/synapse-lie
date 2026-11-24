@@ -102,6 +102,60 @@ endfunction()
 # Every replacement must occur its declared exact count (default one);
 # no fuzzy patching is permitted.
 function(lie_variant_files state_access kvc out_files out_changed)
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-q8-fixed6144-model.cmake")
+  lie_qwen_q2_optimized_selection("${state_access}" fixed6144_optimized)
+  lie_qwen_q8_fixed6144_model_check("${fixed6144_optimized}" "${LIE_HIP_ARCHITECTURE}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-attention-wave-model.cmake")
+  lie_qwen_q2_optimized_selection("${state_access}" attention_wave_optimized)
+  lie_qwen_f32_prefill_selection("${state_access}" attention_wave_precise)
+  lie_qwen_attention_wave_model_check("${attention_wave_optimized}"
+    "${LIE_HIP_ARCHITECTURE}" "${attention_wave_precise}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-attention-tagged-model.cmake")
+  lie_qwen_attention_tagged_model_check("${attention_wave_optimized}"
+    "${LIE_HIP_ARCHITECTURE}" "${attention_wave_precise}")
+  lie_qwen_attention_tagged_default(attention_tagged_default
+    "${attention_wave_optimized}" "${LIE_HIP_ARCHITECTURE}" "${attention_wave_precise}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-q2-reuse4-model.cmake")
+  lie_qwen_q2_reuse4_model_check("${attention_wave_optimized}" "${LIE_HIP_ARCHITECTURE}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-iq2-header-reuse-model.cmake")
+  lie_qwen_iq2_header_reuse_model_check("${attention_wave_optimized}" "${LIE_HIP_ARCHITECTURE}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-iq2-weight-delivery.cmake")
+  lie_qwen_q2_optimized_selection("${state_access}" iq2_weight_optimized)
+  lie_qwen_iq2_weight_global32_check("${iq2_weight_optimized}" "${LIE_HIP_ARCHITECTURE}")
+  if(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" q2_code_optimized)
+    if(NOT q2_code_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OR
+        LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC OR
+        LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+      message(FATAL_ERROR "Q2 code-address model comparison requires isolated optimized gfx1151")
+    endif()
+  endif()
+  if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" attention_fixed_optimized)
+    if(NOT attention_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC OR
+        LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+        LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+      message(FATAL_ERROR "Attention fixed-entry comparison requires isolated optimized gfx1151")
+    endif()
+  endif()
+  if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" hc_fixed_optimized)
+    if(NOT hc_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+        LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+      message(FATAL_ERROR "HC fixed-entry comparison requires isolated optimized gfx1151")
+    endif()
+  endif()
+  if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" context_optimized)
+    if(NOT context_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC OR LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC OR
+        LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC OR LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC)
+      message(FATAL_ERROR "IQ2 feature-context comparison requires normal optimized gfx1151 and one context selector")
+    endif()
+  endif()
   # Optional provenance checkpoint for a retained source capsule. Production
   # callers omit it and always compose the complete current variant.
   set(checkpoint_manifest "")
@@ -288,6 +342,120 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-ar-q8-register-rows-candidate-edits.json)
       list(APPEND manifests qwen-prefill-output-tile-candidate-edits.json)
       list(APPEND manifests qwen-q8-planar-vocabulary-candidate-edits.json)
+      list(APPEND manifests qwen-hc-next-inject-candidate-edits.json)
+      # Last: carry final session semantics into the qualified HC epilogue.
+      list(APPEND manifests qwen-hc-down-chain-owned-edits.json)
+      # One shared enqueue recipe. Normal gfx1151 selects the qualified fixed
+      # entry; private comparison builds retain their process-static switch.
+      # Unsupported targets compile the unchanged native fallback branch.
+      list(APPEND manifests qwen-hc-down-fixed-surface-candidate-edits.json)
+      # Actual stacked-input session semantics; numerical candidate remains
+      # separately compiled and opt-in until original-model qualification.
+      list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)
+      list(APPEND manifests qwen-q8-cu-mode-owned-edits.json)
+      if(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+        list(APPEND manifests qwen-q8-k-cooperative-native-signature-edits.json)
+      else()
+        list(APPEND manifests qwen-q8-k-cooperative-base-signature-edits.json)
+      endif()
+      # Shared adjacent deferred consumer, enabled only on its qualified target.
+      list(APPEND manifests qwen-hc-moe-next-candidate-edits.json)
+      list(APPEND manifests qwen-hc-mix-parallel-candidate-edits.json)
+      list(APPEND manifests qwen-hc-q8-norm-view-candidate-edits.json)
+      # One normal/diagnostic source owner; the qualified runtime target and
+      # shared C17 phase/context/binding gates choose the R352/R357 producer.
+      list(APPEND manifests qwen-hc-q8-register-even-candidate-edits.json)
+      # R325/R331/R332 exact register-even delivery. One shared source owner;
+      # runtime target definitions and C17 phase/context/shape guards select it.
+      list(APPEND manifests qwen-hc-moe-register-even-candidate-edits.json)
+      if(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC)
+        list(APPEND manifests qwen-hc-down-half-only-candidate-edits.json)
+      endif()
+      if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+        message(FATAL_ERROR "Select only one diagnostic indexer instance")
+      endif()
+      # R403 qualifies carry for ordinary PP2048 at physical8K..256K.
+      # One shared caller serves normal delivery and the private comparisons;
+      # target definitions and the C17 selector retain unsupported fallbacks.
+      list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
+      if(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
+        if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
+            LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
+            LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+          message(FATAL_ERROR "Word mark comparison requires the selected four-query caller")
+        endif()
+        list(APPEND manifests qwen-indexer-word-candidate-edits.json)
+      endif()
+      # One shared normal/diagnostic enqueue and immutable session gate.
+      # Target definitions admit the R481-qualified ordinary2048-row caller;
+      # unsupported devices retain the unchanged native preprocessor branch.
+      list(APPEND manifests qwen-attention-fixed-surface-candidate-edits.json)
+      # R323 accepts BN128 for ordinary PP2048 through256K. Both front ends
+      # share this owner; the runtime target definition keeps other GPUs native.
+      list(APPEND manifests qwen-iq2-direct-commit-candidate-edits.json)
+      if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC)
+        list(APPEND manifests qwen-iq2-narrow-commit-candidate-edits.json)
+      endif()
+      if(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC)
+        if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC)
+          message(FATAL_ERROR "Select only one private IQ2 BN64 producer")
+        endif()
+        list(APPEND manifests qwen-iq2-paired-wave-candidate-edits.json)
+      endif()
+      if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC AND
+          (LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC OR LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC))
+        message(FATAL_ERROR "Select only one private IQ2 feature producer")
+      endif()
+      if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC OR
+          (NOT LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC AND NOT LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC))
+        set(feature_tile_rows 128)
+        if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+          if(NOT DEFINED LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS)
+            set(LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS 128)
+          endif()
+          if(NOT LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS MATCHES "^(64|128)$")
+            message(FATAL_ERROR "IQ2 feature-wide comparison requires token width 64 or 128")
+          endif()
+          set(feature_tile_rows "${LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS}")
+        endif()
+        list(APPEND manifests qwen-iq2-feature-wide-candidate-edits.json)
+        if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
+          list(APPEND manifests qwen-iq2-feature-context-candidate-edits.json)
+        endif()
+      endif()
+      if(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-q2-reuse4-model-entry-edits.json)
+      endif()
+      if(LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-iq2-header-reuse-model-entry-edits.json)
+      endif()
+      if(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC)
+        if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+            LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OR LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
+          message(FATAL_ERROR "Q2 code-address model comparison requires isolated optimized gfx1151")
+        endif()
+        list(APPEND manifests qwen-q2-code-address-model-entry-edits.json)
+      endif()
+      if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-attention-wave-model-entry-edits.json)
+      endif()
+      if(attention_tagged_default OR LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-attention-tagged-model-entry-edits.json)
+      endif()
+      # One common model/borrow lifetime and both HC consumers. Definitions on
+      # the owning target keep unqualified builds preprocessor-native.
+      list(APPEND manifests qwen-hc-up-panel-model-candidate-edits.json)
+      if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC AND LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
+        message(FATAL_ERROR "Q2 model diagnostics must select one numerical axis")
+      endif()
+      if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OR LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
+        # Reuse the final existing immutable prefill scope; never re-add
+        # historical Moe/MoeExperts Boolean parameters over current signatures.
+        list(APPEND manifests qwen-q2-model-entry-candidate-edits.json)
+      endif()
+    endif()
+    if(LIE_QWEN_Q8_FIXED6144_MODEL_SCREEN)
+      list(APPEND manifests qwen-q8-fixed6144-model-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
@@ -296,6 +464,77 @@ function(lie_variant_files state_access kvc out_files out_changed)
           "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}")
       endif()
       file(READ "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}" edits)
+      if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
+          NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+        # Replay introduces indexer_ready; the base attention signature lacks
+        # that parameter. Keep the same indexer recipe with its exact base
+        # declaration and call arity. Replacement counts remain mandatory.
+        string(REPLACE "bool project_output = true, bool indexer_ready = false,"
+          "bool project_output = true," edits "${edits}")
+        string(REPLACE "sparse, error_msg, false, false, true, false,"
+          "sparse, error_msg, false, false, true," edits "${edits}")
+      endif()
+      if(edit_manifest STREQUAL "qwen-iq2-direct-commit-candidate-edits.json" AND
+          NOT LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE)
+        # The borrowed prefill scope is shared by every MoeExperts signature.
+        # Only exact-down introduces down_ready; grouped-gate introduces the
+        # preceding gated_ready. Do not require either MTP feature for prefill.
+        if(LIE_QWEN_MTP_GROUPED_GATE_CANDIDATE)
+          set(scope_call "  return MoeExperts(l, x, out, n_tokens, error_msg, false,\n                    iq2_scope);")
+          set(scope_old "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool gated_ready) const {")
+          set(scope_new "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool gated_ready,\n                          const lie_qwen_iq2_prefill_scope* iq2_scope) const {")
+          set(scope_decl_old "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool gated_ready = false) const;")
+          set(scope_decl_new "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool gated_ready = false,\n                  const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;")
+        else()
+          set(scope_call "  return MoeExperts(l, x, out, n_tokens, error_msg,\n                    iq2_scope);")
+          set(scope_old "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg) const {")
+          set(scope_new "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg,\n                          const lie_qwen_iq2_prefill_scope* iq2_scope) const {")
+          set(scope_decl_old "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg) const;")
+          set(scope_decl_new "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;")
+        endif()
+        foreach(coordinate IN ITEMS "5|new|scope_call" "6|old|scope_old"
+            "6|new|scope_new" "7|old|scope_decl_old" "7|new|scope_decl_new")
+          string(REPLACE "|" ";" fields "${coordinate}")
+          list(GET fields 0 index)
+          list(GET fields 1 member)
+          list(GET fields 2 value)
+          lie_json_quote(quoted "${${value}}")
+          string(JSON edits SET "${edits}" edits ${index} ${member} "${quoted}")
+        endforeach()
+      endif()
+      if(edit_manifest STREQUAL "qwen-iq2-feature-wide-candidate-edits.json" AND
+          feature_tile_rows STREQUAL "64")
+        string(REPLACE "lie_qwen_iq2_feature_wide_select(&feature_choice,128)"
+          "lie_qwen_iq2_feature_wide_select(&feature_choice,64)" edits "${edits}")
+        string(REPLACE "lie_hip_qwen_iq2_feature_wide128"
+          "lie_hip_qwen_iq2_feature_wide64" edits "${edits}")
+      endif()
+      if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
+          NOT LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
+        # One borrowed-span/phase/failure recipe serves both exact instances.
+        # Only the selected C17 policy, HIP entry and private switch differ.
+        string(REPLACE "IndexerPairEnabled" "IndexerFloatCarryEnabled" edits "${edits}")
+        string(REPLACE "LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC"
+          "LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC" edits "${edits}")
+        string(REPLACE "LIE_QWEN_INDEXER_PAIR_ENABLED"
+          "LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED" edits "${edits}")
+        string(REPLACE "LIE_DIAG_INDEXER_QUERY_PAIR"
+          "LIE_DIAG_INDEXER_FLOAT_CARRY" edits "${edits}")
+        string(REPLACE "lie_qwen_indexer_pair_select"
+          "lie_qwen_indexer_float_carry_select" edits "${edits}")
+        string(REPLACE "lie_hip_qwen_indexer_pair"
+          "lie_hip_qwen_indexer_float_carry" edits "${edits}")
+        string(REPLACE "indexer pair binding refused"
+          "indexer float-carry binding refused" edits "${edits}")
+      endif()
+      if(edit_manifest STREQUAL "qwen-q2-model-entry-candidate-edits.json" AND
+          LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
+        string(REPLACE "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC"
+          "LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC" edits "${edits}")
+        string(REPLACE "LIE_DIAG_Q2_LIVE_ACT"
+          "LIE_DIAG_Q2_FIXED_SURFACE" edits "${edits}")
+        string(REPLACE "live_act" "fixed_surface" edits "${edits}")
+      endif()
       string(JSON edit_pin GET "${edits}" source_pin)
       if(NOT edit_pin STREQUAL LIE_GUFO_PIN)
         message(FATAL_ERROR "State edit pin mismatch")

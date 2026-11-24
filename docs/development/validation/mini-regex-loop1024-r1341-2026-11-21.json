@@ -1,0 +1,287 @@
+{
+  "scope": "halo-q2-mini-regex-loop1024-20261121-r1341",
+  "source_commit": "2361ca19e3224434b3e73d5dccd3a0047e5a9c57",
+  "server_sha256": "14a8c20c525dea573b89a4989625d7ef5137ce6084f227f392a1b15aafbe8bc6",
+  "profile": {
+    "backend": "ROCm 10",
+    "thinking": "medium",
+    "embedded_mtp": true,
+    "max_loop_period": 1024,
+    "answer_reserve": 480,
+    "reasoning_budget": null
+  },
+  "native": {
+    "label": "halo-q2-mini-regex-loop1024-20261121-r1341",
+    "task": "regex-log",
+    "native_receipts": 1,
+    "plan_sha256": "864eaad14617d64af5b459f766f6645d3a4dcd7afd1fe003b219dd638db1a88b",
+    "strong_sha256": "c2e53ddaf296ff02ec6e65446188169cc60debca71394b44ec7d59772f537780",
+    "release_sha256": "42a1ca627b5b62733c0f90d106d16b182b963ecc251d724e4de36f7ee95ee0f6",
+    "inventory_verified": 352,
+    "receipt_sha256": "ab1852fabd75d636c500072bba1f3a5833400cf3b2926c7d1131e9dc36cab74c",
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "wall_seconds": 1559.343967,
+    "checks": [
+      "passed"
+    ],
+    "recorded_agent_turns": 5,
+    "scheduler_deltas": {
+      "generated_tokens": 58722,
+      "reasoning_tokens": 55015,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0,
+      "forced_reasoning_tokens": 0
+    },
+    "natural_empty_ends": {
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0
+    },
+    "token_loop_deltas": {
+      "episodes": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0,
+      "stopped_jobs": 0
+    },
+    "saved_witnesses": 5,
+    "longest_witness": {
+      "job_id": 6,
+      "output_tokens": 35236,
+      "reasoning_tokens": 33966,
+      "finish": 1,
+      "reasoning_token_limit": 259461,
+      "forced_reasoning_tokens": 0,
+      "physical_ids_complete": true,
+      "retired": true
+    }
+  },
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "physical_and_trajectory_matches": 5,
+  "original_parser_warning_turns": [
+    1,
+    2,
+    3
+  ],
+  "parser_warning_details": {
+    "1": [
+      "- Extra text detected before JSON object",
+      "- Command 2 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line."
+    ],
+    "2": [
+      "- Extra text detected before JSON object"
+    ],
+    "3": [
+      "- Extra text detected before JSON object"
+    ]
+  },
+  "native_rejected_turns": [],
+  "forced_reasoning_turns": [],
+  "unaligned_physical_requests": [],
+  "missing_witness_ids": [],
+  "canonical_task_phases": {
+    "prefill": {
+      "calls": 9,
+      "tokens": 12448,
+      "duration_ns": 10423533737,
+      "failed_calls": 0,
+      "tokens_per_second": 1194.2207234206796
+    },
+    "decode": {
+      "calls": 19438,
+      "tokens": 58722,
+      "duration_ns": 1428812686615,
+      "failed_calls": 0,
+      "tokens_per_second": 41.09845926628653
+    }
+  },
+  "first_user_to_first_agent_seconds": 509.071432,
+  "first_reply": {
+    "turn": 1,
+    "job_id": 5,
+    "output_tokens": 20371,
+    "reasoning_tokens": 19667,
+    "core_decode_ns": 498787771708,
+    "native_parser_error": null,
+    "terminal_calls": 4
+  },
+  "other_run_wall_seconds": {
+    "previous_budget": 412.146702,
+    "repeat": 401.39902,
+    "matched_unlimited": 991.696437,
+    "published_gufo": 1003.946
+  },
+  "other_first_completion_tokens": {
+    "previous_budget": 9271,
+    "repeat": 8717,
+    "matched_unlimited": 27272,
+    "published_gufo": 4824
+  },
+  "gufo_public_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+  "historical_comparisons_are_descriptive": true,
+  "closure": {
+    "strong_sha256": "c2e53ddaf296ff02ec6e65446188169cc60debca71394b44ec7d59772f537780",
+    "release_sha256": "42a1ca627b5b62733c0f90d106d16b182b963ecc251d724e4de36f7ee95ee0f6",
+    "artifact_hashes": 352,
+    "initial_external_exit": 1,
+    "verified_external": true,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "rechecks": [
+      {
+        "exit": 1,
+        "at": "2026-11-21T19:28:26.571105+00:00"
+      },
+      {
+        "exit": 0,
+        "at": "2026-11-21T19:29:12.186130+00:00"
+      }
+    ],
+    "released_at": "2026-11-21T19:28:05.455081+00:00"
+  },
+  "first_turn_shell": {
+    "script_writes": [
+      {
+        "valid_python_syntax": true,
+        "defines_octet": true,
+        "uses_undefined_oclet": true,
+        "command_sha256": "a4822925892d6bd133252d528be55f4f68aeb607bf88ac03a8a63d7672d7ef4f"
+      },
+      {
+        "valid_python_syntax": true,
+        "defines_octet": true,
+        "uses_undefined_oclet": true,
+        "command_sha256": "e98100c9f756c16e9244b6009c818427b20b2209aee6217de1fa2f89b57dfeb5"
+      }
+    ],
+    "requested_interrupts": 2,
+    "observed_interrupt_echoes": 2
+  },
+  "second_turn_feedback": {
+    "job": 6,
+    "request_sha256": "b8aa7ef681a181b7cebe090a8dc591fae141bbe60936018f039da55cc2961c60",
+    "prompt_sha256": "16e79c71fa724af5eb2e86ff2a4e4fc3b67ba68193e596594e9359ed5c84695d",
+    "same_as_native_terminal": true,
+    "feedback_bytes": 1110,
+    "final_user_turn_in_physical_prompt": true,
+    "includes_misspelling": true,
+    "interrupt_echoes": 2
+  },
+  "recovered_solution": {
+    "native_trajectory_sha256": "35ffe682bb9bfff86047abe09e4e1a942eae7b681b8f39aa96c33d60bc6b8b2d",
+    "printed_in_turn": 4,
+    "calendar": {
+      "pattern_sha256": "0d4040d3415c744ce4f5ba6048d341ba757cb531d829368d5b85971236ae81c9",
+      "original_log_lines": 25,
+      "original_matches": 9,
+      "matches_original_expectation": true,
+      "total_calendar_cases": 396,
+      "valid_dates_matched": 366,
+      "valid_dates": 366,
+      "invalid_dates": 30,
+      "false_negative_dates": [],
+      "false_positive_dates": []
+    },
+    "ascii_input_groups": {
+      "ipv4_octets": {
+        "inputs": 2408,
+        "mismatches": 0
+      },
+      "address_boundary": {
+        "inputs": 25,
+        "mismatches": 0
+      },
+      "date_boundary": {
+        "inputs": 25,
+        "mismatches": 0
+      },
+      "last_valid_date": {
+        "inputs": 15,
+        "mismatches": 0
+      },
+      "line_isolation": {
+        "inputs": 25,
+        "mismatches": 0
+      }
+    }
+  },
+  "native_turns": [
+    {
+      "turn": 1,
+      "job_id": 5,
+      "output_tokens": 20371,
+      "reasoning_tokens": 19667,
+      "core_decode_ns": 498787771708,
+      "native_parser_error": null,
+      "terminal_calls": 4
+    },
+    {
+      "turn": 2,
+      "job_id": 6,
+      "output_tokens": 35236,
+      "reasoning_tokens": 33966,
+      "core_decode_ns": 854548376210,
+      "native_parser_error": null,
+      "terminal_calls": 2
+    },
+    {
+      "turn": 3,
+      "job_id": 7,
+      "output_tokens": 1501,
+      "reasoning_tokens": 238,
+      "core_decode_ns": 33083223968,
+      "native_parser_error": null,
+      "terminal_calls": 2
+    },
+    {
+      "turn": 4,
+      "job_id": 8,
+      "output_tokens": 1187,
+      "reasoning_tokens": 914,
+      "core_decode_ns": 31809150212,
+      "native_parser_error": null,
+      "terminal_calls": 2
+    },
+    {
+      "turn": 5,
+      "job_id": 9,
+      "output_tokens": 427,
+      "reasoning_tokens": 230,
+      "core_decode_ns": 10584164517,
+      "native_parser_error": null,
+      "terminal_calls": 0
+    }
+  ],
+  "historical_calendar_controls": {
+    "lie_8192_r1317_invalid_dates_accepted": [
+      "2024-04-31",
+      "2024-06-31",
+      "2024-09-31",
+      "2024-11-31"
+    ],
+    "gufo_invalid_dates_accepted": [],
+    "gufo_valid_dates_missed": []
+  },
+  "ipv4_repair": [
+    {
+      "turn": 2,
+      "third_ipv4_separator_contains_literal_space": true,
+      "native_self_test_ok": 7,
+      "native_self_test_fail": 4
+    },
+    {
+      "turn": 3,
+      "third_ipv4_separator_contains_literal_space": false,
+      "native_self_test_ok": 16,
+      "native_self_test_fail": 0
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "synapse-lie.prefill-scope-protocol-freeze.v1",
+  "plan_sha256": "224e29bcfec4f34c95c978a6ad80fc1fa31c922177f723e201f80fca82617511",
+  "label": "lie-q2-prefill-scope-protocol-20261023-r265",
+  "plan": {
+    "MTP_optimization_paused": true,
+    "authorization": "Existing user authorization for completing Qwen optimizations, extending attribution through256K and bounded GPU qualification on free.157. Standing five-FD/GLM-off waivers apply; leases=[],owner-waived-five-fds,no lock ownership/release claim. Fresh exact registry/boot/KFD/modelstat/memory/CPU100C/profiler/ROCtx guards before stage; own bounded process groups, collection/hash/independent review/strong closure/release/two external scans. No model inference,remote build/install/tuning/modelhash/conversion/eviction/foreigncleanup/futuregrant.",
+    "binary_sha256": "caf1e224d77c0c3fc700fb6f8e4cc7fcdcb572e99dad9ffaea69811be7b58270",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "build_record_sha256": "8b796c5e2a62f48f707a0e3f49f18cf82557931812d943b78a023cfba1a1ddbc",
+    "case_seconds": {
+      "protocol": 60
+    },
+    "cases": [
+      "protocol"
+    ],
+    "cpu_limit_mc": 100000,
+    "fixed_environment": {
+      "LIE_QWEN_AR_Q8_REGISTER_ROWS": "0",
+      "LIE_QWEN_AR_Q8_ROW_WAVES": "0",
+      "LIE_QWEN_AR_Q8_SHARED_INPUT": "0",
+      "LIE_QWEN_MTP_EXACT_DOWN": "1",
+      "LIE_QWEN_MTP_GROUPED_GATE": "1",
+      "LIE_QWEN_MTP_HC_DOWN8": "1",
+      "LIE_QWEN_MTP_HC_PAIR": "1",
+      "LIE_QWEN_MTP_ROUTER_ROWS": "1",
+      "LIE_QWEN_MTP_SHARED_ROWS": "1",
+      "LIE_QWEN_MTP_TOPK_ROWS": "1",
+      "LIE_QWEN_PLE_CACHE64K": "0",
+      "LIE_QWEN_PREFILL_OUTPUT_TILE128": "0",
+      "LIE_QWEN_PREFILL_Q2_STAGE4": "0",
+      "LIE_QWEN_PREFILL_SSM_SCHEDULE": "0",
+      "LIE_QWEN_PREFILL_SSM_TILE128": "0"
+    },
+    "future_grant": false,
+    "installed_files": [
+      {
+        "path": "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0",
+        "sha256": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+      },
+      {
+        "path": "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1",
+        "sha256": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+      }
+    ],
+    "label": "lie-q2-prefill-scope-protocol-20261023-r265",
+    "launcher_sha256": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_inputs": {
+      "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/core-case.py",
+      "review.py": "evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/review.py",
+      "scope-fixture": "evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture"
+    },
+    "min_memory_available_kib": 4194304,
+    "model_assets": {
+      "qwen": {
+        "exists": true,
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "stat": {
+          "bytes": 147207127040,
+          "ctime_ns": 1790245042601989314,
+          "device": 52,
+          "inode": 3116203,
+          "mtime_ns": 1789830972390000000
+        }
+      }
+    },
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "no_cache_eviction": true,
+    "no_foreign_cleanup": true,
+    "no_install": true,
+    "no_model_hash": true,
+    "no_model_inference": true,
+    "no_model_mutation": true,
+    "no_remote_build": true,
+    "no_tuning": true,
+    "per_command_seconds": 60,
+    "performance_assessed": false,
+    "ports": [],
+    "previous_registry_event": {
+      "at": "2026-10-23T06:42:27.549601+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-iq2-context-commit-model256k-20261023-r262",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-context-commit-model256k-20261023-r262/release.json",
+      "receipt_sha256": "67b1a16c385991bc2060cdeeaad60dec05be69bddc9e05d4eca19e59ed519a25",
+      "strong_closure_sha256": "21dc09a06858a4cfc525d988f856cfd338ae469bfda5c438198806b6450e9560"
+    },
+    "previous_registry_sha256": "d0867bdb70dd651160efcd346e0196db7b19e88aff29cd3d56e3787211a9625b",
+    "production_default_changed": false,
+    "profiler_path": "/opt/rocm/bin/rocprofv3",
+    "profiler_sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+    "qualification": {
+      "CPU": "36reviewer negative controls; inherited live ownership/KFD/thermal/retirement logic must match R262; actual frozen-stage roundtrip and refusal checks before remote stage.",
+      "remaining": "Actual installed ROCtx Pause/Resume behavior is unqualified before this run; missing/extra/wrong-marker/copy/correlation/array output must fail, never pass as empty data. Separate model attribution needs a fresh frozen plan after complete closure.",
+      "scope": "Only one tiny synthetic C17/HIP observer protocol fixture. Four artificial frontier labels2/4/64/256K are not model contexts. Eight full257-element integer arrays including real tail are retained and independently recomputed. Three marker-scoped kernel/copy regions only; unselected4Kand every post-prefill outside kernel must be absent from trace. No throughput or original-weight inference."
+    },
+    "quality_assessed": false,
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "reviewer_fixture_sha256": "f42537327bb5397ee4b6ed5598b54b573e3aa7066e591c112fa6d2ff7affb2db",
+    "runner_CPU_fixture_source_sha256": "210d3edd900f51c9e33ac30b2043ca013f8722ad835f257d58269a7bb9aa1f6b",
+    "runner_source_sha256": "74eec81871a66f61baa464ab42a7e4251b23d16e10a53862f7696e09f1f0ea88",
+    "runtime_min_memory_available_kib": 1048576,
+    "schema": "synapse-lie.prefill-scope-protocol.v1",
+    "scope_source_sha256": {
+      "tools/qualification/prefill-boundary-probe.c": "c640b069ac8288c5a0debc131a7cba7e46a4a910351953edbd2c0cf8b9c1aeb4",
+      "tools/qualification/prefill-boundary-probe.h": "1eeeb74d7a26a7bd16f782bc7d84ebc3f9a616bb4dbbc3c27a0a983b64cd792d",
+      "tools/qualification/prefill-scope-fixture.c": "6a75c1e5ec31e97bc1625adafdd5379f8cc2d35eb547a85c41cd750d45e0f8c0",
+      "tools/qualification/prefill-scope-gpu.h": "8b7ca08f15d3e74605ff007f603ae6b1c268f41cd1e4086b558bccecc42ef7e2",
+      "tools/qualification/prefill-scope-gpu.hip.cpp": "12e6dbcf5ed33da60ea62465ab9c63edcb63828a235a4185cf0d0b53769b4134"
+    },
+    "source_commit": "c4aa740603a15776096a1cef204dd36c5e524840",
+    "staged_sha256": {
+      "core-case.py": "156031dba90da7c1525b33e00fae18f5d2660950b4cab0f1447df4b31c738603",
+      "review.py": "c22f486ab701f998abac14abdc9d49e4f892a70c4ddf606b72c5397e45e2fc37",
+      "scope-fixture": "caf1e224d77c0c3fc700fb6f8e4cc7fcdcb572e99dad9ffaea69811be7b58270"
+    },
+    "synthetic_hip_module_sha256": "eabe06fef748834f5da981a01ed14b468358e1148612d5ca0b89ac416b4f7b91",
+    "whole_seconds": 600
+  },
+  "runner_CPU_fixture": {
+    "passed": true,
+    "GPU_used": false,
+    "actual_frozen_plan_sha256": "224e29bcfec4f34c95c978a6ad80fc1fa31c922177f723e201f80fca82617511",
+    "actual_stage_roundtrip_and_executable_preflight": true,
+    "unchanged_R262_protected_function_AST": [
+      "receive_plan",
+      "kfd",
+      "proc_group",
+      "proc_start",
+      "group_members",
+      "retire_group",
+      "thermal",
+      "precheck",
+      "event",
+      "observe",
+      "owned_kfd_snapshot",
+      "run_command"
+    ],
+    "negative_controls": [
+      "schema",
+      "label",
+      "label",
+      "whole_seconds",
+      "whole_seconds",
+      "per_command_seconds",
+      "per_command_seconds",
+      "future_grant",
+      "leases",
+      "lease_policy",
+      "cases",
+      "cpu_limit_mc",
+      "cpu_limit_mc",
+      "case_seconds",
+      "bad-stage-unexpected",
+      "bad-stage-../escape",
+      "bad-stage-scope-fixture"
+    ],
+    "actual_runner_sha256": "74eec81871a66f61baa464ab42a7e4251b23d16e10a53862f7696e09f1f0ea88"
+  },
+  "GPU_started": false,
+  "model_inference": false,
+  "performance_assessed": false
+}

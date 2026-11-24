@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "commands": [
+    {
+      "mode": "normal",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-Itools/qualification",
+        "src/models/qwen_vector.c",
+        "tools/qualification/test-q8-subwave-pairs-graph.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-subwave-graph-host-r738/normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "mode": "normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-subwave-graph-host-r738/normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "mode": "sanitized",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "src/models/qwen_vector.c",
+        "tools/qualification/test-q8-subwave-pairs-graph.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-subwave-graph-host-r738/sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "mode": "sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-subwave-graph-host-r738/sanitized"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "normal_and_sanitized_identical": true,
+  "source_sha256": {
+    "tools/qualification/q8-subwave-pairs-graph.h": "bbcacbc1443ddcaebf9e45562b827e87ace2bdddb46f2777538b7df880a9ac39",
+    "tools/qualification/test-q8-subwave-pairs-graph.c": "a30a4ac3dc9d532a235d9525ac26ac5b0581cc26904fc2833f84f8084a4e3ba4",
+    "tools/qualification/q8-subwave-pairs-binding.h": "41692b7962f4878fa181bb9166e49ba2dc1259c118f3124c65e04dd023dbf368",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e"
+  }
+}

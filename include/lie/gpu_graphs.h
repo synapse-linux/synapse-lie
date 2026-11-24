@@ -37,6 +37,18 @@ typedef struct {
     size_t keys, warmed, executables, captured_graphs, metadata_bytes;
     bool capture_open, failed, closing;
 } lie_gpu_graph_info;
+typedef enum {
+    LIE_GPU_GRAPH_BODY_UNKNOWN = 0,
+    LIE_GPU_GRAPH_BODY_EAGER,
+    LIE_GPU_GRAPH_BODY_CAPTURE
+} lie_gpu_graph_body_route;
+/* Creator-thread observation inside the current synchronous body only. This
+ * does not query the backend, enter an owner, allocate or change its state.
+ * An unrelated stream, another thread, replay and calls
+ * outside a managed body return UNKNOWN. Nested bodies restore the outer
+ * observation on return, including failure. NULL is a valid default stream.
+ * UNKNOWN is not evidence for eager execution or an optimization envelope. */
+lie_gpu_graph_body_route lie_gpu_graphs_current_body_route(void *stream);
 /* Creator-thread ownership; no global registry, GPU call or eager capture.
  * Backend/body/filter/allocator callbacks are synchronous and cannot throw
  * or reenter. Metadata reservation precedes body or capture side effects. */

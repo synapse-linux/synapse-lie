@@ -1,0 +1,33 @@
+{
+  "actual_exit_code": 0,
+  "members": [
+    "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench",
+    "build/q2-hc-moe-balanced-model-r568/synapse-lie-server",
+    "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench-captured",
+    "build/q2-hc-moe-balanced-model-r568/libgufo_qwen38_flash_next.a",
+    "build/q2-hc-moe-balanced-model-r568/libgufo_core.a",
+    "build/q2-hc-moe-balanced-model-r568/liblie_qwen_matrix.a",
+    "build/q2-hc-moe-balanced-model-r568/hc.hip.o",
+    "build/q2-hc-moe-balanced-model-r568/normal-hc.hip.o",
+    "build/q2-hc-moe-balanced-model-r568/core/qwen_hc.c.o",
+    "build/q2-hc-moe-balanced-model-r568/matrix/qwen_hc.c.o",
+    "include/lie/qwen_hc_moe_next.h",
+    "src/models/qwen_hc.c",
+    "kernels/hip/qwen_flash/hc.hip",
+    "kernels/hip/qwen_flash/hc_moe_model_entry.inc",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc",
+    "kernels/hip/qwen_flash/hc_moe_balanced.hpp",
+    "kernels/hip/qwen_flash/hc_moe_balanced_map.h",
+    "kernels/hip/qwen_flash/hc_moe_balanced_prepare.inc",
+    "cmake/gufo-runtime/CMakeLists.txt",
+    "cmake/qwen-matrix.cmake",
+    "tools/qualification/hc-moe-balanced-map.h",
+    "tools/qualification/hc-moe-balanced-prepare.inc",
+    "tools/qualification/hc-moe-balanced-probe.hip",
+    "tools/qualification/prepare-hc-moe-balanced.py",
+    "tools/qualification/hc_moe_balanced_model/CMakeLists.txt",
+    "tests/test_hc_moe_model_entry.cpp",
+    "tests/test_qwen_hc_moe_variant.c",
+    "tests/qwen_hc_moe_balanced_build_contract.cmake"
+  ]
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "label": "compile-chat",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/chat.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-sampling",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/sampling.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/sampling.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-chat_tools",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat_tools.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/chat_tools.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-penalties",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/penalties.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/penalties.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-dry",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dry.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/dry.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-text",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/text.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/text.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-output_json",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/output_json.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/output_json.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-tool_arguments",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tool_arguments.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/tool_arguments.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-json_parse",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/json_parse.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/json_parse.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-json_float",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-DLIE_VISION=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/json_float.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt4/json_float.o"
+    ],
+    "actual_exit_code": 1
+  }
+]

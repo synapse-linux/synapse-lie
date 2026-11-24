@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="5"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="1"
+	timestamp="2026-11-05T17:09:18"
+	>
+	<testcase name="q8-subwave-reader" classname="q8-subwave-reader" time="0.0438194" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-original-array-reader" classname="q8-original-array-reader" time="1.35561" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 1.318s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-client-CLI" classname="q8-subwave-client-CLI" time="0.0425708" status="run">
+		<properties/>
+		<system-out>{"passed": true, "GPU_used": false, "exact_identity": true, "invalid_CLI_exit_code": 2}
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-graph-normal" classname="q8-subwave-graph-normal" time="0.00177579" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+</system-out>
+	</testcase>
+	<testcase name="q8-subwave-graph-sanitized" classname="q8-subwave-graph-sanitized" time="0.00621736" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+</system-out>
+	</testcase>
+</testsuite>

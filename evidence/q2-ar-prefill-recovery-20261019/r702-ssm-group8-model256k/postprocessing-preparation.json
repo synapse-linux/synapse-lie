@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "actual_R702_qualification": false,
+  "frozen_workload_and_oracles_unchanged": true,
+  "frozen_sha256": {
+    "window-plan.json": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "window-runner.py": "7283702ac44e85ff9d283e684e892a2b066f03c689afd20da59637ccb75b038f",
+    "core-case.py": "f54f29c5a2c3c03573d55d1efcd53526f671366c67327460a751c6663bafd081",
+    "review.py": "b152fcdb23f5ed55618168bb5872387817df3972de22b20204b4e708e300dee4",
+    "profile-review.py": "a3a0bfa39aaf1d08486a012111275c738b86539ded3654d01773f9022b0e211f",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be"
+  },
+  "reference_sources_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/analyze-result.py": "ae21b4134216d8c3b2b5b350823329cbf67084e4a8241941bea18b0ccd90069f",
+    "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/per-call-attribution.py": "3dba72cf69aa940cb21762cc525cf0f0cf9ca725efd20e0a22949f7f6710cae5",
+    "evidence/q2-ar-prefill-recovery-20261019/r701-ssm-group8-model8k/re-attribute.py": "2b7864b220e65792c8444486e5796c94ab2af0f326fe0544655154d682e970e0",
+    "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/test-postprocessing-rates.py": "ef3b9261ed1f90685160c3921c61269ece76623af189928a175ec73beeb2594c"
+  },
+  "prepared": [
+    "analyze-result.py",
+    "context-orders.py",
+    "per-call-attribution.py",
+    "re-attribute.py",
+    "test-postprocessing-rates.py"
+  ],
+  "final_model_result_available": false,
+  "future_grant": false
+}

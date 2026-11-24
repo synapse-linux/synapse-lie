@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "reached_priced_kernel_names": [
+    "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+    "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+    "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+    "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+    "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+    "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)"
+  ],
+  "actual_reached_name_count": 6,
+  "separately_priced_tensor_roles": 10,
+  "actual_forwards": 4,
+  "duration_and_dispatch_closure": true,
+  "per_name_geometries": [
+    [
+      "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      32,
+      1,
+      1,
+      7946240,
+      1,
+      1,
+      4
+    ],
+    [
+      "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      512,
+      1,
+      1,
+      163840,
+      1,
+      1,
+      388
+    ],
+    [
+      "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      64,
+      1,
+      1,
+      851968,
+      1,
+      1,
+      48
+    ],
+    [
+      "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      64,
+      1,
+      1,
+      1048576,
+      1,
+      1,
+      144
+    ],
+    [
+      "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      256,
+      1,
+      1,
+      81920,
+      1,
+      1,
+      388
+    ],
+    [
+      "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      32,
+      1,
+      1,
+      4096,
+      1,
+      1,
+      48
+    ],
+    [
+      "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      32,
+      1,
+      1,
+      16384,
+      1,
+      1,
+      48
+    ],
+    [
+      "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      32,
+      1,
+      1,
+      81920,
+      1,
+      1,
+      388
+    ],
+    [
+      "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      32,
+      1,
+      1,
+      327680,
+      1,
+      1,
+      4
+    ],
+    [
+      "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      32,
+      1,
+      1,
+      20480,
+      1,
+      1,
+      192
+    ]
+  ],
+  "whole_binary_kernel_inventory": false,
+  "model_speed_or_wavefront_claim": false,
+  "source_sha256": "780e68e4922d279db73df70e2a6be97e47c115d6e79c8fc6ee4755ac77b9dcfa",
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r842-indexer-word-model-route/lie-indexer-word-model-route-20261107-r842/independent-review.json": "6fe3c3fec074d7d5c1e26ac538c0f1ac5816aa5dc7bf3626254ee66f8b0d2ab2",
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/analysis.json": "4119d31a01b6e7722e146ea5cc2634538952982528664a9d75efcc3c094ab3fb"
+  },
+  "new_model_or_GPU_work": false,
+  "future_grant": false
+}

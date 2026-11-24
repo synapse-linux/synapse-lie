@@ -1,0 +1,17 @@
+[
+  {
+    "at": "2026-10-30T01:18:13.639034+00:00",
+    "kfd_identities": [],
+    "memory_available_kib": 127844852,
+    "monotonic": 724263.463881071,
+    "sensors": {
+      "/sys/class/drm/card1/device/gpu_busy_percent": "71",
+      "/sys/class/drm/card1/device/pp_dpm_mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "/sys/class/drm/card1/device/pp_dpm_sclk": "0: 600Mhz \n1: 2384Mhz *\n2: 2900Mhz",
+      "amdgpu/freq1_input": 2384000000,
+      "amdgpu/power1_average": 67874000,
+      "amdgpu/temp1_input": 51000,
+      "k10temp/temp1_input": 74500
+    }
+  }
+]

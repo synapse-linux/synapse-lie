@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "actual_call_chain_verification_sha256": "862516faa1cced93d2221e7494f94fc9a694ecee2182dab57e20710821a14981",
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "a2925e76c5ab99f03c283c88e4f5e0840a93c21763feef72dd7b03f1eab0d980",
+  "binary_sha256": "ee8e61fe45cc963911c682a86a08e32a890adf8d62942e92f423f860c7e74eb0",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid8Kernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242"
+    },
+    "candidate": {
+      "bytes": 2434496,
+      "sha256": "9578bce5632615868cd37032208572a43d852ff85802afe1338fac0d90fb58cd"
+    }
+  },
+  "actual_linked_residency_interceptor": true,
+  "actual_old_key_mutant_rejected": true,
+  "compiler_key_proof_sha256": "bb1961fd9cd46b9695befce1fb55edba60a2792535362a37a7005fb2061dab56",
+  "actual_host_call_chain_scope": "Retained exact C17 submit/caller from R698; corrected host-only HIP key. Model gate pending."
+}

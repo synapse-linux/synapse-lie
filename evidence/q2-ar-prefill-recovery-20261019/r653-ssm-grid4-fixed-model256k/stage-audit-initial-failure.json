@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "stage": "offline scoped staging audit",
+  "assertion": "All staged files, including pre-existing documents, must be smaller than 2000000 bytes",
+  "failed_path": "docs/PROGRESS.md",
+  "observed_bytes": 2420505,
+  "reason": "Existing historical progress document exceeds the new-artifact size limit; only twenty lines were added",
+  "GPU_or_model_failure": false,
+  "raw_measurements_changed": false
+}

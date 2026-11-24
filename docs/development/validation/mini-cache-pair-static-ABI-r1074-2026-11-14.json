@@ -1,0 +1,76 @@
+{
+  "schema": "synapse-lie.cache-pair-static-ELF-interfaces.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "HOST static ELF audit; NOT-INFERENCE",
+  "baseline": {
+    "binary_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "actual_target_preflight_exit": 0,
+    "retired_target_workload_exit": 0,
+    "retired_external_passed": true,
+    "math_runtime_sha256": {
+      "libc.so.6": "01cccbe278d898add05282986a9346d4dda4b3d2b84bc496f9c04c66016528db",
+      "libm.so.6": "6f7365a58fc0778dbc8869d70cdd4822ab93d879c29e84bb491d447961735e56"
+    }
+  },
+  "comparisons": [
+    {
+      "role": "control",
+      "binary_sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    },
+    {
+      "role": "candidate",
+      "binary_sha256": "06082c09e41c36d8504e6811c903504a24de9dd86334fca896b303a465a264a6",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    }
+  ],
+  "new_binary_executed": false,
+  "model_opened": false,
+  "GPU_used": false,
+  "target_contact": false,
+  "new_target_runtime_or_original_weights_qualified": false,
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/audit.py": "cd6bb99c1dd75bb11df4521c1bf4251adebe424ba004ddb06144310ecfd3ff80",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/window-plan.json": "62b78dc8d284e62ff4addf07a404b79c0caf4294672db730e65c68a32af9dd1c",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/strong-closure.json": "8e31578736dcc5e64bfb800b13c3b67352eb76fc4cd47614cf0eafd2134cb5d7",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/release.json": "8124950eb9831e7dbb915bd3e0fd299e1fa6a1fd20047b2b103295f562367ffc",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/external-check.json": "2cb8e0778a5eec1edde1184856a28c11f28dae41431d02e305ff213dfcbce950",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/preflight-result.json": "0383a8b6b3094630a3b3984703636f17b042178a734661afd945986a15977ddc",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/collected-20261114T053531196772Z/runtime-proof.json": "cb3d33de2f4de4b20460619cb22741a11f29e2624ef4c270d63b3ac4dbf84d6c",
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/result.json": "1ff5b29fe9a5b4b2e85798ae861334260ad29a583fe5f59b678e24e5165b2b0f",
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/commands.json": "856c791e7a83a70547dc413d7f6650fee029df5060ff6a6c5a35f51aa31d5ef3",
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/record.py": "35e74b2eac3fb63a75e2881435a9029d8ff776b154c311a01051ad96b0c5d8cb",
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/result.json": "b81ea372a9d61bf6187dee15f55e581a6c7bbec0ff6a195924905008295ec348",
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/thermal/result.json": "32aad83060620b511d7392db15eff2848abb3e151f252985d6ccfffb59dea8c3",
+    "evidence/mini-cache-pair-ELF-compatibility-20261114-r1074/thermal/command.log": "40609f26c126ca672a7cfa2f517321683ef6cc9a45f36a15ecda2ebfab319030"
+  },
+  "limits": [
+    "Imported ABI equality does not prove successful target loading, mapped system dependencies, model state or performance.",
+    "R1073 target-masked preflights and model qualification remain mandatory after R1069 retirement."
+  ],
+  "actual_audit_exit_code": 0,
+  "peak_HOST_C": 85.75
+}

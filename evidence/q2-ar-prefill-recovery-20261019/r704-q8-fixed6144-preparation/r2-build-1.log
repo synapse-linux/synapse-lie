@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/q8-fixed6144-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_fixed6144.cpp.o
+[2/8] Building CXX object CMakeFiles/q8-fixed6144-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_fixed6144.cpp.o
+[3/8] Building HIP object CMakeFiles/q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o
+[4/8] Building HIP object CMakeFiles/q8_fixed6144.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o
+[5/8] Linking CXX executable q8-fixed6144-binding-normal
+[6/8] Linking C executable q8-fixed6144-original-normal
+[7/8] Linking CXX executable q8-fixed6144-binding-sanitized
+[8/8] Linking C executable q8-fixed6144-original-sanitized

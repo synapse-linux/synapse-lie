@@ -1,0 +1,1 @@
+{"passed": true, "decision": "PRIVATE_OPTION_NOT_RETAINED_BY_FROZEN_PP_RULE", "aggregate": {"PP": {"control_tps": 1618.4815458788582, "candidate_tps": 1619.2544088539241, "delta_percent": 0.04775235016016843}, "AR": {"control_tps": 27.742622686638256, "candidate_tps": 27.782258300741685, "delta_percent": 0.14286902341975605}}, "normal_changed": false}

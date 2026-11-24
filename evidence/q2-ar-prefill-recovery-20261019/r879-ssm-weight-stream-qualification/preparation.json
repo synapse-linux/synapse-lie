@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.ssm-weight-stream-complete-qualifier-CPU.v1",
+  "qualification_sha256": "a2e7b025243e73f0ea8d7ea36593e1346abd06bcc503dd743144e8403ff431fb",
+  "actual_CPU_test_counts": {
+    "qualification": 4,
+    "WGP_sentinel_cache_ABI_descriptor": 6,
+    "original_numerical_oracles": 12
+  },
+  "actual_C17_ABI_compile_exit_code": 0,
+  "actual_method_exit_code": 0,
+  "actual_thermal_wrapper_exit_code": 0,
+  "HIP_or_CMake_or_CTest_executed": false,
+  "actual_numerical_GPU_qualification": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "earlier_R878_source_pins_still_match": true,
+  "future_grant": false,
+  "unexecuted_recipes": [
+    "ssm_weight_stream_build",
+    "ssm_weight_stream_component"
+  ],
+  "next": "After original Mini retirement and queued normal Q8 delivery, separately admit masked complete HIP build/sentinel/full-intake; no GPU timing without full numerical verification"
+}

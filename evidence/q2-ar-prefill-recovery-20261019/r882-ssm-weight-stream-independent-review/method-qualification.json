@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "actual_unittest_cases": 7,
+  "actual_child_exit_code": 0,
+  "actual_thermal_wrapper_exit_code": 0,
+  "CPU_peak_c": 51.125,
+  "GPU_visibility_masked": true,
+  "receipt_argv_link_cache_and_inventory_fixtures": "CPU-method-fixtures-not-build-evidence",
+  "actual_complete_build_review_executed": false,
+  "CMake_CTest_executed": false,
+  "HIP_build_executed": false,
+  "client_executed": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "R881_capsule_unchanged": true,
+  "future_grant": false,
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-review.py": "4bec717b4d668b3aa4a4350c4727ded979b2906a109bd89a3a70d24960bbbae4",
+    "tools/qualification/test-ssm-weight-stream-review.py": "7faba276ee34a573a339db4e2903898b486a07faff3cdeee08237867b9654853"
+  },
+  "actual_test_result_sha256": "03a884210bd8d2f8886181b5818e06e2346f7e65e661e6c2ce5d51a9520d99a3"
+}

@@ -1,0 +1,10 @@
+{
+  "actual_compile_exit_code": 1,
+  "GPU_used": false,
+  "reason": "unchanged native SSM epilogue signed comparison under stricter private Werror; resume only failed view compilation",
+  "files": {
+    "build.py": "a50c7b5377ba026cb42915d015dfce483f2a2100b44093dfb6afe90a069aa2ae",
+    "actual-commands.json": "5117a930ed3da54b842e545346702d2f2422569f822029afa6600069d9abd3a0",
+    "compile-view.log": "d21de26706a5397e0e95ff1111a51ce8d3e1c4c35cc151f1dc9cef1d0e575a5d"
+  }
+}

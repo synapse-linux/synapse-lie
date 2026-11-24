@@ -1,0 +1,12 @@
+{
+  "GPU_work_during_preparation_errors": false,
+  "original_combined_method_actual_exit": 1,
+  "initial_scope_retry_actual_exit": 1,
+  "causes": [
+    "fresh-state test read the still-open enclosing thermal result",
+    "scope retry refused to overwrite the already retained method receipt"
+  ],
+  "final_scope_actual_exit": 0,
+  "final_fresh_state_actual_exit": 0,
+  "numerical_or_timing_oracles_changed": false
+}

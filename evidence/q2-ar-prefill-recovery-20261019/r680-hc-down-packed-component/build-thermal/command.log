@@ -1,0 +1,6 @@
+configure 0
+build 0
+CTest 0
+preflight-0 0
+preflight-1 0
+{"passed": true, "GPU_used": false, "CPU_CTests": 4, "numerical_object_rebuilt": false, "all_loaded_images_pinned": true}

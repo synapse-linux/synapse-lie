@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "all29_initial_and_final_device_bodies_exact": true,
+  "corrected_boundary": "Retain exact native HC device declaration and real function pointer;omit unrelated HC qualification host calls;reuse original fixed-grid parent enqueue.",
+  "failed_link_and_missing_helper_and_native_inventory_refusals_retained": true,
+  "final_object": {
+    "path": "build/ssm-k32-loop-r664/CMakeFiles/ssm_k32_loop.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-k32-loop-probe.hip.o",
+    "sha256": "15eceed58826217bd4d5e935ae1199635615244ff4aef4a4339817ca40152778"
+  },
+  "final_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r664-ssm-k32-loop-preparation/images-final-r4/co00.hsaco",
+    "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6"
+  },
+  "numerical_recompilation_claim": "R664 host-boundary correction rebuilt locally before GPU freeze;R665 links final exact object without recompilation",
+  "no_GPU_during_preparation": true,
+  "normal_binaries_unchanged": true
+}

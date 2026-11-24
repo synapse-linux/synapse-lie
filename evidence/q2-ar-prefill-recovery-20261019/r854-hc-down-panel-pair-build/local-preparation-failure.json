@@ -1,0 +1,11 @@
+{
+  "prepare_actual_exit_code": 1,
+  "dependent_method_actual_exit_code": 1,
+  "reason": "Original method exporter omitted the finalized HC build-review.py; dependent check was started before observing exporter failure.",
+  "remote_contact": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "failed_source_sha256": "5f1301c20cfc0c45c4aea51c9a44f8f076bd60a1ba4afc4af1cb8f1102b4214d",
+  "failed_outputs_preserved": "evidence/q2-ar-prefill-recovery-20261019/r854-hc-down-panel-pair-build/first-local-preparation",
+  "repair": "Copy exact finalized HC reviewer, preserve failed generated files, rerun preparation before dependent checks."
+}

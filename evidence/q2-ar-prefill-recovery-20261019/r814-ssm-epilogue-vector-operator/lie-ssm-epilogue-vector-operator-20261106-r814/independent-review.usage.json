@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 0,
+  "scope": "Whole synthetic fixture process including output checks; not model throughput",
+  "system_cpu_seconds": 0.05282100000000023,
+  "user_cpu_seconds": 22.118232999999996,
+  "wall_seconds": 22.580475703813136
+}

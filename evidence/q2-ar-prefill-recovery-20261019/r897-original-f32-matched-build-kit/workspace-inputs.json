@@ -1,0 +1,142 @@
+{
+  "LICENSE": {
+    "bytes": 1081,
+    "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d"
+  },
+  "LICENSE.gufo": {
+    "bytes": 1074,
+    "sha256": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "PROVENANCE.json": {
+    "bytes": 574,
+    "sha256": "84b585fcc6b2406711a17eb2db3ba6aaf8e30102ab377fc220110a1aa23d5b88"
+  },
+  "build-inputs.json": {
+    "bytes": 38417,
+    "sha256": "deaf000756eb4566199487f631052e5db74346359524593d2e3fd905b9a39298"
+  },
+  "client-recipe.json": {
+    "bytes": 15173,
+    "sha256": "f41fbf673a3514fce2ca60c2e5561d1251e41046231157b06fd7b675df89d556"
+  },
+  "include/lie/dispatch.h": {
+    "bytes": 4343,
+    "sha256": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020"
+  },
+  "include/lie/dry.h": {
+    "bytes": 3092,
+    "sha256": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138"
+  },
+  "include/lie/executor.h": {
+    "bytes": 13423,
+    "sha256": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9"
+  },
+  "include/lie/gguf.h": {
+    "bytes": 8570,
+    "sha256": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530"
+  },
+  "include/lie/gguf_string.h": {
+    "bytes": 186,
+    "sha256": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61"
+  },
+  "include/lie/gpu_graphs.h": {
+    "bytes": 4138,
+    "sha256": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc"
+  },
+  "include/lie/gpu_resources.h": {
+    "bytes": 5243,
+    "sha256": "fc62bfe0c1b4f39ba1e24674db069215a4823c54ff649848b205c2f8f10a5752"
+  },
+  "include/lie/gpu_transfers.h": {
+    "bytes": 2443,
+    "sha256": "a90a656885dd1a20e473127c3af82e1a9f16f4daa964e10030ab47bc36d60df2"
+  },
+  "include/lie/hip_gpu_graphs.h": {
+    "bytes": 448,
+    "sha256": "57753e0042a8c91c49da8e61d3d7a02c132f4d3de5de2c48bd2f1d389ec1b72e"
+  },
+  "include/lie/hip_gpu_resources.h": {
+    "bytes": 492,
+    "sha256": "6e4417e275d08a5dc23d4ebd63b51c7872d7da82419e4ae12ac957aa1f7dc91b"
+  },
+  "include/lie/hip_gpu_transfers.h": {
+    "bytes": 286,
+    "sha256": "ead34b6007b7df529c3d653142db78785825b39058c036d93332bb04dfc0e39b"
+  },
+  "include/lie/hip_qwen_matrix.h": {
+    "bytes": 2320,
+    "sha256": "213e0fd3e91c2ef175333dfe57a814fa1418e0699ca8a68fee59760a15c88515"
+  },
+  "include/lie/hip_qwen_small.h": {
+    "bytes": 1558,
+    "sha256": "c3e9558c5fdb6af2f1e1a2f3554cf876a8860d779013893c6b5a8b373ea1f7d6"
+  },
+  "include/lie/host_allocator.h": {
+    "bytes": 459,
+    "sha256": "dc8ba8fb9c576023eb656805f7884177a4009ee0a5a4914308662f4fe0ced9cf"
+  },
+  "include/lie/kernel_plan.h": {
+    "bytes": 2613,
+    "sha256": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a"
+  },
+  "include/lie/matrix_runtime.h": {
+    "bytes": 3089,
+    "sha256": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da"
+  },
+  "include/lie/penalties.h": {
+    "bytes": 2067,
+    "sha256": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4"
+  },
+  "include/lie/qwen_blas.h": {
+    "bytes": 539,
+    "sha256": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0"
+  },
+  "include/lie/qwen_hc.h": {
+    "bytes": 7187,
+    "sha256": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1"
+  },
+  "include/lie/qwen_matrix.h": {
+    "bytes": 6570,
+    "sha256": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb"
+  },
+  "include/lie/reasoning_format.h": {
+    "bytes": 1226,
+    "sha256": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d"
+  },
+  "include/lie/rope.h": {
+    "bytes": 1280,
+    "sha256": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186"
+  },
+  "include/lie/status.h": {
+    "bytes": 393,
+    "sha256": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7"
+  },
+  "loader-recipes.json": {
+    "bytes": 81457,
+    "sha256": "978f0f0825069f8133a675ba0492eb98f1e102c67297bbcb63f24effc128c4f4"
+  },
+  "original-f32-device-model.cpp": {
+    "bytes": 16288,
+    "sha256": "334d92f45283b57d1bf022b7705ce47b8093eefd862a599920bb63a32f7b8b98"
+  },
+  "tools/qualification/hip_codeobjects.py": {
+    "bytes": 5559,
+    "sha256": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881"
+  },
+  "tools/qualification/qwen_f32_stack_build.py": {
+    "bytes": 17868,
+    "sha256": "2721f2c046d88c0dc215b71d755a6e6e85a37f4280ff6fd9c15d6d59036e1aa3"
+  },
+  "tools/qualification/qwen_f32_stack_build_review.py": {
+    "bytes": 12181,
+    "sha256": "3a43682e893766813b409beb0cbea703e9604613d492bef10afcbf14b396e900"
+  },
+  "tools/qualification/qwen_f32_stack_gpu.c": {
+    "bytes": 10571,
+    "sha256": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff"
+  },
+  "tools/qualification/qwen_f32_stack_oracle.h": {
+    "bytes": 6706,
+    "sha256": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1"
+  }
+}

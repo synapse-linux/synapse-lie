@@ -113,6 +113,27 @@ int main(void) {
       CHECK(!lie_qwen_vector_row_waves_plan_make(NULL,waves,&p)&&!memcmp(&p,&original,sizeof(p)));
       CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,NULL));
     }
+    /* K cooperation keeps one output row per CTA; no independent-row grouping. */
+    for(uint32_t m=13312;m<=16384;m+=3072){
+      lie_qwen_dense_request r={LIE_GGUF_Q8_0,2560,m,1,false,0};
+      CHECK(lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      CHECK(lie_qwen_vector_k_cooperative_eligible(&r,true));
+      CHECK(!lie_qwen_vector_k_cooperative_eligible(&r,false));
+      CHECK(p.route==LIE_QWEN_VECTOR_K_COOPERATIVE&&p.grid_x==m&&
+        p.grid_y==1&&p.threads==64&&p.specialization==2&&p.input_stride==80&&!p.gated&&!p.ragged);
+      memset(&p,0xa5,sizeof p);original=p;
+      r.prefill=true;CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      CHECK(!lie_qwen_vector_k_cooperative_eligible(&r,true));
+      r.prefill=false;r.rows=2;CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      CHECK(!lie_qwen_vector_k_cooperative_eligible(&r,true));
+      r.rows=1;r.k=2592;CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      r.k=2560;r.storage_type=LIE_GGUF_F16;CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      r.storage_type=LIE_GGUF_Q8_0;r.m=m-1;CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,&p));
+      CHECK(!lie_qwen_vector_k_cooperative_plan_make(NULL,&p));
+      CHECK(!lie_qwen_vector_k_cooperative_eligible(NULL,true));
+      CHECK(!lie_qwen_vector_k_cooperative_plan_make(&r,NULL));
+      CHECK(!memcmp(&p,&original,sizeof p));
+    }
     CHECK(LIE_QWEN_VECTOR_DEFAULT_LOOKAHEAD == 10u);
     /* Lookahead must change load scheduling only inside singleton AR. */
     for(uint32_t m=13312;m<=16384;m+=3072)for(uint32_t steps=2;steps<=10;steps+=8){

@@ -1,0 +1,177 @@
+{
+  "schema": "lie.qwen.ssm-tap-cache-model256k.v1",
+  "passed": true,
+  "label": "lie-ssm-tap-cache-model256k-20261030-r612",
+  "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
+  "actual_GPU_test": true,
+  "actual_model_launch_verified": true,
+  "all770_frontiers_verified": true,
+  "unprofiled_frontiers": 768,
+  "measured_frontiers": 512,
+  "warmup_frontiers": 256,
+  "context_points": 128,
+  "target_calls_per_profile": 4608,
+  "actual_candidate_calls": [
+    0,
+    4608
+  ],
+  "same_binary_and_path_OFF_ON": true,
+  "binary_sha256": "2ceba49cfac553886c774c669b0a35839614b1f652a17bb7d88bf93b2f4f0fe5",
+  "numerical_kernel_recompiled": false,
+  "original_Q8_F16_and_F32_coefficient_values_preserved": true,
+  "new_precision_narrowing": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1385.4307944470254,
+      "candidate_tps": 1384.5615258943178,
+      "delta_percent": -0.06274355645852214
+    },
+    "AR": {
+      "control_tps": 26.563697562176138,
+      "candidate_tps": 26.615365993624625,
+      "delta_percent": 0.19450767848696593
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": -0.04743887927811663,
+      "b": -0.07805498328362637
+    },
+    "AR": {
+      "a": 0.16184943274966113,
+      "b": 0.2271933707739926
+    }
+  },
+  "context_sign_counts": {
+    "PP_positive_context_means": 25,
+    "PP_positive_both_pairs": 10,
+    "AR_negative_context_means": 0
+  },
+  "decision": {
+    "reason": "Matched aggregate PP -0.0627436% and AR +0.1945077%; PP order pairs -0.0474389/-0.0780550%, AR order pairs +0.1618494/+0.2271934%. 25/128 PP means are positive; 10/128 are positive in both pairs. Retain every positive cell and all counterevidence; no minimum-gain threshold or post-hoc context cutoff. This private comparison does not automatically promote a rebuilt normal default.",
+    "small_positive_retained": false,
+    "all_positive_cells_retained": true,
+    "arbitrary_gain_floor": null,
+    "no_posthoc_context_cutoff": true,
+    "normal_default_promoted": false,
+    "unchanged_retry_planned": false,
+    "selected": "R584",
+    "causal_resource_explanation_established": false,
+    "task_quality_assessed": false,
+    "next": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here."
+  },
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "original_model_physical_IDs_and_full_reference_output_IDs_verified": true,
+  "quality_assessed": false,
+  "artifact_hashes_verified": 148,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "source_commit": "f0a428045a54d3e4637888bf2b2e0d80838a9b66",
+  "source_sha256": {
+    "cmake/qwen-matrix.cmake": "4ede99a0ea3e4d48beb98b6f6821698cdceef7c0deb5f01a86c95f64e5d4ecf9",
+    "include/lie/qwen_ssm_tap_cache.h": "b8e2ea129e9073dc642d84b3e43c8006aa95b83586d149a4eba00b08df5258bf",
+    "src/models/qwen_ssm_tap_cache.c": "bafa5a1e9e1faafa7eea6753d3689898ad9cbed3b8a30afac67238978876b61a",
+    "tools/qualification/ssm-q8-tap-cache-probe.h": "59130725ae109a150e81549299077b1d878f4782dcadc56e1e3c6f3170de457b",
+    "tools/qualification/ssm-tap-cache-model-entry.cpp": "e9cf5a6afc45e2a9c37500442f8dd0514dfeaba81c837933cd9ac1a7cb19b30b",
+    "tools/qualification/ssm_tap_cache_model/CMakeLists.txt": "0f487a201ea8ac29ce29f470b2fe39bf14048ff8f62c39ba7bc8502238bc1cbd",
+    "tools/qualification/test-ssm-tap-cache-model-entry.cpp": "64dcf61632b8d9f3d88cc72ffbc2e773e3e0f08bbbccf39018c571ffb5021080"
+  },
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "preflight_actual_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "admission": {
+    "at": "2026-10-30T11:22:31.867760+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 171231,
+    "supervisor_start_ticks": 76048149
+  },
+  "strong_sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
+  "release_sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
+  "released_at": "2026-10-30T12:56:45.458642+00:00",
+  "CPU_peak_C": 92.375,
+  "GPU_peak_C": 85.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "method_negative_controls": 206,
+  "invalid_fresh_states_rejected": 21,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 5695.60870881303,
+    "identity": {
+      "pid": 373189,
+      "start_ticks": 38079000
+    },
+    "heartbeats": 285,
+    "future_grant": false
+  },
+  "future_grant": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false,
+  "analysis_sha256": "105cc68dd1cd9a99317431edd55a349ca067d2a4cc41d05003986f7ed082c631",
+  "profile_attribution_sha256": "d00b56d928c52de0fb733cddca41820b162d9bb0af2a4e0062790d29ca50c4b7",
+  "large_raw_evidence": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/collected.tar.zst",
+    "sha256": "8d638d03fcd3432a31a5275d12e416190a80e1df0fbb6d33ed88d063cefa25e6",
+    "bytes": 13776016,
+    "exact_archive_retained_locally": true,
+    "archive_in_git": false,
+    "note": "All collected large traces/output streams/full review/images remain in this exact archive and extracted local/remote evidence. Compact metadata,148 source hashes,all128 cells and all768 samples are source-controlled; no lossy rewriting or duplicate large payload is staged."
+  }
+}

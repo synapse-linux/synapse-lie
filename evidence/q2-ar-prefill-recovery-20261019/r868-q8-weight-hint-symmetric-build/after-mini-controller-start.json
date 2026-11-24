@@ -1,0 +1,11 @@
+{
+  "pid": 4134682,
+  "start_ticks": 27916156,
+  "group": 4134682,
+  "source_sha256": "f14a054f7feaa1167eb3551fd04544deaf1e79dabcb7ba916f7c55263a846b72",
+  "inputs_sha256": "8910d12ab8fec8dd674f0cec6f4044a8f08428955bcc4086069d63eab043e740",
+  "required_Mini_plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "absolute_wait_deadline_UTC": 1794272071.125572,
+  "sole_followup": "R868 GPU-masked host build; no numerical compile or model request",
+  "future_grant": false
+}

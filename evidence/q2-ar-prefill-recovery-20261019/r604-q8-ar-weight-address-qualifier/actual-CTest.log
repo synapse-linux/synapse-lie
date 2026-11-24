@@ -1,0 +1,83 @@
+Start testing: Oct 30 09:13 CET
+----------------------------------------------------------
+1/4 Testing: q8-original-row-pairs-reader
+1/4 Test: q8-original-row-pairs-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_compact_scales_component/../test-q8-k-row-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604
+"q8-original-row-pairs-reader" start time: Oct 30 09:13 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.348s
+
+OK
+<end of output>
+Test time =   1.39 sec
+----------------------------------------------------------
+Test Passed.
+"q8-original-row-pairs-reader" end time: Oct 30 09:13 CET
+"q8-original-row-pairs-reader" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/4 Testing: q8-original-parallel-pairs-reader
+2/4 Test: q8-original-parallel-pairs-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_compact_scales_component/../test-q8-k-parallel-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604
+"q8-original-parallel-pairs-reader" start time: Oct 30 09:13 CET
+Output:
+----------------------------------------------------------
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"q8-original-parallel-pairs-reader" end time: Oct 30 09:13 CET
+"q8-original-parallel-pairs-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: q8-compact-scales-reader
+3/4 Test: q8-compact-scales-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_compact_scales_component/../test-q8-compact-scales-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604
+"q8-compact-scales-reader" start time: Oct 30 09:13 CET
+Output:
+----------------------------------------------------------
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"q8-compact-scales-reader" end time: Oct 30 09:13 CET
+"q8-compact-scales-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: q8-ar-weight-raw-reader
+4/4 Test: q8-ar-weight-raw-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_ar_weight_address_component/../test-q8-ar-weight-raw-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-q8-ar-weight-address-qualifier-r604
+"q8-ar-weight-raw-reader" start time: Oct 30 09:13 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"q8-ar-weight-raw-reader" end time: Oct 30 09:13 CET
+"q8-ar-weight-raw-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 30 09:13 CET

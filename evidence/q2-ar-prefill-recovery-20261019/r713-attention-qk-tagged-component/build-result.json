@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_objects_recompiled": false,
+  "binary": {
+    "path": "build/attention-qk-tagged-qualifier-r713/lie-attention-qk-tagged-qualify",
+    "sha256": "8164ba903f4e797dd2f3f571d002c0ba685d1773bc0dee4a847dc03142d1dd60",
+    "bytes": 1670848,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "attention-qk-compact-tag",
+      "records": 23,
+      "graph_replays": 3,
+      "timed_cases": 8,
+      "timing_samples_per_case": 12,
+      "exactness_class": "exact-to-parent",
+      "parent_queries_per_CTA": 4,
+      "candidate_queries_per_CTA": 4,
+      "pair_abs": 0,
+      "pair_rel": 0,
+      "FP64_abs": 0.001,
+      "FP64_rel": 0.001,
+      "model_performance_assessed": false
+    }
+  },
+  "objects": {
+    "selected": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/selected-attention.hip.o",
+      "sha256": "6ec31f1369f68d46c189ab2a3ddcf21126c0da1d46090edef9dccc981024472b"
+    },
+    "prune": {
+      "path": "build/attention-qk-tagged-r712/CMakeFiles/attention_qk_tagged.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-tagged.hip.o",
+      "sha256": "2e9f25e55f4389345be19c4151ba3e342e754022e96b9015bd7c9beeb3d32467"
+    }
+  },
+  "expected_images": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/selected-images-r2/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r712-attention-qk-tagged-preparation/prune-images-r2/co00.hsaco",
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "bytes": 260568
+    }
+  },
+  "graph_symbols": {
+    "early": {
+      "native": "_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "candidate": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    },
+    "late": {
+      "native": "_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "candidate": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    }
+  },
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "expected_image_bytes": 604904,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/binary-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "function_sha256": "662e737cdcd04973b61ead8094331363e7662218544d7832138dae4bd41f46cf",
+      "function_bytes": 27016
+    },
+    "candidate": {
+      "expected_image_sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "expected_image_bytes": 260568,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/binary-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "function_sha256": "2520f1bc80f42251fc6fbf1423b1d4b5dfdae3d06d77758db8e50e3a779f2393",
+      "function_bytes": 33852
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384",
+    "kernels/hip/qwen_flash/attention_qk_compact_tag.h": "c766a253a92f4f30d42f52649a6f1e8471377d86b6153fc580c459c91f6066d6",
+    "tools/qualification/attention-qk-tagged.h": "3ed2f6bb79fdea44686a02bf5b78c52273e5413695cb674a9dc9309f6ea3c9da",
+    "tools/qualification/attention-qk-tagged.hip": "58e80b372ef0d00d79345bde7e3d6e02864b680a77162541b34f87472542b78c",
+    "tools/qualification/attention-qk-prune-entry.inc": "0b8830f216fcfb26b7e8e846e569ec82f779fd357c194b0584178bd6cc606330",
+    "tools/qualification/test-attention-qk-compact-tag.c": "8ec9ddfc0bdbefb2ca986569da46018c58efb509850ab7eb19462fd014d080a5",
+    "tools/qualification/test-attention-qk-tagged-entry.cpp": "48cf7bc9c366a3e20558eabdb92fb805bb224c89a02ba26545bc464de27f1826",
+    "tools/qualification/test-attention-qk-entry.cpp": "8a05f7a24207c00bce9e62c1324da9a1204c5a34b81de93dcc9cd5570f9221d8",
+    "tools/qualification/attention_qk_tagged/CMakeLists.txt": "12b81e0d3dade6624f9bc86914b0afe1a0428ac8a13279007bb204e50c785055",
+    "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6",
+    "tools/qualification/attention-query-group-gpu.cpp": "e838d60f4d9f0bfc5649221fce790d5949f2f980405bcb05c51ffa8597b73bb5",
+    "tools/qualification/attention_query_group_qualification/CMakeLists.txt": "9b33a66b16efaf4ce6e2c1bf5c45c84a0a1daf3763511fff0824eb40db324072",
+    "tools/qualification/review-attention-query-group.py": "fae52da0946677274cca10c8d50c0ecdd503e93d3c6f4bacdd527a1abaaa055d",
+    "tools/qualification/test-attention-query-group-review.py": "39ebf0c7ddc925e864acbfad8e62905e9552b1be40268d064c6d9cb9c26d21f2",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "machine_proof_sha256": "8ba50f81c5fa3d43d1f8f2b9efaa0f4c6c62ec2fdea9a9d7ccbccf9e6f656d55",
+  "actual_GPU_numerics_qualified": false,
+  "model_inference": false,
+  "operator_time_measured": false,
+  "future_grant": false
+}

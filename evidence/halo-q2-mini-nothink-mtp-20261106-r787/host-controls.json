@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_Mini_CLI": true,
+  "scope_refusals": [
+    "leases",
+    "future",
+    "deadline",
+    "CPU",
+    "namespace",
+    "schema",
+    "concurrency",
+    "retry",
+    "agent_timeout",
+    "stop_first"
+  ],
+  "task_loop_controls": [
+    {
+      "mode": "pass",
+      "attempted": 19,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "reward_zero",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "task_timeout",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "executor_failure",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "unexpected_thinking",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "cancelled",
+      "attempted": 2,
+      "original_task_failure_retained": false
+    }
+  ],
+  "review_refusals": [
+    "missing_mtp",
+    "thinking_on",
+    "cache_fixed",
+    "no_actual_drafts",
+    "thinking_probe",
+    "wrong_task",
+    "extra_attempt",
+    "fake_entry",
+    "wrong_binary",
+    "incomplete_commands"
+  ],
+  "predecessor_refusals": [
+    "missing_finish",
+    "failed_finish",
+    "wrong_hash",
+    "new_admission",
+    "promotion",
+    "failed_verification",
+    "no_external",
+    "no_publication"
+  ],
+  "original_reward_zero_preserved": true,
+  "actual_MTP_required_before_tasks": true,
+  "source_sha256": {
+    "read-preparation.py": "3e7f97f7634d83b64295dd3ae29b7d997552f1c56b451ed691edb417c58ca310",
+    "window-runner.py": "10fb35f441e86be3304a3c01042ffbd6029e55bad6c51417dba87569a5e0f8ba",
+    "common.py": "18059ba2e9f86da18854aa60bd44091e8e08d8d23193e974749a669c7a74cbf0",
+    "q2_process.py": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65",
+    "trial_result.py": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+    "launch-window.py": "42dbca8038c5ddf5a4b12a5ddce151581858740c5f85d38b2d1c75fa71327f42",
+    "external-check.py": "5ad0317cdbae20d899173e0508e730cfc7fa253baea6a348657538cc95702f83",
+    "session.py": "f81ae0560bec281cbdd1a00440b4121a451a47f2ebdd45e312916eab9b2599b0",
+    "review.py": "35bd27f06dca9320a2e1888ccb52c880c986502aeb8bafbfd0040fa931a98759",
+    "freeze.py": "08391defedd5a6901dd2e56da968362a366b422904c7dfc4b2fcad331c891c9e",
+    "after-r785.py": "510352e03c105565bc7fa3cb683067da3c30527f2c694669f32c712bed1fbe33",
+    "test-preparation.py": "1411768f0e4ec54020e1184df33b396739849a37050f081dbad727375272a7c5"
+  }
+}

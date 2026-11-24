@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-clang++"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="0"
+	timestamp="2026-11-07T11:19:05"
+	>
+	<testcase name="q8-weight-hint-loads-0-normal" classname="q8-weight-hint-loads-0-normal" time="0.00523759" status="run">
+		<properties/>
+		<system-out>{"passed":true,"hint_mode":0,"scale_bit_checks":262144,"code_word_checks":2097152,"alignments":4,"all_65536_scale_patterns":true,"model_forward":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-weight-hint-loads-1-normal" classname="q8-weight-hint-loads-1-normal" time="0.00546816" status="run">
+		<properties/>
+		<system-out>{"passed":true,"hint_mode":1,"scale_bit_checks":262144,"code_word_checks":2097152,"alignments":4,"all_65536_scale_patterns":true,"model_forward":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-weight-hint-entry-normal" classname="q8-weight-hint-entry-normal" time="0.00125861" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-weight-hint-loads-0-sanitized" classname="q8-weight-hint-loads-0-sanitized" time="0.0379772" status="run">
+		<properties/>
+		<system-out>{"passed":true,"hint_mode":0,"scale_bit_checks":262144,"code_word_checks":2097152,"alignments":4,"all_65536_scale_patterns":true,"model_forward":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-weight-hint-loads-1-sanitized" classname="q8-weight-hint-loads-1-sanitized" time="0.0378796" status="run">
+		<properties/>
+		<system-out>{"passed":true,"hint_mode":1,"scale_bit_checks":262144,"code_word_checks":2097152,"alignments":4,"all_65536_scale_patterns":true,"model_forward":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-weight-hint-entry-sanitized" classname="q8-weight-hint-entry-sanitized" time="0.00613196" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_3arg_launches":2,"pre_enqueue_refusals":40,"sticky_error":true}
+</system-out>
+	</testcase>
+</testsuite>

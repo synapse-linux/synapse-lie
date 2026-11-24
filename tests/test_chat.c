@@ -137,6 +137,27 @@ static void penalty_controls(void) {
     }
     free(r);
 }
+static void sampling_presence(void) {
+    const char *prefixes[]={"{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]",
+                            "{\"model\":\"m\",\"input\":\"x\""};
+    const char *fields[]={"",",\"temperature\":null,\"top_p\":null",
+                          ",\"temperature\":0",",\"top_k\":0,\"top_p\":0",
+                          ",\"temperature\":1,\"top_k\":20,\"top_p\":0.95"};
+    const uint32_t masks[]={LIE_SAMPLING_INHERIT_ALL,LIE_SAMPLING_INHERIT_ALL,
+                           LIE_SAMPLING_INHERIT_TOP_K|LIE_SAMPLING_INHERIT_TOP_P,
+                           LIE_SAMPLING_INHERIT_TEMPERATURE,0};
+    for(unsigned api=0;api<2;++api)for(unsigned i=0;i<5;++i) {
+      char body[512],error[256];lie_chat_request parsed;
+      snprintf(body,sizeof(body),"%s%s}",prefixes[api],fields[i]);
+      assert((api?lie_responses_parse:lie_chat_parse)(body,strlen(body),"m",&parsed,error));
+      assert(parsed.sampling_inherit==masks[i]);
+      lie_core_request input,owned;lie_chat_core_request(&parsed,&input);
+      assert(input.sampling_inherit==masks[i]);
+      void *storage=NULL;assert(lie_core_input_copy(&input,&owned,&storage));
+      assert(owned.sampling_inherit==masks[i]);
+      lie_chat_free(&parsed);free(storage);
+    }
+}
 static void sampling_filters(void) {
     const char *prefixes[] = {
         "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}",
@@ -294,6 +315,34 @@ static void automatic_output_limits(void) {
     rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"max_tokens\":null,\"max_completion_tokens\":null}");
 }
 static void reasoning_requests(void) {
+  const char *const levels[] = {
+      "none", "minimal", "low", "medium", "high", "xhigh"};
+  for (unsigned api = 0; api < 2; ++api) {
+    for (unsigned i = 0; i < sizeof(levels) / sizeof(levels[0]); ++i) {
+      char request[256], error[256];
+      lie_chat_request r;
+      snprintf(request, sizeof(request), api
+          ? "{\"model\":\"m\",\"input\":\"query\",\"reasoning\":{\"effort\":\"%s\"}}"
+          : "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"query\"}],\"reasoning_effort\":\"%s\"}",
+          levels[i]);
+      assert(api ? lie_responses_parse(request, strlen(request), "m", &r, error)
+                 : lie_chat_parse(request, strlen(request), "m", &r, error));
+      assert(r.reasoning.effort == (lie_reasoning_effort)i);
+      assert(r.reasoning.mode == (i ? LIE_THINKING_ON : LIE_THINKING_OFF));
+      assert(r.reasoning.budget_tokens == 0 && !r.reasoning_history_set);
+      lie_chat_free(&r);
+    }
+  }
+  const char *const invalid_levels[] = {
+      "\"LOW\"", "\"low \"", "1", "true", "[]", "{}",
+      "\"low\\u0000x\""};
+  for (unsigned i = 0; i < sizeof(invalid_levels) / sizeof(invalid_levels[0]); ++i) {
+    char request[256];
+    snprintf(request, sizeof(request),
+        "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"query\"}],\"reasoning_effort\":%s}",
+        invalid_levels[i]);
+    rejects(request);
+  }
   const char *body = "{\"model\":\"m\",\"messages\":[{\"role\":\"user\","
                      "\"content\":\"query\"},{\"role\":\"assistant\","
                      "\"content\":\"answer\",\"reasoning_content\":\"check "
@@ -305,13 +354,14 @@ static void reasoning_requests(void) {
   assert(lie_chat_parse(body, strlen(body), "m", &r, error));
   assert(r.reasoning.mode == LIE_THINKING_ON &&
          r.reasoning.effort == LIE_REASONING_XHIGH &&
-         !r.reasoning.discard_history);
+         r.reasoning_history_set && !r.reasoning.discard_history);
   assert(r.generation.temperature == 0 && r.generation.top_p == 1);
   lie_core_request input, owned;
   void *storage = NULL;
   lie_chat_core_request(&r, &input);
   assert(lie_core_input_copy(&input, &owned, &storage));
   lie_chat_free(&r);
+  assert(owned.reasoning_history_set && !owned.chat.reasoning.discard_history);
   assert(!strcmp(owned.chat.details[1].reasoning_content, "check 🙂"));
   free(storage);
   const char *responses =
@@ -323,9 +373,13 @@ static void reasoning_requests(void) {
       "text\",\"text\":\"Answer.\"}]},{\"role\":\"user\",\"content\":"
       "\"continue\"}]}";
   assert(lie_responses_parse(responses, strlen(responses), "m", &r, error));
-  assert(r.reasoning.mode == LIE_THINKING_ON && r.reasoning.discard_history &&
-         r.count == 3 && !strcmp(r.details[1].reasoning_content, "Check."));
+  assert(r.reasoning.mode == LIE_THINKING_ON && r.reasoning_history_set &&
+         r.reasoning.discard_history && r.count == 3 &&
+         !strcmp(r.details[1].reasoning_content, "Check."));
   lie_chat_free(&r);
+  const char *null_history =
+      "{\"model\":\"m\",\"input\":\"continue\",\"reasoning\":{\"preserve_thinking\":null}}";
+  assert(!lie_responses_parse(null_history, strlen(null_history), "m", &r, error));
   rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\","
           "\"reasoning_content\":\"bad role\"}]}");
   rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
@@ -335,6 +389,7 @@ static void reasoning_requests(void) {
           "],\"chat_template_kwargs\":{\"enable_thinking\":1}}");
 }
 int main(void) {
+  sampling_presence();
   late_system_tools();
     rejected_parameter();
   reasoning_requests();

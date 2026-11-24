@@ -1,0 +1,72 @@
+{
+  "artifact_hashes": {
+    "0-profile-control-262144-command.json": "2d7bf917f73b026a29fddc6e61b9b21bd5d32baf36d82b3bccf94ab763eb33d5",
+    "0-profile-control-262144-exit.json": "beac8c818dee714a34366918eac58d3cd0f760838a098c6c2bece49d391540c7",
+    "0-profile-control-262144-images/expected-candidate.hsaco": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+    "0-profile-control-262144-images/expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "0-profile-control-262144-images/loaded-codeobjects.json": "d9ec0d5204fa7890bffbf894cf2e856aad8d7b357f51ab9653b8020687cbb8cb",
+    "0-profile-control-262144-images/loaded-parent-storage.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "0-profile-control-262144-profile/cachyos-x8664/147831_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "0-profile-control-262144-profile/cachyos-x8664/147831_kernel_trace.csv": "c7981ab1bbfb507dfc6da99cfc944501f845f462205b6c457fc129bbfc023cae",
+    "0-profile-control-262144.jsonl": "fae18c05bd3d66a85b78608d4a47912b456cd421acb66a2297ffaba194403bd6",
+    "0-profile-control-262144.log": "11d66a96dd312b04f43ab96f45da2c3b9d782a102215ed52627111a690a79eb4",
+    "admission.json": "dd8f9f81f1ca0f099ada0f7c277b76ffe89f545dcf487d7ce7d7c84de5d58343",
+    "binding.json": "3de6e51593abce20a7b58683826b3510a2cfdc26f02736fae6b27c29c05848d0",
+    "case-0-profile-control-262144.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-262144.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-262144.observations.json": "4c1cf01eb5e7120c93c1fd4d5525b0ffe85af9c32e17f47138c8221d8133a01b",
+    "case-0-profile-control-262144.usage.json": "f11e381559777c19e382c18b857af1bdc86bc019b3d9e89c2af14bf663b52c25",
+    "core-case.py": "4744165ddb8c3638c923cc7a63e288fb9caecac7f0bfe0ca4dbf848dd4b1b32e",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+    "expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "keeper-progress.jsonl": "e92b9c06b29ead7760d61830d542795d301e70d9694b35322d36eb5a1ae735fb",
+    "plan.json": "b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4",
+    "profile-review.py": "7b910676a678386c937a89b11e7d5868f1c1f84b45b1bb07288e1a7e0d02d0be",
+    "qwen-candidate": "949e09909dcf27cfd4ffeb6688abd3225e7dcd6756d4d93cfddebd0da8fc1b5e",
+    "qwen-candidate-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "qwen-control": "949e09909dcf27cfd4ffeb6688abd3225e7dcd6756d4d93cfddebd0da8fc1b5e",
+    "qwen-control-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "reference-frontiers.json": "1f454350b690cb6d0a41730c498fc95856049932b889356ff59bbc747330a216",
+    "review.py": "42ebd6d5d3c20b49d7870f8051cee5692e365da655fd1891218ee62a88d16537",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "profile-control-262144",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/profile-control-262144 exited 1')",
+  "future_grant": false,
+  "label": "lie-q2-panel-model256k-20261029-r554",
+  "observer_error": null,
+  "owned_identities": [
+    {
+      "pid": 147830,
+      "process_group": 147830,
+      "start_ticks": 64186108
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4",
+  "scans": [
+    {
+      "groups": {
+        "147830": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "147830": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-29T02:28:18.240817+00:00"
+}

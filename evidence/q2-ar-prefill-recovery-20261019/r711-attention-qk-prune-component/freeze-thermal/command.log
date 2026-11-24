@@ -1,0 +1,1 @@
+{"label": "lie-attention-qk-prune-20261101-r711", "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c", "GPU_started": false, "predecessor_release_verified": true, "cases": ["numerical"]}

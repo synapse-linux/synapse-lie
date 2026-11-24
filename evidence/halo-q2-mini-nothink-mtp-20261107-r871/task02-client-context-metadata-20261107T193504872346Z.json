@@ -1,0 +1,22 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "27dc4efeb4a284cb1c5293c27cdb7504610a2fd114913e9e2d551b76149db548",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "actual_native_configuration": {
+      "max_input_tokens": 262144,
+      "model_info_max_output_tokens": null,
+      "model_info_max_tokens": null,
+      "enable_summarize": true,
+      "proactive_summarization_threshold": 8000,
+      "llm_max_tokens": null,
+      "llm_max_completion_tokens": null
+    },
+    "configuration_sha256": "79f34a781d07b246656d164a493287039e26d6df3ebd34bba04395c8eb8e6395",
+    "raw_configuration_exported": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false
+  }
+}

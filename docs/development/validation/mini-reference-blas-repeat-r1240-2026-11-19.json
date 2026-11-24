@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "id": "mini-reference-blas-repeat-r1240",
+  "date": "2026-11-19",
+  "scope": "Two identical original-weight reference prefix captures; repeatability localization, no accuracy or performance gate",
+  "plan_sha256": "38bc721d198f6c3c2524729173770df46ed4abea0e9b3d44fe1bbc536f4ca325",
+  "original_Mini_retry": false,
+  "original_tasks_changed": false,
+  "harness_changed": false,
+  "production_numerical_change": false,
+  "quality_fix_proven": false,
+  "original_suites": {
+    "high": "16/19",
+    "medium": "16/19"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "why_existing_rows_could_not_be_compared_directly": {
+    "direct_cross_capture_comparison_refused": true,
+    "existing_capture_1217": "raw completed FFN residual / projected attention",
+    "existing_capture_1221": "grouped RMS-normalized and gamma-scaled HC-down input / HC-down result",
+    "new_measurement": "two processes, identical saved capture binary/input/runtime and 95 input/output endpoint pairs",
+    "quality_oracle_claimed": false,
+    "reference_source_sha256": "79611227b58b983b94ff8ef596ea4d88369847339e7c75a45c88542b97e85d72",
+    "same_shape_is_not_same_operator_boundary": true,
+    "source_lines": {
+      "normalization": [
+        340,
+        359
+      ],
+      "residual_endpoint": [
+        502,
+        517
+      ]
+    }
+  },
+  "geometry": {
+    "physical_input_tokens": 31184,
+    "chunk": 2048,
+    "tail_start": 30720,
+    "tail_rows": 464,
+    "observed_absolute_position": 31183,
+    "HC_down_input_width": 10240,
+    "HC_down_output_width": 320,
+    "HC_calls_per_forward_tail": 95,
+    "saved_row_pairs": 190,
+    "new_generated_tokens": 0,
+    "sampler_or_MTP_predictor_used": false
+  },
+  "qualified_capture_binary_rebuilt": false,
+  "capture_binary_sha256": "45ee70fc5deb9be7a882c02c26ac002100a055cd40131ef3942b961b8f188354",
+  "observed": {
+    "identical_leading_saved_endpoints": 18,
+    "first_different_saved_endpoint": {
+      "ordinal": 9,
+      "layer": 4,
+      "kind": "FFN",
+      "role": "input",
+      "bit_identical": false,
+      "different_f32_encodings": 3705,
+      "max_abs": 2.1457672119140625e-06,
+      "RMS": 1.7997471814988765e-07,
+      "relative_L2": 1.3380038863025074e-07,
+      "centered_RMS": 1.799644257437866e-07
+    },
+    "changed_endpoints": 172,
+    "final_logits": {
+      "bit_identical": false,
+      "different_f32_encodings": 248320,
+      "max_abs": 6.405706882476807,
+      "RMS": 1.2054886172527177,
+      "relative_L2": 0.38411218993858487,
+      "centered_RMS": 1.162888225620228
+    },
+    "descriptive_growth_milestones_not_quality_thresholds": [
+      {
+        "descriptive_relative_L2_threshold": 1e-05,
+        "ordinal": 11,
+        "layer": 5,
+        "kind": "FFN",
+        "role": "input",
+        "bit_identical": false,
+        "different_f32_encodings": 10195,
+        "max_abs": 0.004001617431640625,
+        "RMS": 0.00042438106620757267,
+        "relative_L2": 0.00033327470759644855,
+        "centered_RMS": 0.0004243765030524071
+      },
+      {
+        "descriptive_relative_L2_threshold": 0.001,
+        "ordinal": 12,
+        "layer": 6,
+        "kind": "attention",
+        "role": "input",
+        "bit_identical": false,
+        "different_f32_encodings": 10238,
+        "max_abs": 0.009446471929550171,
+        "RMS": 0.0013782334662179457,
+        "relative_L2": 0.0012159963152673658,
+        "centered_RMS": 0.0013550883559029117
+      },
+      {
+        "descriptive_relative_L2_threshold": 0.01,
+        "ordinal": 23,
+        "layer": 11,
+        "kind": "FFN",
+        "role": "input",
+        "bit_identical": false,
+        "different_f32_encodings": 10240,
+        "max_abs": 0.0905923843383789,
+        "RMS": 0.012004858313413082,
+        "relative_L2": 0.011464214641163784,
+        "centered_RMS": 0.011957403745632578
+      },
+      {
+        "descriptive_relative_L2_threshold": 0.1,
+        "ordinal": 48,
+        "layer": 24,
+        "kind": "attention",
+        "role": "input",
+        "bit_identical": false,
+        "different_f32_encodings": 10240,
+        "max_abs": 1.0495235919952393,
+        "RMS": 0.14510554015532548,
+        "relative_L2": 0.11391203039609334,
+        "centered_RMS": 0.14481583655342073
+      }
+    ]
+  },
+  "source_attribution": {
+    "source": "evidence/mini-independent-reference-admission-20261113-r1009/full-source/src/models/qwen4exp.cpp",
+    "sha256": "79611227b58b983b94ff8ef596ea4d88369847339e7c75a45c88542b97e85d72",
+    "layer4_family": "recurrent attention/GDN confirmed in both mapped-reference startup logs",
+    "normalization_lines": [
+      350,
+      359
+    ],
+    "attention_to_FFN_lines": [
+      475,
+      510
+    ],
+    "QSA_selection_consumption_lines": [
+      1089,
+      1112
+    ],
+    "topk_order_alone_is_not_attention_reduction_order": "Selected IDs form a zero mask through set_rows; equal membership preserves this mask regardless of ID order. No tie-break fix justified by order alone."
+  },
+  "limits": [
+    "Only the last query row in the final 464-row chunk was captured; neither all input rows nor earlier recurrent states were compared.",
+    "First differing saved endpoint is not proof of the first differing operation in the whole prefix.",
+    "The bracket includes HC up/injection, attention projections/convolution/recurrent state/gating/output, residual combination and normalization. It does not isolate one faulty kernel.",
+    "Same probe in both processes; this is not observer-free repeatability or a full-precision accuracy oracle.",
+    "Do not use this reference variability to claim a LIE defect, correction, or benchmark score improvement."
+  ],
+  "verification": {
+    "preflight_workload_review_exit0": true,
+    "local_review_matches_remote": true,
+    "collected_hashes_verified": 425,
+    "HOST_comparison_controls": 12,
+    "frozen_scope_mutations_refused": 28,
+    "negative_saved_capture_controls": [
+      {
+        "case": "failed-process",
+        "rejected": true,
+        "reason": "process_binding"
+      },
+      {
+        "case": "same-process",
+        "rejected": true,
+        "reason": "not_two_processes"
+      },
+      {
+        "case": "incomplete-capture",
+        "rejected": true,
+        "reason": "BLAS_incomplete"
+      },
+      {
+        "case": "unbound-runtime",
+        "rejected": true,
+        "reason": "reference_modules"
+      },
+      {
+        "case": "wrong-operand",
+        "rejected": true,
+        "reason": "operand_hash"
+      },
+      {
+        "case": "missing-final-row",
+        "rejected": true,
+        "reason": "missing-file"
+      }
+    ],
+    "process_wall_seconds_not_throughput": [
+      170.8189471809892,
+      147.77357718197163
+    ]
+  },
+  "closure": {
+    "strong_sha256": "841c363cc4a2bb00daa045af506c5a96cadddbd445bbc814c76c0e34a88262e4",
+    "release_sha256": "68dc959b4258dc4e702731195de530ae713ea09399dc90abe6293ad96f2f431b",
+    "external_sha256": "3877864e419d59ea078586a3e73f45874ca27603dfc0f69544aacb0ab6d979a1",
+    "external_exit_code": 0,
+    "release_at": "2026-11-19T00:16:46.929170+00:00",
+    "two_empty_owned_scans": true,
+    "ports_free": true,
+    "model_metadata_unchanged": true,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "peer_ACK_claimed": false,
+    "future_grant": false
+  },
+  "predecessor": {
+    "run": "halo-q2-source-budget-server-20261119-r1238",
+    "original_external_exit1_preserved": true,
+    "delayed_exit0_receipt_bound": true,
+    "fresh_same_external_checker_exit0_before_stage": true
+  },
+  "next_action": "Observe row/state identity around the first recurrent layer after QSA3, including other positions and earlier chunks, with a matched observer. Reuse this actual bracket; do not repeat first-block FP64, synthetic SGEMM, last-query top-k membership or source-budget tests.",
+  "evidence": {
+    "evidence/mini-reference-blas-repeat-20261119-r1240/result.json": "2ad762b29f9367c996379ffda2a008f40fe14529cd568c064c3ca3a78a03174a",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/contract-audit.json": "e87f066015419728795258f311dc2156094a4013525f1ba62918b21ce16e8bff",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/HOST-comparison-controls.json": "3e048a4b96458f134a686eabb63c39a1395cfc4855acb7d031386079caddf470",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/prepared.json": "df1efa9bc70bf9f6fc91a6c5e8bb9bedd5d1b4b681c598d419d5353260616aa9",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/window-plan.json": "38bc721d198f6c3c2524729173770df46ed4abea0e9b3d44fe1bbc536f4ca325",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/review_capture.py": "5123490ff04898915bbbfb326dd5af403b72076225463f55e81703d22550e97d",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/review_logic.py": "cb4ab0f49d7e5820dc04b9729bceb9d1d19f8763e276c95f543c40ab4c3ed8e1",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/local-independent-review.json": "efe6b9f0d104f65238bbdb2e409b83afdb24e4171f1dd01d23a3b386c5d98e69",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/verify-local.py": "f341e19a07c0d6193cc3defb22b3667386781345b246c94c59a83a6808197abb",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/endpoint-comparisons.csv": "1634c447b02ebd5865f618acacd7d7c99d61388f617d2648981fcc8484377fa5",
+    "evidence/mini-reference-blas-repeat-20261119-r1240/collection-method-r1240.json": "05928787b3de0c74ee374804b21f719498df97843686b03d8d038059b3ca2a05"
+  }
+}

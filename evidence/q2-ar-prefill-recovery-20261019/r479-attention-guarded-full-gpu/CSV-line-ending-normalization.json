@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "formatting_only": true,
+  "initial_cached_check_exit": 2,
+  "initial_check_output_sha256": "10e3cc76105f7d202e4af9fc2ea1eb7f3d44729d64380bf49c253355d337790c",
+  "old_publisher_sha256": "baec6d8c6667b4037ccbc2783adcecc55040d100b012e28bba6f84906622f248",
+  "new_publisher_sha256": "d0df8910be739782ba8690214ab1bf820550adde869cf8ba8d38b5448b55117a",
+  "changes": [
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479.csv",
+      "rows": 7,
+      "old_sha256": "13643e439647e6bd044f7e47893c61e6beead0448071d610349155bab9c637f2",
+      "new_sha256": "e49fdfa15332dc625f9c2802a9099777f66249f5718cc634278e2755ce1deb6c",
+      "all_decoded_field_values_identical": true
+    },
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-SAMPLES.csv",
+      "rows": 84,
+      "old_sha256": "b69fec6ef93d10668eeb6fa971ff2ba7163a9daaac4189789321c89b45e440f3",
+      "new_sha256": "9c967818c785fdf2f6581ae12c5341c9a9a61a2bf9966dd935eff635e2496db6",
+      "all_decoded_field_values_identical": true
+    }
+  ],
+  "raw_GPU_artifacts_modified": false,
+  "new_GPU_or_benchmark_run": false
+}

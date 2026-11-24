@@ -1,0 +1,2 @@
+{"prepared": true, "GPU_used": false, "staged_files": 8, "cases": ["numerical"], "array_bytes": 4800633024}
+{"passed": true, "GPU_used": false, "negative_controls": 60, "staged_files": 8}

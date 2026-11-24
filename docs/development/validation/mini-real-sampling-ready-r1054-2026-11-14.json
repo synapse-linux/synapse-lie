@@ -1,0 +1,166 @@
+{
+  "schema": "synapse-lie.current-sampling-capture-and-closed-collection-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "eaabbbbec",
+  "state": "NOT_FROZEN_WAITING_R1035_RELEASE",
+  "new_frozen_plan": false,
+  "admitted": false,
+  "prepared_label_not_reservation": "halo-q2-mini-real-sampling-20261114-r1054",
+  "target_contact_in_preparation_or_gates": false,
+  "same_two_original_HTTP_bodies_and_physical_inputs": true,
+  "same_saved_server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+  "selected_EOS_reviewer_and_current_replay_source_bound": true,
+  "all_current_stage_sources_and_sizes_match_draft": true,
+  "original_R1050_draft_and_failures_preserved": true,
+  "supervisor_HOST_qualification": {
+    "scope_refusals": 66,
+    "unchanged_qualified_helper_functions": 18,
+    "live_predecessor_refused": true,
+    "unproved_group_not_signalled": true,
+    "actual_signal_exit_preserved": -15,
+    "owned_grandchild_retired": true,
+    "HOST_worker_success_and_failure_paths": [
+      {
+        "workload_exit": 0,
+        "worker_exit": 0,
+        "strong_passed": true,
+        "independent_review_saved": true
+      },
+      {
+        "workload_exit": 7,
+        "worker_exit": 1,
+        "strong_passed": false,
+        "independent_review_saved": true
+      }
+    ],
+    "hardware_gates_modeled_not_target_qualified": true
+  },
+  "collection_method": {
+    "source": "evidence/mini-real-sampling-ready-kit-20261114-r1054/collection.py",
+    "checks_closed_plan_strong_release_and_saved_external_retirement_before_artifact_reads": true,
+    "never_uses_GPU_or_model_payload": true,
+    "all_remote_inventory_bytes_rehashed_on_actual_target": false,
+    "prepared_remote_rehashes_all_inventoried_files_including_large_trace": true,
+    "raw_trace_remotely_retained_not_locally_collected": true,
+    "small_files_locally_streamed_and_hash_checked": true,
+    "small_file_bytes_cap": 134217728,
+    "small_total_bytes_cap": 536870912,
+    "raw_trace_remote_cap_uses_original_frozen_plan_limit": true,
+    "read_only_remote_alarm_seconds": 900,
+    "HOST_positive_packet_cases": 2,
+    "HOST_refusal_cases": 19,
+    "actual_local_transport_child_exit_codes": [
+      0,
+      9,
+      7,
+      0
+    ],
+    "valid_packet_with_failed_transport_not_passed": true,
+    "failure_workload_can_be_collected_after_verified_retirement_without_becoming_quality_PASS": true,
+    "actual_target_collection_executed": false,
+    "method_qualification_sha256": "7a449b85869b5ce9924050b9e3429bde783eeffede0839533ecd83b6db1a5b4c"
+  },
+  "actual_wait_gates": [
+    {
+      "script": "freeze.py",
+      "actual_exit_code": 75
+    },
+    {
+      "script": "collect.py",
+      "actual_exit_code": 75
+    }
+  ],
+  "thermal_controls": {
+    "prepare-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 88.75,
+      "receipt_sha256": "abe1c4c3101c7953214ee620766e2ba0611d4e6a1c4516b20600968bf2ca4a61"
+    },
+    "qualify-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 89.5,
+      "receipt_sha256": "4fba70189a8c96870c6135bdf4a3d638d68a483d47290454c1f1923578f72ee1"
+    },
+    "collection-final-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 89.625,
+      "receipt_sha256": "f0c20446c3e406593a5b1bfe0f951405622d576ca860f9b68e70911d8fd6bf70"
+    },
+    "transport-thermal": {
+      "actual_exit_code": 0,
+      "peak_C": 90.375,
+      "receipt_sha256": "ad69d0afbfd207a4c891ba6c01603876d29d63bfb1818f5f67b0aacc0942f910"
+    }
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T02:28:34.402374+00:00",
+    "state": "ADMITTED",
+    "completed": 15,
+    "passes": 12,
+    "failures": 3,
+    "exceptions": 1,
+    "live_commands": [
+      "runner-16"
+    ],
+    "latest_completed_task": {
+      "task": "build-cython-ext",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 3751.727202,
+      "phase_rates": {
+        "prefill": 1257.8283122055873,
+        "decode": 38.33463366706493
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 58065,
+        "mtp_accepted_tokens": 42473
+      },
+      "reasoning_tokens": 45781,
+      "exception_type": null
+    },
+    "active_output_inspected": false
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/source-update.json": "d58c7c885b73d20a184318e144af3df6d023e0aca6098cdc19df19563cd15cba",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/preparation.json": "33f077aeaa8da1573135806a4898393002ea3bc1fc00d18e889be741e6188a8b",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/plan-draft.json": "a412e5db2e994b3c90ea1afde59da47b448ba6b50533869fde744e0f14104bca",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/local-qualification.json": "c2e921c0412573bd272b167895e0b0ffcb1189a682822754dc075a5700ab658f",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collection.py": "94cf2cc12f3bff64abd16f114d13f9f9629245695ae79feb3cbc873f49dfe4e9",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collect.py": "e0514451f672a100ff80d1ea8e1ce53ba98c72f3f0d971ffb41f4d5af2928d17",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/test-collection.py": "7859f2e568743331de82c29d571e0fb3f74f12caf2c70173274ec47e86a4e051",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/test-transport.py": "97552128113ec1e51ca928bf8ef3ec0ae91061a35ac174a1dc61a230c87e41c7",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collection-method-qualification.json": "7a449b85869b5ce9924050b9e3429bde783eeffede0839533ecd83b6db1a5b4c",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collection-method-checks.json": "887145b371191373ae3f466f0731c9e81b84a4315249d04cfa5141845a86e0ba",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collection-transport-checks.json": "cd19a5106105a95701dc622f9623a6dfdcb07aa134629cd5f038e94205e81e6d",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/gate-exits.json": "0adf90b70a6d7a23778b56ea57ff25c1dd405b2390eea0f73e8ed70e72247b58",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/freeze.py.gate.stdout": "7536006e8d75bc6721eec60aceb1d412df4c780a07e6964194b0eb96576f0d0c",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/collect.py.gate.stdout": "995f17eaf27126cd898e10b8c25e4a63c0f9e64270cb916dc13646e2057c129b",
+    "evidence/mini-real-sampling-ready-kit-20261114-r1054/suite-observation.stdout": "35157a2fd982d2c8c4eb21a44f700476d8d83faa86514745f32a1d286ce97206"
+  },
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "new_original_task_attempts": 0,
+  "model_precision_sampling_policy_or_original_benchmark_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "future_grant": false,
+  "remaining": [
+    "Verify the full original nineteen-task inventory/review/strong closure/release/external receipt.",
+    "Freeze this exact current draft against the actual latest released predecessor and pass fresh live runtime/resource gates before stage.",
+    "Execute target loader, matching math runtime and the two bounded ordinary-HTTP model captures.",
+    "Apply physical, conditional and selected-EOS reconciliation to real captures, preserving any failures.",
+    "Qualify the actual causal correction and original task quality; the newline-only/quote-preserving candidate is still not promoted."
+  ],
+  "limits": [
+    "These are HOST method controls and a locally prepared execution kit, not a new GPU admission or original-model result.",
+    "A remotely rehashed retained trace is not locally collected or locally replayed; report those boundaries separately after execution.",
+    "The large-trace limits bound work and memory but do not prove completion within the selected time/resource budgets.",
+    "The original entropy seed, headers and exact cohort/KV state remain unavailable; original-body replay is not exact historical trajectory reproduction."
+  ]
+}

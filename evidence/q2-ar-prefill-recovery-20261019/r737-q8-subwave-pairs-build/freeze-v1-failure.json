@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "phase": "local predecessor artifact revalidation before SSH",
+  "GPU_used": false,
+  "remote_stage": false,
+  "admission": false,
+  "source_sha256": "19bbf7e35c1afe617bc65ee171669429214b97e1aa040de5b998f92c11e83897",
+  "observed_exception": "FileNotFoundError: closed R735 qwen-bench was pinned as a local input, not duplicated in the collected metadata directory",
+  "preserved_original_source": "freeze-build-v1-executed.py"
+}

@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: MIT
+"""Actual focused C17 builds/runs; no CMake/CTest, model or device claim."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+H=Path(__file__).resolve().parent;R=H.parents[2]
+assert all(os.environ.get(k)=='-1'for k in('HIP_VISIBLE_DEVICES','ROCR_VISIBLE_DEVICES','CUDA_VISIBLE_DEVICES'))
+cmake=(R/'CMakeLists.txt').read_text()
+match=re.search(r'add_library\(lie_core STATIC\s+(.*?)\)',cmake,re.S);assert match
+core=match.group(1).split();assert all(n.endswith('.c')for n in core)
+assert all(n in core for n in('src/core_prompt.c','src/core_retire.c','src/core_control.c'))
+archive=R/'build/q2-product-recovery-r372/liblie_core.a';assert archive.is_file()
+cc=shutil.which('clang');assert cc
+tests={'budget':('tests/test_prompt_budget.c',True),
+       'JSON':('tests/test_http_prompt_budget.c',False),
+       'scheduler':('tests/test_core_scheduler.c',True),
+       'context':('tests/test_context_profile.c',True)}
+tracked=core+[n for n,_ in tests.values()]+['tests/fake_executor.c','tests/fake_executor.h',
+    'src/worker_internal.h','include/lie/core.h','include/lie/prompt_budget.h',
+    'src/http/prompt_budget_wire.c','src/http/prompt_budget_wire.h','src/http/telemetry_detail.c','CMakeLists.txt']
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+pins={n:sha(R/n)for n in tracked};rows=[]
+
+
+def save(passed):
+    value=dict(passed=passed,scope='Real C17 core with synthetic provider; NOT-INFERENCE',
+        rows=rows,source_sha256=pins,CPU_only=True,remote_access=False,GPU_used=False,
+        model_inference=False,actual_CMake_or_CTest_executed=False,
+        unchanged_CPU_dependency_archive=str(archive.relative_to(R)),
+        dependency_archive_sha256=sha(archive),all_dependencies_sanitizer_instrumented=False,
+        all_current_core_target_sources_compiled=len(core),future_grant=False)
+    (H/'result.json').write_text(json.dumps(value,indent=2)+'\n')
+
+
+def run(name,argv,seconds=60):
+    with(H/(name+'.stdout')).open('xb')as out,(H/(name+'.stderr')).open('xb')as err:
+        result=subprocess.run(argv,cwd=R,stdout=out,stderr=err,timeout=seconds)
+    rows.append(dict(name=name,argv=argv,actual_exit_code=result.returncode))
+    if result.returncode:
+        save(False);print(json.dumps(dict(passed=False,failed_command=name,actual_exit_code=result.returncode)))
+        raise SystemExit(result.returncode)
+
+
+for mode in('normal','sanitized'):
+    directory=H/mode;directory.mkdir()
+    flags=['-std=c17','-D_POSIX_C_SOURCE=200809L','-DLIE_VISION=0','-DLIE_DS4_CACHE_POLICY=1',
+        '-DLIE_MTP_CREDIT_WINDOW_CANDIDATE=0','-O1','-g','-ffunction-sections','-fdata-sections',
+        '-I'+str(R/'include'),'-I'+str(R/'src'),'-I'+str(R/'src/http'),
+        '-I'+str(R/'third_party/ryu'),'-I/usr/include/json-c']
+    if mode=='sanitized':flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
+    objects=[]
+    for n,source in enumerate(core):
+        obj=directory/(Path(source).name+'.o')
+        run(mode+'-core-'+str(n),[cc,*flags,'-c',str(R/source),'-o',str(obj)])
+        objects.append(str(obj))
+    fake=directory/'fake_executor.o'
+    run(mode+'-fake',[cc,*flags,'-c',str(R/'tests/fake_executor.c'),'-o',str(fake)])
+    for name,(source,uses_core)in tests.items():
+        executable=directory/name;mapping=directory/(name+'.map')
+        dependencies=[*objects,str(fake),str(archive)]if uses_core else[str(R/'src/http/prompt_budget_wire.c')]
+        run(mode+'-'+name+'-link',[cc,*flags,str(R/source),*dependencies,
+            '-Wl,--gc-sections','-Wl,-Map='+str(mapping),'-ljson-c','-luv','-lpthread','-lm','-ldl','-o',str(executable)])
+        if uses_core:
+            # An unchanged helper may come from the archive; a private core
+            # member must never satisfy this current-worker-layout fixture.
+            text=mapping.read_text()
+            stems={Path(x).name.removesuffix('.c')for x in core}
+            pulled=re.findall(re.escape(str(archive))+r'\(([^)]+)\)',text)
+            assert not any(member.removesuffix('.o').removesuffix('.c')in stems for member in pulled)
+        run(mode+'-'+name+'-execute',[str(executable)],30)
+    # Compile the real HTTP caller too; final server linkage/CTest is separate.
+    run(mode+'-HTTP-caller-compile',[cc,*flags,'-c',str(R/'src/http/telemetry_detail.c'),
+        '-o',str(directory/'telemetry_detail.o')])
+assert all(sha(R/n)==pin for n,pin in pins.items())
+save(True)
+print(json.dumps(dict(passed=True,compiled_core_sources_per_configuration=len(core),
+    configurations=2,actual_test_executions=len(tests)*2,actual_commands=len(rows),
+    actual_CMake_or_CTest_executed=False,remote_access=False,GPU_used=False)))

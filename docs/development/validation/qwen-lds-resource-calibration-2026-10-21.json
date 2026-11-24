@@ -1,0 +1,338 @@
+{
+  "schema": "synapse-lie.lds-resource-qualification.v1",
+  "passed": true,
+  "model_optimized": false,
+  "throughput_claim": false,
+  "model_bottleneck_identified": false,
+  "probe_binary_sha256": "3dac2be9795ec77a21b4f626076b987cde5d5fccf4bba73c75ef809f3642de24",
+  "plan_sha256": "ce016cf3492a55215a4abed0b65cf67b8a1105fa91358749e6985523aad84231",
+  "frozen_remote_review_exit": 1,
+  "actual_launcher_exit": 1,
+  "frozen_failure": "CSV aggregates 20 hardware instances, JSON exposes each instance. Original failure and receipts remain immutable.",
+  "corrected_CPU_replay_exit": 0,
+  "corrected_reviewer_sha256": "b343892f5d9b94250387a56fbbb73af85d19965eed4b7d10533a3213639fceef",
+  "corrected_replay_sha256": "d16184e78e58e8904d639c0c526dfece3d5300fd19af3c1b69b95ef47181cfd8",
+  "full_arrays": 70,
+  "full_output_words": 1146880,
+  "guard_words_checked": 4480,
+  "counter_verdict": {
+    "LDS_counter_control_qualified": true,
+    "active_nonzero": true,
+    "address_patterns_separated": true,
+    "derived_raw_ratio_agrees": true,
+    "median_LDSBankConflict": {
+      "broadcast": 0.0,
+      "conflict": 96.49805447470817,
+      "contiguous": 0.0
+    },
+    "wave_count_valid": true
+  },
+  "profiled_dispatches": 30,
+  "loaded_code_object_bound": true,
+  "selected_model_binary_unchanged": true,
+  "installed_tool_identity": {
+    "installed_files": [
+      {
+        "path": "/opt/rocm/bin/rocprofv3",
+        "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+        "actual_sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+        "matches_historical": true
+      },
+      {
+        "path": "/opt/rocm/lib/libhsa-amd-aqlprofile64.so.1.0.0",
+        "sha256": "d1cf160461aad39c1e7032ff772c443cb75b0c94fc35df3ff0abe87e5207ac8e",
+        "actual_sha256": "d1cf160461aad39c1e7032ff772c443cb75b0c94fc35df3ff0abe87e5207ac8e",
+        "matches_historical": true
+      },
+      {
+        "path": "/opt/rocm/lib/librocprofiler-sdk.so.1.1.0",
+        "sha256": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f",
+        "actual_sha256": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f",
+        "matches_historical": true
+      },
+      {
+        "path": "/opt/rocm/share/rocprofiler-sdk/counter_defs.yaml",
+        "sha256": "a4f129653c1f1ea35458a09c81eb8f6e2be3be62661ec5bbd4b5aadceb11a2e5",
+        "actual_sha256": "a4f129653c1f1ea35458a09c81eb8f6e2be3be62661ec5bbd4b5aadceb11a2e5",
+        "matches_historical": true
+      }
+    ],
+    "kfd": [],
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78"
+  },
+  "retained_FETCH_SIZE_failure": {
+    "record": "config/q2-counter-calibration-results.json",
+    "sha256": "4b30fab597c6ce404a9868031e20bec853ce6f8ba2009845d41fbff712c8d79d",
+    "installed_stack_identical": true,
+    "use_as_DRAM_bandwidth": false,
+    "repeat_required_from_new_evidence": false
+  },
+  "artifact_hashes_verified": 80,
+  "external_passed": true,
+  "strong_closure_sha256": "71c766922d7c863b727924998e5afbced049746f97d96d41de1e352426ce355f",
+  "release_sha256": "ffc19a3f84a07bc12d8f9f35ea63f4ec2393f259009cea89f58806475207969b",
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "local_tests": {
+    "passed": true,
+    "GPU_used": false,
+    "full_array_and_counter_negative_controls": [
+      "full-array-word-0",
+      "full-array-word-32",
+      "full-array-word-16447",
+      "truncated-array",
+      "stale-seed-output",
+      "invalid-counter-nan",
+      "invalid-counter-inf",
+      "invalid-counter--1",
+      "invalid-SQ_WAVES_sum",
+      "invalid-LDSBankConflict",
+      "invalid-SQC_LDS_IDX_ACTIVE",
+      "invalid-SQC_LDS_BANK_CONFLICT",
+      "wrong-frozen-model-shape",
+      "wrong-frozen-model-count",
+      "missing-hardware-instance",
+      "missing-instance-descriptor",
+      "missing-row",
+      "duplicate-row",
+      "wrong-kernel",
+      "wrong-geometry",
+      "bad-metric",
+      "wrong-values",
+      "nonfinite",
+      "missing-json"
+    ],
+    "three_address_patterns_bounds_checked": true,
+    "static_32bank_pattern_is_not_runtime_counter_evidence": true
+  },
+  "static_probe_build": {
+    "passed": true,
+    "GPU_used": false,
+    "binary_sha256": "3dac2be9795ec77a21b4f626076b987cde5d5fccf4bba73c75ef809f3642de24",
+    "code_objects": [
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r181-lds-resource/code-objects-lds/co00.hsaco",
+        "sha256": "7f73c1acc23b0a3def3b14b227c1b06ed9310250c2bc511006d9765987e1071f",
+        "metadata": [
+          {
+            ".args": [
+              {
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 8,
+                ".size": 4,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 16,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_x"
+              },
+              {
+                ".offset": 20,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_y"
+              },
+              {
+                ".offset": 24,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_z"
+              },
+              {
+                ".offset": 28,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_x"
+              },
+              {
+                ".offset": 30,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_y"
+              },
+              {
+                ".offset": 32,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_z"
+              },
+              {
+                ".offset": 34,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_x"
+              },
+              {
+                ".offset": 36,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_y"
+              },
+              {
+                ".offset": 38,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_z"
+              },
+              {
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_x"
+              },
+              {
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_y"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_z"
+              },
+              {
+                ".offset": 80,
+                ".size": 2,
+                ".value_kind": "hidden_grid_dims"
+              }
+            ],
+            ".group_segment_fixed_size": 0,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 272,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "lie_resource_wave_probe",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 7,
+            ".sgpr_spill_count": 0,
+            ".symbol": "lie_resource_wave_probe.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 4,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          },
+          {
+            ".args": [
+              {
+                ".address_space": "global",
+                ".offset": 0,
+                ".size": 8,
+                ".value_kind": "global_buffer"
+              },
+              {
+                ".offset": 8,
+                ".size": 4,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 12,
+                ".size": 4,
+                ".value_kind": "by_value"
+              },
+              {
+                ".offset": 16,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_x"
+              },
+              {
+                ".offset": 20,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_y"
+              },
+              {
+                ".offset": 24,
+                ".size": 4,
+                ".value_kind": "hidden_block_count_z"
+              },
+              {
+                ".offset": 28,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_x"
+              },
+              {
+                ".offset": 30,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_y"
+              },
+              {
+                ".offset": 32,
+                ".size": 2,
+                ".value_kind": "hidden_group_size_z"
+              },
+              {
+                ".offset": 34,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_x"
+              },
+              {
+                ".offset": 36,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_y"
+              },
+              {
+                ".offset": 38,
+                ".size": 2,
+                ".value_kind": "hidden_remainder_z"
+              },
+              {
+                ".offset": 56,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_x"
+              },
+              {
+                ".offset": 64,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_y"
+              },
+              {
+                ".offset": 72,
+                ".size": 8,
+                ".value_kind": "hidden_global_offset_z"
+              },
+              {
+                ".offset": 80,
+                ".size": 2,
+                ".value_kind": "hidden_grid_dims"
+              }
+            ],
+            ".group_segment_fixed_size": 32768,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 272,
+            ".language": "OpenCL C",
+            ".language_version": [
+              2,
+              0
+            ],
+            ".max_flat_workgroup_size": 256,
+            ".name": "lie_resource_lds_probe",
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 9,
+            ".sgpr_spill_count": 0,
+            ".symbol": "lie_resource_lds_probe.kd",
+            ".uniform_work_group_size": 1,
+            ".uses_dynamic_stack": false,
+            ".vgpr_count": 6,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1
+          }
+        ]
+      }
+    ],
+    "masked_preflight_exit": 0,
+    "invalid_cli_exit": 2,
+    "source_sha256": {
+      "tools/qualification/lds-resource-probe.hip": "1c55e1c1e9bc13a8423baa4e3619eac5169d377ad8001c1312a6eaaccd604d8b",
+      "tools/qualification/review-lds-resource.py": "22a6f388dc15aa466957289a71c15e63e61e666bb7dc4488d2888085e2133daf",
+      "tools/qualification/test-lds-resource-review.py": "3e60c4f6f91508ad04415dd3bf6658bbb434b0f54d9b5b4a5fe5ee051983f812"
+    },
+    "all_modes_same_LDS_machine_body": true,
+    "static_resources_not_measured_occupancy": true
+  },
+  "initial_static_audit_exit": 1,
+  "initial_static_failure": "Volatile shared read lowered through FLAT. Final no-instruction compiler memory fence produces genuine ds_load_b32 in a 256-iteration loop; unchanged single LDS body across strides.",
+  "next": "One separate frozen diagnostic on selected current-parent high-cost prefill launches using this exact calibrated counter group. Instrumented timing is not a performance claim."
+}

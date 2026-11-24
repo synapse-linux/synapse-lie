@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "tar",
+    "-I",
+    "zstd -T1 -3",
+    "-cf",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r597-output-q8-address-qualifier/qualified-clients.tar.zst",
+    "-C",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+    "build/q2-output-q8-address-qualifier-r597/lie-output-q8-transport",
+    "build/q2-output-q8-address-qualifier-r597/lie-output-q8-qualify"
+  ],
+  "actual_exit_code": 0,
+  "stderr": ""
+}

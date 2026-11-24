@@ -1,0 +1,323 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "benchmark_complete": false,
+  "live_output_excluded": true,
+  "exact_text_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/admission-observation.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/admission-observation.json",
+      "sha256": "33ba27fe13dacf7f479e106087d6cf79e8337b86c21a3f15d629b2318f89e70f",
+      "bytes": 452,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/analyze-result.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/analyze-result.py",
+      "sha256": "1a5e9ae1ae346c1a7ec61082e8038ef12ffbee2a9a82fc2fe59d4647b83386e7",
+      "bytes": 6552,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/binding.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/binding.json",
+      "sha256": "3cc54ec3b5c86a25ca2e8ab066074d416e76564ed09082943e40673114c10b93",
+      "bytes": 1680,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/collect.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/collect.py",
+      "sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+      "bytes": 5579,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/core-case.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/core-case.py",
+      "sha256": "70b00b2c553c3af84464f484d0dcfe2b48f4ad8e70dc2502131ddbf6aa9a8533",
+      "bytes": 4185,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/created-storage.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/drive-window.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/external-check.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/external-check.py",
+      "sha256": "2a72b53b813bc9eb45eb08af7660c4ddb74a8d72db0a314cf6df6933bde40d94",
+      "bytes": 3465,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/command.log",
+      "sha256": "60a5c92150992b4c24f2962a3ebe68a1e33b8e2637b0a19554c22da90028f6fa",
+      "bytes": 61,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/plan.json",
+      "sha256": "a08409f331b4a377f0e6d604c1a4f94c3aa78ea742ecf72721db5f3ccd7e861f",
+      "bytes": 988,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls-thermal/result.json",
+      "sha256": "81d7c3e0f3babaabd5a426ddf1016ea7b602ae56906dbfd9e4682ffb27cbf8f3",
+      "bytes": 482,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-controls.json",
+      "sha256": "dd60df1b5bb292279693012317edc1c77a61635e8fa0e76b2cbb3b0606bc338e",
+      "bytes": 505,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-live.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-live.json",
+      "sha256": "96e4c86b190cdc2a1b28bb875c1ac3c26c6396bcf4dccd03b1f46b49d8467ed7",
+      "bytes": 1906,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-lookup.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-lookup.json",
+      "sha256": "2b77179125b6b1eb4ccd6f0007986e5580fcff8729a42bdde42dcd8eee4fa96c",
+      "bytes": 1898,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-plan.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/freeze-plan.py",
+      "sha256": "ec16f5f1b2ddcffffb6e723e6978abbb23fe91d9d9749ec19afe0a2449c3d7bb",
+      "bytes": 7766,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/initial-local-syntax-failure.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/initial-local-syntax-failure.raw.json",
+      "sha256": "2bd8fd46b60b68640f431f71889491d3c44a30119c9564d732dde0fcf3e89a1c",
+      "bytes": 10416,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/launch-window.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-checks.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-checks.json",
+      "sha256": "0ab7ee99a61dab7a44a0ee9c64435638430117d08e7eb030c0e837f4db92a138",
+      "bytes": 3657,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-draft.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-draft.json",
+      "sha256": "47696758f0c0b26c267b99f296183f55de7be1c9e09c0f34683df585265763f8",
+      "bytes": 39797,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/command.log",
+      "sha256": "cff5b7de72511c9deb7fbfce5bfabe1e3810bdf51116533e81d3817aa82517c9",
+      "bytes": 82,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/plan.json",
+      "sha256": "1b68424b59d0523fa9846e60ae4eaaae7283d4bdffdb15510be20df8e634aab7",
+      "bytes": 988,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/method-thermal/result.json",
+      "sha256": "7a19e3c0e8501e62e72034209103d5434ccaedfdc90390f2eabae7ae2aa008ba",
+      "bytes": 482,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/command.log",
+      "sha256": "a3db160a5c9f6b38790a3993ab7a828de8674cb355d05b341d0cad27e6e765fb",
+      "bytes": 184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/plan.json",
+      "sha256": "bbc27e729b7246127035a771552766fc3a2413469af7bb117deee69d93ae531d",
+      "bytes": 995,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check-thermal/result.json",
+      "sha256": "1f173087504036f5766bec711ed4b53d0ac7dacda48f6c2a226eb14c03ee19cb",
+      "bytes": 488,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-check.json",
+      "sha256": "85a571f9b92042a8affc5cbf95d5fb091fddedddcc544875e24e88c2b031120b",
+      "bytes": 198,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/command.log",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/command.log",
+      "sha256": "a3db160a5c9f6b38790a3993ab7a828de8674cb355d05b341d0cad27e6e765fb",
+      "bytes": 184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/plan.json",
+      "sha256": "bbc27e729b7246127035a771552766fc3a2413469af7bb117deee69d93ae531d",
+      "bytes": 995,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/result.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-final-check-thermal/result.json",
+      "sha256": "bdb65d7ccd23cee351bf0531101020a8bf0ffacb6ee7bdcb96a3cb3ff862b30b",
+      "bytes": 488,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-verification.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/preparation-verification.json",
+      "sha256": "98ae056a67db80c26b8b0c52dd1c79b94c44febc06ab2ac271cd0958993a70d3",
+      "bytes": 3880,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/prepare-method.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/prepare-method.py",
+      "sha256": "fec8ba2dc0df2fc224e86fbc9a10de829f1789a0323eb596b0f4eff8e8684704",
+      "bytes": 7899,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/profile-review.py.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/profile-review.py",
+      "sha256": "2cb16b63ccb36c44bf27539a235e373f95fe7de4d0ad6bfbb80d30b94b04c0fe",
+      "bytes": 6729,
+      "wrapped": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/reference-frontiers.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/reference-frontiers.json",
+      "sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+      "bytes": 220184,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/replay.py.raw.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "bytes": 3759,
+      "wrapped": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/retain-preparation.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/retain-preparation.py",
+      "sha256": "c25f8189679513e4a18080d3c83bc12602e8afe379c842b7dc11bccbf4ba8880",
+      "bytes": 2000,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/review.py",
+      "sha256": "b91b35d72aac9bc726763b665f0913988b182c1dc5daacffe5a979714a2a9cbd",
+      "bytes": 12218,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/storage-inspect.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-freeze.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-freeze.py",
+      "sha256": "3eae5db8a281d00842f169f91fa27d44f61f482ca7669b1fb8130106ce3a5368",
+      "bytes": 2115,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-method.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-method.py",
+      "sha256": "a73fb9c78e49171b4357ed33e52e063bccc0ebef523f6b6e4733f6d38b285ca3",
+      "bytes": 8928,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/verify-preparation.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/verify-preparation.py",
+      "sha256": "ed0cbc8ba5f513489e7c6a2cff4fc5ece19819f1cda4ef3ba8dc6d3817970ef6",
+      "bytes": 2801,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/walk-review.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-plan.json",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-plan.json",
+      "sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+      "bytes": 43522,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-plan.sha256",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-plan.sha256",
+      "sha256": "4d9b42f212df13ec97e868467deac7c71d936cb0e9a0f98f2817b10115312ec6",
+      "bytes": 65,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-runner.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window-runner.py",
+      "sha256": "5e1548692e901c2dc666db204d631d42a29dbe6daaf99827fdd1a3fe79c9c318",
+      "bytes": 52657,
+      "wrapped": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window_progress.py",
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810,
+      "wrapped": false
+    }
+  ]
+}

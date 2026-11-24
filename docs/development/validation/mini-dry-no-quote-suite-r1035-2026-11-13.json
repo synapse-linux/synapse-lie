@@ -1,0 +1,118 @@
+{
+  "schema": "synapse-lie.original-Mini-no-quote-candidate-frozen.v1",
+  "date": "2026-11-13",
+  "parent_commit": "7bd2f245d",
+  "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+  "server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "original_model_metadata_only": true,
+  "only_configuration_delta": "DRY sequence breakers:newline/colon/asterisk;remove quote",
+  "context": 262144,
+  "chunk": 2048,
+  "thinking": "medium;no numeric cap",
+  "MTP": "embedded;unchanged",
+  "KV": "auto RAM;unchanged policy",
+  "sampling": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "DRY_multiplier": 1,
+    "DRY_base": 1.75,
+    "DRY_allowed_length": 2,
+    "DRY_window": 64
+  },
+  "evaluation": {
+    "original_tasks": 19,
+    "attempts_per_task": 1,
+    "concurrency": 1,
+    "agent_timeout_seconds": 10800,
+    "whole_seconds": 218700,
+    "stop_on_task_failure": false,
+    "original_order_unchanged": true,
+    "hidden_or_conditional_retry": false
+  },
+  "CPU_qualification": {
+    "scope_and_capture_refusals": 30,
+    "unchanged_keeper_functions": 20,
+    "original_session_and_review_sources_unchanged": true,
+    "host_controls_sha256": "d5bcb6422921af3245d8ba5dce27192c29a8f7cbe01ba261808e21f6b6f91f8e",
+    "method_invariance_sha256": "a62dc4fa0bc90a03b5dfa1216c289f2457b79f7de34d42d02c2ee1fb8ecf99e8",
+    "configuration_delta_sha256": "535508f3c34ede273ed3077439700973d175255961f8c8f153db35641194caf0",
+    "thermal_limit_C": 98,
+    "peak_CPU_C": 94.375
+  },
+  "fresh_preflight": {
+    "passed": true,
+    "KFD_empty": true,
+    "model_metadata_unchanged": true,
+    "boot_id": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+    "registry_sha256": "240f7d395fdb5b7c1f72ebd4c6f8b3f80a01e6a9b744c2658e5ae9eb9b452464",
+    "previous_strong_sha256": "0f181fe30a3e67e059ed3c0b5c7e67a9ce8d190befb466d7d1f681529d3061f9",
+    "previous_release_sha256": "b40f78377e5ea9f47fd9afabf2e53c801d13d6b5ad37860b740e6fd0a0fadc4b"
+  },
+  "original_benchmark_source_files": 232,
+  "original_Harbor_source_pins": 6,
+  "task_and_Harbor_patches": false,
+  "production_changed": false,
+  "policy_promoted": false,
+  "original_mini_baseline": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0,
+    "preserved": true
+  },
+  "retained_read_only_SSH_timeout_exit": 255,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "peer_ACK_claimed": false,
+  "admitted": true,
+  "task_results_available": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "admission_at": "2026-11-13T16:49:45.160861+00:00",
+  "keeper": {
+    "pid": 494073,
+    "start_ticks": 15832634
+  },
+  "server": {
+    "pid": 494078,
+    "start_ticks": 15832710
+  },
+  "live_binding_receipts": {
+    "passed": true,
+    "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+    "source_files_verified": 232,
+    "original_tasks_unchanged": true,
+    "original_Harbor_source_pins": 6,
+    "runtime_library_pins_mapped": 5,
+    "runtime_image": "sha256:2ad84d2e8dab570675dd62cfeeef72106387f898a3840cbac0f2f58084010876",
+    "actual_MTP_drafts": true,
+    "actual_thinking": true,
+    "actual_cached_tokens": 21948,
+    "breakers": [
+      "\n",
+      ":",
+      "*"
+    ],
+    "exact_frozen_server_argv": true,
+    "proof_sha256": {
+      "mini-source-verification.json": "1b0eb9a1864ecf904bc3905f0cd9a3c6873c7dd29280433c63209d86b2bb5e77",
+      "q2/runtime-proof.json": "9cc521e203aca897f206f1ae2bd3672c0f0eb2cd7a88c5f27cdf60c6d4a37f8f",
+      "q2/admission-proof.json": "c8092c2b281a93e7b43a45e51288822eaacecab768db162442971d0e5dd2d721"
+    },
+    "new_GPU_work": false
+  },
+  "live_binding_receipts_sha256": "abec3ec6ba3eea21d180b88fe54655a9e2206e480b16e4a551eb8f0dacb9af47",
+  "last_verified_status_at": "2026-11-13T16:56:18.249874+00:00",
+  "current_task": "break-filter-js-from-html",
+  "completed_tasks": 0,
+  "read_only_monitor_attached": true,
+  "original_task_or_server_restarted": false,
+  "local_observer_note": "A sandbox /proc view could not see the host observer;correct host namespace verifies the original PID/start live. A duplicate observer guard refused exit1;the original suite was not restarted.",
+  "comparison_limits": [
+    "One independent configuration qualification,not a replay of the baseline HTTP/cache/RNG trajectory.",
+    "Historical task wall comparisons are descriptive;generated content and routing can differ.",
+    "Four unscored admission requests are excluded from Mini task results.",
+    "No policy promotion or quality-fix claim before completed task/anomaly review."
+  ]
+}

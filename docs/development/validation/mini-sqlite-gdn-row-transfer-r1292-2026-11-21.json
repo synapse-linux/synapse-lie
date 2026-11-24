@@ -1,0 +1,128 @@
+{
+  "scope": "halo-q2-sqlite-gdn-row-transfer-20261121-r1292",
+  "plan_sha256": "28145748f0ed2a75fd0946b9a8b9d023756b2823784d198ffdb3c3985eb7c160",
+  "strong_sha256": "37d90f22de1fe925d480a4d4f90633362b53478e9100fd0c8f3aafa9228eb815",
+  "release_sha256": "cfd1c34d3c58ce9d705d030b0637c08c060b8b877850ba25fb1da09d4164c34a",
+  "source_strong_sha256": "8a42c736982e17513cb2a7c3359dba9f33fd12efe8d7a717c132c7d380777714",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 448,
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "native-44": {
+      "stop_minus_use": -5.678504943847656,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "f582bd768baada0e8eafcfacfc833a9ebae3c24e458cbe26154976902035e7a3",
+      "changed_downstream_rows": 7,
+      "change_in_stop_margin": 0.27036094665527344,
+      "fraction_of_native_reference_margin_gap": 0.06829646932303396
+    },
+    "native-45": {
+      "stop_minus_use": -3.7483348846435547,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "7ce41ea7a44be341a75d9d7e137ea17b1f51f8a816135528a201e5a8bf8dacbe",
+      "changed_downstream_rows": 5,
+      "change_in_stop_margin": 2.200531005859375,
+      "fraction_of_native_reference_margin_gap": 0.5558809443276835
+    },
+    "native-46": {
+      "stop_minus_use": -4.997203826904297,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "cff490933261a58b8c6ae33318bea18289001e9f67fc0cd2a76fd0657052d884",
+      "changed_downstream_rows": 3,
+      "change_in_stop_margin": 0.9516620635986328,
+      "fraction_of_native_reference_margin_gap": 0.24040143273847897
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "interpretation": "One projected recurrent-attention row is replaced in a fresh F32 reference process per intervention. Downstream computation uses reference state and gates. The effects of separate replacements need not add."
+}

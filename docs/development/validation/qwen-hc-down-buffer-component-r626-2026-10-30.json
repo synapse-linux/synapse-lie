@@ -1,0 +1,107 @@
+{
+  "schema": "lie.qwen.hc-down-buffer-component.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "actual_model_test": false,
+  "performance_scope": "Complete isolated original-F16 HC-down/SiLU/F32/RN-half operator",
+  "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+  "label": "lie-hc-down-buffer-20261030-r626",
+  "parent_ms_per_call": 0.7275480758680556,
+  "candidate_ms_per_call": 0.7603300541666667,
+  "latency_delta_percent": 4.50581609462688,
+  "improving_pairs": 0,
+  "measured_pairs": 12,
+  "warmup_pairs": 2,
+  "order_strata": {
+    "0": {
+      "pairs": 6,
+      "parent_ms_per_call": 0.7289824881944444,
+      "candidate_ms_per_call": 0.7598125666666667,
+      "latency_delta_percent": 4.229193289482547
+    },
+    "1": {
+      "pairs": 6,
+      "parent_ms_per_call": 0.7261136635416666,
+      "candidate_ms_per_call": 0.7608475416666667,
+      "latency_delta_percent": 4.783531817261677
+    }
+  },
+  "complete_array_pairs": 120,
+  "private_candidate_array_pairs": 104,
+  "native_fallback_array_pairs": 16,
+  "FP64_witnesses": 216,
+  "deliberate_one_bit_array_faults_rejected": 36,
+  "timed_complete_arrays": 168,
+  "changed_input_graph_replays": 3,
+  "graph": {
+    "actual_graphs": 3,
+    "kernel_nodes": 8,
+    "explicit_arguments": 32,
+    "dependency_edges": 5,
+    "distinct_timing_banks": 3
+  },
+  "actual_loaded_comparison_module_verified": true,
+  "fallback_module_runtime_capture_claimed": false,
+  "artifact_hashes_verified": 33,
+  "local_hashes_verified": 32,
+  "raw_archive_retained_remotely": true,
+  "raw_archive": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-buffer-20261030-r626/operand-buffer/arrays.bin.gz",
+    "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+    "bytes": 1065569544
+  },
+  "exact_saved_full_array_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "extra_post_replay_scan_claimed": false,
+  "original_F16_values_and_ordered_math_preserved": true,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "CPU_peak_C": 77.375,
+  "GPU_peak_C": 45.0,
+  "CPU_limit_C": 100,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 38.4180441449862,
+    "identity": {
+      "pid": 2628566,
+      "start_ticks": 40600661
+    },
+    "heartbeats": 2,
+    "future_grant": false
+  },
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "operand-buffer",
+      "index": 0
+    }
+  ],
+  "independent_review_exit_code": 0,
+  "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+  "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+  "released_at": "2026-10-30T18:22:44.768818+00:00",
+  "decision": {
+    "candidate_private_OFF": true,
+    "normal_default_promoted": false,
+    "unchanged_GPU_retry_planned": false,
+    "reason": "Complete operator is slower in all12measured pairs and both order strata despite exact arrays/FP64/graphs/modules;fewer static packets/usedVGPR do not establish a runtime benefit.",
+    "no_arbitrary_gain_floor": true,
+    "model_benchmark_not_justified_for_this_unchanged_variant": true,
+    "no_AR_performance_inference": true,
+    "hardware_cause_identified": false,
+    "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery."
+  },
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "quality_assessed": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "future_grant": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false
+}

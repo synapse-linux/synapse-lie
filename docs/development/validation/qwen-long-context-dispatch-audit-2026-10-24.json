@@ -1,0 +1,819 @@
+{
+  "schema": "synapse-lie.saved-long-context-dispatch-audit.v1",
+  "passed": true,
+  "GPU_used": false,
+  "new_model_jobs": 0,
+  "product_default_changed": false,
+  "evidence_scope": "R222 saved TG1 numerical trace, byte-identical numerical module to R223; not a fresh R282 profile or current throughput attribution.",
+  "numerical_module_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "profile_review_sha256": "2637bde5c86cb0d4680a4c8173264ea814cb88710feb30344716acb501aaeb4f",
+  "profile_trace_sha256": "7e04c1ed9cf9e70e8f587b713eae39f0478a243a6f823ce0042b9f620e200f85",
+  "history_review_sha256": "365dea7ee9327c6f2d58a0b48844ed124829cf404dab9fa477b3b172f5379190",
+  "historical_R253_128K": {
+    "context": 131072,
+    "control_PP": 1342.7832645348417,
+    "candidate_PP": 1349.35154970927,
+    "PP_delta_pct": 0.489154530586422,
+    "control_AR": 26.61964681504724,
+    "candidate_AR": 26.633782080198564,
+    "AR_delta_pct": 0.053100874138323206,
+    "control_PP_samples": [
+      1341.5466065645403,
+      1344.0222045488406
+    ],
+    "candidate_PP_samples": [
+      1350.5157945578596,
+      1348.1893104626392
+    ],
+    "control_AR_samples": [
+      26.609130674728274,
+      26.630171270777296
+    ],
+    "candidate_AR_samples": [
+      26.633218307418087,
+      26.63434587684747
+    ],
+    "adjacent_PP_pair_delta_pct": [
+      0.6685707339149305,
+      0.31004740098006245
+    ],
+    "adjacent_AR_pair_delta_pct": [
+      0.09052393700592631,
+      0.015676226892136214
+    ]
+  },
+  "fixed_family_dispatches": [
+    {
+      "family": "dense_projections",
+      "first_symbol_count": 9,
+      "first_dispatch_count": 292,
+      "changes": [
+        {
+          "context": 4096,
+          "differences": [
+            {
+              "symbol": "void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+              "before": 12,
+              "after": 24
+            }
+          ]
+        }
+      ],
+      "changes_after_8K": []
+    },
+    {
+      "family": "HC",
+      "first_symbol_count": 7,
+      "first_dispatch_count": 240,
+      "changes": [],
+      "changes_after_8K": []
+    },
+    {
+      "family": "routed",
+      "first_symbol_count": 6,
+      "first_dispatch_count": 288,
+      "changes": [],
+      "changes_after_8K": []
+    }
+  ],
+  "all_64_attention_selections": [
+    {
+      "context": 2048,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 43898494,
+      "indexer_score_ns": 0,
+      "total_gpu_kernel_ns": 1251027769
+    },
+    {
+      "context": 4096,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 92774905,
+      "indexer_score_ns": 20292649,
+      "total_gpu_kernel_ns": 1329011771
+    },
+    {
+      "context": 6144,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 114944426,
+      "indexer_score_ns": 21344703,
+      "total_gpu_kernel_ns": 1351534993
+    },
+    {
+      "context": 8192,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 128386530,
+      "indexer_score_ns": 22443031,
+      "total_gpu_kernel_ns": 1366636857
+    },
+    {
+      "context": 10240,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 139150096,
+      "indexer_score_ns": 23413247,
+      "total_gpu_kernel_ns": 1377577977
+    },
+    {
+      "context": 12288,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 147792440,
+      "indexer_score_ns": 24501103,
+      "total_gpu_kernel_ns": 1387004025
+    },
+    {
+      "context": 14336,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 155254051,
+      "indexer_score_ns": 25393440,
+      "total_gpu_kernel_ns": 1392314945
+    },
+    {
+      "context": 16384,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 160744833,
+      "indexer_score_ns": 26482212,
+      "total_gpu_kernel_ns": 1397605093
+    },
+    {
+      "context": 18432,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 160245844,
+      "indexer_score_ns": 27045717,
+      "total_gpu_kernel_ns": 1385318493
+    },
+    {
+      "context": 20480,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 165286957,
+      "indexer_score_ns": 28042774,
+      "total_gpu_kernel_ns": 1391783988
+    },
+    {
+      "context": 22528,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 168762470,
+      "indexer_score_ns": 29211225,
+      "total_gpu_kernel_ns": 1399981898
+    },
+    {
+      "context": 24576,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 171765834,
+      "indexer_score_ns": 30166759,
+      "total_gpu_kernel_ns": 1403024007
+    },
+    {
+      "context": 26624,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 173537592,
+      "indexer_score_ns": 31293207,
+      "total_gpu_kernel_ns": 1406316238
+    },
+    {
+      "context": 28672,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 176217042,
+      "indexer_score_ns": 32277664,
+      "total_gpu_kernel_ns": 1411770014
+    },
+    {
+      "context": 30720,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 179506999,
+      "indexer_score_ns": 33264121,
+      "total_gpu_kernel_ns": 1414975778
+    },
+    {
+      "context": 32768,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 182075854,
+      "indexer_score_ns": 34340735,
+      "total_gpu_kernel_ns": 1421866749
+    },
+    {
+      "context": 34816,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 180181020,
+      "indexer_score_ns": 35466824,
+      "total_gpu_kernel_ns": 1420435830
+    },
+    {
+      "context": 36864,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 182989710,
+      "indexer_score_ns": 36544160,
+      "total_gpu_kernel_ns": 1422915766
+    },
+    {
+      "context": 38912,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 186501663,
+      "indexer_score_ns": 37620019,
+      "total_gpu_kernel_ns": 1427432415
+    },
+    {
+      "context": 40960,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 187799189,
+      "indexer_score_ns": 38554108,
+      "total_gpu_kernel_ns": 1429351350
+    },
+    {
+      "context": 43008,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 187510759,
+      "indexer_score_ns": 39672882,
+      "total_gpu_kernel_ns": 1429960048
+    },
+    {
+      "context": 45056,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 189103681,
+      "indexer_score_ns": 40868050,
+      "total_gpu_kernel_ns": 1436030127
+    },
+    {
+      "context": 47104,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 190176647,
+      "indexer_score_ns": 41756148,
+      "total_gpu_kernel_ns": 1434071879
+    },
+    {
+      "context": 49152,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 193728516,
+      "indexer_score_ns": 42967876,
+      "total_gpu_kernel_ns": 1442921030
+    },
+    {
+      "context": 51200,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 190561718,
+      "indexer_score_ns": 43978605,
+      "total_gpu_kernel_ns": 1439199561
+    },
+    {
+      "context": 53248,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 194029269,
+      "indexer_score_ns": 45037547,
+      "total_gpu_kernel_ns": 1445636046
+    },
+    {
+      "context": 55296,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 194259904,
+      "indexer_score_ns": 46351787,
+      "total_gpu_kernel_ns": 1447223668
+    },
+    {
+      "context": 57344,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 195859388,
+      "indexer_score_ns": 47334008,
+      "total_gpu_kernel_ns": 1451541832
+    },
+    {
+      "context": 59392,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 194609504,
+      "indexer_score_ns": 48357340,
+      "total_gpu_kernel_ns": 1450236820
+    },
+    {
+      "context": 61440,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 195761148,
+      "indexer_score_ns": 49329114,
+      "total_gpu_kernel_ns": 1455169628
+    },
+    {
+      "context": 63488,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 195960299,
+      "indexer_score_ns": 50339294,
+      "total_gpu_kernel_ns": 1455483868
+    },
+    {
+      "context": 65536,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 197849257,
+      "indexer_score_ns": 51402347,
+      "total_gpu_kernel_ns": 1458773038
+    },
+    {
+      "context": 67584,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 206831708,
+      "indexer_score_ns": 52979187,
+      "total_gpu_kernel_ns": 1475241725
+    },
+    {
+      "context": 69632,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 209995948,
+      "indexer_score_ns": 54193912,
+      "total_gpu_kernel_ns": 1479026264
+    },
+    {
+      "context": 71680,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 213375823,
+      "indexer_score_ns": 55090928,
+      "total_gpu_kernel_ns": 1486375693
+    },
+    {
+      "context": 73728,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211063998,
+      "indexer_score_ns": 56281825,
+      "total_gpu_kernel_ns": 1484907771
+    },
+    {
+      "context": 75776,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 209560957,
+      "indexer_score_ns": 57267319,
+      "total_gpu_kernel_ns": 1486705982
+    },
+    {
+      "context": 77824,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 209908871,
+      "indexer_score_ns": 58246252,
+      "total_gpu_kernel_ns": 1489317472
+    },
+    {
+      "context": 79872,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 213286388,
+      "indexer_score_ns": 59757612,
+      "total_gpu_kernel_ns": 1494741713
+    },
+    {
+      "context": 81920,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 213153310,
+      "indexer_score_ns": 60172921,
+      "total_gpu_kernel_ns": 1494311743
+    },
+    {
+      "context": 83968,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211533348,
+      "indexer_score_ns": 61603889,
+      "total_gpu_kernel_ns": 1494546008
+    },
+    {
+      "context": 86016,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211971778,
+      "indexer_score_ns": 62296107,
+      "total_gpu_kernel_ns": 1498150700
+    },
+    {
+      "context": 88064,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 210639569,
+      "indexer_score_ns": 62859058,
+      "total_gpu_kernel_ns": 1492140531
+    },
+    {
+      "context": 90112,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 213359544,
+      "indexer_score_ns": 64075545,
+      "total_gpu_kernel_ns": 1500522372
+    },
+    {
+      "context": 92160,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 212091696,
+      "indexer_score_ns": 64826124,
+      "total_gpu_kernel_ns": 1494612998
+    },
+    {
+      "context": 94208,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 212805279,
+      "indexer_score_ns": 65865701,
+      "total_gpu_kernel_ns": 1493376228
+    },
+    {
+      "context": 96256,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 209186330,
+      "indexer_score_ns": 65944939,
+      "total_gpu_kernel_ns": 1485236583
+    },
+    {
+      "context": 98304,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211179597,
+      "indexer_score_ns": 67090953,
+      "total_gpu_kernel_ns": 1490560431
+    },
+    {
+      "context": 100352,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211987699,
+      "indexer_score_ns": 68700909,
+      "total_gpu_kernel_ns": 1497413057
+    },
+    {
+      "context": 102400,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211779662,
+      "indexer_score_ns": 69653443,
+      "total_gpu_kernel_ns": 1497925176
+    },
+    {
+      "context": 104448,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 209890428,
+      "indexer_score_ns": 69420973,
+      "total_gpu_kernel_ns": 1488681973
+    },
+    {
+      "context": 106496,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 210390137,
+      "indexer_score_ns": 71235365,
+      "total_gpu_kernel_ns": 1496188721
+    },
+    {
+      "context": 108544,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 212561001,
+      "indexer_score_ns": 73493385,
+      "total_gpu_kernel_ns": 1510289356
+    },
+    {
+      "context": 110592,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 212700077,
+      "indexer_score_ns": 73550300,
+      "total_gpu_kernel_ns": 1502419840
+    },
+    {
+      "context": 112640,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211993055,
+      "indexer_score_ns": 73849739,
+      "total_gpu_kernel_ns": 1499450811
+    },
+    {
+      "context": 114688,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211748859,
+      "indexer_score_ns": 74851716,
+      "total_gpu_kernel_ns": 1501743918
+    },
+    {
+      "context": 116736,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 210113544,
+      "indexer_score_ns": 75666455,
+      "total_gpu_kernel_ns": 1500104459
+    },
+    {
+      "context": 118784,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211147555,
+      "indexer_score_ns": 76837780,
+      "total_gpu_kernel_ns": 1505699788
+    },
+    {
+      "context": 120832,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 210629810,
+      "indexer_score_ns": 77678923,
+      "total_gpu_kernel_ns": 1503462551
+    },
+    {
+      "context": 122880,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 215884638,
+      "indexer_score_ns": 81294272,
+      "total_gpu_kernel_ns": 1524816467
+    },
+    {
+      "context": 124928,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 214894221,
+      "indexer_score_ns": 82211840,
+      "total_gpu_kernel_ns": 1528667659
+    },
+    {
+      "context": 126976,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 216231505,
+      "indexer_score_ns": 83328778,
+      "total_gpu_kernel_ns": 1526840633
+    },
+    {
+      "context": 129024,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 217787067,
+      "indexer_score_ns": 84443552,
+      "total_gpu_kernel_ns": 1530447267
+    },
+    {
+      "context": 131072,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 217259240,
+      "indexer_score_ns": 85429922,
+      "total_gpu_kernel_ns": 1532765341
+    }
+  ],
+  "selected_attention_rows": [
+    {
+      "context": 2048,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 43898494,
+      "indexer_score_ns": 0,
+      "total_gpu_kernel_ns": 1251027769
+    },
+    {
+      "context": 8192,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 128386530,
+      "indexer_score_ns": 22443031,
+      "total_gpu_kernel_ns": 1366636857
+    },
+    {
+      "context": 10240,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 139150096,
+      "indexer_score_ns": 23413247,
+      "total_gpu_kernel_ns": 1377577977
+    },
+    {
+      "context": 16384,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 160744833,
+      "indexer_score_ns": 26482212,
+      "total_gpu_kernel_ns": 1397605093
+    },
+    {
+      "context": 32768,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 182075854,
+      "indexer_score_ns": 34340735,
+      "total_gpu_kernel_ns": 1421866749
+    },
+    {
+      "context": 65536,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 197849257,
+      "indexer_score_ns": 51402347,
+      "total_gpu_kernel_ns": 1458773038
+    },
+    {
+      "context": 98304,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 211179597,
+      "indexer_score_ns": 67090953,
+      "total_gpu_kernel_ns": 1490560431
+    },
+    {
+      "context": 131072,
+      "selected": {
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 12
+      },
+      "scalar_fallback_calls": 0,
+      "wmma_ns": 217259240,
+      "indexer_score_ns": 85429922,
+      "total_gpu_kernel_ns": 1532765341
+    }
+  ],
+  "current_selector_source_sha256": {
+    "src/models/qwen_attention.c": "b7c28ea52850c37596a5fd90fa385dfbed7bcfc95e266bc4469e7c3b37bdf1f9",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_indexer_pair.c": "2ed137726e8192d087d2a7edb682ceab4675f90c3535f969d2f3ac0996d70ed9",
+    "src/models/qwen_iq2_commit.c": "3e6d0b7e00bee8104aba0508864fda77e0874a5e5f8bb54e0d8aaaf3e0b2c88d",
+    "kernels/hip/qwen_flash/attention.hip": "812060933a254ed4d45e048ffdb7aeeae7670bf82bfaff9251a98f3fca9c0019"
+  },
+  "selector_findings": [
+    "HC rows<=8192 bounds the current batch, not total context; PP2048 remains in bounds.",
+    "WMMA geometry stays 24 query heads, 2 KV heads, dimension256, ratio4; larger mask storage and late-V are explicit variants.",
+    "Private indexer query-pair has an 8K..32K eligibility interval; its qualification does not make it the normal selected kernel.",
+    "No observed dense/HC/routed symbol-count transition occurs after8K in this saved full128K trace.",
+    "A fast historical result and a slow later result do not isolate filesystem compression, cache residency, scheduling or wrapper effects."
+  ],
+  "no_cross_run_kernel_subtraction_used_as_causal_gap": true,
+  "Btrfs_compression_identified_as_sole_cause": false
+}

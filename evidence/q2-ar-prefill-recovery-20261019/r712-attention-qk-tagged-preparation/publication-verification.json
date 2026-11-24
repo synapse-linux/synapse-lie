@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "static_audit_sha256": "c82dc470c762444cba47ebd7d962afede0796eb2144b1a4dbd46e516d6f13592",
+  "validation_sha256": "3cf18eaa325618606685b9746becdb2ff9670cdc50e0dedf736f1ee59200fe60",
+  "report_sha256": "fa0ee8c9c1fbc6a8028a5355b658e82be48e38032544f52b647cf5b5980846ce",
+  "CPU_only": true
+}

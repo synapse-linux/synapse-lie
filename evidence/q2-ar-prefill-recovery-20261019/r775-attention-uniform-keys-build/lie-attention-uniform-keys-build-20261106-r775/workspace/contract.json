@@ -1,0 +1,11 @@
+{
+  "selected_parent_object_sha256": "16d459a64c44bdfeebfefcbeae7faea240092154aacc0d5a5eb4ac5d365e40d1",
+  "selected_parent_image_sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+  "parent_function_sha256": {
+    "late": "2520f1bc80f42251fc6fbf1423b1d4b5dfdae3d06d77758db8e50e3a779f2393",
+    "early": "49fcdea15ab73e19315d5ceb134fc44d0df91684881a0b9ec2567390c6a59df5"
+  },
+  "selected_normal_bench_sha256": "be91e9f83c160e31e5843291d05f4ad7ea3fcde8ab53377a212656adfb424ada",
+  "selected_normal_build": "R757",
+  "normal_default_changed": false
+}

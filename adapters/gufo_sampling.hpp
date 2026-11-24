@@ -38,8 +38,9 @@ inline uint32_t dense_greedy(std::span<const float> logits,
 }
 inline ProbabilityStorage dense_distribution(
     std::span<const float> logits,const gufo::sampling::SamplingConfig& c,
-    std::span<const gufo::sampling::TokenPenalty> p, lie_dry_state *dry=nullptr) {
-  auto o=dense_options(c);auto r=dense_row(logits,c,p,{},dry);
+    std::span<const gufo::sampling::TokenPenalty> p, lie_dry_state *dry=nullptr,
+    std::span<const uint8_t> allowed={}) {
+  auto o=dense_options(c);auto r=dense_row(logits,c,p,allowed,dry);
   ProbabilityStorage entries;
   auto w=entries.workspace();size_t count=0;
   dense_check(lie_sampling_build(&r,&o,&w,&count));entries.publish(count);return entries;

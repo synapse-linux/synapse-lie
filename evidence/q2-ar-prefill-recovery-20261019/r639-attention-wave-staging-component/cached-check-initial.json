@@ -1,0 +1,4 @@
+{
+  "actual_exit_code": 2,
+  "reason": "Git whitespace check refused a terminal blank line in the unchanged raw CPU-method log. Raw bytes are retained exactly in a base64 wrapper. No GPU/test result or exit was changed."
+}

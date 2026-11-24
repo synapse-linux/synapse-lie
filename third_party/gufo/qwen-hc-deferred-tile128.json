@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-deferred-surface.json",
+    "third_party/gufo/qwen-hc-port.json"
+  ],
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixDeferredTile128Kernel",
+  "actual_runtime_caller": "Private lie_qualify_hc_deferred_tile; no model caller",
+  "derivation": "Existing shared deferred HC body; only feature tile BM256to128, original full11argument ABI",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "be3351f2b2930c3caef087253b4ebd1177fae7712e8b4f5e603c7ff84b860482",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "6902a90de68be0619db3f510b6be04d1662783a151e61ce7f2b802c66516d4dc",
+    "tools/qualification/hc-deferred-tile-probe.h": "f030f9e75a5e1c7d36f7fbbd2747056d07115c1d05981ad0a36b8a75a8b59ec8",
+    "tools/qualification/hc-deferred-tile-probe.hip": "36f52d117a8ffad87358ac4632bcd7d89341c3e7aff76933fbef41d85bed06dd",
+    "tools/qualification/hc-deferred-tile-graph.h": "30b1804e7c513d5bc0b7b9ef5566aefe14f9dc83478cf4c7f04f12e2ce9e6ff2",
+    "tools/qualification/test-hc-deferred-tile.c": "bce9f2dd1dd0811df9054f73cc73b49b7516161e131482a7aadf2450822aa7e4",
+    "tools/qualification/hc_deferred_tile/CMakeLists.txt": "0e537a29215a1eae8f0e2949ce90539558a275dc051b62b1020e36aaf340affc"
+  },
+  "original_shared_body_sha256": "3147bc41f2175f68b2d692382abe199a33539de06283e2d03c3fe5e50eb0f368",
+  "original_arithmetic_source_preserved": true,
+  "new_quantization": false,
+  "new_precision_conversion": false,
+  "GPU_qualified": false,
+  "default_enabled": false,
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-tile128-preparation-2026-10-28.json",
+  "qualification_record_sha256": "ed68168db03880bfd9d9dcd69e282951d4a2abeb2ebe81a001667d6070e00859"
+}

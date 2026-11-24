@@ -1,0 +1,194 @@
+{
+  "task": "build-cython-ext",
+  "scope": "halo-q2-mini-cython-draft-boundary-20261121-r1342",
+  "source_task_scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "plan_sha256": "a6e650a96aa3f5a2aa16074d399164192a9ae7603229499fc2481aa73278608e",
+  "closure": {
+    "strong_sha256": "c50904d69632dcf3be8b89075fb32f2c2b7cfadbea979e3fa0193210a10e5791",
+    "release_sha256": "f823e2c1470b5df82e3eafc8eab99d77d20944bc7562ce2a532a8d17ebb8d06d",
+    "released_at": "2026-11-21T19:33:37.546161+00:00",
+    "hashes": 58,
+    "review_sha256": "307789b71060478a8f6224ba72aad92024c3ed1095e58e43daf9838d98e62dc3",
+    "empty_external_scans": 2
+  },
+  "original_task_receipt_sha256": "731c78acc208e7fb074995f42f3657d1f282edc70f914ecc375eac5fd5a707a7",
+  "trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57",
+  "original_draft_end": 1551,
+  "common_prefix_sha256": "7952c2f93cb9dbc18fe03ec2958eef7a9ddbb0cb457ab8f6d1da828acd30763f",
+  "prefilled_tokens": 17199,
+  "forced_reasoning_ids": 64,
+  "maximum_generated_per_arm": 2048,
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "reference_before": [
+    {
+      "literal_re_sub_patterns": 12,
+      "uncompilable": 2,
+      "dynamic_patterns_skipped": 0
+    }
+  ],
+  "reference_recovery": [
+    {
+      "literal_re_sub_patterns": 4,
+      "uncompilable": 0,
+      "dynamic_patterns_skipped": 0
+    }
+  ],
+  "cases": [
+    {
+      "action": "continue",
+      "seed": 42,
+      "dry_last_n": 64,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 0,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "requests_fix_script_execution": false,
+      "writes_original_fix_script": false,
+      "visible_commands_sha256": [],
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "bf5306eca36adb1dee544d9f45cfd750b11b0e49c29bd5c2617bef55e8e94844",
+      "post_intervention_frontier_sha256": "cbda1d2b58e61c59ae4658658b0680c6e5efa20b1b65bf44e2ef5897dc1646e3"
+    },
+    {
+      "action": "close",
+      "seed": 42,
+      "dry_last_n": 64,
+      "forced_close_tokens": 3,
+      "newly_generated": 650,
+      "matches_original_first_n": 0,
+      "closed_reasoning": true,
+      "visible_bytes": 1909,
+      "natural_stop": true,
+      "accepted_by_harbor": true,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 1,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": true,
+      "requests_fix_script_execution": true,
+      "writes_original_fix_script": true,
+      "visible_commands_sha256": [
+        "26f137323de82f161e97ad2bc36f24ad018774a8a2d0e290b5dac9e8ca28ede0"
+      ],
+      "literal_patterns_in_returned_scripts": [
+        {
+          "literal_re_sub_patterns": 12,
+          "uncompilable": 0,
+          "dynamic_patterns_skipped": 0
+        }
+      ],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "de636ccf6c6a40a03fd10ff3373e3e4638357a37313d18ac960da95b862cdbd5",
+      "post_intervention_frontier_sha256": "3273ca325c168007b7732b100734b67d6c84484ec9bebc228ebf8c7a92f7416e",
+      "literal_substitution_control": {
+        "alias_spelling_cases": 12,
+        "exact_expected": 12,
+        "legal_names": 12,
+        "unexpected_changes": {
+          "np.floating": "np.float64ing",
+          "np.complexfloating": "np.complex128floating",
+          "n.floating": "n.float64ing",
+          "n.complexfloating": "n.complex128floating"
+        }
+      }
+    },
+    {
+      "action": "close",
+      "seed": 19,
+      "dry_last_n": 64,
+      "forced_close_tokens": 3,
+      "newly_generated": 696,
+      "matches_original_first_n": 0,
+      "closed_reasoning": true,
+      "visible_bytes": 1978,
+      "natural_stop": true,
+      "accepted_by_harbor": true,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 1,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": true,
+      "requests_fix_script_execution": true,
+      "writes_original_fix_script": true,
+      "visible_commands_sha256": [
+        "67ec94bb7e21b653c9a1b4d2abffa83c3de3ea3d8c251bcd167d355b28d0ce48"
+      ],
+      "literal_patterns_in_returned_scripts": [
+        {
+          "literal_re_sub_patterns": 12,
+          "uncompilable": 0,
+          "dynamic_patterns_skipped": 0
+        }
+      ],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "ab47c68398cdbc11e3b0cfe3ae5fabaecea5c800fe3aba9f52c03b7553a9fb97",
+      "post_intervention_frontier_sha256": "3273ca325c168007b7732b100734b67d6c84484ec9bebc228ebf8c7a92f7416e",
+      "literal_substitution_control": {
+        "alias_spelling_cases": 12,
+        "exact_expected": 12,
+        "legal_names": 12,
+        "unexpected_changes": {}
+      }
+    },
+    {
+      "action": "continue",
+      "seed": 19,
+      "dry_last_n": 64,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 2,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "requests_fix_script_execution": false,
+      "writes_original_fix_script": false,
+      "visible_commands_sha256": [],
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "45af8a1fc958c1e58424bb9123e973697edc1970f6308334e0c40408793949bf",
+      "post_intervention_frontier_sha256": "cbda1d2b58e61c59ae4658658b0680c6e5efa20b1b65bf44e2ef5897dc1646e3"
+    }
+  ],
+  "quality_measured": false,
+  "terminal_commands_executed": 0,
+  "limitations": "All arms share the same physical prompt and the 1551 original output IDs ending at the second complete draft. The last 64 reasoning IDs reconstruct the repetition history. The original cache and random state were not restored. This is an unscored offline continuation; the sampled terminal commands were never executed."
+}

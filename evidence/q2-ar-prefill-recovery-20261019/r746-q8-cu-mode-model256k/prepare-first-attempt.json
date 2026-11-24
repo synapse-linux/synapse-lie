@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "error": "SyntaxError: expected 'else' after 'if' expression",
+  "source": "prepare-method-first-attempt.py",
+  "line": 73,
+  "GPU_used": false,
+  "SSH_used": false,
+  "stage_or_admission": false
+}

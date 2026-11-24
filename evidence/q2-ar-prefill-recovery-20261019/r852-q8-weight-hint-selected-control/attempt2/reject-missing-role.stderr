@@ -1,0 +1,7 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/dispatch-source.cpp:3:2: error: "The weight-hint client requires the common one-row CU qualifier path"
+    3 | #error "The weight-hint client requires the common one-row CU qualifier path"
+      |  ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/dispatch-source.cpp:68:9: error: use of undeclared identifier 'lie_qualify_q8_k_row_pairs'
+   68 |  return lie_qualify_q8_k_row_pairs(io,r,stream);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.

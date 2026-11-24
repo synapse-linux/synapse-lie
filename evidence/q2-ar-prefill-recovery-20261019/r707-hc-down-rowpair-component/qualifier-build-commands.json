@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_rowpair_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-qualifier-r707",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_SMALL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706/CMakeFiles/hcd_rowpair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip.o",
+      "-DLIE_SMALL_OBJECT_SHA256=8c11c9f6c232f0cd1c87028601b8e080ce5504fd38e053ac60bbaabfb95dcfa1",
+      "-DLIE_HCD_ROWPAIR_NATIVE_SYMBOL=_ZN3lie8qwen_hip5small12_GLOBAL__N_118HcDownF16VecKernelEPK6__halfPKfPf",
+      "-DLIE_HCD_ROWPAIR_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip15hc_down_rowpair22HcDownRowPairF16KernelEPK6__halfPKfPf"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-qualifier-r707",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 1
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/analyze-result.py",
+  "source_sha256": "7c647f18fc4cff7eb802b0878ec247379f6347db925118de8cfa4d7206cf94de",
+  "derived_source_sha256": "5e66e771e1761532e49fb0c8b5da86edf1f3a1d026738b9b210fa1b53960359a",
+  "scope_label_and_verified_variant_field_changes_only": true,
+  "same_full128_contexts_and768_samples": true,
+  "aggregation_formula_unchanged": true,
+  "unprofiled_throughput_separate_from_profiles": true,
+  "output_requires_verified_collection_and_exact_CPU_replay": true,
+  "execution_not_performed": true,
+  "performance_claim": false,
+  "new_GPU_work": false
+}

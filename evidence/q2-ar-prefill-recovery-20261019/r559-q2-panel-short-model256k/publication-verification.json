@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "result_sha256": "dc4f4030450642be5f84de610fb8be2b1c47168831a9fc47c27b73c37feaa6d1",
+  "curve_rows": 128,
+  "sample_rows": 768,
+  "measured_rows": 512,
+  "warmup_rows": 256,
+  "independent_equal_token_arithmetic": true,
+  "all_raw_timing_fields_preserved": true,
+  "CSV_line_endings": "LF",
+  "no_excluded_samples": true,
+  "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
+  "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
+  "source_sha256": "247db59c887917ce11beafb845642da539b16efb7eef8007cb6002131ec2562a",
+  "normal_default_changed": false
+}

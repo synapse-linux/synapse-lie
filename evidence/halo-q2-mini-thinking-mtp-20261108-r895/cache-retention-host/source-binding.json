@@ -1,0 +1,91 @@
+{
+  "schema": "lie.prefix-retention-source-binding.v1",
+  "actual_exit_code": 0,
+  "actual_server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04",
+  "sources": [
+    {
+      "source": "src/prefix_cache.c",
+      "current_sha256": "3dee135dbb9574a7fe6d881d90da96d83eb02da9cd3b045683321658f202b726",
+      "retained_R886_sha256": "3dee135dbb9574a7fe6d881d90da96d83eb02da9cd3b045683321658f202b726",
+      "identical": true
+    },
+    {
+      "source": "src/cache_policy.c",
+      "current_sha256": "fe5d36088311f21f9ba069634a1f66d344cbc718a4767d31a6cfa5a3edecffaa",
+      "retained_R886_sha256": "fe5d36088311f21f9ba069634a1f66d344cbc718a4767d31a6cfa5a3edecffaa",
+      "identical": true
+    },
+    {
+      "source": "src/retention.c",
+      "current_sha256": "d4465c417425d7567b68a298e6ddc9a61b22571b167985ff27364d491787109e",
+      "retained_R886_sha256": "d4465c417425d7567b68a298e6ddc9a61b22571b167985ff27364d491787109e",
+      "identical": true
+    },
+    {
+      "source": "src/cache_ram.c",
+      "current_sha256": "717122ce804e5cebb23add7cd1c0c74156680d6f37786baae375ac2986bd9f51",
+      "retained_R886_sha256": "717122ce804e5cebb23add7cd1c0c74156680d6f37786baae375ac2986bd9f51",
+      "identical": true
+    },
+    {
+      "source": "src/state.c",
+      "current_sha256": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+      "retained_R886_sha256": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+      "identical": true
+    },
+    {
+      "source": "src/state_layout.c",
+      "current_sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7",
+      "retained_R886_sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7",
+      "identical": true
+    },
+    {
+      "source": "src/state_compression.c",
+      "current_sha256": "c34f76d7dc635df75c8223c001205f124f91f25994f87f0fba565551c0845ac6",
+      "retained_R886_sha256": "c34f76d7dc635df75c8223c001205f124f91f25994f87f0fba565551c0845ac6",
+      "identical": true
+    },
+    {
+      "source": "src/core_cache.c",
+      "current_sha256": "cc6ef166ae0609db32b9a9fee30b2a8e3ed3e89bbee2b2d57aa99a6c0d9920ca",
+      "retained_R886_sha256": "cc6ef166ae0609db32b9a9fee30b2a8e3ed3e89bbee2b2d57aa99a6c0d9920ca",
+      "identical": true
+    },
+    {
+      "source": "src/core_prefill_execute.c",
+      "current_sha256": "22fb89fee6fce6f6c89fcd139b738eb7e47d31bcfc92c9a878eec821be617243",
+      "retained_R886_sha256": "22fb89fee6fce6f6c89fcd139b738eb7e47d31bcfc92c9a878eec821be617243",
+      "identical": true
+    },
+    {
+      "source": "src/core_resident.c",
+      "current_sha256": "5a0d618c9cdb9875a0db04d17a41b3010cb3e225f6df6a556f70a5f97461ed7a",
+      "retained_R886_sha256": "5a0d618c9cdb9875a0db04d17a41b3010cb3e225f6df6a556f70a5f97461ed7a",
+      "identical": true
+    },
+    {
+      "source": "src/core_control.c",
+      "current_sha256": "7ac6aa09d828e1713674f5f1d311783aa7743a544aec410ac34bf72090a5f724",
+      "retained_R886_sha256": "31ffd1ae107ea03720b5558178e696e291e54799194e3ef4ec306fa4022e3891",
+      "identical": false
+    },
+    {
+      "source": "src/models/qwen_chat.c",
+      "current_sha256": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+      "retained_R886_sha256": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+      "identical": true
+    },
+    {
+      "source": "adapters/gufo.cpp",
+      "current_sha256": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+      "retained_R886_sha256": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+      "identical": true
+    }
+  ],
+  "generation_policy_initializer_identical": true,
+  "nonidentical_file_scope": "core_control.c contains added prompt-budget snapshot accessors; generation policy initializer unchanged",
+  "scope": "Source equality to saved R886 workspace, not runtime eviction reason/tokenizer evidence",
+  "production_source_changed": false,
+  "new_model_request": false,
+  "future_grant": false
+}

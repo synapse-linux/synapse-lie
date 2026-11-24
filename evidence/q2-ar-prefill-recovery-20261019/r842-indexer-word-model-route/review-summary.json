@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "plan_sha256": "fdeb64c497891584fb72657a596efb9c44b6176d5630f7d8281c705bc5b46d73",
+  "exact_word_dispatch_calls": 12,
+  "actual_model_word_launch_verified": true,
+  "actual_short_context_and_AR_capture_replay_fallback_verified": true,
+  "exact_target_loaded_images_verified": true,
+  "all_other_kernel_counts_geometry_unchanged": true,
+  "physical_original_inputs_verified": true,
+  "output_ID_equality_diagnostic": [
+    true,
+    true
+  ],
+  "output_ID_gate": false,
+  "quality_assessed": false,
+  "model_inference": true,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "full_review_sha256": "6fe3c3fec074d7d5c1e26ac538c0f1ac5816aa5dc7bf3626254ee66f8b0d2ab2",
+  "full_review_retained_locally": "evidence/q2-ar-prefill-recovery-20261019/r842-indexer-word-model-route/lie-indexer-word-model-route-20261107-r842/independent-review.json",
+  "cases": [
+    {
+      "passed": true,
+      "case": "profile-control-8192",
+      "depth": 8192,
+      "tg": 4,
+      "candidate": false,
+      "physical_input_verified": true,
+      "output_ids": [
+        11,
+        198,
+        11,
+        198
+      ],
+      "loaded_images": {
+        "scorer": {
+          "sha256": "38976cf3922f7ff773f9a4ecbe8f9e7aed190bf16ad031ca9cfaa5f1942b9d14",
+          "bytes": 200688
+        },
+        "native": {
+          "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+          "bytes": 101728
+        }
+      },
+      "original_weight_storage_unchanged": true,
+      "performance_assessed": false,
+      "quality_assessed": false
+    },
+    {
+      "passed": true,
+      "case": "profile-candidate-8192",
+      "depth": 8192,
+      "tg": 4,
+      "candidate": true,
+      "physical_input_verified": true,
+      "output_ids": [
+        11,
+        198,
+        11,
+        198
+      ],
+      "loaded_images": {
+        "scorer": {
+          "sha256": "38976cf3922f7ff773f9a4ecbe8f9e7aed190bf16ad031ca9cfaa5f1942b9d14",
+          "bytes": 200688
+        },
+        "native": {
+          "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+          "bytes": 101728
+        }
+      },
+      "original_weight_storage_unchanged": true,
+      "performance_assessed": false,
+      "quality_assessed": false
+    },
+    {
+      "passed": true,
+      "case": "profile-control-262144",
+      "depth": 262144,
+      "tg": 1,
+      "candidate": false,
+      "physical_input_verified": true,
+      "output_ids": [
+        11
+      ],
+      "loaded_images": {
+        "scorer": {
+          "sha256": "38976cf3922f7ff773f9a4ecbe8f9e7aed190bf16ad031ca9cfaa5f1942b9d14",
+          "bytes": 200688
+        },
+        "native": {
+          "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+          "bytes": 101728
+        }
+      },
+      "original_weight_storage_unchanged": true,
+      "performance_assessed": false,
+      "quality_assessed": false
+    },
+    {
+      "passed": true,
+      "case": "profile-candidate-262144",
+      "depth": 262144,
+      "tg": 1,
+      "candidate": true,
+      "physical_input_verified": true,
+      "output_ids": [
+        11
+      ],
+      "loaded_images": {
+        "word": {
+          "sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+          "bytes": 57704
+        },
+        "scorer": {
+          "sha256": "38976cf3922f7ff773f9a4ecbe8f9e7aed190bf16ad031ca9cfaa5f1942b9d14",
+          "bytes": 200688
+        }
+      },
+      "original_weight_storage_unchanged": true,
+      "performance_assessed": false,
+      "quality_assessed": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165",
+  "strong_sha256": "88216f1db0e9b595812219f94ede017bc75f9245ddfeb39d16610dc121974cc3",
+  "phase_rows": 20,
+  "family_rows": 364,
+  "kernel_rows": 3412,
+  "all512_step_rows": 512,
+  "unknown_ns": 0,
+  "unknown_calls": 0,
+  "performance_assessed": false,
+  "historical_stall_cause_identified": false,
+  "graph_API_or_replay_route_proven": false,
+  "source_method_sha256": "590551f05470e8047bb900a2887f858bc39f2fbffc8af99e77239a8d05eb2335",
+  "reader_sha256": "9a05836127a479f77803175304270da6caeff14fdff9b626a6d6f04333eff7e6"
+}

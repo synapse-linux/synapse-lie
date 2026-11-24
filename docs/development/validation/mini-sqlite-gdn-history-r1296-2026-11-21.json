@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_original_Mini_attempt": false,
+  "new_SQLite_data": false,
+  "prior_original_state_FP64_control": {
+    "earlier_scope": "R1189, initial recurrent layer, complete 2048-token operation",
+    "values": 786432,
+    "heads": 48,
+    "archived_RMS": 7.308117601135067e-08,
+    "replayed_RMS": 7.308117601137866e-08,
+    "axis_control": {
+      "transposed_oracle_RMS": 0.06548283756785074,
+      "heads_favoring_archived_order": 48
+    },
+    "source_strong_sha256": "72f681a74c3df2433a69f08e066d1c11756ca91baa5f8f248b051e0a087589cc"
+  },
+  "synthetic_full_shape_controls": {
+    "injected_state_head": 1,
+    "injected_convolution_partition": "v",
+    "wrong_overlapping_history_rejected": true
+  },
+  "classification": "Host qualification of the state comparison using archived GPU data and synthetic lag controls",
+  "prepared_SQLite_replays": {
+    "executed": 0,
+    "layer": 46,
+    "turn": 8,
+    "prompt_tokens": 5176,
+    "forced_token_counts": [
+      191,
+      192
+    ],
+    "added_physical_token_ID": 13,
+    "zero_based_positions": [
+      5366,
+      5367
+    ],
+    "physical_token_ID_list_sha256": {
+      "earlier": "6fd4b2442e45e5f49c7f22cbf76a6ab27045f65b4429e95c816f97345f9d14b0",
+      "terminal": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909"
+    }
+  },
+  "CTest": {
+    "targets": [
+      "mtp-frontier-gdn-boundary",
+      "mtp-frontier-gdn-boundary-review"
+    ],
+    "results": {
+      "normal": "2/2 passed",
+      "ASan_UBSan_build": "2/2 passed"
+    }
+  }
+}

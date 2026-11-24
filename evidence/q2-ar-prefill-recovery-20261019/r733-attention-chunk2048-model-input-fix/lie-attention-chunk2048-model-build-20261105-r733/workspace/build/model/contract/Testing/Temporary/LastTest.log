@@ -1,0 +1,291 @@
+Start testing: Nov 05 13:00 CET
+----------------------------------------------------------
+1/18 Testing: chunk_residency_normal_normal
+1/18 Test: chunk_residency_normal_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_normal_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_normal_normal" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_normal_normal" end time: Nov 05 13:00 CET
+"chunk_residency_normal_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/18 Testing: chunk_residency_null_early_normal
+2/18 Test: chunk_residency_null_early_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_null_early_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_null_early_normal" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_null_early_normal" end time: Nov 05 13:00 CET
+"chunk_residency_null_early_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/18 Testing: chunk_residency_null_late_normal
+3/18 Test: chunk_residency_null_late_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_null_late_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_null_late_normal" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_null_late_normal" end time: Nov 05 13:00 CET
+"chunk_residency_null_late_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/18 Testing: chunk_residency_linked_normal
+4/18 Test: chunk_residency_linked_normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_linked_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_linked_normal" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual linked early/late HIP bridge: saved handle addresses and both errors verified; CPU interception only
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_linked_normal" end time: Nov 05 13:00 CET
+"chunk_residency_linked_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/18 Testing: chunk_model_normal_unset
+5/18 Test: chunk_model_normal_unset
+Command: "/usr/bin/cmake" "-E" "env" "--unset=LIE_DIAG_ATTENTION_CHUNK2048" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_normal_unset" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_normal_unset" end time: Nov 05 13:00 CET
+"chunk_model_normal_unset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/18 Testing: chunk_model_normal_0
+6/18 Test: chunk_model_normal_0
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=0" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_normal_0" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_normal_0" end time: Nov 05 13:00 CET
+"chunk_model_normal_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/18 Testing: chunk_model_normal_1
+7/18 Test: chunk_model_normal_1
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_normal_1" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_normal_1" end time: Nov 05 13:00 CET
+"chunk_model_normal_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/18 Testing: chunk_model_normal_invalid
+8/18 Test: chunk_model_normal_invalid
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=invalid" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_normal_invalid" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_normal_invalid" end time: Nov 05 13:00 CET
+"chunk_model_normal_invalid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/18 Testing: chunk_model_normal_empty
+9/18 Test: chunk_model_normal_empty
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_normal_empty" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_normal_empty" end time: Nov 05 13:00 CET
+"chunk_model_normal_empty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/18 Testing: chunk_residency_normal_sanitized
+10/18 Test: chunk_residency_normal_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_normal_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_normal_sanitized" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_normal_sanitized" end time: Nov 05 13:00 CET
+"chunk_residency_normal_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/18 Testing: chunk_residency_null_early_sanitized
+11/18 Test: chunk_residency_null_early_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_null_early_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_null_early_sanitized" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_null_early_sanitized" end time: Nov 05 13:00 CET
+"chunk_residency_null_early_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/18 Testing: chunk_residency_null_late_sanitized
+12/18 Test: chunk_residency_null_late_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_null_late_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_null_late_sanitized" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual complete-chunk residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_null_late_sanitized" end time: Nov 05 13:00 CET
+"chunk_residency_null_late_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/18 Testing: chunk_residency_linked_sanitized
+13/18 Test: chunk_residency_linked_sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_residency_linked_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_residency_linked_sanitized" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Actual linked early/late HIP bridge: saved handle addresses and both errors verified; CPU interception only
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_residency_linked_sanitized" end time: Nov 05 13:00 CET
+"chunk_residency_linked_sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/18 Testing: chunk_model_sanitized_unset
+14/18 Test: chunk_model_sanitized_unset
+Command: "/usr/bin/cmake" "-E" "env" "--unset=LIE_DIAG_ATTENTION_CHUNK2048" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_sanitized_unset" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_sanitized_unset" end time: Nov 05 13:00 CET
+"chunk_model_sanitized_unset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/18 Testing: chunk_model_sanitized_0
+15/18 Test: chunk_model_sanitized_0
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=0" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_sanitized_0" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_sanitized_0" end time: Nov 05 13:00 CET
+"chunk_model_sanitized_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/18 Testing: chunk_model_sanitized_1
+16/18 Test: chunk_model_sanitized_1
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_sanitized_1" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_sanitized_1" end time: Nov 05 13:00 CET
+"chunk_model_sanitized_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/18 Testing: chunk_model_sanitized_invalid
+17/18 Test: chunk_model_sanitized_invalid
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=invalid" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_sanitized_invalid" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_sanitized_invalid" end time: Nov 05 13:00 CET
+"chunk_model_sanitized_invalid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/18 Testing: chunk_model_sanitized_empty
+18/18 Test: chunk_model_sanitized_empty
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_ATTENTION_CHUNK2048=" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract/chunk_model_sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+"chunk_model_sanitized_empty" start time: Nov 05 13:00 CET
+Output:
+----------------------------------------------------------
+Complete-chunk shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chunk_model_sanitized_empty" end time: Nov 05 13:00 CET
+"chunk_model_sanitized_empty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 13:00 CET

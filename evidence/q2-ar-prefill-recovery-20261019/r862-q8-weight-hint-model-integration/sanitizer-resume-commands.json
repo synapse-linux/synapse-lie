@@ -1,0 +1,117 @@
+[
+  {
+    "name": "unsandboxed-sanitized-unset-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-unset-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-unset-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-0-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-0-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-0-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-1-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-1-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-1-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-invalid-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-invalid-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-invalid-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-empty-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-empty-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "unsandboxed-sanitized-empty-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r862-q8-weight-hint-model-integration/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  }
+]

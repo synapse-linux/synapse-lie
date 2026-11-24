@@ -1,0 +1,8 @@
+build CMakeFiles/lie_gufo.dir/adapters/gufo.cpp.o: CXX_COMPILER__lie_gufo_unscanned_ /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters/gufo.cpp || cmake_object_order_depends_target_lie_gufo
+  DEFINES = -DHIPBLASLT_USE_ROCROLLER -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_BUILD_ID=\"unrecorded\" -DLIE_C17_CHAT_TEMPLATE=1 -DLIE_C17_QWEN_TOKENIZER=1 -DLIE_C17_ROW_READER=1 -DLIE_C17_SAMPLING=1 -DLIE_CACHE_UTILITY=1 -DLIE_CHECKPOINT_COMPRESSION=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_DS4_RUNTIME_CACHE=1 -DLIE_GUFO_ADAPTER_OPT_IN=1 -DLIE_GUFO_STATE_ACCESS=1 -DLIE_HIP_ARCHITECTURE=\"gfx1151\" -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_MTP=1 -DLIE_PROVIDER_NUMERICAL_ID=\"q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe/mtp-cache-replay-6ffefd4cef468b151cd0edf7798a94ce56ad2e3799a3fc1e81d3dd027787a5ca/mtp-cached-vector-41f906ecffec6b2736beccce6f75c8fecf955d2be5beddbca72a0f5b49933d6d\" -DLIE_QWEN_Q2_OPTIMIZED=1 -DLIE_ROW_RANDOM_ACCESS=0 -DLIE_VISION=1 -DUSE_PROF_API=1 -D_POSIX_C_SOURCE=200809L -D__HIP_PLATFORM_AMD__=1
+  DEP_FILE = CMakeFiles/lie_gufo.dir/adapters/gufo.cpp.o.d
+  FLAGS = -Wall -Wextra -Wpedantic -Werror -fno-common -DWITH_GZFILEOP
+  INCLUDES = -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-q2-hc-recovery-r372b -isystem /opt/rocm/include
+  OBJECT_DIR = CMakeFiles/lie_gufo.dir
+  OBJECT_FILE_DIR = CMakeFiles/lie_gufo.dir/adapters
+  TARGET_SUPPORT_DIR = CMakeFiles/lie_gufo.dir

@@ -1,0 +1,11 @@
+{
+  "first_method": {
+    "actual_exit_code": 1,
+    "GPU_started": false,
+    "cause": "The profile arithmetic preservation check referenced the older normal-attention reader, rather than the qualified Q8 R746 reader copied for this scope.",
+    "original_source": "test-method-first-executed.py",
+    "original_source_sha256": "9e52a9cfacbc22fd7801ce6f94c784984b6a92fe8987ccee7239a04ae267764e",
+    "thermal": "method-thermal/result.json",
+    "fix": "Compare the unchanged Q8 interval arithmetic to its actual qualified R746 reference; retain keeper comparisons against R720."
+  }
+}

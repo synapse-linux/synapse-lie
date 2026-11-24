@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "decision": "NUMERICALLY_QUALIFIED_OPERATOR_REGRESSION_BOTH_SHAPES",
+  "summary": {
+    "16384": {
+      "native_us": 191.72420755208333,
+      "candidate_us": 192.3737690972222,
+      "latency_delta_percent": 0.3387999634644105,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_latency_delta_percent": {
+        "native_first": 0.320532608801948,
+        "candidate_first": 0.3570690175028976
+      }
+    },
+    "13312": {
+      "native_us": 156.51950572916667,
+      "candidate_us": 157.58302317708333,
+      "latency_delta_percent": 0.6794791760695454,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_latency_delta_percent": {
+        "native_first": 0.6704551378008853,
+        "candidate_first": 0.6885036948643933
+      }
+    }
+  },
+  "actual_GPU_launch_verified": true,
+  "full_output_pairs": 103,
+  "full_rows_FP64_checked": 286720,
+  "timed_complete_arrays": 168,
+  "packing_cases": 8,
+  "encoded_operand_cases": 19,
+  "changed_input_graph_replays": 3,
+  "graph_contract": {
+    "graphs": 5,
+    "nodes": 14,
+    "edges": 9,
+    "explicit_pointer_arguments": 42,
+    "both_consumers_threads": 64
+  },
+  "numerical_object_recompiled": false,
+  "actual_image_sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+  "artifact_hashes_verified": 27,
+  "exact_saved_CPU_replay": true,
+  "reader_negative_controls": 222,
+  "method_negative_controls": 60,
+  "fresh_state_negative_controls": 20,
+  "GPU_sampled_peak_C": {
+    "k10temp/temp1_input": 68.375,
+    "amdgpu/temp1_input": 54.0
+  },
+  "normal_selected": "R654",
+  "default_enabled": false,
+  "model_caller_connected": false,
+  "model_inference": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "receipt": {
+    "label": "lie-q8-weight-tile-20261101-r709",
+    "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
+    "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
+    "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+    "released_at": "2026-11-01T04:03:58.314363+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "all_slow_samples_retained": true,
+  "no_arbitrary_minimum_gain_threshold": true,
+  "packing_observations": [
+    {
+      "packing_ms": 0.511748016,
+      "m": 16384,
+      "pattern": 0,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.522346973,
+      "m": 16384,
+      "pattern": 1,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.509307027,
+      "m": 16384,
+      "pattern": 2,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.52334702,
+      "m": 16384,
+      "pattern": 3,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.508548021,
+      "m": 16384,
+      "pattern": 4,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.437189013,
+      "m": 13312,
+      "pattern": 0,
+      "salt": 0,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.442748994,
+      "m": 13312,
+      "pattern": 1,
+      "salt": 0,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.437788993,
+      "m": 13312,
+      "pattern": 2,
+      "salt": 0,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.437348992,
+      "m": 13312,
+      "pattern": 3,
+      "salt": 0,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.438829005,
+      "m": 13312,
+      "pattern": 4,
+      "salt": 0,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.524667025,
+      "m": 16384,
+      "pattern": 0,
+      "salt": 0,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.519867003,
+      "m": 16384,
+      "pattern": 0,
+      "salt": 23,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.511826992,
+      "m": 16384,
+      "pattern": 0,
+      "salt": 24,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.523146987,
+      "m": 16384,
+      "pattern": 0,
+      "salt": 25,
+      "mirror_bytes": 44564480
+    },
+    {
+      "packing_ms": 0.43314901,
+      "m": 13312,
+      "pattern": 0,
+      "salt": 23,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.437029004,
+      "m": 13312,
+      "pattern": 0,
+      "salt": 24,
+      "mirror_bytes": 36208640
+    },
+    {
+      "packing_ms": 0.433948994,
+      "m": 13312,
+      "pattern": 0,
+      "salt": 25,
+      "mirror_bytes": 36208640
+    }
+  ],
+  "packing_in_steady_state_timer": false
+}

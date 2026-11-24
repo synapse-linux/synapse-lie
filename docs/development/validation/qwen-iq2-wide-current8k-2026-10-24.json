@@ -1,0 +1,171 @@
+{
+  "schema": "synapse-lie.qwen-iq2-wide-current8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k",
+  "plan_sha256": "a86e46aafa9f4c4079ac9c14efe39e5e2768c7cee531a776a98a17a5a2c4a987",
+  "source_commit": "6caa38733a5083ed5429965e5b900589470ba509",
+  "strong_sha256": "2a75b0390b25809b14c18f8b09aa50fc679a7d639f99ba598f3ccb586399c030",
+  "release_sha256": "6efec027175469ca54c710f37dba1c6fa67d3208773d568b21af6056a6db1a9b",
+  "artifact_hashes_verified": 148,
+  "independent_CPU_replay_sha256": "af872254bea5d53664341d66c2ff0d183dc6bd454b2d15530076ac0db60f790c",
+  "original_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "comparisons": [
+    {
+      "context": 2048,
+      "control_PP": 1659.7225942573439,
+      "candidate_PP": 1663.1330219567724,
+      "PP_delta_percent": 0.20548179022377155,
+      "control_TG": 27.77918212454945,
+      "candidate_TG": 27.716085041505817,
+      "TG_guard_delta_percent": -0.22713801565767966,
+      "control_PP_samples": [
+        1661.4909802899572,
+        1657.9579685392357
+      ],
+      "candidate_PP_samples": [
+        1665.9984220635863,
+        1660.2774614997404
+      ],
+      "adjacent_PP_delta_percent": [
+        0.2712889703946786,
+        0.13990058882784595
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1560.580899356341,
+      "candidate_PP": 1563.346705651185,
+      "PP_delta_percent": 0.1772292801984543,
+      "control_TG": 27.764100957508834,
+      "candidate_TG": 27.74109968536608,
+      "TG_guard_delta_percent": -0.08284536991834957,
+      "control_PP_samples": [
+        1560.4547449483084,
+        1560.7070741638393
+      ],
+      "candidate_PP_samples": [
+        1563.4446320252284,
+        1563.2487915436125
+      ],
+      "adjacent_PP_delta_percent": [
+        0.19160357495782154,
+        0.16285678599456954
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1537.8873907549528,
+      "candidate_PP": 1536.8104946447445,
+      "PP_delta_percent": -0.07002437998270272,
+      "control_TG": 27.77143055645356,
+      "candidate_TG": 27.7617638790296,
+      "TG_guard_delta_percent": -0.03480799235137111,
+      "control_PP_samples": [
+        1538.4456547497905,
+        1537.3295317736229
+      ],
+      "candidate_PP_samples": [
+        1538.255993164399,
+        1535.3677102433546
+      ],
+      "adjacent_PP_delta_percent": [
+        -0.012328130331162868,
+        -0.12761229715042566
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1517.1743637936177,
+      "candidate_PP": 1521.573208002844,
+      "PP_delta_percent": 0.28993662918395113,
+      "control_TG": 27.77192139193493,
+      "candidate_TG": 27.734578219984307,
+      "TG_guard_delta_percent": -0.13446376800371196,
+      "control_PP_samples": [
+        1517.8092624120513,
+        1516.5399961084458
+      ],
+      "candidate_PP_samples": [
+        1520.458699820427,
+        1522.6893512703134
+      ],
+      "adjacent_PP_delta_percent": [
+        0.17455667678329956,
+        0.40548585448767493
+      ]
+    }
+  ],
+  "actual_BN128_launches_verified": true,
+  "other_prefill_and_decode_dispatch_unchanged": true,
+  "all_native_output_IDs_equal": true,
+  "actual_HSA_images_verified": true,
+  "original_source_reused_without_copy": true,
+  "external_passed": true,
+  "profile_kernel_delta_closed": true,
+  "profile_target_delta_ns": -3827670,
+  "profile_other_delta_ns": 3717827,
+  "profile_total_delta_ns": -109843,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "task_quality_assessed": false,
+  "decision": "BN128 remains OFF by default: 2/8 matched depth/pair PP comparisons regress; retain all positive and negative envelopes without a posthoc cutoff.",
+  "negative_PP_pairs": 2,
+  "total_PP_pairs": 8,
+  "launch_geometry_attribution": {
+    "passed": true,
+    "trace_only": true,
+    "call_occurrences": 48,
+    "geometry_preserved": true,
+    "minimum_grid_y": 128,
+    "maximum_grid_y": 157,
+    "grid_y_histogram": {
+      "128": 1,
+      "137": 2,
+      "140": 2,
+      "144": 2,
+      "148": 3,
+      "146": 6,
+      "135": 2,
+      "143": 2,
+      "149": 5,
+      "141": 2,
+      "152": 3,
+      "145": 5,
+      "147": 4,
+      "151": 4,
+      "154": 2,
+      "155": 1,
+      "157": 2
+    },
+    "target_native_ns": 137431341,
+    "target_candidate_ns": 133603671,
+    "target_delta_ns": -3827670,
+    "synthetic_uniform_grid_y": 512,
+    "synthetic_uniform_live_rows_per_expert": 40,
+    "limits": "Actual reached wide grid differs from standalone512-expert synthetic fixture. This does not identify live counts, cache residency, occupancy, LDS conflicts or a bandwidth ceiling. A standalone component gain is not whole-model admission."
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/analyze-launches.py": "0f8cf810393f6edff514133c3fe48555d3bf188fe6977ddc3092da71cfdf0dc4",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/collect.py": "9268fe842e2672cfcc21c131fc0006b6f723cd9f2fe5eb2164788b5c3473d6f3",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/core-case.py": "d5e489852c632e8673f36af30f1c57a1beab0242f4f7d9bf9528491d05afb557",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/external-check.py": "fd67ed2b680504fd99f6140efe9feaf42eb443c7bcbf02a2b65b46ec580539de",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/freeze-plan.py": "c8c2aea20fb88d24620ca327dadc363afc89442d56a098d92e995b2369b19d43",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/prepare-plan.py": "562c083add45a2973bd3a922d2a509d6ace83d06bb36429f08b8b7a2b2645ef9",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/profile-review.py": "398de4559e9cc372c2f63860e710011032ea8d0f52349094c1acc6938ac7d511",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/publish.py": "45485132b842a0df642838d5601357adcc14d5a37586bba151970b46af2ba68d",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/review.py": "ded494044b84d8ca2e09424c5f7af23624d3fb8022630c65d299a8aeb9708e34",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/test-method.py": "16f20149801597cbccfbdd3bee665bba6e8695d3116bd92e493ed722243ea86b",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/window-runner.py": "0a03c38a652a4c72416d2c62ae424912b65880eb309fff93b00020752be88cbf",
+    "evidence/q2-ar-prefill-recovery-20261019/r322-iq2-wide-current8k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "long_context_128k_256k_qualified": false,
+  "current_stage_attribution_sha256": "5c5779985b4be9f91efb33ed9c7f26c4be29444e11ef9887083a958f0a1b9578"
+}

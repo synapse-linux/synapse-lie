@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "retained_compiler_and_test_sources": {
+    "compile-commands.json": {
+      "source": "build/hc-down-rowpair-r706/compile_commands.json",
+      "sha256": "6fa00b73cb023f7accec20c5462158c2368979d477892de99e6d6d6356f9f438"
+    },
+    "actual-CTest.log": {
+      "source": "build/hc-down-rowpair-r706/Testing/Temporary/LastTest.log",
+      "sha256": "8c6bab1f8bb76de8d9824a58d9e14598b3a47fdf2baa4685da552203d09bcb4b"
+    }
+  },
+  "numerical_binaries_excluded_from_Git": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r706-hc-down-rowpair-preparation/original-images/co00.hsaco",
+      "sha256": "3aa6f15bc5a89b6a988ab6d3e53a99c454c82ec0a1de97f61ca14d5006cbda4f",
+      "bytes": 343904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r706-hc-down-rowpair-preparation/rowpair-images/co00.hsaco",
+      "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+      "bytes": 351808,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r706-hc-down-rowpair-preparation/selected-images/co00.hsaco",
+      "sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "bytes": 343904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r706-hc-down-rowpair-preparation/selected-small.hip.o",
+      "sha256": "1348f2df25fa79e8c8155a0907e7f2df0a4214e0eec124f8cf26ca9a9e94e862",
+      "bytes": 498008,
+      "retained_locally": true
+    }
+  ],
+  "local_raw_deleted": false,
+  "lossless_frozen_text_wrappers": [],
+  "original_bytes_unchanged": true,
+  "model_PP_TG_measured": false,
+  "operator_GPU_timing_measured": false,
+  "future_grant": false
+}

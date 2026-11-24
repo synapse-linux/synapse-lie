@@ -1,0 +1,10 @@
+{
+  "schema": "lie.hc-down-panel-pair-fixture-composition.v1",
+  "kind": "reader-base",
+  "source_sha256": "65976e4d48f78fe33bff2cc4fbb6f1beabd0b3d82f0d521ae56c1c79e20a87d3",
+  "output_sha256": "8741175228409248d94b51cf42b43e5dedf41b2f7192ac7e0647af3779b62fca",
+  "inverse_native_exact": true,
+  "numerical_oracles_changed": false,
+  "timing_windows_and_conditioning_changed": false,
+  "GPU_used": false
+}

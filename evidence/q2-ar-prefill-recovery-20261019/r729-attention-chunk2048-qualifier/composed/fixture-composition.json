@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "source_sha256": "e838d60f4d9f0bfc5649221fce790d5949f2f980405bcb05c51ffa8597b73bb5",
+  "source_reversible": true,
+  "original23_cases_retained": true,
+  "added_full_chunk_graph_cases": 6,
+  "original_oracle_bounds_retained": true,
+  "original_timing_protocol_retained": true,
+  "edits": [
+    {
+      "before": "#include \"attention-query-group.h\"",
+      "after": "#define LIE_ATTN_QK_TAGGED_FIXTURE 1\n#include \"attention-chunk2048.h\"\n#include \"attention-query-group.h\""
+    },
+    {
+      "before": "constexpr const char *CandidateStem=\"WmmaQkTaggedAttentionKernel\";",
+      "after": "constexpr const char *CandidateStem=\"WmmaTaggedChunk2048Kernel\";"
+    },
+    {
+      "before": " require(v.size()==23,\"Case inventory differs\");return v;",
+      "after": " for(uint32_t start:{6144u,129024u})\n  for(unsigned change=0;change<3;++change)add(2048,start,2,512,true,true);\n require(v.size()==29,\"Case inventory differs\");return v;"
+    },
+    {
+      "before": " if(!s.timed){std::vector<uint32_t>v(s.n);",
+      "after": " if(!s.timed&&s.n!=2048){std::vector<uint32_t>v(s.n);"
+    },
+    {
+      "before": " if(width==1)return lie_diag_attention_qk_tagged_submit(&v,stream);",
+      "after": " if(width==1)return lie_diag_attention_chunk2048_submit(&v,stream);"
+    },
+    {
+      "before": " return lie_hip_qwen_attention_wmma(v.q,v.gate,v.k,v.v,v.mask,v.mask_words,v.out,\n   v.rows,v.start_pos,24,2,256,4,stream,v.last_only,nullptr)?0:-1;",
+      "after": " return lie_diag_attention_qk_tagged_submit(&v,stream);"
+    },
+    {
+      "before": " const std::string stem=WaveStaging&&width==1?CandidateStem:\"WmmaCausalAttentionKernel\";",
+      "after": " const std::string stem=width==1&&v.rows==2048&&!v.last_only?CandidateStem:\"WmmaQkTaggedAttentionKernel\";"
+    },
+    {
+      "before": "uint32_t n=23;raw(file,&n,4);auto all=specs();",
+      "after": "uint32_t n=29;raw(file,&n,4);auto all=specs();"
+    },
+    {
+      "before": "if(i==12){run_group(file,root,{all[12],all[13],all[14]},stream,cleanup,records);i=14;}",
+      "after": "if(i==12||i==23||i==26){run_group(file,root,{all[i],all[i+1],all[i+2]},stream,cleanup,records);i+=2;}"
+    },
+    {
+      "before": "complete&&records==23&&cleanup&&closed&&captured",
+      "after": "complete&&records==29&&cleanup&&closed&&captured"
+    },
+    {
+      "before": "\\\"operator\\\":\\\"attention-qk-compact-tag\\\",\\\"records\\\":23,\\\"graph_replays\\\":3",
+      "after": "\\\"operator\\\":\\\"attention-tagged-chunk2048\\\",\\\"records\\\":29,\\\"graph_replays\\\":9"
+    }
+  ],
+  "GPU_used": false
+}

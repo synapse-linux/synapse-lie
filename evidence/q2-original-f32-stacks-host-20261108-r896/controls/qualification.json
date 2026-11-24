@@ -1,0 +1,64 @@
+{
+  "schema": "lie.original-F32-stack-host-qualification.v1",
+  "at": "2026-11-08T09:40:26.562183+00:00",
+  "passed": true,
+  "parent_build_label": "lie-q8-weight-hint-normal-build-20261108-r886",
+  "parent_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "parent_source_sha256": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade",
+  "private_source_sha256": "334d92f45283b57d1bf022b7705ce47b8093eefd862a599920bb63a32f7b8b98",
+  "preparer_sha256": "0c02f128b5f22214edd76bca62ac03385a3e22ef62937726557d803675ae0d85",
+  "driver_template_sha256": "5804154330f0ba6329821acd92d029d938952d22d494e1cfd04cc42d1e8437f4",
+  "qualification_source_sha256": "c049175bfed51971daa83146542779204b6a762ab9527e4d191f006d00c85911",
+  "source_refusals": 5,
+  "original_dependency_hashes": {
+    "workspace/include/lie/qwen_matrix.h": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb",
+    "workspace/include/lie/gguf.h": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530",
+    "workspace/include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "workspace/include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "workspace/include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "workspace/include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138",
+    "workspace/include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "workspace/include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "workspace/include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "workspace/include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "workspace/include/lie/gguf_string.h": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61",
+    "workspace/include/lie/qwen_blas.h": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0",
+    "workspace/include/lie/matrix_runtime.h": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da",
+    "workspace/include/lie/host_allocator.h": "dc8ba8fb9c576023eb656805f7884177a4009ee0a5a4914308662f4fe0ced9cf",
+    "workspace/src/models/qwen_blas.c": "e933b92b37a2c75a252faee7b04ee8c97d147acc7c7d05256f0e3041063ab7ab",
+    "workspace/src/models/qwen_dense.c": "2980db6595f3bb7b6553932dfa8ca3f4870fa9445cbb15fdcbdf44532e9f1bca"
+  },
+  "runs": {
+    "normal": {
+      "CPU_fixture_only": true,
+      "checks": 230,
+      "live_allocations": 0,
+      "GPU_used": false,
+      "model_forward": false
+    },
+    "sanitized": {
+      "CPU_fixture_only": true,
+      "checks": 230,
+      "live_allocations": 0,
+      "GPU_used": false,
+      "model_forward": false
+    }
+  },
+  "callback_scope": "Synthetic host resource/staging callbacks; not real GPU lifetime or asynchronous qualification",
+  "actual_C17_policy_sources": [
+    "src/models/qwen_dense.c",
+    "src/models/qwen_blas.c"
+  ],
+  "actual_loader_method_extracted": true,
+  "raw_F32_and_Q8_payload_and_full_tail_checked": true,
+  "allocation_copy_tail_faults_checked": true,
+  "wrong_payload_and_tail_mutants_rejected": true,
+  "CPU_fixture_only": true,
+  "GPU_used": false,
+  "model_payload_read": false,
+  "model_forward": false,
+  "GPU_build_or_numerical_or_quality_or_performance_qualified": false,
+  "production_default_changed": false,
+  "active_Mini_changed": false,
+  "future_grant": false
+}

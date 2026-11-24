@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "existing_parent_C_ABI_bindings": [
+    {
+      "C_ABI": "lie_hip_qwen_hc_mix_deferred",
+      "declaration": "include/lie/hip_qwen_hc.h",
+      "implementation": "kernels/hip/qwen_flash/hc.hip",
+      "actual_parent_kernel": "HcMixDeferredNormKernel",
+      "source_sha256": {
+        "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+        "kernels/hip/qwen_flash/hc.hip": "a38b4aac00d9bc5ced74154ebeddeeacc3f877d06304719cf0ab35f749fd0aa0"
+      }
+    },
+    {
+      "C_ABI": "lie_hip_qwen_hc_q8_norm_view_mix",
+      "declaration": "include/lie/hip_qwen_f16_projection.h",
+      "implementation": "kernels/hip/qwen_flash/f16_projection.hip",
+      "actual_parent_kernel": "HcQ8NormViewMix",
+      "source_sha256": {
+        "include/lie/hip_qwen_f16_projection.h": "906c746dfb353b78467a8372cb4537213303e38cda8d22a52fed0382b9e4d216",
+        "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5"
+      }
+    }
+  ],
+  "production_header_consumers": [],
+  "private_numerical_operator_connected": false,
+  "layout_device_probe_is_not_a_model_launch": true
+}

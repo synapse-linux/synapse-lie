@@ -1,0 +1,124 @@
+{
+  "schema": "lie.original-mini-verifier-report-delivery.v1",
+  "source_and_evidence_sha256": {
+    "tools/qualification/mini_verifier_evidence.py": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "tools/qualification/test-mini-verifier-evidence.py": "375c8e220b6e2b51eb490c6942da60d7478a1e4fc1acc68516857a955e32ea73",
+    "tools/qualification/mini_thinking_comparison.py": "a93a746f11a5c867d3164565d7324106a3e559ad1af809d9bb034a86bac4d1d3",
+    "tools/qualification/test-mini-thinking-comparison.py": "ee29acc1bb11a08f94c4121f0e427c347d65ca7003052c754766be39b8b20eac",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-evidence-controls-thermal/plan.json": "b18c4205cf372c08dd367cc70afaa2de04b6b75c558c7e861f16b9eb7176216a",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-evidence-controls-thermal/result.json": "9021fb74e39aa9b8515030eca9f9ee6972d3e419580ff0cbb45a1d69c4f6f173",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-evidence-controls-thermal/command.log": "0687b45f356978a0fdcc6781871844d5b702e8ff5bc0c3ec18ba0ca5239920ff",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-qualified-comparison-controls-thermal/plan.json": "d2fb769c64a5ee5f4cc20ce84ffd9bf2fae474e1934450a046633e8b78a16a41",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-qualified-comparison-controls-thermal/result.json": "94c440cfbd1172b6a617ef24f836431b451d796265f7712bb801b1ffcf94028f",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-qualified-comparison-controls-thermal/command.log": "26a0a4e21c58ef980dfd241f764d11a07110dd87a1efabd4b3866dcc5bd0b31e",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-original-collection-thermal/plan.json": "8e1af5f3ec0cb68e843b303d378950df59c638c2bbe8ff29f59e1c866e409b4e",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-original-collection-thermal/result.json": "ef2fcb08a181774e245396b7c094d2645f0bb9f2ff7ca67bc91b83698b84d3e9",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-original-collection-thermal/command.log": "54d1a297e2242d299ede7a62dcffe036b9b4af5d1145d1cd4e948bee25e67e3e",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-live-classification-thermal/plan.json": "a238ca8a9cfa2d8f0e30733aeb969a51073a98aa85b9ecac4bbc1119035731e7",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-live-classification-thermal/result.json": "8ec378d72956c07954c3cf74c628dc9644e5298581c1b9e7fcc344b95d165503",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/verifier-live-classification-thermal/command.log": "9b6b49df9d9570c5760803a9dd71d53748cca9e105ec79d5dd3f3e01957ba60a",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/original-collected-verifier-replay.json": "6ad95964e8bff6a4ef21061ee8309714edecd4dd57c45a782d033304fcf9e8ba",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/original-live-verifier-replay.json": "0f245c8cfdb58e87239a43c45db3c71a610cac17ce1e432b00731f480e1f55a6",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/qualify-verifier-original-collection.py": "33fb2deef9c582ebff001c2d460c562932b22ced5f9b2055b46e1795f67238e3",
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/inspect-live-verifier-classification.py": "e4eaa08e0bc5a1490e40c66c433b03af5e040f853aadfb50ec41a365f6eefc0d"
+  },
+  "actual_thermal_commands": {
+    "verifier-evidence-controls-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/qualification/test-mini-verifier-evidence.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 55.875
+      },
+      "elapsed_s": 1.0646351189934649
+    },
+    "verifier-qualified-comparison-controls-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/qualification/test-mini-thinking-comparison.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 55.75
+      },
+      "elapsed_s": 1.0549033140414394
+    },
+    "verifier-original-collection-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/halo-q2-mini-thinking-mtp-20261108-r895/qualify-verifier-original-collection.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 55.25
+      },
+      "elapsed_s": 1.2172531679971144
+    },
+    "verifier-live-classification-thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/halo-q2-mini-thinking-mtp-20261108-r895/inspect-live-verifier-classification.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 53.625
+      },
+      "elapsed_s": 2.301179662987124
+    }
+  },
+  "active_runtime_inputs": {
+    "halo-q2-mini-nothink-mtp-20261108-r893": {
+      "all_source_pins_match": true,
+      "source_count": 19,
+      "start_controller_sha256": "49492453257633d3dfa2ab3f11dd6c311d48b396a0beb5034d3281f5f6ac1768"
+    },
+    "halo-q2-mini-thinking-mtp-20261108-r895": {
+      "all_source_pins_match": true,
+      "source_count": 18,
+      "start_controller_sha256": "07db0db5128148913ed5b5d98d49660884b785c9f57bfcd1d43133a2861f9f22"
+    },
+    "mini_continuation_retirement.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af",
+    "mini_executor_outcomes.py": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a"
+  },
+  "unchanged_comparison_guard_functions": [
+    "same_scored_setup",
+    "prepared_on"
+  ],
+  "original_reward_zero_timeout_preserved": true,
+  "actual_bootstrap_failures": 4,
+  "actual_ELF_tests": 2,
+  "actual_ELF_failed_tests": 1,
+  "raw_native_scores_rewritten": false,
+  "inference_or_harness_changed": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "complete_thinking_comparison": false,
+  "quality_promoted": false,
+  "future_grant": false
+}

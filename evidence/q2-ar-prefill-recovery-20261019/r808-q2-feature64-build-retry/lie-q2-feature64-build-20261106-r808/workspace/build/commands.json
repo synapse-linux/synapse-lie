@@ -1,0 +1,173 @@
+[
+  {
+    "label": "configure-private",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2_feature64_build",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_NATIVE_CUSTODY_SHA256=5ef67811bc54532f359393035fdcf6c90a9ea18281a344fd662ce9264ad673c4"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-private.stdout",
+    "stderr": "build/configure-private.stderr"
+  },
+  {
+    "label": "Ninja-query-candidate",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private",
+      "-t",
+      "query",
+      "CMakeFiles/q2_feature64.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-probe.hip.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-query-candidate.stdout",
+    "stderr": "build/Ninja-query-candidate.stderr"
+  },
+  {
+    "label": "Ninja-query-extraction_sentinel",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private",
+      "-t",
+      "query",
+      "CMakeFiles/q2_extraction_sentinel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-sentinel.hip.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-query-extraction_sentinel.stdout",
+    "stderr": "build/Ninja-query-extraction_sentinel.stderr"
+  },
+  {
+    "label": "build-private-and-host-checks",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/build-private-and-host-checks.stdout",
+    "stderr": "build/build-private-and-host-checks.stderr"
+  },
+  {
+    "label": "CTest-private-host",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private-tests.xml"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/CTest-private-host.stdout",
+    "stderr": "build/CTest-private-host.stderr"
+  },
+  {
+    "label": "audit-Q2-extraction-and-feature64",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-images.py",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/static-audit.json",
+      "--native-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/inputs/native-routed.hip.o",
+      "--native-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/inputs/native-routed.hsaco",
+      "--sentinel-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private/CMakeFiles/q2_extraction_sentinel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-sentinel.hip.o",
+      "--sentinel-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/images-extraction_sentinel/co00.hsaco",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private/CMakeFiles/q2_feature64.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-probe.hip.o",
+      "--candidate-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/images-candidate/co00.hsaco"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/audit-Q2-extraction-and-feature64.stdout",
+    "stderr": "build/audit-Q2-extraction-and-feature64.stderr"
+  },
+  {
+    "label": "configure-component",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2_feature64_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/component",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DLIE_STATIC_AUDIT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/static-audit.json",
+      "-DLIE_STATIC_AUDIT_SHA256=4b5d8e53a6a45d1c6d292183e9f90a9bcaf078ecb71d353e2e46df3b368ca5f8",
+      "-DLIE_GENERATED_FIXTURE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private/q2-feature64-gpu.cpp",
+      "-DLIE_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/inputs/native-routed.hip.o",
+      "-DLIE_NATIVE_OBJECT_SHA256=be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+      "-DLIE_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/private/CMakeFiles/q2_feature64.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/tools/qualification/q2-feature64-probe.hip.o",
+      "-DLIE_CANDIDATE_OBJECT_SHA256=718029bd13777f438f609ef551cb047f13c98380559b2ee557c52e8462ae2331"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-component.stdout",
+    "stderr": "build/configure-component.stderr"
+  },
+  {
+    "label": "Ninja-component-commands",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/component",
+      "-t",
+      "commands",
+      "lie-q2-feature64-qualify"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-component-commands.stdout",
+    "stderr": "build/Ninja-component-commands.stderr"
+  },
+  {
+    "label": "build-component",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace/build/component",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/workspace",
+    "actual_exit_code": 1,
+    "error": null,
+    "stdout": "build/build-component.stdout",
+    "stderr": "build/build-component.stderr"
+  }
+]

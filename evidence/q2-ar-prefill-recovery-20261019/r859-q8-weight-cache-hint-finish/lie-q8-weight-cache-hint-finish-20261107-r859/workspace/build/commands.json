@@ -1,0 +1,51 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/tools/qualification/q8_weight_cache_hint",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/build/numerical",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+      "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_HIP_EXTENSIONS=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_HIP_FLAGS=-save-temps=obj",
+      "-DLIE_Q8_HINT_READELF=/opt/rocm/llvm/bin/llvm-readelf",
+      "-DLIE_Q8_HINT_OBJDUMP=/opt/rocm/llvm/bin/llvm-objdump",
+      "-DLIE_Q8_HINT_SELECTED_CONTROL_IMAGE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "numerical-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/tools/qualification/q8-weight-cache-hint-audit.py",
+      "--reference",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/inputs/selected-cu.hsaco",
+      "--control-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/inputs/control.o",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/inputs/candidate.o",
+      "--readelf",
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--objdump",
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/build/numerical/machine-audit"
+    ],
+    "actual_exit_code": 1,
+    "timed_out": false
+  }
+]

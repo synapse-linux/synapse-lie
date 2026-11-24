@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "previous_CURRENT_sha256": "098e852fed00a6162c11d9d0e7f264763c211ccced2583dd9566830d77f2a154",
+  "updated_CURRENT_sha256": "ff45ad665d7c42996f71527a22cb4ae9c4b985880972f68e30ed9e87bca027f0",
+  "original_pointer_fields_retained": "historical_summary_fields_before_r823",
+  "changed_current_pointer_fields": [
+    "selected",
+    "latest_completed_model_comparison",
+    "latest_local_qualifier_preparation",
+    "priority_direction",
+    "pending_normal_Q8_model",
+    "selective_Q8_followup_after_R806"
+  ],
+  "current_runtime_preserved": "R822",
+  "latest_release_preserved": "R821",
+  "new_GPU_work": false,
+  "model_or_kernel_source_changed": false,
+  "normal_selected": "R757",
+  "future_grant": false
+}

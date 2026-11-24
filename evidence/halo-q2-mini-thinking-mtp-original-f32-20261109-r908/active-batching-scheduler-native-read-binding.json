@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "read_only": true,
+  "CPU_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "reference_observer_source_sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3",
+  "wrapper_sha256": "aa44344edd7cc845f1301d21ca529d03aba76fdd28ee59a9bcb2d96c297d78d0",
+  "actual_observation_sha256": "3ff1dc2438d885434a6adb172acac4cf3a79ca569b928f40e6480461ec381f69",
+  "observation_file": "active-periodic-task-audit-20261109T192831443060Z.json",
+  "thermal_result_sha256": "21b9e4311323cc8d9016c37fbbea06598c8f240e663b278a4af52192304af204",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observed_at": "2026-11-09T19:28:31.418772+00:00",
+  "task": "llm-inference-batching-scheduler",
+  "agent_steps": 7,
+  "distinct_exact_roundtrips": 7,
+  "tool_calls": 12,
+  "distinct_tool_calls": 12,
+  "maximum_tool_call_count": 1,
+  "empty_wait_calls": 0,
+  "strongest_exact_period": null,
+  "markers": {
+    "assertion_marker": 0,
+    "traceback_marker": 0,
+    "syntax_error_marker": 0,
+    "JSON_error_marker": 0,
+    "missing_file_marker": 1,
+    "connection_refused_marker": 0,
+    "timeout_marker": 0,
+    "tmux_absent_marker": 0
+  },
+  "task_counter_deltas": {
+    "scheduler": {
+      "completed": 8,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 59863
+    },
+    "token_loops": {
+      "episodes": 0,
+      "detected_jobs": 0,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0
+    },
+    "completions": {
+      "retired_jobs": 8,
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    }
+  },
+  "task_verdict_pending": true,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "future_grant": false
+}

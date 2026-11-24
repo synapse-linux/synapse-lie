@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="8"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T17:36:43"
+	>
+	<testcase name="q2-feature64-review" classname="q2-feature64-review" time="0.189666" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "new_GPU_work": false, "negative_controls": 63, "inherited_full_array_FP64_argument_timing_refusals": 76, "original_native_geometry_still_required": true, "actual_empty_evidence_CLI_exit": 1, "actual_GPU_qualification": false, "performance_measured": false, "refusals": ["legacy_reader_refuses_private_geometry", "private_reader_refuses_both_native", "plan_schema", "plan_operator", "plan_reference", "plan_cases", "plan_fixture_argv", "plan_future_grant", "plan_model_inference", "plan_quality_assessed", "plan_normal_default_changed", "contract_m_2559", "contract_logical_k_768", "contract_physical_k_640", "contract_tile_rows_32", "contract_borrowed_arguments_13", "contract_target_gfx1100", "contract_m_2560.0", "contract_geometry_parent_grid_[40, 657, 1]", "contract_geometry_parent_grid_[20, 657, True]", "contract_geometry_parent_threads_128", "contract_geometry_parent_threads_256.0", "contract_image_parent_display_name", "contract_image_parent_symbol", "contract_image_parent_sha...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="q2-fixed-surface-review" classname="q2-fixed-surface-review" time="0.119005" status="run">
+		<properties/>
+		<system-out>.
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q2-palette-stage-review" classname="q2-palette-stage-review" time="0.0902475" status="run">
+		<properties/>
+		<system-out>.
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q2-compact-code-stage-review" classname="q2-compact-code-stage-review" time="0.114167" status="run">
+		<properties/>
+		<system-out>.
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q2-feature64-build-contracts" classname="q2-feature64-build-contracts" time="0.0794332" status="run">
+		<properties/>
+		<system-out>{"passed": true, "compiler_refusals": 33, "ABI_refusals": 14, "original_rebuild_refusals": 5, "GPU_used": false}
+</system-out>
+	</testcase>
+	<testcase name="q2-feature64-plan-normal" classname="q2-feature64-plan-normal" time="0.00231269" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"refusals":29,"weight_address_pairs":51200,"output_owners":122880,"LDS_code_slots":256,"activation_slots":384}
+</system-out>
+	</testcase>
+	<testcase name="q2-feature64-plan-sanitized" classname="q2-feature64-plan-sanitized" time="0.00759483" status="run">
+		<properties/>
+		<system-out>{"CPU_only":true,"refusals":29,"weight_address_pairs":51200,"output_owners":122880,"LDS_code_slots":256,"activation_slots":384}
+</system-out>
+	</testcase>
+	<testcase name="q2-feature64-composition" classname="q2-feature64-composition" time="0.0434225" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

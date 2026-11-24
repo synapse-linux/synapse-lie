@@ -1,0 +1,1326 @@
+{
+  "raw_artifacts_unchanged": true,
+  "actual_GPU_test": true,
+  "actual_original_model_test": true,
+  "exact_saved_model_review_replayed": true,
+  "model_samples_published": true,
+  "default_promotion": false,
+  "small_artifacts": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/CTest.log.raw.json",
+      "sha256": "fe7a0f4a2cdbf32eabd0e26f7ccbe1ede08015c7726d2816252e7f454058b76b",
+      "bytes": 16814
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-driver-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-driver-result.json",
+      "sha256": "457aff3b2aeb120618190e91716e108cfdfa54d940accf515fd7a6f038abd4c9",
+      "bytes": 219
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-stderr.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-stdout.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/actual-window-stdout.log",
+      "sha256": "641c099bd0f30c755fc2482298106a556ba47678ca86e197d57c9444af787f4b",
+      "bytes": 548
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/add-C17-core.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/add-C17-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/add-C17-matrix.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/add-C17-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/analysis.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/analysis.json",
+      "sha256": "7d630ab1c9c32bbec91edd106d89a709000c432bdfb096cc5741027a1923ec45",
+      "bytes": 3310
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/analyze-result.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/analyze-result.py",
+      "sha256": "398215d39477e56035df57fd234af4a08620f6ef7f50416b7f9dde6c3ed03316",
+      "bytes": 5146
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/bind-model-entry.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/bind-model-entry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/bind-retained-host-name.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/bind-retained-host-name.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/binding.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/binding.json",
+      "sha256": "7d63ba5182cb7ab86e51589ff7dc3e4d41930df39bf8a3aae49bd576c08e9998",
+      "bytes": 2051
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-commands.json",
+      "sha256": "814c435317743ed84c99f39fc3ad5df0d570064850d2ea2d9d1d1bb71281c653",
+      "bytes": 25133
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-host.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-host.py",
+      "sha256": "e0c83c330eb3ff75eedc1b56a60aa5c4266bc4f6423bc4b9c2e63fd05b46cb6b",
+      "bytes": 778
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-model.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-model.py",
+      "sha256": "3b58311f663228988fd2abf1dbc08862ffca6ea86143adba4fb6d02807deea0f",
+      "bytes": 11457
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build.log",
+      "sha256": "2211968a47e3ba4c934dc8647523cbb915c9da112c92753ed9ff3ecae97770f5",
+      "bytes": 3639
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collect.py",
+      "sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "bytes": 5599
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/command.log",
+      "sha256": "4b725e0cf754432bf39265d733b1183ae90aab2cefc88c221412f3be78a85b23",
+      "bytes": 729
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/plan.json",
+      "sha256": "e56512bbd9f1a29bb2f1b14af119df57d9b7bca924088d4744cbffae3f637b74",
+      "bytes": 988
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/result.json",
+      "sha256": "d1dd56f372dea31ea949391c7cfdb8c95f3fafdb3c0054a02dc8484890654e73",
+      "bytes": 473
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-thermal/temperatures.jsonl",
+      "sha256": "45b382eec32564a2538aa486f96b9fccf19250eaa418b253d891725915460615",
+      "bytes": 6686
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-transport.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/collection-transport.stderr",
+      "sha256": "9fc9424e50bf88907ccc148246c48d4a9f25d8a62792ea82cf590507f49447bd",
+      "bytes": 454
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-C17-core.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-C17-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-C17-matrix.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-C17-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-model-entry.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/compile-model-entry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/configure.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/configure.log",
+      "sha256": "3a7c4122528b71a7bbcb180945e82d84174ef0d0ab1dd92fd96e9ddcc77738f2",
+      "bytes": 725
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-core.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-matrix.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-model.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/copy-model.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/core-case.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/core-case.py",
+      "sha256": "a61da8460fd30ecca05107a9240c0947f773a7b97d80ceed9a9592854e76e5b2",
+      "bytes": 4188
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/created-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/decision.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/decision.json",
+      "sha256": "392aa5209e918f1fd39bf24f28ad5e92cb64165bf52f5c077adb9bdc51bdb5f2",
+      "bytes": 794
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/drive-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.json",
+      "sha256": "d88bd07fff68e330ea3af76fad7f256f4d6c9f6f35319726ce9c908301bc958f",
+      "bytes": 1105
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.py",
+      "sha256": "1a2ce3f5de93057e604e211ad8023927847645d81e657ca121314cfa5dd5bcc0",
+      "bytes": 3461
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/external-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-checks.json",
+      "sha256": "b27a541e154f995e8c20ba540d7f4ba42bda14ed815dfe613ad6eae86bb6e9d3",
+      "bytes": 1247
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-live.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-live.json",
+      "sha256": "f4d3753da6a1565cf0f914f4ae227f1a683488badd99dd51cadf55dfcc29f6a6",
+      "bytes": 1886
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-lookup.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-lookup.json",
+      "sha256": "fc52554e6411028bd7385081c25eeb6d19ae49d02425802a53fee1dcbc1778d8",
+      "bytes": 1878
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-plan.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-plan.py",
+      "sha256": "52e3e1a18d4e6f4b0ba73fe000057f615e42738bbf579cafc292392582b2c871",
+      "bytes": 10235
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/command.log",
+      "sha256": "9b929067feefca1ccb699ec6454eaabe0875897f3cdad705be7b75d4e58d2556",
+      "bytes": 83
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/plan.json",
+      "sha256": "4e61714407a0125cb1bb045510b59e30c8a3f070f232486e987c8c3a157016d8",
+      "bytes": 985
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/result.json",
+      "sha256": "af0df202fa166c8899f29e72794c6e45437f196d80a3fa7d9b61607fe4a9e5d0",
+      "bytes": 480
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-tests-thermal/temperatures.jsonl",
+      "sha256": "215192d116de62c90bd80d479a0329b4549339f53d7216b6caed507b5b4e0ecb",
+      "bytes": 1830
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/command.log",
+      "sha256": "acce52a765980d25f6938f46c48f3af7f0df47dbdaae8c0181126bc4d1d2d8ac",
+      "bytes": 352
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/plan.json",
+      "sha256": "bcd988a486b13c67fdcedde99c0d0ba4ce3da51ec8de6d92f95f72feb9d7dae0",
+      "bytes": 990
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/result.json",
+      "sha256": "12ff3b350c229382b8136dcb7883c27dbd9d94a881c2e178b280953f0f67533d",
+      "bytes": 480
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/freeze-thermal/temperatures.jsonl",
+      "sha256": "bda5cde15600737dbac074db3e515878d19ebcef41de00b1fa1549482c42adfa",
+      "bytes": 2437
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-commands.json",
+      "sha256": "9863dbc48f546631da3f7fb04c032c270d00029c775e28d1bf93e9089fa38458",
+      "bytes": 1041
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/command.log",
+      "sha256": "0cc2c85b919082ef3a333b43e6044fb54c658f048e6a0acf92d794e00307cec2",
+      "bytes": 28
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/plan.json",
+      "sha256": "b9695207e0fe217ce01e0250522c98914a678cc99401c01a55968fefd184a215",
+      "bytes": 990
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/result.json",
+      "sha256": "e0a2fb70ecb48e6591c772be0ff6e9b8af3640b3039b36e612c80037da8d0278",
+      "bytes": 479
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/host-thermal/temperatures.jsonl",
+      "sha256": "e5797879235e1ca44b413b26accf6a9e55d6f9579b24a3f0c115617201ba40dd",
+      "bytes": 2437
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/independent-exact-CPU-replay.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/independent-exact-CPU-replay.json",
+      "sha256": "cd7f71f1d732ad5c3c04a3f49afab14416f567e69704ca047695d0225f52eb08",
+      "bytes": 718
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/launch-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-command.json",
+      "sha256": "3277e4df83fe916a90d65bf200ee022de22115fd0cd994b689f910c6b89adeee",
+      "bytes": 2534
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-exit.json",
+      "sha256": "efe51f6c5ce7828ac58adb2387d8d790562de003b3579fd043d2da1c7f356b9d",
+      "bytes": 155
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-profile/cachyos-x8664/174190_agent_info.csv",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-profile/cachyos-x8664/174190_agent_info.csv",
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "bytes": 1335
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192.jsonl",
+      "sha256": "facf5f3c9dc12fabbed27fd3fca37e3c3291e4b3071997ecad43df6e150aea47",
+      "bytes": 65936
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192.log",
+      "sha256": "caeea1e2b87ed62293fe01c40f64a966e980ef85d7809d8ce7647ce0a6dc0368",
+      "bytes": 2741
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-command.json",
+      "sha256": "87377cc67e7ca11fe2c89a8b676b991af9a5402a155e4f772ce615ff0e08517c",
+      "bytes": 2539
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-exit.json",
+      "sha256": "f0837bee9f0057c7b9393f56960b5a746519cbb9a0fd56c635dcad3ead747024",
+      "bytes": 155
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-profile/cachyos-x8664/174248_agent_info.csv",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-profile/cachyos-x8664/174248_agent_info.csv",
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "bytes": 1335
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192.jsonl",
+      "sha256": "5137307e8a295bb04946bcf78b0c3ce2fa1c64e153c180bc822c2bf80302362d",
+      "bytes": 65936
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192.log",
+      "sha256": "3a35cba9b11b7115e8777675fe610be539381357d53edd0f859ff7922be13478",
+      "bytes": 2749
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-case-review.json",
+      "sha256": "021ec82f45944925326e1010949f7e6befecf719e9dae7fb7aa9dbee92224852",
+      "bytes": 13506
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-command.json",
+      "sha256": "dbbbcd44e93e56857ef08154d35a0d1456421a20264e834c67b5fb1b7b5ecff2",
+      "bytes": 2258
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-exit.json",
+      "sha256": "020d413467f548acae029ecb23f13658de359b04d43fce35a79f131137f5d6be",
+      "bytes": 154
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-case-review.json",
+      "sha256": "8e812013d5c084a471197144e53af426e8cc540b9db6b13c7e92d52d84b8ce2f",
+      "bytes": 13505
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-command.json",
+      "sha256": "f40dbba264238efad512bcf3b675df037e8469ea3337bf73aca21f05ab45e05f",
+      "bytes": 2261
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-exit.json",
+      "sha256": "9c75bf03390a031c6dc65ad4d34ff7b740d84665fd6bdded1c76aefe148af873",
+      "bytes": 155
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-case-review.json",
+      "sha256": "5c635777e54154be313cad6f940311b084d9581518a003a7dad25c1938a3f9f8",
+      "bytes": 13500
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-command.json",
+      "sha256": "537ac75f2efe6afc762d3927613e18457be0328787ce0784c13801f8686d0f7e",
+      "bytes": 2248
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-exit.json",
+      "sha256": "c52b17f63fb62cf45e326fc165ab7675ee8837e3b2a331060c6fbe5307c9aabb",
+      "bytes": 154
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-case-review.json",
+      "sha256": "dbdb791c9ffffdffc007611fe9f69763903938a9b095021e1de9668b3c345709",
+      "bytes": 13500
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-command.json",
+      "sha256": "bcadbd2e5658631450a29b56274f826ea66f40e8504e118c9b8b2b9422125a4d",
+      "bytes": 2251
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-exit.json",
+      "sha256": "51148a4f3097b644fbe61a02032e189c16cd710f2b5f2bd1c546b82896100bd6",
+      "bytes": 155
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-case-review.json",
+      "sha256": "28e4929a3b89728edbfc6a4dadfa17fa650ccef9b0d743e6364381be7fe0d1a6",
+      "bytes": 13497
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-command.json",
+      "sha256": "507d76a95edf9bfca74259f0e588d4a472a873eca1d11d1be08035a8d4269702",
+      "bytes": 2251
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-exit.json",
+      "sha256": "e72a5f5430e883c27420fde8b16c768745eb5d92b7ab3020468f7e851aae24fc",
+      "bytes": 153
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-case-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-case-review.json",
+      "sha256": "86fab1f93ec9de5f0bf1fda0ea83f548345144b0c07f21bf4e4643ec033d8b63",
+      "bytes": 13500
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-command.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-command.json",
+      "sha256": "ef8ae678eba6123a2424568d2a813db6d09476668268fc4b4b07da4aea70dd5e",
+      "bytes": 2248
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-exit.json",
+      "sha256": "a9ae818f68a6374d0aa07fdad2c89fceddf05ae1840db6d03063dafe66db144d",
+      "bytes": 154
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-images/loaded-codeobjects.json",
+      "sha256": "c4620576e330cb07d95ecc8a5e7d8995a7c7a9f6d1daa5a17c6f80cccf8ec3c0",
+      "bytes": 222
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b.log",
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "bytes": 127
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/admission.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/admission.json",
+      "sha256": "fbd174e0ad93bf2b8ace1312b07adeee593a9ab7367026d95259a83060c634b8",
+      "bytes": 316
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/binding.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/binding.json",
+      "sha256": "7d63ba5182cb7ab86e51589ff7dc3e4d41930df39bf8a3aae49bd576c08e9998",
+      "bytes": 2051
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.observations.json",
+      "sha256": "2f21c7d7116e9dd14b83e5f767985d15f753152926e207b3a326e7cd312529bf",
+      "bytes": 23978
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-0-profile-control-8192.usage.json",
+      "sha256": "5d58865aacd6fbc11b44a74e5cb6a13b1b2c70bede5882e70a0efb592e8537fc",
+      "bytes": 233
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.observations.json",
+      "sha256": "57bcc5ec3f60e225003b20a698ccb5b2175ec38953c8a0f6574f3eb7a8ad338f",
+      "bytes": 23851
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-1-profile-candidate-8192.usage.json",
+      "sha256": "fb6e2be75b5f8f249d06c0d41e1e368241a3cb14f4bdad1daaa3293886d00a97",
+      "bytes": 241
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.observations.json",
+      "sha256": "40e7a1e4b20250af407fd419638deefd9b9b9550d938f7a85c3c8e781140060c",
+      "bytes": 50288
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-2-control-warmup.usage.json",
+      "sha256": "e5092cc437a9d7aa040a87456ca24155b5d29444ee1834d9de026e30d6fa7ba5",
+      "bytes": 233
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.observations.json",
+      "sha256": "8df9ec9ccbb822b3ff2bd7d76dd1e849165afbaecd1c37193fb8f3e5104993d6",
+      "bytes": 50284
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-3-candidate-warmup.usage.json",
+      "sha256": "02e371343ecf9e1d06ab1d1fc152d7e1568d82ecd1942a95779828bf75f4d39a",
+      "bytes": 235
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.observations.json",
+      "sha256": "5447f57c1784b94f165985b260ce1fc72d73d180e5e5f1c4d1339ac2bfbb74a7",
+      "bytes": 50280
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-4-control-a.usage.json",
+      "sha256": "4e5fbcdb2c2e571552ec4fedc13d8b1ab96526c6f7e030234f8869187a58d635",
+      "bytes": 243
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.observations.json",
+      "sha256": "51c52f48f0b555158003694d8d221079220ecb76d2fbd77c193046cb03a63766",
+      "bytes": 50287
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-5-candidate-a.usage.json",
+      "sha256": "be629aa2a962d9326493271a291031f6ea51d84755f14a6d9da9cd4813078607",
+      "bytes": 234
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.observations.json",
+      "sha256": "a374c4707b9b30062e32ab46b82d2128f951eb43cb7ae2af919d239bc0740186",
+      "bytes": 50287
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-6-candidate-b.usage.json",
+      "sha256": "8967f395f58eb9263af3ca5f13da7aecbacdb4cf61b732d5067a2c20f69539b4",
+      "bytes": 242
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.log",
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "bytes": 392
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.observations.json",
+      "sha256": "82ba20dba951f9cfc625c362d2a3633c77cd73c880c593c29dd9d0cb5be90bb5",
+      "bytes": 50287
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/case-7-control-b.usage.json",
+      "sha256": "ba884bf45e233a4d13959f6221536362a4bbab794fd184e1ce457c6d92ff923e",
+      "bytes": 243
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/core-case.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/core-case.py",
+      "sha256": "a61da8460fd30ecca05107a9240c0947f773a7b97d80ceed9a9592854e76e5b2",
+      "bytes": 4188
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/created-storage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "bytes": 434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.log",
+      "sha256": "da4cea8a933cbd8e2b02b55057eaaa543761f991ab7d98722d82e8eb5c137bf8",
+      "bytes": 1695
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.observations.json",
+      "sha256": "0d4850629f8c46c4251c443f8c813b4d7c1f4364e38b3d6b755212b564c5f57b",
+      "bytes": 568
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.usage.json",
+      "sha256": "69941362df151d90d366396a1a2cfa5c0abe6249b6a2d974bd5c0cf75a47e91b",
+      "bytes": 246
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/keeper-progress.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/keeper-progress.jsonl",
+      "sha256": "ef5280db04ebeeafee4c20e94b00a3e0abea036062bb71fb3b1f48572ae7512c",
+      "bytes": 872
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/plan.json",
+      "sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+      "bytes": 47515
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/profile-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/profile-review.py",
+      "sha256": "085dcdaf8dbb01de3be678917c0eac89ae1071e891f6405b2a58f9c816fb13fe",
+      "bytes": 6388
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/qwen-candidate-preflight.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/qwen-candidate-preflight.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/qwen-control-preflight.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/qwen-control-preflight.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/reference-frontiers.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/reference-frontiers.json",
+      "sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "bytes": 12445
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/release.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/release.json",
+      "sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+      "bytes": 322
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/review.py",
+      "sha256": "57e9555a2f09fbc7039c34706259e6b6638a9575ec13e53f43d01fafa0b3e4a7",
+      "bytes": 12473
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/storage-inspect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/strong-closure.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/strong-closure.json",
+      "sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+      "bytes": 18819
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/walk-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/window_progress.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-launch.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-launch.json",
+      "sha256": "d6f5668669635eef190ab6a38f616a8f9bcfcc2f324df10207814e2695415cfe",
+      "bytes": 566
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-stderr.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-stdout.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622-stdout.jsonl",
+      "sha256": "ef5280db04ebeeafee4c20e94b00a3e0abea036062bb71fb3b1f48572ae7512c",
+      "bytes": 872
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-bench.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-bench.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-captured.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-captured.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-server.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/link-server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-bench.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-bench.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-captured.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-captured.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-server.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/masked-server.log",
+      "sha256": "5953deb74624e84cca31a0ac31cfebe232ccc01def86f1b100ab5dbb752333b3",
+      "bytes": 4290
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-checks.json",
+      "sha256": "fe6684318ce5b9817b72321461e8096e486a720de687ecefa3493e16629af1c4",
+      "bytes": 9572
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-draft.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-draft.json",
+      "sha256": "7616036ebebe0c8bb39a9d294257e2dcc253301e65969700c9e7df3d084b7797",
+      "bytes": 46822
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/command.log",
+      "sha256": "dccf64097eccf833cc0784fbc966a55ec878d266a98b1e4f217e4e2d0cc51f43",
+      "bytes": 137
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/plan.json",
+      "sha256": "adf09fe4be0f4886c67dbfe1743b55f4d605ad21387386d202f752f4ad5452fa",
+      "bytes": 985
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/result.json",
+      "sha256": "f6a3091361d7b4ed8dfac6b9c7b9d51a76773440e0345428aece01e44f326d3f",
+      "bytes": 480
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/method-thermal/temperatures.jsonl",
+      "sha256": "04c6d3b596a659ddb8ebadbf0f20ada312e2ae17577e3456e3544c175d77c31a",
+      "bytes": 2441
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/command.log",
+      "sha256": "fac9298ee2d37f5fd7fe5e9b0e3b2f66c0d6d15aef90534c7bfbdc8b08e66b08",
+      "bytes": 923
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/plan.json",
+      "sha256": "5984fabc69c69681fc9719e023a3d8552fc2c94ad83e4b65e0d0ede4b9849982",
+      "bytes": 985
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/result.json",
+      "sha256": "4f0edd0d8295e69383845c13498d8f9b8f12bf45a7deca3e63bea8c0300f64dc",
+      "bytes": 478
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-build-thermal/temperatures.jsonl",
+      "sha256": "a8751e5e5d0fde221bba5ee238623ba674cd5107f3d0bf9457cf8ce02bb32977",
+      "bytes": 3040
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-entry-disassembly.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/model-entry-disassembly.log.raw.json",
+      "sha256": "ae88093bb16ce252f97136c36991026a5e611a20393d956ce143c829c2dd01dd",
+      "bytes": 7431
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/observation-20261030T161326182647Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/observation-20261030T161326182647Z.json",
+      "sha256": "211fef2928c5426564833020d654a3250383c3c8963ec9e127d6ad51dca56841",
+      "bytes": 2145
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/observe.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/observe.py",
+      "sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127",
+      "bytes": 2276
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/prepare-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/prepare-method.py",
+      "sha256": "62398d846286187e6ac771602bbce39084149b84dfc59d6f4d039c096fe5f8a5",
+      "bytes": 7505
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/prior-C17-policy.c",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/prior-C17-policy.c",
+      "sha256": "bafa5a1e9e1faafa7eea6753d3689898ad9cbed3b8a30afac67238978876b61a",
+      "bytes": 1368
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/profile-attribution.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/profile-attribution.json",
+      "sha256": "4c77ee36b5fab9b85b10930325576559b4b1e75296022a2d9efb605f5097eb2f",
+      "bytes": 12539
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/profile-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/profile-review.py",
+      "sha256": "085dcdaf8dbb01de3be678917c0eac89ae1071e891f6405b2a58f9c816fb13fe",
+      "bytes": 6388
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/publication-self-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/publication-self-check.json",
+      "sha256": "5531bb200ed986293f9df7a1cfce231ec09f4703f666002f9e0a3ece6e78acdb",
+      "bytes": 422
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/publish-result.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/publish-result.py",
+      "sha256": "b9ede6c74a1ba0be19d6faf06114b0e6146ab764e901185a44ea97650bcef71c",
+      "bytes": 13696
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/reference-frontiers.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/reference-frontiers.json",
+      "sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "bytes": 12445
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/command.log",
+      "sha256": "72c5b8f0983daece8581ea09cb00e0965e843bb0451e902b56b4ac529ece152c",
+      "bytes": 692
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/plan.json",
+      "sha256": "c369acf19bcd215e5568cb52d656aaf32900a93a0f2d18c583c1e2d9db897a38",
+      "bytes": 980
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/result.json",
+      "sha256": "d309e7c52748e6b1eb47f5ebe32f90aefc145798cc962787faeec7e69bd80cf6",
+      "bytes": 473
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay-thermal/temperatures.jsonl",
+      "sha256": "2d61fa2890c1cbaf007e74831711b5532e30e8ab744e33d91df9eef4bb0e12af",
+      "bytes": 1832
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/replay.py.raw.json",
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "bytes": 3778
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/result.json",
+      "sha256": "8cc510af6ff2da145d927b1adf33b01cb1ce8bca189c3f438ed9066b1ec9d661",
+      "bytes": 8165
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/retain-result.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/retain-result.py",
+      "sha256": "1014ec7303d3bac12a4fb2a08868805b1f2f1c06f4d2f4d24271b301a5a3c02e",
+      "bytes": 3109
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/review.py",
+      "sha256": "57e9555a2f09fbc7039c34706259e6b6638a9575ec13e53f43d01fafa0b3e4a7",
+      "bytes": 12473
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/samples.csv",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/samples.csv",
+      "sha256": "95142152f1cad36c0404268d78a207f514f4ed3e73aa20448655e565c248312f",
+      "bytes": 3217
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/source-and-shared-client-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/source-and-shared-client-check.json",
+      "sha256": "88e556b4a2c812d96506659269a45519a3c120651edca75fbb89460782c34e8f",
+      "bytes": 535
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/storage-inspect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "bytes": 2201
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/test-freeze.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/test-freeze.py",
+      "sha256": "dccd326acf5103f1a5bd847dc98dce41bc9838384ca4411cb33346828606a29e",
+      "bytes": 5009
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/test-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/test-method.py",
+      "sha256": "6c8f0cefc3005b31e542a41692e1c25e54a37de1e0ca8ca1ff1403828f6ee6f0",
+      "bytes": 14260
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/verification.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/verification.json",
+      "sha256": "938794948a7cda8a20af87a72fe56ce1ffbff9f8067e79049d3259a1c8bf0b4a",
+      "bytes": 781
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/verify-publication.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/verify-publication.py",
+      "sha256": "27ec870f9d63820a5a87e6f25f77e049d23430885a63155bbe4162f320143a1e",
+      "bytes": 3140
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/walk-review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "bytes": 11504
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-plan.json",
+      "sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+      "bytes": 47515
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-plan.sha256",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-plan.sha256",
+      "sha256": "99ff0948c92c0231b7f42e266f31f0621fcad11836f0732397934cde4e83c1ba",
+      "bytes": 65
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-runner.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window-runner.py",
+      "sha256": "110d7e5c8a9ea58d14b9e08b83815568205fb9f37f3772c24050004a29770662",
+      "bytes": 58665
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window_progress.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "bytes": 2810
+    }
+  ],
+  "large_exact_metadata_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/build-receipt.json",
+      "bytes": 143005,
+      "sha256": "ab79cf02bdabe90e17d8e7442c0595cc84928126b79a41e53d80d2a311578637",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-case-review.json",
+      "bytes": 388741,
+      "sha256": "81fd682f17022f7e8a387935bd39f6771c28d5105b4094e1fdaeb60ed9f84471",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/0-profile-control-8192-profile/cachyos-x8664/174190_kernel_trace.csv",
+      "bytes": 2687385,
+      "sha256": "13bcc748623bc2c4f98e965698ccee2ce2fb10923396293a9aee9410e44a9be6",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-case-review.json",
+      "bytes": 388732,
+      "sha256": "16cb38d2c4bb1fc6c79d3c97358fd62ecb5c2febf6c042b0af92307f4b96d289",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/1-profile-candidate-8192-profile/cachyos-x8664/174248_kernel_trace.csv",
+      "bytes": 2688898,
+      "sha256": "fc7b88300b3988177951fb0eda3e015469c0c3fb47b9dd9fa75dcdcdb312757f",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/2-control-warmup.jsonl",
+      "bytes": 138924,
+      "sha256": "463a8809c3ca40566cfadf3f8d8ccd2dfef724d639d52405cb67293a3a9352b8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/3-candidate-warmup.jsonl",
+      "bytes": 138927,
+      "sha256": "14bcb1319c9326ef96fef84b6f34e8b6f50a4c8dbc194df38c62daac4c519b3d",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/4-control-a.jsonl",
+      "bytes": 138925,
+      "sha256": "13f8a75f891b3fb106f9dd7468b7bc9900d870ac9d6381bf0fa74aa62ac25f19",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/5-candidate-a.jsonl",
+      "bytes": 138926,
+      "sha256": "4ae8bec2d3988f0d359c6c7707692af4d30255f7e7ea49ef947fa5c35fdb281a",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/6-candidate-b.jsonl",
+      "bytes": 138925,
+      "sha256": "647c038989ae45562739395d343bf55ae69959cd0e62b76b61227dd7970c4e09",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/7-control-b.jsonl",
+      "bytes": 138927,
+      "sha256": "7cc97c38417c88a3e6fbe5ff47ab8a1e5a9541a7e2749f75a6aa2fe77ec67fe8",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/independent-review.json",
+      "bytes": 956372,
+      "sha256": "95d7d93102a68b4a737df6385f362d6bb170075d772e7ef0386f7df2a4c15b15",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/lie-ssm-lds-colour-model8k-20261030-r622/tokens.json",
+      "bytes": 1294594,
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r622-ssm-lds-colour-model8k/selected-caller-symbols.log",
+      "bytes": 279612,
+      "sha256": "9a2fd78f66630b5fc59c9a5559df6e66bff39bb90a6caf7881a9756c11ff7b3d",
+      "retained_locally": true
+    }
+  ]
+}

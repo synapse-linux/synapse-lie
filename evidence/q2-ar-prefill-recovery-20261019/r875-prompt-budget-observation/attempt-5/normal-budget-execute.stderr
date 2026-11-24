@@ -1,0 +1,1 @@
+budget: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_prompt_budget.c:81: int main(void): Assertion `b.fits_context_budget&&b.automatic_output&&b.requested_output_tokens==0&&b.output_limit==4' failed.

@@ -1,0 +1,1 @@
+{"passed": true, "exact_source_reuse": true, "negative_controls": ["body_arithmetic", "body_missing", "declaration_type", "declaration_native", "duplicate_declaration", "missing_end", "candidate_collision", "reduction_helper"], "GPU_used": false, "performance_measured": false}

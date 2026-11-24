@@ -1,0 +1,124 @@
+{
+  "schema": "lie.qwen.q8-ar-weight-address-qualifier.v1",
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "numerical_object_unchanged": true,
+  "numerical_object": {
+    "path": "build/q2-q8-ar-weight-address-r603/CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o",
+    "sha256": "60a9d40e5b9bf46b4b88832954132d8ab719428af09e9be00823b9dd72a8838b"
+  },
+  "exact_R603_complete_module_linked": true,
+  "load_helpers_centralized_text_exact_to_R603": true,
+  "independent_original_numeric_array_FP64_graph_timing_reviewers_unchanged": true,
+  "actual_numeric_graph_rows": 1,
+  "actual_numeric_threads": 64,
+  "conditioned_timing": true,
+  "raw_cases_planned": 8,
+  "raw_packets_planned": 2624000,
+  "all_scale_encodings_per_case": 65536,
+  "raw_code_words_encode_full_block_index": true,
+  "host_CTest_groups": 4,
+  "first_CTest_exit_code": 8,
+  "first_CTest_reason": "CMake auto-selected Python3.11 without NumPy;explicit installed /usr/bin/python3 fixes dependency selection,no installation",
+  "binaries": {
+    "numerical": {
+      "path": "build/q2-q8-ar-weight-address-qualifier-r604/lie-q8-ar-weight-address-qualify",
+      "sha256": "f0846a00ae30d950743019f589716e366f1b4de8e81c026ef4326583d1c3521d",
+      "bytes": 1538192,
+      "image": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r604-q8-ar-weight-address-qualifier/lie-q8-ar-weight-address-qualify-images/co00.hsaco",
+        "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab",
+        "bytes": 1254896
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "q8-ar-weight-address",
+        "native_threads": 64,
+        "candidate_threads": 64,
+        "native_output_rows": 1,
+        "candidate_output_rows": 1,
+        "conditioning_replays": 8,
+        "original_AoS_bytes": true,
+        "buffer_weight_addresses": true
+      },
+      "actual_build_info_exit_code": 0
+    },
+    "raw": {
+      "path": "build/q2-q8-ar-weight-address-qualifier-r604/lie-q8-ar-weight-raw",
+      "sha256": "121c546541732034868f7ff9a773f8f46ba95742d39b5fe2b01c5655a55bb4ad",
+      "bytes": 61696,
+      "image": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r604-q8-ar-weight-address-qualifier/lie-q8-ar-weight-raw-images/co00.hsaco",
+        "sha256": "7993e493a3aceb83f721d460f4cd817349df643204314a47b6ac413cc534b757",
+        "bytes": 4552
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "q8-ar-weight-raw",
+        "integer_transport_only": true,
+        "cases": 8,
+        "packets_per_case": 328000
+      },
+      "actual_build_info_exit_code": 0
+    }
+  },
+  "graph_symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "candidate": "_ZN3lie8qwen_hip6vectorL30mul_mat_vec_q8_k_weight_bufferEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "source_sha256": {
+    "tools/qualification/q8-ar-weight-address-probe.h": "23a37dbe40cc8cfbdc9803b51ec880622db53b2a0d000782a0eff0b25ba16604",
+    "tools/qualification/q8-ar-weight-loads.hpp": "d3ea5c306d466a47f477b3c7e58f578711b33fd008b5117eea54545e17a3c854",
+    "tools/qualification/q8-ar-weight-buffer.hpp": "777e317ff0f3f66d72fcba8e2bcc4850c50d627f8f15b190e202a3f46c460ff2",
+    "tools/qualification/q8-k-row-pairs-gpu.cpp": "a3b15d3a8868cc455511802a2258d5bd109b6ecd7132189b966336f2f38550d9",
+    "tools/qualification/q8_compact_scales_component/CMakeLists.txt": "44bc75a929dcd5158643880c985d8633b64995cba347be29746b5d2528611153",
+    "tools/qualification/q8_ar_weight_address_component/CMakeLists.txt": "c733917853fe0fb26f1e7a2e8ebf6d1d255d54a7479d88dc322918f448214404",
+    "tools/qualification/q8-ar-weight-raw-probe.h": "7c9576a04bb8bc02f72109d6382bdea770ab2d23e949da1703a1648a14c90497",
+    "tools/qualification/q8-ar-weight-raw-probe.hip": "53431806e4e286fb3f47e59fb9cd32e29074acca714227d256d53dc0ed145dbb",
+    "tools/qualification/q8-ar-weight-raw.cpp": "d69f61d4aa25dfc7eca4cc9244fa5ffb8e1c2ea7ae9f62cb2dbe1c27ff4fce2b",
+    "tools/qualification/review-q8-ar-weight-raw.py": "8f026e1f93611d83a9c95d277425e0003eea452776ae2f1f075013f2f997083b",
+    "tools/qualification/test-q8-ar-weight-raw-review.py": "16a44bc5f07855c36a001ecdd0ad4dcca9224b40002068cd77106c520b9c854d",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3"
+  },
+  "actual_GPU_run": false,
+  "actual_numerical_equivalence_proven": false,
+  "actual_operator_performance_measured": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "future_grant": false,
+  "build_proof_sha256": "5cd033067b2393bdbc8d1f917f8c5f2f0370d7ee4bafefe40bfac792018eecf6",
+  "CPU_raw_protocol": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "numerical_equivalence_proven": false,
+    "full_protocol_result": {
+      "passed": true,
+      "cases": 8,
+      "integer_packets": 2624000,
+      "code_words": 5248000,
+      "scale_encodings_per_case": 65536,
+      "integer_transport_only": true,
+      "numerical_equivalence_assessed": false
+    },
+    "negative_controls": [
+      "bad-magic",
+      "short-header",
+      "wrong-ordinal",
+      "wrong-count"
+    ],
+    "archive_bytes": 370598840,
+    "archive_sha256": "f9e3b2ffc28ecac1fac4238b4dfc6292d06b3854c6d58003fdd9410703473385",
+    "source": "Independent synthetic CPU grid,not a hardware observation"
+  },
+  "original_numeric_oracles_unchanged": true,
+  "actual_GPU_evidence": "qwen-q8-ar-weight-address-component-2026-10-30.json",
+  "provenance": "Shared original numerical body and retained Gufo-derived Q8 qualification; upstream licenses/pins retained in those source files. New raw transport/oracle and host harness are MIT.",
+  "selected": "R584"
+}

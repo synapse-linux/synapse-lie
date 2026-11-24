@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "exact_full_composed_body_sha256": "9cfac750706277b7af247f785c203d84796ed7e4fcf287c9801eca9a0a2d30b1",
+  "original_R566_composed_body_exact": true,
+  "single_shared_numerical_definition": true,
+  "all_other_model_GPU_functions_exact": 24,
+  "other_complete_GPU_images_exact": 35
+}

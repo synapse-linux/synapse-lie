@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.selected-terminal-role.v1",
+  "passed": true,
+  "original_task": "fix-git",
+  "original_task_passed": true,
+  "rows": [
+    {
+      "ordinal": 0,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 1,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 2,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 3,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": true
+    },
+    {
+      "ordinal": 4,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 5,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 6,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    },
+    {
+      "ordinal": 7,
+      "terminal_role": "MESSAGE_END",
+      "finish": 1,
+      "empty_final_witness": false
+    }
+  ],
+  "terminal_roles": {
+    "MESSAGE_END": 8
+  },
+  "empty_final_terminal_role": "MESSAGE_END",
+  "every_selected_terminal_has_original_stop_role": true,
+  "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+  "parent_empty_final_proof_sha256": "7fa7a492e9d2cd9936b014afe1fc1f765156de707db449443f37f86c2a0a4dc8",
+  "physical_capture_sha256": "1f6b901990d4d412d065f40797b6c815db42c4ccc100b5ca02a544470114f6bb",
+  "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "reader_sha256": "2254082b41a27b5de8106918735f6a3af6287812239d3a799affee29019fea3c",
+  "GPU_used": false,
+  "model_forward": false,
+  "tensor_payload_read": false,
+  "EOS_masked": false,
+  "original_benchmark_modified": false,
+  "active_R945_changed": false,
+  "raw_text_or_token_ID_exported": false,
+  "generation_or_numerical_cause_proven": false,
+  "limits": [
+    "Categories are decoded from the same original metadata; no model tensor is read.",
+    "A correctly classified selected EOS does not prove that its probability or prior state is numerically correct.",
+    "This diagnoses only the eight completed fix-git calls; the current Cobol task is unchanged."
+  ],
+  "date": "2026-11-12",
+  "actual_exit_code": 0,
+  "CPU_peak_c": 87.625,
+  "evidence_sha256": "baf685360a2f3a51580a2fd7ea09a796928b585922c69c0ec30d2465b9bf0abb",
+  "thermal_sha256": "547cfefe613c71fc4d1339ebac5cc936ebb95a79bc1980d6f3491c4e53b9368a"
+}

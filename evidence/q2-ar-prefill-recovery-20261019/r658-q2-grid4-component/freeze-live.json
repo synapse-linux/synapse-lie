@@ -1,0 +1,30 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "7fc48c5928d40d42785ee241b9d08a0c75947bfdf5007dc3048895dd6e7c7790",
+  "tail": {
+    "at": "2026-10-31T13:01:35.130390+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-grid4-normal8k-20261031-r655",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-grid4-normal8k-20261031-r655/release.json",
+    "receipt_sha256": "10f8b7942f297e445f082d985943a4857f6bad21b1e6c92386fc51b7c24f72f1",
+    "strong_closure_sha256": "41104f3aa8df9348dc570863cce8100786a9b324855d441efee0915c32bd2080"
+  },
+  "strong_sha256": "41104f3aa8df9348dc570863cce8100786a9b324855d441efee0915c32bd2080",
+  "release_sha256": "10f8b7942f297e445f082d985943a4857f6bad21b1e6c92386fc51b7c24f72f1",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127851736,
+  "disk_free_bytes": 322419535872,
+  "CPU_mC": [
+    36500
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_leaves_mocked": true,
+  "complete_model_compile_verified": false,
+  "retained_header_consumer_link_verified": true,
+  "original_helper_symbols": {
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor10MoePrepareERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbb": "gufo::models::qwen38_flash_next::rocm::Executor::MoePrepare(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, bool, bool) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor3MoeERKNS2_11DeviceLayerEPKfPfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbPK26lie_qwen_iq2_prefill_scope": "gufo::models::qwen38_flash_next::rocm::Executor::Moe(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, float*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, lie_qwen_iq2_prefill_scope const*) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9MoeSharedERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": "gufo::models::qwen38_flash_next::rocm::Executor::MoeShared(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const"
+  },
+  "missing_legacy_link_refused": true,
+  "legacy_wrappers_exact_source": true,
+  "actual_R819_missing_symbols_refused": {
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor10MoePrepareERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbb": "gufo::models::qwen38_flash_next::rocm::Executor::MoePrepare(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, bool, bool) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor3MoeERKNS2_11DeviceLayerEPKfPfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbPK26lie_qwen_iq2_prefill_scope": "gufo::models::qwen38_flash_next::rocm::Executor::Moe(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, float*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, lie_qwen_iq2_prefill_scope const*) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9MoeSharedERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": "gufo::models::qwen38_flash_next::rocm::Executor::MoeShared(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const"
+  },
+  "original_archive_sha256": "05af46b251f86e4590f77205c4a3b2a376bd6493493755e248ef96d9595a39aa",
+  "original_executor_sha256": "925347dbe71bb6cf2641ec185669ea351cf45c0b83fe503c584a337138f31df6",
+  "composed_source_sha256": "77879405679133eeb46caeee18a838557c8476f4932745928ab4d6607fda27e4",
+  "composed_header_sha256": "fb787a92fa5499fc2450eafe79a216eefbd2e8af367f4798f9a696a037b8eb9d",
+  "sanitized": false,
+  "commands": [
+    {
+      "label": "compile-retained-consumer",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/retained-consumer.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/retained-consumer.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "compile-missing-legacy",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/missing-legacy.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/missing-legacy.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "compile-compatible",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/compatible.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/compatible.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "link-missing-legacy",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/retained-consumer.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/missing-legacy.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/missing-legacy"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "label": "link-compatible",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/retained-consumer.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/compatible.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/consumer"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "run-compatible",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r820-q8-caller-ABI-compatibility/ABI-normal-r2/consumer"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/check-q8-generic-cu-ABI.py": "cd43f5b0df52c0e4cbbeb8b196208d97180599b28337ac0f77cb2ad402329617",
+    "tools/qualification/q8-generic-cu-model-compose.py": "c4ba9daff1a92dffed9c6ae7bb789598b70625332dd93e47f77c454bd0630f83",
+    "tools/qualification/check-q8-generic-cu-semantic-seams.py": "026d31d3dc4a7e26693f094d58175f1c85ec591ae023aa07fb36019be5abb9e5",
+    "tools/qualification/q8-generic-cu-model-build.py": "922c3a40be3c6021497da8f793613a98f39d498ede35df5a8f8695abe3b1f6b2"
+  },
+  "future_grant": false
+}

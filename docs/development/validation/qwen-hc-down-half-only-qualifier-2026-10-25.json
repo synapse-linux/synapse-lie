@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.hc-down-half-only-qualifier.v1",
+  "experiment": "R368",
+  "passed": true,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "model_inference": false,
+  "numerical_GPU_gate_pending": true,
+  "performance_pending": true,
+  "focused_CTests": 7,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "C17_graph_rows_each": 8097,
+  "C17_graph_rejections_each": 34,
+  "reader": {
+    "passed": true,
+    "GPU_used": false,
+    "CPU_reader_only": true,
+    "complete_records": 60,
+    "negative_controls": 219,
+    "graph": {
+      "actual_graphs": 3,
+      "kernel_nodes": 8,
+      "explicit_arguments": 80,
+      "dependency_edges": 5,
+      "distinct_timing_banks": 3
+    }
+  },
+  "legacy_oracle_unchanged": true,
+  "legacy_host_function_bodies_exact": 17,
+  "linked_module_exact_to_R367": true,
+  "linked": {
+    "normal": {
+      "path": "build/q2-hc-down-half-only-qualifier-r368/gpu/lie-hc-down-half-only-qualify",
+      "sha256": "dfbbfad7d948ec9c0ba7b60ddd842d95ac12034ad0040b83cc804a8619cd5298",
+      "image_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c"
+    },
+    "-captured": {
+      "path": "build/q2-hc-down-half-only-qualifier-r368/gpu/lie-hc-down-half-only-qualify-captured",
+      "sha256": "35b9a7c477e74fb5a239d5173feec807da4bc98cef51d71c382f642301c589eb",
+      "image_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c"
+    }
+  },
+  "retained_failures": [
+    "Initial capture build lacked HSA include path; compile exit1 retained, corrected explicit include path build exit0.",
+    "An edit assertion matched two schemas and stopped before source write; unchanged reader run retained separately, final scoped schema-only edit and content-aware reader pass."
+  ],
+  "source_sha256": {
+    "tools/qualification/hc-down-chain-gpu.cpp": "de7e364a4d6696429aad77371f512811598ecad153d50207b17a200ad8db2480",
+    "tools/qualification/review-hc-down-chain.py": "3dd9018086ce125abf20e2c1d9c437b4c8d1189fb57da263ea4f3a786f5098f6",
+    "tools/qualification/hc-down-half-only-graph.h": "ed7ec81d2e3ed90b76bad321778ed4fbb1b2bd8de0194e26f18b725840a4ad9e",
+    "tools/qualification/hc-down-half-only-graph.hpp": "7ea9463e10ef79403bb4dbb12604cd638e49302bbccd1648330d81d833631e0f",
+    "tools/qualification/test-hc-down-half-only-graph.c": "8855fca3603f53354da6630158c7fbb8037c751440eaf2e77924fc0894c8904c",
+    "tools/qualification/test-hc-down-half-only-review.py": "573c6b2585e52005fed731c0fe4c175cc9b70af1af3272f8475eeb72a2cbc31d",
+    "tools/qualification/hc_down_half_only/CMakeLists.txt": "628871bce58e472a5ad4e8d6ff0fd998a02bd7d9feedb9d476ec4b0dccee1543",
+    "tools/qualification/hc_down_half_only_host/CMakeLists.txt": "0a4d763a7b4f9b6be6701534ba475e26750d0c11189cb7f0037c6ec910fefb19"
+  },
+  "evidence_sha256": {
+    "build.json": "038cbcd040ce23837554b21d634502e6060bd9f41aa025ff6fbf08815040b112",
+    "audit.json": "a5ac48b11d46270d8730b8eda3610cf752e6cbfcdd5ece0f06585ddc3fbe789d",
+    "host-tests.log": "d4feec2d748966646c030b8384aaafec374e705957bce2a63deab66bce35c2b1",
+    "legacy-review.log": "d5ff02c83196b8658aba57e71de134c9c94df0c378864e66c1a4339ca5e10660",
+    "thermal-reader-content/result.json": "56b83344ed5216e66d9b9c0a0c50203e5745239eda7e7b96200d029675011579",
+    "thermal-reader-content/command.log": "d49ac4829d639a348a3bc42643bac3a0e388fb87e8b06a577eb2bbf85a16210e"
+  },
+  "pending": [
+    "Actual target complete half equality/F32 untouched/FP64 results",
+    "Actual target diagnostic and timed graph functions/all80args/5edges/three banks and loaded images",
+    "Balanced complete-operator timings before any actual model caller or promotion"
+  ]
+}

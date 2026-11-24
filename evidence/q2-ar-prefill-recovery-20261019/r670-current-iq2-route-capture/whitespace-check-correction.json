@@ -1,0 +1,6 @@
+{
+  "initial_cached_diff_check_exit_code": 2,
+  "reason": "49 generated CSV lines used CRLF",
+  "correction": "Use LF in publication writer and derived report only",
+  "frozen_raw_or_plan_bytes_changed": false
+}

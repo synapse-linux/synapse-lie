@@ -1,0 +1,150 @@
+{
+  "schema": "synapse-lie.hc-down-half-only-preparation.v1",
+  "experiment": "R367",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "model_route_added": false,
+  "normal_default_changed": false,
+  "hypothesis": "Omit only the unobserved activated-F32 store; preserve all original F32 arithmetic/rounding, RN half output, K order and barriers.",
+  "current_stage": {
+    "family_HC_share_percent": 25.223,
+    "target_ms": 88.29742,
+    "target_calls": 96,
+    "source": "R363 saved selected R361 trace"
+  },
+  "logical_store_payload": {
+    "rows": 2048,
+    "rank": 320,
+    "F32_bytes_per_call": 2621440,
+    "calls_per_prefill": 96,
+    "F32_bytes_per_prefill": 251658240,
+    "physical_DRAM_measurement": false
+  },
+  "source_before_is_exact_prefix": true,
+  "native_device_bodies_ABI_resources_exact": 2,
+  "public_host_entries_exact": 2,
+  "private_new_entries": 1,
+  "compiler_resources": {
+    "parent_packets": 674,
+    "candidate_packets": 647,
+    "VGPR_each": 138,
+    "SGPR_parent": 26,
+    "SGPR_candidate": 24,
+    "LDS_each": 50688,
+    "private_bytes_each": 0,
+    "F32_store_packets_parent": 8,
+    "F32_store_packets_candidate": 0,
+    "half_store_packets_each": 8
+  },
+  "CPU_CTests": 4,
+  "ASan_UBSan_LSan": true,
+  "policy_cases_each": 327775,
+  "resolved_consumers_each": 8,
+  "consumer_map": {
+    "total_low_rank_F32_references": 13,
+    "metadata_only": 1,
+    "selected_producer_destination": 1,
+    "fallback_only": 7,
+    "excluded_scalar_consumers": 2,
+    "trace_observers": 2,
+    "resolved_half_consumers": [
+      "DEFERRED",
+      "RAW_F16",
+      "RAW_Q8"
+    ],
+    "references": [
+      [
+        1692,
+        "span(LIE_QWEN_HQV_LOW,s_.lo,n*c.hc_low_rank*4);"
+      ],
+      [
+        1843,
+        "m.down.data, s_.x_half, s_.lo, s_.hc_gate,"
+      ],
+      [
+        1862,
+        "if (!W8A8Gemm(m.down.data, s_.xn_q8t, s_.lo, n_tokens, m.down.rows,"
+      ],
+      [
+        1868,
+        "m.down.data, s_.xn, s_.lo, pair_plan.rows, stream_)) {"
+      ],
+      [
+        1876,
+        "s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,"
+      ],
+      [
+        1881,
+        "} else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg)) {"
+      ],
+      [
+        1884,
+        "SiluScale(s_.lo, 1.0F / static_cast<float>(c.hc_count),"
+      ],
+      [
+        1889,
+        "NarrowActivations(s_.lo, s_.hc_gate, false,"
+      ],
+      [
+        1893,
+        "!Dense(m.up, s_.lo, s_.hc_gate, n_tokens, error_msg)) {"
+      ],
+      [
+        1956,
+        "m.up.data, s_.lo, xn, fused_inject ? m.inject.f32() : nullptr,"
+      ],
+      [
+        1962,
+        "s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,"
+      ],
+      [
+        3206,
+        "!TraceMtpStage(c, s_.lo, n, start_pos, 4600 + il, false,"
+      ],
+      [
+        3253,
+        "!TraceMtpStage(c, s_.lo, n, start_pos, 2500 + il, true, stream_,"
+      ]
+    ],
+    "passed": true,
+    "negative_controls": [
+      "new raw F32 consumer",
+      "new outside observer",
+      "Q8 view reads F32 low"
+    ],
+    "GPU_used": false,
+    "model_route_added": false,
+    "source_sha256": {
+      "build/q2-hc-q8-register-even-normal-r361/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "086e76c34fd62398cafef4ac3b72ee8a436b1488819e87622a9d54c4c297295b",
+      "kernels/hip/qwen_flash/f16_projection.hip": "ad85527ffc807f13ef35ff9719216f784153a097eaf37d37c673fbc3ab870a42"
+    },
+    "observation_rule": "Keep full F32 publication whenever low rank is observed. Future shared model caller must bind resolved half consumer and separately qualified ordinary-prefill semantics; trace/MTP/batch/Vision/steering admission is not established here."
+  },
+  "retained_failures": [
+    "Initial host recipe omitted qwen_hc_state.c; linker exit1 retained, corrected recipe exit0.",
+    "Initial consumer slicer matched its own prefix and rejected; failure exit1 retained, endpoint corrected and three rejecting controls pass."
+  ],
+  "pending": [
+    "Complete full-array and independently encoded FP64 GPU oracle; candidate F32 allocation must remain entirely unchanged.",
+    "Bind every actual diagnostic/timing graph argument, function, bank, dependency and loaded image.",
+    "Balanced complete-operator timings at the current geometry.",
+    "Only after positive qualification: shared core caller with observer/trace/MTP/batch/Vision/steering fallbacks and canonical model comparison."
+  ],
+  "source_sha256": {
+    "include/lie/qwen_hc.h": "2d46caa0d40249bcfc4fc3b26ef74c509c67d9086b3bbd549ea01dd707b16fc1",
+    "src/models/qwen_hc.c": "27fdbfd69eab3b02e4b035246160b9804eb5dfff277cf7aef001cc21d5dbf7c6",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "tools/qualification/hc-down-half-only-probe.h": "3b530721afb5d031791e53ff09a8d155d249e4662a8070d49f1f92a7b8034220",
+    "tools/qualification/hc-down-half-only-probe.hip": "c9fef94a20a53ca22e900bb644e6d5595615092a695faf14355685d238c7583b",
+    "tools/qualification/test-hc-down-half-only.c": "d85e1cc309fb018325a49ed7adfabf2e6df0be5fe7655d281223cf7fbfe22b56",
+    "tools/qualification/hc_down_half_only_host/CMakeLists.txt": "9805d56c4017f4bb66372fa4cf5a3e9505652726fd289b183dfc435bfd86e02b"
+  },
+  "evidence_sha256": {
+    "build.json": "1dd8149f59a9c3baba935a19f1159b6f871e37a2d3800f2ded78e125c11f4416",
+    "audit.json": "71a2c04ca4d35780531af9c785e47b103d295b5609f68c6c1ed4d4cce02b6d25",
+    "consumer-audit.json": "f2ee29169e1d6739776d16709158584d706ec9da7c097a3c04234210bd5ddb52",
+    "host-tests-resume.log": "aa6969822cca056f1083ebc972afb2426d4c3b28a56d1e51df89a89a0816efe5"
+  }
+}

@@ -1,0 +1,4 @@
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/review-compiled-local.py", line 13
+    assert len(rows)==18 and [int(x[0])for x in rows]==list(range(1,19))and all(a==b for a,b,_,_in rows)
+                                                                                                   ^^^^
+SyntaxError: 'in' expected after for-loop variables

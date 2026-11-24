@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "scope": "CPU offline replay only",
+  "GPU_used": false,
+  "cause": "Collected executable intentionally omitted and original remote argv require read-only path translation",
+  "thermal_result_sha256": "8b9ee52ddf28083148a5b0f88e9f63b37636556440849fd84edc1aac4558d157",
+  "command_log_sha256": "450b246b9b262d43e18bf6421efb8634d10bbdd0f6d2ad1250edadf12aec3f79",
+  "corrected_result_sha256": "7da3adc4f28e11d68ff87874fe845827b755d9bad71ffad7a95037664d81f681",
+  "retained_receipt_modified": false
+}

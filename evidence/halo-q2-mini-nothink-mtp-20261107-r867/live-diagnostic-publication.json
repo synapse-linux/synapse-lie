@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "files": {
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/native-log-payload-rejection.json": {
+      "bytes": 531,
+      "sha256": "065c57b251361f959a3e8a33c47f84f11611584bcaf27e200ba96ce7f0e57fe2"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/expanded-log-reader-local-error.json": {
+      "bytes": 260,
+      "sha256": "9b83ffc8daa7f3257176069b2c49e816b3bb7c8c6b3993964a744576ae9c0c9d"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/native-log-counts-20261107T115445042402Z.json": {
+      "bytes": 6502,
+      "sha256": "18561f6f168dfa43f00eac5bdb9bca2ab0df88f9429f61578e0f51b441099d9a"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/native-log-counts-expanded-20261107T115935840889Z.json": {
+      "bytes": 9781,
+      "sha256": "4390b7b00f0ffd609563a7f4df37544d6b097a61df5a9b1ae1a24d19c237ea90"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/native-metadata-20261107T115759477919Z.json": {
+      "bytes": 8650,
+      "sha256": "b83f645666179876d6894d070dc9d635304c1d809374a4b413c526f6a08698f4"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/completion-metadata-20261107T120039447522Z.json": {
+      "bytes": 3626,
+      "sha256": "91827d5000529ba6d3e8af8fb15b2e17056ba98b25bc155cffcd57f5eb83e312"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/first-task-counters-20261107T120452781256Z.json": {
+      "bytes": 5332,
+      "sha256": "0b140a95373b15731bf5c21917f3930b96efb45879b32117038d353e7b3878ec"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/live-delay-reconciliation.json": {
+      "bytes": 2577,
+      "sha256": "5e10a61003fd4119212489d5896231c75f2dbf5c81f541341e97fa9afd7e9c66"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/observer-unsandboxed-identity-check.json": {
+      "bytes": 699,
+      "sha256": "9a0383015df180460620f0e2c04b73bd8cdb79dd7d56289bf7290acec148f6b0"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/duplicate-observer-retirement-start.json": {
+      "bytes": 713,
+      "sha256": "f775e5745bad76fe6fc428b6d77f6f2b97f9d72e29b7c38550465fc25c692a1b"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/duplicate-observer-retirement-result.json": {
+      "bytes": 782,
+      "sha256": "ce5928259e567228cf751a5779f85eed0ccf7c5fdc78110e458fa6aa36d298a7"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/duplicate-observer-session-exit.json": {
+      "bytes": 254,
+      "sha256": "e1da4e0d85af7dc77d6c1c89e21ab3ebd55ca83cbee1e90ce314f49115f76685"
+    },
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/observer-visibility-correction.json": {
+      "bytes": 1107,
+      "sha256": "c8c9e72e5b4916ff1ac4148a292c1fbbaca6396040ecfa583f7b2f89d0335188"
+    },
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md": {
+      "bytes": 4977,
+      "sha256": "3be3bdb7e47c3cf9b7523aa18230092ccce86d0efd9265ebb3102391622723e1"
+    },
+    "docs/PROGRESS.md": {
+      "bytes": 2641948,
+      "sha256": "abb2f65dc6efb8d416ba08f503dad3116a5c9433734ff435d2051d6c8193c22a"
+    },
+    "docs/COORDINATION.md": {
+      "bytes": 1244880,
+      "sha256": "363f6a111428d80df444d8d7ea71b799c2d7ba5ebb30b4e162fe31838525d0c3"
+    }
+  },
+  "raw_native_payload_snapshot_not_staged": true,
+  "raw_logs_not_staged": true,
+  "active_journals_not_staged": true,
+  "Mini_complete": false,
+  "GPU_work": false
+}

@@ -1,0 +1,30 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "549403904cb77f2c8ee21649ab0d5087b6f5074e78df4bd5ac97fd1631e8c1da",
+  "tail": {
+    "at": "2026-10-31T19:00:03.498076+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-iq2-header-reuse-model8k-20261031-r677/release.json",
+    "receipt_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
+    "strong_closure_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898"
+  },
+  "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
+  "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127865580,
+  "disk_free_bytes": 310301233152,
+  "CPU_mC": [
+    37875
+  ]
+}

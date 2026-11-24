@@ -1,0 +1,469 @@
+{
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "rows": [
+    {
+      "task": "cobol-modernization",
+      "previous_medium": {
+        "native_receipt_sha256": "854304e902d3985421ff597f9068f6beaf36d33320c7b370d5f5f3f5eabaa8e6",
+        "task_checksum": "1d068f63a7d36ec098b620a8b2062419c1a9a2eff6458bc3ff56eb325ebf5903",
+        "api_calls": 12,
+        "wall_s": 436.133134,
+        "agent_s": 367.40647,
+        "api_s": 276.4177622795105,
+        "other_agent_s": 90.98870772048951,
+        "outside_agent_s": 68.72666399999997,
+        "core": {
+          "prefill": {
+            "tokens": 24977,
+            "seconds": 21.362653241,
+            "tokens_per_second": 1169.1899745890746
+          },
+          "decode": {
+            "tokens": 9752,
+            "seconds": 251.690514074,
+            "tokens_per_second": 38.745997384441736
+          }
+        },
+        "reasoning_tokens": 5577,
+        "before_sha256": "37a25fd7e0fb196556b1dbddc8bb5fc330917dddc5716045676692d5df07efe4",
+        "after_sha256": "b58fd4487476b1bed31d77f40572b3b89f44d89b64cbc4aa3bc92cd662ebce77"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "56c2acb57a5066942821aa5145689686d69dbc1fac1ff9dd33750d5b4fec4243",
+        "task_checksum": "1d068f63a7d36ec098b620a8b2062419c1a9a2eff6458bc3ff56eb325ebf5903",
+        "api_calls": 13,
+        "wall_s": 685.633819,
+        "agent_s": 619.117057,
+        "api_s": 523.1468484401703,
+        "other_agent_s": 95.97020855982976,
+        "outside_agent_s": 66.51676199999997,
+        "core": {
+          "prefill": {
+            "tokens": 26353,
+            "seconds": 22.188576545,
+            "tokens_per_second": 1187.6832182792014
+          },
+          "decode": {
+            "tokens": 18894,
+            "seconds": 497.254895863,
+            "tokens_per_second": 37.99660929875598
+          }
+        },
+        "reasoning_tokens": 13266,
+        "before_sha256": "4bf46b04e19299d77c67ec112eaf628786e0a147ac6dd2db5b7470be75634e43",
+        "after_sha256": "748187f7556b8b038b232eea54d6b7f5dc9efb37865d9f2abee4a1460960650e"
+      },
+      "delta_seconds": {
+        "wall_s": 249.500685,
+        "api_s": 246.729086,
+        "other_agent_s": 4.981501,
+        "outside_agent_s": -2.209902
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 8722.055,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 105893
+    },
+    {
+      "task": "configure-git-webserver",
+      "previous_medium": {
+        "native_receipt_sha256": "74e9b1b9174f83117d31008b828580342edcea5346fbdaa89e902663941f51a4",
+        "task_checksum": "b295a7e2f411021abddc04f1424b6eac9cf7e3791b700282ec0c82a2cd0f63c4",
+        "api_calls": 10,
+        "wall_s": 358.137279,
+        "agent_s": 279.088305,
+        "api_s": 140.64825892448425,
+        "other_agent_s": 138.44004607551574,
+        "outside_agent_s": 79.04897399999999,
+        "core": {
+          "prefill": {
+            "tokens": 20342,
+            "seconds": 16.995694678,
+            "tokens_per_second": 1196.8913530984767
+          },
+          "decode": {
+            "tokens": 5110,
+            "seconds": 121.205347572,
+            "tokens_per_second": 42.15985599945984
+          }
+        },
+        "reasoning_tokens": 1597,
+        "before_sha256": "516fe7db6c60e257384edab41a0fb80ba1be9155dc3fd5c35ad9bdb038809354",
+        "after_sha256": "107d84644e0758ad47d7712610d09cac2a7348fe5b5742429a9347d7604244ce"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+        "task_checksum": "b295a7e2f411021abddc04f1424b6eac9cf7e3791b700282ec0c82a2cd0f63c4",
+        "api_calls": 14,
+        "wall_s": 526.489068,
+        "agent_s": 416.924901,
+        "api_s": 105.44669961929321,
+        "other_agent_s": 311.47820138070676,
+        "outside_agent_s": 109.564167,
+        "core": {
+          "prefill": {
+            "tokens": 18548,
+            "seconds": 15.997785505,
+            "tokens_per_second": 1159.4104692929498
+          },
+          "decode": {
+            "tokens": 3596,
+            "seconds": 86.339852324,
+            "tokens_per_second": 41.64936472795443
+          }
+        },
+        "reasoning_tokens": 1450,
+        "before_sha256": "748187f7556b8b038b232eea54d6b7f5dc9efb37865d9f2abee4a1460960650e",
+        "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d"
+      },
+      "delta_seconds": {
+        "wall_s": 168.351789,
+        "api_s": -35.201559,
+        "other_agent_s": 173.038155,
+        "outside_agent_s": 30.515193
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 1473.76,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 30406
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "previous_medium": {
+        "native_receipt_sha256": "3121c849dc9ae6b081478266970386f86b187b51dd5cbb801a8bc6820949c041",
+        "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "api_calls": 22,
+        "wall_s": 1475.389489,
+        "agent_s": 906.789503,
+        "api_s": 448.45475816726685,
+        "other_agent_s": 458.3347448327331,
+        "outside_agent_s": 568.599986,
+        "core": {
+          "prefill": {
+            "tokens": 52441,
+            "seconds": 44.450488678,
+            "tokens_per_second": 1179.7620579580887
+          },
+          "decode": {
+            "tokens": 14468,
+            "seconds": 397.395508682,
+            "tokens_per_second": 36.407054644337826
+          }
+        },
+        "reasoning_tokens": 10323,
+        "before_sha256": "db15a3399ea2a46d4244e76370fd79a677cfdc2be2ecea615f9b652fe097d28c",
+        "after_sha256": "cc97683d11c1a19f85d882e23beb791574417d550196ed0f4ba803305bb75c07"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+        "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "api_calls": 0,
+        "wall_s": 156.342396,
+        "agent_s": 0.0,
+        "api_s": 0.0,
+        "other_agent_s": 0.0,
+        "outside_agent_s": 156.342396,
+        "core": {
+          "prefill": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          },
+          "decode": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          }
+        },
+        "reasoning_tokens": 0,
+        "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+        "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d"
+      },
+      "delta_seconds": {
+        "wall_s": -1319.047093,
+        "api_s": -448.454758,
+        "other_agent_s": -458.334745,
+        "outside_agent_s": -412.25759
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 4073.976,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 40858
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "previous_medium": {
+        "native_receipt_sha256": "ec62b019b90fda4b8439cd2deff7de57d14c4634fd33d15c0dd4ab93d0ed1b66",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "api_calls": 27,
+        "wall_s": 2420.016974,
+        "agent_s": 2349.429076,
+        "api_s": 1727.065731048584,
+        "other_agent_s": 622.3633449514159,
+        "outside_agent_s": 70.58789800000022,
+        "core": {
+          "prefill": {
+            "tokens": 79764,
+            "seconds": 66.668765228,
+            "tokens_per_second": 1196.4223385151308
+          },
+          "decode": {
+            "tokens": 62140,
+            "seconds": 1649.715755452,
+            "tokens_per_second": 37.66709494932021
+          }
+        },
+        "reasoning_tokens": 42885,
+        "before_sha256": "12a08e944741ff595cb34006405e0fe7173f066151dd17faf1707ef55d3599bf",
+        "after_sha256": "516fe7db6c60e257384edab41a0fb80ba1be9155dc3fd5c35ad9bdb038809354"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "api_calls": 32,
+        "wall_s": 4655.499398,
+        "agent_s": 4584.950318,
+        "api_s": 3432.8141543865204,
+        "other_agent_s": 1152.1361636134798,
+        "outside_agent_s": 70.54907999999978,
+        "core": {
+          "prefill": {
+            "tokens": 134251,
+            "seconds": 112.48674886,
+            "tokens_per_second": 1193.4828000681894
+          },
+          "decode": {
+            "tokens": 134563,
+            "seconds": 3302.380815971,
+            "tokens_per_second": 40.747269166906904
+          }
+        },
+        "reasoning_tokens": 83032,
+        "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+        "after_sha256": "06ba88318c0ec18b354abf73cda471449622b27df1ce05ad61948793320e32db"
+      },
+      "delta_seconds": {
+        "wall_s": 2235.482424,
+        "api_s": 1705.748423,
+        "other_agent_s": 529.772819,
+        "outside_agent_s": -0.038818
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 7339.84,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 101210
+    },
+    {
+      "task": "extract-elf",
+      "previous_medium": {
+        "native_receipt_sha256": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+        "task_checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "api_calls": 12,
+        "wall_s": 1146.447626,
+        "agent_s": 1073.26277,
+        "api_s": 984.8152358531952,
+        "other_agent_s": 88.44753414680486,
+        "outside_agent_s": 73.18485599999985,
+        "core": {
+          "prefill": {
+            "tokens": 29211,
+            "seconds": 24.628746671,
+            "tokens_per_second": 1186.0530456629178
+          },
+          "decode": {
+            "tokens": 38203,
+            "seconds": 956.509047119,
+            "tokens_per_second": 39.94002996110411
+          }
+        },
+        "reasoning_tokens": 32678,
+        "before_sha256": "b72e838fb0e60cc3e5630e004b5fa503bfc36e1789ffc6435b5d094ed0cf74f0",
+        "after_sha256": "cc29229d60d44ba70e70d76d853eefc68a7f4fd0ae2ae842e2432daa613ee5e0"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+        "task_checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "api_calls": 9,
+        "wall_s": 501.336872,
+        "agent_s": 363.21479,
+        "api_s": 315.29600620269775,
+        "other_agent_s": 47.91878379730224,
+        "outside_agent_s": 138.12208200000003,
+        "core": {
+          "prefill": {
+            "tokens": 18485,
+            "seconds": 15.607159441,
+            "tokens_per_second": 1184.3923341642756
+          },
+          "decode": {
+            "tokens": 11834,
+            "seconds": 297.218157888,
+            "tokens_per_second": 39.81587156077919
+          }
+        },
+        "reasoning_tokens": 9094,
+        "before_sha256": "06ba88318c0ec18b354abf73cda471449622b27df1ce05ad61948793320e32db",
+        "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf"
+      },
+      "delta_seconds": {
+        "wall_s": -645.110754,
+        "api_s": -669.51923,
+        "other_agent_s": -40.52875,
+        "outside_agent_s": 64.937226
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 3603.616,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 70959
+    },
+    {
+      "task": "overfull-hbox",
+      "previous_medium": {
+        "native_receipt_sha256": "7c06618b950c302a4bfbe8304f3a38f321032336b474c3856ab317604d3e3347",
+        "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "api_calls": 16,
+        "wall_s": 913.695918,
+        "agent_s": 809.010677,
+        "api_s": 637.2986726760864,
+        "other_agent_s": 171.71200432391356,
+        "outside_agent_s": 104.68524100000002,
+        "core": {
+          "prefill": {
+            "tokens": 29629,
+            "seconds": 25.972752897,
+            "tokens_per_second": 1140.772413209318
+          },
+          "decode": {
+            "tokens": 24433,
+            "seconds": 606.70875006,
+            "tokens_per_second": 40.27138226963715
+          }
+        },
+        "reasoning_tokens": 19594,
+        "before_sha256": "f2ee9d23afc0ddb9974f0c37421f3bdeb4d6b9aa12e7fde160e17396f74a6f09",
+        "after_sha256": "2eb4f0cd1620f9007d79f23b336c377bf1f8f897f5d20c14d8a7f8aa638a6872"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+        "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "api_calls": 0,
+        "wall_s": 156.336485,
+        "agent_s": 0.0,
+        "api_s": 0.0,
+        "other_agent_s": 0.0,
+        "outside_agent_s": 156.336485,
+        "core": {
+          "prefill": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          },
+          "decode": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          }
+        },
+        "reasoning_tokens": 0,
+        "before_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+        "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf"
+      },
+      "delta_seconds": {
+        "wall_s": -757.359433,
+        "api_s": -637.298673,
+        "other_agent_s": -171.712004,
+        "outside_agent_s": 51.651244
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 890.271,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 18931
+    },
+    {
+      "task": "mteb-retrieve",
+      "previous_medium": {
+        "native_receipt_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+        "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+        "api_calls": 20,
+        "wall_s": 1097.596658,
+        "agent_s": 580.040185,
+        "api_s": 262.4439413547516,
+        "other_agent_s": 317.59624364524836,
+        "outside_agent_s": 517.556473,
+        "core": {
+          "prefill": {
+            "tokens": 35069,
+            "seconds": 29.646198895,
+            "tokens_per_second": 1182.9172476446747
+          },
+          "decode": {
+            "tokens": 8589,
+            "seconds": 227.658142485,
+            "tokens_per_second": 37.72762048502576
+          }
+        },
+        "reasoning_tokens": 4209,
+        "before_sha256": "2eb4f0cd1620f9007d79f23b336c377bf1f8f897f5d20c14d8a7f8aa638a6872",
+        "after_sha256": "9cab02a152628fb0d35e4c197dfa60e3b30e43a4fb7185dca781d6e737a7322d"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+        "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+        "api_calls": 25,
+        "wall_s": 1538.528301,
+        "agent_s": 1026.157343,
+        "api_s": 507.55559372901917,
+        "other_agent_s": 518.6017492709809,
+        "outside_agent_s": 512.370958,
+        "core": {
+          "prefill": {
+            "tokens": 43683,
+            "seconds": 37.510067987,
+            "tokens_per_second": 1164.5673373649809
+          },
+          "decode": {
+            "tokens": 17123,
+            "seconds": 463.444276744,
+            "tokens_per_second": 36.94726822456479
+          }
+        },
+        "reasoning_tokens": 11076,
+        "before_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+        "after_sha256": "f74ce3a0944533baa99996bd492c58052e2e2c1b64daa43b5d990c36074ebdf4"
+      },
+      "delta_seconds": {
+        "wall_s": 440.931643,
+        "api_s": 245.111652,
+        "other_agent_s": 201.005506,
+        "outside_agent_s": -5.185515
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 2046.749,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 22732
+    }
+  ],
+  "reference": "https://kyuz0.github.io/terminal-bench-mini/",
+  "baseline_validation_sha256": "17848de0bc61f771b0170e5036a0675f316fea39ef980baacef7dad384da45cf",
+  "method": "Wall and agent execution are native Harbor intervals. API time is the sum of the original agent-reported request durations. Other agent time is the difference between agent and API time and includes terminal operations. Outside agent time covers the rest of the trial. Task checksums match between LIE runs.",
+  "limitations": "One attempt per task and profile. The 120-second OCaml setup timeout prevented any request or verifier execution. Failed attempts are included in the counts. Gufo used UD-Q4_K_XL, MTP-7 and context 133760. LIE used Q2, embedded MTP and context 262144.",
+  "collection_pending": false,
+  "core_time_method": "Per-task changes in the shared-core counters give each phase’s token count and duration. The aggregate rate divides those tokens by that duration. A task with no model calls has zero tokens, zero phase duration and no throughput measurement.",
+  "gufo_summary_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/summary.json",
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
+}

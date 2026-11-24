@@ -1,0 +1,82 @@
+{
+  "artifact_hashes": {
+    "admission.json": "8efbca0a9aed0abb1d694dac3be971d2f8483d6698aecc9974862946ac78fc10",
+    "case-0-panel-up.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-panel-up.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-panel-up.observations.json": "fcb19bff4f910db41eac225cf085ca2aac92468292658df7899e200bf7b65776",
+    "case-0-panel-up.usage.json": "7f58db4d8724ce24360def50f8fd48180b7edb88efad5b3a0164400f2d7acfd2",
+    "component.json": "aeadbc220f0b975f4e8d84706dc7d685184aca37b7b2b5f41be07b3b6057f18c",
+    "core-case.py": "46fc18910ccabce1f9eda32bc55db28302f6063e51f091d9af4fe6a09f96397a",
+    "expected-candidate.hsaco": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+    "expected-carry.hsaco": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+    "expected-parent.hsaco": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+    "fixture": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+    "fixture-preflight.log": "fe973b1733509ad81d88623cdf0c81f091967390506b3f8412df58109ed892f3",
+    "independent-review.json": "593e9cabdfdb5c6e8c73bc699430e235323b7544ef4f7b9671ab451db5d7ea1e",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "5e5290167b432ff44de02b8b091d3e7f55760ca950a5337ee5b1bedf60017c55",
+    "independent-review.usage.json": "ae094fa6b76a2a1a3ef624385d2705c4cf53f9eb9aae376abfd30a4a328416e8",
+    "panel-up/arrays.bin.gz": "ce05043c91ace33b1da562685933b8c25da613e1d7247a06dc2e21846b546036",
+    "panel-up/fixture": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+    "panel-up/fixture-exit.json": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+    "panel-up/fixture.jsonl": "b16057643ce6d1084bb06cd40234e366aa6ec4104f54afb392f7a7d96e6f14f0",
+    "panel-up/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "panel-up/loaded-images/expected-candidate.hsaco": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+    "panel-up/loaded-images/expected-carry.hsaco": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+    "panel-up/loaded-images/expected-parent.hsaco": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+    "panel-up/loaded-images/loaded-candidate-storage.hsaco": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+    "panel-up/loaded-images/loaded-carry-storage.hsaco": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+    "panel-up/loaded-images/loaded-codeobjects.json": "9c6e36c96c401aa60ef63382c7c5bcf295ea52c8f2f26da363e69c4f7628350c",
+    "panel-up/loaded-images/loaded-parent-storage.hsaco": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+    "panel-up/plan.json": "aeadbc220f0b975f4e8d84706dc7d685184aca37b7b2b5f41be07b3b6057f18c",
+    "panel-up/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "panel-up/review-hc-up-panel.py": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13",
+    "plan.json": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "review-hc-up-panel-window.py": "147a11330be452ba0a0e509b8271170495ddae8e20bd4922e86f74f49c6f47e3",
+    "review-hc-up-panel.py": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "panel-up",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "593e9cabdfdb5c6e8c73bc699430e235323b7544ef4f7b9671ab451db5d7ea1e",
+  "label": "lie-hc-up-panel-20261031-r644",
+  "owned_identities": [
+    {
+      "pid": 183869,
+      "process_group": 183869,
+      "start_ticks": 82278118
+    },
+    {
+      "pid": 183883,
+      "process_group": 183883,
+      "start_ticks": 82279877
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+  "scans": [
+    {
+      "groups": {
+        "183869": [],
+        "183883": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "183869": [],
+        "183883": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T04:40:38.659918+00:00"
+}

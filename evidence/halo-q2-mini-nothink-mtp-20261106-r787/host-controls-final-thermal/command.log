@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_Mini_CLI": true,
+  "scope_refusals": [
+    "leases",
+    "future",
+    "deadline",
+    "CPU",
+    "namespace",
+    "schema",
+    "concurrency",
+    "retry",
+    "agent_timeout",
+    "stop_first"
+  ],
+  "task_loop_controls": [
+    {
+      "mode": "pass",
+      "attempted": 19,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "reward_zero",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "task_timeout",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "executor_failure",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "unexpected_thinking",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "cancelled",
+      "attempted": 2,
+      "original_task_failure_retained": false
+    }
+  ],
+  "review_refusals": [
+    "missing_mtp",
+    "thinking_on",
+    "cache_fixed",
+    "no_actual_drafts",
+    "thinking_probe",
+    "wrong_task",
+    "extra_attempt",
+    "fake_entry",
+    "wrong_binary",
+    "incomplete_commands"
+  ],
+  "predecessor_refusals": [
+    "missing_finish",
+    "failed_finish",
+    "wrong_hash",
+    "new_admission",
+    "promotion",
+    "failed_verification",
+    "no_external",
+    "no_publication"
+  ],
+  "original_reward_zero_preserved": true,
+  "actual_MTP_required_before_tasks": true
+}

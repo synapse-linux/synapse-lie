@@ -1,0 +1,480 @@
+{
+  "passed": true,
+  "actual_GPU_launch_proven": true,
+  "exactness_class": "exact-to-parent",
+  "pair_max_abs": 0,
+  "complete_elements_checked": 101117952,
+  "complete_array_records": 23,
+  "changed_input_graph_replays": 3,
+  "maximum_parent_FP64_abs_error": 0.0001352337254199032,
+  "maximum_candidate_FP64_abs_error": 0.0001352337254199032,
+  "timing_samples": 96,
+  "warmup_samples": 32,
+  "measured_samples": 64,
+  "rows": [
+    {
+      "index": 15,
+      "depth": 8192,
+      "mask": "retained-actual-ordinal0",
+      "parent_ms": 10.41884875,
+      "candidate_ms": 10.361829525000001,
+      "latency_delta_percent": -0.547269917897597,
+      "parent_min_ms": 10.3819799,
+      "parent_max_ms": 10.4630976,
+      "candidate_min_ms": 10.3165007,
+      "candidate_max_ms": 10.417098,
+      "parent_wall_ms": 10.431628250000001,
+      "candidate_wall_ms": 10.3681225,
+      "orders": {
+        "AB": -0.36609041647861496,
+        "BA": -0.727291199141078
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 10.3888998,
+          "candidate_ms": 10.3165007,
+          "latency_delta_percent": -0.6968890007005402
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 10.4630976,
+          "candidate_ms": 10.3353806,
+          "latency_delta_percent": -1.2206423459148352
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 10.3819799,
+          "candidate_ms": 10.3783388,
+          "latency_delta_percent": -0.03507134511019361
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 10.4414177,
+          "candidate_ms": 10.417098,
+          "latency_delta_percent": -0.23291568921719463
+        }
+      ],
+      "candidate_faster_pairs": 4,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 16,
+      "depth": 8192,
+      "mask": "identical",
+      "parent_ms": 6.0099293,
+      "candidate_ms": 6.02239919,
+      "latency_delta_percent": 0.20748813134956468,
+      "parent_min_ms": 5.98857021,
+      "parent_max_ms": 6.01804876,
+      "candidate_min_ms": 6.00037003,
+      "candidate_max_ms": 6.04776907,
+      "parent_wall_ms": 6.017426,
+      "candidate_wall_ms": 6.029249,
+      "orders": {
+        "AB": 0.3217762313571848,
+        "BA": 0.09294798167480689
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 6.01620913,
+          "candidate_ms": 6.02404881,
+          "latency_delta_percent": 0.13030929993618212
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 5.98857021,
+          "candidate_ms": 6.01740885,
+          "latency_delta_percent": 0.481561357531457
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 6.0168891,
+          "candidate_ms": 6.04776907,
+          "latency_delta_percent": 0.5132215250568617
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 6.01804876,
+          "candidate_ms": 6.00037003,
+          "latency_delta_percent": -0.293761827213912
+        }
+      ],
+      "candidate_faster_pairs": 1,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 17,
+      "depth": 32768,
+      "mask": "retained-actual-ordinal0",
+      "parent_ms": 14.280211425,
+      "candidate_ms": 14.388659225,
+      "latency_delta_percent": 0.7594271315209289,
+      "parent_min_ms": 14.1682043,
+      "parent_max_ms": 14.3991575,
+      "candidate_min_ms": 14.37012,
+      "candidate_max_ms": 14.426878,
+      "parent_wall_ms": 14.28672925,
+      "candidate_wall_ms": 14.39603375,
+      "orders": {
+        "AB": 0.8038411163329817,
+        "BA": 0.7149915601017076
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 14.1682043,
+          "candidate_ms": 14.37012,
+          "latency_delta_percent": 1.4251326119005814
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 14.2462034,
+          "candidate_ms": 14.3708,
+          "latency_delta_percent": 0.8745951219536696
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 14.3991575,
+          "candidate_ms": 14.426878,
+          "latency_delta_percent": 0.1925147356711676
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 14.3072805,
+          "candidate_ms": 14.3868389,
+          "latency_delta_percent": 0.556069338264531
+        }
+      ],
+      "candidate_faster_pairs": 0,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 18,
+      "depth": 32768,
+      "mask": "identical",
+      "parent_ms": 5.9871702175,
+      "candidate_ms": 5.9855898625,
+      "latency_delta_percent": -0.026395691830849444,
+      "parent_min_ms": 5.969491,
+      "parent_max_ms": 6.00844908,
+      "candidate_min_ms": 5.97560978,
+      "candidate_max_ms": 5.99668884,
+      "parent_wall_ms": 5.99445225,
+      "candidate_wall_ms": 5.992272,
+      "orders": {
+        "AB": -0.12396993853879268,
+        "BA": 0.07111990829060666
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 5.97493076,
+          "candidate_ms": 5.98029089,
+          "latency_delta_percent": 0.08971032829172554
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 6.00844908,
+          "candidate_ms": 5.98976994,
+          "latency_delta_percent": -0.3108812232790026
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 5.99581003,
+          "candidate_ms": 5.97560978,
+          "latency_delta_percent": -0.3369061044117161
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 5.969491,
+          "candidate_ms": 5.99668884,
+          "latency_delta_percent": 0.45561405486667095
+        }
+      ],
+      "candidate_faster_pairs": 2,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 19,
+      "depth": 131072,
+      "mask": "retained-actual-ordinal0",
+      "parent_ms": 17.451242925,
+      "candidate_ms": 17.3743038,
+      "latency_delta_percent": -0.4408804881730122,
+      "parent_min_ms": 17.4317646,
+      "parent_max_ms": 17.4646816,
+      "candidate_min_ms": 17.3480434,
+      "candidate_max_ms": 17.3911247,
+      "parent_wall_ms": 17.45876475,
+      "candidate_wall_ms": 17.3808815,
+      "orders": {
+        "AB": -0.4057423377337943,
+        "BA": -0.4759726849774215
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 17.4317646,
+          "candidate_ms": 17.3480434,
+          "latency_delta_percent": -0.48027954668455886
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 17.4646816,
+          "candidate_ms": 17.3911247,
+          "latency_delta_percent": -0.4211751561505661
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 17.4478836,
+          "candidate_ms": 17.3900833,
+          "latency_delta_percent": -0.33127398901262595
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 17.4606419,
+          "candidate_ms": 17.3679638,
+          "latency_delta_percent": -0.5307828917790247
+        }
+      ],
+      "candidate_faster_pairs": 4,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 20,
+      "depth": 131072,
+      "mask": "identical",
+      "parent_ms": 6.1590057625,
+      "candidate_ms": 6.1751652974999995,
+      "latency_delta_percent": 0.26237246112659207,
+      "parent_min_ms": 6.14692593,
+      "parent_max_ms": 6.17148495,
+      "candidate_min_ms": 6.15828609,
+      "candidate_max_ms": 6.20764399,
+      "parent_wall_ms": 6.16611525,
+      "candidate_wall_ms": 6.18163,
+      "orders": {
+        "AB": 0.22918471634503224,
+        "BA": 0.29548550033979826
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 6.15720606,
+          "candidate_ms": 6.17404509,
+          "latency_delta_percent": 0.27348491890493154
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 6.17148495,
+          "candidate_ms": 6.20764399,
+          "latency_delta_percent": 0.5859050178839142
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 6.14692593,
+          "candidate_ms": 6.15828609,
+          "latency_delta_percent": 0.1848104260465666
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 6.16040611,
+          "candidate_ms": 6.16068602,
+          "latency_delta_percent": 0.004543693954617289
+        }
+      ],
+      "candidate_faster_pairs": 0,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 21,
+      "depth": 262144,
+      "mask": "retained-actual-ordinal0",
+      "parent_ms": 16.517965775,
+      "candidate_ms": 16.450067025,
+      "latency_delta_percent": -0.4110599993055186,
+      "parent_min_ms": 16.4648666,
+      "parent_max_ms": 16.5765038,
+      "candidate_min_ms": 16.4152679,
+      "candidate_max_ms": 16.4882259,
+      "parent_wall_ms": 16.525113,
+      "candidate_wall_ms": 16.4564725,
+      "orders": {
+        "AB": -0.4048331982646869,
+        "BA": -0.4172847503928101
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 16.4984264,
+          "candidate_ms": 16.4261875,
+          "latency_delta_percent": -0.4378532730854756
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 16.5765038,
+          "candidate_ms": 16.4152679,
+          "latency_delta_percent": -0.9726773627621088
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 16.5320663,
+          "candidate_ms": 16.4705868,
+          "latency_delta_percent": -0.371880313593953
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 16.4648666,
+          "candidate_ms": 16.4882259,
+          "latency_delta_percent": 0.14187360619124512
+        }
+      ],
+      "candidate_faster_pairs": 3,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    },
+    {
+      "index": 22,
+      "depth": 262144,
+      "mask": "identical",
+      "parent_ms": 6.2766529325,
+      "candidate_ms": 6.355140805,
+      "latency_delta_percent": 1.250473354892634,
+      "parent_min_ms": 6.21464396,
+      "parent_max_ms": 6.37008095,
+      "candidate_min_ms": 6.22492409,
+      "candidate_max_ms": 6.4064002,
+      "parent_wall_ms": 6.28312,
+      "candidate_wall_ms": 6.36222775,
+      "orders": {
+        "AB": 2.2974864737337786,
+        "BA": 0.2119826094792332
+      },
+      "adjacent_pairs": [
+        {
+          "order": "AB",
+          "native_sample": 4,
+          "candidate_sample": 5,
+          "native_ms": 6.21464396,
+          "candidate_ms": 6.38944006,
+          "latency_delta_percent": 2.8126486589587385
+        },
+        {
+          "order": "BA",
+          "native_sample": 7,
+          "candidate_sample": 6,
+          "native_ms": 6.37008095,
+          "candidate_ms": 6.22492409,
+          "latency_delta_percent": -2.2787286557166886
+        },
+        {
+          "order": "AB",
+          "native_sample": 8,
+          "candidate_sample": 9,
+          "native_ms": 6.28736305,
+          "candidate_ms": 6.39979887,
+          "latency_delta_percent": 1.7882826091933701
+        },
+        {
+          "order": "BA",
+          "native_sample": 11,
+          "candidate_sample": 10,
+          "native_ms": 6.23452377,
+          "candidate_ms": 6.4064002,
+          "latency_delta_percent": 2.756849381616844
+        }
+      ],
+      "candidate_faster_pairs": 1,
+      "parent_samples": 4,
+      "candidate_samples": 4
+    }
+  ],
+  "cells_faster_in_both_orders": [
+    {
+      "depth": 8192,
+      "mask": "retained-actual-ordinal0"
+    },
+    {
+      "depth": 131072,
+      "mask": "retained-actual-ordinal0"
+    },
+    {
+      "depth": 262144,
+      "mask": "retained-actual-ordinal0"
+    }
+  ],
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "minimum_gain_threshold": null,
+  "context_cutoff_fitted": false,
+  "production_default_changed": false,
+  "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+  "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
+  "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
+  "analysis_source_sha256": "e50c529a6923d01966919dc150cb14ef7c4f82eed0c4117190bb01fb61e07527"
+}

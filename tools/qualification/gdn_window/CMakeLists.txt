@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "GDN window qualification requires explicit gfx1151")
+endif()
+project(lie_gdn_window_qualification LANGUAGES CXX HIP)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_package(ZLIB REQUIRED)
+add_executable(lie-gdn-window-qualify ../gdn-window-gpu.cpp)
+set_source_files_properties(../gdn-window-gpu.cpp PROPERTIES LANGUAGE HIP
+  COMPILE_OPTIONS "-O3;-ffast-math;-fno-finite-math-only;-include;chrono")
+target_include_directories(lie-gdn-window-qualify PRIVATE "${LIE_ROOT}/include")
+target_link_libraries(lie-gdn-window-qualify PRIVATE ZLIB::ZLIB)

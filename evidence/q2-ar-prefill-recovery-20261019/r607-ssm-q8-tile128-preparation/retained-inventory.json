@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "small_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/CTest.log",
+      "bytes": 3779,
+      "sha256": "cd2bd4ef0afeb77975d921cfab46caa9b3d0dd50a12c41c0a9046a544ee1c926",
+      "raw_wrapper": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/CTest.log.raw.json"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/ISA-audit.json",
+      "bytes": 24112,
+      "sha256": "5513462f89f2d1665cb94a820930d83eb96a795f508214a4ac5ae3cc520adefb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/audit-field-clarification.json",
+      "bytes": 365,
+      "sha256": "035fe7337bb95de71c00c895a68ada6c969babd417662e3f4a505130b5e91591"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/audit-thermal/command.log",
+      "bytes": 409,
+      "sha256": "c7a61bd79383fea0ddab5ac55aa152fa659f151eb3cc2bc5805bb7eead24ff84"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/audit-thermal/plan.json",
+      "bytes": 922,
+      "sha256": "3f386db763c006889e398f3d5466f0c56a7da0b4f56000366a415d8fc0bfeb64"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/audit-thermal/result.json",
+      "bytes": 416,
+      "sha256": "5206c8c1daf2584fa4ac6d1bc4db526b272de2c0541b82a049eb8ffccd86e875"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/audit-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "sha256": "f9ad2c1c8e29f3160136c7b8f95618a5bc1a6863d30952cbce24a9fa4ef80a67"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/body-before.inc",
+      "bytes": 58231,
+      "sha256": "9cc6f7ce3282c7cf16a5027e8b96303b0d6068b3983999038b4c4fec10976621"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build-result.json",
+      "bytes": 1741,
+      "sha256": "534b6c8d39a2714ccbdbbb3a46b11146fb129ec52f1b379f437d835db8aa9712"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build-thermal/command.log",
+      "bytes": 28,
+      "sha256": "0cc2c85b919082ef3a333b43e6044fb54c658f048e6a0acf92d794e00307cec2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build-thermal/plan.json",
+      "bytes": 929,
+      "sha256": "4ad17a410141160b73bdf8b360d291ef80b22f8e93887506ebe15ca641b1b8e6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build-thermal/result.json",
+      "bytes": 417,
+      "sha256": "d2ede75ab213552c343e05ebd3d5ed7b73c26b6e8dd888a9d224f90e9895ffce"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build-thermal/temperatures.jsonl",
+      "bytes": 7903,
+      "sha256": "fb96a15c0bbc6088bb6031f4cbe35c1bd1135c1d7b8b7b9997105ccaa7e69937"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/build.log",
+      "bytes": 2145,
+      "sha256": "6edd858f693356a2a822d824835407da61cc465cfb529dcae9fe4ff921424138"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/candidate-ISA.txt",
+      "bytes": 203858,
+      "sha256": "be57a88a3e34c0936758be90fc19be01384f50706fbbe5f24422f2e39b2ae51a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/commands.json",
+      "bytes": 1165,
+      "sha256": "ae25dc99b76dec856507f303fcdab328516cba3ea34ab62a40934eff09f21a28"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/configure.log",
+      "bytes": 995,
+      "sha256": "b485d9fb4057563a537b62c2564d6cbda371c00fef33eb03fc45786e4da8d3f8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/first-ISA-audit.json",
+      "bytes": 24109,
+      "sha256": "00872db294afe471003113f5f0fe8b3d47826ae49116e49570d3c1d2f5bad0bf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/first-publish-preparation.py",
+      "bytes": 6049,
+      "sha256": "f411af360d2ec8a90113dcf1ac7b5faf491400b7e5233154d609ebc7c3cb2905"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/not_private.hip",
+      "bytes": 1686,
+      "sha256": "a6e8c00a71cdc448d0f43c9d390ed431ba513f3a92a4e0d243728ab91fec16b3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/not_private.stderr",
+      "bytes": 571,
+      "sha256": "f8c9eb4d62ebabe2059661aec6c654da90e3d0021f0f0076ebb0189db280a5dc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/not_private.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_address.hip",
+      "bytes": 1686,
+      "sha256": "eb920ebc86df9cb5d3af63e26799c29f43e9ecabc487541b3a8f468b0da7a685"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_address.stderr",
+      "bytes": 2888,
+      "sha256": "fb2adf11d16be3fdec75486b88920a48b9e4e60469c6803f5794062b304ed43d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_address.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_feature_tile.hip",
+      "bytes": 1686,
+      "sha256": "c55dfc8c93f28494e391c61c356c6f71172e5bc7ba1c4bd2112aa57ada61b4fd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_feature_tile.stderr",
+      "bytes": 2580,
+      "sha256": "eab2e70e78ad9d6eedcf38e18e0521224ac69ab7f86d58ad57725bef500a088f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_feature_tile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_wave_partition.hip",
+      "bytes": 1686,
+      "sha256": "3b8b4cf1978d93f47be47b1d27b5c316103c16fb9365bcbaaaf259ef6055f3c6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_wave_partition.stderr",
+      "bytes": 5128,
+      "sha256": "864b2a3da1874a2afad51ef3e2e6830361f4ee4015b6fd08a8d888c89f50d786"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_wave_partition.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-tests.json",
+      "bytes": 4473,
+      "sha256": "498ceea769aa6075ac2b0505ae457e6abee8bbc93c27f31ee484c6518f78a1c5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guards-thermal/command.log",
+      "bytes": 66,
+      "sha256": "a11e032e2487aeacd024d5058dc57bcad2c6d3d43179a13d6b66a40299e814b0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guards-thermal/plan.json",
+      "bytes": 928,
+      "sha256": "a2440a756f2bf3ba17688bc6936109b7652f598a778fb3b63964642ec0880827"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guards-thermal/result.json",
+      "bytes": 421,
+      "sha256": "4f8ebfa6135642fe8d6c7e4e6d58ad3f6b2850bc757e626160faf18ef2985478"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guards-thermal/temperatures.jsonl",
+      "bytes": 3649,
+      "sha256": "734827bb3638812e8a71d0b95e3d952a1fdfff3435732e3d03a4378196249f9c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/historical_geometry-ISA.txt",
+      "bytes": 203108,
+      "sha256": "1427f8544274d8e7f5a816b5364fdfba3acb8130ba3a665a7814e7e61a7b9a36"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/parent-ISA.txt",
+      "bytes": 389441,
+      "sha256": "5e7beed1419e5d8a54ca6eeb2d223eb6943bd44499188f7799c82c1bdc396e89"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-corrected-thermal/command.log",
+      "bytes": 185,
+      "sha256": "6c1bbf7b0eb0aebd1543967cdc0afd3a0b6315234f30ba1fc71ec8f96b67a6e3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-corrected-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "a933a25e3884181e279ba3e02258d4a4709232eabc1d7941f78a97015675d93b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-corrected-thermal/result.json",
+      "bytes": 468,
+      "sha256": "ad9563e9e03a69d3753daabafb90cbde854b948d52325b8b73dfa293194829cb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-corrected-thermal/temperatures.jsonl",
+      "bytes": 1832,
+      "sha256": "6cd60674b3bd957696138d8b333c227b83076c72c5dea60ccfa8bc4a9e82bd1a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-thermal/command.log",
+      "bytes": 1040,
+      "sha256": "2243cfadf84e066938bda4f1f096d9cad97dcbd6858a9e3dc5384225b559e8c3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "a933a25e3884181e279ba3e02258d4a4709232eabc1d7941f78a97015675d93b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-thermal/result.json",
+      "bytes": 467,
+      "sha256": "0a4885b65792f0535d6a45ec887e5b76cb9420a92dde1a1f9c3131035bc34aef"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publication-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "4dcdb4b8ab0ce24c479791a232517e59c3596da04afa4a14f1140673893e0f78"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/publish-preparation.py",
+      "bytes": 6219,
+      "sha256": "6133d5c6f8d75ac73ebb6eb1aa8d2ba444af77f51c07aed5b9d87b60bd18bbef"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/result.json",
+      "bytes": 6761,
+      "sha256": "7ee6306f707d3bde3152c5c2a068541e6eca3e84364a208453e57d31ff6a500c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/f16_projection_body.inc.before.raw.json",
+      "bytes": 77793,
+      "sha256": "dc96fe1f3810094b32081d719ab4d9b8f2a73f05f2a0c7c010e2e403197a7d5e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/qwen_ssm_q8_address.h.before.raw.json",
+      "bytes": 3832,
+      "sha256": "51670fb55a8de1917f25c783ca62fc398581582b2a22809152a91148d714d2d6"
+    }
+  ],
+  "large_local_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/candidate-images/co00.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    }
+  ],
+  "original_artifacts_trimmed": false,
+  "qualification_scope": "CPU/static only;GPU outputs and timings pending"
+}

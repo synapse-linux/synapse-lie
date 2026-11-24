@@ -1,0 +1,122 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "tail": {
+    "at": "2026-11-07T10:19:12.566536+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-weight-cache-hint-finish-20261107-r860",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/release.json",
+    "receipt_sha256": "5bcb96d42b77819a20430189fdfffbe14f316bdd4e844b29146e10e31e6f63cf",
+    "strong_closure_sha256": "a2c3e74e689f39733248f133d7853e1cd148e95b648b5e006e48d8ac64dbb09f"
+  },
+  "registry_sha256": "992a027c923797347d6076becd2893fcee2e2fbe7ff35557c21aa188d1fa11c1",
+  "strong_sha256": "a2c3e74e689f39733248f133d7853e1cd148e95b648b5e006e48d8ac64dbb09f",
+  "release_sha256": "5bcb96d42b77819a20430189fdfffbe14f316bdd4e844b29146e10e31e6f63cf",
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "KFD": [],
+  "memory_available_kib": 127596152,
+  "disk_free_bytes": 261197815808,
+  "CPU_mC": [
+    36500
+  ],
+  "installed_files": [
+    {
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "bytes": 28625040,
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "bytes": 4570184,
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "bytes": 178158016,
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "bytes": 26816096,
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "bytes": 10092192,
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "path": "/usr/bin/c++",
+      "bytes": 2459264,
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "path": "/usr/bin/cc",
+      "bytes": 2455168,
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "path": "/usr/bin/cmake",
+      "bytes": 12020760,
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "path": "/usr/bin/ctest",
+      "bytes": 13161048,
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "path": "/usr/bin/ninja",
+      "bytes": 415928,
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "path": "/usr/bin/nm",
+      "bytes": 48560,
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "path": "/usr/bin/objcopy",
+      "bytes": 169528,
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "path": "/usr/lib/libz.so",
+      "bytes": 239776,
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "bytes": 25220,
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 8280296,
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    },
+    {
+      "path": "/opt/rocm/llvm/bin/clang",
+      "bytes": 178158016,
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "path": "/opt/rocm/llvm/bin/llvm-dis",
+      "bytes": 4084464,
+      "sha256": "c4ce322ba8c2ea3b9094beb36988b7ef06a60e6b10df0ba48072a11efbb6659b"
+    },
+    {
+      "path": "/usr/bin/clang++",
+      "bytes": 132728,
+      "sha256": "955bd814c506adcea90adb82ad5aca6c2271ce60db5519d702e7cd60818b39aa"
+    }
+  ]
+}

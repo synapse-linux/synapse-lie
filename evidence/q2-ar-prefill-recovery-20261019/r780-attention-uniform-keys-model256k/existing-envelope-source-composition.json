@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "parent_source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/analyze-existing-envelopes.py",
+  "parent_sha256": "1d6f6936e7eaa50470dcf271ba6d6a5d1f8b135262947de444966760f7039de8",
+  "current_source_sha256": "32fc543dec98952f33b258d9b4f168571f6ca7e4fa5931f1c02c0bca30f29582",
+  "changes": [
+    "Remove historical assertion that both envelopes must lose",
+    "Report actual negative-envelope boolean instead of historical literal"
+  ],
+  "integer_arithmetic_and_existing_trace_grouping_unchanged": true,
+  "new_GPU_work": false
+}

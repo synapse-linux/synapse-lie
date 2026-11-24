@@ -1,0 +1,22 @@
+{
+  "pid": 197593,
+  "start_ticks": 29233128,
+  "original_launcher": {
+    "pid": 185440,
+    "start_ticks": 29190371
+  },
+  "unified_session": 99986,
+  "plan_sha256": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880",
+  "source_sha256": {
+    "after-benchmark.py": "d9a79acc5677b243678c48e62f8c28736fa1dcad30b43fe9128f4c840442475e",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "collect.py": "c110a33ac3ba61ef99b70479bd5a205a842301f22babe5cdcda1cb24920c1068",
+    "publish-result.py": "5acd8dbc6f2de986cd4c57a9dfa7af7801f66eaf9c3f65b9fb6f4442fa1fd807",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "external-check.py": "da6c37609120e8775d5b56688095d74baacbd532639d90592984558fdf2083f6",
+    "window-plan.json": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880"
+  },
+  "remote_calls_before_retirement": 0,
+  "benchmark_restart_allowed": false,
+  "future_grant": false
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "synapse-lie.actual-EOS-prefix-original-weight-result.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "label": "halo-q2-mini-actual-eos-prefix-20261114-r1063",
+  "plan_sha256": "4da15e18b3c9c5ee99c376df1ca3ed0ca80bcf34a8899710d35a33fadb965f12",
+  "classification": "Original-weight numerical diagnostic; not a Mini task attempt or throughput benchmark",
+  "command_exits": {
+    "preflight": 0,
+    "workload": 0,
+    "review": 0
+  },
+  "launcher_exit": 0,
+  "workload_wall_seconds": 30.05384122399846,
+  "prompt_tokens": 5744,
+  "accepted_prefix_tokens": 49,
+  "vocabulary": 248320,
+  "completed_native_arms": 11,
+  "actual_versus_fresh_target": {
+    "different_elements": 0,
+    "max_abs": 0.0,
+    "rms": 0.0,
+    "bit_identical": true,
+    "mean_rebuilt_minus_actual": 0.0,
+    "centered_difference_RMS": 0.0,
+    "actual_terminal_raw_rank": 2,
+    "rebuilt_terminal_raw_rank": 2,
+    "raw_maximum_token_matches": true,
+    "numerical_equivalence_or_quality_proven": false
+  },
+  "actual_and_rebuilt_row_sha256": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+  "independent_prefix_controls": {
+    "schema": "synapse-lie.independent-prefix-review.v1",
+    "passed": true,
+    "classification": "ORIGINAL-WEIGHT-NUMERICAL-DIAGNOSTIC",
+    "case_sha256": "4b7820ee5c0ac0e048c90e6dd8e1e3b6d1fd4d9e6c64ed7fd7386d3b062f4a77",
+    "capture_sha256": "09f1868c801d6b49f8b7c07baf63edead04ed2de440803126582d3b3b700ef21",
+    "comparisons": {
+      "before_warmup": {
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "after_warmup": {
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "after_confirmed_seed": {
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "verified_independent_artifacts": {
+      "arm-00-output.i32": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+      "independent-forced-frontier.f32": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+      "forced-frontier.f32": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+      "independent-common-frontier.f32": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+      "common-frontier.f32": "a9af7153de136f2a49f3901ce64a4d19052c08758a6c945025b6dfd3309c99fa",
+      "independent-after-seed.f32": "a7373684a10b80a23586ba324956875b96a69cbea256a97428e0373052f5ca37",
+      "arm-00-frontier.f32": "a7373684a10b80a23586ba324956875b96a69cbea256a97428e0373052f5ca37"
+    },
+    "actual_first_forward_checked": true,
+    "first_forward_skip_reason": null,
+    "numerical_differences_found": false,
+    "full_capture_operational_review_performed": false,
+    "numerical_differences_are_quality_veto": false,
+    "quality_qualified": false,
+    "performance_qualified": false,
+    "new_model_forward": false,
+    "GPU_used": false,
+    "raw_prompt_reply_or_token_ID_exported": false
+  },
+  "local_and_remote_inventory_verified": 326,
+  "strong_sha256": "0a66c20de5fd9368cf14939da7ce6c04b28fef56cb639f53407a318ca2dad9b5",
+  "release_sha256": "2755ae13ee26d7b645f5c3deebc230810e1e96784664681bb5de7b19f08cbb95",
+  "external_retirement_passed": true,
+  "boot_and_model_metadata_unchanged": true,
+  "original_Mini_attempt_or_score": false,
+  "quality_fix_proven": false,
+  "performance_qualified": false,
+  "original_entropy_or_MTP_schedule_replayed": false,
+  "old_RAM_prefix_restored": false,
+  "EOS_forced_or_masked": false,
+  "numerical_kernels_or_weights_modified": false,
+  "new_stable_cache_patch_linked": false,
+  "original_harness_changed": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "The complete 248320-element raw target row is bit-identical at the inspected actual short-EOS frontier. This excludes a row-altering prefix/state discrepancy there, not every possible state or a whole neural/entropy trajectory.",
+    "The independent prefix reviewer checks three reconstructed controls. Native capture completes eleven arms; full independent operational review of all native arms is not claimed.",
+    "Only the already accepted prefix is imposed. EOS is neither appended to it nor forced/masked.",
+    "R1065 independently reproduced the observed sampler law and 24.2% EOS target mass at this same raw row/history. This result adds neural-row equality, not a changed-generation replay or a DRY-policy quality fix.",
+    "The producer-pinned client predates the R1067 stable serving-cache patch. It does not qualify that patch for original-weight state correctness or speed."
+  ],
+  "source_and_receipt_sha256": {
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/window-plan.json": "4da15e18b3c9c5ee99c376df1ca3ed0ca80bcf34a8899710d35a33fadb965f12",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/window-plan.sha256": "66aa1401c24c4e46c423a30b4f28075e47a0c47239a977152943ebcaefa8dfbb",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/local-qualification.json": "de25bf35537b53656859e2b78874a19b4e5d10553f0c579815f5d472aedc12d4",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collection-20261114T094027553747Z.json": "4f4ce3e5f7f226afba6755af72feb20c3e93fbb1aeef40908cb3bda4de79382e",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/halo-q2-mini-actual-eos-prefix-20261114-r1063-launch.json": "890792f9302732776a42956c110d2f8f1cb21caaabdb1d0bfd77950ab2434501",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/plan.json": "4da15e18b3c9c5ee99c376df1ca3ed0ca80bcf34a8899710d35a33fadb965f12",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/input-binding.json": "c47459c67e424c1cef815f74cf3b0cb2aba2f881a396c2cb5a654f65654ebcd0",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/capture/capture.json": "09f1868c801d6b49f8b7c07baf63edead04ed2de440803126582d3b3b700ef21",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/independent-review.json": "a4f72263d61210eaa3f073d22544404515663b4f70aa42938b5e0968c3913b23",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/strong-closure.json": "0a66c20de5fd9368cf14939da7ce6c04b28fef56cb639f53407a318ca2dad9b5",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/release.json": "2755ae13ee26d7b645f5c3deebc230810e1e96784664681bb5de7b19f08cbb95",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/external-check.json": "a365cad02123b9334ab4847d994b54a2c05619496498ddc1191bdcfaccf9ddf4",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/workload.usage.json": "052aec03acb20a27c9f5e71432bf018e8021688fb82c63def2d29c11c632722e",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/collected-20261114T094027553747Z/workload.observations.json": "ecc9816bafa1dd9f045283340693492cee7e9108c64206cec4a0921caf614249",
+    "evidence/mini-actual-eos-prefix-window-20261114-r1063/result-projection.py": "686382a9d7575b63601112792ec7795ed84f2178c929d582c70d13af951c029e"
+  }
+}

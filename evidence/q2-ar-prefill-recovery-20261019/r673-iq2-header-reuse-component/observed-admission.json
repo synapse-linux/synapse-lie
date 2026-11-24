@@ -1,0 +1,15 @@
+{
+  "admission": {
+    "at": "2026-10-31T18:04:46.822760+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+    "preflight_exits": {
+      "fixture-numerical": 0
+    },
+    "supervisor_pid": 194772,
+    "supervisor_start_ticks": 87105615
+  },
+  "supervisor_live": true,
+  "released": false,
+  "completed_cases": {}
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "synapse-lie.gdn-state-static-scope-r971.v1",
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "classification": "STATIC-SOURCE-AND-CODE-CHECK-NOT-ORIGINAL-MODEL-STATE-QUALIFICATION",
+  "passed": true,
+  "saved_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "saved_code_object_count": 46,
+  "source_body_comparison": {
+    "GdnLastUpdate": {
+      "source_bodies_byte_identical": true,
+      "source_bodies_equal_after_comment_whitespace_removal": true,
+      "current_body_sha256": "63323db8c15fb7011574d553ea3ddfd25fe785c7f1c57b91ac37063f5fed9244",
+      "original_body_sha256": "63323db8c15fb7011574d553ea3ddfd25fe785c7f1c57b91ac37063f5fed9244"
+    },
+    "GdnKernel": {
+      "source_bodies_byte_identical": true,
+      "source_bodies_equal_after_comment_whitespace_removal": true,
+      "current_body_sha256": "14d003ef0e9ee1c365ed0955ba439aaecc875bcc892249095b08e87c20f2be1f",
+      "original_body_sha256": "14d003ef0e9ee1c365ed0955ba439aaecc875bcc892249095b08e87c20f2be1f"
+    },
+    "RestoreGdnStateKernel": {
+      "source_bodies_byte_identical": true,
+      "source_bodies_equal_after_comment_whitespace_removal": true,
+      "current_body_sha256": "e7a4703a51768069e05d59ea02fff733786d2ad0639c5a42b8879c69e6369166",
+      "original_body_sha256": "e7a4703a51768069e05d59ea02fff733786d2ad0639c5a42b8879c69e6369166"
+    }
+  },
+  "source_body_proof_sha256": "6f50e875e5400703dd1d30a0f6ea64f2432fc584575bb992eb94a6ec484c362f",
+  "reference_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_source_sha256": "45f73e260494ca2a7b801485e6a4c1df464998c57c048a519dfdbf49b4d80d25",
+  "current_source_matches_deployed_R924_manifest": true,
+  "emitted_restore_code_object_sha256": "0998ffcb681be31ca5cdac6f5c20c4013390c5652559b445a7891e7d20c52ddf",
+  "restore_entry_count": 1,
+  "emitted_restore_F32_multiply_count": 4,
+  "emitted_restore_F32_fma_count": 2,
+  "restore_rounding_dependency_check_passed": true,
+  "compiled_forward_templates_checked": 2,
+  "forward_rounding_dependency_checks_passed": true,
+  "static_negative_controls": [
+    {
+      "control": "omit-first-rounding",
+      "static_checker_refused": true,
+      "GPU_executed": false
+    },
+    {
+      "control": "break-second-product-dependency",
+      "static_checker_refused": true,
+      "GPU_executed": false
+    },
+    {
+      "control": "break-fma-addend-dependency",
+      "static_checker_refused": true,
+      "GPU_executed": false
+    }
+  ],
+  "encoding_controls_passed": 3,
+  "static_contraction_proof_sha256": "f30a758fab4364764625e7efb7d0cc27e8d006d22ef6e3353ece89c16786e7fc",
+  "static_forward_proof_sha256": "762a2185fe39f126532f4ffd56c16e9ea6ff38ed4e52b625de62f0a27e57552c",
+  "ISA_reader_unmodified": true,
+  "skill_reader_sha256": "ebd5d9961ac9170a7c76fa11ecf4bea105b7116b9e8e3c108ad64ca0b8a9c92d",
+  "dependency_binding_sha256": "fd9a8979b271301da9dd65fad7b41450706223588c2d8231943d506c3ff72cba",
+  "family_and_aggregate_ISA_invariant_gates_passed": true,
+  "source_manifest_check_is_not_full_source_to_ISA_identity": true,
+  "live_host_observation": {
+    "observed_at": "2026-11-13T01:33:55.413067+00:00",
+    "server_identity_live": true,
+    "executable_file_sha256_matches_frozen_scope": true,
+    "mapped_path_and_inode_match": true,
+    "reported_map_and_path_devices_differ": true,
+    "direct_map_file_stat_denied": true,
+    "loaded_GPU_module_or_selected_launch_qualified": false,
+    "proof_sha256": "6b7e085449d007ed0ff02cb892b110ce0adb4e9a461b8793ff34113ac8bc3e27"
+  },
+  "prepared_frontier_validation": {
+    "prompt_tokens": 4633,
+    "forced_accepted_output_tokens": 963,
+    "selected_terminal_not_in_emitted_or_forced_prefix": true,
+    "preceding_case_forced_tokens": 931,
+    "case_input_SHA_pins_unchanged": true,
+    "existing_numeric_controller_unchanged": true,
+    "exact_original_entropy_or_cache_resume": false
+  },
+  "CPU_checks": {
+    "isa-qualified": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 92.5,
+      "proof_sha256": "ea7dc065b7823332e63c9891069ecf481ddd365a6aac0af10bea09d11c6b864e"
+    },
+    "isa-aggregate": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 87.0,
+      "proof_sha256": "b53abd77d34fe35ca256e344171764898b3d50d67fc45eca11f5682c31d18b05"
+    },
+    "contraction-qualified": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 86.625,
+      "proof_sha256": "9ff6e439c02125e131ab1466b4bbd074c7c753e06b1ffd7b0e82b6987544062e"
+    },
+    "forward-contraction-thermal": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 88.125,
+      "proof_sha256": "2e76a66ba9cc9e411f8e744b4dcbde4156e1f40757f7f0dcdfb83e702b89ebea"
+    }
+  },
+  "retained_failed_analyses": [
+    {
+      "kind": "ISA-reader",
+      "actual_exit_code": 3,
+      "reason": "Missing optional YAML; broad family key consumed the narrower Restore key. Reader itself was not edited.",
+      "proof_sha256": "cbe745824394f2d9670f177b57279e1f6e62635f536b9a8abe6ee163c2921864"
+    },
+    {
+      "kind": "local-contraction-reader",
+      "actual_exit_code": 1,
+      "reason": "Encoding suffix and implicit FMAC accumulator were not normalized. Separate corrected reader passes, initial source retained.",
+      "proof_sha256": "3a7ae8a89e7dc46b719467bb564e2373f70ba4d75ea2d14352bc1e0731d9042e"
+    },
+    {
+      "kind": "live-mapping-guard",
+      "actual_exit_code": 1,
+      "reason": "Displayed VMA device33differs from file-stat device52 while path/inode match; direct map-file stat denied. Stronger loaded-module claim remains unqualified.",
+      "proof_sha256": "20aea334299aaac32cd55d670b02fa0c7e19d5d0d44526a9c303d04bece308eb"
+    }
+  ],
+  "new_GPU_run": false,
+  "new_model_forward": false,
+  "numerical_images_recompiled": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_original_suite_changed": false,
+  "new_kernel_variant": false,
+  "GPU_state_pointer_layout_or_sampling_correctness_qualified": false,
+  "quality_fix_proven": false,
+  "performance_claim": false,
+  "future_grant": false,
+  "limits": [
+    "The inspected source bodies equal the independently fetched original reference, while the retained server emits the expected rounded products. These are separate static checks, not a complete source-to-ISA or GPU-output equivalence proof.",
+    "The original unmodified skill reader passes both requested-family and aggregate extraction invariants. A cached YAML package is reused without installation; no failed extraction numbers are promoted.",
+    "The current host process is live with matching frozen executable file/path/inode. VMA/file device identity differs and direct map-file inspection is denied, so no fully qualified loaded GPU-module or actual kernel-launch claim is made.",
+    "The exact963accepted-token prefix excludes the separately witnessed stop; no off-by-one terminal token is forced. Fresh seed42still does not resume the original entropy or HTTP/cache state.",
+    "Actual independently reconstructed whole-prefix/first-forward model rows, snapshot contents/layout, current DRY proposal law and full original-suite quality remain required. No GPU/source change is justified by this static result alone."
+  ],
+  "current_deployed_source_manifest_sha256": "3a33659b6e382d7a6130dde1dd13656f4b73000b5f3ad85d6e7c59ddf0f68768"
+}

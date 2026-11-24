@@ -1,0 +1,93 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-normal-delivery.v1",
+  "passed": true,
+  "at": "2026-10-27T18:11:37.836612+00:00",
+  "selected": true,
+  "selected_build": "build/hc-fixed-surface-normal-r467",
+  "previous_reference_retained": "build/q2-indexer-query-reuse4-model-r420",
+  "binaries": {
+    "bench": {
+      "path": "build/hc-fixed-surface-normal-r467/synapse-lie-bench",
+      "sha256": "42442005b0583970346c276dac3af26b193c846ccfc0fd4eb85f3b1b06c77ecd"
+    },
+    "server": {
+      "path": "build/hc-fixed-surface-normal-r467/synapse-lie-server",
+      "sha256": "93ad6eec7ac3c4b0c2512c1fab61b5d1c997b1fd17e04411102d305966125344"
+    },
+    "captured": {
+      "path": "build/hc-fixed-surface-normal-r467/synapse-lie-bench-captured",
+      "sha256": "697b3677b60c7b1affd9d1882d5ad978a3c4dc8e313319d99a5ddcc1e2a49824"
+    }
+  },
+  "hip_fatbin_sha256": "61f0dce7be24d9980cc38a0073c65e156ae22148221e8d0a010e81f3290ef781",
+  "normal_selected_build_changed": true,
+  "numerical_source_changed": false,
+  "source_rebuild": false,
+  "new_GPU_work": false,
+  "automatic_shared_bench_server_entry": true,
+  "normal_delivery_measured_through": 8192,
+  "full_256K_exact_numerical_HC_evidence": "R463",
+  "fresh_normal_R467_256K_curve": false,
+  "no_minimum_gain_cutoff": true,
+  "short_result": {
+    "control_tps": 1598.1207535749572,
+    "candidate_tps": 1599.4440293505052,
+    "delta_percent": 0.08280198931074345,
+    "paired_delta_percent": [
+      -0.029888757180451808,
+      0.19560611319868748
+    ],
+    "equal_token_observations": 8,
+    "tokens_per_observation": 2048
+  },
+  "ordinary_AR_guard": {
+    "control_tps": 27.76127628808885,
+    "candidate_tps": 27.749321908783003,
+    "delta_percent": -0.04306134625005065,
+    "paired_delta_percent": [
+      0.09950334644925896,
+      -0.18516530605660053
+    ],
+    "equal_token_observations": 8,
+    "tokens_per_observation": 128
+  },
+  "unprofiled_AR_noninferiority_proven": false,
+  "ordinary_AR_dispatch_changed": false,
+  "original_precision_gate_open": true,
+  "task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "HTTP_qualification_new": false,
+  "broader_targets_open": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "result_receipt": "docs/development/validation/qwen-hc-fixed-surface-normal8k-2026-10-27.json",
+  "result_receipt_sha256": "5047a9dae3f9f18a767c7d309f12a7daae796571601f6c6c7012829bd243d662",
+  "prep_receipt": "docs/development/validation/qwen-hc-fixed-surface-normal-build-2026-10-27.json",
+  "prep_receipt_sha256": "43d0d1fed86f19fa2fe9e3455b3acffb9f77d849a22dd29619870113d9edfa46",
+  "build_receipt_sha256": "b0360d2449b6f1a425e1669a3d7704f6d967ca64236d89a294b6daffa8615555",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json": "fe9d7ac962f84a1e03dbbeaf1755c9e0826a230b62d14d9e4a645bd1b653058f",
+    "cmake/provider/Source.cmake": "373153456f1ecb5e33f75e0a8a2f7cc0cc4757aa37d4300ebbd36dce2bee6687",
+    "cmake/gufo-runtime/CMakeLists.txt": "4cb1f49d03ee7300fc5e64c93fc58f696d2e51b9a9a74c604e26183b917b1396",
+    "CMakeLists.txt": "a2daecd5b316021a5dd8a428c5813aa2b08ad000747932565ce05db4d2239728",
+    "include/lie/hip_qwen_matrix.h": "213e0fd3e91c2ef175333dfe57a814fa1418e0699ca8a68fee59760a15c88515",
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "tests/qwen_hc_fixed_surface_recipe.cmake": "a39b3d5b0a8e3207502f67dedcc2166eea0b58f2cd18db9f945a1a7fdce6e1d8",
+    "tests/qwen_hc_fixed_surface_selection.cmake": "9243a14cfdae34b31800d983226426ee4cff1d433788a677542a80291192e044",
+    "tools/qualification/hc_fixed_surface_selection/CMakeLists.txt": "81cb68c7a3d12cde3eba70446b000eb58f72cfdd2ec0223528e2b1ce7242c2f1",
+    "tests/qwen_hc_fixed_surface_build_contract.cmake": "67bd7fe566d810e48d2be42024afb020b9f8d0cb9f6f793f0da441c51b0da080"
+  },
+  "provenance_before_sha256": "672b4ef91b7899e6788c290cba68b4a9774e9b5e028b147cc4eefe9b84082050",
+  "provenance_after_sha256": "6763048ccad1b69c6703b49890ae59f7ddd5700e55a6a3b0572dede6375341e7",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468-DECISION.md",
+  "report_sha256": "bbb4625d29184449a0c61697b05b29a364d704c1839cd6f692946ad4b2da1011",
+  "strong_sha256": "4f89ed953a792ef2e9ee5b4e09e9368a44011a6003bd235472931be6848cedaa",
+  "release_sha256": "d5afa08c426c7f93c80b35b1ae039da4a995db73ef43e9edc0b60808fd6f8f40",
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "decision_source_sha256": "0787dd577aa214a693a4c80d50730e0053529c44c15cec9ea4d6740530260864"
+}

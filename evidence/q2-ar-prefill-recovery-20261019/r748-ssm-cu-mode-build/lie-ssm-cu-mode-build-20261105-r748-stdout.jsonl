@@ -1,0 +1,3 @@
+{"event": "admitted", "label": "lie-ssm-cu-mode-build-20261105-r748", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

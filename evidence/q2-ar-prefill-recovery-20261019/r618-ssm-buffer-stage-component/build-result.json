@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/q2-ssm-buffer-stages-r617/CMakeFiles/ssm_buffer_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-probe.hip.o",
+    "sha256": "c559cb678c078ead8e3bfe8960521d68df1c8b3b0850998a9bb9b2bc1d052d87"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-delivery/co00.hsaco",
+    "sha256": "c1a22e2cb347d57e130342a29e52b3499a8121aac14e6b271ca7fb1664ec8837",
+    "bytes": 2095144
+  },
+  "binary": {
+    "path": "build/q2-ssm-buffer-stages-qualifier-r618/lie-ssm-buffer-stages-qualify",
+    "sha256": "a2b89e882b5942800074b1545c82ba26d468e68184fb410cd0294a25b40dcdb6",
+    "bytes": 2327712,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-buffer-stage-diagnostic",
+      "full_kernel_ABI": true,
+      "marks_per_wave": 4,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16SsmBufferStagesKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputEPm",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "CPU_CTests": 17,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "23995c11bfb78c559df47bac62753c4761bef8985de84faedae9c419d21ddad6",
+    "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a",
+    "tools/qualification/ssm-buffer-stages-probe.hip": "e993e116abe1210f2f5d07f27f37e9438754ced2a8e897059d94f1d19a04d845",
+    "tools/qualification/ssm-wave16-gpu.cpp": "414f44350ecef79f434ec84eaba8cdbed0a26673e67595d4499c37f9675fd166",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "tools/qualification/review-ssm-register-b.py": "c143b750b629a6ac3fb02436aa38d950e8d377bcab9e164ec6cad7d051a37939",
+    "tools/qualification/review-ssm-wave16.py": "0d6781d06736ef7a9971d256f2f5cb627a0575f65afd6df1b3830cff661eb7eb",
+    "tools/qualification/ssm-buffer-stages-probe.h": "1853b56bf5ac3e750dfaff5d1bd2219d6242d7e6b12c4b247b2768e62732a314",
+    "tools/qualification/ssm-buffer-stages-entry.inc": "0b1423e875c0d62e7a9894c54e42f012f626da1406a0ac601a6acf6c9760542f",
+    "tools/qualification/ssm-buffer-stages-graph.h": "98168c1633b6ca9331ac81c89a96758d96b3a61b070e8bcd4dfdda19ce8c675d",
+    "tools/qualification/ssm-buffer-stages-capture.hpp": "8e3f98c9f5bc7cd9f67ba069b277a2652136aad8316096ed1636b01d57b8a209",
+    "tools/qualification/kernel-stage-capture.hpp": "6346816a4d8e8bcae3c4332488d05e92242aa622a5fceac86c2b3ee29b65b60e",
+    "tools/qualification/review-ssm-stages.py": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+    "tools/qualification/test-ssm-stage-capture.cpp": "0947579770c4678ad61e8c824944b0a89b27ecfa9ae5df2ac5fbd9e41ffd2788",
+    "tools/qualification/review-ssm-buffer-stages.py": "b7e12344ea1135cdc8f2428cc0be0a9ec0c87cd4b253d3739661739fb64e3f1a",
+    "tools/qualification/test-ssm-buffer-stages-review.py": "acafe82e9b512e931513aceaec41a50a78a6b6aab375788b5877384f9f16c2bc",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/ssm-compact-q8-graph.h": "17ee7ff0061cf91e40b0eb0bdd698bf3e91f28098b6adeba220bdbf53ea31f02",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72",
+    "tools/qualification/test-ssm-q8-tap-cache-review.py": "65292f3b63926fdfe5f92f0a8e733aaece23f47ecf8b15f197f84f7de792f330",
+    "tools/qualification/test-ssm-scale-register-graph.c": "b804e0202b108399c39c53832d0a44a00328580d5684fc7ae5b4a4ba0fd8343e",
+    "tools/qualification/ssm_q8_tap_cache_component/CMakeLists.txt": "fe4800d1eb79fdf900d2554ced31ee1f2a04e25f1dc6d36b568f497276bbc657",
+    "tools/qualification/ssm-buffer-stages-compose.py": "cef945d07958ecfeb53183b7ba43f40acd5124a096ac4471cf269b5985beaf5d",
+    "tools/qualification/test-ssm-buffer-stages-binding.c": "0fec412d3ebd2289ad1891189db3e292d41d127a9ee95c40a4572464642eed0d",
+    "tools/qualification/test-ssm-buffer-stages-entry.cpp": "94149ff4c8d0473e056ed863fe05b2624c38ee18fd21364f9bfae27710231652",
+    "tools/qualification/test-ssm-buffer-stages-compose.py": "881365107dbf3fddb09e3dc93a07a314b9da58621807136d762521786ec8d2c8",
+    "tools/qualification/test-kernel-stage-mark.cpp": "9022afb97a7629936ba1e4ad57dc35a0d8895efa48a2227f832a77b9336be3e6",
+    "tools/qualification/kernel-stage-mark.hpp": "0e86d1189ffea25be1fb2f9043c0228ece01bed822e4a82e1d6a048fd00e32ec",
+    "tools/qualification/ssm_buffer_stages/CMakeLists.txt": "3db9153a1a375f954019f7728b1ec5f84527a9628944d4aeb3b88ebb877cc544"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

@@ -1,0 +1,37 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Automatic qualified gfx1151 ordinary-prefill HC-down/SiLU/half epilogue; C17 shape/type/session gate, native decode/MTP/other-device fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      lie_qwen_hc_inject_ticket* ticket) const;",
+      "new": "      lie_qwen_hc_inject_ticket* ticket, bool ordinary_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     bool exact_verify_pair, lie_qwen_hc_inject_ticket* ticket) const {",
+      "new": "                     bool exact_verify_pair, lie_qwen_hc_inject_ticket* ticket,\n                     bool ordinary_prefill) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else {\n    if (hc_state_.xn_half) {\n      if (!W8A8Gemm(m.down.data",
+      "new": "  } else {\n    bool down_chain = false;\n#if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)\n    static const bool down_chain_enabled = [] {\n      const char* p = std::getenv(\"LIE_DIAG_HC_DOWN_CHAIN\");\n#if defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED\n      return !p || std::strcmp(p, \"1\") == 0;\n#else\n      return p && std::strcmp(p, \"1\") == 0;\n#endif\n    }();\n    if (down_chain_enabled &&\n        lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_prefill)) {\n      // Same input-stage identity/cache as Dense's original F16 route.\n      PrepareHalfInput(s_.xn, n_tokens, c.HcDim());\n      const lie_qwen_hc_down_chain_bindings binding{\n          m.down.data, s_.x_half, s_.lo, s_.hc_gate,\n          std::size_t(m.down.rows) * m.down.cols * 2,\n          std::size_t(n_tokens) * c.HcDim() * 2,\n          std::size_t(n_tokens) * c.hc_low_rank * 4,\n          std::size_t(n_tokens) * c.hc_low_rank * 2,\n          n_tokens, c.hc_low_rank, c.HcDim(), c.hc_count};\n      if (!lie_hip_qwen_hc_down_silu_half(&binding, stream_)) {\n        AssignError(error_msg, \"fused HC down activation failed\");\n        return false;  // No fallback after an accepted device enqueue.\n      }\n      lie_gufo::observe_dense(m.down.lie_matrix_plan,\n          static_cast<std::uint32_t>(m.down.type), m.down.cols, m.down.rows,\n          n_tokens, prefill_phase, model_->max_half_cols(),\n          LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);\n      down_chain = true;\n    }\n#endif\n    if (!down_chain) {\n    if (hc_state_.xn_half) {\n      if (!W8A8Gemm(m.down.data"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  }\n  const bool reused_inject = lie_qwen_hc_inject_take(ticket, res,",
+      "new": "    }\n  }\n  const bool reused_inject = lie_qwen_hc_inject_take(ticket, res,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMix(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,\n               speculative && n >= 2 && n <= 8 && MtpVectorExactPair())) {",
+      "new": "    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,\n               speculative && n >= 2 && n <= 8 && MtpVectorExactPair(), nullptr,\n               prefill_phase && !session.mtp_enabled_ && !speculative)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               &next_inject)) return false;",
+      "new": "               &next_inject,\n               prefill_phase && !session.mtp_enabled_ && !speculative)) return false;"
+    }
+  ]
+}

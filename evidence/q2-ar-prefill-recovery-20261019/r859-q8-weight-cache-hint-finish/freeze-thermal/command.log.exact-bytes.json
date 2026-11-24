@@ -1,0 +1,8 @@
+{
+  "schema": "lie.frozen-output-exact-bytes.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/freeze-thermal/command.log",
+  "bytes": 698,
+  "sha256": "7076a68a60157a3c20154716e34de6dbe6debefb3bb4db8c9289a5bf0fd8f33e",
+  "text_utf8": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/freeze-build.py\", line 119, in <module>\n    main()\n    ~~~~^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/freeze-build.py\", line 91, in main\n    assert result.returncode == 0,result.stderr.decode(errors='replace')\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: socket: Operation not permitted\r\nssh: connect to host 192.168.5.157 port 22: failure\r\n\n",
+  "reason": "Unmodified original tool output, reversibly stored for Git formatting."
+}

@@ -1,0 +1,511 @@
+{
+  "schema": "synapse-lie.q8-local-owner-component-result.v1",
+  "passed": true,
+  "date": "2026-10-27",
+  "label": "lie-q8-local-owner-20261027-r485",
+  "plan_sha256": "d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229",
+  "source_commit": "295baf88a135ee41d8bc1707e07d1050f5e65175",
+  "full_output_pairs": 103,
+  "encoded_operand_cases": 19,
+  "FP64_witnesses": 76,
+  "FP64_max_abs": 0.47426700592041016,
+  "negative_output_controls": 19,
+  "timed_complete_arrays": 168,
+  "actual_graphs": {
+    "graphs": 5,
+    "nodes": 14,
+    "edges": 9,
+    "explicit_pointer_arguments": 42,
+    "native_rows_per_CTA": 1,
+    "candidate_rows_per_CTA": 1,
+    "threads": 64
+  },
+  "full_loaded_images": {
+    "parent": {
+      "expected_sha256": "c6aa605038f6e41326110802bea7ca51a43b673cf09c6ccf40c876fad3d79cd8",
+      "actual_storage_sha256": "c6aa605038f6e41326110802bea7ca51a43b673cf09c6ccf40c876fad3d79cd8",
+      "actual_storage_bytes": 1252648
+    },
+    "candidate": {
+      "expected_sha256": "c6aa605038f6e41326110802bea7ca51a43b673cf09c6ccf40c876fad3d79cd8",
+      "actual_storage_sha256": "c6aa605038f6e41326110802bea7ca51a43b673cf09c6ccf40c876fad3d79cd8",
+      "actual_storage_bytes": 1252648
+    }
+  },
+  "timing": {
+    "16384": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 16384,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.411274,
+          "candidate_ms": 18.616188
+        },
+        {
+          "timing_round": 1,
+          "m": 16384,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4075928,
+          "candidate_ms": 18.6204281
+        },
+        {
+          "timing_round": 2,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4119511,
+          "candidate_ms": 18.6143436
+        },
+        {
+          "timing_round": 3,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4087887,
+          "candidate_ms": 18.6163445
+        },
+        {
+          "timing_round": 4,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4109917,
+          "candidate_ms": 18.6269836
+        },
+        {
+          "timing_round": 5,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.430788,
+          "candidate_ms": 18.6209831
+        },
+        {
+          "timing_round": 6,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4161472,
+          "candidate_ms": 18.6256657
+        },
+        {
+          "timing_round": 7,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4178677,
+          "candidate_ms": 18.6305847
+        },
+        {
+          "timing_round": 8,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4359093,
+          "candidate_ms": 18.6210632
+        },
+        {
+          "timing_round": 9,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.419672,
+          "candidate_ms": 18.6223431
+        },
+        {
+          "timing_round": 10,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4191475,
+          "candidate_ms": 18.6155033
+        },
+        {
+          "timing_round": 11,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4256306,
+          "candidate_ms": 18.7080231
+        },
+        {
+          "timing_round": 12,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4216709,
+          "candidate_ms": 18.6190243
+        },
+        {
+          "timing_round": 13,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4217491,
+          "candidate_ms": 18.6232243
+        }
+      ],
+      "native_ms_per_call": 0.19187527239583335,
+      "latency_delta_percent": 1.1327221975740542,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 1.0919396201508613
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 1.1735015727432074
+        }
+      ],
+      "candidate_ms_per_call": 0.19404868619791665
+    },
+    "13312": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 13312,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0430336,
+          "candidate_ms": 15.1823502
+        },
+        {
+          "timing_round": 1,
+          "m": 13312,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.1785479,
+          "candidate_ms": 15.2213087
+        },
+        {
+          "timing_round": 2,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0268726,
+          "candidate_ms": 15.18367
+        },
+        {
+          "timing_round": 3,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0187931,
+          "candidate_ms": 15.1731491
+        },
+        {
+          "timing_round": 4,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0145931,
+          "candidate_ms": 15.1685085
+        },
+        {
+          "timing_round": 5,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0314732,
+          "candidate_ms": 15.18223
+        },
+        {
+          "timing_round": 6,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0188322,
+          "candidate_ms": 15.175149
+        },
+        {
+          "timing_round": 7,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0143929,
+          "candidate_ms": 15.1813889
+        },
+        {
+          "timing_round": 8,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0157127,
+          "candidate_ms": 15.1712294
+        },
+        {
+          "timing_round": 9,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0127544,
+          "candidate_ms": 15.1839476
+        },
+        {
+          "timing_round": 10,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0129528,
+          "candidate_ms": 15.173749
+        },
+        {
+          "timing_round": 11,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0182333,
+          "candidate_ms": 15.1731892
+        },
+        {
+          "timing_round": 12,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0151529,
+          "candidate_ms": 15.180748
+        },
+        {
+          "timing_round": 13,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0146732,
+          "candidate_ms": 15.1748686
+        }
+      ],
+      "native_ms_per_call": 0.15643614270833334,
+      "latency_delta_percent": 1.0584007242163462,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 1.0531567690431842
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 1.0636443183603905
+        }
+      ],
+      "candidate_ms_per_call": 0.15809186397569444
+    }
+  },
+  "order_strata": [
+    {
+      "m": 16384,
+      "k": 2560,
+      "order": "all",
+      "measured_pairs": 12,
+      "native_ms_per_call": 0.19187527239583335,
+      "candidate_ms_per_call": 0.19404868619791665,
+      "latency_delta_percent": 1.1327221975740542,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.19175821562499998,
+      "native_max_ms_per_call": 0.192040721875,
+      "candidate_min_ms_per_call": 0.1938994125,
+      "candidate_max_ms_per_call": 0.19487524062499997
+    },
+    {
+      "m": 16384,
+      "k": 2560,
+      "order": "AB",
+      "measured_pairs": 6,
+      "native_ms_per_call": 0.1918677390625,
+      "candidate_ms_per_call": 0.1939628189236111,
+      "latency_delta_percent": 1.0919396201508613,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.19178116354166666,
+      "native_max_ms_per_call": 0.192040721875,
+      "candidate_min_ms_per_call": 0.1938994125,
+      "candidate_max_ms_per_call": 0.19403107916666665
+    },
+    {
+      "m": 16384,
+      "k": 2560,
+      "order": "BA",
+      "measured_pairs": 6,
+      "native_ms_per_call": 0.19188280572916666,
+      "candidate_ms_per_call": 0.1941345534722222,
+      "latency_delta_percent": 1.1735015727431852,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.19175821562499998,
+      "native_max_ms_per_call": 0.191987375,
+      "candidate_min_ms_per_call": 0.19392025520833334,
+      "candidate_max_ms_per_call": 0.19487524062499997
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "order": "all",
+      "measured_pairs": 12,
+      "native_ms_per_call": 0.15643614270833334,
+      "candidate_ms_per_call": 0.15809186397569444,
+      "latency_delta_percent": 1.0584007242163462,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.15638285833333335,
+      "native_max_ms_per_call": 0.15657784583333334,
+      "candidate_min_ms_per_call": 0.158005296875,
+      "candidate_max_ms_per_call": 0.15816612083333334
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "order": "AB",
+      "measured_pairs": 6,
+      "native_ms_per_call": 0.1564307574652778,
+      "candidate_ms_per_call": 0.15807821857638887,
+      "latency_delta_percent": 1.053156769043162,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.156384925,
+      "native_max_ms_per_call": 0.15652992291666668,
+      "candidate_min_ms_per_call": 0.158005296875,
+      "candidate_max_ms_per_call": 0.15816322916666667
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "order": "BA",
+      "measured_pairs": 6,
+      "native_ms_per_call": 0.15644152795138888,
+      "candidate_ms_per_call": 0.158105509375,
+      "latency_delta_percent": 1.0636443183603905,
+      "improving_pairs": 0,
+      "native_min_ms_per_call": 0.15638285833333335,
+      "native_max_ms_per_call": 0.15657784583333334,
+      "candidate_min_ms_per_call": 0.15805363645833334,
+      "candidate_max_ms_per_call": 0.15816612083333334
+    }
+  ],
+  "artifact_hashes_verified": 26,
+  "local_artifact_hashes_verified": 25,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_copied_locally": false,
+  "raw_arrays_compressed_bytes": 719534664,
+  "raw_arrays_uncompressed_bytes": 793509064,
+  "raw_arrays_sha256": "11b35c90c13910e85c1318bc01178a3cf01f6d21b88c780dd548dbdd53ea6714",
+  "exact_independent_CPU_replay": true,
+  "external_scans": 2,
+  "admission": {
+    "at": "2026-10-27T21:41:28.167839+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 129872,
+    "supervisor_start_ticks": 53845780
+  },
+  "strong_sha256": "dc9cf251a1da04763c3f8664737eb883773d5b122d4fb0c520672c898ed61979",
+  "release_sha256": "d9362398bd0374cfee5db26eae0fcb9072f9a843f0a34f482de64a312c858562",
+  "released_at": "2026-10-27T21:41:37.461812+00:00",
+  "fixture_exit": 0,
+  "review_exit": 0,
+  "driver_exit": 0,
+  "external_exit": 0,
+  "CPU_replay_exit": 0,
+  "peak_CPU_C": 70.375,
+  "peak_GPU_C": 52.0,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "original_codes_scales_products_FMA_and_butterfly_retained": true,
+  "new_precision_conversion": false,
+  "new_quantization": false,
+  "operator_performance_assessed": true,
+  "operator_benefit_qualified": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "normal_reference": "build/attention-fixed-surface-normal-r482",
+  "normal_artifact_sha256": {
+    "build/attention-fixed-surface-normal-r482/synapse-lie-bench": "5f2941ec5fd87173d87073bcc911d72b500c8d23a76d5d4238b5356121bf28ab",
+    "build/attention-fixed-surface-normal-r482/synapse-lie-server": "456d801a4e5dff9d0b969611cba16ebab23e20b5f321cd8058e9e5c19b0dbc1e",
+    "build/attention-fixed-surface-normal-r482/synapse-lie-bench-captured": "b824f3c4d4c43bd9942476f8cfd835c1fa1e1f3921b222f332667cdf7e45c1b1"
+  },
+  "MTP_optimization_paused": true,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r485-q8-local-owner-component",
+  "evidence_sha256": {
+    "window-plan.json": "d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229",
+    "verification.json": "20a8d612e1640f6db1679b8c841be7f6b88d4b8679868f49df75ad474e04d756",
+    "external-check.json": "708f4881d21bae3d88ee0f4ceb230a9baa6acfd1dc6286f27dcc55b65332a1c4",
+    "external-check-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "remote-full-array-replay.json": "778555f77a83b3218acf127c9801433202337038dd9d27384c51dcc556b8afab",
+    "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "actual-window-driver-result.json": "8c13391c449f778633ff08c2a211b017a54368cdc3a75343dfced9f174d09c62",
+    "timing-summary.json": "fa0046c31644f3a92e723e8611f1d979c77ba15a2f894e8db2c173ebd40e9e49",
+    "collect.py": "3e953a421a28b740452fc93b7758e21bc97fc9fa9ef6734b432d8f1b20507ab5",
+    "publish-result.py": "6563c08a0613ccb9b0d4322a17d3a7d2b2864140c390c9ed305e35bf61bbf894"
+  },
+  "report_sha256": "a4425624431716b40dc3dea3f5cbe6f2b7bc33f0bc08500a7fd6928e87e5576c",
+  "samples_sha256": "0112a285b0fdd280ce24cae3235d67a3a2858e804feae1c50f4b9df07963f80f",
+  "times_sha256": "d66b8ed258e7b7bc3efafc1b0b3b50bfa61aee855f122a90f422b3ca69c495b9",
+  "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+  "remaining": [
+    "Broader current ordinary-AR Q8 and HC specialization",
+    "2300PP/37AR objective",
+    "Original-F32/task quality and serving/concurrency"
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_run": false,
+  "selected_profile": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/lie-q2-panel-short-model256k-20261029-r559/0-profile-control-262144-profile/cachyos-x8664/151441_kernel_trace.csv",
+    "sha256": "772a5c23eba891606633b0e84698207ddda38f13ddce4e389d2548b44a7da322",
+    "case": "profile-control-262144",
+    "depth": 262144,
+    "chunk": 2048,
+    "contexts": 128,
+    "diagnostic_TG": 1,
+    "model_performance_claim": false
+  },
+  "complete_prefill_kernel_ms": 191596.355639,
+  "unclassified_dispatches": 0,
+  "unclassified_kernel_ms": 0,
+  "ranked_families": [
+    {
+      "family": "routed experts and preparation",
+      "ms": 47886.027299,
+      "share_percent": 24.993182745722674,
+      "calls": 36864
+    },
+    {
+      "family": "HC projection and mixing",
+      "ms": 39231.730666,
+      "share_percent": 20.47624055016956,
+      "calls": 37376
+    },
+    {
+      "family": "Attention WMMA",
+      "ms": 26772.172992,
+      "share_percent": 13.97321619334102,
+      "calls": 1536
+    },
+    {
+      "family": "Q8-stored SSM input projection/convolution",
+      "ms": 20268.881545,
+      "share_percent": 10.578949415504544,
+      "calls": 4608
+    },
+    {
+      "family": "GDN PLE recurrent state",
+      "ms": 15553.350814,
+      "share_percent": 8.117769652834706,
+      "calls": 32896
+    },
+    {
+      "family": "Indexer score and mark",
+      "ms": 13332.337103,
+      "share_percent": 6.958554643972656,
+      "calls": 12192
+    },
+    {
+      "family": "Q8-stored generic dense projections",
+      "ms": 11097.217451,
+      "share_percent": 5.791977312923967,
+      "calls": 11008
+    },
+    {
+      "family": "Q8-stored attention projections",
+      "ms": 6185.566298,
+      "share_percent": 3.2284363016041158,
+      "calls": 1536
+    },
+    {
+      "family": "Q8 dense projection",
+      "ms": 6003.851799,
+      "share_percent": 3.133593944924649,
+      "calls": 10740
+    },
+    {
+      "family": "F16-stored dense projections",
+      "ms": 2703.768034,
+      "share_percent": 1.4111792601600195,
+      "calls": 10752
+    },
+    {
+      "family": "normalization",
+      "ms": 669.273607,
+      "share_percent": 0.3493143722738782,
+      "calls": 2292
+    },
+    {
+      "family": "Q8 activation quantization",
+      "ms": 650.037173,
+      "share_percent": 0.33927428882038874,
+      "calls": 3200
+    },
+    {
+      "family": "Q8 vocabulary projection",
+      "ms": 391.273307,
+      "share_percent": 0.2042175101374189,
+      "calls": 128
+    },
+    {
+      "family": "expert router",
+      "ms": 384.81356,
+      "share_percent": 0.20084597053873715,
+      "calls": 6144
+    },
+    {
+      "family": "activation and casts",
+      "ms": 171.422949,
+      "share_percent": 0.08947088185904219,
+      "calls": 512
+    },
+    {
+      "family": "expert combine and counts",
+      "ms": 103.782813,
+      "share_percent": 0.054167425394846445,
+      "calls": 6272
+    },
+    {
+      "family": "runtime buffer operations",
+      "ms": 76.167635,
+      "share_percent": 0.039754219095645395,
+      "calls": 30976
+    },
+    {
+      "family": "embedding",
+      "ms": 73.50732,
+      "share_percent": 0.03836571930339857,
+      "calls": 128
+    },
+    {
+      "family": "Attention row storage and RoPE",
+      "ms": 29.779498,
+      "share_percent": 0.01554283112571808,
+      "calls": 3060
+    },
+    {
+      "family": "Attention key/value pooling",
+      "ms": 11.393776,
+      "share_percent": 0.005946760293012987,
+      "calls": 1536
+    }
+  ],
+  "representative_chunks": [
+    {
+      "frontier": 2048,
+      "families": [
+        {
+          "family": "routed experts and preparation",
+          "ms": 376.560153,
+          "share_percent": 30.959207615089834
+        },
+        {
+          "family": "HC projection and mixing",
+          "ms": 303.318515,
+          "share_percent": 24.937585149604875
+        },
+        {
+          "family": "Q8-stored SSM input projection/convolution",
+          "ms": 154.460006,
+          "share_percent": 12.699058452905454
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "ms": 122.912278,
+          "share_percent": 10.105335635567469
+        },
+        {
+          "family": "Q8-stored generic dense projections",
+          "ms": 85.731934,
+          "share_percent": 7.048522587436858
+        },
+        {
+          "family": "Q8-stored attention projections",
+          "ms": 46.62267,
+          "share_percent": 3.8331217697901785
+        },
+        {
+          "family": "Attention WMMA",
+          "ms": 43.782864,
+          "share_percent": 3.5996447466900263
+        },
+        {
+          "family": "Q8 dense projection",
+          "ms": 42.960962,
+          "share_percent": 3.532071387016844
+        },
+        {
+          "family": "F16-stored dense projections",
+          "ms": 20.487325,
+          "share_percent": 1.684382543133342
+        },
+        {
+          "family": "Q8 activation quantization",
+          "ms": 5.532498,
+          "share_percent": 0.45485894576867053
+        },
+        {
+          "family": "normalization",
+          "ms": 4.594845,
+          "share_percent": 0.3777690209143224
+        },
+        {
+          "family": "Q8 vocabulary projection",
+          "ms": 3.060923,
+          "share_percent": 0.25165634201025944
+        },
+        {
+          "family": "expert router",
+          "ms": 2.861128,
+          "share_percent": 0.23523002914582614
+        },
+        {
+          "family": "activation and casts",
+          "ms": 1.346166,
+          "share_percent": 0.11067616248385957
+        },
+        {
+          "family": "expert combine and counts",
+          "ms": 0.800901,
+          "share_percent": 0.06584674491072098
+        },
+        {
+          "family": "embedding",
+          "ms": 0.577945,
+          "share_percent": 0.04751623107903054
+        },
+        {
+          "family": "runtime buffer operations",
+          "ms": 0.534344,
+          "share_percent": 0.04393153843305763
+        },
+        {
+          "family": "Attention key/value pooling",
+          "ms": 0.087,
+          "share_percent": 0.00715277769316398
+        },
+        {
+          "family": "Attention row storage and RoPE",
+          "ms": 0.078237,
+          "share_percent": 0.006432320326207705
+        }
+      ]
+    },
+    {
+      "frontier": 8192,
+      "families": [
+        {
+          "family": "routed experts and preparation",
+          "ms": 378.146443,
+          "share_percent": 28.80173479732056
+        },
+        {
+          "family": "HC projection and mixing",
+          "ms": 303.553867,
+          "share_percent": 23.120349631412815
+        },
+        {
+          "family": "Q8-stored SSM input projection/convolution",
+          "ms": 153.71747,
+          "share_percent": 11.707976860845626
+        },
+        {
+          "family": "Attention WMMA",
+          "ms": 127.633639,
+          "share_percent": 9.721287320676849
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "ms": 121.869298,
+          "share_percent": 9.282243072511537
+        },
+        {
+          "family": "Q8-stored generic dense projections",
+          "ms": 85.312215,
+          "share_percent": 6.497852450781861
+        },
+        {
+          "family": "Q8-stored attention projections",
+          "ms": 46.273878,
+          "share_percent": 3.5244757338615673
+        },
+        {
+          "family": "Q8 dense projection",
+          "ms": 45.538304,
+          "share_percent": 3.468450329778091
+        },
+        {
+          "family": "F16-stored dense projections",
+          "ms": 20.753598,
+          "share_percent": 1.5807093700103967
+        },
+        {
+          "family": "Indexer score and mark",
+          "ms": 10.407938,
+          "share_percent": 0.7927264043125085
+        },
+        {
+          "family": "normalization",
+          "ms": 5.220709,
+          "share_percent": 0.3976382135954261
+        },
+        {
+          "family": "Q8 activation quantization",
+          "ms": 5.104427,
+          "share_percent": 0.3887815301922134
+        },
+        {
+          "family": "Q8 vocabulary projection",
+          "ms": 3.077123,
+          "share_percent": 0.23437079000829167
+        },
+        {
+          "family": "expert router",
+          "ms": 2.845657,
+          "share_percent": 0.21674105298443555
+        },
+        {
+          "family": "activation and casts",
+          "ms": 1.393965,
+          "share_percent": 0.10617212191189897
+        },
+        {
+          "family": "expert combine and counts",
+          "ms": 0.799976,
+          "share_percent": 0.06093061834306693
+        },
+        {
+          "family": "runtime buffer operations",
+          "ms": 0.585746,
+          "share_percent": 0.044613670875098856
+        },
+        {
+          "family": "embedding",
+          "ms": 0.388071,
+          "share_percent": 0.029557644218091948
+        },
+        {
+          "family": "Attention row storage and RoPE",
+          "ms": 0.221795,
+          "share_percent": 0.016893139913448065
+        },
+        {
+          "family": "Attention key/value pooling",
+          "ms": 0.085278,
+          "share_percent": 0.006495246446218464
+        }
+      ]
+    },
+    {
+      "frontier": 131072,
+      "families": [
+        {
+          "family": "routed experts and preparation",
+          "ms": 374.11381,
+          "share_percent": 24.777494359579503
+        },
+        {
+          "family": "HC projection and mixing",
+          "ms": 307.936598,
+          "share_percent": 20.394588801875827
+        },
+        {
+          "family": "Attention WMMA",
+          "ms": 222.065711,
+          "share_percent": 14.707374479863526
+        },
+        {
+          "family": "Q8-stored SSM input projection/convolution",
+          "ms": 158.572825,
+          "share_percent": 10.502251379119333
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "ms": 121.551468,
+          "share_percent": 8.05033316671365
+        },
+        {
+          "family": "Indexer score and mark",
+          "ms": 102.154153,
+          "share_percent": 6.765652275079398
+        },
+        {
+          "family": "Q8-stored generic dense projections",
+          "ms": 87.360172,
+          "share_percent": 5.785849415668177
+        },
+        {
+          "family": "Q8-stored attention projections",
+          "ms": 47.964838,
+          "share_percent": 3.1767031080813206
+        },
+        {
+          "family": "Q8 dense projection",
+          "ms": 47.149491,
+          "share_percent": 3.122702814177174
+        },
+        {
+          "family": "F16-stored dense projections",
+          "ms": 21.082908,
+          "share_percent": 1.3963174309270583
+        },
+        {
+          "family": "normalization",
+          "ms": 5.180468,
+          "share_percent": 0.34310151942795725
+        },
+        {
+          "family": "Q8 activation quantization",
+          "ms": 5.082591,
+          "share_percent": 0.3366191422726404
+        },
+        {
+          "family": "Q8 vocabulary projection",
+          "ms": 3.044203,
+          "share_percent": 0.20161704980074113
+        },
+        {
+          "family": "expert router",
+          "ms": 3.013244,
+          "share_percent": 0.1995666404670728
+        },
+        {
+          "family": "activation and casts",
+          "ms": 1.322607,
+          "share_percent": 0.08759603790739606
+        },
+        {
+          "family": "expert combine and counts",
+          "ms": 0.804499,
+          "share_percent": 0.05328183269895156
+        },
+        {
+          "family": "runtime buffer operations",
+          "ms": 0.594708,
+          "share_percent": 0.03938741025250259
+        },
+        {
+          "family": "embedding",
+          "ms": 0.583306,
+          "share_percent": 0.03863225772100977
+        },
+        {
+          "family": "Attention row storage and RoPE",
+          "ms": 0.228275,
+          "share_percent": 0.015118614640109145
+        },
+        {
+          "family": "Attention key/value pooling",
+          "ms": 0.087759,
+          "share_percent": 0.005812263726651357
+        }
+      ]
+    },
+    {
+      "frontier": 262144,
+      "families": [
+        {
+          "family": "routed experts and preparation",
+          "ms": 388.133623,
+          "share_percent": 23.209074239122902
+        },
+        {
+          "family": "HC projection and mixing",
+          "ms": 311.691542,
+          "share_percent": 18.63809706067308
+        },
+        {
+          "family": "Attention WMMA",
+          "ms": 230.359668,
+          "share_percent": 13.774726845325905
+        },
+        {
+          "family": "Indexer score and mark",
+          "ms": 220.921059,
+          "share_percent": 13.210330039654025
+        },
+        {
+          "family": "Q8-stored SSM input projection/convolution",
+          "ms": 164.711469,
+          "share_percent": 9.849187201326256
+        },
+        {
+          "family": "GDN PLE recurrent state",
+          "ms": 124.579722,
+          "share_percent": 7.449444843863199
+        },
+        {
+          "family": "Q8-stored generic dense projections",
+          "ms": 89.774153,
+          "share_percent": 5.36818986622908
+        },
+        {
+          "family": "Q8-stored attention projections",
+          "ms": 50.939122,
+          "share_percent": 3.045986727549596
+        },
+        {
+          "family": "Q8 dense projection",
+          "ms": 49.278851,
+          "share_percent": 2.9467081528200296
+        },
+        {
+          "family": "F16-stored dense projections",
+          "ms": 21.92793,
+          "share_percent": 1.3112158419738098
+        },
+        {
+          "family": "normalization",
+          "ms": 5.119071,
+          "share_percent": 0.3061030836649292
+        },
+        {
+          "family": "Q8 activation quantization",
+          "ms": 5.070534,
+          "share_percent": 0.3032007356858048
+        },
+        {
+          "family": "expert router",
+          "ms": 3.151683,
+          "share_percent": 0.1884599539710106
+        },
+        {
+          "family": "Q8 vocabulary projection",
+          "ms": 3.057244,
+          "share_percent": 0.1828128220757444
+        },
+        {
+          "family": "activation and casts",
+          "ms": 1.290885,
+          "share_percent": 0.07719054476032901
+        },
+        {
+          "family": "expert combine and counts",
+          "ms": 0.811902,
+          "share_percent": 0.048548985906568476
+        },
+        {
+          "family": "runtime buffer operations",
+          "ms": 0.599341,
+          "share_percent": 0.03583855904065843
+        },
+        {
+          "family": "embedding",
+          "ms": 0.576785,
+          "share_percent": 0.03448978674288288
+        },
+        {
+          "family": "Attention row storage and RoPE",
+          "ms": 0.246991,
+          "share_percent": 0.01476922409114555
+        },
+        {
+          "family": "Attention key/value pooling",
+          "ms": 0.094077,
+          "share_percent": 0.005625485523046183
+        }
+      ]
+    }
+  ],
+  "target": {
+    "symbol": "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)",
+    "calls": 5888,
+    "ms": 9297.521493,
+    "complete_prefill_share_percent": 4.852660929792478,
+    "mean_us": 1579.0627535665762,
+    "selected_normal": "R509",
+    "family": "P05 HC projection and mixing",
+    "input_storage": "existing F16 routed expert activations;F32 weights/shared/residual",
+    "new_weight_requantization": false,
+    "new_precision_narrowing": false
+  },
+  "axis": "Within-CTA producer value ownership only;one ordered expert FMA chain per output.",
+  "native_wave_values": [
+    512,
+    512,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256
+  ],
+  "candidate_wave_values": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320
+  ],
+  "native_longest_wave_values": 512,
+  "candidate_longest_wave_values": 320,
+  "per_row_values": 2560,
+  "expert_rows": 10,
+  "expert_F16_input_bytes_per_2048row_call": 104857600,
+  "residual_F32_input_and_output_bytes_each": 83886080,
+  "shared_F32_input_bytes": 20971520,
+  "normalized_half_output_bytes": 41943040,
+  "logical_tensor_read_write_footprints_unchanged": true,
+  "physical_transactions_measured": false,
+  "per_value_expert_shared_order_unchanged": true,
+  "later_normalization_injection_body_unchanged": true,
+  "data_owner_checks": 2560,
+  "all_required_values_exactly_one_owner": true,
+  "expected_speedup": null,
+  "achieved_bandwidth": null,
+  "measured_bandwidth_ceiling": null,
+  "complete_GPU_arrays_graphs_images_and_balanced_timing_required": true,
+  "source_records": {
+    "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/verification.json": "f75640693f2380782a09b59df24172be7648b422903392f16b7d780f0a5b72c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/independent-exact-CPU-replay.json": "b6e094c0603e3ced4efae84918711176105e37fd78d2551b2858c1861de9dea7",
+    "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/lie-q2-panel-short-model256k-20261029-r559/independent-review.json": "49b24a4202b982177e922672266064f54ac397f9cb9806a7b97ab567dd634ff3",
+    "docs/development/validation/qwen-q2-panel-short-profile-attribution-2026-10-29.json": "634cf1c0ae722cda85a7944aae00b2a0b3577f24322a46cc7f63db89c74d50ac",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/hc-moe-balanced-map.h": "cce3b094a86b5dca16551695bfd4e18c58431a78fa5e367d74f4483d8dcf442e",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da"
+  },
+  "normal_default_changed": false,
+  "future_grant": false
+}

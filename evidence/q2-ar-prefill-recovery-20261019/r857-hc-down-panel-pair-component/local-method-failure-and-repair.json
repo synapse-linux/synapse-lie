@@ -1,0 +1,14 @@
+{
+  "actual_exit_code": 1,
+  "remote_contact": false,
+  "GPU_used": false,
+  "first_sources_preserved": true,
+  "diagnosis": "Donor-specific build lookup and case literals survived the initial template; no window frozen or admitted.",
+  "repairs": [
+    "Bind actual R856 saved artifact review",
+    "Use paired-feature in the actual child and array wrapper",
+    "Declare metadata preflight as expected until it executes remotely",
+    "Repair stale donor full-array collection wrapper names"
+  ],
+  "numeric_fixture_and_oracles_changed": false
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "static_audit_sha256": "a5dec0f70844f08757a29ade6279b50e27105464ec0a8b67ba6773f5e8e1e785",
+  "validation_sha256": "a5dec0f70844f08757a29ade6279b50e27105464ec0a8b67ba6773f5e8e1e785",
+  "report_sha256": "6d2b164e40ef913b54397c80d5398151cfbc7f7bd3d54558c529e22957005008",
+  "actual_GPU_launch": false,
+  "model_rate_claim": false,
+  "normal_and_latest_GPU_records_unchanged": true
+}

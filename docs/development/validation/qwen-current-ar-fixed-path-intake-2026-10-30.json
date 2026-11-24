@@ -1,0 +1,524 @@
+{
+  "schema": "lie.qwen.current-ar-fixed-path-intake.v1",
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "source_plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+  "source_binary_sha256": "d3e3c5bbb473c9fba9eda654328aa240d620e94de63ad668606522d446e0eff3",
+  "source_strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+  "traces": [
+    {
+      "case": "profile-control-8192",
+      "trace": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/lie-output-q8-address-model8k-20261030-r600/0-profile-control-8192-profile/cachyos-x8664/166816_kernel_trace.csv",
+      "trace_sha256": "0181baac375f6b53c93321aceb10138a4127c99d8f13af231367a116dd4404b5",
+      "executed_decode_steps": 1,
+      "divisor_proof": "One n1 Embed;48router calls/48catalog layers,36GDN calls/36linear layers"
+    },
+    {
+      "case": "profile-candidate-8192",
+      "trace": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/lie-output-q8-address-model8k-20261030-r600/1-profile-candidate-8192-profile/cachyos-x8664/166875_kernel_trace.csv",
+      "trace_sha256": "a7bc9023d69fc70cae1e7932183ed103e7596dc8b0efd8763ad7365ab0f809a4",
+      "executed_decode_steps": 1,
+      "divisor_proof": "One n1 Embed;48router calls/48catalog layers,36GDN calls/36linear layers"
+    }
+  ],
+  "phase_ledgers": [
+    {
+      "case": "profile-control-8192",
+      "phase": {
+        "calls": 1473,
+        "kernel_ns": 34256882,
+        "union_ns": 34256882,
+        "span_ns": 43001724,
+        "gap_ns": 8744842,
+        "overlap_ns": 0,
+        "mean_ns": 23256.53903598099,
+        "p95_ns": 76118
+      },
+      "families": [
+        {
+          "family": "Q8 and small dense projection",
+          "calls": 303,
+          "kernel_ns": 18922555,
+          "union_ns": 18922555,
+          "span_ns": 42903606,
+          "gap_ns": 23981051,
+          "overlap_ns": 0,
+          "mean_ns": 62450.67656765677,
+          "p95_ns": 191956
+        },
+        {
+          "family": "HC projection and mixing",
+          "calls": 290,
+          "kernel_ns": 7042425,
+          "union_ns": 7042425,
+          "span_ns": 40116078,
+          "gap_ns": 33073653,
+          "overlap_ns": 0,
+          "mean_ns": 24284.224137931036,
+          "p95_ns": 33479
+        },
+        {
+          "family": "routed experts and preparation",
+          "calls": 96,
+          "kernel_ns": 4801991,
+          "union_ns": 4801991,
+          "span_ns": 33927026,
+          "gap_ns": 29125035,
+          "overlap_ns": 0,
+          "mean_ns": 50020.739583333336,
+          "p95_ns": 54838
+        },
+        {
+          "family": "GDN and PLE recurrent state",
+          "calls": 149,
+          "kernel_ns": 1207246,
+          "union_ns": 1207246,
+          "span_ns": 38623426,
+          "gap_ns": 37416180,
+          "overlap_ns": 0,
+          "mean_ns": 8102.322147651007,
+          "p95_ns": 25520
+        },
+        {
+          "family": "attention and indexer",
+          "calls": 96,
+          "kernel_ns": 1184644,
+          "union_ns": 1184644,
+          "span_ns": 31251155,
+          "gap_ns": 30066511,
+          "overlap_ns": 0,
+          "mean_ns": 12340.041666666666,
+          "p95_ns": 75958
+        },
+        {
+          "family": "Q8 activation quantization",
+          "calls": 314,
+          "kernel_ns": 445515,
+          "union_ns": 445515,
+          "span_ns": 40045889,
+          "gap_ns": 39600374,
+          "overlap_ns": 0,
+          "mean_ns": 1418.8375796178343,
+          "p95_ns": 1800
+        },
+        {
+          "family": "expert router",
+          "calls": 48,
+          "kernel_ns": 285834,
+          "union_ns": 285834,
+          "span_ns": 39344638,
+          "gap_ns": 39058804,
+          "overlap_ns": 0,
+          "mean_ns": 5954.875,
+          "p95_ns": 6400
+        },
+        {
+          "family": "expert counts and combine",
+          "calls": 48,
+          "kernel_ns": 158918,
+          "union_ns": 158918,
+          "span_ns": 33621183,
+          "gap_ns": 33462265,
+          "overlap_ns": 0,
+          "mean_ns": 3310.7916666666665,
+          "p95_ns": 3720
+        },
+        {
+          "family": "activation and casts",
+          "calls": 109,
+          "kernel_ns": 124236,
+          "union_ns": 124236,
+          "span_ns": 40047520,
+          "gap_ns": 39923284,
+          "overlap_ns": 0,
+          "mean_ns": 1139.7798165137615,
+          "p95_ns": 1640
+        },
+        {
+          "family": "normalization",
+          "calls": 18,
+          "kernel_ns": 68478,
+          "union_ns": 68478,
+          "span_ns": 40056670,
+          "gap_ns": 39988192,
+          "overlap_ns": 0,
+          "mean_ns": 3804.3333333333335,
+          "p95_ns": 8399
+        },
+        {
+          "family": "runtime buffer operations",
+          "calls": 1,
+          "kernel_ns": 7640,
+          "union_ns": 7640,
+          "span_ns": 7640,
+          "gap_ns": 0,
+          "overlap_ns": 0,
+          "mean_ns": 7640.0,
+          "p95_ns": 7640
+        },
+        {
+          "family": "embedding",
+          "calls": 1,
+          "kernel_ns": 7400,
+          "union_ns": 7400,
+          "span_ns": 7400,
+          "gap_ns": 0,
+          "overlap_ns": 0,
+          "mean_ns": 7400.0,
+          "p95_ns": 7400
+        }
+      ],
+      "priced_kernel_ns": 29869395,
+      "priced_kernel_share_percent": 87.19239246584088,
+      "unpriced_kernel_ns": 4387487,
+      "executed_decode_steps": 1,
+      "divisor_proof": "One n1 Embed;48router calls/48catalog layers,36GDN calls/36linear layers"
+    },
+    {
+      "case": "profile-candidate-8192",
+      "phase": {
+        "calls": 1473,
+        "kernel_ns": 34078602,
+        "union_ns": 34078602,
+        "span_ns": 43199330,
+        "gap_ns": 9120728,
+        "overlap_ns": 0,
+        "mean_ns": 23135.50712830957,
+        "p95_ns": 76158
+      },
+      "families": [
+        {
+          "family": "Q8 and small dense projection",
+          "calls": 303,
+          "kernel_ns": 18915313,
+          "union_ns": 18915313,
+          "span_ns": 43100173,
+          "gap_ns": 24184860,
+          "overlap_ns": 0,
+          "mean_ns": 62426.77557755775,
+          "p95_ns": 192275
+        },
+        {
+          "family": "HC projection and mixing",
+          "calls": 290,
+          "kernel_ns": 7018419,
+          "union_ns": 7018419,
+          "span_ns": 40309104,
+          "gap_ns": 33290685,
+          "overlap_ns": 0,
+          "mean_ns": 24201.44482758621,
+          "p95_ns": 33359
+        },
+        {
+          "family": "routed experts and preparation",
+          "calls": 96,
+          "kernel_ns": 4673991,
+          "union_ns": 4673991,
+          "span_ns": 33719611,
+          "gap_ns": 29045620,
+          "overlap_ns": 0,
+          "mean_ns": 48687.40625,
+          "p95_ns": 54119
+        },
+        {
+          "family": "GDN and PLE recurrent state",
+          "calls": 149,
+          "kernel_ns": 1207649,
+          "union_ns": 1207649,
+          "span_ns": 38814600,
+          "gap_ns": 37606951,
+          "overlap_ns": 0,
+          "mean_ns": 8105.026845637584,
+          "p95_ns": 25479
+        },
+        {
+          "family": "attention and indexer",
+          "calls": 96,
+          "kernel_ns": 1184327,
+          "union_ns": 1184327,
+          "span_ns": 31262764,
+          "gap_ns": 30078437,
+          "overlap_ns": 0,
+          "mean_ns": 12336.739583333334,
+          "p95_ns": 76278
+        },
+        {
+          "family": "Q8 activation quantization",
+          "calls": 314,
+          "kernel_ns": 439872,
+          "union_ns": 439872,
+          "span_ns": 40237305,
+          "gap_ns": 39797433,
+          "overlap_ns": 0,
+          "mean_ns": 1400.8662420382166,
+          "p95_ns": 1840
+        },
+        {
+          "family": "expert router",
+          "calls": 48,
+          "kernel_ns": 283078,
+          "union_ns": 283078,
+          "span_ns": 39534333,
+          "gap_ns": 39251255,
+          "overlap_ns": 0,
+          "mean_ns": 5897.458333333333,
+          "p95_ns": 6240
+        },
+        {
+          "family": "expert counts and combine",
+          "calls": 48,
+          "kernel_ns": 139157,
+          "union_ns": 139157,
+          "span_ns": 33556315,
+          "gap_ns": 33417158,
+          "overlap_ns": 0,
+          "mean_ns": 2899.1041666666665,
+          "p95_ns": 3280
+        },
+        {
+          "family": "activation and casts",
+          "calls": 109,
+          "kernel_ns": 134078,
+          "union_ns": 134078,
+          "span_ns": 40241395,
+          "gap_ns": 40107317,
+          "overlap_ns": 0,
+          "mean_ns": 1230.073394495413,
+          "p95_ns": 1600
+        },
+        {
+          "family": "normalization",
+          "calls": 18,
+          "kernel_ns": 72438,
+          "union_ns": 72438,
+          "span_ns": 40250205,
+          "gap_ns": 40177767,
+          "overlap_ns": 0,
+          "mean_ns": 4024.3333333333335,
+          "p95_ns": 10400
+        },
+        {
+          "family": "embedding",
+          "calls": 1,
+          "kernel_ns": 7360,
+          "union_ns": 7360,
+          "span_ns": 7360,
+          "gap_ns": 0,
+          "overlap_ns": 0,
+          "mean_ns": 7360.0,
+          "p95_ns": 7360
+        },
+        {
+          "family": "runtime buffer operations",
+          "calls": 1,
+          "kernel_ns": 2920,
+          "union_ns": 2920,
+          "span_ns": 2920,
+          "gap_ns": 0,
+          "overlap_ns": 0,
+          "mean_ns": 2920.0,
+          "p95_ns": 2920
+        }
+      ],
+      "priced_kernel_ns": 29733139,
+      "priced_kernel_share_percent": 87.2487052139052,
+      "unpriced_kernel_ns": 4345463,
+      "executed_decode_steps": 1,
+      "divisor_proof": "One n1 Embed;48router calls/48catalog layers,36GDN calls/36linear layers"
+    }
+  ],
+  "families": [
+    {
+      "family": "Q8 and small dense projection",
+      "control_ms": 18.922555,
+      "second_ms": 18.915313,
+      "control_share_percent": 55.23723671056811
+    },
+    {
+      "family": "HC projection and mixing",
+      "control_ms": 7.042425,
+      "second_ms": 7.018419,
+      "control_share_percent": 20.557694071515325
+    },
+    {
+      "family": "routed experts and preparation",
+      "control_ms": 4.801991,
+      "second_ms": 4.673991,
+      "control_share_percent": 14.017595063088345
+    },
+    {
+      "family": "GDN and PLE recurrent state",
+      "control_ms": 1.207246,
+      "second_ms": 1.207649,
+      "control_share_percent": 3.5240977272829443
+    },
+    {
+      "family": "attention and indexer",
+      "control_ms": 1.184644,
+      "second_ms": 1.184327,
+      "control_share_percent": 3.4581197436474223
+    },
+    {
+      "family": "Q8 activation quantization",
+      "control_ms": 0.445515,
+      "second_ms": 0.439872,
+      "control_share_percent": 1.3005124050694399
+    },
+    {
+      "family": "expert router",
+      "control_ms": 0.285834,
+      "second_ms": 0.283078,
+      "control_share_percent": 0.8343841684132257
+    },
+    {
+      "family": "expert counts and combine",
+      "control_ms": 0.158918,
+      "second_ms": 0.139157,
+      "control_share_percent": 0.46390094696884554
+    },
+    {
+      "family": "activation and casts",
+      "control_ms": 0.124236,
+      "second_ms": 0.134078,
+      "control_share_percent": 0.3626599758845537
+    },
+    {
+      "family": "normalization",
+      "control_ms": 0.068478,
+      "second_ms": 0.072438,
+      "control_share_percent": 0.199895600539477
+    },
+    {
+      "family": "runtime buffer operations",
+      "control_ms": 0.00764,
+      "second_ms": 0.00292,
+      "control_share_percent": 0.02230208808846059
+    },
+    {
+      "family": "embedding",
+      "control_ms": 0.0074,
+      "second_ms": 0.00736,
+      "control_share_percent": 0.021601498933849262
+    }
+  ],
+  "observed_symbols": 36,
+  "static_owned_symbols_bound": 35,
+  "external_runtime_symbols": 1,
+  "complete_executable_images_verified": 36,
+  "full_top_ELF_functions_audited": 8,
+  "priced_operators": 14,
+  "priced_original_Q8_descriptors": 327,
+  "logical_priced_weight_bytes": 5953126400,
+  "logical_bytes_scope": "Source-request inventory only; excludes remaining work/KV and does not measure DRAM traffic",
+  "bandwidth_bound_verdict": null,
+  "actual_hardware_ceiling": null,
+  "existing_IQ2_arithmetic_signs_selected": true,
+  "existing_Q8_planar_vocabulary_selected": true,
+  "source_F32_prepared_F16_precision_debt_open": true,
+  "new_precision_narrowing": false,
+  "Q8_negative_instances_retained": [
+    {
+      "experiment": "R366",
+      "receipt": "docs/development/validation/qwen-q8-input-planar-component-2026-10-25.json",
+      "sha256": "76f785dabfa951ebfebb135de4a3dc1ccbeef604e44529eaee92157af178f012",
+      "decision": "private-unselected; retain M16384 signal and all slower/order-dependent evidence",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    },
+    {
+      "experiment": "R377",
+      "receipt": "docs/development/validation/qwen-q8-k-row-pairs-component-2026-10-25.json",
+      "sha256": "04411b9ceb75318ebefcd12cf96f269b1326b8ac98995172854ef03269baaf53",
+      "decision": "Both supported shapes regress in all12 measured pairs and both order strata. Retain source and every sample as negative evidence; no shared model caller/default or model benchmark is admitted.",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    },
+    {
+      "experiment": "R386",
+      "receipt": "docs/development/validation/qwen-q8-k-parallel-pairs-component-2026-10-25.json",
+      "sha256": "9530c936fffb0c5f0c1fc6e97d02c09b5eadecf92f5e57a1a3e9a43b359badc9",
+      "decision": "Both supported shapes regress in all12measured pairs and both order strata. Keep the current native one-row/two-wave entry. This parallel-output instance stays private; no model test or unchanged retry.",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    },
+    {
+      "experiment": "R438",
+      "receipt": "docs/development/validation/qwen-q8-compact-scales-component-2026-10-27.json",
+      "sha256": "7557016129734b80ff6519164c2193c3294b53e6f837bc2f2b1f15eebec2477e",
+      "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    },
+    {
+      "experiment": "R440",
+      "receipt": "docs/development/validation/qwen-q8-scale-publication-component-2026-10-27.json",
+      "sha256": "73ce7ff990133aa8aec340bb6e70b315713d43a668a351012db37c1f258ff6f7",
+      "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    },
+    {
+      "experiment": "R485",
+      "receipt": "docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json",
+      "sha256": "10268813bc149d43250f063fb538e32be58526f8ab397eda76342e58dc3ce463",
+      "decision": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry.",
+      "replayed_now": false,
+      "unchanged_retry_admitted": false
+    }
+  ],
+  "next_priority": {
+    "operator": "Q8 K-cooperative dense input, C1 AR",
+    "reason": "Largest reached exact decode kernel and fixed-path Q8 family; review existing specializations and prior qualified decisions before another variant",
+    "new_variant_admitted": false
+  },
+  "secondary_hypothesis": {
+    "operator": "Q2_K routed down, C1 AR only",
+    "source": "src/models/qwen_moe_vector.c fixed_q2_down branch",
+    "kernel": "kernels/hip/qwen_flash/moe_vector.hpp::Q2DownRowsKernel<10,4,false>",
+    "axis": "Expert-slot cohort:two groups of5waves instead of8; same existing per-wave numerical body",
+    "cohorts": {
+      "8": {
+        "groups": 2,
+        "allocated_waves": 16,
+        "active_waves": 10,
+        "idle_waves": 6
+      },
+      "5": {
+        "groups": 2,
+        "allocated_waves": 10,
+        "active_waves": 10,
+        "idle_waves": 0
+      }
+    },
+    "active_weight_bytes_changed": false,
+    "numerical_order_change_intended": false,
+    "measured_gain": null,
+    "admitted": false,
+    "performance_hypothesis_only": true,
+    "required": "Separate checked C17 plan, exact existing kernel/ABI/row+expert mapping, full output/FP64/tail/invalid expert/graph checks and complete latency before shared-model gate;no new GPU scope whileR601active"
+  },
+  "initial_reader_failure_retained": true,
+  "static_source_path_failure_retained": true,
+  "corrected_analysis_exit": 0,
+  "corrected_static_audit_exit": 0,
+  "CPU_limit_C": 98,
+  "CPU_peak_C": 86.375,
+  "normal_default_changed": false,
+  "selected": "R584",
+  "MTP_optimization_paused": true,
+  "R601_GPU_window_changed": false,
+  "goal_complete": false,
+  "future_grant": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r602-current-ar-fixed-path-intake",
+  "detailed_analysis_sha256": "3d1cf4f67b7e568b53dc6ac2d5bfc54ecde9c6012fa0fdc4f36355ce7b483fff",
+  "static_audit_sha256": "60734c770e587fb86c5e41224d58cbfec252fd55879248f2171fb136b290faf6",
+  "source_files_sha256": {
+    "analyze.py": "bcffba37a520fbaabde51a10ff96b1e5d8667e7df466f9bfd35dbff67dff4442",
+    "diagnose-bindings.py": "5a92c8920d28846cd79a5965237aa44c346a7a35de9c2bf47d27ed2b582b8c6a",
+    "attempt1-analyze.py": "7602d02d6672486b7ae50a53f9beb371709a753390c2279fd593264d2b9b77db",
+    "audit-static.py": "e2f38e3070c258e71f38f1f314736c218f0cba55770c43d7c09715a08b461954",
+    "attempt1-audit-static.py": "4f576aa29f8f135928241f915c4b65c7e3231806a4224aab9b6056c9d892a4a6",
+    "publish.py": "02e4168fa981b2f372833d3ada5cdb5076a19c475ae8b1d64a46100013336e8a"
+  }
+}

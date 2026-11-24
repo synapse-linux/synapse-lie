@@ -1,0 +1,344 @@
+{
+  "task": "build-cython-ext",
+  "scope": "halo-q2-mini-cython-loop-action-20261121-r1335",
+  "source_task_scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "plan_sha256": "bf2eaf220820d207f74d6479d35f81184c6ab7df849385feb9ca683d0f2ce993",
+  "closure": {
+    "strong_sha256": "cf7341d13fcd8714995b811927202b10bc6790f9ec1bcc8c287fdc3415b2b262",
+    "release_sha256": "50f4b1b742ed6cf30e9d6065239c21909dc27d716eb1bd5387b317c27be03886",
+    "released_at": "2026-11-21T16:01:43.510541+00:00",
+    "hashes": 72,
+    "review_sha256": "4539f750737db5843a48f3c2732ed1e6f4bd68e4c8a2aa751c280f8ec6bf1bd0",
+    "empty_external_scans": 2
+  },
+  "original_task_receipt_sha256": "731c78acc208e7fb074995f42f3657d1f282edc70f914ecc375eac5fd5a707a7",
+  "trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57",
+  "original_alert": {
+    "detected": 28838,
+    "job": 11,
+    "period": 130,
+    "reasoning": true,
+    "start": 28318,
+    "task": "build-cython-ext"
+  },
+  "common_prefix_sha256": "fca96bd32daf0551f5ff34a18d55f42158233a6984fd3f37ec1af2cbc7d760fb",
+  "prefilled_tokens": 44030,
+  "forced_reasoning_ids": 520,
+  "maximum_generated_per_arm": 2048,
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "reference_before": [
+    {
+      "literal_re_sub_patterns": 12,
+      "uncompilable": 2,
+      "dynamic_patterns_skipped": 0
+    }
+  ],
+  "reference_recovery": [
+    {
+      "literal_re_sub_patterns": 4,
+      "uncompilable": 0,
+      "dynamic_patterns_skipped": 0
+    }
+  ],
+  "cases": [
+    {
+      "action": "report",
+      "seed": 42,
+      "dry_last_n": 64,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 139,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 1870,
+        "period": 195
+      },
+      "output_sha256": "fa2c84883077a0b4570fcc8961370b8ba2dd9366f540dd2caad7d6380163c5e1",
+      "post_intervention_frontier_sha256": "b002c95b0064af6fdef4186e35fc3b1f806b8c44a9e0341c614834af55260901"
+    },
+    {
+      "action": "wide",
+      "seed": 42,
+      "dry_last_n": 256,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 6,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "98c690d07883db4807a020269c49c77f89f9f019ed7a8f6017dc628822d89437",
+      "post_intervention_frontier_sha256": "b002c95b0064af6fdef4186e35fc3b1f806b8c44a9e0341c614834af55260901"
+    },
+    {
+      "action": "close",
+      "seed": 42,
+      "dry_last_n": 64,
+      "forced_close_tokens": 3,
+      "newly_generated": 336,
+      "matches_original_first_n": 0,
+      "closed_reasoning": true,
+      "visible_bytes": 996,
+      "natural_stop": true,
+      "accepted_by_harbor": true,
+      "harbor_warning": true,
+      "warning_categories": [
+        "missing_command_newline"
+      ],
+      "terminal_commands": 4,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 2,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "e31d735173b27cae3ac7c7254716d556011169756d12bf93d7c1034ec9f30a0b",
+      "post_intervention_frontier_sha256": "2e1edf7d0372e90dbe846262bce5d54a5837b32c2ff871e10709e36405d3d36a"
+    },
+    {
+      "action": "close",
+      "seed": 19,
+      "dry_last_n": 64,
+      "forced_close_tokens": 3,
+      "newly_generated": 139,
+      "matches_original_first_n": 0,
+      "closed_reasoning": true,
+      "visible_bytes": 488,
+      "natural_stop": true,
+      "accepted_by_harbor": true,
+      "harbor_warning": true,
+      "warning_categories": [
+        "missing_command_newline"
+      ],
+      "terminal_commands": 2,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 1,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "0580ba5c2b74b461d2330948a674cbee080963e0acd9d59398049ce611db37de",
+      "post_intervention_frontier_sha256": "2e1edf7d0372e90dbe846262bce5d54a5837b32c2ff871e10709e36405d3d36a"
+    },
+    {
+      "action": "wide",
+      "seed": 19,
+      "dry_last_n": 256,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 6,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 0,
+        "period": 0
+      },
+      "output_sha256": "3ab16cf7aa0a58b096aec2dea20f527405e99904fddb54fce7dd1297c7eefa57",
+      "post_intervention_frontier_sha256": "b002c95b0064af6fdef4186e35fc3b1f806b8c44a9e0341c614834af55260901"
+    },
+    {
+      "action": "report",
+      "seed": 19,
+      "dry_last_n": 64,
+      "forced_close_tokens": 0,
+      "newly_generated": 2048,
+      "matches_original_first_n": 82,
+      "closed_reasoning": false,
+      "visible_bytes": 0,
+      "natural_stop": false,
+      "accepted_by_harbor": false,
+      "harbor_warning": false,
+      "warning_categories": [],
+      "terminal_commands": 0,
+      "task_complete": false,
+      "commands_without_trailing_newline_before_next": 0,
+      "exact_prior_command_list": false,
+      "exact_actual_recovery_command_list": false,
+      "references_original_fix_script": false,
+      "literal_patterns_in_returned_scripts": [],
+      "longest_exact_cycle": {
+        "total_tokens": 1203,
+        "period": 130
+      },
+      "output_sha256": "9926b92559c61060a2736b7ff6de128641b00b55333472dc1da77202ffd3e8a8",
+      "post_intervention_frontier_sha256": "b002c95b0064af6fdef4186e35fc3b1f806b8c44a9e0341c614834af55260901"
+    }
+  ],
+  "quality_measured": false,
+  "terminal_commands_executed": 0,
+  "limitations": "Four complete periods reconstructed at first detection. The original cache and random state were not restored. The 256-token state is reconstructed from the physical suffix. The alert offset is token-level and can precede the serving scheduler’s next committed MTP burst boundary.",
+  "historical_parser_review": {
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "cohorts": [
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+        "trajectories": 19,
+        "agent_turns": 546,
+        "counts": {
+          "accepted": 497,
+          "NO_JSON_OBJECT": 22,
+          "EMPTY_FINAL": 15,
+          "INVALID_JSON": 7,
+          "MISSING_FIELDS": 5
+        },
+        "schema_rejections": [
+          {
+            "task": "headless-terminal",
+            "turn": 12,
+            "category": "MISSING_FIELDS",
+            "missing": [
+              "commands"
+            ],
+            "commands_type": "absent",
+            "next_reply_accepted": false
+          },
+          {
+            "task": "headless-terminal",
+            "turn": 16,
+            "category": "MISSING_FIELDS",
+            "missing": [
+              "commands"
+            ],
+            "commands_type": "absent",
+            "next_reply_accepted": true
+          },
+          {
+            "task": "extract-elf",
+            "turn": 13,
+            "category": "MISSING_FIELDS",
+            "missing": [
+              "plan"
+            ],
+            "commands_type": "list",
+            "next_reply_accepted": true
+          },
+          {
+            "task": "overfull-hbox",
+            "turn": 5,
+            "category": "MISSING_FIELDS",
+            "missing": [
+              "commands"
+            ],
+            "commands_type": "absent",
+            "next_reply_accepted": true
+          },
+          {
+            "task": "mteb-retrieve",
+            "turn": 25,
+            "category": "MISSING_FIELDS",
+            "missing": [
+              "analysis",
+              "plan",
+              "commands"
+            ],
+            "commands_type": "absent",
+            "next_reply_accepted": true
+          }
+        ],
+        "immediate_schema_recoveries": 4
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+        "trajectories": 19,
+        "agent_turns": 401,
+        "counts": {
+          "accepted": 369,
+          "NO_JSON_OBJECT": 29,
+          "EMPTY_FINAL": 2,
+          "INVALID_JSON": 1
+        },
+        "schema_rejections": [],
+        "immediate_schema_recoveries": 0
+      },
+      {
+        "scope": "halo-q2-mini-cython-object-20261121-r1332",
+        "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+        "trajectories": 1,
+        "agent_turns": 30,
+        "counts": {
+          "accepted": 30
+        },
+        "schema_rejections": [],
+        "immediate_schema_recoveries": 0
+      },
+      {
+        "scope": "halo-q2-mini-cython-dry256-20261121-r1334",
+        "strong_sha256": "1fb2087a5926c8e4e4e3a0fc8b0847747e558a6c485245c57c96ca2ae0a673ad",
+        "trajectories": 1,
+        "agent_turns": 32,
+        "counts": {
+          "accepted": 31,
+          "COMMAND_SCHEMA": 1
+        },
+        "schema_rejections": [
+          {
+            "task": "build-cython-ext",
+            "turn": 18,
+            "category": "COMMAND_SCHEMA",
+            "missing": [],
+            "commands_type": "dict",
+            "next_reply_accepted": true
+          }
+        ],
+        "immediate_schema_recoveries": 1
+      }
+    ],
+    "analysis": "Original scored agent steps only. Scope counts are separate; these selected trials are not an estimate of general error probability.",
+    "new_model_calls": 0
+  },
+  "local_candidate_build": {
+    "server_sha256": "5a6f4b484c0f8fadcbd8d65ec352283a2c07dda5ab7e19382ae70775bd3ad48d",
+    "control_sha256": "4c342f3aee5867dc0819882707f5d861af9d6e69a01aa974072d77502365d171",
+    "retained_provider_archives": {
+      "liblie_gufo.a": "de42ad49efa507dcc306e2f89616d6a48755d33967f4f95ae66e7c55ce9b755d",
+      "libgufo_core.a": "7e7155b6738726a17c6b2a588bc66f16c071a30a14e550022488d2c725bbc93c"
+    },
+    "device_visibility": "masked"
+  }
+}

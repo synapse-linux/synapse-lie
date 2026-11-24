@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_only": true,
+  "normal_default_changed": false,
+  "build_result_path": "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build-result.json",
+  "build_result_sha256": "48f8e6423f3faa13215bd3ffb63903a05f922871b1691797ed8fda1dcc117a36",
+  "intake_sha256": "a5df1d6d9f7a3d17e0351c38e9db84bd3f58015d42dd3b71194e4b5394a6b793",
+  "report_path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md",
+  "report_sha256": "c62e180af935520698a8521089e94cd50b3c7f17aa65f8808f3c875794f71721",
+  "control_function_exact": true,
+  "source_requests_not_physical_traffic": true,
+  "GPU_numerics_pending": true,
+  "complete_operator_timing_pending": true,
+  "model_PP_TG_pending": true,
+  "goal_complete": false,
+  "future_grant": false
+}

@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"hc-down-operand-buffer","private_rows":2048,"parent_kernels":1,"candidate_kernels":1,"performance_assessed":false}

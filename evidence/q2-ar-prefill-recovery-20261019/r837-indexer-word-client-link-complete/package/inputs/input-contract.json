@@ -1,0 +1,14 @@
+{
+  "objects": {
+    "native": "1f312543c2ff2d54f4038ddbf950ca5c8d782f480e10a18e87fae1023b1d2985",
+    "scorer": "4fb057d83f9a03448bccd45522f848f05c49d44c848deec181b7aa670cafcb7c",
+    "candidate": "84c5b5d0a3846cbe910390e81837c12c02473bbc869418ebf18c56628d4e5458"
+  },
+  "numerical_objects_recompiled": false,
+  "sentinel_linked": false,
+  "original_object_paths": {
+    "native": "build/q2-indexer-query-reuse8-r514/method/native-indexer.hip.o",
+    "scorer": "build/q2-indexer-query-reuse8-r514/selected-indexer_float_carry.hip.o",
+    "candidate": "evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/lie-indexer-word-build-20261106-r830/workspace/build/candidate.o"
+  }
+}

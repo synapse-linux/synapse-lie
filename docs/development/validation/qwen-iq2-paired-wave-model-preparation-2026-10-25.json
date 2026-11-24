@@ -1,0 +1,73 @@
+{
+  "schema": "synapse-lie.qwen-iq2-paired-wave-model-preparation.v1",
+  "status": "preparation-complete_successor-model-comparison-closed-negative",
+  "base_commit": "81783ff02e55dc56ad212f2ef3076ca051f59372",
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r344-iq2-paired-wave-model",
+  "build_receipt_sha256": "0d9767e4fcf31f64a43c5523d9f13c77fe5525e44a3799e69e67299f24f96491",
+  "module_audit_sha256": "6ec2e9984a0f90a19ab3e29ea576c13e18fec92711584f54075cfb5f47b6d21c",
+  "CPU_receipt_sha256": "6ba34bea31b4df77ba94a66d476ce6efa1460696dfffaf27de9386e88d5d70ac",
+  "CPU_CTests": 9,
+  "sanitizer_CTests": 3,
+  "leak_detection_enabled": true,
+  "original_device_functions": 1239,
+  "all_original_whole_images_exact": true,
+  "qualified_R342_body_ABI_resources_exact": true,
+  "original_readonly_tables_exact": true,
+  "identical_bench_server_captured_numerical_images": true,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-paired-model-r344/synapse-lie-bench",
+      "sha256": "1d197ba8bffed135b598e2b481eeeb50ea76b8d5c153622b97d9274662fc7e4b"
+    },
+    "server": {
+      "path": "build/q2-iq2-paired-model-r344/synapse-lie-server",
+      "sha256": "599387533907ce57cc47ed9ad6dbfc8f77eaa54299b9c77303ce4dd5886bb9b1"
+    },
+    "captured": {
+      "path": "build/q2-iq2-paired-model-r344/synapse-lie-bench-captured",
+      "sha256": "22806123d80accc69be7080a7e017ba009c9682e5cea7831ac72f4d0d3baa633"
+    }
+  },
+  "hip_fatbin_sha256": "578b80ab3e3e42e712274e46d71a40a68cb294c83108ec87745c1c50e5efb67a",
+  "source_sha256": {
+    "include/lie/qwen_iq2_commit.h": "272ae8e2376425cc805dc5f930921634b2e8709baa97a8941a0da407df565ac8",
+    "src/models/qwen_iq2_commit.c": "f5cd0698502634402ed177a5836de59cd1ea91eaf99e7ceda472133a41c3681b",
+    "tests/test_qwen_iq2_paired_wave.c": "4dc2bead1826b67aa462a51cfc9e36ae336712cb3800ff9f1f40d751ccb44fcc",
+    "tests/test_qwen_iq2_commit.c": "26a38554d6a47be3bc3f5038a920fef0eb90939ef4e2eb86bcebd33a9fbd1fb7",
+    "tests/test_qwen_iq2_narrow_commit.c": "168caf6e392b4ad8d7a368410267b3fc52b7ec2a610bfb2b259566230ff9c443",
+    "tests/qwen_iq2_paired_wave_recipe.cmake": "10cb8b92f7816661991aafd8857f80d74d4698beeb92a9b077d2a23a684f289b",
+    "cmake/provider/Source.cmake": "49c3bf037f39a60185129735b9a9768a9929c655ee3020e64855c5c3976d52d1",
+    "cmake/gufo-runtime/CMakeLists.txt": "ffd09149515653be6402c998ace6606ddb10b04d865f5000a68240500b19c41c",
+    "cmake/qwen-matrix.cmake": "8ad743b3fd8e800c12c81b90679e7c567dc5b3d56cabb8d3a21dd1b29d558156",
+    "adapters/gufo-state/qwen-iq2-paired-wave-candidate-edits.json": "35e141c0d623d4b2c9b8f3aa48c3d5d30315090b7996950cab6c788895cd7c37",
+    "tools/qualification/iq2_paired_model/CMakeLists.txt": "7d7a0fd5ba217bb88f51f4e37819bc359c9b0a3c3a11adb86ae7528ba97259c1",
+    "tools/qualification/iq2-paired-wave-probe.h": "54f92bd265111e2c12cc950c14447914b5813be6dd2c261aa94e7c72bd8002c9",
+    "tools/qualification/iq2-paired-wave-probe.hip": "0c71567cf5feaf70bbc2041700a45c39f042adaf4598cd325374ade1077299be"
+  },
+  "normal_default_changed": false,
+  "model_launch_verified": false,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "method_preparation": {
+    "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r345-iq2-paired-wave-model8k",
+    "CPU_only": true,
+    "negative_controls": 63,
+    "full_stage_roundtrip": true,
+    "masked_executable_preflights": 2,
+    "three_arm_six_permutations": true,
+    "fresh_model_profile_jobs": 3,
+    "warm_walks": 3,
+    "measured_walks": 18,
+    "total_frontiers": 87,
+    "measured_frontiers": 72,
+    "warm_frontiers": 12,
+    "profile_frontiers": 3
+  },
+  "remaining": [
+    "No normal admission for this instance; retain narrower component positive and all model negatives",
+    "Broader P02 exact real mixed-map/producer-context diagnosis",
+    "P01/P05 and ordinary AR targets; current-build active RAM-cache qualification"
+  ],
+  "successor_record": "qwen-iq2-paired-wave-model8k-2026-10-25.json"
+}

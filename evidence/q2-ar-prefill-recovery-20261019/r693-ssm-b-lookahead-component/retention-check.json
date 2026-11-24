@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/qualifier-CTest.log",
+      "sha256": "6759689369ab93799a28f5fb38dad2822296c0402a819eb61c4efe2accc69ae2",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/qualifier-CTest.log.raw.json"
+    }
+  ],
+  "excluded_build_and_binary_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r692-ssm-b-lookahead-preparation/images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/expected-numerical.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/fixture-numerical",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/lie-ssm-b-lookahead-20261031-r693/numerical/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/metadata.tar.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r693-ssm-b-lookahead-component/qualifier-images/co00.hsaco"
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "raw_arrays_and_GPU_objects_not_staged": true,
+  "files": 142,
+  "new_GPU_work": false
+}

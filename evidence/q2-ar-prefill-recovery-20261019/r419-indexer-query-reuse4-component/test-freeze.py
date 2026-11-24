@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT
+"""CPU checks of fresh-state refusal, using the actual prepared scope."""
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+
+H = Path(__file__).resolve().parent
+
+
+def main():
+    assert all(os.environ.get(key) == '-1' for key in ('HIP_VISIBLE_DEVICES', 'ROCR_VISIBLE_DEVICES', 'CUDA_VISIBLE_DEVICES'))
+    spec = importlib.util.spec_from_file_location('reuse4_freezer', H / 'freeze-plan.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    plan = module.local_ready()
+    prior = dict(label=plan['predecessor_pending'])
+    verified = dict(strong_sha256='1' * 64, release_sha256='2' * 64)
+    live = dict(boot_id=plan['boot_id'], registry_sha256='3' * 64,
+        tail=dict(boot_id=plan['boot_id'], event='window_release', label=prior['label'],
+            strong_closure_sha256=verified['strong_sha256'], receipt_sha256=verified['release_sha256'],
+            receipt='/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/' + prior['label'] + '/release.json',
+            future_grant=False),
+        strong_sha256=verified['strong_sha256'], release_sha256=verified['release_sha256'], kfd=[],
+        model_stat=plan['model_assets']['qwen']['stat'],
+        memory_available_kib=plan['min_memory_available_kib'], disk_free_bytes=plan['min_disk_free_bytes'],
+        CPU_mC=[100000])
+    module.accept_live(plan, prior, verified, live)
+    rejected = []
+    defects = [('boot_id', 'changed'), ('kfd', ['123']), ('strong_sha256', '0' * 64),
+        ('release_sha256', '0' * 64), ('model_stat', {}), ('CPU_mC', []), ('CPU_mC', [100001]),
+        ('memory_available_kib', plan['min_memory_available_kib'] - 1),
+        ('disk_free_bytes', plan['min_disk_free_bytes'] - 1),
+        ('tail.boot_id', 'changed'), ('tail.event', 'window_admit'), ('tail.label', 'different'),
+        ('tail.strong_closure_sha256', '0' * 64), ('tail.receipt_sha256', '0' * 64),
+        ('tail.receipt', '/unrelated/release.json'), ('tail.future_grant', True)]
+    for field, value in defects:
+        wrong = copy.deepcopy(live)
+        target, key = (wrong['tail'], field.split('.')[1]) if field.startswith('tail.') else (wrong, field)
+        target[key] = value
+        try:
+            module.accept_live(plan, prior, verified, wrong)
+        except AssertionError:
+            rejected.append(field)
+        else:
+            raise AssertionError('Accepted wrong fresh state: ' + field)
+    assert not (H / 'window-plan.json').exists()
+    result = dict(passed=True, GPU_used=False, SSH_used=False, admission=False,
+        local_method_sources_verified=True, simulated_live_data=True,
+        invalid_fresh_states_rejected=rejected,
+        source_sha256={name: hashlib.sha256((H / name).read_bytes()).hexdigest()
+                       for name in ('freeze-plan.py', 'test-freeze.py')})
+    with (H / 'freeze-checks.json').open('x') as stream:
+        json.dump(result, stream, indent=2)
+        stream.write('\n')
+    print(json.dumps(dict(passed=True, invalid_fresh_states=len(rejected), GPU_used=False, SSH_used=False)))
+
+
+if __name__ == '__main__':
+    main()

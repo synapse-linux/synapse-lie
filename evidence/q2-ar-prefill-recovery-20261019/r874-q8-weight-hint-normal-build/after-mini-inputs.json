@@ -1,0 +1,50 @@
+{
+  "schema": "synapse-lie.one-normal-build-after-original-Mini.v1",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/after-mini.py": "527b76557b8c027764b15bb586e4e4e49557e647694f043ad02bd30fa846c01f",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/test-after-mini.py": "b2f4f2ef6487a1adf9addb535d2a5f419182f5f6c5060f532169476884ec8fe8",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/after-mini-checks.json": "100075c48c09a64ef9088f3d9a0933a2deb2602bb450399ab3888a839026aa44",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/freeze-build.py": "48f7378c636aca64dd3a7de32771976c3d81d481016a45829f09e264ce702207",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/test-freeze-wait.py": "bbfe557ca9be9c065272b44205de32281020fe3191f61a2c8d8eb47edf182d89",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/freeze-wait-checks.json": "504c233c3bb2331b55214157e5f770a4dd3a5323d3b0c756225c73a1ced1b514",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/predecessor.py": "8de1cd85abeafc9344e01f5f2e605edc8d3db6e52f386c2f4890eb7650b2e4c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/test-predecessor.py": "b256bcfa05ab7c4f00f8953ef8987a43683f0ad5c9dbe14ae66cfdfc414aba70",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/predecessor-checks.json": "2462d2be4e8eb23f9e02cea0a41b966a2767693337d2732dc1e2cb74cecd7839",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/build-controller.py": "0f6e524c9451cd2e41f711cf5a444cd1417ebce809d26d702ca02a511da06dc4",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/build-case.py": "ee84913f5d19da7578243c167c6741324f911928d0f359d9c6f403589cad952e",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/build-normal.py": "a2a2ef32025161b652a3d454418d7a279be00b2a577108cfa00afcdb68951564",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/build-review.py": "540c403eb9a30d5b8f4867d4a97a5b9a7ccbbeeba7cdb4133842fd7d41049f63",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/prepare.py": "137f5b58fc9d10f4de825d7d8b406155be6ed2f73d9423fe24d64f907f8d8c32",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/launch-build.py": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/drive-build.py": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/external-build-check.py": "c79f401c74eba0df3e7db7324f4c231f18ed3b99d93c6945cdc7ba71dd6a61ba",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/collect-build.py": "950ce16c1ca44fa395e8b0a879784662bc90fb2b95ef1ab2f0a90b10aeefe173",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/observe-live.py": "7868d0b46802104c0a06ef49151fcdd2ec407034746d988dfbe01ce5f6dadd82",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/test-build-method.py": "7f83bfc5e20490f7a4f38e292b44f9f31d3bac00aab6a7af2b6aa050e5d8e34d",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/test-normal-method.py": "77243471a43c38d658b1fe9385e15ce96c68e9c0b23826a209ddea2d3b50df50",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/normal-method-checks.json": "16a24c05ec657942ace7c9e9c10c9ae18bc8b7f808f6161da53fe25bdecd9d9e",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/masked-build-method-checks.json": "6eae09fe989a36d02dfdb23768cf1f8b114ca7d406fdac9b88c34aa3dcc726ce",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/workspace-export.json": "0e5f16c4fadf3963989f9869f422ef4f220016e647064ace43fa37b06baca58c",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/validation-fixture.json": "e09e5981d1bb5c5022f2f4bcb7f67836a8dca20264961d1438e130ccdb699ab0",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/provider-identity.cmake": "1d27b51aba7dfc3cd898c9dad7f7f4da9161ed96886b16dcdb33c07b8a182e39",
+    "tools/thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r871/window-plan.json": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r871/completion-monitor.py": "f6bf08933700852810ce2250f5d2ad5f8e1d9ae602f1b7a8c65d79136dabf2c1",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r871/completion-driver-launch.json": "81d42caf67bf0381a802b41ab1d2affbd804d2605fca93b606e3c0ece209e791",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r871/collect.py": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r871/make-summary.py": "045ab0790d6ccb17d54d7fd4ac18fb4a48f6080d52cd86c378793d9c6a90de0b"
+  },
+  "package_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/package/workspace.tar.gz": "34247e3c738bee47016709642f8dbdb44eb5fab002940389b00538020a17750f",
+    "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build/package/workspace-inputs.json": "c239bb23e44d1fdbafc1e57d4d285d2013256d9a0e5d6d0a2abc72020937abc1"
+  },
+  "original_Mini_plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "original_Mini_collector_identity": {
+    "pid": 314306,
+    "start_ticks": 29841016
+  },
+  "scope": "One GPU-masked build after verified Mini collection, actual collector retirement and fresh target gates; no model request or artifact promotion",
+  "future_grant": false
+}

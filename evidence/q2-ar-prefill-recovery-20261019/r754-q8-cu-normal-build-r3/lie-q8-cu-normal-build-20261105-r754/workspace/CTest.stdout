@@ -1,0 +1,64 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/build/contracts
+      Start  1: q8-cu-normal-actual-key
+ 1/24 Test  #1: q8-cu-normal-actual-key ..........   Passed    0.01 sec
+      Start  2: q8-cu-normal-unset-ready
+ 2/24 Test  #2: q8-cu-normal-unset-ready .........   Passed    0.01 sec
+      Start  3: q8-cu-normal-unset-failed
+ 3/24 Test  #3: q8-cu-normal-unset-failed ........   Passed    0.01 sec
+      Start  4: q8-cu-normal-0-ready
+ 4/24 Test  #4: q8-cu-normal-0-ready .............   Passed    0.01 sec
+      Start  5: q8-cu-normal-0-failed
+ 5/24 Test  #5: q8-cu-normal-0-failed ............   Passed    0.01 sec
+      Start  6: q8-cu-normal-1-ready
+ 6/24 Test  #6: q8-cu-normal-1-ready .............   Passed    0.01 sec
+      Start  7: q8-cu-normal-1-failed
+ 7/24 Test  #7: q8-cu-normal-1-failed ............   Passed    0.01 sec
+      Start  8: q8-cu-normal-invalid-ready
+ 8/24 Test  #8: q8-cu-normal-invalid-ready .......   Passed    0.00 sec
+      Start  9: q8-cu-normal-invalid-failed
+ 9/24 Test  #9: q8-cu-normal-invalid-failed ......   Passed    0.00 sec
+      Start 10: q8-cu-matrix-normal
+10/24 Test #10: q8-cu-matrix-normal ..............   Passed    0.00 sec
+      Start 11: q8-cu-sanitized-unset-ready
+11/24 Test #11: q8-cu-sanitized-unset-ready ......   Passed    0.01 sec
+      Start 12: q8-cu-sanitized-unset-failed
+12/24 Test #12: q8-cu-sanitized-unset-failed .....   Passed    0.01 sec
+      Start 13: q8-cu-sanitized-0-ready
+13/24 Test #13: q8-cu-sanitized-0-ready ..........   Passed    0.01 sec
+      Start 14: q8-cu-sanitized-0-failed
+14/24 Test #14: q8-cu-sanitized-0-failed .........   Passed    0.01 sec
+      Start 15: q8-cu-sanitized-1-ready
+15/24 Test #15: q8-cu-sanitized-1-ready ..........   Passed    0.01 sec
+      Start 16: q8-cu-sanitized-1-failed
+16/24 Test #16: q8-cu-sanitized-1-failed .........   Passed    0.01 sec
+      Start 17: q8-cu-sanitized-invalid-ready
+17/24 Test #17: q8-cu-sanitized-invalid-ready ....   Passed    0.01 sec
+      Start 18: q8-cu-sanitized-invalid-failed
+18/24 Test #18: q8-cu-sanitized-invalid-failed ...   Passed    0.01 sec
+      Start 19: q8-cu-matrix-sanitized
+19/24 Test #19: q8-cu-matrix-sanitized ...........   Passed    0.01 sec
+      Start 20: q8-cu-policy
+20/24 Test #20: q8-cu-policy .....................   Passed    0.02 sec
+      Start 21: q8-cu-caller-ON
+21/24 Test #21: q8-cu-caller-ON ..................   Passed   23.03 sec
+      Start 22: q8-cu-caller-OFF
+22/24 Test #22: q8-cu-caller-OFF .................***Failed   18.18 sec
+CMake Error at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/cmake/provider/Source.cmake:577 (message):
+  State replacement count mismatch in qwen-indexer-pair-candidate-edits.json:
+  src/models/qwen38_flash_next/kernels/rocm/executor.hpp: 0 != 1
+Call Stack (most recent call first):
+  /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/tests/qwen_q8_k_cooperative_recipe.cmake:17 (lie_variant_files)
+
+
+
+      Start 23: q8-cu-attention-policy
+23/24 Test #23: q8-cu-attention-policy ...........   Passed    0.02 sec
+      Start 24: q8-cu-attention-caller
+24/24 Test #24: q8-cu-attention-caller ...........   Passed   40.23 sec
+
+96% tests passed, 1 tests failed out of 24
+
+Total Test time (real) =  81.62 sec
+
+The following tests FAILED:
+	 22 - q8-cu-caller-OFF (Failed)

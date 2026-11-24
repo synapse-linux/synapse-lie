@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "failure": "The post-publication archive checker expected 30 bare-name members; the original archive has a run-directory prefix and 32 files including strong-closure.json and release.json.",
+  "correction": "Verify all 30 original inventoried files plus the two separately pinned closure receipts with their original paths and bytes. No qualification artifact, frozen plan, reviewer or GPU workload was changed or repeated."
+}

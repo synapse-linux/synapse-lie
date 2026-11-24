@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "actual_bounded_stage_decoder": true,
+  "files": 6982,
+  "archive_sha256": "386d5ee1c580589e052edf4463c89d678463fa270d0f23128fba57c90a11137f",
+  "manifest_sha256": "416b4e4608f827ef70c5c5cd51627e8a5b72a0debc6a5ee60d8b27d4385f0b2b",
+  "actual_host_symbol_binding_verified": true,
+  "complete_qualified_HIP_image_unchanged": true,
+  "exact_model_composition_verified": true,
+  "exact_private_header_and_default_exclusions_verified": true,
+  "remote_stage": false,
+  "HIP_compilation": false,
+  "GPU_used": false,
+  "future_grant": false
+}

@@ -1,0 +1,633 @@
+{
+  "passed": true,
+  "schema": "lie.row-phase-admission.decision-audit.v1",
+  "source_sha256": "84d838facc197fdca8f27060ecc623e107cbdc8cd3d9c3c4065933410ff34ed8",
+  "classification": "Descriptive saved-data audit, not a fitted policy or extra experiment.",
+  "comparison_has_explicit_observer_gap": true,
+  "cohorts": {
+    "2K..8K": {
+      "contexts": [
+        2048,
+        4096,
+        6144,
+        8192
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 723.0301993325606,
+          "candidate_tps": 741.92487883002,
+          "change_percent": 2.613262836725405,
+          "additional_candidate_core_ns": -577089400,
+          "pair_change_percent": [
+            5.093497165471117,
+            0.4111697780116552
+          ],
+          "both_pairs_positive": 1,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 27.415484212451364,
+          "candidate_tps": 25.585296194879675,
+          "change_percent": -6.675745733283344,
+          "additional_candidate_core_ns": 2671832907,
+          "pair_change_percent": [
+            0.5324675362909703,
+            -12.868395102238905
+          ],
+          "both_pairs_positive": 0,
+          "both_pairs_negative": 0
+        }
+      }
+    },
+    "10K..32K": {
+      "contexts": [
+        10240,
+        12288,
+        14336,
+        16384,
+        18432,
+        20480,
+        22528,
+        24576,
+        26624,
+        28672,
+        30720,
+        32768
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 737.5132243342532,
+          "candidate_tps": 782.431986388777,
+          "change_percent": 6.090570388764438,
+          "additional_candidate_core_ns": -3826066942,
+          "pair_change_percent": [
+            4.30380461666251,
+            7.826411527681043
+          ],
+          "both_pairs_positive": 12,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 27.486206654781306,
+          "candidate_tps": 27.48662724818669,
+          "change_percent": 0.0015301980759385714,
+          "additional_candidate_core_ns": -1710202,
+          "pair_change_percent": [
+            0.1691389748239347,
+            -0.16451748054403526
+          ],
+          "both_pairs_positive": 3,
+          "both_pairs_negative": 3
+        }
+      }
+    },
+    "34K..64K": {
+      "contexts": [
+        34816,
+        36864,
+        38912,
+        40960,
+        43008,
+        45056,
+        47104,
+        49152,
+        51200,
+        53248,
+        55296,
+        57344,
+        59392,
+        61440,
+        63488,
+        65536
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 811.2952188729179,
+          "candidate_tps": 856.0866759900047,
+          "change_percent": 5.520981274771075,
+          "additional_candidate_core_ns": -4226476582,
+          "pair_change_percent": [
+            3.819215557103428,
+            7.191686936570174
+          ],
+          "both_pairs_positive": 16,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 27.346454021132203,
+          "candidate_tps": 27.363337764924935,
+          "change_percent": 0.061740157534440065,
+          "additional_candidate_core_ns": -92418435,
+          "pair_change_percent": [
+            0.009357150592026464,
+            0.11407874574891341
+          ],
+          "both_pairs_positive": 6,
+          "both_pairs_negative": 7
+        }
+      }
+    },
+    "66K..128K": {
+      "contexts": [
+        67584,
+        69632,
+        71680,
+        73728,
+        75776,
+        77824,
+        79872,
+        81920,
+        83968,
+        86016,
+        88064,
+        90112,
+        92160,
+        94208,
+        96256,
+        98304,
+        100352,
+        102400,
+        104448,
+        106496,
+        108544,
+        110592,
+        112640,
+        114688,
+        116736,
+        118784,
+        120832,
+        122880,
+        124928,
+        126976,
+        129024,
+        131072
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 931.5001084561748,
+          "candidate_tps": 967.941460656035,
+          "change_percent": 3.912114649160525,
+          "additional_candidate_core_ns": -5297517589,
+          "pair_change_percent": [
+            3.353409157967957,
+            4.439718418009608
+          ],
+          "both_pairs_positive": 26,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 26.898283781763027,
+          "candidate_tps": 26.883823698081862,
+          "change_percent": -0.05375838770415031,
+          "additional_candidate_core_ns": 163811784,
+          "pair_change_percent": [
+            0.0011229088320741099,
+            -0.10857999965503407
+          ],
+          "both_pairs_positive": 1,
+          "both_pairs_negative": 16
+        }
+      }
+    },
+    "130K..256K": {
+      "contexts": [
+        133120,
+        135168,
+        137216,
+        139264,
+        141312,
+        143360,
+        145408,
+        147456,
+        149504,
+        151552,
+        153600,
+        155648,
+        157696,
+        159744,
+        161792,
+        163840,
+        165888,
+        167936,
+        169984,
+        172032,
+        174080,
+        176128,
+        178176,
+        180224,
+        182272,
+        184320,
+        186368,
+        188416,
+        190464,
+        192512,
+        194560,
+        196608,
+        198656,
+        200704,
+        202752,
+        204800,
+        206848,
+        208896,
+        210944,
+        212992,
+        215040,
+        217088,
+        219136,
+        221184,
+        223232,
+        225280,
+        227328,
+        229376,
+        231424,
+        233472,
+        235520,
+        237568,
+        239616,
+        241664,
+        243712,
+        245760,
+        247808,
+        249856,
+        251904,
+        253952,
+        256000,
+        258048,
+        260096,
+        262144
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 792.8894973134963,
+          "candidate_tps": 741.2074163526006,
+          "change_percent": -6.5181946710112015,
+          "additional_candidate_core_ns": 23053002252,
+          "pair_change_percent": [
+            0.9374073830769714,
+            -12.967850426675188
+          ],
+          "both_pairs_positive": 1,
+          "both_pairs_negative": 21
+        },
+        "AR": {
+          "control_tps": 25.96677979111991,
+          "candidate_tps": 25.937296348456258,
+          "change_percent": -0.11354293023941864,
+          "additional_candidate_core_ns": 717224858,
+          "pair_change_percent": [
+            -0.05620570436269956,
+            -0.1708755468853851
+          ],
+          "both_pairs_positive": 5,
+          "both_pairs_negative": 34
+        }
+      }
+    },
+    "10K..128K": {
+      "contexts": [
+        10240,
+        12288,
+        14336,
+        16384,
+        18432,
+        20480,
+        22528,
+        24576,
+        26624,
+        28672,
+        30720,
+        32768,
+        34816,
+        36864,
+        38912,
+        40960,
+        43008,
+        45056,
+        47104,
+        49152,
+        51200,
+        53248,
+        55296,
+        57344,
+        59392,
+        61440,
+        63488,
+        65536,
+        67584,
+        69632,
+        71680,
+        73728,
+        75776,
+        77824,
+        79872,
+        81920,
+        83968,
+        86016,
+        88064,
+        90112,
+        92160,
+        94208,
+        96256,
+        98304,
+        100352,
+        102400,
+        104448,
+        106496,
+        108544,
+        110592,
+        112640,
+        114688,
+        116736,
+        118784,
+        120832,
+        122880,
+        124928,
+        126976,
+        129024,
+        131072
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 852.9313815686542,
+          "candidate_tps": 894.3698103622264,
+          "change_percent": 4.858354339989401,
+          "additional_candidate_core_ns": -13350061113,
+          "pair_change_percent": [
+            3.7031021237692974,
+            5.968347432073462
+          ],
+          "both_pairs_positive": 54,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 27.132936009959593,
+          "candidate_tps": 27.129596546728763,
+          "change_percent": -0.012307784272247435,
+          "additional_candidate_core_ns": 69683147,
+          "pair_change_percent": [
+            0.03635739090501744,
+            -0.06084382215284512
+          ],
+          "both_pairs_positive": 10,
+          "both_pairs_negative": 26
+        }
+      }
+    },
+    "2K-and-4K-anomaly": {
+      "contexts": [
+        2048,
+        4096
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 735.5626258140835,
+          "candidate_tps": 766.9520226634892,
+          "change_percent": 4.267399640467806,
+          "additional_candidate_core_ns": -455811274,
+          "pair_change_percent": [
+            6.135444308335636,
+            2.596438510619259
+          ],
+          "both_pairs_positive": 1,
+          "both_pairs_negative": 0
+        },
+        "AR": {
+          "control_tps": 27.521081427615776,
+          "candidate_tps": 24.565453243603464,
+          "change_percent": -10.739505973942265,
+          "additional_candidate_core_ns": 2238357666,
+          "pair_change_percent": [
+            0.1512734243157121,
+            -19.46071826701129
+          ],
+          "both_pairs_positive": 0,
+          "both_pairs_negative": 0
+        }
+      }
+    },
+    "all-depths": {
+      "contexts": [
+        2048,
+        4096,
+        6144,
+        8192,
+        10240,
+        12288,
+        14336,
+        16384,
+        18432,
+        20480,
+        22528,
+        24576,
+        26624,
+        28672,
+        30720,
+        32768,
+        34816,
+        36864,
+        38912,
+        40960,
+        43008,
+        45056,
+        47104,
+        49152,
+        51200,
+        53248,
+        55296,
+        57344,
+        59392,
+        61440,
+        63488,
+        65536,
+        67584,
+        69632,
+        71680,
+        73728,
+        75776,
+        77824,
+        79872,
+        81920,
+        83968,
+        86016,
+        88064,
+        90112,
+        92160,
+        94208,
+        96256,
+        98304,
+        100352,
+        102400,
+        104448,
+        106496,
+        108544,
+        110592,
+        112640,
+        114688,
+        116736,
+        118784,
+        120832,
+        122880,
+        124928,
+        126976,
+        129024,
+        131072,
+        133120,
+        135168,
+        137216,
+        139264,
+        141312,
+        143360,
+        145408,
+        147456,
+        149504,
+        151552,
+        153600,
+        155648,
+        157696,
+        159744,
+        161792,
+        163840,
+        165888,
+        167936,
+        169984,
+        172032,
+        174080,
+        176128,
+        178176,
+        180224,
+        182272,
+        184320,
+        186368,
+        188416,
+        190464,
+        192512,
+        194560,
+        196608,
+        198656,
+        200704,
+        202752,
+        204800,
+        206848,
+        208896,
+        210944,
+        212992,
+        215040,
+        217088,
+        219136,
+        221184,
+        223232,
+        225280,
+        227328,
+        229376,
+        231424,
+        233472,
+        235520,
+        237568,
+        239616,
+        241664,
+        243712,
+        245760,
+        247808,
+        249856,
+        251904,
+        253952,
+        256000,
+        258048,
+        260096,
+        262144
+      ],
+      "phases": {
+        "PP": {
+          "control_tps": 817.3934446600957,
+          "candidate_tps": 805.9269591835049,
+          "change_percent": -1.4028110393470294,
+          "additional_candidate_core_ns": 9125851739,
+          "pair_change_percent": [
+            2.2819238444378387,
+            -4.738051949235656
+          ],
+          "both_pairs_positive": 56,
+          "both_pairs_negative": 21
+        },
+        "AR": {
+          "control_tps": 26.54541420710769,
+          "candidate_tps": 26.471243580726007,
+          "change_percent": -0.27941031849418874,
+          "additional_candidate_core_ns": 3458740912,
+          "pair_change_percent": [
+            0.0038496090010831097,
+            -0.5609316241750761
+          ],
+          "both_pairs_positive": 15,
+          "both_pairs_negative": 60
+        }
+      }
+    }
+  },
+  "measured_whole_reader_counters": {
+    "control": {
+      "unique_rows": 8715954,
+      "cache_hits": 424610,
+      "read_calls": 8291344,
+      "read_bytes": 2653230080,
+      "published_rows": 8291343,
+      "bypassed_rows": 0,
+      "owned_bytes_each": [
+        5703976,
+        5703976
+      ],
+      "peak_owned_bytes_each": [
+        6490408,
+        6490408
+      ]
+    },
+    "candidate": {
+      "unique_rows": 8715954,
+      "cache_hits": 493310,
+      "read_calls": 8222644,
+      "read_bytes": 2631246080,
+      "published_rows": 4033641,
+      "bypassed_rows": 4189000,
+      "owned_bytes_each": [
+        5703976,
+        5703976
+      ],
+      "peak_owned_bytes_each": [
+        6490408,
+        6490408
+      ]
+    }
+  },
+  "whole_reader_read_call_change_percent": -0.8285749572083834,
+  "whole_reader_read_byte_change": -21984000,
+  "AR_2K_and_4K_share_of_net_added_AR_core_time_percent": 64.71596812106058,
+  "isolated_favorable_PP_and_AR_both_pair_contexts": [
+    16384,
+    20480,
+    24576,
+    34816,
+    45056,
+    53248,
+    55296,
+    57344,
+    63488
+  ],
+  "default_admitted": false,
+  "fitted_context_gate": false,
+  "new_GPU_jobs": 0,
+  "future_work": [
+    "Retain all favorable cells, including small gains, without admitting a global policy.",
+    "A prospective bounded phase/context candidate needs authoritative immutable model head layout and per-request context semantics shared by bench/server.",
+    "The existing diagnostic setter is cold-only; never mutate it after submitted work.",
+    "Unknown model/layout/phase/shape/concurrency must preserve native admission.",
+    "A scoped policy must remeasure actual whole-history PP and AR through256K, including activation/deactivation boundaries; isolated winning cells are insufficient.",
+    "Normal-product admission remains separate from private mechanism comparison."
+  ],
+  "limits": [
+    "Cohorts are descriptive summaries of saved results, not a predeclared qualification or fitted context cutoff.",
+    "Whole-reader counters do not identify per-phase service time or physical filesystem IO.",
+    "The large early AR events are retained; no unsupported thermal/storage/kernel cause is assigned.",
+    "The observer gap and shared-cache history remain part of every interpretation."
+  ],
+  "analysis_source": "# SPDX-License-Identifier: MIT\n\"\"\"Price retained phase/context cells and observed anomalies, without fitting a gate.\"\"\"\nimport csv\nimport hashlib\nimport json\nfrom pathlib import Path\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\nsource = H / 'independent-exact-CPU-replay.json'\np = json.loads(source.read_text())\nassert p['passed'] and p['saved_review_exactly_reproduced']\nassert p['comparison_has_explicit_observer_gap'] and len(p['comparisons']) == 128\n\n\ndef cohort(points):\n    output = dict(contexts=[r['context'] for r in points], phases={})\n    for phase, tokens in [('PP', 2048), ('AR', 128)]:\n        control = sum(sum(r[phase]['control_ns']) for r in points)\n        candidate = sum(sum(r[phase]['candidate_ns']) for r in points)\n        per_pair = []\n        for index in [0, 1]:\n            a = sum(r[phase]['control_ns'][index] for r in points)\n            b = sum(r[phase]['candidate_ns'][index] for r in points)\n            per_pair.append(100 * (a / b - 1))\n        output['phases'][phase] = dict(control_tps=2 * len(points) * tokens * 1e9 / control,\n            candidate_tps=2 * len(points) * tokens * 1e9 / candidate,\n            change_percent=100 * (control / candidate - 1),\n            additional_candidate_core_ns=candidate - control, pair_change_percent=per_pair,\n            both_pairs_positive=sum(all(x > 0 for x in r[phase]['adjacent_pair_changes_percent']) for r in points),\n            both_pairs_negative=sum(all(x < 0 for x in r[phase]['adjacent_pair_changes_percent']) for r in points))\n    return output\n\n\ncohorts = {}\nfor name, lo, hi in [('2K..8K', 2048, 8192), ('10K..32K', 10240, 32768),\n                     ('34K..64K', 34816, 65536), ('66K..128K', 67584, 131072),\n                     ('130K..256K', 133120, 262144), ('10K..128K', 10240, 131072),\n                     ('2K-and-4K-anomaly', 2048, 4096), ('all-depths', 2048, 262144)]:\n    cohorts[name] = cohort([r for r in p['comparisons'] if lo <= r['context'] <= hi])\nassert sum(len(cohorts[name]['contexts']) for name in\n           ['2K..8K', '10K..32K', '34K..64K', '66K..128K', '130K..256K']) == 128\nruns = {r['case']: r for r in p['runs']}\ncounters = {}\nfor role, names in [('control', ['control-a', 'control-b']),\n                    ('candidate', ['candidate-a', 'candidate-b'])]:\n    counters[role] = {key: sum(runs[name]['policy']['close'][key] for name in names)\n        for key in ['unique_rows', 'cache_hits', 'read_calls', 'read_bytes', 'published_rows', 'bypassed_rows']}\n    counters[role]['owned_bytes_each'] = [runs[n]['policy']['close']['owned_bytes'] for n in names]\n    counters[role]['peak_owned_bytes_each'] = [runs[n]['policy']['close']['peak_owned_bytes'] for n in names]\nassert counters['control']['unique_rows'] == counters['candidate']['unique_rows']\nassert counters['control']['owned_bytes_each'] == counters['candidate']['owned_bytes_each']\nassert counters['control']['peak_owned_bytes_each'] == counters['candidate']['peak_owned_bytes_each']\nextra_all = cohorts['all-depths']['phases']['AR']['additional_candidate_core_ns']\nextra_first = cohorts['2K-and-4K-anomaly']['phases']['AR']['additional_candidate_core_ns']\nassert extra_all > 0 and extra_first > 0\nout = dict(passed=True, schema='lie.row-phase-admission.decision-audit.v1',\n    source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),\n    classification='Descriptive saved-data audit, not a fitted policy or extra experiment.',\n    comparison_has_explicit_observer_gap=True, cohorts=cohorts,\n    measured_whole_reader_counters=counters,\n    whole_reader_read_call_change_percent=100 * (counters['candidate']['read_calls'] / counters['control']['read_calls'] - 1),\n    whole_reader_read_byte_change=counters['candidate']['read_bytes'] - counters['control']['read_bytes'],\n    AR_2K_and_4K_share_of_net_added_AR_core_time_percent=100 * extra_first / extra_all,\n    isolated_favorable_PP_and_AR_both_pair_contexts=[r['context'] for r in p['comparisons']\n        if all(value > 0 for phase in ['PP', 'AR'] for value in r[phase]['adjacent_pair_changes_percent'])],\n    default_admitted=False, fitted_context_gate=False, new_GPU_jobs=0,\n    future_work=['Retain all favorable cells, including small gains, without admitting a global policy.',\n        'A prospective bounded phase/context candidate needs authoritative immutable model head layout and per-request context semantics shared by bench/server.',\n        'The existing diagnostic setter is cold-only; never mutate it after submitted work.',\n        'Unknown model/layout/phase/shape/concurrency must preserve native admission.',\n        'A scoped policy must remeasure actual whole-history PP and AR through256K, including activation/deactivation boundaries; isolated winning cells are insufficient.',\n        'Normal-product admission remains separate from private mechanism comparison.'],\n    limits=['Cohorts are descriptive summaries of saved results, not a predeclared qualification or fitted context cutoff.',\n        'Whole-reader counters do not identify per-phase service time or physical filesystem IO.',\n        'The large early AR events are retained; no unsupported thermal/storage/kernel cause is assigned.',\n        'The observer gap and shared-cache history remain part of every interpretation.'])\nwith (H / 'decision-audit.json').open('x') as data:\n    data.write(json.dumps(out, indent=2) + '\\n')\nportable = ROOT / 'docs/development/validation/qwen-row-phase-admission-decision-2026-10-23.json'\nout['analysis_source'] = Path(__file__).read_text()\nwith portable.open('x') as data:\n    data.write(json.dumps(out, indent=2) + '\\n')\nprint(json.dumps({k: out[k] for k in ['passed', 'whole_reader_read_call_change_percent',\n    'whole_reader_read_byte_change', 'AR_2K_and_4K_share_of_net_added_AR_core_time_percent',\n    'default_admitted', 'fitted_context_gate']}))\nprint(json.dumps({key: {phase: val['change_percent'] for phase, val in v['phases'].items()}\n                  for key, v in cohorts.items()}))\n"
+}

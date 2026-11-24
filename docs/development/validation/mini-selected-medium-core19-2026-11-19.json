@@ -1,0 +1,482 @@
+{
+  "profile": {
+    "thinking": "medium",
+    "MTP": "embedded",
+    "ROCm": "10.0",
+    "quant": "Q2",
+    "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "first_attempts_per_task": 1
+  },
+  "reference": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "measured": 17,
+  "suite_size": 19,
+  "passes": 13,
+  "setup_exceptions": 2,
+  "verifier_zero": 2,
+  "missing_tasks": [
+    "break-filter-js-from-html",
+    "git-leak-recovery"
+  ],
+  "parser_rejections": {
+    "EMPTY_FINAL": 3,
+    "INVALID_JSON": 1
+  },
+  "accepted_warning_turns": 8,
+  "token_repeat_episodes": 0,
+  "failed_model_requests": 0,
+  "gufo_common_passes": {
+    "tasks": 13,
+    "lie_s": 15033.497498,
+    "previous_lie_s": 16467.828568,
+    "gufo_s": 39839.237
+  },
+  "all_three_passes": {
+    "tasks": 10,
+    "lie_s": 11740.907632999999,
+    "previous_lie_s": 8138.8990810000005,
+    "gufo_s": 30181.839
+  },
+  "physical_score_is_full_suite": false,
+  "rows": [
+    {
+      "task": "fix-ocaml-gc",
+      "passed": false,
+      "rewards": null,
+      "exception": "RuntimeError",
+      "wall_s": 156.342396,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+      "native": null,
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 1475.389489,
+      "gufo_pass": true,
+      "gufo_s": 4073.976
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 284.023399,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1260",
+      "receipt_sha256": "6bc3bbab01802d61036da24840460eba9e13cee948084b2fcbbca08717cd99fc",
+      "native": {
+        "replies": 9,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "d205561f81ff43c3a165be8247a9a15636ba90964c4104f77f450b3662c1e2a4"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 354.876304,
+      "gufo_pass": true,
+      "gufo_s": 991.903
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 203.155804,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1257",
+      "receipt_sha256": "11f88c8f8a74089388c8d33d56766f4ee601c1caeba8edabc445986b4ef6c5b4",
+      "native": {
+        "replies": 5,
+        "rejects": {
+          "EMPTY_FINAL": 1
+        },
+        "warning_only": 0,
+        "rejected_with_warning": 1,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 323.957702,
+      "gufo_pass": true,
+      "gufo_s": 375.858
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 244.358959,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1257",
+      "receipt_sha256": "22ebfa3d80155403534b59a434a60ac36c35373f5fd7d446303b6ce9b94c79d3",
+      "native": {
+        "replies": 11,
+        "rejects": {},
+        "warning_only": 2,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "1ed0cabb9b872c409022f482d8e156aa58cb2dd67d67734866f0e55422c60c8d"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 244.713205,
+      "gufo_pass": true,
+      "gufo_s": 303.541
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 685.633819,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "56c2acb57a5066942821aa5145689686d69dbc1fac1ff9dd33750d5b4fec4243",
+      "native": {
+        "replies": 13,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "bd2dda1b7d0487d3e296ecc81949c9f4d6b719449f44da9cea24beacb4d8bc3e"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 436.133134,
+      "gufo_pass": true,
+      "gufo_s": 8722.055
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 1510.378665,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "native": {
+        "replies": 5,
+        "rejects": {},
+        "warning_only": 2,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "1191833a75b9b4d693b45b38850b60311a2b33ec0a54ffe0523ca2b9f287edd2"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 803.254708,
+      "gufo_pass": true,
+      "gufo_s": 1003.946
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 279.453714,
+      "source": "halo-q2-mini-dry-onset11-20261119-r1246",
+      "receipt_sha256": "4747679897f3c5c0399dcaeb6c4e794750f087ac7b468e4205a6ee89c7c6851b",
+      "native": {
+        "replies": 7,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "a7bf4237e73cf90df170b161d87a59f534d0913b81a82fd059f4d45159c3d96e"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": false,
+      "previous_medium_s": 3912.159976,
+      "gufo_pass": true,
+      "gufo_s": 5029.657
+    },
+    {
+      "task": "mailman",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 2848.066581,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+      "receipt_sha256": "729e82ccf3b1a246581151eda48c0375e9db5790948e39654d9c848e2236e0aa",
+      "native": {
+        "replies": 30,
+        "rejects": {},
+        "warning_only": 1,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 1,
+        "trajectory_sha256": "47a04b3a7ad829d96e25cec6b8e917b86ae0a55f5480cd0f8a3d2f5246e495c2"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": false,
+      "previous_medium_s": 4142.358063,
+      "gufo_pass": true,
+      "gufo_s": 3983.871
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 555.260733,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1260",
+      "receipt_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+      "native": {
+        "replies": 17,
+        "rejects": {
+          "EMPTY_FINAL": 1
+        },
+        "warning_only": 0,
+        "rejected_with_warning": 1,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 396.088149,
+      "gufo_pass": true,
+      "gufo_s": 938.278
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 501.176145,
+      "source": "halo-q2-mini-dry-onset11-20261119-r1246",
+      "receipt_sha256": "02e31e7fa16343c679fa852c9d590e3f3e20524d54572a8bd2309e84023ce48c",
+      "native": {
+        "replies": 9,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "d38874dfd149ebaaa7ddc7d1925ce0b7ba0a3c3f8c67b96b92fd99f99da9fbba"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 534.764642,
+      "gufo_pass": true,
+      "gufo_s": 1255.815
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 4655.499398,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+      "native": {
+        "replies": 32,
+        "rejects": {
+          "INVALID_JSON": 1
+        },
+        "warning_only": 3,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 2420.016974,
+      "gufo_pass": true,
+      "gufo_s": 7339.84
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "wall_s": 526.489068,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+      "native": {
+        "replies": 14,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 7,
+        "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 358.137279,
+      "gufo_pass": true,
+      "gufo_s": 1473.76
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 2600.083839,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "native": {
+        "replies": 40,
+        "rejects": {
+          "EMPTY_FINAL": 1
+        },
+        "warning_only": 0,
+        "rejected_with_warning": 1,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 1478.646637,
+      "gufo_pass": true,
+      "gufo_s": 5646.987
+    },
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 501.336872,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+      "native": {
+        "replies": 9,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "b1f4592101a1a1111aed3ec82f537511ee63732fd394ef97938ef43e73cd72fa"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 1146.447626,
+      "gufo_pass": true,
+      "gufo_s": 3603.616
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_s": 165.06957,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1247",
+      "receipt_sha256": "fca5d9ddb853d78fb5e336a7b1a9e0d3c89394a5bdf14e86956c4d3e1fc98206",
+      "native": {
+        "replies": 4,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 0,
+        "trajectory_sha256": "db5faa0404c817e8359638d845753e67d8987f9439b71785bb4f79af671c853b"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": false,
+      "previous_medium_s": 274.411448,
+      "gufo_pass": true,
+      "gufo_s": 643.87
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": false,
+      "rewards": null,
+      "exception": "RuntimeError",
+      "wall_s": 156.336485,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+      "native": null,
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 913.695918,
+      "gufo_pass": true,
+      "gufo_s": 890.271
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "wall_s": 1538.528301,
+      "source": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "receipt_sha256": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+      "native": {
+        "replies": 25,
+        "rejects": {},
+        "warning_only": 0,
+        "rejected_with_warning": 0,
+        "empty_terminal_waits": 4,
+        "trajectory_sha256": "4e89e3d3519ffbb9d1d7a942c2ab1aa0a37998a5e22990cc6d58f73c82c090f5"
+      },
+      "token_repeat_episodes": 0,
+      "failed_model_requests": 0,
+      "previous_medium_pass": true,
+      "previous_medium_s": 1097.596658,
+      "gufo_pass": true,
+      "gufo_s": 2046.749
+    }
+  ],
+  "latest_window": {
+    "label": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+    "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+    "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+    "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf",
+    "native_external_exit": 1,
+    "collection_route": "collect-reconciled-mini.py",
+    "external_verified": true,
+    "hash_count": 850,
+    "hashes_verified": true,
+    "passes": 3,
+    "receipts": 7,
+    "rewards_and_exceptions_preserved": true
+  }
+}

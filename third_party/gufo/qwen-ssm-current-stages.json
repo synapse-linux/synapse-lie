@@ -1,0 +1,21 @@
+{
+  "license": "MIT",
+  "upstream_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "canonical_source": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "canonical_source_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+  "adaptation": "Reversible current grid4/LDS-colour body with four outer issued-work markers. No arithmetic or precision change.",
+  "diagnostic_source_sha256": {
+    "tools/qualification/review-ssm-current-stages.py": "7f9c499d8e1070ff2d41596f802e0c2833f45c22a8754f9378af28edf6ec5818",
+    "tools/qualification/ssm-current-stages-capture.hpp": "0c8cf8b3825187371413ce69fb1bfd032ba373ecc6b9e91ed8809074bd4a9bf6",
+    "tools/qualification/ssm-current-stages-compose.py": "ed46901783a6ffe5756aa4289524872ff38944b99e71a27d64007d0a46aeefb1",
+    "tools/qualification/ssm-current-stages-entry.inc": "28318a2d0135cd97c24e24919895a12c6d15e3c09ef691a01350d6c5f87c3bb0",
+    "tools/qualification/ssm-current-stages-graph.h": "463cf299684b97d0e6f49f6ac2a69c49e4dec313e5134290973da638acfab99c",
+    "tools/qualification/ssm-current-stages-probe.h": "bff04d5c43eeba8c70ff105dd5a9c326bfb4d312c021a23be9a3ab13c6dd9495",
+    "tools/qualification/ssm-current-stages-probe.hip": "7290f23088720fe7086ea18dff14e0bfea646700f1de2957e51f21d55f21eecb",
+    "tools/qualification/test-ssm-current-stages-compose.py": "2471c90767dd94159f09509bd2bbb558e58c58542e63887a29182688a43b6e10",
+    "tools/qualification/test-ssm-current-stages-review.py": "299e9a4140bef6f2c35f30876f5d5ee75a1cacde5a6075562db7ee8abbdcf9da"
+  },
+  "GPU_qualification": "R695 synthetic complete operator, numerical parity and observation perturbation only",
+  "original_model_performance": false,
+  "normal_default": false
+}

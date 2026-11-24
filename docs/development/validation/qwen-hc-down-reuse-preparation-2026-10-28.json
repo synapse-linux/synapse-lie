@@ -1,0 +1,278 @@
+{
+  "schema": "synapse-lie.hc-down-reuse-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "source_base_commit": "d8344fa42bad21c363525ee3ab45442a12609ac1",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_reuse.hpp": "a4f37558c06beff1e92fb554df59fe2839670ba99424fe4e60b5c5d290f3e8c2",
+    "tools/qualification/hc-down-reuse-probe.hip": "ce9d9415c3d172423ca82c9bd651e6bd481317e17c192b3d033795a33bc731a4",
+    "tools/qualification/hc-down-reuse-probe.h": "90b0e5ac450b50854174aa5d2c2d5dabf23541923ae56cad8a66fe4009fc64c4",
+    "tools/qualification/hc-down-reuse-map.h": "889e86690c904030ee03cc339fc8931e415beb6190bcbd7221af45a5d22ff0a2",
+    "tools/qualification/hc-down-reuse-entry.inc": "2cc060576bb055d2650a9cf8d346c034c3f5be3f351c572f2497806ecd283f76",
+    "tools/qualification/prove-hc-down-reuse.py": "34faa8f6f7a73d0743a0901077b1e3f6636a48daa4af2db896c3ea48d44eeb36",
+    "tools/qualification/hc_down_reuse/CMakeLists.txt": "76bf6b99159861025a0188c95a39fceb736d70bb8ce081ddd01f48eed3d95b2c",
+    "tests/test_hc_down_reuse_entry.cpp": "b1f4a1a2d8790334f5ec9ddb3b32790e3a0d6dc2b9fa3a561673e2db35393347",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96"
+  },
+  "reader_source_sha256": {
+    "adapters/gufo-state/qwen-hc-down-chain-owned-edits.json": "27866ff08f026256b5441b1d7142c52a005657d72d3aa0df8224906509231954",
+    "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json": "fe9d7ac962f84a1e03dbbeaf1755c9e0826a230b62d14d9e4a645bd1b653058f",
+    "adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json": "bdcc4baec4e40bade8b5e808346cc046fe5a1d5cff992b5fc1b985ab07315d3a",
+    "include/lie/qwen_hc_q8_norm_view.h": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d",
+    "src/models/qwen_hc_half_only.c": "fdaf9960575bf7f8253d70cb652c1e1c0cabd8815f8b17d0a6eb1d8fba8ff685",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96"
+  },
+  "selected_trace_intake_receipt": "docs/development/validation/qwen-current-HC-intake-2026-10-28.json",
+  "selected_trace_intake_receipt_sha256": "0b60826006403102560e84a3167e317d40acae254228986dcd6e809262b713b9",
+  "source_traces_rehashed": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r483-attention-normal8k/lie-attention-normal8k-20261027-r483/1-profile-candidate-8192-profile/cachyos-x8664/129196_kernel_trace.csv",
+      "sha256": "1f6c854d1558f4ac216cf9d1da5b7c8f09f11c7a9d0e2bc3f91f89bc6c548d0b",
+      "initial_dispatches": 1742,
+      "prefill_chunks": 4,
+      "physical_prefill_tokens": 8192,
+      "diagnostic_decode_steps": 1,
+      "all_phase_totals_match_frozen_review": true
+    }
+  ],
+  "current_stage_ledger_sha256": "926b08187160f4210f3ad67ee6a8cb20baebe60785084a4d1d1069a07cc2037d",
+  "current_full8K_HC_kernel_ms": 1232.647559,
+  "current_full8K_HCdown_kernel_ms": 348.332584,
+  "current_HCdown_calls": 384,
+  "current_HCdown_mean_ms": 0.9071161041666667,
+  "current_prefill_HCdown_share_percent": 6.779807694673643,
+  "actual_data": {
+    "weights_F16_shape": [
+      320,
+      10240
+    ],
+    "input_F16_shape": [
+      2048,
+      10240
+    ],
+    "output_F32_shape": [
+      2048,
+      320
+    ],
+    "output_F16_shape": [
+      2048,
+      320
+    ],
+    "scale": 0.25,
+    "streams": 4
+  },
+  "reader_verdict": "Selected producer/consumer chains already omit normalized F32 materialization and fuse down/SiLU/half. R374 half-only and R436 parallel-view outcomes are retained;do not retry unchanged. Keep both outputs/last-reader behavior while testing larger operand reuse.",
+  "historical_half_only_result": "R374 every PP cell -0.1014..-0.1670%,5/32 favorable;OFF",
+  "historical_parallel_view_result": "R436 complete chain +0.2866%,3/6favorable and opposing order signs;OFF",
+  "historical_BK128_result": "R229 matched64x32 BK128 single-buffer +22.279%;negative retained,not a permanent family veto",
+  "historical_token64_result": "R40564x64/BK128 +48.995% versus native,+21.210% versus matchedBK128;its WTM16/WTN32 policy differs from new WTM80/WTN16",
+  "hypothesis": "Increase matrix reuse using160feature/64token output tile;fixed-BK128matched control separates necessary stage-budget cost. Original operand bits,two alternating ascending K16 chains,F32/SiLU/RN-half outputs and32-byte/four-pointer ABI unchanged.",
+  "variants": {
+    "selected": {
+      "BM": 64,
+      "BN": 32,
+      "WTM": 16,
+      "WTN": 16,
+      "BK": 256,
+      "grid": [
+        5,
+        64
+      ],
+      "threads": 256,
+      "output_values_per_CTA": 2048,
+      "LDS_bytes": 50688,
+      "stages": 40,
+      "barriers": 81,
+      "operands": [
+        {
+          "rows": 64,
+          "loaded_chunks_per_stage": 2048,
+          "max_chunks_per_thread": 8
+        },
+        {
+          "rows": 32,
+          "loaded_chunks_per_stage": 1024,
+          "max_chunks_per_thread": 4
+        }
+      ],
+      "logical_weight_read_bytes": 419430400,
+      "logical_activation_read_bytes": 209715200,
+      "logical_F32_output_bytes": 2621440,
+      "logical_F16_output_bytes": 1310720,
+      "ordered_K16_chains_identical": true,
+      "private_rows": 2048
+    },
+    "matched": {
+      "BM": 64,
+      "BN": 32,
+      "WTM": 16,
+      "WTN": 16,
+      "BK": 128,
+      "grid": [
+        5,
+        64
+      ],
+      "threads": 256,
+      "output_values_per_CTA": 2048,
+      "LDS_bytes": 26112,
+      "stages": 80,
+      "barriers": 161,
+      "operands": [
+        {
+          "rows": 64,
+          "loaded_chunks_per_stage": 1024,
+          "max_chunks_per_thread": 4
+        },
+        {
+          "rows": 32,
+          "loaded_chunks_per_stage": 512,
+          "max_chunks_per_thread": 2
+        }
+      ],
+      "logical_weight_read_bytes": 419430400,
+      "logical_activation_read_bytes": 209715200,
+      "logical_F32_output_bytes": 2621440,
+      "logical_F16_output_bytes": 1310720,
+      "ordered_K16_chains_identical": true,
+      "private_rows": 2048
+    },
+    "reuse": {
+      "BM": 160,
+      "BN": 64,
+      "WTM": 80,
+      "WTN": 16,
+      "BK": 128,
+      "grid": [
+        2,
+        32
+      ],
+      "threads": 256,
+      "output_values_per_CTA": 10240,
+      "LDS_bytes": 60928,
+      "stages": 80,
+      "barriers": 161,
+      "operands": [
+        {
+          "rows": 160,
+          "loaded_chunks_per_stage": 2560,
+          "max_chunks_per_thread": 10
+        },
+        {
+          "rows": 64,
+          "loaded_chunks_per_stage": 1024,
+          "max_chunks_per_thread": 4
+        }
+      ],
+      "logical_weight_read_bytes": 209715200,
+      "logical_activation_read_bytes": 83886080,
+      "logical_F32_output_bytes": 2621440,
+      "logical_F16_output_bytes": 1310720,
+      "ordered_K16_chains_identical": true,
+      "private_rows": 2048
+    }
+  },
+  "operator_source_budget": {
+    "selected": {
+      "CTAs": 320,
+      "source_CTA_barrier_encounters": 25920,
+      "wave_WMMA_operations": 1638400
+    },
+    "matched": {
+      "CTAs": 320,
+      "source_CTA_barrier_encounters": 51520,
+      "wave_WMMA_operations": 1638400
+    },
+    "reuse": {
+      "CTAs": 64,
+      "source_CTA_barrier_encounters": 10304,
+      "wave_WMMA_operations": 1638400
+    }
+  },
+  "resources": {
+    "selected": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+      "VGPR": 138,
+      "SGPR": 17,
+      "LDS_bytes": 50688,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "kernarg_bytes": 32,
+      "arguments": 4,
+      "actual_threads": 256,
+      "wave_size": 32,
+      "packets": 598
+    },
+    "matched": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi64ELi32ELi16ELi16ELi128EEEvPKtS5_PfP6__half",
+      "function_sha256": "05d2a390f83d8f73d01f87913504893c9ecd2ee4f1b1bc958d1a28f3cdfca556",
+      "VGPR": 97,
+      "SGPR": 16,
+      "LDS_bytes": 26112,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "kernarg_bytes": 32,
+      "arguments": 4,
+      "actual_threads": 256,
+      "wave_size": 32,
+      "packets": 484
+    },
+    "reuse": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi160ELi64ELi80ELi16ELi128EEEvPKtS5_PfP6__half",
+      "function_sha256": "cb47e6de981f13978a371b0cc2a26fa0d475a2b928947ea656765a277d33a11c",
+      "VGPR": 201,
+      "SGPR": 18,
+      "LDS_bytes": 60928,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "kernarg_bytes": 32,
+      "arguments": 4,
+      "actual_threads": 256,
+      "wave_size": 32,
+      "packets": 1712
+    }
+  },
+  "logical_operand_read_reduction_percent": 53.333333333333336,
+  "logical_counts_are_not_physical_DRAM": true,
+  "physical_DRAM_ceiling_measured": false,
+  "occupancy_measured": false,
+  "original_selected_function_bytes_and_full_metadata_exact": true,
+  "CPU_tests": 5,
+  "normal_ASan_UBSan_LSan": true,
+  "leak_detection_enabled": true,
+  "actual_entry_test": {
+    "GPU_used": false,
+    "actual_four_argument_entries": 3,
+    "pre_enqueue_refusals": 99,
+    "launch_error_preserved": true
+  },
+  "wrong_geometries_rejected": 4,
+  "shared_C17_span_validation_preserved": true,
+  "other_rows_rejected_by_private_entry": true,
+  "no_normal_selector_added": true,
+  "normal_build_unchanged": true,
+  "model_selected": false,
+  "default_enabled": false,
+  "GPU_numerical_qualification": false,
+  "actual_GPU_launch_verified": false,
+  "operator_performance_measured": false,
+  "model_PP_TG_measured": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "initial_host_style_failure_retained": true,
+  "build_sha256": "ae33fbcdde1ef6593f621747571d0d40b73799dcdcb4c8107d8607b747b7fa64",
+  "ownership_sha256": "273f15715eeb19c11866292255884fb9bb749089da406ae220b1392a0c414f90",
+  "next_gates": [
+    "Complete F32/F16 output arrays and FP64 witnesses at actual2048rows for all3roles,zeros/sparse/extreme banks;untouched inactive rows and explicit non2048 refusals",
+    "Actual four-pointer arguments,distinct control/candidate functions and exact grids2x32/5x64 in changed-input and timing graphs;whole loaded-module binding",
+    "Selected versus reuse,matchedBK128 versus reuse,and selected versus matchedBK128 complete-operator comparisons;equal conditioning,balanced orders,all slow/warm samples retained",
+    "Independent full saved-array CPU replay,hashes,owned strong closure/release/two external scans",
+    "Only after operator qualification,actual shared modelcaller/phase/context fallback and canonical C1 PP2048/chunk2048/TG128 AR qualification"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "original_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/build-1.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/build-1.log.raw.json",
+      "sha256": "bb819cd82b682711a17d1eb64013e363a4a8380e754d0243421a9b4e69032f16"
+    }
+  ],
+  "excluded_binaries": [
+    "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/fixed6144-images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/fixed6144-uniform-images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/original-images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/original-uniform-images/co00.hsaco"
+  ],
+  "raw_deleted": false,
+  "actual_GPU_work": false
+}

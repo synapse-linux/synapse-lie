@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.iq2-real-mixed-paired-progress.v1",
+  "status": "GPU_and_remote_review_complete_local_bulk_and_exact_replay_pending",
+  "overall_qualification_passed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "plan_sha256": "6cf13aad2b982db64f541a91e6828889974e52c58ef07d10d13ec9771fb62b93",
+  "source_commit": "89f9ad568ee71b7edebb5862c6b058b6c7698666",
+  "binary_sha256": "64ad68cd0c05c30d1a8ee7dd08a96f1afcd2fdb98f282ad234e6330af3799e4a",
+  "GPU_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "fixture",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile",
+      "index": 1
+    }
+  ],
+  "remote_frozen_review_exit": 0,
+  "remote_frozen_review_sha256": "0ee752baa99890a3f00b359ed4a5c62f9e3bb12994e27ea8aa92b2a2e205c3c1",
+  "metadata_verification": {
+    "passed": true,
+    "scope": "Metadata hashes only; bulk numerical archive and exact local CPU replay still pending",
+    "artifact_hashes_verified": 59,
+    "bulk_pending": true,
+    "elapsed_s": 14.60012232902227,
+    "archive_bytes": 10939473,
+    "GPU_used": false
+  },
+  "local_profile_subset": {
+    "passed": true,
+    "scope": "Local frozen metadata/profile subset only; full numerical archive/exact complete replay pending",
+    "actual_profile_reexecuted": true,
+    "real_maps_and_graph_argument_metadata_rechecked": true,
+    "all192operator_grids_rechecked": true,
+    "delta_closure_rechecked": true,
+    "nonoperator_names": {
+      "__amd_rocclr_copyBuffer": 192
+    },
+    "bulk_numerical_archive_verified": false,
+    "GPU_used": false
+  },
+  "external_release_verified": true,
+  "strong_sha256": "98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627",
+  "release_sha256": "d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7",
+  "released_at": "2026-10-25T06:29:15.587438+00:00",
+  "local_full_numerical_archive_verified": false,
+  "local_exact_complete_CPU_replay_verified": false,
+  "source_numerical_archive_bytes": 2857707802,
+  "expected_numerical_archive_sha256": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+  "initial_collection_failure": {
+    "actual_collector_exit": 1,
+    "actual_archive_child_exit": -15,
+    "reason": "bounded900s transfer timeout",
+    "partial_archive_bytes": 245153792,
+    "original_logs_preserved": true,
+    "workload_or_frozen_reviewer_changed": false
+  },
+  "range_transport": {
+    "scope": "Read-only artifact transport only, eight bounded SSH streams, per-range and final full SHA256, resumable checkpoint",
+    "CPU_method_tests": {
+      "passed": true,
+      "GPU_used": false,
+      "rejected_ranges_states_and_symlinks": 7,
+      "verified_resume": true,
+      "corrupt_checkpoint_chunk_invalidated": true,
+      "full_data_exact": true,
+      "remote_source_parsed": true
+    },
+    "first_pass_exit": 3,
+    "first_pass_verified_bytes": 859832320,
+    "second_pass": "active_at_record_creation; check actual process handle/identity before reuse",
+    "source_code_sha256": "86abc613948ad81cde425756c86cb2d83c5452a12cb18913bfb88ef6438db400",
+    "no_GPU_rerun": true,
+    "shared_helper": "tools/qualification/evidence_ranges.py",
+    "shared_helper_sha256": "7044e9de00523914ad98c6e44fbf14ef0f24e92a4aabcbb36dbfa389304bc88f",
+    "shared_source_equivalence": {
+      "passed": true,
+      "scope": "Only experiment-directory injection and CLI argument added; entire receiver/protocol body otherwise exact",
+      "original_source_sha256": "86abc613948ad81cde425756c86cb2d83c5452a12cb18913bfb88ef6438db400",
+      "shared_source_sha256": "7044e9de00523914ad98c6e44fbf14ef0f24e92a4aabcbb36dbfa389304bc88f",
+      "reverse_substitution_equals_active_source": true,
+      "GPU_used": false
+    }
+  },
+  "published_performance_numbers": false,
+  "remaining": [
+    "Complete all raw numerical archive ranges and verify its full original SHA256",
+    "Recheck all60collected/pinned artifacts",
+    "Run the unchanged frozen complete numerical/profile review locally, with read-only logical-path mapping",
+    "Repeat independent external release checks and publish final decision without erasing transfer failures"
+  ],
+  "source_and_normal_preservation": {
+    "passed": true,
+    "all_frozen_GPU_sources_unchanged": true,
+    "normal_R334_three_binaries_unchanged": true,
+    "historical1570_build_preserved": true,
+    "scope": "Source/binary preservation only; full local archive/replay still pending",
+    "GPU_used": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "thermal_result": "build-thermal/result.json",
+  "reason": "Private map header used __forceinline__ before hip_runtime.h defined it. Standalone pure-integer header will use explicit always_inline attributes instead. No GPU command ran.",
+  "source_before_fix": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/initial-map-header.h",
+  "source_sha256": "5822d1a08346a22406948764f966ebc6ee197e3d7654ad91e4b95710da5b9622",
+  "native_control_compile_succeeded": true
+}

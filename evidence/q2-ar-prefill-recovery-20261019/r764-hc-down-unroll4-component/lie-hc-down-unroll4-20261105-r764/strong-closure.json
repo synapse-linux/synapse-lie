@@ -1,0 +1,79 @@
+{
+  "artifact_hashes": {
+    "admission.json": "cd756c21924490b8f1d60a17231658446835606f6d43c3d0a51e3ba35d7f6c1a",
+    "case-0-k16-unroll4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-k16-unroll4.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-k16-unroll4.observations.json": "87743310ea9afe6dcbd90201bd0738111e6f0523b70132513bcb1084edeaab13",
+    "case-0-k16-unroll4.usage.json": "ecbfb8426b0eed7b37c116c8d1f7075748b708e00b07b7b49e787a3d9286c7b1",
+    "component.json": "306fceaab7ca294e6621d390bc62a8c3a4784e52b0289a14c11652398a147237",
+    "core-case.py": "9e44f7cc6a73215cdafee1f8eb1be4412e24f0fc9579bebf3e62221b1b285c2c",
+    "expected-candidate.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "expected-parent.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "fixture": "2e853d970d4a37d20964ac29f2f3b33865feb878081952076d92e55fcc063648",
+    "fixture-preflight.log": "a4894a708dba2dffce5410cb272d47271a2333f07d81be413152fd983048cdf9",
+    "independent-review.json": "0d1ac4fad99273da6ce4ab1053ac7c7be4a97e0d9ca21e289c15f2077e95f46b",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "5b761146dc59834c4dcdc6c5547534daaa46e776a7497e6f75b555544d87a27f",
+    "independent-review.usage.json": "ee52be77d4c491e7f79e89830f34435c68c9656ed6fdb9e52c37a2827a759d12",
+    "k16-unroll4/arrays.bin.gz": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda",
+    "k16-unroll4/fixture": "2e853d970d4a37d20964ac29f2f3b33865feb878081952076d92e55fcc063648",
+    "k16-unroll4/fixture-exit.json": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+    "k16-unroll4/fixture.jsonl": "247d7b00e17ea189f5fb948aba038e76ce1c5707de93278b92cc4558a34e0dbe",
+    "k16-unroll4/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "k16-unroll4/loaded-images/expected-candidate.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "k16-unroll4/loaded-images/expected-parent.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "k16-unroll4/loaded-images/loaded-candidate-storage.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "k16-unroll4/loaded-images/loaded-codeobjects.json": "ee54a6b6454a7665f6a0eb9fa71830ad09ab8fbea5f70b28e7fe6dfcc171767f",
+    "k16-unroll4/loaded-images/loaded-parent-storage.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "k16-unroll4/plan.json": "306fceaab7ca294e6621d390bc62a8c3a4784e52b0289a14c11652398a147237",
+    "k16-unroll4/review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "k16-unroll4/review-hc-down-unroll4.py": "845fe45bfc23d250424afcd9f54965d7e7f5566df2f4e40dcfe556f9aa6654f4",
+    "plan.json": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
+    "review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "review-hc-down-unroll4-window.py": "01adfe999ba4b868cc609817fcafc1ff30923b2151bfe870ad4dd74c00420b25",
+    "review-hc-down-unroll4.py": "845fe45bfc23d250424afcd9f54965d7e7f5566df2f4e40dcfe556f9aa6654f4"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "k16-unroll4",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "0d1ac4fad99273da6ce4ab1053ac7c7be4a97e0d9ca21e289c15f2077e95f46b",
+  "label": "lie-hc-down-unroll4-20261105-r764",
+  "owned_identities": [
+    {
+      "pid": 269586,
+      "process_group": 269586,
+      "start_ticks": 132051743
+    },
+    {
+      "pid": 269596,
+      "process_group": 269596,
+      "start_ticks": 132054409
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
+  "scans": [
+    {
+      "groups": {
+        "269586": [],
+        "269596": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "269586": [],
+        "269596": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T22:56:21.688232+00:00"
+}

@@ -1,0 +1,258 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/collect.py": "737f46e1c0907b8afd9e7a728e464149f17ccf1a241d67e546c46da752a15df7",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/core-case.py": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/external-check.py": "4914477538f0b8e274a21a877e357324a6dcb754345c5c63591c274a58877554",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/freeze-plan.py": "eaa8e3a55f7cae585753387ea378333ae70733745a6d9e7fe8c5c3181316b00f",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/prepare-method.py": "01a500add668762a5678a064b78f2c2dae82a807597f157a9700f305f853bf36",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/review.py": "b55353cdb10a33118c5a0cf04c45adeffc27a2d3e77463c04ca1633edfa500d5",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/test-freeze.py": "890c5dcbe3975ae18ef04b8cf048a3d3ef1b0ff5ae8d82acefacc614da4bf4ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/test-method.py": "0b952679f21a807d685f061543864c3c8f77d54ad502370ade77544e7a3e3960",
+    "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/window-runner.py": "e65f0eecd4a360d05a402c4b7120cefc03c543995a938f317898bbf366dba20e"
+  },
+  "array_archive_uncompressed_bytes": 3140911616,
+  "authorization": "Standing user authorization for .157 optimization tests; five original-FD and repetitive peer gates waived; fresh registry/boot/KFD/model-stat/RAM/storage/thermal checks and own strong closure remain mandatory.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "5ed2a9c757e39d59efb27aee98d283caef04b51f93fdd003395bef6f05a3bb73",
+  "case_seconds": {
+    "fixture": 900
+  },
+  "cases": [
+    "fixture"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "arms": [
+      "selected-issue-fence",
+      "balanced-eight-plus-two"
+    ],
+    "calls_per_arm": 2,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "rows": 2048,
+    "timing_pairs": 8,
+    "timing_scope": "GPU events around two complete continuations; stream-ordered identical host resets before each event; all transfer/array/oracle/graph/HSA work outside timing; alternatingAB/BA; not model PP/TG",
+    "warmup_pairs": 2
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip2hc26HcMoeBalancedPrepareKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "parent": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_"
+  },
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip2hc26HcMoeBalancedPrepareKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "parent": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_"
+  },
+  "hypothesis": "Balance original per-value expert/shared preparation across256threads;all later norm/half/injection source and four barriers stay. Same original F16/F32 operands and complete operator;charge additional narrow requests,not a model throughput claim.",
+  "image_role_purpose": {
+    "candidate": "balanced 8+2 value ownership",
+    "parent": "selected issue-fence HC producer"
+  },
+  "installed_files": [],
+  "label": "lie-hc-moe-balanced-20261029-r567",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 753640,
+      "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+    },
+    "parent": {
+      "bytes": 753640,
+      "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r566-hc-moe-balanced-preparation/candidate-images2/co00.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r566-hc-moe-balanced-preparation/candidate-images2/co00.hsaco",
+    "fixture": "build/q2-hc-moe-balanced-r566/gpu/lie-hc-moe-balanced-qualify",
+    "review-hc-moe-balanced.py": "tools/qualification/review-hc-moe-balanced.py",
+    "review-hc-moe-issue-fence-window.py": "tools/qualification/review-hc-moe-issue-fence-window.py",
+    "review-hc-moe-next.py": "tools/qualification/review-hc-moe-next.py",
+    "review-hc-moe-register-even.py": "tools/qualification/review-hc-moe-register-even.py",
+    "review-hc-moe-wave-scale.py": "tools/qualification/review-hc-moe-wave-scale.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r567-hc-moe-balanced-component/review.py"
+  },
+  "method_checks_sha256": "675be1a31300152f3143f18332a2e93766000a9f9d810ec71222e819af2a5e5b",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 17179869184,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "actual_arguments": {
+      "candidate": 16,
+      "parent": 16
+    },
+    "fixture_binary_sha256": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581",
+    "graph_grid": [
+      2048,
+      1,
+      1
+    ],
+    "images": {
+      "candidate": {
+        "bytes": 753640,
+        "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+      },
+      "parent": {
+        "bytes": 753640,
+        "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+      }
+    },
+    "operator": "hc-moe-balanced-prepare",
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_complete_rows_per_case": 3,
+    "actual_block_threads": 256,
+    "cases": 12,
+    "changed_input_graph_replays": 3,
+    "continuations": 2,
+    "full_array_pairs": 96,
+    "gate_stride": 513,
+    "graph_arguments": 32,
+    "graph_nodes": 2,
+    "hidden": 2560,
+    "metadata_max_threads": 1024,
+    "parts": 3,
+    "rows": [
+      16,
+      17,
+      95,
+      96,
+      127,
+      128,
+      2047,
+      2048,
+      2049
+    ],
+    "streams": 4,
+    "timed_full_array_checks": 32,
+    "used": [
+      1,
+      10,
+      32
+    ]
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q2-panel-row-20261029-r565",
+    "plan_sha256": "845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2",
+    "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+    "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
+    "workload_passed": true
+  },
+  "previous_registry_event": {
+    "at": "2026-10-29T09:56:14.220822+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-panel-row-20261029-r565",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-panel-row-20261029-r565/release.json",
+    "receipt_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+    "strong_closure_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd"
+  },
+  "previous_registry_sha256": "ce85c4c10cf200a5671d158082dadd00ec678bafb8eec1c94dbd4a3b561c657d",
+  "prior_CPU_static_preparation_sha256": "f91b67f879d10f06af01c93b3fa10a34924eba185c85971de864647daac20f5a",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "e65f0eecd4a360d05a402c4b7120cefc03c543995a938f317898bbf366dba20e",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.hc-moe-balanced.v1",
+  "source_commit": "5f56a312be04841ed7c406510a8fc388091fd1c4",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-moe-balanced-gpu.cpp": "ceb83e6b774f9eff257b45057dbab9a4a5c0e8487a0ffcf031390e8fb21e9ef2",
+    "tools/qualification/hc-moe-balanced-map.h": "cce3b094a86b5dca16551695bfd4e18c58431a78fa5e367d74f4483d8dcf442e",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da",
+    "tools/qualification/hc-moe-balanced-probe.h": "9df9dabc4681cc06fa54eb66f853618c7024ad4b99364c5153c296cd724dddf8",
+    "tools/qualification/hc-moe-balanced-probe.hip": "0a130bb7840fc15d5ede6aadbdd020728d746e39b9acfb9f3ec0721dcc3a83d9",
+    "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+    "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f",
+    "tools/qualification/hc_moe_balanced/CMakeLists.txt": "5a63b0c23bf028ead5159f13153ec4687e99094ee010c7a7d883e632053999bc",
+    "tools/qualification/hc_moe_balanced_gpu/CMakeLists.txt": "484173dfdc7af74c83ea65816220b2dcf1c8374a980eb9fe624bb4d8053ddaac",
+    "tools/qualification/prepare-hc-moe-balanced.py": "6279769a5f7cab73c7e92807f75f3d43aa65e72a8286ce5255230965d8906af1",
+    "tools/qualification/review-hc-moe-balanced-window.py": "b55353cdb10a33118c5a0cf04c45adeffc27a2d3e77463c04ca1633edfa500d5",
+    "tools/qualification/review-hc-moe-balanced.py": "e15e0221861c1a741eda21e3ff4634cadfa019e9fc7bc6ec353f195a8eb99477",
+    "tools/qualification/review-hc-moe-issue-fence-window.py": "82bacebe1c81da48933a1d6ddbb390fa4f53458e57b4d331d47ecf96d8db2167",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "tools/qualification/test-hc-moe-balanced-map.c": "8afe1d70e764533ff62d090b4a829779bb4e2ef2f13f07ad24e7b3071a548ee1",
+    "tools/qualification/test-hc-moe-balanced-review.py": "c21c708b50ab3ddc6f711319636da1f78880a02ab01eb4eee4972001d985f2e6"
+  },
+  "staged_sha256": {
+    "core-case.py": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+    "expected-candidate.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "expected-parent.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "fixture": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581",
+    "review-hc-moe-balanced.py": "e15e0221861c1a741eda21e3ff4634cadfa019e9fc7bc6ec353f195a8eb99477",
+    "review-hc-moe-issue-fence-window.py": "82bacebe1c81da48933a1d6ddbb390fa4f53458e57b4d331d47ecf96d8db2167",
+    "review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "review.py": "b55353cdb10a33118c5a0cf04c45adeffc27a2d3e77463c04ca1633edfa500d5"
+  },
+  "staged_sizes": {
+    "core-case.py": 1064,
+    "expected-candidate.hsaco": 753640,
+    "expected-parent.hsaco": 753640,
+    "fixture": 1559816,
+    "review-hc-moe-balanced.py": 1039,
+    "review-hc-moe-issue-fence-window.py": 2000,
+    "review-hc-moe-next.py": 5672,
+    "review-hc-moe-register-even.py": 4657,
+    "review-hc-moe-wave-scale.py": 1204,
+    "review.py": 1294
+  },
+  "whole_seconds": 2400
+}

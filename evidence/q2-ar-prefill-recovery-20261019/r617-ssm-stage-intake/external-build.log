@@ -1,0 +1,9 @@
+[1/9] Building C object CMakeFiles/ssm-buffer-stages-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-binding.c.o
+[2/9] Building CXX object CMakeFiles/ssm-buffer-stages-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-entry.cpp.o
+[3/9] Building C object CMakeFiles/ssm-buffer-stages-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-binding.c.o
+[4/9] Building CXX object CMakeFiles/ssm-buffer-stages-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-buffer-stages-entry.cpp.o
+[5/9] Linking C executable ssm-buffer-stages-binding-normal
+[6/9] Linking CXX executable ssm-buffer-stages-entry-normal
+[7/9] Linking C executable ssm-buffer-stages-binding-sanitized
+[8/9] Linking CXX executable ssm-buffer-stages-entry-sanitized
+[9/9] Building HIP object CMakeFiles/ssm_buffer_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-probe.hip.o

@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "operation": "Read-only historical report inspection",
+  "exception": "AttributeError: 'str' object has no attribute 'get'",
+  "cause": "Reference field is a path string, not a nested object; no source/artifact mutation or GPU work occurred."
+}

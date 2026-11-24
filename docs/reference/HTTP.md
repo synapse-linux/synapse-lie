@@ -109,6 +109,16 @@ Ordinary responses include Content-Length, Connection: close, no-store, nosniff
 and CSP. Unknown routes: 404; unsupported management method: 405. No host-derived
 absolute URLs or `.txt` Content-Disposition workaround.
 
+Prompt context-budget rejection before model execution is HTTP400 with
+`error.type=invalid_request_error` and `error.code=context_length_exceeded`.
+The human message includes `context_budget_exceeded`, preserving the core's
+internal diagnostic while allowing compatible clients to recognize context
+exhaustion. This mapping applies only to that exact invalid-request reason;
+backend, vision-close and unrelated validation errors retain their own status
+and identity. It does not truncate history, increase budgets or perform client
+summarization. In a stream request rejected before headers, this is a JSON error
+response rather than a successful SSE stream.
+
 ## Transport and resource bounds
 
 IPv4 HTTP/1, one request per connection. No keepalive, pipelining, upgrade, TLS,

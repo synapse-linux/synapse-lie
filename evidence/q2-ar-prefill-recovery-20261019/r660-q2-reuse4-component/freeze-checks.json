@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "admission": false,
+  "refusal_count": 18,
+  "refusals": [
+    "boot_id",
+    "kfd",
+    "strong_sha256",
+    "release_sha256",
+    "model_stat",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "CPU_mC",
+    "CPU_mC",
+    "CPU_mC",
+    "predecessor_artifacts",
+    "tail-boot_id",
+    "tail-event",
+    "tail-label",
+    "tail-strong_closure_sha256",
+    "tail-receipt_sha256",
+    "tail-receipt",
+    "tail-future_grant"
+  ],
+  "actual_local_readiness_checked": true,
+  "exact_model_predecessor_closure_gate_preserved": true,
+  "external_checker_scope_exact": true,
+  "plan_sha256": "a98d9aba66b4f1b6fa2fe235801954fae1c0a4d28322c612b1b1f3f717f3c7b5"
+}

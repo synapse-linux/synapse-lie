@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "local_CMake_available": false,
+  "normal_and_ASan_UBSan_LSan_passed": true,
+  "actual_entry_calls_per_mode": 120,
+  "specialized_calls_per_mode": 12,
+  "unchanged_fallback_calls_per_mode": 108,
+  "malformed_views_refused_per_mode": 27,
+  "composition_controls": 8,
+  "actual_commands": 16,
+  "source_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-uniform-keys-cpu-r774/generated/attention-uniform-keys-plan.c": "ff77206f40b71ba9d85b66f3d36560861db88ecf4270622758e19089e44465ea",
+    "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6",
+    "src/dispatch.c": "b9ec9e4847ebf583fbe14042d65a24e5804c6fe01cab22352b6bd8eca64da9ac"
+  },
+  "actual_GPU_numerics": false,
+  "actual_operator_timing": false
+}

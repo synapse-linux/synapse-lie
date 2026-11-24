@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "phase": "local before SSH process creation",
+  "native_exception": "OSError errno7 E2BIG for SSH argument",
+  "actual_driver_exit_code": 1,
+  "remote_stage": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "registry_admission_created": false,
+  "source_or_kernel_changed_by_attempt": false,
+  "driver_result_sha256": "0b961aa64c0d82a9428a6a7147a4064cc69910bbb72c57b482528e25fe380518",
+  "stderr_sha256": "4249d26825413f6fbb4b93ed5a5e168f3ee76e69aae624148160ecce48e246d0",
+  "future_grant": false
+}

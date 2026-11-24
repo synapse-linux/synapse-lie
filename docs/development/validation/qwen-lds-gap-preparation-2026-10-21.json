@@ -1,0 +1,161 @@
+{
+  "counter_persistence_qualified": false,
+  "counter_persistence_status": "not_measured",
+  "date": "2026-10-21",
+  "device_state_after_connection_failure": "unobserved; no current free-machine claim",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r184-lds-gap",
+  "hypothesis": "A host idle interval can invalidate the selected raw LDS counter group; compare same known-work body without/with200ms gap. No power policy or clock actuation.",
+  "label": "lie-lds-gap-20261021-r184",
+  "latest_observed_predecessor": {
+    "at": "2026-10-21T12:53:30.139307+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-model-resource-20261021-r183",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-model-resource-20261021-r183/release.json",
+    "receipt_sha256": "65ba3d4920ffb8abc54876591b952cf38a76d7c95fa2a8d92203f6b7fdc99410",
+    "strong_closure_sha256": "6c690d12d663818f901a453e44849d66cd65039265d6ef88daf0d96f2c990a5f"
+  },
+  "launch": {
+    "GPU_admitted": false,
+    "GPU_commands": 0,
+    "exit_code": 255,
+    "receipt_sha256": "121dcfd9bdf5f7a83c4b9d092661d8f19cabf8d052a45ee758b1f522e9c02c1b",
+    "stage_started": false,
+    "stderr": "ssh: connect to host 192.168.5.157 port 22: No route to host\n",
+    "subsequent_error": "No route to host",
+    "subsequent_readonly_connection_check_exit": 255
+  },
+  "local_checks": {
+    "build_exit": 0,
+    "frozen_stage_controls": {
+      "GPU_used": false,
+      "actual_frozen_plan_sha256": "2f84a3186f9e469337e079ef180edfbed30ddc86530cbac6c7ecd747f8bac422",
+      "actual_stage_roundtrip_and_executable_preflights": true,
+      "negative_controls": [
+        "schema",
+        "label",
+        "label",
+        "whole_seconds",
+        "per_command_seconds",
+        "future_grant",
+        "leases",
+        "lease_policy",
+        "cases",
+        "operation_contract",
+        "bad-stage-unexpected",
+        "bad-stage-../escape",
+        "bad-stage-fixture"
+      ],
+      "passed": true
+    },
+    "persistence_negative_controls": {
+      "GPU_used": false,
+      "negative_controls": [
+        "no-gap",
+        "baseline-gap",
+        "negative-gap",
+        "wrong-waves",
+        "ratio-corrupt",
+        "collapsed-identical",
+        "lost-instance",
+        "unstable-ratio",
+        "single-ratio-drift",
+        "no-separation"
+      ],
+      "passed": true
+    },
+    "reader_negative_controls": {
+      "GPU_used": false,
+      "full_array_and_counter_negative_controls": [
+        "full-array-word-0",
+        "full-array-word-32",
+        "full-array-word-16447",
+        "truncated-array",
+        "stale-seed-output",
+        "invalid-counter-nan",
+        "invalid-counter-inf",
+        "invalid-counter--1",
+        "invalid-SQ_WAVES_sum",
+        "invalid-LDSBankConflict",
+        "invalid-SQC_LDS_IDX_ACTIVE",
+        "invalid-SQC_LDS_BANK_CONFLICT",
+        "wrong-frozen-model-shape",
+        "wrong-frozen-model-count",
+        "missing-hardware-instance",
+        "missing-instance-descriptor",
+        "missing-row",
+        "duplicate-row",
+        "wrong-kernel",
+        "wrong-geometry",
+        "bad-metric",
+        "wrong-values",
+        "nonfinite",
+        "missing-json"
+      ],
+      "passed": true,
+      "static_32bank_pattern_is_not_runtime_counter_evidence": true,
+      "three_address_patterns_bounds_checked": true
+    },
+    "runner_exit": 0,
+    "validation_exit": 0
+  },
+  "model_resource_cause_qualified": false,
+  "module_identity": {
+    "descriptors_sha256": "26451f42cd91816e1277f325eff6829a3dcd55f564e8a5ef6249851025c0a29f",
+    "difference": "HIP compiler unique ID and symbol lookup hashes only; instructions, descriptors and metadata identical",
+    "differing_sections": [
+      ".gnu.hash",
+      ".hash",
+      ".dynstr",
+      ".strtab"
+    ],
+    "metadata_sha256": "4fed7275091b918a99147d66f4639e1c2a9aa946a3a28415dc057e61c8ba0a51",
+    "text_sha256": "7b2539f396d568ff9027bdbe7bf2bc2d898be6af6c8dcdecfc9ffec7cab58e02"
+  },
+  "no_future_grant": true,
+  "operation_contract": {
+    "block_threads": 256,
+    "host_gap_before_rep": 5,
+    "host_gap_ms": 200,
+    "iterations": 256,
+    "repetitions": 10,
+    "shared_bytes": 32768,
+    "threads": 16384,
+    "wave_size": 32
+  },
+  "plan_sha256": "2f84a3186f9e469337e079ef180edfbed30ddc86530cbac6c7ecd747f8bac422",
+  "preserved_local_failures": [
+    {
+      "cause": "Whole-module identity assertion was overbroad; HIP unique compiler symbol changes; exact text/descriptors/metadata subsequently compared.",
+      "exit": 1,
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r184-lds-gap/validate-thermal/result.json"
+    },
+    {
+      "cause": "Audit helper variable collision; corrected before final local qualification.",
+      "exit": 1,
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r184-lds-gap/validate-reviewed-thermal/result.json"
+    }
+  ],
+  "prior_gpu_text_and_metadata_identical": true,
+  "probe_binary_sha256": "e6f6b2ccb773e567aa447d88a2d5a5c8e5a3ee1e6dfe0894450b5ff03d4422ea",
+  "schema": "synapse-lie.lds-gap-preparation.v1",
+  "scope": {
+    "commands": 4,
+    "full_output_arrays_expected": 40,
+    "model_inference": false,
+    "system_setting_change": false,
+    "throughput_claim": false
+  },
+  "selected_model_binary_unchanged": true,
+  "source_sha256": {
+    "tools/qualification/lds-resource-probe.hip": "6b50ebed3d80b85c3842625c38b913cbe84c5dcdd4342e26946af6bc0b83300d",
+    "tools/qualification/review-lds-gap.py": "b13933bde67c01e178b9a0d365122fe4a52504577fc57cacc4f5762504cfe394",
+    "tools/qualification/review-lds-resource.py": "b343892f5d9b94250387a56fbbb73af85d19965eed4b7d10533a3213639fceef",
+    "tools/qualification/test-lds-gap-review.py": "a702825ff752ad669d23fea8dda479fa302dc5162df001cba97bf5d46c44d03b",
+    "tools/qualification/test-lds-resource-review.py": "4d89d69bf814f8c7c3f6d189c9638adf741db3e8301867f0d168416bd5aa711d"
+  },
+  "status": "locally_qualified_remote_connection_failed_before_stage",
+  "whole_gpu_module_identical": false
+}

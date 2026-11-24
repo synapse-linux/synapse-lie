@@ -1,0 +1,159 @@
+{
+  "schema": "synapse-lie.completed-cobol-boundary.v1",
+  "date": "2026-11-12",
+  "passed": true,
+  "original_task": "cobol-modernization",
+  "original_task_passed": true,
+  "native_exception": null,
+  "original_task_wall_seconds": 4090.171047,
+  "original_phase_rates": {
+    "prefill": 1285.3153214295733,
+    "decode": 36.876819967857
+  },
+  "original_reasoning_tokens": 78209,
+  "original_MTP": {
+    "mtp_drafted_tokens": 82996,
+    "mtp_accepted_tokens": 58541
+  },
+  "original_turns": 49,
+  "original_parser_rejections": 6,
+  "rejected_categories": {
+    "EMPTY_FINAL": 3,
+    "NO_JSON_OBJECT": 2,
+    "INVALID_JSON": 1
+  },
+  "accepted_commands": 166,
+  "completion_markers": 2,
+  "every_turn_boundary_matches": true,
+  "longest_identical_action_run": 1,
+  "longest_identical_observation_run": 1,
+  "longest_identical_full_roundtrip": 1,
+  "empty_terminal_waits": 0,
+  "empty_final_completion_metadata": [
+    {
+      "physical_capture_ordinal": 6,
+      "witness_sha256": "cadde1ce90f7889834541a0486887a37e812dc4d83dffee31c9a5c65333a8ed6",
+      "metadata": {
+        "prompt_tokens": 7765,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "output_tokens": 35,
+        "output_token_limit": 254379,
+        "reasoning_tokens": 35,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "selected_terminal_role": "MESSAGE_END",
+      "natural_selected_EOS": true,
+      "output_limit_hit": false,
+      "all_emitted_tokens_reasoning": true
+    },
+    {
+      "physical_capture_ordinal": 12,
+      "witness_sha256": "3aba4a10cab8c0085a1d423b7d2d7e14ccefc1774a212aacfedf0859746b9865",
+      "metadata": {
+        "prompt_tokens": 13058,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "output_tokens": 9074,
+        "output_token_limit": 249086,
+        "reasoning_tokens": 9074,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "selected_terminal_role": "MESSAGE_END",
+      "natural_selected_EOS": true,
+      "output_limit_hit": false,
+      "all_emitted_tokens_reasoning": true
+    },
+    {
+      "physical_capture_ordinal": 15,
+      "witness_sha256": "81b0b5dcb5a3293c66b22dd82c2919453b2948e02628a557e9337caa1a6d6559",
+      "metadata": {
+        "prompt_tokens": 14640,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "output_tokens": 359,
+        "output_token_limit": 247504,
+        "reasoning_tokens": 359,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "selected_terminal_role": "MESSAGE_END",
+      "natural_selected_EOS": true,
+      "output_limit_hit": false,
+      "all_emitted_tokens_reasoning": true
+    }
+  ],
+  "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+  "native_trajectory_sha256": "9ee68e9a07b80a17796bebba4f9b13df11bcafb45c58b61098a084cfd9c314c5",
+  "native_classification_sha256": "830d4e05076680b0df2458881798d0b850ca612db0b7c77ae62303cad7eeb3e2",
+  "physical_native_proof_sha256": "e14d69bcd7d8cf687eb6758f95a44bb372d27a6723e5b59e7fcedc47f9866538",
+  "empty_final_metadata_proof_sha256": "2a53ce9f662fd70920bda0161df5e167c6748f2bd2e1a65bc2948e8dc2c47bd1",
+  "completed_status_sha256": "60b9a14ae78ee73e08856636ad0b23ed717074cf11e939ac7d8c31bdf4c7e76a",
+  "checks": {
+    "native": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 90.75,
+      "thermal_sha256": "36e4fc5a5c85d8bd711dddde6857fe9c18363400dbbcdcf8bdd95c5435b546b0"
+    },
+    "physical": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 91.25,
+      "thermal_sha256": "4a6e71115316eba7f73a88b3560132fd1965c290a50ce38b7cc794a37bf6f49f"
+    },
+    "boundary": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 90.875,
+      "thermal_sha256": "e8101a796cd26c58a5add173d4fabcc5cd69920aa9762c55f3e79084f4211741"
+    },
+    "empty_metadata": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 84.875,
+      "thermal_sha256": "01435313071878a5deaa9c1dbb499a5ae15226f6730de958203d737e7bf6dda6"
+    },
+    "completed_counters": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 87.5,
+      "thermal_sha256": "8e9a0ba1bbf5176d5b6a31f0848376a31db0545627bef5f9c93a09c920f047f0"
+    }
+  },
+  "GPU_used": false,
+  "model_forward": false,
+  "tensor_payload_read": false,
+  "original_benchmark_modified": false,
+  "active_R945_changed": false,
+  "full19_complete": false,
+  "raw_text_or_token_ID_exported": false,
+  "numerical_or_generation_cause_proven": false,
+  "limits": [
+    "Original Cobol PASS does not erase the six parser rejections and three empty finals.",
+    "All three empty replies are selected message-end STOP with zero cached/live-cached tokens and no output-limit hit.",
+    "The 49-turn physical/native match does not prove numerical or artifact/model-quality correctness.",
+    "Longest identical full roundtrip one does not exclude semantic or within-response repetition.",
+    "Task phase rates are observations over this trajectory, not a controlled throughput comparison."
+  ],
+  "native_phase_seconds": {
+    "environment_setup": 7.640279,
+    "agent_setup": 24.29085,
+    "agent_execution": 4023.67299,
+    "verifier": 12.879646
+  },
+  "scheduler_deltas": {
+    "completed": 49,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 3,
+    "length_in_reasoning": 0,
+    "length_in_answer": 0
+  },
+  "literal_loop_episodes": 0,
+  "original_receipt_sha256": "68e55cfa6908e1f73f70b3859699906783d6fb12990bee159193124662369933",
+  "before_snapshot_sha256": "80373b0cc0c898a7a7675ce75e07ec0782b068400db981cf80182c05473569fb",
+  "after_snapshot_sha256": "32e95f368b6d376fa19c01ca4cbada34ed105c2b2182edca968ba0227e57a160",
+  "completed_counters_sha256": "0f21fea70f03c5665919fe547288d51e42bab492e237f96dfd6dddcb088b9b4c"
+}

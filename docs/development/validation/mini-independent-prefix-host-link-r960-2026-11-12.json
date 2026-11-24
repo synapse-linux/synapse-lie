@@ -1,0 +1,268 @@
+{
+  "schema": "synapse-lie.independent-prefix-real-provider-host-link.v1",
+  "date": "2026-11-12",
+  "passed": true,
+  "classification": "MASKED-HOST-C17-LINK-ONLY",
+  "binary_sha256": "8acaf93d850e42586eb1c2f8379babe4d2de272ce02931b1973deb38521c8ace",
+  "binary_bytes": 55889488,
+  "diagnostic_source_sha256": "6db82c0a8f39b4b75f5ae761393e0d14a32a6d51792b21f876f3a924470cac04",
+  "diagnostic_object_sha256": "1cabed1cf273727fb89aadc3c0e3e87d06ab78cfc5efd1a375125c5ff8990af9",
+  "qualified_provider_archive_sha256": {
+    "liblie_gufo.a": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884",
+    "libgufo_qwen38_flash_next.a": "bceafe8b34602910196e53fe97f425280f3c56754a99f03ee5dc9dc1db558265",
+    "libgufo_qwen38_flash_next_mmq.a": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608",
+    "libgufo_core.a": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654"
+  },
+  "verified_link_path_bindings": 135,
+  "qualified_interface_header_count": 12,
+  "header_sha256": {
+    "include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138",
+    "include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "include/lie/mtp.h": "3c1528db13b544dca2ec2d360ada350b6eb6b23ea8d31590c5930c1e36cf1e1f",
+    "include/lie/sampling_observer.h": "0748f4aa41f2d1f9d596d1a9ec01110a16a434d833f3ae98d9c69d573896ef3e",
+    "include/lie/sampling.h": "76784dcea7de94a805ae2a88025a963d4df9144b6de14cffbbb7b405ba3aaa03",
+    "include/lie/state.h": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815"
+  },
+  "loaded_dependency_count": 55,
+  "loaded_library_content_sha256": [
+    "0246bf7a831868a1bc596b86a60f4822b26c2bd79a5e80142dd5743277ec9e73",
+    "047a8e1df67c147e4f6aeb91e21f0224c0240578a12e35829257cdb984a90822",
+    "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022",
+    "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265",
+    "13d3e3cb54d6120d87a0569ac67be05c029f8cd2e4bf44e75936b2721c8e08af",
+    "214fd6fdeac1b0b11b740e157f1ba394d0d3f45df47244b6d8277dcf1ee2c898",
+    "25c13c21114f01f45d2d584763458c7022c943fc04905587fb40ad763bbcd550",
+    "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5",
+    "30f17680a262758748f4977b21d3e6ea2b0221c11ab4d7f42574c399f031894f",
+    "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241",
+    "3a19e3a7541ddc0277af34957c00d3ad114e2379a6fb8d812364e94046bfae64",
+    "3afb9cc10ea6cc42fa71db49293934c285e9318eff7e684bdae38d4f5275dd5a",
+    "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea",
+    "4955ece71148fb830960dc10796e4d0ea1c2d3a145e00ca8465847e8c4e96a38",
+    "4c8eb6d2e4c3459f5100e44330067db455b7cb873742d8d8f820ee5d6a142080",
+    "5022da0fe4b034aa5dd16ca65b74ea9ff743d1b11421b9dc17a1a16440e6c929",
+    "52b2e7883f68541385f3afb0644d4d6fc1f70728d83712544fed141865f84047",
+    "566862b92dfc386fc1908ddad98ebd0c71b1b28a57188f16e03345edf8ee4fee",
+    "5e7db28802c5a95587e36158ed208c1c43793ab68d3ef53ddd8546455ece0060",
+    "5f8b8ea8bb1fb7c9b30006c5e416041aa7afd5e989d1e8615a4a36dc1822de61",
+    "61fa60a2d40fb14cfa61847b25ed78e30edb63fb02745017708989273e769838",
+    "6262820f17cd34cd327e5dbb2eefa8a740875c47c6a6f8a02fa6f1ae79152797",
+    "68a643913f9499e5a4986b793c202da085e7583714357c244a70727c57bbdb24",
+    "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450",
+    "78d6a2e22935a2e4d375a80e0874be0e57c28501c8ccd2c96ca7059396f268c6",
+    "7913c46122fd82b6de363b3ab5c01c727730604e9685ad9103323a2b3d43c12d",
+    "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2",
+    "7ea320ec0065d0523837919a9e18a7756c4cab38a04aeb8b293d2c26f1f5a186",
+    "847c5f5afbe586c2a7592c344080caf3268846af1f3be90175447e12791fad51",
+    "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27",
+    "88b90f39c71042e9ce10372acaf69ec4760c73db229b6c62b447503605614327",
+    "8afa6c22badcbd8ea969c5fcffc936e5c6dcc93c72151c8bac1d8419ee019988",
+    "9148c96476da1ca7b1945c252f1e66ce9797787534b8f76593768ab20fd8bdee",
+    "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f",
+    "97fdbba3f8fa9e903fadd2996fa478229928638185aa63a3dd4f7f453e3cb408",
+    "9982ba28e8c6bd16717fa35e7b19e530055ca08c82261ae7341865a6ac02b569",
+    "9ac36cdc693cb48e134be6d95da8e393007fc8ae7a81c00c7ded2e211f88523c",
+    "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e",
+    "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b",
+    "a045b989c7690ddd92932316d6ec4b41ef63eaafa2af2c19a2503a2e358c7edf",
+    "a263c660c5c10f7b14f17aa2af250b31a33e6b8bf80b377a31396e16a573acfe",
+    "a7d2030e59dca7bc6246bf43565e84b6630504c2d4df467f0328fad2c9cbe84c",
+    "b527e5da0b4362c598c28e0e7e98a6b3798f4a129c66d4f2a0e3d747b846612a",
+    "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3",
+    "b715b4a16a82b2255b5236889f9a99ab973b2076f1c2fae3019383659252366b",
+    "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3",
+    "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53",
+    "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222",
+    "c956eae170e9b514c4cddcc0984fd455242afa84d8a6fcc2255c0ef527039345",
+    "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665",
+    "d72003b08760852bee4c80cff32c1e6248ae6b1fda5bd313482733a4d5e70dc9",
+    "e48ceaf8c22317810bd33fc940be1fdd3e87b12744b3b0fd169d5c3d79c5da82",
+    "f41478fe7dcc93b8759d129d163d7d2f14066107d8925850af7be1a16e7ee798",
+    "f8b7db5a046b30a5d6e18fe9808b705209147e853c6c4fd3019b397c0efc40b9",
+    "fd3cd20d2272a721c600cce0ecc4abcd60adbc5cda73307abf5551c3ba355917"
+  ],
+  "source_link_plan_sha256": "60b4b45235fffdf2b6a644e2a412a6404f890d317c3422d29c3b24db29dfe383",
+  "final_build_proof_sha256": "e043014a12df58141ffc794a8f29f0dbf3c1357629919c37540e4e87b91d68f9",
+  "exact_qualified_numerical_archives_reused": true,
+  "numerical_objects_recompiled": false,
+  "independent_whole_prefix_and_actual_first_forward_oracle_available": true,
+  "shared_active_penalty_cli_available": true,
+  "final_commands": [
+    {
+      "name": "masked-usage",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.03417782695032656
+    },
+    {
+      "name": "inspect-loader",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.002027926966547966
+    },
+    {
+      "name": "inspect-dynamic",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.006445051985792816
+    }
+  ],
+  "invalid_synthetic_controls": [
+    {
+      "case": "unknown_penalty",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "no_output_directory_created": true,
+      "model_path_does_not_exist": true,
+      "private_case_sha256": "7fca28271c7e2bdfcc10f08d7dc1e70953035c00ecb269cb1b5cf513ff2f11be",
+      "GPU_used": false,
+      "model_forward": false
+    },
+    {
+      "case": "embedded_NUL_penalty",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "no_output_directory_created": true,
+      "model_path_does_not_exist": true,
+      "private_case_sha256": "13370e966801e6ac11a47e738419211e3d84511a5a846ceb4d1968a5f6cafb29",
+      "GPU_used": false,
+      "model_forward": false
+    },
+    {
+      "case": "nonboolean_independent_oracle",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "no_output_directory_created": true,
+      "model_path_does_not_exist": true,
+      "private_case_sha256": "c7bfd538e3eaa3a84cb328db3ea13b10f3d25f32713eea454cbf36542adb803b",
+      "GPU_used": false,
+      "model_forward": false
+    },
+    {
+      "case": "unsupported_rope_profile",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "no_output_directory_created": true,
+      "model_path_does_not_exist": true,
+      "private_case_sha256": "dbc84a0fdcc91d6397ce8ce0ec24d8c9ff5f735dfc55e8a40f5876f689720e1f",
+      "GPU_used": false,
+      "model_forward": false
+    },
+    {
+      "case": "invalid_context",
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "no_output_directory_created": true,
+      "model_path_does_not_exist": true,
+      "private_case_sha256": "d68d07ac7ef20146fc6e9215c6532064fb233213f71573167c4b45e8aef070f2",
+      "GPU_used": false,
+      "model_forward": false
+    }
+  ],
+  "invalid_control_proof_sha256": "6d18a1791700c53ba5e24af9e6a6b137466b3e18c3d8a68a7ac03f9087633eac",
+  "build_attempts": [
+    {
+      "name": "initial",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 94.375,
+      "thermal_sha256": "a7b80ed4eb9e864be572c030f939582225ec0a50edac2418656c9810f38dafaf"
+    },
+    {
+      "name": "resolve-original-cwd",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 90.75,
+      "thermal_sha256": "c9b12698d430b6f7201b9d202cab1d9bb2c2ef088d43e15a97abd468f24280ef"
+    },
+    {
+      "name": "resolve-direct-runtime",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 88.75,
+      "thermal_sha256": "b224d95cfa1d636d4b561c72438f875ca67b935ebee2050b3274bab877a06e19"
+    },
+    {
+      "name": "complete-loader-closure",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 89.0,
+      "thermal_sha256": "58b92d415369c536b7f037b7893edeae9c2db1d41aa1f8fba6ca696806b7ea77"
+    },
+    {
+      "name": "explicit-loader-TLS",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 86.625,
+      "thermal_sha256": "ebeebd2dff91516168cbf7397dfe1d5a0c432f9df099cd4fd9f5559e1b488eaf"
+    },
+    {
+      "name": "crt-preparation-syntax",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 88.0,
+      "thermal_sha256": "48ac7840725db92b922f57311df874b89a8f8d6711902dd225b5b0f8d33abd85"
+    },
+    {
+      "name": "complete-link-private-loader-mode",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 89.5,
+      "thermal_sha256": "67706f9613366c67a4da2d9c05de3ef96e5f6e34bb6afd2551747503e24a6463"
+    },
+    {
+      "name": "final-loader-validation",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 86.875,
+      "thermal_sha256": "d7bb16566f94cc9164389c493d3b836a0aa596b3e55de12964d2608d823305ec"
+    }
+  ],
+  "failed_builds_sources_and_logs_preserved": true,
+  "preparation_failures_are_not_original_task_attempts": true,
+  "preparation_failure_classes": [
+    "Relative archive names needed the original link working directory before local remapping.",
+    "The direct-link list omitted the runtime loader closure; all55metadata-resolved dependencies are pinned.",
+    "The target glibc interface needs its TLS loader and libc_nonshared.a rather than a shared-object-only libc alias.",
+    "One generated private preparation script has an indentation error; its actual source/exit remain.",
+    "Transferred loader bytes were read-only; only this private copy receives execute mode, without changing bytes."
+  ],
+  "input_transfer": {
+    "direct_input_proof_sha256": "f110d84f073bf00a7f72cebedaef4151e0f9629aa77e770857cd2f31b5cd1d87",
+    "direct_inputs": 38,
+    "qualified_historical_input_hashes": 37,
+    "newly_pinned_unrecorded_libuv": true,
+    "initial_oversize_refusal_preserved": true,
+    "transitive_recovery_proof_sha256": "85247abfed1e004eabcb22ce101c30c7df2f1147a96c4a81d9841c4b1159d6e8",
+    "original_transitive_transport_exit_code": 1,
+    "original_transitive_transport_failure_preserved": true,
+    "complete_entries_recovered": 3,
+    "missing_entries_fetched": 2,
+    "loader_closure_sha256": "feca942551fefd25119238b0cbf753449d2ac6c6a24020f237334d0c1f201c35",
+    "original_remote_loader_metadata_read_exit": 0,
+    "original_local_loader_projection_exit": 1,
+    "corrected_local_projection_proof_sha256": "409fd946bbc05f95e07a3f14c15d1f4817f06150a412fb35db637989567092a0"
+  },
+  "qualified_rope_archive_contract": {
+    "actual_exit_code": 0,
+    "private_compile_proof_sha256": "6775367ecda639a042d5f4a647339a04cb35f2c1529691a348f803e0ee69f951",
+    "thermal_sha256": "cfbc9e5038681b7c419195eab041167f55b1e82254db0b394e8938d671b0bba8",
+    "native_and_extended_profile_domains_differ": true
+  },
+  "GPU_used": false,
+  "model_forward": false,
+  "model_accessed": false,
+  "production_runtime_changed": false,
+  "active_original_suite_changed": false,
+  "original_benchmark_modified": false,
+  "private_target_sysroot_installed_systemwide": false,
+  "real_provider_numerical_qualification_pending": true,
+  "target_ROCm10_masked_preflight_and_fresh_post_suite_admission_pending": true,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "limits": [
+    "Only the current C17 diagnostic object was compiled. Qualified numerical/provider archives are reused byte for byte.",
+    "The private target sysroot loads successfully and usage exits2before any model input. This is not an original-model numerical comparison.",
+    "Target qualification must use the frozen ROCm10 prefix and fresh post-suite admission. No overlapping GPU window is admitted.",
+    "The actual earlier failed transfer/build/loader checks remain retained, including the partial archive deadline failure and independently verified recovery."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-hc-deferred-tile128-qualification.json",
+  "license_notice": "third_party/gufo-NOTICE and third_party/gufo/LICENSE",
+  "qualification_record": "docs/development/validation/qwen-hc-deferred-tile128-component-2026-10-28.json",
+  "qualification_record_sha256": "5e3cd1675bacf64c248e41381a4137d7f9e3e63bc72dca493bd1e3edcaff365e",
+  "actual_candidate_launch_verified": true,
+  "GPU_numerics_qualified": true,
+  "operator_benefit_qualified": false,
+  "model_inference": false,
+  "default_enabled": false,
+  "new_quantization": false,
+  "new_precision_conversion": false
+}

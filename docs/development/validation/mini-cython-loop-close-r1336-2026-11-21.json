@@ -1,0 +1,123 @@
+{
+  "scope": "halo-q2-mini-cython-loop-close-20261121-r1336",
+  "task": "build-cython-ext",
+  "native_attempts": 1,
+  "lease_policy": "owner-waived-five-fds",
+  "planned_leases": [],
+  "plan_sha256": "594fe5b609b782e4de539bf63ffb8436f07f5de045c7fba974afc4e266e9b6e3",
+  "server_sha256": "5a6f4b484c0f8fadcbd8d65ec352283a2c07dda5ab7e19382ae70775bd3ad48d",
+  "server_commit": "a1add785bf2fe91c47e99353ddf721f95f7480cb",
+  "same_original_benchmark_sources": true,
+  "server_options_added": [
+    "--loop-detection",
+    "close-reasoning"
+  ],
+  "thinking": "medium",
+  "embedded_mtp": true,
+  "ROCm": 10,
+  "unseeded": true,
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "verifier_checks": {
+    "passed": 11
+  },
+  "seconds": 1508.060128,
+  "native_phase_seconds": {
+    "environment_setup": 7.578058,
+    "agent_setup": 25.355946,
+    "agent_execution": 1441.689326,
+    "verifier": 11.58264
+  },
+  "agent_turns": 25,
+  "model_requests": 25,
+  "unassigned_requests": [],
+  "missing_witness_ids": [],
+  "native_rejections": {},
+  "native_warning_turns": [],
+  "native_terminal_commands": 70,
+  "sum_of_capped_terminal_waits_requested_s": 705.8,
+  "scheduler": {
+    "generated_tokens": 22166,
+    "reasoning_tokens": 14140,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0,
+    "length_in_reasoning": 0,
+    "length_in_answer": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "loops": {
+    "episodes": 0,
+    "reasoning_episodes": 0,
+    "answer_episodes": 0,
+    "stopped_jobs": 0
+  },
+  "empty_answers": {
+    "empty_open": 0,
+    "empty_closed": 0,
+    "empty_no_reasoning": 0
+  },
+  "observed_policy_interventions": [],
+  "longest_request": {
+    "job_id": 11,
+    "output_tokens": 4257,
+    "reasoning_tokens": 3662,
+    "finish": 1,
+    "reasoning_token_limit": 0,
+    "forced_reasoning_tokens": 0,
+    "physical_ids_complete": true,
+    "retired": true
+  },
+  "canonical_phase_deltas": {
+    "prefill": {
+      "calls": 41,
+      "tokens": 59289,
+      "duration_ns": 49753348945,
+      "failed_calls": 0,
+      "tokens_per_second": 1191.6584764081151
+    },
+    "decode": {
+      "calls": 7301,
+      "tokens": 22166,
+      "duration_ns": 547886747544,
+      "failed_calls": 0,
+      "tokens_per_second": 40.45726621306875
+    }
+  },
+  "prior_report64_seconds": 6959.553482,
+  "prior_report256_seconds": 1639.251819,
+  "published_gufo_q4_seconds": 5646.987,
+  "gufo_source": "https://kyuz0.github.io/terminal-bench-mini/",
+  "verified_artifact_hashes": 432,
+  "receipt_sha256": "73ca70469e94e7b1075fe10a4f4a99209ffb2e57eb4268059ccab60334181a6d",
+  "trajectory_sha256": "708d2cd5cc16de513fb99983c19dd3acc9f0d11fccdfec9b13191b0befd0dc24",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "original_review_passed": true,
+  "strong_sha256": "6d621b5eb0f854d35de99cba6f8e07e8dbb7256a3545d52f8ae8b5e96a928f10",
+  "release_sha256": "21106b69c4a836093c862ab87d574ce9fed0fde5ebc66602639dc566f9b2d4c8",
+  "released_at_utc": "2026-11-21T17:22:38.833397+00:00",
+  "initial_external_exit": 1,
+  "initial_ports_bindable": {
+    "19880": false,
+    "8000": false
+  },
+  "rechecks": [
+    {
+      "at": "2026-11-21T17:23:16.348615+00:00",
+      "exit": 1
+    },
+    {
+      "at": "2026-11-21T17:24:01.891984+00:00",
+      "exit": 0
+    }
+  ],
+  "recheck_exit": 0,
+  "final_ports_bindable": {
+    "19880": true,
+    "8000": true
+  },
+  "verified_external_scans": 2
+}

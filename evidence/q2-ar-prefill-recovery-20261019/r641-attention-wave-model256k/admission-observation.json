@@ -1,0 +1,19 @@
+{
+  "actual_read_only_observation": true,
+  "source": "live-observations/0002.json",
+  "label": "lie-q2-attention-wave-model256k-20261031-r641",
+  "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+  "admitted_at": "2026-10-31T01:35:18.433538+00:00",
+  "supervisor_pid": 181426,
+  "supervisor_start_ticks": 81164564,
+  "local_driver_session": 37074,
+  "local_launcher_pid": 348462,
+  "local_launcher_start_ticks": 43195301,
+  "status": "ACTIVE_FIRST_NATIVE_PROFILE",
+  "preflight_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "new_model_requests": 8,
+  "future_grant": false
+}

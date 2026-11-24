@@ -1,0 +1,97 @@
+{
+  "array_encoding": "LIEHCP01",
+  "axis": "original-F16-HC-up-K32-panel-weight-delivery",
+  "cases": [
+    "fixture"
+  ],
+  "function_symbols": {
+    "deferred_native": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "deferred_panel": "_ZN3lie8qwen_hip2hc24HcMixDeferredPanelKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "inject": "_ZN3lie8qwen_hip2hc26HcInjectDeferredNormKernelIfLb0EEEvPKT_PKfS7_PfS8_jS7_S7_",
+    "pack": "_ZN3lie8qwen_hip8hc_panel19HcUpPanelPackKernelEPKtPt",
+    "view_native": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+    "view_panel": "_ZN3lie8qwen_hip14f16_projection20HcQ8NormViewPanelMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_"
+  },
+  "future_grant": false,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 2173840,
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799"
+    },
+    "carry": {
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6"
+    },
+    "parent": {
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "operation_contract": {
+    "FP64_witnesses": 560,
+    "K": 320,
+    "M": 10240,
+    "actual_graphs": 38,
+    "calls_per_event": 32,
+    "changed_input_graph_replays": 6,
+    "comparisons": 1,
+    "complete_array_pairs": 121,
+    "consumer_routes": 2,
+    "consumer_threads": 512,
+    "distinct_timing_banks": 3,
+    "graph_dependency_edges": 27,
+    "graph_kernel_nodes": 65,
+    "measured_pairs_per_cell": 6,
+    "numerical_records": 35,
+    "numerical_reduction_or_precision_changed": false,
+    "numerical_rows": [
+      96,
+      127,
+      128,
+      129,
+      2047,
+      2048,
+      2049
+    ],
+    "optional_deferred_injection": true,
+    "original_and_mirror_resident_in_both_arms": true,
+    "original_panel_permutations": 43,
+    "pack_threads": 256,
+    "prewarm_graph_replays_per_arm": 8,
+    "private_rows": 2048,
+    "raw_pack_alignments": 8,
+    "raw_pack_original_elements": 26214400,
+    "timing_cells": 6,
+    "timing_pairs_per_cell": 8,
+    "timing_scopes": [
+      "resident-consumer",
+      "prepare-plus-consumer"
+    ],
+    "warmup_pairs_per_cell": 2
+  },
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.hc-up-panel-component.v1",
+  "staged_sha256": {
+    "fixture": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+    "loaded-images/expected-candidate.hsaco": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+    "loaded-images/expected-carry.hsaco": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+    "loaded-images/expected-parent.hsaco": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+    "review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "review-hc-up-panel.py": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13"
+  },
+  "staged_sizes": {
+    "fixture": 4510504,
+    "loaded-images/expected-candidate.hsaco": 2173840,
+    "loaded-images/expected-carry.hsaco": 41136,
+    "loaded-images/expected-parent.hsaco": 1143272,
+    "review-hc-mix-parallel.py": 7121,
+    "review-hc-up-panel.py": 8417
+  },
+  "variant_pair": [
+    0,
+    1
+  ]
+}

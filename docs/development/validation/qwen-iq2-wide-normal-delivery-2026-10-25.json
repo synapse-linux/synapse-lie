@@ -1,0 +1,60 @@
+{
+  "schema": "synapse-lie.iq2-wide-normal-delivery.v1",
+  "state": "compiled-body-bound-runtime-confirmed",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r326-iq2-wide-normal-delivery",
+  "GPU_used": false,
+  "actual_new_product_launch_verified": true,
+  "current_source_policy_automatic": true,
+  "prior_model_qualification": "docs/development/validation/qwen-iq2-wide-current256k-2026-10-24.json",
+  "shared_bench_server_C17_policy": true,
+  "identical_bench_server_HIP_fatbin": "f8ec5c02387d1bcfde15b4364f655d923b13bf458a2a4da38ecb2b63113804cc",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-wide-normal-r326/synapse-lie-bench",
+      "sha256": "d76cfc8c8f80fbe8d1bb56487abd26f1e1e016fb9561fe38035a9730ef3a5d21"
+    },
+    "server": {
+      "path": "build/q2-iq2-wide-normal-r326/synapse-lie-server",
+      "sha256": "44b567d3acce32b74bca446661b62495113441f4eb064bfb25272539abaf9c49"
+    },
+    "captured": {
+      "path": "build/q2-iq2-wide-normal-r326/synapse-lie-bench-captured",
+      "sha256": "a173cfc0b165a76316c983c6e285c230d7a63e16c1d79d27118d9afff0562cfe"
+    }
+  },
+  "all_native_1237_device_bodies_ABI_resources_unchanged": true,
+  "R323_candidate_function_body_ABI_resources_exact": true,
+  "BN64_not_linked": true,
+  "complete_measured_context_range": [
+    2048,
+    262144
+  ],
+  "rows": 2048,
+  "source_format": "original IQ2_XXS gate/up",
+  "MTP_enabled": false,
+  "focused_CTests": 10,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "CPU_peak_C": 94.625,
+  "build_receipt_sha256": "3165550b81b94be8323d6087febcaafedda7f4ada4889bbf13f0781cdeed531e",
+  "module_audit_sha256": "92fa2d9a2c83505126d74d3a60f9b3a10003bee55351d7458e6d179dcb61ac0b",
+  "future_grant": false,
+  "GPU_used_during_R326_build": false,
+  "runtime_confirmation": {
+    "run": "lie-q2-iq2-wide-normal8k-20261025-r327",
+    "qualification": "docs/development/validation/qwen-iq2-wide-normal8k-2026-10-25.json",
+    "automatic_without_override": true,
+    "native_output_vectors_exact": true,
+    "actual_HSA_bytes_exact": true,
+    "all_other_dispatches_unchanged": true,
+    "all_four_PP_means_positive": true,
+    "small_negative_pair_retained": true,
+    "artifact_hashes_verified": 148,
+    "server_HTTP_not_measured": true,
+    "normal_delivery_accepted": true
+  }
+}

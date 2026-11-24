@@ -1,0 +1,11 @@
+{
+  "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/collected.tar.zst",
+  "sha256": "b14282af843b19836a2d2013439f6005ec9406ae5d578c6c7d37bea49eababf8",
+  "bytes": 13176077,
+  "exact_archive_retained_locally": true,
+  "archive_in_git": false,
+  "full_review_bytes": 29513756,
+  "all147_collected_artifacts_hash_verified": true,
+  "full128point_raw_input_output_streams_and_traces_retained": true,
+  "no_lossy_rewriting": true
+}

@@ -1,0 +1,4 @@
+In file included from tests/test_qwen_f32_stack_oracle.c:2:
+tests/../tools/qualification/qwen_f32_stack_oracle.h:12:2: error: #error "The original-F32 qualification oracle requires finite/IEEE checks"
+   12 | #error "The original-F32 qualification oracle requires finite/IEEE checks"
+      |  ^~~~~

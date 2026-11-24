@@ -1,0 +1,1 @@
+{"passed": true, "native_metadata_is_real": true, "candidate_metadata_is_synthetic_CPU_fixture": true, "actual_candidate_HIP_metadata_tested": false, "refused_mutations": 64, "GPU_used": false}

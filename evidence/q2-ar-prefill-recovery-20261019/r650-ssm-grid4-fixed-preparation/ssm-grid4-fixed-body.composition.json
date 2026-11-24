@@ -1,0 +1,14 @@
+{
+  "canonical_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+  "reversible_coordinate_edits": 1,
+  "reverse_projection_exact": true,
+  "numerical_values_or_order_changed": false,
+  "no_guard_removed": true,
+  "no_persistent_numerical_copy": true,
+  "grid": [
+    16,
+    64,
+    1
+  ],
+  "rows": 2048
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tools/qualification/indexer_word_build",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "compile",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/private",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/private",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/private-tests.xml"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "static-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/tools/qualification/indexer-word-audit.py",
+      "--native-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/inputs/native.hsaco",
+      "--sentinel-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/sentinel.o",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/candidate.o",
+      "--contract",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/input-contract.json",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/numerical-images"
+    ],
+    "actual_exit_code": 1,
+    "timed_out": false
+  }
+]

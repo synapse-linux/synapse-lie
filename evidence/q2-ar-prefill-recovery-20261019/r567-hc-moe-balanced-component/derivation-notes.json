@@ -1,0 +1,9 @@
+{
+  "frozen_method_files_authoritative": true,
+  "generator_is_not_a_byte_exact_regenerator": true,
+  "test_method_post_generation_adaptations": [
+    "The retained HC core-case.py exit record contains actual_exit_code and timed_out only; the method test's dummy-child assertion was adapted before testing and freezing.",
+    "The prior scalar preflight banks/stored_k mutation checks were replaced with HC gate_stride and extra_field mutation checks before testing and freezing."
+  ],
+  "qualification_source": "Use the exact test-method.py, window-runner.py, core-case.py and reviewers bound by method-checks.json and window-plan.json; do not silently regenerate or edit the frozen files."
+}

@@ -1,0 +1,7 @@
+{
+  "observed_at": "2026-11-05T21:39:14.788382+00:00",
+  "actual_exit_code": 1,
+  "stdout": "",
+  "stderr": "  File \"<stdin>\", line 16\n    utf8=json.dumps(selected,sort_keys=True,indent=2)+'\n                                                      ^\nSyntaxError: unterminated string literal (detected at line 16)\n",
+  "read_only": true
+}

@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "1f58d9d33",
+  "reference": [
+    "DenseF16GEMMKernel fused SSM and SsmConvBoundaryKernel in kernels/hip/qwen_flash/f16_projection.hip",
+    "Original Q8 reconstruction in kernels/hip/qwen_flash/f16_math.hpp",
+    "Existing lossless PackQ8PlanarKernel in kernels/hip/qwen_flash/q8_planar.hip"
+  ],
+  "candidate": "DenseF16SsmPlanarKernel uses the same shared numerical body, original code/scale bits and K16 WMMA order with separate aligned code and scale streams",
+  "shape": {"m": 16384, "k": 2560, "channels": 10240, "taps": 4},
+  "extra_resident_bytes_per_matrix": 44564480,
+  "original_weight_bytes_per_matrix": 44564480,
+  "format_change": "None; original Q8_0 decoded values and model file remain unchanged",
+  "numerical_result": "R106 passes 22 full-array pairs, 22 rejecting controls, 44 FP64 witnesses, 48 full timing-array comparisons; all65536 scale bit patterns packed unchanged",
+  "performance_result": {
+    "scope": "Synthetic complete SSM projection/convolution, three distinct banks, two warmup and six alternating measured pairs; no model throughput claim",
+    "native_ms_per_call": 4.43264395,
+    "planar_ms_per_call": 4.541472483333333,
+    "latency_delta_percent": 2.4551607248611385,
+    "improving_pairs": 3,
+    "measured_pairs": 6
+  },
+  "model_integration": "Rejected; no new model allocation or runtime caller. Diagnostic API exists only with LIE_QWEN_SSM_PLANAR_DIAGNOSTIC=1",
+  "default_enabled": false,
+  "current_caller": "tools/qualification/ssm-planar-gpu.cpp -> lie_hip_qwen_ssm_planar_apply -> fixed SSM kernel plus original boundary kernel",
+  "control_invariant": "All22 original device function bodies remain byte-identical; normal production compilation has no new device function",
+  "qualification_record": "docs/development/validation/q2-ssm-planar-2026-10-20.json"
+}
