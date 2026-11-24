@@ -1,3 +1,18 @@
+## November 24 — DeepSeek V4.1 fixed weight arena
+
+The metadata owner now prices the language graph's resident weights
+separately from routed experts and disk-backed Engram. The original
+1017 catalogue has 924 fixed tensors, 10,060,841,408 encoded bytes and
+a 10,060,873,728-byte aligned device arena. Startup transfer reads
+only planned tensors from the pinned GGUF inode and uses bounded
+synchronous host-to-device copies. It publishes the device binding
+only after every copy and the final identity check. A sparse host
+fixture verifies the read offsets, transfer failure and excluded
+ranges. HIP host code compiled locally. This arena is one part of
+device admission, with session scratch, KV and expert cache priced
+separately. Original-weight upload and inference are pending.
+[Fixed weight layout](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 token embedding and logits
 
 The token-input stage gathers the original F16 row and broadcasts it

@@ -5,6 +5,7 @@
 #include "lie/deepseek41_experts.h"
 #include "lie/deepseek41_expert_sources.h"
 #include "lie/deepseek41_model.h"
+#include "lie/deepseek41_resident.h"
 #include "deepseek41_expert_sources_internal.h"
 #include <assert.h>
 #include <errno.h>
@@ -210,6 +211,10 @@ static void write_sparse_catalog_fixture(char path[64], bool misalign){
     int fd=mkstemp(path);assert(fd>=0);size_t done=0;
     while(done<f.length){ssize_t n=write(fd,f.bytes+done,f.length-done);if(n<0&&errno==EINTR)continue;assert(n>0);done+=(size_t)n;}
     assert(ftruncate(fd,(off_t)f.file_bytes)==0);
+    static const unsigned char embedding_prefix[] = {0x18, 0x3a, 0x11, 0xff, 0x73, 0x10, 0x65, 0x80};
+    assert(!strcmp(tensors[0].name, "token_embd.weight"));
+    assert(pwrite(fd, embedding_prefix, sizeof(embedding_prefix),
+                  (off_t)(f.length + tensors[0].info.data_offset)) == (ssize_t)sizeof(embedding_prefix));
     uint8_t encoded[2][LIE_DEEPSEEK41_ENGRAM_ROW_BYTES] = {{0}};
     for (size_t t = 0; t < LIE_DEEPSEEK41_ENGRAM_COUNT; ++t) {
         const size_t tensor = tensor_count - LIE_DEEPSEEK41_ENGRAM_COUNT + t;
@@ -611,6 +616,65 @@ static void test_engram_stage(const lie_deepseek41_gguf_catalog *catalog) {
     assert(memcmp(&plan, &unchanged, sizeof(plan)) == 0);
 }
 
+typedef struct {
+    uintptr_t begin;
+    unsigned copies;
+} resident_receipt;
+
+static lie_status fail_resident_copy(void *context, void *dst, const void *src, size_t bytes, lie_error *error) {
+    resident_receipt *r = context;
+    static const unsigned char want[] = {0x18, 0x3a, 0x11, 0xff, 0x73, 0x10, 0x65, 0x80};
+    assert(bytes == 4u && r->copies < 2u);
+    assert((uintptr_t)dst == r->begin + r->copies * bytes);
+    assert(memcmp(src, want + r->copies * bytes, bytes) == 0);
+    if (++r->copies == 2u) {
+        strcpy(error->message, "injected copy failure");
+        return LIE_BACKEND_FAILED;
+    }
+    return LIE_OK;
+}
+
+static void test_fixed_resident(const lie_deepseek41_model_metadata *owner,
+    const lie_deepseek41_model_metadata_info *info, const lie_deepseek41_weight_layout *layout) {
+    lie_error error = {0};
+    lie_deepseek41_resident_plan *plan = NULL;
+    assert(lie_deepseek41_resident_plan_open(owner, &plan, &error) == LIE_OK && plan);
+    const lie_deepseek41_resident_sizes sizes = lie_deepseek41_resident_plan_sizes(plan);
+    assert(sizes.tensors == info->gguf.tensor_count - 40u * 3u - 2u);
+    assert(sizes.payload_bytes == info->expert_sources.other_encoded_bytes -
+        layout->engram[0].bytes - layout->engram[1].bytes);
+    assert(sizes.arena_bytes >= sizes.payload_bytes && sizes.arena_bytes % LIE_DEEPSEEK41_RESIDENT_ALIGNMENT == 0u);
+    size_t bytes, offset;
+    assert(lie_deepseek41_resident_plan_range(plan, info->catalog->token_embedding.index, &offset, &bytes));
+    assert(offset == 0u && bytes == info->catalog->token_embedding.info->data_bytes);
+    for (size_t i = 0; i < LIE_DEEPSEEK41_ENGRAM_COUNT; ++i)
+        assert(!lie_deepseek41_resident_plan_range(plan, info->catalog->engram_embeddings[i].index, &offset, &bytes));
+    for (size_t i = 0; i < LIE_DEEPSEEK41_LAYERS; ++i) {
+        const lie_deepseek41_layer_tensors *l = &info->catalog->layers[i];
+        assert(lie_deepseek41_resident_plan_range(plan, l->attn_q_a.index, &offset, &bytes));
+        assert(offset % LIE_DEEPSEEK41_RESIDENT_ALIGNMENT == 0u && bytes == l->attn_q_a.info->data_bytes);
+        assert(!lie_deepseek41_resident_plan_range(plan, l->ffn_gate_exps.index, &offset, &bytes));
+        assert(!lie_deepseek41_resident_plan_range(plan, l->ffn_up_exps.index, &offset, &bytes));
+        assert(!lie_deepseek41_resident_plan_range(plan, l->ffn_down_exps.index, &offset, &bytes));
+    }
+    const uintptr_t base = UINT64_C(0x10000000000);
+    lie_deepseek41_device_span arena = {(void *)base, sizes.arena_bytes};
+    unsigned char stage[4];
+    resident_receipt receipt = {.begin = base};
+    lie_deepseek41_resident_binding binding = {0};
+    --arena.bytes;
+    assert(lie_deepseek41_resident_load(plan, arena, stage, sizeof(stage), fail_resident_copy, &receipt,
+        &binding, &error) == LIE_BUFFER_SMALL && receipt.copies == 0u && !binding.plan);
+    ++arena.bytes;
+    assert(lie_deepseek41_resident_load(plan, arena, arena.data, sizeof(stage), fail_resident_copy, &receipt,
+        &binding, &error) == LIE_INVALID && receipt.copies == 0u);
+    assert(lie_deepseek41_resident_load(plan, arena, stage, sizeof(stage), fail_resident_copy, &receipt,
+        &binding, &error) == LIE_BACKEND_FAILED);
+    assert(receipt.copies == 2u && !binding.plan && !binding.arena.data && strstr(error.message, "injected"));
+    lie_deepseek41_resident_plan_close(&plan);
+    assert(!plan);
+}
+
 static void test_model_metadata_owner(void){
     char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
     lie_deepseek41_model_metadata *owner=NULL;
@@ -644,6 +708,7 @@ static void test_model_metadata_owner(void){
     assert(layout.engram[0].rows == info.config.engram_rows[0] &&
            layout.engram[1].rows == info.config.engram_rows[1]);
     assert(layout.engram[1].offset >= layout.engram[0].offset + layout.engram[0].bytes);
+    test_fixed_resident(owner, &info, &layout);
     lie_row_reader_options row_options;
     lie_row_reader_options_init(&row_options);
     row_options.readers = 1;

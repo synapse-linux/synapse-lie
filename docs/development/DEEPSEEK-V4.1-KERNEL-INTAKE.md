@@ -257,6 +257,21 @@ integration remain open.
 [Pinned DS4 AMD token embedding](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_common.cuh#L84).
 [Pinned DS4 final readout](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42494).
 
+The language model's startup loader packs the typed fixed weights
+into one device arena with 256-byte boundaries. It binds by index
+in the original GGUF directory. The plan excludes the three routed
+expert tensors per layer, the two disk-backed Engram tables and
+separately loaded vision encoder weights. The original 1017 directory
+reports 924 fixed tensors. They occupy 10,060,841,408 encoded bytes
+and require a 10,060,873,728-byte device arena. The startup path
+reads from the pinned inode through a caller-owned staging buffer
+of at most 16 MiB. Representation stays unchanged. HIP uses
+synchronous upload so the same staging buffer can be reused. The
+result is published after all transfers and a final inode check.
+The provider must still price the scratch, KV and routed cache and
+own the model and session lifecycle.
+[AMD HIP transfer semantics](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/asynchronous.html#synchronous-calls).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

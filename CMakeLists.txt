@@ -2468,6 +2468,7 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_routed.c
                                       src/models/deepseek41_ffn.c
                                       src/models/deepseek41_token_io.c
+                                      src/models/deepseek41_resident.c
                                       src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
@@ -2503,6 +2504,7 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       src/models/deepseek41_hc_attention_hip.c
                                       src/models/deepseek41_ffn_hip.c
                                       src/models/deepseek41_readout_hip.c
+                                      src/models/deepseek41_resident_hip.c
                                       kernels/hip/deepseek41_activation.hip
                                       kernels/hip/deepseek41_kv.hip
                                       kernels/hip/deepseek41_kv_publish.hip)

@@ -1,18 +1,10 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/deepseek41_model.h"
+#include "deepseek41_model_internal.h"
 #include "deepseek41_engram_internal.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
-
-struct lie_deepseek41_model_metadata {
-    lie_gguf_file *file;
-    lie_deepseek41_config config;
-    lie_deepseek41_gguf_catalog catalog;
-    lie_gguf_stats stats;
-    lie_deepseek41_expert_sources *sources;
-};
 
 static lie_status fail(lie_error *error,lie_status status,const char *format,...){
     if(error){

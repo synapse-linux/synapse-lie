@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/deepseek41_gguf.h"
+#include "deepseek41_catalog_internal.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -173,22 +174,18 @@ static void tensor_clear(lie_deepseek41_tensor *tensor) {
 }
 
 static void catalog_clear_tensors(lie_deepseek41_gguf_catalog *catalog) {
-    lie_deepseek41_tensor *global[]={&catalog->token_embedding,&catalog->output_norm,
-        &catalog->output,&catalog->engram_embeddings[0],&catalog->engram_embeddings[1]};
-    for(size_t i=0;i<sizeof(global)/sizeof(global[0]);++i)tensor_clear(global[i]);
+#define CLEAR_GLOBAL(field) tensor_clear(&catalog->field);
+    LIE_DEEPSEEK41_FIXED_GLOBAL_FIELDS(CLEAR_GLOBAL)
+#undef CLEAR_GLOBAL
+    for(size_t i=0;i<LIE_DEEPSEEK41_ENGRAM_COUNT;++i)tensor_clear(&catalog->engram_embeddings[i]);
     for(size_t i=0;i<LIE_DEEPSEEK41_LAYERS;++i){
         lie_deepseek41_layer_tensors *l=&catalog->layers[i];
-        lie_deepseek41_tensor *fields[]={
-            &l->hc_attn_fn,&l->hc_attn_scale,&l->hc_attn_base,&l->attn_norm,
-            &l->attn_q_a,&l->attn_q_a_norm,&l->attn_q_b,&l->attn_kv,&l->attn_kv_a_norm,
-            &l->attn_sinks,&l->attn_output_a,&l->attn_output_b,&l->attn_compressor_kv,
-            &l->attn_compressor_norm,&l->attn_compressor_gate,&l->indexer_attn_k,
-            &l->indexer_k_norm,&l->indexer_attn_q_b,&l->indexer_proj,&l->engram_kv,
-            &l->engram_q_norm,&l->engram_k_norm,&l->hc_ffn_fn,&l->hc_ffn_scale,
-            &l->hc_ffn_base,&l->ffn_norm,&l->ffn_gate_inp,&l->ffn_exp_probs_b,
-            &l->ffn_exp_probs_vl,&l->ffn_gate_exps,&l->ffn_up_exps,&l->ffn_down_exps,
-            &l->ffn_gate_shexp,&l->ffn_up_shexp,&l->ffn_down_shexp};
-        for(size_t j=0;j<sizeof(fields)/sizeof(fields[0]);++j)tensor_clear(fields[j]);
+#define CLEAR_LAYER(field) tensor_clear(&l->field);
+        LIE_DEEPSEEK41_FIXED_LAYER_FIELDS(CLEAR_LAYER)
+#undef CLEAR_LAYER
+        tensor_clear(&l->ffn_gate_exps);
+        tensor_clear(&l->ffn_up_exps);
+        tensor_clear(&l->ffn_down_exps);
     }
 }
 

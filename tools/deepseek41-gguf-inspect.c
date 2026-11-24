@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/deepseek41_model.h"
+#include "lie/deepseek41_resident.h"
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
@@ -46,6 +47,7 @@ int main(int argc,char **argv){
     lie_deepseek41_model_metadata_info_init(&info);
     lie_deepseek41_expert_operand_plan first_expert, last_expert;
     lie_deepseek41_weight_layout layout;
+    lie_deepseek41_resident_plan *resident = NULL;
     lie_deepseek41_tokenizer *tokenizer = NULL;
     const uint64_t budget = UINT64_C(64) * 1024 * 1024;
     lie_status status = lie_deepseek41_model_metadata_open(
@@ -60,18 +62,22 @@ int main(int argc,char **argv){
     if (status == LIE_OK)
         status = lie_deepseek41_model_weight_layout(model, &layout, &error);
     if (status == LIE_OK)
+        status = lie_deepseek41_resident_plan_open(model, &resident, &error);
+    if (status == LIE_OK)
         status = lie_deepseek41_model_tokenizer_open(model, budget, &tokenizer, &error);
     if(status!=LIE_OK){
         fputs("{\"status\":\"rejected\",\"error\":",stdout);
         json_string(error.message[0]?error.message:"GGUF metadata admission failed");
         puts("}");
         lie_deepseek41_tokenizer_close(&tokenizer);
+        lie_deepseek41_resident_plan_close(&resident);
         lie_deepseek41_model_metadata_close(&model);
         return 2;
     }
     const lie_deepseek41_config *c = &info.config;
     const lie_gguf_stats stats = info.gguf;
     const lie_deepseek41_expert_sources_info source_info = info.expert_sources;
+    const lie_deepseek41_resident_sizes fixed = lie_deepseek41_resident_plan_sizes(resident);
     printf("{\"status\":\"accepted\",\"architecture\":\"deepseek4.1flash\","
            "\"version\":%u,\"file_bytes\":%llu,\"header_bytes\":%llu,"
            "\"tensor_count\":%llu,\"metadata_count\":%llu,"
@@ -93,10 +99,13 @@ int main(int argc,char **argv){
     print_expert_plan(&first_expert);
     putchar(',');
     print_expert_plan(&last_expert);
-    printf("],\"resident_limit\":%llu,\"disk_engram_bytes\":%llu}\n",
+    printf("],\"resident_limit\":%llu,\"disk_engram_bytes\":%llu,"
+           "\"fixed_tensors\":%zu,\"fixed_payload_bytes\":%zu,\"fixed_arena_bytes\":%zu}\n",
            (unsigned long long)layout.resident_limit,
-           (unsigned long long)(layout.engram[0].bytes + layout.engram[1].bytes));
+           (unsigned long long)(layout.engram[0].bytes + layout.engram[1].bytes),
+           fixed.tensors, fixed.payload_bytes, fixed.arena_bytes);
     lie_deepseek41_tokenizer_close(&tokenizer);
+    lie_deepseek41_resident_plan_close(&resident);
     lie_deepseek41_model_metadata_close(&model);
     return 0;
 }
