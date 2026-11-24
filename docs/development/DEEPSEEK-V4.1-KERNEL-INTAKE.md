@@ -57,6 +57,15 @@ The indexer graph must still perform block top-k, build the resulting
 mask and select the final compressed positions.
 [Pinned DS4 candidate scoring and filtering](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L454).
 
+The index score producer covers a causal batch and the block-masked
+single-token route. It preserves the AMD path's one wave per key,
+32 query heads, 128 values per head, F32 arithmetic and reduction order.
+The expanded FP4/E8M0 query and key arrays are accepted as F32 to retain
+the original exponent range. The C17 binding passes tests for the
+last visible key, mask bounds and masked batch rejection. The AMD
+code compiled for gfx1151.
+[Pinned DS4 index scores](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L599).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

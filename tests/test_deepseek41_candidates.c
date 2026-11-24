@@ -2,6 +2,33 @@
 #include "lie/deepseek41_candidates.h"
 #include <assert.h>
 
+static void test_index_scores(void) {
+    float scores[34], queries[2 * 32 * 128], weights[64], keys[17 * 128], mask[3];
+    lie_deepseek41_index_score_buffers b = {
+        .scores = {scores, sizeof(scores)}, .queries = {queries, sizeof(queries)},
+        .weights = {weights, sizeof(weights)}, .keys = {keys, sizeof(keys)}
+    };
+    lie_deepseek41_candidate_rows rows = {17u, 2u, 15u, 1u};
+    lie_deepseek41_index_score_plan plan;
+    assert(lie_deepseek41_index_score_bind(&rows, &b, &plan));
+    assert(plan.grid.x == 3u && plan.grid.y == 2u && plan.grid.threads == 256u);
+    assert(plan.key_bytes == sizeof(keys) && plan.query_bytes == sizeof(queries));
+    assert(plan.score_bytes == sizeof(scores) && plan.weight_bytes == sizeof(weights));
+    assert(plan.mask_bytes == 0u);
+
+    b.block_mask = (lie_deepseek41_device_span){mask, sizeof(mask)};
+    assert(!lie_deepseek41_index_score_bind(&rows, &b, &plan));
+    assert(plan.grid.y == 2u && plan.mask_bytes == 0u);
+    rows.rows = 1u;
+    assert(lie_deepseek41_index_score_bind(&rows, &b, &plan));
+    assert(plan.grid.y == 1u && plan.mask_bytes == sizeof(mask));
+    b.block_mask.bytes -= sizeof(float);
+    assert(!lie_deepseek41_index_score_bind(&rows, &b, &plan));
+    b.block_mask = (lie_deepseek41_device_span){0};
+    rows.start = 17u;
+    assert(!lie_deepseek41_index_score_bind(&rows, &b, &plan));
+}
+
 int main(void) {
     const lie_deepseek41_candidate_rows rows = {17u, 3u, 15u, 1u};
     lie_deepseek41_candidate_plan plan;
@@ -43,5 +70,6 @@ int main(void) {
     assert(!lie_deepseek41_candidate_plan_make(
         &invalid, LIE_DEEPSEEK41_CANDIDATE_BLOCK_SCORES, 0, &plan));
     assert(plan.blocks == 65536u && plan.grid.x == 256u);
+    test_index_scores();
     return 0;
 }

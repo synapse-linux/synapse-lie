@@ -2,7 +2,7 @@
 // Candidate block scoring and filtering from antirez/ds4 b3f50180, ds4_deepseek41_cuda.cuh.
 // Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
 #include "lie/deepseek41_candidates.h"
-#include <hip/hip_runtime.h>
+#include "deepseek41_wave.hpp"
 
 namespace {
 template<bool filter>
@@ -51,5 +51,52 @@ extern "C" bool lie_hip_deepseek41_candidate_filter(const lie_deepseek41_candida
         static_cast<hipStream_t>(opaque), static_cast<float *>(scores.data),
         static_cast<const float *>(scores.data), static_cast<const float *>(mask.data),
         *r, r->width, plan.mask_stride);
+    return hipGetLastError() == hipSuccess;
+}
+
+namespace {
+template<bool masked>
+__global__ void index_scores(float *scores, const float *queries, const float *weights,
+    const float *keys, const float *mask, lie_deepseek41_candidate_rows r) {
+    constexpr uint32_t heads = LIE_DEEPSEEK41_INDEX_HEADS;
+    constexpr uint32_t dim = LIE_DEEPSEEK41_INDEX_WIDTH;
+    const uint32_t lane = threadIdx.x & 31u;
+    const uint32_t row = blockIdx.y;
+    const uint32_t key_index = blockIdx.x * (blockDim.x / 32u) + threadIdx.x / 32u;
+    if (key_index >= r.width)
+        return;
+    float *score = scores + (size_t)row * r.width + key_index;
+    if (key_index >= (r.start + row + 1u) / r.ratio ||
+        (masked && mask[key_index / LIE_DEEPSEEK41_CANDIDATE_BLOCK] != 0.0f)) {
+        if (!lane)
+            *score = -INFINITY;
+        return;
+    }
+    const float *key = keys + (size_t)key_index * dim + lane;
+    const float4 kv = make_float4(key[0], key[32], key[64], key[96]);
+    const float *query = queries + (size_t)row * heads * dim + lane;
+    const float *weight = weights + (size_t)row * heads;
+    float total = 0.0f;
+    for (uint32_t head = 0; head < heads; ++head, query += dim) {
+        const float a = __fadd_rn(__fmul_rn(query[0], kv.x), __fmul_rn(query[64], kv.z));
+        const float b = __fadd_rn(__fmul_rn(query[32], kv.y), __fmul_rn(query[96], kv.w));
+        const float dot = lie::deepseek41_hip::wave_sum(__fadd_rn(a, b));
+        total += fmaxf(dot, 0.0f) * weight[head];
+    }
+    if (!lane)
+        *score = total * (1.0f / 64.0f);
+}
+}
+
+extern "C" bool lie_hip_deepseek41_index_scores(const lie_deepseek41_candidate_rows *r,
+    const lie_deepseek41_index_score_buffers *b, void *opaque) {
+    lie_deepseek41_index_score_plan plan;
+    if (!lie_deepseek41_index_score_bind(r, b, &plan))
+        return false;
+    const auto kernel = plan.mask_bytes ? index_scores<true> : index_scores<false>;
+    hipLaunchKernelGGL(kernel, dim3(plan.grid.x, plan.grid.y), dim3(plan.grid.threads), 0,
+        static_cast<hipStream_t>(opaque), static_cast<float *>(b->scores.data),
+        static_cast<const float *>(b->queries.data), static_cast<const float *>(b->weights.data),
+        static_cast<const float *>(b->keys.data), static_cast<const float *>(b->block_mask.data), *r);
     return hipGetLastError() == hipSuccess;
 }

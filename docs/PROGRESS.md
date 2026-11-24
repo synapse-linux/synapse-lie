@@ -1,11 +1,13 @@
-## November 24 — DeepSeek V4.1 pair pooling and Qwen Q4 qualification
+## November 24 — DeepSeek V4.1 device stages and Qwen Q4 qualification
 
 DeepSeek now has a HIP stage for ratio-two KV compression. It derives
 compressed visibility from the physical token frontier, pools complete
 pairs at the upstream BF16 boundary and keeps the last even row and its
 scores for the next chunk. Pooling and carry update are ordered on the
 caller stream. The C17 binding checks buffer sizes, alignment and overlap.
-The pool and Engram sources compile for gfx1151. The full session graph
+The Engram, pool and sparse index sources compile for gfx1151.
+The indexer calculates the original F32 scores and applies the causal
+block mask. Ten DeepSeek host tests passed with sanitizers. The full session graph
 and original-weight GPU qualification are still open.
 [Stage contract and pinned upstream](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 

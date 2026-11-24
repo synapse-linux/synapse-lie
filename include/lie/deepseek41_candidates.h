@@ -37,6 +37,23 @@ bool lie_hip_deepseek41_candidate_blocks(const lie_deepseek41_candidate_rows *,
 bool lie_hip_deepseek41_candidate_filter(const lie_deepseek41_candidate_rows *,
     lie_deepseek41_device_span scores, lie_deepseek41_device_span mask,
     uint32_t mask_stride, void *stream);
+typedef struct {
+    lie_deepseek41_device_span scores, queries, weights, keys, block_mask;
+} lie_deepseek41_index_score_buffers;
+
+typedef struct {
+    size_t score_bytes, query_bytes, weight_bytes, key_bytes, mask_bytes;
+    lie_gpu_launch_grid grid;
+} lie_deepseek41_index_score_plan;
+
+/* The unmasked batch has 32 F32 queries of 128 elements per token, and
+ * one F32 weight per query. A block mask is supported for a single row.
+ * Queries and keys retain the range of the upstream FP4/E8M0 expansion. */
+bool lie_deepseek41_index_score_bind(const lie_deepseek41_candidate_rows *,
+    const lie_deepseek41_index_score_buffers *, lie_deepseek41_index_score_plan *out);
+bool lie_hip_deepseek41_index_scores(const lie_deepseek41_candidate_rows *,
+    const lie_deepseek41_index_score_buffers *, void *stream);
+
 #ifdef __cplusplus
 }
 #endif

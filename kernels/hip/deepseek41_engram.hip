@@ -3,6 +3,7 @@
 // Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
 #include "lie/deepseek41_engram_stage.h"
 #include "deepseek41_bf16.hpp"
+#include "deepseek41_wave.hpp"
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
 #include <rocblas/rocblas.h>
@@ -15,11 +16,7 @@ constexpr unsigned output_width = LIE_DEEPSEEK41_ENGRAM_OUTPUT;
 constexpr unsigned channels = LIE_DEEPSEEK41_ENGRAM_CHANNELS;
 using lie::deepseek41_hip::bf16;
 
-__device__ float wave_sum(float value) {
-    for (int step = 16; step > 0; step >>= 1)
-        value += __shfl_down(value, step, 32);
-    return value;
-}
+using lie::deepseek41_hip::wave_sum;
 
 // DS4's shared-input singleton projection. Keep the float input and the
 // original lane-local accumulation order before the gate's BF16 rounding.

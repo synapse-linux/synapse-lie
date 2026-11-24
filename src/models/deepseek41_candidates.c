@@ -61,3 +61,38 @@ bool lie_deepseek41_candidate_bind(const lie_deepseek41_candidate_rows *r,
     *out = plan;
     return true;
 }
+
+bool lie_deepseek41_index_score_bind(const lie_deepseek41_candidate_rows *r,
+    const lie_deepseek41_index_score_buffers *b, lie_deepseek41_index_score_plan *out) {
+    lie_deepseek41_candidate_plan common;
+    if (!b || !out || !lie_deepseek41_candidate_plan_make(
+            r, LIE_DEEPSEEK41_CANDIDATE_BLOCK_SCORES, 0, &common) ||
+        r->rows > 65535u || (r->start + r->rows) / r->ratio > r->width ||
+        (b->block_mask.data && r->rows != 1u))
+        return false;
+    const size_t head_bytes = LIE_DEEPSEEK41_INDEX_WIDTH * sizeof(float);
+    const size_t queries = (size_t)r->rows * LIE_DEEPSEEK41_INDEX_HEADS;
+    if (queries > SIZE_MAX / head_bytes || r->width > SIZE_MAX / head_bytes)
+        return false;
+    const lie_deepseek41_index_score_plan plan = {
+        .score_bytes = common.score_bytes,
+        .query_bytes = queries * head_bytes,
+        .weight_bytes = queries * sizeof(float),
+        .key_bytes = (size_t)r->width * head_bytes,
+        .mask_bytes = b->block_mask.data ? (size_t)common.blocks * sizeof(float) : 0,
+        .grid = {common.blocks, r->rows, 1u, 256u}
+    };
+    const lie_deepseek41_device_span spans[] = {
+        b->scores, b->queries, b->weights, b->keys, b->block_mask
+    };
+    const size_t need[] = {
+        plan.score_bytes, plan.query_bytes, plan.weight_bytes, plan.key_bytes, plan.mask_bytes
+    };
+    const size_t alignment[] = {
+        _Alignof(float), _Alignof(float), _Alignof(float), _Alignof(float), _Alignof(float)
+    };
+    if (!lie_deepseek41_spans_valid(spans, need, alignment, 5))
+        return false;
+    *out = plan;
+    return true;
+}
