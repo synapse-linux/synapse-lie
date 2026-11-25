@@ -14,7 +14,17 @@ witness on `.157`. It compares MXFP4 OFF/ON/ON/OFF with C1 AR, chunk
 2,048, TG128 and cache off. The exact CLI passed up to the device query
 with HIP masked and a sparse metadata projection. Scope SHA256
 `87192a0adee3aa2c7a46f4018d8f20cf0749ca34f1e2b7cdefd58d683ca49a2a`.
-The GPU comparison is pending admission.
+The frozen executable bundle under that evidence directory pins the
+launcher, runner, independent reviewer, binary, input, model ctime and
+predecessor. Its plan SHA256 is
+`c9ba6cd671c10a941abced936f9acc2ffa4a32fd2f05fb91f84665b6aec59a21`.
+Local validation replays the transport and the admit-to-release flow
+with synthetic records. It detects a changed stage payload, KFD
+occupancy, output-ID drift and a changed physical prompt. The original
+GPU comparison is pending admission. Both the local and target hosts
+were checked for the USB disk with the DeepSeek text model. The disk
+identified by the historical receipt as `models` (UUID `FEFF-692E`)
+was not enumerated.
 
 ## November 24 — Q4 and DeepSeek original-model admission prerequisites
 
