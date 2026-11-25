@@ -28,6 +28,15 @@ Plan `ac97a15a81880ad7483d0624e00612439ae38f9cf7159c5804d1138f1837d079`,
 strong closure `2198d73231c6d80be7353d2d31c9e13578a47d3093980b35bc4b237011fb4b56`,
 release `0dc3c68f9fdf35c44e9cc70bcdcdf929628896d62f2df8b8002b4472e20b85d1`.
 
+The rebuilt default binary reached 48 four-row prefill dispatches
+with the setting absent and returned to 96 two-row dispatches with
+the explicit fallback. Both trace commands and independent review
+exited zero. Local replay matched all 27 hashes and the external
+checks confirmed retirement and an empty KFD.
+Default plan `c67c8823783ae012f3c7d19ddfe8744f881202cdb01a91e7f2215b5eda5b4037`,
+strong closure `4571e460524f673fd964209b1e8cf205a6507c394218454f56576f4143a41e7f`,
+release `593db127ad17a94d35fbb35b32cdbce92d0d4b7a80128c2f2785ec70da7b3f8e`.
+
 ## November 26 — DeepSeek V4.1 original PP2048/TG128 on USB4
 
 One C1 corpus walk used the official Flash-1017 text GGUF on .157 with
@@ -36,7 +45,8 @@ cache disabled. The core expert cache used 4,096 slots and reserved
 40,768,634,880 bytes. The sample measured 8.826 tok/s prefill (232.041 s)
 and 4.991 tok/s decode (25.644 s). The core recorded 59,774,128,128 read
 bytes, 6,003 completed expert loads and 1,907 evictions. The prefill
-used 5,202 expert windows across the full execution graph.
+submitted 5,202 windows across the full prefill graph. Of these,
+5,120 were routed windows (128 per layer across 40 layers).
 
 The official Antirez DS4 ROCm build at `b3f50180ec2c7324892be1f50bc83555ccb8d5e7`
 measured 27.98 tok/s prefill and 6.18 tok/s decode (6.38 after the

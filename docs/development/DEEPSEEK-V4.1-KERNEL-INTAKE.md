@@ -381,9 +381,15 @@ AR decode calls with the 24-expert core cache. Both output IDs and the
 completed expert reads were recorded. A separate original-model server
 run passed loopback readiness, Chat Completions, Responses and graceful
 shutdown. Both routes consumed seven prompt tokens and generated two.
-Model metadata and mount identity matched after each release. Numerical
-comparison with pinned DS4 and representative throughput remain open.
+Model metadata and mount identity matched after each release. The
+November 26 PP2048/TG128 benchmark used this model on the same USB4
+mount and matched the pinned DS4 ROCm build on all 2,048 physical prompt
+IDs. LIE measured 8.83 tok/s prefill and 4.99 tok/s decode. DS4 measured
+27.98 and 6.18 tok/s. Both selected first token 16 and the generated
+text diverged at byte offset 21. A stage-level numerical comparison
+remains open.
 [Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
+[PP2048/TG128 comparison](../PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
 The first provider supports one text sequence. Speculative generation,
 vision, DSML tools, DRY and serialized KV reuse are outside this path.
 [Pinned DS4 server renderer](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_server.c#L3384).
