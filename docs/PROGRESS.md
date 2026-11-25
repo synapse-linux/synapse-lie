@@ -45,6 +45,17 @@ Plan `20cacfbb7bb39be72ccdd9e7b433da590baca018db04115d5095752a7acd3584`,
 strong closure `7e51327f5c0c07aad9853625d9a61832c77bd2c8ca5b7ee271444d52e01e3a65`,
 release `e01a59a2ab8d696599a00edd8f067ca6c41fc3fa8a503f29a951cb3bf50819cf`.
 
+The rebuilt default passed the same four synthetic parity cases
+through the public HIP dispatcher. The trace contains 16 paired
+dispatches and 16 scalar control dispatches. The frozen reviewer
+counted the eight HIP buffer fills as projection dispatches and
+exited one. Replay on the 18 hash-verified artifacts accounts for
+those fills and confirms the dispatch and parity. External checks
+confirmed release, retirement and unchanged USB4 model identity.
+Plan `ac64c68236edd15b76c37f5d985e639e111d20fba7575112d28b08765451d294`,
+strong closure `0cd8043409d05f7724396921003b2e44267f69d9e9f8970008d78df65ae23789`,
+release `cedbb0a55bbc315efb35f260fc97511911c8b72e3980d08e54e7224590a246c9`.
+
 ## November 26 — Exact MXFP4 prefill on Antirez Qwen Q4
 
 The gfx1151 dispatcher selects four rows per wave for the qualified
@@ -111,6 +122,11 @@ comparison is still needed to localize the numerical difference.
 DS4 maps the whole active layer for prefill. LIE's routed window
 plan caps each launch at 96 entries and retires its cache loan
 between calls. Stage attribution is needed to quantify that cost.
+The pinned DS4 ROCm prefill dispatch also enables a tiled Q8 WMMA
+path for eligible large batches in the default mode. It converts
+matrix operands to FP16 before F32 accumulation. The `--quality`
+setting bypasses that dispatch. The LIE paired Q8 path keeps its
+F32 arithmetic.
 
 The model command and independent review exited zero. Local review matched
 and all 18 stage hashes verified. External retirement and KFD scans passed,
