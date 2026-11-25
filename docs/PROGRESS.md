@@ -1,3 +1,25 @@
+## November 25 — DeepSeek V4.1 original Flash-1017 smoke on USB4
+
+The native HIP bench used the original Antirez Q2 GGUF directly from
+the USB4 volume `FEFF-692E` on .157. The shared core opened the model
+in 9.696 s, consumed all four physical prompt IDs without a KV cache hit,
+and returned two output IDs after two AR decode calls. The core-owned
+expert stream completed 1,141 loads and recorded 11,361,366,016 read
+bytes with a 24-expert cache. Prefill and decode took 2.637 s and 1.816 s
+respectively. The bounded smoke verifies execution on original weights.
+Performance qualification, pinned DS4 numerical comparison and original
+HTTP serving remain open.
+
+All 22 focused host CTests passed. The first submission failed before
+admission because the plan occupied multiple transport lines. The
+single-line r2 plan `585fde25a96a8b89b77d57e5e6227d74a4b586d2e14e3bd068e9581c38b4efd3`
+passed masked preflight, inference and independent review. The local
+review matched and all 18 stage artifact hashes verified. Strong closure
+`1294b6e77440b07929b0852683030cbd8005f1c2c8f037886d75704fe35e47d8`
+and release `32e0c7b97a3d1f93ea572f25e228211c858dab6ebaa9df2cb20972dc9e3e3a5f`
+were independently checked against the registry, two empty owned process
+and KFD scans, and unchanged model and mount identity.
+
 ## November 25 — Antirez Qwen Q4 is the model qualification target
 
 The original-weight plan uses `Qwen3.8-Flash-Next-Q4.gguf` from Antirez.
