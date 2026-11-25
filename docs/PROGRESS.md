@@ -1,3 +1,35 @@
+## November 26 — DeepSeek V4.1 same-history logit comparison
+
+The native diagnostic captured all 129,280 F32 logits from the
+existing readout after PP2048 and on eight AR steps. It used the
+baseline arithmetic and the same physical IDs and USB4 model as
+the upstream runs. The DS4 `--quality` run produced a complete
+prefill frontier and five complete decode frontiers, then hit the
+400-second phase limit during demand reloads. The reference command
+retained exit -15. A separate LIE window completed its capture.
+
+LIE and DS4 `--quality` chose the same top-ranked token on all
+six available same-history frontiers, at positions 2048 through
+2053. The prefill RMSE over the 129,280 finite logits was 0.496
+against DS4 `--quality` and 0.495 against the standard DS4 run.
+The two upstream settings differed by 0.349 RMSE on the same
+prefill frontier. These results localize a numerical difference
+to work executed by the first prefill readout. The six matching
+choices cover the available same-history prefix. The profile
+comparison has separate timing evidence.
+
+The timeout receipt and all 23 reference artifacts were retained
+and checked. The LIE capture and independent review exited zero,
+and local replay matched all 19 stage hashes. Both windows passed
+two external retirement and KFD scans and kept the USB4 model
+and mount unchanged. Reference plan
+`a5bd1b638bfdd6abb11f828070ffa8e2df1235ec87f5f20afbe95349d42bf1f5`,
+strong closure `007c8cdf2633cb2c134f8b79392b095c14aa8a2d9099b630090710ac826e254d`,
+release `52424a6c5a685dabe43502e7ebb3b6b4cfc7ffdb39424dc35e5ded960942c430`.
+Native plan `fd46d5544fe287bd08815bf9b7ae5ae667fbd8158d80a87bf8736da9ce69bcde`,
+strong closure `e60b3ee8014e429c3a65d580c7abc175ef742a54e7a69182bd35b0819ae5a288`,
+release `d46c8967f409c47497eb8ebba2c8d70b6ce9ed9b4c157bc8874cfe7b2461e4ff`.
+
 ## November 26 — DeepSeek V4.1 Q8 prefill attribution
 
 The native PP2048/TG1 ROCm trace recorded 228.735 s of prefill and
