@@ -1,3 +1,21 @@
+## November 25 — Antirez Qwen Q4 is the model qualification target
+
+The original-weight plan uses `Qwen3.8-Flash-Next-Q4.gguf` from Antirez.
+Gufo supplies the wide-tile scheduling reference. The Antirez port
+keeps MXFP4/E8M0 weight storage and its F32 down output, and changes
+the prefill activation and projection path. Its numerical fixture can
+now be reviewed independently with `--mxfp4-only`. Replaying the saved
+gfx1151 arrays passed for both tile widths. All three host tests for
+eligibility, routing and launches also passed with sanitizers.
+
+The local scope `halo-qwen-antirez-q4-mxfp4-core2k-20261125-r1` binds one
+bench binary, 2,048 physical corpus IDs and the exact Antirez file
+witness on `.157`. It compares MXFP4 OFF/ON/ON/OFF with C1 AR, chunk
+2,048, TG128 and cache off. The exact CLI passed up to the device query
+with HIP masked and a sparse metadata projection. Scope SHA256
+`87192a0adee3aa2c7a46f4018d8f20cf0749ca34f1e2b7cdefd58d683ca49a2a`.
+The GPU comparison is pending admission.
+
 ## November 24 — Q4 and DeepSeek original-model admission prerequisites
 
 The production core bench for each provider accepted the official GGUF
@@ -9,9 +27,8 @@ runs check the product's startup path with the original catalogue.
 Read-only inspection found the fully allocated 177,280,286,720-byte
 Antirez Qwen Q4 file on `.157`. Its PLE table starts at relative offset
 74,868,770,080 and is served by a separate reader. File size alone cannot
-establish device memory fit. The four Unsloth UD-Q4_K_XL paths of the
-historical Gufo comparison are absent. The Antirez file needs its own
-MXFP4 OFF/ON comparison.
+establish device memory fit. The Antirez file is the qualification target
+for the MXFP4 OFF/ON comparison.
 
 The same inspection found the DeepSeek V4.1 vision sidecar. The 365,713,686,528-byte
 Flash-1017 text GGUF is still missing. The model filesystem had 216,572,358,656

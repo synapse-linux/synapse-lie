@@ -126,21 +126,29 @@ def mxfp4(root, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allow-shared-q8-midpoints", action="store_true",
-                        help="require exact device parity and verify each shared Q8 midpoint with integer dots")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--mxfp4-only", action="store_true",
+                       help="review only the Antirez MXFP4 fixture command and arrays")
+    scope.add_argument("--allow-shared-q8-midpoints", action="store_true",
+                       help="require exact device parity and verify each shared Q8 midpoint with integer dots")
     parser.add_argument("collection", type=Path)
     args = parser.parse_args()
     try:
         phase(args.collection, "preflight")
         hashes = {}
-        midpoints = gufo(args.collection, hashes, args.allow_shared_q8_midpoints)
+        gufo_comparison = {}
+        if not args.mxfp4_only:
+            midpoints = gufo(args.collection, hashes, args.allow_shared_q8_midpoints)
+            gufo_comparison = {
+                "gufo_bit_exact_elements_per_arm": ELEMENTS,
+                "q8_shared_device_midpoints_vs_cpu": midpoints,
+            }
         maximum = mxfp4(args.collection, hashes)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Qwen Q4 fixture review failed: {error}\n")
     print(json.dumps({
         "passed": True,
-        "gufo_bit_exact_elements_per_arm": ELEMENTS,
-        "q8_shared_device_midpoints_vs_cpu": midpoints,
+        **gufo_comparison,
         "mxfp4_max_absolute_error": maximum,
         "artifact_sha256": hashes,
     }, sort_keys=True))
