@@ -165,7 +165,7 @@ extern "C" bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
     if (r->type == LIE_GGUF_Q8_0 && r->rows == 2048u && r->inputs <= LIE_DEEPSEEK41_HIDDEN) {
         static const bool pair_enabled = [] {
             const char *value = std::getenv("LIE_DS41_Q8_PAIR_PREFILL");
-            return value && std::strcmp(value, "1") == 0;
+            return !value || std::strcmp(value, "1") == 0;
         }();
         if (pair_enabled) {
             hipLaunchKernelGGL(projection_q8_pair, dim3(plan.grid.x, plan.grid.y / 2u, plan.grid.z),

@@ -13,23 +13,37 @@ strong closure `621cb0c37109f3ffd2ccb7da301bea78b83ffd1fee07d066a76d0c1f65b0f4e9
 release `51a44250fbd4e6f0d9fbd690a416eeb1754ab867f3a1c64c530d8edd9f78b4cf`.
 Local review reproduced the remote result and verified 22 hashes.
 
-The experimental `LIE_DS41_Q8_PAIR_PREFILL=1` route reuses each
-Q8_0 weight for two tokens, with per-token F32 accumulators and
-the existing output rounding. It selects PP2048 Q8 only with
-input widths up to 5120. Four synthetic gfx1151 cases matched
+The paired route reuses each Q8_0 weight for two tokens, with
+per-token F32 accumulators and the existing output rounding.
+The default selects PP2048 Q8 only with input widths up to 5120.
+Set `LIE_DS41_Q8_PAIR_PREFILL=0` to reproduce the fallback.
+Four synthetic gfx1151 cases matched
 88,739,840 output words bit for bit and preserved their guards.
 The minimum of three GPU event samples per case measured
 160.987 to 96.027 ms for the shared gate/up shape, 980.705 to
 610.684 ms for query B, 557.084 to 337.121 ms for grouped output
-A, and 1.003 to 0.600 ms for a grouped output tail. The real-model
-comparison is separate. Both focused host CTests passed with
-ASan and UBSan.
+A, and 1.003 to 0.600 ms for a grouped output tail. Both focused
+host CTests passed with ASan and UBSan. The paired wave32 code
+uses 16 VGPRs with zero private segment and zero spill.
 Plan `3f49258ba556d6a40b712f2b4c255cc8877a5dbd9279e7b46db32fb27083f53f`,
 strong closure `d6673b1e6afa25fe815ecc6afca8ed7dccfa38a2daf502e0f03e80f159902bbc`,
 release `c5939b25c2a2fb236ef61c372964c3c8514c30e6906a0c191180181f06956fa6`.
 Local review reproduced the remote result and verified 16 hashes.
 External checks confirmed retirement, empty KFD and unchanged
 model and USB4 mount after both windows.
+
+One matched original-model PP2048/TG128 pair used the same binary,
+2,048 physical IDs and 4,096 expert-cache slots. Prefill fell from
+228.154 to 192.651 s (8.976 to 10.631 tok/s, +18.428%).
+Decode measured 5.068 and 5.049 tok/s with the same route.
+All 128 output IDs matched. The one-pair order leaves cache and
+thermal variation unquantified. Peak CPU temperature was 62.875 C.
+Both commands and independent review exited zero. Local review
+matched all 23 stage hashes. Two external owned-process and KFD
+scans were empty and the USB4 model and mount matched.
+Plan `20cacfbb7bb39be72ccdd9e7b433da590baca018db04115d5095752a7acd3584`,
+strong closure `7e51327f5c0c07aad9853625d9a61832c77bd2c8ca5b7ee271444d52e01e3a65`,
+release `e01a59a2ab8d696599a00edd8f067ca6c41fc3fa8a503f29a951cb3bf50819cf`.
 
 ## November 26 — Exact MXFP4 prefill on Antirez Qwen Q4
 
