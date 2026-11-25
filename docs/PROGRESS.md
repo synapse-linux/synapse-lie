@@ -1,3 +1,36 @@
+## November 26 — DeepSeek V4.1 Q8 prefill attribution
+
+The native PP2048/TG1 ROCm trace recorded 228.735 s of prefill and
+207.612 s summed over 25,367 kernel dispatches. Dense Q8 projections
+accounted for 131.775 s. Routed IQ2 gate/up accounted for 38.549 s
+and routed Q2 down for 32.023 s. The 17,176 traced GPU copies summed
+to 1.330 s. The union of kernel and copy intervals was 208.942 s
+out of 236.208 s from the first to last recorded GPU event. The
+remaining interval includes setup, host and I/O activity. The trace
+measures dispatch costs and does not isolate storage latency.
+Plan `a0fa9bcbf10edcafec0e00addae3381bf70781c5fda20d7e9a112423ba3e7528`,
+strong closure `621cb0c37109f3ffd2ccb7da301bea78b83ffd1fee07d066a76d0c1f65b0f4e9`,
+release `51a44250fbd4e6f0d9fbd690a416eeb1754ab867f3a1c64c530d8edd9f78b4cf`.
+Local review reproduced the remote result and verified 22 hashes.
+
+The experimental `LIE_DS41_Q8_PAIR_PREFILL=1` route reuses each
+Q8_0 weight for two tokens, with per-token F32 accumulators and
+the existing output rounding. It selects PP2048 Q8 only with
+input widths up to 5120. Four synthetic gfx1151 cases matched
+88,739,840 output words bit for bit and preserved their guards.
+The minimum of three GPU event samples per case measured
+160.987 to 96.027 ms for the shared gate/up shape, 980.705 to
+610.684 ms for query B, 557.084 to 337.121 ms for grouped output
+A, and 1.003 to 0.600 ms for a grouped output tail. The real-model
+comparison is separate. Both focused host CTests passed with
+ASan and UBSan.
+Plan `3f49258ba556d6a40b712f2b4c255cc8877a5dbd9279e7b46db32fb27083f53f`,
+strong closure `d6673b1e6afa25fe815ecc6afca8ed7dccfa38a2daf502e0f03e80f159902bbc`,
+release `c5939b25c2a2fb236ef61c372964c3c8514c30e6906a0c191180181f06956fa6`.
+Local review reproduced the remote result and verified 16 hashes.
+External checks confirmed retirement, empty KFD and unchanged
+model and USB4 mount after both windows.
+
 ## November 26 — Exact MXFP4 prefill on Antirez Qwen Q4
 
 The gfx1151 dispatcher selects four rows per wave for the qualified

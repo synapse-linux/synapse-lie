@@ -6,10 +6,19 @@
 #include "deepseek41_bf16.hpp"
 #include "deepseek41_wave.hpp"
 #include <hip/hip_fp16.h>
+#include <cstdlib>
+#include <cstring>
 
 namespace {
 using lie::deepseek41_hip::bf16;
 using lie::deepseek41_hip::wave_sum;
+
+__device__ float q8_weight(const unsigned char *block, uint32_t lane) {
+    const float local = lane == 0u
+        ? __half2float(__ushort_as_half(*reinterpret_cast<const uint16_t *>(block))) : 0.0f;
+    const float scale = __shfl(local, 0, 32);
+    return scale * (float)reinterpret_cast<const int8_t *>(block + 2u)[lane];
+}
 
 template<uint32_t type>
 __device__ float dot(const unsigned char *weights, const float *input, uint32_t width, uint32_t lane) {
@@ -17,11 +26,7 @@ __device__ float dot(const unsigned char *weights, const float *input, uint32_t 
     if constexpr (type == LIE_GGUF_Q8_0) {
         for (uint32_t i = 0; i < width / 32u; ++i) {
             const unsigned char *block = weights + (size_t)i * 34u;
-            const float local = lane == 0u
-                ? __half2float(__ushort_as_half(*reinterpret_cast<const uint16_t *>(block))) : 0.0f;
-            const float scale = __shfl(local, 0, 32);
-            const int value = reinterpret_cast<const int8_t *>(block + 2u)[lane];
-            result += scale * (float)value * input[i * 32u + lane];
+            result += q8_weight(block, lane) * input[i * 32u + lane];
         }
     } else if constexpr (type == LIE_GGUF_F16) {
         const auto *row = reinterpret_cast<const __half *>(weights);
@@ -61,6 +66,44 @@ __global__ void projection(float *output, const unsigned char *weights, const fl
     float sum = dot<type>(w, x, r.inputs, lane);
     if (lane == 0)
         output[((size_t)token * r.groups + group) * r.outputs + column] = r.round_bf16 ? bf16(sum) : sum;
+}
+
+// Two PP2048 tokens share the same decoded Q8_0 weight. Each lane
+// maintains the original accumulation order for each token.
+__global__ void projection_q8_pair(float *output, const unsigned char *weights, const float *input,
+                                   lie_deepseek41_dense_request r, size_t weight_row_bytes) {
+    extern __shared__ float staged[];
+    float *first_input = staged;
+    float *second_input = staged + r.inputs;
+    const uint32_t group = blockIdx.z;
+    const uint32_t token = 2u * blockIdx.y;
+    const size_t row = (size_t)token * r.groups + group;
+    const float *first = input + row * r.inputs;
+    const float *second = first + (size_t)r.groups * r.inputs;
+    for (uint32_t i = threadIdx.x; i < r.inputs; i += blockDim.x) {
+        first_input[i] = first[i];
+        second_input[i] = second[i];
+    }
+    __syncthreads();
+
+    const uint32_t column = blockIdx.x * (blockDim.x / 32u) + threadIdx.x / 32u;
+    if (column >= r.outputs)
+        return;
+    const uint32_t lane = threadIdx.x & 31u;
+    const unsigned char *w = weights + ((size_t)group * r.outputs + column) * weight_row_bytes;
+    float first_sum = 0.0f;
+    float second_sum = 0.0f;
+    for (uint32_t i = 0; i < r.inputs / 32u; ++i) {
+        const float value = q8_weight(w + (size_t)i * 34u, lane);
+        first_sum += value * first_input[i * 32u + lane];
+        second_sum += value * second_input[i * 32u + lane];
+    }
+    first_sum = wave_sum(first_sum);
+    second_sum = wave_sum(second_sum);
+    if (!lane) {
+        output[row * r.outputs + column] = r.round_bf16 ? bf16(first_sum) : first_sum;
+        output[(row + r.groups) * r.outputs + column] = r.round_bf16 ? bf16(second_sum) : second_sum;
+    }
 }
 
 // Wide F16 singleton uses DS4's ordered contiguous chunks, not a wave tree.
@@ -119,6 +162,19 @@ extern "C" bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
     if (!lie_deepseek41_dense_bind(r, b, &plan))
         return false;
     const auto stream = static_cast<hipStream_t>(opaque);
+    if (r->type == LIE_GGUF_Q8_0 && r->rows == 2048u && r->inputs <= LIE_DEEPSEEK41_HIDDEN) {
+        static const bool pair_enabled = [] {
+            const char *value = std::getenv("LIE_DS41_Q8_PAIR_PREFILL");
+            return value && std::strcmp(value, "1") == 0;
+        }();
+        if (pair_enabled) {
+            hipLaunchKernelGGL(projection_q8_pair, dim3(plan.grid.x, plan.grid.y / 2u, plan.grid.z),
+                dim3(plan.grid.threads), 2u * plan.shared_bytes, stream, static_cast<float *>(b->output.data),
+                static_cast<const unsigned char *>(b->weights.data), static_cast<const float *>(b->input.data),
+                *r, plan.weight_row_bytes);
+            return hipGetLastError() == hipSuccess;
+        }
+    }
     if (plan.grid.threads == 32u) {
         hipLaunchKernelGGL(projection_f16_ordered, dim3(plan.grid.x, 1, plan.grid.z), dim3(32),
             0, stream, static_cast<float *>(b->output.data), static_cast<const __half *>(b->weights.data),
