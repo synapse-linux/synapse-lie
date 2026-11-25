@@ -115,6 +115,10 @@ typedef struct {
     size_t group_bytes;
     bool wave64;
 } lie_qwen_moe_vector_plan;
+/* Antirez Q4 experimental PP2048 down projection. The 20,480 rows
+ * are flattened prefill slots. Partition only output rows within a wave. */
+bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *,
+                                               lie_qwen_moe_vector_plan *);
 /* Host metadata only; original formats, grouped/split and wave selection.
  * Device IDs and borrowed buffer extents remain the admitted caller contract.
  * Refusal leaves plan unchanged; there is no allocation or GPU readback. */

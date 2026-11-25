@@ -1,3 +1,21 @@
+## November 26 — DeepSeek V4.1 original PP2048/TG128 on USB4
+
+One C1 corpus walk used the official Flash-1017 text GGUF on .157 with
+2,048 physical IDs, a 2,048-token prefill chunk, 128 AR outputs, and KV
+cache disabled. The core expert cache used 4,096 slots and reserved
+40,768,634,880 bytes. The sample measured 8.826 tok/s prefill (232.041 s)
+and 4.991 tok/s decode (25.644 s). The core recorded 59,774,128,128 read
+bytes, 6,003 completed expert loads and 1,907 evictions. The prefill
+used 5,202 expert windows. This single sample measures the current native
+implementation. Stage timings and the matched upstream comparison are open.
+
+The model command and independent review exited zero. Local review matched
+and all 18 stage hashes verified. External retirement and KFD scans passed,
+and the USB volume and original model identity matched.
+Plan `d3273f7b1bf45c6ce78b8c5bcb94b7819e0f990db0655ecdabb36f30751775dc`,
+strong closure `188e674e430ae2382c86878723adf4ea927ad20e2bfbfa6733a8f546cee78dca`,
+release `2494723ecd9d87884018e06124528cb9db54efb16673d3f5dff70356a58b6dfa`.
+
 ## November 25 — Qwen Q4 original HTTP and MXFP4 kernel attribution
 
 The Antirez Qwen Q4 server reached readiness in 18.551 s with the

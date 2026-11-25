@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include "lie/hip_qwen_moe_vector.h"
 #include "moe_vector.hpp"
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+#include <cstdlib>
+#include <cstring>
+#endif
 namespace {
 using namespace lie::qwen_hip::moe_vector;
 template <int Tokens = 2>
@@ -68,6 +72,13 @@ void launch(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &
                     plain<Type, 4>(s, p, step, w, nullptr, x, ids, out, stream);
                 else
                     plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+            } else if constexpr (Type == QuantType::MXFP4) {
+                if (p.row_group == 4)
+                    plain<Type, 4>(s, p, step, w, nullptr, x, ids, out, stream);
+                else
+                    plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
+#endif
             } else
                 plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
         }
@@ -114,6 +125,14 @@ extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, cons
     if (!weights || !input || !ids || !out || !lie_qwen_moe_vector_plan_make(s, &p) ||
         (s->gated && (!up || (s->tokens > 1 && !groups))))
         return false;
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+    static const bool rows4_enabled = [] {
+        const char *value = std::getenv("LIE_QWEN_Q4_MXFP4_ROWS4");
+        return value && std::strcmp(value, "1") == 0;
+    }();
+    if (rows4_enabled)
+        (void)lie_qwen_moe_mxfp4_prefill_rows4_plan_make(s, &p);
+#endif
     auto stream = static_cast<hipStream_t>(opaque);
     for (uint32_t i = 0; i < p.count; ++i) {
         const auto &step = p.steps[i];

@@ -7,6 +7,7 @@
 // Compile actual enqueue dispatchers with host tags, excluding GPU arithmetic.
 #define LIE_HIP_QWEN_MOE_VECTOR_HPP
 #define LIE_HIP_QWEN_MOE_BATCH_WAVE64_HPP
+#define LIE_QWEN_MXFP4_ROWS4_GFX1151 1
 namespace lie::qwen_hip::moe_vector {
 using namespace lie::moe_vector_reference;
 }
@@ -116,6 +117,57 @@ static void compare(lie_qwen_moe_vector_shape s) {
     }
     ++cases;
 }
+static void mxfp4_rows4_contract() {
+    constexpr lie_qwen_moe_vector_shape valid{39, 640, 2560, 20480, 1, 32, false, false};
+    lie_qwen_moe_vector_plan control, candidate;
+    require(lie_qwen_moe_vector_plan_make(&valid, &control), "MXFP4 control refused");
+    require(lie_qwen_moe_mxfp4_prefill_rows4_plan_make(&valid, &candidate),
+            "MXFP4 PP2048 candidate refused");
+    require(control.row_group == 2 && control.steps[0].grid.x == 1280 &&
+            candidate.row_group == 4 && candidate.steps[0].grid.x == 640,
+            "MXFP4 row partition differs");
+    candidate.row_group = control.row_group;
+    candidate.steps[0].grid.x = control.steps[0].grid.x;
+    require(same_plan_fields(control, candidate), "MXFP4 row variant changed other plan fields");
+
+    for (uint32_t slots : {1u, 10u, 80u, 10240u, 20479u, 20481u}) {
+        auto wrong = valid;
+        wrong.tokens = slots;
+        require(!lie_qwen_moe_mxfp4_prefill_rows4_plan_make(&wrong, &candidate) &&
+                same_plan_fields(control, candidate), "Nonmatching schedule changed the plan");
+    }
+
+    auto *weights = reinterpret_cast<void *>(0x1000);
+    auto *input = reinterpret_cast<ref::block_q8_1 *>(0x3000);
+    auto *ids = reinterpret_cast<int32_t *>(0x4000);
+    auto *output = reinterpret_cast<float *>(0x6000);
+    const auto record_original = [&](lie_qwen_moe_vector_shape shape) {
+        ref::launches.clear();
+        ref::launch_moe<ref::QuantType::MXFP4>(weights, input, ids, output, shape.k, shape.m,
+                                              shape.tokens, shape.used, shape.input_stride, nullptr);
+        require(ref::launches.size() == 1, "Expected one original MXFP4 launch");
+        return ref::launches[0];
+    };
+    auto expected = record_original(valid);
+    expected.tag.rows = 4;
+    expected.grid.x = 640;
+
+    require(setenv("LIE_QWEN_Q4_MXFP4_ROWS4", "1", 1) == 0, "Cannot select MXFP4 variant");
+    ref::launches.clear();
+    require(lie_hip_qwen_moe_vector(&valid, weights, nullptr, input, ids, nullptr, output, nullptr),
+            "MXFP4 dispatch refused");
+    require(ref::launches.size() == 1, "Expected one candidate MXFP4 launch");
+    same(expected, ref::launches[0]);
+
+    auto decode = valid;
+    decode.tokens = 10;
+    expected = record_original(decode);
+    ref::launches.clear();
+    require(lie_hip_qwen_moe_vector(&decode, weights, nullptr, input, ids, nullptr, output, nullptr),
+            "MXFP4 decode dispatch refused");
+    require(ref::launches.size() == 1, "Expected one decode MXFP4 launch");
+    same(expected, ref::launches[0]);
+}
 static void fragment_candidate_contract() {
     const lie_qwen_gated_experts_request valid{{16, 2560, 640, 512},
                                                {16, 2560, 640, 512}, 8, 10, false};
@@ -209,6 +261,7 @@ static void fragment_candidate_contract() {
 int main() {
     try {
         plan_comparison_contract();
+        mxfp4_rows4_contract();
         fragment_candidate_contract();
         // Sweep real and unsupported formats/row counts. Neither prefill nor
         // singleton decode may enter the diagnostic router reuse envelope.

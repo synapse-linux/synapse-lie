@@ -227,6 +227,21 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
     *out = p;
     return true;
 }
+bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *s,
+                                               lie_qwen_moe_vector_plan *out) {
+    if (!s || !out || s->storage_type != LIE_GGUF_MXFP4 || s->gated ||
+        s->fixed_q2_down || s->k != 640 || s->m != 2560 ||
+        s->tokens != 2048u * 10u || s->used != 1 || s->input_stride != 32)
+        return false;
+    lie_qwen_moe_vector_plan plan;
+    if (!lie_qwen_moe_vector_plan_make(s, &plan))
+        return false;
+    plan.row_group = 4;
+    plan.steps[0].grid.x = s->m / plan.row_group;
+    *out = plan;
+    return true;
+}
+
 bool lie_qwen_moe_iq2_fragment_plan_make(const lie_qwen_moe_vector_shape *s,
                                           lie_qwen_moe_vector_plan *out) {
     lie_qwen_moe_vector_plan p;

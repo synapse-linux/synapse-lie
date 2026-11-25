@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lie/gguf.h"
+#include "lie/hip_qwen_moe_vector.h"
 #include "lie/hip_qwen_routed.h"
 #include <hip/hip_runtime_api.h>
 
@@ -149,6 +150,55 @@ void write(const std::string& name, const std::vector<T>& values) {
     file.write(reinterpret_cast<const char *>(values.data()), values.size() * sizeof(T));
     if (!file)
         throw std::runtime_error("could not save numerical output");
+}
+
+struct alignas(4) Q8Block {
+    uint16_t delta, sum;
+    std::array<int8_t, 32> quants;
+};
+static_assert(sizeof(Q8Block) == 36);
+
+void mxfp4_q8_vector_trial() {
+    constexpr uint32_t slots = 2048 * 10;
+    constexpr uint32_t input_stride = 32;
+    constexpr uint32_t guard = 0x7fc12345u;
+    constexpr std::array<uint16_t, 7> scales{0, 1, 0x2800, 0x3555, 0x3c00, 0x4200, 0x7bff};
+    const auto weights = generate().weights;
+    std::vector<Q8Block> activations(size_t(slots) * input_stride);
+    std::vector<int32_t> ids(slots);
+    for (uint32_t slot = 0; slot < slots; ++slot) {
+        ids[slot] = slot % 127 == 0 ? -1 : int32_t((slot * 7 + slot / 13) % experts);
+        for (uint32_t group = 0; group < input_stride; ++group) {
+            auto& block = activations[size_t(slot) * input_stride + group];
+            block.delta = scales[(slot * 3 + group * 5 + slot / 41) % scales.size()];
+            for (uint32_t k = 0; k < block.quants.size(); ++k)
+                block.quants[k] = int8_t(int((slot * 37 + group * 19 + k * 17 + k * k) % 255) - 127);
+        }
+    }
+    Device device_weights(weights);
+    Device input(activations);
+    Device routed(ids);
+    Device output(std::vector<float>(size_t(slots + 1) * output_width, std::bit_cast<float>(guard)));
+    const lie_qwen_moe_vector_shape shape{LIE_GGUF_MXFP4, input_width, output_width,
+                                         slots, 1, input_stride, false, false};
+    if (!lie_hip_qwen_moe_vector(&shape, device_weights.data, nullptr, input.data,
+                                routed.data, nullptr, output.data, nullptr))
+        throw std::runtime_error("MXFP4 Q8_1 vector dispatch refused the original geometry");
+    check(hipDeviceSynchronize());
+    const auto actual = output.read();
+    for (uint32_t slot = 0; slot < slots; ++slot) {
+        for (uint32_t row = 0; row < output_width; ++row) {
+            const float value = actual[size_t(slot) * output_width + row];
+            if (!std::isfinite(value) || (ids[slot] < 0 && value != 0.0f))
+                throw std::runtime_error("Invalid MXFP4 output slot");
+        }
+    }
+    for (size_t i = size_t(slots) * output_width; i < actual.size(); ++i)
+        if (std::bit_cast<uint32_t>(actual[i]) != guard)
+            throw std::runtime_error("MXFP4 output guard changed");
+    write("mxfp4-q8-vector.f32", actual);
+    std::cout << "MXFP4 Q8_1 values=" << size_t(slots) * output_width
+              << " guard=" << output_width << '\n';
 }
 
 std::vector<int32_t> tile_map(const Inputs& in, unsigned tile_rows) {
@@ -317,7 +367,8 @@ int main(int argc, char **argv) {
         std::cout << "qwen-mxfp4-wide-down gfx1151 exact-shape fixture v1\n";
         return 0;
     }
-    if (mode != "--run" && mode != "--run-gufo" && mode != "--verify-gufo-oracle")
+    if (mode != "--run" && mode != "--run-gufo" && mode != "--verify-gufo-oracle" &&
+        mode != "--run-q8-mxfp4")
         return 2;
     try {
         if (mode == "--verify-gufo-oracle")
@@ -326,6 +377,10 @@ int main(int argc, char **argv) {
         check(hipGetDeviceProperties(&props, 0));
         if (std::string_view(props.gcnArchName).substr(0, 7) != "gfx1151")
             throw std::runtime_error("fixture requires gfx1151");
+        if (mode == "--run-q8-mxfp4") {
+            mxfp4_q8_vector_trial();
+            return 0;
+        }
         if (mode == "--run-gufo") {
             const bool q5 = gufo_trial<true>(true);
             const bool q8 = gufo_trial<false>(true);
