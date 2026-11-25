@@ -1,3 +1,33 @@
+## November 26 — Exact MXFP4 prefill on Antirez Qwen Q4
+
+The gfx1151 dispatcher selects four rows per wave for the qualified
+K640/M2560 PP2048 geometry. This uses the original Q8_1 activation and
+dot reduction. `LIE_QWEN_Q4_MXFP4_ROWS4=0` selects the two-row path
+for reproducing the control. Decode and other geometries use their
+previous dispatch. The separate F16 wide-down route remains opt-in.
+
+An ABBA comparison on original weights moved prefill from 413.545 to
+479.264 tok/s (+15.892%). Decode measured 25.621 and 25.598 tok/s with
+the same kernel. All four 128-token streams matched. The synthetic
+fixture matched all 52,428,800 F32 output words and checked output
+guards and a flipped-bit negative control. Review and external
+retirement passed and verified 49 artifacts.
+Plan `23d6462fcfbef0b2139a4b78308aed6cf8e9f6067c973d6534424108d8209f6e`,
+strong closure `a935080c6b8ac449510b7b3c23d93aa2dad39d53e219d43fdff3e414d7ee3192`,
+release `d5ec1772f27aa3887598b7b7d86716510d619c2f3ebd63e80fd78ea36e0fb7db`.
+
+Separate PP2048/TG1 traces measured 96 two-row down calls (3.169 s
+summed) in the control. The candidate recorded 48 four-row down
+calls (2.501 s) in prefill and 48 two-row calls (0.003 s) in decode.
+Both arms made 5,000 other dispatches. Local replay matched the
+independent review and all 27 stage hashes verified. The gfx1151
+code object records 39 VGPRs for two rows and 65 for four rows.
+Both have zero private segment and zero LDS. The host dispatch test
+passed with ASan and UBSan for the default setting.
+Plan `ac97a15a81880ad7483d0624e00612439ae38f9cf7159c5804d1138f1837d079`,
+strong closure `2198d73231c6d80be7353d2d31c9e13578a47d3093980b35bc4b237011fb4b56`,
+release `0dc3c68f9fdf35c44e9cc70bcdcdf929628896d62f2df8b8002b4472e20b85d1`.
+
 ## November 26 — DeepSeek V4.1 original PP2048/TG128 on USB4
 
 One C1 corpus walk used the official Flash-1017 text GGUF on .157 with
@@ -6,8 +36,24 @@ cache disabled. The core expert cache used 4,096 slots and reserved
 40,768,634,880 bytes. The sample measured 8.826 tok/s prefill (232.041 s)
 and 4.991 tok/s decode (25.644 s). The core recorded 59,774,128,128 read
 bytes, 6,003 completed expert loads and 1,907 evictions. The prefill
-used 5,202 expert windows. This single sample measures the current native
-implementation. Stage timings and the matched upstream comparison are open.
+used 5,202 expert windows across the full execution graph.
+
+The official Antirez DS4 ROCm build at `b3f50180ec2c7324892be1f50bc83555ccb8d5e7`
+measured 27.98 tok/s prefill and 6.18 tok/s decode (6.38 after the
+first token). The exact 2,048 prompt IDs match across both tokenizers.
+Both runs used the same USB4 GGUF, context 4096, chunk 2048, 128
+greedy outputs and 4,096 expert-cache slots. The DS4 reference began
+with a cold expert cache. Each runtime reports its native timing
+intervals and the OS file cache was left under kernel control.
+
+The first selected ID was 16 in both engines. The generated text
+diverged at byte offset 21, measured by decoding the saved LIE IDs
+and comparing with the DS4 output. DS4 saved its 129,280 prefill
+logits. The LIE run saved IDs and phase metrics. A matched logit
+comparison is still needed to localize the numerical difference.
+DS4 maps the whole active layer for prefill. LIE's routed window
+plan caps each launch at 96 entries and retires its cache loan
+between calls. Stage attribution is needed to quantify that cost.
 
 The model command and independent review exited zero. Local review matched
 and all 18 stage hashes verified. External retirement and KFD scans passed,
@@ -15,6 +61,14 @@ and the USB volume and original model identity matched.
 Plan `d3273f7b1bf45c6ce78b8c5bcb94b7819e0f990db0655ecdabb36f30751775dc`,
 strong closure `188e674e430ae2382c86878723adf4ea927ad20e2bfbfa6733a8f546cee78dca`,
 release `2494723ecd9d87884018e06124528cb9db54efb16673d3f5dff70356a58b6dfa`.
+
+The reference command and independent review exited zero. Local
+replay matched and all 20 stage hashes verified. External checks
+verified two empty owned process and KFD scans, release registry
+tail and the unchanged USB4 model and mount.
+Reference plan `3241c427f1aa8ee0c741e7122739b4d5d45c67b7f03f9b959ae1f3ae71b8bfe3`,
+strong closure `e627784f270d968ddd707c5286b8c1ee0c80ab01e0620f8056dddeba5fab3d62`,
+release `29a4e5536642e4c0351daa6d6ad190d32bb780c0d90d8d49a0da7db4725187bc`.
 
 ## November 25 — Qwen Q4 original HTTP and MXFP4 kernel attribution
 

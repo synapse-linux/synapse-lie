@@ -152,7 +152,7 @@ static void mxfp4_rows4_contract() {
     expected.tag.rows = 4;
     expected.grid.x = 640;
 
-    require(setenv("LIE_QWEN_Q4_MXFP4_ROWS4", "1", 1) == 0, "Cannot select MXFP4 variant");
+    require(unsetenv("LIE_QWEN_Q4_MXFP4_ROWS4") == 0, "Cannot test default MXFP4 dispatch");
     ref::launches.clear();
     require(lie_hip_qwen_moe_vector(&valid, weights, nullptr, input, ids, nullptr, output, nullptr),
             "MXFP4 dispatch refused");

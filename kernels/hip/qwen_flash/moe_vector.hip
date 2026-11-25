@@ -128,7 +128,7 @@ extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, cons
 #if LIE_QWEN_MXFP4_ROWS4_GFX1151
     static const bool rows4_enabled = [] {
         const char *value = std::getenv("LIE_QWEN_Q4_MXFP4_ROWS4");
-        return value && std::strcmp(value, "1") == 0;
+        return !value || std::strcmp(value, "1") == 0;
     }();
     if (rows4_enabled)
         (void)lie_qwen_moe_mxfp4_prefill_rows4_plan_make(s, &p);

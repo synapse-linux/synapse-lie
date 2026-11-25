@@ -3928,15 +3928,17 @@ Short original-weight bench and HTTP inference passed on AMD Strix Halo.
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).
-The Antirez Q4 export also passed the Strix Halo core bench and HTTP
-smoke using its baseline path. The experimental F16 MXFP4 route stays
-opt-in pending numerical qualification.
-[Antirez Q4 results](docs/PROGRESS.md#november-25--qwen-q4-original-http-and-mxfp4-kernel-attribution).
+The Antirez Q4 export passed the Strix Halo core bench and HTTP smoke.
+The qualified PP2048 MXFP4 down path uses four rows per wave and the
+original Q8_1 activations. The separate F16 MXFP4 route stays opt-in.
+[Antirez Q4 results](docs/PROGRESS.md#november-26--exact-mxfp4-prefill-on-antirez-qwen-q4).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
-through Chat Completions and Responses. The pinned DS4 numerical comparison
-and representative throughput runs remain open.
+through Chat Completions and Responses. The PP2048/TG128 comparison
+with the pinned DS4 build recorded phase throughput and an output-text
+divergence after the first token.
+[DeepSeek V4.1 USB4 comparison](docs/PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.
