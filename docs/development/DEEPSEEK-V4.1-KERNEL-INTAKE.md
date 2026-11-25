@@ -378,10 +378,12 @@ The real HIP build also runs the simulated owner fixture through CTest.
 The November 25 .157 smoke used the original Flash-1017 text GGUF
 directly from USB4. The shared core ran one four-ID prefill and two
 AR decode calls with the 24-expert core cache. Both output IDs and the
-completed expert reads were recorded. The model metadata and mount
-identity matched after release. Original HTTP serving, numerical
+completed expert reads were recorded. A separate original-model server
+run passed loopback readiness, Chat Completions, Responses and graceful
+shutdown. Both routes consumed seven prompt tokens and generated two.
+Model metadata and mount identity matched after each release. Numerical
 comparison with pinned DS4 and representative throughput remain open.
-[Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-flash-1017-smoke-on-usb4).
+[Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
 The first provider supports one text sequence. Speculative generation,
 vision, DSML tools, DRY and serialized KV reuse are outside this path.
 [Pinned DS4 server renderer](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_server.c#L3384).

@@ -3923,17 +3923,20 @@ The shared core offers opt-in SSD expert streaming for providers that
 implement the region API. Server and the core benchmark suites use the
 same admission and cache owner. The DeepSeek V4.1 provider is selected
 with `LIE_DEEPSEEK41_RUNTIME=ON` and uses `--ssd-streaming` in both clients.
-Original-weight GPU validation is in progress.
+Short original-weight bench and HTTP inference passed on AMD Strix Halo.
 [DeepSeek V4.1 integration](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).
-The Strix Halo Q4 wide-down port and the Antirez Q4 export have separate
-[qualification status](docs/PROGRESS.md#november-24--antirez-qwen-q4-mxfp4-tiled-prefill).
+The Antirez Q4 export also passed the Strix Halo core bench and HTTP
+smoke using its baseline path. The experimental F16 MXFP4 route stays
+opt-in pending numerical qualification.
+[Antirez Q4 results](docs/PROGRESS.md#november-25--qwen-q4-original-http-and-mxfp4-kernel-attribution).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
-has a native gfx1151 provider linked into bench and server. The host
-launch fixture covers the full prefill and decode graph with simulated
-device calls. Inference with the original text GGUF remains to be verified.
+has a native gfx1151 provider linked into bench and server. The model
+generated tokens using the original GGUF directly from USB4, including
+through Chat Completions and Responses. The pinned DS4 numerical comparison
+and representative throughput runs remain open.
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.

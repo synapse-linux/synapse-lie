@@ -1,3 +1,62 @@
+## November 25 — Qwen Q4 original HTTP and MXFP4 kernel attribution
+
+The Antirez Qwen Q4 server reached readiness in 18.551 s with the
+experimental MXFP4 route disabled. Both loopback API routes accepted
+15 prompt tokens and generated two tokens. Chat Completions and Responses
+returned HTTP 200, the server exited zero, and local replay matched the
+independent review. All 20 artifact hashes matched and the external
+checker found both ports available, KFD empty, and the model unchanged.
+Plan `ba6489353de7926bd7093a9aa97ba548664a46a4fa0864e3608c11b8ca5cad8f`,
+strong closure `8f2d73651fa4ffd57df5354759b3cda7b199fb8b8ef9198fd51892a29e590330`,
+release `7dae637b7a0903842224d40628ece7c3391802641a596d3f8db661ead749249e`.
+
+Separate PP2048/TG1 rocprofv3 traces used the same physical prompt. With
+the candidate OFF, the profiler recorded 96 MXFP4 vector down dispatches
+using Q8_1 activations, totaling 3.174 s out of 5.472 s of kernel duration.
+With it ON, the profiler observed 48 MXFP4 tiled F16 down dispatches
+(0.203 s), 48 tiled gate/up dispatches (0.269 s) and 48 remaining vector
+down dispatches (0.002 s). These are trace duration sums over a request
+with one decode token. Whole-model throughput is measured separately.
+The baseline down projection is the first optimization target. A
+down-only candidate must preserve the Q8_1 activation representation and
+the dot and reduction order before it can replace the vector path.
+
+Both trace commands and independent review exited zero. Local replay
+verified all 27 stage artifact hashes. The external checker confirmed
+empty owned process and KFD scans and unchanged model identity.
+Plan `610bf7a907d1ff43a8cfbe72ebc3a37a3f1b4fd118aa6caee58f30a11cd12082`,
+strong closure `729e78638a9d20451c5a571512bf1d8e33995ec670cf16fa7379d5cf18c3c98f`,
+release `5557804b06e2d1943b42ba7bbbe6362a12596243ac0763254ea9cb8f39a0106b`.
+
+## November 25 — DeepSeek V4.1 original HTTP and Qwen Q4 model comparison
+
+The native DeepSeek server on .157 reached readiness in 3.763 s using
+the original Flash-1017 Q2 text GGUF on USB4. Chat Completions and
+Responses each consumed seven prompt tokens and generated two tokens.
+The two listeners used loopback, and the server exited zero. Local
+review matched the independent remote review and verified all 20 stage
+artifact hashes. Post-release scans found no owned process or KFD client,
+both ports could be rebound, and the original model and mount matched.
+Plan `d3a4ad39a9cb30c45140ab07485c3673022a0cbcc25060c9fc804d77c60f52b5`,
+strong closure `b1cb613c6fadcc1d7300a0752ae134051388b66e7e61aab0ba7520f46fa03a7e`,
+release `252132f86c46b4b62a22892d97c669b72c69d251e88ec370ef6b0fc34397dceb`.
+
+On the original Antirez Qwen Q4 model, four C1 PP2048/TG128 ABBA requests
+completed with the same binary and physical prompt. Prefill throughput
+was 240.848/411.644 tok/s with MXFP4 OFF and 1152.770/1171.158 with it ON.
+Aggregate prefill was 303.892/1161.891 tok/s and aggregate decode was
+25.127/25.755 tok/s. The OFF runs show cold/warm spread, and decode has
+no isolated dispatch change. Both OFF token streams matched each other,
+as did both ON streams. Between settings, 59 of 128 IDs differ, beginning
+at generated token 69. The experimental route stays opt-in. It changes
+the Q4_K gate/up activation path as well as the MXFP4 down projection,
+so the comparison cannot attribute the effect to the down tile alone.
+The independent review and local replay matched, all 33 hashes verified,
+and post-release scans found no owned process or KFD client.
+Plan `9746391609c6fbb4d9761066149709de9439e7c75184d68c6042919d60a22d02`,
+strong closure `c7541516b4dfa9b3fbc7117e03cd013d8f4a761aca889bacaafd6ec7bffe58fc`,
+release `46c9b403ba5a2ff88fd93fc48c75494b4343b47356a38afa81859be519fad599`.
+
 ## November 25 — DeepSeek V4.1 original Flash-1017 smoke on USB4
 
 The native HIP bench used the original Antirez Q2 GGUF directly from
@@ -7,8 +66,7 @@ and returned two output IDs after two AR decode calls. The core-owned
 expert stream completed 1,141 loads and recorded 11,361,366,016 read
 bytes with a 24-expert cache. Prefill and decode took 2.637 s and 1.816 s
 respectively. The bounded smoke verifies execution on original weights.
-Performance qualification, pinned DS4 numerical comparison and original
-HTTP serving remain open.
+Performance qualification and pinned DS4 numerical comparison remain open.
 
 All 22 focused host CTests passed. The first submission failed before
 admission because the plan occupied multiple transport lines. The
