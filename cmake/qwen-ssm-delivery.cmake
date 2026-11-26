@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+include("${CMAKE_CURRENT_LIST_DIR}/qwen-isolated-build.cmake")
 # Build eligibility only; C17 retains exact row/shape/address fallback policy.
 function(lie_qwen_ssm_buffer_default output optimized architecture diagnostic attention_diagnostic)
   set(enabled OFF)
@@ -13,14 +14,10 @@ endfunction()
 # parent; this internal default introduces no environment or user-facing switch.
 function(lie_qwen_ssm_grid4_default output layout_enabled)
   set(enabled "${layout_enabled}")
-  get_cmake_property(variables VARIABLES)
-  foreach(name IN LISTS variables)
-    if(name MATCHES "^LIE_.*_DIAGNOSTIC$")
-      if(${name})
-        set(enabled OFF)
-      endif()
-    endif()
-  endforeach()
+  lie_qwen_isolated_build(isolated OFF)
+  if(isolated)
+    set(enabled OFF)
+  endif()
   set(${output} "${enabled}" PARENT_SCOPE)
 endfunction()
 

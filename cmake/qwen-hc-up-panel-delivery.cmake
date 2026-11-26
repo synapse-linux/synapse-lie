@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/qwen-isolated-build.cmake")
 
 # Build eligibility is distinct from the C17 tensor, memory and phase gate.
 function(lie_qwen_hc_up_panel_default output optimized architecture diagnostic other_diagnostic)
@@ -17,16 +18,7 @@ endfunction()
 function(lie_qwen_hc_up_panel_bind_target target root)
   option(LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
     "Build the internal matched HC panel model comparison" OFF)
-  set(other_diagnostic OFF)
-  get_cmake_property(variables VARIABLES)
-  foreach(name IN LISTS variables)
-    if(name MATCHES "^LIE_.*_DIAGNOSTIC$" AND
-        NOT name STREQUAL "LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC")
-      if(${name})
-        set(other_diagnostic ON)
-      endif()
-    endif()
-  endforeach()
+  lie_qwen_isolated_build(other_diagnostic OFF LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC)
   if(LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC AND
       (NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR other_diagnostic))
     message(FATAL_ERROR "HC panel comparison requires isolated optimized gfx1151")

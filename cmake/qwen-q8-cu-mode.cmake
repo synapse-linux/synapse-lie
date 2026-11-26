@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/qwen-isolated-build.cmake")
 # R743/R745/R746 qualify the CU leaf; R861/R869/R870 qualify its weight hint.
 # Original Q8 K2560/M16384 or13312, singleton ordinary AR only.
 # Session/shape gates remain in the common C17 caller. No new user-facing option.
@@ -7,14 +8,10 @@ function(lie_qwen_q8_cu_mode_default output optimized architecture)
   set(enabled OFF)
   if(optimized AND architecture STREQUAL "gfx1151")
     set(enabled ON)
-    get_cmake_property(names VARIABLES)
-    foreach(name IN LISTS names)
-      if(name MATCHES "^LIE_.*(_DIAGNOSTIC|_MODEL_SCREEN)$")
-        if(${name})
-          set(enabled OFF)
-        endif()
-      endif()
-    endforeach()
+    lie_qwen_isolated_build(isolated ON)
+    if(isolated)
+      set(enabled OFF)
+    endif()
   endif()
   set(${output} "${enabled}" PARENT_SCOPE)
 endfunction()

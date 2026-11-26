@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/qwen-isolated-build.cmake")
 # R780 qualifies uniform integer state in the existing sparse PP2048 envelope.
 # R715/R720 retain its original compact-tag diagnostic control. Automatic
 # delivery is distinct from an isolated comparison and has no runtime switch.
@@ -7,14 +8,10 @@ function(lie_qwen_attention_tagged_default output optimized architecture precise
   set(enabled OFF)
   if(optimized AND architecture STREQUAL "gfx1151" AND NOT precise_attention)
     set(enabled ON)
-    get_cmake_property(names VARIABLES)
-    foreach(name IN LISTS names)
-      if(name MATCHES "^LIE_.*(_DIAGNOSTIC|_MODEL_SCREEN)$")
-        if(${name})
-          set(enabled OFF)
-        endif()
-      endif()
-    endforeach()
+    lie_qwen_isolated_build(isolated ON)
+    if(isolated)
+      set(enabled OFF)
+    endif()
   endif()
   set(${output} "${enabled}" PARENT_SCOPE)
 endfunction()

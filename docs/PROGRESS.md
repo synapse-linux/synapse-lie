@@ -1,3 +1,49 @@
+## November 26 — Antirez Qwen Q4 shared prefill build profile
+
+The Q4 target is 1,700 prefill tok/s on the standard Strix Halo C1
+PP2048/TG128 AR benchmark. With prefix cache disabled, this requires
+at most 1.205 s of prefill per 2,048-token chunk. The latest completed
+Q4 matrix comparison measured 883.100 tok/s (2.319 s).
+
+The Q4 build forced F32 prefill attention. Its reached scalar attention
+kernel used 413.6 ms across the twelve prefill layers at PP2048, after
+excluding the TG1 calls. The selected Q2 profile uses WMMA attention and
+recorded 44.4 ms for attention and indexer at the same input length in
+its separate sustained trace. These timings come from different model
+files and runs. [Q2 stage profile](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).
+
+The build also classified the Q4 MXFP4 option as an isolated global
+diagnostic. The shared CMake defaults then disabled SSM Grid4, the HC
+up panel, compact-tag attention and the Q8 CU-mode leaf. Those defaults
+depend on the build profile even when the tensor formats and shapes
+are eligible in both models. The Q4 trace already reaches the common
+SSM LDS-colour input and HC fixed-surface kernels.
+
+The opt-in MXFP4 projection now keeps the default Qwen build policy for
+these shared operators. A single classifier retains the old isolation
+rules for other diagnostics. Generated gfx1151 compile definitions
+confirm that all four common paths are present with the MXFP4 option
+on. The cache identity separates this build profile from the earlier
+isolated variant. The targeted build policy and selector checks pass.
+
+An original Q4 ABBA comparison isolated the attention flag before the
+shared build change. It kept the same MXFP4 matrix route, prompt,
+PP2048/TG128 geometry and no cache. Prefill rose from 887.996 to
+1040.447 tok/s (+17.17%), with both orders positive. Decode measured
+25.684 and 25.667 tok/s. The generated IDs match within each arm and
+differ between arms starting at token 32. The CPU replay matched,
+48 artifact hashes verified and the external closure checks passed.
+Plan `20d6a1c627a5d2a9ffb49049b33c8c5a3072669fac4064d25c661f67d9b424d7`,
+strong closure `1bab31e221c9bf60b1c9800047f22c5e4c33f9f84b33c351114e69a1628585a6`,
+release `c39bd4cbe2430ba022b008444ed102054823184dc1f8a2e3ee2c27ee53eea45b`.
+
+The remaining format-specific work is substantial. The captured Q4
+gate/up pair takes 547 ms across 96 generic Q4_K MMQ launches at 2K.
+The MXFP4 down matrix path takes 447 ms across 48 launches plus 20 ms
+for its activation layout. The Q2 trace spends 376 ms on routed
+experts and their preparation combined. The routed paths require
+separate optimization after the common build profile is aligned.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
