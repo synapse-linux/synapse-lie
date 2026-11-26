@@ -617,6 +617,47 @@ R2 plan `b19caaf296509f146b7a1a2d960c9fc77c5d85ade13c7bf567a398c5c128f1fa`,
 strong `e6b60dfa8349288c6169f837aea16f355eef4e5920ff4fc9e127463e040db25a`,
 release `c9f82af813b93537965d08d82c94798401fad0418c2790a2573b4f0cc152cb8d`.
 
+### Original Q4 single-chunk comparison
+
+The separately linked opt-in benchmark verifies the complete producer,
+packed panel consumer, and F32 MoE retirement. A per-layer record
+retains the attention output and weights in existing scratch. The
+expert dispatch leaves the F32 rows for the adjacent combine while the
+record is pending. The candidate requires the known MXFP4 wide
+dispatch before relying on those rows. It limits this comparison to
+ordinary C1 first-chunk PP2048 with an eligible packed panel and
+available next normalization. The final layer follows the control's
+remaining path. The private build preserves existing batch entry
+signatures. Three ASan/UBSan host tests pass for the normalized-view
+lifetime, HC panel binding and original expert route.
+
+| Native original Q4, C1, PP2048/TG128, cache off | Off | Deferred F32 |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1492.354 | 1519.755 |
+| AR decode (tok/s) | 25.97924 | 25.99807 |
+
+Both ABBA orders improve prefill (+1.851%, +1.821%), with +1.836%
+aggregate and all four 128-token output streams identical. Profiled
+GPU time in the affected HC/MoE stages changes from 227.746 to
+214.136 ms. The device trace confirms all three new kernels in
+47 layers and zero calls in decode. The selected Gufo gate/up and
+MXFP4 down each retain 96 launches, and fused GDN retains 36 launches.
+The resulting native prefill time is 1347.586 ms, or 142.880 ms above
+the 1700 tok/s target for a 2048-token chunk.
+
+The experiment is retained in the local build and run evidence.
+The standard dispatch still has the earlier policy. A source
+integration and broader model parity qualification remain open.
+The initial local link failure from stale archive selection and changed
+signatures is preserved. Both bench and server then link with only
+three replaced members in the provider archive. The core and matrix
+archives retain their exact hashes. Only the benchmark was run.
+Independent replay matches, 59 artifact hashes verify, and both
+external release scans find empty owned groups and KFD.
+Plan `d4b358f0151be829fce7ebb761af45dab1b64fed0b1d93fe24ce5bc0a161906c`,
+strong `cd4a1776adf196d72c8ecb40fee3d126fb925feabfd9f8b7bac5963c22af1b7c`,
+release `f692d4625c4b0c22be1829153d6961bdbb4cc730580934867a0dc2a7a9acb195`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
