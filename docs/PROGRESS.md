@@ -1,3 +1,79 @@
+## November 26 — DeepSeek V4.1 DS4 ROCm prefill attribution
+
+Two original-weight PP2048/TG1 traces used the same DeepSeek Flash-1017
+file on USB4 and the same physical prompt. DS4 used the standard AMD
+path at upstream pin `b3f50180ec2c7324892be1f50bc83555ccb8d5e7`. The
+LIE trace predates the paired Q8 implementation. The table sums GPU
+kernel durations by stage, excluding I/O and wall time between launches.
+
+| Prefill stage | LIE trace | DS4 trace |
+| --- | ---: | ---: |
+| Query A/B and three shared-expert Q8 projections | 68.286 s, 200 launches | 1.481 s, 200 launches |
+| Routed gate/up, main kernel | 38.549 s, 5,120 launches | 4.092 s, 40 launches |
+| Routed down, main kernel | 32.023 s, 5,120 launches | 1.591 s, 40 launches |
+
+The two DS4 routed fallback families add 0.405 s for gate/up and
+0.270 s for down. LIE submits routed experts in 96-slot windows.
+DS4 uses a layer hotlist and tiled kernels for active experts. The
+other large DS4 Q8 costs are output B at 16.079 s and grouped output
+A at 6.493 s. They use their own activation prequantization paths.
+
+A separate native LIE PP2048/TG8 pair used the newer paired Q8
+control and the upstream WMMA tile math for only the five Q8
+projections in the table. The candidate consumes the original
+Q8 weights, converts unpacked operands to F16, accumulates in F32,
+and applies the same BF16 output boundary. Both requests ran with
+4096 expert slots and zero prefix cache. The control reached 10.632
+tok/s in prefill (192.628 s) and the candidate reached 13.418 tok/s
+(152.634 s), an observed 26.20% throughput increase. The eight greedy
+IDs matched. First-frontier logit RMSE between the two LIE arms was
+0.466. RMSE to the saved standard DS4 frontier went from 0.555 to 0.435.
+The WMMA candidate remains diagnostic. This single pair leaves longer
+generation, context sizes and quality qualification open.
+
+The candidate pair and independent review exited zero, the local
+replay matched and all 25 collected hashes verified. Two external
+scans found empty owned groups and KFD. USB4 mount and model metadata
+matched.
+
+DS4 trace plan `15209feed123deea59a167a095c02adc98ae6441e95ba5431162ca267002a8c4`,
+strong closure `83ef022ca263f56cda015e5a215ee19c3a16ef4b3dd8147f94ffc2fca6b56`,
+release `83ce7a107f2f36812144e08d82af3d0816770718caf40c83118a84138833c687`.
+LIE pair plan `5de042e2176583ab67d74149e77164949a33f47e2d91df223c1c1b8c2ea1e504`,
+strong closure `296ba350e0cb14a8f1ad392cab8a14404ff250dc760eb12eb0d64250461d5f2e`,
+release `b48a439ef83af3273eacf69c2af6c37731be5d65deb9474d162445c3839dda7a`.
+
+## November 26 — Antirez Qwen Q4 shared dispatch audit
+
+The optimized HIP build enables the shared Qwen core and kernels through
+the existing `LIE_QWEN_Q2_OPTIMIZED` build option. On the original Q4
+PP2048 trace, the shared attention and indexer used 0.459 s of GPU kernel
+time, GDN used 0.372 s, HC used 0.328 s and the remaining dense group
+used 0.319 s. Routed MXFP4 down used 2.510 s (51.9% of the trace).
+Routed Q4_K gate and up used 0.596 s (12.3%). These are sums of kernel
+durations from a profiled request.
+
+Q2 uses IQ2_XXS gate and up and Q2_K down with K768 storage for 640
+logical inputs. Antirez Q4 uses Q4_K gate and up and MXFP4 down at K640.
+The shared route selector sends MXFP4 down to the vector implementation.
+Extending the tiled path must account for the last 128 inputs in its
+256-wide K loop and preserve the existing MXFP4 and activation scale
+contract. The general MMQ MXFP4 loader reads a complete weight tile.
+
+A native C1 PP2048/TG128 ABBA comparison reused the Q2 fused F32 MoE
+epilogue for the exact Q4_K/MXFP4 geometry. It kept the Q4 decoders and
+weights. Prefill samples in run order were 309.056, 473.307, 483.042 and
+479.315 tok/s. Control spread prevents a throughput attribution. Both
+arms reproduced their own 128 output IDs across repetitions. The two
+arms differed in 59 IDs starting at token 69. The candidate remains
+diagnostic and the qualified Q4 path remains selected. Three focused
+ASan/UBSan host tests passed, with leak detection disabled.
+
+The local reviewer matched the remote report and verified 38 artifacts.
+Plan `6d78fb542e14f51e4278b1670f4910ce6f88d106e9b9af9cb78b00e5bb96f1f9`,
+strong closure `c226430c00cf5cd23911aa27c752d62b1e7704ff5512d8cb61c1a2c2c511e280`,
+release `0f849a1051c048e19d5c7c129b49398d2a5d5bb5469a4684f93e79ef95d05464`.
+
 ## November 26 — DeepSeek V4.1 ordered grouped Q8 projection
 
 The native HIP dispatch uses the original eight-part accumulation

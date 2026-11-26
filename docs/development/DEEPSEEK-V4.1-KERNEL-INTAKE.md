@@ -406,6 +406,13 @@ routes against the saved DS4 outputs.
 [Attention boundary comparison](../PROGRESS.md#november-26--deepseek-v41-layer-zero-attention-projections).
 [Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
 [PP2048/TG128 comparison](../PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
+The standard DS4 ROCm trace uses tiled WMMA for five Q8 projections per
+layer and a hotlist for routed experts. The LIE diagnostic pair ports
+the Q8 WMMA tile math for those projections and measures 10.632 to
+13.418 tok/s at PP2048. Both arms produce the same eight greedy IDs and
+different logits. Follow-up work covers the routed expert schedule and
+the prequantized Q8 paths for attention output A and B.
+[Stage costs and diagnostic evidence](../PROGRESS.md#november-26--deepseek-v41-ds4-rocm-prefill-attribution).
 The first provider supports one text sequence. Speculative generation,
 vision, DSML tools, DRY and serialized KV reuse are outside this path.
 [Pinned DS4 server renderer](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_server.c#L3384).
