@@ -3110,6 +3110,40 @@ Plan `2ac3284d7ca0095dd8f6f7ec9e94636aafe4fba2eccedc7cdd8f7e279b2c8c63`,
 strong `579bee7681960951e474476134daea9c6832830058b29facc57a02df99f60ac8`,
 release `f2ea200648ff4764ef0bf571f770942eb3344eb384f7255dd9728bc8205590fa`.
 
+### F16 panels from GDN to the shared SSM output projection
+
+Fused GDN writes the same rounded F16 activations in K32 panels grouped
+by 16 or 128 tokens. Its Q8 output projection reads the matching layout.
+Both operations retain their launch geometry and arithmetic. The producer
+writes the panels directly into the existing output, using two launches
+for the pair. Both row-major control bodies match the selected production
+instructions byte for byte. On gfx1151 the producer uses 204 VGPR with
+either panel, down from 206. The consumer stays at 224 VGPR. LDS, barrier
+and WMMA counts are unchanged, with no private memory or spills.
+
+The fixture checks 17, 127, 2048 and 2049 tokens. At 2048, the final
+786,432 F32 recurrent state words, 12,582,912 F16 activation words after
+inverting the layout, and 5,242,880 F32 output words match exactly.
+All tail padding and guards pass. Across all shapes, the largest of the
+96 independent FP64 witness errors uses 0.219% of its bound.
+
+| Synthetic PP2048 interval | Row-major (ms) | Panel16 (ms) | Panel128 (ms) |
+| --- | ---: | ---: | ---: |
+| Fused GDN | 2.43089 | 2.59670 | 2.58878 |
+| Q8 output projection | 4.15016 | 1.92016 | 1.93350 |
+| Both launches | 6.64119 | 4.51310 | 4.52788 |
+
+Both panel layouts improve the combined interval in all 24 adjacent
+groups. SDM downloads were active on the test host. These times are
+synthetic under that load. They do not replace a matched original-Q4
+model comparison. The next comparison uses panel16 on the reached
+prefill route and retains the ordinary layout for other shapes.
+The frozen review and CPU replay match, 17 hashes verify and both
+external retirement scans pass.
+Plan `056d31829e9446ca4a8cf1b670f9b905c9af44ea00e1f60fce6f862a0e3a80c8`,
+strong `9c7e3441151dbd690ccb9c6b6b8273389f59c7ee9b05991a5760526c214f3e2c`,
+release `693b6d953117d2fc32b24dcffd95139c53fc1c46284a50674d70ce6d2ed8940d`.
+
 ### Shared GDN prefill lookahead distance
 
 The latest original Q4 trace spends 104.332 ms in 36 shared fused
