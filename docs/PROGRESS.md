@@ -2,7 +2,7 @@
 
 The Q4 target is 1,700 prefill tok/s on the standard Strix Halo C1
 PP2048/TG128 AR benchmark. With prefix cache disabled, this requires
-at most 1.205 s of prefill per 2,048-token chunk. The latest completed
+at most 1.205 s of prefill per 2,048-token chunk. The initial
 Q4 matrix comparison measured 883.100 tok/s (2.319 s).
 
 The Q4 build forced F32 prefill attention. Its reached scalar attention
@@ -165,6 +165,100 @@ ASan and UBSan. The independent benchmark and trace replay matched,
 Plan `f704b0482605739db3a70b9e670364ac306f45b51486b7e1b346973562db955a`,
 strong closure `f39016f6a182e12ad498d08566cf145aed0988353b5d899e37eb4d6f19d9aa3c`,
 release `1db950d04f4766445915b0a7f02e9de505608f6f9791675cf071d96ab1c7d1b8`.
+
+The Q4_K gate/up experiment transferred the wide down lane ownership
+to the two existing paired matrix widths. It used the original packed
+weights, half operand reconstruction, WMMA accumulation order and
+SwiGLU output. Only the lane-to-LDS weight transport changed.
+The emitted gfx1151 code has the same static WMMA and barrier counts.
+BN64 LDS allocation falls from 13,440 to 9,216 bytes and used VGPR from
+124 to 116. BN128 LDS falls from 21,632 to 16,512 bytes and used VGPR
+from 170 to 162. Compiler metadata reports zero private bytes and
+spills in both arms.
+
+A synthetic device comparison verified bit equality for 302,080 outputs
+with BN64 and BN128, permuted rows, a zero-count expert and partial
+tails. The 1,280 sentinel words also match. In the original Q4
+PP2048/TG128 comparison, prefill measured 1457.972 to 1459.223 tok/s
+(+0.086%, orders -0.536% and +0.710%). AR decode measured 26.009 and
+26.016 tok/s. All four arms generated the same 128 IDs. The candidate
+trace confirms 48 launches at each width, no scratch, and 260.156 ms
+combined gate/up time. The candidate patch was retained in local
+evidence because the two orders disagree within control variation.
+Five targeted host CTests with ASan and UBSan passed.
+
+Local reviews and external release checks passed. Fixture plan
+`6e107570a5740dde9edb681b4ff7c1d626d47bc212246b2ccdda523f94ef1edd`,
+23 hashes, strong
+`77e908c2b80bfce5bb289ba4c4208bedfed605b102477f175c2324eaeac3b714`,
+release `96a34dccc99a48e6429f0b06e4725098257c26823885974998a5d0fe81643c6d`.
+Model plan `cc7fa61b71638a64b3f6d3ff79c8ef4eef9f26eeaf637f233a5e7bf0d86e8f08`,
+51 hashes, strong
+`1740a6b2d5dd4be241e56e8026d46437f695d8a62e5a2b81a7171a8fc63ee975`,
+release `1116df2414393317fa7732acb2baf0e4d8f6b19cb036b927c83c58185934fea5`.
+
+An unprofiled, same-binary ABBA on .157 excluded one warmup per
+original GGUF. The shared build used the same 2,048 physical tokens,
+C1, chunk2048/TG128, native RoPE, context capacity 4096 and prefix/live
+cache off. The Q4 arm used the wide route with mixed tiles.
+
+| Original GGUF | Prefill tok/s | AR decode tok/s |
+| --- | ---: | ---: |
+| Q2 | 1506.400 | 27.450 |
+| Q4 | 1454.814 | 25.983 |
+
+The gap between original GGUFs on this build is 48.2 ms per chunk
+(+3.55% time on Q4). Both orders agree. Each model's warmup and measured
+output IDs agree within that model. All 49 hashes, the exact CPU replay
+and external release checks passed.
+Plan `911a8a4ea4038519e7f04674c3bc7a9defd1fb58dabc1c6b8940bb93458568f1`,
+strong `5ce83cc7b12a7deac071a639e70828747794fce5c4e140cdd67292882f2e76de`,
+release `4a50d50fa0b7fcc9f32b4bc88c69fa4d720a10359c7e9f0e5e50aa2c2b1a1034`.
+
+The saved R627 executable from the October 30 R628 window was rerun
+in place on .157. Its SHA256 matches the original build binding and
+closure. With the same 2048 IDs, native RoPE, context capacity 4096 and
+replay, R627 measured 1523.230 prefill tok/s and 27.301 decode tok/s.
+The current binary measured 1514.896 and 27.471 tok/s for the same Q2.
+The R627 prefill samples were 1543.316 and 1503.661 tok/s, so the
+0.55% aggregate Q2 build difference falls inside its spread. The 128 IDs
+match across both builds. The older 1707.512 tok/s report used the same
+physical prefix, YaRN2, capacity 262273 and restore auto within a walk
+to 8192. The current replay has not isolated the reason for the difference
+from that historical measurement.
+53 artifact hashes, independent replay and external release checks passed.
+Plan `4859240a00748999d1db22e07385740a9360f56b59256c0fb3bf4cde546ca7db`,
+strong `723ffede7aa7eb0d95037362cd00071b4356f871e4a084f8759adcce26c22c33`,
+release `e5540ad75a385cab81bae324826f9b7e52485ee70472d9db0424d7e30269d1c6`.
+
+The MXFP4 down experiment reconstructed exact binary16 operands
+directly from the signed E2M1 nibble. Both zero encodings retain the
+reference positive-zero operand. This leaves the E8M0 scale,
+WMMA accumulation and F32 expert store as in the wide control.
+An exhaustive host simulation checked all 65,536 four-code
+combinations. The emitted gfx1151 bodies use 48 instead of 128
+`v_perm_b32` instructions and zero instead of 32 packed half adds.
+Static WMMA and barrier counts are unchanged. Both widths retain
+17,408 bytes LDS and zero scratch.
+
+The fixture matched all 606,720 F32 output words per width against the
+wide control, including the output guard, and passed its FP64 oracle.
+The original Q4 PP2048/TG128 ABBA measured 1467.579 to 1466.225
+prefill tok/s (-0.092%, orders +0.825% and -1.008%), and 25.975 to
+25.979 decode tok/s. All 128 generated IDs matched. The trace verifies
+48 candidate launches at each width and 185.505 ms total MXFP4 down time.
+The matched unprofiled runs show no repeatable throughput gain. The
+candidate patch is retained in local evidence.
+
+Fixture plan `ef4dc35e7ac6971f35069e03ca4363ddd90c93fc38cbae6d46c78a271bc52274`,
+27 hashes, strong
+`f185ea60ad4b2b9acbff8a9dbf1451e162c9f64e29a715fd331b864791547a01`,
+release `3de99965abb9662da0e526a068e7e70f80be92afc2f3f6369ddc11b6b0a6cda3`.
+Model plan `1b9c5eef98c6f355b8fc154c79b34f34a8744bdcd9958f550751f88e94153ef7`,
+51 hashes, strong
+`4cb5dbdabd2819072aae612236a6f748bf89923b4ab03a6844f56f254d510382`,
+release `59b709b1dbec34ed6e63b7909878c0da3ddacdf11c81aba940b1643185d1e46c`.
+Both independent local replays and two-scan external release checks passed.
 
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
