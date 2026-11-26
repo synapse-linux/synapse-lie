@@ -3666,6 +3666,13 @@ Plan `adfe36517bd9b0b89730bb786ec66ebb0c35692b5e0d66209808570a7bbae860`,
 strong `a38a70bc7994151ff8f7c7d11decc8b1498be84c3a6377d3cc3a28c22f9d78f1`,
 release `5cf4efccc0b0ffc5751d483ff3c6639736a330abab04b1f834fe41f33885d9a5`.
 
+A recheck on the later verified short-gate composed model gives 2,727
+adjacent BN128 pairs, of which 2,400 are completely live. They cover
+687,217 of 983,040 real assignments and would remove 5,026,406,400
+bytes of logical repeated gate/up requests. This agrees with the
+earlier sizing. The existing two-cohort fixture already tested this
+LDS-sharing geometry and measured a complete-chain regression.
+
 ### Routed tile order by live token groups
 
 This synthetic comparison keeps one stream and the same four
@@ -4433,6 +4440,69 @@ release `223b85cc6baac24dd150aa13f95796d5d1e415899ab5c01737b5490f72daf948`.
 Panel16 plan `67c9502154526c60fe56e0ea43fae6ea4ac0af4f130679d278e919361ef7a858`,
 strong `a94c703713134f55ebb334cd38e003b217604d2ed6e8a1600423c51f74410035`,
 release `3216db5d071ca2ca26fa5d12b6eaa790ddcedf659f1c4face2e5b552f579ffc3`.
+
+### Fixed-2048 Panel16 GDN on original Q4
+
+The composed provider relink changes only the recurrent HIP object.
+The remaining 57 archive members are byte-identical. The fixed GDN
+body matches the preceding synthetic fixture, and the dynamic Panel16
+body, ordinary fused GDN, history shift and history copy match the
+parent. Bench and server pass masked build-info.
+
+Both original-Q4 arms use the same executable, short gate/up, Panel16,
+register-held HC dimensions and LDS-only MXFP4 down. Only the fixed
+GDN selector changes. The unprofiled C1 PP2048/TG128 AR walk retains
+the same output IDs, physical input and cache-off policy.
+
+| Original Q4 | Dynamic Panel16 | Fixed-2048 Panel16 | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1597.29156 | 1596.87768 | −0.026% |
+| AR decode tok/s | 26.00378 | 26.01828 | +0.056% |
+| GDN in separate GPU traces (ms) | 105.497 | 95.785 | −9.205% |
+
+Two of the four paired prefill comparisons improve. The two order
+aggregates are −0.954% and +0.909%. Both traces contain 36 GDN calls,
+and all unrelated prefill and decode signatures match through 1,383
+prefill launches. Unchanged kernels in the candidate trace sum to
+51.342 ms less time than in the control trace. The separate traces
+therefore do not isolate a causal whole-model gain. Keep the dynamic
+producer selected. The fixed-2048 path remains a diagnostic.
+
+Both warmups and all eight measured 128-ID streams match the saved
+reference. Review and replay exit zero, all 89 hashes verify and both
+external scans pass.
+Plan `38f882d61413e588c63e2f7b52951aa579b44913dc2aaec01f6476087353f704`,
+strong `ef21e813423bc59aa3e86a1ef7cf5eeed1753ebcffaaee55afcd3b820e73bfe6`,
+release `40c680a85455cd8cddb69e75cb930aaef6d315a2c12e74a6ed38c7613cdf45e4`.
+
+### Reusing GDN Q/K statistics across value heads
+
+The original 48 value heads share 16 Q/K heads. A synthetic comparison
+puts the existing F32 three-statistic norm and dot tree in a separate
+producer. One value is computed per token and key head. Three value
+heads read that result and keep the same recurrence and Panel16 output.
+The new producer writes a 512 KiB temporary float4 surface for 2,048
+tokens, including its padding element. Timing includes that producer
+and the unchanged Q8 output projection.
+
+| Synthetic complete PP2048 chain | Median (ms) | Change |
+| --- | ---: | ---: |
+| Fixed-2048 GDN with Panel16 | 4.38063 | |
+| Fixed-2048 GDN with shared statistics and Panel16 | 4.56827 | +4.283% |
+
+The recurrence uses 214 VGPR versus 206, with 22,688 LDS bytes and
+four static barriers in both bodies. The producer uses 13 VGPR and
+zero LDS. The kernels have zero spills and private bytes. The fixture
+checks all 98,304 stored statistics for finite values and guards. It
+matches the complete F32 states, F16 Panel16 values, Q8 projection
+outputs, padding and guards bit for bit and passes all 96 FP64
+projection witnesses. The shared variant wins zero of 24 adjacent
+comparisons against fixed GDN. Keep the existing per-value-head
+calculation. Review and replay pass with 17 verified hashes and both
+external retirement scans empty.
+Plan `b20d9be2092eaf28624a6f6b31240bc0ea0f147cae5123efffe89b7ddc18b497`,
+strong `0ef2b8682ecd84200abf916e0d4add63313e3d06c655f9e59b57d17ffc401902`,
+release `943efc11b7d36a07b4c2d10d947e291db59f52b67acc85eb15fc195dc48b5d13`.
 
 ### Shared GDN scheduling for the two state rows
 
