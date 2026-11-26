@@ -562,6 +562,61 @@ Model plan `33279532646f466f00817f3b3c9e14ec55cbd21f1d9ddeb8865c5ce0d925cd8d`,
 strong `74df39291ca53d87c24594c132634ca73a2aeff7cb7ab75a6bee416e7c287fcd`,
 release `cd051d373c37139b401902ac00c85a37cd6c03a1c25fa6cc17e77767a8c91d1e`.
 
+## November 26 — Deferred F32 attention residual component for Q4
+
+The matched Q4 PP2048 profile measured 56.36 ms in the register-even
+attention residual producer, 48.15 ms in the packed Q8 normalized-view
+mixer, 53.70 ms in the standalone F32 expert reduction and 70.26 ms
+in the materialized F32/half HC combine. The upstream deferred-residual
+idea needs a separate adaptation here because the Q8 mixer consumes
+the updated physical residual, and the standalone expert epilogue
+writes into the attention output buffer.
+
+The prototype skips the 80 MiB residual store at PP2048, saves four
+F32 injection weights per row, and reconstructs the same rounded F32
+residual in the existing packed Q8 panel mixer and fused F32 MoE
+combine. Both readers use the retained attention block output and the
+matching weights. Each reader issues additional loads for reconstruction.
+The 80 MiB is a logical store eliminated before cache effects, not a
+measurement of DRAM transactions. The panel keeps its 32 WMMA instructions
+and 24,576 bytes of LDS. Static global stores in the attention producer
+fall from 22 to 13, with 73 VGPR and 20,992 bytes of LDS in both arms.
+The three candidate kernels have zero private bytes or spills.
+
+Two standalone gfx1151 synthetic fixtures pass exact checks at
+96, 129, 2,048 and 2,049 rows. R2 uses the original Q4's ten expert
+slots and shared-gate stride 513. The producer leaves the candidate
+physical residual unchanged. Norm scales, in-place next injection,
+mixed F32/F16/Q8 outputs, final materialized F32 residual and final
+F32/F16 normalizations match bit for bit. Output guards pass.
+The common low-rank panel input and expert outputs are synthetic.
+Both timing arms use fused F32 MoE/HC, so the comparison isolates
+residual deferral from introducing that fusion.
+
+| Synthetic PP2048 chain | Control median (ms) | Deferred median (ms) | Elapsed-time change |
+| --- | ---: | ---: | ---: |
+| Eight slots, gate stride 1 | 4.42523 | 4.19203 | -5.270% |
+| Ten slots, gate stride 513 | 4.59558 | 4.37317 | -4.840% |
+
+R2 reports eight GPU-event samples per arm in ABBA order after
+warmup. Every R2 candidate sample is below every R2 control sample.
+The device prototype and failed intermediate build receipts are
+retained in local evidence. The implementation is separate from
+the model dispatch. The model-level qualification still needs to
+retain the attention output until both consumers finish, route the
+exact original Q4 to a pending F32 reduction before it can overwrite
+that output, and verify the entire ordinary-prefill path with
+PP2048/TG128 cache off. Decode and model throughput were not measured.
+
+Independent replay matches in each window. Both verified 17 artifact
+hashes and passed two external owned-group/KFD retirement scans.
+R1 plan `f67e8eebd84f52ba7fcf7209f5e2314b3309795863319b137e92455752263dd3`,
+strong `a82d49bdab16edb4792cfda2c6be98eeb8e45810c06598b176b37db9463db442`,
+release `782921f583c7edaa89f146b94d49d39974aa1ffa607e6ba44801bce2127f3c7f`.
+R2 plan `b19caaf296509f146b7a1a2d960c9fc77c5d85ade13c7bf567a398c5c128f1fa`,
+strong `e6b60dfa8349288c6169f837aea16f355eef4e5920ff4fc9e127463e040db25a`,
+release `c9f82af813b93537965d08d82c94798401fad0418c2790a2573b4f0cc152cb8d`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
