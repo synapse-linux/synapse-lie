@@ -3973,6 +3973,84 @@ Plan `7841818b335bc48dd2f1215c222f12152500b788c7c0edf397fedc452e59b08d`,
 strong `cbf030ced3ec1c27c3be16abad8c4c701f8be0fafec7b0010030cabe33194cd3`,
 release `ae0c8e3b2841bacd5af942675f8831fe3de8ef5c9d62aed18ec48dbe89f59e19`.
 
+### MXFP4 down with 16- and 32-token tails
+
+The verified current Q4 trace spends 58.871 ms in the 48 BN64
+MXFP4 down calls. Across all 48 layers, 7,083 of 9,938 BN64
+route descriptors have at most 16 live rows and another 1,493
+have 17 through 32. The source already skips inactive WMMA token
+groups. The narrower kernels trim the activation LDS publication
+and the number of live accumulator groups while retaining the
+64-row descriptor stride and the original F32 fold order.
+
+The layer-20 fixture contains 147 BN128 and 214 native BN64
+descriptors. The first test separates out the short tiles. The
+second selects the tile inside each workgroup of the same tail
+launch, using the existing plan and route map. Both retain the
+linked gate/up control, native BN128 down, and weighted F32 fold.
+The same-grid 32-token candidate uses 123 VGPRs, 17,408 LDS bytes
+and zero spills. Its BN64 control uses 122 VGPRs and the same LDS.
+Standalone BN16 uses 91 VGPRs and 8,704 LDS bytes.
+
+| Synthetic fixture | Variant | Down interval (ms) | Complete chain (ms) |
+| --- | --- | ---: | ---: |
+| Split launch | Native 64 | 3.46879 | 9.37816 |
+| Split launch | 32/64 | 3.47629 | 9.39576 |
+| Split launch | 16/32/64 | 3.58165 | 9.50788 |
+| Same grid | Native 64 | 3.47095 | 9.36322 |
+| Same grid | 32/64 | 3.44161 | 9.31587 |
+| Same grid | 16/32/64 | 3.44475 | 9.37222 |
+
+Same-grid 32/64 improves the isolated down median by 0.845%
+and the full routed chain median by 0.506%. It improves 22 and
+19 of 24 respective adjacent comparisons. All native down bodies
+match the selected model images. Both fixtures match 13,107,200
+F16 outputs and 57,671,680 F32 down and reduced outputs bit for
+bit. All 2,304 guards and 40 FP64 witnesses pass. The reviews and
+replays match, with 17 verified hashes per window and two empty
+external retirement and KFD scans in both windows.
+
+Split plan `501b9cc2a1d16564a2ee265ec547df8cfc61d0225a3256c8a93e54f493bde8d2`,
+strong `a6981175d92fe0d780a11c6662a8795036ce29fad1bef243decd09baf874bd40`,
+release `a7883df8391df988d024838b6425f56eda1cf21d156df845e240412655fa25ca`.
+Same-grid plan `c8e8a62a397ff4b8a5cbe32da8ac6726783ab5733e49426b3761f030211bdb8c`,
+strong `de3c322f35277365ed2a95ff7e844e28a7330cbf2a2c309191bbf9e93e1dd20a`,
+release `1200b3fd328628b14e234b118a7234aab880be4eef2674d88de09854c4a2627c`.
+
+#### Same-grid 32-token tails on original Q4
+
+The private model benchmark and server relink only the MXFP4 down
+bridge. The bridge keeps both previous 64- and 128-row device bodies
+byte exact. The first local compilation found a duplicate header.
+After removing that include, recompilation of the new kernel still
+changed its epilogue instruction schedule. The final link references
+the qualified fixture object directly, with its host `main` localized.
+The embedded gfx1151 image matches the timed fixture bytes. Both
+product identities match the packed-input parent.
+
+| Original Q4 C1, PP2048/TG128, cache off | Native tails | Same-grid 32/64 |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1602.969 | 1604.528 |
+| AR decode (tok/s) | 25.99777 | 26.01548 |
+| 48 tail down calls in separate TG1 traces (ms) | 58.001 | 57.621 |
+
+The unprofiled prefill aggregate moves by +0.097%. One of four
+adjacent pairs improves, with order aggregates of +0.833% and
+-0.635%. Keep the native path selected. All ten 128-ID output streams
+match the saved reference. The two traces agree on every other
+prefill signature, all decode signatures and the 48 route maps.
+The control-only trace gap between the first F32 HC combine and the
+F32-to-F16 narrow kernel is 1,355.850 ms. The matching gap is 0.366 ms
+in the candidate. The traced elapsed time therefore cannot be used
+as the speed comparison. The largest gap's cause is unresolved.
+
+Review and replay match, all 89 hashes verify and two external scans
+find no owned process or KFD client. The confirmed prefill reference
+remains 1603.880 tok/s. The 1700 target remains 72.198 ms per chunk away.
+Plan `31270e5af15df499029aa1239c4fbfc3d655ae4c2619734f61b744f0fc1003b7`,
+strong `8bb63792a51d20159f2063802373d79d3aadacec70d44a8020e11743e95e29a6`,
+release `f4ea3c478510377370ab462c6366df0dc1ee5c5f4778ab38b30d4a111dc769fd`.
+
 ### Remaining prefill time in the matched Q2 and Q4 traces
 
 A read-only replay verifies both trace hashes under the closed
