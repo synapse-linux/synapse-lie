@@ -17,7 +17,15 @@
     w[s] = 2.0f * SigmoidF(logit / static_cast<float>(kStreams));
   }
   float* dst = res + static_cast<std::size_t>(t) * hc_dim;
+#if defined(LIE_HC_Q4_FUSE_NEXT_INJECT)
+  // The scale barrier retires the expert row before the odd streams use LDS.
+  static_assert(kThreads == 256 && kMaxChunks == 10);
+  __shared__ __attribute__((aligned(16))) float norm_row[5120];
+  float* moe = norm_row;
+  __shared__ float next_partial[3][kStreams][kThreads / 32];
+#else
   __shared__ __attribute__((aligned(16))) float moe[2560];
+#endif
   const float g = SigmoidF(gate[static_cast<std::size_t>(t) * gate_stride]);
   for (std::uint32_t i = threadIdx.x * 4; i < hidden; i += kThreads * 4) {
     float4 acc{0.0F, 0.0F, 0.0F, 0.0F};
@@ -121,6 +129,12 @@
 #if !defined(LIE_HC_Q4_DEFER_NORM)
       *reinterpret_cast<float4*>(xn + static_cast<std::size_t>(t) * hc_dim + e) = n;
 #endif
+#if defined(LIE_HC_Q4_FUSE_NEXT_INJECT)
+      if (s & 1u)
+        *reinterpret_cast<float4*>(norm_row + lie_hmn_odd_offset(s, e % hidden)) = n;
+      else
+        v[c] = n;
+#endif
       if (norm_half != nullptr) {
         __half* half = norm_half + (static_cast<std::size_t>(t) * hc_dim) + e;
         *reinterpret_cast<__half2*>(half) = __floats2half2_rn(n.x, n.y);
@@ -128,3 +142,8 @@
       }
     }
   }
+#if defined(LIE_HC_Q4_FUSE_NEXT_INJECT)
+#define LIE_HC_Q8_REGISTER_EVEN_PRIVATE 1
+#include "hc_f32_inject_ordered.inc"
+#undef LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+#endif

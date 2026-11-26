@@ -102,7 +102,8 @@ extern "C" bool lie_hip_qwen_hc_q4_norm_mix(const void* up,const void* low,
   using namespace lie::qwen_hip::f16_projection;
   lie_qwen_f16_projection_plan plan{};
   if (!norm || norm->rows != 2048 || !norm->residual || !norm->gamma ||
-      !norm->scales || !up || !low || !weights || !mixed || !mixed_half || !inject ||
+      !norm->scales || !up || !low || !mixed || !mixed_half ||
+      (weights == nullptr) != (inject == nullptr) ||
       !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_HC_MIX_RAW,
           norm->rows,10240,320,&plan)) return false;
   const auto st = static_cast<hipStream_t>(stream);
@@ -110,6 +111,7 @@ extern "C" bool lie_hip_qwen_hc_q4_norm_mix(const void* up,const void* low,
       0,st,up,static_cast<const __half*>(low),mixed,norm->rows,norm->residual,
       static_cast<__half*>(mixed_half),nullptr,norm->gamma,norm->scales);
   if (hipGetLastError()!=hipSuccess) return false;
+  if (!weights) return true;
   hipLaunchKernelGGL(lie::qwen_hip::hc::HcInjectQ4NormOrdered,
       dim3(norm->rows,plan.inject_parts),dim3(plan.inject_threads),0,st,
       norm->residual,weights,inject,norm->scales,norm->gamma);

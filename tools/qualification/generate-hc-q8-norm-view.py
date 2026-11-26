@@ -54,6 +54,7 @@ extern "C" bool lie_qualify_hc_q8_norm_view(const lie_hqv_binding* b,bool candid
 
 (out/'probe.hip').write_text(source)
 files=[kernel/n for n in ['hc.hip','hc_combine.hpp','hc_combine_f32_half.inc',
+    'hc_f32_inject_ordered.inc',
     'f16_projection.hip','f16_projection_body.inc','hc_down_f16.hip']]
 files.append(root/'include/lie/qwen_hc_q8_norm_view.h')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

@@ -878,6 +878,93 @@ plan `6e90dbcb9cc52584bb4cdae7b7fc8f69bf3455bb33b659ab7a742254a375ce17`,
 strong `740d80764d2e84e8b59caf45b0dd013e75338bd8e2866948ff2874b7ad2bebd2`,
 release `3531edfdf7c05ad189fb9c867240a73b66c025247e3be9e55f0c4ff3742f25fb`.
 
+### Normal build with fused next-layer injection
+
+The normal Qwen provider uses the C17 single-use injection ticket
+inside the qualified Q4 deferred-residual and normalized-view path.
+The fused retirement and the ordinary HC producer now share the
+ordered F32 injection body. The fused kernel has the exact machine
+code from the experimental model run. The four checked rollback or
+shared functions have identical code to the previous normal build,
+including the Q2 register-even kernel. Nine focused tests and both
+grouped and exact source recipes pass. Bench and server link with
+the same provider. Benchmark runs supply the original-model evidence.
+
+The first native C1 PP2048/TG128 AR replica measured 1553.496 and
+1553.670 prefill tok/s (+0.011%). The two ABBA orders give +0.894%
+and -0.871%, with all four 128-ID output streams identical.
+The trace confirms 46 fused retirements, 46 fewer launches and a
+13.950 ms reduction in F32 retirement plus injection time
+(118.128 to 104.178 ms). Total prefill kernel time falls by 20.059 ms.
+The isolated trace gain repeats. This first normal-build throughput
+comparison remains inconclusive because its two orders disagree.
+Independent replay matches, all 59 hashes verify and both external
+scans pass.
+Binary `ac26cb9ea3f15141cd2a8ccfadc94e6343e783bc2b0b54136dd492640268d62e`,
+plan `3400fdadd0fdaa813a51d430ac6e8bace483bbac3719c425faf34374f19152e5`,
+strong `a6f7a1c7099d8cc89846bd6141d7693d448680130511064a2900753c7adcd4fe`,
+release `abb8df0c82ca41f30b824bce9f4fa4d177e47909a5798c8435f6214cafadfea4`.
+
+The same normal binary then ran two excluded warmups and eight
+unprofiled requests in ABBA and BAAB order. Prefill moves from
+1540.515 to 1547.428 tok/s (+0.449%, about 5.939 ms per chunk).
+Three of four adjacent comparisons improve. The two order aggregates
+are +0.738% and +0.159%. AR measures 26.003 and 25.996 tok/s.
+All eight measured 128-ID streams and the two warmups match.
+The fused path stays enabled inside the selected Q4 residual route.
+This replica leaves 118.781 ms per chunk to reach 1700 tok/s.
+The earlier 1570.736 tok/s is from the experimental relink.
+All 73 hashes, independent replay and two external scans pass.
+Plan `19c96f73e9e3cd30b86116236bfabe5f296c433e5bee5d5c795082875bbef70e`,
+strong `5857d795db537a962f182e22a20043f70986608786bd2b7d330ec2bb5a987850`,
+release `cf6394497f783fc20d7674afc58eb18501b90074db0d9de5c1e7b98726318052`.
+
+### Prefill stage ranking and Q4_K packed-store screen
+
+The closed fused Q4 trace contains 1,431 prefill launches and
+1,356.691 ms of GPU kernel time. Sorting its verified dispatches
+by specialization separates the nearly 400 ms across F16 projection
+kernels into individual operators. The shared SSM input projection
+takes 175.104 ms and its output projection 80.932 ms. The routed
+Q4_K pair takes 153.259 ms at BN128 and 91.623 ms at BN64. MXFP4
+down takes 123.498 ms at BN128 and 63.982 ms at BN64. Fused GDN
+takes 104.044 ms. These sums exclude CPU and unprofiled wall time.
+
+The packed-store screen keeps both matrix widths, weight reconstruction,
+K-order WMMA, SwiGLU and global store layout. The epilogue exchanges
+already rounded F16 bits between wave halves so one lane can write
+two adjacent values to LDS. The fixture covers 177 tiles per width,
+zero-count experts, permuted source and destination rows, padded
+tails and 1,280 guard words. All 15,864,320 live output words match.
+
+GPU-event medians move from 2.07081 to 2.07553 ms at BN64 and from
+3.66061 to 3.67489 ms at BN128. This synthetic screen leaves the
+original gate/up dispatch selected. Independent replay matches, all
+17 fixture hashes verify and both external release scans pass.
+Plan `642aba8ac84c9da47b627309d911a6ac450f0a20be5ccd6781a39e3d5b4c8067`,
+strong `bcdd42d2992dbc0d0412951fce240762e34f7c744ad0f256e72f1f1bea319623`,
+release `41bb012b133c674c53d4b2592a445877e57dc05a4f569640a17fb35e9c8a111f`.
+
+The shared F16 HC down projection accounts for 84.180 ms across 96
+calls in the same fused model trace. A separate 2048-row fixture uses
+the canonical K16 accumulation chains and the F32 and F16 SiLU outputs.
+It isolates a shallower K stage before doubling the token tile.
+
+| F16 HC down configuration | Median GPU-event time | LDS bytes | VGPR |
+| --- | ---: | ---: | ---: |
+| Native BN32/BK256 | 0.68251 ms | 50,688 | 138 |
+| BN32/BK128 | 0.70999 ms | 26,112 | 97 |
+| BN64/BK128 | 0.75574 ms | 34,816 | 143 |
+
+The 655,360 F32 words, 655,360 F16 words and 128 guards per output
+match in all three arms. The shallower stage adds 4.026% and the
+wider tile adds 6.444% relative to the same BK128. The original
+HC down dispatch stays selected. All 17 hashes, independent replay
+and both release scans pass.
+Plan `af71953eaee84019d56e60522273b4b0abba0e5d8ce7ddc98e797350a2f90411`,
+strong `75dbc65e5b4616bdbd5c02fa95ae908768554c78c4af9e66cdf1a4a937a58721`,
+release `0843bcd156f63dd63c3e39de11d629b888fb7e1eb83d9c1e478b0d1e4139c362`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix

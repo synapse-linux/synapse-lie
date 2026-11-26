@@ -3961,7 +3961,9 @@ packed HC panel and both MXFP4 wide options, `LIE_QWEN_Q4_DEFER_RESIDUAL=1`
 lets the first 2048-token chunk defer the F32 attention residual and finish
 it with the F32 MoE reduction. When the next layer has the half down chain
 and the raw F16 mixer, this path keeps the half norm and reconstructs the
-F32 norm in the mixer's shared normalized-view kernel and ordered injection.
+F32 norm in the shared normalized-view mixer. The MoE reduction prepares
+the next layer's F32 injection partials on the same stream when its
+projection matches the fused shape.
 The comparison uses ordinary C1 AR prefill with prefix cache off.
 [Deferred Q4 residual comparison](docs/PROGRESS.md#original-q4-single-chunk-comparison).
 [Exact post-MoE normalization results](docs/PROGRESS.md#november-26--exact-deferred-post-moe-normalization-for-q4).

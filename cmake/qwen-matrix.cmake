@@ -131,6 +131,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   include/lie/qwen_hc_q4_residual.h)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/hc_moe_f32_half.inc kernels/hip/qwen_flash/hc_q4_residual.hpp
+  kernels/hip/qwen_flash/hc_f32_inject_ordered.inc
   kernels/hip/qwen_flash/hc_q4_residual_panel.hpp kernels/hip/qwen_flash/hc_q4_residual_math.hpp)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_owner.h)

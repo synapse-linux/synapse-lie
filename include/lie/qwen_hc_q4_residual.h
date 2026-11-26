@@ -47,11 +47,15 @@ bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding *,
 bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, void *stream);
 /* Select exactly one F32 publication: materialized normal, or scales
- * borrowed by the next ordinary layer. Both paths write norm_half. */
+ * borrowed by the next ordinary layer. Both paths write norm_half.
+ * With scales and next_weights, retire the incoming inject partials before
+ * replacing them in place with the ordered partials of the next layer. */
 bool lie_hip_qwen_hc_q4_residual_resume(float *res, const float *prior_out,
     const lie_qwen_hc_q4_residual *, const float *experts, const float *expert_weights,
-    const float *shared, const float *gate, const float *inject, const float *gamma,
-    float *normal, float *norm_scales, void *norm_half, float eps, void *stream);
+    const float *shared, const float *gate, float *inject, const float *gamma,
+    float *normal, float *norm_scales, void *norm_half, float eps,
+    const float *next_weights, void *stream);
+/* Pass both weights and inject, or omit both after a verified fused handoff. */
 bool lie_hip_qwen_hc_q4_norm_mix(const void *up, const void *low,
     const lie_qwen_hc_norm_state *norm, const float *weights, float *mixed,
     void *mixed_half, float *inject, void *stream);
