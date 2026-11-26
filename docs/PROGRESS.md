@@ -2798,6 +2798,101 @@ Plan `92552df43097d09a8ed4187721c4d734310756d4f49146034c7299e7c556eeff`,
 strong `ad24edb16892082919d43f15021cf826752a16f34aa77b2537f1b618c39bb6b6`,
 release `e72d0a7d2cddb5beff23fe5a5febe64f14653332244bbda619d761fa65f4a8fb`.
 
+### Independent BN64 and BN128 routed chains
+
+The original Q4 trace contains 48 launch pairs for each width.
+The median counts are 147 BN128 tiles and 214.5 BN64 tiles per
+layer. The synthetic route uses 147 and 214 descriptors, with
+20,480 live slots. It checks descriptor tails at nonzero offsets
+and assigns both widths to the same expert in 16 buckets with
+disjoint row ranges.
+
+The four shader bodies match the selected archive. The serial
+control launches the two gate/up projections and then the two
+down projections. A serial reorder runs gate/up and down
+consecutively for each width. The two-stream arm publishes the
+input on the primary queue, runs the BN64 chain on a nonblocking
+queue and joins before the ordered F32 expert reduction. Each
+measurement includes both projections for both widths and the
+reduction. The parallel measurement includes the event handoff.
+
+| Synthetic routed chain | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Serial by projection | 9.75084 | | |
+| Serial by width | 9.81537 | +0.662% | 6/24 |
+| Two streams by width | 9.49020 | -2.673% | 22/24 |
+
+The fixture matches 13,107,200 F16 gate/up outputs, 52,428,800
+F32 down values and 5,242,880 reduced F32 values bit for bit.
+All 2,304 guards and 40 independent FP64 witnesses pass. The
+review and replay match, 17 hashes verify and both external
+release scans pass.
+Plan `6bec76da09b6f9db9a6733ff82141ad8f3b5da21cf0251c20b21513100307bcb`,
+strong `bd518652778da8bf746483ef2158722ce0f657c9fe50f1d40ed241854934b555`,
+release `7bf5ea9ad8e43eeaa77c8061ba618a282ae3088dbc7263a10c99e32e9c7cba58`.
+
+The original Q4 relink changes only the host executor among 57
+archive members, preserving all 35 HIP objects. The private
+two-stream path uses the existing C17 GPU resource owner and
+reuses the production disjoint route descriptors. It runs in
+the initial PP2048 mixed-width AR route. Both dependency events
+enclose the side queue, and the existing failure path drains
+pending writes before resource retirement. Four focused resource,
+route and launch CTests pass with ASan/UBSan and leak detection off.
+
+The two TG1 traces match all 1,431 prefill launch signatures and
+the decode signatures. Across 48 layers, the total interval
+from first routed gate/up to last down completion moves from
+422.117 to 402.918 ms. The cross-stream intersections total
+226.371 ms. Summed lifetimes for the BN64 and BN128 kernels
+increase from 150.968/270.755 to 226.377/402.783 ms while they
+overlap. The trace checks each route publication, each same-width
+gate/up-to-down dependency, and completion of both downstream
+projections before the primary queue consumes the expert result.
+
+| Original Q4 PP2048/TG128 | Serial (tok/s) | Two streams (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| Prefill | 1564.958 | 1558.720 | -0.399% |
+| AR decode | 25.9280 | 25.9337 | +0.022% |
+
+Both excluded warmups and all eight unprofiled walks reproduce
+the saved 128-token stream. The unprofiled prefill orders measure
+-0.952% and +0.158%, with one of four adjacent comparisons
+favoring the candidate. The native serial schedule stays
+selected. Review and replay match, 89 hashes verify and both
+external scans pass.
+Plan `21604004b648c64a7087678794f45d86005bad938fe7730df87c19441f7ff0ce`,
+strong `f52b0683d8dfcbb4d3d519cfa099c1e00cd5fd148211a7f048c100f9dba15449`,
+release `976105a535b26e1d179d6bc74e83bff502ad0922e8ca4f6a69acff948bd6e51a`.
+
+### Routed tile order by live token groups
+
+This synthetic comparison keeps one stream and the same four
+matrix launches, followed by the same ordered F32 reduction.
+It uses 147 BN128 descriptors, 214 BN64 descriptors and 20,480
+live slots. The counts cover five to eight live K16 token groups
+for BN128 and one to four for BN64. Stable ordering within each
+width changes only the descriptor traversal. Both the descending
+and ascending order preserve the native expert order among ties.
+The four code bodies match production.
+
+| Synthetic operator chain | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native expert order | 9.60500 | | |
+| Most live groups first | 9.64732 | +0.441% | 4/24 |
+| Fewest live groups first | 9.75378 | +1.549% | 2/24 |
+
+All gate/up, down and reduced words agree with native, including
+the F32 intermediate before reduction. All 2,304 guards and
+40 independent FP64 reduction witnesses pass. Timings cover
+GPU execution with prepared route descriptors. The added CPU
+work to order the map is outside the samples. Keep the native
+order. Review and replay match, 17 hashes verify and both
+external scans pass.
+Plan `a3a5eac28d5018e73da6ad3031850e7e8a096aadd8cfa12a9c445a894f4747c2`,
+strong `05760c25e5687b997544d4aeadfdd9497b70d7feea8560ea10e2a7483a14d80b`,
+release `709c4f238746705e1d463510498221eb9f9ed8cb6838939101daf27fcbb0ee82`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
