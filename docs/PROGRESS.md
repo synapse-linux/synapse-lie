@@ -1938,6 +1938,140 @@ Direct plan `127299a2b0339d99f616036357d4ae67cdf3297dcb2c7669b84e5df7992a0a46`,
 strong `20d87e9169280cac812e2b1a08a730e4ae3628476afbafea529428a6ecf73334`,
 release `960268a794400bf778de18deaea91769353d9df84adc45be62812789bb4111fc`.
 
+### Wave-local vector stores for MXFP4 down
+
+Each wave already produces a 16-feature stripe. The private
+epilogue transposes that stripe in its own LDS region and
+retains aligned 16-byte global stores. The GEMM, weights and
+ordered F32 folds keep their existing shapes and arithmetic.
+A host map verifies a bijection between producers and consumers
+for both widths and for every tail size. The 16- and 32-token
+epilogues remove the cross-wave output exchange. Wave-local LDS
+waits still order publication and retirement.
+
+| Synthetic down tile | Native (ms) | Wave-local 16 (ms) | Wave-local 32 (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.053450 | 1.053480 | 1.055295 |
+| BN128 | 1.569680 | 1.556600 | 1.553040 |
+
+Both BN128 variants win 17 of 24 paired comparisons, with a
+1.060% lower median for the 32-token wave-local variant. BN64
+shows essentially equal timings. The new bodies use four
+static block barriers versus seven and eleven in native BN64
+and BN128. The BN64 16-token variant reduces LDS from 17,408
+to 8,320 bytes. For the BN128 32-token body, LDS is 16,512
+bytes and VGPR allocation is 167, versus 17,408 and 170.
+Both controls match the current provider device bodies.
+No candidate spills. The fixture matches all 37,724,160 F32
+words and 1,536 guards, and passes 5,264 independent FP64
+witnesses. Review and replay match, 17 hashes verify and two
+external scans pass.
+Plan `160b021f07e4e930dc0760c38a120a60bd909c07f9798edf42a45bce89ddfbff`,
+strong `148ed09e4552912d404d197c5c02a0b502d32c9e9eaead6160defa42458eada0`,
+release `abd83a636ec1825b3f7e0d5e21846f9b7a93e9c68d583eac5664579efe9fd6db`.
+
+The first original-Q4 window links the exact BN128/32 candidate
+with the unmodified native provider. Both TG1 traces exit zero.
+The inherited down-path gate still looks for the previous
+LDS-only kernel and stops the window before the warmups or
+native requests. A trace-only replay verifies 25 hashes,
+matches all other prefill and decode launch signatures and
+checks the same token-tile counts for both widths in each layer.
+BN128 kernel time rises from 113.645 to 115.649 ms in these
+traces. The closed window supplies no native throughput result.
+The corrected width-specific gate accepts both saved traces
+and rejects each trace with its declared role reversed. Two
+external scans verify release.
+R1 plan `46aedf6fb77ea9e7eb52c4738bc4737d5846691ede896f62c347589ea796e27c`,
+strong `55e664fe06a4124ba9b15b934f51b991b54ff96aae51a7e2009df9e2b9e412d1`,
+release `fa2784de168efa0ec53781d373cefece0615e65704ed4c40c255236b0967728d`.
+
+The fresh R2 scope uses the same binaries and corrected trace
+gate. On the original Q4, two excluded warmups and eight
+PP2048/TG128 C1 AR requests use the same physical IDs and
+disabled prefix, live and SSD caches. All ten output streams
+match the saved 128-ID sequence. The two TG1 traces replace
+exactly 48 BN128 down dispatches and match the remaining 1,335
+prefill signatures and all decode signatures. Both shapes retain
+their original tile counts.
+
+| Original Q4 measurement | Native | BN128 wave-local |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1586.464 | 1584.428 |
+| AR decode (tok/s) | 26.01431 | 25.99753 |
+| BN128 down kernel sum (ms) | 116.818 | 123.400 |
+
+Prefill changes -0.128%, with opposite order effects of
+-0.557% and +0.302%. Native remains selected. The workload
+and review exit zero, replay matches, 89 hashes verify and
+both external scans pass.
+R2 plan `966422c5f15fb0b0ad5a1a91158e23c2979398ce1577215ff62c7512386d1823`,
+strong `8e73a42fc8f8f8b62520f080b762562777ff024da2e8a3968aac0b1e77d1148c`,
+release `873f85d16886c0650dc589f1133dee33bb6d5cf346ca631c06846aaab47a0e6e`.
+
+### Bank-audited dual issue for the MXFP4 E8M0 fold
+
+The selected down bodies emit individual F32 FMACs for the
+eight ordered updates. A fixture supplies two register copies
+of the same E8M0 scale and pairs independent F32 accumulators.
+The first compiled variant produces packets with same-parity
+VGPR inputs. It is excluded by the local audit for gfx1151.
+Scheduling anchors in the tested variant leave 40 FMA/FMA
+packets at BN64 and 88 at BN128. Each packet's corresponding
+register operands, including destinations, have opposite
+parities. Together with the remaining 48 and 80 single FMACs,
+the two bodies perform the original 128 and 256 static FMA
+operations. WMMA, LDS, VGPR allocation and static barrier counts
+match the corresponding controls. Neither tested body spills.
+[LLVM GFX11 VOPD source constraints](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Target/AMDGPU/Utils/AMDGPUBaseInfo.h).
+
+| Synthetic down tile | Native (ms) | Audited dual issue (ms) | Delta |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.053510 | 1.051575 | -0.184% |
+| BN128 | 1.553400 | 1.556080 | +0.173% |
+
+The pair counts favor the candidate in 12/24 and 9/24 groups
+respectively. Both widths have opposing order effects. All
+37,724,160 F32 words, guards and 5,264 FP64 witnesses pass.
+The retained dispatch continues to use the native FMA sequences.
+Review and replay match, all 17 hashes verify and two external
+scans pass.
+Plan `340fef167129ec17fdf96317719441eca2624064cae9eadb71e30a741fbc58b1`,
+strong `f0a72db6fb764124e4955aec4aff54a64c142cde886dede37c5906f6fe89bb77`,
+release `e9bbe69fedfe8ece6f9580eaf27c57c86a401d4ff41b60e28e7ab43c7028235f`.
+
+### Fewer waves per MXFP4 down workgroup
+
+The four-wave private down kernel computes 64 features per
+workgroup, keeping cooperative K64 activation staging and
+the 16-token wave-local epilogue. The one-wave kernel computes
+16 features and supplies the original F16 B operands directly
+from the selected token row to WMMA. It uses wave-local storage
+only for the vector output. Both retain original M2560/K640,
+the token widths and the F32 K32 fold. The change in feature
+geometry gives 40 or 160 workgroups per route tile, versus 20
+for native. It correspondingly increases logical activation
+reuse demand across groups. No DRAM traffic was measured.
+
+| Synthetic down tile | Native (ms) | Four waves (ms) | One wave and direct B (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.022570 | 1.024230 (+0.162%) | 1.767555 (+72.854%) |
+| BN128 | 1.517000 | 1.579220 (+4.102%) | 2.908590 (+91.733%) |
+
+The one-wave bodies use 1,024 LDS bytes and zero static block
+barriers, with 109/141 VGPR at BN64/128. The four-wave bodies
+use four barriers and 8,320/16,512 LDS bytes, with 135/195 VGPR.
+All bodies have no spills or private memory, and the native
+controls match production. Both candidates agree on all
+37,724,160 F32 words and guards. The 5,264 FP64 witnesses pass.
+The four-wave path is faster in 11 of 24 paired groups at BN64
+and in none at BN128. The direct B path loses all pairs.
+Native remains selected. Review and replay match, 17 hashes
+verify and both release scans pass.
+Plan `1ddecec9f6c4db87defdc0a2217cd86f52030548301b479ff0845386b876f09d`,
+strong `18b2ac4074e67a603d4ebf1bf011f4ea4d4db8ca889fa6eeccfe3f367180c5c3`,
+release `00bbfdc3bb28d57c720fefedc0742423c59fb97612667da46fbb1b9a225ee0a8`.
+
 ### Q4_K gate/up active token groups
 
 The C17 mixed-route planner guarantees more than 64 live tokens
