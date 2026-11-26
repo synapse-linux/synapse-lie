@@ -3529,6 +3529,41 @@ Plan `939f816b3567ccf4db72ae614b419e4837cafc7f5f52f27bd140b66f974c296d`,
 strong `20175c7f02203cae7176c2ae6ab40500bffe0686f6ce91e154f18385164deb8a`,
 release `49c22827daf2191f493868fbd5a42102802bc69f0a861f7d4cf6e0ebf6c4da7c`.
 
+### Q4_K gate/up activation reuse across two feature groups per wave
+
+On the short-tail PP2048 trace this gate/up stage spends 233.488 ms.
+The private comparison retains the 64 output features and eight waves
+per workgroup. Each wave computes two eight-feature groups for half of
+the token tiles and loads each staged activation fragment once for
+both groups. The two token cohorts reconstruct their weights separately.
+The descriptor order, K16 accumulation order, SwiGLU, MXFP4 down and
+ordered fold match the native route.
+
+The fixture uses the original layer 20 distribution of 147 BN128 and
+214 BN64 descriptors with synthetic weights and activations. CPU indexing
+covers every valid live-row count at both widths. All 13,107,200 F16
+gate/up words, 52,428,800 F32 down words, 5,242,880 F32 outputs and 2,304
+guard words match bit for bit. All 40 bounded FP64 fold checks pass.
+
+| Synthetic complete routed chain | GPU-event median | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native mixed gate/up | 9.39517 ms | | |
+| Shared activation fragments on BN128 | 9.75976 ms | +3.881% | 0/24 |
+| Shared activation fragments on BN128 and BN64 | 10.41165 ms | +10.819% | 0/24 |
+
+The mixed symbol's static 128-bit LDS loads decrease from 384 to 256
+and 192. Static 128-bit global loads rise from 50 to 60 and 70. Both
+candidates raise the VGPR count from 178 to 209, with the same 16,896
+LDS bytes, 18 static barrier sites and zero spills. These instruction
+counts do not measure physical memory traffic or stall time. The complete
+routed-chain result keeps the native dispatch selected.
+
+Preflight, fixture, review and local replay exited zero, 17 hashes
+verified and both external owned-process and KFD scans were empty.
+Plan `cca5c7088b73a3626c097a6cdb72b2f2d62bc8957432aeee7471ba22ea378210`,
+strong `e22a5c58dd56ab6ccc8b90f598467416274f5d501571f3f1d14f3d70f418d590`,
+release `aba5a7052d6ff963aa23ae744210be10a77506f55fa25a9156f5514c704981c8`.
+
 ### Same expert weights across 192 token positions
 
 The test starts from the same layer 20 expert counts. Two BN192
