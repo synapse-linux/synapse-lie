@@ -2614,6 +2614,55 @@ Plan `7ad6541c254243a70dc7fda8c90d4ca0d55e04a51414be34e431871ee4529057`,
 strong `90e6efdeab813aee00dacfc87292800b677f35593d39150751fafd268852aedb`,
 release `ed7e7b565f3d6c04c17918365a209702dcdaef0dcf16176e9d276c02da243079`.
 
+The follow-up forks only the shared gate/up pair immediately after
+the router projection. Shared down runs on the primary stream after
+the routed work. All 35 HIP members match the control and both TG1
+traces retain the 1,431 prefill launch signatures. The 48 side-stream
+gate/up launches overlap routed GEMMs for 23.151 ms in aggregate.
+Both TG1 traces and all ten unprofiled walks match their saved token
+references. Across eight measured walks, PP aggregate moves from
+1562.994 to 1551.741 tok/s (-0.720%), and AR moves from 25.970 to
+25.931 tok/s (-0.151%). Both orderings lose prefill throughput.
+Two control-only idle gaps total 82.732 ms and account for most of
+the apparent 83.527 ms reduction in profiled prefill GPU span. The
+union of busy intervals decreases from 1370.777 to 1367.784 ms.
+Keep the serial path selected. Review and replay match, 89 artifact
+hashes verify and both external release scans pass.
+Plan `31ab99864e3da1ffb2ab7f4f0ee119dc7932f217b30d3c3038a739fbefcfb620`,
+strong `90e441811b79517da2cb39a68be1d40a410e571eb513e53cdb67bc840ae4a570`,
+release `f4434dd494427e8e986bea5edf38694c75bdfb505fd15246ffd189a2c0d78a6b`.
+
+### Routed Q4 short tiles with direct activation loads
+
+A synthetic routed Q4_K gate/up fixture compares the selected BN64
+kernel with staged and direct-load BN32 tails. It uses 177 live
+expert tiles with one to 32 real token rows among 192 expert slots.
+Both variants retain the native 64-token descriptor stride and use
+the same F16 inputs, F32 WMMA accumulation and output epilogue.
+The direct arm loads the mapped input row into registers and
+removes the staging barriers. The static audit gives 120 VGPRs,
+8,448 bytes LDS and nine barrier sites for BN64, 96 VGPRs, 4,224
+bytes LDS and nine barrier sites for staged BN32, and 91 VGPRs,
+4,224 bytes LDS and one barrier site for direct BN32. All three
+compile with zero private bytes.
+
+| Tail starts at row | Comparisons of live F16 values per variant | BN64 median (ms) | Staged BN32 (ms) | Direct BN32 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 1,850,880 | 1.64596 | 1.69330 | 2.02137 |
+| 64 | 1,850,880 | 1.64616 | 1.69098 | 2.02295 |
+
+Both alternatives match the guarded F16 reference bit for bit.
+Staged BN32 takes 2.72–2.88% longer and direct BN32 takes
+22.81–22.89% longer than BN64. Neither wins any of the 24 paired
+timings at either offset. The direct variant issues logically
+redundant activation loads across lanes. The fixture does not
+measure physical memory traffic or whole-model throughput. Keep
+BN64 selected. Review and replay match, 17 artifact hashes verify
+and both external release scans pass.
+Plan `2d3dfc0623c2b2971012936e5fa6524faef7d56bdb5bacd07a5fc5b9e22e55b9`,
+strong `5af188e5da00409c899a4a5706894308d52e116d62646d3d1b5b415d7ddbe291`,
+release `1f86b872d84e95a8b3b6c92ffebbc2cfb7d679bb9067999bc752a31adf5b3d5e`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
