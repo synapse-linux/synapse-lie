@@ -339,6 +339,80 @@ Model plan `f7ffe57b4f699e77d3555209a59ac52a80123356160532ca076e068194a1ea27`,
 `6c587c4ae500802fc9112bda594d72b608cac45ae660d05e797c1448bc8fa9c1`,
 release `5a0525adfb4785161d813b106dca70e166f1d87f1181ece076b12934018d2253`.
 
+### Current original Q2 through 8K against the retained October binary
+
+The replay uses R627 in place and the current executable from the
+integrated fixed-MXFP4 build (`0cd45e42ed22d053bf323ca054367039098ce6decd619d3abd420584af1d1ca0`).
+Both run the same original Q2, October physical IDs, YaRN2, allocation
+262273, C1 AR, chunk2048, TG128 and auto restore. The serving caches
+are off. The temporary corpus-walk snapshots are exercised.
+One warmup per binary is excluded and the four measured walks
+follow ABBA order. Prefill tok/s counts 2048 new IDs at each frontier.
+
+| Frontier | October R627 PP | R627 replay PP | Current Q2 PP | Current Q2 AR |
+| ---: | ---: | ---: | ---: | ---: |
+| 2048 | 1707.512 | 1510.099 | 1502.996 | 27.425 |
+| 4096 | 1599.920 | 1050.784 | 1046.681 | 27.022 |
+| 6144 | 1572.916 | 1032.433 | 1026.214 | 27.030 |
+| 8192 | 1570.338 | 1023.241 | 1016.953 | 26.985 |
+
+At 8K the current binary is 0.614% slower than R627 in this replay
+and 35.240% below the archived October result. Both current timed
+walks are below their matched R627 timings at 8K. A separate earlier
+walk had the earlier current Q2 build ahead of R627 at 8K by 0.679%.
+All generated streams match between the two binaries at all four
+frontiers. At 8K the current executor prefill takes 2013.849 ms
+and the whole core prefill metric is 2013.860 ms. Snapshot restore
+takes 5.446 ms and is recorded outside prefill. The last frontier
+has no snapshot capture. R627 restores in 5.523 ms in the same
+session. The loss relative to October is already present when
+replaying the unchanged reference.
+
+The first attempt stopped after GPU-masked build-info. Its plan
+retained the earlier shared-prefill build ID instead of the current
+HC-fused build ID. The corrected plan verifies the same staged
+binary SHA against its previous model run and both masked preflights
+pass. The corrected review replays, all 53 hashes verify and both
+external scans pass. The first attempt also released cleanly.
+R1 plan `acbad1062164ca6770b0965a21d29f9c9423bf48cade61dfcc8146ab7ec7c407`,
+strong `6075f389f38c309c1e45e16386f6ed032ce76c532b0838cab06d811a3211a123`,
+release `52124dc24fbd8ac8190943642a7d09e05180d5d0c6443b457c0fbf1f176d3b57`.
+R2 plan `e469e0eb14e7e27aafe170c962ac1e9b5d4691ecf477f2b0cebfa0fd8c96f973`,
+strong `2e6b883ab67b34b83816ef3b40a05538a9367b31d00f5c11f1c0a6f03e27cff8`,
+release `7040bce5e5220a4deb2fd93026cb24ead27ef97c483d858f64b13232c47b18e0`.
+
+A separate 8K/TG1 profile repeats one full-prefix prefill with
+the same current and retained Q2 binaries, and samples the SMU.
+These are summed GPU durations per chunk from the diagnostic
+trace. The throughput table above comes from the unprofiled
+four-frontier walks with TG128.
+
+| Ending frontier | October R627 (ms) | R627 replay (ms) | Current Q2 (ms) |
+| ---: | ---: | ---: | ---: |
+| 2048 | 1208.779 | 1414.602 | 1466.053 |
+| 4096 | 1283.676 | 1689.924 | 1717.959 |
+| 6144 | 1304.056 | 1801.381 | 1798.602 |
+| 8192 | 1309.143 | 1816.837 | 1808.439 |
+
+At 8K, the current profile takes 8.398 ms less summed GPU time than
+the unchanged R627 replay. Both spend roughly 500 ms more than the
+October trace. The median measured GPU clock at this frontier is
+2728 MHz in October (three busy samples), 1800.5 MHz for the R627
+replay and 1791.5 MHz for current Q2 (18 samples per replay). The
+two current power medians are 55.532 W and 55.288 W at the socket,
+with increasing slow-PPT residency. This comparison reproduces the
+shared operating-regime difference in the current Q2 release.
+The reason for the changed power regime remains unresolved. The
+small native TG128 throughput delta differs between these replay
+windows, which used two successive current builds. The latest
+separate 8K trace shows a small GPU duration gain.
+
+Both masked preflights, both trace commands, review and independent
+replay pass. All 35 artifact hashes verify and both external scans pass.
+Plan `e42bd5dcb7931d77560c76157aa5498eab0a119000a2ddcb8b1198716dc8b941`,
+strong `b00038d2772339de6c27ab780dac48e3f9328bfbd1991ca7e315f06854a4beee`,
+release `4a78da69c74780d8a8949575aa5d6537f3e66345aebe2f434fbcfa8bba1b1240`.
+
 ### R628 kernel attribution on .157
 
 A separate cold 8K/TG1 rocprofv3 replay used the retained R627 executable
@@ -375,6 +449,22 @@ With the identical R627 executable, first-chunk kernel time increased
 GHz in the replay (26 samples). The concurrent power readings were
 also lower. The traces establish a different operating regime and
 leave its cause open.
+
+At the last 2048-token chunk ending at 8K, the same trace archive
+shows the slowdown across shared and routed families. The current
+Q2 and retained R627 have the same dispatch counts for every
+classified stage. Their total GPU durations differ by 0.323 ms.
+
+| 8K frontier, GPU kernel sum (ms) | October R627 | R627 replay | Current Q2 trace |
+| --- | ---: | ---: | ---: |
+| WMMA attention | 127.945 | 193.484 | 193.379 |
+| SSM input | 148.283 | 226.645 | 226.829 |
+| GDN | 116.707 | 158.958 | 159.133 |
+| Dense | 201.519 | 291.982 | 293.196 |
+| HC | 304.773 | 359.371 | 358.462 |
+| Routed gate/up | 212.624 | 310.755 | 313.033 |
+| Routed down | 149.939 | 203.719 | 204.574 |
+| Total over all families | 1309.143 | 1801.194 | 1800.871 |
 
 All three traces and both masked preflights exited zero. The frozen
 review exited 1 because it counted only the old WMMA symbols. An offline
@@ -1559,6 +1649,83 @@ BM32 plan `99c0c00d49277d6221dd875e896ed572332e8750535db34d2f3b0dde5824279d`,
 strong `a6d6feb59f43a7b1d2a8c5666133802fb70bb6f0dc4681528d5b3b909773c6f6`,
 release `19963b6bb2e6c3cae336213ca95fb66f7b4cb1ce40bfb498f3e74ee26bcbba7e`.
 
+### Q4_K gate/up scale reconstruction and workgroup order
+
+The integrated Q4 prefill trace attributes 244.061 ms to 96 Q4_K
+gate/up launches. Both experiments retain the original storage,
+routing, WMMA operands and K order. The scale candidate packs the
+two existing scale/min products in one half instruction. For each
+finite binary16 operand, multiplying by an unsigned six-bit integer
+fits exactly in F32 before the final half rounding. The first version
+has 63,613 disagreements in the 4,063,232-case paired scale test.
+The parent uses an FMA with positive zero. A packed multiply can
+keep negative zero when one operand is zero. The corrected packed
+FMA with positive zero matches all cases on gfx1151, including
+subnormals, signed zero and overflow from finite operands.
+
+The first packed-FMA variant converts both integral factors to
+half. The second encodes the factors as 1024 + factor and subtracts
+1024 in packed half. Both match all 15,864,320 gate/up F16 output
+words and 1,280 guard words. At BN128 the first variant uses
+168 VGPRs in place of 170, the same 16,896 LDS bytes and no scratch
+or spilled registers. The second uses 167 VGPRs. Both widths retain
+the same number of WMMA instructions and block barriers.
+
+| Scale fixture | Native (ms) | Convert factors (ms) | Encode factors (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.02601 | 2.05445 (+1.404%) | 2.04169 (+0.774%) |
+| BN128 | 3.64371 | 3.61471 (-0.796%) | 3.68409 (+1.108%) |
+
+The BN128 converted-factor variant wins eight of twelve adjacent
+pairs. The original-model comparison tests that width alone.
+The first run verified 13 hashes, failed before timing, and retired
+cleanly. The corrected fixture verified 17 hashes, reproduced the
+independent review and passed both external scans.
+R1 plan `b2e0f9050962318796b1f42d04d471294ea77303b4b3c0605eabde6610501d28`,
+strong `8ea478cce4e3168b0d7cab517399e8287ec4bc755d88826c6c27e3e67d959257`,
+release `8ffd1ddfb2ae7a0259401a3d968f8370ed08623232ddd536cebc05e3333336f7`.
+R2 plan `226dcf3a1a6009b55efc36800336cbccfe1fdedd538eefe4b5eaddc621007692`,
+strong `c08556b5d4a1aa44eb5d03963c318b7a8aa80082f8c310c7189eca65c1da172e`,
+release `d26338a63b377b12109e21a8956cb2b45ddcffa87115d08ea8c49057cf5437f8`.
+
+The workgroup-order fixture replaces feature-fast traversal with
+groups of four or eight consecutive route tiles per feature block.
+The incomplete final group retains the original map. It verifies
+both maps are permutations, including 177 BN64 tiles across
+different experts and 139 BN128 tiles with repeated experts.
+All 16,158,080 live half words and 1,280 guards match. VGPR, LDS,
+WMMA and barrier counts are unchanged, with zero scratch and spills.
+The grouped order is slower and the model keeps feature-fast
+traversal. Both fixture tables use six ABCCBA blocks per width.
+
+| Grid-order fixture | Native (ms) | Four route tiles (ms) | Eight route tiles (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.04469 | 2.06917 (+1.197%) | 2.07647 (+1.554%) |
+| BN128 | 3.38933 | 3.41551 (+0.772%) | 3.45395 (+1.907%) |
+
+The review and replay match, 17 hashes verify and external release
+checks pass.
+Plan `0e35f7b8ce47116c604b6a82d5572c0313295a600c09189f603337f0dfc240d3`,
+strong `e0f9a37dffb09d8905ae9d063069fb8fd76ca062b2f569312726de6bb0cb3e2d`,
+release `b502f5d9d3b94d87d61ea3c108111db93b3f57b39c17b7d17fcaef3213a2862f`.
+
+In the original Antirez Q4 PP2048/TG128 C1 AR run with cache off,
+the packed-FMA switch replaces only the 48 BN128 gate/up calls.
+The compiled gate/up and down kernels match their audited images.
+All other prefill launch signatures match between arms.
+All ten 128-token output streams match. The traces attribute
+160.957 ms to the native BN128 calls and 159.197 ms to the packed
+calls (-1.09%). The eight measured requests take prefill from
+1566.779 to 1567.467 tok/s (+0.044%). One order is -0.056% and the
+other +0.144%. AR measures 26.015 and 25.969 tok/s on the same
+decode dispatch. The native kernel remains selected due to the
+small and mixed throughput result.
+Review and replay match, 89 hashes verify and both external
+scans pass.
+Plan `c8c532266bc074ac061abfcef8b296066382b03d780ca2516b80d88d8863b064`,
+strong `30c79023cbf606862f71e757e30d1cad998684f31938154377f490e8d3e0ab6c`,
+release `aee0ebc9f4940109451ae81af6bb94fc2b3cdc37f5e79537bbd68e0e41d8176d`.
+
 ### Fixed M/K for MXFP4 wide down
 
 The C17 planner admits only M2560/K640 with 64- or 128-token tiles
@@ -1646,6 +1813,50 @@ Plan `b54197266eb2dbdb3e102e05befa27207a77fbc4f3ac88b51af7d992cb96da12`,
 strong `a5499bb7b37968d4c34d249d07ca14abee59871a5953f98c644320249163852b`,
 release `61bfb2f0c753d4f06c718933cdf71dfaf6f5d012607736b006ebc28167f2e4e2`.
 
+### MXFP4 down with feature-banded F32 expert reduction
+
+The synthetic PP2048 chain uses the current MXFP4 down kernels,
+20,480 routed slots and the existing ten-expert FP32 accumulator
+order. It compares the 2,560-feature intermediate with five
+512-feature bands and ten 256-feature bands. Each band reconstructs
+the same weights, completes both token widths and reduces its
+expert rows before reusing the scratch allocation. The purpose
+is to restrict the live intermediate from 200 MiB to 40 or 20 MiB.
+The logical payload across all bands stays the same. The timings
+charge all launches for both token widths and the reduction.
+
+| Synthetic complete chain | Live intermediate | Median (ms) | Delta |
+| --- | ---: | ---: | ---: |
+| Full output | 200 MiB | 4.05947 | |
+| 512-feature bands | 40 MiB | 4.48236 | +10.417% |
+| 256-feature bands | 20 MiB | 4.72745 | +16.455% |
+
+There are 140 full BN128 routes and 160 ragged BN64 routes. The
+fixture matches all 5,242,880 output words and checks 1,536 output
+and intermediate guard words. Both bands lose all twelve adjacent
+timing comparisons. VGPR, LDS, private bytes and barrier counts for
+the down kernels match the native resources. The engine retains the
+full intermediate and the native fused HC path.
+
+The first two fixture attempts failed before timing on the
+independent host-FMA witness. In R2 the full GPU comparison passed
+and the first host witness differed from the GPU control by one ULP.
+The final fixture retains full bitwise GPU parity and records the
+host-FMA difference as a diagnostic (18 of 40). All 40 independent
+FP64 dot witnesses pass the weight-scaled roundoff bound. The
+largest error is 6.067% of that bound. Both failed attempts verified
+13 hashes and passed external release. The successful fixture
+replays, verifies 17 hashes and passes both external scans.
+R1 plan `14f3403e44da602e936895ccc74a61afe5c46c5b887466c33f3ff2d08122b007`,
+strong `0dfea18d95df891ad45230dca7ee56412d08189ae2f896866cdc6ceea2273fcd`,
+release `ab26093e27dc03db1f8dbc18920316867346b2fca03e98b20d136f2ad7512121`.
+R2 plan `1ef8c1b6afbeefce6c31638b7c047b6e32a5a4a2cca05ee6024af008d1076e13`,
+strong `450067e22cfdc0048c5aee87238824b807cf8757d41f8e9fbd7a1f655d98c434`,
+release `c840fb6be82fe53fa6c891e99f413c1ba1e241417a6204b3d11e56a5e883fd05`.
+R3 plan `c28a3208736682b3b7d5d0b3ea98adad83ec260821cff3b0bd1575b8421eabed`,
+strong `91e80fd8a47d474f006814c5638f4bd62f8d093a340333ed7a7821b2c0c75d5c`,
+release `fcaea5337eb7e3d929efe95865e30904a873323ce9ab3152463aba4454f82e13`.
+
 ### Packed SSM input emitted by the shared HC mixer
 
 The native normalized-view mixer publishes one row-major F16 input
@@ -1675,6 +1886,50 @@ all 17 hashes verify and both external scans pass.
 Plan `2ac3284d7ca0095dd8f6f7ec9e94636aafe4fba2eccedc7cdd8f7e279b2c8c63`,
 strong `579bee7681960951e474476134daea9c6832830058b29facc57a02df99f60ac8`,
 release `f2ea200648ff4764ef0bf571f770942eb3344eb384f7255dd9728bc8205590fa`.
+
+### Shared GDN prefill lookahead distance
+
+The latest original Q4 trace spends 104.332 ms in 36 shared fused
+GDN calls at PP2048. The selected kernel pipelines three windows
+of input loads. Two diagnostic variants stage two or four windows
+while retaining the same four-token recurrence window, eight
+wave32 waves, three-slot LDS publication for z and original FP32
+update order. Both retain 22,688 LDS bytes and zero scratch or
+spills. VGPR counts are 206, 196 and 214 respectively.
+
+| Prefetch windows | Median GPU event (ms) | Delta |
+| ---: | ---: | ---: |
+| 3 (native) | 2.50016 | |
+| 2 | 2.41590 | -3.370% |
+| 4 | 2.41552 | -3.385% |
+
+The 48-head fixture compares 26,056,704 F16 output words and
+3,145,728 F32 state words for 17, 127, 2048 and 2049 input tokens.
+All values and guards match. Both candidates win all twelve
+adjacent timing pairs on 2048-token inputs. The native comparison
+takes the two-window variant forward for its lower VGPR count.
+The fixture review replays, 17 hashes verify and both external
+scans pass.
+Plan `056e6722c0e74cb22cb7aca52154d116feba19957e1d0df9877ac28073694237`,
+strong `5054fed0bdf2495c5bc3bdd92b83c6643d96c8f5a226d9a26f76b66aef2dad38`,
+release `5ff0b70715d9f50c47238628f5f15003de8bc8b4be9748cad814f3ff868c7d16`.
+
+The original Q4 C1 PP2048/TG128 AR comparison keeps the same
+physical input, profile and cache-off geometry. Two excluded warmups
+and eight ABBA/BAAB measurements use the same executable. All
+128-token output streams match. The two-window variant measures
+1565.200 prefill tok/s versus 1573.065 for the native kernel (-0.500%).
+The order effects are +0.018% and -1.017%. The 36 GDN calls take
+102.541 ms versus 107.426 ms in the separate trace (-4.55%).
+Other prefill launch signatures match and the decode uses the
+same route (25.996 and 25.992 tok/s). The three-window kernel
+remains selected.
+
+The provider audit matches both device bodies with the fixture.
+Review and replay match, 89 hashes verify and both external scans pass.
+Plan `97d3f19eda04c7c2604778d8650ebc3f3ddabbfecfb69a655b577917d006d6d1`,
+strong `e5b670bfd9580fff7878af9591843d9afe970aefc6abc060f4a4ecb409e421b6`,
+release `70d32c5e0a4c940b336c3db609d154d236a48d22349178a3f07fa228465d0b4e`.
 
 ### Shared GDN prefill row ownership
 
