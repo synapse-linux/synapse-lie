@@ -48,6 +48,13 @@ bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *r) {
            lie_qwen_experts_route_select(r) == LIE_QWEN_EXPERTS_VECTOR;
 }
 
+bool lie_qwen_experts_mxfp4_mmq_candidate(const lie_qwen_experts_request *r) {
+    return r && r->prefill && r->tokens == 2048 && r->rows == 20480 &&
+           r->used == 1 && r->expert_ff == 640 &&
+           r->weight.storage_type == LIE_GGUF_MXFP4 &&
+           r->weight.k == 640 && r->weight.m == 2560 && r->weight.experts == 512;
+}
+
 lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
     const lie_qwen_gated_experts_request *r) {
     if (!r) return LIE_QWEN_GATED_EXPERTS_GENERIC;

@@ -34,6 +34,8 @@ typedef enum {
 } lie_qwen_experts_route;
 lie_qwen_experts_route lie_qwen_experts_route_select(
     const lie_qwen_experts_request *);
+/* Diagnostic MXFP4 MMQ route for the original Antirez Q4 prefill shape. */
+bool lie_qwen_experts_mxfp4_mmq_candidate(const lie_qwen_experts_request *);
 /* Internal opt-in route for complete4..8 target rows, each expanded to ten
  * expert slots. Reuse the already qualified scalar Rows4/Q8_1 algorithm;
  * reject prefill, other shapes/types and incomplete slot groups. This pure

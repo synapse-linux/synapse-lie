@@ -67,7 +67,7 @@ struct block_q8_1_mmq {
 
 static_assert(sizeof(block_q8_1_mmq)==144 && alignof(block_q8_1_mmq)==4);
 static_assert(offsetof(block_q8_1_mmq,qs)==16);
-template <mmq_q8_1_ds_layout ds_layout>
+template <mmq_q8_1_ds_layout ds_layout, bool vector_scale = false>
 static __global__ void quantize_mmq_q8_1(
         const float * __restrict__ x, const int32_t * __restrict__ ids, void * __restrict__ vy,
         const int64_t ne00, const int64_t s01, const int64_t s02, const int64_t s03,
@@ -123,12 +123,21 @@ static __global__ void quantize_mmq_q8_1(
         }
     }
 
-    const float d_inv = 127.0f / amax;
+    static_assert(!vector_scale || ds_layout == MMQ_Q8_1_DS_LAYOUT_D4);
+    const float d_inv = vector_scale ? 0.0f : 127.0f / amax;
+    const float d = vector_scale ? amax / 127.0f : 1.0f / d_inv;
     char4 q;
-    q.x = roundf(xi.x*d_inv);
-    q.y = roundf(xi.y*d_inv);
-    q.z = roundf(xi.z*d_inv);
-    q.w = roundf(xi.w*d_inv);
+    if constexpr (vector_scale) {
+        q.x = amax == 0.0f ? 0 : roundf(xi.x / d);
+        q.y = amax == 0.0f ? 0 : roundf(xi.y / d);
+        q.z = amax == 0.0f ? 0 : roundf(xi.z / d);
+        q.w = amax == 0.0f ? 0 : roundf(xi.w / d);
+    } else {
+        q.x = roundf(xi.x*d_inv);
+        q.y = roundf(xi.y*d_inv);
+        q.z = roundf(xi.z*d_inv);
+        q.w = roundf(xi.w*d_inv);
+    }
 
     // Write back 4 int8 values as a single 32 bit value for better memory bandwidth:
     char4 * yqs4 = (char4 *) y[ib].qs;
@@ -145,8 +154,6 @@ static __global__ void quantize_mmq_q8_1(
             return;
         }
 
-        const float d = 1.0f / d_inv;
-
         y[ib].d2s6[iqs/64] = d;
 
         return;
@@ -156,12 +163,10 @@ static __global__ void quantize_mmq_q8_1(
         return;
     }
 
-    const float d = 1.0f / d_inv;
-
     if (ds_layout == MMQ_Q8_1_DS_LAYOUT_DS4) {
         y[ib].ds4[iqs/32] = make_half2(d, sum);
     } else {
-        y[ib].d4[iqs/32]  = d;
+        y[ib].d4[iqs/32] = vector_scale ? __half2float(__float2half_rn(d)) : d;
     }
 }
 }

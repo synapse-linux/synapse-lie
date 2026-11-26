@@ -1,3 +1,64 @@
+## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
+
+The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
+tiles to the original Antirez Q4 down projection at PP2048. The existing
+Q4_K gate and up and the F32 output epilogue stay on their qualified
+paths. The tiled input uses the Q8_1 quantization formula and the
+half-rounded activation scale. The last K640 iteration reads the four
+live 32-element weight blocks and skips the unused 128-wide sub-tile.
+The executable's numerical identity includes the diagnostic recipe.
+[Pinned source](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/mmq/mmq.hpp#L855).
+
+The device fixture checks 604,160 F32 outputs from the vector and matrix
+paths against the same oracle. It covers independent scales, an empty
+expert, partial expert tiles, permuted input rows and output guards.
+Both paths passed the error bound `2e-6 * sum(abs(product)) + 2^-144`.
+The maximum vector-to-matrix difference was 0.0234375 and the RMSE was
+0.001205. The modified guard was rejected. The selector CTest passed
+with ASan and UBSan. The tile64 wave32 code object has 162 VGPR, no
+private segment or spills, and emits integer WMMA instructions.
+
+The original-model comparison used one C1 warmup excluded from the
+reported samples, four PP2048/TG128 AR requests in ABBA order, 2,048
+identical physical IDs and zero prefix cache. Prefill improved in both
+orders by 82.99% and 83.36%.
+
+| Phase | Vector control | Matrix candidate |
+| --- | ---: | ---: |
+| Prefill | 482.104 tok/s | 883.100 tok/s |
+| Decode | 25.669 tok/s | 25.630 tok/s |
+
+The two output streams in each arm match. Between arms, 105 of 128
+generated IDs differ from token 21 onward. The decode timing includes
+this change in generated work. The matrix path remains an explicit
+diagnostic build while model quality and other execution shapes are
+unqualified.
+
+A separate PP2048/TG1 trace reached 48 MXFP4 matrix launches in
+prefill and 48 two-row vector launches in decode. Compared with the
+retained four-row prefill trace on the same prompt, MXFP4 down kernel
+time fell from 2.507 s to 0.447 s. Candidate Q8_1 tile preparation added
+0.020 s. These figures are sums of GPU kernel durations. The trace
+review replay matched, 20 hashes verified, and external release checks
+confirmed unchanged model metadata and empty owned groups and KFD.
+
+The first run verified the fixture and one native pair, then stopped
+on a KFD guard before its second pair. The clean retry requires empty
+KFD before every next phase and records bounded retirement samples.
+All commands and the independent review exited zero. Local replay
+matched, 62 artifact hashes verified, and two external scans confirmed
+empty process groups and KFD with unchanged model metadata.
+
+Initial plan `f0cd54786741dd80ce73efc34ede68ddec7de4857411ae118b4610cb03d5bb2c`,
+strong closure `10f389491d0d312142e5997d34fcbd26acaa0f02d47b85759cc3871ed13724bb`,
+release `e3472c503ca6956fa6419b52abfca8144ac4112cb2dbd171cd49cf67a954a1a7`.
+Completed plan `01cfebee9b468f21ac46d259306ab4b2c9efc186f5215133f9b807e07650d3a7`,
+strong closure `5dafaef5047ec5c08bc8f9407477e9834266b005ca1f3bf9c4cea53978f73ceb`,
+release `fdd9a2945aff382ce82f2e2d856b45d6a80478b0a144752333dd6d8341643f87`.
+Trace plan `00105cd9c8988dc94662c496dcbc229f56ca212bdc7e38fda8f4c68abf7406ed`,
+strong closure `2edbdf21e0cf8036a4227fd15232edefb246de8da05225b1c4729b01c8da9224`,
+release `e75badd13507573257fef8666eaabd4508559ae2c8971555e555286f13c6c686`.
+
 ## November 26 — DeepSeek V4.1 DS4 ROCm prefill attribution
 
 Two original-weight PP2048/TG1 traces used the same DeepSeek Flash-1017

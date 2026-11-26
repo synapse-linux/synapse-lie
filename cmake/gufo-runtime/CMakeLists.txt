@@ -249,6 +249,17 @@ set_property(SOURCE
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_MXFP4_ROWS4_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+option(LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC "Build the Qwen Q4 MXFP4 prefill MMQ comparison" OFF)
+if(LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "Qwen Q4 MXFP4 MMQ comparison requires optimized gfx1151")
+  endif()
+  set(qwen_rocm "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm")
+  set_property(SOURCE "${qwen_rocm}/executor.cpp"
+    "${qwen_rocm}/mmq/qfn_mmq.hip.cpp" "${qwen_rocm}/mmq/quantize.hip.cpp"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    LIE_QWEN_MXFP4_MMQ_ENABLED=1)
+endif()
 # Exact HC producer epilogue, qualified on gfx1151 at ordinary2048-row prefill.
 # Both front ends share this executor; other targets retain the native path.
 set_property(SOURCE

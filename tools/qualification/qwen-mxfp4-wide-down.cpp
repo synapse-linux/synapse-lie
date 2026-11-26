@@ -3,6 +3,10 @@
 #include "lie/hip_qwen_moe_vector.h"
 #include "lie/hip_qwen_routed.h"
 #include <hip/hip_runtime_api.h>
+#if LIE_QWEN_MXFP4_MMQ_ENABLED
+#include "lie/hip_gpu_scratch.h"
+#include "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h"
+#endif
 
 #include <algorithm>
 #include <array>
@@ -128,6 +132,7 @@ void reference(Inputs& in) {
         }
 }
 
+
 bool compare(const Inputs& in, const std::vector<float>& actual, double *max_abs, size_t *bad) {
     *max_abs = 0.0;
     *bad = 0;
@@ -157,6 +162,73 @@ struct alignas(4) Q8Block {
     std::array<int8_t, 32> quants;
 };
 static_assert(sizeof(Q8Block) == 36);
+
+#if LIE_QWEN_MXFP4_MMQ_ENABLED
+bool mxfp4_mmq_trial() {
+    auto in = generate();
+    for (unsigned t = 0; t < tokens; ++t)
+        for (unsigned g = 0; g < groups; ++g) {
+            const float step = std::ldexp(1.0f, -10 + static_cast<int>((t + g) % 8));
+            float *input = in.original.data() + t * input_width + g * 32;
+            for (unsigned k = 0; k < 32; ++k)
+                input[k] = k == 0 ? 127.0f * step :
+                    static_cast<float>(static_cast<int>((13*t + 27*g + 17*k) % 251) - 125) * step;
+        }
+    // The two launchers consume slot-major input. Preserve the
+    // fixture's nontrivial source, expert and destination permutations.
+    std::vector<float> slot_input(tokens * input_width);
+    std::vector<int32_t> ids(tokens);
+    for (unsigned e = 0; e < experts; ++e)
+        for (unsigned t = 0; t < in.counts[e]; ++t) {
+            const auto src = in.rows_in[in.bounds[e] + t];
+            const auto dst = in.rows_out[in.bounds[e] + t];
+            std::copy_n(in.original.data() + src * input_width, input_width,
+                        slot_input.data() + dst * input_width);
+            ids[dst] = static_cast<int32_t>(e);
+        }
+    reference(in);
+    Device weights(in.weights);
+    Device input(slot_input);
+    Device route(ids);
+    const std::vector<float> guard(in.expected.size(), untouched);
+    Device vector_output(guard), mmq_output(guard);
+    lie_gpu_scratch *scratch = nullptr;
+    lie_error status{};
+    if (qfn_mmq_init(0) != 0 ||
+        lie_hip_gpu_scratch_open(0, nullptr, &scratch, &status) != LIE_OK)
+        throw std::runtime_error("MMQ scratch initialization failed");
+    const int vector_rc = lie_qwen_mmq_moe_vec(scratch, LIE_GGUF_MXFP4, weights.data,
+        input.data, route.data, vector_output.data, output_width, input_width, tokens, experts, 1, nullptr);
+    const int matrix_rc = vector_rc == 0 ?
+        lie_qwen_mmq_mxfp4_moe_raw(scratch, weights.data, input.data, route.data,
+            mmq_output.data, output_width, input_width, tokens, experts, 1, nullptr, {171, 64}) : -1;
+    const auto close_rc = lie_gpu_scratch_close(&scratch, &status);
+    if (vector_rc != 0 || matrix_rc != 0 || close_rc != LIE_OK)
+        throw std::runtime_error("MXFP4 fixture projection or retirement failed");
+    const auto vector = vector_output.read();
+    const auto matrix = mmq_output.read();
+    write("mxfp4-mmq-reference.f32", in.expected);
+    write("mxfp4-mmq-absolute-sum.f64", in.absolute_sum);
+    write("mxfp4-mmq-vector.f32", vector);
+    write("mxfp4-mmq-matrix.f32", matrix);
+    double vector_error = 0.0, matrix_error = 0.0, delta = 0.0;
+    size_t vector_bad = 0, matrix_bad = 0;
+    const bool before = compare(in, vector, &vector_error, &vector_bad);
+    const bool after = compare(in, matrix, &matrix_error, &matrix_bad);
+    for (size_t i = 0; i < vector.size(); ++i)
+        delta = std::max(delta, static_cast<double>(std::abs(vector[i] - matrix[i])));
+    auto corrupted = matrix;
+    corrupted.back() = 0.0f;
+    double corrupt_error = 0.0;
+    size_t corrupt_bad = 0;
+    const bool negative = !compare(in, corrupted, &corrupt_error, &corrupt_bad);
+    std::cout << "mmq values=" << (size_t)tokens * output_width << " guard=" << output_width
+              << " vector_bad=" << vector_bad << " matrix_bad=" << matrix_bad
+              << " vector_max_abs=" << vector_error << " matrix_max_abs=" << matrix_error
+              << " vector_matrix_max_abs=" << delta << " negative_rejected=" << negative << '\n';
+    return before && after && negative && corrupt_bad == 1;
+}
+#endif
 
 void mxfp4_q8_vector_trial() {
     constexpr uint32_t slots = 2048 * 10;
@@ -368,6 +440,9 @@ int main(int argc, char **argv) {
         return 0;
     }
     if (mode != "--run" && mode != "--run-gufo" && mode != "--verify-gufo-oracle" &&
+#if LIE_QWEN_MXFP4_MMQ_ENABLED
+        mode != "--run-mxfp4-mmq" &&
+#endif
         mode != "--run-q8-mxfp4")
         return 2;
     try {
@@ -377,6 +452,10 @@ int main(int argc, char **argv) {
         check(hipGetDeviceProperties(&props, 0));
         if (std::string_view(props.gcnArchName).substr(0, 7) != "gfx1151")
             throw std::runtime_error("fixture requires gfx1151");
+#if LIE_QWEN_MXFP4_MMQ_ENABLED
+        if (mode == "--run-mxfp4-mmq")
+            return mxfp4_mmq_trial() ? 0 : 1;
+#endif
         if (mode == "--run-q8-mxfp4") {
             mxfp4_q8_vector_trial();
             return 0;

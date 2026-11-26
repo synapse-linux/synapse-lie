@@ -1183,8 +1183,9 @@ template <int mmq_y, bool need_check> static __device__ __forceinline__ void loa
     }
 }
 
-template <int mmq_y, bool need_check> static __device__ __forceinline__ void load_tiles_mxfp4(
-    const char * __restrict__ x, int * __restrict__ x_tile, const int kbx0, const int i_max, const int stride) {
+template <int mmq_y, bool need_check> static __device__ __forceinline__ void load_tiles_mxfp4_blocks(
+    const char * __restrict__ x, int * __restrict__ x_tile, const int kbx0, const int i_max, const int stride,
+    const int live_blocks) {
     constexpr int nwarps = mmq_get_nwarps_device();
     constexpr int warp_size = ggml_hip_get_physical_warp_size();
 
@@ -1211,10 +1212,11 @@ template <int mmq_y, bool need_check> static __device__ __forceinline__ void loa
             i = min(i, i_max);
         }
 
-        const block_mxfp4 * bxi = (const block_mxfp4 *) x + kbx0 + i*stride + kbx;
-
-        const int aux_q4 = get_int_b1(bxi->qs, kqsx);
-        const int2 v = get_int_from_table_16(aux_q4, kvalues_mxfp4);
+        int2 v{};
+        if (kbx < live_blocks) {
+            const auto * block = reinterpret_cast<const block_mxfp4 *>(x) + kbx0 + i*stride + kbx;
+            v = get_int_from_table_16(get_int_b1(block->qs, kqsx), kvalues_mxfp4);
+        }
         const int k0 = kbx * (2 * QI_MXFP4) + kqsx;
 
 #if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE)
@@ -1238,14 +1240,23 @@ template <int mmq_y, bool need_check> static __device__ __forceinline__ void loa
             i = min(i, i_max);
         }
 
-        const block_mxfp4 * bxi = (const block_mxfp4 *) x + kbx0 + i*stride + kbxd;
+        float scale = 0.0f;
+        if (kbxd < live_blocks) {
+            const auto * block = reinterpret_cast<const block_mxfp4 *>(x) + kbx0 + i*stride + kbxd;
+            scale = ggml_hip_e8m0_to_fp32(block->e)*0.5f;
+        }
 
 #if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE)
-        x_df[i*MMQ_MMA_TILE_X_K_Q8_1                 + kbxd] = ggml_hip_e8m0_to_fp32(bxi->e)*0.5f;
+        x_df[i*MMQ_MMA_TILE_X_K_Q8_1                 + kbxd] = scale;
 #else
-        x_df[i*(MMQ_TILE_NE_K/QI_MXFP4) + i/QI_MXFP4 + kbxd] = ggml_hip_e8m0_to_fp32(bxi->e)*0.5f;
+        x_df[i*(MMQ_TILE_NE_K/QI_MXFP4) + i/QI_MXFP4 + kbxd] = scale;
 #endif // defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE)
     }
+}
+
+template <int mmq_y, bool need_check> static __device__ __forceinline__ void load_tiles_mxfp4(
+    const char * __restrict__ x, int * __restrict__ x_tile, const int kbx0, const int i_max, const int stride) {
+    load_tiles_mxfp4_blocks<mmq_y, need_check>(x, x_tile, kbx0, i_max, stride, MMQ_ITER_K / QK_MXFP4);
 }
 
 template <int mmq_y, bool need_check>
@@ -3794,6 +3805,10 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
             } else {
                 load_tiles(x, tile_x, offset_x + kb0, tile_x_max_i, stride_row_x);
             }
+        } else if constexpr (type == GGML_TYPE_MXFP4) {
+            // The last K640 tile has four of its eight MXFP4 blocks.
+            load_tiles_mxfp4_blocks<mmq_y, need_check>(
+                x, tile_x, offset_x + kb0, tile_x_max_i, stride_row_x, kb0_stop - kb0);
         } else {
             load_tiles(x, tile_x, offset_x + kb0, tile_x_max_i, stride_row_x);
         }
@@ -3813,6 +3828,10 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
 
         __syncthreads();
 
+        if constexpr (type == GGML_TYPE_MXFP4) {
+            if (kb0_stop - kb0 <= ne_block / qk)
+                break;
+        }
         {
             const int * by0 = y + ncols_y * ((kb0 * qk / ne_block) * sz + sz);
 #pragma unroll

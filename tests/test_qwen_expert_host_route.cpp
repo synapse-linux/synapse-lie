@@ -95,6 +95,17 @@ int main() {
       {LIE_GGUF_MXFP4, 640, 2560, 512}, 640, 1, 64, 640, true};
   CHECK(lie_qwen_experts_route_select(&mxfp4_down) ==
         LIE_QWEN_EXPERTS_VECTOR);
+  auto full_prefill = mxfp4_down;
+  full_prefill.tokens = 2048;
+  full_prefill.rows = 20480;
+  CHECK(lie_qwen_experts_mxfp4_mmq_candidate(&full_prefill));
+  CHECK(!lie_qwen_experts_mxfp4_mmq_candidate(&mxfp4_down));
+  CHECK(!lie_qwen_experts_mxfp4_mmq_candidate(nullptr));
+  full_prefill.rows--;
+  CHECK(!lie_qwen_experts_mxfp4_mmq_candidate(&full_prefill));
+  full_prefill.rows++;
+  full_prefill.prefill = false;
+  CHECK(!lie_qwen_experts_mxfp4_mmq_candidate(&full_prefill));
   const lie_qwen_moe_host_request mixed_q4{
       {LIE_GGUF_Q4_K, 2560, 640, 512},
       {LIE_GGUF_Q4_K, 2560, 640, 512},

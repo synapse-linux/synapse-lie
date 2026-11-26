@@ -3932,6 +3932,12 @@ The Antirez Q4 export passed the Strix Halo core bench and HTTP smoke.
 The qualified PP2048 MXFP4 down path uses four rows per wave and the
 original Q8_1 activations. The separate F16 MXFP4 route stays opt-in.
 [Antirez Q4 results](docs/PROGRESS.md#november-26--exact-mxfp4-prefill-on-antirez-qwen-q4).
+The `LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC` build option selects an experimental
+gfx1151 prefill projection for the original Q4 geometry. It uses the
+existing Q4 gate and up stages and the half-rounded Q8_1 scale in the
+matrix tile layout. The diagnostic build uses a distinct prefix-cache
+numerical identity.
+[MXFP4 matrix prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-mxfp4-matrix-prefill).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
