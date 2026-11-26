@@ -3674,6 +3674,37 @@ CTA plan `c3a1b75fe2a4b465633dcbee2b9d397129805d42a6e632f57b911977b9e5595c`,
 strong `ac4c46788c5970d5c79ed52936ddc72ff254b7c53f242709c17a57596ab53ff7`,
 release `3c5680a11dc07d7fc3cde5c28788f6ec7d0430337033775569a584725f09b42d`.
 
+#### Larger feature groups for the 16-token tails
+
+The selected packed-input model trace has 7,064 one-group tails
+among 16,917 descriptors, with only 229 immediately following a
+full 128-token tile for the same expert. This limits the reach of
+folding the final group into a preceding wide tile. The fixture
+instead isolates the 143 one-group tails from the original
+layer-20 map and compares 64 and 128 features per CTA. The
+wider CTA has sixteen waves reading one 16-token panel. It
+halves the number of tiny CTAs and keeps exactly one writer for
+each of the 640 feature destinations. The LDS arena includes
+the enlarged half2 output stage as well as activation staging.
+
+| Synthetic gate/up, down and ordered fold | Median (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: |
+| Selected mixed gate/up | 9.44034 | | |
+| Separate 256-thread tiny CTAs | 9.77333 | +3.527% | 0/24 |
+| Separate 512-thread tiny CTAs | 9.75543 | +3.338% | 0/24 |
+
+The two standalone kernels use 88 and 87 VGPR with 2,176 and
+4,160 LDS bytes. Both have zero spills and private bytes. The
+complete result includes the extra dispatch and keeps the
+original 13,107,200 F16 values, 52,428,800 F32 down values,
+5,242,880 F32 folded outputs, guards and 40 FP64 witnesses.
+The fixture prepares the maps outside timing. The mixed launch
+remains selected. Review and replay match, all 17 hashes verify
+and both external checks pass.
+Plan `ab2465ae04d1a4c3a981515bb43f98af5ccf132a4be7f3211c2ead199cbed4c3`,
+strong `fbbd1b62f30ce14f68b4024524f782c2aca6268005dab5043cb3d537b4b0c0a5`,
+release `33e0a9e8a2760734b2f6270497bcc90ae8e6ce8a01a10773812da270f7ccf305`.
+
 ### Short gate/up with the composed Q4 prefill operators
 
 The original C1 PP2048/TG128 AR walk uses the same executable in both
@@ -4554,6 +4585,104 @@ replay match, 17 hashes verify and both external scans pass.
 Plan `d86adbaa20cfb0aa64227013884b67577858a74d0215f727f499cd43164e1262`,
 strong `2ae41a0261944a7ec44989835680b325bb5903d20da4d310524be9d01f8ec98c`,
 release `1fad19f91b8fb44d2e5c89bc9699edf21eca337bb1a5e0e0c5719b652a88b16d`.
+
+#### Transposed WMMA output ownership in packed Grid4
+
+The selected original-Q4 trace spends 161.667 ms in the 34
+packed Grid4 projections, plus 5.178 ms in their separate
+boundary convolutions. The transpose candidates keep both packed
+inputs, all weight and activation bits, the K16 accumulation
+order and the remaining producer and alpha/beta launches.
+
+Swapping the WMMA operands changes the output owner from a
+token lane to a feature lane. One candidate writes the same LDS
+transpose with the new ownership. A second keeps its convolution
+history in registers. Half-wave peers supply neighboring tokens
+of the same feature through `v_permlanex16`, with 128 static
+instructions and no LDS permutes. The initial compiler-only arm
+used 128 `ds_bpermute` instructions from the generic shuffle.
+The GPU run uses the explicit register permutation arm.
+
+| Synthetic PP2048 packed chain | Grid4 and boundary (ms) | Complete interval (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: | ---: |
+| Selected packed Grid4 | 5.24527 | 6.40314 | | |
+| Transposed WMMA with LDS stores | 5.24349 | 6.40254 | -0.009% | 13/24 |
+| Transposed WMMA and register history | 5.48152 | 6.65915 | +3.998% | 0/24 |
+
+All three bodies use 211 VGPR, 49,152 LDS bytes, 64 static
+WMMAs and zero private bytes or spills. The register arm removes
+152 static LDS vector loads and 64 paired LDS stores in exchange
+for the half-wave permutations and scalar global stores. These
+are instruction counts, with no attribution to DRAM or cache
+traffic. All raw, convolved, alpha/beta and producer words match
+bit for bit and the guards and host token-ownership map pass.
+The shared packed Grid4 remains selected. Review and replay
+match, 17 hashes verify and both external scans pass.
+Plan `9aaf6e3232a04ed317afd929a35b676511dfa7f6afbd6183ee09183673ff34a3`,
+strong `ae8a29bf7585f5c4ba99d539a33d2b83f46b3ee4a82693391550a1fec5c83539`,
+release `e2e7a9d1cd8bda3de8b9dc210ba1d7f6d30d15cdd56727ca3e69a18db3279141`.
+
+#### Vector stores with a rolling Grid4 convolution window
+
+The folded convolution uses four original tap vectors and the same
+FP32 FMA and SiLU order. One arm keeps the native output ownership
+and retains taps across token tiles. The rolling arm assigns four
+consecutive features and eight consecutive tokens per lane. It
+carries the previous three float4 inputs in registers across those
+eight tokens and keeps the original boundary convolution. The
+host map covers all 1,024 output cells exactly once. Each group of
+eight consecutive lanes stores a contiguous 128-byte feature slice.
+
+| Synthetic PP2048 packed chain | Grid4 and boundary (ms) | Complete interval (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: | ---: |
+| Selected packed Grid4 | 5.02620 | 6.15661 | | |
+| Retained taps | 5.20627 | 6.33846 | +2.954% | 2/24 |
+| Rolling vector windows | 4.95154 | 6.08759 | -1.121% | 21/24 |
+
+The rolling arm improves the six order means by 0.357% to 2.540%.
+It retains the control's 211 VGPR and 49,152 LDS bytes. Tap
+retention increases VGPR to 218. All three bodies have 64
+static WMMAs and zero private bytes or spills. The rolling arm
+reduces static LDS vector loads from 232 to 156 and static global
+vector loads from 136 to 24, while increasing vector store sites
+from 64 to 88. Static counts are not physical transfer measurements.
+All raw, convolution, alpha/beta, mixer and F16 input words match.
+Review and replay match, 17 hashes verify and external scans pass.
+Plan `037d2acbd59487f1bb6aea0176c39cb34619b3aa0aa1109a261e6c972e4a7228`,
+strong `7ffdec11c222e725a919a81ddd33a8b80db32d3bc0ec1b967007f01514e10fee`,
+release `f2debeeb694b8efc289b4e4e652f5442c2967f0a9ffda99c9e6f790bd034ac1f`.
+
+The original-Q4 comparison relinks only the packed SSM bridge.
+The producer, control projection, boundary and alpha/beta
+machine bodies match the existing composed build. The rolling
+body matches the fixture. Bench and server pass masked build-info.
+
+| Original Q4 C1, PP2048/TG128 | Packed Grid4 | Rolling vector windows |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1602.116 | 1613.131 |
+| Decode AR (tok/s) | 26.026 | 26.003 |
+| 34 Grid4 projections in separate GPU traces (ms) | 165.913 | 163.229 |
+
+The measured PP aggregate improves by 0.688%.
+Two of four adjacent pairs improve. Order aggregates are
+-0.233% and +1.613%.
+All output-ID vectors and route counts match. Other prefill
+and decode launch signatures, including the separate boundary
+launches, are identical. The target projections take 2.683 ms
+less time in the two traces, while all prefill kernel durations
+sum to 2.634 ms more in the candidate trace. The rolling arm is
+retained for confirmation and the packed producer with the prior
+Grid4 epilogue remains the verified reference at 1603.880 tok/s.
+
+An initial local manifest check rejected a missing shared
+route in the runner's expected environment. That plan never
+contacted the host. The corrected validation and both native
+traces, all eight measured requests, review and replay exit
+zero. The inventory verifies 89 hashes and both external
+scans pass.
+Plan `c88568a01c6d5c520b7775c5d98c199b48354f7e77de7691a9e44d1db435531b`,
+strong `5231f59f35be1dc3364a5d53bac61a8e6b9c78c6c8e9475622370e8030a33070`,
+release `b6f421cf0ea875fedefc6d2cf636f0d55168bffa049011683a6bc9baa71b2209`.
 
 ### F16 panels from GDN to the shared SSM output projection
 
