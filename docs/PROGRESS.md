@@ -1235,6 +1235,100 @@ Plan `a94bbfd8c70efef596c0bb36b4b0e9c7f0072b1da65bb44e5af26aac11d3a333`,
 strong `dcef0702266da21b5b160e1f41d59d57bce1179134d3cff036f760a032e43208`,
 release `d5eecc04e9fe9b45b9546ba8163801c8d4f2a7173738280f289625b311579bce`.
 
+### Paired Q4_K gate/up WMMA register banks
+
+The integrated MXFP4 build attributes 250.955 ms to 96 paired Q4_K
+gate/up launches and 106.211 ms to 36 fused GDN launches per PP2048.
+The gate/up control has 64 and 128 static WMMA instructions for
+BN64 and BN128. In both bodies, A and the accumulator always start
+at the same register index modulo four. A previously reported
+dependent-chain timing motivates testing distinct starts on gfx1151.
+Static register positions do not measure a bank penalty in this kernel.
+[LLVM AMDGPU report](https://github.com/llvm/llvm-project/issues/204254).
+
+Compile-time constraints on empty assembly statements preserve both
+ordered K16 intrinsics, Q4_K loading and reconstruction, token maps
+and the half-rounded SwiGLU epilogue. With only the weight allocation
+constrained, 24 of 64 and 80 of 128 static instructions use distinct
+starts. Constraining all three operands reaches 64 of 64 and 128
+of 128. Both controls and constrained bodies retain nine barriers,
+the original 117/163 VGPR and 8,448/16,896 LDS bytes, with zero spills.
+
+| Token tile | Native (ms) | Weight allocation only (ms) | Three distinct operand starts (ms) |
+| ---: | ---: | ---: | ---: |
+| 64 | 2.08609 | 2.05747 | 2.04569 |
+| 128 | 3.67029 | 3.66923 | 3.66239 |
+
+The synthetic experiment uses six ABCCBA blocks per width. All
+15,864,320 live half words and the padded output guards match.
+The fully constrained variant reduces the median by 1.937% at BN64
+and 0.215% at BN128. It improves 11 of 12 adjacent pairs at BN64
+and nine of 12 at BN128. The BN128 measurements include a -4.303%
+outlier and three regressions. The model comparison changes BN64 alone.
+The fixture review replays, all 17 hashes verify and both external
+scans pass.
+Plan `b9a2e7fe4fe2015204f0e651c4edd5727c677270ed92702027d5030fe8b09278`,
+strong `135db1397829d3e373fb628f201bda918c7cc3b654dfd71c9e164a1b19f6ba0b`,
+release `151eb3ef0446af7835f6275c22ed8169a04b06b20c7513dbb19911b2fce450e5`.
+
+The original Antirez Q4 ran two excluded warmups and eight
+`corpus-walk-core` C1 PP2048/TG128 AR requests in ABBA/BAAB order,
+with physical input and prefix/live/SSD caches disabled. The same
+diagnostic executable keeps the integrated MXFP4, fused GDN and HC
+routes in both arms. Prefill moves from 1561.954 to 1558.495 tok/s
+(-0.221%), with order effects +0.326% and -0.764%. Decode measures
+25.98826 and 25.98777 tok/s. All ten 128-token output streams match.
+The TG1 trace confirms 48 replaced BN64 gate/up launches and the
+same 48 native BN128, 96 integrated MXFP4, 36 GDN, 36 Grid4, 12 WMMA
+attention and 46 fused HC calls. BN64 durations sum to 91.408 ms
+and 91.700 ms. The synthetic gain did not reproduce on the model,
+so the native register allocation remains selected.
+Review and replay match, all 89 hashes verify and both external
+scans pass.
+Model plan `3b471942e8ef22d894a4d81ab35a8bbd02cb286b98b7da007c668fe130aaa2af`,
+strong `d47219463f7a7d31e9addebae83d3ff8440eb01ef9bc6e4ad14a4cd094f700fa`,
+release `fa4e4ef4fd89304d8f9a9b02a2f32bcd1b47d7db06cde6e85b0305a70803d845`.
+
+### Shared GDN prefill row ownership
+
+The selected fused GDN takes 106.211 ms over 36 original Q4 calls.
+It uses eight wave32 waves per head, two state rows per lane group
+and an LDS epilogue. The first candidate divides each head between
+two eight-wave workgroups with one state row per lane group. It
+reuses the existing global F16 epilogue and adds a logical 48 MiB
+F32 write and 48 MiB read at 2048 tokens. The second candidate
+keeps the fused epilogue and assigns one state row per lane group
+in a sixteen-wave workgroup, with eight producer waves loading
+the existing four-token windows. Both preserve the token recurrence
+and FP32 state. The buffer volumes do not measure physical traffic.
+
+| GDN at 2048 tokens | GPU-event median (ms) | Recurrence VGPR | LDS (bytes) |
+| --- | ---: | ---: | ---: |
+| Fused wave8 | 2.43712 | 206 | 22688 |
+| Two wave8 workgroups per head plus F16 epilogue | 3.14831 | 130 | 12448 |
+| Fused wave16 | 3.59046 | 142 | 22688 |
+
+Both candidate times include the complete output epilogue and
+come from six ABCCBA blocks after warmup. They are 29.181% and
+47.324% slower. All three compiled recurrence bodies report zero
+scratch or spills. The fixture compares 26,056,704 half output
+words and 3,145,728 FP32 state words across 17, 127, 2048 and
+2049 tokens with exact agreement and intact guards. Both variants
+remain outside model dispatch.
+
+The first fixture run recovered the numerical result but its
+frozen reviewer exited 1 because the recorder filtered the first
+eight samples of six-sample blocks. The corrected run filters
+one warmup block and attaches an explicit mode to each sample.
+Both runs verify 17 artifact hashes and two external release
+scans. The corrected frozen review and its replay pass.
+R1 plan `a79663e3f5f6534e1cdd854310c9a19173cb2d2609418b87c67424b3ccb4be82`,
+strong `3087e767df818525ec88ff09fbcb4b6c919201cedf09d6c83edce390f1b27f25`,
+release `f154093ad7f8032747face855e2c1685cbc72846dfc259c95fefa7faa1b8fe80`.
+R2 plan `6fe629eb689413e38e8d15074f302b78677575d503b13fd7f9e2758bbf61e972`,
+strong `ee01d6e417d9ae81a5b4ebf53dc77b0efe68d79f4188d58684aaf9e822df8f9d`,
+release `d85e1d88f2f637cba7dc6d6ce0b1628c1474bfb55109c7fa67d166c55132ebf7`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
