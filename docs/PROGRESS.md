@@ -658,6 +658,47 @@ Plan `d4b358f0151be829fce7ebb761af45dab1b64fed0b1d93fe24ce5bc0a161906c`,
 strong `cd4a1776adf196d72c8ecb40fee3d126fb925feabfd9f8b7bac5963c22af1b7c`,
 release `f692d4625c4b0c22be1829153d6961bdbb4cc730580934867a0dc2a7a9acb195`.
 
+### Normal build replica
+
+Commit `9236160ed` integrates the opt-in `LIE_QWEN_Q4_DEFER_RESIDUAL=1`
+in the shared Qwen provider. The first 2048-token chunk uses the same
+packed HC panel and wide MXFP4 expert route. A C17 binding validator
+rejects overlap among saved factors, borrowed packed weights and the
+normalized-view buffers. The ordinary C++ forward layer keeps the
+attention block live while the adjacent F32 MoE combine holds the
+ten expert rows. Both front-ends link through the verified normal
+provider build. The GPU comparison uses the benchmark front-end.
+
+All five focused host tests pass, with two additional source recipes
+covering grouped-gate and exact-down signatures. The code objects
+have 73, 252 and 84 VGPR respectively across producer, mixer and
+retirement, with wave32 and no spills. The local SDK setup recovered
+from a missing ROCm forced include and a missing YAML pkg-config
+path. The packed mixer keeps the dependent template geometry so that
+the compiler discards the inapplicable SSM branches. The original
+failed logs and the actual incremental build receipts are retained.
+
+| Native original Q4, C1, PP2048/TG128, cache off | Off | Deferred F32 |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1488.362 | 1516.913 |
+| AR decode (tok/s) | 25.97198 | 25.98358 |
+
+The matched ABBA gives +1.918% PP (+1.973% and +1.864% by order),
+with identical output IDs in all four 128-token streams. The two
+traces attribute 229.857 and 215.091 ms to the affected stages.
+The deferred chain reaches 47 layers in prefill and none in decode.
+Gufo gate/up, MXFP4 down and fused GDN retain the same dispatch
+counts. The resulting 1350.110 ms leaves 145.405 ms to reach
+1700 tok/s. The option stays restricted to the measured first chunk
+with the original Q4 shape and eligible packed panel.
+
+Independent replay matches the frozen review, 59 hashes verify and
+both idle external scans pass. Benchmark binary
+`614fef2f124da8fb76420df5e707569d0795905d5faabb1bc3f3b47002a2949a`,
+plan `198279e20fe5569433939f060eb4c0243ff7fdf3466dc65aa609bc40b825542a`,
+strong `decb80647f1065a831080ba2ee5baaa49184b702a2ea6bbd8716fc59d19cbb01`,
+release `8f12579e322e96f8a0109897f6eb2ec6084f98e47c41331a9a826b51014bf597`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
