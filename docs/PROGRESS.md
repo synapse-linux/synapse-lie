@@ -3501,6 +3501,43 @@ Model plan `834a385bcc79af4b2baf36de54465ceab28a6e8b8c31114d8a9360012b1f85d1`,
 strong `8a2fe0456199d82f650f44c4c7f3ab3c05e19d87b64065e9ce27a462838fb2c9`,
 release `efb967c772ca7e6c8f3d61ff89fb40303dae1033f69c8c3f8977e036d595d8dc`.
 
+### Short gate/up with the composed Q4 prefill operators
+
+The original C1 PP2048/TG128 AR walk uses the same executable in both
+arms, the same 2,048 physical IDs and no cache reuse. The private link
+reuses the qualified short-tail launch bridge and three digest-checked
+provider archives. Both bench and server link and pass masked build-info.
+All arms use the same expert-major 32/64/128 gate/up. The candidate
+enables the existing GDN-to-SSM Panel16, register-held HC dimension
+owner and MXFP4 LDS-only down barriers together.
+
+| Original Q4 PP2048/TG128 | Short gate/up | Short gate/up and three operators | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1583.04580 | 1596.73024 | +0.864% |
+| AR decode tok/s | 26.01182 | 26.01316 | +0.005% |
+| GDN and SSM output GPU sum (ms) | 183.419 | 176.337 | −3.861% |
+| Fused HC retirement GPU sum (ms) | 104.292 | 100.421 | −3.711% |
+| MXFP4 down GPU sum (ms) | 172.268 | 174.147 | +1.091% |
+| All prefill kernels (ms) | 1323.881 | 1316.055 | −0.591% |
+
+The unprofiled walk improves all four paired comparisons and both
+orders (+0.684% and +1.046%). It saves 11.087 ms per PP2048 chunk.
+Both warmups and all eight measured output streams match the saved
+128-token reference. Both separate TG1 traces have the same 48
+route count vectors, 48 short gate/up launches, 1,383 total prefill
+launches and the same decode signatures. The GDN-to-SSM pair and
+the HC retirement show the largest measured savings. This comparison
+qualifies the composition on the short-tail profile as a diagnostic.
+It still needs 77.915 ms per chunk to reach 1,700 tok/s. The separate
+1,598.410 tok/s aggregate remains the fastest measured configuration.
+
+All workloads, independent review and local replay exit zero. All
+89 hashes verify and both external owned-process and KFD scans pass.
+Bench SHA256 `e659c913d9096b099e886d2916217073a177bc017deb4084fc825696e42d35ff`,
+plan `a4dac62b6806550bcad5883909f449413e6aaa92f26b2e60a02b9f01e6bb6321`,
+strong `97220f406dc9de5a2126a8039b46e87e5861417117d0c12498b9658811477a21`,
+release `a50e99b7378b0f8558a64a954c88185c516684cf7530e7a6bb5e157116a9f56d`.
+
 ### Transposed WMMA for the original Q4_K paired gate/up
 
 The fixture uses the same 147 wide and 214 narrow descriptors from
@@ -4338,6 +4375,64 @@ Review and replay match, 89 hashes verify and both external scans pass.
 Plan `97d3f19eda04c7c2604778d8650ebc3f3ddabbfecfb69a655b577917d006d6d1`,
 strong `e5b670bfd9580fff7878af9591843d9afe970aefc6abc060f4a4ecb409e421b6`,
 release `70d32c5e0a4c940b336c3db609d154d236a48d22349178a3f07fa228465d0b4e`.
+
+### GDN recurrence specialized for a full PP2048 chunk
+
+The original-Q4 short-tail trace spends 104.012 ms across 36 calls
+to fused GDN. The first synthetic comparison keeps the same 48
+heads, four-token recurrence window, three-window lookahead, F32
+state update order and row-major F16 output. One variant makes
+the 2048 physical rows a compile-time constant. The second also
+splits 507 interior windows from the last five. A host check
+covers all 2,048 token positions and confirms every interior
+lookahead stays in bounds. The fixture uses the native entry
+for 17, 127 and 2049 rows.
+
+| Synthetic GDN PP2048 | Median (ms) | Change | Faster pairs | VGPR |
+| --- | ---: | ---: | ---: | ---: |
+| Native runtime row count | 2.50398 | | | 206 |
+| Fixed 2048 | 2.39960 | −4.169% | 12/12 | 208 |
+| Fixed 2048 with separate tail | 2.39336 | −4.418% | 12/12 | 219 |
+
+The fixed variant without a separate tail retains four static
+barrier sites and 22,688 LDS bytes. Its disassembly places 344
+FMA operations in dual-issue instructions versus 195 in the
+native body. This is a static instruction count. The separately
+compiled tail variant adds three static barrier sites in the
+duplicated body. The active sequence and four-token synchronization
+cadence are the same. All variants have zero spills or private
+bytes and pass the whole F32 recurrent state, F16 output and
+guard comparison bit for bit.
+
+The follow-up adds only the simpler fixed-2048 schedule to the
+existing Panel16 producer and uses the identical Q8 output consumer.
+It verifies the native and Panel16 control code objects. The
+selected GDN bodies use 204 VGPR for dynamic Panel16 and 206
+for fixed Panel16, with equal LDS, no spills and no private bytes.
+
+| Synthetic complete PP2048 chain | GDN (ms) | Output projection (ms) | Both launches (ms) |
+| --- | ---: | ---: | ---: |
+| Native row-major | 2.63781 | 2.13221 | 4.76308 |
+| Dynamic Panel16 | 2.65145 | 1.89595 | 4.54740 |
+| Fixed-2048 Panel16 | 2.55521 | 1.88763 | 4.44889 |
+
+Fixed Panel16 takes 2.166% less time across both launches than
+dynamic Panel16 and wins 22 of 24 adjacent groups. At PP2048,
+786,432 F32 state words, 12,582,912 F16 intermediate words and
+5,242,880 F32 outputs match, with all padding and guards intact.
+The four tested inputs pass all 96 independent FP64 projection
+witnesses. The fixed producer is a candidate for an original-model
+comparison on the composed profile. This fixture does not measure
+native corpus-walk throughput.
+
+Both reviews and replays agree, each verifies 17 artifact hashes
+and both external owned-process and KFD scans pass in both windows.
+Row-major plan `5f8037ee87d8eab96057db3291182647c7c4b348bb70f5abb822d9288ffba987`,
+strong `bd0eb8bffeedebc93f3207b35796850a84a70d1f3377fa418acf2591e5507c37`,
+release `223b85cc6baac24dd150aa13f95796d5d1e415899ab5c01737b5490f72daf948`.
+Panel16 plan `67c9502154526c60fe56e0ea43fae6ea4ac0af4f130679d278e919361ef7a858`,
+strong `a94c703713134f55ebb334cd38e003b217604d2ed6e8a1600423c51f74410035`,
+release `3216db5d071ca2ca26fa5d12b6eaa790ddcedf659f1c4face2e5b552f579ffc3`.
 
 ### Shared GDN scheduling for the two state rows
 
