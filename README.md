@@ -3977,6 +3977,11 @@ and preserves the F32 output. Two original-model comparisons measured
 1548.458 to 1556.044 prefill tok/s pooled, with identical generated IDs
 between the two wide kernel implementations.
 [MXFP4 row-scale results](docs/PROGRESS.md#mxfp4-down-with-one-e8m0-scale-per-lane).
+The integrated PP2048 C1 comparison measured 1539.242 tok/s for original
+Q2 and 1559.091 tok/s for original Q4 with that profile. Separate GPU
+traces verify identical launch signatures for WMMA attention, SSM
+Grid4 and fused GDN across the two models.
+[Integrated dispatch and timings](docs/PROGRESS.md#shared-dispatch-on-the-integrated-q2-and-q4-build).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

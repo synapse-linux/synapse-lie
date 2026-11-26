@@ -971,6 +971,56 @@ Plan `35f191ca5894eab2d6046798a398deab67d41bfc9f6b39755d32278a136148bd`,
 strong `9cbd783fdee56127ac1b7ecab5a8e89a78d6bda93d7ce1285e309f824cb403db`,
 release `9752ebe0115ed3bb6d06a3cece0b2473ea5385c0ac5b12773b6d45806edc03bf`.
 
+### Shared dispatch on the integrated Q2 and Q4 build
+
+The integrated MXFP4 executable ran both original Antirez GGUFs on
+.157 with one excluded warmup per model and four unprofiled C1
+`corpus-walk-core` PP2048/TG128 AR requests in ABBA order. Both models
+used the same 2,048 physical IDs, chunk2048, capacity4096 and disabled
+prefix, live and SSD cache. Both processes received the same five
+Q4/GDN profile options. The Q4 switches apply to the eligible shapes
+and formats. The 128 generated IDs repeated within each GGUF.
+
+| Original GGUF | PP arm A (tok/s) | PP arm B (tok/s) | Aggregate PP (tok/s) | Aggregate AR (tok/s) |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1545.562 | 1532.974 | 1539.242 | 27.473 |
+| Q4 | 1560.676 | 1557.509 | 1559.091 | 25.993 |
+
+Q4 prefill is 1.289% faster than Q2 in this window. It needs about
+109 ms less elapsed time per chunk to reach 1700 tok/s. Separate
+PP2048/TG1 traces show which operators use identical HIP symbols and
+all six grid and workgroup dimensions. Of 1,431 launches per model,
+1,145 Q2 and 1,051 Q4 launches belong to the 47 common signatures.
+
+| GPU stage | Q2 calls | Q2 ms | Q4 calls | Q4 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Shared WMMA attention core | 12 | 56.309 | 12 | 55.334 |
+| Shared SSM input Grid4 | 36 | 192.274 | 36 | 183.919 |
+| Shared fused GDN | 36 | 109.798 | 36 | 107.126 |
+| Format-specific routed gate/up | 96 | 267.548 | 96 | 253.284 |
+| Format-specific routed down | 48 | 185.758 | 96 | 183.694 |
+| HC mixer and preparation family | 142 | 155.417 | 142 | 141.211 |
+| Fused MoE accumulation and HC retirement | 46 | 73.170 | 47 | 106.804 |
+| Total GPU kernel duration | 1431 | 1434.847 | 1431 | 1394.557 |
+
+The Q2 routed kernels load IQ2_XXS for gate/up and Q2_K for down.
+Q4 uses Q4_K and MXFP4 for those projections. Q2 passes half expert
+outputs into HC. Q4 reads F32 and applies two ordered residual updates
+in its specialized HC path. This path is a remaining cost of 33.634 ms
+relative to Q2 in these traces, alongside other differences in producer
+and mixer costs. The generic Q4 route continues to be the default
+pending quality qualification of the opt-in profile.
+
+The frozen reviewer and CPU replay agree, 65 artifact hashes verify
+on .157 and both external scans pass. The classifier initially left
+the Q2 wide IQ2 symbol and Q2 scale pack unclassified. A separate
+CPU replay assigns those symbols and leaves under 0.6 ms unclassified
+per model. Both replays keep the dispatch traces and output tokens on
+.157. The unprofiled numbers above are native phase throughput.
+Plan `22fe10c3a7abc5baff7d3cf6fe5cd04d178b661896eee9c2507c04d06d546ca5`,
+strong `171cd61e6ee9fa3a09f67c5267bc94fe716df4a3494550182e240582d8161c3c`,
+release `42ac0ddfe932b358ec10f41a7b402a5a3a31b1e79d9988d88845a35ff2e379ea`.
+
 ### Prefill stage ranking and Q4_K packed-store screen
 
 The closed fused Q4 trace contains 1,431 prefill launches and
