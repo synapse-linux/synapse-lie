@@ -1021,6 +1021,113 @@ Plan `22fe10c3a7abc5baff7d3cf6fe5cd04d178b661896eee9c2507c04d06d546ca5`,
 strong `171cd61e6ee9fa3a09f67c5267bc94fe716df4a3494550182e240582d8161c3c`,
 release `42ac0ddfe932b358ec10f41a7b402a5a3a31b1e79d9988d88845a35ff2e379ea`.
 
+### Q2 expert ownership adapted to the Q4 F32 HC reduction
+
+The integrated Q4 trace attributes 106.804 ms to the fused MoE
+accumulation and HC retirement family. The selected fused kernel
+produces four dimensions per thread at a time. Two synthetic
+variants test the Q2 ownership maps with original F32 expert
+outputs and the same per-value FMA chains. One assigns eight
+consecutive values per active thread in each pass. The other uses
+the existing Q2 balanced map of eight main values and two tail
+values per thread. Both keep the Q4 scale and ordered-injection
+epilogue. The fixture control matches the integrated device
+instructions byte for byte.
+
+| Synthetic PP2048 HC reduction | Median GPU event (ms) | Change |
+| --- | ---: | ---: |
+| Native F32 | 2.25210 | |
+| Eight values per active thread | 2.27288 | +0.923% |
+| Eight plus two balanced values | 2.50614 | +11.280% |
+
+The two variants preserve the F32 residual, reconstructed F32 norm,
+F32 scales and injection sums, F16 norm and guarded output extents
+across 96, 129, 2048 and 2049 rows. The fixture covers separate
+injection storage and input-output aliasing. Each arm has twelve
+timed samples after warmup. Both order medians are slower for
+each variant. All three code objects use 93 VGPR, 20,992 bytes of
+LDS, four static block barriers and zero scratch or spills. The
+native Q4 dispatch stays selected.
+
+The first local compile lacked the retained fixture's injection
+include. The corrected build passes. The GPU review and CPU replay
+match, all 17 hashes verify and both release scans pass.
+Plan `59d75ab6333dc65f51580b12cec4ad4d27386da97066b1d145ab2d63bbba17fa`,
+strong `6a2e99bea7b25956618b938200c1addcc4d5e1906aa9b642a3845f3d724b0184`,
+release `35c5b065b1cb6b1e9e1559024c4ecf66dd158b1947b28cee88c6acf41190b22b`.
+
+### One dimension owner through the fused Q4 HC epilogue
+
+The synthetic alternative keeps one thread's dimensions in registers
+through expert accumulation, the four F32 residual updates, RMS
+normalization and next-layer injection. The odd streams write the
+RMS partial to the original logical wave index, offset by four waves.
+The injection still folds the same dimensions and wave partials in
+original order. The expert row and odd normalized streams no longer
+need separate LDS exchanges.
+An exhaustive host check verifies the mapping for all 2,560 float4
+positions and all 1,024 stream/thread dimension sequences.
+
+The production control and fixture control have identical device
+instructions. The prototype uses 512 bytes of LDS and two static
+block barriers, down from 20,992 bytes and four barriers. VGPR counts
+are 93 and 92, with zero private bytes and zero spills in both.
+The first attempt produces the same F32 residual but fails the F16
+norm check. R2 anchors the scale-times-gamma multiplication order
+and detects an F32 scale mismatch before checking the F16 norm.
+R3 anchors the F32 square accumulation in the observed native
+instruction order. It passes every residual, F32 scale and
+reconstructed norm, F16 norm, injection and
+guard comparison at 96, 129, 2048 and 2049 rows, with aliasing and
+separate buffers.
+
+The R3 synthetic PP2048 median drops from 2.25850 to 2.21672 ms
+(-1.850%). The adjacent AB and BA order medians are -2.014% and
+-1.514%, with 15 favorable pairs out of 16. Timing covers one
+complete fused HC launch after reset and warmup. R1 and R2 stop
+with fixture exit 1 before timing and each verifies 13 hashes.
+R3 reviews and replays successfully with 17 verified hashes.
+All three windows pass both external release scans.
+
+R1 plan `3aa98061082f44d221c347341ea3b2ec16a3123a202b907382e91ecdb4fe828c`,
+strong `525d586ac477dd03f34ff49b360b3fe482c65ffda504d19da241425fd1001474`,
+release `5fa8f294c75dbb2d9916de8c59d529a39fcd75649cdadef57b6f99ca5e6dbfab`.
+R2 plan `f8efe8b62a01755e41f7f051d5a75ebbf3be0e52d488807fadbe6171ff5fab9b`,
+strong `01caa17c3dfdf76dc7c3d4f6f7cabc8a5258809481c0726e0542dbaebd95b5b8`,
+release `a9f74a13bba6a1bb77389c96fb3fde296995d79207085a1aaa379de376532494`.
+R3 plan `7936cd10f4973cc428bf96349c678fac6664542fb1f1c35f533a97469187be02`,
+strong `b5b2064ca885937ad593e43813e55cf343c5c8f3658292753891e283c5fdbb6b`,
+release `7979b2d619e52a54f93344a87690e5ad67e41ff3cf7407ea62392582c1f8af1d`.
+
+The original Q4 comparison uses the integrated MXFP4 profile and
+one relinked bench. Both the native and replacement shader bodies
+match their respective fixture instructions byte for byte. Two
+excluded warmups and eight unprofiled C1 AR PP2048/TG128 requests
+use ABBA and BAAB order with fixed physical IDs and no prefix,
+live or SSD cache.
+
+| Original Q4 measurement | Native | Register-held dimensions | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1565.836 | 1559.804 | -0.385% |
+| AR decode tok/s | 26.02017 | 26.01620 | -0.015% |
+| Fused HC trace sum (ms) | 104.428 | 100.455 | -3.804% |
+
+The order-level prefill changes are +0.291% and -1.059%. All ten
+128-ID streams match. Two independent TG1 traces replace exactly
+46 fused HC launches and match every other prefill symbol and grid
+and workgroup shape with multiplicity. The new HC kernel is absent
+from decode. The model trace reproduces a local kernel reduction
+of 3.973 ms. Unprofiled model throughput does not confirm that
+gain, so the experiment stays outside normal dispatch.
+
+All workloads exit zero. The frozen reviewer exits 1 because a
+script edit removed its entry function. The corrected CPU replay
+retains that failure, verifies all 89 hashes and checks the
+original saved records on .157. Both external scans pass.
+Plan `ca228621eab90656bfdd4f17fe9f9245319ed6e132eaf46ecfb179a46444c2b9`,
+strong `d5657556eb180dd572f5bd59636c4ec836caaacee32220e4fe1e17d1cbd1fcdd`,
+release `916af61b1fc457a862ebcd3f2d56582411b7cce2a31c24b207a72aa1b3b7d6fc`.
+
 ### Prefill stage ranking and Q4_K packed-store screen
 
 The closed fused Q4 trace contains 1,431 prefill launches and
