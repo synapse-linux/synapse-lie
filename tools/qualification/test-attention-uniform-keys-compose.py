@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
 """CPU source/control-flow invariants; actual numerical GPU gating is separate."""
-import importlib.util,json
+import hashlib,importlib.util,json
 from pathlib import Path
 Q=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('uniform_composer',Q/'attention-uniform-keys-compose.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 source=(Q.parents[1]/'kernels/hip/qwen_flash/attention_wmma.hpp').read_bytes()
 text=m.compose(source);files=m.generate()
+assert m.compose(m.qualified_sparse_source(source))==text
+assert hashlib.sha256(text.encode()).hexdigest()=='4736a4662b862ae07f0aa087c286fe7427c684e64b11a27f3a220551ec05c62b'
 assert text.count('wave_uniform_tile(cur);')==text.count('wave_uniform_tile(pre);')==1
 assert text.index('wave_uniform_tile(cur);')<text.index('  if (cur.count != 0) {')
 assert text.index('wave_uniform_tile(pre);')<text.index('    if (pre.count != 0) {')
