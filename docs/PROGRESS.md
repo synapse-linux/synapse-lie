@@ -4221,6 +4221,52 @@ Plan `5fcdd9e80fc119b4baaea1a84fcb3503d056fcbee6a910c6168bb6fa61308d99`,
 strong `83f12c004ce53890593ecc43792e09d6694a95280e6f025a21f771f049f9c11e`,
 release `db8ad538cdfdfb1dafca90dd43a0685b89521aaf795d8a7fa8c6dc7c1d0a33ea`.
 
+### Wave ownership in the plain Q8 SSM output projection
+
+The original short-tail Q4 PP2048 capture spends 81.153 ms across 36
+Q8_0/F16 output projections at M2560/K6144. The two fixtures exercise
+that same 256-feature by 128-token tile. Every arm uses the original
+GDN producer and row-major F16 handoff. Q8 weight decoding, F32 K16
+accumulation and the output transpose retain the same arithmetic.
+
+The first fixture keeps eight waves. Its variants change either wave
+ownership from 8 feature groups by 1 token group to 4 by 2, or the K
+stage from 64 to 32 values at 8 by 1. The second fixture keeps K64 and
+uses sixteen waves with 8 by 2 or 4 by 4 ownership. The plain output
+uses a private 16-token transpose slice per wave, fitting all sixteen
+slices in the same 49,152-byte LDS allocation without an extra block
+barrier. A compiler scheduling boundary after every second token
+fragment eliminates the private segments and spills seen in the first
+local sixteen-wave build. That initial sixteen-wave image stayed local.
+
+| PP2048 synthetic arm | GDN and projection (ms) | Projection (ms) | Whole-chain change | Faster pairs | VGPR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eight-wave native, first fixture | 4.70248 | 2.15229 | | | 221 |
+| Eight-wave 4 by 2 | 4.74740 | 2.20289 | +0.955% | 11/24 | 238 |
+| Eight-wave K32 | 6.50472 | 3.96316 | +38.325% | 0/24 | 207 |
+| Eight-wave native, second fixture | 4.73970 | 2.11725 | | | 221 |
+| Sixteen-wave 8 by 2 | 4.95300 | 2.36636 | +4.500% | 0/24 | 180 |
+| Sixteen-wave 4 by 4 | 5.11947 | 2.52444 | +8.013% | 0/24 | 212 |
+
+Both fixtures match the device code for the selected GDN and projection.
+They check 17, 127, 2048 and 2049 tokens. At 2048, all 786,432 F32
+state words, 12,582,912 F16 activation words, 5,242,880 F32 outputs
+and all guards match bit for bit. All 96 FP64 projection witnesses
+pass in each fixture. The K32 variant halves LDS and repeats the
+stage more often. The timed sixteen-wave variants halve the static
+WMMA count per wave in the K64 loop while doubling the waves per
+workgroup. This preserves the total matrix operation count. Keep
+the production eight-wave K64 projection for Q4 and Q2.
+
+Each fixture review and local replay exit zero and verify 17 artifact
+hashes. The external owned-process and KFD checks pass both scans.
+Eight-wave plan `e31d8ef0eb9db2f43364884acac6639ac606dcb4c3d0b08c1e136677e3b85193`,
+strong `be2de1a137fc161f1e1f249a0849177c3c0a1fb6b67c7c748bab751ac4d10a7b`,
+release `13af5e9e15d7db2253f4cf6a11d12e9453cea9128a8e978e7d7bc468c7254eb7`.
+Sixteen-wave plan `e64a64bfeef1a9de99401f617c046b3e8d9f14b8baab6818f604fa19b78d9fee`,
+strong `5688f190c3462486dc99de7907080d80d73c6a3bac6e71555cee2896bc0b407f`,
+release `23ac6290d3fee9628d7706978916233bddec2aaf5023c073c76bbd80b4fc1d26`.
+
 ### Eight-token fused GDN recurrence windows
 
 The same 48-head wave32 kernel processes eight tokens per workgroup
