@@ -1973,6 +1973,172 @@ Plan `4304958108be107001942c0d6f5f8836e828fd07e1d6adaf3774bb8cfcfd92cd`,
 strong `b88658aa37c05ac28b74da37adbdb164d406c527b04b1663290602bdbaac1b68`,
 release `42a17ee2dc3406cd0fde929e5daed55c989ea2e281ccf69ea13c2d059c786986`.
 
+### Original MXFP4 weight loads and alternating LDS
+
+The selected Q4 trace spends 172.797 ms in 96 MXFP4 down launches.
+The production fixed-geometry bodies match the controls in the
+two synthetic comparisons below. Each arm takes 24 timings per
+width with the same 144 route tiles, ordered K32 scale application,
+and F32 epilogue. Both suites match 37,724,160 F32 result words
+and 1,536 guard words and pass 5,264 independent FP64 witnesses.
+
+The load comparison changes only how the original bytes arrive.
+The aligned load reads nine dwords covering two adjacent MXFP4
+blocks. Its two offsets accommodate the alternating 0/2-byte
+alignment within a 340-byte weight row. All ten loads stay within
+that row, including the final block. The half-wave variant reads
+one block per half of a wave and exchanges the raw codes and scale.
+The aligned loader removes six static byte loads at each width
+and saves one VGPR. The exchange removes three static 128-bit
+loads and adds one VGPR. All bodies have zero spills.
+
+| Token tile | Native loads (ms) | Aligned pair (ms) | Half-wave exchange (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.04127 | 1.04565 (+0.421%) | 1.07969 (+3.690%) |
+| BN128 | 1.53514 | 1.55146 (+1.063%) | 1.61152 (+4.975%) |
+
+The alternating-LDS comparison keeps the selected byte loads
+and uses two activation stages. Committing the next stage also
+waits for the previous stage's readers, with a final block barrier
+before epilogue reuse. The K32 stage reduces VGPR from 122/170
+to 104/144 and stays at 17,408 LDS bytes. The alternating K64
+stage retains the native VGPR count and increases BN128 LDS
+to 33,024 bytes. Both have zero spills.
+
+| Token tile | Native K64 (ms) | Alternating K32 (ms) | Alternating K64 (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.05081 | 1.14789 (+9.239%) | 1.05108 (+0.025%) |
+| BN128 | 1.59434 | 1.65022 (+3.505%) | 1.70496 (+6.938%) |
+
+The model retains the selected load and staging path. Both
+reviews replay, both verify 17 hashes and both pass two external
+release scans.
+Loads plan `fdc5c70fc5c958ca16aabe4ef45709662450e46ba760122a7d8bc5e3404eb1a5`,
+strong `c15c7c8daf9f136ac771fca1341a147019c5f500e071e77eed01bef9ed7ffc04`,
+release `7136301489a781175f9eaab359d58ec6bd77c9f7ae0e0101d8449bba6f9b96bd`.
+LDS plan `6223ce807947882754e5a02ff8b7a57f138938d3f7863e2044e39ab9f16de3e7`,
+strong `2283eb51c519d0541a42226c5bd7402848a259da50f58ccebd63b5edac4f3383`,
+release `bced806e0ef73376d06fe4f12080ad3d5deec52576d71f6d2ad06a03bdbfb97f`.
+
+On BN64 a third comparison doubles the feature tile from 128 to
+256. Each wave reuses the same loaded activation fragments for
+two independent feature groups and retains the K32 scale order
+of each output. The test also emits a 128-feature kernel from
+the same source, whose compiled body and resources match the
+production control. The two identical bodies measure 1.05079
+and 1.04613 ms respectively. The 256-feature version measures
+1.05168 ms and is faster in ten of 24 adjacent timing groups.
+It takes 193 VGPR versus 122 with the same LDS and zero spills.
+The operator matches 13,946,880 F32 words, 768 guard words and
+all 2,632 FP64 witnesses. Production remains on 128 features.
+The review and replay match, all 17 hashes verify and both
+external release scans pass.
+Plan `e633dd26a90e02a6f72492ee01418172c118da52639cc5e7b30576d8bb896651`,
+strong `f560e3cf664ecb9bcdc8fb3022725307406a6fe38c269b16dc8c15980ead5383`,
+release `f802c241b10b47050111c251ec2432bc702cb54d78f19e79b4868f782b5471a6`.
+
+### Lossless MXFP4 code and scale planes
+
+The K64 packing comparison permutes the original 34 bytes per
+output row into two aligned 16-byte code planes and one 2-byte
+scale plane. Each panel covers either 16 or 128 output rows.
+Both have the same byte count as native MXFP4. The synthetic
+packer runs before the timed kernel. It leaves the original model
+file and numerical representation untouched. The fixture checks
+37,724,160 F32 words, 1,536 guard words and 5,264 FP64 witnesses
+with exact GPU parity and zero oracle failures.
+
+| Token tile | Native (ms) | Plane16 (ms) | Plane128 (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.09280 | 1.02515 (-6.190%) | 1.01717 (-6.920%) |
+| BN128 | 1.51676 | 1.46446 (-3.448%) | 1.46030 (-3.722%) |
+
+Each layout is faster in all 24 adjacent timing groups, at both
+widths. Packing combines the two scale loads. VGPR grows from
+122/170 to 127/175 for Plane128. LDS and barrier counts match,
+with zero spills. The result establishes an operator gain with
+the new layout already in memory. Model-level throughput, model
+load cost and decode performance require separate checks.
+The review and replay match, 17 hashes verify and both external
+scans pass.
+Plan `b0cb2b248576b3094e4001b3739679f580d617af8680ec76101c9ce92720b96a`,
+strong `8d497bebcf84ab57895d7a892b74ec2ae965a37ee1c3dab9c8e2beb09e15bde8`,
+release `491334b8d90f60cb9b3f179cc89878d5d55310ed6a616ae547510663d39f8084`.
+
+The C1 AR down projection must also read a packed layout if
+the runtime keeps one copy of the tensor. The fixture uses the
+selected two-row MXFP4/Q8_1 GEMV, ten routed slots with rotated
+expert IDs, and the existing inactive-slot zero behavior. Each
+comparison matches 102,400 F32 outputs and all guards. The native
+operator body matches production, including its reduction.
+
+| AR reader | Native (µs) | Plane16 (µs) | Plane128 (µs) |
+| --- | ---: | ---: | ---: |
+| Address per row | 49.379 | 53.359 (+8.059%) | 53.159 (+7.655%) |
+| Fixed shared row-pair address | 49.259 | 51.338 (+4.223%) | 51.338 (+4.222%) |
+
+The fixed address hoists the panel offset across both rows and
+removes the runtime row-stride division. Packed VGPR drops from
+45 to 41, compared with 39 in the native reader. All code objects
+have zero spills. Both reviews replay, each verifies 17 hashes and
+each passes the external release checks.
+AR R1 plan `6f407e65775dfe8d1cc110d97f05b590000568a5fb4d8cae4a8121b021d6b1b2`,
+strong `8db3534ea3a2d0cf2dac65af683af6a74684370f2dd4e200873b60584eaaa4d5`,
+release `1b0c91e834cf0986022290fdac34c60a123e6ada4bb8ded4fb015efb29406064`.
+AR R2 plan `450dd9f59b4144df8dd5752ab4b956957c02e61c976a40b4b9240ddce1ce85f7`,
+strong `046fe90ab0910450bc7bea86c0b3a580701a1cd585029cdd0beedbde3180cc96`,
+release `8ebd2e1e7a533c06b8e67e744e812f2c9a373787b3f721203838079b49e6ca38`.
+
+Changing the packed reader to four adjacent rows per workgroup
+retains bitwise F32 parity and improves both layouts in all 24
+timing groups versus the production two-row reader. At this
+geometry the packed operators use 64 VGPR and zero private
+bytes or spills.
+
+| AR four-row packed reader | Native two rows (µs) | Packed four rows (µs) | Delta |
+| --- | ---: | ---: | ---: |
+| Plane16 | 49.479 | 46.779 | -5.457% |
+| Plane128 | 49.479 | 45.999 | -7.033% |
+
+The next control introduces a native four-row arm. Its first
+attempt shares the device weight allocation between both native
+arms. Their medians fall to 36.980 and 36.640 µs while the separate
+packed allocation stays at 46.079 µs. This setup allows cache
+reuse between native arms and cannot establish a fair layout
+comparison. Its numerical check, 17 hashes and release are valid.
+AR R3 plan `45da06736a320411707134802c9ce47b251429fe7a2c4f8b624982d97da5cef2`,
+strong `3a0e47f1b49d457966399f60f80441117b2b8121a548193d447a5578ef04c4aa`,
+release `1b053ab2fea9e010c5b7611b42bd3ece18887a53f6b5baee8ddd69bda73c47b6`.
+AR R4 plan `08decee147a8d9432935f177bc4c0ba42389dd8ef9f560f000d51aac48d0b770`,
+strong `fbe39b6966387ecf5a86d1a1e921122a7d1d141d22773b70d13964cca937713f`,
+release `cbb8e9a7e747c8c2b95855f4f728cf5c39a94890c326382b5ded89cecac2837c`.
+
+The corrected comparison uses three disjoint device allocations
+with identical logical weights. The native two-row, native
+four-row and packed Plane128 four-row medians are 49.519, 48.279
+and 46.019 µs respectively. The packed four-row reader is 7.068%
+faster than the selected two-row reader and 4.682% faster than
+native four rows in all 24 timing groups. The packed four-row
+body uses 64 VGPR and the native four-row body uses 65. Both
+retain exact F32 parity, no private bytes and no spills.
+The review and replay match, 17 hashes verify and both external
+scans pass.
+AR R5 plan `f0244f4d146cc174785a66e2c45e46ff95dbd11e0885a848bcbc2b76d3fe6d42`,
+strong `900cd35980b8814728f428b8ee032d8e703ba871be85c424dac9f81e4c5c84a7`,
+release `49ec700cc894988d7975d2fe615a2d93dfb9fda2e58b8b1ab3eadbd37e6b4f3d`.
+
+The saved original Q4 profile spends 58.911 ms in 48 BN64
+launches and 113.886 ms in 48 BN128 launches. Applying the
+measured isolated Plane128 percentages to these times gives
+an 8.316 ms estimate per PP2048 chunk, or roughly 1,583 tok/s
+if all other work stays at the 1,573 tok/s baseline. This is
+a projection, with the native-model benchmark still required.
+A resident single-copy experiment can reuse the same Plane128
+layout in prefill and AR. Its upload must account for temporary
+memory, publish only after packing completes, and verify every
+consumer before changing the resident layout. The model and its
+current dispatch are unmodified by these fixtures.
+
 ### Shared attention projection gate and value stores
 
 The trace of the selected Q4 spends 55.753 ms in the twelve shared
