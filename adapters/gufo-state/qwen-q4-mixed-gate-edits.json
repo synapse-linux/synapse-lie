@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "First Q4 expert-major gate/up integration. The existing host map keeps both down spans.",
+  "purpose": "Qualified first-chunk Q4 expert-major gate/up. The existing host map keeps both down spans.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -26,7 +26,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "  mixed_pairs = mixed_pairs || (mxfp4_candidate && mixed_mxfp4_selected &&\n      lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request));\n#endif\n  if (!RouteHints(n_tokens, error_msg, mixed_pairs)) {",
-      "new": "  const bool mixed_q4 = mxfp4_candidate && mixed_mxfp4_selected &&\n      lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request);\n  mixed_pairs = mixed_pairs || mixed_q4;\n  static const bool expert_major_enabled =\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  expert_major_pair = mixed_q4 && expert_major_enabled;\n#endif\n  if (!RouteHints(n_tokens, error_msg, mixed_pairs, expert_major_pair)) {"
+      "new": "  const bool mixed_q4 = mxfp4_candidate && mixed_mxfp4_selected &&\n      lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request);\n  mixed_pairs = mixed_pairs || mixed_q4;\n  static const bool expert_major_enabled =\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  expert_major_pair = mixed_q4 && expert_major_enabled && iq2_scope &&\n      iq2_scope->ordinary_prefill && iq2_scope->prefix_tokens == 0;\n#endif\n  if (!RouteHints(n_tokens, error_msg, mixed_pairs, expert_major_pair)) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

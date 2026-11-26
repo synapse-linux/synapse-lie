@@ -20,6 +20,9 @@ inline constexpr KernelTag RoutedPairMixedWidthKernel{
 template<WeightType T,int BN=128,bool RowScale=false>
 inline constexpr KernelTag RoutedDownF16Kernel{
     "RoutedDownF16Kernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
+template<WeightType T,int BN,bool RowScale>
+inline constexpr KernelTag RoutedDownLdsOnlyKernel{
+    "RoutedDownLdsOnlyKernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
 inline constexpr KernelTag RoutedF16GEMMKernel{"RoutedF16GEMMKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>

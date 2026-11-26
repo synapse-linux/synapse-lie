@@ -129,9 +129,19 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
         if constexpr (BN == 64 || BN == 128) {
             // The C17 plan has checked the supported format, M/K and tile width.
-            hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kMXFP4, BN, true>),
-                grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
-                b.rows_in, b.rows_out, out, r.m, r.k);
+            static const bool lds_only = [] {
+                const char* flag = std::getenv("LIE_DIAG_Q4_DOWN_LDS_FENCE");
+                return flag && std::strcmp(flag, "1") == 0;
+            }();
+            if (lds_only) {
+                hipLaunchKernelGGL((RoutedDownLdsOnlyKernel<WeightType::kMXFP4, BN, true>),
+                    grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
+                    b.rows_in, b.rows_out, out, r.m, r.k);
+            } else {
+                hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kMXFP4, BN, true>),
+                    grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
+                    b.rows_in, b.rows_out, out, r.m, r.k);
+            }
             return true;
         }
 #endif

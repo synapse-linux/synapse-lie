@@ -4002,6 +4002,11 @@ with the same generated IDs and the existing MXFP4 down kernels.
 The tracked C17/HIP route reproduces the gain in the composed
 profile and measures 1595.131 tok/s at C1 PP2048/TG128.
 [Tracked gate/up comparison](docs/PROGRESS.md#tracked-c17-and-hip-gateup-integration).
+The CMake-built provider measured 1581.386 prefill tok/s with
+expert-major gate/up in the selected Q4 wide profile (+0.754%).
+The first ordinary 2048-token prefill chunk now selects this gate/up
+schedule automatically within that profile on gfx1151.
+[Standard provider comparison](docs/PROGRESS.md#expert-major-gateup-on-the-standard-q4-provider).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

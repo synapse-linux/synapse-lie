@@ -26,6 +26,15 @@ if(admit LESS 0 OR hints LESS 0 OR dispatch LESS 0 OR
    NOT admit LESS hints OR NOT hints LESS dispatch)
   message(FATAL_ERROR "MoeExperts admission/RouteHints/dispatch order changed")
 endif()
+foreach(guard IN ITEMS
+    "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"))"
+    "expert_major_pair = mixed_q4 && expert_major_enabled && iq2_scope &&"
+    "iq2_scope->ordinary_prefill && iq2_scope->prefix_tokens == 0")
+  string(FIND "${code}" "${guard}" found)
+  if(found LESS 0)
+    message(FATAL_ERROR "First-chunk Q4 expert-major admission lost a scope guard: ${guard}")
+  endif()
+endforeach()
 string(FIND "${code}" "const bool same_shape = a.type == b.type" prior_gate)
 string(FIND "${code}" "const bool tiled =\n      (prefill_phase || n_rows > 4 * kVecBatch)" prior_tile)
 string(FIND "${code}" "const bool iq2_wmma = ExpertMatrixRows(n_tokens)" prior_moe)

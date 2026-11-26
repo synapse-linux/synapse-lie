@@ -213,6 +213,9 @@ int main() {
             require(!lie_hip_qwen_routed(&r, &b, nullptr) && ref::launches.empty(),
                     "MXFP4 entered the Gufo Q5_1/Q8_0 kernel");
         }
+        const char *lds_override = std::getenv("LIE_DIAG_Q4_DOWN_LDS_FENCE");
+        const char *mxfp4_kernel = lds_override && std::strcmp(lds_override, "1") == 0
+                                       ? "RoutedDownLdsOnlyKernel" : "RoutedDownF16Kernel";
         for (uint32_t bn : {64u, 128u}) {
             lie_qwen_routed_request r{LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN,
                 LIE_GGUF_MXFP4, bn, 17, 2560, 640, false};
@@ -222,8 +225,8 @@ int main() {
             require(lie_hip_qwen_routed(&r, &b, nullptr), "MXFP4 wide down launch refused");
             require(ref::launches.size() == 1 && ref::last_error_queries == 1,
                     "MXFP4 wide down cardinality");
-            const auto expected = ref::Launch{"RoutedDownF16Kernel",
-                {"RoutedDownF16Kernel",LIE_GGUF_MXFP4,128,bn,2,false,false,false,true},
+            const auto expected = ref::Launch{mxfp4_kernel,
+                {mxfp4_kernel,LIE_GGUF_MXFP4,128,bn,2,false,false,false,true},
                 {20,17,1}, {256,1,1}, {ref::arg(b.weights),ref::arg(b.input),
                  ref::arg(b.tiles),ref::arg(b.bounds),ref::arg(b.rows_in),ref::arg(b.rows_out),
                  ref::arg(b.output),2560,640}};

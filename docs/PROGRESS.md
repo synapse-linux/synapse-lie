@@ -3118,6 +3118,119 @@ preimage SHA256. The generated uniform-key device source remains
 byte-identical to the qualified R780 hash. The CPU composer test
 checks that hash and rejects eight other inputs.
 
+### Expert-major gate/up on the standard Q4 provider
+
+The gfx1151 CMake model/core/MMQ archives link into both clients
+without experiment wrappers. The build uses the existing local HIP
+SDK compiler flags and passes masked build-info for bench and server.
+The standard provider retains the row-major GDN-to-SSM handoff,
+native HC retirement and native MXFP4 barriers in both arms.
+The original-Q4 corpus walk keeps C1, PP2048/TG128 AR, chunk 2048,
+2,048 identical physical IDs and zero prefix-cache reuse.
+
+| Standard provider | Gate/up by width | Expert-major gate/up | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1569.547 | 1581.386 | +0.754% |
+| AR decode tok/s | 26.01570 | 26.00953 | -0.024% |
+| Gate/up in separate traces (ms) | 245.878 | 234.119 | -4.782% |
+| Total prefill launches | 1431 | 1383 | -48 |
+
+The two excluded warmups and eight measured requests reproduce the
+same 128 output IDs. All four paired prefill rates improve. The
+two order aggregates are +0.808% and +0.701%. Trace verification
+checks the two MXFP4 tile counts at every layer, matching all other
+prefill and decode launch signatures. The selected trace spends
+178.445 ms in 36 shared SSM Grid4 calls, 103.862 ms in fused GDN
+and 80.507 ms in the shared SSM output projection. The most recent
+standard result needs about 90.4 ms less prefill per chunk to reach
+1700 tok/s. The separate composed reference reached 1598.330 tok/s.
+
+The CPU replay matches the frozen reviewer, all 89 hashes verify
+and two external scans pass. The historical R654 executor inversion
+CTest also fails on the clean pre-integration commit with its full
+configuration present. The specific sparse R780 output hash and
+selected expert source checks pass.
+Plan `56cc94095a55f6cba58911051cf0ac7a0cd0a7c28dc4343043c99f61bb264c33`,
+strong `c6eed62b0e1b54f3543777382c06459500b071ede1ae32b4f1bd13d8b2a368ca`,
+release `04f6736c894be4fe34b2e41c1c5706e871e253245f42f6ad824c7d1fb0b97fda`.
+
+### Automatic first-chunk gate/up and tracked MXFP4 down study
+
+The tracked selected wide Q4 profile now uses expert-major gate/up
+automatically on its first ordinary 2048-token AR chunk on gfx1151.
+The caller uses the same phase and context metadata as the other
+prefill specializations. The original two spans still feed MXFP4 down.
+Both traces reach 48 expert-major gate/up calls with the diagnostic
+gate/up variable unset. The eight measured walks and two warmups
+reproduce the same 128 output IDs as the earlier comparison.
+
+The tracked MXFP4 launcher also accepts the existing internal LDS
+barrier override. Both barrier variants share the down arithmetic and retain
+the same workgroup geometry. Only the two K-stage fences of each
+MXFP4 candidate narrow to the LDS dependency. The two new device
+bodies match the previously qualified fixture bytes. The 39 other
+routed functions match byte for byte. The remaining ten IQ2
+functions resolve their changed relative operands to the same
+lookup table bytes. With candidate off and on, the sanitizer
+launcher tests check both MXFP4 widths, output type and the
+existing Q5_1/Q8_0 calls. The selected-source and route map checks
+also pass.
+
+| Original Q4 C1 PP2048/TG128 | Native down | LDS-only down | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1576.759 | 1583.393 | +0.421% |
+| AR decode tok/s | 25.97113 | 25.99958 | +0.110% |
+| Down in separate GPU traces (ms) | 174.914 | 175.157 | +0.139% |
+
+Three of four throughput pairs improve. The order aggregates are
+-0.147% and +0.987%. The trace gives equal launch and tile counts
+and does not show a local reduction in down duration. The default
+continues to use native barriers. Both clients link the tracked
+objects, the replay reproduces the review, 89 hashes verify and
+both external scans pass.
+Plan `636adcf3167a4556fbde168862a78506658e1bfce3b9fbe27f0b9104980bc61d`,
+strong `0513e011dccbfd4a1cfd7274033634aeeb7716177bb7784c5e978ca3c70acd11`,
+release `0554fc3e4fe9d2e10c3121d441e3cd731cb4be8e2d350df81d8b482d141584b0`.
+
+### Short tails inside the expert-major gate/up launch
+
+An exhaustive host replay covers expert counts 0 through 2048. The
+last 64-token descriptor keeps its original stride. A 32-token
+workgroup branch is used only when at most 32 padded rows remain.
+Every accepted padded row still has exactly one writer. Of 9,870
+tails observed across the 48 original Q4 prefill layers, 8,516
+qualify. Layer 20 has 147 wide, 214 narrow and 180 eligible short
+descriptors. The fixture uses those counts with synthetic operands.
+
+The new branch preserves the same gate/up launch count and both
+native MXFP4 down kernels. The fixture links the actual model
+mixed gate/up device object and checks its host launch stub. An
+earlier one-file build changed the mixed control's code and added
+one VGPR. That image was excluded before GPU execution. The four
+split-width control kernels match production byte for byte.
+The 32/64/128 kernel uses 172 VGPR, 16,896 LDS bytes and zero private
+bytes and spills. The control uses 178 VGPR and the same LDS.
+
+| Synthetic layer chain | Median GPU-event time |
+| --- | ---: |
+| Separate gate/up launches by width | 9.71322 ms |
+| Existing single mixed gate/up launch | 9.44850 ms |
+| Mixed gate/up with the short branch | 9.42156 ms |
+
+The short branch improves 15 of 24 adjacent pairs. Order medians
+are -0.027% and -0.386%. The full chain matches 13,107,200 F16
+values, 52,428,800 F32 down values, 5,242,880 folded values and
+2,304 guards. The 40 independent FP64 checks pass. The strict
+host-FMA comparison differs from the common GPU output at 23
+witnesses. The component result qualifies a model timing
+comparison. It remains outside model dispatch.
+
+The review and replay match, 17 hashes verify and both external
+scans pass.
+Plan `467cd43d3bbcaaf2db73eb44b4904adedd35be30144fe423b9ed76881eee211d`,
+strong `ba2d2de129f7c28f8f92a4bda3f0b6075eedea664cc258305a4f8c229918dfcc`,
+release `b856e050c95ee5cac9604dba2456177de219b537489e3f32327356392b3c18d1`.
+
 ### Same expert weights across 192 token positions
 
 The test starts from the same layer 20 expert counts. Two BN192

@@ -89,7 +89,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES third_party/gufo/qwen-mtp-kernels-port.json)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/routed_wide_pair.hpp
-  kernels/hip/qwen_flash/routed_wide_pair_body.inc)
+  kernels/hip/qwen_flash/routed_wide_pair_body.inc
+  kernels/hip/qwen_flash/routed_wide_down.hpp
+  kernels/hip/qwen_flash/routed_wide_down_body.inc)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-mixed-gate-edits.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
