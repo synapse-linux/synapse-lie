@@ -438,6 +438,10 @@ __global__ void GdnEpilogueKernel(const float* raw, const float* z,
 #include "gdn_epilogue_body.inc"
 }
 
+#if defined(LIE_QWEN_GDN_PREFILL_FUSED_GFX1151) && LIE_QWEN_GDN_PREFILL_FUSED_GFX1151
+#include "gdn_prefill_fused.inc"
+#endif
+
 /// Row j of the rolling state after token t is row (t + 1 + j) of the
 /// concatenation [history ; rows], for any history depth `hist`.
 __global__ void RollingSnapshotKernel(

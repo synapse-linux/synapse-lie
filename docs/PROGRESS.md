@@ -395,6 +395,57 @@ Plan `d6f067d7c914887d3c906bcec86165270b4a6f415c33fb9098363dfe815e88a3`,
 strong `c320716e4d48da7b675a005c4e345fb7a2fffba702c6d5aa92354ae797aea74e`,
 release `65dcd75a8efbff42d813e4b868cd3210952362b0de2b6c1060bd75c8ab059326`.
 
+## November 26 — Gufo GDN prefill fusion on original Q4
+
+The shared Qwen HIP operator now has a gfx1151 opt-in
+`LIE_QWEN_GDN_PREFILL_FUSED=1`. The C17 plan retains the two
+convolution-history steps and dispatches one 256-thread block per
+value head for Q/K normalization, decay/beta, recurrence and the
+F16 epilogue. It selects existing convolved four-tap row-split
+prefill with 16 key heads, 48 value heads and head dimension 128.
+The operator keeps the original F32 state and F16 projection
+boundary. Snapshots and the eight-token delivery experiment stay
+with the original path.
+[MIT Gufo source](https://github.com/gufo-org/gufo/commit/a6c53a62736cb634c881cedc8b708ca739c0cbb9).
+
+The gfx1151 device object retains all 21 original kernel bodies
+byte for byte. The fused kernel uses 22,688 bytes of static LDS,
+206 VGPR, 37 SGPR and zero scratch or spills. Three targeted host
+CTests passed with ASan and UBSan. Synthetic 17/32/35/2048/2049-row
+cases matched the entire F16 output, F32 recurrent state and
+convolution history with asymmetric inputs. Guard and immutable
+input checks passed. On 2,048 rows, eight measured alternating
+pairs after two warmups give a median of 3.316 ms for the original
+operator and 2.501 ms for the fused operator (-24.58%).
+
+The first fixture attempt stopped at a build-info format mismatch
+before GPU work. The second completed every internal comparison but
+the keeper reported a KFD client as the fixture exited. That result
+was retained. The next window kept the same fixture binary and
+checked the exact child identity during teardown, requiring empty
+KFD before review. All 17 hashes, independent replay and two external
+release scans then passed.
+Fixture plan `4c92370603a28a67956710ed922787c66e1964845e3f90730e392e5825bf599e`,
+strong `4dbd4b56e67ec7fae3d3b60d3339e1c538062856c90c05250ea2da7adefd5623`,
+release `4b10e362326a9392b8a0b08cabeab53094a6c620d553ed0af7dfd9a9b060c8e3`.
+
+The original Antirez Q4 comparison kept Gufo gate/up and mixed MXFP4
+widths active in both arms. Native `synapse-lie-bench` C1
+PP2048/TG128 with prefix cache off measured **1473.033 to 1498.540
+prefill tok/s (+1.732%, +1.555% and +1.907% by order)** and **25.958
+to 25.989 AR tok/s**. All four generated 128 identical IDs. A separate
+TG1 trace reached 36 fused GDN calls totaling 105.631 ms and none of
+the four replaced kernels during prefill. Decode did not reach the
+fused entry. The remaining gap to 1700 tok/s is about 162 ms per chunk.
+
+Both preflights (fixture and model, in separate windows), independent
+reviews, and external checks passed for the retained runs. The model
+window verified 51 artifact hashes and two empty owned-group and KFD
+scans.
+Model plan `b37368c8b8a4d3c47b84960803f482042d63abf1c87774c1af834f2ff6050b28`,
+strong `339774891592ae3732ab04a9937236f2d6b6179992589bf57af9911e4c5a7980`,
+release `0678f2956b8064dc4fa6619b4e3380d4825f22b6f8d64128103fa9657078153c`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix

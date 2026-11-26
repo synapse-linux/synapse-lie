@@ -30,6 +30,12 @@ bool lie_hip_qwen_gdn_fused_half(const lie_qwen_gdn_bindings *,uint32_t rows,
     uint32_t k_heads,uint32_t v_heads,uint32_t dim,uint32_t kernel,
     bool row_split,bool convolved,void *stream);
 #endif
+#if defined(LIE_QWEN_GDN_PREFILL_FUSED_GFX1151) && LIE_QWEN_GDN_PREFILL_FUSED_GFX1151
+/* Opt-in F16 prefill fusion over convolved input. Refuses before enqueue. */
+bool lie_hip_qwen_gdn_prefill_fused(const lie_qwen_gdn_bindings *, uint32_t rows,
+    uint32_t k_heads, uint32_t v_heads, uint32_t dim, uint32_t kernel,
+    bool row_split, bool convolved, void *stream);
+#endif
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);

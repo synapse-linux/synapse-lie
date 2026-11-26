@@ -3949,6 +3949,11 @@ With those options, `LIE_QWEN_Q4_WIDE_PAIR=1` selects the
 Gufo-derived paired Q4_K gate/up kernel on gfx1151 for the same original
 expert shape. It measured 1467.944 tok/s at PP2048 (+0.62% versus its
 matched control), with identical generated IDs for the four requests.
+On gfx1151, `LIE_QWEN_GDN_PREFILL_FUSED=1` selects the shared
+Gufo-derived GDN prefill fusion for convolved 16-key-head/48-value-head
+F16 output. Its original Q4 PP2048 check measured 1498.540 tok/s
+(+1.73% versus its matched control), with identical generated IDs.
+[Gufo GDN prefill fusion results](docs/PROGRESS.md#november-26--gufo-gdn-prefill-fusion-on-original-q4).
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

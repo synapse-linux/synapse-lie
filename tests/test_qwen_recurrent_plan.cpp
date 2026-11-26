@@ -245,6 +245,25 @@ int main() {
     CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,false,false,false,&p));
     CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,false,false,true,nullptr));
     CHECK(!std::memcmp(&p,&saved,sizeof(p)));
+    lie_qwen_recurrent_plan standard{};
+    CHECK(lie_qwen_gdn_plan(2048, 16, 48, 128, 4, true, true, false, false, &standard));
+    CHECK(lie_qwen_gdn_prefill_fused_plan(2048, 16, 48, 128, 4, true, true,
+          false, false, true, &p));
+    CHECK(p.step_count == 3 && p.elements == standard.elements &&
+          p.history_elements == standard.history_elements);
+    for (unsigned i = 0; i < 2; ++i)
+        CHECK(!std::memcmp(&p.steps[i], &standard.steps[i], sizeof(p.steps[i])));
+    CHECK(p.steps[2].operation == LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF &&
+          p.steps[2].grid.x == 48 && p.steps[2].grid.y == 1 &&
+          p.steps[2].grid.z == 1 && p.steps[2].grid.threads == 256);
+    saved = p;
+    CHECK(!lie_qwen_gdn_prefill_fused_plan(2048, 16, 48, 128, 4, true, false,
+          false, false, true, &p));
+    CHECK(!lie_qwen_gdn_prefill_fused_plan(2048, 16, 48, 128, 4, true, true,
+          false, false, false, &p));
+    CHECK(!lie_qwen_gdn_prefill_fused_plan(8, 16, 48, 128, 4, false, false,
+          true, true, true, &p));
+    CHECK(!std::memcmp(&p, &saved, sizeof(p)));
     lie_qwen_rollback_rows rows{};
     rows.rows[0] = storage;
     CHECK(lie_qwen_rollback_rows_valid(rows, 1) && !lie_qwen_rollback_rows_valid(rows, 3));

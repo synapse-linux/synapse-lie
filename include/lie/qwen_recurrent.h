@@ -73,7 +73,8 @@ typedef enum {
     LIE_QWEN_RECURRENT_GDN,
     LIE_QWEN_RECURRENT_EPILOGUE,
     LIE_QWEN_RECURRENT_RESTORE,
-    LIE_QWEN_RECURRENT_FUSED_HALF
+    LIE_QWEN_RECURRENT_FUSED_HALF,
+    LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF
 } lie_qwen_recurrent_operation;
 typedef struct {
     lie_qwen_recurrent_operation operation;
@@ -113,6 +114,11 @@ bool lie_qwen_gdn_fused_half_plan(uint32_t rows,uint32_t k_heads,uint32_t v_head
     uint32_t dim,uint32_t kernel,bool row_split,bool convolved,
     bool state_snapshots,bool conv_snapshots,bool half_output,
     lie_qwen_recurrent_plan *out);
+/* Gufo prefill fusion uses the same history shift and F16 consumer. */
+bool lie_qwen_gdn_prefill_fused_plan(uint32_t rows, uint32_t k_heads,
+    uint32_t v_heads, uint32_t dim, uint32_t kernel, bool row_split,
+    bool convolved, bool state_snapshots, bool conv_snapshots,
+    bool half_output, lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t k_heads,
                              uint32_t v_heads, lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_restore_plan(uint32_t keep, uint32_t k_heads, uint32_t v_heads,

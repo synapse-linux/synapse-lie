@@ -183,6 +183,25 @@ bool lie_qwen_gdn_fused_half_plan(uint32_t rows,uint32_t kh,uint32_t vh,
     *out = p;
     return true;
 }
+bool lie_qwen_gdn_prefill_fused_plan(uint32_t rows, uint32_t kh, uint32_t vh,
+        uint32_t dim, uint32_t kernel, bool row_split, bool convolved,
+        bool state_snapshots, bool conv_snapshots, bool half_output,
+        lie_qwen_recurrent_plan *out) {
+    lie_qwen_recurrent_plan p;
+    if (!out || !lie_qwen_gdn_fused_half_plan(rows, kh, vh, dim, kernel,
+            row_split, convolved, state_snapshots, conv_snapshots, half_output, &p))
+        return false;
+    /* The first two steps commit convolution history. Replace separate
+       Q/K and gate preparation plus the full-head recurrence. */
+    p.steps[2] = (lie_qwen_recurrent_step){0};
+    p.steps[3] = (lie_qwen_recurrent_step){0};
+    p.steps[4] = (lie_qwen_recurrent_step){0};
+    p.step_count = 2;
+    if (!step(&p, LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF, vh, 1, 1, 256))
+        return false;
+    *out = p;
+    return true;
+}
 bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t kh, uint32_t vh,
                              lie_qwen_recurrent_plan *out) {
     lie_qwen_recurrent_plan p = {0};
