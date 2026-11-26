@@ -23,7 +23,8 @@ namespace ref = lie::routed_reference;
 static void same(const ref::Launch &a, const ref::Launch &b) {
     if (a.kernel != b.kernel || a.tag.type != b.tag.type || a.tag.bm != b.tag.bm ||
         a.tag.bn != b.tag.bn || a.tag.bk != b.tag.bk || a.tag.pair != b.tag.pair ||
-        a.tag.packed != b.tag.packed || a.tag.scaled != b.tag.scaled || a.grid.x != b.grid.x ||
+        a.tag.packed != b.tag.packed || a.tag.scaled != b.tag.scaled ||
+        a.tag.row_scale != b.tag.row_scale || a.grid.x != b.grid.x ||
         a.grid.y != b.grid.y || a.grid.z != b.grid.z || a.block.x != b.block.x ||
         a.block.y != b.block.y || a.block.z != b.block.z || a.args != b.args)
         throw std::runtime_error("actual HIP dispatcher differs from original launcher");
@@ -196,7 +197,7 @@ int main() {
             require(ref::launches.size() == 1 && ref::last_error_queries == 1,
                     "MXFP4 wide down cardinality");
             const auto expected = ref::Launch{"RoutedDownF16Kernel",
-                {"RoutedDownF16Kernel",LIE_GGUF_MXFP4,128,bn,2,false,false,false},
+                {"RoutedDownF16Kernel",LIE_GGUF_MXFP4,128,bn,2,false,false,false,true},
                 {20,17,1}, {256,1,1}, {ref::arg(b.weights),ref::arg(b.input),
                  ref::arg(b.tiles),ref::arg(b.bounds),ref::arg(b.rows_in),ref::arg(b.rows_out),
                  ref::arg(b.output),2560,640}};

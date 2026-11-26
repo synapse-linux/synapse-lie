@@ -28,7 +28,8 @@ namespace lie::qwen_hip::routed {
 // SwiGLU rounding, so a row matches the separate gate and up projections at
 // every tile height.
 //
-// grid (ceil(m / 64), tiles): `tiles[y]` is expert | (BN-token tile << 16).
+// The dispatcher admits only M640/K2560. All ten feature tiles are full.
+// grid (10, tiles): `tiles[y]` is expert | (BN-token tile << 16).
 template<int BN>
 __launch_bounds__(256) __global__
     void RoutedPairF16Kernel(const void* __restrict__ w_gate,
@@ -38,9 +39,11 @@ __launch_bounds__(256) __global__
                              const std::int32_t* __restrict__ pad_bounds,
                              const std::int32_t* __restrict__ rows_in,
                              const std::int32_t* __restrict__ rows_out,
-                             __half* __restrict__ out, std::size_t m,
-                             std::size_t k) {
+                             __half* __restrict__ out, std::size_t,
+                             std::size_t) {
   static_assert(BN == 64 || BN == 128);
+  constexpr std::size_t m = 640;
+  constexpr std::size_t k = 2560;
   constexpr int BK = 2;  // K32 blocks per stage: one nibble group
   constexpr int kTokTiles = BN / 16;
   constexpr int kRows = 64;  // output rows (gate/up pairs) per block
@@ -61,9 +64,8 @@ __launch_bounds__(256) __global__
   const int bucket_rows = pad_bounds[expert + 1] - bucket_begin;
   const int live_tok_tiles =
       std::min(kTokTiles, (bucket_rows - t_local + 15) / 16);
-  const int num_sb = static_cast<int>(k / 256);
-  const int m_i = static_cast<int>(m);
-  const std::size_t row_bytes = (k / 256) * kBlockBytes;
+  constexpr int num_sb = static_cast<int>(k / 256);
+  constexpr std::size_t row_bytes = num_sb * kBlockBytes;
 
   const int tid = static_cast<int>(threadIdx.x);
   const int wave_id = tid >> 5;
@@ -73,12 +75,10 @@ __launch_bounds__(256) __global__
   const int r_block = static_cast<int>(blockIdx.x) * kRows;
   // Tile rows 0-7 are gate rows, 8-15 the matching up rows.
   const int row = r_block + (wave_id * 8) + (sub_lane % 8);
-  const bool row_live = row < m_i;
   const int f_c = half_id ^ (sub_lane & 1);
   const std::uint8_t* w_row =
       static_cast<const std::uint8_t*>(sub_lane < 8 ? w_gate : w_up) +
-      (static_cast<std::size_t>(expert) * m +
-       static_cast<std::size_t>(row_live ? row : m_i - 1)) *
+      (static_cast<std::size_t>(expert) * m + static_cast<std::size_t>(row)) *
           row_bytes;
 
   constexpr int kActFetch = BN * BK * 4 / 256;
@@ -152,10 +152,8 @@ __launch_bounds__(256) __global__
       mn = ((packed >> 4U) & 0x0FU) | ((min_byte & 0xC0U) >> 2U);
     }
     const __half2 dm = __builtin_bit_cast(__half2, header.x);
-    const float scale =
-        row_live ? __low2float(dm) * static_cast<float>(sc) : 0.0F;
-    const float offset =
-        row_live ? __high2float(dm) * static_cast<float>(mn) : 0.0F;
+    const float scale = __low2float(dm) * static_cast<float>(sc);
+    const float offset = __high2float(dm) * static_cast<float>(mn);
     own_scale =
         __builtin_bit_cast(std::uint32_t, __floats2half2_rn(scale, -offset));
 #pragma unroll
@@ -228,6 +226,7 @@ __launch_bounds__(256) __global__
     __syncthreads();
   };
   fetch_stage.template operator()<0>(0);
+#pragma clang loop unroll(disable)
   for (int sb = 0; sb < num_sb; ++sb) {
     run_stage.template operator()<0>(sb);
     run_stage.template operator()<1>(sb);
@@ -259,19 +258,13 @@ __launch_bounds__(256) __global__
     const int flat = (unit * 256 + tid) * 2;
     const int t = t_local + flat / kRows;
     const int r = r_block + flat % kRows;
-    if (t < bucket_rows && r < m_i) {
+    if (t < bucket_rows) {
       const std::int32_t dst = rows_out[bucket_begin + t];
       if (dst >= 0) {
         const auto offset = static_cast<std::size_t>(dst) * m + r;
         const int src = (flat / kRows) * kPairStride + flat % kRows;
-        if (m % 2 == 0 && r + 1 < m_i) {
-          *reinterpret_cast<__half2*>(out + offset) =
-              *reinterpret_cast<const __half2*>(scratch + src);
-        } else {
-          out[offset] = scratch[src];
-          if (r + 1 < m_i)
-            out[offset + 1] = scratch[src + 1];
-        }
+        *reinterpret_cast<__half2*>(out + offset) =
+            *reinterpret_cast<const __half2*>(scratch + src);
       }
     }
   }

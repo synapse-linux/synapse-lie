@@ -1446,6 +1446,110 @@ Model plan `3b471942e8ef22d894a4d81ab35a8bbd02cb286b98b7da007c668fe130aaa2af`,
 strong `d47219463f7a7d31e9addebae83d3ff8440eb01ef9bc6e4ad14a4cd094f700fa`,
 release `fa4e4ef4fd89304d8f9a9b02a2f32bcd1b47d7db06cde6e85b0305a70803d845`.
 
+### Fixed M/K and packed fragment exchange for paired Q4_K gate/up
+
+The integrated original Q4 trace attributes 253.284 ms to the
+96 paired gate/up launches. The selected runtime checks already
+know M640/K2560, with every feature tile complete. One device
+variant compiles those dimensions as constants and keeps the
+ragged token bounds and K16 WMMA order. A separate variant changes
+the half-wave exchange to use the four packed code dwords once
+per nibble group and decodes both halves with the original F16
+rounding. The latter trades duplicated reconstruction for fewer
+lane exchanges without changing the global weight layout.
+
+| Synthetic tile | Native (ms) | Fixed M/K (ms) | Packed exchange (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.06567 | 2.04457 | 2.19660 |
+| BN128 | 3.66369 | 3.62679 | 3.79117 |
+
+All 15,864,320 live F16 words and 1,280 guard words match at 177
+expert tiles per width, including permuted input/output rows, empty
+experts and padded tails. Six ABCCBA blocks follow warmup. Fixed
+M/K reduces the medians by 1.021% and 1.007%, with 12/12 and 11/12
+favorable adjacent pairs. The packed exchange takes 6.338% and
+3.480% longer, with all pairs slower at each width.
+
+The fixed dimensions reduce the static instruction counts from
+1,775 to 1,481 at BN64 and from 2,957 to 2,417 at BN128, with VGPR
+117/163 changing to 120/170. The exchange variant cuts half-wave
+permutations from 68 to 20 per static kernel body at both widths.
+All variants have the same WMMA, barrier and LDS counts, with zero
+scratch and zero spills. The CPU replay matches, all 17 hashes
+verify and both external release scans pass.
+Plan `52fc027568f3127150cbfa9a3460ac8a7ff907d41875a830e35f00f872ba9c5d`,
+strong `d49ecf85164138f68a3a1dac0ef4a22035a648474e028152e66b538544d0554d`,
+release `ec7c67ff9355224669628694530223cc408a5141190c32d076f270c8b8dee1be`.
+
+The original Q4 benchmark keeps the selected MXFP4, GDN and
+HC paths in both arms. In two excluded warmups and eight unprofiled
+C1 PP2048/TG128 requests in ABBA/BAAB order, the fixed gate/up
+raises prefill from 1555.533 to 1567.969 tok/s (+0.799%). Both
+orders improve (+1.303% and +0.302%) with three of four favorable
+pairs. AR measures 25.996 and 25.985 tok/s with opposing order signs
+and unchanged dispatch. All ten 128-token streams match.
+
+The separate TG1 traces replace only the 48 gate/up launches at
+each reach width. The remaining prefill signatures match with
+multiplicity. Native/fixed BN64 sums are 91.953/91.688 ms and
+BN128 sums are 157.312/152.990 ms. The two model bodies match their
+fixture iterations byte for byte. Both reviewers agree, all 89
+hashes verify and both external scans pass.
+Plan `b688a129ede023ceb2d18a814c85bdc4e8970dddb82e93fab8c01062d27eadf6`,
+strong `d858754f5636402321bc1d87d133ca7efd538d74976c91a11aa52aab1eb1ca7d`,
+release `9e3cd6040dfcdffc96de05846c75a3b0a7b340a8fb73c17251632f3c9b147bab`.
+
+The normal bench and server relink their existing shared archive
+with the fixed-shape paired kernel. Its two device bodies match the
+measured specialization exactly. The existing gfx1151 Q4_K/M640/K2560
+selector and the token-tail guards admit this kernel. The prior
+opt-in profile still selects the wide route. The initial host
+rebuild found the MXFP4 row-scale template argument absent from the
+test recorder. The corrected recorder tracks that selector and all
+five focused host tests pass with ASan and UBSan.
+
+The integrated bench measures 1569.132 PP and 26.027 AR tok/s in
+one unprofiled request after one excluded warmup. Both 128-token
+streams match the four tested candidate streams. The separate
+trace observes 96 paired gate/up and 96 direct MXFP4 down launches.
+The independent review and replay match, all 33 hashes verify
+and both external scans pass. This absolute check leaves about
+100 ms per PP2048 chunk to reach 1700 tok/s.
+Binary `0ce91c4b7a72491965e017c187091d3912c0a56cea3bdddb3eb580ab2fd34bb3`.
+Plan `0131a9a2993556d13ed168b65b1f7b5a6188ae16602fab88822b86f8bf5138af`,
+strong `a201d5bf2d45da3633479a5b59db146ec14302c5a6b6e524f0123e5be8c31bef`,
+release `ac6ee7b60325c1ab7e6bf9f4d378d7b8ca8763a05f80db8767f8fc61ef9618f5`.
+
+### Packed SSM input emitted by the shared HC mixer
+
+The native normalized-view mixer publishes one row-major F16 input
+for Grid4 and subsequent projections. The candidate emits a second
+F16 view in 128-token by K64 panels during the mixer store. Grid4
+reads that view with the existing packed consumer. The F32 output
+and row-major F16 input still serve their existing callers. This
+adds a logical 10 MiB store without a separate packing launch.
+Physical traffic was not measured.
+
+The native mixer and Grid4 fixture bodies match the production
+instructions and compiled resources. At PP2048, all 5,242,880
+F32 mixer outputs and both F16 views match. The test also checks
+33,554,432 QKV words (16,515,072 written), 20,971,520 convolved values
+and output guards. Each arm has sixteen samples after warmup.
+
+| Synthetic HC and SSM chain | Native (ms) | Producer-packed (ms) |
+| --- | ---: | ---: |
+| Mixer | 0.76094 | 0.80954 |
+| Projection and boundary convolution | 5.21561 | 5.13751 |
+| Total | 5.97725 | 5.94673 |
+
+The median total drops by 0.511%, with order means of -1.311% and
++0.477%. The mixer cost consumes most of the projection gain.
+The current shared route remains selected. The CPU review matches,
+all 17 hashes verify and both external scans pass.
+Plan `2ac3284d7ca0095dd8f6f7ec9e94636aafe4fba2eccedc7cdd8f7e279b2c8c63`,
+strong `579bee7681960951e474476134daea9c6832830058b29facc57a02df99f60ac8`,
+release `f2ea200648ff4764ef0bf571f770942eb3344eb384f7255dd9728bc8205590fa`.
+
 ### Shared GDN prefill row ownership
 
 The selected fused GDN takes 106.211 ms over 36 original Q4 calls.

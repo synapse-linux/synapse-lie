@@ -3982,6 +3982,10 @@ Q2 and 1559.091 tok/s for original Q4 with that profile. Separate GPU
 traces verify identical launch signatures for WMMA attention, SSM
 Grid4 and fused GDN across the two models.
 [Integrated dispatch and timings](docs/PROGRESS.md#shared-dispatch-on-the-integrated-q2-and-q4-build).
+The paired Q4_K route now specializes the admitted M640/K2560 geometry.
+With the same integrated profile, the matched original-Q4 comparison
+improved PP2048 from 1555.533 to 1567.969 tok/s with identical output IDs.
+[Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
