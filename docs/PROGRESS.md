@@ -3731,6 +3731,127 @@ Plan `9b00d0decfe71d9d6c3f99132fc73817e4b80400bca5459248e46bfedcd80073`,
 strong `77a285d254ab1c4847769316d347bd805fc61aa2f888523b8899560a4768602c`,
 release `9ff2e71f5ba7e7cb41d22c39f6ef99f64d58fd86924196aed294c38068a1247f`.
 
+### Exact F16 operands in K64 planes for shared SSM Grid4
+
+The selected Q8_0 Grid4 stage spends 178.942 ms across 36 calls in
+the original Q4 PP2048 short-tail diagnostic trace. It reconstructs
+F16 operands before the ordered F32 WMMA loop. The synthetic comparison
+precomputes those same half bits in two layouts. One stores a row-major
+matrix. The other stores four 16-byte vectors in separate planes,
+contiguous across the 512 source-block owners of each K64 stage.
+The original Q8 tensor remains available. Neither layout reduces
+precision or changes the activation path, K16 accumulation, LDS colours,
+or convolution boundary arithmetic.
+
+Each layout uses 83,886,080 bytes per layer. The fixture maps every
+source block to one distinct slot per vector and checks all 41,943,040
+half words in both layouts against an independent host reference.
+The three GPU paths match all 33,554,432 raw F32 words including
+unwritten cells, all 20,971,520 convolved words, and the guard tails.
+All 64 FP64 projection witnesses pass. The largest error uses 0.238%
+of its bound.
+
+| Synthetic PP2048 projection plus convolution boundary | Median (ms) | VGPR |
+| --- | ---: | ---: |
+| Native Q8_0 Grid4 | 5.41299 | 211 |
+| Exact F16, row-major | 5.42779 | 233 |
+| Exact F16, K64 vector planes | 5.18205 | 227 |
+
+The K64 layout takes 4.266% less time than native and wins 24 of 24
+adjacent groups. Row-major takes 0.273% longer. The native projection
+and boundary bodies match the retained provider. All paths retain 64
+static WMMA instructions, two block barriers, 49,152 LDS bytes and
+zero spills or private memory after naming the plane fetch registers.
+The first plane build used 144 bytes of private storage and stayed
+local. The fixture's single preparation launch writes both copies and
+takes 5.983 ms outside the inference interval. A full 36-layer
+plane mirror requires 3,019,898,880 extra logical allocation bytes.
+At 36 calls, the synthetic median difference is about 8.31 ms.
+The original-model comparison is needed to test the effect of that
+mirror and layout on whole-request prefill.
+
+The frozen review and independent replay match, all 17 hashes verify
+and both external scans pass.
+Plan `70686f2d729f1afb40906c262f5c9b141ec3d89a9ad6cf1a99dec193a71c979c`,
+strong `c1c4eb1d211e840d571729b51cf3c2f5fc95da924e3f12041e8968065968e7ae`,
+release `456292ee95f7c4bb1806252b293799c46195f5e93c0880658c2bbdd4fa98244d`.
+
+The original-Q4 comparison uses the current selected wide provider
+with a private, opt-in K64 mirror prepared at model upload. Both
+bench and server link and pass GPU-masked build-info. Their archive
+preserves the existing numerical and routed device objects. The
+candidate projection and convolution boundary are byte-identical
+to the qualified fixture. The upload kernel writes only the model's
+one selected F16 layout. The native Q8 remains available to decode.
+
+| Original Q4, C1 PP2048/TG128 AR | Native Q8 | F16 K64 planes |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1532.213 | 1589.599 |
+| Decode aggregate (tok/s) | 25.97549 | 25.51602 |
+| Grid4 projection GPU sum (ms) | 178.841 | 173.474 |
+| Projection and boundary GPU sum (ms) | 184.355 | 178.467 |
+| All prefill GPU kernels (ms) | 1343.617 | 1356.269 |
+
+One control takes 1360.056 tok/s, while the other three controls
+range from 1583.855 to 1610.001. The candidate improves only the
+adjacent comparison against the slow control. The two order effects
+are -1.061% and +8.545%. The aggregate retains all four samples in
+each arm. All four decode pairs are slower, for a pooled -1.769%
+with unchanged decode signatures. Separate traces preserve all
+1,347 other prefill signatures, including the 36 boundary launches.
+The candidate executes 36 upload-only packs totaling 25.210 ms, and
+reserves 3,019,898,880 additional logical device bytes for their
+results. The matched operator improvement of 5.888 ms for
+projection and boundary does not qualify the new layout for
+normal model dispatch.
+
+Eight measured requests, two excluded warmups and two traces
+pass. All ten measured and warmup 128-ID streams match the saved
+reference. The independent review and replay match, all 89 hashes
+verify and both external scans pass.
+Plan `465503f81edd402ebe1b4fd062b00d2e1dd20185a9a477a5ce7370d0671080e8`,
+strong `7932e18e9b4ef54ab6058837dd5072f947b9912c0a12fea5452864e98511b6d5`,
+release `052c377ee1a0969d2add04485a63391b210a8213a913792cb7263ad2935ba803`.
+
+### Reading the exact F16 Grid4 weights directly into registers
+
+A second fixture gives each wave direct reads of the same K64 F16
+vectors. It removes the cooperative A publication and corresponding
+LDS fragment reads. B still uses the existing lookahead and LDS
+publication. The K16 WMMA order and the complete F32 output and
+convolution remain unchanged. A host address check verifies all
+5,242,880 weight vectors, with the same coordinates as the staged
+consumer.
+
+The first direct prototype uses 256 VGPR, reports 51 VGPR spills
+and reserves 64 private bytes. Compile-time scheduling anchors
+around the fragment lifetime eliminate the spills. The tested
+direct body uses 223 VGPR and 36,864 LDS bytes versus 227 VGPR and
+49,152 LDS bytes for the staged F16 plane kernel. Both have the
+same 64 static WMMA instructions and two block barriers. The
+native, boundary and staged-plane bodies match the prior fixture.
+
+| Synthetic PP2048 projection plus boundary | Median (ms) |
+| --- | ---: |
+| Native Q8_0 Grid4 | 5.52548 |
+| Exact F16, row-major | 5.49042 |
+| Exact F16, staged K64 planes | 5.24497 |
+| Exact F16, direct register reads | 5.26383 |
+
+All 24 direct-versus-native pairs improve. Direct reads add 0.360%
+to the staged-plane median and win 9 of 24 paired groups. All
+prepared operand, raw, convolved, guard and 64 FP64 witness checks
+pass. A separate original-Q4 run for direct reads was unnecessary
+because the staged planes already reproduced local gains without
+a positive whole-model comparison, and direct delivery does not
+improve the staged control.
+
+Review and replay match, all 17 hashes verify and both external
+scans pass.
+Plan `6543a5c554e3d2df3e754870547c9fa5de5724bad7cdeaef6f7f9d45c7934e21`,
+strong `1fbbd3f240c9d44ea111487e069b918b16f0a83bda3af1345f0c140b3256018d`,
+release `347f1b0514c8c1a962f582dbdf1d4318317f6193a7807603d087ca67b3b66ab8`.
+
 ### Grid4 LDS-only operand barriers
 
 The native projection invalidates the vector L0 cache at both K64
