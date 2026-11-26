@@ -260,6 +260,77 @@ Model plan `1b9c5eef98c6f355b8fc154c79b34f34a8744bdcd9958f550751f88e94153ef7`,
 release `59b709b1dbec34ed6e63b7909878c0da3ddacdf11c81aba940b1643185d1e46c`.
 Both independent local replays and two-scan external release checks passed.
 
+The R628 protocol was then replayed in full through 8K on .157:
+same retained R627 executable, exact original physical-ID file,
+YaRN2, context capacity 262273, C1 AR, chunk2048/TG128, restore auto
+with snapshots and prefix/live/SSD caches off. The retained timing
+configuration was used with the optional code-image dump disabled.
+The current shared binary separately ran Q2 and Q4, with the wide
+mixed expert route active for Q4. A warmup per arm was excluded and
+six measured walks used ABCCBA order.
+
+| Physical context | R627 original Q2 PP | Current original Q2 PP | Current original Q4 PP |
+| ---: | ---: | ---: | ---: |
+| 2048 | 1496.534 | 1504.561 | 1446.471 |
+| 4096 | 1007.041 | 1045.302 | 1042.229 |
+| 6144 | 1010.634 | 1021.441 | 1023.053 |
+| 8192 | 1006.530 | 1013.367 | 1016.840 |
+
+Values are unprofiled tok/s per 2,048 new physical IDs. At the first
+frontier AR decode was 27.060, 27.406 and 25.941 tok/s respectively.
+The current Q2 matches the first 128 output IDs of R627. Each arm
+has deterministic IDs across its three requests at every frontier.
+The retained R627 itself now measures 1,496.534 tok/s under the
+historical geometry, versus 1,707.512 in the saved R628 run. The
+1707 result was not recovered by changing the geometry alone.
+The Q4 current build needs about 211 ms less PP2048 time to reach
+1700 tok/s in this protocol. The environment cause of the lost historical
+throughput remains open.
+
+The original review and a separate GPU-masked CPU replay on the
+same host match. All 71 artifact hashes passed. The input and historical
+binary remained in place on .157. Two external scans confirmed closure.
+Plan `df7c7f1f82e5574a6f38e8f038105de94cc68c3dd1e4995cc3511363be360e17`,
+strong `8576ddd908e2e6eee670e66d2c512d72fd8316f64bb2cdb4071416ec0b61fd0f`,
+release `8bb234198bc4ea68b2b728b585a044b9aebea0647dcec3c92be9a3697f07d7dc`.
+
+The Gufo #890 gate/up port pairs each gate row with its matching up
+row in the same wave, fetches an original Q4_K superblock ahead and
+evaluates the same SwiGLU in registers. The gfx1151 opt-in
+`LIE_QWEN_Q4_WIDE_PAIR=1` applies to the existing 640x2560 paired
+Q4_K dispatch at BN64 and BN128. The C17 tiling and indices are shared
+with the previous gate/up path. The MXFP4 down projection and the
+expert output format are unchanged.
+[Exact upstream commit](https://github.com/gufo-org/gufo/commit/9fbe75107e9e1b6a662d4f3eae3d7510b247c3c5).
+
+The retained production HIP object passed a two-width device comparison:
+302,080 F16 output words were bit-identical, including ragged routes
+and an empty expert. It preserved all 1,280 guard words. Five focused
+host CTests passed with ASan and UBSan. Static LDS drops from 13,440
+to 8,448 bytes at BN64 and from 21,632 to 16,896 at BN128. There is
+zero scratch and compiler-reported VGPR spills in both arms.
+
+On the original Q4, the unprofiled PP2048/TG128 C1 AR comparison used
+mixed tiles and cache off in both arms. The gate/up opt-in was the
+only difference within the same executable. Prefill improved from
+1458.878 to 1467.944 tok/s (+0.621%, orders +0.893% and +0.350%).
+Decode measured 25.948 and 25.993 tok/s. All four requests produced
+the same 128 IDs as the wide control. The profile confirms 48 launches
+at each tile width and 246.934 ms total in the candidate gate/up kernels.
+The 1700 target remains roughly 190 ms per chunk away.
+
+The historical reproduction, numerical fixture and model scope are
+fully released. Independent replay and two external scans passed for
+each. Fixture plan
+`0f1c828697f09d143a58e9d015650f8a0913b61cc334d6c09e0ff38680c64be6`,
+23 hashes, strong
+`0b048666f0cd7f64e4010c98de340748a2f9b81da901a114bfe8bdb9b0170c37`,
+release `bf47035fbba8d102b4d3ef7e6a8ed787b0aa15d2c6d03c24f4175d4659713432`.
+Model plan `f7ffe57b4f699e77d3555209a59ac52a80123356160532ca076e068194a1ea27`,
+51 hashes, strong
+`6c587c4ae500802fc9112bda594d72b608cac45ae660d05e797c1448bc8fa9c1`,
+release `5a0525adfb4785161d813b106dca70e166f1d87f1181ece076b12934018d2253`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix

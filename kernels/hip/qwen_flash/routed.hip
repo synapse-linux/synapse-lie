@@ -4,7 +4,9 @@
 #include "lie/hip_qwen_routed.h"
 #include "routed.hpp"
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
-#include "routed_wide_down.hpp"
+#include "routed_wide_pair.hpp"
+#include <cstdlib>
+#include <cstring>
 #endif
 namespace {
 using namespace lie::qwen_hip::routed;
@@ -160,6 +162,20 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
         if constexpr (BN == 64 || BN == 128) {
             switch (r.storage_type) {
             case LIE_GGUF_Q4_K:
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+                if (r.m == 640 && r.k == 2560) {
+                    static const bool wide_pair = [] {
+                        const char* flag = std::getenv("LIE_QWEN_Q4_WIDE_PAIR");
+                        return flag && std::strcmp(flag, "1") == 0;
+                    }();
+                    if (wide_pair) {
+                        hipLaunchKernelGGL((RoutedPairF16Kernel<BN>), grid, threads, 0,
+                            stream, b.weights, b.up, x, b.tiles, b.bounds, b.rows_in,
+                            b.rows_out, out_half, r.m, r.k);
+                        return true;
+                    }
+                }
+#endif
                 launch_half<WeightType::kQ4_K, BN, true>(r, b, grid, stream);
                 return true;
             case LIE_GGUF_Q5_K:

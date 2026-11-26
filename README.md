@@ -3945,6 +3945,10 @@ at PP2048. The original Q4 measured 1462.731 prefill and 25.990 AR
 decode tok/s at C1. The mixed tiles reproduce the wide output IDs in
 that comparison. The wide route still needs quality qualification
 against the reference.
+With those options, `LIE_QWEN_Q4_WIDE_PAIR=1` selects the
+Gufo-derived paired Q4_K gate/up kernel on gfx1151 for the same original
+expert shape. It measured 1467.944 tok/s at PP2048 (+0.62% versus its
+matched control), with identical generated IDs for the four requests.
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
