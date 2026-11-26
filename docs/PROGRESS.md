@@ -3960,6 +3960,57 @@ Plan `44d5844a1e06486a11b087b12857e993230860e0c5e40b3bb13c1b47735255a9`,
 strong `b367b6e620766b7d9761fb265f926e5aeaf9f23b8e1f8aeca2e7e5a1ce7e5fbd`,
 release `6f1e1a380bfb86493ce159374d0d8b39a0369ce117c5e7b4746bcecfaa820a4d`.
 
+### Shared SSM Grid4 K-loop and output-region specialization
+
+The released original-Q4 trace from the composed short-tail baseline
+contains 36 Grid4 input projections and 36 immediately following
+convolution boundaries. Rehashing both kernel CSVs against the strong
+receipt gives 177.428 ms of Grid4 GPU time plus 5.434 ms for the boundary
+in the control. The same Grid4 shader takes 180.997 ms in the other
+trace, which changes only dense attention. Both traces contain 1,383
+prefill dispatches. The 3.569 ms difference is a measurement of
+variation on an unchanged operator in these two captures.
+
+Two compile-only experiments request outer K64 unroll factors of two
+and four. They retain the same original Q8 blocks, F16 operands,
+ordered FP32 accumulation and convolution. The native body matches
+production. The compiler emits 128 and 256 static WMMA instructions
+versus 64 in the control, but uses 256 VGPRs and reports 349 and 1,004
+VGPR spills, with 1,096 and 3,684 private bytes. No code with these
+spill costs is submitted to the GPU.
+
+Two GPU experiments specialize the epilogue by source feature region.
+640 of the 1,024 CTAs cover the 10,240 convolved features. The other
+384 cover 6,144 raw outputs. An exhaustive host check proves that the
+partition covers the original Grid4 indices exactly. The first arm
+launches the regions separately before the original boundary. The
+second uses one workgroup-uniform branch after the original K loop
+and preserves the full grid and launch count. Every body retains 211
+VGPRs, 49,152 LDS bytes, 64 static WMMA instructions and zero spill.
+Both native projection and boundary machine bodies match production.
+
+| Synthetic PP2048 projection and boundary | Control (ms) | Candidate (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Separate convolved and raw launches | 5.327405 | 5.516920 | +3.557% | 0/32 |
+| Single launch, workgroup-uniform epilogue | 5.262270 | 5.383230 | +2.299% | 1/32 |
+
+The two split shaders have 94 and 18 static scalar branch instructions,
+versus 138 in native. The single-launch candidate has 105, and its
+device body grows from 19,936 to 21,736 bytes. The single-launch
+regression shows that retaining the launch count alone does not recover
+the loss. The fixtures compare all 33,554,432 raw words (including
+16,515,072 written words), 20,971,520 convolved words, 64 independent
+FP64 witnesses and output guards. Both pass exact parity, independent
+review and replay, with 17 artifact hashes and two empty external
+retirement and KFD scans per window. Keep the original model dispatch.
+
+Split launches plan `9ea62b047a12a869d8b9c5716cf628026ddae77cade2d819c4cbeba14dbe86e7`,
+strong `770654eba82922f9a773c12a1cd756afdc858d9d97c74e0afe0147eb6b7d6ddb`,
+release `2102ac7da473a729598298d18f1f26405086f2fe913ce5ec0da6d9ebce521e84`.
+Uniform epilogue plan `290dc0b10e9e5a9d9f8d6074723cb42a8af167b476a9d1167ea945015eb74f68`,
+strong `448cbe6c2a99b6d63c23544072eaaf2081b0c96b4ab3a0966d2f19dd335d75b3`,
+release `9a43a7663d082e1d90699dfe25f2c04ed8b278ac39eaebcfb2c8bfa5b93373a4`.
+
 ### Lossless stage-ordered weights for shared SSM Grid4
 
 The native Q8_0 load traverses the original row-major tensor. During
