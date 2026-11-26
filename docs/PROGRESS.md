@@ -3592,6 +3592,64 @@ Model plan `834a385bcc79af4b2baf36de54465ceab28a6e8b8c31114d8a9360012b1f85d1`,
 strong `8a2fe0456199d82f650f44c4c7f3ab3c05e19d87b64065e9ce27a462838fb2c9`,
 release `efb967c772ca7e6c8f3d61ff89fb40303dae1033f69c8c3f8977e036d595d8dc`.
 
+### Q4_K gate/up with at most 16 live tokens
+
+The verified original-Q4 composed trace contains 7,064 descriptors
+with one live 16-token group, out of 16,917 descriptors across 48
+routed layers. They account for 34,098 of 983,040 live assignments.
+The selected 32-token variant already skips the second WMMA token
+group. It still stages the activation surface for the full tile.
+The first synthetic comparison uses the original distribution of
+layer 20, including 143 of these descriptors. Its control calls the
+unchanged Q4 model device object. Both variants keep the native 64-row
+descriptor stride, K16 arithmetic and SwiGLU rounding. The cooperative
+version publishes only the 16-token activation surface to LDS. The
+direct version loads the immutable activation fragment inside each
+wave and removes the internal CTA activation barriers on that branch.
+Both retain separate native branches for the larger token counts.
+
+| Synthetic gate/up, down and ordered fold | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Selected mixed short-tail kernel | 9.378025 | | |
+| Cooperative 16-token activation stage | 9.385825 | +0.083% | 15/24 |
+| Wave-local 16-token activation loads | 9.602580 | +2.394% | 1/24 |
+
+The mixed candidate bodies have 171 VGPRs versus 172 in the control.
+All reserve 16,896 LDS bytes per CTA for the largest branch, with
+zero scratch and spills. Direct delivery adds redundant logical reads
+across waves. This timing does not measure physical DRAM traffic.
+
+The second comparison separates only the 143 tiny descriptors and
+retains the exact native gate/up for the other 218. The isolated CTAs
+cover 32 or 16 output features with 128 or 64 threads, respectively.
+An exhaustive host check covers all 640 feature destinations, the
+128 activation pieces and the half2 store map. Both isolated bodies
+use 2,176 LDS bytes with zero scratch and spills. They use 88 and
+96 VGPRs, respectively. Timing charges the extra gate/up launch.
+The host fixture prepares the two descriptor lists before timing.
+
+| Synthetic full chain with tiny descriptors split off | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Selected mixed short-tail kernel | 9.372125 | | |
+| 128-thread tiny CTAs | 9.683160 | +3.319% | 0/24 |
+| 64-thread tiny CTAs | 9.644340 | +2.905% | 0/24 |
+
+Both fixtures match 13,107,200 F16 gate/up words, 52,428,800 F32
+down words, 5,242,880 folded F32 words, 2,304 guards and 40 FP64
+witnesses. Review and replay pass, with 17 verified artifacts and two
+empty external scans per window. The two local compiler failures
+from the missing retained include and duplicate HIP entry are saved.
+The native control is linked directly from the saved bridge because
+recompiling that body in the new fixture produced different device
+instructions. Neither screened change enters model dispatch.
+
+Activation stage plan `8be8d884c1919acaba84f5a609fcfb2f0aa0fcf97c61458fe8cbde2fc8ce1d03`,
+strong `0992618384f1e703a2ba667b762471e3d76489163abc79775e9fe8ff368bf79e`,
+release `c973366d73ae7101d5071248bc22e13c446240e2b473ff6045209058a0b1d82c`.
+CTA plan `c3a1b75fe2a4b465633dcbee2b9d397129805d42a6e632f57b911977b9e5595c`,
+strong `ac4c46788c5970d5c79ed52936ddc72ff254b7c53f242709c17a57596ab53ff7`,
+release `3c5680a11dc07d7fc3cde5c28788f6ec7d0430337033775569a584725f09b42d`.
+
 ### Short gate/up with the composed Q4 prefill operators
 
 The original C1 PP2048/TG128 AR walk uses the same executable in both
