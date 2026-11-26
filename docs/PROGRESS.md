@@ -1,3 +1,50 @@
+## November 26 — DeepSeek V4.1 query B BF16 before RoPE
+
+An original-weight PP256 diagnostic compared 161 stage boundaries
+with pinned DS4 `--quality` for physical rows 0 and 255. Embedding
+and layer-zero attention normalization matched bit for bit.
+The first sampled mismatch was the layer-zero attention residual.
+DS4 rounds the query B projection to BF16 before RoPE. The shared
+LIE binding now applies the same rounding in prefill and decode
+after the F32 accumulation.
+
+| Layer-zero attention residual | Before | After |
+| --- | ---: | ---: |
+| Row 0, differing values out of 20,480 | 1,113 | 32 |
+| Row 0, RMSE | 0.00016732 | 0.00000522 |
+| Row 255, differing values out of 20,480 | 2,116 | 76 |
+| Row 255, RMSE | 0.00021809 | 0.00003734 |
+
+Both runs chose token 16 at the PP256 frontier. Later layers still
+differ. At the layer-39 FFN residual the RMSE changed from 3.414 to
+2.932 on row 0 and from 0.460 to 0.557 on row 255. The sampled
+result verifies the rounding correction and leaves wider numerical
+qualification open.
+
+One uninstrumented PP2048/TG128 run used the same physical prompt
+IDs, no prefix cache, and 4096 SSD expert slots. Compared with
+the previous paired-Q8 run, prefill was 10.631 vs 10.628 tok/s
+and AR decode was 5.049 vs 3.688 tok/s. The fourth generated ID
+was the first to change. Whole-job expert loads increased from
+6,003 to 9,520 and expert reads from 59.77 to 94.79 GB. The
+counters cover both phases. The free-generation measurement
+includes the changed token and expert workload, so it does not
+isolate the cost of rounding in decode.
+
+All 22 focused ASan/UBSan host tests passed with leak detection
+disabled. Both GPU diagnostic windows completed and their local
+reviews matched the remote reviews. All 33 baseline artifacts
+and all 30 corrected artifacts were hash-verified. External
+retirement and KFD scans passed after each release and the
+USB4 model and mount identity matched.
+
+Baseline plan `dab4524cafec5d2609c8e93cc63a9d898e86e1c7cd3cbe005cef50cc26f9a6db`,
+strong closure `467f438e42d88df227b747df6dbeb8e99a7ce7fb5de6581be2f59da642868787`,
+release `fa7c0c1c2818db656f1d94ac41320143f3079ec16b809c522e93b95bfebcaa61`.
+Corrected plan `d9cbcd2327e0d2ed2f556b018093bcaaf3f1184f1d4132c2e4c30926816d2e50`,
+strong closure `9afd1674c68c48f4766ae6e202fa9488f906f69a47eae6be42886a35831118c9`,
+release `8b050b53e05fa5638e95149da04761321049061c3b316996b2791a0872c40764`.
+
 ## November 26 — DeepSeek V4.1 same-history logit comparison
 
 The native diagnostic captured all 129,280 F32 logits from the

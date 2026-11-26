@@ -26,7 +26,7 @@ bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
         assert(r->round_bf16);
         seen_grouped = true;
     } else if (r->outputs == 32768u) {
-        assert(!seen_attention && !r->round_bf16 && r->inputs == 1280u);
+        assert(!seen_attention && r->round_bf16 && r->inputs == 1280u);
     }
     return ++dispatches != fail_at;
 }

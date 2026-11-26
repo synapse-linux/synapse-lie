@@ -143,6 +143,8 @@ substage or cross-stage alias. The device code compiled for gfx1151.
 The full-width attention entry point now binds the resident GGUF
 tensors for input RMS, the Q8 query A/B and raw KV projections, F16
 compression and index projections, and both Q8 output projections.
+Query B accumulates in F32 and rounds to BF16 before RoPE in both
+prefill and decode.
 The first output projection keeps eight independent groups and rounds
 each low-rank slice at the BF16 input boundary of the second projection.
 The shared HIP projection and RMS primitives also serve compressed
@@ -386,8 +388,12 @@ November 26 PP2048/TG128 benchmark used this model on the same USB4
 mount and matched the pinned DS4 ROCm build on all 2,048 physical prompt
 IDs. LIE measured 8.83 tok/s prefill and 4.99 tok/s decode. DS4 measured
 27.98 and 6.18 tok/s. Both selected first token 16 and the generated
-text diverged at byte offset 21. A stage-level numerical comparison
-remains open.
+text diverged at byte offset 21. A subsequent 256-token comparison
+against DS4 `--quality` found the first difference at the sampled
+layer-zero attention residual, after bit-identical embedding and
+attention normalization. The stage comparison tracks the remaining
+numerical differences after restoring the query B rounding boundary.
+[Stage comparison](../PROGRESS.md#november-26--deepseek-v41-query-b-bf16-before-rope).
 [Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
 [PP2048/TG128 comparison](../PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
 The first provider supports one text sequence. Speculative generation,

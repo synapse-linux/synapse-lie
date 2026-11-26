@@ -3939,6 +3939,8 @@ through Chat Completions and Responses. The PP2048/TG128 comparison
 with the pinned DS4 build recorded phase throughput and an output-text
 divergence after the first token.
 [DeepSeek V4.1 USB4 comparison](docs/PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
+The stage comparison verified the BF16 query boundary on the original model.
+[DeepSeek V4.1 layer comparison](docs/PROGRESS.md#november-26--deepseek-v41-query-b-bf16-before-rope).
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.

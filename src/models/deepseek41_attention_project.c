@@ -132,12 +132,13 @@ bool lie_deepseek41_attention_project_bind_live(const lie_deepseek41_gguf_catalo
 #define NORM(out_op, id, input, output) \
     normalize((out_op), r->rows, view.tensor[id], weights[id], (input), (output))
     lie_deepseek41_attention_operator *ops = p.before;
+    /* Q-B stores a BF16-rounded value for the subsequent RoPE stage. */
     if (!NORM(ops++, LIE_DEEPSEEK41_ATTN_NORM, b->hidden, b->normalized) ||
         !MAT(ops++, LIE_DEEPSEEK41_ATTN_QUERY_A, 1, b->normalized, b->query_rank, true) ||
         !MAT(ops++, LIE_DEEPSEEK41_ATTN_KV, 1, b->normalized, p.layer.raw.projected, true) ||
         !NORM(ops++, LIE_DEEPSEEK41_ATTN_QUERY_NORM, b->query_rank, b->query_rank) ||
         !NORM(ops++, LIE_DEEPSEEK41_ATTN_KV_NORM, p.layer.raw.projected, p.layer.raw.projected) ||
-        !MAT(ops++, LIE_DEEPSEEK41_ATTN_QUERY_B, 1, b->query_rank, p.layer.query, false))
+        !MAT(ops++, LIE_DEEPSEEK41_ATTN_QUERY_B, 1, b->query_rank, p.layer.query, true))
         return false;
     if (layer.publish.rows &&
         (!MAT(ops++, LIE_DEEPSEEK41_ATTN_COMPRESSOR_KV, 1, b->normalized, p.layer.publish.projected_kv, false) ||
