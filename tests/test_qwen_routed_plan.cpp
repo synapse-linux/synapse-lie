@@ -10,6 +10,7 @@
 // bodies are excluded. This executes no GPU operation and compares arguments.
 #define LIE_QWEN_ROUTED_HPP
 #define LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
+#define LIE_HIP_QWEN_ROUTED_WIDE_PAIR_HPP
 #define LIE_QWEN_Q4_WIDE_DOWN_GFX1151 1
 namespace lie::qwen_hip::routed {
 using namespace lie::routed_reference;

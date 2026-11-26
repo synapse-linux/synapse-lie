@@ -3954,6 +3954,9 @@ Gufo-derived GDN prefill fusion for convolved 16-key-head/48-value-head
 F16 output. Its original Q4 PP2048 check measured 1498.540 tok/s
 (+1.73% versus its matched control), with identical generated IDs.
 [Gufo GDN prefill fusion results](docs/PROGRESS.md#november-26--gufo-gdn-prefill-fusion-on-original-q4).
+The same HIP executable reaches the shared Q2/Q4 attention, GDN and
+dense kernels. The original Q4 has Q4_K gate/up and MXFP4 down
+projections and a separate F32 MoE reduction.
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

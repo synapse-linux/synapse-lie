@@ -521,6 +521,47 @@ Plan `e459def678d8764fd615d96d1b0e7c1019a47478a8f0d9cb7c6d3930e54b6495`,
 strong `7990c59e48a6bc50953cc2e63c8982185242f96e30304d8e7bd779211031e925`,
 release `03f937b809d1566d3ff721e2eea5dcefd9b53e13a8ae9e0aa6ee8817ebd3ea2b`.
 
+## November 26 — Q4 routed tails of up to 32 tokens
+
+The experimental Q4 planner used the shared expert count map to
+assign a BN32 kernel to a final 64-row tile with at most 32 live rows.
+It preserved each row assignment, the BN128 groups and the longer
+BN64 tails. The original Q4_K gate/up and MXFP4 down kernels keep their
+weight decoders and arithmetic. On wave32, the short pair uses 4,224
+bytes of static LDS and 94 VGPRs compared with 8,448 bytes and 117
+VGPRs for BN64. MXFP4 down keeps 17,408 bytes of LDS and falls from
+137 to 113 VGPRs. Both short kernels have zero private bytes and spills.
+
+The synthetic fixture compared 755,200 live F16/F32 words and 3,200
+guards with exact agreement. Four ASan/UBSan host checks passed. The
+host launch recorder now supplies a fake Gufo paired kernel tag so that
+it can compile the existing dispatcher without pulling in numerical
+HIP bodies. The initial test errors and the experiment patch are
+retained with the local build evidence.
+
+The native original-Q4 C1 PP2048/TG128 ABBA used cache off and the
+same saved executable and prompt in all requests. Fused GDN and the
+Gufo paired expert path were enabled in both arms. Prefill changed
+from 1485.778 to 1487.087 tok/s (+0.088%, ordered comparisons
++0.314% and -0.137%). AR measured 25.989 and 25.992 tok/s. The four
+128-token output streams matched. In the TG1 profiles, BN32 replaced
+8,516 of 9,870 tail groups in both projections while 7,047 BN128
+groups remained. Summed gate/up time changed from 252.949 to 255.137
+ms. Summed MXFP4 down time changed from 190.978 to 186.194 ms. The
+transition adds one launch per projection for each of 48 layers.
+This single ABBA leaves a throughput improvement unconfirmed.
+The dispatch stays on BN64/128 and the 1,700 tok/s target remains open.
+
+Independent replays matched the frozen reviewers. The fixture and
+model scopes verified 23 and 59 hashes, respectively, and passed
+external release with two empty owned-group and KFD scans.
+Fixture plan `ba18350525ab93d5007289ee9a7e8f800a0be7dfc6b41eaf2470375fed92fa49`,
+strong `54b25903573ded49eca3fdd4b19df91cbfc92c565ebfffe98fbecfef67f9f08e`,
+release `5f3c5506ac046d68260022613123f87b40ed6adb0e76ce5945619e03e8c53267`.
+Model plan `33279532646f466f00817f3b3c9e14ec55cbd21f1d9ddeb8865c5ce0d925cd8d`,
+strong `74df39291ca53d87c24594c132634ca73a2aeff7cb7ab75a6bee416e7c287fcd`,
+release `cd051d373c37139b401902ac00c85a37cd6c03a1c25fa6cc17e77767a8c91d1e`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
