@@ -120,6 +120,52 @@ Plan `f46dbd0c007758e1974ef994ae1eae844c6626623259c2aae5097379fea1b960`,
 strong closure `016ee5308be2a9aa6b3f561de0dfe286fec28308dfc848eca61dd490a51f7814`,
 release `4ec4700ca1f5f1a84796d9ffbd8f46102f5239cddc30afb6b7277bbbdb59f492`.
 
+A direct PP2048/TG1 comparison used the same gfx1151 executable and
+physical token IDs with the two original Antirez GGUFs. The Q4 run
+used mixed tiles. Both models dispatched the same WMMA attention and
+SSM Grid4 kernels on all reached layers.
+
+| GPU kernel time by operation | Original Q2 | Original Q4 |
+| --- | ---: | ---: |
+| WMMA attention, 12 launches | 54.025 ms | 54.412 ms |
+| SSM Grid4 input, 36 launches | 181.662 ms | 180.187 ms |
+| Paired routed gate and up | 256.893 ms | 260.855 ms |
+| Routed down | 180.160 ms | 191.630 ms |
+| Standalone expert epilogue | 0.676 ms | 53.469 ms |
+| Total prefill kernel duration | 1411.831 ms | 1486.897 ms |
+
+The Q2 gate/up total includes its 48 IQ2 feature-wide launches and
+48 fixed-bounds launches. The Q2 down writes half output into the
+fused HC path. The Q4 wide down writes F32 output and pays a separate
+expert epilogue before HC. Profiler wall times include different
+dispatch gaps and are separate from the unprofiled throughput above.
+Both model commands and the independent trace review completed. The
+local replay matched and all 27 hashes and external release scans passed.
+Plan `0c2ba43ea5b18bc16415f06740f7de675672acdb66d5258cc4b1e821f772b0e3`,
+strong closure `f6f60bf0c2847ae0f0738e688559f154efdc8eb16c50942cc278b467724473bc`,
+release `78f30bfd03397b94df0d0085197c2d4ac60fc26bcb14a909c0373dbe4cd56497`.
+
+A host-only experimental relink sent the wide MXFP4 F32 expert
+output to the existing deferred HC combine. A matched PP2048/TG128
+ABBA on the original Q4 kept the mixed tile map and changed only this
+epilogue. Prefill was 1474.282 tok/s for control and 1490.191 for the
+candidate (+1.079%, orders +1.534% and +0.622%). Decode measured
+25.992 and 25.364 tok/s, with the change concentrated in one candidate
+sample. Both requests within each arm agreed. Between arms, 89 of
+128 generated IDs differ, starting at token 27.
+
+A separate TG1 trace in the same window confirmed 47 fused deferred HC
+calls, zero standalone MoE epilogue calls and both widths of the original
+wide down path in all 48 layers. The candidate remains an experimental
+patch in local evidence. The existing mixed path remains available as
+the opt-in route. The initial sandbox CTest run could not run LeakSanitizer
+under tracing. The GPU-masked rerun passed all five focused tests with
+ASan and UBSan. The independent benchmark and trace replay matched,
+51 artifact hashes verified and the two external release scans passed.
+Plan `f704b0482605739db3a70b9e670364ac306f45b51486b7e1b346973562db955a`,
+strong closure `f39016f6a182e12ad498d08566cf145aed0988353b5d899e37eb4d6f19d9aa3c`,
+release `1db950d04f4766445915b0a7f02e9de505608f6f9791675cf071d96ab1c7d1b8`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
