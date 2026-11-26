@@ -2218,6 +2218,70 @@ Plan `c2697bac101ecc37360b6388c5421f82de887c529adfbbf923b09d593b23a3ba`,
 strong `1e5a250d9966dc50dc6feb2427788325d983ec066981abd206c26718d1808189`,
 release `646afaa3a29df0336913281177efa712d4cebbe0421daa49029195bbafd60883`.
 
+### Q4_K gate/up with alternating LDS activation panels
+
+The selected Q4 trace spends 244.061 ms in 96 paired gate/up
+launches. The candidate alternates two K64 LDS panels. Each
+commit barrier publishes the current panel and retires the
+previous panel's readers before reuse. A final barrier protects
+their overlapping epilogue storage. The Q4_K decoder, K16 WMMA
+order, padded routes and SwiGLU math are unchanged. Both native
+fixture bodies match production byte for byte.
+
+| Token tile | Native (ms) | Alternating (ms) | Favorable pairs |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.05877 | 2.05165 (-0.346%) | 16/24 |
+| BN128 | 3.61989 | 3.64419 (+0.671%) | 2/24 |
+
+All 15,864,320 live half words and 1,280 guard words match.
+The two widths retain 120 and 170 VGPR respectively, with
+zero spills. Static barriers decrease from nine to six in
+each body. Static LDS grows from 8,448 to 16,640 bytes for
+BN64 and from 16,896 to 33,024 bytes for BN128. Native LDS
+staging remains selected. Review and replay match, 17 hashes
+verify and both external release scans pass.
+Plan `7a7bf814430855be9fe8d52d4b68b045b82812a2839392752091b17a7ace7644`,
+strong `65dc66ebd29c642c1355c702d2a017dce241a0fe92b3233c8840102696a90abf`,
+release `4f8f2765f8526f618dc9482e57b4c1a038e994806f48d248c7ef9de6e31a2696`.
+
+### Q4_K gate/up with prepacked routed activations
+
+The paired gate/up reader otherwise repeats per-token address
+setup in each of ten feature workgroups. The alternate reader
+uses contiguous expert-tile K64 panels. A separate GPU launch
+packs the original F16 activations from 2,048 physical rows,
+according to the same route and padding indices. Weight blocks,
+K order, activation values and SwiGLU are unchanged. Independent
+device weight allocations keep the control and both measurements
+separate.
+
+| Token tile | Native (ms) | Prepacked operator (ms) | Packing plus operator (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.02951 | 2.03499 (+0.270%) | 2.39398 (+17.959%) |
+| BN128 | 3.65473 | 3.61621 (-1.054%) | 4.11406 (+12.568%) |
+
+Each width uses 177 active expert tiles and 24 timings per arm.
+The complete packed route loses all 24 adjacent groups at both
+widths. The checks match 86,999,040 prepared F16 words against
+the source row map, including padding, and all 15,864,320 gate/up
+outputs against the native body. The packed and output guards
+also pass. ISA matches the production control. Packed BN128
+drops two VGPRs to 168. Both widths retain native LDS and zero
+spills. Current dispatch keeps the original gather.
+
+The retained model trace also prices the shared attention family
+at 179.727 ms and the shared SSM input projection at 174.516 ms
+per PP2048. Idle between kernels totals 9.849 ms. The gap to 1700
+tok/s is 97.2 ms on the selected native build. Further isolated
+address or barrier changes in this gate/up path would need a
+larger measured effect to close that gap.
+
+Review and replay match, 17 hashes verify and both external
+release scans pass.
+Plan `9ef489faba4655f85c7144797eaabf66ae849ff5aca86eb58b80cef41f417637`,
+strong `dc21c5a2bb461f264aab71eae13e97107e3c16003de372115d1835d25b86debc`,
+release `b69840d6788bceae41498a8e773ea94fba85fcc52d1070d9c0b8e98f71f47538`.
+
 ### Shared attention projection gate and value stores
 
 The trace of the selected Q4 spends 55.753 ms in the twelve shared
