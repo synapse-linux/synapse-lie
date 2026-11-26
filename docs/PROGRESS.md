@@ -407,6 +407,32 @@ small native TG128 throughput delta differs between these replay
 windows, which used two successive current builds. The latest
 separate 8K trace shows a small GPU duration gain.
 
+Measured in milliseconds per PP2048, the unprofiled 8K comparison
+is 1304.178 in October, 2001.484 for the unchanged R627 replay and
+2013.859 for current Q2. The replay accounts for 697.306 ms of the
+709.681 ms gap. In the separate trace with current Q2, median socket
+power goes from 71.123 W in the first chunk to 63.039 W in the second
+and 55.288 W in the fourth. GPU temperature falls from 54.62 to
+52.88 C. The slow-PPT counter advances in every chunk and the
+sampled thermal and PROCHOT counters remain flat. The original
+R627 binary follows the same progression in the replay. This
+timing and telemetry implicate a sustained power limit. They
+do not identify who set the limit or which setting changed.
+A read-only follow-up on kernel `7.2.2-1-cachyos` found AMDGPU DPM
+in `auto` and power-profiles-daemon in `balanced` with a placeholder
+platform driver. The October receipt does not establish those
+settings. The follow-up made no changes. Platform summary SHA-256
+`120eae2f638ac9d9ed382a5d8507faf1354d3cd826d705faaaf13f191020d2ae`.
+The current firmware inventory reports BeyondMax BIOS 1.07 and
+successful SMU initialization. The retained journal begins on
+November 20, after the October reference. The October plan,
+admission, closure and sensor records provide no matching kernel,
+firmware or power-policy fields. These checks cannot attribute the
+plateau to a specific software or firmware change. Firmware and
+October inventory SHA-256
+`e107dc51c54d8a99d60f013a5e442fb799213263ed9d6159ad7b2f668b85cdce`
+and `acbc2b9078083919f39589c8eed1ea8c2d57ef1b6ec15954cf84df403fdfc19d`.
+
 Both masked preflights, both trace commands, review and independent
 replay pass. All 35 artifact hashes verify and both external scans pass.
 Plan `e42bd5dcb7931d77560c76157aa5498eab0a119000a2ddcb8b1198716dc8b941`,
@@ -1856,6 +1882,63 @@ release `c840fb6be82fe53fa6c891e99f413c1ba1e241417a6204b3d11e56a5e883fd05`.
 R3 plan `c28a3208736682b3b7d5d0b3ea98adad83ec260821cff3b0bd1575b8421eabed`,
 strong `91e80fd8a47d474f006814c5638f4bd62f8d093a340333ed7a7821b2c0c75d5c`,
 release `fcaea5337eb7e3d929efe95865e30904a873323ce9ab3152463aba4454f82e13`.
+
+### MXFP4 down output layout and stores
+
+Two independent PP2048 fixtures retain the native WMMA sequence,
+FP32 expert accumulation and original encoded weights. The first
+interleaves expert ranks within feature blocks in global scratch
+and reads that layout in the weighted expert reduction. It checks
+52,428,800 bitwise F32 scratch words after reversing the layout,
+5,242,880 bitwise final values and 1,536 guard words. All 40 FP64
+witnesses pass the weight-scaled bound and the host-FMA diagnostic
+differs in the same 18 cases as the native fixture. The median
+complete chain is 4.050710 ms native, 4.147260 ms with 128-feature
+blocks (+2.384%) and 4.108605 ms with 256-feature blocks (+1.429%).
+The candidates win zero and one of twelve adjacent comparisons.
+
+The second fixture stores WMMA accumulators to the current global
+layout either as scalars or as float2 pairs exchanged between the
+two halves of a wave. It compares 37,724,160 live F32 words and
+1,536 guards and has 5,264 FP64 witnesses with exact agreement.
+
+| Token tile | Native LDS epilogue (ms) | Direct scalar (ms) | Direct float2 (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.043400 | 1.101510 (+5.569%) | 1.113595 (+6.728%) |
+| BN128 | 1.530445 | 1.634260 (+6.783%) | 1.657840 (+8.324%) |
+
+The direct path lowers static barriers from 7 and 11 to 4 and
+keeps zero spills. Every timing pair is slower. The model retains
+native LDS retirement and the current scratch layout. Both
+independent reviews replay, both verify 17 hashes and both pass
+two external release scans.
+Interleaved plan `1e7c5f2b3e7959f41f2c6d19e0c5d1746296f305c58c9073643f104dc90e9546`,
+strong `24b4accb1b60c497c0a11faf07420b86ff6ea4fd359ebfe0851a59addf38492b`,
+release `cef20c4a514b864b69e92f02a710b0c085ac0623b660ac8302070c8e71136fb2`.
+Direct plan `127299a2b0339d99f616036357d4ae67cdf3297dcb2c7669b84e5df7992a0a46`,
+strong `20d87e9169280cac812e2b1a08a730e4ae3628476afbafea529428a6ecf73334`,
+release `960268a794400bf778de18deaea91769353d9df84adc45be62812789bb4111fc`.
+
+### Q4_K gate/up active token groups
+
+The C17 mixed-route planner guarantees more than 64 live tokens
+in each BN128 tile and at least one in each BN64 tile. A gfx1151
+code object checks whether removing the runtime guards for those
+first five and one groups reduces hot-loop instructions. Both
+widths grow from 120 and 170 VGPR to 256, with private segments
+of 196 and 1932 bytes per work-item. The variant that executes
+the inactive groups too increases those sizes to 1332 and
+3036 bytes. The native code has zero spills and private bytes.
+The code objects were compiled and inspected on CPU. Both
+variants were rejected before GPU timing.
+
+Gufo's November wave32 and packed-K16 change targets small
+decode batches. Packed Q8_0 dispatch is limited to chunks of
+at most 24, so it has no demonstrated effect on this PP2048
+comparison. The same upstream change also reuses Q8_1 input in
+wide batches. Its aggregate cold-prefill gains include several
+changes and do not isolate input reuse on the Antirez Q4 weights.
+[Gufo PR 1321](https://github.com/gufo-org/gufo/pull/1321).
 
 ### Packed SSM input emitted by the shared HC mixer
 
