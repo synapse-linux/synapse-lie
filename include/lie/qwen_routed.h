@@ -51,6 +51,8 @@ typedef struct {
  * Wide down is K640/M2560. It uses F16 activations. Q5_1/Q8_0 stores F16
  * at BN128. MXFP4 stores F32 at BN64 or BN128. */
 bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
+/* Mixed Q4_K gate/up uses one grid for the validated 64/128 descriptor list. */
+bool lie_qwen_routed_mixed_pair_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
 /* Common exact-down shape gate; no numerical/phase selector or default change. */
 bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);
 /* Internal model qualification: exact ordinary non-MTP2048-row prefill only.

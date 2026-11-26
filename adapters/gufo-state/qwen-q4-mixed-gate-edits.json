@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "First Q4 expert-major gate/up integration. The existing host map keeps both down spans.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool mixed_iq2 = false) const;",
+      "new": "bool mixed_iq2 = false, bool expert_major_pair = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool mixed_iq2) const {",
+      "new": "                          bool mixed_iq2, bool expert_major_pair) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return n_tiles == 0 || Check(hipMemcpyAsync(s_.routed_tiles, tiles_host_,",
+      "new": "  if (expert_major_pair &&\n      !lie_qwen_route_append_mixed_pair(tiles_host_, capacity, &route_, &n_tiles)) {\n    AssignError(error_msg, \"invalid expert-major Q4 pair map\");\n    return false;\n  }\n  return n_tiles == 0 || Check(hipMemcpyAsync(s_.routed_tiles, tiles_host_,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool mixed_pairs = admission.iq2_wmma;",
+      "new": "  bool mixed_pairs = admission.iq2_wmma;\n  bool expert_major_pair = false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  mixed_pairs = mixed_pairs || (mxfp4_candidate && mixed_mxfp4_selected &&\n      lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request));\n#endif\n  if (!RouteHints(n_tokens, error_msg, mixed_pairs)) {",
+      "new": "  const bool mixed_q4 = mxfp4_candidate && mixed_mxfp4_selected &&\n      lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request);\n  mixed_pairs = mixed_pairs || mixed_q4;\n  static const bool expert_major_enabled =\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  expert_major_pair = mixed_q4 && expert_major_enabled;\n#endif\n  if (!RouteHints(n_tokens, error_msg, mixed_pairs, expert_major_pair)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool gated_ok =\n        dispatch.pair_map",
+      "new": "    const auto expert_major_gate_up = [&] {\n      const uint32_t tiles = route_.pair_tiles + route_.tail_tiles;\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_F16_PAIR, host_request.gate.storage_type,\n          route_.pair_rows, tiles, c.expert_ff, c.hidden_size, false};\n      const lie_qwen_routed_bindings binding{\n          l.ffn_gate_exps.data, l.ffn_up_exps.data, x_half, nullptr, nullptr,\n          s_.routed_tiles + route_.pair_offset + tiles, s_.routed_bounds,\n          s_.rows_token, s_.rows_slot, nullptr, up_half};\n      return lie_hip_qwen_routed_mixed_pair(&request, &binding, stream_);\n    };\n    const bool gated_ok = expert_major_pair && mxfp4_down && route_.mixed\n        ? expert_major_gate_up()\n        : dispatch.pair_map"
+    }
+  ]
+}

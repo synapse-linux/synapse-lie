@@ -3072,6 +3072,52 @@ scans pass. Plan
 strong `2bdbc73023c78af6e92d75f3cf7d92dd39a032f40dbd2c098538b5710f09affb`,
 release `1d26ed9abc561cfb4f1899370007cc77ad79172d45401f53cfe19ebaa4e06b41`.
 
+### Tracked C17 and HIP gate/up integration
+
+The C17 route owner appends an expert-ordered gate/up list in
+the existing tile arena. It preserves both original width spans
+for MXFP4 down. The HIP launcher reuses the C17 operand and grid
+checks. Native and mixed gate/up instantiate one shared body.
+Bench and server link the same provider. The internal comparison
+flag admits only the existing gfx1151 PP2048 Q4_K/MXFP4 wide profile.
+
+The new mixed kernel matches the diagnostic device code and
+resources byte for byte. Of the original 48 routed device
+functions, 38 match byte for byte. The other ten IQ2 functions
+differ only in the PC-relative address literals for two tables.
+Resolving each old and new literal reaches the same named table
+with identical bytes. The rest of their instructions and resources
+match. The focused routing and launch tests pass with ASan and
+UBSan, with leak detection off. The selected-source CTest also
+passes, including the format-only provider check.
+
+| Original Q4 PP2048/TG128 C1 | Composed control | Tracked mixed gate/up | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1581.898 | 1595.131 | +0.837% |
+| AR decode (tok/s) | 25.99479 | 26.00652 | +0.045% |
+| Gate/up in separate traces (ms) | 247.055 | 237.265 | -3.963% |
+| MXFP4 down in separate traces (ms) | 173.236 | 176.413 | +1.834% |
+
+The tracked comparison relinks the composed diagnostic profile.
+Two warmups and all eight measured requests preserve the same
+128 token IDs. All four adjacent pairs favor the new gate/up,
+with order aggregates of +0.671% and +1.002%. The traces verify
+the same 48 route count vectors, the same down and decode launch
+signatures, and 48 mixed gate/up launches in place of 96 native
+launches. Review and replay match, 89 hashes verify and both
+external scans pass.
+Plan `4657d61c5746554abf473edf6126fa8268e4e1f70a29d63223099107d9a1775d`,
+strong `8d3dca342e653171180628fdd466f091becee218bf89bee1ce53a126cddb38f8`,
+release `49a5286e6d269d1dba8f3dc40152248da1dec8df4f4ef54eb73fb01d46a91eb1`.
+
+The normal provider configure initially rejects the shared
+attention header after the earlier dense PP2048 specialization.
+The sparse generator now removes the four exact dense-only edits
+from the pinned extended source and checks the original sparse
+preimage SHA256. The generated uniform-key device source remains
+byte-identical to the qualified R780 hash. The CPU composer test
+checks that hash and rejects eight other inputs.
+
 ### Same expert weights across 192 token positions
 
 The test starts from the same layer 20 expert counts. Two BN192

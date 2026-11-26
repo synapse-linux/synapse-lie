@@ -35,6 +35,11 @@ bool lie_qwen_route_prepare(const uint32_t *counts, uint32_t experts,
                             uint32_t tokens, uint32_t used, bool mixed_iq2,
                             int32_t *map, size_t capacity,
                             lie_qwen_route_state *state, size_t *upload_tiles);
+/* Append the two existing widths in expert order. Bit 31 marks a 128-row
+ * descriptor. The source spans remain available to the split-width down path.
+ * Refusal leaves the map and upload count unchanged. */
+bool lie_qwen_route_append_mixed_pair(int32_t *map, size_t capacity,
+                                     const lie_qwen_route_state *, size_t *upload_tiles);
 bool lie_qwen_route_mixed_tiles(const uint32_t *counts, uint32_t experts,
                                 uint32_t tokens, uint32_t used, int32_t *map,
                                 size_t capacity, lie_qwen_route_spans *);

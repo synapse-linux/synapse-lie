@@ -213,6 +213,25 @@ extern "C" bool lie_hip_qwen_routed(const lie_qwen_routed_request *r,
     }
     return ok && (!p.last_error_query || hipGetLastError() == hipSuccess);
 }
+extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *request,
+                                      const lie_qwen_routed_bindings *binding, void *stream) {
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+    lie_qwen_routed_plan plan;
+    if (!lie_qwen_routed_mixed_pair_plan_make(request, &plan) ||
+        !lie_qwen_routed_bindings_valid(request, binding))
+        return false;
+    hipLaunchKernelGGL(RoutedPairMixedWidthKernel, dim3(plan.grid.x, plan.grid.y, plan.grid.z),
+        dim3(plan.grid.threads), 0, static_cast<hipStream_t>(stream), binding->weights, binding->up,
+        static_cast<const __half *>(binding->input), binding->tiles, binding->bounds, binding->rows_in,
+        binding->rows_out, static_cast<__half *>(binding->output_half));
+    return hipGetLastError() == hipSuccess;
+#else
+    (void)request;
+    (void)binding;
+    (void)stream;
+    return false;
+#endif
+}
 extern "C" bool lie_hip_qwen_routed_scaled_pack(const float *input, void *out, float *inverse,
                                                 uint32_t rows, uint32_t cols, void *opaque) {
     lie_qwen_launch_grid p;

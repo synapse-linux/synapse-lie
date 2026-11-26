@@ -3999,6 +3999,9 @@ An isolated expert-major gate/up launch later raised the measured
 Q4 prefill from 1583.579 to 1598.330 tok/s at the same C1 geometry,
 with the same generated IDs and the existing MXFP4 down kernels.
 [Isolated gate/up comparison](docs/PROGRESS.md#expert-major-gateup-with-the-existing-mxfp4-down).
+The tracked C17/HIP route reproduces the gain in the composed
+profile and measures 1595.131 tok/s at C1 PP2048/TG128.
+[Tracked gate/up comparison](docs/PROGRESS.md#tracked-c17-and-hip-gateup-integration).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

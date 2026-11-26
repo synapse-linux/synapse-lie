@@ -3,6 +3,7 @@
  * See third_party/gufo/qwen-route-port.json. */
 #include "lie/qwen_route.h"
 #include <limits.h>
+#include <string.h>
 
 void lie_qwen_route_reset(lie_qwen_route_state *s) {
     /* Match the original early-return reset: other metadata is not consumed
@@ -169,5 +170,45 @@ bool lie_qwen_route_prepare(const uint32_t *counts, uint32_t experts,
     }
     *state = result;
     *upload_tiles = at;
+    return true;
+}
+
+static uint32_t tile_expert(int32_t descriptor) {
+    return (uint32_t)descriptor & UINT32_C(0xffff);
+}
+
+static bool valid_mixed_span(const int32_t *tiles, size_t count) {
+    for (size_t i = 0; i < count; ++i) {
+        if (tiles[i] < 0 || tile_expert(tiles[i]) >= 512 ||
+            (i && tile_expert(tiles[i - 1]) > tile_expert(tiles[i])))
+            return false;
+    }
+    return true;
+}
+
+bool lie_qwen_route_append_mixed_pair(int32_t *map, size_t capacity,
+                                     const lie_qwen_route_state *state, size_t *upload_tiles) {
+    if (!map || !state || !upload_tiles || !state->mixed || state->pair_rows != 128 ||
+        state->pair_offset > *upload_tiles || *upload_tiles > capacity)
+        return false;
+    const size_t first = state->pair_offset;
+    const size_t count = *upload_tiles - first;
+    const size_t wide = state->pair_tiles, tail = state->tail_tiles;
+    if (wide > count || tail != count - wide || count > capacity - *upload_tiles)
+        return false;
+    const int32_t *wide_map = map + first, *tail_map = wide_map + wide;
+    if (!valid_mixed_span(wide_map, wide) || !valid_mixed_span(tail_map, tail))
+        return false;
+    int32_t *out = map + *upload_tiles;
+    size_t i = 0, j = 0;
+    while (i < wide || j < tail) {
+        if (j == tail || (i < wide && tile_expert(wide_map[i]) <= tile_expert(tail_map[j]))) {
+            const uint32_t descriptor = (uint32_t)wide_map[i++] | UINT32_C(0x80000000);
+            memcpy(out++, &descriptor, sizeof descriptor);
+        } else {
+            *out++ = tail_map[j++];
+        }
+    }
+    *upload_tiles += count;
     return true;
 }

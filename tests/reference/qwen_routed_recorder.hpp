@@ -15,6 +15,8 @@ struct KernelTag {const char* kernel;uint32_t type,bm,bn,bk;bool pair,packed,sca
 inline constexpr KernelTag RoutedQ2WaveStageKernel{"RoutedQ2WaveStageKernel",10,128,48,2,false,false,true};
 template<int BN>
 inline constexpr KernelTag RoutedPairF16Kernel{"RoutedPairF16Kernel",12,64,BN,2,true,false,false};
+inline constexpr KernelTag RoutedPairMixedWidthKernel{
+    "RoutedPairMixedWidthKernel",12,64,128,2,true,false,false};
 template<WeightType T,int BN=128,bool RowScale=false>
 inline constexpr KernelTag RoutedDownF16Kernel{
     "RoutedDownF16Kernel",uint32_t(T),128,BN,2,false,false,false,RowScale};

@@ -5,6 +5,7 @@
 #include "reference/qwen_route_adapter.hpp"
 #include "reference/qwen_route_mmq_adapter.hpp"
 #include <array>
+#include <bit>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -47,7 +48,39 @@ static void wrappers(){
  require(mmq::lie_qwen_mmq_q4_K_moe_pair_unique(scratch,&x,nullptr,&x,&id,&out,&other,640,2560,2048,512,10,nullptr,limits)==-1,
   "Q4 null-pair refusal changed");
 }
+static void mixed_pair_append() {
+    constexpr int32_t sentinel = -77;
+    constexpr auto wide = [](uint32_t value) {
+        return std::bit_cast<int32_t>(value | UINT32_C(0x80000000));
+    };
+    const std::array<int32_t, 13> source{
+        99, 11, 11 | (1 << 16), 19, 5, 11 | (4 << 16), 20,
+        sentinel, sentinel, sentinel, sentinel, sentinel, sentinel};
+    lie_qwen_route_state state{};
+    state.mixed = true;
+    state.pair_rows = 128;
+    state.pair_offset = 1;
+    state.pair_tiles = 3;
+    state.tail_tiles = 3;
+    auto map = source;
+    size_t upload = 7;
+    require(!lie_qwen_route_append_mixed_pair(map.data(), 12, &state, &upload) &&
+            upload == 7 && map == source, "short mixed pair append changed data");
+    map[3] = 7;
+    auto invalid = map;
+    require(!lie_qwen_route_append_mixed_pair(map.data(), map.size(), &state, &upload) &&
+            upload == 7 && map == invalid, "unordered mixed pair append changed data");
+    map = source;
+    require(lie_qwen_route_append_mixed_pair(map.data(), map.size(), &state, &upload) &&
+            upload == map.size(), "mixed pair append failed");
+    constexpr std::array<int32_t, 6> expected{
+        5, wide(11), wide(11 | (1 << 16)), 11 | (4 << 16), wide(19), 20};
+    require(std::equal(source.begin(), source.begin()+7, map.begin()) &&
+            std::equal(expected.begin(), expected.end(), map.begin()+7),
+            "mixed pair order or preservation differs");
+}
 int main(){try{
+ mixed_pair_append();
  size_t cases=0,mixed_cases=0,wide_cases=0,tail_cases=0,empty_cases=0;
  for(uint32_t experts:{1u,2u,8u,16u,64u,512u})
   for(uint32_t used:{1u,std::min(experts,4u),std::min(experts,10u)})

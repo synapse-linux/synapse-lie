@@ -83,6 +83,12 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *r, lie_qwen_routed
     *out = p;
     return true;
 }
+bool lie_qwen_routed_mixed_pair_plan_make(const lie_qwen_routed_request *r,
+                                         lie_qwen_routed_plan *out) {
+    return r && r->operation == LIE_QWEN_ROUTED_F16_PAIR && r->storage_type == LIE_GGUF_Q4_K &&
+           r->m == 640 && r->k == 2560 && r->tile_rows == 128 &&
+           lie_qwen_routed_plan_make(r, out);
+}
 bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *r) {
     lie_qwen_routed_plan p;
     return r && r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF &&
