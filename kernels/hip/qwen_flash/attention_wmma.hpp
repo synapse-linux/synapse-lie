@@ -78,7 +78,8 @@ constexpr std::uint32_t kWmmaLongMaskWords = 8192;
 /// versus 2,478 selected blocks against 512 per query).
 template<std::uint32_t kQueryRows, std::uint32_t kKeys, bool kPackHeads,
          bool kLateV = false,
-         std::uint32_t kMaskCapacity = kWmmaMaxMaskWords>
+         std::uint32_t kMaskCapacity = kWmmaMaxMaskWords,
+         bool kOrderedDenseK16 = false>
 __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     const float* __restrict__ q, const float* __restrict__ gate,
     const __half* __restrict__ k_cache, const __half* __restrict__ v_cache,
@@ -88,6 +89,8 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   // The launcher accepts only four-token selection blocks. Keep that
   // geometry constant throughout the key sweep.
   constexpr std::uint32_t ratio = kWmmaRatio;
+  static_assert(!kOrderedDenseK16 || (!kPackHeads && !kLateV &&
+                kQueryRows == 16 && kKeys == 16));
   constexpr std::uint32_t kHeadDim = kWmmaHeadDim;
   constexpr std::uint32_t kRowBlocks = kPackHeads
                                            ? (kQueryRows * kWmmaGqa + 15) / 16
@@ -353,6 +356,13 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   // Gathers the next tile starting the search at block `b`; returns the
   // block to continue from.
   const auto gather_tile = [&](std::uint32_t b, Tile& tile) {
+    if constexpr (kOrderedDenseK16) {
+      // The admission plan selects a complete first PP2048 chunk.
+      // Each 16-query group ends at a complete, consecutive K16 tile.
+      tile.block[0] = b;
+      tile.count = b < n_blocks ? kBlocksPerTile : 0;
+      return b + tile.count;
+    }
     if (compact) {
       tile.count = min(kBlocksPerTile, selected - min(b, selected));
 #if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
@@ -389,6 +399,9 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   };
   // Key position of tile row `r` (0..15), or context_end past the tile.
   const auto tile_key = [&](const Tile& tile, std::uint32_t r) {
+    if constexpr (kOrderedDenseK16) {
+      return tile.block[0] * ratio + r;
+    }
     const std::uint32_t i = r / ratio;
     std::uint32_t blk = n_blocks;
 #pragma unroll

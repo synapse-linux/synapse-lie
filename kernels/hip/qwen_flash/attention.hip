@@ -69,6 +69,13 @@ extern "C" bool lie_hip_qwen_attention_wmma(const float* q, const float* gate,
     }
     return true;
   }
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+  if (plan.ordered_dense_k16) {
+    hipLaunchKernelGGL((WmmaCausalAttentionKernel<kWmmaQueryRows,kWmmaKeys,false,false,kWmmaMaxMaskWords,true>),
+        grid,dim3(plan.launch.threads),0,stream,q,gate,k_cache,v_cache,mask,mask_words,out,start_pos,n_tokens,first_group);
+    return true;
+  }
+#endif
   hipLaunchKernelGGL((WmmaCausalAttentionKernel<kWmmaQueryRows,kWmmaKeys,false>),
       grid,dim3(plan.launch.threads),0,stream,q,gate,k_cache,v_cache,mask,mask_words,out,start_pos,n_tokens,first_group);
   return true;

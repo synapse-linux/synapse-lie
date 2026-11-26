@@ -2269,9 +2269,8 @@ also pass. ISA matches the production control. Packed BN128
 drops two VGPRs to 168. Both widths retain native LDS and zero
 spills. Current dispatch keeps the original gather.
 
-The retained model trace also prices the shared attention family
-at 179.727 ms and the shared SSM input projection at 174.516 ms
-per PP2048. Idle between kernels totals 9.849 ms. The gap to 1700
+The retained model trace prices the shared SSM input projection at
+174.516 ms per PP2048. Idle between kernels totals 9.849 ms. The gap to 1700
 tok/s is 97.2 ms on the selected native build. Further isolated
 address or barrier changes in this gate/up path would need a
 larger measured effect to close that gap.
@@ -2283,6 +2282,27 @@ strong `dc21c5a2bb461f264aab71eae13e97107e3c16003de372115d1835d25b86debc`,
 release `b69840d6788bceae41498a8e773ea94fba85fcc52d1070d9c0b8e98f71f47538`.
 
 ### Shared attention projection gate and value stores
+
+The same selected original Q2/Q4 trace was regrouped by complete
+kernel symbol and launch geometry. The original broad classifier's
+`Attention` test also matches the `AttentionProjectionOutput` type
+in ordinary projection signatures. Its 179.727 ms Q4 aggregate
+therefore includes the 36 SSM output GEMMs (M2560/K6144), in
+addition to attention and other dense projections. The following
+rows account for the model paths named below with the same
+per-row launch counts on both formats.
+
+| Reached kernel, PP2048 | Calls/model | Q2 (ms) | Q4 (ms) |
+| --- | ---: | ---: | ---: |
+| SSM input Grid4, M16384/K2560 | 36 | 181.544 | 174.516 |
+| SSM output Q8_0/F16, M2560/K6144 | 36 | 81.774 | 80.977 |
+| Stacked QKV fixed-shape projection | 12 | 57.938 | 55.753 |
+| Dense causal WMMA | 12 | 53.507 | 52.205 |
+
+The read-only attribution verifies both trace hashes against the
+closed 65-artifact inventory and reconciles 1,431 prefill
+dispatches and the full duration in each trace. It is profiled
+GPU time on the two existing formats.
 
 The trace of the selected Q4 spends 55.753 ms in the twelve shared
 fixed-shape stacked QKV projections. The gate and value workgroups
@@ -2329,6 +2349,149 @@ two external scans pass.
 Plan `1685810d34204bb3e71183907f378ffe9f48d4db4c480a1e44cc8b49c6455ba1`,
 strong `cc5c9107c41d87226dc68a76086ce0b0dacc2914dade6dc4e553c54febca7598`,
 release `cb7b84fb26781db7a694360bcb1df22c00ccd62575146131827ef8476052dc6b`.
+
+### Dense causal WMMA with consecutive K16 tiles
+
+The direct cursor uses the ordered K16 extent of the initial
+PP2048 chunk with no selection mask. It replaces the four
+per-tile four-token block lookups with one block base and a
+key offset. It retains exactly the native query visibility,
+FP32 score and normalization order, K/V staging, half
+probabilities and per-query scalar retirement for the partial
+causal tile. An initial compile that additionally folded the
+runtime bounds and removed load predicates used 80 private
+bytes per work-item. It was excluded before GPU timing.
+The cursor-only candidate uses 232 VGPR versus 240 on the
+production control. Both keep 18,432 LDS bytes and five static
+barriers, with zero private bytes and spills. The control
+matches the production shader byte for byte.
+
+The synthetic fixture matches 12,582,912 F32 outputs without the
+gate and again with the sigmoid gate. All guards and 12,288
+single-visible-key scalar witnesses pass. The full gated
+operator measures 3.95556 to 3.83920 ms (-2.942%) with 32 of 32
+adjacent pairs faster. Both order medians improve. Review and
+replay match, 17 hashes verify and both external release scans
+pass.
+Fixture plan `a6baab0e549ed6dc528b8c8a20804b522e074828c08e4d57c6b530039148aeb0`,
+strong `5804db4535ce28615b8027adac9b2213ada8bbfa820281257f1672cee70436cf`,
+release `969b257b7fc3a6f6d09538ac755a7a6c07b2bb5a3d74a39a20c06e720ef420dd`.
+
+The first Q4 model diagnostic required a zero mask pitch as well
+as a null mask pointer. The executor passes the allocated mask
+pitch even for dense calls. The owned keeper was stopped when
+this was identified, before profile and review. The interrupted
+control-d phase is preserved and no timing comparison is taken
+from that attempt. Both external release scans pass. The next
+binary checks the null pointer and actual launch geometry.
+It profiles the reached route in both arms before unprofiled
+warmups and measurements.
+R1 plan `7736cee76926af182b9cc43b6b9c878034267ef29df7162822424752a5cc8bbd`,
+strong `095a35072ad999a821a5282c679ac9e398cdc855dfe1498193dcd4e2600058cc`,
+release `852e4698314144a8d8b8b448ec554524f3bd275713a2d198e37bc39cc359f9d3`.
+
+R2 traces first verify 12 native dense calls and 12 ordered
+calls in their respective arms. They retain the other prefill
+launch signatures and the decode signatures. Attention kernel
+time changes from 54.090 to 52.164 ms (-3.561%). This trace
+delta is the operator result. The unprofiled fixed-corpus
+comparison uses two excluded warmups and eight PP2048/TG128
+requests, in ABBA and BAAB order. All ten output streams match.
+
+| Original Q4, C1 AR | Native (tok/s) | Consecutive K16 (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| Prefill | 1562.675 | 1574.985 | +0.788% |
+| Decode | 25.992 | 26.001 | +0.033% |
+
+Both prefill orders improve (+0.787% and +0.789%) with three
+of four adjacent pairs faster. Decode uses the same route.
+The comparison ended before the USB4 downloads started.
+All 89 hashes verify, the independent review replays and
+both external release scans pass.
+R2 plan `c2fc61b529986e7a3fe8d09152d43d389bb7dccfeea50c522124fbb11ae80308`,
+strong `b83208e2b59735c85b4ee9d1e9c1eda94a80aa4390ee0f31d50c8985c75eb867`,
+release `82a438d1fbd3231a931152ff382ad1c93c305e792d3788aaa538bfa070af01fc`.
+
+The shared C17 WMMA plan now selects the ordered cursor for
+the first complete PP2048 chunk on the optimized gfx1151
+provider used by bench and server. Its route depends on mask
+presence and not on an unused dense mask pitch. Both focused
+ASan/UBSan host tests pass, with leak detection disabled.
+The normal dense, ordered dense and both short sparse device
+bodies match their audited references byte for byte. Bench
+SHA-256 `22919dc9c9e59620282dd0f59d6bff0dd415a640acf0b6551c35bb31a4c19307`.
+
+The same normal bench binary reaches 12 ordered dense launches
+on each original GGUF and retains 47 shared prefill launch
+signatures. Both unprofiled requests per model match the
+previous 128-token output reference for that model. In this
+separate PP2048/TG128 C1 AR window, Q2 measures 1541.225 PP and
+27.402 TG tok/s. Q4 measures 1565.003 PP and 25.955 TG tok/s.
+USB4 downloads were active during the shared-dispatch check.
+The earlier matched Q4 window provides the specialization delta.
+All 65 hashes verify, review replays and external release scans
+pass.
+Plan `ec424b82e840ebb583fa5e8cb201ba7cf0d513505337bdaa3c76ea1214faf4dc`,
+strong `c2e4169cef75eb3806957e480c1b43d74395bf0de283bb403ffb6541392243ed`,
+release `4db641a25c7910b2b9e7fd0765a2a36b0c734380b8427acef7b3475e689f807f`.
+
+### Dense causal WMMA with a transposed V tile
+
+A separate synthetic variant transposes 2 MiB of F16 values from
+the resident row layout into contiguous 16-key packets. The
+attention kernel prefetches the same values and publishes them
+with 16-byte LDS stores. It uses the same direct key cursor,
+softmax, causal-tail order and native score/value arithmetic.
+Two source variants generated 80 private bytes per work-item.
+The measured third variant uses explicit two-packet variables
+for K and V and omits prefetch state copies on the last tile.
+It matches the ordered-cursor control's 232 VGPR, 18,432 LDS
+bytes, five barriers, zero private bytes and zero spills.
+
+The fixture compares 1,048,576 prepared F16 words against the
+original view, 12,582,912 F32 outputs per gate mode, all guards
+and 12,288 single-visible-key scalar witnesses. The GPU-event
+median is 3.83462 ms for the ordered-cursor control and
+3.70284 ms for the transpose plus full attention (-3.437%),
+with 31 of 32 adjacent pairs faster. USB4 downloads were
+active on the host. This is a component result. The original
+model still uses the existing resident V layout.
+
+Review and replay match, 17 hashes verify and both external
+release scans pass.
+Plan `75c2b88d32107dc1939562e6f575c992698b67bd418bde1355070ec01a82650d`,
+strong `f256774c32813ebff37db5203f66d2e1b88f90740d2efba313079a4e9e76acbd`,
+release `ea2f60ab053d18e8e29ad07ed6d81d09f66078af87cbd8c022de1c7616ca8187`.
+
+### Shared SSM Grid4 Q8 weight-cache policy
+
+The earlier R878 cache-policy candidate now runs the complete
+Grid4 and convolution-boundary operator with the current selected
+source and exact M16384/K2560/N2048 geometry. The native projection
+and boundary bodies match production byte for byte. All 3,551
+disassembled instructions match after ignoring the SLC flag on
+12 static weight loads. Both bodies use 211 VGPR and 49,152 LDS
+bytes, with no private segment or spills.
+
+The two GPU paths match all 33,554,432 raw output words including
+unwritten cells, 20,971,520 convolved words, and guards. The 64
+independent FP64 witnesses use at most 0.238% of their error
+bound. The initial local HIP compile rejected a host parse of
+the device-only header. The retry confines that definition to
+the gfx1151 WGP device pass and uses declarations for the host.
+
+Across 32 GPU event samples per arm with distinct identical
+weight and activation allocations, native measures 5.37630 ms
+and SLC 5.40821 ms (+0.593%). SLC is faster in 9 of 32 adjacent
+pairs. The order medians are +0.033% and +0.744%. The normal
+shared dispatch keeps the existing policy. No model benchmark
+was run with SLC.
+
+The review and offline replay match, 17 artifact hashes verify
+and both external scans pass.
+Plan `45c0239d492589f6caaea6a7e44eb24eed954e04fb1927fec08afa345578cd22`,
+strong `0ccf839d3f4f156e20d5ec9a29571f30bec6fe9821b4253d0930c35c45c1619d`,
+release `9d40d534aeebaffc524f3744bdd5511d325c705461871cd8dea6ac66a2c7769a`.
 
 ### Convolution output layout between SSM and GDN
 

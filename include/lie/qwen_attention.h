@@ -12,7 +12,7 @@ extern "C" {
 typedef struct {
     lie_qwen_launch_grid launch,merge;
     uint32_t heads_per_block,first_query_group,mask_capacity;
-    bool sparse,late_v,noop;
+    bool sparse,late_v,noop,ordered_dense_k16;
 } lie_qwen_attention_plan;
 /* Exact host admission for the existing fused F16 QKV projection. This
  * selects a caller path only; the projection kernel and fallback are unchanged. */

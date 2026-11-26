@@ -98,6 +98,7 @@ int main() {
       std::string name=ref::launches[0].kernel;name.erase(std::remove_if(name.begin(),name.end(),[](char c){return c==' '||c=='\n';}),name.end());
       CHECK((name.find("kWmmaLongMaskWords")!=std::string::npos)==(plan.mask_capacity==8192));
       CHECK((name.find("true,true")!=std::string::npos)==plan.late_v);
+      CHECK(plan.ordered_dense_k16==(!sparse&&!last&&start==0&&n==2048));
      } else CHECK(ref::launches.empty());
      ++comparisons;
     }

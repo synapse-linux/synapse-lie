@@ -79,6 +79,7 @@ bool lie_qwen_attention_wmma_plan(uint32_t rows,uint32_t start,
     uint32_t query_rows=sparse?4:16;
     p.first_query_group=last_only?(rows-1)/query_rows:0;
     p.late_v=sparse&&start>=65536;
+    p.ordered_dense_k16=!sparse && !last_only && start==0 && rows==2048;
     p.launch=(lie_qwen_launch_grid){(uint32_t)(((uint64_t)rows+query_rows-1)/query_rows-p.first_query_group),sparse?2:12,1,256};
     *out=p;return true;
 }
