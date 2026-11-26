@@ -1,3 +1,65 @@
+## November 26 — DeepSeek V4.1 layer-zero attention projections
+
+A second original-weight PP256 run captured seven layer-zero attention
+boundaries on the same two physical rows. Query B matched all 65,536 F32
+words after BF16 rounding. The sampled raw KV rows also matched bit for
+bit. Forward RoPE changed one query value on row 255. Attention before
+rounding differed by at most 0.00000942. After BF16 and inverse RoPE,
+row 0 matched bit for bit and row 255 differed in five values.
+
+On row 0 the same inputs reached the grouped Q8 output A projection.
+Three of its 8,192 BF16 outputs differed. Row 255 differed in 33 values
+with the five upstream differences already present. Output B differed
+in 6 and 173 values on the two rows. The original DS4 AMD projection A
+sums eight ordered partials over 16 encoded Q8 blocks each. The LIE
+baseline uses one wave reduction over the whole row. These captures
+isolate a projection A difference on identical input. Output B still
+needs a held-input comparison to measure the effect beyond propagation.
+
+The earlier native PP2048 trace, before the paired Q8 dispatch was
+enabled, assigned 21.073 s over 40 dispatches to projection A
+(K4096, M1024, eight groups). That was 10.15% of recorded kernel time.
+The static tensor payload is 35,651,584 bytes per layer. No achieved
+bandwidth is inferred from that payload because the repeated physical
+reads and cache reuse were not measured. See the
+[DS4 grouped Q8 reduction](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_q8.cuh#L1126).
+
+Both masked preflights, original-model probes and independent review
+exited zero. The local replay matched and verified all 33 artifacts.
+Two external retirement and KFD scans passed with unchanged USB4 and
+model metadata. Tensor copies and synchronization make this a
+numerical diagnostic. The pinned DS4 commit was also checked against
+the live official main ref.
+
+Plan `6ad939fa2db6c47fcec6bb3e76db7c0cb6d3b8ecf09e61cb1c006c3f9548e7ac`,
+strong closure `0f1765be761a1a73244a4f3fa23200c8a6e87f893134c130aea62581fb8df458`,
+release `8be8f85aac731e758d1318db42216876f079e81f46ad26b0c42968bbd2e8ffab`.
+
+A separate run replaced only the first grouped projection A with a
+prototype that sums the eight partials in order. It reproduced all
+five earlier captures from the LIE control and used the same 32,768
+input words as DS4 on row 0. All 8,192 projection A outputs and all
+5,120 projection B outputs on that row then matched bit for bit.
+Projection A on row 255 differed in 32 values, with the five
+differences in its input still present. A deliberately flipped output
+bit was detected by the reviewer.
+
+The linked gfx1151 prototype uses wave32 and 63 VGPRs for one token
+or 80 for two, with zero spill in both. An offline rebuild that keeps
+the loops rolled used 19 or 22 VGPRs, with zero spill. That rebuild
+has compile and code-object evidence only. The original-model
+diagnostic exercised the unrolled singleton-input-per-workgroup
+prototype in a multi-row prefill. The kernel is in the diagnostic
+build only. A held-input timing check for the exact AR and PP2048
+shapes and numerical verification of the rolled build remain open.
+
+The masked preflight, diagnostic and review exited zero. The local
+review replay matched and verified all 21 artifacts. External
+retirement and KFD checks passed with unchanged USB4 model and mount.
+Plan `84b79434b4daf1f9f562faeb7cbd178f44bd7927772678d84096179c5b02f614`,
+strong closure `5d3632754ca223c2b58dbf58a7980826e3d156bc81590b11d817a4ecac4e8d8a`,
+release `39aaf9c5bc6f5636fab97128b30d978c830a2ddf69c6eaa8d5d1ea81b7dce552`.
+
 ## November 26 — DeepSeek V4.1 query B BF16 before RoPE
 
 An original-weight PP256 diagnostic compared 161 stage boundaries

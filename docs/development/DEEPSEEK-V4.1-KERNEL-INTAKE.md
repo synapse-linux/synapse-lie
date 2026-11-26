@@ -394,6 +394,12 @@ layer-zero attention residual, after bit-identical embedding and
 attention normalization. The stage comparison tracks the remaining
 numerical differences after restoring the query B rounding boundary.
 [Stage comparison](../PROGRESS.md#november-26--deepseek-v41-query-b-bf16-before-rope).
+The follow-up captures show matching query B, raw KV and inverse RoPE
+for the first sampled row of layer zero. The grouped attention output
+A projection introduces a difference on that identical input.
+An ordered-partial projection prototype makes both Q8 outputs exact
+on that row. Its multi-regime numerical and timing qualification is open.
+[Attention boundary comparison](../PROGRESS.md#november-26--deepseek-v41-layer-zero-attention-projections).
 [Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
 [PP2048/TG128 comparison](../PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
 The first provider supports one text sequence. Speculative generation,
