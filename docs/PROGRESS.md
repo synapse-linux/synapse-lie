@@ -331,6 +331,70 @@ Model plan `f7ffe57b4f699e77d3555209a59ac52a80123356160532ca076e068194a1ea27`,
 `6c587c4ae500802fc9112bda594d72b608cac45ae660d05e797c1448bc8fa9c1`,
 release `5a0525adfb4785161d813b106dca70e166f1d87f1181ece076b12934018d2253`.
 
+### R628 kernel attribution on .157
+
+A separate cold 8K/TG1 rocprofv3 replay used the retained R627 executable
+and its original 8192 input prefix, context 262273, YaRN2 and 2048-token
+chunks. The same trace workload also ran on the current Q2 and Q4. The
+Q4 arm enabled the Gufo paired gate/up and mixed wide MXFP4 routes.
+Reported milliseconds sum GPU kernel durations. They are separate from
+the unprofiled throughput measurements above.
+
+| First 2048 physical IDs | R627 October | R627 replay | Current Q2 | Current Q4 |
+| --- | ---: | ---: | ---: | ---: |
+| Total kernel time (ms) | 1208.8 | 1398.5 | 1404.6 | 1448.4 |
+| SSM input (36 launches) | 148.0 | 180.6 | 180.9 | 174.5 |
+| GDN (221 launches) | 116.8 | 136.6 | 137.9 | 137.7 |
+| WMMA attention (12 launches) | 43.7 | 52.7 | 53.7 | 53.2 |
+| Dense projections | 198.1 | 231.3 | 233.7 | 230.3 |
+| HC and HC projection helpers | 305.2 | 327.6 | 325.9 | 342.3 |
+| Routed gate/up | 210.7 | 252.2 | 254.9 | 246.0 |
+| Routed down | 148.9 | 179.2 | 179.7 | 187.7 |
+| Separate MoE epilogue | 0.7 | 0.7 | 0.7 | 53.7 |
+
+The current Q2 and Q4 use the same tagged WMMA attention at 4K
+(132.4 vs 129.8 ms in the kernel) and the same fixed-shape attention
+projection at 2K (56.4 vs 54.0 ms). The table includes the instantiation
+of DenseF16 with `kHcMix=true` under HC. Q4 reads and reduces F32 routed
+expert outputs in a separate MoE epilogue. Q2 fuses the reduction into
+HC on that geometry. A Q4 candidate can preserve F32 expert outputs
+and materialized normalization while trying the same fusion boundary.
+
+With the identical R627 executable, first-chunk kernel time increased
+189.7 ms since October across multiple families. Current Q2 adds about
+6.1 ms to that replay. During chunks 2–4, median busy GPU clock was
+2.54–2.73 GHz in the historical trace (8 samples total) and 1.81–1.99
+GHz in the replay (26 samples). The concurrent power readings were
+also lower. The traces establish a different operating regime and
+leave its cause open.
+
+All three traces and both masked preflights exited zero. The frozen
+review exited 1 because it counted only the old WMMA symbols. An offline
+replay on the same hash-verified traces added the tagged symbol to
+the classifier and confirmed all 12 WMMA calls in every chunk.
+Collection verified 44 hashes. Two external scans verified release.
+Plan `f6e9f1dd974229f5da49e44644256e4b6ff997013f13f8d2a88538bf191b93b1`,
+strong `2a49aa2b2423630f125f5ce14947244d33c5db8faae915117b79177c257c1f13`,
+release `09a426f2bf0f49648eacd09c32c0ad37315e8709754a4e646683c051924f3d10`.
+
+The materialized F32 MoE/HC candidate fused the same F32 expert rows
+with the next combine. It kept the materialized norm and the Gufo
+gate/up and mixed wide down paths fixed. Five ASan/UBSan host tests
+passed. On the original Q4 at PP2048/TG128, its unprofiled ABBA
+measured 1473.726 to 1479.445 PP tok/s (+0.388%, orders -0.011% and
++0.788%), and 25.998 to 25.980 AR tok/s. The 128 output IDs were
+identical in all four requests. The candidate trace confirms 47
+materialized fused calls, zero deferred calls and zero separate MoE
+epilogues. The gain is within control variation. The candidate stays
+out of the shipped dispatch and the patch is retained with the logs.
+The 1700 PP target remains open.
+
+The independent replay matched the frozen reviewer, all 51 artifact
+hashes verified, and the external two-scan release check passed.
+Plan `d6f067d7c914887d3c906bcec86165270b4a6f415c33fb9098363dfe815e88a3`,
+strong `c320716e4d48da7b675a005c4e345fb7a2fffba702c6d5aa92354ae797aea74e`,
+release `65dcd75a8efbff42d813e4b868cd3210952362b0de2b6c1060bd75c8ab059326`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
