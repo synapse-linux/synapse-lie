@@ -3169,6 +3169,56 @@ Plan `f16821e825a2466ee113587618880ce830f3042b54fd249512061262958a99ab`,
 strong `09dd7d448bc2aeefd0f6e2862b72c0b8f3bb6c3e82bac118ac8e704e01f93105`,
 release `35c6961ad9a1679a2f757b0cde948463de524acb06a439af1a84784e97af3795`.
 
+The original Antirez Q4 C1 PP2048/TG128 AR comparison uses the
+same executable and 2,048 physical IDs, with prefix reuse disabled.
+The separate diagnostic traces reach the 36 panel producer and
+projection pairs. All eight measured output streams match exactly.
+
+| Metric | Row-major | Panel16 | Change |
+| --- | ---: | ---: | ---: |
+| Aggregate PP (tok/s) | 1457.081 | 1437.792 | -1.324% |
+| Aggregate AR TG (tok/s) | 25.845 | 25.292 | -2.139% |
+| Profiled GDN and projection (ms) | 187.458 | 181.305 | -3.283% |
+| All profiled PP kernels (ms) | 1365.611 | 1373.491 | +0.577% |
+
+The aggregate includes control-b at 1230.771 PP tok/s and candidate-c
+at 1155.120 PP tok/s. The two order groups give +0.189% and -2.621%
+PP. The cause of the variation is unresolved. The panel remains a
+diagnostic. The verified selected reference remains 1574.985 PP tok/s,
+about 95.6 ms per chunk from the 1700 tok/s target. The frozen review
+and replay match, 89 hashes verify and both external scans pass.
+Plan `5fcdd9e80fc119b4baaea1a84fcb3503d056fcbee6a910c6168bb6fa61308d99`,
+strong `83f12c004ce53890593ecc43792e09d6694a95280e6f025a21f771f049f9c11e`,
+release `db8ad538cdfdfb1dafca90dd43a0685b89521aaf795d8a7fa8c6dc7c1d0a33ea`.
+
+### Eight-token fused GDN recurrence windows
+
+The same 48-head wave32 kernel processes eight tokens per workgroup
+window with either adjacent or strided token pairs per wave. At PP2048
+the recurrence loop makes 256 block-wide synchronization calls versus
+512 in the four-token control. The update order and F32 recurrence stay
+the same. Both variants use 45,376 LDS bytes and 235 VGPR per wave
+versus 22,688 LDS bytes and 206 VGPR in the control. All three have zero
+private memory and zero spills. The control machine body matches the
+native reference byte for byte.
+
+| Synthetic PP2048 interval | Median (ms) | Change |
+| --- | ---: | ---: |
+| Four-token control | 2.30683 | |
+| Eight-token, strided pairs | 3.31901 | +43.878% |
+| Eight-token, adjacent pairs | 3.22967 | +40.005% |
+
+Both variants lose all twelve adjacent timing comparisons. Across
+17, 127, 2048 and 2049 input tokens, all 3,145,728 F32 state words,
+26,056,704 F16 output words and 512 guard checks match. The variants
+remain diagnostic. The measurement supports retaining the four-token
+window. It does not isolate the effect of LDS residency from the
+register and instruction changes. The frozen review and replay match,
+17 hashes verify and both external scans pass.
+Plan `815cdeaf63cbf48a517eae09de9f0d48930725298f5ac6c94fb995c5574b2526`,
+strong `d8157c96814e4d1505583e0c7435f13d69babc950a602f38a91f3347a1fbe021`,
+release `b40b8674a357f889fd458b68c90de75f44cb4a26f18aa343ae4dae7739a56f96`.
+
 ### Shared GDN prefill lookahead distance
 
 The latest original Q4 trace spends 104.332 ms in 36 shared fused
