@@ -2893,6 +2893,102 @@ Plan `a3a5eac28d5018e73da6ad3031850e7e8a096aadd8cfa12a9c445a894f4747c2`,
 strong `05760c25e5687b997544d4aeadfdd9497b70d7feea8560ea10e2a7483a14d80b`,
 release `709c4f238746705e1d463510498221eb9f9ed8cb6838939101daf27fcbb0ee82`.
 
+### F16 handoff from routed gate/up to MXFP4 down
+
+The selected gate/up writes the F16 SwiGLU activation at the
+original token slot. Down gathers the same activation by
+`rows_slot` and writes its F32 result to the original slot.
+The experimental gate/up writes directly into the padded
+expert bucket. Down reads from that bucket and keeps the
+original F32 scatter. One variant skips unwritten padding in
+both operators. A second writes zeros at the producer so
+the consumer can read contiguous padded rows. The same two
+variants also run with the producer writing global K64 panels
+over all expert rows. No packing launch or lower precision is
+introduced.
+
+The fixture uses the original trace's approximate median
+tile counts, with 147 BN128 and 214 BN64 descriptors covering
+20,480 live slots. Every handoff compares 13,107,200 live F16
+words, 1,812,480 padding words and all output guards. The same
+52,428,800 down values and 5,242,880 ordered F32 expert outputs
+match bit for bit in every arm. The 40 independent FP64
+reduction witnesses pass. The total scratch required by the
+compact layout is at most `(20,480 + 15 × 512) × 640 × 2` bytes.
+The existing `up_e` F32 allocation holds `20,480 × 640 × 4`
+bytes at PP2048.
+
+| Synthetic gate/up, down and reduction | Native (ms) | Sparse compact (ms) | Zero-filled compact (ms) |
+| --- | ---: | ---: | ---: |
+| Expert row order | 9.55610 | 9.55812 (+0.021%) | 9.58372 (+0.289%) |
+| Global K64 panels | 9.61104 | 9.56374 (-0.492%) | 9.54680 (-0.668%) |
+
+Each comparison uses 24 samples per arm. The global panel
+variants each win 13 of 24 adjacent groups. Median paired
+changes are -0.064% and -0.102%. These samples do not confirm
+an end-to-end gain. Global panels increase down VGPRs from
+122/170 to 126/178 at BN64/128. The four native fixture bodies
+match production and all variants retain the native LDS and
+barrier counts with zero scratch or spills.
+
+Both reviews replay, each inventory verifies 17 hashes and their
+external scans pass.
+Expert-row plan `d4358faaa12667a546d4b6db7ac22b230a024f18622d35b9bbbb12e58043d7a6`,
+strong `678474d4d35b0142b6bcbd72d376cf4ffe232c868c10eabf8f1519eb9f6302f4`,
+release `a714c1ca8c8cde02a7e318660bf64337fd76e84e843ec4470f78f73ed640e790`.
+Global-panel plan `7b04da3a90a9ab5b8867276cf8ada137e9ee36aafa2c570672310cc71bebd853`,
+strong `0e3893d3372d0f9af41472bd214f606c173ed4a415c8552f463a650f1e9b0810`,
+release `99fafdcb4ce46a734d1c40bffda315856f4b64f54d8d1212ebbf71862500c657`.
+
+The final fixture places K64 panels inside each 16- or 32-row
+group. Down advances by a compile-time panel stride. Both
+variants zero the existing bucket padding. The 32-row version
+reserves and checks one additional unwritten half-group at the
+end of its capacity. The number of GPU launches is unchanged.
+This restores the native down VGPR counts. The four native
+bodies still match production and all variants have zero spills.
+
+At the same live geometry, the native median is 9.50872 ms.
+The 16-row panels take 9.54526 ms (+0.384%) and the 32-row
+panels 9.57208 ms (+0.666%). They win seven and nine of 24
+adjacent comparisons. Full F16/F32 parity, zero-filled
+padding, guards and the FP64 witnesses pass. Keep the native
+handoff. Two local generator/audit attempts failed on quoting
+and a mangled template suffix before admission. The corrected
+review and replay match, 17 hashes verify and both external
+release scans pass.
+Plan `7841818b335bc48dd2f1215c222f12152500b788c7c0edf397fedc452e59b08d`,
+strong `cbf030ced3ec1c27c3be16abad8c4c701f8be0fafec7b0010030cabe33194cd3`,
+release `ae0c8e3b2841bacd5af942675f8831fe3de8ef5c9d62aed18ec48dbe89f59e19`.
+
+### Remaining prefill time in the matched Q2 and Q4 traces
+
+A read-only replay verifies both trace hashes under the closed
+shared-cursor plan and accounts for all 1,431 prefill launches
+in each model. Shared down is identified by its position after
+the shared pair. The follow-on SSM projection is identified
+separately by its position after the fused GDN. Both positions
+also check the dense launch geometry.
+
+| PP2048 GPU interval | Q2 (ms) | Q4 (ms) |
+| --- | ---: | ---: |
+| Route selection, packing, routed gate/up and down | 471.223 | 432.423 |
+| Remaining kernels, including expert reduction and HC | 957.537 | 958.028 |
+| Shared SSM input, boundary, GDN and output (included above) | 389.046 | 387.039 |
+| Gaps outside GPU kernels | 9.661 | 10.615 |
+
+The Q4 routed chain spends 38.800 ms less than Q2 in this
+matched capture. Their remaining kernel sums differ by
+0.491 ms despite the different expert reduction paths. The
+Q4 handoff fixtures above therefore address an already faster
+chain. On the best verified unprofiled Q4 result, reaching
+1700 requires reducing a 1300.330 ms chunk to 1204.706 ms.
+The shared SSM sequence is a substantial candidate for that
+95.624 ms gap. Trace timing alone does not identify a
+hardware resource limit or predict a whole-model gain.
+Matched plan `ec424b82e840ebb583fa5e8cb201ba7cf0d513505337bdaa3c76ea1214faf4dc`,
+strong `c2e4169cef75eb3806957e480c1b43d74395bf0de283bb403ffb6541392243ed`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
