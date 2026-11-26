@@ -30,6 +30,55 @@ __launch_bounds__(512) __global__ void HcQ4ResidualPanelMix(const void* __restri
 }
 }
 
+namespace lie::qwen_hip::hc {
+using scalar::kThreads;
+using scalar::WaveSum;
+
+__global__ void HcInjectQ4NormOrdered(const float* residual, const float* weights,
+    float* inject, const float* scales, const float* gamma) {
+  constexpr std::uint32_t kHidden = 2560, kStreams = 4;
+  constexpr std::size_t kWidth = kHidden * kStreams;
+  const std::uint32_t t = blockIdx.x;
+  const std::uint32_t i = (blockIdx.y * blockDim.x + threadIdx.x) * 4;
+  const float* row = residual + static_cast<std::size_t>(t) * kWidth;
+  float4 v[kStreams];
+#pragma unroll
+  for (std::uint32_t s = 0; s < kStreams; ++s) {
+    const std::size_t idx = static_cast<std::size_t>(s) * kHidden + i;
+    v[s] = i < kHidden
+        ? f16_projection::NormViewLoad4(row + idx, gamma + idx,
+              scales[static_cast<std::size_t>(t) * kStreams + s])
+        : float4{0.0f, 0.0f, 0.0f, 0.0f};
+  }
+  __shared__ float partial[kStreams][kThreads / 32];
+  const std::uint32_t lane = threadIdx.x % warpSize;
+  const std::uint32_t wave = threadIdx.x / warpSize;
+#pragma unroll
+  for (std::uint32_t o = 0; o < kStreams; ++o) {
+    float dot = 0.0f;
+    if (i < kHidden) {
+      const float* w = weights + static_cast<std::size_t>(o) * kWidth + i;
+      float4 q[kStreams];
+#pragma unroll
+      for (std::uint32_t s = 0; s < kStreams; ++s)
+        q[s] = f16_math::Load4(w + static_cast<std::size_t>(s) * kHidden);
+      dot = hc_mix::HcInjectParentOrderedDot(v[0], v[1], v[2], v[3],
+                                              q[0], q[1], q[2], q[3], o);
+    }
+    dot = WaveSum(dot);
+    if (lane == 0) partial[o][wave] = dot;
+  }
+  __syncthreads();
+  if (threadIdx.x < kStreams) {
+    float total = 0.0f;
+    for (std::uint32_t w = 0; w < blockDim.x / warpSize; ++w)
+      total += partial[threadIdx.x][w];
+    inject[(static_cast<std::size_t>(t) * kStreams + threadIdx.x) * gridDim.y +
+           blockIdx.y] = total;
+  }
+}
+}
+
 extern "C" bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding* b,
     const lie_qwen_hc_q4_residual* state,void* stream) {
   lie_qwen_f16_projection_plan plan{};
@@ -44,5 +93,25 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding* b,
       static_cast<__half*>(b->span[LIE_QWEN_HQV_MIX_HALF].data),b->span[LIE_QWEN_HQV_Q8].data,
       f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_SCALES),f(LIE_QWEN_HQV_BLOCK),
       static_cast<const float*>(state->weights.data));
+  return hipGetLastError()==hipSuccess;
+}
+
+extern "C" bool lie_hip_qwen_hc_q4_norm_mix(const void* up,const void* low,
+    const lie_qwen_hc_norm_state* norm,const float* weights,float* mixed,
+    void* mixed_half,float* inject,void* stream) {
+  using namespace lie::qwen_hip::f16_projection;
+  lie_qwen_f16_projection_plan plan{};
+  if (!norm || norm->rows != 2048 || !norm->residual || !norm->gamma ||
+      !norm->scales || !up || !low || !weights || !mixed || !mixed_half || !inject ||
+      !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_HC_MIX_RAW,
+          norm->rows,10240,320,&plan)) return false;
+  const auto st = static_cast<hipStream_t>(stream);
+  hipLaunchKernelGGL((HcQ8NormViewMix<>),dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),
+      0,st,up,static_cast<const __half*>(low),mixed,norm->rows,norm->residual,
+      static_cast<__half*>(mixed_half),nullptr,norm->gamma,norm->scales);
+  if (hipGetLastError()!=hipSuccess) return false;
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcInjectQ4NormOrdered,
+      dim3(norm->rows,plan.inject_parts),dim3(plan.inject_threads),0,st,
+      norm->residual,weights,inject,norm->scales,norm->gamma);
   return hipGetLastError()==hipSuccess;
 }

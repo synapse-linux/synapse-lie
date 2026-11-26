@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_HC_Q4_RESIDUAL_H
 #define LIE_QWEN_HC_Q4_RESIDUAL_H
 #include "lie/qwen_hc_q8_norm_view.h"
+#include "lie/qwen_hc_state.h"
 
 #ifndef LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
 #define LIE_QWEN_HC_Q4_RESIDUAL_ENABLED 0
@@ -45,10 +46,15 @@ bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, float eps, void *stream);
 bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, void *stream);
+/* Select exactly one F32 publication: materialized normal, or scales
+ * borrowed by the next ordinary layer. Both paths write norm_half. */
 bool lie_hip_qwen_hc_q4_residual_resume(float *res, const float *prior_out,
     const lie_qwen_hc_q4_residual *, const float *experts, const float *expert_weights,
     const float *shared, const float *gate, const float *inject, const float *gamma,
-    float *normal, void *norm_half, float eps, void *stream);
+    float *normal, float *norm_scales, void *norm_half, float eps, void *stream);
+bool lie_hip_qwen_hc_q4_norm_mix(const void *up, const void *low,
+    const lie_qwen_hc_norm_state *norm, const float *weights, float *mixed,
+    void *mixed_half, float *inject, void *stream);
 
 #ifdef __cplusplus
 }

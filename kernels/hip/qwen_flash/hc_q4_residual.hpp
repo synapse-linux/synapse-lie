@@ -32,6 +32,18 @@ __global__ void HcQ4ResidualMoeKernel(float* res, const float* expert_out, const
 #include "hc_moe_f32_half.inc"
 #undef LIE_HC_Q4_DEFER_RESIDUAL
 }
+
+__global__ void HcQ4ResidualDeferredNorm(float* res, const float* expert_out, const float* weights,
+    const float* shared_out, const float* gate, std::uint32_t gate_stride,
+    std::uint32_t used, const float* inject, std::uint32_t inject_parts,
+    const float* gamma, std::uint32_t hidden, float eps, __half* norm_half,
+    const float* prior_out, const float* prior_weight, float* norm_scales) {
+#define LIE_HC_Q4_DEFER_RESIDUAL 1
+#define LIE_HC_Q4_DEFER_NORM 1
+#include "hc_moe_f32_half.inc"
+#undef LIE_HC_Q4_DEFER_NORM
+#undef LIE_HC_Q4_DEFER_RESIDUAL
+}
 }
 
 extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* b,
@@ -51,13 +63,22 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* 
 extern "C" bool lie_hip_qwen_hc_q4_residual_resume(float* res,const float* prior_out,
     const lie_qwen_hc_q4_residual* state,const float* expert,const float* expert_weight,
     const float* shared,const float* gate,const float* inject,const float* gamma,
-    float* normal,void* norm_half,float eps,void* stream) {
+    float* normal,float* norm_scales,void* norm_half,float eps,void* stream) {
   if (!res||!prior_out||!state||!state->pending||!state->weights.data||!expert||
-      !expert_weight||!shared||!gate||!inject||!gamma||!normal||!norm_half||
+      !expert_weight||!shared||!gate||!inject||!gamma||!norm_half||
+      (normal==nullptr)==(norm_scales==nullptr)||
       !__builtin_isfinite(eps)||eps<=0) return false;
-  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualMoeKernel,dim3(2048),dim3(256),0,
-      static_cast<hipStream_t>(stream),res,expert,expert_weight,shared,gate,513,10,
-      inject,3,gamma,normal,2560,eps,static_cast<__half*>(norm_half),prior_out,
-      static_cast<const float*>(state->weights.data));
+  const auto st=static_cast<hipStream_t>(stream);
+  const auto half=static_cast<__half*>(norm_half);
+  const auto prior_weight=static_cast<const float*>(state->weights.data);
+  if (norm_scales) {
+    hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualDeferredNorm,dim3(2048),dim3(256),0,
+        st,res,expert,expert_weight,shared,gate,513,10,inject,3,gamma,2560,eps,
+        half,prior_out,prior_weight,norm_scales);
+  } else {
+    hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualMoeKernel,dim3(2048),dim3(256),0,
+        st,res,expert,expert_weight,shared,gate,513,10,inject,3,gamma,normal,2560,
+        eps,half,prior_out,prior_weight);
+  }
   return hipGetLastError()==hipSuccess;
 }

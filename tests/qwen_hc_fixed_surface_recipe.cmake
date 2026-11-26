@@ -87,8 +87,8 @@ endif()
 # The full restored source already matches every byte of the current parent.
 # Check the two HC call sites explicitly instead of counting unrelated operators.
 foreach(hc_gate
-    "prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject)) {"
-    "nullptr,allow_q8_view?&q8_norm_view:nullptr)) return false;")
+    "prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject,\n               nullptr, nullptr, &q4_next_norm)) {"
+    "nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual)) return false;")
   string(FIND "${code}" "${hc_gate}" found)
   if(found LESS 0)
     message(FATAL_ERROR "HC attention/FFN caller gate changed")

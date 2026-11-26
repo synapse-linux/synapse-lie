@@ -97,6 +97,12 @@
     }
     scale[k] = rsqrtf(total / static_cast<float>(hidden) + eps);
   }
+#if defined(LIE_HC_Q4_DEFER_NORM)
+  if (threadIdx.x == 0) {
+    *reinterpret_cast<float4*>(norm_scales + static_cast<std::size_t>(t) * kStreams) =
+        float4{scale[0], scale[1], scale[2], scale[3]};
+  }
+#endif
 #pragma unroll
   for (std::uint32_t c = 0; c < kMaxChunks; ++c) {
     const std::uint32_t e = (c * kThreads + threadIdx.x) * 4;
@@ -109,11 +115,12 @@
       const float4 gm = *reinterpret_cast<const float4*>(gamma + e);
       n = float4{v[c].x * sc * gm.x, v[c].y * sc * gm.y, v[c].z * sc * gm.z,
                  v[c].w * sc * gm.w};
-      float* out = xn + (static_cast<std::size_t>(t) * hc_dim) + e;
       // Anchor F32 rounding before conversion. Without this barrier
       // fast-math can emit a mixed FMA rounding directly into F16.
       asm("" : "+v"(n.x), "+v"(n.y), "+v"(n.z), "+v"(n.w));
-      *reinterpret_cast<float4*>(out) = n;
+#if !defined(LIE_HC_Q4_DEFER_NORM)
+      *reinterpret_cast<float4*>(xn + static_cast<std::size_t>(t) * hc_dim + e) = n;
+#endif
       if (norm_half != nullptr) {
         __half* half = norm_half + (static_cast<std::size_t>(t) * hc_dim) + e;
         *reinterpret_cast<__half2*>(half) = __floats2half2_rn(n.x, n.y);

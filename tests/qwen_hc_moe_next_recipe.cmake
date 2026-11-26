@@ -28,7 +28,7 @@ foreach(fragment
     "prefill_phase && !session.mtp_enabled_ && !speculative,\n        adjacent, steering_ffn"
     "prepare_inject ? &layers[il + 1].hc_attn : nullptr, nullptr"
     "prepare_inject ? &deferred_inject : nullptr"
-    "!speculative, &deferred_inject)"
+    "!speculative, &deferred_inject,\n               nullptr, nullptr, &q4_next_norm)"
     "lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)"
     "lie_qwen_hc_deferred_inject_publish(deferred_ticket,"
     "&hc_state_.deferred,next->inject.f32(),s_.inject)"

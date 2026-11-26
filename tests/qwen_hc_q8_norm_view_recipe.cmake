@@ -10,6 +10,12 @@ foreach(fragment
     "q4_residual.pending ? nullptr : s_.block_out"
     "lie_hip_qwen_hc_q4_residual_resume"
     "lie_hip_qwen_hc_q4_residual_mix(&view_binding,q4_residual,stream_)"
+    "scales ? nullptr : s_.xn,scales,norm_half"
+    "lie_qwen_hc_norm_publish(q4_next_norm,res,gamma,scales,n_tokens)"
+    "epilogue_route.kind!=LIE_QWEN_HC_EPILOGUE_RAW_F16"
+    "lie_qwen_hc_norm_matches(q4_next_norm,res,m.norm.f32(),n_tokens)"
+    "lie_hip_qwen_hc_q4_norm_mix(m.up.data,s_.hc_gate,&q4_norm"
+    "Q4 deferred norm has no exact half down reader"
     "if (keep_f32_experts) return true"
     "Q4 deferred residual retirement failed"
     "lie_qwen_hqv_valid(&binding)"
@@ -33,7 +39,7 @@ foreach(fragment
     message(FATAL_ERROR "HC normalized-view owner/phase/fallback lost ${fragment}")
   endif()
 endforeach()
-if(format_code MATCHES "q8_norm_view|lie_qwen_hqv_")
+if(format_code MATCHES "q8_norm_view|lie_qwen_hqv_|q4_next_norm")
   message(FATAL_ERROR "Format-only caller acquired HC normalized view")
 endif()
 foreach(fragment "option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC"

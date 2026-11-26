@@ -1,17 +1,17 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "First ordinary PP2048 only. Keep the F32 attention output alive through the packed HC panel and ordered F32 MoE reduction.",
+  "purpose": "First ordinary PP2048 only. Keep the F32 attention output alive through the packed HC panel and ordered F32 MoE reduction. Preserve half down and reuse the exact raw F16 view for the next layer.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "      bool register_even_scope = false) const;",
-      "new": "      bool register_even_scope = false, lie_qwen_hc_q4_residual* q4_residual = nullptr) const;"
+      "new": "      bool register_even_scope = false, lie_qwen_hc_q4_residual* q4_residual = nullptr,\n      lie_qwen_hc_norm_state* q4_next_norm = nullptr) const;"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "      lie_qwen_hqv_ticket* q8_view = nullptr) const;",
-      "new": "      lie_qwen_hqv_ticket* q8_view = nullptr, const lie_qwen_hc_q4_residual* q4_residual = nullptr) const;"
+      "new": "      lie_qwen_hqv_ticket* q8_view = nullptr, const lie_qwen_hc_q4_residual* q4_residual = nullptr,\n      lie_qwen_hc_norm_state* q4_next_norm = nullptr) const;"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -21,12 +21,12 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "                       bool register_even_scope) const {",
-      "new": "                       bool register_even_scope, lie_qwen_hc_q4_residual* q4_residual) const {"
+      "new": "                       bool register_even_scope, lie_qwen_hc_q4_residual* q4_residual,\n                       lie_qwen_hc_norm_state* q4_next_norm) const {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "  if (lie_qwen_hc_take_f32(&hc_state_)) {",
-      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (q4_residual && q4_residual->pending) {\n    if (produce_half && c.hc_low_rank == 320 && c.num_experts == 512 &&\n        c.num_experts_used == 10 && n_tokens == 2048 && hc_state_.inject_parts == 3 &&\n        !hc_state_.moe_pending && !hc_state_.moe_f32_pending &&\n        lie_hip_qwen_hc_q4_residual_resume(res,s_.block_out,q4_residual,s_.down_e,\n            s_.weights,s_.shexp_out,s_.router + 512,s_.inject,gamma,s_.xn,\n            norm_half,c.rms_eps,stream_)) {\n      publish_half();\n      q4_residual->pending = false;\n    }\n    return;\n  }\n#else\n  (void)q4_residual;\n#endif\n  if (lie_qwen_hc_take_f32(&hc_state_)) {"
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (q4_residual && q4_residual->pending) {\n    if (produce_half && c.hc_low_rank == 320 && c.num_experts == 512 &&\n        c.num_experts_used == 10 && n_tokens == 2048 && hc_state_.inject_parts == 3 &&\n        !hc_state_.moe_pending && !hc_state_.moe_f32_pending) {\n      // Omit the surface only if both next-layer readers support the view.\n      float* scales = nullptr;\n      if (q4_next_norm && next && gamma == next->norm.f32() &&\n          !next->inject.empty() && HcDownChainEnabled()) {\n        const auto request = HcProjection(*next, s_.inject, n_tokens, false);\n        if (request.inject.storage_type == LIE_GGUF_F32 &&\n            lie_qwen_hc_down_chain_eligible(&request, true)) {\n          scales = s_.hc_gate + std::size_t(n_tokens) * c.hc_low_rank;\n        }\n      }\n      const bool enqueued = lie_hip_qwen_hc_q4_residual_resume(\n          res,s_.block_out,q4_residual,s_.down_e,s_.weights,s_.shexp_out,s_.router + 512,\n          s_.inject,gamma,scales ? nullptr : s_.xn,scales,norm_half,c.rms_eps,stream_);\n      if (enqueued && (!scales ||\n          lie_qwen_hc_norm_publish(q4_next_norm,res,gamma,scales,n_tokens))) {\n        publish_half();\n        q4_residual->pending = false;\n      }\n    }\n    return;\n  }\n#else\n  (void)q4_residual;\n  (void)q4_next_norm;\n#endif\n  if (lie_qwen_hc_take_f32(&hc_state_)) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -36,7 +36,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "                     lie_qwen_hqv_ticket* q8_view) const {",
-      "new": "                     lie_qwen_hqv_ticket* q8_view, const lie_qwen_hc_q4_residual* q4_residual) const {"
+      "new": "                     lie_qwen_hqv_ticket* q8_view, const lie_qwen_hc_q4_residual* q4_residual, lie_qwen_hc_norm_state* q4_next_norm) const {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -86,7 +86,42 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_));\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il",
-      "new": "        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_),\n        &q4_residual);\n    if (q4_residual.pending) {\n      AssignError(error_msg,\"Q4 deferred residual retirement failed\");\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il"
+      "new": "        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_),\n        &q4_residual, defer_q4_next_norm && prepare_inject ? &q4_next_norm : nullptr);\n    if (q4_residual.pending) {\n      AssignError(error_msg,\"Q4 deferred residual retirement failed\");\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool consume_deferred = epilogue_route.consume_deferred;",
+      "new": "  lie_qwen_hc_norm_state q4_norm{};\n  if (q4_next_norm && q4_next_norm->rows) {\n    const bool half_ready=lie_qwen_stage_match(&stage_cache_,LIE_QWEN_STAGE_F16,\n        s_.xn,n_tokens,c.HcDim());\n    if (!normed || !ordinary_prefill || !half_ready || !HcDownChainEnabled() ||\n        epilogue_route.kind!=LIE_QWEN_HC_EPILOGUE_RAW_F16 ||\n        !lie_qwen_hc_norm_matches(q4_next_norm,res,m.norm.f32(),n_tokens)) {\n      AssignError(error_msg,\"Q4 next-layer norm did not reach its exact raw F16 reader\");\n      return false;\n    }\n    q4_norm=*q4_next_norm;\n    lie_qwen_hc_norm_clear(q4_next_norm);\n  }\n  const bool consume_deferred = epilogue_route.consume_deferred;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!down_chain) {",
+      "new": "    if (!down_chain) {\n      if (q4_norm.rows) {\n        AssignError(error_msg,\"Q4 deferred norm has no exact half down reader\");\n        return false;\n      }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMixRawF16Gemm(m.up.data, reinterpret_cast<const __half*>(s_.hc_gate),\n                         xn, fused_inject ? m.inject.f32() : nullptr, mixed,\n                         static_cast<__half*>(s_.x_half), inject, n_tokens,\n                         c.hidden_size, c.hc_low_rank, stream_)) {",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n    if (q4_norm.rows) {\n      if (!fused_inject || !lie_hip_qwen_hc_q4_norm_mix(m.up.data,s_.hc_gate,&q4_norm,\n          m.inject.f32(),mixed,s_.x_half,inject,stream_)) {\n        AssignError(error_msg, \"Q4 deferred raw F16 mixer failed\");\n        return false;\n      }\n    } else\n#endif\n    if (!HcMixRawF16Gemm(m.up.data, reinterpret_cast<const __half*>(s_.hc_gate),\n                         xn, fused_inject ? m.inject.f32() : nullptr, mixed,\n                         static_cast<__half*>(s_.x_half), inject, n_tokens,\n                         c.hidden_size, c.hc_low_rank, stream_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  lie_qwen_hc_deferred_inject_ticket deferred_inject{};",
+      "new": "  lie_qwen_hc_deferred_inject_ticket deferred_inject{};\n  lie_qwen_hc_norm_state q4_next_norm{};\n  static const bool defer_q4_next_norm = lie_kernel_variant_enabled(true,\n      std::getenv(\"LIE_DIAG_Q4_DEFER_NORM\"));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject)) {",
+      "new": "               prefill_phase && !session.mtp_enabled_ && !speculative, &deferred_inject,\n               nullptr, nullptr, &q4_next_norm)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    static const bool down_chain_enabled = [] {\n      const char* p = std::getenv(\"LIE_DIAG_HC_DOWN_CHAIN\");\n#if defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED\n      return !p || std::strcmp(p, \"1\") == 0;\n#else\n      return p && std::strcmp(p, \"1\") == 0;\n#endif\n    }();\n    if (down_chain_enabled &&",
+      "new": "    if (HcDownChainEnabled() &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "void Executor::CombinePrepared(",
+      "new": "static bool HcDownChainEnabled() {\n#if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)\n  static const bool enabled = [] {\n    const char* value = std::getenv(\"LIE_DIAG_HC_DOWN_CHAIN\");\n#if defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED\n    return !value || std::strcmp(value, \"1\") == 0;\n#else\n    return value && std::strcmp(value, \"1\") == 0;\n#endif\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\n\nvoid Executor::CombinePrepared("
     }
   ]
 }

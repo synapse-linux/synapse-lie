@@ -14,9 +14,11 @@ string(JSON code GET "${changed}" "${executor}")
 string(JSON declaration GET "${changed}" "${header}")
 foreach(fragment "lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_prefill)"
                  "LIE_QWEN_HC_DOWN_CHAIN_ENABLED"
-                 "return !p || std::strcmp(p, \"1\") == 0;"
+                 "return !value || std::strcmp(value, \"1\") == 0;"
+                 "gamma == next->norm.f32() &&\n          !next->inject.empty() && HcDownChainEnabled()"
+                 "lie_qwen_hc_down_chain_eligible(&request, true)"
                  "PrepareHalfInput(s_.xn, n_tokens, c.HcDim())"
-                 "lie_hip_qwen_hc_down_silu_half(&binding, stream_)"
+                 "lie_hip_qwen_hc_down_silu_half(&binding,stream_)"
                  "LIE_QWEN_DENSE_HC_DOWN_SILU_HALF"
                  "lie_gufo::observe_dense(m.down.lie_matrix_plan"
                  "if (!down_chain)" "SiluScale(s_.lo" "NarrowActivations(s_.lo"
@@ -26,17 +28,20 @@ foreach(fragment "lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_
     message(FATAL_ERROR "HC chain selected source lost ${fragment}")
   endif()
 endforeach()
-string(REGEX MATCHALL "prefill_phase && !session.mtp_enabled_ && !speculative" semantic "${code}")
-list(LENGTH semantic semantic_count)
-if(NOT semantic_count EQUAL 2)
-  message(FATAL_ERROR "HC chain lost attention/FFN session semantic gates")
-endif()
+foreach(scope
+    "!speculative, &deferred_inject,"
+    "&next_inject,\n               prefill_phase && !session.mtp_enabled_ && !speculative,")
+  string(FIND "${code}" "${scope}" gate)
+  if(gate LESS 0)
+    message(FATAL_ERROR "HC chain lost attention/FFN session semantic gates")
+  endif()
+endforeach()
 string(FIND "${declaration}" "bool ordinary_prefill = false" default_off)
 if(default_off LESS 0)
   message(FATAL_ERROR "Other HC callers no longer retain native default")
 endif()
 string(FIND "${code}" "PrepareHalfInput(s_.xn, n_tokens, c.HcDim())" prepare)
-string(FIND "${code}" "lie_hip_qwen_hc_down_silu_half(&binding, stream_)" enqueue)
+string(FIND "${code}" "lie_hip_qwen_hc_down_silu_half(&binding,stream_)" enqueue)
 if(prepare LESS 0 OR enqueue LESS prepare)
   message(FATAL_ERROR "HC input-stage preparation order changed")
 endif()

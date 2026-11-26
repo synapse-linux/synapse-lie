@@ -777,6 +777,73 @@ Plan `dd338956a8ac235c266b3e55fa1484c28804aa7c167c27af64a1f8a5a1de2176`,
 strong `a6a2c2539aa0aa6908b4dd95e571d93d1fda65dd83d3ff13fed3d55f7dc80feb`,
 release `342118d5ad6a3f855086cd3c5105352b4bd6bb40a4816b54c2f44ca12a0aa124`.
 
+### Normal provider build
+
+The provider now applies the exact normalized view inside the existing
+Q4 deferred-residual route when the next layer uses the half down
+chain and raw F16 up projection with F32 injection. The half path
+retains its original input. The borrowed F32 residual, gamma and
+scales live across the adjacent layer boundary on the same stream.
+The physical F32 norm remains available through the materialized
+route when there is no supported adjacent reader.
+
+Bench and server build against the same provider. The compiled
+shared mixer has the same function bytes as the experimental mixer,
+and the materialized MoE control is byte-identical to the previous
+normal build. The new retirement, shared mixer and ordered injection
+use 84, 256 and 42 VGPR respectively, all wave32 with zero scratch
+or spills. Nine focused host checks and the grouped and exact
+source recipes passed. The first source-check run found a stale
+caller signature. The first provider configure failed to locate HIP
+without the pinned local toolchain. Both original failures are retained.
+
+| Original Q4, native C1 PP2048/TG128 AR, cache off | Materialized norm | Deferred norm |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1517.710 | 1542.067 |
+| Decode (tok/s) | 26.046 | 26.014 |
+
+The matched ABBA improves prefill by 1.605% (+1.249% and +1.961%
+by order). All four generated streams contain the same 128 token IDs.
+The two profiled requests find 46 deferred handoffs, both with all
+1,477 prefill kernel launches. The affected chain goes from 184.955 to
+169.251 ms, 15.704 ms of the 22.716 ms GPU kernel-time difference.
+The remaining 7.013 ms fall outside that chain. Fused GDN and both
+routed expert projections keep the same dispatch counts, and the
+deferred-norm kernels do not run in decode.
+
+The unprofiled candidate spends 1328.088 ms per 2048-token prefill,
+123.382 ms above the 1700 tok/s target. The normal benchmark validated
+this prompt and geometry. The server build was linked only. Broader
+quality assessment against the reference expert route remains open.
+All 59 collected hashes, independent replay and both external scans pass.
+Benchmark binary `18a5d840330f92ff75879149f592dfff9d6c048ec118b55368a7d8d15dfccf04`,
+plan `074f8cc64446018004e2b334eb20068683d1d0ab4394b0e3bfedfcd81ed6981d`,
+strong `f96ec737a438a1a0e10b2e765d12fc274d048c8e3796991b8410c9eb83812047`,
+release `326632f732201ff0b6fdf3f42ed001e5463e9382ad2c5e3514a180bcf060361a`.
+
+### Fused next-layer injection fixture
+
+The next candidate reuses the four-stream register-even ownership
+and the parent-ordered injection dot inside the F32 MoE retirement.
+The scale barrier retires the expert row before its LDS storage
+holds the two odd normalized streams. The two even streams stay in
+registers. The next mixer still reconstructs the same F32 norm.
+The candidate uses 93 VGPR and 20,992 bytes LDS, up from 84 VGPR
+and 10,368 bytes, with wave32 and zero scratch or spills.
+
+The synthetic fixture confirms identical residuals, half norms, scales,
+reconstructed F32 norms, mixed outputs and injection partials at 96,
+129, 2048 and 2049 rows. It tests an aliased injection buffer and
+separate input and output. The median GPU-event time at 2048 rows is
+3.52369 ms for separate injection and 3.18634 ms for fused injection
+(-9.574%), with all eight candidates below all eight controls. This
+comparison uses synthetic expert and mixer inputs.
+Independent replay matches, all 17 hashes verify and both external
+scans pass.
+Plan `17700abe3c7e0211cc6d1c8b42c65f3944ffb7f66ab751bc2fbd9bb4137c8040`,
+strong `e7d33c3feb8d4f090b323ec2c524af2a825be98ca26643eb2bf6089c3be4e64b`,
+release `8a6fc57f5ccfbe72bd222523c1776a230284960001409a3d036ab709ee305a79`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
