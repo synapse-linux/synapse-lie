@@ -121,8 +121,8 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
 #include "ssm_lds_layout_kernel.inc"
 #endif
 
-__device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,float scale) {
-  const float4 value=Load4(r),gamma=Load4(g);
+__device__ __forceinline__ float4 NormViewNormalize4(float4 value,const float* g,float scale) {
+  const float4 gamma=Load4(g);
   // Match the selected producer's actual F32 multiply tree; no contraction
   // into the following FMA/half conversion and no precision conversion.
   float4 factor{__fmul_rn(scale,gamma.x),__fmul_rn(scale,gamma.y),
@@ -135,6 +135,9 @@ __device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,fl
     __fmul_rn(value.z,factor.z),__fmul_rn(value.w,factor.w)};
   asm("" : "+v"(n.x), "+v"(n.y), "+v"(n.z), "+v"(n.w));
   return n;
+}
+__device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,float scale) {
+  return NormViewNormalize4(Load4(r),g,scale);
 }
 template<int BM=256,int BN=128,int BK=1,int WM=4,int WN=2,int kRowGroup=8,
     bool kHcMix=true,bool kSsmConv=false,bool kAttention=false,

@@ -27,6 +27,7 @@ function(lie_qwen_hc_up_panel_bind_target target root)
     "${LIE_HIP_ARCHITECTURE}" "${LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC}" "${other_diagnostic}")
   target_compile_definitions(${target} PUBLIC
     "LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=$<BOOL:${enabled}>"
+    "LIE_QWEN_HC_Q4_RESIDUAL_ENABLED=$<BOOL:${enabled}>"
     "LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC}>")
   if(NOT enabled AND NOT LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC)
     return()

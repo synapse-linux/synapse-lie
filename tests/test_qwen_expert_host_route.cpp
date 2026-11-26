@@ -141,6 +141,11 @@ int main() {
     CHECK(mx_dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4);
     CHECK(lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
     CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, 48, 10));
+    auto retained = ud_q4;
+    retained.output_is_block = false;
+    const auto retained_dispatch = lie_qwen_moe_host_dispatch_select(&retained, {}, 48, 12, 20);
+    CHECK(retained_dispatch.epilogue == mx_dispatch.epilogue);
+    CHECK(lie_qwen_moe_mxfp4_wide_down_eligible(&retained, retained_dispatch, rows, 10));
     ud_q4.prefill = false;
     CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
     CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(&ud_q4));

@@ -58,3 +58,7 @@ extern "C" const void *lie_qualify_hcp_function(unsigned kind,unsigned variant) 
     return kind==LIE_HCP_DEFERRED?lie_qualify_hcp_deferred_function(variant):
         lie_qualify_hcp_view_function(variant);
 }
+
+#if defined(LIE_QWEN_HC_Q4_RESIDUAL_ENABLED) && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
+#include "hc_q4_residual_panel.hpp"
+#endif

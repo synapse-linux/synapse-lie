@@ -29,6 +29,10 @@
     }
     w[s] = 2.0f * SigmoidF(logit / static_cast<float>(kStreams));
   }
+#if defined(LIE_HC_Q4_DEFER_RESIDUAL)
+  if (threadIdx.x < 4)
+    residual_weights[static_cast<std::size_t>(t)*4+threadIdx.x] = w[threadIdx.x];
+#endif
   float* dst = res + static_cast<std::size_t>(t) * hc_dim;
   const float* src = block_out + static_cast<std::size_t>(t) * hidden;
   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
@@ -46,7 +50,9 @@
       const float4 b = *reinterpret_cast<const float4*>(src + i);
       v[c] = float4{r.x + b.x * ws, r.y + b.y * ws, r.z + b.z * ws,
                     r.w + b.w * ws};
+#if !defined(LIE_HC_Q4_DEFER_RESIDUAL)
       *reinterpret_cast<float4*>(dst + e) = v[c];
+#endif
       // Retain the measured F32 sum-of-squares contraction order.
       const float sq = __fmaf_rn(
           v[c].x, v[c].x,

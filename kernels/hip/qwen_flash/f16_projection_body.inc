@@ -1022,7 +1022,13 @@
           for (unsigned stream = 0; stream < 4; ++stream) {
             const float* g = gates + stream * kPlane +
                              token_in_tile * kStreamStride + h_local;
-#if defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
+#if defined(LIE_HC_Q4_DEFER_RESIDUAL_PANEL)
+            const auto r = Load4(xn + token * m + stream * hidden + h);
+            const auto prior = Load4(prior_out + token * hidden + h);
+            const auto residual = ApplyResidual4(r,prior,prior_weight[token * 4 + stream]);
+            const float4 v = NormViewNormalize4(residual,norm_gamma + stream * hidden + h,
+                                               norm_scales[token * 4 + stream]);
+#elif defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
             const float4 v = NormViewLoad4(xn + token * m + stream * hidden + h,
                 norm_gamma + stream * hidden + h, norm_scales[token * 4 + stream]);
 #else

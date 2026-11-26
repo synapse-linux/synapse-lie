@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_HC_Q4_RESIDUAL_H
+#define LIE_QWEN_HC_Q4_RESIDUAL_H
+#include "lie/qwen_hc_q8_norm_view.h"
+
+#ifndef LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
+#define LIE_QWEN_HC_Q4_RESIDUAL_ENABLED 0
+#endif
+
+/* Borrowed by one ordinary prefill layer on the executor stream. While
+ * pending, the FFN reduction must leave the original attention row intact. */
+typedef struct {
+    lie_qwen_hqv_span weights;
+    const void *panel;
+    bool pending;
+} lie_qwen_hc_q4_residual;
+
+static inline bool lie_qwen_hc_q4_residual_view_valid(
+        const lie_qwen_hqv_binding *view, const lie_qwen_hc_q4_residual *state) {
+    if (!view || view->rows != 2048 || !state || !state->panel ||
+        (uintptr_t)state->panel % 16 || !lie_qwen_hqv_valid(view))
+        return false;
+    const size_t bytes = (size_t)view->rows * 4 * sizeof(float);
+    const size_t panel_bytes = 10240u * 320u * sizeof(uint16_t);
+    const uintptr_t packed = (uintptr_t)state->panel;
+    const uintptr_t p = (uintptr_t)state->weights.data;
+    if (!p || p % 16 || state->weights.bytes != bytes || p > UINTPTR_MAX - bytes ||
+        packed > UINTPTR_MAX - panel_bytes || (p < packed + panel_bytes && packed < p + bytes))
+        return false;
+    for (unsigned i = 0; i < LIE_QWEN_HQV_COUNT; ++i) {
+        const uintptr_t q = (uintptr_t)view->span[i].data;
+        const size_t n = view->span[i].bytes;
+        if (q > UINTPTR_MAX - n || (p < q + n && q < p + bytes) ||
+            (packed < q + n && q < packed + panel_bytes))
+            return false;
+    }
+    return true;
+}
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding *,
+    const lie_qwen_hc_q4_residual *, float eps, void *stream);
+bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding *,
+    const lie_qwen_hc_q4_residual *, void *stream);
+bool lie_hip_qwen_hc_q4_residual_resume(float *res, const float *prior_out,
+    const lie_qwen_hc_q4_residual *, const float *experts, const float *expert_weights,
+    const float *shared, const float *gate, const float *inject, const float *gamma,
+    float *normal, void *norm_half, float eps, void *stream);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

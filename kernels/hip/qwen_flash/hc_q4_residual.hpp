@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gufo contributors; Synapse adaptations.
+// Shared producer and MoE bodies with the two-step F32 residual update.
+#pragma once
+#include "lie/qwen_hc_q4_residual.h"
+#include "hc_moe_register_even_map.h"
+#include "hc_q4_residual_math.hpp"
+
+namespace lie::qwen_hip::hc {
+__global__ void HcQ4ResidualProducer(float* res, const float* block_out, const float* inject,
+    std::uint32_t inject_parts, const float* gamma, float* xn, __half* norm_half,
+    std::uint32_t hidden, float eps, const float* next_w, float* next_inject,
+    float* norm_scales, float* residual_weights) {
+  constexpr bool kWaveScale = true, kMaterialize = false;
+#define LIE_HC_NEXT_INJECT 1
+#define LIE_HC_Q8_NORM_VIEW 1
+#define LIE_HC_Q8_REGISTER_EVEN_PRIVATE 1
+#define LIE_HC_Q4_DEFER_RESIDUAL 1
+#include "hc_combine_f32_half.inc"
+#undef LIE_HC_Q4_DEFER_RESIDUAL
+#undef LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+#undef LIE_HC_Q8_NORM_VIEW
+#undef LIE_HC_NEXT_INJECT
+}
+
+__global__ void HcQ4ResidualMoeKernel(float* res, const float* expert_out, const float* weights,
+    const float* shared_out, const float* gate, std::uint32_t gate_stride,
+    std::uint32_t used, const float* inject, std::uint32_t inject_parts,
+    const float* gamma, float* xn, std::uint32_t hidden, float eps, __half* norm_half,
+    const float* prior_out, const float* prior_weight) {
+#define LIE_HC_Q4_DEFER_RESIDUAL 1
+#include "hc_moe_f32_half.inc"
+#undef LIE_HC_Q4_DEFER_RESIDUAL
+}
+}
+
+extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* b,
+    const lie_qwen_hc_q4_residual* state,float eps,void* stream) {
+  if (!lie_qwen_hc_q4_residual_view_valid(b,state) || state->pending ||
+      !__builtin_isfinite(eps) || eps<=0) return false;
+  const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualProducer,dim3(b->rows),dim3(256),0,
+      static_cast<hipStream_t>(stream),f(LIE_QWEN_HQV_RES),f(LIE_QWEN_HQV_BLOCK),
+      f(LIE_QWEN_HQV_INJECT),3,f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_NORMAL),
+      static_cast<__half*>(b->span[LIE_QWEN_HQV_NORM_HALF].data),2560,eps,
+      f(LIE_QWEN_HQV_NEXT_W),f(LIE_QWEN_HQV_NEXT),f(LIE_QWEN_HQV_SCALES),
+      static_cast<float*>(state->weights.data));
+  return hipGetLastError()==hipSuccess;
+}
+
+extern "C" bool lie_hip_qwen_hc_q4_residual_resume(float* res,const float* prior_out,
+    const lie_qwen_hc_q4_residual* state,const float* expert,const float* expert_weight,
+    const float* shared,const float* gate,const float* inject,const float* gamma,
+    float* normal,void* norm_half,float eps,void* stream) {
+  if (!res||!prior_out||!state||!state->pending||!state->weights.data||!expert||
+      !expert_weight||!shared||!gate||!inject||!gamma||!normal||!norm_half||
+      !__builtin_isfinite(eps)||eps<=0) return false;
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualMoeKernel,dim3(2048),dim3(256),0,
+      static_cast<hipStream_t>(stream),res,expert,expert_weight,shared,gate,513,10,
+      inject,3,gamma,normal,2560,eps,static_cast<__half*>(norm_half),prior_out,
+      static_cast<const float*>(state->weights.data));
+  return hipGetLastError()==hipSuccess;
+}

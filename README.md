@@ -3956,7 +3956,12 @@ F16 output. Its original Q4 PP2048 check measured 1498.540 tok/s
 [Gufo GDN prefill fusion results](docs/PROGRESS.md#november-26--gufo-gdn-prefill-fusion-on-original-q4).
 The same HIP executable reaches the shared Q2/Q4 attention, GDN and
 dense kernels. The original Q4 has Q4_K gate/up and MXFP4 down
-projections and a separate F32 MoE reduction.
+projections and a separate F32 MoE reduction by default. With the
+packed HC panel and both MXFP4 wide options, `LIE_QWEN_Q4_DEFER_RESIDUAL=1`
+lets the first 2048-token chunk defer the F32 attention residual and finish
+it with the F32 MoE reduction. The comparison uses ordinary C1 AR prefill
+with prefix cache off.
+[Deferred Q4 residual comparison](docs/PROGRESS.md#original-q4-single-chunk-comparison).
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

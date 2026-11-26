@@ -44,3 +44,7 @@ extern "C" bool lie_qualify_hcp_launch_deferred(
     }
     return hipGetLastError()==hipSuccess;
 }
+
+#if defined(LIE_QWEN_HC_Q4_RESIDUAL_ENABLED) && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
+#include "hc_q4_residual.hpp"
+#endif

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "hc-q8-norm-view-probe.h"
+#include "lie/qwen_hc_q4_residual.h"
 #include <assert.h>
 #include <stdio.h>
 int main(void) {
@@ -53,6 +54,31 @@ int main(void) {
     assert(!lie_hqv_valid(NULL));
     b.rows=95; assert(!lie_hqv_valid(&b)); b.rows=2050; assert(!lie_hqv_valid(&b));
     for (unsigned n=96; n<=2049; ++n) { b.rows=n; assert(lie_hqv_valid(&b)); }
+    b.rows=2048;
+    const lie_qwen_hc_q4_residual state={
+        .weights={(void*)((uintptr_t)0x10000000*(LIE_HQV_COUNT+1u)),2048*4*sizeof(float)},
+        .panel=(void*)((uintptr_t)0x10000000*(LIE_HQV_COUNT+2u))};
+    assert(lie_qwen_hc_q4_residual_view_valid(&b,&state));
+    assert(!lie_qwen_hc_q4_residual_view_valid(&b,NULL));
+    lie_qwen_hc_q4_residual wrong_state=state;
+    --wrong_state.weights.bytes;
+    assert(!lie_qwen_hc_q4_residual_view_valid(&b,&wrong_state));
+    wrong_state=state;
+    wrong_state.weights.data=(void*)(UINTPTR_MAX-15);
+    assert(!lie_qwen_hc_q4_residual_view_valid(&b,&wrong_state));
+    wrong_state=state;
+    wrong_state.panel=state.weights.data;
+    assert(!lie_qwen_hc_q4_residual_view_valid(&b,&wrong_state));
+    for (unsigned i=0; i<LIE_HQV_COUNT; ++i) {
+        wrong_state=state;
+        wrong_state.weights.data=(void*)((uintptr_t)b.span[i].data+16);
+        assert(!lie_qwen_hc_q4_residual_view_valid(&b,&wrong_state));
+        wrong_state=state;
+        wrong_state.panel=b.span[i].data;
+        assert(!lie_qwen_hc_q4_residual_view_valid(&b,&wrong_state));
+    }
+    b.rows=2049;
+    assert(!lie_qwen_hc_q4_residual_view_valid(&b,&state));
     b.rows=2048;
     lie_qwen_hqv_ticket t={0};
     assert(lie_qwen_hqv_publish(&t,&b));

@@ -1,0 +1,92 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "First ordinary PP2048 only. Keep the F32 attention output alive through the packed HC panel and ordered F32 MoE reduction.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      bool register_even_scope = false) const;",
+      "new": "      bool register_even_scope = false, lie_qwen_hc_q4_residual* q4_residual = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      lie_qwen_hqv_ticket* q8_view = nullptr) const;",
+      "new": "      lie_qwen_hqv_ticket* q8_view = nullptr, const lie_qwen_hc_q4_residual* q4_residual = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_hc_q8_norm_view.h\"",
+      "new": "#include \"lie/qwen_hc_q8_norm_view.h\"\n#include \"lie/qwen_hc_q4_residual.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       bool register_even_scope) const {",
+      "new": "                       bool register_even_scope, lie_qwen_hc_q4_residual* q4_residual) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (lie_qwen_hc_take_f32(&hc_state_)) {",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (q4_residual && q4_residual->pending) {\n    if (produce_half && c.hc_low_rank == 320 && c.num_experts == 512 &&\n        c.num_experts_used == 10 && n_tokens == 2048 && hc_state_.inject_parts == 3 &&\n        !hc_state_.moe_pending && !hc_state_.moe_f32_pending &&\n        lie_hip_qwen_hc_q4_residual_resume(res,s_.block_out,q4_residual,s_.down_e,\n            s_.weights,s_.shexp_out,s_.router + 512,s_.inject,gamma,s_.xn,\n            norm_half,c.rms_eps,stream_)) {\n      publish_half();\n      q4_residual->pending = false;\n    }\n    return;\n  }\n#else\n  (void)q4_residual;\n#endif\n  if (lie_qwen_hc_take_f32(&hc_state_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (lie_qwen_hqv_valid(&binding)) {",
+      "new": "      if (lie_qwen_hqv_valid(&binding)) {\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n        if (register_even_scope && lie_qwen_hc_q4_residual_view_valid(&binding,q4_residual)) {\n          if (!lie_hip_qwen_hc_q4_residual_produce(&binding,q4_residual,c.rms_eps,stream_) ||\n              !lie_qwen_hqv_publish(q8_view,&binding)) {\n            lie_qwen_hqv_fail(q8_view);\n            return;\n          }\n          q4_residual->pending = true;\n          publish_half();\n          return;\n        }\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     lie_qwen_hqv_ticket* q8_view) const {",
+      "new": "                     lie_qwen_hqv_ticket* q8_view, const lie_qwen_hc_q4_residual* q4_residual) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool reused_inject = reused_materialized || reused_deferred || use_q8_view;",
+      "new": "\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  const bool pending_residual = q4_residual && q4_residual->pending;\n  if (pending_residual && (!use_q8_view || epilogue_route.kind != LIE_QWEN_HC_EPILOGUE_RAW_Q8)) {\n    AssignError(error_msg,\"deferred Q4 residual lost its normalized-view consumer\");\n    return false;\n  }\n#else\n  (void)q4_residual;\n#endif\n  const bool reused_inject = reused_materialized || reused_deferred || use_q8_view;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (use_q8_view) {\n      bool lie_panel_handled=false;",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n    if (pending_residual) {\n      if (!lie_hip_qwen_hc_q4_residual_mix(&view_binding,q4_residual,stream_)) {\n        AssignError(error_msg,\"Q4 deferred residual panel failed\");\n        return false;\n      }\n    } else\n#endif\n    if (use_q8_view) {\n      bool lie_panel_handled=false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool mxfp4_down = mxfp4_candidate && lie_qwen_moe_mxfp4_wide_down_eligible(\n      &host_request, dispatch, route_.pair_rows, route_.pair_tiles + route_.tail_tiles);",
+      "new": "  const bool mxfp4_down = mxfp4_candidate && lie_qwen_moe_mxfp4_wide_down_eligible(\n      &host_request, dispatch, route_.pair_rows, route_.pair_tiles + route_.tail_tiles);\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  // A null block destination hands the F32 down rows to the adjacent HC consumer.\n  const bool keep_f32_experts = out == nullptr;\n  if (keep_f32_experts && (!mxfp4_down ||\n      !lie_qwen_moe_mxfp4_mixed_prefill_eligible(&host_request))) {\n    AssignError(error_msg,\"deferred Q4 residual requires original MXFP4 F32 expert rows\");\n    return false;\n  }\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_F16) {",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (keep_f32_experts) return true;\n#endif\n  if (dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_F16) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const float* next_norm =\n        il + 1 < c.num_layers\n            ? (c.IsPleLayer(il + 1) ? nullptr\n                                    : layers[il + 1].hc_attn.norm.f32())\n            : model_->hc_head().norm.f32();\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32()",
+      "new": "    const float* next_norm =\n        il + 1 < c.num_layers\n            ? (c.IsPleLayer(il + 1) ? nullptr\n                                    : layers[il + 1].hc_attn.norm.f32())\n            : model_->hc_head().norm.f32();\n    lie_qwen_hc_q4_residual q4_residual{};\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));\n    if (deferred_q4 && allow_q8_view && start_pos == 0 && n == 2048 && next_norm &&\n        !wide_mixer_ && c.hidden_size==2560 && c.hc_count==4 && c.hc_low_rank==320 &&\n        c.num_experts==512 && c.num_experts_used==10 && hc_state_.inject_parts==3 &&\n        session.VisionLayout().PrefixLength()==0 &&\n        l.ffn_gate_exps.type==GgmlType::kQ4_K && l.ffn_up_exps.type==GgmlType::kQ4_K &&\n        l.ffn_down_exps.type==GgmlType::kMXFP4 &&\n        model_->LieHcUpPanelMode()==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL &&\n        lie_hc_panel_borrow_.owner) {\n      lie_gpu_weight_mirror_view panel{};\n      lie_error detail{};\n      const auto status=lie_qwen_hc_up_panel_lookup(model_->LieHcUpPanelOwner(),\n          &lie_hc_panel_borrow_,UINT32_MAX,l.hc_ffn.up.data,n,LIE_HCP_VIEW,true,true,&panel,&detail);\n      if (status==LIE_OK) {\n        q4_residual.panel = panel.mirror;\n        // The low-rank half prefix and four norm scales precede these weights.\n        q4_residual.weights = {s_.hc_gate + std::size_t(n) * (c.hc_low_rank + 4),\n                               std::size_t(n) * 4 * sizeof(float)};\n      } else if (status!=LIE_UNSUPPORTED) {\n        AssignError(error_msg,detail.message);\n        return false;\n      }\n    }\n#endif\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32()"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                    lie_qwen_hqv_register_even_context_allowed(start_pos,n,session.max_context_));",
+      "new": "                    lie_qwen_hqv_register_even_context_allowed(start_pos,n,session.max_context_),\n                    &q4_residual);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               nullptr,allow_q8_view?&q8_norm_view:nullptr)) return false;",
+      "new": "               nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual)) return false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false, &iq2_scope))",
+      "new": "      if (!Moe(l, s_.mixed, q4_residual.pending ? nullptr : s_.block_out,\n               n, error_msg, false, &iq2_scope))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_));\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il",
+      "new": "        lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_),\n        &q4_residual);\n    if (q4_residual.pending) {\n      AssignError(error_msg,\"Q4 deferred residual retirement failed\");\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il"
+    }
+  ]
+}

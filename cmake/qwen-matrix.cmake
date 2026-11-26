@@ -126,7 +126,12 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-up-panel-model-candidate-edits.json
   tools/qualification/hc-up-panel-compose.py tools/qualification/hc-up-panel-probe.h
   tools/qualification/hc-up-panel-entry.c tools/qualification/hc-up-panel-pack.hip
-  tools/qualification/hc-up-panel-deferred.hip tools/qualification/hc-up-panel-view.hip)
+  tools/qualification/hc-up-panel-deferred.hip tools/qualification/hc-up-panel-view.hip
+  adapters/gufo-state/qwen-hc-q4-residual-edits.json
+  include/lie/qwen_hc_q4_residual.h)
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/hc_moe_f32_half.inc kernels/hip/qwen_flash/hc_q4_residual.hpp
+  kernels/hip/qwen_flash/hc_q4_residual_panel.hpp kernels/hip/qwen_flash/hc_q4_residual_math.hpp)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
