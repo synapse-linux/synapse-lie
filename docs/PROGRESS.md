@@ -844,6 +844,40 @@ Plan `17700abe3c7e0211cc6d1c8b42c65f3944ffb7f66ab751bc2fbd9bb4137c8040`,
 strong `e7d33c3feb8d4f090b323ec2c524af2a825be98ca26643eb2bf6089c3be4e64b`,
 release `8a6fc57f5ccfbe72bd222523c1776a230284960001409a3d036ab709ee305a79`.
 
+### Fused next-layer injection on the original Q4
+
+An experimental relink of the normal provider reuses the existing
+single-use deferred injection ticket. The candidate publishes the
+next layer's ordered injection partials from the F32 MoE retirement.
+The next layer consumes the ticket and runs the same F16 mixer with
+its separate injection enqueue omitted. The original model, mixed
+expert tiles, half down chain and deferred F32 norm remain the same
+between arms. Bench and server link. The benchmark is the GPU caller.
+
+| Original Q4, native C1 PP2048/TG128 AR, cache off | Separate injection | Fused injection |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1540.159 | 1570.736 |
+| Decode (tok/s) | 25.987 | 25.980 |
+
+Both ABBA orders improve (+1.959% and +2.011%), with +1.985% aggregate.
+All four generated streams match on 128 token IDs. The traces confirm
+46 fused retirements, the same 46 shared mixer calls, no separate
+normalized-view injection and 1,431 instead of 1,477 prefill launches.
+The F32 retirement and injection sum falls from 117.952 to 104.142 ms,
+accounting for 13.810 ms of the 18.246 ms total kernel-time difference.
+Routed gate/up and down still account for 432.362 ms in the candidate
+trace, with 96 launches each.
+
+The unprofiled candidate spends 1303.847 ms per chunk and needs a
+further 99.142 ms reduction to reach 1700 tok/s. Fused injection
+remains an experimental relink. The scope covers this prompt and the
+first PP2048 chunk. Independent replay matches, 59 hashes verify and
+both external release scans pass.
+Binary `2ea0eaf3555a71f60d5470d757b673814a9e783e539e30023d4a900a1d18a053`,
+plan `6e90dbcb9cc52584bb4cdae7b7fc8f69bf3455bb33b659ab7a742254a375ce17`,
+strong `740d80764d2e84e8b59caf45b0dd013e75338bd8e2866948ff2874b7ad2bebd2`,
+release `3531edfdf7c05ad189fb9c867240a73b66c025247e3be9e55f0c4ff3742f25fb`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
