@@ -446,6 +446,81 @@ Model plan `b37368c8b8a4d3c47b84960803f482042d63abf1c87774c1af834f2ff6050b28`,
 strong `339774891592ae3732ab04a9937236f2d6b6179992589bf57af9911e4c5a7980`,
 release `0678f2956b8064dc4fa6619b4e3380d4825f22b6f8d64128103fa9657078153c`.
 
+## November 26 — Q4_K gate/up with alternating LDS buffers
+
+The post-GDN-fusion Q4 PP2048 trace attributes 247.0 ms to paired gate/up
+and 190.2 ms to MXFP4 down, out of 1,428.4 ms of busy kernel intervals.
+The gaps between kernel intervals total 9.4 ms. The routed gate/up
+and down are separate from the 53.5 ms F32 MoE epilogue.
+
+The gate/up candidate used two LDS activation stages so each commit
+barrier also retires reads from the preceding stage. The calculation
+retained the original Q4_K bytes, tile sizes, WMMA sequence and SwiGLU.
+Static barriers fell from nine to six in each body. LDS grew from
+8,448 to 16,640 bytes at BN64 and 16,896 to 33,024 bytes at BN128.
+VGPR counts stayed at 117 and 163 respectively. Both candidate bodies
+have zero private bytes and spills. Both retained gate/up controls
+match their prior function bytes. Three existing IQ2 bodies relocate
+constant loads after linkage, with instruction counts unchanged.
+
+The fixture matched 302,080 output words and 1,280 guards across both
+tile widths. The native C1 Q4 PP2048/TG128 ABBA kept fused GDN, Gufo
+paired gate/up and mixed MXFP4 down enabled. **Prefill fell from
+1510.452 to 1490.325 tok/s (-1.332%)**. Both orders regressed
+(-0.830% and -1.833%). AR measured 25.986 and 25.994 tok/s, and all
+four runs generated identical IDs. The two TG1 traces confirm 48 BN64
+and 48 BN128 gate/up launches in each arm, with total gate/up time
+245.732 and 246.404 ms, respectively. The implementation was removed
+from dispatch and the experiment patch is retained in local evidence.
+The measured control still needs about 151 ms less PP2048 time to
+reach 1700 tok/s.
+
+Independent CPU replays match. The fixture and model runs verified
+23 and 59 artifact hashes respectively. The external release checks
+passed with two empty owned-group and KFD scans.
+Fixture plan `4549fa8517dd6137a8ea74ea09ec1d462a9a49bc82eb68e05a54b39708ed03c6`,
+strong `307f0673bfc3e687f677210929edaa18c5d60428d912208d75142e1dad16b86f`,
+release `209fda9a9ae3fe367d20a21d53446ce995cbb80edecf79c34c5bd0ce91e8a6be`.
+Model plan `013cac7505641d3c434d36ba3c0e670aead02c85218265bccba47e231ad42669`,
+strong `cfb0dd08c7217cae992997e9cb9f2ccbd4a6c092bf3a693e73a8dc8ffdafd0c9`,
+release `62b60a484953e08cbee83b549d292ac2e0b2025cd165401c759488b5aab596eb`.
+
+## November 26 — SMU evidence for the historical prefill gap
+
+The retained October R627 Q2 executable and original physical input
+were replayed in place with the same 8K/TG1 profiler geometry. A second
+trace ran the current Q4 with GDN fusion and both Gufo expert paths.
+Read-only amdgpu v3.0 telemetry was sampled during the existing trace
+commands and aligned to the four physical 2048-token kernel intervals.
+
+| End context | October R627 kernel sum (ms) | R627 replay (ms) | Q4 replay (ms) | R627 / Q4 current GFX max (MHz, busy median) |
+| ---: | ---: | ---: | ---: | ---: |
+| 2048 | 1208.78 | 1394.64 | 1404.91 | 2356 / 2250.5 |
+| 4096 | 1283.68 | 1661.48 | 1661.36 | 1930 / 1970 |
+| 6144 | 1304.06 | 1783.42 | 1769.26 | 1803.5 / 1843 |
+| 8192 | 1309.14 | 1803.52 | 1786.30 | 1822.5 / 1841 |
+
+The R627 and Q4 replays have 56 busy samples each. On the final
+chunk both report about 55.7 W median socket power. The slow-PPT
+residency counter advances across all four chunks in both replays.
+Core, GFX and SoC thermal-residency counters and PROCHOT are constant
+within every chunk. The SMU maximum is a sampled enforced limit,
+separate from measured clock. The final R627 chunk ran at a median
+1.812 GHz, versus 2.728 GHz in the original October trace. The power
+limit and reduced clock occur on the same retained executable, and the
+current profiled Q4 differs by at most 17.3 ms from the retained Q2
+across the four chunks (within 1% in each chunk). The trace identifies the
+current package power limiting behavior. The reason the platform
+operating regime changed since October is open.
+[amdgpu v3.0 definition](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/1200d84f4c0a929a0780180d25063d93773be79c/drivers/gpu/drm/amd/include/kgd_pp_interface.h#1691).
+
+The two masked preflights, both trace commands, and independent review
+exited zero. The GPU-masked replay matched, all 35 hashes verified,
+and the two external scans passed.
+Plan `e459def678d8764fd615d96d1b0e7c1019a47478a8f0d9cb7c6d3930e54b6495`,
+strong `7990c59e48a6bc50953cc2e63c8982185242f96e30304d8e7bd779211031e925`,
+release `03f937b809d1566d3ff721e2eea5dcefd9b53e13a8ae9e0aa6ee8817ebd3ea2b`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
