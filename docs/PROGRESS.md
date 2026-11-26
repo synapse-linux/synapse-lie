@@ -1046,6 +1046,70 @@ Plan `4d58a1e252f5619e88c918799e646de43f7f59159faa09d4e07f0dd1a7197a52`,
 strong `b9cf9b86ef48907ca9c41549c1b853f62f788252f0ebf16dcca765b91c5aa30b`,
 release `1027de7593eecfe8c77e72183bc20915dd6fb3b535d9b5128102c4fdfd6a7e17`.
 
+### Shared SSM Grid4 input layout
+
+The selected original Q4 trace reaches the exact shared Grid4 projection
+36 times for 185.317 ms at PP2048. The fixture uses N2048/M16384/K2560,
+original Q8_0 block encoding, F16 activations and the existing F32
+convolution including boundary rows. Each call has 44,564,480 unique
+weight bytes and 10,485,760 activation bytes. Across the 64 feature tiles
+the source addresses request the same 10 MiB of activations 64 times.
+This counts logical read payload before caching. Physical bandwidth
+remains unmeasured.
+
+The candidate packs the unchanged F16 words by 128-token tile and K64
+stage. The same 256 lanes then load contiguous 16-byte words for
+the original calculation. Q8 decoding, LDS colour mapping, K16 order,
+output stores and boundary convolution stay the same. The per-call
+packing cost is charged to the candidate and adds a logical 20 MiB
+of read/write payload. Every F16 input word, 33,554,432 words in the
+raw output extent (16,515,072 written), 20,971,520 convolved values
+and guard tails match the native control bit for bit.
+
+| Fixture | Activation delivery | Median GPU event (ms) | LDS bytes | VGPR |
+| --- | --- | ---: | ---: | ---: |
+| R2 | Native | 5.07689 | 49152 | 211 |
+| R2 | Packed | 6.50950 | 65536 | 199 |
+| R3 | Native | 5.27271 | 49152 | 211 |
+| R3 | Row-major, named staging registers | 5.74170 | 49152 | 211 |
+| R3 | Packed, named staging registers | 5.56896 | 49152 | 211 |
+| R4 | Native | 5.39200 | 49152 | 211 |
+| R4 | Packed, native predication | 5.42540 | 49152 | 211 |
+
+R2 uses 16 GPU-event samples per arm after warmup. R3 uses eight
+samples per arm in four ABCCBA blocks. R3 packing accounts for a
+median 0.2065 ms between events. The packed path reduces the median
+by 3.008% against its named-register control and takes 5.619%
+longer than native. R4 keeps the native load predicate, staging and
+resource counts. It takes 0.619% longer across the same 16-sample
+per-arm protocol as R2, with both order means slower. In the events
+after the packing marker, the projection and boundary times are
+5.38891 and 5.22781 ms. Packing itself takes a median 0.18864 ms.
+The standalone pack is excluded. A producer that already emits the
+F16 words could place them in the packed layout directly. That would
+need a separately verified producer and consumer contract because
+the existing F16 stage cache denotes row-major storage. The shared
+model selector keeps the native Grid4 kernel.
+
+R1 used a transposed fixture launch grid and exited 1 on the unwritten
+projection output check before timing. R2 and R3 verify the production
+16-by-64 map during masked preflight. R1 release passed. R2, R3 and
+R4 each verified 17 hashes and reproduced the independent reviewer.
+All four external verifiers found both owned-process and KFD scans empty.
+
+R1 plan `f44d989739249b96ac81042330a419233dff670ac36f48aa60eb0720deaa8aed`,
+strong `bec10df7083cda4853f456f622a63f158e20b1ef19a9f0fc04b258e16151cfca`,
+release `1ea03ab94ccc892af72203768bff6ffe9f2a2475572688b6ea810485a7b194e9`.
+R2 plan `8375ce208e8464ea9ee04e4fb6018027b6767944681873bca69d4b8a5b532667`,
+strong `ced8f1e9280241e36808673a0bd94cb140b2ca7f62880a95c25ad787372b2a0b`,
+release `f580eb7400deb0a7537d06f6ecb4d42791b8c072b3f4cf6850eefe9435ab0294`.
+R3 plan `495f8d1e59bcb0b66267e5131fb8637b7262eb58f06c70b5fec927256075b36c`,
+strong `a5b00511778032504ed3114f0ab546810ca37b401a45d8decaa367c8d6b91bd3`,
+release `87644d1f824bfcb9b78e5808533590bb102231c8e913e26d6b930c15a753a430`.
+R4 plan `1645fdd4c87e9aac2527b3d6f14d42618dbf1b73fe859651b4966acf9a669f5d`,
+strong `e49b78d43d84ae947756ff63a896bf7dd17e6f3be4e4083d43e6de2f651aa8be`,
+release `e0adade30903e74bb9b8b922e07b48ef19f3cea4fb70503cc0fcc40e3a94459f`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
