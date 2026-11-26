@@ -2565,6 +2565,47 @@ original strong `f3425a37b7cbb51230b072da750e1cadd0417b45165a3c07b56cd3bcffc013e
 recovered strong `5ea7a859482eba6e752e4460acf12a51314f6a855b17a72507bf41d35e19e4ad`,
 release `abb2b8be020782eadd60b5dca86a7cd063dba29e5276bd02d4161ad65a1aeed5`.
 
+The second run adds host checkpoints and allows an exited, identified
+child's KFD registration to retire before the two closure scans. It
+preserves all seven machine bodies. Both masks are read back exactly
+with 12 mask bits for GDN and eight for Z. KFD topology exposes 80
+SIMDs at two per physical CU. HIP reports 20 scheduling units in WGP
+mode and expands each mask bit to a pair of physical CUs.
+[ROCm WGP mask mapping](https://github.com/ROCm/clr/blob/develop/rocclr/device/rocm/rocdevice.cpp#L3011-L3030). The fixture
+completes in 1.402 seconds. It matches 33,554,432 raw F32 words including
+unwritten cells, 20,971,520 convolution words, 786,432 state words,
+12,582,912 F16 outputs and 640 guards. The GPU-event medians each
+contain 24 samples after warmup.
+
+| Synthetic PP2048 chain | GPU-event median (ms) |
+| --- | ---: |
+| Native fused | 7.87605 |
+| Split overlap, unrestricted | 8.07974 |
+| Split overlap, 12+8 WGPs | 8.60591 |
+
+Partitioning is 6.512% slower than the same overlap schedule without
+masks and loses all 24 paired comparisons. The partitioned arm takes 9.267% more time than native. The two arms that split Z use the
+same extra F32 intermediate. The repeat closes the experiment with
+a numerical and timing result; the cause of the first timeout is
+undetermined. The review and replay match, 17 hashes verify and both
+external scans pass.
+Repeat plan `690ca8dc7f5e25e6f610a9402369ec3dfe3752aeaa31c6eb859ebd6465c1b55a`,
+strong `df72ca7312e060889e115c6de8e220dd7f45c62a5785a12e6c55c735ab4f29ac`,
+release `7ca9dc8d4c03e325fc2a9c4a347c4a3e9352aace71e7fada04c61b2e0a14ba1e`.
+
+The third run uses the same HIP stream-creation API and flags for
+the full-mask, 12+8 WGP and 16+4 WGP split schedules. Checkpoints
+confirm all six readbacks and complete numerical parity for all three
+schedules. It reaches the timed loop, then expires at the 75-second
+limit with no complete timing record. The frozen reviewer is skipped
+after the fixture exits on SIGTERM. All 13 collected hashes verify
+and the two external scans pass. This leaves no valid rate for the
+16+4 split or for the comparison with identical stream flags. Native
+remains selected.
+Third plan `79228af98f5f282fb028cf9761f98a0653e94625aa66b557c32955af939f33fd`,
+strong `76ae266e042d85a427303929753e6ba4e6363226a4fee41bfaa2f4d2825dcb94`,
+release `1194f746912db31e8ae608d1084412abc43771f1609290f8ee5f67c7eba72351`.
+
 ### Shared expert alongside routed prefill
 
 The two closed Q4 packed-V traces were rehashed against their strong
@@ -3273,6 +3314,16 @@ and two external scans pass.
 Plan `1f2f9a621622d7b469a6bdbab3307f239bc9547691f5770f066a88f023cd8cf1`,
 strong `c90cd143cc99c32028ed64aa5447308fe7127a380f5a592dcdb09fcb999b9e74`,
 release `16eb019fde6b2ad52d4c3cf50a23d375bc73713a0d837032552e132da0e20b20`.
+
+In the short-tail TG1 trace, gate/up takes 233.488 ms, MXFP4 down
+174.217 ms, SSM Grid4 178.942 ms, fused GDN 104.012 ms and fused Q4
+retirement 104.187 ms. The five groups account for 59.23% of the
+1,341.953 ms summed GPU time. The elapsed GPU span exceeds the
+kernel sum by 10.595 ms. With the best measured native prefill
+at 1,598.410 tok/s, the gap to 1,700 is 76.567 ms per 2,048 tokens.
+Reducing launch gaps alone cannot close that gap at this observed
+distribution of elapsed GPU trace time. Trace durations and unprofiled wall
+times remain separate evidence.
 
 ### Tracked short-tail gate/up in the wide Q4 profile
 
