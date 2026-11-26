@@ -2614,6 +2614,39 @@ Plan `7ad6541c254243a70dc7fda8c90d4ca0d55e04a51414be34e431871ee4529057`,
 strong `90e6efdeab813aee00dacfc87292800b677f35593d39150751fafd268852aedb`,
 release `ed7e7b565f3d6c04c17918365a209702dcdaef0dcf16176e9d276c02da243079`.
 
+A same-binary repeat of the whole shared branch uses two excluded
+warmups followed by twelve unprofiled original-Q4 C1 PP2048/TG128
+AR requests in ABBA–BAAB–ABBA order. It keeps the same 2,048
+physical IDs and disables prefix reuse. All fourteen streams
+match the saved Q4 reference exactly.
+
+| Original Q4 native phase | Serial (tok/s) | Side stream (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| Prefill | 1568.341 | 1558.762 | -0.611% |
+| AR decode | 25.475 | 25.817 | +1.343% |
+
+The side stream improves prefill in one of six adjacent pairs.
+The AR aggregate retains the serial sample at 23.211 tok/s and
+the side-stream sample at 25.025 tok/s. The reached decode
+signatures match. Separate TG1 traces preserve all 1,431 prefill
+signatures and keep the same shared work on the side stream.
+The prefill trace span is 1366.104 ms serial and 1380.685 ms
+concurrent. The union of busy GPU intervals is 1352.804 and
+1370.418 ms. Routed gate/up intervals grow from 246.691 to
+266.312 ms. The earlier improvement in traced elapsed time did
+not reproduce. Serial remains selected.
+
+Six busy sensor samples within serial trace prefill and five
+within concurrent trace prefill give respective median GPU
+clocks of 1989 and 1947 MHz, and median socket power of 76.403
+and 75.553 W. The clock difference and overlapping kernel intervals
+do not isolate contention. For the unprofiled runs the sensor
+medians cover the whole process, including decode. The review
+and replay match, 129 hashes verify and both release scans pass.
+Plan `c82014a4c4861f6824ded2c7ec43529b3557dac8db3ca57add93e2c7009628b2`,
+strong `f834d5c1e3bf8b7b50db9e541e555f31ce9713cadae8025ff294031517a6466c`,
+release `258a7d8740c7f100a13ef3e0ad30d36fc00f288ae121e54c6c3f8ecdec2b5c55`.
+
 The follow-up forks only the shared gate/up pair immediately after
 the router projection. Shared down runs on the primary stream after
 the routed work. All 35 HIP members match the control and both TG1
@@ -3018,6 +3051,48 @@ and both external scans pass.
 Plan `45c0239d492589f6caaea6a7e44eb24eed954e04fb1927fec08afa345578cd22`,
 strong `0ccf839d3f4f156e20d5ec9a29571f30bec6fe9821b4253d0930c35c45c1619d`,
 release `9d40d534aeebaffc524f3744bdd5511d325c705461871cd8dea6ac66a2c7769a`.
+
+### Shared SSM Grid4 WMMA issue calibration
+
+The current original-Q4 prefill trace reaches 36 shared SSM Grid4
+projections, totaling 178.230 ms in the serial control. A separate
+synthetic fixture matches M16384/N2048/K2560, 1,024 eight-wave
+workgroups and the native projection and boundary code bodies byte for
+byte. The calibration feeds the same count of F16-to-F32 wave32 WMMA
+instructions from registers and stores one checksum per work-item.
+It uses 153 VGPR and no spills. The native Grid4 body uses 211 VGPR
+and 49,152 LDS bytes. A second launch of the same calibration reserves
+49,152 dynamic LDS bytes per workgroup.
+
+| PP2048 synthetic interval | Median (ms) | Matrix work (TFLOP/s) |
+| --- | ---: | ---: |
+| Native Grid4 plus boundary | 5.58362 | 30.77 |
+| Native Grid4 | 4.78865 | 35.88 |
+| Register-fed WMMA, no LDS reservation | 3.63892 | 47.21 |
+| Register-fed WMMA, 48 KiB LDS reserved | 3.27461 | 52.46 |
+
+Each arm has sixteen GPU event samples after warmup. The calibration
+executes 20,971,520 WMMA instructions and checks 524,288 output
+checksums with intact guards. The native path checks its complete
+raw and convolved surfaces, all guards and 64 independent FP64
+witnesses. The largest witness error uses 0.238% of its bound.
+
+Grid4 reaches 68.38% of the faster calibration's arithmetic rate.
+Extending the observed 1.514 ms difference across 36 calls gives about
+54.5 ms, compared with the remaining 95.6 ms target gap on the
+selected Q4 reference. This is a calibration gap. It includes native
+operand delivery and epilogue, uses different compiled register
+counts, and gives no directly recoverable whole-model speedup.
+The proxy with a dynamic LDS reservation is faster in this test.
+Device clock and workgroup residency were not measured in the fixture,
+so the timing does not isolate a cause for that ordering. Both synthetic
+arms stay outside model dispatch.
+
+The frozen reviewer and replay agree, 17 hashes verify and both
+external retirement scans pass.
+Plan `44d5844a1e06486a11b087b12857e993230860e0c5e40b3bb13c1b47735255a9`,
+strong `b367b6e620766b7d9761fb265f926e5aeaf9f23b8e1f8aeca2e7e5a1ce7e5fbd`,
+release `6f1e1a380bfb86493ce159374d0d8b39a0369ce117c5e7b4746bcecfaa820a4d`.
 
 ### Convolution output layout between SSM and GDN
 
