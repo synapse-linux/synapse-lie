@@ -3968,6 +3968,10 @@ The comparison uses ordinary C1 AR prefill with prefix cache off.
 [Deferred Q4 residual comparison](docs/PROGRESS.md#original-q4-single-chunk-comparison).
 [Exact post-MoE normalization results](docs/PROGRESS.md#november-26--exact-deferred-post-moe-normalization-for-q4).
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
+The same executable measured 1035.314 tok/s with default dispatch and
+1553.536 tok/s with the five Q4 and GDN options above. The two arms
+produced different output IDs. The optimized profile remains opt-in.
+[Matched Q4 dispatch comparison](docs/PROGRESS.md#default-and-selected-q4-dispatch-on-the-same-executable).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

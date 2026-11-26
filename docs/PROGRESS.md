@@ -134,6 +134,14 @@ SSM Grid4 kernels on all reached layers.
 | Standalone expert epilogue | 0.676 ms | 53.469 ms |
 | Total prefill kernel duration | 1411.831 ms | 1486.897 ms |
 
+Matching the exact HIP symbol and all three grid and workgroup dimensions
+identifies 50 launch signatures in both traces. These signatures cover
+1,253 of 1,539 Q2 dispatches (838.363 ms) and 1,345 of 1,632 Q4 dispatches
+(910.904 ms). The additional Q4 launches on the common signatures come
+from the materialized HC mixer and injection before the Q4 fusion below.
+These counts describe the earlier mixed profile, with a standalone Q4
+expert epilogue.
+
 The Q2 gate/up total includes its 48 IQ2 feature-wide launches and
 48 fixed-bounds launches. The Q2 down writes half output into the
 fused HC path. The Q4 wide down writes F32 output and pays a separate
@@ -919,6 +927,50 @@ Plan `19c96f73e9e3cd30b86116236bfabe5f296c433e5bee5d5c795082875bbef70e`,
 strong `5857d795db537a962f182e22a20043f70986608786bd2b7d330ec2bb5a987850`,
 release `cf6394497f783fc20d7674afc58eb18501b90074db0d9de5c1e7b98726318052`.
 
+### Default and selected Q4 dispatch on the same executable
+
+The original Antirez Q4 ran on .157 with the normal fused executable
+`ac26cb9ea3f15141cd2a8ccfadc94e6343e783bc2b0b54136dd492640268d62e`.
+Four native `corpus-walk-core` C1 PP2048/TG128 AR requests used ABBA
+order, the same physical token IDs and GGUF, and prefix and live
+session caches off. The excluded warmup used the default environment.
+The candidate enabled only the already integrated profile options.
+
+| Measurement | Default | Selected profile |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1035.314 | 1553.536 |
+| Unprofiled AR decode (tok/s) | 25.9544 | 26.0151 |
+| Traced Q4_K gate/up kernel sum (ms) | 538.067 | 254.428 |
+| Traced MXFP4 down kernel sum (ms) | 440.368 | 193.461 |
+| Traced WMMA attention kernel sum (ms) | 54.333 | 55.262 |
+| Traced SSM Grid4 input kernel sum (ms) | 178.038 | 185.317 |
+| Traced GPU kernel sum (ms) | 2102.389 | 1409.303 |
+
+Prefill gains are +49.728% and +50.380% by ABBA order. The TG1
+traces show both arms reach the same 12 WMMA attention and 36 SSM
+Grid4 calls. The default path uses generic MMQ for the routed experts.
+The profile reaches both specialized token widths for the paired
+Q4_K and MXFP4 projections, 36 fused GDN calls and 46 fused HC
+retirements. Across both expert projections the summed reduction is
+530.546 ms in the profiled chunk. The traced durations are separate
+from the native throughput measurements.
+
+Each arm reproduces its 128 generated IDs. Between arms 108 IDs
+differ, starting at token 21. This comparison establishes a runtime
+dispatch and prefill difference. Output parity with the default
+path and task quality for enabling the entire profile by default
+remain open.
+
+Both traces, the warmup, the masked preflight and all four measured
+commands exited zero. The frozen reviewer exited 1 because its
+classifier expected only the tagged WMMA spelling. The CPU replay
+with both known spellings confirms the exact same causal WMMA symbol
+in both arms and verifies all 59 hashes. Both external release scans
+pass.
+Plan `35f191ca5894eab2d6046798a398deab67d41bfc9f6b39755d32278a136148bd`,
+strong `9cbd783fdee56127ac1b7ecab5a8e89a78d6bda93d7ce1285e309f824cb403db`,
+release `9752ebe0115ed3bb6d06a3cece0b2473ea5385c0ac5b12773b6d45806edc03bf`.
+
 ### Prefill stage ranking and Q4_K packed-store screen
 
 The closed fused Q4 trace contains 1,431 prefill launches and
@@ -964,6 +1016,35 @@ and both release scans pass.
 Plan `af71953eaee84019d56e60522273b4b0abba0e5d8ce7ddc98e797350a2f90411`,
 strong `75dbc65e5b4616bdbd5c02fa95ae908768554c78c4af9e66cdf1a4a937a58721`,
 release `0843bcd156f63dd63c3e39de11d629b888fb7e1eb83d9c1e478b0d1e4139c362`.
+
+### Q4_K gate/up feature tile width
+
+The synthetic gate/up fixture doubles the output feature tile from 64
+to 128 at M640/K2560. One variant assigns two feature groups to each
+of eight waves. The other assigns one feature group to each of sixteen
+waves and shares staged activations across the workgroup. Both preserve
+Q4_K weight reconstruction, K16 accumulation order and the half-rounded
+SwiGLU output. This halves the number of feature workgroups per token
+tile. Physical memory traffic was not measured.
+
+| Token tile | Feature tile | Waves | Median GPU event (ms) | LDS (bytes) | VGPR | VGPR spills |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 64 | 8 | 2.01549 | 8448 | 117 | 0 |
+| 64 | 128 | 8 | 2.10189 | 16640 | 193 | 0 |
+| 64 | 128 | 16 | 2.04777 | 16640 | 110 | 0 |
+| 128 | 64 | 8 | 3.57547 | 16896 | 163 | 0 |
+| 128 | 128 | 8 | 3.88102 | 33280 | 256 | 10 |
+| 128 | 128 | 16 | 3.61793 | 33280 | 149 | 0 |
+
+The fixture used four ABCCBA blocks at each width after warmup, with
+177 active tiles per width, permuted token and slot maps, padded tails
+and empty experts. All 15,864,320 live F16 outputs and 1,280 guard words
+match in both variants. Both BM128 variants take longer at both token
+widths, so the model keeps BM64. The independent reviewer replay
+matches, all 17 hashes verify and both external release scans pass.
+Plan `4d58a1e252f5619e88c918799e646de43f7f59159faa09d4e07f0dd1a7197a52`,
+strong `b9cf9b86ef48907ca9c41549c1b853f62f788252f0ebf16dcca765b91c5aa30b`,
+release `1027de7593eecfe8c77e72183bc20915dd6fb3b535d9b5128102c4fdfd6a7e17`.
 
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
