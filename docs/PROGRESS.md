@@ -2898,6 +2898,171 @@ Plan `21604004b648c64a7087678794f45d86005bad938fe7730df87c19441f7ff0ce`,
 strong `f52b0683d8dfcbb4d3d519cfa099c1e00cd5fd148211a7f048c100f9dba15449`,
 release `976105a535b26e1d179d6bc74e83bff502ad0922e8ca4f6a69acff948bd6e51a`.
 
+### Composed Q4 prefill and observed expert counts
+
+One diagnostic executable composes the previously qualified GDN to
+SSM Panel16 handoff, register-held HC dimensions and MXFP4 down LDS
+barriers. It reuses the three audited numerical images. The only
+extra host observation reads the C17 route totals returned from the
+existing count handoff. It adds no device readback and runs only in
+the separate TG1 traces. The unprofiled comparison contains two
+excluded warmups and eight original Q4 PP2048/TG128 C1 AR requests
+in ABBA and BAAB order, with the same physical IDs and no cache reuse.
+All ten generated streams match the retained 128-token reference.
+
+| Original Q4 metric | Selected control | Composed | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1567.638 | 1586.991 | +1.235% |
+| AR decode (tok/s) | 26.0116 | 26.0035 | −0.031% |
+| Affected calls in separate traces (ms) | 466.777 | 453.124 | −2.924% |
+
+Prefill improves in four of four pairs. The order aggregates
+are +0.562% and +1.910%. Both traces execute 36 GDN/output
+projection pairs, 48 MXFP4 down calls of each width and 46 fused
+HC retirement calls. These replacements retain the launch shapes,
+all other prefill signatures and the decode signatures. The 13.653 ms
+trace reduction primarily comes from the SSM output projection
+(82.316 to 73.350 ms) and HC retirement (104.311 to 100.307 ms).
+The composition is the fastest verified candidate at this fixed
+geometry. It remains a diagnostic build. Reaching 1700 tok/s still
+requires about 85.8 ms less prefill time per 2048-token chunk.
+
+The two traces have the same count vector in each of their 48 routed
+layers. Each layer has 20,480 live assignments. The median layer uses
+245.5 active experts, 22,896 padded K16 token positions and a nominal
+tile capacity of 32,320 positions. Across all layers the native guards
+limit WMMA work to 1,095,712 token positions, 11.462% above the
+983,040 live positions. Pricing the original Q4_K gate/up and MXFP4
+down tensors gives 30.642 GB of unique logical weight requests and
+15.264 GB repeated by extra descriptors. Of 5,625 extra descriptors,
+778 span the two tile widths, corresponding to about 2.111 GB.
+These values are logical address payloads. The traces do not measure
+physical DRAM traffic or cache eviction.
+
+The review and replay match, 89 hashes verify and two external
+scans pass. Plan
+`bf87369ece0ff2dcd6b54f3f717519d9b142593f9a268ca3ca10a6b33bbebbc5`,
+strong `4a61410ecea0f335208509924e91c95eae34ad66646c8988eed3ae4337258ab9`,
+release `622b527247478036d2bcc83125c16d6d30c29efee19d8525e33629919e824ad0`.
+
+### Ordered fold by the last MXFP4 contribution
+
+The candidate preserves the complete F32 down surface. Each down
+workgroup publishes its token and 128-feature stripe after all
+stores complete. The last of ten contributions applies the
+original ordered FMA sum and stores the reduced stripe. Nobody
+waits for another workgroup. The full-chain interval includes the
+counter reset. It adds two static block barriers inside each down
+kernel and one VGPR per width, with 17,408 LDS bytes, zero private
+bytes and zero spills. The four native control bodies match
+production.
+
+The fixture checks all 40,960 completion counts and matches
+13,107,200 F16 words, 52,428,800 F32 down words, 5,242,880
+reduced F32 words and 1,792 guards. All 40 independent FP64
+witnesses pass. The independent strict host-FMA diagnostic differs
+from the GPU reference at 21 witnesses. The candidate matches the
+GPU reference bit for bit. Medians are 9.57810 ms for native and
+9.61438 ms for the fused candidate (+0.379%). Four of 32 adjacent
+pairs favor the candidate and both order medians regress. Keep the
+separate native fold. An initial local compile used an incorrect
+feature constant name and the initial machine-code check expected the
+atomic instruction name without its type suffix. The corrected
+local build and audit pass. The GPU review and replay match, all
+17 hashes verify and both external scans pass.
+Plan `55f335167f856984932df04ae2492cf122aec411c39103440206434e0dce7081`,
+strong `fa0f1a3c4d441fab3e0815deae41ad2e3320e10e1c4906a681dfadd8d1fddcbc`,
+release `d0563ca5a8ea0987614e8bdf12f26bf41c692c71806618afd0409d327135f682`.
+
+### Expert-major gate/up and MXFP4 down
+
+The fixture uses the observed expert counts for zero-based layer 20.
+Its 147 BN128 and 214 BN64 descriptors cover 20,480 real assignments,
+including 18 experts that use both widths. The mixed grid encodes
+the width in the descriptor and executes the corresponding native
+arithmetic for the whole workgroup. It uses one LDS arena. Its
+gate/up and down bodies use 178 and 177 VGPR respectively, with
+zero private bytes and spills. The four split-width control bodies
+match the selected production objects.
+
+| Synthetic full routed chain | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native launches by width | 9.67292 | | |
+| Mixed grid, width order | 9.59744 | -0.780% | 21/24 |
+| Mixed grid, expert order | 9.55508 | -1.218% | 23/24 |
+
+The fixture matches 13,107,200 F16 gate/up words, 52,428,800 F32
+down words, 5,242,880 folded F32 words, 2,304 guards and 40
+independent FP64 witnesses. The saved route counts are real;
+the inputs, weights and assignment of token IDs are synthetic.
+Review and replay match, 17 hashes verify and both external scans pass.
+Plan `3add77260b3225826bc76ca65bc92a015d857860678a685df8feaeec01c78687`,
+strong `892d7878ce2b59dcc42c9009bdd650438349b09c3e559979866414334ff2baff`,
+release `1998a57e87b74ccbbd9044313c3b7e763d5e816e3bd0c85939a0f9cfdbd76dd0`.
+
+The model executable reuses both fixture machine bodies. The exact
+C17 route merge passed ASan and UBSan for all 16,917 descriptors
+from the 48 observed layers, with exact output, capacity and guard
+checks. It appends the mixed map in the existing host/device arenas
+and preserves both original lists for the control dispatch.
+
+The original Q4 comparison holds the composed GDN, HC and MXFP4
+profile fixed in both arms. Only the candidate replaces both routed
+widths with one gate/up launch and one down launch per layer. The
+candidate down body uses its original barriers while the composed
+control uses the LDS-only variant. The normal PP2048/TG128 core
+comparison has two excluded warmups and eight measured ABBA/BAAB walks.
+
+| C1 original-Q4 metric | Composed control | Mixed grid | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1584.995 | 1589.292 | +0.271% |
+| AR decode (tok/s) | 26.02134 | 26.01012 | -0.043% |
+| Gate/up in separate traces (ms) | 247.067 | 236.848 | -4.136% |
+| MXFP4 down in separate traces (ms) | 173.401 | 185.323 | +6.875% |
+
+All ten generated streams reproduce the same 128 reference IDs.
+Two of four paired prefill measurements favor the mixed grid.
+The order effects are -0.645% and +1.195%, so the comparison
+does not isolate a reproducible whole-model gain. Keep the composed
+control as the reference. The traces contain 1,431 and 1,335
+prefill launches with the same counts and geometry for all unaffected
+kernels, and the same decode signatures. Review and replay match,
+89 hashes verify and both external scans pass.
+Plan `7044a378aedcb35262b6f06b1907c21c3d2a694b099b7d9bc027e86002240260`,
+strong `5551292bd6f7d0cbc894a42225b2e61b9ec6d3dca643e88ab3f4f7049882c51f`,
+release `c190c7f2e8bb7d4c8ce8e28bbf9067ccd5783b5cf5d4aea338439a2bf7995c4a`.
+
+### Same expert weights across 192 token positions
+
+The test starts from the same layer 20 expert counts. Two BN192
+tiles replace three adjacent BN128 tiles for an expert. A final
+BN192 tile can also replace one BN128 and one BN64. A CPU check
+covers every count from zero through 2,048, with each padded row
+mapped once and the original stride preserved for retained BN128
+tiles. Layer 20 uses 70 BN192, 47 BN128 and 204 BN64 descriptors.
+Across the 48 recorded layers this rule would remove 1,956
+descriptors and 5.31 GB of logical weight requests. Device DRAM
+traffic is unmeasured.
+
+The four control bodies match production. The BN192 gate/up and
+down bodies use 220 and 215 VGPR, 25,344 and 24,704 LDS bytes,
+with zero spills and private bytes. Both keep the same K order,
+F16 gate/up arithmetic and F32 down and fold.
+
+| Synthetic full routed chain | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native BN64/128 | 9.69367 | | |
+| BN192 in gate/up | 9.75611 | +0.644% | 5/24 |
+| BN192 in gate/up and down | 9.86018 | +1.718% | 2/24 |
+
+All 13,107,200 F16 words, 52,428,800 F32 down words, 5,242,880
+folded F32 words, 2,304 guards and 40 FP64 witnesses pass.
+The native shape stays selected. Review and replay match,
+17 hashes verify and both external scans pass.
+Plan `b3246c910bacb09a3905e859da9dd26404bffbd0650d1eba01a90c8fee435d4d`,
+strong `98fb862bcadc2aeeef2e464df91476cb6e4b5cfbd4f731acd5c35e83fcbc4a63`,
+release `5f76abe7645b6f53de004ed42394b2a626d0b3c2981728cb236bf09bc7a5fb81`.
+
 ### Routed tile order by live token groups
 
 This synthetic comparison keeps one stream and the same four

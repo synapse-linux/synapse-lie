@@ -3990,6 +3990,11 @@ Grid4 and fused GDN across the two models.
 The paired Q4_K route now specializes the admitted M640/K2560 geometry.
 With the same integrated profile, the matched original-Q4 comparison
 improved PP2048 from 1555.533 to 1567.969 tok/s with identical output IDs.
+The later diagnostic composition of the GDN-to-SSM handoff, HC dimensions
+and MXFP4 down barriers measured 1586.991 prefill and 26.0035 AR decode
+tok/s on the original Q4 at C1 PP2048/TG128 with prefix cache off. It
+reproduced the same 128 output IDs in every request.
+[Composed Q4 measurement](docs/PROGRESS.md#composed-q4-prefill-and-observed-expert-counts).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
