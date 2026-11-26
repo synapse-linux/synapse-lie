@@ -699,6 +699,84 @@ plan `198279e20fe5569433939f060eb4c0243ff7fdf3466dc65aa609bc40b825542a`,
 strong `decb80647f1065a831080ba2ee5baaa49184b702a2ea6bbd8716fc59d19cbb01`,
 release `8f12579e322e96f8a0109897f6eb2ec6084f98e47c41331a9a826b51014bf597`.
 
+## November 26 — Exact deferred post-MoE normalization for Q4
+
+The normal residual prototype still writes the full F32 normalized
+surface after retiring each layer's attention and MoE residuals. At
+PP2048 the surface is 80 MiB per layer. The exact post-MoE candidate
+keeps the physical residual and the produced half normalization,
+publishes the four F32 norm scales per row, and reconstructs the F32
+values in the next raw F16 mixer and injection kernel. The half down
+chain continues to consume the same half input. The attention-side
+Q8 panel and the routed experts are outside this change.
+
+An earlier F32 deferred-epilogue model run disagreed on 89 of 128
+generated IDs, first at token 27. In the later single-variable
+synthetic R1, the physical residual, half norm, reconstructed F32 norm,
+and both mixer outputs had already matched when the existing deferred
+injection differed on its first partial. The correction shares the
+normalized-view load and uses the already qualified explicit parent
+order for the F32 injection products. The wave and block reductions
+remain the original reductions.
+
+The corrected synthetic R3 passes bit-for-bit checks at 96, 129, 2048,
+and 2049 rows. It exercises ten synthetic expert slots, shared gate
+stride 513, and the raw F16 mixer and both injection paths. It verifies
+that the candidate leaves the F32 norm buffer untouched before an
+untimed reconstruction. At 2048 rows, the median GPU-event duration
+across the MoE combine, mixer and injection is 3.91346 ms for the
+control and 3.50855 ms for the candidate (-10.347%). All eight candidate
+samples are below all eight controls. This is a synthetic kernel-chain
+result. The low-rank mixer input and expert outputs are synthetic.
+Eliminated F32 norm stores are logical stores, not measured DRAM traffic.
+
+The local initial build detected duplicate HIP definitions and was
+corrected to include only the needed injection template. Synthetic R1
+exited 1 and its 13 hashes and release were verified. R2 was refused
+before any stage because it still pinned the older model window. R3
+uses the R1 release as its predecessor. Independent replay matches,
+17 hashes verify and both external scans pass.
+R1 plan `7573672f5ffd128bcb752cce06324aa430f4c685f59fcc1022d02be7dab47895`,
+strong `ef84faaf76654238130b0903d3524bc19afb8ab27a7a1f7c1749bdb6282f9615`,
+release `7089c66d053298dae6f6e5633ecd8d1b3c395ff104037c63909e41c8fc9d9f49`.
+R3 plan `c06f42e879e43f41c402cc440b0885a5078df0dc296322acdd76501080aef979`,
+strong `9fc13a549e86ef4e9a851f69ff68e0f7ec4ca1550fc46fde4f14fd378ebbc108`,
+release `99ff6e0b01b9fc1e8a3bbaae35483aa9bd46d065f655ca4b016ffd0bde2db10b`.
+
+### Original Q4 model comparison
+
+The native benchmark relinks three objects in the normal Qwen
+provider. Both arms enable the existing deferred F32 residual, the
+same mixed expert tiles and fused GDN. Only the post-MoE F32 norm
+materialization changes. The PP2048/TG128 C1 AR walk uses no prefix
+cache and excludes one warmup.
+
+| Phase (tok/s) | Materialized norm | Deferred norm |
+| --- | ---: | ---: |
+| Prefill | 1520.202 | 1540.074 |
+| AR decode | 26.009 | 26.015 |
+
+Prefill improves by 1.307% (+1.168% and +1.447% in the two ABBA
+orders). All four 128-token output streams are identical. The model
+trace confirms 46 handoffs to the exact normalized-view mixer and
+ordered injection. Those three stages spend 184.325 ms on the
+control and 168.541 ms on the candidate. The attention-side Q4
+producer and panel keep 47 launches each, fused GDN keeps 36, and
+paired gate/up and MXFP4 down keep 96 each. The normal provider's
+core and matrix archives are unchanged by the relink.
+
+The experimental binary needs 1329.806 ms per 2048-token prefill
+chunk, 125.100 ms above the 1700 tok/s target. The server links against
+the candidate provider. This window qualifies the benchmark for this
+shape and prompt. Production integration and broader quality
+qualification of the wide expert route remain open.
+
+Independent replay matches the frozen review, 59 hashes verify and
+both external scans confirm release.
+Plan `dd338956a8ac235c266b3e55fa1484c28804aa7c167c27af64a1f8a5a1de2176`,
+strong `a6a2c2539aa0aa6908b4dd95e571d93d1fda65dd83d3ff13fed3d55f7dc80feb`,
+release `342118d5ad6a3f855086cd3c5105352b4bd6bb40a4816b54c2f44ca12a0aa124`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix
