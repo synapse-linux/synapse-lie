@@ -46,7 +46,10 @@ __device__ __forceinline__ std::uint32_t SwapHalves(std::uint32_t v) {
 // MXFP4 keeps its E8M0 scale outside the half operand. A K32 partial uses
 // the exact signed E2M1 codes, then contributes to the F32 accumulator with
 // the per-row scale. The F32 output reuses the original vector epilogue.
-template<WeightType kType, int BN = 128>
+// MXFP4 may put tokens on WMMA rows and output features on columns.
+// In that layout each lane applies its own E8M0 scale to all eight
+// outputs; the same F32 values return to the token-major epilogue.
+template<WeightType kType, int BN = 128, bool kMxRowScale = false>
 __launch_bounds__(256) __global__
     void RoutedDownF16Kernel(const void* __restrict__ w,
                              const __half* __restrict__ x,
@@ -61,6 +64,7 @@ __launch_bounds__(256) __global__
   constexpr int kTokTiles = BN / 16;
   constexpr bool kQ5 = kType == WeightType::kQ5_1;
   constexpr bool kMx = kType == WeightType::kMXFP4;
+  static_assert(!kMxRowScale || kMx);
   using Output = std::conditional_t<kMx, float, __half>;
   static_assert(BN == 128 || (BN == 64 && kMx));
   constexpr int kBlockBytes = kMx ? 17 : kQ5 ? 24 : 34;
@@ -172,46 +176,79 @@ __launch_bounds__(256) __global__
   const auto compute_stage = [&]<int S>() {
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
-      // This lane's K16 half of the row's block, as RoutedF16GEMMKernel
-      // forms it: (scale, bias) = (d, 0) for Q8_0, (d, m) for Q5_1.
-      const std::uint32_t scale_bias = kMx ? 0x3c00u :
-          kQ5 ? w_head[S][kb] : (row_live ? w_head[S][kb] : 0U);
-      const __half2 sb = __builtin_bit_cast(__half2, scale_bias);
-      const __half2 scale2 = __low2half2(sb);
-      const __half2 bias2 = __high2half2(sb);
-      const uint4 c = w_codes[S][kb];
-      const std::uint32_t words[4] = {c.x, c.y, c.z, c.w};
-      __half2 h[8];
+      v16h a_lo, a_hi;
+      if constexpr (kMxRowScale) {
+        // Decode both halves of a weight block in each lane. Bits match
+        // the original magic-number conversion of signed 2*E2M1.
+        const auto decode4 = [](uint32_t nibbles) {
+          const uint32_t magnitude = nibbles & 0x07070707u;
+          const uint32_t nonzero = (magnitude + 0x7f7f7f7fu) & 0x80808080u;
+          const uint32_t sign = ((nibbles & 0x08080808u) << 4) & nonzero;
+          const uint32_t high = __builtin_amdgcn_perm(
+              0x4a484644u, 0x42403c00u, magnitude) | sign;
+          return make_uint2(__builtin_amdgcn_perm(high, 0, 0x05000400u),
+                            __builtin_amdgcn_perm(high, 0, 0x07000600u));
+        };
+        const uint4 c = w_codes[S][kb];
+        const uint32_t words[4] = {c.x,c.y,c.z,c.w};
+        using v8u = __attribute__((__vector_size__(32))) uint32_t;
+        v8u lo, hi;
 #pragma unroll
-      for (int i = 0; i < 4; ++i) {
-        std::uint32_t nib;
-        if constexpr (kQ5) {
-          nib = ((words[i] >> (4U * f_c)) & 0x0F0F0F0FU) |
-                SpreadHighBits((w_high[S][kb] >> (16 * f_c + 4 * i)) & 0xFU);
-        } else if constexpr (kMx) {
-          const int2 pair = hip_quantized::get_int_from_table_16(
-              static_cast<int>(words[i]), hip_formats::kvalues_mxfp4);
-          nib = static_cast<std::uint32_t>(f_c ? pair.y : pair.x) ^ 0x80808080U;
-        } else {
-          nib = words[i] ^ 0x80808080U;
+        for(int i=0;i<4;++i) {
+          const auto l = decode4(words[i]);
+          const auto r = decode4(words[i] >> 4);
+          lo[2*i]=l.x;
+          lo[2*i+1]=l.y;
+          hi[2*i]=r.x;
+          hi[2*i+1]=r.y;
         }
-        CodesToHalves(nib, magic, scale2, bias2, h[2 * i], h[2 * i + 1]);
-      }
-      using v8u = __attribute__((__vector_size__(32))) std::uint32_t;
-      v8u own;
-      __builtin_memcpy(&own, &h[0], 32);
-      v8u peer;
+        a_lo = __builtin_bit_cast(v16h, lo);
+        a_hi = __builtin_bit_cast(v16h, hi);
+      } else {
+        // This lane's K16 half of the row's block, as RoutedF16GEMMKernel
+        // forms it: (scale, bias) = (d, 0) for Q8_0, (d, m) for Q5_1.
+        const std::uint32_t scale_bias = kMx ? 0x3c00u :
+            kQ5 ? w_head[S][kb] : (row_live ? w_head[S][kb] : 0U);
+        const __half2 sb = __builtin_bit_cast(__half2, scale_bias);
+        const __half2 scale2 = __low2half2(sb);
+        const __half2 bias2 = __high2half2(sb);
+        const uint4 c = w_codes[S][kb];
+        const std::uint32_t words[4] = {c.x, c.y, c.z, c.w};
+        __half2 h[8];
 #pragma unroll
-      for (int i = 0; i < 8; ++i)
-        peer[i] = SwapHalves(own[i]);
-      const v16h a_lo = __builtin_bit_cast(v16h, own);
-      const v16h a_hi = __builtin_bit_cast(v16h, peer);
-      v8f scales;
-      if constexpr (kMx) {
-        const float local = hip_support::ggml_hip_e8m0_to_fp32(w_head[S][kb]) * 0.5f;
+        for (int i = 0; i < 4; ++i) {
+          std::uint32_t nib;
+          if constexpr (kQ5) {
+            nib = ((words[i] >> (4U * f_c)) & 0x0F0F0F0FU) |
+                  SpreadHighBits((w_high[S][kb] >> (16 * f_c + 4 * i)) & 0xFU);
+          } else if constexpr (kMx) {
+            const int2 pair = hip_quantized::get_int_from_table_16(
+                static_cast<int>(words[i]), hip_formats::kvalues_mxfp4);
+            nib = static_cast<std::uint32_t>(f_c ? pair.y : pair.x) ^ 0x80808080U;
+          } else {
+            nib = words[i] ^ 0x80808080U;
+          }
+          CodesToHalves(nib, magic, scale2, bias2, h[2 * i], h[2 * i + 1]);
+        }
+        using v8u = __attribute__((__vector_size__(32))) std::uint32_t;
+        v8u own;
+        __builtin_memcpy(&own, &h[0], 32);
+        v8u peer;
 #pragma unroll
         for (int i = 0; i < 8; ++i)
-          scales[i] = __shfl(local, 2 * i + half_id, 32);
+          peer[i] = SwapHalves(own[i]);
+        a_lo = __builtin_bit_cast(v16h, own);
+        a_hi = __builtin_bit_cast(v16h, peer);
+      }
+      float local;
+      v8f scales;
+      if constexpr (kMx) {
+        local = hip_support::ggml_hip_e8m0_to_fp32(w_head[S][kb]) * 0.5f;
+        if constexpr (!kMxRowScale) {
+#pragma unroll
+          for (int i = 0; i < 8; ++i)
+            scales[i] = __shfl(local, 2 * i + half_id, 32);
+        }
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {
@@ -232,11 +269,18 @@ __launch_bounds__(256) __global__
         __builtin_memcpy(&b_hi, &b[2], 32);
         if constexpr (kMx) {
           v8f partial{};
-          partial = Wmma(a_lo, b_lo, partial);
-          partial = Wmma(a_hi, b_hi, partial);
+          if constexpr (kMxRowScale) {
+            partial = Wmma(b_lo, a_lo, partial);
+            partial = Wmma(b_hi, a_hi, partial);
+          } else {
+            partial = Wmma(a_lo, b_lo, partial);
+            partial = Wmma(a_hi, b_hi, partial);
+          }
 #pragma unroll
-          for (int i = 0; i < 8; ++i)
-            acc[j][i] = fmaf(scales[i], partial[i], acc[j][i]);
+          for (int i = 0; i < 8; ++i) {
+            const float scale = kMxRowScale ? local : scales[i];
+            acc[j][i] = fmaf(scale, partial[i], acc[j][i]);
+          }
         } else {
           acc[j] = Wmma(a_lo, b_lo, acc[j]);
           acc[j] = Wmma(a_hi, b_hi, acc[j]);
@@ -276,8 +320,9 @@ __launch_bounds__(256) __global__
       const int j = part * (kEpiTokens / 16) + jj;
 #pragma unroll
       for (int i = 0; i < 8; ++i) {
-        const int slot = ((jj * 16) + sub_lane) * kOutStride + (wave_id * 16) +
-            (2 * i) + half_id;
+        const int token = (jj * 16) + (kMxRowScale ? 2*i + half_id : sub_lane);
+        const int row = wave_id * 16 + (kMxRowScale ? sub_lane : 2*i + half_id);
+        const int slot = token * kOutStride + row;
         if constexpr (kMx)
           scratch[slot] = acc[j][i];
         else

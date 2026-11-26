@@ -1110,6 +1110,131 @@ R4 plan `1645fdd4c87e9aac2527b3d6f14d42618dbf1b73fe859651b4966acf9a669f5d`,
 strong `e49b78d43d84ae947756ff63a896bf7dd17e6f3be4e4083d43e6de2f651aa8be`,
 release `e0adade30903e74bb9b8b922e07b48ef19f3cea4fb70503cc0fcc40e3a94459f`.
 
+### MXFP4 down with one E8M0 scale per lane
+
+The selected Q4 down projection takes 193.461 ms across 96 calls in the
+same-executable PP2048 trace. At K640/M2560, each expert has 870,400
+bytes of original MXFP4 weights. The candidate reads those same weights
+and the same F16 activations. It swaps WMMA operands so one lane
+holds eight token values for one output feature and reuses that
+feature's E8M0 scale. The two K16 operations per K32 and the ordered
+F32 scaled accumulation remain. The LDS epilogue writes the existing
+token-major output with the same slot and tail rules.
+[AMD WMMA fragment mapping](https://rocm-handbook.amd.com/projects/amd-rocm-optimization-guide/en/develop/compiler-builtins/rdna/rdna3-dense-wmma-builtins.html).
+
+The first variant decodes one K16 per wave half and exchanges and
+selects the duplicated weight fragments. The direct variant decodes
+both halves to the same signed F16 code bits in each lane. No variant
+adds a storage format or expands the model weights. The direct
+gfx1151 code removes all 32 static scale exchanges and 32 static
+half-wave fragment exchanges at each width. VGPR counts move from
+137 to 122 at BN64 and from 185 to 170 at BN128. Both widths retain
+17,408 bytes of LDS, zero private bytes and zero spills. The static
+WMMA and block barrier counts remain 32/7 and 64/11 respectively.
+
+| Fixture | Token tile | Native (ms) | Transposed with exchange (ms) | Transposed with direct decode (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| R1 | 64 | 1.15647 | 1.16619 | |
+| R1 | 128 | 1.69772 | 1.69110 | |
+| R2 | 64 | 1.15493 | 1.15575 | 1.10083 |
+| R2 | 128 | 1.69196 | 1.67186 | 1.61232 |
+
+R1 takes twelve event samples per arm and width. R2 takes eight each
+in four ABCCBA blocks. The direct variant improves all eight matched
+pairs at each width and reduces the two medians by 4.684% and 4.707%.
+Each width exercises 144 tiles across 128 synthetic experts, including
+empty experts, 16-row padding, multi-tile experts, different source
+and destination maps, subnormal F16 inputs and output guards. All
+37,724,160 F32 results match the control bit for bit in both experiments.
+The 5,264 independent FP64 witnesses pass in all arms.
+Both reviewer replays match, verify 17 hashes each and pass two
+external release scans.
+
+R1 plan `be03a238d586973891a5ab19a2b515e6342d5409be602ff09eb666b92d410439`,
+strong `f2b48a69f698087b8d1f4324b902a1b90419c35eea1bc6b21c028025fa5ca217`,
+release `6de033e96c280be2fce8c7b1336b7b5b78d1da118e40d001cbb1e46482beeeb5`.
+R2 plan `a1a46890b24bfdc96710fcd22ab58269d1af0c47e9b143539662937629e16bcb`,
+strong `6bae63322259fd116a58880342a17d33d2931a8db6bace6b045167fc6b592ecb`,
+release `8bd51eaf3665b4ced6ffbf21c0bc2ba0b2a05646b92201b4e3e1bd09209d8c04`.
+
+The same diagnostic executable ran two independent native C1 ABBA/BAAB
+comparisons on the original Antirez Q4. The second window reverses
+warmup, block and trace order. Each comparison has two excluded warmups
+and eight measured `corpus-walk-core` PP2048/TG128 AR runs, with physical
+IDs and prefix, live and SSD cache disabled. Only the exact MXFP4 down
+kernel changes at the two selected tile widths.
+
+| Native measurement | Control | Direct decode | Change |
+| --- | ---: | ---: | ---: |
+| R1 PP (tok/s) | 1548.169 | 1552.138 | +0.256% |
+| R2 PP (tok/s) | 1548.747 | 1559.970 | +0.725% |
+| Pooled PP (tok/s) | 1548.458 | 1556.044 | +0.490% |
+| Pooled AR (tok/s) | 25.99608 | 25.99675 | +0.003% |
+| R1 MXFP4 trace (ms) | 188.857 | 181.594 | -3.846% |
+| R2 MXFP4 trace (ms) | 189.163 | 180.775 | -4.434% |
+
+The per-order prefill comparisons are -0.210% and +0.725% in R1
+and +0.922% and +0.527% in R2. All sixteen measured 128-token output
+streams and four warmups match. Both traces replace 48 calls at
+each width, with zero such calls during decode. The same WMMA
+attention, SSM Grid4, GDN, gate/up and fused HC counts are recorded.
+The target needs about 111 ms less PP2048 time from the pooled result.
+
+The normal implementation uses the existing C17 shape and binding
+checks followed by the direct specialization in the shared template.
+It is selected within the already opt-in MXFP4 wide Q4 profile.
+Bench and server link with the same rebuilt provider archive. The
+two compiled candidate bodies match the tested diagnostic instructions
+byte for byte. The two Q4 gate/up bodies are unchanged. Ten other
+shared IQ2-containing bodies move only the PC-relative addends,
+with identical resolved table offsets and contents. The isolated
+draft build initially resolved the old header through a nested include.
+The successful HIP build and machine-code checks use the corrected
+header. Five focused host tests pass outside the sandbox's ptrace
+restriction, with GPU visibility masked.
+
+The integrated `synapse-lie-bench` measured 1569.871 prefill and
+26.003 AR tok/s in one unprofiled PP2048/TG128 run after warmup.
+The separate trace reaches 48 direct MXFP4 kernels at each width,
+with 182.936 ms of combined down time. Both integrated 128-token
+streams match all four hash-verified R2 candidate streams with the
+same physical input and model. This single integrated run is
+an absolute check alongside the pooled comparison above.
+Binary `e04474a63eb6259d87ef01cec3f2e245799ea7ca1611bbb1fa2072a841af82f5`.
+The review and replay match, 33 hashes verify and both release scans pass.
+Integrated plan `9f5ab6ee93768a171acb41fa644a0bb61adc776e47e7c1f7b820dee76eb21ff3`,
+strong `503e718b37c7e6009cf29931bef6a85d58856a7df495076f304317655d1007c8`,
+release `f31c51d4da9018508fed5e329caf7ca68e48f5daf4319f9cd373cd4b9960874b`.
+
+Both model reviews replay, both windows verify 89 hashes, and two
+external scans verify each release.
+R1 model plan `da67b6b0b566fd7cc465bc9e4f69d74625e5bdc6282e43c04286639ca585ab54`,
+strong `9ed2c58e1309d647d02bc77d38c4989c12a490ca9e050ef78406e0ac99f6bb1e`,
+release `0feca1a4aa53138afc58f8d5cb172ddb425970e33d517d374ec422d03974bb65`.
+R2 model plan `04a871d7e38655019c353d0c6bdd3de2d47ed79392c0c9baa5aac771352758d0`,
+strong `16887818f951fad71f6f23364188004d5806a251a2cbe1198fc2adf82a8dbf2b`,
+release `c21218afd30d192d0e63a3eb9747d4531da081555b17c596ba30c151a28bba46`.
+
+### Paired Q4_K gate/up with a K128 activation stage
+
+A separate fixture groups two consecutive K64 activation panels under
+one LDS publication and retirement pair. It retains exact Q4_K
+reconstruction, the order of the K16 matrix operations, the row map
+and the SwiGLU store. The workgroup and WMMA counts are unchanged.
+The compiled bodies use five static block barriers instead of nine
+with zero scratch or spills. LDS and VGPR increase from 8,448/117 to
+16,640/136 at BN64 and from 16,896/163 to 33,024/195 at BN128.
+
+The synthetic fixture matches all 15,864,320 F16 words and all guard
+tails at both widths. Median times in the four ABBA blocks move
+from 2.10311 to 2.09453 ms at BN64 (-0.408%) and from 3.72797
+to 3.83486 ms at BN128 (+2.867%). At BN64 the two order means are
++0.260% and -0.464%. K64 remains selected. The review replays,
+all 17 artifact hashes verify and both external scans pass.
+Plan `a94bbfd8c70efef596c0bb36b4b0e9c7f0072b1da65bb44e5af26aac11d3a333`,
+strong `dcef0702266da21b5b160e1f41d59d57bce1179134d3cff036f760a032e43208`,
+release `d5eecc04e9fe9b45b9546ba8163801c8d4f2a7173738280f289625b311579bce`.
+
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 
 The gfx1151 diagnostic build connects the Gufo-derived MXFP4 matrix

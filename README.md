@@ -3972,6 +3972,11 @@ The same executable measured 1035.314 tok/s with default dispatch and
 1553.536 tok/s with the five Q4 and GDN options above. The two arms
 produced different output IDs. The optimized profile remains opt-in.
 [Matched Q4 dispatch comparison](docs/PROGRESS.md#default-and-selected-q4-dispatch-on-the-same-executable).
+Within that profile, MXFP4 down now uses one E8M0 scale per matrix lane
+and preserves the F32 output. Two original-model comparisons measured
+1548.458 to 1556.044 prefill tok/s pooled, with identical generated IDs
+between the two wide kernel implementations.
+[MXFP4 row-scale results](docs/PROGRESS.md#mxfp4-down-with-one-e8m0-scale-per-lane).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
