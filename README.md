@@ -3938,6 +3938,14 @@ existing Q4 gate and up stages and the half-rounded Q8_1 scale in the
 matrix tile layout. The diagnostic build uses a distinct prefix-cache
 numerical identity.
 [MXFP4 matrix prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-mxfp4-matrix-prefill).
+The shared Qwen build profile also supports the opt-in
+`LIE_QWEN_Q4_MXFP4_WIDE_DOWN=1` route. With WMMA attention,
+`LIE_QWEN_Q4_WIDE_MIXED_TILES=1` adds the shared 128/64-token expert map
+at PP2048. The original Q4 measured 1462.731 prefill and 25.990 AR
+decode tok/s at C1. The mixed tiles reproduce the wide output IDs in
+that comparison. The wide route still needs quality qualification
+against the reference.
+[Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

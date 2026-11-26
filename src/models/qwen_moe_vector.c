@@ -118,25 +118,31 @@ lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
         d.epilogue = LIE_QWEN_MOE_EPILOGUE_VEC4;
     return d;
 }
-static bool wide_down_geometry(const lie_qwen_moe_host_request *r,
-                              lie_qwen_moe_host_dispatch dispatch, uint32_t pair_tiles) {
+static bool wide_down_shape(const lie_qwen_moe_host_request *r) {
     return r && r->prefill && r->tokens >= 1024 && r->hidden_size == 2560 &&
-        r->expert_ff == 640 && r->used == 10 && dispatch.pair_map && pair_tiles != 0 &&
+        r->expert_ff == 640 && r->used == 10 &&
         r->gate.k == 2560 && r->gate.m == 640 && r->gate.experts == 512 &&
         r->up.k == 2560 && r->up.m == 640 && r->up.experts == 512 &&
         r->down.k == 640 && r->down.m == 2560 && r->down.experts == 512;
 }
+static bool mxfp4_wide_formats(const lie_qwen_moe_host_request *r) {
+    return r->gate.storage_type == LIE_GGUF_Q4_K && r->up.storage_type == LIE_GGUF_Q4_K &&
+           r->down.storage_type == LIE_GGUF_MXFP4;
+}
 bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *r,
     lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
-    return wide_down_geometry(r, dispatch, pair_tiles) && dispatch.wmma_experts && pair_rows == 128 &&
+    return wide_down_shape(r) && dispatch.pair_map && pair_tiles &&
+        dispatch.wmma_experts && pair_rows == 128 &&
         (r->down.storage_type == LIE_GGUF_Q5_1 || r->down.storage_type == LIE_GGUF_Q8_0);
 }
 bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *r,
     lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
-    return wide_down_geometry(r, dispatch, pair_tiles) && (pair_rows == 64 || pair_rows == 128) &&
-        r->gate.storage_type == LIE_GGUF_Q4_K && r->up.storage_type == LIE_GGUF_Q4_K &&
-        r->down.storage_type == LIE_GGUF_MXFP4 &&
+    return wide_down_shape(r) && dispatch.pair_map && pair_tiles &&
+        (pair_rows == 64 || pair_rows == 128) && mxfp4_wide_formats(r) &&
         dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4;
+}
+bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *r) {
+    return wide_down_shape(r) && r->tokens == 2048 && mxfp4_wide_formats(r);
 }
 static uint32_t block(uint32_t t) {
     switch (t) {

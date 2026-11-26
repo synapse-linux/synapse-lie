@@ -37,12 +37,88 @@ Plan `20d6a1c627a5d2a9ffb49049b33c8c5a3072669fac4064d25c661f67d9b424d7`,
 strong closure `1bab31e221c9bf60b1c9800047f22c5e4c33f9f84b33c351114e69a1628585a6`,
 release `c39bd4cbe2430ba022b008444ed102054823184dc1f8a2e3ee2c27ee53eea45b`.
 
-The remaining format-specific work is substantial. The captured Q4
-gate/up pair takes 547 ms across 96 generic Q4_K MMQ launches at 2K.
-The MXFP4 down matrix path takes 447 ms across 48 launches plus 20 ms
-for its activation layout. The Q2 trace spends 376 ms on routed
-experts and their preparation combined. The routed paths require
-separate optimization after the common build profile is aligned.
+The next comparison used WMMA attention throughout and ran the three
+Q4 configurations in forward and reverse order. It excluded one
+warmup and kept the same original model, PP2048/TG128 and cache policy.
+
+| Q4 configuration | Prefill tok/s | Decode tok/s |
+| --- | ---: | ---: |
+| Isolated MXFP4 MMQ | 1034.592 | 25.768 |
+| Shared profile with MXFP4 MMQ | 1036.744 | 25.891 |
+| Shared profile with Gufo routed wide | 1443.366 | 25.898 |
+
+The shared profile reproduces all 128 IDs of the isolated MMQ control
+and measures +0.21% prefill. The wide route gives +39.22% over shared
+MMQ, with both orders positive. It uses the same original weights,
+paired Q4_K gate and up, and the 64/128-token MXFP4 F16 activation
+tiles. The generated stream is stable within each arm. Wide differs
+from the control in 108 of 128 IDs starting at token 21, so this is
+a throughput comparison with quality qualification still open.
+The best measured prefill time is 1.419 s per chunk. The target requires
+a further 214 ms reduction per chunk.
+
+Six measured model requests and the independent review completed.
+Local replay matched, all 60 artifact hashes verified and external
+closure passed on the unchanged original Q4 model.
+Plan `28bf0fb4fe9c1e62e368b421a146be99881b1a009da39d5dfe8574d9b3bb1275`,
+strong closure `7dbe572b3677b7b49a3f5031275d86e416898b429afd237bd25ce88b646dcd18`,
+release `1fad81c55f6b2ea31f3ee5f9e27264c075b36dabdf76c1c1ae0b1b165f0d29f5`.
+
+Separate PP2048/TG1 traces verified WMMA in all twelve attention
+layers and Grid4 in all 36 SSM layers on both shared Q4 routes. The
+WMMA attention operator took 54–55 ms. The projection-inclusive
+attention family in the trace has a wider scope. The HC stages took
+298–300 ms across the two traces.
+
+| Routed projection | Shared MMQ | Gufo wide |
+| --- | ---: | ---: |
+| Q4_K gate and up | 535.537 ms, 96 launches | 264.995 ms, 48 launches |
+| MXFP4 down | 437.345 ms, 48 launches | 202.418 ms, 48 launches |
+
+The wide profile used the 128-token tile in 43 layers and the 64-token
+tile in five layers. Its largest format-specific costs are now the
+paired gate/up and down. The Q2 trace spends 376 ms on routed experts
+and their preparation combined. The Q4 columns are traced GPU
+durations and exclude model loading, decode and wall-time effects.
+Both trace commands and review exited zero. Local replay matched,
+27 artifact hashes verified and the two external scans passed.
+Plan `a4e86d46ac7179711966acffb54300c6ca36c226a1a89d7e246757ca8b5b3b94`,
+strong closure `c11e644ce9e1bab7d159c468d9ca596955cac1d115bab7f6d7a5b379fcb5bfd5`,
+release `970f93311ef8e6d0308fd911255a4f1cc68751ff48085193d1f3f3f2439382b7`.
+
+The original Q4 wide path selected one token tile width per layer.
+The PP2048 opt-in `LIE_QWEN_Q4_WIDE_MIXED_TILES=1` uses the same C
+route map as Q2 to pair 64-token groups into 128-token tiles per expert.
+An odd group stays in the 64-token tail list. The path uses the existing
+Q4_K gate/up and MXFP4 down kernels at both widths. The selector requires
+the exact original Q4 expert geometry and the wide route opt-in.
+
+An original Q4 ABBA comparison used one binary and changed only the
+mixed tile switch. With one warmup excluded, prefill measured 1451.948
+tok/s for wide and 1462.731 tok/s for mixed (+0.743%). The orders improved
+by 0.808% and 0.677%. AR decode measured 25.986 and 25.990 tok/s.
+All four runs generated the same 128 IDs. This equality is relative to
+the wide control, whose comparison against MMQ still needs quality
+qualification. At 1462.731 tok/s, reaching 1700 requires reducing
+prefill by a further 195 ms per 2048-token chunk.
+
+The five host selector, route map and adapter checks passed with
+ASan and UBSan. The independent benchmark replay matched, all 43
+artifact hashes verified and two external scans confirmed release.
+Plan `a11eb571f7c82c4b726c63a6c517c74f1bb9d94ea934df947a30d772209e6012`,
+strong closure `e6aeb4d4b5060e4de8fc9ec2e89b47c433bac6fc435c5ef22780ae9f0694aeb8`,
+release `f7afa7d39fbbd4cede88b14306f106bda81b78dea33987ef475a63f1b232b625`.
+
+The matched PP2048/TG1 trace confirmed that the mixed route launched
+both widths in each of the 48 layers, for 96 paired gate/up and 96 down
+launches in total. The wide control launched one width per layer.
+The down duration dropped from 197.449 to 189.758 ms. Gate and up
+measured 254.922 and 255.372 ms. WMMA covered all twelve attention
+layers in both traces, and the independent trace replay matched.
+All 27 artifact hashes and the two external release scans passed.
+Plan `f46dbd0c007758e1974ef994ae1eae844c6626623259c2aae5097379fea1b960`,
+strong closure `016ee5308be2a9aa6b3f561de0dfe286fec28308dfc848eca61dd490a51f7814`,
+release `4ec4700ca1f5f1a84796d9ffbd8f46102f5239cddc30afb6b7277bbbdb59f492`.
 
 ## November 26 — Antirez Qwen Q4 MXFP4 matrix prefill
 

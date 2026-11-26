@@ -12,14 +12,15 @@ set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON code GET "${changed}" "${executor}")
 foreach(call IN ITEMS lie_qwen_experts_route_select lie_qwen_gated_experts_route_select
     lie_qwen_moe_host_admit lie_qwen_moe_host_dispatch_select lie_qwen_moe_q4_wide_down_eligible
-    lie_qwen_moe_mxfp4_wide_down_eligible lie_hip_qwen_routed)
+    lie_qwen_moe_mxfp4_wide_down_eligible lie_qwen_moe_mxfp4_mixed_prefill_eligible
+    lie_hip_qwen_routed)
   string(FIND "${code}" "${call}(" found)
   if(found LESS 0)
     message(FATAL_ERROR "Selected expert host route is not bound to C17: ${call}")
   endif()
 endforeach()
 string(FIND "${code}" "lie_qwen_moe_host_admit(&host_request)" admit)
-string(FIND "${code}" "RouteHints(n_tokens, error_msg, admission.iq2_wmma)" hints)
+string(FIND "${code}" "RouteHints(n_tokens, error_msg, mixed_pairs)" hints)
 string(FIND "${code}" "lie_qwen_moe_host_dispatch_select(" dispatch)
 if(admit LESS 0 OR hints LESS 0 OR dispatch LESS 0 OR
    NOT admit LESS hints OR NOT hints LESS dispatch)

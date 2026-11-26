@@ -95,6 +95,8 @@ bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *,
 /* Opt-in Antirez Q4 prefill with the existing paired map and F32 epilogue. */
 bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *,
     lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
+/* Reuse the per-expert wide and tail tiles for the exact original Q4 prefill. */
+bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,

@@ -130,6 +130,9 @@ int main() {
     ud_q4.prefill = true;
   }
   ud_q4.down.storage_type = LIE_GGUF_MXFP4;
+  CHECK(lie_qwen_moe_mxfp4_mixed_prefill_eligible(&ud_q4));
+  CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(&mixed_q4));
+  CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(nullptr));
   CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,
         LIE_QWEN_MOE_EPILOGUE_F16}, 128, 10));
   for (const uint32_t rows : {64u, 128u}) {
@@ -140,9 +143,11 @@ int main() {
     CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, 48, 10));
     ud_q4.prefill = false;
     CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
+    CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(&ud_q4));
     ud_q4.prefill = true;
     ud_q4.gate.storage_type = LIE_GGUF_IQ2_XXS;
     CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
+    CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(&ud_q4));
     ud_q4.gate.storage_type = LIE_GGUF_Q4_K;
   }
   unsigned cases = 0;
