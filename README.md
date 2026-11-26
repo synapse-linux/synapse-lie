@@ -3995,6 +3995,10 @@ and MXFP4 down barriers measured 1586.991 prefill and 26.0035 AR decode
 tok/s on the original Q4 at C1 PP2048/TG128 with prefix cache off. It
 reproduced the same 128 output IDs in every request.
 [Composed Q4 measurement](docs/PROGRESS.md#composed-q4-prefill-and-observed-expert-counts).
+An isolated expert-major gate/up launch later raised the measured
+Q4 prefill from 1583.579 to 1598.330 tok/s at the same C1 geometry,
+with the same generated IDs and the existing MXFP4 down kernels.
+[Isolated gate/up comparison](docs/PROGRESS.md#expert-major-gateup-with-the-existing-mxfp4-down).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model

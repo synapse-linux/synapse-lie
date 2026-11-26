@@ -3032,6 +3032,46 @@ Plan `7044a378aedcb35262b6f06b1907c21c3d2a694b099b7d9bc027e86002240260`,
 strong `5551292bd6f7d0cbc894a42225b2e61b9ec6d3dca643e88ab3f4f7049882c51f`,
 release `c190c7f2e8bb7d4c8ce8e28bbf9067ccd5783b5cf5d4aea338439a2bf7995c4a`.
 
+### Expert-major gate/up with the existing MXFP4 down
+
+The follow-up links the audited gate/up kernel and complete C17
+route-merge object from the earlier build. Only the host executor
+archive member changes. The control and candidate retain both
+LDS-only down widths and all other composed settings. The candidate
+uses the combined expert map just for the gate/up projection.
+
+| C1 original-Q4 metric | Composed control | Mixed gate/up | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1583.579 | 1598.330 | +0.931% |
+| AR decode (tok/s) | 25.99488 | 26.00460 | +0.037% |
+| Gate/up in separate traces (ms) | 250.276 | 231.918 | -7.336% |
+| MXFP4 down in separate traces (ms) | 175.043 | 174.407 | -0.363% |
+
+The two excluded warmups and eight unprofiled PP2048/TG128 AR
+walks all reproduce the same 128 output IDs. All four adjacent
+prefill comparisons improve. The order aggregates give +0.613%
+and +1.251%. The traces verify all 48 expert count vectors, the
+launch grids and unchanged down and decode signatures. The
+prefix uses 1,431 launches in the control and 1,383 in the
+candidate. The new reference is the diagnostic gate/up build.
+The target of 1,700 still requires about 76.6 ms less PP2048 time.
+
+Repricing actual guarded K16 groups gives 7.181 TFLOP for
+gate/up over 1,095,712 token positions including padding, or
+28.69 and 30.96 TFLOP/s in the two trace arms. Down accounts for
+3.590 TFLOP and 20.51 and 20.59 TFLOP/s. These rates only price
+matrix work. Neither the trace nor the tensor-address calculation
+measures DRAM traffic. Separate read-only busy GPU samples, taken
+over the eight complete measured requests, give 2,634–2,656 MHz
+per-run medians and no increase in the graphics thermal-limit
+counter. The samples cover prefill and decode together.
+
+Review and replay match, 89 hashes verify and both external
+scans pass. Plan
+`8043516621de7fcc7b226e82e2a8a082ef04990592c786a0f1b58ee2f1618b7c`,
+strong `2bdbc73023c78af6e92d75f3cf7d92dd39a032f40dbd2c098538b5710f09affb`,
+release `1d26ed9abc561cfb4f1899370007cc77ad79172d45401f53cfe19ebaa4e06b41`.
+
 ### Same expert weights across 192 token positions
 
 The test starts from the same layer 20 expert counts. Two BN192
@@ -3062,6 +3102,40 @@ The native shape stays selected. Review and replay match,
 Plan `b3246c910bacb09a3905e859da9dd26404bffbd0650d1eba01a90c8fee435d4d`,
 strong `98fb862bcadc2aeeef2e464df91476cb6e4b5cfbd4f731acd5c35e83fcbc4a63`,
 release `5f76abe7645b6f53de004ed42394b2a626d0b3c2981728cb236bf09bc7a5fb81`.
+
+### Two 128-token wave cohorts in one Q4_K gate/up tile
+
+Two eight-wave groups cover up to 256 contiguous tokens from
+one expert. Each group keeps its original 128-token register
+accumulation order. One arm loads and reconstructs the original
+Q4_K weights independently in both groups. In the shared arm
+the first group publishes each pair of reconstructed K32
+fragments in LDS once, and both groups read the same F16 bits.
+The publication uses the existing stage barrier and the down
+and ordered fold are unchanged. Layer 20 uses 53 BN256, 41 BN128
+and 214 BN64 descriptors. Across the 48 recorded layers this
+partition could share 5.03 GB of logical gate/up weight requests.
+The calculation does not measure DRAM traffic.
+
+The two 512-thread bodies have 162 and 173 VGPR and 33,792
+and 49,280 LDS bytes respectively. Both have zero private bytes and
+spills and nine static barriers. The four native control bodies
+match the previous fixture and production.
+
+| Synthetic full routed chain | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native BN64/128 | 9.67231 | | |
+| Two cohorts, independent weights | 9.94726 | +2.843% | 0/24 |
+| Two cohorts, LDS-shared weights | 10.09465 | +4.366% | 0/24 |
+
+Sharing wins 3/24 adjacent comparisons against the same 512-thread
+geometry with independent loads. The two cohort modes match every
+F16 gate/up, F32 down and ordered fold value, all 2,304 guards and
+40 FP64 witnesses. The native geometry stays selected. Review and
+replay match, 17 hashes verify and both external scans pass.
+Plan `adfe36517bd9b0b89730bb786ec66ebb0c35692b5e0d66209808570a7bbae860`,
+strong `a38a70bc7994151ff8f7c7d11decc8b1498be84c3a6377d3cc3a28c22f9d78f1`,
+release `5cf4efccc0b0ffc5751d483ff3c6639736a330abab04b1f834fe41f33885d9a5`.
 
 ### Routed tile order by live token groups
 
