@@ -3116,10 +3116,12 @@ Fused GDN writes the same rounded F16 activations in K32 panels grouped
 by 16 or 128 tokens. Its Q8 output projection reads the matching layout.
 Both operations retain their launch geometry and arithmetic. The producer
 writes the panels directly into the existing output, using two launches
-for the pair. Both row-major control bodies match the selected production
-instructions byte for byte. On gfx1151 the producer uses 204 VGPR with
-either panel, down from 206. The consumer stays at 224 VGPR. LDS, barrier
-and WMMA counts are unchanged, with no private memory or spills.
+for the pair. Both row-major control bodies match their corresponding
+production objects byte for byte. The control GEMM in this fixture uses
+BK1, four waves across output rows and two across tokens. On gfx1151 the
+producer uses 204 VGPR with either panel, down from 206. The consumer
+stays at 224 VGPR. LDS, barrier and WMMA counts are unchanged, with no
+private memory or spills.
 
 The fixture checks 17, 127, 2048 and 2049 tokens. At 2048, the final
 786,432 F32 recurrent state words, 12,582,912 F16 activation words after
@@ -3135,14 +3137,37 @@ All tail padding and guards pass. Across all shapes, the largest of the
 
 Both panel layouts improve the combined interval in all 24 adjacent
 groups. SDM downloads were active on the test host. These times are
-synthetic under that load. They do not replace a matched original-Q4
-model comparison. The next comparison uses panel16 on the reached
-prefill route and retains the ordinary layout for other shapes.
-The frozen review and CPU replay match, 17 hashes verify and both
-external retirement scans pass.
+synthetic under that load. The subsequent read of the original Q4
+trace identifies the reached projection as BK2 with eight waves across
+output rows and one across tokens, so the BK1 timing result does not
+predict the model gain. The BK2 fixture and model diagnostic retain the
+reached projection's geometry. The frozen BK1 review and CPU replay
+match, 17 hashes verify and both external retirement scans pass.
 Plan `056d31829e9446ca4a8cf1b670f9b905c9af44ea00e1f60fce6f862a0e3a80c8`,
 strong `9c7e3441151dbd690ccb9c6b6b8273389f59c7ee9b05991a5760526c214f3e2c`,
 release `693b6d953117d2fc32b24dcffd95139c53fc1c46284a50674d70ce6d2ed8940d`.
+
+The matched BK2 fixture repeats the four token counts and bitwise
+comparison. Both panel layouts preserve all recurrent state, activation,
+and F32 result words, with no writes outside the admitted outputs.
+The GEMM uses 221 VGPR and 49,152 LDS bytes in all three arms. Its
+global and LDS load counts, barriers and 64 static WMMA instructions
+also match.
+
+| Synthetic BK2 PP2048 interval | Row-major (ms) | Panel16 (ms) | Panel128 (ms) |
+| --- | ---: | ---: | ---: |
+| Fused GDN | 2.73743 | 2.75071 | 2.74970 |
+| Q8 output projection | 2.15615 | 1.96325 | 1.96953 |
+| Both launches | 4.87477 | 4.71731 | 4.71761 |
+
+Panel16 reduces the combined median by 3.230%. Both layouts improve
+all 24 adjacent comparisons. The native control, panel producer and
+panel GEMM machine bodies also match the diagnostic model objects.
+The fixture review and replay exit zero, all 17 hashes verify and
+both external scans pass.
+Plan `f16821e825a2466ee113587618880ce830f3042b54fd249512061262958a99ab`,
+strong `09dd7d448bc2aeefd0f6e2862b72c0b8f3bb6c3e82bac118ac8e704e01f93105`,
+release `35c6961ad9a1679a2f757b0cde948463de524acb06a439af1a84784e97af3795`.
 
 ### Shared GDN prefill lookahead distance
 
@@ -3716,6 +3741,57 @@ checks confirmed retirement and an empty KFD.
 Default plan `c67c8823783ae012f3c7d19ddfe8744f881202cdb01a91e7f2215b5eda5b4037`,
 strong closure `4571e460524f673fd964209b1e8cf205a6507c394218454f56576f4143a41e7f`,
 release `593db127ad17a94d35fbb35b32cdbce92d0d4b7a80128c2f2785ec70da7b3f8e`.
+
+## November 26 — DeepSeek V4.1 SSD automatic-budget comparison
+
+The official upstream main reference is DS4
+`b3f50180ec2c7324892be1f50bc83555ccb8d5e7`. Both runtimes use
+`--ssd-streaming` without a fixed expert budget or a cold-cache override.
+The model, physical prompt, context capacity, prefill chunk and generation
+limit match the earlier fixed-4096 comparison. The LIE binary uses the
+verified paired Q8 prefill route.
+
+The first run stopped in the first DS4 request before producing a
+benchmark row. The DS4 GPU process reported USB4 read I/O errors at
+prefill position zero. The kernel journal logged disconnection of the
+ASMedia USB4 device at 17:45:32 UTC and detected it again as a new NVMe
+device. The initial runner's first retirement scan still saw its exited
+KFD client. The recovery verifies all 21 original hashes and two empty
+owned-process and KFD scans. The original failure receipt is retained.
+R1 plan `962c7702e846dcaaf6df47b0a34d11f4ffe822eb272e609699fa85b7c75e8383`,
+original strong `fe92edd7ef04a829713035bd157867ba5d8e7d9c42acc95ffe36d7e514d93cc2`,
+recovery release `4d3b3d81483750fd12ac6df425c8de968ea4c86c875eb24a66218ccbf5504f3f`.
+
+The second run uses a private read-only mount of the reconnected
+FEFF-692E volume. Model size, timestamps and bounded header SHA match.
+The four requests completed with zero writes reported by the USB partition.
+Each runtime ran twice in DS4–LIE–LIE–DS4 order, on one sequence and the
+same 2048 physical prompt IDs, context 4096, chunk 2048 and TG128 AR.
+Throughput aggregates tokens over native phase times.
+
+| Runtime | Prefill (tok/s) | Decode (tok/s) | Expert slots | Dynamic expert cache |
+| --- | ---: | ---: | ---: | ---: |
+| DS4 ROCm | 28.02 | 6.18 | 8577 | 79.51 GiB |
+| LIE HIP | 10.50 | 4.85 | 9140 | 84.73 GiB |
+
+DS4 reports an additional 7.12 GiB reserved for prefill. Its two
+prefill samples are 28.08 and 27.97 tok/s. The two LIE samples are
+10.47 and 10.54 tok/s. LIE reports no preloaded expert bytes, 5743 loads
+and zero evictions on both requests. The DS4 logs did not expose a
+preload count. The earlier fixed-4096 DS4 sample was 27.98 tok/s.
+The current comparison still shows about 2.67× higher DS4 prefill
+throughput. A larger automatic expert cache did not close the gap on
+this prompt.
+
+The four benchmark commands and both preflights exited zero. The
+supervisor attempted its CPU review before the final KFD client had
+fully retired and recorded exit 1. After retirement, the original
+reviewer replays over the saved artifacts with exit 0. The replay
+verifies all 36 hashes and the external checker confirms two empty
+process and KFD scans and the same model identity on the USB mount.
+R2 plan `e27a1010b83629a5c85173ef42d2c952476be3399b1d56a1b906da9b870bf05b`,
+strong `fd4ed7599a74f44dd414cfc3cc58a30b2a55f8a9b2d90bb15c4d04a88723d500`,
+release `eefaea8451157b01182a34f1b1f2e498bde345968b10f790783831b7ce6ea07d`.
 
 ## November 26 — DeepSeek V4.1 original PP2048/TG128 on USB4
 
