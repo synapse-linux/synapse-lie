@@ -4,6 +4,7 @@
 #include "lie/hip_qwen_routed.h"
 #include "routed.hpp"
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+#include "lie/kernel_plan.h"
 #include "routed_wide_pair.hpp"
 #include <cstdlib>
 #include <cstring>
@@ -230,10 +231,21 @@ extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *re
     if (!lie_qwen_routed_mixed_pair_plan_make(request, &plan) ||
         !lie_qwen_routed_bindings_valid(request, binding))
         return false;
-    hipLaunchKernelGGL(RoutedPairMixedWidthKernel, dim3(plan.grid.x, plan.grid.y, plan.grid.z),
-        dim3(plan.grid.threads), 0, static_cast<hipStream_t>(stream), binding->weights, binding->up,
-        static_cast<const __half *>(binding->input), binding->tiles, binding->bounds, binding->rows_in,
-        binding->rows_out, static_cast<__half *>(binding->output_half));
+    static const bool short_tails = lie_kernel_variant_enabled(
+        false, std::getenv("LIE_DIAG_Q4_MIXED_SHORT_TAIL"));
+    const dim3 grid(plan.grid.x, plan.grid.y, plan.grid.z), threads(plan.grid.threads);
+    const auto queue = static_cast<hipStream_t>(stream);
+    const auto *input = static_cast<const __half *>(binding->input);
+    auto *output = static_cast<__half *>(binding->output_half);
+    if (short_tails) {
+        hipLaunchKernelGGL(RoutedPairSmallTailMixedWidthKernel, grid, threads, 0, queue,
+            binding->weights, binding->up, input, binding->tiles, binding->bounds,
+            binding->rows_in, binding->rows_out, output);
+    } else {
+        hipLaunchKernelGGL(RoutedPairMixedWidthKernel, grid, threads, 0, queue,
+            binding->weights, binding->up, input, binding->tiles, binding->bounds,
+            binding->rows_in, binding->rows_out, output);
+    }
     return hipGetLastError() == hipSuccess;
 #else
     (void)request;

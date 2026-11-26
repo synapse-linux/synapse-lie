@@ -2549,6 +2549,22 @@ Head-range plan `c5d4403d87a668552cd9c6660646d479ade45a618c4aa6fae5d585e783519ee
 strong `43af8da77796cf3e50c1ff0d106a9f1dfd223d8c619705ca35b3e1ac3c2028dd`,
 release `09d8ef3c4f5aa711c7bced6297b423eb3cc12ada3b351b50df0c451a74fd7204`.
 
+### Explicit CU assignment for the split SSM Z and GDN streams
+
+A synthetic PP2048 experiment uses disjoint per-stream HIP CU masks for
+Z and GDN. The unpartitioned overlap arm has the same host fork and join,
+seven device bodies and numerical inputs. The run exceeded its 75-second
+fixture command limit before producing a numerical result or timings.
+The masked identity check passed. The fixture exited on SIGTERM and
+the first retirement scan still saw its KFD registration. The recovery
+verified all 13 original artifacts, unchanged model metadata and two
+empty owned-process and KFD scans, then recorded the release. The
+original timeout remains part of the evidence.
+Plan `ab9684ce2e16dead66fa6cd4bd091292be6dc21ce39bb43408c6088f2aba42e4`,
+original strong `f3425a37b7cbb51230b072da750e1cadd0417b45165a3c07b56cd3bcffc013e8`,
+recovered strong `5ea7a859482eba6e752e4460acf12a51314f6a855b17a72507bf41d35e19e4ad`,
+release `abb2b8be020782eadd60b5dca86a7cd063dba29e5276bd02d4161ad65a1aeed5`.
+
 ### Shared expert alongside routed prefill
 
 The two closed Q4 packed-V traces were rehashed against their strong
@@ -3230,6 +3246,103 @@ scans pass.
 Plan `467cd43d3bbcaaf2db73eb44b4904adedd35be30144fe423b9ed76881eee211d`,
 strong `ba2d2de129f7c28f8f92a4bda3f0b6075eedea664cc258305a4f8c229918dfcc`,
 release `b856e050c95ee5cac9604dba2456177de219b537489e3f32327356392b3c18d1`.
+
+### Original Q4 short-tail gate/up comparison
+
+The same standard Q4 provider image uses the existing C17 routed
+request and launch plan. A private launch bridge switches only the
+gate/up device symbol. Both arms retain the original MXFP4 down,
+GDN, HC, route map and cache policy. The short device body matches
+the bitwise-qualified fixture byte for byte. Both excluded warmups
+and eight measured C1 PP2048/TG128 AR requests use the same physical
+IDs and reproduce the same 128 generated IDs.
+
+| Original Q4 C1 PP2048/TG128 | Mixed 64/128 | Mixed 32/64/128 | Change |
+| --- | ---: | ---: | ---: |
+| Prefill tok/s | 1583.148 | 1598.410 | +0.964% |
+| AR decode tok/s | 25.98359 | 25.99987 | +0.063% |
+| Gate/up GPU duration in separate traces (ms) | 235.026 | 233.488 | -0.655% |
+
+Three of four adjacent pairs improve. Both order aggregates
+improve, by +0.387% and +1.547%. The losing pair is -0.087%.
+Both traces have 48 gate/up launches and 1383 total prefill
+launches. Every other prefill and decode launch signature matches.
+The target requires reducing the candidate's PP2048 time by
+76.6 ms per chunk. Review and replay match, all 89 hashes verify
+and two external scans pass.
+Plan `1f2f9a621622d7b469a6bdbab3307f239bc9547691f5770f066a88f023cd8cf1`,
+strong `c90cd143cc99c32028ed64aa5447308fe7127a380f5a592dcdb09fcb999b9e74`,
+release `16eb019fde6b2ad52d4c3cf50a23d375bc73713a0d837032552e132da0e20b20`.
+
+### Tracked short-tail gate/up in the wide Q4 profile
+
+The tracked HIP launcher adds an optional 32-row body to the existing
+Q4_K mixed-width gate/up. It preserves the 64-row descriptor stride
+and uses the same reduction and SwiGLU math. The existing C17 selector
+limits it to the first ordinary PP2048 chunk on gfx1151 with the wide
+route selected. The C17/HIP launch tests cover the default and opt-in
+paths. An ISA audit finds 41 unchanged routines and ten routines with
+equivalent relocations to the same IQ2 tables. The new body uses 171
+VGPR and 16,896 LDS bytes with zero spills.
+
+The synthetic fixture invokes the actual HIP launch stub from the
+integrated binary object. It matches all 13,107,200 F16 gate/up words,
+52,428,800 F32 down words, 5,242,880 F32 accumulated words, 2,304 guards
+and 40 independent FP64 witnesses. Median GPU event time moves from
+9.38647 to 9.36453 ms (-0.234%), with 17 favorable pairs out of 24.
+Review and replay match, 17 hashes verify and both external scans pass.
+Fixture plan `493c7d7d4ff7158f16d220fd3d75911439d1d7dd9bc4cf29f05745ab21e4fdbb`,
+strong `286fc83055d3480251740ca6c9df3fb9c97fe859d7ada4933e74eaaa4ecd2c2d`,
+release `50341b01694a552024ef7a959c725b120a725ceafb9a3cccda0bed80d28b2dd4`.
+
+| Original model at PP2048/TG128 | Two widths | Integrated short tail |
+| --- | ---: | ---: |
+| Prefill tok/s | 1584.485389 | 1583.396062 |
+| AR decode tok/s | 26.013448 | 25.995997 |
+| Gate/up trace sum (ms) | 234.056414 | 231.990385 |
+
+Two warmups and eight ABBA/BAAB requests use identical physical IDs and
+cache policy. All ten 128-token streams match. Prefill changes -0.069%
+overall, with order effects of -0.761% and +0.628%. The TG1 trace
+preserves all prefill and decode launch signatures outside gate/up.
+The whole-model result leaves the two-width body selected by default.
+`LIE_DIAG_Q4_MIXED_SHORT_TAIL=1` explicitly selects the qualified
+short-tail body. The 1598.410 tok/s result above pertains to the
+separately linked private device image.
+
+Both trace and model commands pass, review and replay match, 89 hashes
+verify and both external scans pass.
+Model plan `834a385bcc79af4b2baf36de54465ceab28a6e8b8c31114d8a9360012b1f85d1`,
+strong `8a2fe0456199d82f650f44c4c7f3ab3c05e19d87b64065e9ce27a462838fb2c9`,
+release `efb967c772ca7e6c8f3d61ff89fb40303dae1033f69c8c3f8977e036d595d8dc`.
+
+### Transposed WMMA for the original Q4_K paired gate/up
+
+The fixture uses the same 147 wide and 214 narrow descriptors from
+the original Q4 layer 20. Swapping WMMA operands changes the
+output ownership to one gate or up feature and eight tokens per
+lane. Paired lanes exchange their matching result before the F16
+SwiGLU store. The second candidate decodes both Q4_K halves in
+each lane and removes the weight-fragment exchange. Both preserve
+the K16 accumulation order. The standard control uses the exact
+provider device object and both native MXFP4 down kernels match.
+
+| Synthetic complete routed chain | GPU-event median | Change |
+| --- | ---: | ---: |
+| Selected mixed gate/up | 9.43767 ms | |
+| Transposed with weight-fragment exchange | 9.62848 ms | +2.022% |
+| Transposed with direct weight decoding | 9.78706 ms | +3.702% |
+
+Both variants lose all 24 comparisons against the selected control.
+The control and candidates use 178, 179 and 197 VGPRs, respectively,
+with the same 16,896 bytes of LDS and zero private bytes and spills.
+Full F16 gate/up, F32 down, ordered F32 results and guards match
+bit for bit. All 40 FP64 checks pass. The normal layout stays
+selected. Review and replay match, 17 hashes verify and both
+external scans pass.
+Plan `939f816b3567ccf4db72ae614b419e4837cafc7f5f52f27bd140b66f974c296d`,
+strong `20175c7f02203cae7176c2ae6ab40500bffe0686f6ce91e154f18385164deb8a`,
+release `49c22827daf2191f493868fbd5a42102802bc69f0a861f7d4cf6e0ebf6c4da7c`.
 
 ### Same expert weights across 192 token positions
 

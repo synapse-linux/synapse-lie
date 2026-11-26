@@ -2,7 +2,8 @@
 // Copyright (c) 2026 gufo contributors.
 // Shared Q4_K paired gate/up body. See routed_wide_pair.hpp for provenance.
 // The caller supplies an untagged tile and a workgroup-wide LDS arena.
-  static_assert(BN == 64 || BN == 128);
+  static_assert(((BN == 64 || BN == 128) && TileStride == BN) ||
+                (BN == 32 && TileStride == 64));
   constexpr std::size_t m = 640;
   constexpr std::size_t k = 2560;
   constexpr int BK = 2;  // K32 blocks per stage: one nibble group
@@ -14,7 +15,7 @@
   auto* s_act = reinterpret_cast<uint4*>(lds);
 
   const int expert = tile & 0xFFFF;
-  const int t_local = (tile >> 16) * BN;
+  const int t_local = (tile >> 16) * TileStride;
   const int bucket_begin = pad_bounds[expert];
   const int bucket_rows = pad_bounds[expert + 1] - bucket_begin;
   const int live_tok_tiles =

@@ -152,7 +152,10 @@ int main() {
                 "mixed pair launch or error query differs");
         const auto mixed_launch = ref::launches.front();
         ref::launches.clear();
-        ref::record(ref::RoutedPairMixedWidthKernel, ref::dim3(10,361), ref::dim3(256),
+        const char *short_override = std::getenv("LIE_DIAG_Q4_MIXED_SHORT_TAIL");
+        const auto mixed_kernel = short_override && std::strcmp(short_override, "1") == 0
+            ? ref::RoutedPairSmallTailMixedWidthKernel : ref::RoutedPairMixedWidthKernel;
+        ref::record(mixed_kernel, ref::dim3(10,361), ref::dim3(256),
                     mixed_binding.weights, mixed_binding.up, mixed_binding.input,
                     mixed_binding.tiles, mixed_binding.bounds, mixed_binding.rows_in,
                     mixed_binding.rows_out, mixed_binding.output_half);

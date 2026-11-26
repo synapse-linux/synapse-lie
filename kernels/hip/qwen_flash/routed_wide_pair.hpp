@@ -43,15 +43,17 @@ __launch_bounds__(256) __global__
                              std::size_t) {
   __shared__ __attribute__((aligned(16))) std::uint8_t lds[BN * 66 * sizeof(__half)];
   const std::int32_t tile = tiles[blockIdx.y];
+  constexpr int TileStride = BN;
 #include "routed_wide_pair_body.inc"
 }
 
-template<int BN>
+template<int BN, bool ShortTails = false>
 __device__ __forceinline__ void RoutedPairMixedTile(const void* __restrict__ w_gate,
     const void* __restrict__ w_up, const __half* __restrict__ x,
     const std::int32_t* __restrict__ pad_bounds, const std::int32_t* __restrict__ rows_in,
     const std::int32_t* __restrict__ rows_out, __half* __restrict__ out,
     std::int32_t tile, std::uint8_t* lds) {
+  constexpr int TileStride = BN == 32 && ShortTails ? 64 : BN;
 #include "routed_wide_pair_body.inc"
 }
 
@@ -66,6 +68,26 @@ __launch_bounds__(256) __global__ void RoutedPairMixedWidthKernel(const void* w_
   else
     RoutedPairMixedTile<64>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
 
+}
+
+// The short tile keeps the C17 route map's 64-row descriptor stride.
+__launch_bounds__(256) __global__ void RoutedPairSmallTailMixedWidthKernel(
+    const void* w_gate, const void* w_up, const __half* x, const std::int32_t* tiles,
+    const std::int32_t* bounds, const std::int32_t* rows_in,
+    const std::int32_t* rows_out, __half* out) {
+  __shared__ __attribute__((aligned(16))) std::uint8_t lds[128 * 66 * sizeof(__half)];
+  const auto raw = static_cast<std::uint32_t>(tiles[blockIdx.y]);
+  const auto tile = static_cast<std::int32_t>(raw & 0x7fffffffu);
+  if (raw >> 31) {
+    RoutedPairMixedTile<128, true>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
+  } else {
+    const int expert = tile & 0xffff;
+    const int remaining = bounds[expert + 1] - bounds[expert] - (tile >> 16) * 64;
+    if (remaining <= 32)
+      RoutedPairMixedTile<32, true>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
+    else
+      RoutedPairMixedTile<64, true>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
+  }
 }
 }
 #endif

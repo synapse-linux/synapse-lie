@@ -4007,6 +4007,13 @@ expert-major gate/up in the selected Q4 wide profile (+0.754%).
 The first ordinary 2048-token prefill chunk now selects this gate/up
 schedule automatically within that profile on gfx1151.
 [Standard provider comparison](docs/PROGRESS.md#expert-major-gateup-on-the-standard-q4-provider).
+The internal `LIE_DIAG_Q4_MIXED_SHORT_TAIL=1` override uses a
+32-token gate/up body for short tails while keeping the original
+64-token descriptor stride. On the original Q4, the private image
+measured 1598.410 prefill tok/s and the integrated override measured
+1583.396 tok/s. Both reproduced the same generated IDs.
+[Original short-tail comparison](docs/PROGRESS.md#original-q4-short-tail-gateup-comparison).
+[Integrated short-tail comparison](docs/PROGRESS.md#tracked-short-tail-gateup-in-the-wide-q4-profile).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
