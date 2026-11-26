@@ -1006,10 +1006,15 @@ all six grid and workgroup dimensions. Of 1,431 launches per model,
 The Q2 routed kernels load IQ2_XXS for gate/up and Q2_K for down.
 Q4 uses Q4_K and MXFP4 for those projections. Q2 passes half expert
 outputs into HC. Q4 reads F32 and applies two ordered residual updates
-in its specialized HC path. This path is a remaining cost of 33.634 ms
-relative to Q2 in these traces, alongside other differences in producer
-and mixer costs. The generic Q4 route continues to be the default
-pending quality qualification of the opt-in profile.
+in its specialized HC path. Retirement alone adds 33.634 ms relative to
+Q2. Across the three profiled HC groups (mixer, down, and retirement),
+Q4 uses 333.954 ms versus 328.251 ms on Q2, a net difference of 5.703 ms.
+The mixer and down stages offset most of the retirement difference.
+The 47 matching signatures account for 73.4% of Q4 launches and
+710.432 of 1,394.557 ms (50.9% of the summed GPU durations).
+These shares describe exact launch identity. The generic Q4 route
+continues to be the default pending quality qualification of the
+opt-in profile.
 
 The frozen reviewer and CPU replay agree, 65 artifact hashes verify
 on .157 and both external scans pass. The classifier initially left
@@ -1519,6 +1524,127 @@ Binary `0ce91c4b7a72491965e017c187091d3912c0a56cea3bdddb3eb580ab2fd34bb3`.
 Plan `0131a9a2993556d13ed168b65b1f7b5a6188ae16602fab88822b86f8bf5138af`,
 strong `a201d5bf2d45da3633479a5b59db146ec14302c5a6b6e524f0123e5be8c31bef`,
 release `ac6ee7b60325c1ab7e6bf9f4d378d7b8ca8763a05f80db8767f8fc61ef9618f5`.
+
+### Paired Q4_K gate/up activation layout and workgroup width
+
+Two alternate LDS layouts preserved each logical 16-byte activation
+piece and the ordered WMMA instructions. One XORs the token with the
+K chunk within each plane. The other uses token-major storage with
+an XOR within the eight chunks. Both retain the 8,448/16,896-byte LDS
+allocation at BN64/BN128 and nine static barriers. VGPR rises from
+120/170 to 127/177. A separate BM32 candidate changes the 64-row
+eight-wave group to 32 rows and four waves. It uses 135/199 VGPR
+and 8,320/16,512 bytes of LDS. All variants have zero scratch and
+reported spills.
+
+| Fixture | BN64 native (ms) | BN64 candidate (ms) | BN128 native (ms) | BN128 candidate (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| XOR within plane | 2.04889 | 2.06529 (+0.800%) | 3.64441 | 3.68309 (+1.061%) |
+| Token-major XOR | 2.04889 | 2.07021 (+1.041%) | 3.64441 | 3.69155 (+1.293%) |
+| BM32 four-wave | 2.02895 | 2.07241 (+2.142%) | 3.63509 | 3.74717 (+3.083%) |
+
+Each fixture checked 15,864,320 live F16 words and 1,280 guards
+with exact agreement. Layout timings use six ABCCBA blocks per width.
+BM32 uses four ABBA/BAAB blocks, with all adjacent timings slower at
+both widths. The selected M/K-fixed kernel keeps its original LDS
+layout and BM64 workgroup. The BM32 compiler retry used a workspace
+temporary directory after the local tmpfs filled.
+
+The two independent reviews replayed, each collection verified 17
+hashes, and both external release checks passed.
+Layout plan `9fc2106a0c29ef40e001dfed50d5b4fe4ba7ffeed18cb4bfb9689e6f2969e16f`,
+strong `e1c4067d83cef464d0c6d9385783c780fd9ffc0a51ccbfd861bcbd6c685694bf`,
+release `4957d3a6748d58963bc19faa77953b3166a642c94a067fb74fcc8d034af8b250`.
+BM32 plan `99c0c00d49277d6221dd875e896ed572332e8750535db34d2f3b0dde5824279d`,
+strong `a6d6feb59f43a7b1d2a8c5666133802fb70bb6f0dc4681528d5b3b909773c6f6`,
+release `19963b6bb2e6c3cae336213ca95fb66f7b4cb1ce40bfb498f3e74ee26bcbba7e`.
+
+### Fixed M/K for MXFP4 wide down
+
+The C17 planner admits only M2560/K640 with 64- or 128-token tiles
+for the row-scale MXFP4 wide dispatch. The candidate specializes
+those dimensions in the existing kernel, with the same 20 K32
+blocks, E8M0 scale, WMMA sequence, F32 output and routed token tails.
+The loop retains two alternating stages and skips the fetch beyond
+the final K block. A second variant separates the last two stages
+from the loop.
+
+| Synthetic tile | Native (ms) | Fixed M/K (ms) | Separate final stage (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.113290 | 1.053670 (-5.355%) | 1.021735 (-8.224%) |
+| BN128 | 1.523660 | 1.425085 (-6.470%) | 11.545000 (+657.715%) |
+
+Both variants matched 37,724,160 live F32 words and 1,536 output
+guards against the production kernel. The test includes 5,264 FP64
+witnesses, empty experts and permuted and ragged token rows. There
+are eight timings per arm and width after warmup. Fixed M/K shortens
+the compiled bodies from 10,852 to 8,292 bytes at BN64, and from
+18,468 to 13,504 bytes at BN128. LDS, VGPR and barrier counts stay
+the same with zero scratch. Separating the final stage creates an
+outlined device call at BN128 and uses 424 private bytes. The model
+comparison tests fixed M/K at both widths.
+
+The fixture review and CPU replay match, all 17 hashes verify and
+both external release scans pass.
+Plan `39c6040ffddbb2e1ccc8611937286499b92d8b4ef226e511d6704ded01e946de`,
+strong `2a32d8c5690c7f8baa3b97e90c4d18dc00cc8d696df04a20ff778857aa9e5738`,
+release `e12b44dbfc665ddc896007417b134f18f3e91fe480aab90e6cb832a71c30b203`.
+
+On the original Antirez Q4, a same-binary C1 PP2048/TG128 AR run used
+two excluded warmups and eight measured requests in ABBA/BAAB order.
+It kept the physical prompt, cache off and the selected Q4 profile.
+All ten sequences of 128 generated IDs matched.
+
+| Native phase | Control (tok/s) | Fixed M/K (tok/s) | Delta |
+| --- | ---: | ---: | ---: |
+| Prefill | 1560.648 | 1561.433 | +0.050% |
+| AR decode | 25.97840 | 25.98037 | +0.008% |
+
+Both order aggregates are positive (+0.085% and +0.016%). The PP
+delta is within the observed spread. The separate TG1 traces reach
+48 MXFP4 down launches at each width. The kernel durations sum to
+181.425 ms for control and 173.604 ms for fixed M/K (-4.31%).
+All other prefill launch signatures and multiplicities match.
+Review and replay match, 89 artifact hashes verify and both
+external release scans pass.
+Plan `bfc2e0c5635d7c969c53c8ad5b93fd6c4a2fac4b0f95f48e57bcc265015fa349`,
+strong `d9c78df54bbb3a0bd5abf286fb4cc118918104f7aaa48c26019c7f5d343b76c0`,
+release `c717784aa01db47f82cfd2bb883c42349b9f9556a82dc654eefe9900285f60b3`.
+
+The shared template now specializes the dimensions when the
+C17-validated MXFP4 row-scale route is selected. Both device
+bodies in the rebuilt bench and server provider match the fixture
+bytes. The paired Q4_K, Q5_1 and Q8_0 down bodies match the previous
+provider. The specialization uses the existing Q4 profile flags.
+Five focused host CTests passed with ASan and UBSan. Leak detection
+was disabled for the existing ptrace limitation.
+
+The integrated executable ran the two original Antirez GGUFs on
+.157 with one excluded warmup per model, PP2048/TG128 C1 AR,
+identical physical input, cache off and ABBA order.
+
+| GGUF | PP A (tok/s) | PP B (tok/s) | Aggregate PP (tok/s) | Aggregate AR (tok/s) |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1534.190 | 1529.716 | 1531.950 | 27.444 |
+| Q4 | 1575.697 | 1570.451 | 1573.070 | 25.978 |
+
+Q4 measured 2.684% above Q2 in prefill. Its two output streams
+match the earlier integrated Q4 sequence. The separate TG1 traces
+find the same 47 common signatures. Q4 uses those signatures in
+1,051 of 1,431 launches and 681.547 of 1,341.887 summed GPU ms.
+The 12 common WMMA attention, 36 Grid4 and 36 fused GDN launches
+are present in each model. The Q4 MXFP4 down trace sums to 172.797 ms
+over 96 launches. The two-model comparison verifies current dispatch.
+The previous matched Q4 experiment estimates the effect of the
+specialization in isolation. The 1700 tok/s target remains 97.2 ms
+away per PP2048 chunk.
+
+The independent review and replay match, 65 hashes verify and both
+external release scans pass.
+Binary `0cd45e42ed22d053bf323ca054367039098ce6decd619d3abd420584af1d1ca0`.
+Plan `b54197266eb2dbdb3e102e05befa27207a77fbc4f3ac88b51af7d992cb96da12`,
+strong `a5499bb7b37968d4c34d249d07ca14abee59871a5953f98c644320249163852b`,
+release `61bfb2f0c753d4f06c718933cdf71dfaf6f5d012607736b006ebc28167f2e4e2`.
 
 ### Packed SSM input emitted by the shared HC mixer
 

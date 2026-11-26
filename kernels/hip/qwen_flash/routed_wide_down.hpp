@@ -58,13 +58,17 @@ __launch_bounds__(256) __global__
                              const std::int32_t* __restrict__ rows_in,
                              const std::int32_t* __restrict__ rows_out,
                              std::conditional_t<kType == WeightType::kMXFP4, float, __half>*
-                                 __restrict__ out, std::size_t m,
-                             std::size_t k) {
+                                 __restrict__ out, std::size_t requested_m,
+                             std::size_t requested_k) {
   constexpr int BK = 2;  // K32 blocks per stage
   constexpr int kTokTiles = BN / 16;
   constexpr bool kQ5 = kType == WeightType::kQ5_1;
   constexpr bool kMx = kType == WeightType::kMXFP4;
   static_assert(!kMxRowScale || kMx);
+  // The C17 MXFP4 wide launch plan requires M2560/K640. Keep the
+  // generic M/K bounds for the other weight formats and layouts.
+  const std::size_t m = kMxRowScale ? 2560 : requested_m;
+  const std::size_t k = kMxRowScale ? 640 : requested_k;
   using Output = std::conditional_t<kMx, float, __half>;
   static_assert(BN == 128 || (BN == 64 && kMx));
   constexpr int kBlockBytes = kMx ? 17 : kQ5 ? 24 : 34;
@@ -104,7 +108,7 @@ __launch_bounds__(256) __global__
   // partner lane.
   const int f_c = half_id ^ (sub_lane & 1);
   const int row = r_block + (wave_id * 16) + sub_lane;
-  const bool row_live = row < m_i;
+  const bool row_live = kMxRowScale || row < m_i;
   const std::uint8_t* w_row =
       static_cast<const std::uint8_t*>(w) +
       (static_cast<std::size_t>(expert) * m +
@@ -300,9 +304,10 @@ __launch_bounds__(256) __global__
     __syncthreads();
   };
   fetch_stage.template operator()<0>(0);
+#pragma clang loop unroll(disable)
   for (int kb0 = 0; kb0 < num_kb; kb0 += 2 * BK) {
     run_stage.template operator()<0>(kb0);
-    if (kb0 + BK < num_kb)
+    if (kMxRowScale || kb0 + BK < num_kb)
       run_stage.template operator()<1>(kb0 + BK);
   }
 
@@ -337,7 +342,7 @@ __launch_bounds__(256) __global__
       const int chunk = flat % kStoreChunks;
       const int t = t_local + (part * kEpiTokens) + tr;
       const int r = r_block + (chunk * kStoreRows);
-      if (t >= bucket_rows || r >= m_i)
+      if (t >= bucket_rows || (!kMxRowScale && r >= m_i))
         continue;
       const std::int32_t dst = rows_out[bucket_begin + t];
       if (dst < 0)

@@ -3966,6 +3966,11 @@ the next layer's F32 injection partials on the same stream when its
 projection matches the fused shape.
 The comparison uses ordinary C1 AR prefill with prefix cache off.
 [Deferred Q4 residual comparison](docs/PROGRESS.md#original-q4-single-chunk-comparison).
+The selected MXFP4 wide down path specializes the C17-validated
+M2560/K640 shape at both tile widths. Its paired original-model
+trace measured 181.425 to 173.604 ms for the projection. Whole
+prefill throughput was within the run spread, with identical output IDs.
+[Fixed MXFP4 geometry results](docs/PROGRESS.md#fixed-mk-for-mxfp4-wide-down).
 [Exact post-MoE normalization results](docs/PROGRESS.md#november-26--exact-deferred-post-moe-normalization-for-q4).
 [Q4 shared prefill results](docs/PROGRESS.md#november-26--antirez-qwen-q4-shared-prefill-build-profile).
 The same executable measured 1035.314 tok/s with default dispatch and
