@@ -1303,6 +1303,30 @@ Plan `af71953eaee84019d56e60522273b4b0abba0e5d8ce7ddc98e797350a2f90411`,
 strong `75dbc65e5b4616bdbd5c02fa95ae908768554c78c4af9e66cdf1a4a937a58721`,
 release `0843bcd156f63dd63c3e39de11d629b888fb7e1eb83d9c1e478b0d1e4139c362`.
 
+Two separate HC down screens retain BK256, the two original K16
+accumulation chains, the F32 SiLU boundary and both output surfaces.
+The first exchanges the feature and token tile widths from 64 by 32
+to 32 by 64. The second retains the native tile and uses LDS-only
+fences at the three operand handoffs. The native control matches
+the previously measured device code. All three arms use 50,688 LDS
+bytes and zero scratch or spills. They use 138, 139 and 138 VGPRs.
+
+| Isolated fixed HC down | Median GPU event (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native | 0.690397 | | |
+| 32 features by 64 tokens | 0.707942 | +2.541% | 0/24 |
+| Native tile with LDS-only fences | 0.683247 | -1.036% | 21/24 |
+
+The fixture matches all 655,360 F32 and 655,360 F16 output words
+and checks both sets of 128 guards. The LDS fence result measures
+one operator. At the 96 reached calls the median difference would
+amount to about 0.69 ms per PP2048 chunk if it transferred unchanged.
+Review and replay pass, all 17 hashes verify and both external
+retirement and KFD scans are empty.
+Plan `2cc0cbd2f8c903e66138308eba47f6b49d8c43ccbf5ea1c178ca8080a44b8a99`,
+strong `948c4db3a1c1dc382ba128628de81b94f4949b1a8d2b55563806945f62d5262f`,
+release `365e311da69bf6e40a085d374eb5a30471cdbb23c1fbd1848d97f589c4bcac30`.
+
 ### Q4_K gate/up feature tile width
 
 The synthetic gate/up fixture doubles the output feature tile from 64
@@ -2633,6 +2657,73 @@ external release scans pass.
 Plan `9ccf3f71737c16aba8200c1ad445a737533491a90fc13aeb32145c093d6cf5b8`,
 strong `781b9b940217a9bd7b7ceb8247ca1fddc8b5465103794256b8c4d3424900fd56`,
 release `29650edb795838c8c6cd75bd713edf1bfa37e0323107be13807595ee322d5056`.
+
+### Dense causal attention head ownership and K/V synchronization
+
+The original-Q4 PP2048 trace spends about 51 ms in twelve ordered
+dense causal attention launches. The fixtures keep the two FP32 QK
+accumulators, ordered softmax, K16/PV evaluation and scalar causal
+edge. Every mode matches 12,582,912 F32 output words for each of the
+two gate settings, 12,288 first-query witnesses and 256 guard words.
+Each comparison uses 24 paired GPU-event samples after warmup.
+
+| Isolated PP2048 attention | Control (ms) | Candidate (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Four query heads per KV tile, 256 threads | 3.76019 | 4.39613 | +16.913% | 0/24 |
+| Four query heads per KV tile, 512 threads | 3.76019 | 4.66646 | +24.102% | 0/24 |
+| One query head per KV tile, 128 threads | 3.86480 | 4.82712 | +24.900% | 0/24 |
+| Two heads, LDS-only barriers | 3.86480 | 3.77803 | -2.245% | 21/24 |
+| Separate K/V LDS, full barriers | 3.84206 | 3.75166 | -2.353% | 20/24 |
+| Separate K/V LDS, LDS-only barriers | 3.84206 | 3.69883 | -3.728% | 22/24 |
+
+Four heads halve logical K/V loads from 1,623,195,648 to 811,597,824
+bytes per layer. These are address counts, with no physical DRAM
+counter. The 256-thread variant spills 14 VGPRs with 60 private bytes.
+The 512-thread variant avoids the spill and still loses. Separating
+K and V lets the next K tile begin while other waves finish reading V.
+The existing barrier after K publication retires the preceding V/P
+reads before reuse. The code object has four static workgroup
+barriers instead of five and uses 26,880 LDS bytes instead of 18,432.
+It retains 232 VGPRs and zero spill. The LDS-only variant removes
+the remaining four static vector-cache invalidations and preserves
+the 70 static global completion waits. These are instruction counts.
+
+Each fixture review and independent replay passes, with 17 verified
+hashes and two empty external retirement scans per window.
+
+| Fixture | Plan SHA256 | Strong closure SHA256 | Release SHA256 |
+| --- | --- | --- | --- |
+| Four heads | `bcd61b31c0aee73014f42f75432b331a3d6d7570782e387834fd4072feaa21d7` | `9fde6ddb777cd564e2dd8a904b32019313006d664ab074dc9768f810ab06b9e1` | `69012fc37dd078d61e82f93a8c5cdb9b2e0ca3e4c524de0a873ea933024b320f` |
+| One head and LDS-only barriers | `c4a58d3084c702217d4c826fb211bb6982be3d51b22bb876a1e2dd3ec39340e4` | `f7ec2d8450bd38dd24323a0bd33041808f3511627143c23bbcba5a746c02a939` | `1264885760f7698f2b20e43a2470f279e8a4cf9ca09a52a27aa19607456f68b5` |
+| Separate K/V LDS | `206aa96557351846138171aaa982451d155f62aa7e4a6a995fb6fc8c83cb4aef` | `08f8f997fbbf912946d1acf9247bb01c322bea9cb4f20747c79d8d7fc14be0f0` | `9820e60609524564b3eedd2296a622d867f6ad17eaf39bc172736ea9b8d77845` |
+
+The original-Q4 comparison uses one privately relinked executable
+with the same short gate/up, dynamic Panel16 GDN, register-held HC
+and LDS-only routed down in both arms. The new wrapper requires the
+existing C17 plan to select ordered dense K16 and the exact initial
+2048-token geometry. Its device body matches the fastest fixture
+byte for byte. Two excluded warmups and eight measured native
+PP2048/TG128 walks use the original physical IDs and disable prefix
+reuse. All ten 128-ID streams match the saved reference.
+
+| Original Q4 PP2048/TG128 | Control | Separate K/V LDS | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1600.871 | 1598.040 | -0.177% |
+| AR decode (tok/s) | 26.02142 | 26.00652 | -0.057% |
+| Dense attention GPU sum (ms) | 50.94441 | 50.65198 | -0.574% |
+
+The new attention runs twelve times in the separate TG1 trace. All
+other prefill and decode dispatch signatures match. Whole-prefill
+order effects are +0.245% and -0.598%, with one of four adjacent
+pairs faster. The variant stays diagnostic. The composed control
+reaches the best observed aggregate of 1600.871 tok/s. This leaves
+about 74.6 ms per PP2048 chunk to reach 1700 tok/s.
+
+Independent review and replay pass, all 89 hashes verify and the
+two external scans find no owned processes or KFD clients.
+Plan `09960c03026d4c4f6979e801dc42f9178cfd5b492d365c42af81ac7fc9a171f8`,
+strong `39ed3437c730a7dfd7bce5669b468866c9c26a1b2f0fd8cbb85e9e7de719edc2`,
+release `2b7d236948003901b413d19abe24cd66ad8ede54df979f00e1021bf0324b9383`.
 
 ### Overlapping the shared SSM Z projection and GDN
 
