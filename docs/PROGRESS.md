@@ -3094,6 +3094,109 @@ Plan `44d5844a1e06486a11b087b12857e993230860e0c5e40b3bb13c1b47735255a9`,
 strong `b367b6e620766b7d9761fb265f926e5aeaf9f23b8e1f8aeca2e7e5a1ce7e5fbd`,
 release `6f1e1a380bfb86493ce159374d0d8b39a0369ce117c5e7b4746bcecfaa820a4d`.
 
+### Lossless stage-ordered weights for shared SSM Grid4
+
+The native Q8_0 load traverses the original row-major tensor. During
+each K64 step, neighboring pairs of lanes advance to feature rows
+2,720 bytes apart. The candidate groups each 256-row feature tile
+by the same 40 K64 steps used by Grid4. Each stage contains three
+contiguous planes for the original half-scale bits and the two
+16-byte code vectors. The mirror is 44,564,480 bytes per projection
+and keeps all 1,310,720 blocks byte exact. No weight value is changed.
+The prior planar trial retained row-major stage traversal.
+
+The two GPU fixtures exercise the original PP2048 shape and include
+the projection and convolution boundary launches. They compare
+33,554,432 raw words, 20,971,520 convolved words, guards and 64
+independent FP64 witnesses. Both preserve the original Grid4 and
+boundary code bodies. The candidate retains 49,152 LDS bytes,
+64 static WMMA instructions, two block barriers and no scratch
+or spills. Its VGPR count is 216 versus 211 for native.
+
+| Synthetic projection and boundary | Native (ms) | Panels (ms) | Delta | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| CPU-packed source | 5.29244 | 5.21552 | −1.453% | 32/32 |
+| GPU-packed source | 5.28042 | 5.20324 | −1.462% | 32/32 |
+
+R2 packs with the same GPU kernel used by the diagnostic model build.
+It checks the entire packed surface against the CPU reference and
+verifies the original source, native padding and guards. The model's
+packing, panel projection and boundary code bodies match that fixture.
+The single standalone GPU pack plus synchronization takes 4.192 ms
+outside the operator timings. A 36-layer mirror adds 1,604,321,280
+logical device allocation bytes when enabled. The diagnostic build
+packs after upload, before inference, and retains the native matrix
+for decode. Neither fixture measures whole-model throughput.
+
+The two reviews and replays match, both verify 17 artifact hashes and
+both pass the external retirement scans.
+R1 plan `5f3901a8d35aa69ed49d492fd2fece0f7a47c12ed5a10aff6fbe6ac957c863a2`,
+strong `6fcab09c1f951f64246f3e796d613b0ba9bf215a256003b742893dd366882f60`,
+release `c1b9e11b4f25aa6647b87df129ac70743704331269c34fbad8e3c73b9f2c0570`.
+R2 plan `01b47f28a82d2001fea32c762546eae781d5b6e623c09b9dddee726e9c89c0e1`,
+strong `210c643e5ea51eb2e9017715b4734898dbeb22b261e5ebc2dd373ecda6aaf6d9`,
+release `1db1167617fd77034499f71c2728d13a50295c37ea0fcfaaf2cc6ee6d59a3266`.
+
+The original-Q4 comparison uses the same bench for both arms with
+an opt-in model-owned mirror. It keeps the original matrix at its
+existing address and appends the mirror after native padding. The
+existing model resource owner releases both together. The two
+excluded warmups and eight measured C1 PP2048/TG128 AR requests use
+the same physical IDs and no cache reuse. All ten 128-ID streams
+match the saved reference.
+
+| Metric | Native | Panels | Change |
+| --- | ---: | ---: | ---: |
+| Unprofiled PP (tok/s) | 1576.437 | 1489.970 | −5.485% |
+| Unprofiled AR TG (tok/s) | 26.003 | 25.992 | −0.045% |
+| Profiled Grid4 projections (ms) | 179.003 | 174.423 | −2.558% |
+| Profiled Grid4 plus boundary (ms) | 184.341 | 179.886 | −2.417% |
+
+Thirty-six pack launches sum to 18.540 ms before candidate
+inference. Median measured load-to-ready is 19.416 s on native
+and 19.399 s on panels. The measured PP aggregate retains the
+1288.697 tok/s candidate-b sample. The two PP order effects are
++0.048% and −10.473%. The candidate's remaining three measured
+PP samples fall between 1570.584 and 1572.751 tok/s. The cause
+of the slow sample is unresolved. The other 1,395 prefill
+launches and all decode signatures match across the traces.
+The operator-local gain does not support enabling the additional
+1.49 GiB mirror on the original model.
+
+Review and replay match, 89 artifact hashes verify and both
+external scans pass.
+Plan `9b00d0decfe71d9d6c3f99132fc73817e4b80400bca5459248e46bfedcd80073`,
+strong `77a285d254ab1c4847769316d347bd805fc61aa2f888523b8899560a4768602c`,
+release `9ff2e71f5ba7e7cb41d22c39f6ef99f64d58fd86924196aed294c38068a1247f`.
+
+### Grid4 LDS-only operand barriers
+
+The native projection invalidates the vector L0 cache at both K64
+loop barriers. Within that loop the global operands are immutable
+and the cross-wave handoff uses LDS. The private candidate keeps
+both workgroup barriers and an LDS completion wait at each. It
+removes the two static global invalidations and retains the
+compiler's waits on actual global operands. Both images have
+211 VGPR, 49,152 LDS bytes, 64 static WMMA instructions, zero
+scratch and zero spills. The native projection and convolution
+boundary match the selected production bodies byte for byte.
+
+The PP2048 fixture matches the complete raw and convolved surfaces,
+all guards and 64 FP64 witnesses. Across 32 balanced timings per
+arm, the combined projection and boundary median goes from
+5.67909 to 5.67287 ms (−0.110%). The candidate wins 17 pairs.
+The native-first and candidate-first median paired changes are
++0.483% and −0.203%. The loop barrier change stays outside
+model dispatch. Its separately relinked model binary was built
+with GPU visibility masked and has the measured fixture body,
+but no model throughput was collected for it.
+
+Review and replay match, 17 artifact hashes verify and both
+external scans pass.
+Plan `998668a5eb735799cbc00710a0bcabcc9ee02ca6bd32b93c228d08d01c6ab4e6`,
+strong `b455acad1b729c1835dd59c04871243327a50d9fda6179512fa95c76646fcadb`,
+release `a740ec9bf9de19e1cb8ece37dc12b666ffdbed2970129f2e66cc949825c3889e`.
+
 ### Convolution output layout between SSM and GDN
 
 The shared Grid4 projection and boundary kernel emit the existing
