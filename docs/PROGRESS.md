@@ -1327,6 +1327,30 @@ Plan `2cc0cbd2f8c903e66138308eba47f6b49d8c43ccbf5ea1c178ca8080a44b8a99`,
 strong `948c4db3a1c1dc382ba128628de81b94f4949b1a8d2b55563806945f62d5262f`,
 release `365e311da69bf6e40a085d374eb5a30471cdbb23c1fbd1848d97f589c4bcac30`.
 
+On the original Antirez Q4, the same privately relinked executable
+switches only the HC down launch. The wrapper reuses the existing C17
+fixed-surface plan. The new device body matches the cooperative fixture
+instructions byte for byte and produces both original output surfaces.
+The eight C1 PP2048/TG128 AR measurements and two excluded warmups
+use the same physical tokens, composed profile and cache-off policy.
+All ten 128-ID streams match the saved reference.
+
+| Original Q4 metric | Native | LDS-only HC down | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1599.421 | 1596.085 | -0.209% |
+| AR decode (tok/s) | 26.00723 | 26.00184 | -0.021% |
+| HC down GPU sum in separate traces (ms) | 86.15413 | 80.90193 | -6.096% |
+
+Both prefill order aggregates regress (-0.214% and -0.204%), with
+two out of four favorable pairs. Both TG1 traces reach exactly 96 HC
+down calls. All other prefill and decode kernel signatures match.
+The 5.252 ms trace reduction does not improve the unprofiled walk.
+The variant remains diagnostic. Independent review and replay pass,
+all 89 hashes verify and both external retirement and KFD scans pass.
+Plan `d2aa58422e02f1603bfc9fad2580f71b94f5726b0d4e4d47a39d0954cc53f67b`,
+strong `6b9133aab851edad696ec6c954bd5a85dcf5018ed437725f2164b7c64ac21464`,
+release `d0d6451eef729baed65f1d15d63bbf0d1834703491b9cb1044c8d1cab32aaed9`.
+
 ### Q4_K gate/up feature tile width
 
 The synthetic gate/up fixture doubles the output feature tile from 64
@@ -4068,6 +4092,48 @@ release `2102ac7da473a729598298d18f1f26405086f2fe913ce5ec0da6d9ebce521e84`.
 Uniform epilogue plan `290dc0b10e9e5a9d9f8d6074723cb42a8af167b476a9d1167ea945015eb74f68`,
 strong `448cbe6c2a99b6d63c23544072eaaf2081b0c96b4ab3a0966d2f19dd335d75b3`,
 release `9a43a7663d082e1d90699dfe25f2c04ed8b278ac39eaebcfb2c8bfa5b93373a4`.
+
+### hipBLASLt with the original Grid4 operands and convolution
+
+The synthetic PP2048 comparison uses the reached M16384/N2048/K2560
+shape and the verified native Grid4 and convolution boundary device
+bodies. It expands the original Q8_0 weights into the same F16 inputs
+already used by the native WMMA path. All 41,943,040 prepared weight
+words match independent reconstruction. hipBLASLt receives the same
+F16 activations, requests F32 accumulation and output, and uses
+zero workspace. Its full F32 output feeds the same ordered four-tap
+convolution formula, with the same previous-chunk history.
+[hipBLASLt API reference](https://rocm.docs.amd.com/projects/hipBLASLt/en/develop/reference/api-reference.html).
+
+The final sweep checks all seven returned heuristics before selecting
+one for complete-path timing. It compares every F32 raw location written
+by native, every convolved value and guard, and 64 independent FP64
+witnesses per heuristic. The full comparison uses
+`abs(a-b) / (1 + max(abs(a), abs(b))) <= 0.0002`. The sparse FP64
+checks use the sum-of-absolute-products bound and all pass. Every
+heuristic exceeds the full raw-projection threshold. The convolution
+surface passes that threshold and still has bit differences. No
+heuristic qualifies for complete-path timing or model dispatch.
+
+| Heuristic positions | Worst raw scaled error | Worst convolution scaled error | Different raw F32 words |
+| --- | ---: | ---: | ---: |
+| 0, 1 | 0.000324904 | 0.000037040 | 12,298,483 |
+| 2, 3 | 0.000349055 | 0.000034514 | 12,298,484 |
+| 4 | 0.000450816 | 0.000048441 | 14,889,987 |
+| 5, 6 | 0.000511416 | 0.000045215 | 15,409,303 |
+
+R1 records the failed full numerical check. R2 checks the FP64
+witnesses for all seven and records the full error of its chosen
+algorithm. R3 checks the full surfaces of all seven with the same
+criteria and retains exit 1 because no algorithm passes. Separate
+CPU checks verify 13 collected hashes per window and both external
+retirement and KFD scans after each release.
+
+| Run | Plan SHA256 | Strong closure SHA256 | Release SHA256 |
+| --- | --- | --- | --- |
+| R1 | `6a957e8c7a337e92affb5ca04b3e1029238e583904f01a735d9936b268211d5b` | `8bb4e5ef0d9567c5520cc19b625a7a0c3cfc92c349ddb6feda01f33574189581` | `fdaab650178680d2289e7421d58aa6aa3433024b4a45a5e354f783eb806c154d` |
+| R2 | `a147b4a5d761b92c2d44ae312a326712cae42c3474899d8bfddb694d4ba77623` | `42820a37c995f7a62461b2e7c6b19d0644d38ff1523e362212890d0bd94e6361` | `38427ef606d60c79efdca5ae47a22226dd0591ee0f691a9cfddac4a34bf34d26` |
+| R3 | `7902985ac602e1f2c182e65c6f819bb137f964705af0cca8358cf05f6ae74f0c` | `7aa27056c6c61ba37cbca19d1e00a7da722c31a80148137b9078c787f6235289` | `f1f9ef69def962ef862170077408961995a5e513333ce59e620060320edd21ec` |
 
 ### Lossless stage-ordered weights for shared SSM Grid4
 
