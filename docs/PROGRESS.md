@@ -407,6 +407,14 @@ small native TG128 throughput delta differs between these replay
 windows, which used two successive current builds. The latest
 separate 8K trace shows a small GPU duration gain.
 
+The last chunk contains 1,671 GPU dispatches in all three traces.
+From the start of its embedding launch to the start of decode,
+time outside the union of GPU kernel intervals is 5.798 ms in
+October, 7.297 ms on the R627 replay and 7.406 ms on current Q2.
+For the same R627 executable the interval grows by 509.193 ms,
+of which 507.694 ms is time covered by GPU kernels. This bounds
+the contribution of gaps between GPU kernels for this trace.
+
 Measured in milliseconds per PP2048, the unprofiled 8K comparison
 is 1304.178 in October, 2001.484 for the unchanged R627 replay and
 2013.859 for current Q2. The replay accounts for 697.306 ms of the
@@ -2138,6 +2146,77 @@ layout in prefill and AR. Its upload must account for temporary
 memory, publish only after packing completes, and verify every
 consumer before changing the resident layout. The model and its
 current dispatch are unmodified by these fixtures.
+
+### Resident MXFP4 planes on the original Q4
+
+The gfx1151 packer preserves all 445,644,800 bytes of one complete
+2,560-row by 640-feature down tensor over 512 experts. It verifies
+every destination byte against the native layout, retains all source
+bytes and 8,192 guard bytes, and rejects aliased, short or misaligned
+bindings. Median GPU time is 4.120 ms over seven timed packs. Fixture
+plan `250bdc288b415f5b446b5d12512a2e7becc9ed8682eeb1344ceeb92bba652596`,
+17 hashes, strong
+`dcc01814eccee00b28970a0a073cb3ecd0b62d09375b6e840a7745c8adc5fed9`,
+release `0727b376bc4433b926c6aae68ed13588fe63250b14e01193728721be059ead48`.
+
+The original Q4 comparison uses the same diagnostic executable,
+original physical IDs, PP2048/TG128, C1 AR and cache off. It excludes
+two warmups and retains eight ABBA/BAAB requests. The packer replaces
+one down tensor at a time, freeing its native allocation after
+completion. Tracked temporary residency peaks at 445,648,896 bytes,
+with zero final residency delta. The median wall time in all 48
+packing steps is 0.501 s. Median model load to ready is 23.859 s with
+the native layout and 25.084 s with packed planes.
+
+| Metric | Native | Resident Plane128 | Change |
+| --- | ---: | ---: | ---: |
+| PP (tok/s) | 1573.936 | 1571.888 | -0.130% |
+| AR (tok/s) | 25.990 | 26.098 | +0.416% |
+| Routed down kernel sum, PP (ms) | 174.741 | 168.890 | -3.349% |
+| Routed down kernel sum, one AR step (ms) | 2.365 | 2.185 | -7.632% |
+
+The two PP order effects have opposite signs (-0.863% and +0.602%).
+All four adjacent AR pairs favor packed planes. Both traces reach
+the expected 48 down launches per prefill width and 48 in the
+decode step. The rest of the PP trace is 11.385 ms longer in the
+packed arm, so the isolated down improvement does not establish a
+whole-prefill gain. All 128 generated IDs match for all timed
+requests. The layout remains diagnostic. An automatic resident
+layout needs explicit per-tensor dispatch and coverage of its
+remaining consumers. Five focused host tests pass with ASan/UBSan
+after building the two missing test executables. Leak detection was
+disabled in the sandbox.
+
+Both model traces and all work commands exit zero. The independent
+review replays identically, 89 hashes verify and the two external
+release scans pass. Model plan
+`be2f89d43f8b5cbd0482220f2d003155297dd87eca13d2dcc4ae99d1e25fdce5`,
+strong `88c516f60308b4e2266d362985bfc231e5f3c166283395b8066a806661f0d715`,
+release `f80a21668657fe533b9a9e13fe586204dcf06534ec4f270e3ed766d904785977`.
+
+### Q4_K gate/up weight planes
+
+The fixture rearranges the original encoded 144-byte Q4_K blocks
+into 16-byte planes across eight or 64 output rows. It uses separate
+device weight allocations for all three arms and keeps the gate/up
+arithmetic, activation, routes and output layout fixed. Both tile
+widths preserve all 15,864,320 checked F16 values and 1,280 guard
+words. The 64- and 128-token kernels use 120 and 170 VGPR and
+8,448 and 16,896 static LDS bytes respectively in every arm.
+All variants have zero private bytes and spills.
+
+| Token tile | Native (ms) | Plane8 (ms) | Plane64 (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.03049 | 1.99773 (-1.613%, 21/24 pairs) | 2.00085 (-1.460%, 20/24 pairs) |
+| BN128 | 3.61741 | 3.60263 (-0.409%, 16/24 pairs) | 3.59085 (-0.734%, 16/24 pairs) |
+
+This measures already-packed synthetic weights. The proposed
+layout has no original-model throughput result or AR reader yet.
+The independent replay matches, 17 hashes verify and both
+external scans pass.
+Plan `c2697bac101ecc37360b6388c5421f82de887c529adfbbf923b09d593b23a3ba`,
+strong `1e5a250d9966dc50dc6feb2427788325d983ec066981abd206c26718d1808189`,
+release `646afaa3a29df0336913281177efa712d4cebbe0421daa49029195bbafd60883`.
 
 ### Shared attention projection gate and value stores
 
