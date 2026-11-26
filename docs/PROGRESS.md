@@ -2695,6 +2695,109 @@ Plan `149c5973d35d5cf7cb32cb1a470dd3191b0f70d94ca551bb7aa5c207b1e20b00`,
 strong `fbdde3e9d6f9afe6b4dd215780b00551d498cb430f37a14ebadf819fffa8b3b1`,
 release `5fd2342222c791feed759efdbca4b85da73a5a5cef07ac316f7764604277e9e4`.
 
+### Routed prefill workgroup processor mode and LDS fences
+
+The selected Q4_K gate/up and MXFP4 down together account for
+about 420 ms of PP2048 kernel time. Two synthetic studies reuse
+the selected storage, wave32 bodies, 256-thread launch geometry,
+K-order arithmetic and route maps. The CPU audit matches all four
+native bodies byte for byte to the production archive.
+
+The CU comparison changes the gfx1151 workgroup processor mode
+from WGP to CU. It keeps VGPR, SGPR, LDS, WMMA and barrier counts.
+Static wait sites increase by ten in each gate/up body and by
+five and seven in the two down bodies. The earliest local link
+retains its failure on duplicate unused route helper stubs.
+The corrected private images disambiguate those stubs.
+
+The WGP fence comparison retains both K-stage workgroup
+barriers and the original full epilogue synchronization. Each
+K-stage barrier waits for LDS and leaves future global reads
+to their own register dependencies. Static wait sites change
+from 99/183 to 72/124 in gate/up and from 68/124 to 53/93 in
+down at BN64/128. Those are instruction counts, not stall times.
+
+| Synthetic operator | WGP (ms) | CU (ms) | WGP repeat (ms) | LDS-only K barriers (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Q4_K gate/up, BN64 | 2.03663 | 2.09483 (+2.858%) | 2.06991 | 2.07027 (+0.017%) |
+| Q4_K gate/up, BN128 | 3.64165 | 3.72879 (+2.393%) | 3.65813 | 3.66551 (+0.202%) |
+| MXFP4 down, BN64 | 1.05259 | 1.18361 (+12.447%) | 1.07349 | 1.06923 (-0.397%) |
+| MXFP4 down, BN128 | 1.55984 | 1.61890 (+3.786%) | 1.56986 | 1.56554 (-0.275%) |
+
+The two studies independently check 15,864,320 live F16 words,
+37,724,160 live F32 words, guards and 5,264 FP64 down witnesses.
+Both pass exact parity. Each median uses 24 samples per arm and
+width. CU is slower in both orders for each operator and width.
+LDS-only down wins 19/24 and 15/24 adjacent pairs and both
+orders at each width. Gate/up remains on the native barriers.
+Both reviews replay, each inventory verifies 17 hashes and the
+external scans pass.
+CU plan `130c216aae330d4262c78ba4342c64ff705811bfad685bb0097ab8145b2c2160`,
+strong `4ce8a7197f00bf70ff19ac2343832f5d930334237144f88a9c5e46fbfc53271b`,
+release `2ce89ce12922c1093e063dc2f643320b20ea698384a3e9313755f415592b541f`.
+LDS plan `bb384bf50f7dbd8ecf7f88846d6e09a1e0d6736664fa7064893fe8c7f1a4dfca`,
+strong `6243150cb64340eb57dcee0b703e5293eb3cafdb9d8f3b7920a88f37c003dd67`,
+release `6f711999b61c6a8b4022d9a3d90a39744511aacd09f9b9d32ea34d005e84828e`.
+
+The original Q4 comparison changes only the MXFP4 down barriers.
+The first diagnostic relink fails its local audit because recompiling
+the mixed routed translation unit changes an unrelated GPU body.
+The tested relink keeps all three selected archives byte-identical.
+A private linker wrapper uses the existing C17 request check and
+launch geometry, with exactly the two qualified LDS down bodies.
+
+All ten C1 AR PP2048/TG128 requests, including two excluded
+warmups, reproduce the saved 128-token stream. The two TG1 traces
+replace 48 BN64 and 48 BN128 down launches, with matching launch
+geometry, all other prefill signatures and all decode signatures.
+
+| Original Q4 | Native | LDS-only down | Change |
+| --- | ---: | ---: | ---: |
+| Prefill (tok/s) | 1563.501 | 1564.402 | +0.058% |
+| AR (tok/s) | 25.952 | 25.944 | -0.029% |
+| MXFP4 down in trace (ms) | 187.920 | 177.006 | -5.808% |
+
+Prefill improves in three of four adjacent pairs. The two
+order aggregates are +0.313% and -0.196%. The separate trace
+shows a 10.914 ms reduction in the operator. The unprofiled
+walk gives mixed evidence for an end-to-end gain. Keep LDS-only
+down as a candidate pending confirmation. Review and replay match,
+all 89 hashes verify and both external scans pass.
+Plan `1e9ad96c5724705ac0f85efdc5fb105daf26c9b21a1d47e323c174223580129e`,
+strong `d745fcae8724497d63b89d6d24902db75e31f1bab83610728f9b1e9b56e82a83`,
+release `85c0c19f1cf3a4e82caab8814130cd5139b23b7f4cd71a7bf5d72ca9b009d2f5`.
+
+### Feature-major resident MXFP4 output and F32 reduction
+
+The down projection and synthetic ten-expert F32 reduction
+retain three launches across 20,480 routed slots. The two
+alternatives address the full 200 MiB intermediate as
+`[feature band][slot][feature within band]`, with bands of 256
+or 128. Each down workgroup still owns 128 output features.
+There is no separate transpose. All paths use the same ordered
+FP32 accumulation for the ten contributions of each token.
+The selected control bodies match production. The down layout
+variants retain 122/170 VGPR and 17,408 LDS bytes with zero
+scratch and spills.
+
+| Synthetic down BN64 + BN128 and weighted reduction | Median (ms) | Change |
+| --- | ---: | ---: |
+| Native slot-major | 4.08888 | |
+| Feature-major, 256 features per band | 4.11616 | +0.667% |
+| Feature-major, 128 features per band | 4.15500 | +1.617% |
+
+All 52,428,800 mapped intermediate words and 5,242,880 reduced
+F32 values match bit for bit. All 1,536 guards and 40 independent
+FP64 reduction witnesses pass. Each alternative wins four of
+twelve adjacent timing pairs. The native layout stays selected.
+The comparison covers the projection and weighted reduction.
+Full model throughput and memory-bus traffic are outside the
+fixture. Review and replay match, 17 hashes verify and both
+external scans pass.
+Plan `92552df43097d09a8ed4187721c4d734310756d4f49146034c7299e7c556eeff`,
+strong `ad24edb16892082919d43f15021cf826752a16f34aa77b2537f1b618c39bb6b6`,
+release `e72d0a7d2cddb5beff23fe5a5febe64f14653332244bbda619d761fa65f4a8fb`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
