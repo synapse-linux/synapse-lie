@@ -4450,6 +4450,111 @@ Plan `2ac3284d7ca0095dd8f6f7ec9e94636aafe4fba2eccedc7cdd8f7e279b2c8c63`,
 strong `579bee7681960951e474476134daea9c6832830058b29facc57a02df99f60ac8`,
 release `f2ea200648ff4764ef0bf571f770942eb3344eb384f7255dd9728bc8205590fa`.
 
+### One packed F16 input for Grid4 and alpha/beta
+
+The original Q4 trace identifies 34 of the 36 SSM layers where
+the normalized-view HC mixer immediately precedes Grid4. The
+boundary convolution and the original F16 alpha/beta projection
+follow. The other two SSM layers have a different mixer producer.
+
+The private packed-only producer replaces the row-major F16
+publication with the existing 128-token by K64 view. Grid4 and
+alpha/beta read that view. The mixer also writes its original F32
+output. The two consumers preserve the original operand bits,
+K16 accumulation order and output layouts. The three native
+control code bodies match the production instructions. The
+candidate producer, Grid4 and alpha/beta use 251, 211 and 183
+VGPR, with zero private bytes and spills.
+
+The initial fixture used 256 threads for the mixer inherited from
+the dual-publication fixture. The reached native mixer uses 512
+threads, verified against the saved original-model trace. The
+256-thread result is retained as diagnostic only. The corrected
+fixture uses the native geometry for all four launches.
+
+| Corrected PP2048 synthetic interval | Row-major (ms) | Packed only (ms) |
+| --- | ---: | ---: |
+| Mixer | 1.05361 | 1.03999 |
+| Grid4 and boundary convolution | 5.12315 | 5.07400 |
+| Alpha/beta | 0.10922 | 0.09560 |
+| Complete chain | 6.28296 | 6.20990 |
+
+The complete chain improves by 1.163%. The two balanced order
+means improve by 1.483% and 0.914%. Every one of the 5,242,880
+F32 mixer words and packed F16 values, the 16,515,072 written
+QKV words, 20,971,520 convolution words and 196,608 alpha/beta
+values matches bit for bit. The unused row-major destination,
+unwritten QKV words and output guards pass the sentinel checks.
+Both reviews replayed exactly, with 17 hashes each and two
+empty external process and KFD scans per window.
+
+256-thread diagnostic plan `532d8f2efe5771929c483f69ae960f0d7f57404205500f7a93936e8325e972ab`,
+strong `8793cae349e313de3aea775fc4aaa308e402cac9887a9bc2729d2a2992db44a1`,
+release `31a78d41c93740eb14ec433f8883dc96941d31d51458986e6750e01a85167d9c`.
+512-thread comparison plan `49880caf33e5f15c239f1041d229c9e5b3e2fe6d2eb3187652a074553b55f62d`,
+strong `8e91f58ebb17347cb2c4768fc95fd91c47cd88873348d3513a00d71857ebf4b3`,
+release `ec39a5ce5a3b636e3d5d5179be88c837ecc846ad9cc2ccd626801292debc7f56`.
+
+#### Original Qwen Q4 selection
+
+The private benchmark and server compositions link the same three
+fixture-matched gfx1151 bodies. The forward caller hands the packed
+buffer directly to Grid4, the boundary convolution and alpha/beta.
+It leaves the ordinary row-major F16 stage invalid until another
+producer writes it. The route is scoped to ordinary 2,048-row prefill
+with the matched Q8/F16 SSM shapes and a live deferred mixer input.
+
+| Original Antirez Q4 C1, PP2048/TG128 | Control | Packed input |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1591.558 | 1603.880 |
+| Decode AR (tok/s) | 26.006 | 26.007 |
+| Prefill per chunk (ms) | 1286.790 | 1276.904 |
+| 34 SSM chains in separate TG1 traces (ms) | 211.760 | 202.844 |
+
+All four measurement pairs improve in prefill, from +0.217% to
++1.183%. The two order aggregates improve by +0.698% and +0.850%.
+All eight timed requests match the saved 128 output IDs. Both
+traces reach all 34 selected SSM layers, with equal route histograms
+and other prefill and decode launch signatures. The two other SSM
+layers retain their row-major route. The packed input is selected
+for future comparisons on the private composed profile using
+`LIE_DIAG_QWEN_SSM_PACKED_INPUT=1`. This is the best verified
+aggregate at 1603.880 tok/s. The 1700 target requires another
+72.198 ms per chunk under the same workload.
+
+The review replay matched, all 89 hashes verified and both external
+owned-process and KFD scans were empty.
+Plan `39df369b2afaab21881a6f70e7b8c03addef772548615fe834f3cf0b8409e907`,
+strong `1a4dbedf0c165d6c9f4f358f60a34305c15fe1675905728054e5da79f284ebdc`,
+release `eb566693733b35b055759fa1f2b6c632f7b333fd3c059f4e9f160fd868c33480`.
+
+#### F32 mixer store omission
+
+The third synthetic mixer omits only its F32 destination. The
+ordinary SSM path can use the two packed consumers directly. The
+check preserves the same 512-thread producer and consumer
+geometries, with 24 samples per arm across all six three-arm orders.
+The packed F16 bits, both projections and convolution match
+bit for bit. The omitted F32 destination and every guard keep
+their sentinels. VGPR falls from 251 to 249 in the mixer, with
+the same 24,576 LDS bytes and zero spills or private bytes.
+
+| Synthetic PP2048 chain | Mixer (ms) | Complete interval (ms) |
+| --- | ---: | ---: |
+| Row-major F16 with F32 | 1.11585 | 6.80051 |
+| Packed F16 with F32 | 1.10269 | 6.63451 |
+| Packed F16 only | 1.06411 | 6.61181 |
+
+Omitting F32 improves 16/24 adjacent comparisons and
+reduces the median complete interval by 0.342%.
+The six order means run from -1.541% to
++0.150%. The selected model reference is
+the full F32 mixer with its single packed F16 input. Review and
+replay match, 17 hashes verify and both external scans pass.
+Plan `d86adbaa20cfb0aa64227013884b67577858a74d0215f727f499cd43164e1262`,
+strong `2ae41a0261944a7ec44989835680b325bb5903d20da4d310524be9d01f8ec98c`,
+release `1fad19f91b8fb44d2e5c89bc9699edf21eca337bb1a5e0e0c5719b652a88b16d`.
+
 ### F16 panels from GDN to the shared SSM output projection
 
 Fused GDN writes the same rounded F16 activations in K32 panels grouped
