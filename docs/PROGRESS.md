@@ -4001,6 +4001,51 @@ hardware resource limit or predict a whole-model gain.
 Matched plan `ec424b82e840ebb583fa5e8cb201ba7cf0d513505337bdaa3c76ea1214faf4dc`,
 strong `c2e4169cef75eb3806957e480c1b43d74395bf0de283bb403ffb6541392243ed`.
 
+### Q4 route-count event wait on ROCm
+
+The diagnostic relink changes only the host-side event created for the
+routed-expert counts. The candidate adds `hipEventBlockingSync`. All GPU
+code and dispatches match. Eight C1 PP2048/TG128 requests used the same
+physical IDs and produced identical output IDs. Two excluded warmups
+preceded the balanced comparison.
+
+| Metric | Existing event | Blocking event |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1606.214 | 1609.157 |
+| AR decode (tok/s) | 26.0145 | 25.9913 |
+| Waiting thread CPU time over 48 waits in separate traces (s) | 1.2759 | 1.2729 |
+| Wall time over the same waits (s) | 1.2784 | 1.2759 |
+
+Prefill changes by +0.183% overall, with order aggregates of -0.189%
+and +0.556%. The flag leaves measured waiting thread CPU time close to
+wall time. The trace does not support a change in host wait behavior on
+this path. The existing event stays selected. The local review matched
+and verified all 91 hashes. Two external retirement and KFD scans passed.
+Plan `7b172980f4be3f3cebef156fff3268a1eee8b7aaf25be49c599ba1f7f41675b8`,
+strong `a447f9fa7ff7671c1eb13d6248b94a5f6b927d20e3e667e81e0772d373f43ae8`,
+release `0829af3064b2f39e6e3d8f13537756a4fa39e5a23832846ddcaae988ba2da1a2`.
+
+### Q4 fixed-grid reader for routed gate/up descriptors
+
+A synthetic fixture reuses the exact 361 mixed-width descriptors from
+layer 20 and the linked native control. Two candidates read the count
+from a device scalar and cover all 3610 descriptor/feature jobs with
+256 or 512 workgroups. Each workgroup retains the native Q4_K tile
+arithmetic and fences its LDS before reusing it. The candidate has
+218 VGPRs, 16,896 LDS bytes, wave32 and no spills. This fixture supplies
+the same descriptor list to every arm. A GPU-side descriptor producer
+and changes to the model's host rendezvous are outside this test.
+
+The whole routed chain takes 9.46264 ms natively, 9.84251 ms with 256
+workgroups (+4.014%) and 9.56684 ms with 512 (+1.101%). The candidates
+are faster in 0 and 3 of 24 adjacent comparisons. All 13,107,200 F16
+and 57,671,680 F32 words match bit for bit. All 2,304 guards and 40
+FP64 witnesses pass. The native route stays selected. Review and
+replay match, 17 hashes verify and both external scans pass.
+Plan `d9ea212080701b4ae1c56ca7bfa5a86528f4e701398cd3d04deeb7949a126e3a`,
+strong `c25be701689235eacff26249b68ea7915a1b8a46d0a4288ca0767b1bdc4a887b`,
+release `67984e21faac3fd5c108ae8338a20e6169877068a1ade1b55183cfc45fb3f5af`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
@@ -5532,6 +5577,51 @@ checks confirmed retirement and an empty KFD.
 Default plan `c67c8823783ae012f3c7d19ddfe8744f881202cdb01a91e7f2215b5eda5b4037`,
 strong closure `4571e460524f673fd964209b1e8cf205a6507c394218454f56576f4143a41e7f`,
 release `593db127ad17a94d35fbb35b32cdbce92d0d4b7a80128c2f2785ec70da7b3f8e`.
+
+## November 27 — DeepSeek V4.1 with DS4's recommended SSD settings
+
+The [Antirez model guide](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/MODELS.md#deepseek-v41-flash)
+starts V4.1 Q2 with SSD streaming, automatic expert budgeting and 32K
+allocated context. The pinned DS4 ROCm benchmark selected an 8192-token
+chunk with that model and context. LIE used `--prefill-chunk 8192` to
+match. Both ran on `.157` against the same original 1017 GGUF on a
+read-only USB4 mount, with 2048 identical physical prompt IDs, C1 and
+128 AR outputs. Each engine ran twice in DS4–LIE–LIE–DS4 order. Both used
+their default SSD cache policy. LIE prefix reuse was disabled.
+
+| Runtime | Prefill (tok/s) | AR decode (tok/s) | Expert slots | Dynamic cache (GiB) |
+| --- | ---: | ---: | ---: | ---: |
+| DS4 ROCm | 28.080 | 6.170 | 8577 | 79.51 |
+| LIE HIP, paired Q8 build | 10.468 | 4.881 | 8683 | 80.49 |
+
+The DS4 prefill samples are 28.09 and 28.07 tok/s. The LIE samples are
+10.452 and 10.484 tok/s. DS4 reserves another 7.12 GiB for prefill.
+LIE started with zero preloaded experts and finished both requests with
+5743 loads and zero evictions. DS4's log did not expose a preload count.
+The runtimes report their own generation intervals and output histories.
+This is a throughput comparison, while numerical qualification uses
+the separate same-history diagnostics.
+
+The earlier 4K auto-budget comparison measured 28.025 and 10.502
+prefill tok/s. The aligned 32K test still gives DS4 a 2.68× prefill
+lead on the same prompt. Earlier traces recorded 40 routed gate/up
+and 40 routed down launches on the DS4 main paths, compared with 5120
+each in LIE's windowed path. The older trace predates paired Q8.
+
+The first attempt used the generic help default of 4096 for LIE's
+chunk. The only original-model process was stopped after DS4 logged
+its effective chunk. Child exit -15 and 21 verified artifacts are
+retained. External release passed. The corrected run completed all four
+requests and the independent review. Local replay matched all 44 hashes,
+and two external scans found no owned processes or KFD clients. The
+original USB4 model metadata was unchanged.
+
+R1 plan `23433f6bcbfe8a340bde7f8235142231290dea0709a5f130bbc15c5f35e7133e`,
+strong `d4059beed456d5f55df7ee7ec246f4e4085ff5d14a79a7af045407d0bac127f1`,
+release `9acbe146853aaeb25dc7924b5a7e8a9535e09c52ffdb53ba5cb48e8376f019e7`.
+R2 plan `6328856c1aae09a2b717b788b84e0c58045833598326b5250ac0fb790f8ac6d5`,
+strong `9492e8bece37fc02e34cd5770a594ad9d08367aa931037ca62f05929c7dc3060`,
+release `883075b9068a05b46d197fa8485efb2d406d9295a8205ce767bf6ff28634cca5`.
 
 ## November 26 — DeepSeek V4.1 SSD automatic-budget comparison
 
