@@ -2463,6 +2463,43 @@ Plan `75c2b88d32107dc1939562e6f575c992698b67bd418bde1355070ec01a82650d`,
 strong `f256774c32813ebff37db5203f66d2e1b88f90740d2efba313079a4e9e76acbd`,
 release `ea2f60ab053d18e8e29ad07ed6d81d09f66078af87cbd8c022de1c7616ca8187`.
 
+The original Q4 diagnostic uses the existing F32 projection
+scratch after its last same-stream read by the KV store. The
+first 2 MiB holds packed V for one layer. The persistent KV
+remains in its native format. The benchmark and server link
+with the same diagnostic provider. All six retained dense and
+sparse shader bodies match the preceding provider. The pack
+and packed-attention device bodies match the qualified fixture.
+
+In the matched C1 AR PP2048/TG128 comparison, all ten 128-token
+streams match the prior Q4 output reference. The separate traces
+replace 12 ordered dense dispatches with 12 pack and attention
+pairs. All other prefill and all decode launch signatures match.
+The traced attention sum is 52.714 ms before and 49.020 ms after,
+plus 0.346 ms for packing. The complete affected interval's
+kernel sum drops by 3.349 ms (-6.353%). USB4 downloads were active.
+
+| Original Q4 unprofiled | Ordered dense | Packed V |
+| --- | ---: | ---: |
+| Prefill median (tok/s) | 1565.814 | 1571.291 |
+| Prefill aggregate (tok/s) | 1508.691 | 1572.318 |
+| AR median (tok/s) | 25.959 | 25.936 |
+| AR aggregate (tok/s) | 25.937 | 24.594 |
+
+Control-b prefill measures 1351.977 tok/s and candidate-b decode
+measures 21.256 tok/s. The other three adjacent prefill effects
+are +0.065%, +0.218% and +0.321%. The aggregates retain both
+slow samples. The traced improvement and median are recorded
+with an unconfirmed aggregate speedup. Packed V stays diagnostic.
+The measured candidate is still 98 ms per chunk above the
+1700 tok/s target.
+
+Independent review and replay match, 89 hashes verify and both
+external release scans pass.
+Plan `9ccf3f71737c16aba8200c1ad445a737533491a90fc13aeb32145c093d6cf5b8`,
+strong `781b9b940217a9bd7b7ceb8247ca1fddc8b5465103794256b8c4d3424900fd56`,
+release `29650edb795838c8c6cd75bd713edf1bfa37e0323107be13807595ee322d5056`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
