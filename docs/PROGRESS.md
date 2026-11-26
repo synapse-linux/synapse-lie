@@ -2663,6 +2663,38 @@ Plan `2d3dfc0623c2b2971012936e5fa6524faef7d56bdb5bacd07a5fc5b9e22e55b9`,
 strong `5af188e5da00409c899a4a5706894308d52e116d62646d3d1b5b415d7ddbe291`,
 release `1f86b872d84e95a8b3b6c92ffebbc2cfb7d679bb9067999bc752a31adf5b3d5e`.
 
+### Cached F16 scale and bias for the routed Q4_K pair
+
+The selected gate/up path takes about 244 ms per model PP2048
+chunk. The synthetic fixture prepares the same eight F16
+scale/bias pairs per Q4_K superblock before timing. A separate
+plane adds 32 bytes per native 144-byte block. An inline layout
+replaces the 16-byte header with 32 bytes and leaves the 128
+code bytes untouched. The two variants retain the F16 weights
+received by WMMA, the K order and the SwiGLU epilogue.
+
+| Synthetic gate/up | Native (ms) | Separate header (ms) | Inline header (ms) |
+| --- | ---: | ---: | ---: |
+| BN64 | 2.06813 | 2.29570 (+11.004%) | 2.07545 (+0.354%) |
+| BN128 | 3.71101 | 3.71321 (+0.059%) | 3.73997 (+0.780%) |
+
+Both variants match all 15,864,320 live F16 words and 1,280
+guards across the two widths. The fixture control matches the
+production body. The native and inline variants use 120/170 VGPR
+at BN64/128. The separate plane uses one additional VGPR at each
+width. LDS, static barriers and private segment size stay fixed,
+with zero spills. The inline variant shortens the shader by 260
+and 264 bytes at BN64 and BN128. It wins 10/24 and 6/24 adjacent
+groups, respectively. No variant improves the median. Keep the
+native layout. Timings exclude preparation and do not measure
+memory-bus traffic or complete model throughput.
+
+The review and replay match, 17 hashes verify and both external
+scans pass.
+Plan `149c5973d35d5cf7cb32cb1a470dd3191b0f70d94ca551bb7aa5c207b1e20b00`,
+strong `fbdde3e9d6f9afe6b4dd215780b00551d498cb430f37a14ebadf819fffa8b3b1`,
+release `5fd2342222c791feed759efdbca4b85da73a5a5cef07ac316f7764604277e9e4`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
@@ -2827,6 +2859,34 @@ Review and replay match, 89 hashes verify and both external scans pass.
 Plan `97d3f19eda04c7c2604778d8650ebc3f3ddabbfecfb69a655b577917d006d6d1`,
 strong `e5b670bfd9580fff7878af9591843d9afe970aefc6abc060f4a4ecb409e421b6`,
 release `70d32c5e0a4c940b336c3db609d154d236a48d22349178a3f07fa228465d0b4e`.
+
+### Shared GDN scheduling for the two state rows
+
+The fused GDN kernel takes about 106 ms in 36 original Q4
+prefill calls. The fixture changes when a lane issues work for
+its two independent state rows. One variant interleaves the
+F32 state updates. The second also interleaves the two dot
+products by feature position. Each row retains its original
+FMA dependency order and the same epilogue and window policy.
+
+The native fixture body matches the retained control. Both
+candidates compile to the same device body. Relative to native,
+they change register assignment and instruction order. All three
+bodies use 206 VGPR, 37 SGPR, 22,688 LDS bytes and no scratch or
+spills. The disassembly has 259 static dual-issue packets in each
+body. Interleaving does not add FP32 dual-issue slots.
+
+At 2048 rows, the native median is 2.52880 ms. The two entries
+for the same candidate body measure 2.54528 and 2.54864 ms
+(+0.652% and +0.785%). Each wins one of twelve adjacent pairs.
+At 17, 127, 2048 and 2049 rows, both match 26,056,704 F16 outputs,
+3,145,728 F32 state words and all guards. Keep native GDN
+selected. This experiment measures the synthetic GDN operator.
+The verification and replay match, all 17 hashes verify and
+both external scans pass.
+Plan `0d646b20f8c8243800ef8337ca09487affb6b6a79ea51c6f1b1630a2d019de24`,
+strong `56a9c7d4e98e5c5c87e764083c55e50ea879e0fbd75bb2bfdbb6979b3b4dda5c`,
+release `8b89a1a6e3be52c0df963df7cf35aeec81b04cf4face16d2febdfa8806d9d52d`.
 
 ### Shared GDN prefill row ownership
 
