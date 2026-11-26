@@ -1,3 +1,89 @@
+## November 26 — DeepSeek V4.1 ordered grouped Q8 projection
+
+The native HIP dispatch uses the original eight-part accumulation
+order for the BF16-rounded attention output A shape (eight groups,
+4096 inputs and 1024 outputs per group). The code reuses the existing
+Q8 decoder and keeps both the partials and the group sum in registers.
+PP2048 continues to reuse each decoded weight for two tokens. Singleton
+work and other supported row counts use one token per workgroup.
+Other dense geometries keep their existing dispatch.
+
+The qualification read the original 35,651,584-byte layer-zero Q8
+tensor and compared the two captured DS4 input rows with their
+reference outputs. The one-token kernel matched both rows independently.
+The paired kernel matched every word from 2,048 alternating input rows,
+a total of 16,777,216 words. Both kernels preserved the output guards.
+The baseline differed in three words on the first token and in 4,096
+words across PP2048. The qualifier times only the resident operator.
+Eight measurements per arm used four ABBA blocks.
+
+| Operator geometry | Baseline median | Ordered median | Delta |
+| --- | ---: | ---: | ---: |
+| AR, one row | 0.364591 ms | 0.364952 ms | +0.10% |
+| PP2048, paired rows | 296.940 ms | 303.914 ms | +2.35% |
+
+The initial fixture preflight exited zero but the runner looked for the
+wrong log name and exited one before the GPU command. Its release and
+the external retirement checks passed. The corrected runner used the
+same fixture and captured inputs. Preflight, fixture and review exited
+zero, local replay matched and 17 artifact hashes verified. External
+scans verified retirement and unchanged USB4 model identity.
+
+Initial plan `ead52575abdc8ed80aea445dfd37c0b468f9df7538a62265a89a1be8a084e726`,
+strong closure `1826f948449e9a994477a0961bbf08a36d4fddf2042e1a10731b75149f52e9ac`,
+release `c2798fff5482ced5c134b26601f0dc55d6a43cb521a5aea340ff28b495a3489b`.
+Corrected plan `dcde8737f1fdf2c4b78d366abfe7d1872c7041d8e969d61ed5789a41f25f60f2`,
+strong closure `d4064616c5e943e63b8938e0b3f9c98a94d913c75b5c7acb086480308f4888c3`,
+release `1ffbd1e44a8114f801de1c6d665dc78a56ae3f59352f6cf2ee96ce55abc8f1a8`.
+
+The production dispatcher reproduced the same exactness and guards.
+Its operator medians were 0.366712 to 0.367093 ms in AR and
+295.777 to 303.681 ms at PP2048. One unprofiled original-weight
+C1 PP2048/TG128 corpus walk with 4096 expert slots completed at
+10.563 tok/s prefill and 4.992 tok/s decode. The BF16-only run on
+the same 2,048 physical input IDs measured 10.628 and 3.688 tok/s.
+The fourth generated ID differs and the whole-call expert reads
+fell from 94.79 to 58.87 GB. The decode delta includes the change in
+generated workload. The pinned standard DS4 run previously measured
+27.98 tok/s prefill and 6.18 tok/s decode on the same USB4 model and
+prompt. That remains a separate-runtime reference.
+
+Both masked preflights, fixture, native request and independent review
+exited zero. All 28 produced artifacts verified and local review
+replayed identically. Two external checks found no owned process or
+KFD client and verified the USB4 model and mount identity. All 22
+focused host CTests with ASan/UBSan also passed with leak detection
+disabled.
+
+Production plan `2d148ed362148c536aa2c4d9a7dc2e10c228bd76412072d341e12780f412e322`,
+strong closure `d3eb3f6e0b29401cbea0ee5d18c4676bc63478beb2531865f064e5b142792e7c`,
+release `87375b7c7b4886e94224d459b0a023cc8547c84fa69aee2f73c93aeb8abfec67`.
+
+## November 26 — Original DeepSeek V4.1 and Antirez Qwen Q4 server builds
+
+The final gfx1151 server builds passed original-weight readiness,
+`/v1/chat/completions` and `/v1/responses` on private loopback listeners.
+Both APIs returned `Hello!` in two generated tokens for each model.
+DeepSeek Flash-1017 used the USB4 original and native C17/HIP provider
+built with `LIE_DEEPSEEK41_RUNTIME=ON`. Qwen used Antirez's Q4 GGUF and
+the Gufo HIP adapter build with the qualified MXFP4 prefill dispatch.
+Both builds use the same LIE core in bench and server.
+
+Masked preflights, server shutdowns and independent reviews exited zero.
+Local reviews matched and all 20 artifacts per run verified. External
+checks found empty owned groups and KFD, rebindable test ports and
+unchanged source model metadata. These requests exercise single-session
+text inference and the two public API entry points. See the
+[DeepSeek provider scope](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
+and [Qwen performance results](#november-26--exact-mxfp4-prefill-on-antirez-qwen-q4).
+
+DeepSeek plan `743d94092b293debb5abe53152edb194053d795c5b7447556adee1004260bc2a`,
+strong closure `e6dcac3229b46bf903bf063bb6525be275d25dbf47f564ef22b197720b00ba3f`,
+release `a2b0feb90f97475dcf999d5d6fcbfddb9570f692b43b4c927809b4d6db450afb`.
+Qwen plan `1e26bc09dea4d9178339197bc3b405fb774279989547329353415fb453247739`,
+strong closure `6ec47e3184997936995b9316bd6db098b7a10368767f3a46c22f311a7f7e646b`,
+release `0478f34b3aa7841ec1c34441a5e7bc89c5b1870245464fc6a66c31c144f5702e`.
+
 ## November 26 — DeepSeek V4.1 layer-zero attention projections
 
 A second original-weight PP256 run captured seven layer-zero attention

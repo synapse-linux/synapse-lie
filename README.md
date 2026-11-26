@@ -3941,6 +3941,9 @@ divergence after the first token.
 [DeepSeek V4.1 USB4 comparison](docs/PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
 The stage comparison verified the BF16 query boundary on the original model.
 [DeepSeek V4.1 layer comparison](docs/PROGRESS.md#november-26--deepseek-v41-query-b-bf16-before-rope).
+The ordered Q8 output projection matches the saved reference outputs
+for the tested single and paired inputs.
+[DeepSeek V4.1 ordered Q8 and original-model results](docs/PROGRESS.md#november-26--deepseek-v41-ordered-grouped-q8-projection).
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.

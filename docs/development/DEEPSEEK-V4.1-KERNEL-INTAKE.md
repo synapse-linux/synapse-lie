@@ -147,6 +147,8 @@ Query B accumulates in F32 and rounds to BF16 before RoPE in both
 prefill and decode.
 The first output projection keeps eight independent groups and rounds
 each low-rank slice at the BF16 input boundary of the second projection.
+The fixed Q8 geometry uses eight ordered partials per output, each
+covering 16 Q8 blocks. PP2048 reuses each decoded weight for two tokens.
 The shared HIP projection and RMS primitives also serve compressed
 publication. The baseline retains F32 input reductions and the native
 F16 or Q8_0 weight bytes. Tuned prefill variants and numeric GPU
@@ -397,8 +399,10 @@ numerical differences after restoring the query B rounding boundary.
 The follow-up captures show matching query B, raw KV and inverse RoPE
 for the first sampled row of layer zero. The grouped attention output
 A projection introduces a difference on that identical input.
-An ordered-partial projection prototype makes both Q8 outputs exact
-on that row. Its multi-regime numerical and timing qualification is open.
+The ordered-partial projection makes both Q8 outputs exact on that
+row. The original-tensor qualifier verifies its single and paired
+routes against the saved DS4 outputs.
+[Ordered Q8 qualification](../PROGRESS.md#november-26--deepseek-v41-ordered-grouped-q8-projection).
 [Attention boundary comparison](../PROGRESS.md#november-26--deepseek-v41-layer-zero-attention-projections).
 [Smoke evidence and closure](../PROGRESS.md#november-25--deepseek-v41-original-http-and-qwen-q4-model-comparison).
 [PP2048/TG128 comparison](../PROGRESS.md#november-26--deepseek-v41-original-pp2048tg128-on-usb4).
