@@ -1832,6 +1832,17 @@ The previous matched Q4 experiment estimates the effect of the
 specialization in isolation. The 1700 tok/s target remains 97.2 ms
 away per PP2048 chunk.
 
+Counting two operations per active multiply-add puts the useful
+matrix work at 35.44 TFLOP/s for the shared SSM input, 30.04 for
+the stacked QKV projection, 26.40 for routed gate/up and 18.64
+for routed MXFP4 down. For the routed stages this uses the 20,480
+live assignments per layer, excluding padded work. These rates
+divide logical matrix work by traced kernel duration including
+dequantization and fused epilogues. They are not device peak rates.
+Saving the full 97.2 ms in gate/up and down alone would require
+cutting their combined 416.9 ms by about 23%. This quantifies
+the remaining gap after single-digit-millisecond changes.
+
 The independent review and replay match, 65 hashes verify and both
 external release scans pass.
 Binary `0cd45e42ed22d053bf323ca054367039098ce6decd619d3abd420584af1d1ca0`.
@@ -1939,6 +1950,137 @@ comparison. The same upstream change also reuses Q8_1 input in
 wide batches. Its aggregate cold-prefill gains include several
 changes and do not isolate input reuse on the Antirez Q4 weights.
 [Gufo PR 1321](https://github.com/gufo-org/gufo/pull/1321).
+
+For mixed-route tiles with 65–96 live tokens, a separate BN96
+fixture uses the same 128-token descriptor stride, Q4_K decoding,
+K16 WMMA order and SwiGLU. The second case writes the final tile
+starting at token 128 and checks that the first tile stays untouched.
+The 177 expert tiles per case produce 9,100,800 bitwise-matched
+F16 outputs each. Inactive rows and guards retain their sentinels.
+
+| Mixed tile start | Selected BN128 (ms) | BN96 (ms) | Favorable pairs |
+| --- | ---: | ---: | ---: |
+| 0 | 3.10591 | 3.09256 (-0.430%) | 20/24 |
+| 128 | 3.18256 | 3.15716 (-0.798%) | 22/24 |
+
+BN96 uses 145 VGPR and 12,672 LDS bytes versus 170 and 16,896
+for BN128, with zero private bytes and spills in both. The
+isolated benefit does not price the additional launch and mixed
+dispatch at each layer. The production route still uses BN128/64.
+The review and replay match, 17 hashes verify and two external
+release scans pass.
+Plan `4304958108be107001942c0d6f5f8836e828fd07e1d6adaf3774bb8cfcfd92cd`,
+strong `b88658aa37c05ac28b74da37adbdb164d406c527b04b1663290602bdbaac1b68`,
+release `42a17ee2dc3406cd0fde929e5daed55c989ea2e281ccf69ea13c2d059c786986`.
+
+### Shared attention projection gate and value stores
+
+The trace of the selected Q4 spends 55.753 ms in the twelve shared
+fixed-shape stacked QKV projections. The gate and value workgroups
+do not require a cross-wave norm. The candidate lets each wave
+retire its existing 16-token by 32-feature results through a
+private slice of the CTA's LDS. Wave scheduling barriers and
+LDS completion waits delimit writes, reads and reuse of that slice.
+The WMMA, query and key code keep the original accumulation,
+normalization and RoPE order.
+
+The fixture covers 17, 129, 2048 and 2049 tokens with a nonzero
+KV start position. It matches 52,137,984 query and gate F32 words,
+4,344,832 key and value F16 words and 163,840 guard/history words,
+bit for bit. The production control and fixture control bytes match.
+Both variants have 220 VGPR, 49,152 LDS bytes and zero private bytes
+or spills. At 2048 tokens the synthetic operator median moves
+from 4.69945 to 4.56401 ms (-2.882%), with 21 of 24 adjacent
+pairs favoring the candidate.
+
+The review and replay match, 17 hashes verify and the external
+release scans pass.
+Plan `2df3ccfbd0df1e69efd392f13a263c64ec53366dc166db7287c8dcdc4f6f3036`,
+strong `3eb9cc035108dde9b6571bd622fe9259596be205edaa60d0999af214847abf84`,
+release `1a67086f6274d1c5bba5b604523192529eb66c2c650ab9d43465c9bd63b8ab63`.
+
+The original Antirez Q4 comparison uses the same binary, PP2048,
+TG128, C1 AR, identical physical IDs and cache off. It excludes
+two warmups and compares eight requests in ABBA and BAAB order.
+All ten output-ID streams match. In the two separate TG1 traces
+the twelve QKV projections take 55.232 and 54.579 ms (-1.18%).
+The other 1,419 prefill launches match by signature and
+multiplicity. The modified projection does not reach decode.
+
+| Native phase | Control (tok/s) | Wave-local (tok/s) | Delta |
+| --- | ---: | ---: | ---: |
+| Prefill | 1570.471 | 1569.176 | -0.082% |
+| AR decode | 25.99805 | 25.97270 | -0.098% |
+
+The two prefill order aggregates are -0.510% and +0.346%.
+The measured improvement in the isolated projection did not
+reproduce in full prefill. The fixed-shape control stays selected.
+The recorded review and replay match, all 89 hashes verify and
+two external scans pass.
+Plan `1685810d34204bb3e71183907f378ffe9f48d4db4c480a1e44cc8b49c6455ba1`,
+strong `cc5c9107c41d87226dc68a76086ce0b0dacc2914dade6dc4e553c54febca7598`,
+release `cb7b84fb26781db7a694360bcb1df22c00ccd62575146131827ef8476052dc6b`.
+
+### Convolution output layout between SSM and GDN
+
+The shared Grid4 projection and boundary kernel emit the existing
+80 MiB F32 convolution intermediate at PP2048. The candidate uses
+`[head][token][128 channels]` so each GDN head reads its own token
+windows at a 128-element stride. The control uses
+`[token][head][128 channels]`. Both execute three launches and
+retain the projection, convolution and recurrence arithmetic.
+The fixture's fused GDN also receives the same synthetic Z and
+gate inputs in both arms.
+
+All 20,971,520 convolution words match after inverting the layout.
+The fixture also matches the complete raw projection surface,
+786,432 F32 final state words and 12,582,912 F16 output words.
+All guards pass. The three production control bodies match the
+fixture bytes. Grid4 remains at 211 VGPR, GDN moves from 206 to
+207 and all kernels report zero private bytes and spills.
+
+| PP2048 synthetic interval | Token-major (ms) | Head-major (ms) | Delta |
+| --- | ---: | ---: | ---: |
+| Grid4 and boundary | 5.01273 | 5.18192 | +3.375% |
+| Fused GDN | 2.82173 | 2.71073 | -3.934% |
+| Complete chain | 7.83052 | 7.89042 | +0.765% |
+
+GDN improves in all 24 adjacent pairs. The complete chain
+improves in seven. The selected path remains token-major.
+The first synthetic run stopped before timing after the
+vectorized Grid4 store retained the old address formula.
+Its artifact inventory verifies 13 hashes and the external
+closure passes. The corrected run verifies 17 hashes, independent
+review and replay match, and two external scans pass.
+R1 plan `1fc6f1996cddae16ff08541325617f47b878735612c9e0994a30868b3e4b2d5a`,
+strong `bea69b455d35b9c2700d60cfdfd989c97313cd20ba2875eb9b41b3c4ba3f550e`,
+release `bcadc8f590b8477b044667e9d74d8d1fbfeb6ae04501cb91897e43f7ec56015a`.
+R2 plan `6bc1512bd886f60276031b3ec108a586f16d6e8a6a4cd9ac7e85084393195b6c`,
+strong `afef54f7a4b8cde7e1b12836bcb7f8f0495a0b4ea4e1bd4851a8ab681b720d6f`,
+release `752e90bfd04797f49840f86b5eed63c01d1ab00486a4f04b42dd6cbc6b51904a`.
+
+A follow-up tiles the head-major layout inside each group of 32
+or 64 tokens. This limits the distance between successive head
+planes while making the inner GDN loads contiguous. It compares
+24 samples per arm, using the same three production control body
+hashes. Both layouts preserve all raw, convolution, state and F16
+output checks as well as the guards. GDN uses 205 VGPR and Grid4
+uses 211 in both variants, with zero private bytes and spills.
+
+| PP2048 synthetic interval | Token-major (ms) | Group32 (ms) | Group64 (ms) |
+| --- | ---: | ---: | ---: |
+| Grid4 and boundary | 4.99839 | 5.08191 (+1.671%) | 5.08073 (+1.647%) |
+| Fused GDN | 2.82327 | 2.79537 (-0.988%) | 2.80775 (-0.550%) |
+| Complete chain | 7.81972 | 7.88196 (+0.796%) | 7.89482 (+0.960%) |
+
+The complete-chain comparison favors Group32 once and Group64
+twice in 24 adjacent groups. The producer still determines the
+net change, so model dispatch retains the token-major layout.
+The review and replay match, 17 hashes verify and both external
+scans pass.
+Plan `3f6e51d3db79ec8445dbd3b24df6616afc8e3846c01eeb1a772317823f1e4180`,
+strong `728fb13cdf5fe645342b2e9f564a542ce95170103073e0befa70402f3be81e05`,
+release `c7ce408e5426a3b49a907a805b488dbbbcdc973c84af854af09c0de51c3fa962`.
 
 ### Packed SSM input emitted by the shared HC mixer
 
