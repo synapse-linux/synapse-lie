@@ -2500,6 +2500,72 @@ Plan `9ccf3f71737c16aba8200c1ad445a737533491a90fc13aeb32145c093d6cf5b8`,
 strong `781b9b940217a9bd7b7ceb8247ca1fddc8b5465103794256b8c4d3424900fd56`,
 release `29650edb795838c8c6cd75bd713edf1bfa37e0323107be13807595ee322d5056`.
 
+### Overlapping the shared SSM Z projection and GDN
+
+Gufo v0.37.0 splits the Z rows from the QKV projection and submits
+them on a side stream. Its source reports a pp512 gain from the
+combined overlap changes and results within 1% at pp2048 and pp4096.
+The LIE test uses the currently selected Grid4 and fused GDN bodies
+and includes the complete projection, convolution boundary, recurrence
+and F16 output at PP2048. Z comes from the same original Q8_0/F16
+projection in every arm. Synthetic weights, activations, history, state,
+and gate values are held fixed.
+[Gufo schedule at 684b716](https://github.com/gufo-org/gufo/blob/684b716a567aee9e016cbe1e4fec22ae9344a7e8/src/models/qwen38_flash_next/kernels/rocm/executor.cpp#L3100-L3150).
+
+The first experiment splits the Grid4 feature axis at row 10240.
+A raw recurrence lets the main stream consume convolved QKV while
+the side stream computes Z. The F16 epilogue waits for Z. This adds a
+48 MiB F32 intermediate and its read per layer. The second experiment
+keeps the fused recurrence/epilogue and splits Z into two 3072-channel
+groups, each serving 24 value heads. The boundary and first Z group
+must finish before its GDN launch. The second Z group and boundary must
+finish before the other launch. Each group writes disjoint state and
+output regions, and the two streams join before reuse.
+
+| Synthetic PP2048 chain | Native (ms) | Serial split (ms) | Overlap (ms) | Overlap vs native |
+| --- | ---: | ---: | ---: | ---: |
+| Raw recurrence and separate epilogue | 7.90274 | 8.49959 | 7.99172 | +1.126% |
+| Fused GDN in two head groups | 7.90608 | 9.39887 | 8.09466 | +2.385% |
+
+Overlap beats the corresponding serial split in 23/24 and 24/24
+adjacent comparisons. It beats native in 7/24 and 6/24. The typical
+control runs faster than either candidate, so normal dispatch keeps the
+fused native schedule. The fixture supplies the gates before timing and
+does not include a model's separate alpha/beta projection.
+
+Both comparisons check the bijection of 1,024 Grid4 tiles, all
+33,554,432 raw words including unwritten locations, 20,971,520 convolved
+values, 786,432 recurrent-state words and 12,582,912 F16 output words.
+Output guards pass. The three native bodies match the selected device
+images byte for byte. Both head-range shaders retain 206 VGPR and
+22,688 LDS bytes. All candidates use wave32 with zero private bytes
+and spills. Both reviews replay, each verifies 17 hashes and both
+external scans pass.
+
+Raw-split plan `f02b8d7d9d9f07d37a64e9eb304256f12af17bbf9e067db69157afe06a0a893d`,
+strong `fbd28fbeefa0e4ef54ecf821f4ac1d2fe35d223e4e9a9c326c04828a9169a0db`,
+release `182fce03d2a1f76d5a549e62fd910374457879e90c872dac1caeb5a68aaa7b0b`.
+Head-range plan `c5d4403d87a668552cd9c6660646d479ade45a618c4aa6fae5d585e783519ee6`,
+strong `43af8da77796cf3e50c1ff0d106a9f1dfd223d8c619705ca35b3e1ac3c2028dd`,
+release `09d8ef3c4f5aa711c7bced6297b423eb3cc12ada3b351b50df0c451a74fd7204`.
+
+### Shared expert alongside routed prefill
+
+The two closed Q4 packed-V traces were rehashed against their strong
+inventory and priced between the two embedding launches. Each has
+48 shared Q8 gate/up pairs, followed by 48 Q8_0/F16 down projections
+at grid `4096 × 10 × 1` with 256-thread blocks. The control measures
+25.387 ms for the pair and 14.028 ms for shared down. The other
+trace measures 25.083 and 13.694 ms. The 192 routed gate/up and down
+GEMM dispatches account for 426.392 and 423.166 ms respectively.
+About 39 ms per PP2048 chunk is the ceiling for hiding the full
+shared-expert kernels in these traces. The achievable overlap depends
+on concurrent resource use and how soon the epilogue reads the shared
+output. The shared pair consumes tiled Q8 input, while the selected
+Q4_K/MXFP4 route consumes F16 token rows. A future overlap test needs
+to order publication of the tiled input before the fork and join at
+the first F32 or fused-HC epilogue that consumes the shared output.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
