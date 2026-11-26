@@ -2566,6 +2566,54 @@ Q4_K/MXFP4 route consumes F16 token rows. A future overlap test needs
 to order publication of the tiled input before the fork and join at
 the first F32 or fused-HC epilogue that consumes the shared output.
 
+The original-Q4 diagnostic now implements that fork for the first
+2048-token C1 prefill. It uses the existing C17 resource owner for a
+nonblocking stream and two events. The main stream publishes the
+tiled Q8 input before the side stream reads it. The side stream writes
+only the private shared-expert handoff and output. The main stream
+requires the selected MXFP4 route while that input is borrowed and
+joins before reading the shared result. Failure drains the borrowed
+lane before scratch retirement. All 35 HIP archive members match the
+preceding provider. Only the host executor member differs.
+
+Both TG1 traces contain 1,431 prefill dispatches with identical
+symbols and launch shapes. The candidate places all 48 shared pairs
+and 48 shared down kernels on the side stream. No side-stream kernels
+reach decode, whose launch signatures also match. The elapsed
+prefill GPU span decreases from 1436.529 to 1394.901 ms. Summing the
+48 shared-to-routed intervals gives 494.655 to 469.713 ms, and in every
+layer the shared branch finishes before the last routed GEMM. The
+candidate shares 211.018 ms of timestamp intervals with routed GEMMs.
+The side-stream down intervals grow from 14.665 to 194.778 ms under
+concurrency. These elapsed intervals include simultaneous work and
+cannot be interpreted as isolated compute cost or recovered wall time.
+
+| Original Q4 at PP2048/TG128 | Serial | Side stream |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1453.785 | 1524.611 |
+| Prefill median (tok/s) | 1532.254 | 1545.672 |
+| AR aggregate (tok/s) | 25.923 | 24.344 |
+| AR median (tok/s) | 25.926 | 25.097 |
+
+All ten output streams match the saved 128-token reference. The
+prefill order effects are +13.120% and -3.077%, with two of four
+adjacent comparisons faster. A slow serial sample reaches 1219.837
+tok/s. One candidate sample has 1455.416 PP and 21.757 AR tok/s.
+The totals retain both samples. Neither prefill improvement nor
+decode noninferiority is confirmed. The assisted timing observation
+records lower whole-request busy-clock medians on the two slow
+candidate decode samples. Samples lack unprofiled phase timestamps,
+so they do not isolate a cause. The overlap remains a diagnostic.
+
+Three focused routing and launch-contract CTests pass with ASan/UBSan
+and leak detection disabled. The first source preparation stops
+before compilation on an ambiguous method anchor, then succeeds
+after scoping the edit to `Executor::Forward`. Review and replay
+match, 89 hashes verify and both external release scans pass.
+Plan `7ad6541c254243a70dc7fda8c90d4ca0d55e04a51414be34e431871ee4529057`,
+strong `90e6efdeab813aee00dacfc87292800b677f35593d39150751fafd268852aedb`,
+release `ed7e7b565f3d6c04c17918365a209702dcdaef0dcf16176e9d276c02da243079`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
