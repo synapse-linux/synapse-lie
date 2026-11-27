@@ -7318,6 +7318,61 @@ Plan `74c00d56b51b4fa06edce24c3a5fb85d8a97d9d058bc926e736f5de2f414bf13`,
 strong `cee4ed8393b79880b8fc088a47bc876345c07e995db42f749c398c1c3823001b`,
 release `51fa2c24382570808b0661f272c37bd544730e26c4947580b749593aa94749e0`.
 
+#### Separate Panel16 mirror residency from projection
+
+The follow-up keeps the original Q8 tensors, audited GPU packer and
+Panel16 kernels in one binary. The host selects one of three cases:
+native Q8, prepared F16 mirrors while using the native Q8 projection,
+or the same prepared mirrors used during the initial PP2048 projection.
+Only two host archive members change and both clients pass masked
+build-info. The model reports the actual layer count and mirror bytes
+in each case. The first local build attempts found a missing recipe
+and then resolved it against the checked provider compile commands.
+
+The original Q4 PP2048/TG128 C1 AR comparison uses identical physical
+IDs and disabled reuse. Three excluded warmups precede three rotated
+blocks; each case occupies each block position once. All twelve
+128-ID output streams match the same original reference.
+
+| Original Q4, three timed requests per case | Native Q8 | Mirror prepared, native Q8 | Mirror used |
+| --- | ---: | ---: | ---: |
+| PP (tok/s) | 1539.403 | 1356.215 | 1427.955 |
+| TG AR (tok/s) | 25.98361 | 24.29474 | 25.91809 |
+| Additional GTT bytes, max per request | 0 | 1,132,462,080 | 1,132,462,080 |
+| Busy GFX clock, median (MHz) | 2652 | 2632 | 2659 |
+| Global kswapd pages scanned, median delta | 0 | 20,126 | 20,502 |
+
+The extra GTT allocation matches the mirror bytes on each of the six
+mirror requests. Preparing and retaining the mirror while still using
+the Q8 kernel adds 179.698 ms to mean native prefill time. It loses
+all three blocks. Using the mirror reduces the mean by 75.866 ms
+relative to that resident control, with two favorable blocks, and
+still loses 7.240% PP to the all-native case. The resident case's AR
+aggregate includes one 21.562 tok/s run with 16 process major faults.
+The mirror-used case's AR aggregate is within 0.252% of all-native.
+
+The read-only counters cover the entire post-ready request. They do
+not independently time each phase. Global kswapd scanning rises in
+all six mirror requests, with zero scans in all three native
+requests. Sampled direct reclaim, swap writes, thermal and PROCHOT
+counters stay flat. The busy GFX medians do not explain the PP gap.
+These observations isolate the preparation and residency changes from
+projection use. The global counters do not identify which pages
+were reclaimed or the part of the prefill penalty each event caused.
+Retain native weights and prioritize data delivery changes without a
+second resident copy. This scope does not replace the 1633.963 tok/s
+best balanced original-Q4 aggregate.
+
+All native commands and the independent review exit zero. The local
+replay exactly matches the frozen review. All 97 inventory hashes
+verify, including the staged binary checked against the local copy.
+Both external owned-process and KFD retirement scans pass.
+[Three-arm review](../evidence/halo-qwen-q4-panel16-residency-core2k-20261127-r1/local-review.json).
+[Telemetry and timing reconciliation](../evidence/halo-qwen-q4-panel16-residency-core2k-20261127-r1/attribution.json).
+Plan `41b1c6f646033465e436bc304efe8125d316b85341bd26f4d3d6bd77d2e61d27`,
+strong `48acdb581c676479b5320fe504e68f2be5bbddf5c9da7bc94f4ff4baa65ad512`,
+release `35490e989424b2d6e46d23dbe6b069551951fdb208f0377791a26d1b1133f6ea`.
+
 ### Combined Q4 gate stores, expert reads and final-layer slicing
 
 Four switches in one private relink enable the previously measured
