@@ -8968,6 +8968,161 @@ Plan `53e59da59190145edc65080b74491b725d76cec2f3da88fce502e71472d341ef`,
 strong `be80659daa7291fdf6b0e71f9c7b01a4f18a7101ff357e0fc777132599d6881f`,
 release `b4975200b983079b237b401780349b6faea967dba50b1720a6ac59acb47df3cd`.
 
+### Shared Q8 SwiGLU on the composed Q4 provider
+
+The selected MXFP4 padding and packed FFN paths remain active in
+both arms. Only the shared Q8 gate/up epilogue changes in one
+executable. Eight timed pairs after two excluded warmups use original
+Antirez Q4, C1 PP2048/TG128 AR, context 4096 and disabled prefix reuse.
+
+| Original Q4 | Selected control | Register SwiGLU |
+| --- | ---: | ---: |
+| Unprofiled PP (tok/s) | 1661.576 | 1662.483 |
+| Unprofiled AR (tok/s) | 25.98505 | 25.98479 |
+| Shared Q8 pair, separate 48-call trace (ms) | 25.429344 | 23.878719 |
+
+The trace saves 1.551 ms with the same other dispatches. End-to-end
+prefill changes by +0.055%, with four of eight pairs faster and a
++0.062% paired median. The aggregates by order disagree (+1.511%
+control first and -1.371% candidate first). The single 1707.958 tok/s
+candidate sample sits beside a 1614.848 tok/s control, while the
+repeated aggregate remains below 1700. Full first and restored
+continuation logits and all 128 output IDs match. Keep the selected
+provider and retain this as an isolated stage result.
+
+All commands and the frozen review exit zero, local replay matches,
+149 hashes verify and both external retirement and KFD scans pass.
+[Original-model review](../evidence/halo-qwen-q4-current-shared-q8-epilogue-core2k-20261127-r1/local-review.json) ·
+[Both execution orders](../evidence/halo-qwen-q4-current-shared-q8-epilogue-core2k-20261127-r1/paired-orders.json).
+Plan `2d2c98d3e5b689039423b18985d78098f8eb88dbea7c5839bd3d8ee82594455e`,
+strong `1e407e8d34a609c536dca2351e4b0eae54a1fb61840cc7ea29af0a9e40a6854f`,
+release `3c36d5d2922c5d6d7e3fc27e7b72c09edde5a496367c616c5a4d68c5591bdbb2`.
+
+### Bounded F16 activation reads in mixed Q4_K gate/up
+
+The selected mixed gate/up takes about 230 ms in the original
+PP2048 attribution. A synthetic layer-20 route reuses 147 wide
+and 214 narrow descriptors with the selected native down consumer.
+Compare unconditional row-zero padding reads and a gfx1151 raw
+16-byte buffer read bounded to the 2048-by-2560 matrix. The raw
+reader points padded inputs at the end of the buffer so they read
+zero without the per-stage execution mask. The third comparison
+submits the already existing BN128 and BN64 kernels separately,
+using the same untagged descriptors and output slots. This isolates
+the effect of width-specific workgroup resources and launch order.
+
+The host enumerates all 655,360 valid vector offsets. The GPU checks
+six packets around the hardware descriptor boundary against a
+nonzero, physically allocated guard row. Each variant matches all
+13,107,200 F16 gate/up and 52,428,800 F32 down words and both output
+guards. The bounded reader retains 178 VGPRs and 16,896 LDS bytes
+with zero spills. It retains 192 static WMMA sites and reduces
+static save-exec instructions from 44 to 2. The separate BN64 kernel
+uses 120 VGPRs and 8,448 LDS bytes with zero spills.
+
+| Synthetic variant, 24 balanced samples | Gate/up (ms) | Gate/up and down (ms) | Faster gate pairs |
+| --- | ---: | ---: | ---: |
+| Current mixed-width control | 4.842224 | 8.304220 | |
+| Padding reads row zero | 4.829504 | 8.338879 | 13/24 |
+| Bounded raw buffer | 4.782585 | 8.230022 | 22/24 |
+| Separate BN128 and BN64 launches | 5.201514 | 8.578593 | 0/24 |
+
+The bounded reader lowers the gate/up median by 1.232% and the
+chain median by 0.894%. Both execution orders have a favorable
+paired median. This supports an original-model comparison. The
+row-zero alias increases the complete chain by 0.417%. The
+width-specific launches regress the chain by 3.304% despite
+their lower narrow-tile resource use.
+
+Both fixture commands and the frozen review exit zero. Replay
+matches all 17 hashes and both external retirement scans pass.
+[Fixture review](../evidence/halo-qwen-q4-gate-activation-buffer-fixture-20261127-r1/local-review.json) ·
+[Paired-order measurements](../evidence/halo-qwen-q4-gate-activation-buffer-fixture-20261127-r1/paired-order.json) ·
+[Code-object audit](../evidence/qwen-q4-gate-activation-buffer-build-r1/result.json).
+Plan `ec1da3ad1b36e73c6195802abcab0e875736d877b02606ee0a2b3e5939e3c9fa`,
+strong `132d39c70956ce90247e6c8591e0da3d32b3ad4ffecf532b8c2d45ae8707196b`,
+release `00c1b38eafee1dbc02dd0634071aedec3789a57a5d8e1d67fc0d7ec42086805d`.
+
+The original-model relink uses the same tested raw buffer body.
+The host gates it on the current first-chunk Q4 geometry, including
+the compact final route, and keeps the same route descriptors.
+Fifty-five archive members and 60 existing device functions match,
+including verification of ten IQ2 PC-relative table references.
+The bench and server pass masked identity. A source anchor and
+the initial direct-byte relocation assertion stopped two local
+build attempts before GPU execution. Both focused host checks pass
+with LeakSanitizer disabled after its ptrace failure.
+
+| Original Q4 C1 PP2048/TG128 AR | Current control | Bounded buffer |
+| --- | ---: | ---: |
+| Unprofiled PP, four timed pairs (tok/s) | 1674.729 | 1655.768 |
+| Unprofiled AR (tok/s) | 26.01834 | 25.98759 |
+| Routed gate/up in separate TG1 traces (ms) | 231.933721 | 231.815365 |
+
+Both traces replace exactly 48 gate/up calls with equal geometry
+and reproduce all other dispatches. Full first and restored
+continuation logits and all 128 output IDs match. The GPU gate
+interval changes by 0.118 ms. Sustained PP drops 1.132%, with
+two of four favorable pairs. The 1614.565 tok/s candidate is
+retained. The aggregate difference after omitting that matched
+pair is +0.013%, and both all-sample execution-order aggregates
+decrease. The synthetic saving does not transfer. Keep the current
+gate/up route. Its most recent measured control remains 25.271
+tok/s below the 1700 goal.
+
+All workload commands and the frozen review exit zero, local replay
+matches, 101 artifact hashes verify and both external scans pass.
+[Model comparison](../evidence/halo-qwen-q4-gate-buffer-core2k-20261127-r1/local-review.json) ·
+[Matched paired orders](../evidence/halo-qwen-q4-gate-buffer-core2k-20261127-r1/paired-orders.json) ·
+[Relink identity](../evidence/qwen-q4-gate-buffer-model-build-r1/result.json).
+Plan `778e1005a3ab584b5e4a550ac8e859d60c913a75ead08659d6d750a46df2571a`,
+strong `abc83dc7490a56e58aacf0322a7e11067ded086269e8c74dc28dff310cf62cc1`,
+release `b9658453b08cd061722f2e1057f135846aa2d036d839b7abb9d003bb55a75272`.
+
+### More token rows per Q4_K gate/up weight load
+
+Replay of the 48 saved PP2048 routing histograms finds 16,917
+native width-64/128 descriptors. A width of 192 reduces that
+total by 2,183 (12.904%). A width of 256 reduces it by 2,727
+(16.120%). Each alternative rewrites an expert's partition only
+when it reduces descriptor count. Its old-width remainder stays
+aligned at the start. An independent CPU check verifies ordered,
+non-overlapping coverage of every replaced expert's live rows
+and the same number of active 16-token WMMA tiles. The estimated
+savings are counts of repeated weight readers, with no claim
+about transferred DRAM bytes.
+
+The fixed layer-20 fixture retains the original Q4_K decode,
+WMMA order, routed slot layout and selected MXFP4 down. The
+native 361 descriptors become 239 old-width plus 76 width-192
+or 255 old-width plus 53 width-256. Width 192 uses 219 VGPRs
+and 25,344 LDS bytes with zero spills. Width 256 uses 256 VGPRs,
+33,792 LDS bytes and 56 private bytes per thread with 13 spills.
+The current mixed kernel uses 178 VGPRs and 16,896 LDS bytes.
+
+| Synthetic variant, 24 balanced samples | Gate/up (ms) | Gate/up and down (ms) | Faster chain pairs |
+| --- | ---: | ---: | ---: |
+| Current BN64/128 | 4.834460 | 8.355894 | |
+| BN192 for selected experts | 4.990637 | 8.438752 | 3/24 |
+| BN256 for selected experts | 5.080095 | 8.529170 | 0/24 |
+
+All 13,107,200 half-precision gate/up outputs, 52,428,800 F32
+down outputs and both sets of guards match bit for bit.
+The complete intervals increase 0.992% and 2.074%, with the
+same direction in both timing orders. These geometry changes
+stay out of the selected profile. The fixture demonstrates that
+fewer workgroups alone did not deliver a shorter elapsed time;
+it does not isolate register pressure from launch ordering.
+
+Both fixture commands and review exit zero. Local replay matches,
+all 17 hashes verify and both external retirement scans pass.
+[Route coverage](../evidence/qwen-q4-gate-hot-width-build-r1/coverage.json) ·
+[Resource audit](../evidence/qwen-q4-gate-hot-width-build-r1/result.json) ·
+[Fixture review](../evidence/halo-qwen-q4-gate-hot-width-fixture-20261127-r1/local-review.json).
+Plan `d6b3ec371f2fe56ad9ab18c2dac4f4bfacb7e5d6f53532c98810973f05386367`,
+strong `ab904f68a8078e56a22641f160b93a9207c9cffca76404aae6e9a77027f6a21b`,
+release `0e7385f6313dfb024e7e4b67d0ebb81d664f001653f44869e7510132294c1583`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
