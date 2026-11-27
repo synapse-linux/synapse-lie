@@ -6274,6 +6274,62 @@ Plan `1b9a6de3109a3ed7e560b1b2f30ad9b971452c9ebdbc751c6eacb0c5a976d141`,
 strong `90f2741ff0a402d5ebb48080edc8de5a72c560f7ada65036d36f218b80afe9d9`,
 release `784d63f613ac269369956750ce99b1a1c73332011256987b4d9ed45d397ad84a`.
 
+### Reusing block-output vectors in the Q4 HC residual producer
+
+The current PP2048 trace spends 38.694 ms in 47 deferred
+residual producers and 52.046 ms in the 47 following HC mixers.
+In the producer, a lane's float4 at slot `c+5` uses the same
+block-output coordinates as slot `c`, but updates stream `s+2`.
+An exhaustive host map checks all 2,560 slots and the order of
+every lane's per-stream squares. The trial keeps the five block
+vectors in registers and reads them again for slots 5–9. This
+halves the logical block-output operand demand for the producer.
+It does not measure physical DRAM reads or cache hits.
+
+Two earlier fixtures failed the exact RMS scale check before
+timing. The second retains the native runtime F32 division, and
+still observes the mismatch in the shape-specialized arm at
+96 rows, scale index 27. The passing third fixture retains the
+runtime hidden width and injection-part count. It compares the
+native loop, the same loop expanded at compile time, and the
+expanded loop with reused loads. The reused body issues 73
+static 128-bit global loads versus 78 in both other bodies.
+VGPR counts are 73, 73 and 76. Each uses 20,992 LDS bytes and
+zero spills. An earlier local dynamic-index build reserved an
+additional 16 KiB of LDS. The qualifying loop has compile-time
+slot indices.
+
+| Synthetic PP2048, 24 samples per arm | Producer (ms) | Producer + native mixer (ms) |
+| --- | ---: | ---: |
+| Native | 0.779360 | 1.788095 |
+| Explicit slot traversal | 0.778340 | 1.791874 |
+| Reuse five block vectors | 0.770821 | 1.785074 |
+
+Reuse improves all 24 producer pairs against both controls.
+The complete chain decreases 0.169% against native and improves
+13 of 24 pairs. Applying the measured 0.003 ms synthetic chain
+difference to 47 layers would save about 0.14 ms per chunk. The
+panel mixer and producer controls match the current provider's
+device code. The fixture matches residual weights, F32 RMS scales,
+F16 normalization, next injection, mixed F32/F16/Q8, and guards at
+96, 129, 2048 and 2049 rows with both separate and aliased injection.
+It also checks that the deferred residual and normal buffers remain
+untouched. The experiment stays outside the model dispatcher.
+
+The first two runs retain 13 verified artifacts each and valid
+releases. The third completes its independent review and replay,
+with 17 hashes verified. External retirement and KFD scans pass
+for all three. [R3 fixture result](../evidence/halo-qwen-q4-hc-producer-block-reuse-fixture-20261127-r3/local-review.json).
+R1 plan `da042fd04cea2fd37a42890032606ebcf6e267ccbd31096e79333ffc84781fd9`,
+strong `538b7f58a4a52a6aef70aecab1022b25fc1e126c50dba9d764e016be0e123d9f`,
+release `8a77a12fa939e427bd6b1467d34b29aab168f9b2c10f7d93548901b9f00e87b4`.
+R2 plan `9a3059462b99b54b96f845052a0128dd27d50827c3a86a44af7446f08c6a3e27`,
+strong `a5e1261461b53490947b4de0f19158160e1604c9fdd3e5ddd6b8a9730971642b`,
+release `7ef56786452b9c796098e1f0215edc4f0ca7fda8af0950bdbae9244eff9d0626`.
+R3 plan `db85543e1328153375959ab5851629d4ba0e5b47220d5c45ea1325a6e4255b86`,
+strong `b24f8cf0c2efda5041d5d6aaa95efd25e0dad165f8a0dc84f3b45e120d21f86a`,
+release `0a47b2f8910d8b88afc7e8908c36dd0b8441261129a5ace6e9598511b74bb185`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
