@@ -71,8 +71,13 @@
     const int c_row = t_local + t;
     const std::int32_t src =
         c_row < bucket_rows ? rows_in[bucket_begin + c_row] : -1;
-    a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
-                        : nullptr;
+    if constexpr (kMxPaddingRow) {
+      // Padded columns are independent and the output map discards them.
+      a_src[i] = x + (static_cast<std::size_t>(src >= 0 ? src : 0) * k) + (sub * 8);
+    } else {
+      a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
+                          : nullptr;
+    }
     a_slot[i] = (sub * kActStride) + t;
   }
 
@@ -108,7 +113,7 @@
     }
 #pragma unroll
     for (int i = 0; i < kActFetch; ++i) {
-      if (a_src[i] != nullptr)
+      if (kMxPaddingRow || a_src[i] != nullptr)
         a_data[i] = *reinterpret_cast<const uint4*>(a_src[i] + (kb0 * 32));
     }
   };

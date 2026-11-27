@@ -13,6 +13,9 @@ bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_
 /* Exact MXFP4 BN128 variant. The host owns ordinary prefill eligibility. */
 bool lie_hip_qwen_q4_down_retire16(const lie_qwen_routed_request *,
     const lie_qwen_routed_bindings *, void *stream);
+/* Initial Q4 PP2048 wide down with the same slot map for input and output. */
+bool lie_hip_qwen_q4_down_padding_row(const lie_qwen_routed_request *,
+    const lie_qwen_routed_bindings *, void *stream);
 bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
 /* Build the final PP2048 Q4 route from ten device IDs. The caller lends

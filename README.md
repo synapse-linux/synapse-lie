@@ -4042,6 +4042,11 @@ BN128 MXFP4 output transpose, register SwiGLU in the shared Q8 pair
 and packed-only FFN mixing when both operands are already prepared.
 The original epilogues remain the default.
 [Q4 epilogue comparison](docs/PROGRESS.md#compose-the-exact-q4-output-epilogues).
+On the same initial Q4 prefill geometry, the selected BN64 and BN128
+MXFP4 projections read padded activation columns from the first allocated
+row. Padded results are discarded by the original slot map. Set
+`LIE_DIAG_QWEN_MXFP4_PAD_ALIAS=0` to restore the nullable reads.
+[Matched prefill and decode results](docs/PROGRESS.md#native-pp2048-with-the-two-padding-read-kernels).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

@@ -8723,6 +8723,136 @@ Plan `790c20c0828253479f3b7f98f46add312493b6361005aa70c7d2b58b9c599cb5`,
 strong `3081d400bf6d06bf49a1dfb5a970d2e68545ca5cfdbe04c9ec57a04fea14b5b5`,
 release `a426cc352f53394256d0b4e05f22289c4d6f4f877f978194469045bd5e972fb7`.
 
+### Eliminate nullable activation reads from MXFP4 down
+
+The native loop keeps one K32 weight operand live and tests each
+activation pointer before its K64 fetch. The first alternatives kept
+the K32 order and changed the live-prefix control flow. A nested
+forward prefix and a descending fallthrough switch both hit 256 VGPR
+and spill at BN128. Removing the first tile check reduces the static
+conditional branch count by four and raises VGPR use by 57 at both
+widths. A scalar mask keeps the native VGPR and branch counts. Forcing
+per-tile scalar tests replaces VCC branches with SCC branches at the
+same total count and inserts lane reads. The first scalar build
+failed on a VGPR-to-SGPR copy constraint. These variants were screened
+with masked local compilation and the ISA gate.
+
+The measured alternative maps invalid activation indices to row zero
+at address setup and issues all aligned K-stage reads unconditionally.
+Valid rows keep their addresses. Padded WMMA columns cannot contribute
+to the valid columns. The original output map still excludes all
+out-of-bucket rows and negative destinations. The native fixture
+instructions match the selected provider. Static conditional branches
+fall from 46 to 38 and from 96 to 74 at BN64 and BN128, respectively.
+VGPR use moves from 122 to 128 and from 170 to 180. LDS remains at
+17,408 bytes with no spill, and the WMMA and barrier counts match.
+
+| Synthetic MXFP4 down, 24 pairs per width | Native (ms) | Candidate (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| BN64 | 1.014875 | 0.991354 | -2.318% | 24/24 |
+| BN128 | 1.529740 | 1.491920 | -2.472% | 24/24 |
+
+All 37,724,160 F32 output words, 1,536 guards and 5,264 FP64
+witnesses pass. Both timing orders favor the candidate at each width.
+Review and local replay agree, 17 artifact hashes verify and both
+external process and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-pad-alias-fixture-20261127-r1/local-review.json) ·
+[Device audit](../evidence/qwen-q4-mxfp4-pad-alias-build-r1/result.json).
+Plan `64343ec70db2e38ee98f45d0b341f0710db84fe841d31ab03f965503233a895d`,
+strong `d638324a8d9695c61443195731115c49297401dee71cfd46cd4861ae4a988161`,
+release `4f4a16e4c48aea76cb4c94400656526b805237a6e746b4f5290c79f3636fc3e5`.
+
+#### Native PP2048 with the two padding-read kernels
+
+The local relink wraps the C17-validated wide MXFP4 launch and
+preserves the tracked provider archive. Both clients pass masked
+identity. The bridge and fixture device code and resource notes
+match at BN64 and BN128. The focused routed-launch CTest passes
+under ASan and UBSan with leak detection disabled.
+
+The first original-model scope uses the same binary in both arms,
+2,048 physical IDs, C1 PP2048/TG128 AR, capacity 4,096 and prefix
+reuse off. Two excluded warmups precede four balanced timing pairs.
+Separate TG1 captures replace all 48 BN64 and 47 BN128 launches and
+match every other prefill and decode dispatch signature. First and
+restored continuation logits and all 128 generated IDs match.
+
+| Original Q4 R1 | Native | Padding alias | Change |
+| --- | ---: | ---: | ---: |
+| PP2048 (tok/s) | 1664.054 | 1665.916 | +0.112% |
+| AR TG128 (tok/s) | 25.99260 | 26.01443 | +0.084% |
+| BN64 trace sum (ms) | 58.35591 | 57.28021 | -1.843% |
+| BN128 trace sum (ms) | 107.06398 | 101.69228 | -5.391 ms |
+
+Two of four measured prefill pairs improve. The TG1 difference
+across the two MXFP4 families is 6.447 ms. The whole-request
+unprofiled improvement is about 1.38 ms per chunk. Review, local
+replay, all 101 hashes and both external retirement scans pass.
+[Model comparison R1](../evidence/halo-qwen-q4-mxfp4-pad-alias-core2k-20261127-r1/local-review.json) ·
+[Relink audit](../evidence/qwen-q4-mxfp4-pad-alias-model-build-r1/result.json).
+Plan `5c9783f7926ba2f7714f1f9351b171735ced9fd716c7899b23bea6b68b7d08f1`,
+strong `ac02551feed4b9756d467f3b7a11de4b499db7b149dfa4f3dc70752123982a1e`,
+release `c3cc72757f659666393ad3a9c466d36d5179ef3cbe7f56039959bcb001a689b9`.
+
+The reverse-order repeat uses the same binary, model, physical IDs and
+flags. All four prefill pairs improve in R2 and both windows pass the
+same state, output and dispatch checks.
+
+| Original Q4 | Native PP (tok/s) | Padding alias PP (tok/s) | PP change | Favorable pairs |
+| --- | ---: | ---: | ---: | ---: |
+| R2 reversed | 1657.288 | 1667.036 | +0.588% | 4/4 |
+| R1 and R2 aggregate | 1660.664 | 1666.476 | +0.350% | 6/8 |
+
+The aggregate gains are +0.465% with native first and +0.235% with
+the candidate first. Ordinary decode measures 26.00671 and 26.01032
+tok/s across both windows. The targeted kernels in the R2 TG1 trace
+save 1.500 ms. The trace changes measure the two kernel families only.
+R2 verifies 101 artifact hashes, the original independent review and
+both external scans.
+[Model comparison R2](../evidence/halo-qwen-q4-mxfp4-pad-alias-core2k-20261127-r2/local-review.json) ·
+[Combined report](../evidence/halo-qwen-q4-mxfp4-pad-alias-core2k-20261127-r2/combined-review.json).
+R2 plan `cf3677903bb5eeb35d4dee38b890fa60004dee9bfa970194d8e5444ab232f8bf`,
+strong `ad93ccb3ef82424ce60a230275ccb17867efddb223e5a888b863fdc842b7ed46`,
+release `d63f053afbe7166f5d0aedd072e8a17347002c58d7069b047e588d45884c8ad0`.
+
+#### Selected Q4 provider
+
+The generated executor uses the C17-validated padding-row entry for
+the initial ordinary Q4 wide prefill at 2,048 tokens and capacity
+4,096. It shares the shape and phase guard with the Q4 epilogues.
+The binding uses the same input and output slot map for the two
+MXFP4 widths. The existing 16-token output transpose, BM256 and
+LDS-fence diagnostics take precedence when selected. Set
+`LIE_DIAG_QWEN_MXFP4_PAD_ALIAS=0` to select the native nullable reads.
+
+The local link replaces the routed HIP and executor archive members.
+All 55 other members match. The new device bodies match the fixture
+and the rollback matches the native binaries. Of the 58 prior routed
+device functions, 48 match byte for byte and ten match after resolving
+the two unchanged IQ2 table references. Both clients pass masked
+identity. The routed launch and normalized-view source-contract CTests
+pass. The first audit matched both BN128 epilogue widths by prefix and
+stopped before link. The corrected audit selects the exact width.
+
+| Integrated Q4, PP2048/TG128 | Rollback | Default | Change |
+| --- | ---: | ---: | ---: |
+| Aggregate prefill (tok/s) | 1662.116 | 1667.780 | +0.341% |
+| Aggregate AR (tok/s) | 25.98280 | 25.98532 | +0.010% |
+| BN64 and BN128 traced sum (ms) | 162.35274 | 159.19856 | -3.154 ms |
+
+All four unprofiled prefill pairs improve. First and restored logits
+and all 128 output IDs match the rollback. The separate traces isolate
+48 BN64 and 47 BN128 substitutions and verify the other launch shapes.
+The independent review, replay, 101 artifact hashes and both external
+retirement and KFD scans pass. Keep the new default. At 1667.780 tok/s,
+the selected provider still needs 23.27 ms less per chunk to reach
+1,700 tok/s.
+[Integrated corpus walk](../evidence/halo-qwen-q4-mxfp4-pad-row-tracked-core2k-20261127-r1/local-review.json) ·
+[Provider audit](../evidence/qwen-q4-mxfp4-pad-row-provider-build-r1/result.json).
+Plan `6e94ba08866e0f2c770c6ddae7cc1c2d86bdd8323710d3e8139bae016d6ff68d`,
+strong `92ea4893569e1026acde3a2a00b47c7c2d2368bf6008428440623347516014ac`,
+release `b719e3a098dcdc7bed4bf3dbf052c78beb717973796d7ec2f4f923a8e9500580`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two

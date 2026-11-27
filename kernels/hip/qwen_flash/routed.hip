@@ -23,8 +23,10 @@ void launch_half(const lie_qwen_routed_request &r, const lie_qwen_routed_binding
 }
 template <int BN>
 bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b,
-             const lie_qwen_routed_plan &p, hipStream_t stream, bool retire16 = false) {
+             const lie_qwen_routed_plan &p, hipStream_t stream, bool retire16 = false,
+             bool padding_row = false) {
     (void)retire16;
+    (void)padding_row;
     const dim3 grid(p.grid.x, p.grid.y, p.grid.z), threads(p.grid.threads);
     const auto *x = static_cast<const __half *>(b.input);
     auto *out = static_cast<float *>(b.output);
@@ -162,9 +164,15 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
                     grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
                     b.rows_in, b.rows_out, out, r.m, r.k);
             } else if (persistent_zero) {
-                hipLaunchKernelGGL((RoutedDownWmmaZeroKernel<WeightType::kMXFP4, BN, true>),
-                    grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
-                    b.rows_in, b.rows_out, out, r.m, r.k);
+                if (padding_row) {
+                    hipLaunchKernelGGL((RoutedDownPadAliasKernel<WeightType::kMXFP4, BN, true>),
+                        grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
+                        b.rows_in, b.rows_out, out, r.m, r.k);
+                } else {
+                    hipLaunchKernelGGL((RoutedDownWmmaZeroKernel<WeightType::kMXFP4, BN, true>),
+                        grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
+                        b.rows_in, b.rows_out, out, r.m, r.k);
+                }
             } else {
                 hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kMXFP4, BN, true>),
                     grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds,
@@ -259,6 +267,18 @@ extern "C" bool lie_hip_qwen_q4_down_retire16(const lie_qwen_routed_request *r,
         !lie_qwen_routed_bindings_valid(r, b))
         return false;
     const bool ok = enqueue<128>(*r, *b, p, static_cast<hipStream_t>(opaque), true);
+    return ok && (!p.last_error_query || hipGetLastError() == hipSuccess);
+}
+extern "C" bool lie_hip_qwen_q4_down_padding_row(const lie_qwen_routed_request *r,
+    const lie_qwen_routed_bindings *b, void *opaque) {
+    lie_qwen_routed_plan p;
+    if (!r || r->operation != LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN ||
+        !lie_qwen_routed_plan_make(r, &p) || !lie_qwen_routed_bindings_valid(r, b) ||
+        b->rows_in != b->rows_out)
+        return false;
+    const auto stream = static_cast<hipStream_t>(opaque);
+    const bool ok = p.tile_rows == 64 ? enqueue<64>(*r, *b, p, stream, false, true)
+                                    : enqueue<128>(*r, *b, p, stream, false, true);
     return ok && (!p.last_error_query || hipGetLastError() == hipSuccess);
 }
 extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *request,

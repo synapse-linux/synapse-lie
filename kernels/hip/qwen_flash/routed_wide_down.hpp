@@ -70,6 +70,7 @@ __launch_bounds__(256) __global__
                                  __restrict__ out, std::size_t requested_m,
                              std::size_t requested_k) {
   constexpr bool kLdsOnlyStageBarrier = false, kMxPersistentZero = false;
+  constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   constexpr int kMxfp4EpilogueTokens = 32;
 #include "routed_wide_down_body.inc"
@@ -88,8 +89,27 @@ __launch_bounds__(256) __global__
                                  std::size_t requested_m, std::size_t requested_k) {
   static_assert(kType == WeightType::kMXFP4 && kMxRowScale);
   constexpr bool kLdsOnlyStageBarrier = false, kMxPersistentZero = true;
+  constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   static_assert(kMxfp4EpilogueTokens == 32 || (BN == 128 && kMxfp4EpilogueTokens == 16));
+#include "routed_wide_down_body.inc"
+}
+
+template<WeightType kType, int BN, bool kMxRowScale, int kMxfp4EpilogueTokens = 32>
+__launch_bounds__(256) __global__
+    void RoutedDownPadAliasKernel(const void* __restrict__ w,
+                                 const __half* __restrict__ x,
+                                 const std::int32_t* __restrict__ tiles,
+                                 const std::int32_t* __restrict__ pad_bounds,
+                                 const std::int32_t* __restrict__ rows_in,
+                                 const std::int32_t* __restrict__ rows_out,
+                                 std::conditional_t<kType == WeightType::kMXFP4, float, __half>*
+                                     __restrict__ out,
+                                 std::size_t requested_m, std::size_t requested_k) {
+  static_assert(kType == WeightType::kMXFP4 && kMxRowScale && kMxfp4EpilogueTokens == 32);
+  constexpr bool kLdsOnlyStageBarrier = false, kMxPersistentZero = true;
+  constexpr bool kMxPaddingRow = true;
+  constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
 #include "routed_wide_down_body.inc"
 }
 
@@ -106,6 +126,7 @@ __launch_bounds__(256) __global__
                              std::size_t requested_k) {
   static_assert(kType == WeightType::kMXFP4 && kMxRowScale);
   constexpr bool kLdsOnlyStageBarrier = true, kMxPersistentZero = false;
+  constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   constexpr int kMxfp4EpilogueTokens = 32;
 #include "routed_wide_down_body.inc"
@@ -120,6 +141,7 @@ __launch_bounds__(512) static __global__ void RoutedDownMxfp4Bn64Bm256(
   constexpr WeightType kType = WeightType::kMXFP4;
   constexpr int BN = 64;
   constexpr bool kMxRowScale = true, kLdsOnlyStageBarrier = false, kMxPersistentZero = false;
+  constexpr bool kMxPaddingRow = false;
   constexpr std::size_t requested_m = 2560, requested_k = 640;
   constexpr int kFeatureTile = 256, kWorkgroupThreads = 512;
   constexpr int kMxfp4EpilogueTokens = 16;
