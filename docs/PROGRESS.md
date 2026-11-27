@@ -6480,6 +6480,95 @@ Plan `e9eeb633f395a84232f65368d488be085db282e8a3dd4b1fe4eba82deab58014`,
 strong `47816d70a715c77cc85f6a5a62caf426cba0ce61f7e4e2892ae16afdee378a06`,
 release `7c8556bae04fb56facae2fbd0c2f2b6ec193c3545f7f8567a1454d8ee1ee4de3`.
 
+### Matched current Qwen Q2 and Q4 on one executable
+
+The same selected LIE ROCm 7.2.4 executable runs both original Antirez
+GGUFs with identical physical IDs and options. The unprofiled comparison
+uses one excluded warmup per model, Q2–Q4–Q4–Q2 order, C1,
+PP2048/TG128 AR, context capacity 4096, and prefix reuse disabled.
+All repeated 128-token sequences agree within each format. Q4 also
+matches the previously qualified output-ID digest.
+
+| Model | Unprofiled prefill (tok/s) | AR decode (tok/s) | Native prefill (ms) |
+| --- | ---: | ---: | ---: |
+| Q2 | 1521.475 | 27.43027 | 1346.062 |
+| Q4 | 1615.282 | 26.00037 | 1267.890 |
+
+Q4 is 6.166% faster in prefill and takes 78.172 ms less per native
+chunk. Each Q4 sample beats each Q2 sample. The current Q2 aggregate
+does not reproduce the historical 1707.512 tok/s replay reference.
+The absolute Q4 goal remains 1700 tok/s.
+
+A separate TG1 trace per model accounts for all 1431 Q2 and 1383 Q4
+prefill launches. The classification uses the order and geometry of
+dense calls after GDN and the shared pair, so shared expert down and
+SSM output are not assigned to generic attention or routed work.
+All original trace hashes and per-shape durations match the frozen
+review. The largest stage differences are:
+
+| PP2048 kernel sum (ms) | Q2 | Q4 | Q4 minus Q2 |
+| --- | ---: | ---: | ---: |
+| Routed projections and preparation | 485.664 | 428.805 | -56.859 |
+| HC mixing and residuals, excluding HC down | 236.375 | 248.600 | +12.226 |
+| SSM input and convolution boundary | 204.344 | 184.494 | -19.850 |
+| SSM output projection | 87.208 | 75.444 | -11.763 |
+| HC down projections | 101.234 | 87.839 | -13.395 |
+| GDN recurrence, prep and epilogue | 113.434 | 104.980 | -8.455 |
+| Attention, indexer and attention input projection | 120.122 | 112.807 | -7.315 |
+| Total across all groups | 1473.386 | 1362.367 | -111.019 |
+
+GPU interval gaps are 9.999 and 12.534 ms. The 41 identical shaped
+signatures with equal counts contribute 905 launches in each trace.
+Their sum is 355.890 ms in Q2 and 330.226 ms in Q4. In a read-only
+SMU observer aligned to the prefill trace timestamps, median GFX clock
+is 1867 MHz in Q2 (five valid busy samples) and 1914 MHz in Q4 (three).
+Median socket power is 69.684 and 73.688 W. The sampled slow-PPT counter
+advances in both while thermal and PROCHOT counters stay flat.
+These short traces show different operating points. They cannot assign
+the absolute throughput gap to a specific host setting or to clock
+alone. The matched comparison makes HC/residual handling the clear
+Q4-specific cost increase, even as the Q4 routed chain is faster.
+
+Both warmups, four throughput requests, two traces and the independent
+review exit zero. The CPU replay matches all 65 artifact hashes, and
+external retirement, KFD and both GGUF identity checks pass.
+[Native review](../evidence/halo-qwen-q2-q4-current-core2k-20261127-r1/local-review.json).
+[Trace and SMU attribution](../evidence/halo-qwen-q2-q4-current-core2k-20261127-r1/attribution.json).
+Plan `001982f569fd419e127a90b4ce6a7b4a4843ca743232cd97b617a3ccf168851f`,
+strong `067dc86b076b15e2a81f508f8fc8f661df99ea79ecca6364384bc4d5d023829b`,
+release `674f060caac77f190bb815244eef6e102efc7040d97adc570f24fe1039e0bef2`.
+
+### Interleaving dimension stripes in Q4 F32 retirement
+
+The current dimension-owner spends 100.499 ms in 46 PP2048
+launches in the selected trace. A synthetic test makes each expert
+weight feed adjacent independent dimension stripes before advancing
+to the next expert. The first variant interleaves all three stripes
+and guards the last 512 dimensions inside the fold. The second
+interleaves the first two full stripes and folds the partial stripe
+separately. Each value sees the same ten F32 FMAs in the same order,
+and the original residual, RMS and injection stages are retained.
+
+| Synthetic PP2048 retirement, 24 samples each | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native dimension owner | 2.198765 | | |
+| Three interleaved stripes | 2.271740 | +3.319% | 0/24 |
+| Two interleaved stripes and separate tail | 2.226185 | +1.247% | 1/24 |
+
+The control matches the selected provider bytes. Both candidates use
+93 VGPR versus 92, retain 512 LDS bytes and two static barriers,
+and have zero scratch or spills. Aliased and separate injection
+buffers at 96, 129, 2048 and 2049 rows match the native residual,
+RMS scales, F16 norm, reconstructed F32 norm and next injection bit
+for bit. Guards pass. Interleaving does not improve the staged F32
+read at this geometry. The native path stays selected.
+
+Review and replay pass, 17 artifact hashes verify and both external
+scans pass. [Fixture review](../evidence/halo-qwen-q4-hc-interleaved-retirement-fixture-20261127-r1/local-review.json).
+Plan `334a7e4f25c023e95805c523a0978fb59f023e298a78dcafa0fee832635c88b9`,
+strong `2edfedd2be3b310fd8bdaaa29f39f4134060bf2f44fa4b3815fb329d1eeb62d0`,
+release `a7484d057043030a25d6eccaf7d78095fb1f3382d43ab5ef74bba712834d5405`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
