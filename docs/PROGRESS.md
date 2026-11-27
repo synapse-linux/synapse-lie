@@ -6377,6 +6377,109 @@ Plan `5cc5d2ee159401275e9f6ccbd0cab5c63cb7efa9ad787b933d65e07e14893d36`,
 strong `1cfb52384a13e5e8355234d3093a26bf67d69c6f1a0ebd710dfdee4cf4afa7ab`,
 release `86789e04797a1085a2303b60e8cfef13502096987aa642aea644e2af1afb5fb7`.
 
+### Fusing packed SSM convolution boundaries into the GDN consumer
+
+The original PP2048 trace spends 5.410 ms in 36 standalone boundary
+kernels and 99.202 ms in the 36 Panel16 recurrences. The packed Grid4
+projection already produces 29 of 32 convolved rows per token tile.
+It retains the raw rows needed by the remaining three. The candidate
+leaves those three positions unwritten in the convolution surface and
+computes them during GDN's Q/K/V loads, using the native rounded F32
+four-tap calculation and the same prior-chunk history. The current
+packed path reaches 34 of the 36 GDN layers.
+
+All five native fixture bodies match the selected provider byte for
+byte. The candidate recurrence uses 215 VGPR versus 206, with 22,688
+LDS bytes and zero private bytes or spills in both. The fixture uses
+nonzero convolution history and recurrent state. It verifies the
+5,242,880 packed F16 inputs, raw F32 outputs and their sentinels,
+19,005,440 interior convolution values, 196,608 gate values,
+786,432 final recurrent-state words and 12,582,912 Panel16 F16
+output words. The two arms match bit for bit and guards are intact.
+All 1,966,080 omitted convolution words remain sentinel-valued in
+the candidate.
+
+| Synthetic PP2048, 24 samples per arm | Standalone boundary | Fused boundary |
+| --- | ---: | ---: |
+| Projection and boundary (ms) | 4.725688 | 4.573445 |
+| Recurrence (ms) | 2.711050 | 2.745690 |
+| Full measured chain (ms) | 8.525545 | 8.419090 |
+
+The chain includes the HC mixer, Grid4, alpha/beta and GDN. The
+candidate saves 0.106455 ms per measured chain (-1.249%) and wins 23 of
+24 adjacent pairs. This would scale to about 3.6 ms across 34 reached
+layers if the same effect held in the full benchmark.
+
+The fixture and independent review exit zero, the replay matches and
+17 hashes verify. Both external scans confirm retirement and empty KFD.
+[Fixture review](../evidence/halo-qwen-ssm-gdn-boundary-fixture-20261127-r1/local-review.json).
+Plan `88d4eb37fb5244d4dd7b0f65519d38ccb72d9e242ecb5a0c1b6f970adfd43b2a`,
+strong `3434603f4035982e105c9d379a44be91967eddf5ee6ab4dd0200fad24e76a821`,
+release `fd1bf32e7c5f18d0f2df24d9f43ab9c13869090ed81f0eaff6625bbc6eb37742`.
+
+A private original-model executable relinks only the SSM projection,
+the recurrence and their caller. The six fixture device bodies match the
+linked HIP objects byte for byte. The fused route is selected only for a
+packed input, fixed PP2048 Panel16 and the existing Q8 output geometry.
+It executes recurrence before publishing the new convolution history, so
+the first three rows still read the previous state. The two non-packed
+layers retain the standalone boundary. Three focused ASan/UBSan CTests
+pass for the pre-existing C17 SSM operand, GDN route and recurrence plans.
+
+After two excluded warmups, four matched native pairs use the same
+Q4 GGUF, binary and 2,048 physical IDs at C1 PP2048/TG128 AR, without
+prefix reuse. All ten output streams match the 128 saved IDs.
+The two independent TG1 traces replace exactly 34 boundary launches
+and 34 standard GDN launches with 34 fused GDN launches. All other
+prefill launch signatures and all decode signatures match.
+
+| Original Q4 R1 | Standalone boundary | Fused boundary |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1607.088 | 1623.254 |
+| Unprofiled AR decode (tok/s) | 26.00223 | 26.01612 |
+| Traced convolution boundary plus GDN (ms) | 104.579 | 101.300 |
+| Traced prefill GPU span (ms) | 1312.912 | 1310.361 |
+
+The aggregate prefill rises 1.006%. Three of four pairs favor fusion.
+One unusually slow control (1570.967 tok/s) contributes most of the
+apparent gain. Excluding that pair as a sensitivity check leaves
++0.281%, close to the separately measured 2.551 ms trace-span reduction.
+All eight requests remain in the primary aggregate.
+
+Independent review and replay pass, with 89 hashes and two empty
+external retirement and KFD scans.
+[R1 model review](../evidence/halo-qwen-q4-gdn-boundary-core2k-20261127-r1/local-review.json).
+Plan `5215134d8b0dde69f865ecd6fe1d1aed87c6fa2440fb443fab18e51527afe486`,
+strong `194691edeecd6e56b10fdc68d230e9f6b026fda94694a3be8fd6788ee1654224`,
+release `b1cf8efd3156c031dccf51e5ffbb4053cca33cf3874ec61f88068ec93f7cee97`.
+
+The second window reuses the exact same binary, options, token IDs
+and comparison order. The final 128 IDs and every unchanged launch
+signature match again.
+
+| Original Q4 R2 | Standalone boundary | Fused boundary |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1625.968 | 1621.559 |
+| Unprofiled AR decode (tok/s) | 26.00810 | 26.00102 |
+| Traced convolution boundary plus GDN (ms) | 105.480 | 102.430 |
+| Traced prefill GPU span (ms) | 1326.916 | 1328.428 |
+
+The 3.05 ms reduction in boundary plus recurrence replicates. Native
+whole-prefill falls 0.271% in R2. Across the eight pairs from both
+windows, the total-time aggregate rises 0.367% and the median paired
+change is +0.133%, with five faster pairs. The model-level result varies
+across windows and the fused kernel stays private. The best replicated
+original Q4 prefill remains 1627.171 tok/s, 53.920 ms per 2,048-token
+chunk from 1700 tok/s. The measured 3 ms layer-group saving should not
+be extrapolated to the rest of the graph.
+
+R2 independent review and replay pass. All 89 artifact hashes and both
+external retirement and KFD scans verify.
+[R2 model review](../evidence/halo-qwen-q4-gdn-boundary-core2k-20261127-r2/local-review.json).
+Plan `e9eeb633f395a84232f65368d488be085db282e8a3dd4b1fe4eba82deab58014`,
+strong `47816d70a715c77cc85f6a5a62caf426cba0ce61f7e4e2892ae16afdee378a06`,
+release `7c8556bae04fb56facae2fbd0c2f2b6ec193c3545f7f8567a1454d8ee1ee4de3`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
