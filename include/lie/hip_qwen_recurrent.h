@@ -36,6 +36,9 @@ bool lie_hip_qwen_gdn_prefill_fused(const lie_qwen_gdn_bindings *, uint32_t rows
     uint32_t k_heads, uint32_t v_heads, uint32_t dim, uint32_t kernel,
     bool row_split, bool convolved, void *stream);
 #endif
+/* Exact PP2048 convolved input, no snapshots. F16 output is Panel16. */
+bool lie_hip_qwen_gdn_prefill_panel16(const lie_qwen_gdn_bindings *,
+    bool row_split, void *stream);
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);

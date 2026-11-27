@@ -22,6 +22,7 @@
 /// which lanes 0 and 1 of the v waves keep. The finished rows of a window
 /// wait in LDS for the epilogue, which waves 0-3 run after even windows and
 /// 4-7 after odd ones (wave w takes token w % 4).
+#ifndef LIE_GDN_PREFILL_PANEL16
 constexpr int kGdnPrefillWaves = 8;
 constexpr int kGdnPrefillWindow = 4;
 
@@ -30,13 +31,26 @@ static __device__ __forceinline__ float GdnPrefillRounded(float value) {
   return value;
 }
 
+#endif
 __launch_bounds__(kGdnPrefillWaves * 32) __global__
+#ifdef LIE_GDN_PREFILL_PANEL16
+    void GdnPrefillFull2048Panel16Kernel(const float* conv_out, const float* alpha_beta,
+#else
     void GdnPrefillFusedHalfKernel(const float* conv_out, const float* alpha_beta,
+#endif
                                    const float* a, const float* dt, const float* z,
                                    std::uint32_t z_stride, const float* norm_w,
+#ifdef LIE_GDN_PREFILL_PANEL16
+                                   float* state, __half* out_half, std::uint32_t,
+#else
                                    float* state, __half* out_half, std::uint32_t n_tokens,
+#endif
                                    std::uint32_t k_heads, std::uint32_t v_heads,
                                    float eps) {
+#ifdef LIE_GDN_PREFILL_PANEL16
+  constexpr unsigned PanelTokens = 16;
+  constexpr std::uint32_t n_tokens = 2048;
+#endif
   constexpr int kRows = 2;
   constexpr int kWaves = kGdnPrefillWaves;
   constexpr int d = kGdnDim;

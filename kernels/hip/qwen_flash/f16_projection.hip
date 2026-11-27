@@ -766,6 +766,20 @@ extern "C" int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *io,
 #include "lie/qwen_ssm_grid.h"
 #include "ssm_packed.hpp"
 
+extern "C" bool lie_hip_qwen_ssm_project_panel16(const void* weights,
+    const void* panel, float* out, void* stream) {
+  lie_qwen_f16_projection_plan plan{};
+  if (!weights || !panel || !out ||
+      ((reinterpret_cast<std::uintptr_t>(panel) | reinterpret_cast<std::uintptr_t>(out)) & 15u) != 0 ||
+      !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_DENSE_Q8, 2048, 2560, 6144, &plan))
+    return false;
+  using namespace lie::qwen_hip::f16_projection;
+  hipLaunchKernelGGL((DenseF16GdnPanel16InputKernel<256, 128, 2, 8, 1>), dim3(plan.grid_x, plan.grid_y),
+      dim3(plan.threads), 0, static_cast<hipStream_t>(stream), weights,
+      static_cast<const __half*>(panel), out, 2048, 2560, 6144);
+  return hipGetLastError() == hipSuccess;
+}
+
 extern "C" bool lie_hip_qwen_hc_pack_ssm_input(const void* up, const void* low,
     const lie_qwen_hc_norm_state* norm, float* mixed, void* packed, void* stream) {
   lie_qwen_f16_projection_plan p{};

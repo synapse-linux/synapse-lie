@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Exact initial Q4 PP2048 packed GDN to SSM output handoff",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_input_decode = false, bool packed_ssm = false) const;",
+      "new": "bool ordinary_input_decode = false, bool packed_ssm = false,\n                       bool panel_gdn = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_f16_projection.h\"",
+      "new": "#include \"lie/hip_qwen_f16_projection.h\"\n#include \"lie/hip_qwen_recurrent.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool project_output, bool ordinary_input_decode, bool packed_ssm) const {",
+      "new": "bool project_output, bool ordinary_input_decode, bool packed_ssm,\n                               [[maybe_unused]] bool panel_gdn) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  auto* out_half =\n      half_output ? reinterpret_cast<__half*>(s_.gdn_out) : nullptr;\n",
+      "new": "  auto* out_half =\n      half_output ? reinterpret_cast<__half*>(s_.gdn_out) : nullptr;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n  if (panel_gdn && convolved && gdn_route.output == LIE_QWEN_GDN_OUTPUT_HALF &&\n      c.ssm_num_k_heads == 16 && c.ssm_num_v_heads == 48 &&\n      c.ssm_head_dim == 128 && c.ssm_conv_kernel == 4 &&\n      l.ssm_out.type == GgmlType::kQ8_0 &&\n      l.ssm_out.rows == 2560 && l.ssm_out.cols == 6144) {\n    const lie_qwen_gdn_bindings binding{qkv, z, s_.alpha_beta, l.ssm_conv1d.f32(),\n        l.ssm_a.f32(), l.ssm_dt.f32(), l.ssm_norm.f32(), s.conv_state, s_.conv_scratch,\n        s_.qn, s_.kn, s_.gdn_raw, s.state, s_.gdn_out, nullptr, out_half, {}, {},\n        qkv_stride, z_stride, c.rms_eps};\n    if (!lie_hip_qwen_gdn_prefill_panel16(&binding, gdn_route.row_split, stream_) ||\n        !lie_hip_qwen_ssm_project_panel16(l.ssm_out.data, out_half, out, stream_)) {\n      AssignError(error_msg, \"packed GDN and SSM output failed\");\n      return false;\n    }\n    return true;\n  }\n#endif\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    bool packed_ssm = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    static const bool enable_packed_ssm",
+      "new": "    bool packed_ssm = false;\n    bool panel_gdn = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    static const bool enable_panel_gdn = lie_kernel_variant_enabled(\n        lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_GDN_PREFILL_FUSED\")) &&\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_GDN_WINDOW8\")),\n        std::getenv(\"LIE_DIAG_QWEN_GDN_SSM_PANEL16\"));\n    panel_gdn = enable_panel_gdn && l.linear && n == 2048 && prefill_phase &&\n        start_pos == 0 && !session.mtp_enabled_ && !speculative &&\n        session.VisionLayout().PrefixLength() == 0 && !session.LieSteeringActive() &&\n        MtpTracePosition() == UINT32_MAX &&\n        l.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        l.ffn_down_exps.type == GgmlType::kMXFP4;\n    static const bool enable_packed_ssm"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           packed_ssm)) {",
+      "new": "                           packed_ssm, panel_gdn)) {"
+    }
+  ]
+}

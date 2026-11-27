@@ -336,6 +336,10 @@
         ? x + static_cast<std::size_t>(tile.token) * (k / (BK * 32)) * stage_half
             + (t - t_block) * (BK * 32) + (idx % BK) * 32
         : nullptr;
+#elif defined(LIE_QWEN_GDN_PANEL16_INPUT)
+    b_ptr[p] = kFullTokenTile || (idx < kBUnits && t < static_cast<int>(batch))
+        ? x + (static_cast<std::size_t>(t) / 16u) * (16u * k) + (t % 16u) * 32
+        : nullptr;
 #else
     b_ptr[p] = kFullTokenTile || (idx < kBUnits && t < static_cast<int>(batch))
                    ? x + (static_cast<std::size_t>(t) * k)
@@ -521,6 +525,8 @@
             static_cast<std::size_t>(token / 128) * (k / 64) + kb / 2;
         const auto* src = reinterpret_cast<const uint4*>(x +
             lie_ssm_packed_panel_offset(panel, token % 128, (kb % 2) * 32));
+#elif defined(LIE_QWEN_GDN_PANEL16_INPUT)
+        const auto* src = reinterpret_cast<const uint4*>(b_ptr[p] + (kb * 16u * 32));
 #else
         const auto* src = reinterpret_cast<const uint4*>(b_ptr[p] + (kb * 32));
 #endif

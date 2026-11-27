@@ -67,6 +67,9 @@ bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
 bool lie_hip_qwen_hc_pack_ssm_input(const void *up, const void *low,
     const lie_qwen_hc_norm_state *, float *mixed, void *packed, void *stream);
 bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding *, void *stream);
+/* Q8_0 M2560/K6144 projection over the matching PP2048 GDN loan. */
+bool lie_hip_qwen_ssm_project_panel16(const void *weights, const void *panel,
+    float *out, void *stream);
 /* Unpromoted same-arithmetic prefill output tile; original entry uses false. */
 bool lie_hip_qwen_f16_ssm_variant(bool tile128,const void *weights,
     const void *half_input,const float *conv_weights,const float *history,

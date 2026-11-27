@@ -5486,6 +5486,72 @@ Plan `38f882d61413e588c63e2f7b52951aa579b44913dc2aaec01f6476087353f704`,
 strong `ef21e813423bc59aa3e86a1ef7cf5eeed1753ebcffaaee55afcd3b820e73bfe6`,
 release `40c680a85455cd8cddb69e75cb930aaef6d315a2c12e74a6ed38c7613cdf45e4`.
 
+### Fixed GDN Panel16 handoff in the shared provider
+
+The provider now builds the fixed 2048-row GDN producer and its
+Q8_0/F16 M2560/K6144 SSM projection from the common numerical bodies.
+The F16 loan uses 16-token by 32-column panels. Both operations
+consume the existing stream and output allocation. The original
+F32 accumulation, recurrent state and history commit are retained.
+The selector requires the initial PP2048 shape,
+original Q4_K/MXFP4 experts, 16 key heads, 48 value heads, head
+width 128, convolved input and ordinary text AR prefill.
+
+The local build replaces only four provider archive members and
+retains the other 53. The GDN control, fixed writer, panel projection
+and previously qualified packed SSM input bodies match their retained
+reference instructions byte for byte. No audited body spills.
+Both client binaries pass GPU-masked build-info. The recurrent and
+F16 projection contract tests pass with ASan and UBSan. The local
+attempts preserve a compile failure from instantiating the shared
+projection body outside a template and a link failure from retaining
+the batched caller compiled against the older executor signature.
+
+Bench SHA-256
+`f1bf1d9863dfaec043359c6f4d2c6f27560ee73095f8e50fa3ea9eb0f1591302`.
+Server SHA-256
+`0e3710c77652f8a98bbbf1e0a06e60274c35ba562029b10efc3edbe6dafbf97c`.
+[Provider ISA audit](../evidence/qwen-gdn-panel16-provider-build-r4/isa-review.json).
+
+The original Q4 comparison holds packed SSM input, physical IDs,
+PP2048/TG128 geometry, C1 AR and disabled prefix reuse fixed in both arms.
+Eight timed requests and two warmups pass. All ten 128-token output
+streams match the saved original-Q4 reference.
+
+| Metric | Row-major | Fixed GDN Panel16 |
+| --- | ---: | ---: |
+| Prefill tok/s | 1596.997 | 1606.602 |
+| Decode AR tok/s | 25.97990 | 26.00217 |
+| GDN and SSM projection in separate traces, ms | 183.484 | 170.964 |
+| Total prefill kernels in separate traces, ms | 1319.842 | 1309.850 |
+
+Prefill improves +0.601% in aggregate, with +0.929%, +0.744%, +0.663%
+and +0.072% in the four paired samples. The two traces normalize exactly
+36 GDN/projection pairs and retain all other prefill signatures and every
+decode signature. The targeted pair measures 12.520 ms less in those
+traces, while the unprofiled average PP2048 improves by about 7.665 ms.
+These are separate measurement intervals. The default selects the panel
+only in the qualified initial-Q4 prefill envelope with the existing fused
+four-token GDN mode.
+
+The review and replay match, 89 artifacts verify and both external
+retirement scans pass.
+[Comparison](../evidence/halo-qwen-q4-gdn-panel16-provider-core2k-20261127-r1/local-review.json).
+Plan `9dc77d6fc58f4f0a77fbee346993664d4290ecc59425b7baa534b732e4514e9c`,
+strong `3db04b61ae392735c3ea590c58c0f1ca74b86e6301a372bd8361553805ad2b4d`,
+release `f38f4014bc618bd84a17f1471bb1a747860b0f081ba140f266fc5433d810d621`.
+
+The rebuilt default selects all 36 GDN panel pairs with the experimental
+override unset. The original-weight check reproduces the saved 128 output
+IDs and measures 1612.736 tok/s prefill and 26.003 tok/s decode in one
+unprofiled request. The trace verifies selection and the four paired
+samples above establish the performance delta. Local review replay
+matches all 27 artifact hashes and both release scans pass.
+[Default selection](../evidence/halo-qwen-q4-gdn-panel16-default-core2k-20261127-r1/local-review.json).
+Plan `1dc3e85ab4a7cdf705c84b52577dbcc558bebde1da6966667eb04010ed985b90`,
+strong `9653ab6ce37f4bbd5be8f76cab32db157be6c322b8887071b6b5c03ed05e3c41`,
+release `8a955172489705887d3d874735568852d05dc7f340819f8f938dd4b81c6f6718`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison

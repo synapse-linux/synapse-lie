@@ -70,4 +70,27 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16AlphaBetaPack
 #undef LIE_QWEN_PACKED_SSM_ALPHA
 #undef LIE_QWEN_SSM_PLANAR
 }
+
+// Q8 SSM output over the adjacent GDN producer's F16 Panel16 loan.
+template<int BM, int BN, int BK, int WM, int WN, int kRowGroup = 1,
+         bool kHcMix = false, bool kSsmConv = false, bool kAttention = false,
+         bool kHalfWeights = false, bool kHcUpChains = false,
+         bool kSsmScratchReuse = false, bool kPreparedSsmWeights = false,
+         bool kSsmSlidingEpilogue = false>
+__launch_bounds__(256) __global__ void DenseF16GdnPanel16InputKernel(
+    const void* __restrict__ w, const __half* __restrict__ x,
+    float* __restrict__ y, std::size_t batch, std::size_t runtime_m,
+    std::size_t runtime_k,
+    const std::conditional_t<kHalfWeights, float, __half>* xn = nullptr,
+    __half* mixed_half = nullptr, void* mixed_q8 = nullptr,
+    const float* conv_w = nullptr, float* conv_out = nullptr,
+    AttentionProjectionOutput attention = {}) {
+  static_assert(BM == 256 && BN == 128 && BK == 2 && WM == 8 && WN == 1 &&
+                !kSsmConv && !kHcMix && !kAttention && !kHalfWeights);
+#define LIE_QWEN_SSM_PLANAR 0
+#define LIE_QWEN_GDN_PANEL16_INPUT 1
+#include "f16_projection_body.inc"
+#undef LIE_QWEN_GDN_PANEL16_INPUT
+#undef LIE_QWEN_SSM_PLANAR
+}
 } }

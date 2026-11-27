@@ -29,7 +29,13 @@
       const float value = v[r] * scale * norm_w[i] * SigmoidF(zrow[i]);
 #endif
       if (out_half != nullptr)
+#ifdef LIE_GDN_PREFILL_PANEL16
+        out_half[((static_cast<std::size_t>(t) / PanelTokens * v_heads * d / 32 +
+                  h * d / 32 + r) * PanelTokens + t % PanelTokens) * 32 + lane] =
+            __float2half_rn(value);
+#else
         out_half[row * d + i] = __float2half_rn(value);
+#endif
       else
         out[row * d + i] = value;
     }

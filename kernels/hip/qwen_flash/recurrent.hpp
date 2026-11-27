@@ -440,6 +440,9 @@ __global__ void GdnEpilogueKernel(const float* raw, const float* z,
 
 #if defined(LIE_QWEN_GDN_PREFILL_FUSED_GFX1151) && LIE_QWEN_GDN_PREFILL_FUSED_GFX1151
 #include "gdn_prefill_fused.inc"
+#define LIE_GDN_PREFILL_PANEL16 1
+#include "gdn_prefill_fused.inc"
+#undef LIE_GDN_PREFILL_PANEL16
 #endif
 
 /// Row j of the rolling state after token t is row (t + 1 + j) of the
