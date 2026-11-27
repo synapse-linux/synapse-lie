@@ -5905,6 +5905,88 @@ Single-launch plan `8a45bb52adf05b7deeadecc2c2df80e682e7bcb37e0137d150c16d749122
 strong `fc9c0409b34348c9d8f897c2bc0cc381e01c62eb1c9839134522df858bdebf7a`,
 release `ef6ee8672c535c078533758d455b7bb4fe37dbdf9b5fb1db1d447964a000e592`.
 
+### Direct F32 results from the Panel16 SSM output projection
+
+The current Q4 trace reaches 36 Q8_0/F16 output projection launches
+at M2560, N2048 and K6144, totaling 71.007 ms. The candidate exchanges
+the operands of each K16 WMMA. The token becomes the WMMA row, so
+sixteen adjacent lanes publish consecutive F32 features of one token.
+The second feature tile retires to the next sixteen columns. This
+avoids the LDS output transpose and its wave barriers. Weight decoding,
+the F16 Panel16 input, the sequence of F32 accumulations and the
+row-major output contract are preserved.
+
+Two fixtures compare the entire fixed GDN and projection chain at
+PP2048. They also validate numerical tails at 17, 127 and 2049 tokens.
+Both fixtures match 3,145,728 state words, 26,056,704 F16 input words
+and 10,856,960 F32 projection words, with 571,392 padding checks,
+4,608 guards and 96 independent FP64 projection witnesses each.
+
+| Synthetic PP2048, 24 samples per arm | Projection (ms) | GDN and projection (ms) |
+| --- | ---: | ---: |
+| Original fixture, native | 1.89357 | 4.46445 |
+| Original fixture, transposed with LDS | 1.90589 | 4.47863 |
+| Original fixture, direct stores | 1.85109 | 4.42769 |
+| Matched provider instructions, native | 1.95777 | 4.60966 |
+| Matched provider instructions, repeated native | 1.95305 | 4.61319 |
+| Matched provider instructions, direct stores | 1.90565 | 4.56305 |
+
+The first provider compilation differs in register assignment or
+instruction encoding from the original fixture's direct body and is
+retained as a failed byte-identity check. The second fixture compiles
+the shared production definition and matches the actual candidate
+instructions byte for byte. The native projection and the fixed
+GDN producer also match the current archive. All projection arms
+have 221 VGPR, 49,152 LDS bytes, zero spills and 64 static WMMA
+instructions. The matched direct body reduces the projection median
+by 2.662% and the complete chain by 1.011%, with 23 and 21 favorable
+pairs out of 24, respectively.
+
+Both fixture reviews replay exactly, verify 17 hashes each, and pass
+two external owned process and KFD retirement scans.
+[Matched fixture](../evidence/halo-qwen-gdn-panel16-output-retirement-fixture-20261127-r2/local-review.json).
+R1 plan `449795113b4407f72e0e2a135e65cc3b4513052e14411e1aa26cbccfe37d8d6f`,
+strong `60b8e4bd3ab83faca9a8e2191da2b3a41b648738f0b9fd6eede303780b69691d`,
+release `809fa564992e1bdd6b65310eb436c41f484809039da0259b9019b7bf15329fd1`.
+R2 plan `e8dab6854f9df3d8227d1ef8ecae21374b4414023c7611d3ba961d6274528114`,
+strong `7e8879f0aa4b44949e554bb5c0d0f0ff85f8db3ad03ec899ef7834dd3aaef365`,
+release `63a0202a2e38faffef14d9d2f6f8bfaf2b05c39a44c6e3394ee52347820800ca`.
+
+The original-model comparison uses the same binary for both arms,
+eight unprofiled C1 PP2048/TG128 AR measurements in ABBA and BAAB
+order, two excluded warmups and no prefix reuse. All ten requests
+reproduce the same saved 128 output IDs. The two separate TG1 traces
+replace exactly 36 Panel16 launches and preserve the other prefill and
+decode launch signatures and geometry. Only the projection member
+changes in the selected archive. The other 56 members and 33
+unrelated device functions in the affected member match byte for
+byte. The projection and GDN host contracts pass under ASan/UBSan
+after building the initially absent GDN test executable.
+
+| Original Q4 | Native | Direct stores |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1625.319 | 1621.165 |
+| Unprofiled AR decode (tok/s) | 26.0000 | 25.9967 |
+| Panel16 projection sum in TG1 traces (ms) | 70.919 | 71.237 |
+
+Prefill is 0.256% slower, with only one of four favorable pairs.
+Other unchanged-dispatch kernels in the separately measured traces
+sum to 26.086 ms more in the direct-store arm. The Panel16 duration
+itself rises by 0.318 ms. These traces do not isolate the cause of
+the throughput change. The fixture gain does not transfer.
+The native output projection remains selected and the experimental
+code is retained in the local build evidence.
+
+All workload and review commands exit zero. Replay matches and all
+89 hashes verify. Both external release scans are clean. The local
+trace partition reproduces the frozen review's total and projection
+times after verifying both CSV hashes.
+[Original-model comparison](../evidence/halo-qwen-q4-panel16-direct-store-core2k-20261127-r1/local-review.json).
+[Trace partition](../evidence/halo-qwen-q4-panel16-direct-store-core2k-20261127-r1/trace-deltas.json).
+Plan `7556d0bf08a2941f6cba37a79ea4e38aaf01f934e1a84b25da7566475999c7ec`,
+strong `f2dd9400c0f14c854998e91066c31ad93a5cfec783b28e5016b7b4509a131ad5`,
+release `43b896a2ceaf3a6bcd65c1d2dace4e2fcaff1226216371ec7d2897cc73ea503c`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
