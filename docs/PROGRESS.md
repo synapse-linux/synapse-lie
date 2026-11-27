@@ -7220,6 +7220,104 @@ Plan `17d869f8bf15ea32c3719d440f9ca1d30a2ec8a3161745e34ce9c8590a60f82c`,
 strong `a4283002890f1ef8579c85270fe1a72eac5f343c49fb36ece143996b749962d7`,
 release `bcaa2335f46b81ffdf9acee958242565e0b5e1d7fef094ed6ad1d33f1f9e5934`.
 
+### Stage-ordered weights for the GDN Panel16 output projection
+
+The current Q4 trace spends 71.007 ms in 36 shared Q8_0/F16 Panel16
+output projections at M2560/N2048/K6144. The synthetic study compares
+the original row-major weights with two K64-stage mirrors. One keeps
+the original Q8 codes and F16 scale bits in contiguous planes. The
+other precomputes the exact F16 operands consumed by the native
+matrix instructions. Both use the existing fixed Panel16 GDN producer,
+identical K16 accumulation order and native F32 publication.
+
+The two current production device bodies match the fixture. The
+native, staged Q8 and staged F16 projections use 221, 217 and 229 VGPR,
+respectively. All use 49,152 LDS bytes, two static block barriers, zero
+private bytes or spills and 64 static WMMA instructions. An initial audit
+looked for the projection in the recurrent archive member. The retry
+extracts each actual member from the selected provider.
+
+The PP2048 fixture checks the entire map of 491,520 Q8 blocks and
+15,728,640 reconstructed F16 operands against an independent host
+reference. Both mirrors preserve the Q8 source and guard tails. Across
+17, 127, 2,048 and 2,049 tokens, the fixture compares all state,
+Panel16 and F32 outputs bit for bit and checks padding and guards.
+The three non-2048 shapes use the native projection. All 96 independent
+FP64 output witnesses pass.
+
+| Synthetic PP2048, 24 samples per arm | Projection (ms) | GDN plus projection (ms) | Whole-chain faster pairs |
+| --- | ---: | ---: | ---: |
+| Native Q8 | 1.906930 | 4.373790 | |
+| Stage-ordered Q8 | 1.871450 | 4.330690 | 23/24 |
+| Exact F16 stage planes | 1.779055 | 4.233370 | 24/24 |
+
+The two projections win all 24 matched comparisons. The F16 mirror
+reduces full-chain time by 3.210% and takes 0.239194 ms to prepare one
+layer outside the timed chain. The Q8 pack takes 0.179555 ms and reduces
+full-chain time by 0.985%. Remaining resident with the original Q8
+weight, the mirrors would add 601,620,480 or 1,132,462,080 logical bytes
+over 36 layers, respectively. The fixture's F16 projection difference
+times 36 is about 4.60 ms. It is a component estimate.
+
+The frozen review and replay match, all 17 artifact hashes verify and
+both external retirement and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-gdn-panel16-weight-panels-fixture-20261127-r1/local-review.json).
+Plan `b3afa70ca23ca98ccf1448e24ea8080478b3bc350a334f2b6a2d9e9eb67cde70`,
+strong `d2582a8f49862d8b1c9cfa0c97417b2fe77f4431125a8c9615169db590652558`,
+release `a6e7f7c906071d46294b64623f4d575dfa86bf266698b0452219e13ff70189fa`.
+
+#### Original Q4 comparison for the F16 mirror
+
+A private model build appends the exact F16 mirror behind each
+original Q8 tensor and its existing tail. The model resource owner
+accounts for and releases the larger allocation. It prepares 36
+mirrors after upload, and the same-binary comparison replaces
+only the initial PP2048 Panel16 projection. The Q8 tensor stays
+at its original address. The three changed archive members retain
+all 34 existing audited projection device functions and the
+other 54 members. The packer and new projection match the fixture
+instructions and metadata. Both clients pass masked build-info.
+Three GDN and projection CTests pass with ASan/UBSan and leak
+detection disabled. The initial local relink stopped on its
+omitted working-directory argument and was rerun before stage.
+
+The original Antirez Q4 walk uses the same 2,048 physical IDs,
+C1, PP2048/TG128 AR and no prefix reuse. Two excluded warmups
+precede eight unprofiled walks in ABBA and BAAB order. The ten
+128-ID streams reproduce the saved reference. The two separate
+TG1 traces verify all 36 Panel16 substitutions, all other
+1,347 prefill signatures and all decode signatures.
+
+| Original Q4 | Native Q8 | Exact F16 mirror |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1617.591 | 1342.435 |
+| AR decode (tok/s) | 26.01057 | 23.90511 |
+| Panel16 projections in traces (ms) | 72.434 | 68.636 |
+| Sum of prefill kernels in traces (ms) | 1306.707 | 1314.471 |
+| Upload-time weight packs in traces (ms) | 0 | 10.060 |
+| Median load-to-ready in timed requests (s) | 22.100 | 21.620 |
+
+The projection saves 3.797 ms in the traced request. Other prefill
+kernels take 11.561 ms longer in the same trace comparison.
+Native PP drops 17.010% and decode drops 8.095%, with all four
+pairs slower in both phases. The prefill interval itself grows
+259.506 ms on average. The recorded pack sits before the first
+prompt and the median load-to-ready is not longer. There are no
+equivalent unprofiled per-stage clocks or memory counters to
+explain the native regression. The 1.05 GiB resident F16 mirror
+stays outside model dispatch. Only the synthetic fixture measured
+the stage-ordered Q8 mirror. The best balanced original-Q4
+aggregate remains 1,633.963 tok/s and the target is 1,700.
+
+All benchmark and review commands exit zero. The replay matches,
+89 artifact hashes verify locally and both external owned-process
+and KFD scans are empty.
+[Original-model comparison](../evidence/halo-qwen-q4-panel16-f16-mirror-core2k-20261127-r1/local-review.json).
+[Native and traced timing reconciliation](../evidence/halo-qwen-q4-panel16-f16-mirror-core2k-20261127-r1/timing-reconciliation.json).
+Plan `74c00d56b51b4fa06edce24c3a5fb85d8a97d9d058bc926e736f5de2f414bf13`,
+strong `cee4ed8393b79880b8fc088a47bc876345c07e995db42f749c398c1c3823001b`,
+release `51fa2c24382570808b0661f272c37bd544730e26c4947580b749593aa94749e0`.
+
 ### Combined Q4 gate stores, expert reads and final-layer slicing
 
 Four switches in one private relink enable the previously measured
