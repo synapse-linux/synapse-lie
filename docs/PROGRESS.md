@@ -7103,6 +7103,50 @@ Plan `2e2d06fc36ad77ac8f37db7e91c6b8b4400794ecef81ad55a4ce3edf526a8b22`,
 strong `578a9adb8aabb7746bc6774a3e6a56d99dcb746a244fd009b9e0ff93c5cbc0d0`,
 release `d5464044c22d17c347034d019d42d1e252a49f6385b65789d4cb34f5026b256e`.
 
+### Share HC sigmoid results within a wave
+
+Two synthetic variants distribute four stream sigmoid evaluations across
+four lanes and broadcast their results. The second also broadcasts the
+shared gate sigmoid. The native fixture body matches the selected HIP
+provider. All variants use 92 VGPRs, 52 SGPRs, 512 LDS bytes, two static
+barriers and zero spills.
+
+| Synthetic PP2048 producer, 24 samples per arm | Median (ms) | Favorable pairs |
+| --- | ---: | ---: |
+| Native | 2.200980 | |
+| Share four stream results | 2.200470 (-0.023%) | 13/24 |
+| Share streams and gate | 2.206060 (+0.231%) | 9/24 |
+
+The residual, scales, next injection and reconstructed F32 and F16
+normalization match bit for bit at 96, 129, 2048 and 2049 rows in both
+the separate and aliased cases. Keep the native producer. The frozen
+review and local replay agree on all 17 hashes. Both external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-wave-sigmoids-fixture-20261127-r1/local-review.json).
+
+### Recheck MXFP4 down BM256 with the selected FFN panels
+
+Both arms use the selected 47 FFN Panel32 producers and readers and
+the compact final route. The candidate changes only the 48 narrow
+BN64 MXFP4 down launches to BM256. Two warmups precede four balanced
+PP2048/TG128 C1 measurements per arm. Full first logits, restored
+decode logits and all 128 output IDs match. Decode dispatch geometry
+also matches.
+
+| Original Antirez Qwen Q4 | Selected down | BN64 down with BM256 |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1647.674 | 1638.830 (-0.537%) |
+| AR decode (tok/s) | 26.00606 | 26.00578 |
+| Narrow down launches, TG1 trace (ms) | 58.607 | 58.227 |
+
+Two of four paired prefill measurements favor BM256. The small
+isolated trace gain did not transfer to aggregate prefill. Keep the
+selected path. Frozen review and local replay agree on 101 hashes,
+and both external retirement and KFD scans passed.
+[Model review](../evidence/halo-qwen-q4-mxfp4-bm256-panel32-core2k-20261127-r1/local-review.json).
+Plan `c739ef594b17dc789a21d5ed6e94edd57b7df95df80c1463d702b093339c1665`,
+strong `786d1f670c125d56a27dd2e1decf1b069a084f5f3b58df5de6e98b6c0634eec9`,
+release `6409d4891c5b18f4fd53f0b44f6881ba8fd0b5686e1b3a93a847eb662987b5bf`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
@@ -9662,9 +9706,10 @@ allocation with a common 2048-token chunk. Both comparisons use the same
 USB4 model. The guide recommends a fast local SSD.
 
 The [Antirez model guide](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/MODELS.md#deepseek-v41-flash)
-starts V4.1 Q2 with SSD streaming, automatic expert budgeting and 32K
-allocated context. The pinned DS4 ROCm benchmark selected an 8192-token
-chunk with that model and context. LIE used `--prefill-chunk 8192` to
+starts V4.1 Q2 on one 128 GB Mac with SSD streaming, automatic expert
+budgeting and 32K allocated context. The pinned DS4 ROCm benchmark
+selected an 8192-token chunk with that model and context. LIE used
+`--prefill-chunk 8192` to
 match. Both ran on `.157` against the same original 1017 GGUF on a
 read-only USB4 mount, with 2048 identical physical prompt IDs, C1 and
 128 AR outputs. Each engine ran twice in DS4–LIE–LIE–DS4 order. Both used
@@ -9680,8 +9725,9 @@ The DS4 prefill samples are 28.09 and 28.07 tok/s. The LIE samples are
 LIE started with zero preloaded experts and finished both requests with
 5743 loads and zero evictions. DS4's log did not expose a preload count.
 The runtimes report their own generation intervals and output histories.
-This is a throughput comparison, while numerical qualification uses
-the separate same-history diagnostics.
+In each LIE repetition the last 111 of 128 output IDs are 305. Use
+these decode rates as free-generation measurements. The separate
+same-history diagnostics compare logits on matching histories.
 
 The earlier 4K auto-budget comparison measured 28.025 and 10.502
 prefill tok/s. The aligned 32K test still gives DS4 a 2.68× prefill
