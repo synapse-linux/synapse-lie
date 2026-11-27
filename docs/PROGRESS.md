@@ -6926,6 +6926,54 @@ Plan `c83c5dc89952385cb586616c7ad8efb332cebce1a06a29fd075a99aebc2d5a72`,
 strong `81bde6c65471feb18574a72bd889defd74b04c43f1c93cc0b265c62c0f00c729`,
 release `87a766d3778e68e685ca96aa43a0cf8e7a74e311aaa289225b0d21c4c319b3d3`.
 
+### Alternating K32 operand panels in packed Grid4
+
+The original PP2048 Q4 trace spends 156.596 ms across 34 packed
+Grid4 projections. The candidate keeps the 256-feature by
+128-token workgroup and eight wave32 waves. It fills the alternate
+LDS bank with the next K32 slice before multiplying the current
+bank. One block barrier publishes the next bank and retires
+the current readers. The two 24 KiB banks fit in the same 48 KiB
+allocation as the native K64 panel. The K loop executes 80 steps
+with one recurring barrier per step. The native loop executes 40
+steps with two. Every output retains the same 160 ordered K16
+matrix instructions.
+
+The host address check covers 1,310,720 original Q8 blocks and
+655,360 packed F16 input vectors, including the last step.
+The candidate and four matched production controls preserve the
+F16 mixer output, all 16,515,072 written raw values and their
+unwritten sentinels, 20,971,520 convolution values and 196,608
+alpha/beta values bit for bit. All guards pass. There is no
+additional input pack or model-format change.
+
+Two early compilations that keep the next operands live across
+the matrix work spill. The timed build publishes the next bank
+before the matrix work and compiles to 177 VGPR versus 211 in the
+control, with no scratch or spills in either. LDS stays at 49,152
+bytes. The native and candidate emit 64 and 32 static WMMA sites
+respectively, and execute the same total matrix work.
+
+| Synthetic PP2048, 24 samples per arm | Native K64 (ms) | Alternating K32 (ms) |
+| --- | ---: | ---: |
+| Grid4 and boundary | 4.904233 | 5.374887 |
+| Mixer, Grid4/boundary and alpha/beta | 5.988350 | 6.464760 |
+
+The complete chain takes 7.956% longer. The candidate loses all
+24 paired comparisons for both intervals. The median paired
+projection/boundary penalties in the two orders are +10.156%
+and +9.326%. The lower compiled register count does not offset
+the new stage schedule. Keep the current packed K64 path. This
+fixture supplies no new original-model throughput measurement.
+
+The masked preflight, fixture and independent review pass. The
+replay verifies 17 artifact hashes and the external checker finds
+two empty owned-process and KFD scans.
+[Fixture review](../evidence/halo-qwen-ssm-grid4-k32-alternating-fixture-20261127-r1/local-review.json).
+Plan `1ce09a625d93566e1f5877ee34646edbb182be7713cbcb21a16ddc7fd17bb4d1`,
+strong `97576d0bc02b86411f4f21c39096548582ab348e326c8efbbd78f412e092253f`,
+release `661004256c18b1d3e0264b26ad992cf21a4f948a3ae4d1b23b20ba27f4eb7bbc`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
