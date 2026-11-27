@@ -1950,6 +1950,45 @@ R3 plan `c28a3208736682b3b7d5d0b3ea98adad83ec260821cff3b0bd1575b8421eabed`,
 strong `91e80fd8a47d474f006814c5638f4bd62f8d093a340333ed7a7821b2c0c75d5c`,
 release `fcaea5337eb7e3d929efe95865e30904a873323ce9ab3152463aba4454f82e13`.
 
+#### Captured feature bands with 10 MiB of scratch
+
+The follow-up captures all three full down/fold chains into
+separate HIP graphs. It tests the full 200 MiB intermediate,
+ten 256-feature bands with 20 MiB, and twenty 128-feature bands
+with 10 MiB. Each band keeps the original BN64/BN128 grids per
+feature tile. It computes and folds the same ten F32 terms in
+order before reusing scratch. Graph setup and upload are outside
+the timed interval. All down and fold executions are charged
+to their own graph. The graph checker verifies 3, 30 and 60
+nodes, with a single dependency path in each capture.
+
+| Synthetic PP2048 down and ordered fold, 24 samples per arm | Median (ms) | Change |
+| --- | ---: | ---: |
+| Full surface, captured | 4.098335 | |
+| 256-feature bands, captured | 4.767620 | +16.331% |
+| 128-feature bands, captured | 5.999450 | +46.387% |
+
+Both band sizes lose all 24 adjacent comparisons. The 256-feature
+penalty persists with device replay of the captured graph. The
+smaller 128-feature band further restricts the live intermediate
+and regresses the complete chain. Each width's native projection
+instructions match the selected provider. Both band sizes retain
+the native LDS, scratch, spill and static block-barrier counts.
+The final capture matches 5,242,880 F32 reduced values and 1,536
+guards bit for bit. All 40 independent FP64 witnesses pass their
+bound, and the strict host FMA differs from GPU results at the
+same 18 witnesses observed previously. Keep the full scratch
+route in the engine.
+
+The first local generator used the old inline template.
+The corrected build derives the band body from the current
+shared MXFP4 source. Frozen review and replay match with 17
+verified hashes and two empty external process and KFD scans.
+[Graph fixture review](../evidence/halo-qwen-q4-mxfp4-band-graph-fixture-20261127-r1/local-review.json).
+Plan `c7742d1c6eac01b882ae50910821ddc4c51dfe0a11ba2619f12dbaa18539fe11`,
+strong `41f0a1f72769712c57befb6cae14d142898601e35ab0f28cdfab4a3bc7aeb658`,
+release `471f1723ff80eaea2f3306541941052f1d83bc8b6683020a519016159532717e`.
+
 ### MXFP4 down output layout and stores
 
 Two independent PP2048 fixtures retain the native WMMA sequence,
@@ -6568,6 +6607,83 @@ scans pass. [Fixture review](../evidence/halo-qwen-q4-hc-interleaved-retirement-
 Plan `334a7e4f25c023e95805c523a0978fb59f023e298a78dcafa0fee832635c88b9`,
 strong `2edfedd2be3b310fd8bdaaa29f39f4134060bf2f44fa4b3815fb329d1eeb62d0`,
 release `a7484d057043030a25d6eccaf7d78095fb1f3382d43ab5ef74bba712834d5405`.
+
+### Reuse routed coefficients across F32 retirement stripes
+
+The ordered Q4 dimension owner takes 100.499 ms in 46 calls in
+the selected PP2048 trace. Its bridge supplies exactly ten
+routed coefficients and uses three dimension stripes. The
+candidate loads the shared ten coefficients into scalar registers
+before the stripes. The two variants retain the per-dimension
+F32 FMA order. One places compiler scheduling fences after
+each pair of contributions to limit the live expert vectors.
+Residual, RMS, F16 publication and injection are unchanged.
+
+All three wave32 device bodies use 512 LDS bytes, two static
+block barriers and zero scratch or spills. The fixture's native
+body matches the provider. VGPR use increases from 92 to
+106 or 107, while SGPR use falls from 52 to 46. The scalar
+coefficient loads are moved out of the repeated fold. The
+expanded bodies still issue the F32 expert-vector loads.
+
+| Synthetic PP2048 retirement, 24 samples per arm | Median (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: |
+| Native dimension owner | 2.200080 | | |
+| Preload with pair fences | 2.214025 | +0.634% | 4/24 |
+| Preload without fences | 2.221285 | +0.964% | 3/24 |
+
+Both variants preserve the residual, F32 scales, F16 norm,
+F32 reconstruction, next injection and guards bit for bit
+with aliased and separate injection at 96, 129, 2048 and
+2049 rows. Keep the native coefficient loads. The fixture
+adds no original-model benchmark result.
+
+The masked preflight, fixture, frozen CPU review and replay
+pass. The inventory verifies 17 hashes and both external
+retirement/KFD scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-route-coefficients-fixture-20261127-r1/local-review.json).
+Plan `a7134431d68a52dcdb59538d5076f924d3dd70ae7c91ef674671c0a076cf7230`,
+strong `0117915493101a135d3b9360a4a41255e31526c6326d9f67ce6880d8083ad813`,
+release `b6cce311caeabc5c103352244a2471efc3293ba06297150f4986f6a9f47bff6a`.
+
+### Sensitivity of the Q4 F32 expert reduction to read locality
+
+The dimension-owner launch reads ten F32 vectors of length 2,560
+for each of 2,048 tokens. That surface spans 200 MiB. The fixture
+replicates the same 32-token expert payload throughout the native
+surface. Two address-only alternatives wrap the token index after
+256 or 32 rows. The values supplied to every ordered FMA, all
+other inputs, the launch dimensions and the output buffers stay
+the same. This intentionally provides synthetic reuse that the
+original model does not have.
+
+| Synthetic PP2048 retirement, 24 samples per arm | Distinct expert addresses | Median (ms) | Faster groups |
+| --- | ---: | ---: | ---: |
+| Native indexing | 200 MiB | 2.204500 | |
+| Address wrap at 256 rows | 25 MiB | 2.132200 | 22/24 |
+| Address wrap at 32 rows | 3.125 MiB | 1.330745 | 24/24 |
+
+All three bodies use 92 VGPR, 512 LDS bytes, two static barriers
+and no scratch or spills. The native control matches the
+selected provider instructions and metadata. All residual, F32
+scale, F16 norm, next injection, F32 reconstruction and guard
+comparisons pass bit for bit at 96, 129, 2048 and 2049 rows with
+both alias configurations.
+
+Tighter address reuse reduces median time by 3.280% or 39.635%.
+The strongest synthetic range is about 40.2 ms across the 46
+reached retirements if each behaved like the fixture. This
+establishes sensitivity to address locality, with no physical
+memory counters or per-layer model speedup measured. A real
+optimization would need to keep distinct values and include the
+cost of producing and consuming a smaller live surface.
+
+Frozen review and replay match, all 17 hashes verify and both
+external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-expert-locality-fixture-20261127-r1/local-review.json).
+Plan `15c32cb17e5cdb3dea4efd8b18751ffe876874a35dee640b6efcf480a513beae`,
+strong `1ed52ed34703afab4463a47f0d03f3510c95e60f9983c1ed84df132d47860fbe`,
+release `bbaf7f4d3b068b3dbf57cd7bdb3e1b17e66a7a99b0ba6e06d958d43640c4bde3`.
 
 ### HC-down direct weight fragments and wider feature tiles
 
