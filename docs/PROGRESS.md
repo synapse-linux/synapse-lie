@@ -9123,6 +9123,114 @@ Plan `d6b3ec371f2fe56ad9ab18c2dac4f4bfacb7e5d6f53532c98810973f05386367`,
 strong `ab904f68a8078e56a22641f160b93a9207c9cffca76404aae6e9a77027f6a21b`,
 release `0e7385f6313dfb024e7e4b67d0ebb81d664f001653f44869e7510132294c1583`.
 
+### Compose the current Q4 gate, output and HC epilogues
+
+A fresh replay of the selected model trace binds the exact CSV to
+its strong receipt. It accounts for all 1,376 prefill launches
+and 1,290.463 ms in the PP2048/TG1 capture. Routed work takes
+397.811 ms and HC/residual work excluding HC down takes 240.858 ms.
+The packed SSM input and boundary take 178.925 ms, attention and
+indexer take 102.833 ms, and 36 GDN recurrences take 97.645 ms.
+The interval union leaves 10.496 ms between kernels. The largest
+gap is 5.209 ms immediately before a routed bounds kernel. A
+separate trace with equal geometry shows 3.084 ms at that point.
+The times establish stage costs and variance; they do not identify
+why those host/GPU gaps vary. The most recent four-sample control
+at 1674.729 tok/s is 18.178 ms per chunk short of 1700.
+[Current trace attribution](../evidence/halo-qwen-q4-gate-buffer-core2k-20261127-r1/current-attribution.json).
+
+One private relink keeps the selected packed FFN, both MXFP4
+padding aliases and the compact last layer active. The candidate
+combines four changes: 8-byte Q4_K gate/up stores, 16-row MXFP4
+output stripes on BN128 with the selected padding alias, streaming
+expert reads in the ordered F32 HC fold, and register SwiGLU
+for shared Q8. Fifty-four archive members match. All 91 original
+functions in the two rebuilt HIP objects match, including ten IQ2
+PC-relative references verified against the same tables. The
+gate and HC alternatives match the earlier device bodies. The
+composed BN128 body uses 178 VGPRs, 16,512 LDS bytes and no spills.
+Both clients pass masked identity.
+
+| Original Q4 C1 PP2048/TG128, no prefix reuse | Selected control | Combined |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1663.807 | 1661.438 |
+| Unprofiled AR (tok/s) | 25.98754 | 25.99324 |
+| 48 routed gate/up calls in separate TG1 traces (ms) | 226.935 | 226.342 |
+| 47 BN128 down calls (ms) | 100.840 | 100.374 |
+| 46 HC retirements (ms) | 100.605 | 96.618 |
+| 48 shared Q8 pairs (ms) | 24.697 | 23.387 |
+| Summed prefill kernels in separate TG1 traces (ms) | 1260.513 | 1265.074 |
+
+The four affected families save 6.356 ms in the traces. Unchanged
+kernels sum to 10.918 ms more in the candidate capture. The native
+walk compares eight balanced pairs after two excluded warmups:
+three improve, with an aggregate change of -0.142% and a paired
+median of -0.123%. The two order aggregates are +0.158% and
+-0.441%. Omitting the slowest candidate and its matched control
+as sensitivity changes the aggregate to +0.285%; the primary
+result retains that pair. Full first and restored decode logits
+and the 128 output IDs match. The existing route remains selected.
+
+The runner sampled global VM counters only at whole-command
+boundaries. None of the sixteen measured commands records
+kswapd scans, direct scans or swap writes between those snapshots.
+The slowest candidate records 26 major faults and nine swap-ins
+globally. These counters have no per-process or per-phase
+attribution. The measured CPU peak is 70.5 C.
+
+All workload and review commands exit zero, replay matches,
+149 artifact hashes verify and both external retirement and KFD
+scans pass.
+[Original-model review](../evidence/halo-qwen-q4-composed-retirement-current-core2k-20261127-r1/local-review.json) ·
+[Paired timings, traces and VM counters](../evidence/halo-qwen-q4-composed-retirement-current-core2k-20261127-r1/attribution.json) ·
+[Build audit](../evidence/qwen-q4-composed-retirement-current-build-r1/result.json).
+Plan `75cdcca66478dc4612ddcebb7096ef706f376f3afb3db7a4981b69e2b90fefc4`,
+strong `d99a12071b0733941e8cba2ee5b2bbfc8e46867c4dc6e04597f4917b903d65d7`,
+release `6764281eb173db42f3cdb9a8ee5782056e82b3febaced7369f88ac95013fe0a6`.
+
+### Lookahead depth on the selected fixed Panel16 recurrence
+
+The 97.645 ms GDN family in the current Q4 trace uses the fixed
+2,048-token Panel16 body and its native Q8_0 output projection.
+The earlier window-depth test used a different, row-major producer.
+This fixture tests depth two and four against the currently
+selected depth three. It retains the four-token update, F32
+recurrence order, three-slot LDS publication ring and native Q8_0
+consumer. A host replay verifies all 2,048 tokens and the
+independent load and publication rings for each depth.
+
+The native producer and projection match the selected archive
+instructions. Native, depth two and depth four report 208,
+198 and 226 VGPRs, with 22,688 LDS bytes and zero private bytes
+or spills. Static barrier-site counts are four, three and five.
+The runtime synchronization remains tied to the four-token
+update and the three-slot publication ring. The fixture compares
+the full F32 recurrent state, F16 Panel16 output, F32 projection
+and guards at 17, 127, 2,048 and 2,049 tokens. It runs alternate
+depths only at 2,048. All 96 independent FP64 witnesses pass.
+
+| Synthetic PP2048, 24 samples per arm | GDN (ms) | GDN plus projection (ms) | Faster complete pairs |
+| --- | ---: | ---: | ---: |
+| Native depth three | 2.487020 | 4.405120 | |
+| Depth two | 2.500920 | 4.424200 | 9/24 |
+| Depth four | 2.478500 | 4.399920 | 13/24 |
+
+Depth two is slower in both execution orders. Depth four lowers
+the producer median by 0.343% and the entire median by 0.118%.
+Its full-chain paired medians have opposite signs across
+execution orders (-0.152% and +0.272%). Retain the selected depth
+three. The fixture provides no model-throughput result.
+
+The masked preflight, fixture and frozen review exit zero.
+Local replay matches 17 artifact hashes. Both external owned
+process and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-gdn-panel16-lookahead-fixture-20261127-r1/local-review.json) ·
+[Paired orders](../evidence/halo-qwen-gdn-panel16-lookahead-fixture-20261127-r1/orders.json) ·
+[ISA and production control match](../evidence/qwen-gdn-panel16-lookahead-build-r1/result.json).
+Plan `3d1123e123afef9baceafbae9b2adf7b6920130b355ea43a143222b059d1a37e`,
+strong `88dcf25f16bfbf3a5b95f9e9eeae5b6b0383d37d6d58faf0786cfbb7937ad3d5`,
+release `0ca4b53f671feadc6c05cfb419fddbd1fdee6189d4b1243e6b5e3bb374afc813`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
