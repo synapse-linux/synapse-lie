@@ -38,6 +38,9 @@ bool lie_hip_qwen_f16_attention(const void *weights,const void *half_input,
 bool lie_hip_qwen_f16_attention_fixed_surface(const void *weights,
     const void *half_input,const lie_qwen_attention_projection_output *,
     uint32_t rows,void *stream);
+/* Initial PP2048 with full K/V preparation and only the final Q/gate tile. */
+bool lie_hip_qwen_q4_final_qkv_tiles(const void *weights, const void *half_input,
+    const lie_qwen_attention_projection_output *, void *stream);
 /* MIX_Q8: Q8_0 weights + F16 xn. RAW/RAW_Q8: F16 weights + F32 xn.
  * Every form uses F16 low_rank. Half/Q8 mixed side outputs are optional except
  * RAW_Q8 requires mixed_q8. Inject partials require output only when weights

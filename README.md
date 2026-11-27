@@ -4022,6 +4022,11 @@ deferred HC for full 2,048-token continuations through the 8K frontier.
 The qualification uses original weights and verifies exact restored
 logits and output IDs.
 [Continuation qualification](docs/PROGRESS.md#retain-fixed-ssm-gdn-and-hc-in-continued-q4-prefill).
+The same gfx1151 WMMA bench and server provider build supports
+`LIE_DIAG_QWEN_Q4_COMPACT_FINAL=1` for the initial 2,048-row Q4 final
+layer. This option preserves full K/V and indexer state. The complete
+final layer remains the default following the integrated comparison.
+[Compact final-layer qualification](docs/PROGRESS.md#compact-final-layer-in-the-shared-provider).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

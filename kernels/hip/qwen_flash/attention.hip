@@ -80,3 +80,16 @@ extern "C" bool lie_hip_qwen_attention_wmma(const float* q, const float* gate,
       grid,dim3(plan.launch.threads),0,stream,q,gate,k_cache,v_cache,mask,mask_words,out,start_pos,n_tokens,first_group);
   return true;
 }
+
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+extern "C" bool lie_hip_qwen_q4_final_dense_queries(const float* q, const float* gate,
+    const void* k, const void* v, float* out, void* stream) {
+  if (!q || !gate || !k || !v || !out) return false;
+  // Original ordered dense attention at logical query groups 120 through 127.
+  hipLaunchKernelGGL((WmmaCausalAttentionKernel<16,16,false,false,kWmmaMaxMaskWords,true>),
+      dim3(8,12,1), dim3(256), 0, static_cast<hipStream_t>(stream), q, gate,
+      static_cast<const __half*>(k), static_cast<const __half*>(v), nullptr, 0,
+      out, 0, 2048, 120);
+  return hipGetLastError() == hipSuccess;
+}
+#endif

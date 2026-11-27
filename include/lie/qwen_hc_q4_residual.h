@@ -55,6 +55,10 @@ bool lie_hip_qwen_hc_q4_residual_resume(float *res, const float *prior_out,
     const float *shared, const float *gate, float *inject, const float *gamma,
     float *normal, float *norm_scales, void *norm_half, float eps,
     const float *next_weights, void *stream);
+/* Retire the final row of the exact PP2048 Q4 residual before the head. */
+bool lie_hip_qwen_hc_q4_retire_last(float *res, const float *prior_out,
+    const lie_qwen_hc_q4_residual *, const float *experts, const float *expert_weights,
+    const float *shared, const float *gate, const float *inject, void *stream);
 /* Pass both weights and inject, or omit both after a verified fused handoff. */
 bool lie_hip_qwen_hc_q4_norm_mix(const void *up, const void *low,
     const lie_qwen_hc_norm_state *norm, const float *weights, float *mixed,

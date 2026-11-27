@@ -12,6 +12,10 @@ bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_
                          void *stream);
 bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
+/* Select the original expert tiles containing the last PP2048 Q4 row. */
+bool lie_hip_qwen_q4_select_last_route_tiles(const int32_t *mixed,
+    const int32_t *bounds, const int32_t *slots, uint32_t *selected,
+    unsigned tiles, void *stream);
 #if defined(LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC
 /* Private raw-code temporal reuse; same original borrowed Q2 bindings/stream. */
 bool lie_hip_qwen_routed_code_reuse(const lie_qwen_routed_request *,

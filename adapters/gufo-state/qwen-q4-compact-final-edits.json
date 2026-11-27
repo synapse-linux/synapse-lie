@@ -1,0 +1,98 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Compact the initial Q4 final layer while retaining full state publication.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"src/core/hip/snapshot_transfer.hpp\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n",
+      "new": "#include \"src/core/hip/snapshot_transfer.hpp\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n#include \"lie/hip_qwen_attention.h\"\n\n#define LIE_QWEN_COMPACT_FINAL_GFX1151 (LIE_QWEN_COMPACT_FINAL_NATIVE && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151 && LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED)\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\nextern \"C\" void lie_hip_qwen_w8a8_wave64(const void*,const void*,float*,\n    size_t,size_t,size_t,void*);\n#endif\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         bool ordinary_input_decode,\n                         bool ordinary_indexer_prefill) const {\n  const Config& c = config();\n  const std::uint32_t kv_row = c.AttentionKvDim();\n",
+      "new": "                         bool ordinary_input_decode,\n                         bool ordinary_indexer_prefill, bool compact_q4_final) const {\n  const Config& c = config();\n  const std::uint32_t kv_row = c.AttentionKvDim();\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "            l.attn_q_norm.f32(), l.attn_k_norm.f32(), s_.q, s_.attn_gate,\n            s.k_cache, s.v_cache, pos, c.rope_theta, c.rms_eps, s.rope};\n        prepared = lie_hip_qwen_f16_attention_fixed_surface(\n            l.attn_qkv.data, s_.x_half, &output, n_tokens, stream_);\n      } else\n#endif\n",
+      "new": "            l.attn_q_norm.f32(), l.attn_k_norm.f32(), s_.q, s_.attn_gate,\n            s.k_cache, s.v_cache, pos, c.rope_theta, c.rms_eps, s.rope};\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n        prepared = compact_q4_final\n            ? lie_hip_qwen_q4_final_qkv_tiles(l.attn_qkv.data, s_.x_half, &output, stream_)\n            : lie_hip_qwen_f16_attention_fixed_surface(\n                l.attn_qkv.data, s_.x_half, &output, n_tokens, stream_);\n#else\n        prepared = lie_hip_qwen_f16_attention_fixed_surface(\n            l.attn_qkv.data, s_.x_half, &output, n_tokens, stream_);\n#endif\n      } else\n#endif\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    mask = s_.mask;\n  }\n  // Wide batches run the fused WMMA kernel (never inside a graph: the kv\n  // extent is a host value), output gate included, skipping the key tiles\n",
+      "new": "    mask = s_.mask;\n  }\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n  if (compact_q4_final) {\n    constexpr std::size_t rows=2048, kept=128, first=rows-kept, k=6144, m=2560;\n    if (sparse || !prepared || !project_output || n_tokens!=rows || start_pos!=0 ||\n        l.attn_out.type!=GgmlType::kQ8_0 || l.attn_out.rows!=m || l.attn_out.cols!=k ||\n        c.num_heads!=24 || c.num_kv_heads!=2 || c.head_dim!=256 || c.compress_ratio!=4) {\n      AssignError(error_msg,\"Q4 final attention binding differs\");\n      return false;\n    }\n    // Earlier output rows are discarded by this final layer. Clear the\n    // buffer before the full-size HC/router setup consumes those rows.\n    if (!Check(hipMemsetAsync(out,0,first*m*sizeof(float),stream_),\n               \"Q4 final output prefix initialization\",error_msg) ||\n        !lie_hip_qwen_q4_final_dense_queries(s_.q,s_.attn_gate,s.k_cache,s.v_cache,s_.ctx,stream_)) {\n      AssignError(error_msg,\"Q4 final query submission failed\");\n      return false;\n    }\n    const float* src=s_.ctx+first*k;\n    QuantizeQ8Tiled(src,s_.x_q8t,kept,k,stream_);\n    lie_qwen_stage_publish(&stage_cache_,LIE_QWEN_STAGE_Q8_TILED,src,kept,k);\n    lie_hip_qwen_w8a8_wave64(l.attn_out.data,s_.x_q8t,out+first*m,kept,m,k,stream_);\n    return Check(hipGetLastError(),\"Q4 final Q8 output projection\",error_msg);\n  }\n#else\n  (void)compact_q4_final;\n#endif\n  // Wide batches run the fused WMMA kernel (never inside a graph: the kv\n  // extent is a host value), output gate included, skipping the key tiles\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {\n",
+      "new": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n                   bool compact_q4_final) const {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                    iq2_scope);\n",
+      "new": "                    iq2_scope, compact_q4_final);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const lie_qwen_iq2_prefill_scope* iq2_scope) const {\n  const Config& c = config();\n  const std::uint32_t used = c.num_experts_used;\n",
+      "new": "const lie_qwen_iq2_prefill_scope* iq2_scope,\n                          bool compact_q4_final) const {\n#if !LIE_QWEN_COMPACT_FINAL_GFX1151\n  (void)compact_q4_final;\n#endif\n  const Config& c = config();\n  const std::uint32_t used = c.num_experts_used;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          s_.rows_slot, up_half, c.expert_ff, c.hidden_size, stream_);\n    };\n    const auto expert_major_gate_up = [&] {\n      const uint32_t tiles = route_.pair_tiles + route_.tail_tiles;\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_F16_PAIR, host_request.gate.storage_type,\n",
+      "new": "          s_.rows_slot, up_half, c.expert_ff, c.hidden_size, stream_);\n    };\n    const auto expert_major_gate_up = [&](const std::int32_t* descriptors,\n                                          std::uint32_t tiles) {\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_F16_PAIR, host_request.gate.storage_type,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      const lie_qwen_routed_bindings binding{\n          l.ffn_gate_exps.data, l.ffn_up_exps.data, x_half, nullptr, nullptr,\n          s_.routed_tiles + route_.pair_offset + tiles, s_.routed_bounds,\n          s_.rows_token, s_.rows_slot, nullptr, up_half};\n      return lie_hip_qwen_routed_mixed_pair(&request, &binding, stream_);\n    };\n    const bool gated_ok = expert_major_pair && mxfp4_down && route_.mixed\n        ? expert_major_gate_up()\n        : dispatch.pair_map\n            ? (pair_gate_up(route_.pair_offset, route_.pair_tiles, route_.pair_rows) &&\n",
+      "new": "      const lie_qwen_routed_bindings binding{\n          l.ffn_gate_exps.data, l.ffn_up_exps.data, x_half, nullptr, nullptr,\n          descriptors, s_.routed_bounds,\n          s_.rows_token, s_.rows_slot, nullptr, up_half};\n      return lie_hip_qwen_routed_mixed_pair(&request, &binding, stream_);\n    };\n    const auto wide_down = [&](std::uint32_t offset, std::uint32_t count,\n                               std::uint32_t rows) {\n      if (!count) return true;\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN, host_request.down.storage_type,\n          rows, count, c.hidden_size, c.expert_ff, false};\n      const lie_qwen_routed_bindings binding{\n          l.ffn_down_exps.data, nullptr, up_half, nullptr, nullptr,\n          s_.routed_tiles + offset, s_.routed_bounds,\n          s_.rows_slot, s_.rows_slot, s_.down_e, nullptr};\n      return lie_hip_qwen_routed(&request, &binding, stream_);\n    };\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n    if (compact_q4_final && keep_f32_experts && mxfp4_down && expert_major_pair &&\n        route_.mixed && route_.pair_rows == 128 && n_tokens == 2048 && used == 10) {\n      constexpr std::uint32_t slots = 10;\n      constexpr std::uint32_t wide_bit = 1U << 31;\n      const std::uint32_t tiles = route_.pair_tiles + route_.tail_tiles;\n      const auto* source_tiles = s_.routed_tiles + route_.pair_offset + tiles;\n      if (!lie_hip_qwen_q4_select_last_route_tiles(source_tiles, s_.routed_bounds,\n              s_.rows_slot, reinterpret_cast<std::uint32_t*>(s_.routed_cursors),\n              tiles, stream_)) {\n        AssignError(error_msg, \"invalid Q4 final routed tile binding\");\n        return false;\n      }\n      // The compact scatter is device-ordered. Read its ten descriptors into\n      // the original pinned tile loan before replacing the loan's prefix.\n      constexpr auto bytes = slots * sizeof(std::int32_t);\n      if (!Check(hipMemcpyAsync(tiles_host_, s_.routed_cursors, bytes,\n                                hipMemcpyDeviceToHost, stream_), \"final route readback\", error_msg) ||\n          !Check(hipEventRecord(counts_ready_, stream_), \"final route event\", error_msg) ||\n          !Check(WaitExpertCounts(counts_ready_), \"final route wait\", error_msg)) {\n        return false;\n      }\n      std::array<std::int32_t, slots> narrow{};\n      std::uint32_t wide_count = 0, narrow_count = 0;\n      for (std::uint32_t i = 0; i < slots; ++i) {\n        const auto raw = std::bit_cast<std::uint32_t>(tiles_host_[i]);\n        if ((raw & 0xffffU) >= c.num_experts ||\n            std::find(tiles_host_, tiles_host_ + i, tiles_host_[i]) != tiles_host_ + i) {\n          AssignError(error_msg, \"missing or duplicate final routed descriptor\");\n          return false;\n        }\n        const auto untagged = static_cast<std::int32_t>(raw & ~wide_bit);\n        if (raw & wide_bit)\n          tiles_host_[slots + wide_count++] = untagged;\n        else\n          narrow[narrow_count++] = untagged;\n      }\n      std::copy_n(narrow.begin(), narrow_count, tiles_host_ + slots + wide_count);\n      if (!Check(hipMemcpyAsync(s_.routed_tiles, tiles_host_, 2 * bytes,\n                                hipMemcpyHostToDevice, stream_), \"final route upload\", error_msg) ||\n          !expert_major_gate_up(s_.routed_tiles, slots) ||\n          !wide_down(slots, wide_count, 128) ||\n          !wide_down(slots + wide_count, narrow_count, 64)) {\n        AssignError(error_msg, \"Q4 final routed tile launch failed\");\n        return false;\n      }\n      // Only the retained row will consume the otherwise partial F32 output.\n      return true;\n    }\n#endif\n    const bool gated_ok = expert_major_pair && mxfp4_down && route_.mixed\n        ? expert_major_gate_up(s_.routed_tiles + route_.pair_offset +\n                                route_.pair_tiles + route_.tail_tiles,\n                                route_.pair_tiles + route_.tail_tiles)\n        : dispatch.pair_map\n            ? (pair_gate_up(route_.pair_offset, route_.pair_tiles, route_.pair_rows) &&\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    }\n    if (mxfp4_down) {\n      const auto wide_down = [&](std::uint32_t offset, std::uint32_t count,\n                                 std::uint32_t rows) {\n        if (!count) return true;\n        const lie_qwen_routed_request request{\n            LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN, host_request.down.storage_type,\n            rows, count, c.hidden_size, c.expert_ff, false};\n        const lie_qwen_routed_bindings binding{\n            l.ffn_down_exps.data, nullptr, up_half, nullptr, nullptr,\n            s_.routed_tiles + offset, s_.routed_bounds,\n            s_.rows_slot, s_.rows_slot, s_.down_e, nullptr};\n        return lie_hip_qwen_routed(&request, &binding, stream_);\n      };\n      if (!wide_down(route_.pair_offset, route_.pair_tiles, route_.pair_rows) ||\n          !wide_down(route_.pair_offset + route_.pair_tiles, route_.tail_tiles, 64)) {\n",
+      "new": "    }\n    if (mxfp4_down) {\n      if (!wide_down(route_.pair_offset, route_.pair_tiles, route_.pair_rows) ||\n          !wide_down(route_.pair_offset + route_.pair_tiles, route_.tail_tiles, 64)) {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool defer_q4_next_norm = lie_kernel_variant_enabled(true,\n      std::getenv(\"LIE_DIAG_Q4_DEFER_NORM\"));\n  for (std::uint32_t il = first_layer; il < end_layer; ++il) {\n    if (!session.CheckCancellation(error_msg))\n",
+      "new": "  static const bool defer_q4_next_norm = lie_kernel_variant_enabled(true,\n      std::getenv(\"LIE_DIAG_Q4_DEFER_NORM\"));\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n      lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n      lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));\n#endif\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n  static const bool compact_final_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_Q4_COMPACT_FINAL\"));\n#endif\n  for (std::uint32_t il = first_layer; il < end_layer; ++il) {\n    if (!session.CheckCancellation(error_msg))\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        !TraceMtpStage(c, s_.mixed, n, start_pos, 5000 + il, false,\n                       stream_, error_msg, c.hidden_size)) return false;\n    if (l.linear) {\n      if (!LinearAttention(l, session.linear_[il], s_.mixed, s_.block_out, n,\n",
+      "new": "        !TraceMtpStage(c, s_.mixed, n, start_pos, 5000 + il, false,\n                       stream_, error_msg, c.hidden_size)) return false;\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n    const bool compact_q4_final = compact_final_enabled && deferred_q4 &&\n        il + 1 == c.num_layers && end_layer == c.num_layers && n_logits == 1 &&\n        n == 2048 && first_layer == 0 && start_pos == 0 && prefill_phase &&\n        !l.linear && !sparse && !speculative && !correction_hidden &&\n        !session.mtp_enabled_ && !session.LieSteeringActive() &&\n        session.VisionLayout().PrefixLength() == 0 && lie_gufo::activation_observer == nullptr &&\n        MtpTracePosition() == UINT32_MAX && c.num_heads == 24 && c.num_kv_heads == 2 &&\n        c.head_dim == 256 && c.rotary_dim == 64 && c.compress_ratio == 4 &&\n        l.attn_qkv.type == GgmlType::kQ8_0 && l.attn_qkv.rows == 13312 &&\n        l.attn_qkv.cols == 2560 && l.attn_out.type == GgmlType::kQ8_0 &&\n        l.attn_out.rows == 2560 && l.attn_out.cols == 6144 &&\n        l.ffn_gate_exps.type == GgmlType::kQ4_K && l.ffn_up_exps.type == GgmlType::kQ4_K &&\n        l.ffn_down_exps.type == GgmlType::kMXFP4;\n#else\n    constexpr bool compact_q4_final = false;\n#endif\n    if (l.linear) {\n      if (!LinearAttention(l, session.linear_[il], s_.mixed, s_.block_out, n,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          prefill_phase && !session.mtp_enabled_ && !speculative &&\n                          !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n                          session.VisionLayout().PrefixLength()==0)) {\n      return false;\n    }\n",
+      "new": "                          prefill_phase && !session.mtp_enabled_ && !speculative &&\n                          !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n                          session.VisionLayout().PrefixLength()==0, compact_q4_final)) {\n      return false;\n    }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_hc_q4_residual q4_residual{};\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));\n    if (deferred_q4 && allow_q8_view && q4_fixed_prefill_position && n == 2048 && next_norm &&\n        !wide_mixer_ && c.hidden_size==2560 && c.hc_count==4 && c.hc_low_rank==320 &&\n",
+      "new": "    lie_qwen_hc_q4_residual q4_residual{};\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    if (deferred_q4 && allow_q8_view && q4_fixed_prefill_position && n == 2048 && next_norm &&\n        !wide_mixer_ && c.hidden_size==2560 && c.hc_count==4 && c.hc_low_rank==320 &&\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)};\n      if (!Moe(l, s_.mixed, q4_residual.pending ? nullptr : s_.block_out,\n               n, error_msg, false, &iq2_scope))\n        return false;\n    }\n",
+      "new": "          Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)};\n      if (!Moe(l, s_.mixed, q4_residual.pending ? nullptr : s_.block_out,\n               n, error_msg, false, &iq2_scope, compact_q4_final && q4_residual.pending))\n        return false;\n    }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        prefill_phase && !session.mtp_enabled_ && !speculative,\n        adjacent, steering_ffn);\n    CombinePrepared(s_.res, next_norm_route.combine_gamma, n,\n        prepare_inject ? &layers[il + 1].hc_attn : nullptr, nullptr,\n",
+      "new": "        prefill_phase && !session.mtp_enabled_ && !speculative,\n        adjacent, steering_ffn);\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n    if (compact_q4_final && q4_residual.pending) {\n      if (!lie_hip_qwen_hc_q4_retire_last(s_.res, s_.block_out, &q4_residual,\n              s_.down_e, s_.weights, s_.shexp_out, s_.router + c.num_experts,\n              s_.inject, stream_)) {\n        AssignError(error_msg, \"Q4 last-row residual retirement failed\");\n        return false;\n      }\n      lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16);\n      lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED);\n      hc_state_.xn_half = false;\n      break;\n    }\n#endif\n    CombinePrepared(s_.res, next_norm_route.combine_gamma, n,\n        prepare_inject ? &layers[il + 1].hc_attn : nullptr, nullptr,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_indexer_prefill = false) const;",
+      "new": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;",
+      "new": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr, bool compact_q4_final = false) const;",
+      "count": 2
+    }
+  ]
+}

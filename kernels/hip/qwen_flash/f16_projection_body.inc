@@ -270,10 +270,20 @@
   const int half_id = lane_id >> 4;
   const int wave_row = wave_id / WN;
   const int wave_tok = wave_id % WN;
+#ifdef LIE_QWEN_Q4_FINAL_QKV_TILES
+  // Preserve the original logical coordinates for 48 Q/gate tiles
+  // (token tile 15) and four K/V tiles (all 16 token tiles).
+  const unsigned id = final_tile_id;
+  const bool is_query = id < 48;
+  const unsigned kv_slot = is_query ? 0 : id - 48;
+  const int r_block = (is_query ? id : 48 + kv_slot / 16) * BM;
+  const int t_block = (is_query ? 15 : kv_slot % 16) * BN;
+#else
   const unsigned row_group = blockIdx.y / kRowGroup;
   const unsigned within = (blockIdx.y % kRowGroup) * gridDim.x + blockIdx.x;
   const int r_block = (row_group * kRowGroup + within % kRowGroup) * BM;
   const int t_block = (within / kRowGroup) * BN;
+#endif
 
   // Weight fetch unit p of a thread: row (p * 256 + tid) / BK, K block
   // (p * 256 + tid) % BK of the stage; rows past m read the last row with

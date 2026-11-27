@@ -61,6 +61,9 @@ bool lie_hip_qwen_attention_wmma(const float* q, const float* gate,
                          uint32_t kv_heads, uint32_t d,
                          uint32_t ratio, void* stream_handle,
                          bool last_only, lie_attention_refusal* refusal);
+/* Initial PP2048 Q4 tail. KV and output retain the full physical row layout. */
+bool lie_hip_qwen_q4_final_dense_queries(const float *query, const float *gate,
+    const void *keys, const void *values, float *output, void *stream);
 #ifdef __cplusplus
 }
 #endif

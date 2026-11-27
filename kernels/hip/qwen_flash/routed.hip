@@ -282,3 +282,40 @@ extern "C" bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *
                        static_cast<uint32_t>(p.slots), used);
     return true;
 }
+
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+// Reuse each original 64/128-row tile that contains a retained routed slot.
+namespace lie::qwen_hip::routed {
+__global__ void SelectLastQ4RouteTiles(
+    const std::int32_t* __restrict__ descriptors,
+    const std::int32_t* __restrict__ bounds,
+    const std::int32_t* __restrict__ compact_slot,
+    std::uint32_t* __restrict__ result) {
+  constexpr unsigned first = 2047 * 10, end = first + 10;
+  const auto raw = static_cast<std::uint32_t>(descriptors[blockIdx.x]);
+  const unsigned tile = raw & 0x7fffffffU;
+  const unsigned expert = tile & 0xffffU;
+  const unsigned width = raw >> 31 ? 128 : 64;
+  const int offset = static_cast<int>((tile >> 16) * width + threadIdx.x);
+  const int base = bounds[expert];
+  if (threadIdx.x >= width || offset >= bounds[expert + 1] - base)
+    return;
+  const unsigned slot = static_cast<unsigned>(compact_slot[base + offset]);
+  if (slot >= first && slot < end)
+    result[slot - first] = raw;
+}
+}
+
+extern "C" bool lie_hip_qwen_q4_select_last_route_tiles(
+    const std::int32_t* mixed, const std::int32_t* bounds, const std::int32_t* slots,
+    std::uint32_t* out, unsigned tiles, void* stream) {
+  if (!mixed || !bounds || !slots || !out || tiles < 10 || tiles > 2048 * 10)
+    return false;
+  const auto queue = static_cast<hipStream_t>(stream);
+  if (hipMemsetAsync(out, 0xff, 10 * sizeof(*out), queue) != hipSuccess)
+    return false;
+  hipLaunchKernelGGL(lie::qwen_hip::routed::SelectLastQ4RouteTiles,
+      dim3(tiles),dim3(128),0,queue,mixed,bounds,slots,out);
+  return hipGetLastError() == hipSuccess;
+}
+#endif

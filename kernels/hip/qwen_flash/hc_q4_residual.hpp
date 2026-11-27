@@ -123,3 +123,25 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_resume(float* res,const float* prior
   }
   return hipGetLastError()==hipSuccess;
 }
+
+extern "C" bool lie_hip_qwen_hc_q4_retire_last(
+    float* res, const float* prior, const lie_qwen_hc_q4_residual* state,
+    const float* expert, const float* weight, const float* shared, const float* gate,
+    const float* inject, void* stream) {
+  if (!res || !prior || !state || !state->pending || !state->weights.data ||
+      state->weights.bytes != 2048 * 4 * sizeof(float) ||
+      !expert || !weight || !shared || !gate || !inject) {
+    return false;
+  }
+  // The resident kernel owns one independent token. Bind row 2047 as row 0.
+  // Its second output (the next norm) is unused by the terminal logits head.
+  constexpr std::size_t row = 2047, hidden = 2560, branches = 4, used = 10;
+  constexpr std::size_t gate_stride = 513, inject_parts = 3;
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualMoeKernel, dim3(1), dim3(256), 0,
+      static_cast<hipStream_t>(stream), res + row * branches * hidden,
+      expert + row * used * hidden, weight + row * used, shared + row * hidden,
+      gate + row * gate_stride, gate_stride, used, inject + row * branches * inject_parts,
+      inject_parts, nullptr, nullptr, hidden, 0.0f, nullptr, prior + row * hidden,
+      static_cast<const float*>(state->weights.data) + row * branches);
+  return hipGetLastError() == hipSuccess;
+}

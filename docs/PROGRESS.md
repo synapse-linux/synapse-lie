@@ -7521,6 +7521,85 @@ Plan `066196b420262f63d05977655173c6f32991e7d6c08368cb601e75a59f5176a6`,
 strong `b4ea83309b737b21fe874a5cfb248eec0ddd696a318a53b9c734be82f8a3c3d8`,
 release `3a14186f0dc4572e28a3ccc6694cd28f07a8965774f52d7ca6837248c9a5ecf5`.
 
+##### Compact final layer in the shared provider
+
+The bench and server use the same tracked provider and the same explicit
+final-layer binding. Compact QKV projection still publishes every K/V
+row and every complete indexer block. The route keeps the original
+expert tile widths and retires only the row consumed by the logits head.
+The caller passes the selection explicitly through attention and MoE.
+The selector is scoped to the initial 2,048-row Q4 wide-profile WMMA
+prefill on gfx1151 and excludes MTP, steering, vision, observers and
+multi-logit execution.
+
+The integrated binary ran the same 2,048 physical IDs, C1 AR,
+PP2048/TG128, 4,096 context and zero prefix reuse. Two warmups precede
+eight measured requests in ABBA and BAAB order. All tested first
+logits and restored continuation digests match bit for bit. The
+native walks reproduce all 128 output IDs.
+
+| Original Q4 | Complete final layer | Compact final layer |
+| --- | ---: | ---: |
+| Native prefill (tok/s) | 1618.292 | 1613.009 |
+| Native AR (tok/s) | 25.981 | 25.980 |
+| Final QKV in separate TG1 traces (ms) | 4.942 | 0.771 |
+| Last pooling to logits head in the TG1 traces (ms) | 21.360 | 5.750 |
+
+The two changed trace stages save 19.781 ms. Whole prefill in the
+separate traces saves 17.028 ms. Native prefill loses 0.326%, with two
+favorable pairs out of four. This window does not reproduce the private
+build's native improvement. Keep the complete final layer selected and
+use `LIE_DIAG_QWEN_Q4_COMPACT_FINAL=1` to select the qualified compact
+variant. The production source binding preserves all 35 compiled GPU
+functions through the final projection tile-index cleanup. The updated
+bench and server link with compact dispatch opt-in. All 18 focused CPU
+checks pass under ASan/UBSan with leak detection disabled, including
+the WMMA, F32 and diagnostic build choices.
+
+Independent review and its replay agree, 101 artifact hashes verify,
+and both external release scans pass. The existing source checks for
+historical HC and the R654 attention hash also fail on the parent and
+remain separately recorded.
+[Integrated model review](../evidence/halo-qwen-q4-compact-final-tracked-core2k-20261127-r1/local-review.json).
+[Device code equivalence](../evidence/qwen-q4-compact-final-tracked-build-r3/projection-equivalence.json).
+[Opt-in provider build](../evidence/qwen-q4-compact-final-tracked-build-r4/result.json).
+Plan `81205b56bb2ebf8a40f3a16ebd642dcfeb7283d45e5a0d1034527f95823703a2`,
+strong `816e93c72ec993ca38636f189c320dba75e830ee1c4ed4f80bda89643fadbbaa`,
+release `2c3bfa98c9bdfde0157272c16f88c7ebde465006ac953cb04e248ab1fcc95d14`.
+
+#### Sixteen wave32 waves for one GDN value head
+
+The selected fixed Panel16 GDN takes about 100 ms in 36 launches
+for the first Q4 PP2048 chunk. The candidate keeps one CTA per value
+head and doubles the CTA to 512 threads. Each lane owns 32 values
+from one recurrent row, versus 32 values from each of two rows. Only the
+leading eight waves publish input windows and run the epilogue.
+The four-token window, ordered F32 updates, F16 Panel16 layout and
+the Q8_0 projection consumer stay the same.
+
+The fixture matches the current GDN and projection machine bodies.
+The wider kernel uses 183 VGPRs versus 208, with the same 22,688
+LDS bytes, four static barrier sites and zero spills or scratch.
+At PP2048 all 786,432 F32 state words, 12,582,912 F16 panel words,
+5,242,880 F32 downstream outputs and 1,152 guard words match.
+The 17, 127 and 2,049-row cases retain the original fallback.
+
+| Synthetic PP2048, 24 samples per arm | GDN (ms) | GDN and projection (ms) |
+| --- | ---: | ---: |
+| Native Panel16 | 2.490 | 4.412 |
+| Native repeat | 2.406 | 4.328 |
+| Sixteen-wave CTA | 4.614 | 6.310 |
+
+The wider CTA loses all 24 adjacent pairs for GDN alone and for
+the combined interval. Its lower register count per thread does
+not translate into a faster workgroup. Keep native Panel16.
+Masked identity, fixture and independent CPU review exit zero.
+The review replays, 17 hashes verify and both external scans pass.
+[Wide GDN fixture review](../evidence/halo-qwen-q4-gdn-wide-head-fixture-20261127-r1/local-review.json).
+Plan `9f60c4c2f29400bba9cd1bfd1319ceda7bf5005069894b1b26077b8db24ea7a3`,
+strong `efb079d6702ba504fd98b76f48ae158d26b82f45f3c5f9c924575f9b16b73e7d`,
+release `cb98a36b7d814137e6fbe7e71bf9afed9dfdec1e62875a999f4c011bab5c0306`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
