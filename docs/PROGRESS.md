@@ -8574,6 +8574,83 @@ Plan `0f98cbe2c2d8206eb77b28ac3c57f1450bfc076e2c8d67b1f9f6bb20af49e8ff`,
 strong `307089eac52b5e32907e4f1d2e9fb9a3f99a5e93a36381d087243d119601c3c1`,
 release `0ec3a61d4e45f5b94b68135f1325c1b6d78c3f656312dd2b0691a3294c57e121`.
 
+### Q4_K mixed gate/up WMMA register placement
+
+The selected mixed-width gate/up takes 232.969 ms in the retained
+PP2048 diagnostic trace. None of its 192 static WMMA sites has three
+distinct operand start banks under the compiler's modulo-four model.
+The first range exchanges fail the paired VOPD destination parity or
+source-bank checks. The search keeps the input registers and every
+contiguous operand range and screens over the existing allocation.
+LLVM MC also rejects some moves of low-half conversion destinations.
+Two accepted permutations reach 72 distinct triples each. The
+ELF audit reverses the entire disassembly, preserves non-operand
+encoding bits and compares the code object notes byte for byte.
+The selected 178 VGPR, 16,896 LDS bytes and zero scratch remain.
+[Placement and code-object audit](../evidence/qwen-q4-wmma-physical-map-build-r1/result.json).
+
+The HIP module fixture loads the exact control and two permuted
+images. All three feed the selected persistent-zero MXFP4 down
+kernels and use the same 3,610 gate/up workgroups over 361 descriptors.
+It checks all 13,107,200 half gate/up words, 52,428,800 F32 down words
+and their guards bit for bit. Twenty-four balanced event samples
+per arm measure the isolated gate and gate plus down intervals.
+
+| Synthetic PP2048 interval | Stock (ms) | Placement A (ms) | Placement B (ms) |
+| --- | ---: | ---: | ---: |
+| Gate/up | 4.821602 | 4.820822 | 4.815022 |
+| Gate/up and native down | 8.160861 | 8.171260 | 8.158021 |
+
+The chain changes +0.127% and −0.035% in the raw medians. Both
+paired order medians for gate/up change in opposite directions
+within one percent. The measured effects do not establish a
+repeatable stage improvement or a model prefill gain. Keep stock.
+Frozen review and local replay agree, 17 hashes verify, and both
+external scans confirm retirement and an empty KFD.
+[Fixture review](../evidence/halo-qwen-q4-gate-physical-vgpr-fixture-20261127-r1/local-review.json) ·
+[Paired order deltas](../evidence/halo-qwen-q4-gate-physical-vgpr-fixture-20261127-r1/paired-order.json).
+Plan `eb5ce4322b6cfb31145c3b1c0c05ee1312baab53612eaaaf844909b56a1b2e29`,
+strong `a8322cc24c3c9c780ca87aea56ec13afe95b486f2f7ce5094cab908083624eb7`,
+release `5787fab356ada14fcfec9cdb6fbbcbc8c6bff632978227b36c4c70032682c7d2`.
+
+### Memory requests in the selected Qwen Q4 prefill
+
+The same stock binary as the Grid4 original-model control runs two
+ROCm 7.2.4 counter passes on `.157`. Each uses the original Antirez
+Q4 GGUF, the same 2,048 physical input IDs, C1, chunk2048, 4,096
+allocated tokens, one AR output and prefix reuse off. The validator
+joins all 223 target dispatches to the corresponding kernel records
+in each pass. Launch geometry and the first output ID match. The
+installed ROCprofiler and counter definitions match the retained
+gfx1151 calibration hashes. `FETCH_SIZE` and `WRITE_SIZE` represent
+memory-interface request bytes in KiB, converted here to decimal GB.
+[ROCm counter collection](https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/docs-7.2.3/how-to/using-rocprofv3.html).
+
+| Prefill family | Launches | Read GB | Read GB/s | Write GB | Write GB/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4_K mixed gate/up | 48 | 23.433 | 102.38 | 0.611 | 2.65 |
+| MXFP4 persistent-zero down | 95 | 11.532 | 71.48 | 4.886 | 30.11 |
+| Packed SSM Grid4 | 34 | 6.215 | 38.91 | 2.398 | 14.80 |
+| Fused F32 expert retirement | 46 | 7.843 | 78.04 | 2.870 | 28.56 |
+
+Each rate divides the bytes by the summed kernel durations in its
+own diagnostic pass. Gate/up carries the largest read volume of
+these families. Grid4 takes approximately the same time as MXFP4
+down with about 54% of its read volume. The counters do not identify
+operand types, compute stalls, LDS conflicts, or the device's
+sustainable bandwidth ceiling. The separate dispatch trace without
+counter collection gives the stock kernel intervals. Use the
+unprofiled TG128 windows for model throughput.
+
+Both counter passes, the frozen review and local replay pass. All
+31 hashes verify. The two external scans find no owned processes
+or KFD clients and preserve the original model metadata.
+[Counter review](../evidence/halo-qwen-q4-prefill-memory-counters-20261127-r1/local-review.json) ·
+[Separate-trace timing comparison](../evidence/halo-qwen-q4-prefill-memory-counters-20261127-r1/traffic-baseline.json).
+Plan `54e4f4da2c3fe9fe1f0a93fa7e7a21a9f2a4f707c5d3857bc10e91ca0678d982`,
+strong `3ae7f1053e585a9723beb7862da48ff593be0802594106bed4382e0327b58299`,
+release `6a0216316f7de747eab0b2c09192ce36603a35598b45cc02dac7c26f6c431629`.
+
 ### Stage-ordered weights for the GDN Panel16 output projection
 
 The current Q4 trace spends 71.007 ms in 36 shared Q8_0/F16 Panel16
