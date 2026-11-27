@@ -7480,6 +7480,47 @@ Plan `702d0cad3ce5295d25147464cac7a5cec06eb186c00f675e4515990959bb02f7`,
 strong `4091722c1a0ff4f428feec741bf738f0b5a78bbe4a7b5175215476af61608bfe`,
 release `132fe153a336ea8cb5f11893bd18c38334437316c48146dd7df6c8db496eb8d9`.
 
+##### Repeat the compact final layer on the current provider
+
+The private relink rebases the compact host calls on the provider that
+retains fixed SSM, GDN and HC for continued prefill. Bench and server pass
+masked build-info. Three previously verified device objects and the tile
+selector are retained from the compact build. The other 53 archive members
+match the current parent byte for byte.
+
+Two excluded warmups precede eight native C1 PP2048/TG128 AR walks, four
+per arm, with the same 2,048 physical IDs, 4,096 context and prefix reuse
+off. First logits and the greedy and seeded restored continuation digests
+match bit for bit. Each measured and warmup stream has the same 128 IDs.
+
+| Original Q4 | Complete final layer | Compact final layer |
+| --- | ---: | ---: |
+| Native prefill (tok/s) | 1624.313 | 1647.949 |
+| Native AR (tok/s) | 26.010 | 26.003 |
+| Final QKV in separate TG1 traces (ms) | 5.136 | 0.801 |
+| Work after final pooling and before the head in TG1 traces (ms) | 21.844 | 5.960 |
+
+Native prefill improves 1.455%, or 18.084 ms per chunk. The candidate
+wins all four adjacent pairs and its slowest sample exceeds the fastest
+control. Pooling the four candidate timings in this window with the four
+in the previous comparison yields 1644.920 tok/s across eight samples.
+The best balanced window reaches 1647.949 tok/s, 38.051 ms per 2,048
+tokens short of 1700. The compact mode is qualified for this physical
+corpus and retained in the private relink pending normal-provider wiring.
+
+The two traces recover 20.220 ms in the two changed regions. Their full
+prefill sums are within 0.105 ms of each other because other stages take
+longer in the candidate capture. The unchanged signatures through state
+publication, the head and AR path match. Use the unprofiled corpus walk
+to measure the model-level effect.
+
+Review and replay match, 101 hashes verify and both external scans pass.
+[Repeat review](../evidence/halo-qwen-q4-compact-provider-core2k-20261127-r1/local-review.json).
+[Rebased bench and server](../evidence/qwen-q4-compact-provider-build-r1/result.json).
+Plan `066196b420262f63d05977655173c6f32991e7d6c08368cb601e75a59f5176a6`,
+strong `b4ea83309b737b21fe874a5cfb248eec0ddd696a318a53b9c734be82f8a3c3d8`,
+release `3a14186f0dc4572e28a3ccc6694cd28f07a8965774f52d7ca6837248c9a5ecf5`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
