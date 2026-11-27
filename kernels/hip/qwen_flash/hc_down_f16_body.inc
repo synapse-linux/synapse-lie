@@ -30,7 +30,11 @@
 #pragma unroll
   for (int i = 0; i < B_IT; ++i) {
     const int c = tid + i * 256;
+#if defined(LIE_HC_DOWN_INPUT_PANEL)
+    bp[i] = X + HcInputPanelOffset<Panel>(min(t0 + c / CPR, T - 1), (c % CPR) * 8);
+#else
     bp[i] = X + (size_t)min(t0 + c / CPR, T - 1) * ldx + (c % CPR) * 8;
+#endif
     bl[i] = c < BN * CPR ? (c / CPR) * LDS + (c % CPR) * 8 : -1;
   }
   HcDownVector4 ra[A_IT], rb[B_IT];
@@ -69,7 +73,11 @@
         ra[i] = *(const HcDownVector4*)(ap[i] + k0);
 #pragma unroll
       for (int i = 0; i < B_IT; ++i)
+#if defined(LIE_HC_DOWN_INPUT_PANEL)
+        rb[i] = *(const HcDownVector4*)(bp[i] + k0 * Panel);
+#else
         rb[i] = *(const HcDownVector4*)(bp[i] + k0);
+#endif
     }
 #pragma unroll 2
     for (int kk = 0; kk < BK; kk += 16) {

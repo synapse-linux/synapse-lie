@@ -16,7 +16,8 @@ assert native['threads']==256 and native['waves']==8
 shape=next(v for v in native['tails']if v['rows']==2048)
 assert shape['grid']==[5,64]and shape['unique_outputs']==2048*320
 source=(here.parents[1]/'kernels/hip/qwen_flash/hc_down_fixed_surface.hip').read_text()
-assert source.count('#include "hc_down_f16_body.inc"')==1
+assert source.count('#include "hc_down_f16_body.inc"')==2
+assert '#define LIE_HC_DOWN_INPUT_PANEL 1\n#include "hc_down_f16_body.inc"' in source
 assert 'constexpr int BM=64,BN=32,WTM=16,WTN=16,BK=256,NBUF=1;'in source
 assert 'constexpr int M=320,K=10240,T=2048,ldw=10240,ldx=10240;'in source
 assert 'constexpr float scale=0.25f;'in source

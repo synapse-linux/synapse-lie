@@ -31,7 +31,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "      if (lie_qwen_hqv_valid(&binding)) {",
-      "new": "      if (lie_qwen_hqv_valid(&binding)) {\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n        if (register_even_scope && lie_qwen_hc_q4_residual_view_valid(&binding,q4_residual)) {\n          if (!lie_hip_qwen_hc_q4_residual_produce(&binding,q4_residual,c.rms_eps,stream_) ||\n              !lie_qwen_hqv_publish(q8_view,&binding)) {\n            lie_qwen_hqv_fail(q8_view);\n            return;\n          }\n          q4_residual->pending = true;\n          publish_half();\n          return;\n        }\n#endif"
+      "new": "      if (lie_qwen_hqv_valid(&binding)) {\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n        if (register_even_scope && lie_qwen_hc_q4_residual_view_valid(&binding,q4_residual)) {\n          q4_residual->panel32_input = q4_residual->panel32_input &&\n              HcDownChainEnabled() && lie_qwen_hc_down_chain_eligible(&request,true);\n          if (!lie_hip_qwen_hc_q4_residual_produce(&binding,q4_residual,c.rms_eps,stream_) ||\n              !lie_qwen_hqv_publish(q8_view,&binding)) {\n            lie_qwen_hqv_fail(q8_view);\n            return;\n          }\n          q4_residual->pending = true;\n          if (!q4_residual->panel32_input) publish_half();\n          return;\n        }\n#endif"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -66,7 +66,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32()",
-      "new": "    const float* next_norm =\n        il + 1 < c.num_layers\n            ? (c.IsPleLayer(il + 1) ? nullptr\n                                    : layers[il + 1].hc_attn.norm.f32())\n            : model_->hc_head().norm.f32();\n    lie_qwen_hc_q4_residual q4_residual{};\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));\n    if (deferred_q4 && allow_q8_view && q4_fixed_prefill_position && n == 2048 && next_norm &&\n        !wide_mixer_ && c.hidden_size==2560 && c.hc_count==4 && c.hc_low_rank==320 &&\n        c.num_experts==512 && c.num_experts_used==10 && hc_state_.inject_parts==3 &&\n        session.VisionLayout().PrefixLength()==0 &&\n        l.ffn_gate_exps.type==GgmlType::kQ4_K && l.ffn_up_exps.type==GgmlType::kQ4_K &&\n        l.ffn_down_exps.type==GgmlType::kMXFP4 &&\n        model_->LieHcUpPanelMode()==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL &&\n        lie_hc_panel_borrow_.owner) {\n      lie_gpu_weight_mirror_view panel{};\n      lie_error detail{};\n      const auto status=lie_qwen_hc_up_panel_lookup(model_->LieHcUpPanelOwner(),\n          &lie_hc_panel_borrow_,UINT32_MAX,l.hc_ffn.up.data,n,LIE_HCP_VIEW,true,true,&panel,&detail);\n      if (status==LIE_OK) {\n        q4_residual.panel = panel.mirror;\n        // The low-rank half prefix and four norm scales precede these weights.\n        q4_residual.weights = {s_.hc_gate + std::size_t(n) * (c.hc_low_rank + 4),\n                               std::size_t(n) * 4 * sizeof(float)};\n      } else if (status!=LIE_UNSUPPORTED) {\n        AssignError(error_msg,detail.message);\n        return false;\n      }\n    }\n#endif\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32()"
+      "new": "    const float* next_norm =\n        il + 1 < c.num_layers\n            ? (c.IsPleLayer(il + 1) ? nullptr\n                                    : layers[il + 1].hc_attn.norm.f32())\n            : model_->hc_head().norm.f32();\n    lie_qwen_hc_q4_residual q4_residual{};\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n        lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));\n    if (deferred_q4 && allow_q8_view && q4_fixed_prefill_position && n == 2048 && next_norm &&\n        !wide_mixer_ && c.hidden_size==2560 && c.hc_count==4 && c.hc_low_rank==320 &&\n        c.num_experts==512 && c.num_experts_used==10 && hc_state_.inject_parts==3 &&\n        session.VisionLayout().PrefixLength()==0 &&\n        l.ffn_gate_exps.type==GgmlType::kQ4_K && l.ffn_up_exps.type==GgmlType::kQ4_K &&\n        l.ffn_down_exps.type==GgmlType::kMXFP4 &&\n        model_->LieHcUpPanelMode()==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL &&\n        lie_hc_panel_borrow_.owner) {\n      lie_gpu_weight_mirror_view panel{};\n      lie_error detail{};\n      const auto status=lie_qwen_hc_up_panel_lookup(model_->LieHcUpPanelOwner(),\n          &lie_hc_panel_borrow_,UINT32_MAX,l.hc_ffn.up.data,n,LIE_HCP_VIEW,true,true,&panel,&detail);\n      if (status==LIE_OK) {\n        q4_residual.panel = panel.mirror;\n#if LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED\n        static const bool ffn_panel32 = lie_kernel_variant_enabled(true,\n            std::getenv(\"LIE_DIAG_Q4_HC_FFN_PANEL32\"));\n        q4_residual.panel32_input = ffn_panel32 && start_pos == 0 &&\n            first_layer == 0 && end_layer == c.num_layers && !correction_hidden &&\n            lie_gufo::activation_observer == nullptr;\n#endif\n        // The low-rank half prefix and four norm scales precede these weights.\n        q4_residual.weights = {s_.hc_gate + std::size_t(n) * (c.hc_low_rank + 4),\n                               std::size_t(n) * 4 * sizeof(float)};\n      } else if (status!=LIE_UNSUPPORTED) {\n        AssignError(error_msg,detail.message);\n        return false;\n      }\n    }\n#endif\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32()"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -96,7 +96,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    if (!down_chain) {",
-      "new": "    if (!down_chain) {\n      if (q4_norm.rows) {\n        AssignError(error_msg,\"Q4 deferred norm has no exact half down reader\");\n        return false;\n      }"
+      "new": "    if (!down_chain) {\n      if (packed_q4 || q4_norm.rows) {\n        AssignError(error_msg,\"Q4 deferred norm has no exact half down reader\");\n        return false;\n      }"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -127,6 +127,26 @@
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "      deferred_ticket, &deferred, has_inject ? m.inject.f32() : nullptr,\n      inject, ordinary_prefill && normed && consume_deferred &&\n        epilogue_route.fused_inject && epilogue_route.inject_parts == 3 &&\n        epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_DEFERRED);",
       "new": "      deferred_ticket, q4_norm.rows ? &q4_norm : &deferred,\n      has_inject ? m.inject.f32() : nullptr, inject,\n      ordinary_prefill && normed && epilogue_route.fused_inject &&\n        epilogue_route.inject_parts == 3 &&\n        ((consume_deferred && epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_DEFERRED) ||\n         (q4_norm.rows && epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_RAW_F16)));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool use_q8_view=q8_view&&(q8_view->live||q8_view->failed);\n  lie_qwen_hqv_binding view_binding;",
+      "new": "  const bool use_q8_view=q8_view&&(q8_view->live||q8_view->failed);\n  const bool packed_q4 = q4_residual && q4_residual->pending && q4_residual->panel32_input;\n  if (packed_q4 && (!use_q8_view || !normed || !ordinary_prefill || !produce_q8 ||\n                    n_tokens != 2048)) {\n    AssignError(error_msg,\"Q4 packed input has no matching consumer\");\n    return false;\n  }\n  lie_qwen_hqv_binding view_binding;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!lie_qwen_hqv_take(q8_view,&expected,eligible,half_ready)) {",
+      "new": "    if (!lie_qwen_hqv_take(q8_view,&expected,eligible,half_ready || packed_q4)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (fused_projection) {\n    // The up projection writes x_half; keep its input in the gate buffer.",
+      "new": "  if (packed_q4 && fused_projection) {\n    AssignError(error_msg,\"Q4 packed input cannot use the wide half reader\");\n    return false;\n  }\n  if (fused_projection) {\n    // The up projection writes x_half; keep its input in the gate buffer."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      // Same input-stage identity/cache as Dense's original F16 route.\n      PrepareHalfInput(s_.xn, n_tokens, c.HcDim());",
+      "new": "      // The panel belongs only to the adjacent view and has no row-major identity.\n      if (!packed_q4) PrepareHalfInput(s_.xn, n_tokens, c.HcDim());"
     }
   ]
 }

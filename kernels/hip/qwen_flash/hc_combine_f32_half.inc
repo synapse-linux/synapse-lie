@@ -127,7 +127,11 @@
       *reinterpret_cast<float4*>(norm_row + e) = n;
 #endif
 #endif
+#if defined(LIE_HC_Q4_PANEL32)
+      __half* half = norm_half + HcInputPanelOffset<32>(t, e);
+#else
       __half* half = norm_half + (static_cast<std::size_t>(t) * hc_dim) + e;
+#endif
       *reinterpret_cast<__half2*>(half) = __floats2half2_rn(n.x, n.y);
       *reinterpret_cast<__half2*>(half + 2) = __floats2half2_rn(n.z, n.w);
     }

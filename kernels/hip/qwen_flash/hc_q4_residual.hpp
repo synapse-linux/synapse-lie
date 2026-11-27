@@ -3,6 +3,7 @@
 // Shared producer and MoE bodies with the two-step F32 residual update.
 #pragma once
 #include "lie/qwen_hc_q4_residual.h"
+#include "hc_down_input_panel.hpp"
 #include "hc_moe_register_even_map.h"
 #include "hc_q4_residual_math.hpp"
 #include <cstdlib>
@@ -18,6 +19,28 @@ __global__ void HcQ4ResidualProducer(float* res, const float* block_out, const f
 #define LIE_HC_Q8_REGISTER_EVEN_PRIVATE 1
 #define LIE_HC_Q4_DEFER_RESIDUAL 1
 #include "hc_combine_f32_half.inc"
+#undef LIE_HC_Q4_DEFER_RESIDUAL
+#undef LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+#undef LIE_HC_Q8_NORM_VIEW
+#undef LIE_HC_NEXT_INJECT
+}
+
+template<int Mode>
+__global__ void HcResidualInputReuse(float* res, const float* block_out, const float* inject,
+    std::uint32_t runtime_parts, const float* gamma, float* xn, __half* norm_half,
+    std::uint32_t runtime_hidden, float eps, const float* next_w, float* next_inject,
+    float* norm_scales, float* residual_weights) {
+  static_assert(Mode == 1);
+  const auto hidden = runtime_hidden;
+  const auto inject_parts = runtime_parts;
+  constexpr bool kWaveScale = true, kMaterialize = false;
+#define LIE_HC_NEXT_INJECT 1
+#define LIE_HC_Q8_NORM_VIEW 1
+#define LIE_HC_Q8_REGISTER_EVEN_PRIVATE 1
+#define LIE_HC_Q4_DEFER_RESIDUAL 1
+#define LIE_HC_Q4_PANEL32 1
+#include "hc_combine_f32_half.inc"
+#undef LIE_HC_Q4_PANEL32
 #undef LIE_HC_Q4_DEFER_RESIDUAL
 #undef LIE_HC_Q8_REGISTER_EVEN_PRIVATE
 #undef LIE_HC_Q8_NORM_VIEW
@@ -81,7 +104,9 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* 
   if (!lie_qwen_hc_q4_residual_view_valid(b,state) || state->pending ||
       !__builtin_isfinite(eps) || eps<=0) return false;
   const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
-  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ4ResidualProducer,dim3(b->rows),dim3(256),0,
+  const auto kernel = state->panel32_input ? lie::qwen_hip::hc::HcResidualInputReuse<1>
+                                            : lie::qwen_hip::hc::HcQ4ResidualProducer;
+  hipLaunchKernelGGL(kernel,dim3(b->rows),dim3(256),0,
       static_cast<hipStream_t>(stream),f(LIE_QWEN_HQV_RES),f(LIE_QWEN_HQV_BLOCK),
       f(LIE_QWEN_HQV_INJECT),3,f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_NORMAL),
       static_cast<__half*>(b->span[LIE_QWEN_HQV_NORM_HALF].data),2560,eps,

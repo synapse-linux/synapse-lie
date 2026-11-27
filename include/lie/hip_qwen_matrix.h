@@ -39,6 +39,10 @@ bool lie_hip_qwen_hc_down_silu_half_retired(
 bool lie_hip_qwen_hc_down_fixed_surface(
     const lie_qwen_hc_down_chain_bindings *,void *stream);
 #endif
+#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED
+/* The paired Q4 producer owns the 32-token input layout. */
+bool lie_hip_qwen_hc_down_panel32(const lie_qwen_hc_down_chain_bindings *,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

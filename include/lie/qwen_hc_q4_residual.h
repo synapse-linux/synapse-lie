@@ -14,6 +14,8 @@ typedef struct {
     lie_qwen_hqv_span weights;
     const void *panel;
     bool pending;
+    /* Layout of the adjacent F16 loan when pending is true. */
+    bool panel32_input;
 } lie_qwen_hc_q4_residual;
 
 static inline bool lie_qwen_hc_q4_residual_view_valid(

@@ -6970,6 +6970,105 @@ Plan `7e27c2448f7f6862c3da1a289af3e69a883fbefae1a07a0ca14c13a65de1e936`,
 strong `a1cf0f6eaedcf505ca07255e681b64f579fb71b9ce785a8c945070d9b3cafa19`,
 release `bf8456d5fd2a22279ea395eb5958a4fbaf2e768da5f62edc08fab57299079019`.
 
+The tracked provider carries the F16 layout on the one-use Q4 residual
+state and selects the producer and fixed down reader together. The
+packed loan does not publish a row-major cache identity. The default
+applies to the initial full prefill under the existing gfx1151 Q4
+residual guard, and the row-major path remains available with
+`LIE_DIAG_Q4_HC_FFN_PANEL32=0`. Both clients use the same provider.
+All 33 GPU functions across the two rebuilt members match the
+qualified private build byte for byte. The other 54 archive members
+outside the two device members and executor match the parent.
+
+Four balanced original Q4 PP2048/TG128 C1 AR pairs compare the
+tracked default with the row-major override. Two warmups are excluded.
+
+| Metric | Row-major | Default FFN Panel32 |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1648.906 | 1652.618 |
+| Unprofiled AR decode (tok/s) | 25.99942 | 25.99859 |
+| FFN producer, down and mix in TG1 traces (ms) | 134.562 | 128.340 |
+
+The aggregate prefill improvement is 0.225%, with two of four pairs
+favorable and positive aggregates in both run orders. The two
+standalone traces verify exactly 47 changed pairs and equal remaining
+geometry. The target chain difference is 6.222 ms in those traces.
+Complete first logits, restored decode logits and all 128 IDs match.
+At the integrated measured rate the 1700 target needs another
+34.54 ms per PP2048 chunk.
+
+Both GPU-masked clients, the native runs and the independent review
+pass. The CPU replay matches all 101 hashes and both external
+retirement and KFD scans pass. All 28 focused host and source checks
+pass under ASan/UBSan with leak detection disabled. The initial host
+attempt recorded two source-contract failures on the old row-major
+handoff expression. The updated test checks the layout tag and
+publication guard together.
+[Tracked build and ISA audit](../evidence/qwen-q4-hc-ffn-panel32-provider-build-r1/isa.json).
+[Default model review](../evidence/halo-qwen-q4-hc-ffn-panel32-default-core2k-20261127-r1/local-review.json).
+Plan `9f57e52f90a88196ab9fcc76548d05a01fb2534b56b4d602dc86cccc62fb70f6`,
+strong `36848871f8cbb495ee5e1a8eed8c37f3c18ab9ec049c16246f466ee3afe5fff8`,
+release `671918124f655de2a55f653d1ad0c6e8005bae1693c5044a966fe381bc0951a0`.
+
+### Emit the same F16 panels before packed SSM
+
+The attention-side HC dimension owner, fixed HC-down projection and
+packed SSM mixer use the same three launches. In the candidate the
+dimension owner publishes the F16 surface directly in 32- or
+128-token panels. The next projection consumes that layout, and
+the original packed SSM mixer consumes its output. The native fixture
+bodies match the selected provider. The new producer bodies retain
+92 VGPR, 512 LDS bytes, two static barriers and zero spills.
+
+| Synthetic PP2048, 24 samples per arm | Producer (ms) | Three-stage chain (ms) |
+| --- | ---: | ---: |
+| Native row-major | 2.204105 | 3.800265 |
+| 32-token panels | 2.203280 | 3.692170 (-2.844%) |
+| 128-token panels | 2.211520 | 3.702570 (-2.571%) |
+
+Both panel widths improve 23 of 24 complete-chain pairs. Both preserve
+the residual, F32 scales and next injection, the normalized F16 words
+after reversing the panel address map, both HC-down outputs, the
+packed F16 SSM input and the reconstructed F32 norm. Separate and
+aliased injection runs match bit for bit and retain all guards.
+Across 34 reached SSM sites, the 32-token chain delta corresponds
+to about 3.68 ms if it transfers unchanged. This fixture supplies
+operator timings on synthetic data.
+
+Masked preflight and independent review exit zero. Local replay
+matches all 17 hashes and two external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-attention-direct-panel-fixture-20261127-r1/local-review.json).
+Plan `b60abd64c8fb8ab222fbfdaeeff7f204b72b281ce13ff9957114ed97e15d6372`,
+strong `ef7a171344e08218e437c7dd0128303e2e553389e12fd350d5a2e6d5e7dfb755`,
+release `a7e2d5555f83aa110b288e3f221f1d56afe7c09183405a1cfdfa83bb12fff2d3`.
+
+The original Antirez Q4 comparison holds the 47 FFN panels selected in
+both arms. Four balanced PP2048/TG128 C1 AR pairs change only the 34
+attention-side panels that feed packed SSM. Two warmups are separate.
+
+| Original Q4 | FFN panels | FFN and attention-side panels |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1656.835 | 1656.333 |
+| AR decode (tok/s) | 26.00652 | 26.02546 |
+| Attention-side HC chain, TG1 trace (ms) | 135.674 | 132.423 |
+
+First full logits, restored decode logits and all 128 IDs match.
+The trace confirms the 34 intended producer/down pairs and matching
+remaining dispatch geometry, including decode. The attention-side
+change loses 0.030% in aggregate prefill, with two favorable pairs
+and opposite signs by order. Keep the attention-side layout row-major.
+The FFN-only arm independently reproduces more than 1650 tok/s with
+all four samples above that rate. The 1700 target still needs about
+31.39 ms per 2048-token chunk at that measured aggregate.
+
+Both masked clients and the original-model commands pass. The frozen
+review and CPU replay agree on 101 artifact hashes. External closure
+verifies two empty owned-process and KFD scans.
+[Model review](../evidence/halo-qwen-q4-hc-combined-panel32-core2k-20261127-r1/local-review.json).
+Plan `2e7525a04e48cb27471a94c452a1884a98f711fafab4a19ab0cdf33367df9569`,
+strong `79a56b7eb5fb33928e6fbfade4652795306b115f73022b50ee3b5c50bb95eb56`,
+release `6e0b953b9f5e18b301694d23b44ab6bf7c7dd23aabfe270f211c62acd23a698d`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume

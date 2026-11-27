@@ -4031,6 +4031,11 @@ or `LIE_DIAG_Q4_DIRECT_LAST_ROUTE=0` to use the earlier compact route map.
 The optional `LIE_QWEN_Q4_DOWN_BM256=1` controls the narrow MXFP4 down tile
 independently.
 [Automatic compact final-layer qualification](docs/PROGRESS.md#automatic-compact-final-route-in-the-wide-q4-profile).
+The same Q4 prefill profile passes the FFN norm to its fixed HC-down
+projection in 32-token F16 panels. The paired handoff uses the existing
+allocation and applies to the initial full chunk. Set
+`LIE_DIAG_Q4_HC_FFN_PANEL32=0` to select row-major input.
+[FFN panel qualification](docs/PROGRESS.md#emit-hc-down-f16-panels-directly-from-the-ffn-norm-producer).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
