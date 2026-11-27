@@ -9350,6 +9350,76 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### Routed Q4 gate and down with empty activation stripes
+
+An exact-shape prototype skips staging an entirely empty 32-token
+activation stripe. Q4_K gate/up skips its LDS writes. MXFP4 down skips
+the alias-row reads and LDS writes. Partial stripes, weight decoding,
+WMMA operations and output stores keep the selected path. The 48-layer
+routing histogram places 9,371 of 47,928 activation packets in the
+skipped class across 16,917 descriptors. The projected avoided accesses
+are 15.35 GB of logical gate/up LDS stores and 7.68 GB of logical down
+activation requests. The latter target an aliased row, so this count
+does not establish physical traffic. The projection applies to the
+full-layer geometry covered by the specialization.
+
+The gfx1151 fixture shapes come from the original model's layer 20.
+They include 147 wide and 214 narrow descriptors, 20,480 live slots,
+13,107,200 F16 outputs and 52,428,800 F32 outputs. All output words and
+2,048 guard checks match. The control is the extracted selected HIP
+module. Candidate register counts fall from 178 to 176 for gate/up,
+128 to 125 for BN64 down and 180 to 173 for BN128 down, with unchanged
+LDS allocation and no spills.
+
+| Synthetic chain, 24 balanced groups per mode | Median (ms) | Paired change |
+| --- | ---: | ---: |
+| Selected module | 8.242 | |
+| Gate/up skip only | 8.251 | +0.110% |
+| Down skip only | 8.286 | +0.540% |
+| Both skips | 8.284 | +0.516% |
+
+The isolated gate/up median moves from 4.841 to 4.829 ms. A second
+native stream reaches 4.835 ms, and the complete chain splits by
+measurement order for gate/up only (−0.062% and +0.119%). The isolated
+down median grows from 3.214 to 3.231 ms. Both variants remain private.
+The fixture and independent review exit zero. Local replay matches,
+all 17 hashes verify and two external scans find empty owned groups
+and KFD with unchanged model metadata.
+[Geometry](../evidence/qwen-q4-routed-live-activation-build-r1/coverage.json) ·
+[Fixture review](../evidence/halo-qwen-q4-routed-live-activation-fixture-20261128-r1/local-review.json).
+Plan `a2b747aed790a8c633cd45a3ce693786a18e7c07512095d9dfb1b305ba87fa0e`,
+strong `e29d6bdc11af32d0ba21af08e49371abe71753eaeca91aa57be7c740911e6e1b`,
+release `f5b17abca0f679504f14c87c1ba47a1303b30ee3c0058bfc957dc1e3dcb927d9`.
+
+### MXFP4 down quad-register output
+
+The attempted epilogue exchanges F32 accumulator registers within
+each four-lane quad. It then writes the same 16-byte output chunks.
+A host enumeration verifies the intended mapping across 194 width
+and tail cases. It does not verify the device accumulator or the
+generated instructions. The gfx1151 objects contain both permutations
+and 16-byte stores. Static barrier sites drop from 7 to 4 for BN64
+and from 11 to 4 for BN128, with no spills.
+
+The synthetic original-route fixture passes gate/up parity and fails
+at the down comparison. A fresh fixture forces both DPP exchanges
+with explicit instructions. It fails at F32 output word zero, where
+the selected module reports bits 1095125893 and the candidate
+reports 3266747157. Both fixture exits are 1 and both stop before
+timing. The reviewer does not run after the failed fixture. Collection
+verifies 13 artifacts per attempt, and the external release checker
+passes two owned retirement and KFD scans per attempt. The selected
+epilogue remains in use.
+[First device failure](../evidence/halo-qwen-q4-mxfp4-quad-output-fixture-20261128-r1/remote/fixture.stderr) ·
+[Explicit DPP failure](../evidence/halo-qwen-q4-mxfp4-quad-output-fixture-20261128-r2/remote/fixture.stderr) ·
+[Device resources](../evidence/qwen-q4-mxfp4-quad-output-build-r2/result.json).
+R1 plan `ecdb5618954bb063a20e35f7e6d29c8a5c74e031d9fecbdaba815ef6930211fe`,
+strong `3df1f2a0a86fbc44c9952cd4aadf96da491cb5a7c81d20b8ca265cf79dcb8992`,
+release `3872a9b5886576653fd09bb47fd706e4d60f174152b60590f83482120216ab79`.
+R2 plan `23f3a8fa5f5b00a6feb7a9fed20c3df57cccf7915078225542694ef8f82d1028`,
+strong `7cc830fae399a505d0972f14ad4e0f198be600afabbb901e6deaaee203bdab52`,
+release `8e8fc4be41e319957704e07a06fc9f28e4fdf207b12c65a88ce7f63a90cd1eda`.
+
 ### Group vector reads in the Q4 F32 expert retirement
 
 The selected PP2048 trace spends about 100 ms in 46 F32 expert
