@@ -7503,6 +7503,113 @@ Plan `83b418082cb9723c3339c24fabcf9990819753cbb0c613d0e2d3efc0dfc74a2d`,
 strong `d25fd6eee0a38f7ff7e4167c15f7025ebfda0dfaaf0361334b25906f57b647eb`,
 release `19ddc196d5d135c8005b486631d5c2b254f6d5259f1c1a56edbecfb1f1d8ff1f`.
 
+#### Change the Q4_K gate/up workgroup order
+
+The trace with the previous compact final layer spends 231.249 ms
+in 48 mixed-width Q4_K gate/up launches, 17.794% of summed PP2048
+kernel time. Each feature tile represents 180 KiB of original
+Q4_K gate/up weights. The synthetic comparison changes the order
+of the same 3,610 workgroups for the retained layer 20 histogram.
+The gate/up weights, F16 activations, WMMA dependencies, SwiGLU
+rounding and both MXFP4 down bodies are unchanged.
+
+| Synthetic PP2048, 24 samples per arm | Gate/up (ms) | Gate/up plus down (ms) | Chain faster pairs |
+| --- | ---: | ---: | ---: |
+| Native descriptor order | 4.859198 | 8.664242 | |
+| Five feature tiles per group | 4.810979 | 8.584685 | 21/24 |
+| One feature tile per group | 4.831219 | 8.606204 | 10/24 |
+
+Both variations match 13,107,200 F16 gate/up words, all 52,428,800
+F32 down outputs and guards bit for bit. Both keep 16,896 LDS
+bytes, zero private bytes or spills and 18 static barriers.
+The five-feature variant uses 178 VGPR, like the native fixture.
+Its complete chain is 0.918% faster in the fixture. The request
+model across 47 archived layers finds a trade-off between reuse
+of the gate/up weights and reuse of the activations. It assumes
+perfect reuse inside arbitrary logical workgroup groups. The
+model does not measure physical cache traffic or GPU order.
+
+The independent review and replay agree and verify 17 hashes.
+Both external scans are clear.
+[Fixture review](../evidence/halo-qwen-q4-gate-raster-fixture-20261127-r1/local-review.json).
+[Logical request model](../evidence/qwen-q4-gate-raster-build-r1/cost-model.json).
+Plan `5fdfbf441c7c621a6de2ab5ce8914603ee77a4daa62a2499fd59d7fe8b82e894`,
+strong `7b43658cfd7c17159f396b75de3829c1cc24e7dd0e517d25082be36ec36cace7`,
+release `ae8865d1881de48dc4ae39433edc1bc57be92193d9e049627466b85b694f611b`.
+
+##### Original Q4 with five-feature workgroup groups
+
+Both arms retain the compact final layer. One routed object
+adds the five-feature gate/up order to 47 nonfinal layers.
+The final ten descriptors continue on the native body. Both
+frontends build and pass masked identity. The new image uses
+177 VGPR with the same 16,896 LDS bytes, memory instruction
+counts, WMMA count and static barriers as the fixture's 178-VGPR
+image. 52 existing device functions were audited, with
+ten IQ2 functions checked against their exact relocated codebook
+tables. Four routed and attention CTests pass with ASan/UBSan.
+
+| Original Q4 C1 PP2048/TG128 | Native order | Five-feature groups |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1626.531 | 1639.172 |
+| Unprofiled AR decode (tok/s) | 25.99003 | 25.98772 |
+| 47 changed gate/up calls in TG1 traces (ms) | 225.040 | 231.147 |
+| Sum of prefill kernels in TG1 traces (ms) | 1273.846 | 1296.941 |
+
+The native benchmark improves by 0.777%, or 9.710 ms per chunk.
+Two of four pairs improve. The ABBA and BAAB aggregates are
++1.978% and -0.419%. The gate/up trace is 6.107 ms slower.
+These observations leave the timing effect unresolved. The
+original-model candidate remains private. The best measured
+balanced Q4 prefill remains 1,641.902 tok/s, 42.628 ms per
+2,048-token chunk from 1,700.
+
+First-frontier logits, all restored continuation digests and all
+ten 128-token streams agree. The frozen review rejects the final
+MXFP4 width split. The last-row selector finds ten descriptors in
+both traces, divided 7/3 and 8/2 between wide and narrow. The
+corrected offline review keeps these shapes visible, confirms
+the same total and normalizes only this known allowance in the
+trace fingerprint. Every earlier gate descriptor count matches
+by layer. The rest of the dispatch inventory matches. The
+original review failure remains preserved. The offline review
+verifies all 101 hashes and both post-release scans pass.
+
+[Original model replay](../evidence/halo-qwen-q4-gate-raster-core2k-20261127-r1/offline-result.json).
+Plan `373eabf4e8938e4a788449c26bc0361ee7e591fc74c12cff06cd1e62dd5af943`,
+strong `0ae4a338ddc553da1db561e40110f570835ac989fa331627211364e419011adb`,
+release `4de503f2bef1b9cb7b74175f13a028e3445035e8c82b32ff61a9c35c83f752f5`.
+
+#### Stable token order within a routed expert bucket
+
+The fixture retains each routed slot and sorts within its existing
+expert bucket. It stages a slot bitmap in LDS, scans each slot's
+rank and republishes token and destination arrays before the
+original gate/up and down kernels. The 128-thread rank kernel uses
+17 VGPR, 2,576 LDS bytes, three barriers and no spills. Each
+expert's padding and all 20,480 slot assignments match the CPU
+order oracle. Both projection arrays and their guards match the
+native result bit for bit.
+
+| Synthetic PP2048, 24 samples per arm | Gate interval (ms) | Gate/up and down (ms) |
+| --- | ---: | ---: |
+| Original order | 4.832439 | 8.572505 |
+| Stable order, sort included | 4.834119 | 8.554666 |
+| Stable order, sort before timing | 4.837219 | 8.593165 |
+
+The chain with the sort included is 0.208% faster in its median
+and wins 17 of 24 paired comparisons. Ordering the same inputs
+before timing is 0.241% slower, with 16 favorable pairs. The
+small and discordant effects leave little basis for a model
+dispatch change. The fixture supplies no new model throughput.
+Review and replay match, the 17 collected hashes verify and both
+external scans pass.
+
+[Fixture review](../evidence/halo-qwen-q4-stable-route-fixture-20261127-r1/local-review.json).
+Plan `17810ac6ce30ee14c3d77c76ab7e00e221a7e61145d541e21d7fdf976ac1e8d4`,
+strong `1db5bda2b318006f96ccb8b2468f9dfca519aa0ce986a0bcd2782458e2847002`,
+release `98d36cc930ff8c45e955fd4529126993043f9d98afa5b4b1827011726cbee089`.
+
 ### MXFP4 activation addresses and register lifetime
 
 Four retained original-Q4 traces with 1,383 prefill launches
