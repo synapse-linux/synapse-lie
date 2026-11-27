@@ -7373,6 +7373,136 @@ Plan `41b1c6f646033465e436bc304efe8125d316b85341bd26f4d3d6bd77d2e61d27`,
 strong `48acdb581c676479b5320fe504e68f2be5bbddf5c9da7bc94f4ff4baa65ad512`,
 release `35490e989424b2d6e46d23dbe6b069551951fdb208f0377791a26d1b1133f6ea`.
 
+### Restrict final attention and FFN after full state publication
+
+The original dense attention context and output projection in
+the last layer produce 2048 rows. Only the last row reaches the
+head in the initial PP2048, C1 AR, single-logit path. Both arms
+retain the original QKV projection, K/V publication, index keys
+and pooling for all 2048 tokens. The diagnostic candidate
+submits the original ordered attention kernel for logical query
+groups 120–127 and quantizes/projects only the corresponding
+128 output rows. The unpublished prefix of `block_out` is zeroed
+before the existing HC and routing setup. Its storage cannot be
+read as a stale activation from the preceding layer.
+
+The candidate also uses the original selected expert descriptors
+for the last token and the one-row HC retirement. Its final
+route histogram need not match the full computation. Numerical
+qualification compares full first logits, captured-state restore
+and all generated IDs. The guard excludes sparse attention,
+steering, vision, speculative/MTP and noninitial prefill. Both
+clients have matching masked identities. All eight original
+functions in the modified attention device object match byte
+for byte. The route and attention CTests pass under ASan/UBSan
+with leak detection disabled.
+
+Two excluded warmups precede eight balanced unprofiled runs,
+with identical physical IDs, PP2048/TG128 and serving-cache reuse
+disabled. The full logits and restored continuation hashes
+match, as do all ten sequences of 128 outputs.
+
+| Original Q4 | All output rows | Final visible tail |
+| --- | ---: | ---: |
+| Native prefill (tok/s) | 1635.032 | 1641.521 |
+| Native AR (tok/s) | 26.00253 | 25.99273 |
+| Final attention stage, including initialization in candidate (ms) | 7.324 | 1.010 |
+| Work after final pooling and before the head in TG1 traces (ms) | 22.149 | 5.798 |
+| Final gate/up route tiles | 251 | 10 |
+
+The exact 1353 launch signatures through final state publication,
+the eight head signatures and the 1473 decode signatures match.
+The traced final slice drops by 16.351 ms. The native aggregate
+improves +0.397% (4.951 ms per chunk). Two timing pairs improve
+and two regress. The two corresponding order aggregates also
+have opposite signs. The new best balanced observation is
+1641.521 tok/s. It leaves 42.918 ms per chunk to reach 1700.
+The candidate remains diagnostic pending repeatable throughput.
+The replay matches 101 hashes and the two release scans are
+empty for owned processes and KFD, with model metadata unchanged.
+[Review](../evidence/halo-qwen-q4-final-visible-tail-core2k-20261127-r1/local-review.json).
+Plan `e00d59b776a3ccc633aef865cccde5ec92eec1da50d40dfc88bfc68078ef610b`,
+strong `1db24b227d5bb5434de25c4db5890d4301407c2a1664944ddab574b8e45b5dd9`,
+release `d6986285a248b35ad13ea37832b114dd0ec81c4096e57aa087ad85ca71dc9fca`.
+
+#### Compact final QKV tile map
+
+The full QKV projection uses 52 feature tiles by 16 token tiles.
+The candidate keeps the full 64 K/V tiles and the 48 Q/gate tiles
+of the last 128 tokens. It omits the other 720 workgroups and reads
+the same original weights. The CPU map check enumerates all 112
+retained coordinates and confirms their unique membership of
+the original grid. The arithmetic body, strides, logical
+token positions, K/V epilogue, pooling and index keys stay the same.
+
+The local build found the unlinked fixed-surface filename in
+the first recipe and then compiled the owning HIP translation
+unit. The 34 original device functions still match byte for
+byte. The new wave32 body uses 220 VGPRs, 49,152 bytes of LDS
+and zero private bytes or VGPR spills. The 56 other archive
+members match bit for bit and both clients pass masked identity.
+
+The comparison toggles the complete final-layer reduction in one
+binary, including the 112-workgroup QKV map. The control keeps the
+full final layer. It repeats the same physical IDs, C1 PP2048/TG128,
+AR and disabled prefix reuse. Two warmups are excluded from the
+eight balanced walks. Both first-frontier and restored decode
+logits match bit for bit. All ten 128-token streams match.
+
+| Original Q4 | Complete execution | Compact final layer |
+| --- | ---: | ---: |
+| Native prefill (tok/s) | 1624.883 | 1641.902 |
+| Native AR (tok/s) | 25.97356 | 26.00086 |
+| Final QKV projection in TG1 traces (ms) | 5.243 | 0.785 |
+| Work after final pooling and before the head in TG1 traces (ms) | 22.230 | 5.809 |
+
+The prefill aggregate improves +1.047% (13.065 ms per chunk).
+Both order aggregates improve (+1.199% and +0.895%), with three
+favorable pairs out of four. Candidate samples range from
+1604.306 to 1681.906 tok/s.
+The phase-specific comparison keeps the best balanced Q4 result
+at 1641.902 tok/s, 42.628 ms per chunk from 1700.
+The candidate is retained for the measured initial prefill scope.
+The diagnostic is linked in both bench and server but is not the
+provider's automatic default. The comparison does not isolate a
+separate native PP gain for the QKV map on top of the earlier
+tail-only diagnostic.
+
+The two TG1 traces verify the original 832 versus selected 112
+QKV workgroups, 251 versus ten final expert descriptors, and
+the one-row native retirement. All other launch signatures
+through final state publication match, as do the head and
+ordinary AR signatures. The final QKV and post-pooling slice
+account for 20.880 ms less summed GPU time in those captures. The matched offline
+review verifies all 101 hashes and both external scans pass.
+[Review](../evidence/halo-qwen-q4-final-qkv-tiles-core2k-20261127-r1/local-review.json).
+Plan `702d0cad3ce5295d25147464cac7a5cec06eb186c00f675e4515990959bb02f7`,
+strong `4091722c1a0ff4f428feec741bf738f0b5a78bbe4a7b5175215476af61608bfe`,
+release `132fe153a336ea8cb5f11893bd18c38334437316c48146dd7df6c8db496eb8d9`.
+
+#### Test KV-head scheduling in dense attention
+
+A gfx1151 fixture used the 2,048-token launch geometry with 1,536
+workgroups. A CPU map audit agreed on every tile and found fewer
+distinct KV tiles in logical groups of 64 workgroups for the
+same-KV-head order (1,672 versus 2,304). That count depends on the
+assumed grouping and does not measure hardware scheduling or traffic.
+
+With 24 balanced GPU timings per arm, the native median was 3.880 ms.
+Grouping an entire KV head at a time gave 3.928 ms (+1.22%). Grouping
+four query groups at a time gave 3.858 ms (-0.58%), with 14 of 24
+paired improvements. The latter arm's mean was 0.17% faster.
+Both gated and ungated modes preserve all compared output bits and
+guard words. Retain the native order for original-model workloads.
+These synthetic measurements did not run the GGUF.
+
+The offline review matches the frozen review and verifies all 17
+artifacts. Two external scans find no owned processes or KFD clients.
+[Review](../evidence/halo-qwen-q4-dense-head-raster-fixture-20261127-r1/local-review.json).
+Plan `83b418082cb9723c3339c24fabcf9990819753cbb0c613d0e2d3efc0dfc74a2d`,
+strong `d25fd6eee0a38f7ff7e4167c15f7025ebfda0dfaaf0361334b25906f57b647eb`,
+release `19ddc196d5d135c8005b486631d5c2b254f6d5259f1c1a56edbecfb1f1d8ff1f`.
+
 ### MXFP4 activation addresses and register lifetime
 
 Four retained original-Q4 traces with 1,383 prefill launches
