@@ -7373,6 +7373,62 @@ Plan `41b1c6f646033465e436bc304efe8125d316b85341bd26f4d3d6bd77d2e61d27`,
 strong `48acdb581c676479b5320fe504e68f2be5bbddf5c9da7bc94f4ff4baa65ad512`,
 release `35490e989424b2d6e46d23dbe6b069551951fdb208f0377791a26d1b1133f6ea`.
 
+### Reuse temporary buffers across Q4 prefill phases
+
+The unmodified native provider allocates separate buffers for the
+stacked SSM projection, the SSM convolution, the routed gate and
+the routed down output. The prototype reuses the allocation for
+the stacked projection (and its PLE view) as the later routed down
+output. The convolution shares storage with the routed gate. Each
+pair uses the larger original capacity and one device-resource
+owner. The SSM and FFN consumers are ordered on the executor
+stream. Session state, weight layout, row strides and arithmetic
+are unchanged. The diagnostic guard requires the reached Q4_K
+gate/MXFP4 down geometry and excludes MTP.
+
+At 2048 rows this removes 128 MiB and 50 MiB of requested device
+scratch, respectively. These are allocation bytes. The experiment
+does not measure the number of committed or resident pages. Only
+the host executor member changes in the native archive. The other
+56 members are byte-identical and both clients report the same
+GPU-masked build identity. Four focused ASan/UBSan host tests pass
+after building the previously missing test targets, with leak
+detection disabled. The original-model comparison gates on full
+logit and captured-state equality, matching launch geometries and
+the original 128 output IDs.
+
+On the original Antirez Q4 corpus, the same binary runs the two
+allocation modes with identical physical PP2048/TG128, C1 AR and
+no prefix reuse. Two warmups are excluded from eight balanced walks.
+
+| Original Q4 | Separate allocations | Shared allocations |
+| --- | ---: | ---: |
+| Native PP (tok/s) | 1613.888 | 1610.913 |
+| Native AR TG (tok/s) | 25.98872 | 26.00362 |
+| Sum of prefill kernels in separate TG1 traces (ms) | 1335.755 | 1295.078 |
+| Requested QKVZ/down and convolution/gate storage (MiB) | 458.15625 | 280.15625 |
+
+Each original-weight command reports the expected scratch sizes. The
+full first-frontier and restored-continuation logits match, and the
+ten 128-token streams reproduce the reference IDs. The two traces
+match all 1,383 prefill and 1,473 decode signatures. The 40.678 ms
+difference between the two profiled prefill sums does not reproduce
+in native measurements. The native PP difference is
+-0.184% (+2.344 ms per chunk), with one favorable pair of
+four. AR differs by +0.057%. Keep the separate allocations as
+default. The measured allocation saving provides a memory-footprint
+option for future qualification and does not close the throughput
+gap. The best balanced original-Q4 result remains 1,633.963 tok/s,
+48.688 ms per 2,048 tokens from the 1,700 tok/s target.
+
+All workloads and the frozen review exit zero. The local replay
+matches all 101 artifact hashes. External retirement passes both
+scans with empty owned groups and KFD and the same model metadata.
+[Model review](../evidence/halo-qwen-q4-phase-scratch-core2k-20261127-r1/local-review.json).
+Plan `d88756561cc40ef7adb1ab3526c4d730820046b036b6143e4114328b327ce8fd`,
+strong `49fd160e7cd5c100aa6a3854418175cf9bbb87d7b65767acf40545eb65739bef`,
+release `0f33512f47df859a68de67ef0b44fe24ee2de138bc3d1a7e8b938bcfd13c4177`.
+
 ### Combined Q4 gate stores, expert reads and final-layer slicing
 
 Four switches in one private relink enable the previously measured
