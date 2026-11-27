@@ -9350,6 +9350,52 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### Aligned LDS gate exchange in the selected Q4 FFN mixer
+
+The current PP2048 profile spends about 51 ms in 47 packed FFN
+mixers. A private variant changes how the two K16 accumulation
+chains exchange gates. Each chain writes to a separate 16 KiB
+LDS plane. A token-dependent XOR permutes aligned four-float
+groups within a row. Consumers load both groups as vectors and
+perform the same rounded F32 add, sigmoid and ordered FMA.
+Each group uses one publication barrier and one retirement barrier.
+
+The fixture control matches the selected archive's device
+instructions and metadata. The fully unrolled local candidate
+used 256 VGPRs and spilled eight VGPRs. The measured build keeps
+the four-stream loop rolled, with 246 VGPRs against 252 for the
+control, zero private bytes or spills, and 32,768 against 24,576
+LDS bytes. Disassembly shows 20 against 28 static barrier sites.
+The resource and instruction counts do not isolate the effect
+of the LDS layout from that of the compiler's stream schedule.
+
+| Synthetic packed FFN mixer at PP2048 | Selected | Aligned planes |
+| --- | ---: | ---: |
+| Median, 24 samples per arm (ms) | 0.930337 | 1.158992 |
+| Candidate change | | +24.578% |
+| Faster paired samples | | 0/24 |
+
+The candidate is slower in both orders (+25.219% control-first,
++23.548% candidate-first, paired medians). F16 and Q8 outputs
+match at 96, 129, 2048 and 2049 rows. At 2048 rows this covers
+5,242,880 F16 words and 5,898,240 Q8 bytes. Both arms preserve
+the suppressed F32 output and all checked guards. Retain the
+selected FFN mixer. The fixture does not measure the whole-model
+effect of the branch or separate the causes of its slowdown.
+
+Masked preflight, fixture and independent review exit zero.
+The first local archive omitted the reviewer command receipt.
+Collection added that existing receipt and the local replay
+verified all 17 hashes. Both external scans confirmed retirement
+and empty KFD with unchanged model metadata. The first build's
+ISA check used an older LDS opcode spelling, and the next build
+needed a fixture identity correction before submission.
+[Device audit](../evidence/qwen-q4-hc-packed-swizzled-gates-build-r2/result.json) ·
+[Fixture timings and independent replay](../evidence/halo-qwen-q4-hc-packed-swizzled-gates-fixture-20261128-r1/local-review.json).
+Plan `cc125a306b40cd6514205636e507b65a842978904be02a405d25c6dddf063752`,
+strong `5072d244b352de59778acde64b3a794bc572973a162053b88edc99c7329ff2b7`,
+release `588737dd16804a5f0645a7ee020894936f2daede8035d906360a49bdc1f0eb09`.
+
 ### Retire MXFP4 expert results at the last producer
 
 The synthetic gfx1151 PP2048 fixture uses the recorded layer-20
