@@ -8622,25 +8622,23 @@ allocated tokens, one AR output and prefix reuse off. The validator
 joins all 223 target dispatches to the corresponding kernel records
 in each pass. Launch geometry and the first output ID match. The
 installed ROCprofiler and counter definitions match the retained
-gfx1151 calibration hashes. `FETCH_SIZE` and `WRITE_SIZE` represent
-memory-interface request bytes in KiB, converted here to decimal GB.
+gfx1151 calibration hashes. The table converts the raw `FETCH_SIZE`
+and `WRITE_SIZE` returns from their documented KiB units. The follow-up
+control below disqualifies `FETCH_SIZE` as physical bandwidth evidence
+on this host. `WRITE_SIZE` lacks a matching independent write control.
 [ROCm counter collection](https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/docs-7.2.3/how-to/using-rocprofv3.html).
 
-| Prefill family | Launches | Read GB | Read GB/s | Write GB | Write GB/s |
+| Prefill family | Launches | Read counter GB | Read counter GB/s | Write counter GB | Write counter GB/s |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Q4_K mixed gate/up | 48 | 23.433 | 102.38 | 0.611 | 2.65 |
 | MXFP4 persistent-zero down | 95 | 11.532 | 71.48 | 4.886 | 30.11 |
 | Packed SSM Grid4 | 34 | 6.215 | 38.91 | 2.398 | 14.80 |
 | Fused F32 expert retirement | 46 | 7.843 | 78.04 | 2.870 | 28.56 |
 
-Each rate divides the bytes by the summed kernel durations in its
-own diagnostic pass. Gate/up carries the largest read volume of
-these families. Grid4 takes approximately the same time as MXFP4
-down with about 54% of its read volume. The counters do not identify
-operand types, compute stalls, LDS conflicts, or the device's
-sustainable bandwidth ceiling. The separate dispatch trace without
-counter collection gives the stock kernel intervals. Use the
-unprofiled TG128 windows for model throughput.
+Each rate divides the reported value by the summed kernel durations
+in its own diagnostic pass. Compare timing against the separate
+dispatch trace without counter collection. Use the unprofiled TG128
+windows for model throughput.
 
 Both counter passes, the frozen review and local replay pass. All
 31 hashes verify. The two external scans find no owned processes
@@ -8650,6 +8648,80 @@ or KFD clients and preserve the original model metadata.
 Plan `54e4f4da2c3fe9fe1f0a93fa7e7a21a9f2a4f707c5d3857bc10e91ca0678d982`,
 strong `3ae7f1053e585a9723beb7862da48ff593be0802594106bed4382e0327b58299`,
 release `6a0216316f7de747eab0b2c09192ce36603a35598b45cc02dac7c26f6c431629`.
+
+### Execution counters and contiguous-read control on gfx1151
+
+Two original Antirez Q4 PP2048/TG1 execution-counter passes preserve
+the same prompts, first output ID and all 223 target dispatches.
+Each wave count matches the trace geometry. The LDS indexed-active
+denominator is nonzero for every record and its ratio agrees with
+the raw counts. The historical gap test observed zero-denominator
+counter dropouts. No such row appears in this capture.
+
+| Prefill family | LDS conflicts / indexed active cycles | LDS instructions / wave | VALU instructions / wave |
+| --- | ---: | ---: | ---: |
+| Q4_K mixed gate/up | 0.000% | 1424.77 | 5384.49 |
+| MXFP4 persistent-zero down | 2.416% | 393.89 | 2356.44 |
+| Packed SSM Grid4 | 0.846% | 3791.50 | 8756.00 |
+| Fused F32 expert retirement | 0.000% | 104.75 | 928.25 |
+
+The conflict ratio uses the summed LDS indexed-active cycles as
+denominator. It does not estimate the fraction of whole-kernel time
+lost to conflicts. These observations favor reducing the cost of
+operand delivery over changing bank colors in gate/up or Grid4.
+Both passes and reviews exit zero, 31 hashes verify, and the external
+scans pass. [Execution-counter review](../evidence/halo-qwen-q4-prefill-execution-counters-20261127-r1/local-review.json).
+Plan `10779b4dbfcf35d927044aa1a5517b241bd4cafdd8e3eabda21ff8fb8d1b9cfc`,
+strong `bc5525ba70c90c2bd273ce04f81fdda08dbb82ec9e9e39fd37a3d45df27d46ba`,
+release `f3174102f49410e61e7c6366bda2a1c1abac9babfef3648981ca86aa15213193`.
+
+A separate synthetic probe reads a known 256 MiB contiguous
+input on the same machine. Full integer output and guard checks
+pass on every launch. The unprofiled event medians with 64, 160
+and 320 groups are 1.113010, 1.111250 and 1.112570 ms, corresponding
+to 241.18, 241.56 and 241.28 GB/s of logical input. This establishes
+an observed contiguous-read reference for this workload.
+
+The separately instrumented run reports 50.0000% to 50.0031% of the
+known input on all 78 launches, reproducing the historical failed
+FETCH_SIZE calibration. The frozen reviewer exits 1 at its first
+out-of-range sample. Offline replay verifies all 24 hashes, all
+78 ratios, both workload exits and the external release. Do not
+derive physical Q4 throughput from the table above or infer a
+correction multiplier from this control.
+[Synthetic replay and retained rejection](../evidence/halo-qwen-q4-memory-stream-calibration-20261127-r1/local-review.json) ·
+[Historical calibration](../config/q2-counter-calibration-results.json).
+Plan `54b1d4d9c734d01b69d96edfb17022356195c7c69cb7f054c46efaa1217beef9`,
+strong `e038e6c90f13b8076aa4caf4517ed052495ba877cffb67b61bc4a9753c72e30b`,
+release `281a0a132b7eaf5691521c04bd0bdf49b8912e6cda862aee8a20f62ed2270466`.
+
+### Single K32 operand panel for packed Grid4
+
+The candidate reuses one K32 operand panel with a barrier before
+compute and after its last readers. The next K32 fetch can execute
+while the current panel is consumed. The load mapping, packed inputs,
+and all 160 K16 accumulations per result preserve the original order.
+The main panel needs 24 KiB. The retained convolution transpose sets
+the full allocation to 36 KiB, compared with 48 KiB in native Grid4.
+VGPR use falls from 211 to 191, with no scratch or spills. The two
+static barrier sites execute across 80 steps instead of 40.
+
+All four control bodies match the selected provider. The fixture
+checks the packed input, raw and convolved surfaces, alpha/beta
+outputs, untouched locations and guards bit for bit. Across 24
+balanced samples per arm, Grid4 plus boundary rises from 4.959308
+to 5.137328 ms. The full mixer-to-alpha/beta chain rises from
+6.066520 to 6.255200 ms (+3.110%), with zero favorable pairs and
+positive regressions in both orders. Keep the K64 schedule.
+
+The frozen review passes and the CPU replay matches. The first
+collection wrapper checks the wrong JSON field and exits 1. The
+corrected wrapper verifies all 17 hashes and two empty external
+process and KFD scans against the original review.
+[Grid4 fixture replay](../evidence/halo-qwen-ssm-grid4-k32-single-fixture-20261127-r1/local-review.json).
+Plan `2c4ca685dbeeb77617d260ae339d489a456053af48d4564f6f56bf428291b3a2`,
+strong `be7215682bec7a47e6a8224700c937a88d8a20e1c614920c39e53a90f7c089fb`,
+release `397cb1cd4e0c63810cce8c004c01f2cc7f95ab620b8076256a545fc200522e55`.
 
 ### Stage-ordered weights for the GDN Panel16 output projection
 
