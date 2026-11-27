@@ -8057,6 +8057,61 @@ R2 plan `aae258e0d175d5bd9a92bd680247b09fe849e0cb86ca3fda294329ec37d238a7`,
 strong `74e7a3c7623bf63dccf6ac3377b3597e0dc7d6984c76d34fd2bd1ec303ff7834`,
 release `5dbd6dd0a6f8dc11df61b4496cea4fab6db7ccafbd47aac04cd2879a7c894ec9`.
 
+#### Isolate the compact final route with native MXFP4 down
+
+The original-model C1 PP2048/TG128 test keeps the standard BN64 down
+path in both arms and changes only the compact final layer and direct
+route map together. The first and restored decode logits match bitwise.
+All eight measured generations produce the same 128 output IDs.
+
+| Native measurement | Full final layer | Compact final layer |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1621.398 | 1641.827 |
+| Mean prefill chunk (ms) | 1263.108 | 1247.391 |
+| Aggregate AR decode (tok/s) | 25.99370 | 25.97292 |
+
+Aggregate prefill improves 1.260%. Two of four pairs improve. The two
+order aggregates move by +3.081% and -0.542%, so the path remains
+opt-in. In separate TG1 traces, the final QKV and post-pool intervals
+save 20.205 ms combined, and the pre-final BN64 sum differs by 0.085
+ms. The remaining native gap to 1700 tok/s is 42.685 ms per chunk.
+
+The frozen review and replay match, 101 hashes verify, and two external
+scans confirm that owned processes and KFD clients are absent.
+[Model review](../evidence/halo-qwen-q4-compact-native-down-core2k-20261127-r1/local-review.json) ·
+[Timing ledger](../evidence/halo-qwen-q4-compact-native-down-core2k-20261127-r1/timing-ledger.json).
+Plan `b031a46b94f841baa6860784eea01a211f841d79ce44af505dee55110362cd9f`,
+strong `b2196efc47600b46347b14e3316e89c81e3e76031f27122db541d90c0a03ba98`,
+release `976987bc6184e7a421ba2d782f2e14ca3b20358c5d6cc89b86146d61741f253c`.
+
+#### Test compact activation layouts for routed Q4_K gate/up
+
+The gfx1151 fixture uses the layer 20 route histogram and synthetic
+weights and activations. It covers 147 BN128 and 214 BN64 tasks and
+compares the padded native layout with three compact LDS layouts.
+All arms match bitwise for 13,107,200 F16 gate/up values, 52,428,800
+F32 down values, 5,242,880 F32 folded values and 768 guard words.
+The down kernel bodies match the provider build byte for byte.
+
+| LDS layout | Median gate/up (ms) | Median gate/up, down and fold (ms) |
+| --- | ---: | ---: |
+| Native padded | 5.1085 | 9.1672 |
+| Quarter-major XOR | 5.2022 | 9.2324 |
+| Token-major XOR | 5.1038 | 9.1733 |
+| Groups of eight tokens, XOR | 5.1841 | 9.2125 |
+
+Each arm has 24 balanced timings. Token-major XOR saves 0.092% in
+gate/up and takes 0.067% longer across the chain. The compact layouts
+all retain 16,896 bytes of compiled LDS and 18 static barriers. VGPR
+counts rise from 178 to 184–185 with zero spill. The native layout
+remains selected. Frozen review and replay match on 17 verified
+artifacts and both external retirement scans pass.
+
+[Fixture review](../evidence/halo-qwen-q4-gate-lds-layout-fixture-20261127-r1/local-review.json).
+Plan `d979053a0b6ae08884eb92dc01ff9d29936e0864755a3d123b0f45f1af794dec`,
+strong `15e8d1db7fa4304d6106efdc35372cf65ea3f772e5e7eef87d9c1c8d3fe689e0`,
+release `e6c0da82cb9f5d4891e2319eafb97aa65ccb07b29b9e6abcd648fa1283f46c15`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
