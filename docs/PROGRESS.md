@@ -6330,6 +6330,53 @@ R3 plan `db85543e1328153375959ab5851629d4ba0e5b47220d5c45ea1325a6e4255b86`,
 strong `b24f8cf0c2efda5041d5d6aaa95efd25e0dad165f8a0dc84f3b45e120d21f86a`,
 release `0a47b2f8910d8b88afc7e8908c36dd0b8441261129a5ace6e9598511b74bb185`.
 
+### Fixed full-tile and bounded buffer reads for packed Grid4
+
+The current PP2048 Q4 trace attributes 156.596 ms to 34 shared
+rolling-vector Grid4 launches. The existing packed caller already
+admits 2,048 tokens with M16384/K2560. The fixture compares that
+selected body against a full-tile body without token bounds in
+the K64 input fetch or vector output, and then against the same
+full-tile body with 32-bit offsets into a bounded 10 MiB HIP
+buffer resource. The host check covers all 655,360 aligned
+16-byte input vectors and verifies the identical addresses and
+complete extent for both readers.
+
+The native Grid4, mixer, alpha/beta and convolution boundary
+bodies match the linked provider. An initial fixed-bound build
+used 64 KiB of LDS because the compiler moved addressable
+prefetch storage into LDS. Both timed fixed-bound bodies use
+named registers for those same prefetched values, maintaining
+49,152 LDS bytes and zero spills. The two fixed-bound bodies
+lower static `s_cbranch_execz` sites from 127 to 50. The
+buffer reader substitutes eight static vector buffer loads for
+eight 64-bit global address loads. VGPR use for the native,
+fixed pointer and fixed buffer bodies is 211, 211 and 210.
+All retain 64 static WMMA instructions and the native K order.
+
+| Synthetic PP2048, 24 samples per arm | Grid4 + boundary (ms) | Full chain (ms) | Full change |
+| --- | ---: | ---: | ---: |
+| Current rolling-vector Grid4 | 4.845250 | 5.951530 | |
+| Fixed pointer inputs | 5.105735 | 6.226560 | +4.621% |
+| Fixed bounded buffer inputs | 5.260650 | 6.384040 | +7.267% |
+
+Both candidates lose all 24 matched complete-chain comparisons.
+Within the two fixed-bound candidates, the buffer reader is
+2.529% slower and loses all 24 pairs. The fixture compares all
+5,242,880 input half words, the full raw surface including its
+16,515,072 written values and its unwritten sentinels,
+20,971,520 convolution values and 196,608 alpha/beta values.
+All results and guards match bit for bit. The native rolling
+vector remains selected. This is synthetic timing and supplies
+no new original-model PP or TG measurement.
+
+The independent review and replay match, 17 hashes verify,
+and two external retirement and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-ssm-grid4-packed-address-fixture-20261127-r1/local-review.json).
+Plan `5cc5d2ee159401275e9f6ccbd0cab5c63cb7efa9ad787b933d65e07e14893d36`,
+strong `1cfb52384a13e5e8355234d3093a26bf67d69c6f1a0ebd710dfdee4cf4afa7ab`,
+release `86789e04797a1085a2303b60e8cfef13502096987aa642aea644e2af1afb5fb7`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
