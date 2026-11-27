@@ -4004,9 +4004,11 @@ profile and measures 1595.131 tok/s at C1 PP2048/TG128.
 [Tracked gate/up comparison](docs/PROGRESS.md#tracked-c17-and-hip-gateup-integration).
 The CMake-built provider measured 1581.386 prefill tok/s with
 expert-major gate/up in the selected Q4 wide profile (+0.754%).
-The first ordinary 2048-token prefill chunk now selects this gate/up
-schedule automatically within that profile on gfx1151.
+The first ordinary 2048-token prefill chunk selects this gate/up
+schedule automatically within that profile on gfx1151. Full continuations
+at prefixes 2,048, 4,096 and 6,144 also use it.
 [Standard provider comparison](docs/PROGRESS.md#expert-major-gateup-on-the-standard-q4-provider).
+[Continuation gate/up comparison](docs/PROGRESS.md#keep-mixed-width-gateup-on-continued-q4-prefill).
 The internal `LIE_DIAG_Q4_MIXED_SHORT_TAIL=1` override uses a
 32-token gate/up body for short tails while keeping the original
 64-token descriptor stride. On the original Q4, the private image

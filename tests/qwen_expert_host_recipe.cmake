@@ -28,11 +28,13 @@ if(admit LESS 0 OR hints LESS 0 OR dispatch LESS 0 OR
 endif()
 foreach(guard IN ITEMS
     "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"))"
+    "true, std::getenv(\"LIE_DIAG_QWEN_Q4_MIXED_CONTINUED\")"
     "expert_major_pair = mixed_q4 && expert_major_enabled && iq2_scope &&"
-    "iq2_scope->ordinary_prefill && iq2_scope->prefix_tokens == 0")
+    "iq2_scope->ordinary_prefill &&\n      (iq2_scope->prefix_tokens == 0 ||"
+    "mixed_gate_continuation && n_tokens == 2048 &&\n        iq2_scope->prefix_tokens <= 6144 &&\n        iq2_scope->prefix_tokens % 2048 == 0")
   string(FIND "${code}" "${guard}" found)
   if(found LESS 0)
-    message(FATAL_ERROR "First-chunk Q4 expert-major admission lost a scope guard: ${guard}")
+    message(FATAL_ERROR "Q4 expert-major admission lost a scope guard: ${guard}")
   endif()
 endforeach()
 string(FIND "${code}" "const bool same_shape = a.type == b.type" prior_gate)

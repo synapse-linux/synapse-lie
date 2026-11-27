@@ -7743,6 +7743,49 @@ Plan `f798c10bf35b9a525a7b0c6987f4a581ec489ee46c4e3a2eccf1939e073aee82`,
 strong `ab2229f1a78a397963de46b992f1a8d99cd4429b42ddfafd769f21508d84f6ae`,
 release `0350f3ae4d1916b5b424cb1c95155daeb8de3acdf60813058af4723d150e9324`.
 
+#### Keep mixed-width gate/up on continued Q4 prefill
+
+With packed SSM, GDN Panel16 and deferred HC active in both arms,
+the candidate admits the existing expert-major gate/up at prefixes
+2,048, 4,096 and 6,144, for a full 2,048-token chunk. Only the host
+executor changes in the archive. The existing mixed-width Q4_K
+gate/up and MXFP4 down device bodies are unchanged.
+
+Two excluded warmups precede four unprofiled walks in ABBA order.
+The original Q4 GGUF, exact prefix, C1 AR PP2048/TG128, capacity 8,321
+and snapshot policy match across arms. The two state runs agree on
+all first-frontier and restored continuation logits and tokens.
+All measured 128-token streams and separate TG1 first tokens match.
+
+| Frontier | Split PP (tok/s) | Mixed PP (tok/s) | Change | Split TG | Mixed TG |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1619.140 | 1619.372 | +0.014% | 25.972 | 25.976 |
+| 4,096 | 1216.700 | 1221.170 | +0.367% | 25.593 | 25.626 |
+| 6,144 | 1191.587 | 1192.735 | +0.096% | 25.607 | 25.627 |
+| 8,192 | 1164.245 | 1176.506 | +1.053% | 25.561 | 25.595 |
+
+Both pairs improve at 4K and 8K. At 6K one pair improves and
+one regresses. The 2K and AR changes are timing observations on
+unchanged paths. Separate TG1 captures replace each continued
+chunk's 96 split gate/up launches with 48 mixed launches.
+The traced gate/up sum drops by 16.642, 11.576 and 12.313 ms at
+4K, 6K and 8K. These differences come from one trace per arm.
+
+The provider selects the continuation automatically within the
+qualified Q4 wide profile. `LIE_DIAG_QWEN_Q4_MIXED_CONTINUED=0`
+restores the split-width continuation for diagnosis. The frozen
+review and local replay pass, all 77 hashes verify and the external
+release verifies two empty process and KFD scans.
+The regenerated bench and server provider differs from the measured
+prototype only in the selector's default. The other 56 archive
+members match the tracked parent. Eight targeted host and source
+checks pass under ASan and UBSan with leak detection disabled.
+[Continuation review](../evidence/halo-qwen-q4-mixed-depth8k-20261127-r1/local-review.json).
+[Generated provider](../evidence/qwen-q4-mixed-depth-provider-build-r1/result.json).
+Plan `1b201132525c44383f30a9c70b013c4017f569b54ba0a2c99550f0a8ddc5b17f`,
+strong `56e6ff3ed0f3f09405471ec900e1ba18f763bc3668c7f19c7d161bb769b719f6`,
+release `f4538d8310b4d5df43104d4492dd1b3aa557bbb86b4d59b1ce5f206ebc324f63`.
+
 ### MXFP4 activation addresses and register lifetime
 
 Four retained original-Q4 traces with 1,383 prefill launches
