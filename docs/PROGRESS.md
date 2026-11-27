@@ -7731,6 +7731,43 @@ Default plan `577942433220c2e7a1392c6bfba0f2a2b1c067e2b3f804bb9680a2ca7b7b2ee9`,
 strong `feaeedd832427032445503726ee2c64d2a97207bfbea83a485da99320681638d`,
 release `90e37c8e794de1cd5ad70691b30aeced8a904819765cd4696dbfa17b7c425104`.
 
+### Lookup of packed MXFP4 bytes in LDS
+
+The selected PP2048 control trace spends 163.887 ms in 95 MXFP4
+down launches. The synthetic candidate exchanges part of the E2M1
+bit reconstruction for one 256-entry, 1 KiB workgroup table. Each
+entry supplies the exact two F16 codes for one packed byte. The
+first existing K64 stage barrier publishes all entries before
+lookup. The CPU oracle exhausts the 256 encoded bytes and verifies
+131,072 low/high pair packings. E8M0 scaling, persistent zero, both
+original K16 steps and the F32 output transpose retain their order.
+
+The fixture control matches the selected down code and its metadata
+at both widths. The lookup changes the static permutation count
+from 96 to 64 and adds 64 LDS scalar loads at each width. It raises
+LDS from 17,408 to 18,432 bytes and VGPR from 122 to 123 at BN64
+and from 170 to 171 at BN128. WMMA counts and barriers match and
+neither width spills. These are code properties. The test does
+not count physical LDS transactions or stalls.
+
+| Synthetic MXFP4 down, 24 matched timings per width | Selected (ms) | LDS lookup (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| BN64 | 1.010040 | 1.052215 | +4.176% | 0/24 |
+| BN128 | 1.467380 | 1.553900 | +5.896% | 0/24 |
+
+All 37,724,160 F32 results and 1,536 guards match bit for bit, and
+5,264 FP64 witnesses pass. Both timing orders regress at both
+widths. The selected arithmetic decoder stays in use. No model
+benchmark or estimated whole-model gain is attributed to this fixture.
+The frozen review and local replay pass, 17 artifact hashes verify
+and two external scans confirm retirement, empty KFD and the unchanged
+Q4 model metadata.
+[Local replay](../evidence/halo-qwen-q4-mxfp4-byte-lut-fixture-20261127-r1/local-review.json) ·
+[ISA instruction counts](../evidence/qwen-q4-mxfp4-byte-lut-build-r1/instruction-counts.json).
+Plan `a0e150501401bc58bed07291c3d009a4ae8ee484825dd780107dac2d255d178d`,
+strong `8e04a9dc7e6ac8d7d71a44b714cf216860f4a3834308c41f4d1b1a91bba37bf3`,
+release `adefb8cd574257ec1911b2d56b372cca375c4b99ef39bcb3116687c025efc391`.
+
 ### Sixteen-token workgroup output transpose in MXFP4 down
 
 The selected body stores output in successive 32-token stripes.
@@ -8462,6 +8499,80 @@ find no owned processes or KFD clients.
 Plan `17d869f8bf15ea32c3719d440f9ca1d30a2ec8a3161745e34ce9c8590a60f82c`,
 strong `a4283002890f1ef8579c85270fe1a72eac5f343c49fb36ece143996b749962d7`,
 release `bcaa2335f46b81ffdf9acee958242565e0b5e1d7fef094ed6ad1d33f1f9e5934`.
+
+### Packed Grid4 prefetch scheduling masks
+
+The current PP2048 control reaches 34 Grid4 vector-window launches
+totaling 163.527 ms in the kernel trace. A GPU-masked compile tests
+mask `0x100` on the existing compiler scheduling fence to allow
+LDS reads across it. Mask `0x101` also allows non-memory ALU
+instructions across. Both variants keep the original runtime
+workgroup barriers and K16 computation.
+[LLVM AMDGPU scheduling intrinsics](https://llvm.org/docs/AMDGPUUsage.html#llvm-ir-intrinsics).
+
+Both linked controls match the production Grid4, mixer, alpha/beta
+and convolution-boundary device bodies. Each candidate uses 211
+VGPR, 49,152 LDS bytes and 64 static WMMA instructions, with zero
+scratch or spills. Comparing the retained disassemblies changes
+only the placement of one scalar loop increment in each variant.
+The ordered memory and WMMA instructions remain identical.
+As with the older R574 test, the intended operand overlap is
+absent in the compiled code. Keep the current schedule. No GPU
+timing is attributed to the scalar changes.
+[Disassembly comparison](../evidence/qwen-ssm-grid4-prefetch-mask-build-r1/prefetch-schedule.json).
+
+### Packed Grid4 WMMA register placement
+
+The current gfx1151 Grid4 body starts both matrix operands in the
+same register bank under the compiler's four-bank model. This holds
+for all 64 static WMMA instructions. Two HIP inline-assembly attempts
+to steer operand allocation failed the spill guard. A synthetic
+fixture instead compares exact copies of the linked Grid4 body with
+two bijective register permutations. Disassembly checks reverse each
+permutation to the original instructions. The 211 VGPR allocation,
+49,152 LDS bytes, code layout and zero-spill metadata are identical.
+[LLVM bank-placement proposal](https://github.com/llvm/llvm-project/pull/205530).
+
+| Synthetic PP2048 interval | Original (ms) | B starts in bank 2 (ms) | B starts in bank 0 (ms) |
+| --- | ---: | ---: | ---: |
+| Projection and convolution boundary | 4.956019 | 4.930102 | 4.837863 |
+| Mixer, projection, convolution and alpha/beta | 6.048770 | 6.019610 | 5.934515 |
+
+Bank 0 wins 21 of 24 pairs in each interval and lowers both paired
+order medians. The projection interval improves 2.38% and the whole
+chain 1.89%. Both variants preserve 5,242,880 F16 mixer values,
+16,515,072 F32 projection values, 20,971,520 convolution values,
+196,608 alpha/beta values, unwritten positions and guards bit for bit.
+The fixture times the compiled diagnostic and has no production
+dispatch. The frozen review, replay, 17 hashes and external scans pass.
+[Synthetic review](../evidence/halo-qwen-ssm-grid4-vgpr-bank-fixture-20261127-r1/local-review.json).
+Plan `5c85cf74e2151ca82b59fa4a33af2f4d8092e18cd26ebba7495f3536c7b4e71d`,
+strong `3f965cf7d850e26adfedf8db2d5b889b49f4c3b856e7c94f41068bb8e68f11a3`,
+release `f7409cd07ce812871b8dd43ed96bdf0c0f47f0f2778e532979dc316b9c0e8854`.
+
+The original Antirez Qwen Q4 C1 PP2048/TG128 comparison changes
+only the bank 0 register fields in the exact linked Grid4 body.
+Two excluded warmups precede eight balanced measurements with
+4096 allocated tokens, a 2048-token chunk, no prefix reuse and no MTP.
+The initial and restored continuation logits and all 128 generated
+IDs agree bit for bit. Both traces reach 34 Grid4 launches and the
+same prefill and decode launch geometries. Grid4 totals 165.050 ms
+in the control trace and 158.406 ms in the candidate trace (−4.03%).
+
+| Unprofiled interval | Control (tok/s) | Bank 0 (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| PP2048 | 1660.628 | 1651.189 | −0.568% |
+| AR TG128 | 26.00748 | 25.99577 | −0.045% |
+
+The four paired prefill deltas are −3.220%, +0.236%, +0.731% and
++0.062%. The first pair outweighs the other three. Retain the stock
+production path based on the full timing sequence. The frozen
+review and local replay pass, all 106 hashes verify, and two
+external scans confirm release and no owned processes or KFD clients.
+[Original-model review](../evidence/halo-qwen-q4-grid4-physical-vgpr-core2k-20261127-r1/local-review.json).
+Plan `0f98cbe2c2d8206eb77b28ac3c57f1450bfc076e2c8d67b1f9f6bb20af49e8ff`,
+strong `307089eac52b5e32907e4f1d2e9fb9a3f99a5e93a36381d087243d119601c3c1`,
+release `0ec3a61d4e45f5b94b68135f1325c1b6d78c3f656312dd2b0691a3294c57e121`.
 
 ### Stage-ordered weights for the GDN Panel16 output projection
 
