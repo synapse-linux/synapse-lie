@@ -8853,6 +8853,121 @@ Plan `6e94ba08866e0f2c770c6ddae7cc1c2d86bdd8323710d3e8139bae016d6ff68d`,
 strong `92ea4893569e1026acde3a2a00b47c7c2d2368bf6008428440623347516014ac`,
 release `b719e3a098dcdc7bed4bf3dbf052c78beb717973796d7ec2f4f923a8e9500580`.
 
+#### Precompute 32-bit offsets for the unconditional reads
+
+The gfx1151 fixture compares the selected padding-row pointers with
+precomputed 32-bit element offsets. It retains the unconditional
+fetches, the address for each valid and padded token, and the original
+F32 stores at each width. Both arms match the untouched projection. The
+pointer control's device bodies match the selected provider. The
+offsets lower VGPR use from 128 to 121 at BN64 and from 180 to 172 at
+BN128. They retain 17,408 LDS bytes and zero spills.
+
+| Synthetic MXFP4 down, 24 pairs per width | Selected pointers (ms) | 32-bit offsets (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| BN64 | 0.995336 | 0.999913 | +0.460% | 6/24 |
+| BN128 | 1.470645 | 1.491180 | +1.396% | 1/24 |
+
+Both timing orders slow down at both widths. All 37,724,160 F32
+results and 1,536 guards match bit for bit, and all 5,264 FP64
+witnesses pass. Keep the selected pointer build. Frozen review,
+replay, 17 hashes and both external retirement scans pass.
+[Offset fixture review](../evidence/halo-qwen-q4-mxfp4-pad-offset-fixture-20261127-r1/local-review.json).
+Plan `4aaba19c9c852d4e88a79449f9330c88eaed0e335e16b519a0a84b788b778372`,
+strong `55233aa1abee819e84f47c069216e10e7bab5d247b019a0d4e38fadb92e73c1e`,
+release `e79298b5da1ff532294d8c1a135b6d78b62ed6d05ef159493e378da4fa94a6a3`.
+
+### gfx1151 F16 register code generation in the selected Q4 kernels
+
+Gufo PR 1371 reports repeated half-register self-copies on a later
+compiler and a different Qwen3.8 model. Its reported performance impact
+depends on the toolchain. [Gufo PR 1371](https://github.com/gufo-org/gufo/pull/1371).
+
+The local comparison recompiles the reached LIE routed and projection
+translation units for gfx1151 using the pinned AMD Clang 22 recipe and
+adds `-real-true16` through the frontend. The initial scan used a
+template-name suffix for the non-template mixed gate/up entry. The
+corrected scan locates the reached body and extracts the five results.
+
+| Selected PP2048 family | Vector sites, selected | Vector sites, feature off | VGPR in both |
+| --- | ---: | ---: | ---: |
+| Q4_K mixed gate/up | 1952 | 1946 | 178 |
+| MXFP4 padding-row BN64 | 606 | 604 | 128 |
+| MXFP4 padding-row BN128 | 902 | 900 | 180 |
+| Packed Grid4 | 1900 | 1899 | 211 |
+| GDN Panel16 output | 1520 | 1520 | 221 |
+
+The native Grid4 body has two `v_mov_b16` sites. The other four have
+zero. None exhibits the repeated pair reported by Gufo. All five
+retain their original WMMA counts and zero spills. The local test
+measures emitted code only, with no timing or numerical run. Keep the
+existing build flags for this toolchain.
+[ISA comparison](../evidence/qwen-q4-gfx1151-true16-isa-r1/result.json).
+
+### Isolate packed-only FFN on the selected padding-row provider
+
+The original Q4 test keeps both selected MXFP4 padding-row kernels
+active and changes only publication from the FFN mixer. For eligible
+Panel32 requests, the existing route checks guarantee that the router,
+shared gate/up and routed experts consume the packed F16 and tiled Q8
+operands. The observer, steering, noninitial, MTP and other shapes use
+their existing paths. The diagnostic relink keeps all 56 other archive
+members. The changed executor only admits the existing packed-only
+mixer under an independent flag. Bench and server pass masked identity.
+
+| Original Q4 C1 PP2048/TG128 | F32 and packed | Packed only | Change |
+| --- | ---: | ---: | ---: |
+| Aggregate prefill (tok/s) | 1656.881 | 1671.971 | +0.911% |
+| Aggregate AR (tok/s) | 25.99002 | 25.98976 | -0.001% |
+| FFN mixer in separate TG1 traces (ms) | 53.06941 | 50.96474 | -2.105 ms |
+
+All four unprofiled pairs favor the candidate. The slowest control is
+1637.379 tok/s. Excluding that pair as a sensitivity check gives an
+aggregate gain of about 0.58%. The primary aggregate includes all
+four pairs. Separate TG1 captures reach 47 mixer substitutions and
+the same padding-row dispatches and other launch geometries. Full
+initial and restored logits and all 128 output IDs match. Review,
+replay, all 101 hashes and both external scans pass.
+[Original-model review](../evidence/halo-qwen-q4-pad-row-independent-ffn-core2k-20261127-r1/local-review.json).
+Plan `75c30867f0c5122a8f3c7fa6adbfe63dc2b58716b6136983136abf333ffb7d9a`,
+strong `5ad47c94284b5b246cea369343901b237f8d078d28f5d0f705b1a3bf48d13d88`,
+release `cec4c20ab5d58a69ba88e9cdffc865a1f19668ce8432eb3c1c1cefeaaa0ebcd4`.
+
+The generated provider enables the packed-only FFN mixer by default
+for the same initial PP2048 guard. The other two experimental
+epilogues retain their independent opt-in. Turning off
+`LIE_DIAG_QWEN_Q4_PACKED_FFN` with that opt-in disabled restores
+the F32 output. The relink changes only the executor archive member
+and preserves all 56 remaining members. Masked bench/server
+identities and the three focused CTests pass. The initial source
+comparison rejected a line break at the selector. The corrected
+audit verifies that only the selector default and name change.
+
+| Original Q4 with the padding-row kernels | F32 and packed PP (tok/s) | Packed-only PP (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| Tracked provider, reversed order | 1667.263 | 1668.337 | +0.064% |
+| Diagnostic and tracked aggregate | 1662.056 | 1670.152 | +0.487% |
+
+The tracked scope improves two of four pairs. Across both scopes six
+of eight pairs improve. The order aggregates are +0.309% with control
+first and +0.664% with the candidate first. The tracked FFN mixer
+sum in separate TG1 traces falls from 53.104906 to 51.096561 ms.
+The unchanged AR dispatch measures 26.00171 and 25.98754 tok/s
+across both windows. The tracked default measures 25.98533 tok/s in
+AR, matching the previous selected build's 25.98532 tok/s to four
+decimal places across separate runs. Tracked first logits, restored
+continuation logits and all 128 output IDs match rollback. Both FFN
+windows' state digests also match the earlier padding-row run.
+
+The tracked provider reaches 1668.337 tok/s, leaving about 22.9 ms
+per PP2048 chunk to the 1,700 tok/s target. The frozen review, exact
+replay, all 101 hashes and both external scans pass.
+[Tracked-provider benchmark](../evidence/halo-qwen-q4-packed-ffn-tracked-core2k-20261127-r1/local-review.json) ·
+[Combined pairs and trace comparison](../evidence/halo-qwen-q4-packed-ffn-tracked-core2k-20261127-r1/combined-review.json).
+Plan `53e59da59190145edc65080b74491b725d76cec2f3da88fce502e71472d341ef`,
+strong `be80659daa7291fdf6b0e71f9c7b01a4f18a7101ff357e0fc777132599d6881f`,
+release `b4975200b983079b237b401780349b6faea967dba50b1720a6ac59acb47df3cd`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two

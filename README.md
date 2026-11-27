@@ -4038,9 +4038,11 @@ allocation and applies to the initial full chunk. Set
 [FFN panel qualification](docs/PROGRESS.md#emit-hc-down-f16-panels-directly-from-the-ffn-norm-producer).
 For the initial ordinary PP2048 chunk with context capacity 4096,
 `LIE_QWEN_Q4_PP2048_EPILOGUES=1` enables the experimental 16-token
-BN128 MXFP4 output transpose, register SwiGLU in the shared Q8 pair
-and packed-only FFN mixing when both operands are already prepared.
-The original epilogues remain the default.
+BN128 MXFP4 output transpose and register SwiGLU in the shared Q8 pair.
+The FFN mixer uses packed-only output when both operands are prepared
+and the router and expert bindings match. Set
+`LIE_DIAG_QWEN_Q4_PACKED_FFN=0` with the experimental epilogues disabled
+to restore F32 output publication.
 [Q4 epilogue comparison](docs/PROGRESS.md#compose-the-exact-q4-output-epilogues).
 On the same initial Q4 prefill geometry, the selected BN64 and BN128
 MXFP4 projections read padded activation columns from the first allocated
