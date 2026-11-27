@@ -7500,6 +7500,27 @@ R2 plan `8f0f28180cc3fce9a570c8a7d3e215793311a1869a4f767405321c22707da8b5`,
 strong `df3c4f803adb4fc6478d5e974569d6c573117b85007ce4208aeb4bac3de9e6e7`,
 release `273ecf4bdabbd66eec09268d436d40ac3a5588c68b79a11d73b42619658a5041`.
 
+The R3 repeat uses the same binary and reverses every pair's order,
+including state, traces and warmups. The target again saves 1.111 ms
+across 48 calls (24.835787 to 23.724655 ms, -4.474%). Original-model
+prefill is 1661.506 to 1665.070 tok/s (+0.215%) and AR decode is
+26.01105 to 26.00186 tok/s. Full first logits, restored continuation
+logits and all 128-ID streams match.
+
+Across R2 and R3, the throughput aggregate is 1656.375 to 1664.291
+tok/s (+0.478%), with four of eight pairs faster and a median paired
+change of +0.090%. The aggregate's sensitivity to the slow first R2
+control is +0.054% with just that pair omitted. The primary result
+includes that pair. The isolated saving is repeatable and the
+end-to-end gain remains below the observed pair variation. The
+candidate remains opt-in. The frozen review and local replay match
+all 101 hashes. Both external scans found no owned processes or
+KFD clients.
+[Reversed original model review](../evidence/halo-qwen-q4-shared-q8-register-epilogue-core2k-20261127-r3/local-review.json).
+R3 plan `fe3e90e75045346c4e497ab87b9c715a6a7896c904844640103f5dbb51a1362c`,
+strong `1096e811d93d4d26f22cc2205a82de73bcd1a312b5cb395e44b49c662291e23e`,
+release `d2a43cd660b8678066aed417ad3c358afd4e35995a64b3b26c68ebdd713161b1`.
+
 ### Balanced wave ownership within the packed Grid4 tile
 
 The packed Grid4 geometry stays at 256 features by 128 tokens
@@ -10090,7 +10111,11 @@ The pinned [Strix Halo guide](https://github.com/antirez/ds4/blob/b3f50180ec2c73
 specific to ROCm starts with Q2, SSD streaming, automatic expert budgeting
 and a 4096-token context. The November 26 comparison below covers that
 allocation with a common 2048-token chunk. Both comparisons use the same
-USB4 model. The guide recommends a fast local SSD.
+USB4 NVMe and original GGUF. The guide recommends a fast local SSD.
+The Engram tables are read from the GGUF on demand. The automatic budget
+here is for routed expert weights, separate from KV storage and prefix
+reuse. Neither comparison sets a fixed expert-cache budget or enables
+speculation. [4K frozen arguments and run order](../evidence/halo-deepseek41-ssd-auto-ds4-lie-20261126-r2/plan.json).
 
 The [Antirez model guide](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/MODELS.md#deepseek-v41-flash)
 starts V4.1 Q2 on one 128 GB Mac with SSD streaming, automatic expert
@@ -10101,6 +10126,7 @@ match. Both ran on `.157` against the same original 1017 GGUF on a
 read-only USB4 mount, with 2048 identical physical prompt IDs, C1 and
 128 AR outputs. Each engine ran twice in DS4–LIE–LIE–DS4 order. Both used
 their default SSD cache policy. LIE prefix reuse was disabled.
+[32K frozen arguments and run order](../evidence/halo-deepseek41-ssd-auto32k-ds4-lie-20261127-r2/plan.json).
 
 | Runtime | Prefill (tok/s) | AR decode (tok/s) | Expert slots | Dynamic cache (GiB) |
 | --- | ---: | ---: | ---: | ---: |
