@@ -17,12 +17,14 @@
   // RoutedF16GEMMKernel, one padding slot per quarter plane.
   constexpr int kActStride = BN + 1;
   constexpr int kActBytes = BK * 4 * kActStride * 16;
-  // Epilogue: half the tile's F16 results at a time, rows padded to keep
-  // 16-byte alignment and spread the 2-byte writes across banks.
-  constexpr int kOutStride = 128 + 8;
+  // Stage a group of tokens at a time, padded for aligned vector stores.
+  constexpr int kOutStride = kFeatureTile + 8;
   constexpr int kStoreRows = 16 / sizeof(Output);
-  constexpr int kStoreChunks = 128 / kStoreRows;
-  constexpr int kEpiTokens = kMx ? 32 : 64;
+  constexpr int kStoreChunks = kFeatureTile / kStoreRows;
+  constexpr int kEpiTokens = kMx ? kMxfp4EpilogueTokens : 64;
+  static_assert(kWorkgroupThreads / 32 * 16 == kFeatureTile);
+  static_assert((BN * BK * 4) % kWorkgroupThreads == 0);
+  static_assert((kEpiTokens * kStoreChunks) % kWorkgroupThreads == 0);
   constexpr int kEpiBytes = kEpiTokens * kOutStride * sizeof(Output);
   constexpr int kLdsBytes = kActBytes > kEpiBytes ? kActBytes : kEpiBytes;
   __shared__ __attribute__((aligned(16))) std::uint8_t lds[kLdsBytes];
@@ -44,7 +46,7 @@
   const int lane_id = tid & 31;
   const int sub_lane = lane_id & 15;
   const int half_id = lane_id >> 4;
-  const int r_block = static_cast<int>(blockIdx.x) * 128;
+  const int r_block = static_cast<int>(blockIdx.x) * kFeatureTile;
   // The K16 half this lane decodes: lo where the WMMA reads A, hi in the
   // partner lane.
   const int f_c = half_id ^ (sub_lane & 1);
@@ -57,13 +59,13 @@
           row_bytes;
 
   // Activation fetch: BN tokens x (BK * 64) bytes per stage in 16-byte
-  // chunks, eight per token; four per thread.
-  constexpr int kActFetch = BN * BK * 4 / 256;
+  // chunks, eight per token.
+  constexpr int kActFetch = BN * BK * 4 / kWorkgroupThreads;
   const __half* a_src[kActFetch];
   int a_slot[kActFetch];
 #pragma unroll
   for (int i = 0; i < kActFetch; ++i) {
-    const int chunk = tid + (i * 256);
+    const int chunk = tid + (i * kWorkgroupThreads);
     const int t = chunk / (BK * 4);
     const int sub = chunk % (BK * 4);
     const int c_row = t_local + t;
@@ -259,7 +261,7 @@
   }
 
   // Lane (token n, rows 2i + half) holds acc[j][i]. Stage the values
-  // and store each token's 128 rows as 16-byte chunks.
+  // and store each token's feature stripe as 16-byte chunks.
   Output* scratch = reinterpret_cast<Output*>(lds);
 #pragma unroll
   for (int part = 0; part < BN / kEpiTokens; ++part) {
@@ -283,8 +285,8 @@
     }
     __syncthreads();
 #pragma unroll
-    for (int unit = 0; unit < kEpiTokens * kStoreChunks / 256; ++unit) {
-      const int flat = (unit * 256) + tid;
+    for (int unit = 0; unit < kEpiTokens * kStoreChunks / kWorkgroupThreads; ++unit) {
+      const int flat = (unit * kWorkgroupThreads) + tid;
       const int tr = flat / kStoreChunks;
       const int chunk = flat % kStoreChunks;
       const int t = t_local + (part * kEpiTokens) + tr;

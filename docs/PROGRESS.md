@@ -7773,6 +7773,138 @@ Plan `403a54d0e075cb02a2d6638630ad3293cea7761dfd1121520b2bf6e78107ae7c`,
 strong `df6cecf3be0f0f944940ff526b8521100123ef01bf713d7ebb5189d01f6e04f4`,
 release `8ab0ea6a67939b49f4195f811c97ddca254f104bb6602c57674fa70f3cdcdcb5`.
 
+#### MXFP4 feature width and token tiling
+
+The retained original-Q4 PP2048 trace uses 176.838 ms across 96
+MXFP4 down launches. Forty-eight BN128 launches use 117.577 ms and
+48 BN64 launches use 59.261 ms. The native feature tile is 128.
+Doubling it to 256 and using sixteen wave32 waves halves the logical
+number of activation panels read per routed descriptor at fixed BN.
+The variant preserves all E8M0 scale folds, K16 matrix operations
+for each output and the F32 scatter. One variant stores via the
+workgroup transpose and the other uses sixteen private LDS stripes.
+
+| Synthetic layer 20, 24 samples per arm | BN128 (ms) | BN64 (ms) | Both down widths (ms) | Routed chain (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Native BM128 | 2.22843 | 1.24797 | 3.47424 | 9.33536 |
+| BM256, workgroup stores | 2.32251 | 1.23417 | 3.55936 | 9.42962 |
+| BM256, wave-private stores | 2.30415 | 1.23831 | 3.54516 | 9.41076 |
+
+The workgroup-store BN64 arm improves 22 of 24 pairs and its median
+decreases by 1.106%. The corresponding BN128 arm takes 4.222%
+longer. The wide arms retain all reached K16 and scale arithmetic.
+The workgroup-store kernels use 114 and 154 VGPR at BN64 and
+BN128, respectively, and 16,896 LDS bytes with no spills. The two
+native down bodies match the linked model kernels.
+
+A second fixture replaces 147 BN128 and 214 BN64 descriptors with
+508 BN64 descriptors. Each descriptor retains the original expert
+and writes the original token slots. The mapping rechecks that all
+20,480 live slots have exactly one writer. This layout increases
+logical weight requests for the split descriptors.
+
+| Synthetic layer 20, 24 samples per arm | Down (ms) | Routed chain (ms) |
+| --- | ---: | ---: |
+| Native mixed BN128 and BN64 | 3.71299 | 9.36300 |
+| All BN64, BM128 | 3.91597 | 9.61243 |
+| All BN64, BM256 | 3.87811 | 9.57239 |
+
+The two all-BN64 routes take 5.467% and 4.447% longer in down.
+Their complete chains win one of 24 pairs each.
+Both fixtures match all 13,107,200 F16 gate/up, 52,428,800 F32 down
+and 5,242,880 F32 folded words, all guards and 40 bounded FP64
+witnesses. Each replay matches the frozen review, verifies 17
+artifacts and passes both external retirement and KFD scans.
+
+[Feature-width review](../evidence/halo-qwen-q4-mxfp4-256-feature-fixture-20261127-r1/local-review.json) ·
+[All-BN64 review](../evidence/halo-qwen-q4-mxfp4-all-bn64-fixture-20261127-r1/local-review.json).
+Feature plan `1cd237116768c2da46efc9bf209d805abeca0516569ba45269c05781a5f35c99`,
+strong `896990eb851498fdeb6ea95d568c9c8ddd50b525dde998f3315f95e33b34db8d`,
+release `3662df170c6dcd5a9f676faa60e6d8b9371a8fa827299990e806069fc5dc3c66`.
+All-BN64 plan `d79b1b0fd8f6682b0cd9aaf439113d2c0d974b1e1afec4fbdd9206f34243b1be`,
+strong `d66cd246039a673a834c83ff9bdffb8e779131b43ec0f41180529d44a4da8160`,
+release `b1afe28035ceaccf9bd127c943988962c219bb8b474088d3afe0711385f2bbfe`.
+
+##### Original Q4 with 256 features on BN64 only
+
+The original Antirez Q4 model ran two warmups and eight unprofiled
+PP2048/TG128 C1 AR requests with 4096 context and prefix reuse off.
+Both arms used the private deterministic final route from the previous
+experiment. The candidate replaced only the existing BN64 down tile.
+
+| Metric | BM128 control | BN64 BM256 |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1634.162 | 1650.783 |
+| Aggregate AR decode (tok/s) | 25.99100 | 25.98768 |
+| BN64 down, separate TG1 traces (ms) | 58.36346 | 58.03703 |
+| Full prefill, separate TG1 traces (ms) | 1274.20041 | 1273.48753 |
+
+Three of four throughput pairs favor the candidate. The measured
+0.326 ms saving in the BN64 trace accounts for only a fraction of
+the observed +1.017% aggregate prefill difference. The candidate
+matched the first logits, restored continuation logits and all
+128 generated IDs exactly. The two traces recorded 48 substitutions
+and matched normalized prefill and decode dispatch signatures.
+
+The shared provider exposes this shape through
+`LIE_QWEN_Q4_DOWN_BM256=1`. The default keeps BM128. The opt-in
+takes precedence over the diagnostic LDS fence on BN64 and uses the
+existing C17 format and shape checks for M2560/K640. The shared
+body preserves the dot order and F32 stores. The rebuilt bench and
+server passed GPU-masked build-info. The new kernel's instructions
+and resource metadata match both the original-weight measurement and
+the synthetic fixture exactly. All 53 retained device functions
+match after validating the ten IQ2 functions' PC-relative table
+references against the original table bytes. Two focused route
+CTests passed under ASan/UBSan with leak detection disabled.
+
+The [local replay](../evidence/halo-qwen-q4-mxfp4-bn64-bm256-core2k-20261127-r1/local-review.json)
+matches the frozen reviewer and verified 101 collected hashes. The
+external checker recorded two empty retirement and KFD scans.
+[Tracked build ISA audit](../evidence/qwen-q4-mxfp4-bn64-bm256-tracked-build-r1/isa-review.json).
+Plan `01420dcfc509a9e5b95d4113a57d0c35f7d19808f93c348411b5217f49efbe7b`,
+strong `833c50e6cec699da0a7c803ad60ced0c53287ca9cff00a8fdf06578854a4ec0b`,
+release `700b360c5cdec0fefe50a81e95c622386e9dd30539c8e70dfa3a023e04a365f8`.
+
+##### BN64 BM256 with the standard final layer
+
+The tracked HIP source build uses the standard full final layer in
+both arms. The measured requests reuse the same binary, original
+GGUF, 2048 physical prompt IDs, 4096 context allocation, C1,
+chunk2048, TG128 AR and disabled prefix reuse. The sole switch is
+`LIE_QWEN_Q4_DOWN_BM256`. Two warmups precede four pairs in ABBA
+and BAAB order.
+
+| Metric | BM128 control | BN64 BM256 |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1617.193 | 1624.231 |
+| Aggregate AR decode (tok/s) | 25.98035 | 25.97970 |
+| BN64 down, separate TG1 traces (ms) | 59.11977 | 59.25644 |
+| Full prefill, separate TG1 traces (ms) | 1314.16094 | 1321.09234 |
+
+Prefill improves 0.435% in aggregate, with two of four favorable
+pairs. The two order aggregates are +0.730% and +0.140%.
+Excluding the lowest control and its matched candidate for a
+sensitivity check leaves +0.016%. The primary aggregate keeps all
+samples. The BN64 device interval grows by 0.137 ms in this trace.
+The native comparison gives insufficient evidence to select the
+variant automatically. The faster private composition at 1650.783
+tok/s remains 35.917 ms per chunk from 1700.
+
+First logits, restored continuation logits and all generated IDs
+match bit for bit. After normalization of the 48 BN64 replacement
+launches, all 1383 prefill and 1473 decode dispatch signatures match.
+All workload and independent review commands pass. Replay verified
+101 hashes and both external retirement and KFD scans were empty.
+An initial local freeze check caught an extra legacy environment
+variable before SSH. The failed local plan remains in the evidence
+directory.
+
+[Tracked model review](../evidence/halo-qwen-q4-mxfp4-bn64-bm256-tracked-core2k-20261127-r1/local-review.json).
+Plan `e476014c1918ec341c6250e2df11a4e8069b5464d658f2251064b1f4924be0c2`,
+strong `ce64973467178b5d8e09f296f0b6a26d9337c7ed2fbe588e4b2317d1c5070823`,
+release `fa4cc889c89205cccaa37ec3f2e6b1a56c74d815d96a4787dc9449285aa8c0c1`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536

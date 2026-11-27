@@ -70,6 +70,8 @@ __launch_bounds__(256) __global__
                                  __restrict__ out, std::size_t requested_m,
                              std::size_t requested_k) {
   constexpr bool kLdsOnlyStageBarrier = false;
+  constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
+  constexpr int kMxfp4EpilogueTokens = 32;
 #include "routed_wide_down_body.inc"
 }
 
@@ -86,6 +88,24 @@ __launch_bounds__(256) __global__
                              std::size_t requested_k) {
   static_assert(kType == WeightType::kMXFP4 && kMxRowScale);
   constexpr bool kLdsOnlyStageBarrier = true;
+  constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
+  constexpr int kMxfp4EpilogueTokens = 32;
+#include "routed_wide_down_body.inc"
+}
+
+// Reuse each BN64 activation tile across sixteen waves at M2560/K640.
+__launch_bounds__(512) static __global__ void RoutedDownMxfp4Bn64Bm256(
+    const void* __restrict__ w, const __half* __restrict__ x,
+    const std::int32_t* __restrict__ tiles, const std::int32_t* __restrict__ pad_bounds,
+    const std::int32_t* __restrict__ rows_in, const std::int32_t* __restrict__ rows_out,
+    float* __restrict__ out) {
+  constexpr WeightType kType = WeightType::kMXFP4;
+  constexpr int BN = 64;
+  constexpr bool kMxRowScale = true, kLdsOnlyStageBarrier = false;
+  constexpr std::size_t requested_m = 2560, requested_k = 640;
+  constexpr int kFeatureTile = 256, kWorkgroupThreads = 512;
+  constexpr int kMxfp4EpilogueTokens = 16;
+  static_assert(requested_m % kFeatureTile == 0);
 #include "routed_wide_down_body.inc"
 }
 }
