@@ -6778,9 +6778,79 @@ has ten routed slots. At most ten unmodified descriptors cover
 them. A CPU replay verifies every slot belongs to exactly one
 descriptor across 48 archived histograms and four scatter
 permutations per layer (3,932,160 checks). It also checks both final
-width counts against the current trace. The GPU selector compiles
-for gfx1151. Its model dispatch and numerical gate remain open.
+width counts against the current trace.
 [Coverage and trace pricing](../evidence/qwen-q4-last-route-tiles-20261127-r1/coverage.json).
+
+The original-weight comparison uses one relinked binary with the
+tracked packed-only SSM producer and single-row HC retirement in
+both arms. The selector finds the ten descriptors after the ordinary
+route scatter. It reuses the pinned tile buffer, copies back the ten
+tags, and submits the original gate/up and down bodies with their
+unchanged per-expert tile indices. The traces reach 9 BN128 tiles
+and 1 BN64 tile in place of 155 and 96. Every launch outside the
+final routed interval matches, including last-row HC and decode.
+
+| Original Q4 C1 PP2048/TG128 | Complete route | Last-row tiles |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1611.348 | 1609.018 |
+| AR decode (tok/s) | 25.97664 | 25.99019 |
+| Traced final routed kernels, including copies (ms) | 7.903 | 0.514 |
+| Traced interval from scatter end to retirement start (ms) | 7.915 | 0.599 |
+
+The first logits and all three 16-step greedy and sampled state
+continuation digests match. All eight timed requests reproduce the
+same 128 output IDs, after two excluded warmups. Three of four
+prefill pairs improve, but aggregate prefill falls 0.145%. The
+scatter-to-retirement interval saves 7.316 ms in the two traces.
+The inter-dispatch gaps rise from 11.800 to 85.017 microseconds.
+The added readback is therefore too small to explain the native
+aggregate result by itself. Keep the narrow route private while
+native effects remain unresolved.
+
+Review and replay pass, 101 hashes verify and both external scans
+are empty.
+[Original model review](../evidence/halo-qwen-q4-final-routed-tile-core2k-20261127-r1/local-review.json).
+[Dispatch interval audit](../evidence/qwen-q4-final-route-latency-20261127-r1/latency.json).
+Plan `ce50c12f40f507d32aba2d17cdc4aab0f2705747568b8012add1c43e113e4d15`,
+strong `2cac0c47022cad96adf7070d07e355489d26ce033f57e69a58673732a93ce20b`,
+release `9a9a0a4b7401eea8785056747d5230efca807695ca50e72eb47b452f8708722e`.
+
+### Half-width token tiles for the packed Grid4 consumer
+
+The current 34 packed Grid4 projections account for 156.596 ms in
+the original PP2048 Q4 trace. The synthetic candidate divides each
+128-token workgroup into two 64-token workgroups while retaining
+256 feature rows and eight wave32 waves per group. Each group reads
+its half of the original packed panel and the same Q8 weights.
+This doubles logical weight fetches per original workgroup. It
+keeps the same total WMMA work and every output's K16 order.
+
+The CPU preflight checks 2,048 workgroup coordinates and all
+655,360 aligned 16-byte panel addresses. The native mixer, Grid4,
+alpha/beta and boundary bodies match the selected provider ISA.
+The narrowed projection uses 147 VGPR and 40,960 LDS bytes
+versus 211 and 49,152, with no private segment or spills.
+It matches all 5,242,880 packed F16 words, 16,515,072 written
+raw F32 words, 20,971,520 convolved values and 196,608 alpha/beta
+values, with sentinels and guards intact.
+
+| Synthetic PP2048 median, 24 samples per arm | BN128 (ms) | BN64 (ms) |
+| --- | ---: | ---: |
+| Grid4 plus convolution boundary | 5.308080 | 5.749965 |
+| Mixer, Grid4, boundary and alpha/beta | 6.489260 | 6.935290 |
+
+BN64 takes 8.325% more time on Grid4 plus boundary and 6.873%
+more over the whole chain. It wins zero of 24 adjacent pairs in
+both intervals. The 128-token geometry stays selected. Device
+traffic and actual occupancy were not measured. This fixture
+does not measure original-model performance.
+
+Review and replay pass, 17 hashes verify and both retirement and
+KFD scans are empty.
+[Packed Grid4 fixture](../evidence/halo-qwen-ssm-packed-grid4-bn64-fixture-20261127-r1/local-review.json).
+Plan `c83c5dc89952385cb586616c7ad8efb332cebce1a06a29fd075a99aebc2d5a72`,
+strong `81bde6c65471feb18574a72bd889defd74b04c43f1c93cc0b265c62c0f00c729`,
+release `87a766d3778e68e685ca96aa43a0cf8e7a74e311aaa289225b0d21c4c319b3d3`.
 
 ### Reusing GDN Q/K statistics across value heads
 
