@@ -4249,6 +4249,92 @@ R2 plan `5607c3674b165ee93d1a80f6f53a3d9586ec5ab01f1c241b66cab0871a28b6e3`,
 strong `0d7761fd182e4cdc8114c37762565e76a1aeeb43e19b6536c1d57e060c08cefa`,
 release `ed33b220632c5a637bae3f55076315c37b46a7621a5dd1f628b54b766d88769f`.
 
+### Where Q4 differs from the historical Q2 first chunk
+
+The Q4 composition trace at the 1627.171 tok/s reference was read
+back and checked against the strong artifact hash. Each recorded kernel
+before the first decode embedding is assigned once. The partition
+reproduces all 1,383 launches and 1,337.377 ms of summed GPU time.
+The historical Q2 R606 profile covers the first 2,048 physical IDs
+of a separate benchmark with a larger allocation and different
+runtime and kernels. The difference helps rank candidates. It is
+not a matched throughput result and does not isolate the effect of
+the quantization.
+
+| Prefill kernel group | Q2 R606 (ms) | Q4 composed (ms) | Q4 minus Q2 (ms) |
+| --- | ---: | ---: | ---: |
+| Routed experts, preparation and standalone fold | 380.017 | 419.020 | +39.003 |
+| HC mixing and residuals, excluding HC down | 216.807 | 246.970 | +30.163 |
+| Attention, indexer and attention input projection | 91.309 | 110.620 | +19.311 |
+| SSM input projections and convolution boundary | 161.209 | 180.260 | +19.051 |
+| Shared expert projections | 35.995 | 44.608 | +8.613 |
+| Other Q8 projections and quantization | 31.562 | 36.872 | +5.310 |
+| SSM output projection | 70.408 | 73.690 | +3.281 |
+| Small F16 projections | 20.952 | 23.787 | +2.835 |
+| HC down projections | 86.357 | 87.015 | +0.658 |
+| PLE and recurrent housekeeping | 4.618 | 4.793 | +0.175 |
+| Runtime buffer operations | 0.571 | 0.587 | +0.016 |
+| Embedding, normalization and pointwise operators | 6.649 | 6.648 | -0.001 |
+| GDN prep, recurrence and epilogue | 112.260 | 102.507 | -9.754 |
+| **Total** | **1218.715** | **1337.377** | **+118.662** |
+
+The two Q4 routed matrix families alone account for 413.372 ms, with
+236.423 ms in paired Q4_K gate/up and 176.949 ms in MXFP4 down. Reducing
+the native PP2048 time by 53.920 ms would require the equivalent of
+13.0% of that combined traced budget. The 13.934 ms between kernels in
+the separate trace is smaller than that gap. The phase attribution and
+the unprofiled 1700 tok/s requirement use separate measurements.
+[Q2 R606 reference](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).
+[Complete symbol partition and hashes](../evidence/qwen-q4-q2-prefill-stage-comparison-20261127-r1/comparison.json).
+
+### Width of the MXFP4 down K stage
+
+The current Q4 down paths stage two K32 blocks at a time at both
+BN64 and BN128. The two synthetic fixtures use the observed layer-20
+distribution with 147 BN128 and 214 BN64 descriptors and 20,480 live
+routed slots. They vary the K stage width with the original encoded
+MXFP4 weights, ordered K32 FP32 scale folds, routing and output layout.
+The four-block case has an exact final unpaired stage. The linked
+gate/up and both native down bodies match the retained controls.
+
+Counting only the two synchronization points per K stage, the
+dynamic count per workgroup is 20 for the original and 40, 10 or 8 for
+one, four or five K32 blocks. All tested kernels retain wave32,
+the same static barrier-site count for their output width, and zero
+spills and private bytes. At BN128 the original, BK1, BK4 and BK5
+bodies use 170, 144, 217 and 242 VGPR. Their LDS sizes are
+17,408, 17,408, 33,024 and 41,280 bytes. These resource measurements
+do not identify the cause of the performance change.
+
+| Fixture arm, 24 samples each | Full layer (ms) | Down only (ms) | Down change | Faster down pairs |
+| --- | ---: | ---: | ---: | ---: |
+| R1 control, BK2 | 9.35635 | 3.46811 | | |
+| R1 BK1 at both widths | 9.56762 | 3.69840 | +6.640% | 0/24 |
+| R1 BK5 only at BN64 | 9.33361 | 3.46609 | -0.058% | 16/24 |
+| R2 control, BK2 | 9.28407 | 3.45881 | | |
+| R2 BK4 at both widths | 9.41621 | 3.59761 | +4.013% | 0/24 |
+| R2 BK5 at both widths | 9.65716 | 3.83174 | +10.782% | 0/24 |
+
+The BN64-only variant improves the complete-layer median by 0.243%
+and wins 10 of 24 paired groups. Its down-only median saves 0.00202 ms
+per synthetic layer, which would be about 0.097 ms across 48 identical
+layers. This is an extrapolation from one recorded route distribution.
+Keep BK2 in the selected model profile. Neither fixture measures model
+throughput, so the best verified native rate remains 1627.171 tok/s.
+
+Both fixtures match 13,107,200 F16, 52,428,800 F32 down and 5,242,880
+F32 folded words. The 2,304 guards and 40 independent FP64 witnesses
+pass in each scope. Each reviewer replay matches, 17 hashes verify
+per scope and both external release scans pass.
+[R1 measurements](../evidence/halo-qwen-q4-mxfp4-kstage-fixture-20261127-r1/local-review.json).
+[R2 measurements](../evidence/halo-qwen-q4-mxfp4-kstage-fixture-20261127-r2/local-review.json).
+R1 plan `c689d69c2f3e5c1c3d4752f55142f65d060689d0b98461fcf852a51dadfc7de4`,
+strong `e0220ba661efab17ce77a4f6d4baf8653aca04b48ac709b08e16d93947fa76b7`,
+release `47274a149cf9a77e14803c7fe354b3ec1f65e4a44370cc0e653f0fd58d58c5ca`.
+R2 plan `85802e80dbe922a38e8a0655374ee436a0e496f2eb03986e1bd718325e368059`,
+strong `87c794ba741f9eb8ed32be5dcdb066f42b3b9c8c144471b24df9df373f279e1e`,
+release `50f20f8d92708c838a2cd050ccc432fc444e8c4e815b3268f1730cadf707e5e7`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
