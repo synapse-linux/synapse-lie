@@ -5552,6 +5552,129 @@ Plan `1dc3e85ab4a7cdf705c84b52577dbcc558bebde1da6966667eb04010ed985b90`,
 strong `9653ab6ce37f4bbd5be8f76cab32db157be6c322b8887071b6b5c03ed05e3c41`,
 release `8a955172489705887d3d874735568852d05dc7f340819f8f938dd4b81c6f6718`.
 
+### MXFP4 synchronization on the current Q4 provider
+
+One original-Q4 C1 corpus walk comparison uses the rebuilt provider
+with packed Grid4 input and the GDN Panel16 handoff selected in both
+arms. Two excluded warmups and eight timed PP2048/TG128 AR requests
+use the same 2,048 physical IDs and disabled prefix reuse. The only
+change is the existing LDS-only K-stage synchronization selector
+for the BN64 and BN128 MXFP4 down kernels.
+
+| Metric | Native barriers | LDS-only barriers |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1608.626 | 1608.152 |
+| AR decode (tok/s) | 25.98941 | 26.01136 |
+| BN64 down, separate TG1 trace (ms) | 59.124 | 58.968 |
+| BN128 down, separate TG1 trace (ms) | 116.147 | 119.588 |
+
+Prefill changes by -0.029%. Three pairs show small improvements and
+one regresses by 0.583%. All ten 128-token outputs match the saved
+reference. The two traces differ in exactly 96 down dispatches,
+preserve the other prefill and all decode signatures, and each reach
+34 packed Grid4 calls and 36 GDN/projection pairs. The traced down
+interval is 3.286 ms longer with LDS-only synchronization on this
+composition. The normal profile retains native barriers.
+
+The current native trace prices all 1,383 prefill launches
+and attributes 415.664 ms to routing and routed projections,
+249.266 ms to HC mixing and residual work excluding HC down, and
+176.463 ms to SSM input and the convolution boundary. The first
+two groups together account for 50.226% of summed kernel time.
+Within those groups, gate/up takes 234.802 ms and fused HC
+retirement takes 104.254 ms. Interval union leaves 10.742 ms
+between kernels. The groups and idle span are trace times,
+and the best unprofiled Q4 measurement remains 1627.171 tok/s.
+
+Review and replay match, all 89 hashes verify and both external
+scans pass.
+[Comparison](../evidence/halo-qwen-q4-current-down-lds-core2k-20261127-r1/local-review.json).
+[Complete stage ranking](../evidence/halo-qwen-q4-current-down-lds-core2k-20261127-r1/stage-ranking.json).
+Plan `c610304a7ec3fbae8770047c435abb06eeb31890268208d9d2bd1ec91407d456`,
+strong `c8b460caad1deba3c284bfb5d005ee15eb45897db4ad2bd0f366d2d9f1cd8c64`,
+release `4cbd8060613a35ef92c16e10f741e7834b623edfd34fbaef6edcd73badf63661`.
+
+### Register-held F32 retirement on the current Q4 provider
+
+The local link changes one HIP member and retains the other 56 archive
+members. All 29 retained device functions match byte for byte. The
+register-held kernel matches the qualified numerical fixture and
+keeps the ordered F32 sums and F16 norm rounding. It uses 92 VGPR,
+512 bytes of LDS and two static block barriers. The previous fused
+kernel uses 93 VGPR, 20,992 bytes of LDS and four barriers. Both
+have zero private bytes and zero spills.
+
+The same binary compares both kernels with native MXFP4 down and
+the packed SSM and Panel16 GDN paths in both arms. It uses the original
+Q4, 2,048 physical prompt IDs, C1 AR, TG128 and no prefix reuse.
+
+| Original Q4 metric | Native retirement | Register-held retirement |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1609.918 | 1615.916 |
+| Decode AR (tok/s) | 25.98087 | 25.99931 |
+| Fused retirement in TG1 traces (ms) | 104.398 | 100.426 |
+
+Prefill improves by 0.373%, with three positive pairs out of four.
+All eight timed requests and two excluded warmups reproduce the
+saved 128 output IDs. The TG1 traces replace exactly 46 retirement
+calls and preserve other launch signatures. The reconstructed
+default selects the register-held kernel only when the existing
+fixed Q4 prefill binding submits fused next-layer injection.
+`LIE_DIAG_Q4_HC_DIMENSION_OWNER=0` restores the prior body for diagnosis.
+
+The comparison review and replay match, 89 hashes verify and
+both external scans pass.
+[Comparison](../evidence/halo-qwen-q4-current-hc-dimension-owner-core2k-20261127-r1/local-review.json).
+[Rebuilt default ISA audit](../evidence/qwen-q4-current-hc-dimension-owner-default-build-r1/isa-review.json).
+Plan `e50b58b269997bb7b1cd198ee8f0cc0b0b69ce6e435c97fc94db5929d205a39d`,
+strong `93e76ac205812e843d3e284978d7d0171b88e560ebfcab3c9018422e1539c117`,
+release `61eb61d73db96c7861d614d91973caadf83b3332d0b10aa2bbc481d3d71cea76`.
+
+The production relink and ISA audit reproduce the same kernel and
+all 29 existing device bodies. A separate trace reaches 46
+register-held launches with the selector unset. One original-weight
+PP2048/TG128 request reproduces the saved 128 output IDs at 1613.493
+tok/s prefill and 26.016 tok/s decode. This sample verifies default
+selection and reference output. Review and replay match all 27
+artifact hashes and both external scans pass. The focused HC state
+and normalized-view host tests pass with ASan and UBSan, with leak
+detection disabled. The two separate source-contract tests still
+expect the earlier deferred-injection call signature. Replaying
+their recipes against parent `db1544371` reproduces both failures.
+[Default selection](../evidence/halo-qwen-q4-current-hc-default-core2k-20261127-r1/local-review.json).
+Plan `c64862ed4910fdef33a0f8b35c8f89a1b5a8a8e4a5e0fbc8f455db9f2d20be9a`,
+strong `0ac78b51535e56f7c725323dd6ca6a8a1ee0a82967194163c456a7d732eea573`,
+release `341d1fc899d7776b90e0a70a7135136f7caccc75ba5ba3031ca2abfc6a25d13b`.
+
+### One staged Q4_K code group for the paired gate/up
+
+The current mixed gate/up accounts for 234.802 ms over 48 calls in
+the native trace above. The candidate retains the existing 144-byte
+encoded blocks. Each lane fetches the next 16-byte code packet for
+one K64 stage and keeps the header for all four stages. The two
+K32 blocks per stage use the original decoded halves, K16
+accumulation order and SwiGLU. A host check covers all 1,280
+lane/stage addresses and the final prefetch boundary.
+
+The mixed device body uses 168 VGPR instead of 178, with 16,896
+LDS bytes, zero spills and the same static WMMA and barrier counts.
+The full-layer fixture links the current model's mixed control
+and matches the candidate's measured code object byte for byte.
+It uses the recorded layer-20 routing shape with synthetic
+operands. Every one of 13,107,200 F16 gate/up, 52,428,800 F32
+down and 5,242,880 F32 folded outputs matches bit for bit, with
+2,304 guards and 40 bounded independent FP64 witnesses.
+
+The mixed control takes 9.41252 ms per synthetic layer and the
+candidate takes 9.62378 ms (+2.244%), with two of 24 favorable
+pairs. The original weight-fetch schedule stays selected.
+Review and replay match, 17 hashes verify and both release
+scans pass.
+[Fixture result](../evidence/halo-qwen-q4-pair-k64-code-fetch-fixture-20261127-r1/local-review.json).
+Plan `cb6aeea23ff322c6b9ba1131d0b482e9a4b530b185b45cc780822a6162e00f6e`,
+strong `7850c4f9f4b72cd7b555d26aac705688921ea2abd7164e9d501ff9805f992fbb`,
+release `0c637f10b15c4645be76bd96a0525ba6b30b33a96ab50a07e05ebddd223cc4cb`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison

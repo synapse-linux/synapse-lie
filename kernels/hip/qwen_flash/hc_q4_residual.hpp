@@ -5,6 +5,7 @@
 #include "lie/qwen_hc_q4_residual.h"
 #include "hc_moe_register_even_map.h"
 #include "hc_q4_residual_math.hpp"
+#include <cstdlib>
 
 namespace lie::qwen_hip::hc {
 __global__ void HcQ4ResidualProducer(float* res, const float* block_out, const float* inject,
@@ -58,6 +59,21 @@ __global__ void FusedQ4MoeNextInject(float* res,const float* expert_out,const fl
 #undef LIE_HC_Q4_DEFER_NORM
 #undef LIE_HC_Q4_DEFER_RESIDUAL
 }
+__device__ __forceinline__ void Accumulate4(float4& out, float w, const float4& x) {
+    out.x = __fmaf_rn(w, x.x, out.x);
+    out.y = __fmaf_rn(w, x.y, out.y);
+    out.z = __fmaf_rn(w, x.z, out.z);
+    out.w = __fmaf_rn(w, x.w, out.w);
+}
+
+__global__ void Q4DimensionOwnerNextInject(float* res,const float* expert_out,const float* weights,
+    const float* shared_out,const float* gate,std::uint32_t gate_stride,std::uint32_t used,
+    const float* inject,std::uint32_t inject_parts,const float* gamma,std::uint32_t hidden,
+    float eps,__half* norm_half,const float* prior_out,const float* prior_weight,float* norm_scales,
+    const float* next_w,float* next_inject) {
+#include "hc_q4_register_epilogue.inc"
+}
+
 }
 
 extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* b,
@@ -87,8 +103,13 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_resume(float* res,const float* prior
   const auto half=static_cast<__half*>(norm_half);
   const auto prior_weight=static_cast<const float*>(state->weights.data);
   if (next_w) {
-    // Each block reads and retires its own current partials before writing the next.
-    hipLaunchKernelGGL(lie::qwen_hip::hc::FusedQ4MoeNextInject,dim3(2048),dim3(256),0,
+    // The Q4 prefill binding retires the current injection partials before
+    // publishing the next ones into the same allocation.
+    static const bool dimension_owner = lie_kernel_variant_enabled(true,
+        std::getenv("LIE_DIAG_Q4_HC_DIMENSION_OWNER"));
+    const auto kernel = dimension_owner ? lie::qwen_hip::hc::Q4DimensionOwnerNextInject
+                                       : lie::qwen_hip::hc::FusedQ4MoeNextInject;
+    hipLaunchKernelGGL(kernel,dim3(2048),dim3(256),0,
         st,res,expert,expert_weight,shared,gate,513,10,inject,3,gamma,2560,eps,
         half,prior_out,prior_weight,norm_scales,next_w,inject);
   } else if (norm_scales) {
