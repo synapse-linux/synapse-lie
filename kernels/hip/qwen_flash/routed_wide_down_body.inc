@@ -136,11 +136,18 @@
         // Decode both halves of a weight block in each lane. Bits match
         // the original magic-number conversion of signed 2*E2M1.
         const auto decode4 = [](uint32_t nibbles) {
+          const uint32_t selectors = nibbles & 0x0f0f0f0fu;
           const uint32_t magnitude = nibbles & 0x07070707u;
-          const uint32_t nonzero = (magnitude + 0x7f7f7f7fu) & 0x80808080u;
-          const uint32_t sign = ((nibbles & 0x08080808u) << 4) & nonzero;
+          uint32_t sign = 0;
+          if constexpr (!kMxPersistentZero) {
+            const uint32_t nonzero = (magnitude + 0x7f7f7f7fu) & 0x80808080u;
+            sign = ((nibbles & 0x08080808u) << 4) & nonzero;
+          }
+          // Adding 0x77 sets bit 7 for codes 9-15. The largest sum is
+          // 0x86, so each byte advances independently.
           const uint32_t high = __builtin_amdgcn_perm(
-              0x4a484644u, 0x42403c00u, magnitude) | sign;
+              0x4a484644u, 0x42403c00u, magnitude) |
+              (kMxPersistentZero ? ((selectors + 0x77777777u) & 0x80808080u) : sign);
           return make_uint2(__builtin_amdgcn_perm(high, 0, 0x05000400u),
                             __builtin_amdgcn_perm(high, 0, 0x07000600u));
         };

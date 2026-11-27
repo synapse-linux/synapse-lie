@@ -7634,6 +7634,184 @@ Alternating LDS plan `c617b88bba12fa144302a56d0e255ba8f1d60989f87cf68d5051490ccf
 strong `ec4afc62b7d290180abc8c7bdfb9098b1439d66c081b8aa584b9640b5c78453b`,
 release `10810a7a62e66276ddfc5f2c2fbf2a6ab6702559c0c41630da243e4cabb1c6c9`.
 
+### Exact byte-wise sign reconstruction in MXFP4 down
+
+The selected original-model trace spends 161.803 ms across 95
+routed MXFP4 down launches. For each packed byte, adding `0x77`
+to its low nibble sets bit 7 only for E2M1 codes 9 through 15.
+The maximum sum is `0x86`, so the four byte additions in one
+dword have no cross-byte carries. Code 8 retains canonical zero.
+An exhaustive check verifies all 65,536 combinations of four
+nibbles. The device variant leaves the magnitude table, E8M0
+scale, persistent zero and K32 accumulation order intact.
+
+The compiler emits 622 instead of 640 static vector instruction
+sites at BN64, and 923 instead of 939 at BN128. The kernels retain
+122/170 VGPR, 17,408 LDS bytes, the same WMMA and barrier counts
+and zero spills. All 37,724,160 F32 output values and 1,536 guard
+words match, and all 5,264 FP64 witnesses pass.
+
+| Synthetic MXFP4 down, 24 paired timings per width | Native (ms) | Byte threshold (ms) | Faster pairs |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.015590 | 1.011095 (-0.443%) | 16/24 |
+| BN128 | 1.484020 | 1.478700 (-0.358%) | 17/24 |
+
+Both timing orders have negative paired medians at each width.
+The model relink changes only `routed.hip.o`, matches the two
+fixture bodies and 47 unmodified device functions, and resolves
+ten unchanged IQ2 table relocations. Both masked client identities
+match the provider. The original-model benchmark holds the full
+C1 PP2048/TG128 AR geometry and toggles only the two down bodies.
+
+| Original Q4 | Native | Byte threshold |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1642.185 | 1653.185 (+0.670%) |
+| Unprofiled AR (tok/s) | 26.00850 | 26.00410 |
+| Separate TG1 down trace (ms) | 166.378 | 161.317 (-3.042%) |
+
+Both pair orders improve in aggregate (+0.676% and +0.664%),
+with two of the four individual pairs faster. The +0.677% median
+paired result includes every sample. Both traces reach 48 BN64 and
+47 BN128 substitutions and match the other dispatch signatures.
+All first-frontier logits, restored continuations and 128-ID
+streams match. The fixture and model replay verify 17 and 101
+hashes respectively, with two clean external scans in each run.
+
+[Synthetic review](../evidence/halo-qwen-q4-mxfp4-byte-threshold-fixture-20261127-r1/local-review.json) ·
+[Original-model review](../evidence/halo-qwen-q4-mxfp4-byte-threshold-core2k-20261127-r1/local-review.json).
+Fixture plan `2416e4afc883009d5b65e81cb009fa3eac11d8ec93a5cdfa67338abe9116c3bb`,
+strong `0bdb4ed3c898192928cf802bc3aa2bddf8b68c67ebb3db93ccff9a3b631208b1`,
+release `24628d85277b64db77f1636060244d3763864b2cfd8692028e247d5676adab81`.
+R1 plan `1236397094e11a996059477089f218adead0f1bdf041aa2af617e5cffedc4ca9`,
+strong `c9f062854d95a91fb0b8321fe6fd4f4c91f22ba1e4e874c64775175c46ec41cd`,
+release `5d27092a54ac1c152351652586bd00602b4af82e8e8c612dae92f1e136973904`.
+
+R2 reverses all state, trace, warmup and timed pairs with the same
+binary. Prefill is 1632.266 to 1646.916 tok/s (+0.898%), AR decode
+is 25.99037 to 25.99241 tok/s, and the down trace falls from 162.861
+to 162.505 ms. The eight-pair aggregate across R1 and R2 is
+1637.210 to 1650.045 tok/s (+0.784%) with a +0.847% paired median
+and four faster pairs. The two actual submission orders are
++1.972% and -0.386%, so the observed end-to-end effect varies by
+order. AR decode across both runs is 25.99943 to 25.99825 tok/s.
+All logits, state continuation and 128-ID checks pass again.
+R2 verifies 101 hashes and two empty external scans.
+[Reversed original-model review](../evidence/halo-qwen-q4-mxfp4-byte-threshold-core2k-20261127-r2/local-review.json).
+R2 plan `797092f11a9c946c202ac5285f07744612d74bea221e8c64fb200e9e14b419cb`,
+strong `df7380399be31cbb078b86e0b11c3b91be187aae70079f873c480c4c7acba2fb`,
+release `45d0106214800712b4e7814efd15824cb97b0e02daca75e63c528f44f503fbab`.
+
+The normal kernel body now uses the exact sign reconstruction in
+the configured persistent-zero MXFP4 path. The first tracked build
+changed register assignment despite matching resource counts. Keeping
+the tested expression order reproduces both qualified device bodies
+byte for byte. The audit checks all other functions in the object,
+and both bench and server pass masked identity. The two focused
+host route tests and the explicit persistent-zero fallback check
+pass under ASan/UBSan with leak detection disabled.
+[Selected build audit](../evidence/qwen-q4-mxfp4-byte-threshold-default-build-r1/isa.json).
+
+With the selector absent, the normal build reaches 48 BN64 and
+47 BN128 launches. The trace collapses to the qualified prefill
+and decode dispatch signatures. Capture and restored continuations
+reproduce the saved full logits and every output ID, and the three
+unprofiled walks reproduce the 128-token reference. The two measured
+PP2048 runs after one excluded warmup reach 1670.415 and 1661.856
+tok/s. The aggregate is 1666.124 PP and 25.96205 AR tok/s. This run
+verifies default selection and current absolute throughput. Another
+24.494 ms per PP2048 chunk is needed to reach 1700 tok/s.
+
+The frozen review exits zero. The initial local inventory wrapper
+expected the comparison review schema and failed after replay.
+The corrected wrapper matches the frozen review and all 45 artifact
+hashes. Both independent external scans confirm retirement and
+empty KFD, and model metadata matches admission.
+[Default selection review](../evidence/halo-qwen-q4-mxfp4-byte-threshold-default-core2k-20261127-r1/local-review.json).
+Default plan `577942433220c2e7a1392c6bfba0f2a2b1c067e2b3f804bb9680a2ca7b7b2ee9`,
+strong `feaeedd832427032445503726ee2c64d2a97207bfbea83a485da99320681638d`,
+release `90e37c8e794de1cd5ad70691b30aeced8a904819765cd4696dbfa17b7c425104`.
+
+### Sixteen-token workgroup output transpose in MXFP4 down
+
+The selected body stores output in successive 32-token stripes.
+The diagnostic halves the stripe to 16 tokens and preserves native
+whole-workgroup transposes and 16-byte stores. The host map checks
+the identical destinations for every token and feature in each tile.
+Both bodies preserve the persistent zero and the original K stage.
+The 16-token transpose drops LDS to 8,704 bytes at BN64 and 16,512
+at BN128. BN64 keeps 122 VGPR. BN128 uses 168 instead of 170.
+Static barriers rise from seven to eleven and eleven to nineteen.
+Neither candidate spills.
+
+| Synthetic MXFP4 down, 24 paired timings per width | Native (ms) | 16-token transpose (ms) | Faster pairs |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.018415 | 1.021790 (+0.331%) | 9/24 |
+| BN128 | 1.495160 | 1.486660 (-0.569%) | 16/24 |
+
+The BN128 direction holds in both orders (-0.221% and -0.360%
+median paired). BN64 slows in both. All 37,724,160 live F32 values,
+1,536 guards and 5,264 FP64 checks pass. The potential use is
+limited to BN128 pending an original-model comparison. Review and
+replay verify 17 hashes and both external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-retire16-fixture-20261127-r1/local-review.json).
+Plan `4130d8568837fbf720ef4ec2492ae5e04eff5647a50b8e62464d70e53600a022`,
+strong `ae5ff90b2452822c1b2e659e05838d41f8871a6b042e626802a145e1a39e7ffb`,
+release `f2d97070b9fb420d39257b23a32ffec02a5470e7170a17aca30e3c4b57e6ee6c`.
+
+### Fixed loop bounds in the PP2048 Panel16 GDN
+
+At PP2048 all 512 four-token windows are complete. Removing the
+inner tail bound and redundant epilogue guard with loop unrolling
+disabled produces the exact same device bytes as the native kernel.
+Unrolling by two retains the four static block barriers and 22,688
+LDS bytes. VGPR count increases from 208 to 241, with zero spills.
+Q8 projection and the unchanged 17-, 127- and 2049-row fallbacks
+are inside the oracle. Every F32 state and F16 panel matches, as do
+the F32 projection outputs, guards and all 120 FP64 checks.
+
+At the reached 16,384-float Z stride, the native GDN, the identical
+repeat and the unroll candidate measure 2.47990, 2.41872 and 3.58949
+ms. Full chain medians are 4.39661, 4.33515 and 5.36249 ms. The
+unrolled variant loses all 24 paired comparisons at each of the two
+strides. The native loop remains selected. Review, replay, 17 hashes
+and both external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-gdn-fixed-window-fixture-20261127-r1/local-review.json).
+Plan `9c9d79afeb7c49a7e91ec9a57c56008bf9629785d874bca17485fc5c0fe668a1`,
+strong `34bb7df08fc658cecf69060d6fcad9b111cf52ebc2b88f3e6d9bf73b8a9e0e6f`,
+release `5408dd2c8f52d0249507ab7b5fe1575a41d97e6ed4d7ad3d109857527389472e`.
+
+### Schedule the shared and routed expert projections on separate streams
+
+The R1 control trace spends about 39 ms in the shared Q8 gate/up
+and following Q8_0/F16 down. Those projections consume the prepared
+input and publish their own result. The routed projections consume
+the separate routing maps. The fixture keeps the original layer-20
+route histogram and links the exact native shared, gate/up and
+both down bodies. Both concurrent arms wait for input publication
+on the auxiliary stream and join before the common reduction. The
+timings include the event dependencies and downstream work. Inputs
+and route preparation are already resident in all arms.
+
+| Synthetic PP2048, 24 samples per arm | Shared and routed gate (ms) | Full joined chain (ms) | Faster chain pairs |
+| --- | ---: | ---: | ---: |
+| One stream | 6.011151 | 10.171608 | |
+| Shared stream submitted first | 5.980492 | 10.484659 (+3.078%) | 3/24 |
+| Routed stream submitted first | 6.379842 | 10.680757 (+5.006%) | 1/24 |
+
+The shared-first gate-only interval shortens by 0.510%, with
+opposite directions in the two paired orders. The full chain
+slows in both orders. The 13,107,200 routed and 1,310,720 shared
+F16 intermediates, both F32 projections and the ordered routed
+fold match bit for bit. Both shared and routed guards pass.
+Production stays on one stream. The first local link used a stale
+planner archive. Linking the matrix archive from the exact provider
+recipe resolves its missing symbol. The fixture and replay verify
+17 artifacts and two empty external scans.
+[Expert stream review](../evidence/halo-qwen-q4-expert-streams-fixture-20261127-r1/local-review.json).
+Plan `e0356ab2be295305eed52ba1ba177e3a2cd2bba9215445b96fd3087f58738ed6`,
+strong `5251b22809771276b307d2188e62e89136c7b2c143d851ad4d045b719b3c3baa`,
+release `034ab027f10ce80a436f89decfc6f2195c8619133d76a6219e224355da6395fc`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
