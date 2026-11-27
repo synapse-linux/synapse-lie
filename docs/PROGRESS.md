@@ -7373,10 +7373,103 @@ Plan `41b1c6f646033465e436bc304efe8125d316b85341bd26f4d3d6bd77d2e61d27`,
 strong `48acdb581c676479b5320fe504e68f2be5bbddf5c9da7bc94f4ff4baa65ad512`,
 release `35490e989424b2d6e46d23dbe6b069551951fdb208f0377791a26d1b1133f6ea`.
 
+### MXFP4 activation addresses and register lifetime
+
+Four retained original-Q4 traces with 1,383 prefill launches
+spend 10.317–10.696 ms outside the union of GPU kernel intervals
+from the first embedding to the last prefill launch. The two
+phase-scratch traces use identical dispatches and differ by
+41.038 ms in span, of which only 0.361 ms is the gap difference.
+The traces are separate TG1 captures. Improving host launch gaps
+alone cannot account for the required 48.688 ms native gain.
+
+In the MXFP4 down kernel, requesting ten waves per EU while
+retaining native instruction structure makes BN128 spill 38 VGPR
+slots and use 76 private bytes. Delaying activation loads to the
+current K64 step and reconstructing their addresses from 32-bit
+row indices still spills at that compiler constraint. With nine
+waves requested, the delayed variant falls from 170/122 to 151/105
+VGPRs at BN128/64 with zero private bytes or spills. It delays only
+the activation loads and retains the next-stage weight prefetch.
+
+The follow-up restores both native prefetches and stores row indices
+in place of the live 64-bit pointers. It reconstructs the original
+16-byte loads using the fixed K640 stride and the original tile and
+pad maps. VGPR counts are 167 and 113, with zero spill, unchanged
+17,408 LDS bytes, barrier counts and WMMA order. Both fixtures
+match the full 52,428,800 F32 output words and guard region on the
+same 147 BN128 and 214 BN64 synthetic descriptors.
+
+| Synthetic down, 24 pairs | Control (ms) | Candidate (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Delayed, both widths | 3.483913 | 3.735667 | +7.226% | 0/24 |
+| Delayed, BN128 | 2.262403 | 2.500478 | +10.523% | 0/24 |
+| Delayed, BN64 | 1.147951 | 1.187410 | +3.437% | 0/24 |
+| Prefetched, 32-bit indices, both widths | 3.559151 | 3.554711 | -0.125% | 13/24 |
+| Prefetched, 32-bit indices, BN128 | 2.337281 | 2.362161 | +1.064% | 0/24 |
+| Prefetched, 32-bit indices, BN64 | 1.158271 | 1.141531 | -1.445% | 24/24 |
+
+The delayed variant loses at both widths. The prefetched index
+variant improves every BN64 pair and loses every BN128 pair.
+BN64 is the only shape taken to original-model qualification.
+These timings exclude model loading and do not measure achieved
+occupancy. The two fixtures verify 17 artifacts each, match their
+CPU replays and pass both external retirement and KFD scans.
+[Delayed fixture](../evidence/halo-qwen-q4-mxfp4-activation-liveness-fixture-20261127-r1/local-review.json).
+[Prefetched fixture](../evidence/halo-qwen-q4-mxfp4-activation-offset-fixture-20261127-r1/local-review.json).
+Delayed plan `4ba04503517d617f932dbaa43525061956dee2cd9b858d2d4531ab47f76df316`,
+release `7ed865f9b6076689dd6df3983591fd970cca85eb9092edef0753085c2f74e9c9`.
+Prefetched plan `5b36a30bc55f176474748dca6ae36a10634bb9c914fbf8fc778c3e063ad2b7ac`,
+release `29a1b6790df49f1b8ed5a2d0fdf90eb2ea98f11762ec6db255868225d26c15d9`.
+
+#### Original Antirez Q4 with the prefetched BN64 reader
+
+The same-binary diagnostic link uses the 113-VGPR device body
+from the successful BN64 fixture and verifies its code and
+metadata against that fixture. The shared C17 launch contract
+still validates the operation, format, geometry and bindings.
+The fallback and BN128 continue through the original bridge.
+Bench and server match the GPU-masked parent build identity.
+The focused routed-plan CTest passes with ASan and UBSan.
+
+Exact first-frontier and restored-continuation logits, captured
+state behavior and all ten 128-ID streams match. Separate TG1
+traces reach 48 BN64 substitutions and agree on all other
+prefill signatures and every AR signature. The two warmups
+are excluded from the eight unprofiled PP2048/TG128 C1 walks.
+Both arms use the original model, the same physical IDs, and
+no prefix reuse.
+
+| Original Q4 measurement | Native | Prefetched BN64 indices |
+| --- | ---: | ---: |
+| PP2048 (tok/s) | 1625.108 | 1601.524 |
+| AR TG128 (tok/s) | 25.98891 | 25.97340 |
+| BN64 sum in TG1 traces (ms) | 59.713 | 58.565 |
+
+The isolated BN64 sum falls by 1.148 ms in the two
+captures. Native prefill regresses 1.451%, or
+18.558 ms per chunk, with 1 favorable pair of four.
+AR moves -0.060% with unchanged decode dispatch.
+The full profiled prefill sums shift by 31.675 ms across the
+two separate traces. Their observed component saving does not
+establish a whole-model acceleration. Keep the native route.
+The best balanced original-model result remains 1,633.963 tok/s.
+
+The replay matches the frozen review and verifies all 101
+hashes. The external checker finds two empty owned-process and
+KFD scans with unchanged model metadata.
+[Native review](../evidence/halo-qwen-q4-mxfp4-offset-core2k-20261127-r1/local-review.json).
+[Retained GPU gap audit](../evidence/halo-qwen-q4-mxfp4-offset-core2k-20261127-r1/retained-trace-gaps.json).
+Plan `920fad7606425e45ed09d7c88169f954afb27f9ba2ef28c6bffa5a33968a1b3a`,
+strong `52f6d09bc04b3c41654b3aaade8f6b5623bfa1b458487e0b18d074b9e119c5ff`,
+release `2b45dc62deb4f7483a51396b99533ddb6326b6dbc3f9abf027d4f6cb76c5a09b`.
+
 ### Aligned raw MXFP4 weight-pair loads
 
 The current original-Q4 PP2048 trace assigns 174.438 ms to the 96
-routed down launches. The fixture uses the retained layer-20 route,
+routed down launches. This layer-20 repeat checks the earlier
+144-route aligned-reader result with a larger, mixed-width map.
+The fixture uses the retained layer-20 route,
 the original BK2 schedule and 147 BN128 plus 214 BN64 descriptors.
 Each row spans 340 original bytes. For each K64 step the variant
 loads 36 bytes from a four-byte-aligned address and reconstructs
