@@ -7929,6 +7929,37 @@ The private bench and server pass masked identity. The rebase
 has no new original-model timing result.
 [Template rebase bindings](../evidence/qwen-q4-composed-epilogues-rebased-model-build-r1/result.json).
 
+The tracked bench and server build reproduced all 100 audited device
+bodies from the rebase. Seven local launch and source-contract tests
+passed, including the sanitizer-enabled host checks. The normal
+`corpus-walk-core` benchmark then compared the integrated paths on
+the same executable using two warmups, four timed pairs and separate
+state and dispatch checks.
+
+| Original Q4, PP2048/TG128 | Original epilogues | Three epilogues | Change |
+| --- | ---: | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1664.888 | 1656.123 | -0.526% |
+| Unprofiled AR (tok/s) | 26.00356 | 25.99762 | -0.023% |
+| Traced BN128 down, 47 calls (ms) | 105.879 | 102.470 | -3.219% |
+| Traced FFN mixer, 47 calls (ms) | 53.062 | 49.571 | -6.580% |
+| Traced shared Q8 pair, 48 calls (ms) | 25.577 | 22.850 | -10.662% |
+
+Two of four timed prefill pairs improved. The three target
+families save 9.627 ms in the separate TG1 capture. The complete
+first and restored decode logits and all 128 generated IDs match,
+as do the other launch geometries. The integrated throughput
+result keeps the original epilogues selected. Set
+`LIE_QWEN_Q4_PP2048_EPILOGUES=1` to opt into the composition.
+The 1700 tok/s target remains open. The opt-in build regenerated
+both clients, repeated the seven local tests and preserved the three
+audited archive members byte for byte.
+Review, replay, 101 artifact hashes and both external scans pass.
+[Opt-in build](../evidence/qwen-q4-epilogues-opt-in-build-r1/result.json).
+[Tracked benchmark review](../evidence/halo-qwen-q4-epilogues-tracked-core2k-20261127-r1/local-review.json).
+Plan `12d9fa4767ce176769911bd050eb38e2e8e8c61e3bc9fb4183a7acd44fc00220`,
+strong `6692b0b728deaa8e916436ee2066a3b7902fdcee71faf615f9004c8459f32399`,
+release `d3a4d30832b47a731f3f98346da5e8ed872e70bb237d87d94c8626d22b2ace30`.
+
 ### Fixed loop bounds in the PP2048 Panel16 GDN
 
 At PP2048 all 512 four-token windows are complete. Removing the
@@ -10572,9 +10603,14 @@ same-history diagnostics compare logits on matching histories.
 
 The earlier 4K auto-budget comparison measured 28.025 and 10.502
 prefill tok/s. The aligned 32K test still gives DS4 a 2.68× prefill
-lead on the same prompt. Earlier traces recorded 40 routed gate/up
+lead on the same prompt. At 32K, per-command USB4 partition counters
+recorded about 181 GiB read in each DS4 request and 55–63 GiB in each
+LIE request. These counts include startup, prefill and generation.
+They give the transferred volume without identifying where either
+runtime waited for the drive. Earlier traces recorded 40 routed gate/up
 and 40 routed down launches on the DS4 main paths, compared with 5120
 each in LIE's windowed path. The older trace predates paired Q8.
+[USB4 counters and timings](../evidence/halo-deepseek41-ssd-auto32k-ds4-lie-20261127-r2/local-review.json).
 
 The first attempt used the generic help default of 4096 for LIE's
 chunk. The only original-model process was stopped after DS4 logged

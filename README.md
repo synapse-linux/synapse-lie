@@ -4036,6 +4036,12 @@ projection in 32-token F16 panels. The paired handoff uses the existing
 allocation and applies to the initial full chunk. Set
 `LIE_DIAG_Q4_HC_FFN_PANEL32=0` to select row-major input.
 [FFN panel qualification](docs/PROGRESS.md#emit-hc-down-f16-panels-directly-from-the-ffn-norm-producer).
+For the initial ordinary PP2048 chunk with context capacity 4096,
+`LIE_QWEN_Q4_PP2048_EPILOGUES=1` enables the experimental 16-token
+BN128 MXFP4 output transpose, register SwiGLU in the shared Q8 pair
+and packed-only FFN mixing when both operands are already prepared.
+The original epilogues remain the default.
+[Q4 epilogue comparison](docs/PROGRESS.md#compose-the-exact-q4-output-epilogues).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

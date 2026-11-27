@@ -16,6 +16,8 @@ typedef struct {
     bool pending;
     /* Layout of the adjacent F16 loan when pending is true. */
     bool panel32_input;
+    /* The checked FFN consumers read the published F16 and tiled Q8. */
+    bool packed_mix_only;
 } lie_qwen_hc_q4_residual;
 
 static inline bool lie_qwen_hc_q4_residual_view_valid(
@@ -47,6 +49,8 @@ extern "C" {
 bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, float eps, void *stream);
 bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding *,
+    const lie_qwen_hc_q4_residual *, void *stream);
+bool lie_hip_qwen_hc_q4_residual_mix_packed_ffn(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, void *stream);
 /* Select exactly one F32 publication: materialized normal, or scales
  * borrowed by the next ordinary layer. Both paths write norm_half.

@@ -469,7 +469,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-q4-residual-edits.json qwen-q4-mixed-gate-edits.json
         qwen-packed-ssm-edits.json
         qwen-gdn-panel16-edits.json qwen-q4-route-wait-edits.json
-        qwen-q4-compact-final-edits.json)
+        qwen-q4-compact-final-edits.json qwen-q4-prefill-epilogue-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

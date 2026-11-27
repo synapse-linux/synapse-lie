@@ -25,7 +25,8 @@ static void same(const ref::Launch &a, const ref::Launch &b) {
     if (a.kernel != b.kernel || a.tag.type != b.tag.type || a.tag.bm != b.tag.bm ||
         a.tag.bn != b.tag.bn || a.tag.bk != b.tag.bk || a.tag.pair != b.tag.pair ||
         a.tag.packed != b.tag.packed || a.tag.scaled != b.tag.scaled ||
-        a.tag.row_scale != b.tag.row_scale || a.grid.x != b.grid.x ||
+        a.tag.row_scale != b.tag.row_scale || a.tag.output_stripe != b.tag.output_stripe ||
+        a.grid.x != b.grid.x ||
         a.grid.y != b.grid.y || a.grid.z != b.grid.z || a.block.x != b.block.x ||
         a.block.y != b.block.y || a.block.z != b.block.z || a.args != b.args)
         throw std::runtime_error("actual HIP dispatcher differs from original launcher");
@@ -232,12 +233,25 @@ int main() {
             require(lie_hip_qwen_routed(&r, &b, nullptr), "MXFP4 wide down launch refused");
             require(ref::launches.size() == 1 && ref::last_error_queries == 1,
                     "MXFP4 wide down cardinality");
-            const auto expected = ref::Launch{mxfp4_kernel,
-                {mxfp4_kernel,LIE_GGUF_MXFP4,128,bn,2,false,false,false,true},
+            const uint32_t native_stripe = std::strcmp(mxfp4_kernel, "RoutedDownWmmaZeroKernel") == 0
+                ? 32u : 0u;
+            auto expected = ref::Launch{mxfp4_kernel,
+                {mxfp4_kernel,LIE_GGUF_MXFP4,128,bn,2,false,false,false,true,native_stripe},
                 {20,17,1}, {256,1,1}, {ref::arg(b.weights),ref::arg(b.input),
                  ref::arg(b.tiles),ref::arg(b.bounds),ref::arg(b.rows_in),ref::arg(b.rows_out),
                  ref::arg(b.output),2560,640}};
             same(expected, ref::launches.front());
+            ref::launches.clear();
+            ref::last_error_queries = 0;
+            const bool optimized = lie_hip_qwen_q4_down_retire16(&r, &b, nullptr);
+            require(optimized == (bn == 128), "Q4 prefill transpose accepted the wrong width");
+            require(ref::launches.size() == (bn == 128 ? 1u : 0u) &&
+                    ref::last_error_queries == (bn == 128 ? 1u : 0u),
+                    "Q4 prefill transpose launch cardinality");
+            if (optimized) {
+                if (native_stripe) expected.tag.output_stripe = 16;
+                same(expected, ref::launches.front());
+            }
             ref::launches.clear();
             b.output_half = b.output;
             b.output = nullptr;

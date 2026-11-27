@@ -9,7 +9,12 @@ foreach(fragment
     "nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual)"
     "q4_residual.pending ? nullptr : s_.block_out"
     "lie_hip_qwen_hc_q4_residual_resume"
-    "lie_hip_qwen_hc_q4_residual_mix(&view_binding,q4_residual,stream_)"
+    [=[const bool enabled = lie_kernel_variant_enabled(false,
+      std::getenv("LIE_QWEN_Q4_PP2048_EPILOGUES"))]=]
+    "q4_residual->packed_mix_only && packed_q4"
+    "lie_hip_qwen_hc_q4_residual_mix_packed_ffn : lie_hip_qwen_hc_q4_residual_mix"
+    "launch_mix(&view_binding,q4_residual,stream_)"
+    "lie_qwen_gated_dense_pre_route(&shared) == LIE_QWEN_GATED_SHARED_HALF"
     "scales ? nullptr : s_.xn,scales,norm_half"
     "fuse_q4_next && deferred_ticket && request.inject.rows == 4"
     "deferred_ticket,q4_next_norm,next_weights,s_.inject"

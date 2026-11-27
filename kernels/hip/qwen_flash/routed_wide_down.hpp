@@ -75,7 +75,7 @@ __launch_bounds__(256) __global__
 #include "routed_wide_down_body.inc"
 }
 
-template<WeightType kType, int BN, bool kMxRowScale>
+template<WeightType kType, int BN, bool kMxRowScale, int kMxfp4EpilogueTokens = 32>
 __launch_bounds__(256) __global__
     void RoutedDownWmmaZeroKernel(const void* __restrict__ w,
                                  const __half* __restrict__ x,
@@ -89,7 +89,7 @@ __launch_bounds__(256) __global__
   static_assert(kType == WeightType::kMXFP4 && kMxRowScale);
   constexpr bool kLdsOnlyStageBarrier = false, kMxPersistentZero = true;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
-  constexpr int kMxfp4EpilogueTokens = 32;
+  static_assert(kMxfp4EpilogueTokens == 32 || (BN == 128 && kMxfp4EpilogueTokens == 16));
 #include "routed_wide_down_body.inc"
 }
 

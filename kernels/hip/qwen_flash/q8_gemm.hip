@@ -287,7 +287,7 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
 
 // SPDX-License-Identifier: MIT
 // Derived from the pinned Gufo W8A8 kernel; ordered K32 arithmetic retained.
-template<int BM, int BN, int BK, int WM, int WN>
+template<int BM, int BN, int BK, int WM, int WN, bool kRegisterSwiGLU = false>
 __launch_bounds__(256) __global__
     void SharedQ8PairKernel(const void* __restrict__ gate,
                             const void* __restrict__ up,
@@ -487,52 +487,89 @@ __launch_bounds__(256) __global__
     __syncthreads();
   }
 
-  // Keep the original F32 transpose before applying rounded SwiGLU.
-  // Gate/up occupy the two halves of one token's 32-float scratch row.
-  // Each wave retains its own scratch; no cross-wave reduction.
-  __syncthreads();
-  auto* tile_scratch = reinterpret_cast<float*>(lds) + wave_id * 16 * 32;
-#pragma unroll
-  for (int j = 0; j < kWaveTokTiles; ++j) {
-#pragma unroll
-    for (int l = 0; l < 8; ++l) {
-      tile_scratch[sub_lane * 32 + 2 * l + half_id] = acc[0][j][l];
-      tile_scratch[sub_lane * 32 + 16 + 2 * l + half_id] = acc[1][j][l];
-    }
-    __builtin_amdgcn_wave_barrier();
-    const std::size_t r0 = r_block + wave_row * 16;
-    const std::size_t t0 = t_block + (wave_tok * kWaveTokTiles + j) * 16;
-    const std::size_t tok = t0 + (lane_id >> 1);
-    const std::size_t r = r0 + (lane_id & 1) * 8;
-    const int flat = (lane_id >> 1) * 32 + (lane_id & 1) * 8;
-    if (tok < batch) {
-#pragma unroll
-      for (int q = 0; q < 2; ++q) {
-        const float4 g =
-            *reinterpret_cast<const float4*>(tile_scratch + flat + q * 4);
-        const float4 u =
-            *reinterpret_cast<const float4*>(tile_scratch + flat + 16 + q * 4);
-        const __half2 lo =
-            __floats2half2_rn(SiluF(g.x) * u.x, SiluF(g.y) * u.y);
-        const __half2 hi =
-            __floats2half2_rn(SiluF(g.z) * u.z, SiluF(g.w) * u.w);
-        const std::size_t row = r + q * 4;
-        if (row + 4 <= m && m % 4 == 0 &&
-            reinterpret_cast<std::uintptr_t>(y) % 8 == 0) {
-          *reinterpret_cast<__half2*>(y + tok * m + row) = lo;
-          *reinterpret_cast<__half2*>(y + tok * m + row + 2) = hi;
-        } else {
-          __half values[4];
-          __builtin_memcpy(values, &lo, 4);
-          __builtin_memcpy(values + 2, &hi, 4);
-#pragma unroll
-          for (int v = 0; v < 4; ++v)
-            if (row + v < m)
-              y[tok * m + row + v] = values[v];
+  if constexpr (kRegisterSwiGLU) {
+    __syncthreads();
+    auto* tile_scratch = reinterpret_cast<__half*>(lds) + wave_id * 16 * 16;
+  #pragma unroll
+    for (int j = 0; j < kWaveTokTiles; ++j) {
+  #pragma unroll
+      for (int l = 0; l < 8; ++l) {
+        const float value = SiluF(acc[0][j][l]) * acc[1][j][l];
+        tile_scratch[sub_lane * 16 + 2 * l + half_id] = __float2half_rn(value);
+      }
+      __builtin_amdgcn_wave_barrier();
+      const std::size_t tok = t_block + (wave_tok * kWaveTokTiles + j) * 16 + (lane_id >> 1);
+      const std::size_t r = r_block + wave_row * 16 + (lane_id & 1) * 8;
+      const int flat = (lane_id >> 1) * 16 + (lane_id & 1) * 8;
+      if (tok < batch) {
+  #pragma unroll
+        for (int q = 0; q < 2; ++q) {
+          const std::size_t row = r + q * 4;
+          const auto* result = tile_scratch + flat + q * 4;
+          if (row + 4 <= m && m % 4 == 0 &&
+              reinterpret_cast<std::uintptr_t>(y) % 8 == 0) {
+            *reinterpret_cast<__half2*>(y + tok * m + row) =
+                *reinterpret_cast<const __half2*>(result);
+            *reinterpret_cast<__half2*>(y + tok * m + row + 2) =
+                *reinterpret_cast<const __half2*>(result + 2);
+          } else {
+  #pragma unroll
+            for (int v = 0; v < 4; ++v)
+              if (row + v < m)
+                y[tok * m + row + v] = result[v];
+          }
         }
       }
+      __builtin_amdgcn_wave_barrier();
     }
-    __builtin_amdgcn_wave_barrier();
+  } else {
+    // Keep the original F32 transpose before applying rounded SwiGLU.
+    // Gate/up occupy the two halves of one token's 32-float scratch row.
+    // Each wave retains its own scratch; no cross-wave reduction.
+    __syncthreads();
+    auto* tile_scratch = reinterpret_cast<float*>(lds) + wave_id * 16 * 32;
+  #pragma unroll
+    for (int j = 0; j < kWaveTokTiles; ++j) {
+  #pragma unroll
+      for (int l = 0; l < 8; ++l) {
+        tile_scratch[sub_lane * 32 + 2 * l + half_id] = acc[0][j][l];
+        tile_scratch[sub_lane * 32 + 16 + 2 * l + half_id] = acc[1][j][l];
+      }
+      __builtin_amdgcn_wave_barrier();
+      const std::size_t r0 = r_block + wave_row * 16;
+      const std::size_t t0 = t_block + (wave_tok * kWaveTokTiles + j) * 16;
+      const std::size_t tok = t0 + (lane_id >> 1);
+      const std::size_t r = r0 + (lane_id & 1) * 8;
+      const int flat = (lane_id >> 1) * 32 + (lane_id & 1) * 8;
+      if (tok < batch) {
+  #pragma unroll
+        for (int q = 0; q < 2; ++q) {
+          const float4 g =
+              *reinterpret_cast<const float4*>(tile_scratch + flat + q * 4);
+          const float4 u =
+              *reinterpret_cast<const float4*>(tile_scratch + flat + 16 + q * 4);
+          const __half2 lo =
+              __floats2half2_rn(SiluF(g.x) * u.x, SiluF(g.y) * u.y);
+          const __half2 hi =
+              __floats2half2_rn(SiluF(g.z) * u.z, SiluF(g.w) * u.w);
+          const std::size_t row = r + q * 4;
+          if (row + 4 <= m && m % 4 == 0 &&
+              reinterpret_cast<std::uintptr_t>(y) % 8 == 0) {
+            *reinterpret_cast<__half2*>(y + tok * m + row) = lo;
+            *reinterpret_cast<__half2*>(y + tok * m + row + 2) = hi;
+          } else {
+            __half values[4];
+            __builtin_memcpy(values, &lo, 4);
+            __builtin_memcpy(values + 2, &hi, 4);
+  #pragma unroll
+            for (int v = 0; v < 4; ++v)
+              if (row + v < m)
+                y[tok * m + row + v] = values[v];
+          }
+        }
+      }
+      __builtin_amdgcn_wave_barrier();
+    }
   }
 }
 
@@ -563,12 +600,33 @@ extern "C" bool lie_hip_qwen_hc_down_q8_half(const void* w,const void* x,void* o
     dim3(kThreads),0,static_cast<hipStream_t>(stream),w,x,static_cast<__half*>(out),batch,320,10240);
   return true;
 }
-extern "C" bool lie_hip_qwen_shared_q8_pair_half(const void* gate,const void* up,const void* x,
-    void* out,uint32_t batch,size_t m,size_t k,void* stream) {
+static bool SharedQ8Pair(const void* gate,const void* up,const void* x,
+    void* out,uint32_t batch,size_t m,size_t k,void* stream,bool register_swiglu) {
   lie_qwen_q8_gemm_plan p{};
   if(!gate||!up||!x||!out||!lie_qwen_q8_gemm_plan_make(LIE_QWEN_Q8_SHARED_PAIR,batch,m,k,&p))return false;
   using namespace lie::qwen_hip::q8_gemm;
+#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
+  if (register_swiglu) {
+    hipLaunchKernelGGL((SharedQ8PairKernel<128,128,2,4,2,true>),
+        dim3(p.grid_x,p.grid_y),dim3(kThreads),0,static_cast<hipStream_t>(stream),
+        gate,up,x,static_cast<__half*>(out),batch,m,k);
+    return hipGetLastError()==hipSuccess;
+  }
+#else
+  if (register_swiglu) return false;
+#endif
   hipLaunchKernelGGL((SharedQ8PairKernel<128,128,2,4,2>),dim3(p.grid_x,p.grid_y),dim3(kThreads),0,
     static_cast<hipStream_t>(stream),gate,up,x,static_cast<__half*>(out),batch,m,k);
   return hipGetLastError()==hipSuccess;
+}
+
+extern "C" bool lie_hip_qwen_shared_q8_pair_half(const void* gate,const void* up,const void* x,
+    void* out,uint32_t batch,size_t m,size_t k,void* stream) {
+  return SharedQ8Pair(gate,up,x,out,batch,m,k,stream,false);
+}
+
+extern "C" bool lie_hip_qwen_q4_shared_q8_pair_half(const void* gate,const void* up,const void* x,
+    void* out,uint32_t batch,size_t m,size_t k,void* stream) {
+  if (batch!=2048 || m!=640 || k!=2560) return false;
+  return SharedQ8Pair(gate,up,x,out,batch,m,k,stream,true);
 }

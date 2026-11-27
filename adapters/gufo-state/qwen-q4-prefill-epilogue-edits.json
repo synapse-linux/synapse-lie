@@ -1,0 +1,62 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select exact output epilogues for the qualified initial Q4 PP2048 path.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  const DeviceTensor* down, std::string* error_msg) const;",
+      "new": "                  const DeviceTensor* down, std::string* error_msg,\n                  bool q4_register_swiglu = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_hc.h\"",
+      "new": "#include \"lie/hip_qwen_hc.h\"\n#include \"lie/hip_qwen_q8_gemm.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::GatedDense(const DeviceTensor& up, const DeviceTensor& gate,\n                          const float* x, float* out, std::uint32_t n_tokens,\n                          const DeviceTensor* down,\n                          std::string* error_msg) const {",
+      "new": "bool Executor::GatedDense(const DeviceTensor& up, const DeviceTensor& gate,\n                          const float* x, float* out, std::uint32_t n_tokens,\n                          const DeviceTensor* down, std::string* error_msg,\n                          bool q4_register_swiglu) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!SharedQ8PairHalf(gate.data, up.data, s_.x_q8t, s_.shexp_half, n_tokens,\n                          up.rows, up.cols, stream_)) {",
+      "new": "    const auto launch_shared = q4_register_swiglu\n        ? lie_hip_qwen_q4_shared_q8_pair_half : lie_hip_qwen_shared_q8_pair_half;\n    if (!launch_shared(gate.data, up.data, s_.x_q8t, s_.shexp_half, n_tokens,\n                       up.rows, up.cols, stream_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!lie_hip_qwen_hc_q4_residual_mix(&view_binding,q4_residual,stream_)) {",
+      "new": "      const auto launch_mix = q4_residual->packed_mix_only && packed_q4\n          ? lie_hip_qwen_hc_q4_residual_mix_packed_ffn : lie_hip_qwen_hc_q4_residual_mix;\n      if (!launch_mix(&view_binding,q4_residual,stream_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,",
+      "new": "namespace {\nbool Q4PrefillEpilogues(const DeviceLayer& l, const lie_qwen_iq2_prefill_scope* scope) {\n#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  static const bool enabled = lie_kernel_variant_enabled(false,\n      std::getenv(\"LIE_QWEN_Q4_PP2048_EPILOGUES\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  return enabled && scope && scope->ordinary_prefill && scope->prefix_tokens == 0 &&\n      scope->chunk_tokens == 2048 && scope->context_capacity == 4096 &&\n      l.ffn_gate_exps.type == GgmlType::kQ4_K && l.ffn_up_exps.type == GgmlType::kQ4_K &&\n      l.ffn_down_exps.type == GgmlType::kMXFP4 && l.ffn_gate_exps.rows == 640 &&\n      l.ffn_gate_exps.cols == 2560 && l.ffn_up_exps.rows == 640 && l.ffn_up_exps.cols == 2560 &&\n      l.ffn_down_exps.rows == 2560 && l.ffn_down_exps.cols == 640 &&\n      l.ffn_gate_exps.experts == 512 && l.ffn_up_exps.experts == 512 &&\n      l.ffn_down_exps.experts == 512;\n#else\n  (void)l;\n  (void)scope;\n  return false;\n#endif\n}\n}\n\nbool Executor::Moe(const DeviceLayer& l, const float* x, float* out,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                  &l.shexp_down, error_msg)) {",
+      "new": "                  &l.shexp_down, error_msg,\n                  Q4PrefillEpilogues(l, iq2_scope))) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          s_.rows_slot, s_.rows_slot, s_.down_e, nullptr};\n      return lie_hip_qwen_routed(&request, &binding, stream_);",
+      "new": "          s_.rows_slot, s_.rows_slot, s_.down_e, nullptr};\n      return rows == 128 && Q4PrefillEpilogues(l, iq2_scope)\n          ? lie_hip_qwen_q4_down_retire16(&request, &binding, stream_)\n          : lie_hip_qwen_routed(&request, &binding, stream_);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      const lie_qwen_iq2_prefill_scope iq2_scope{\n          start_pos,n,session.max_context_,\n          prefill_phase && !session.mtp_enabled_ && !speculative &&\n          !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n          session.VisionLayout().PrefixLength()==0 &&\n          Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)};\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_hc_q4_residual q4_residual{};",
+      "new": "    const lie_qwen_iq2_prefill_scope iq2_scope{\n        start_pos,n,session.max_context_,\n        prefill_phase && !session.mtp_enabled_ && !speculative &&\n        !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n        session.VisionLayout().PrefixLength()==0 &&\n        Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)};\n    lie_qwen_hc_q4_residual q4_residual{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "            lie_gufo::activation_observer == nullptr;\n#endif\n        // The low-rank half prefix",
+      "new": "            lie_gufo::activation_observer == nullptr;\n        // The mixed pointer remains the identity of both prepared operands.\n        // Require the exact router and shared consumer before omitting F32.\n        if (q4_residual.panel32_input && Q4PrefillEpilogues(l, &iq2_scope)) {\n          const auto shape = [](const DeviceTensor& w) -> lie_qwen_gated_dense_binding {\n            return {static_cast<std::uint32_t>(w.type), w.cols, w.rows};\n          };\n          const lie_qwen_gated_dense_request shared{shape(l.shexp_up), shape(l.shexp_gate),\n              shape(l.shexp_down), n, static_cast<std::uint32_t>(options_.max_batch),\n              model_->max_half_cols(), prefill_phase, true};\n          q4_residual.packed_mix_only = l.router.type == GgmlType::kF16 &&\n              l.router.cols == c.hidden_size && l.router.rows == c.num_experts + 1 &&\n              lie_qwen_gated_dense_pre_route(&shared) == LIE_QWEN_GATED_SHARED_HALF;\n        }\n#endif\n        // The low-rank half prefix"
+    }
+  ]
+}
