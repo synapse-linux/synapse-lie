@@ -6071,6 +6071,84 @@ Plan `c7898da76e50381ee68d602e495f21b9a8efb54fc08815325b5596b482377b69`,
 strong `38c6bdf76e6d28e74b6027fca8097d6abf8814918dbeec4f7448231730f030cd`,
 release `fcacae335247d4568133c0e06f331b1621d38cd8782de6c0ca6d3c0097f74c19`.
 
+### Q4 routed experts with register-fed WMMA calibration
+
+The current original-model trace spends 229.999 ms in 48 paired Q4_K
+gate/up launches and 174.438 ms in 96 MXFP4 down launches. A synthetic
+fixture replays the original layer 20 routing histogram at PP2048.
+It keeps the 147 wide and 214 narrow tiles, 1,437 live 16-token
+subtiles, eight wave32 groups per workgroup and native LDS capacity.
+The mixed gate/up control and both down widths match the retained
+native gfx1151 code. Native mixed and split-width gate/up agree on
+13,107,200 F16 values and the down outputs agree on 52,428,800 F32
+values, with intact guards.
+
+The probes execute 18,393,600 gate/up or 9,196,800 down wave WMMA
+instructions per launch group. They feed exact dyadic fractions from
+registers instead of fetching and reconstructing operands. The scaled
+down probe keeps the two K16 instructions followed by a F32 scaled
+accumulation for every active tile at each K32 step. The 4,620,800
+per-lane probe checksums match an independent exact host formula.
+
+| One layer's routed projections | Median (ms) | Wave WMMA/s |
+| --- | ---: | ---: |
+| Native Q4_K gate/up | 4.77610 | 3.851 G |
+| Register-fed gate/up | 3.93096 | 4.679 G |
+| Native MXFP4 down | 3.16192 | 2.909 G |
+| Register-fed MXFP4 down with scaling | 2.27680 | 4.039 G |
+| Register-fed down without scaling | 1.80211 | 5.103 G |
+
+Each arm uses 24 interleaved event samples after warmup. The
+register-fed probes save 0.845 ms on gate/up and 0.885 ms on down
+with scaling. The down probe without scaling is a diagnostic.
+The probes also use fewer registers and different stores, so the
+differences combine operand preparation, synchronization, retirement
+and possible residency effects. They do not isolate DRAM bandwidth
+or predict a full-model gain. The best replicated original-model
+prefill remains 1,627.171 tok/s. The 1,700 target still requires
+53.920 ms per 2,048-token chunk.
+
+Masked preflight, fixture and independent review exited zero.
+The replay matched all 17 artifact hashes. Two external scans passed.
+[Fixture review](../evidence/halo-qwen-q4-routed-wmma-calibration-fixture-20261127-r1/local-review.json).
+Plan `4652845d76f3d56e67d1345441b8c4f644cd63f60366c1c70bfb3a7b8e172a76`,
+strong `efb0a33cdab57a6f0862ee85c06cd80416218bdf5c73f3900371dd1802ec1401`,
+release `46d7abe9b4c4a85e9f6a644aa7423ff3c794aa394c2a7853ff56d7bfcca03cb2`.
+
+### MXFP4 down with interleaved token tiles
+
+The private fixture interleaves the first K16 WMMA of two adjacent
+token tiles before issuing their second K16 operations. Each tile
+keeps the original two-WMMA order and the same E8M0 scale and F32 FMA
+at every K32 step. A final unpaired subtile takes the ordinary
+two-instruction path. The fixture uses the layer 20 routing histogram
+and the same native gate/up output in both down arms. All 52,428,800
+F32 outputs and all down guards match bit for bit.
+
+| Synthetic down, PP2048 | Native (ms) | Interleaved (ms) | Delta |
+| --- | ---: | ---: | ---: |
+| Both widths | 3.514912 | 3.681146 | +4.729% |
+| BN128 | 2.301462 | 2.443778 | +6.184% |
+| BN64 | 1.148371 | 1.170290 | +1.909% |
+
+The candidate loses all 24 adjacent pairs in each timing group.
+It holds two activation tiles and two partials across the four
+WMMA instructions. VGPR use increases from 170 to 195 at BN128
+and from 122 to 147 at BN64. Both use 17,408 LDS bytes, the
+same block barriers, and no scratch or spills. The result is
+consistent with higher register pressure outweighing any benefit
+from interleaving, though it does not measure residency directly.
+The native down stages stay selected. No original-model run used
+this prototype.
+
+Masked preflight, fixture and independent review exited zero.
+The replay matched and all 17 hashes verified. Both external
+retirement and KFD scans were empty.
+[Fixture review](../evidence/halo-qwen-q4-down-paired-issue-fixture-20261127-r1/local-review.json).
+Plan `7b4ab3471cde16158c9eba36e684b2da2ad0344ed9f9454e5ef6ea493a221a3a`,
+strong `dff252cb0f9dee9017aebfd66d2b4eb787f3312b13550fea9339b3390932696b`,
+release `97f4b8cf742964a7568bf8685c8ef58c4c2d4cfd0b47cb5ac0bc27aa302b3ccd`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
