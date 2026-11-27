@@ -9350,6 +9350,87 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### Retire MXFP4 expert results at the last producer
+
+The synthetic gfx1151 PP2048 fixture uses the recorded layer-20
+count distribution, 147 BN128 and 214 BN64 descriptors, and a
+deterministic assignment of all 20,480 slots to token positions.
+The assignment is synthetic. The two control down kernels match
+the current provider's padding-row bodies. The reference folds
+the ten F32 contributions in slot order.
+
+The ready-counter variants publish completions after each 32-row
+part or after the complete token tile. Each token and 128-feature
+stripe gets exactly ten device-scope integer arrivals. The last
+producer evaluates the same ordered F32 fold. Block barriers carry
+visibility from stores to the publishing thread and from the
+acquiring thread to the readers. No workgroup spins. The timed
+graph resets the counters and launches both tile widths. Each
+graph has three nodes, including the reset or the control fold.
+[HIP memory scopes and release/acquire rules](https://rocm.docs.amd.com/projects/libhipcxx/en/latest/libcudacxx/extended_api/memory_model.html).
+
+| Ready-counter fixture, 24 samples per arm | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native down and separate fold | 4.286035 | | |
+| Publish after every 32 rows | 4.408710 | +2.862% | 1/24 |
+| Publish after the whole tile | 4.349430 | +1.479% | 2/24 |
+
+All 52,428,800 scratch words, 5,242,880 folded words, the 40,960
+counters per variant and all 2,048 guard words pass. Both variants
+lose in both execution orders. The audit verifies actual atomic
+instructions, unchanged control bytes, wave32 and zero private
+bytes or spills across the new kernels. Consider the measured
+complete chain when evaluating the scheduling change.
+
+#### Single tail contribution on the existing output stripe
+
+The second fixture has exactly one BN64 contribution for 642 of
+2,048 tokens. BN128 completes first, so all nine other contributions
+are visible while the final one is still in LDS. The BN64 producer
+folds these tokens in original slot order with zero atomic
+instructions and unchanged static barrier counts. The final fold
+handles all remaining tokens. Both variants take the last value
+from LDS. One also writes it to its original global scratch slot.
+The other omits that store. The graph times all three launches
+and uses the synthetic route's prepared tail counts.
+
+| Single-tail fixture, 24 samples per arm | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native down and separate fold | 4.313450 | | |
+| Keep the original intermediate store | 4.325895 | +0.289% | 6/24 |
+| Omit the store for the last contribution | 4.288785 | -0.572% | 19/24 |
+
+Omitting the store wins in both orders, with paired medians of
+-0.560% and -0.497%. All ordered output words, retained scratch words
+and 1,536 guard words match. Exactly 642 scratch rows remain at
+their sentinel values. Both fixtures pass the 40 FP64 witnesses.
+The two new BN64 bodies use 128 VGPR, 17,408 LDS bytes and 32
+private bytes per work-item. The native body has zero private bytes.
+
+The winning fixture saves 0.024665 ms for this layer's distribution.
+The original model folds the experts inside HC. Splitting off these
+partial results there would introduce an extra handoff that replaces
+some of the saved F32 traffic. The count setup cost and actual
+per-token routing are also outside this measurement. The fixture
+supports selective omission over general counter-based retirement.
+It supplies no original-model throughput result or default change.
+
+The first fixture and masked preflight exit zero. Its frozen reviewer
+used the local binary name instead of the transport name and exited
+one. The offline review changes only that filename in the hash check.
+It passes over all 17 verified artifacts. The single-tail fixture,
+review and exact replay exit zero with 17 artifact hashes verified.
+Both external release checks pass.
+[Ready-counter evidence](../evidence/halo-qwen-q4-mxfp4-ready-fold-fixture-20261127-r1/offline-review.json) ·
+[Single-tail evidence](../evidence/halo-qwen-q4-mxfp4-single-tail-fold-fixture-20261128-r1/local-review.json) ·
+[Single-tail device audit](../evidence/qwen-q4-mxfp4-single-tail-fold-build-r1/result.json).
+Ready-counter plan `9e3c5751e798597d4a137c15428041211a3d736c7c4eb501a8e16a5edfcd3851`,
+strong `8a3a5734b3d56beb4331ea46a787238c3115f81a12c59c654cbec434876909b9`,
+release `4d95ee7b0fb766a8d5f259cdd2e492bc2fd9928f411aeab02b9d87cc6394cf24`.
+Single-tail plan `18bcfb6c12df3264ef2495ce9f6fd56af9484adb1fc849347aa7a79306c661aa`,
+strong `ab1a29647e2c95f7b0cc83f6afcec14d90bd10128b6b3ed4566ed65a735f656f`,
+release `440bf3a7ecbf09a7342e86af8c0e12e19ec0119274e8e87897761a99852f9057`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
