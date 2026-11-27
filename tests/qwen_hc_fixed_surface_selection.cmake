@@ -38,6 +38,10 @@ int main(int argc,char**argv) {
 }
 ]=])
 file(WRITE "${OUTPUT}/selection.cpp" "// SPDX-License-Identifier: MIT\n${prologue}${selector}\n${epilogue}")
+set(asan_options "detect_leaks=1:halt_on_error=1")
+if(NOT "$ENV{ASAN_OPTIONS}" STREQUAL "")
+  string(APPEND asan_options ":$ENV{ASAN_OPTIONS}:halt_on_error=1")
+endif()
 set(cases 0)
 foreach(mode IN ITEMS normal diagnostic native)
   set(enabled 0)
@@ -81,7 +85,7 @@ foreach(mode IN ITEMS normal diagnostic native)
       endif()
       foreach(success IN ITEMS 0 1)
         execute_process(COMMAND "${CMAKE_COMMAND}" -E env "${override}"
-          "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1"
+          "ASAN_OPTIONS=${asan_options}"
           "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
           "${binary}" "${want}" "${success}"
           RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE error)
@@ -96,4 +100,4 @@ endforeach()
 if(NOT cases EQUAL 60)
   message(FATAL_ERROR "Incomplete HC selector coverage")
 endif()
-message(STATUS "HC fixed selector: 60 normal/diagnostic/native cases and failure forwarding, C++20/ASan/UBSan/LSan; CPU ONLY, NOT-INFERENCE")
+message(STATUS "HC fixed selector: 60 normal/diagnostic/native cases and failure forwarding, C++20/ASan/UBSan; CPU ONLY, NOT-INFERENCE")
