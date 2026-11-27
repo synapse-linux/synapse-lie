@@ -6907,6 +6907,69 @@ Plan `f79ca1566fb3a89310ffe83f395d5c3fdfb256939c3b4cdc56c3fd3a5bf03163`,
 strong `bda0b76a14c8dfc8a3bca2224dd53a188012eb6bc25bfc85fe18da3a124b0ee6`,
 release `b764e8d90a7d3e980fd7f177b2da8ea474a13a5f5d5485782c3f34cc8213df15`.
 
+### Emit HC-down F16 panels directly from the FFN norm producer
+
+The gfx1151 fixture links the reached Q4 residual producer, fixed HC
+down and Q8 up mixer. The candidate changes the F16 destination in
+the existing norm producer. Its down consumer reads the new addresses
+with the previously measured device body. Each arm uses the same
+three GPU launches, input extent, arithmetic and Q8 publication.
+
+The native bodies of all three stages match the selected provider.
+The two changed producers use 77 VGPR instead of 73, with unchanged
+20,992 LDS bytes, three static barriers and zero spills. Both panels
+preserve all 20,971,520 normalized F16 words after undoing the layout,
+all 655,360 F32 and F16 down results and the downstream F32, F16 and
+Q8 mixer outputs. Residual weights, scales, injection and guards
+also agree with separate and aliased injection buffers.
+
+| Synthetic PP2048, 24 samples per arm | Producer (ms) | Producer, down and up (ms) |
+| --- | ---: | ---: |
+| Native row-major | 0.775360 | 2.547055 |
+| 32-token panels | 0.786759 | 2.494076 (-2.080%) |
+| 128-token panels | 0.787940 | 2.497815 (-1.933%) |
+
+The 32-token panel wins 22 of 24 full-chain pairs and improves both
+timing orders. The producer alone takes longer in both panel layouts.
+At 47 reached FFN producer calls, the 32-token chain difference
+would save about 2.49 ms per prefill if it transferred unchanged.
+This is a synthetic estimate. The attention-side HC down reader
+uses a separate norm producer.
+
+Fixture, review and replay pass with 17 verified hashes and two empty
+external process and KFD scans.
+[Fixture review](../evidence/halo-qwen-q4-hc-producer-direct-panel-fixture-20261127-r1/local-review.json).
+Plan `33ff49c81c07023fc768f0d71763634e24fa08f541a83a284f0f37f47aa441df`,
+strong `57a468462256551e6148900f231e230f1e793ec35e169fab83c5f0d1c0906abb`,
+release `4aa3b2d7bc3a776097f54664065be97795e5c1d4f837d172b9c00f96d4d0fb32`.
+
+On the original Antirez Qwen Q4, six balanced C1 PP2048/TG128 pairs
+compared the 32-token layout with row-major on the qualified compact
+final route. Both used the same 2048 physical IDs, 4096-token context,
+2048-token chunk, AR and disabled prefix reuse. The two arm warmups
+are excluded. Prefill reached 1652.090 versus 1629.809 tok/s (+1.367%).
+The panel wins four of six pairs and improves both order groups. The
+control spans 1596.937 to 1687.262 tok/s, which limits attribution of
+the aggregate difference. AR decode reached 25.97990 versus 25.99089
+tok/s (-0.042%). Full prefill logits, restored decode logits and all 128
+output IDs match.
+
+The trace confirms 47 FFN producer and down substitutions and the
+same other prefill and decode dispatches. FFN producer, down and mix
+total 128.504 ms with the panel and 132.371 ms in the control. Down
+accounts for 4.094 ms saved and the producer adds 0.438 ms. The model
+path remains diagnostic pending replication of the end-to-end effect.
+
+All model commands exited zero. The frozen reviewer exited one when
+two overlapping ROCm events appeared in reverse timestamp order.
+Their dispatch IDs, queue and geometry match. A separate local replay
+compares dispatch order and confirms all other checks, including 125
+artifact hashes. Two external scans found empty owned groups and KFD.
+[Local replay](../evidence/halo-qwen-q4-hc-ffn-panel32-core2k-20261127-r1/local-review-dispatch-order.json).
+Plan `7e27c2448f7f6862c3da1a289af3e69a883fbefae1a07a0ca14c13a65de1e936`,
+strong `a1cf0f6eaedcf505ca07255e681b64f579fb71b9ce785a8c945070d9b3cafa19`,
+release `bf8456d5fd2a22279ea395eb5958a4fbaf2e768da5f62edc08fab57299079019`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
