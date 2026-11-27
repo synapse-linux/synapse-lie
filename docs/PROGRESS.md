@@ -7180,6 +7180,46 @@ Plan `c83c5dc89952385cb586616c7ad8efb332cebce1a06a29fd075a99aebc2d5a72`,
 strong `81bde6c65471feb18574a72bd889defd74b04c43f1c93cc0b265c62c0f00c729`,
 release `87a766d3778e68e685ca96aa43a0cf8e7a74e311aaa289225b0d21c4c319b3d3`.
 
+### Workgroup ordering for the packed SSM projection
+
+The original Q4 trace assigns 156.596 ms to 34 packed Grid4
+launches. The fixture keeps M16384/N2048/K2560, the 1,024-CTA
+geometry, kernel formats and ordered K16 accumulation. It changes
+only which feature/token window each CTA computes. An exhaustive
+host check validates every coordinate in each permutation and
+proves group 4 matches the current mapping.
+
+Across sixteen consecutive logical launch coordinates, group 4
+uses four distinct weight tiles and four activation panels.
+Group 1 uses one weight tile and sixteen activation panels.
+Group 8 uses eight weight tiles and two activation panels.
+These are address-set counts. Actual issue order, cache misses
+and memory-bus traffic were not measured. The three projections
+use 211 VGPRs, 49,152 LDS bytes and 64 static WMMA instructions,
+with no private memory or spills. The original projection, mixer,
+boundary and alpha/beta device bodies match the provider.
+
+| Synthetic PP2048, 24 samples per arm | Projection and boundary (ms) | Whole chain (ms) | Whole change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Group 4 | 4.938228 | 6.032400 | | |
+| Group 1 | 5.003768 | 6.097940 | +1.086% | 4/24 |
+| Group 8 | 4.975368 | 6.070540 | +0.632% | 7/24 |
+
+All 5,242,880 packed F16 values, 16,515,072 written raw F32
+values and their unwritten sentinels, 20,971,520 convolution
+values and 196,608 alpha/beta values match bit for bit. The
+median whole-chain time rises in both paired orders for both
+alternatives. Keep group 4 selected. The fixture does not
+provide a new original-model throughput measurement.
+
+The masked preflight, fixture, frozen review and replay pass.
+The inventory verifies 17 hashes and both external scans
+find no owned processes or KFD clients.
+[Fixture review](../evidence/halo-qwen-ssm-packed-grid-order-fixture-20261127-r1/local-review.json).
+Plan `17d869f8bf15ea32c3719d440f9ca1d30a2ec8a3161745e34ce9c8590a60f82c`,
+strong `a4283002890f1ef8579c85270fe1a72eac5f343c49fb36ece143996b749962d7`,
+release `bcaa2335f46b81ffdf9acee958242565e0b5e1d7fef094ed6ad1d33f1f9e5934`.
+
 ### Alternating K32 operand panels in packed Grid4
 
 The original PP2048 Q4 trace spends 156.596 ms across 34 packed
