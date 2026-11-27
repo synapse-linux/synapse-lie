@@ -1,0 +1,67 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "One-use F16 packed SSM handoff for the qualified ordinary Q4 PP2048 shape",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      lie_qwen_hqv_ticket* q8_view = nullptr, const lie_qwen_hc_q4_residual* q4_residual = nullptr,\n      lie_qwen_hc_norm_state* q4_next_norm = nullptr) const;",
+      "new": "      lie_qwen_hqv_ticket* q8_view = nullptr, const lie_qwen_hc_q4_residual* q4_residual = nullptr,\n      lie_qwen_hc_norm_state* q4_next_norm = nullptr, bool* packed_ssm = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_input_decode = false) const;",
+      "new": "bool ordinary_input_decode = false, bool packed_ssm = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const lie_qwen_hc_q4_residual* q4_residual, lie_qwen_hc_norm_state* q4_next_norm) const {\n  const Config& c = config();",
+      "new": "const lie_qwen_hc_q4_residual* q4_residual, lie_qwen_hc_norm_state* q4_next_norm,\n                     bool* packed_ssm) const {\n  [[maybe_unused]] const bool request_packed_ssm = packed_ssm && *packed_ssm;\n  if (packed_ssm) *packed_ssm = false;\n  const Config& c = config();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (q4_norm.rows) {\n      if ((!reused_deferred && !fused_inject) ||",
+      "new": "#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    if (q4_norm.rows && request_packed_ssm && reused_deferred && !fused_inject) {\n      if (!lie_hip_qwen_hc_pack_ssm_input(m.up.data, s_.hc_gate, &q4_norm, mixed,\n                                         s_.x_half, stream_)) {\n        AssignError(error_msg, \"packed SSM producer failed\");\n        return false;\n      }\n      *packed_ssm = true;\n    } else\n#endif\n    if (q4_norm.rows) {\n      if ((!reused_deferred && !fused_inject) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_stage_publish(&stage_cache_, LIE_QWEN_STAGE_F16, mixed, n_tokens, c.hidden_size);\n  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_VEC4)",
+      "new": "    if (!packed_ssm || !*packed_ssm)\n      lie_qwen_stage_publish(&stage_cache_, LIE_QWEN_STAGE_F16, mixed, n_tokens, c.hidden_size);\n  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_VEC4)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool project_output, bool ordinary_input_decode) const {",
+      "new": "bool project_output, bool ordinary_input_decode, bool packed_ssm) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool convolved = false;\n  if (!l.ssm_in.empty()) {",
+      "new": "  bool convolved = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n  if (packed_ssm) {\n    const lie_qwen_ssm_packed_binding binding{\n        l.ssm_in.data, l.ssm_alpha_beta.data, s_.x_half, l.ssm_conv1d.f32(),\n        s.conv_state, s_.qkvz, s_.conv_scratch, s_.alpha_beta};\n    if (!gdn_route.probe_convolved_f16 || !DenseF16Route(l.ssm_in, n_tokens) ||\n        !lie_hip_qwen_f16_ssm_packed(&binding, stream_)) {\n      AssignError(error_msg, \"packed SSM consumer failed\");\n      return false;\n    }\n    convolved = true;\n  }\n#endif\n  if (!l.ssm_in.empty()) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (gdn_route.probe_convolved_f16 &&\n        DenseF16Route",
+      "new": "    if (!packed_ssm && gdn_route.probe_convolved_f16 &&\n        DenseF16Route"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!projections_ready &&\n      !Dense(l.ssm_alpha_beta",
+      "new": "  if (!packed_ssm && !projections_ready &&\n      !Dense(l.ssm_alpha_beta"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,",
+      "new": "    bool packed_ssm = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    static const bool enable_packed_ssm = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_SSM_PACKED_INPUT\"));\n    const bool eligible_packed_ssm = enable_packed_ssm && prefill_phase && start_pos == 0 &&\n        !session.mtp_enabled_ && !speculative && !session.LieSteeringActive() &&\n        session.VisionLayout().PrefixLength() == 0 && MtpTracePosition() == UINT32_MAX &&\n        l.linear && q4_next_norm.rows == n;\n    packed_ssm = lie_qwen_ssm_packed_input_select(eligible_packed_ssm, n,\n        c.SsmConvChannels(), c.ssm_conv_kernel,\n        static_cast<uint32_t>(l.ssm_in.type), l.ssm_in.rows, l.ssm_in.cols,\n        static_cast<uint32_t>(l.ssm_alpha_beta.type), l.ssm_alpha_beta.rows,\n        l.ssm_alpha_beta.cols);\n#endif\n    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "nullptr, nullptr, &q4_next_norm)) {",
+      "new": "nullptr, nullptr, &q4_next_norm, &packed_ssm)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!LinearAttention(l, session.linear_[il], s_.mixed, s_.block_out, n,\n                           speculative, error_msg, false, true,\n                           ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase)) {",
+      "new": "      if (!LinearAttention(l, session.linear_[il], s_.mixed, s_.block_out, n,\n                           speculative, error_msg, false, true,\n                           ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase,\n                           packed_ssm)) {"
+    }
+  ]
+}

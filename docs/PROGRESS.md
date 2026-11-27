@@ -4141,6 +4141,82 @@ Plan `f3928379a6587e384e450ae58b56583747b915ad1bae20aaffc7594442f758bd`,
 strong `b17812ef7e82f3e22b61cc7cb89e506df9e9aae99fdece5893928415cf5bd441`,
 release `701216ec2984ad2d62126ced5e1aac2aea384ed516eab6dbf0adb9f5f1ebe5e6`.
 
+### Packed SSM input in the shared Qwen provider
+
+The ordinary Qwen ROCm provider can pass one F16 panel directly from
+the deferred HC mixer to both SSM input projections. The Q8 Grid4
+kernel keeps its rolling convolution and uses the existing boundary
+kernel. The F16 alpha/beta projection reads the same panel. The C17
+binding checks the exact Q8_0 and F16 shapes, buffer alignment and
+disjoint spans. The executor consumes the panel on the producing
+stream and publishes the standard F32 mixed activation separately.
+The packed loan is never published as a reusable row-major activation.
+
+The build uses the pinned Gufo executor overlay and the existing
+canonical WMMA projection body. The provider archive and both
+frontends compiled with GPU visibility masked. Two ASan/UBSan CTests
+passed with leak detection disabled in the sandbox. The tests cover
+all 5,242,880 panel positions and invalid phase, shape, type, alignment,
+overflow and alias bindings. The native provider's HC, Grid4 and
+boundary functions match the measured private functions byte for
+byte. Alpha/beta uses the same register and LDS counts and a different
+address instruction schedule, with four additional code bytes.
+All four functions use wave32 and have zero VGPR spills.
+
+Bench SHA-256
+`b8f12f9aec31a086b9896cd67d6908de233c113ab7a55367a3447af4c7bdd68c`.
+Server SHA-256
+`e998fd5c2a051b530e35e75e818ebbf0d1fe2d2625cdffd45319163b7b156eaf`.
+[Provider ISA comparison](../evidence/qwen-packed-ssm-provider-local-r1/isa-review.json).
+
+The .157 comparison uses the original Antirez Q4 with fixed PP2048,
+TG128, context allocation 4096, C1 AR and prefix caches off. Both
+arms use the same shared-provider binary. Only the prefill SSM loan
+changes. Two TG1 traces and two warmups are excluded from speed.
+The order of the eight timed walks is ABBA/BAAB.
+
+| Original Q4 metric | Row-major control | Packed SSM |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1580.159 | 1595.626 |
+| AR decode (tok/s) | 26.00598 | 25.97532 |
+| Packed HC, Grid4 and alpha/beta groups | 0 | 34 |
+
+All four prefill pairs improve by +0.531%, +1.153%, +1.335% and
++0.897%. The aggregate rises +0.979%. All ten 128-token streams
+match the saved Q4 reference. The two diagnostic traces have the
+same 1383 prefill launches and identical decode symbols and grids.
+Measured decode throughput moves -0.118%. The selector changes
+prefill dispatch only.
+
+The review and its replay pass, all 89 hashes verify and both
+external retirement scans pass. The variant is selected by default
+for the measured initial PP2048 shape when the deferred Q4 HC route
+can supply the panel. The internal diagnostic flag remains available
+for rollback comparisons. The private fully composed reference is
+1627.171 tok/s. The target remains 1700 tok/s.
+[Review](../evidence/halo-qwen-q4-packed-ssm-provider-core2k-20261127-r1/local-review.json).
+Plan `74990c3152107057116347b4374f3d23445630999581fe9a906c51ab2ac6d99f`,
+strong `a167a71b730e7460b41c1e9073db75155da44c04d877a8e7ccdbcba1d5d50e5a`,
+release `435d1dbcd598a37bd5426c424793f07910d5c36d784362fa4f55342785a7eb67`.
+
+The default-selection build changes only the provider executor member.
+The 56 other members are byte-identical. One original-model TG1 trace
+without the SSM override selects all 34 packed groups. One unprofiled
+TG128 walk preserves the 128 reference IDs and measures 1595.993 tok/s
+prefill and 26.012 tok/s AR. This single sample verifies default
+selection. The paired comparison above supplies the speed estimate.
+The review and replay pass, all 27 hashes verify and the two external
+scans pass.
+[Default-selection review](../evidence/halo-qwen-q4-packed-ssm-default-core2k-20261127-r1/local-review.json).
+Bench SHA-256
+`4e8be0cb18dc1f71eb6f6958691b25d93fe5bbc82f28cd1f368aad3278ed73cf`.
+Server SHA-256
+`3b0ebaf04f542eef92b57ce0fecd4239968a5a86436aec721e34c8b6071cd5f9`.
+Plan `3108e21fccd4731010dc38e60bc7d62144d0fd5d64cd8eade8802d38b4cae8dd`,
+strong `f9863b80d21799f8565db9fc25a82058603088d782131308a729bffd59279420`,
+release `6b3fb70c51d8e92190dc74cc6be742460619bff6434a7299f8b5bfc2f0182a0d`.
+
+
 ### Q4 fixed-grid reader for routed gate/up descriptors
 
 A synthetic fixture reuses the exact 361 mixed-width descriptors from

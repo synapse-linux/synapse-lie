@@ -762,6 +762,47 @@ extern "C" int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *io,
 }
 #endif
 
+#if defined(LIE_QWEN_SSM_GRID4_FIXED_ENABLED) && LIE_QWEN_SSM_GRID4_FIXED_ENABLED
+#include "lie/qwen_ssm_grid.h"
+#include "ssm_packed.hpp"
+
+extern "C" bool lie_hip_qwen_hc_pack_ssm_input(const void* up, const void* low,
+    const lie_qwen_hc_norm_state* norm, float* mixed, void* packed, void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if (!norm || norm->rows != 2048 || !norm->residual || !norm->gamma || !norm->scales ||
+      !up || !low || !mixed || !packed ||
+      !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_HC_MIX_RAW, 2048, 10240, 320, &p))
+    return false;
+  using namespace lie::qwen_hip::f16_projection;
+  hipLaunchKernelGGL((HcNormViewWithSsmPanel<>), dim3(p.grid_x, p.grid_y), dim3(p.threads), 0,
+      static_cast<hipStream_t>(stream), up, static_cast<const __half*>(low),
+      mixed, 2048, norm->residual, nullptr, packed, norm->gamma, norm->scales);
+  return hipGetLastError() == hipSuccess;
+}
+
+extern "C" bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding* b, void* stream) {
+  lie_qwen_f16_projection_plan ssm{}, alpha{};
+  if (!lie_qwen_ssm_packed_plan(b, &ssm, &alpha))
+    return false;
+  using namespace lie::qwen_hip::f16_projection;
+  const auto queue = static_cast<hipStream_t>(stream);
+  const auto* input = static_cast<const __half*>(b->packed_input);
+  hipLaunchKernelGGL((DenseF16SsmGrid4VectorWindowKernel<>), dim3(ssm.grid_x, ssm.grid_y),
+      dim3(ssm.threads), 0, queue, b->weights, input, b->qkv, 2048, 16384, 2560,
+      nullptr, nullptr, nullptr, b->coefficients, b->convolved, AttentionProjectionOutput{});
+  if (hipGetLastError() != hipSuccess)
+    return false;
+  hipLaunchKernelGGL(SsmConvBoundaryKernel, dim3(ssm.boundary_grid_x, ssm.boundary_grid_y, 3),
+      dim3(256), 0, queue, b->qkv, b->coefficients, b->history, b->convolved, 2048, 10240, 16384);
+  if (hipGetLastError() != hipSuccess)
+    return false;
+  hipLaunchKernelGGL((DenseF16AlphaBetaPackedOnlyKernel<64,64,2,2,4,1,false,false,false,true>),
+      dim3(alpha.grid_x, alpha.grid_y), dim3(alpha.threads), 0, queue, b->alpha_weights,
+      input, b->alpha_beta, 2048, 96, 2560);
+  return hipGetLastError() == hipSuccess;
+}
+#endif
+
 extern "C" bool lie_hip_qwen_hc_mix_parallel(const lie_qwen_hmp_binding* b,
     void* stream_handle) {
 #if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC

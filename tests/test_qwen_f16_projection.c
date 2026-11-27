@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_f16_projection.h"
 #include "lie/qwen_device_rope.h"
+#include "lie/gguf.h"
+#include "lie/qwen_ssm_component.h"
+#include "lie/qwen_ssm_grid.h"
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
@@ -14,7 +17,70 @@ void lie_test_device_rope_offsets(size_t out[6]) {
     out[4]=offsetof(lie_qwen_device_rope,lie_attention);
     out[5]=sizeof(lie_qwen_device_rope);
 }
+static int test_ssm_packed_binding(void) {
+    CHECK(lie_qwen_ssm_packed_input_select(true, 2048, 10240, 4,
+        LIE_GGUF_Q8_0, 16384, 2560, LIE_GGUF_F16, 96, 2560));
+    CHECK(!lie_qwen_ssm_packed_input_select(false, 2048, 10240, 4,
+        LIE_GGUF_Q8_0, 16384, 2560, LIE_GGUF_F16, 96, 2560));
+    CHECK(!lie_qwen_ssm_packed_input_select(true, 2047, 10240, 4,
+        LIE_GGUF_Q8_0, 16384, 2560, LIE_GGUF_F16, 96, 2560));
+    CHECK(!lie_qwen_ssm_packed_input_select(true, 2048, 10240, 4,
+        LIE_GGUF_Q8_0, 16384, 2560, LIE_GGUF_BF16, 96, 2560));
+
+    const lie_qwen_ssm_packed_binding valid = {
+        .weights = (const void *)(uintptr_t)0x10000000,
+        .alpha_weights = (const void *)(uintptr_t)0x20000000,
+        .packed_input = (const void *)(uintptr_t)0x30000000,
+        .coefficients = (const float *)(uintptr_t)0x40000000,
+        .history = (const float *)(uintptr_t)0x50000000,
+        .qkv = (float *)(uintptr_t)0x60000000,
+        .convolved = (float *)(uintptr_t)0x70000000,
+        .alpha_beta = (float *)(uintptr_t)0x80000000,
+    };
+    lie_qwen_f16_projection_plan ssm, alpha;
+    CHECK(lie_qwen_ssm_packed_plan(&valid, &ssm, &alpha));
+    CHECK(ssm.route == LIE_QWEN_F16_CONV_GRID4_FIXED &&
+        ssm.grid_x == 16 && ssm.grid_y == 64 && ssm.threads == 256 &&
+        ssm.boundary_grid_x == 40 && ssm.boundary_grid_y == 64);
+    CHECK(alpha.route == LIE_QWEN_F16_HALF && alpha.grid_x == 32 &&
+        alpha.grid_y == 2 && alpha.threads == 256);
+
+    unsigned char ssm_before[sizeof ssm], alpha_before[sizeof alpha];
+    memcpy(ssm_before, &ssm, sizeof ssm);
+    memcpy(alpha_before, &alpha, sizeof alpha);
+    lie_qwen_ssm_packed_binding invalid = valid;
+    invalid.alpha_weights = valid.packed_input;
+    CHECK(!lie_qwen_ssm_packed_plan(&invalid, &ssm, &alpha));
+    invalid = valid;
+    invalid.alpha_beta = (float *)((uintptr_t)valid.convolved + 16);
+    CHECK(!lie_qwen_ssm_packed_plan(&invalid, &ssm, &alpha));
+    invalid = valid;
+    invalid.alpha_beta = (float *)(UINTPTR_MAX - 15u);
+    CHECK(!lie_qwen_ssm_packed_plan(&invalid, &ssm, &alpha));
+    invalid = valid;
+    invalid.alpha_weights = (const void *)((uintptr_t)valid.alpha_weights + 2);
+    CHECK(!lie_qwen_ssm_packed_plan(&invalid, &ssm, &alpha));
+    CHECK(!lie_qwen_ssm_packed_plan(NULL, &ssm, &alpha));
+    CHECK(!lie_qwen_ssm_packed_plan(&valid, NULL, &alpha));
+    CHECK(!lie_qwen_ssm_packed_plan(&valid, &ssm, &ssm));
+    CHECK(!memcmp(ssm_before, &ssm, sizeof ssm));
+    CHECK(!memcmp(alpha_before, &alpha, sizeof alpha));
+
+    size_t offset = 0;
+    for (size_t tile = 0; tile < 16; ++tile)
+        for (size_t stage = 0; stage < 40; ++stage)
+            for (size_t row = 0; row < 128; ++row)
+                for (size_t col = 0; col < 64; ++col) {
+                    CHECK(lie_ssm_packed_input_offset(tile * 128 + row,
+                        stage * 64 + col, 2560) == offset);
+                    CHECK(lie_ssm_packed_panel_offset(tile * 40 + stage,
+                        row, col) == offset++);
+                }
+    CHECK(offset == 2048u * 2560u);
+    return 0;
+}
 int lie_test_f16_projection_policy(void) {
+    CHECK(test_ssm_packed_binding() == 0);
     struct {lie_qwen_f16_projection_kind op;size_t n,m,k;lie_qwen_f16_projection_route route;uint32_t x,y,t;} cases[]={
       {LIE_QWEN_F16_DENSE_Q8,95,320,32,LIE_QWEN_F16_SHORT,2,3,256},
       {LIE_QWEN_F16_DENSE_Q8,96,320,32,LIE_QWEN_F16_NARROW,1,5,256},

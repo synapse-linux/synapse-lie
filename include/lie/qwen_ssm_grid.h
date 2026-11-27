@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_SSM_GRID_H
 #define LIE_QWEN_SSM_GRID_H
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 typedef struct { uint32_t feature,token; } lie_ssm_grid_tile;
@@ -20,6 +21,17 @@ LIE_SSM_GRID_INLINE lie_ssm_grid_tile lie_ssm_grid4_fixed_unchecked(
         (block_y & 60u) | (block_x & 3u),
         ((block_y & 3u) << 2u) | (block_x >> 2u)};
     return out;
+}
+/* One packed PP2048 input: [128-token tile][K64 stage][token][column].
+ * The matrix owner admits the full K2560 surface before using this map. */
+LIE_SSM_GRID_INLINE size_t lie_ssm_packed_panel_offset(size_t panel,
+        size_t token_in_panel, size_t column_in_panel) {
+    return (panel * 128u + token_in_panel) * 64u + column_in_panel;
+}
+LIE_SSM_GRID_INLINE size_t lie_ssm_packed_input_offset(size_t token,
+        size_t column, size_t width) {
+    const size_t panel = (token / 128u) * (width / 64u) + column / 64u;
+    return lie_ssm_packed_panel_offset(panel, token % 128u, column % 64u);
 }
 #undef LIE_SSM_GRID_INLINE
 

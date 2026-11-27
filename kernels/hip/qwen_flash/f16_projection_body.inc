@@ -270,8 +270,6 @@
   const int half_id = lane_id >> 4;
   const int wave_row = wave_id / WN;
   const int wave_tok = wave_id % WN;
-  // Group row tiles for the narrow HC up projection. The tile grid's row
-  // count is divisible by kRowGroup; every dot product keeps its K order.
   const unsigned row_group = blockIdx.y / kRowGroup;
   const unsigned within = (blockIdx.y % kRowGroup) * gridDim.x + blockIdx.x;
   const int r_block = (row_group * kRowGroup + within % kRowGroup) * BM;
@@ -331,9 +329,18 @@
   for (int p = 0; p < kBPer; ++p) {
     const int idx = (p * kBlockThreads) + tid;
     const int t = t_block + (idx / BK);
+#if defined(LIE_QWEN_PACKED_SSM_GRID4)
+    static_assert(kBPer == 1);
+    constexpr std::size_t stage_half = BN * BK * 32;
+    b_ptr[p] = kFullTokenTile || (idx < kBUnits && t < static_cast<int>(batch))
+        ? x + static_cast<std::size_t>(tile.token) * (k / (BK * 32)) * stage_half
+            + (t - t_block) * (BK * 32) + (idx % BK) * 32
+        : nullptr;
+#else
     b_ptr[p] = kFullTokenTile || (idx < kBUnits && t < static_cast<int>(batch))
                    ? x + (static_cast<std::size_t>(t) * k)
                    : nullptr;
+#endif
   }
 #endif
   uint4 a_codes[kAPer][2];
@@ -505,7 +512,18 @@
     for (int p = 0; p < kBPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
       if (kFullTokenTile || (b_ptr[p] != nullptr && (kSsmConv || kb < num_kb))) {
+#if defined(LIE_QWEN_PACKED_SSM_GRID4)
+        const auto* src = reinterpret_cast<const uint4*>(b_ptr[p] +
+            (kb0 / BK) * (BN * BK * 32));
+#elif defined(LIE_QWEN_PACKED_SSM_ALPHA)
+        const int token = t_block + ((p * kBlockThreads + tid) / BK);
+        const std::size_t panel =
+            static_cast<std::size_t>(token / 128) * (k / 64) + kb / 2;
+        const auto* src = reinterpret_cast<const uint4*>(x +
+            lie_ssm_packed_panel_offset(panel, token % 128, (kb % 2) * 32));
+#else
         const auto* src = reinterpret_cast<const uint4*>(b_ptr[p] + (kb * 32));
+#endif
 #pragma unroll
         for (int c = 0; c < 4; ++c) {
           b_data[p][c] = src[c];
@@ -1045,6 +1063,12 @@
           value.z *= 0.25F;
           value.w *= 0.25F;
           *reinterpret_cast<float4*>(y + token * hidden + h) = value;
+#if defined(LIE_QWEN_PACKED_SSM_HC)
+          auto* packed = static_cast<__half*>(mixed_q8) +
+              lie_ssm_packed_input_offset(token, h, hidden);
+          *reinterpret_cast<__half2*>(packed) = __floats2half2_rn(value.x, value.y);
+          *reinterpret_cast<__half2*>(packed + 2) = __floats2half2_rn(value.z, value.w);
+#else
           if (mixed_half != nullptr) {
             *reinterpret_cast<__half2*>(mixed_half + token * hidden + h) =
                 __floats2half2_rn(value.x, value.y);
@@ -1080,6 +1104,7 @@
                                         tl * sizeof(float)) = d;
             }
           }
+#endif
         }
         __syncthreads();
       }
@@ -1162,6 +1187,9 @@
           const std::size_t t0 =
               static_cast<std::size_t>(t_block) +
               static_cast<std::size_t>((((wave_tok * kWaveTokTiles) + j) * 16));
+#if defined(LIE_QWEN_PACKED_SSM_GRID4)
+#include "ssm_packed_rolling_epilogue.inc"
+#else
           if constexpr (kSsmSlidingEpilogue) {
             // Neighbor lanes cover consecutive channels. A 32-token tile is
             // read once per feature, carrying the previous three exact F32
@@ -1266,6 +1294,7 @@
             }
           }
           }
+#endif
           __builtin_amdgcn_wave_barrier();
         }
       }

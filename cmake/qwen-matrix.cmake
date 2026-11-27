@@ -77,6 +77,8 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES include/lie/hip_mtp_vocab.h
   include/lie/sampling.h include/lie/hip_qwen_hc_pair.h)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/ssm_q8_buffer.hpp
+  kernels/hip/qwen_flash/ssm_packed.hpp
+  kernels/hip/qwen_flash/ssm_packed_rolling_epilogue.inc
   kernels/hip/qwen_flash/ssm_q8_address_kernel.inc
   kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc
   kernels/hip/qwen_flash/ssm_q8_model_entry.inc)
@@ -93,7 +95,8 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/routed_wide_down.hpp
   kernels/hip/qwen_flash/routed_wide_down_body.inc)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
-  adapters/gufo-state/qwen-q4-mixed-gate-edits.json)
+  adapters/gufo-state/qwen-q4-mixed-gate-edits.json
+  adapters/gufo-state/qwen-packed-ssm-edits.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json

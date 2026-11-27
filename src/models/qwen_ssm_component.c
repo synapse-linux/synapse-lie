@@ -1,6 +1,21 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_ssm_component.h"
+#include "lie/gguf.h"
 #include "lie/qwen_ssm_q8_address.h"
+
+static bool disjoint(const void *const *pointers, const size_t *bytes, size_t count) {
+    for (size_t i = 0; i < count; ++i) {
+        const uintptr_t a = (uintptr_t)pointers[i];
+        if (!a || bytes[i] > UINTPTR_MAX - a)
+            return false;
+        for (size_t j = 0; j < i; ++j) {
+            const uintptr_t b = (uintptr_t)pointers[j];
+            if (a < b + bytes[j] && b < a + bytes[i])
+                return false;
+        }
+    }
+    return true;
+}
 
 bool lie_qwen_ssm_prefill_component_plan(bool qualified,bool tile128,const void *weights,
     const void *input,const float *coefficients,const float *history,
@@ -16,14 +31,8 @@ bool lie_qwen_ssm_prefill_component_plan(bool qualified,bool tile128,const void 
     const size_t bytes[]={LIE_SSM_Q8_BYTES,(size_t)rows*k*2,
         (size_t)channels*taps*4,(size_t)channels*3*4,
         (size_t)rows*m*4,(size_t)rows*channels*4};
-    for(unsigned i=0;i<6;i++) {
-        const uintptr_t a=(uintptr_t)ptrs[i];
-        if(!a || bytes[i]>UINTPTR_MAX-a)return false;
-        for(unsigned j=0;j<i;j++) {
-            const uintptr_t b=(uintptr_t)ptrs[j];
-            if(a<b+bytes[j] && b<a+bytes[i])return false;
-        }
-    }
+    if (!disjoint(ptrs, bytes, sizeof(ptrs) / sizeof(ptrs[0])))
+        return false;
     *out=p;return true;
 }
 
@@ -49,4 +58,36 @@ bool lie_qwen_ssm_grid4_fixed_plan(bool qualified,bool tile128,const void *weigh
         return false;
     p.route=LIE_QWEN_F16_CONV_GRID4_FIXED;
     *out=p;return true;
+}
+
+bool lie_qwen_ssm_packed_input_select(bool ordinary_prefill,
+    uint32_t rows, uint32_t channels, uint32_t taps,
+    uint32_t ssm_type, uint32_t ssm_m, uint32_t ssm_k,
+    uint32_t alpha_type, uint32_t alpha_m, uint32_t alpha_k) {
+    return ordinary_prefill && rows == 2048 && channels == 10240 && taps == 4 &&
+        ssm_type == LIE_GGUF_Q8_0 && ssm_m == 16384 && ssm_k == 2560 &&
+        alpha_type == LIE_GGUF_F16 && alpha_m == 96 && alpha_k == 2560;
+}
+
+bool lie_qwen_ssm_packed_plan(const lie_qwen_ssm_packed_binding *binding,
+    lie_qwen_f16_projection_plan *ssm, lie_qwen_f16_projection_plan *alpha) {
+    lie_qwen_f16_projection_plan ssm_plan, alpha_plan;
+    if (!binding || !ssm || !alpha || ssm == alpha ||
+        !lie_qwen_ssm_grid4_fixed_plan(true, false, binding->weights,
+            binding->packed_input, binding->coefficients, binding->history,
+            binding->qkv, binding->convolved, 2048, 16384, 2560, 10240, 4, &ssm_plan) ||
+        !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_DENSE_HALF, 2048, 96, 2560, &alpha_plan) ||
+        (((uintptr_t)binding->alpha_weights | (uintptr_t)binding->alpha_beta) & 15u))
+        return false;
+    const void *ptrs[] = {binding->weights, binding->packed_input, binding->coefficients,
+        binding->history, binding->qkv, binding->convolved, binding->alpha_weights,
+        binding->alpha_beta};
+    const size_t bytes[] = {LIE_SSM_Q8_BYTES, 2048u * 2560u * 2u, 10240u * 4u * 4u,
+        10240u * 3u * 4u, 2048u * 16384u * 4u, 2048u * 10240u * 4u, 96u * 2560u * 2u,
+        2048u * 96u * 4u};
+    if (!disjoint(ptrs, bytes, sizeof(ptrs) / sizeof(ptrs[0])))
+        return false;
+    *ssm = ssm_plan;
+    *alpha = alpha_plan;
+    return true;
 }

@@ -24,6 +24,22 @@ bool lie_qwen_ssm_grid4_fixed_plan(bool qualified,bool tile128,const void *weigh
     const void *input,const float *coefficients,const float *history,
     const float *qkv,const float *convolved,uint32_t rows,uint32_t m,uint32_t k,
     uint32_t channels,uint32_t taps,lie_qwen_f16_projection_plan *out);
+
+typedef struct {
+    const void *weights, *alpha_weights, *packed_input;
+    const float *coefficients, *history;
+    float *qkv, *convolved, *alpha_beta;
+} lie_qwen_ssm_packed_binding;
+
+bool lie_qwen_ssm_packed_input_select(bool ordinary_prefill,
+    uint32_t rows, uint32_t channels, uint32_t taps,
+    uint32_t ssm_type, uint32_t ssm_m, uint32_t ssm_k,
+    uint32_t alpha_type, uint32_t alpha_m, uint32_t alpha_k);
+
+/* One-use F16 panel consumed by the original Q8 input projection and F16
+ * alpha/beta projection. False preserves both output plans. */
+bool lie_qwen_ssm_packed_plan(const lie_qwen_ssm_packed_binding *,
+    lie_qwen_f16_projection_plan *ssm, lie_qwen_f16_projection_plan *alpha);
 #ifdef __cplusplus
 }
 #endif
