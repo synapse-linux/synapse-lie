@@ -24,6 +24,11 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "gdn_route.output == LIE_QWEN_GDN_OUTPUT_HALF"
                  "gdn_route.output == LIE_QWEN_GDN_OUTPUT_Q8"
                  "GatedDeltaNet(" "DenseF16SsmGemm(" "DenseF16Gemm(" "W8A8Gemm("
+                 "q4_fixed_prefill_position = start_pos == 0"
+                 "allow_q4_fixed_continuation && start_pos <= 6144"
+                 "q4_fixed_prefill_position && !session.mtp_enabled_ && !speculative"
+                 "enable_packed_ssm && prefill_phase && q4_fixed_prefill_position"
+                 "deferred_q4 && allow_q8_view && q4_fixed_prefill_position"
                  "SSM output F16 GEMM failed" "W8A8 GEMM failed"
                  "return Dense(l.ssm_out, s_.gdn_out, out, n_tokens, error_msg)")
   string(FIND "${code}" "${fragment}" at)

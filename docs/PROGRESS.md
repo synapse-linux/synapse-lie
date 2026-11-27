@@ -7610,6 +7610,139 @@ Plan `17810ac6ce30ee14c3d77c76ab7e00e221a7e61145d541e21d7fdf976ac1e8d4`,
 strong `1db5bda2b318006f96ccb8b2468f9dfca519aa0ce986a0bcd2782458e2847002`,
 release `98d36cc930ff8c45e955fd4529126993043f9d98afa5b4b1827011726cbee089`.
 
+### Q4 prefill at the first four 2048-token frontiers
+
+The compact final-layer binary runs the original Antirez Q4 on
+the first 8,192 tokens of the historical physical corpus. Its
+first 2,048 IDs match the short reference. Both arms run C1 AR
+with 8,321 context capacity, chunk 2,048 and 128 generated tokens
+per frontier. Temporary snapshots restore the prefix after each
+probe. Capture and restore are accounted separately from the
+incremental prefill interval, with no replay and RAM/live/SSD
+cache reuse disabled. Four timed walks follow two excluded
+warmups. All 128-token streams match at each depth.
+
+| Frontier | Complete final layer PP | Compact first-chunk PP | Complete final layer TG | Compact first-chunk TG |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1629.424 | 1645.592 | 25.983 | 25.990 |
+| 4,096 | 1170.208 | 1172.103 | 25.587 | 25.578 |
+| 6,144 | 1143.971 | 1145.195 | 25.605 | 25.622 |
+| 8,192 | 1127.081 | 1128.346 | 25.588 | 25.580 |
+
+Rates are token/s. The first compact gain reproduces at this
+capacity and both timing pairs improve. The 8K sweep has two
+samples per arm and a different capacity from the four-sample
+2K reference at 1,641.902 tok/s.
+
+Separate TG1 traces find 48 mixed-width gate/up launches in the
+first chunk and 96 split-width launches in each continuation.
+Packed SSM Grid4, GDN Panel16 and Q4 deferred HC also disappear
+after position zero. The three declarations share an explicit
+`start_pos == 0` limit in the adapter. The 12 attention calls
+switch from dense ordered attention to tagged sparse attention.
+In the complete-layer trace, their GPU sum rises from 53.243 ms
+at 2K to 139.890, 175.374 and 197.756 ms at the later depths.
+Total kernel time grows from 1,350.663 to 1,706.671 ms at the
+first continuation. Routed projection and preparation account
+for 111.963 ms of that difference, including the return of the
+standalone F32 expert fold. SSM input, convolution, GDN and
+SSM output account for another 81.367 ms. Clock and
+shared-resource differences are unmeasured in this capture.
+[Phase attribution](../evidence/halo-qwen-q4-compact-depth8k-20261127-r1/attribution.json).
+
+The frozen reviewer expected the mixed gate symbol in every
+phase and stopped on its absence. The offline replay verifies
+the 48/96 launch transition, snapshot geometry and output
+parity from the same files. All 65 collected hashes verify and
+both external retirement and KFD scans pass. The original
+review failure is retained.
+
+[Depth review](../evidence/halo-qwen-q4-compact-depth8k-20261127-r1/offline-result.json).
+Plan `151aeb6d802322415cdb1f95eab58c28b992174171cb7ab0a05dafe488e92bd4`,
+strong `925c40f2246c3aa2369319048f673a46d25f46f8273c2500345397904446e9cd`,
+release `cd28bdefe7ca6d9bcfa50d2400fa165ebf5778b4f9d73bacb4a4a05014296680`.
+
+#### Retain fixed SSM, GDN and HC in continued Q4 prefill
+
+The continuation candidate reuses packed SSM Grid4, GDN Panel16
+and Q4 deferred HC at prefixes 2,048, 4,096 and 6,144 for the
+same complete 2,048-row chunk. The producer reads and advances
+the existing convolution and recurrence state. The current
+format, graph, steering, vision and speculative gates remain
+part of admission. The experiment starts both arms with the
+same compact last layer at the first frontier and disables the separate last-layer
+continuation cut.
+
+| Frontier | Original PP (tok/s) | Continued fixed PP (tok/s) | Change | Original TG | Continued fixed TG |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1638.510 | 1616.490 | -1.344% | 25.996 | 25.968 |
+| 4,096 | 1171.394 | 1216.525 | +3.853% | 25.592 | 25.579 |
+| 6,144 | 1141.102 | 1186.516 | +3.980% | 25.580 | 25.577 |
+| 8,192 | 1126.048 | 1169.259 | +3.837% | 25.576 | 25.558 |
+
+Two measured pairs improve at every continued frontier in the
+C1 AR walk. Both use the same original Q4, capacity 8,321,
+2048 appended physical tokens and TG128 per frontier, with
+snapshots outside the phase timers and zero prefix replay.
+At 2K the switch leaves the dispatch unchanged and one
+1,594.597 tok/s sample lowers the candidate aggregate. Later
+prefills still run below the initial chunk.
+
+The two 8K state captures agree on the full first logits and
+all three continuation digests, including seeded sampling.
+Every 128-token stream matches across modes at each frontier.
+The TG1 trace confirms 34 packed SSM, 36 Panel16 GDN, 47
+deferred HC producer and 46 dimension-owner retirement calls
+per continued chunk. The control reaches none of these after
+the first. Kernel sums decrease by 68.858, 58.764 and 66.489 ms
+at 4K, 6K and 8K in the separate traces.
+
+The frozen review also expected the 48-launch mixed gate/up
+route on continuation. A separate selector still admits mixed
+gate/up only at prefix zero. Both arms retain the 96-launch
+split-width gate/up on subsequent chunks. The corrected
+offline review checks that limit, the actual dispatch counts,
+snapshots and the numerical result. All 77 artifact hashes
+verify and both external scans pass. The frozen error is
+preserved.
+
+The tracked provider now shares one prefix guard across the
+three qualified paths. It admits only the measured 2048-row
+continued positions and full Q4_K/MXFP4 trunk shapes. The existing
+individual route gates still apply. The generated provider
+changes only the executor object and links both the bench and
+server. Ten selected CPU/source-contract tests pass with
+ASan and UBSan, with leak detection disabled.
+
+[Model replay](../evidence/halo-qwen-q4-fixed-depth8k-20261127-r1/offline-result.json).
+[Generated provider build](../evidence/qwen-q4-fixed-depth-provider-build-r1/result.json).
+Plan `dc00d1f894fac938e0a88a3ab0010c338ca4f4b0edff02e4207d4f957c8d9cd8`,
+strong `7baf351e1d50472e38567bde0ec94b6ef91fd1226ec7ce68003019c4f44522f6`,
+release `7a1b0c7c7e9fcc2b59828203e25b5e14ac423f176b3e222ee18054f4a28493ae`.
+
+The tracked provider confirmation uses the generated bench, the complete
+final layer and the same 8,321 allocation. Four unprofiled walks ran in
+ABBA order, with the shared guard disabled in the control and enabled by
+default in the candidate.
+
+| Frontier | Guard disabled PP (tok/s) | Default PP (tok/s) | Guard disabled TG | Default TG |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1630.670 | 1646.891 | 26.001 | 25.979 |
+| 4,096 | 1173.356 | 1210.123 | 25.591 | 25.559 |
+| 6,144 | 1147.530 | 1187.690 | 25.624 | 25.564 |
+| 8,192 | 1131.072 | 1163.283 | 25.599 | 25.542 |
+
+Both timing pairs improve at each continuation. The guard does not
+change the 2K dispatch, so the difference there is timing variation.
+All 128 generated IDs match at each frontier. A separate TG1 trace
+confirms the three fixed paths in each continuation and 96 split-width
+gate/up launches. The frozen review and local replay agree, all 45
+artifact hashes verify, and the external release check passes.
+[Tracked benchmark review](../evidence/halo-qwen-q4-fixed-depth-provider8k-20261127-r1/local-review.json).
+Plan `f798c10bf35b9a525a7b0c6987f4a581ec489ee46c4e3a2eccf1939e073aee82`,
+strong `ab2229f1a78a397963de46b992f1a8d99cd4429b42ddfafd769f21508d84f6ae`,
+release `0350f3ae4d1916b5b424cb1c95155daeb8de3acdf60813058af4723d150e9324`.
+
 ### MXFP4 activation addresses and register lifetime
 
 Four retained original-Q4 traces with 1,383 prefill launches

@@ -4015,6 +4015,11 @@ measured 1598.410 prefill tok/s and the integrated override measured
 [Original short-tail comparison](docs/PROGRESS.md#original-q4-short-tail-gateup-comparison).
 [Integrated short-tail comparison](docs/PROGRESS.md#tracked-short-tail-gateup-in-the-wide-q4-profile).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
+The selected gfx1151 Q4 profile retains packed SSM, GDN Panel16 and
+deferred HC for full 2,048-token continuations through the 8K frontier.
+The qualification uses original weights and verifies exact restored
+logits and output IDs.
+[Continuation qualification](docs/PROGRESS.md#retain-fixed-ssm-gdn-and-hc-in-continued-q4-prefill).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
