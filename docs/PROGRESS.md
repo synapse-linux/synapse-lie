@@ -9287,6 +9287,69 @@ Plan `9316f73875d0b74fb4f8cd042dc7f301eeaa8e1b5d4ca4c1c66445aab831bd10`,
 strong `898595abc432646b2383d21568b126a6aa726089549d6ad3c1d5cfcee7002731`,
 release `a3bcca46d4caeaf7601288b752f8692d8ae19a5c2aaa5f9b1a01b9b69c2da3f3`.
 
+#### Apply the terminal tile to the HC producer, down and mixer
+
+The same private FFN route now binds a 128-row suffix of the three
+HC stages before the final router and shared expert. Full K/V and
+pooled state are published on the same path before the suffix runs.
+The full scratch allocations retain their offsets. The host checks
+the aligned suffix spans in Panel32, F16, F32 and tiled Q8 before
+enqueueing. The one-use suffix readiness stays in the direct consumer
+call. The ordinary full-row scratch identities are invalidated.
+
+The selected 69 device functions in the three rebuilt HIP archive
+members match the original instruction bytes and resource metadata.
+The other 53 archive members are byte-identical. The executor keeps
+the existing MoE method symbol for the prebuilt batch caller. An
+initial local relink failed on that symbol before the forwarding
+wrapper was restored. The corrected bench and server both link and
+pass masked identity checks. Six focused host CTests pass with
+ASan/UBSan and sandbox leak detection disabled. A separate C17
+binding prototype passes the alias case and 19 refusal cases.
+
+| Original Q4 C1 PP2048/TG128 AR | Full terminal FFN | 128-row terminal FFN |
+| --- | ---: | ---: |
+| Prefill aggregate, four pairs (tok/s) | 1666.854 | 1670.723 |
+| AR decode aggregate (tok/s) | 26.01813 | 26.01831 |
+| All seven changed launches in TG1 traces (ms) | 4.339094 | 0.467668 |
+| HC producer, down and mix in the same traces (ms) | 2.832371 | 0.247994 |
+
+The seven kernels save 3.871 ms in the traces, including 2.584 ms
+in HC. Prefill improves 0.232% across all four balanced pairs, with
+two faster pairs. The two order aggregates are -0.253% and +0.722%.
+The fastest candidate sample measures 1680.253 tok/s. Remaining
+GPU kernel time also varies between the two captures by 9.240 ms.
+Full first logits, restored decode logits and all eight timed
+128-token streams match. Both traces use the same decode dispatch.
+The candidate stays private while the whole-model improvement remains
+unconfirmed across orders. It is 21.110 ms per PP2048 chunk from
+1700 tok/s at this window's aggregate.
+
+A CPU replay priced independent token bands as an alternative way
+to make the 200 MiB routed F32 intermediate smaller. The saved
+48-layer route histograms contain 16,917 native descriptors.
+Processing independent 32-token bands would reduce the live surface
+to 3.125 MiB and require at least 38,557 descriptors (+127.919%)
+even under optimally clustered routes. Each expert has at most
+32 assignments per band under unique top-k routing. The 64-token
+lower bound is 23,964 (+41.656%). A 256-token band has a 25 MiB
+surface and a sensitivity estimate of 58,738 descriptors under
+random token placement. The histogram does not record the actual
+token positions. These counts set a cost bound and do not measure
+elapsed time or memory bandwidth. Keep the native per-expert tiles
+when testing how to retire their output earlier.
+
+All original-model requests, masked preflight and independent
+review exit zero. Local replay matches, 101 artifact hashes verify
+and both external owned-process and KFD scans pass.
+[Original-model review](../evidence/halo-qwen-q4-terminal-ffn-pipeline-core2k-20261127-r1/local-review.json) ·
+[Timings by order and dispatch](../evidence/halo-qwen-q4-terminal-ffn-pipeline-core2k-20261127-r1/paired-analysis.json) ·
+[Device audit](../evidence/qwen-q4-terminal-ffn-pipeline-build-r1/isa.json) ·
+[Independent token-band counts](../evidence/qwen-q4-terminal-ffn-pipeline-build-r1/token-band-costs.json).
+Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
+strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
+release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
