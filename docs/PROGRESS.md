@@ -5675,6 +5675,93 @@ Plan `cb6aeea23ff322c6b9ba1131d0b482e9a4b530b185b45cc780822a6162e00f6e`,
 strong `7850c4f9f4b72cd7b555d26aac705688921ea2abd7164e9d501ff9805f992fbb`,
 release `0c637f10b15c4645be76bd96a0525ba6b30b33a96ab50a07e05ebddd223cc4cb`.
 
+### Gate/up short tails on the current provider
+
+The original Q4 comparison uses the current provider with the
+register-held F32 HC retirement, packed Grid4 and GDN Panel16.
+The same binary selects either the 64/128-row mixed gate/up or
+its 32/64/128-row alternative. The two TG1 traces confirm 48
+replaced gate/up launches at identical grids. The other prefill
+and decode launch signatures match in both arms.
+
+| Original Q4 C1 PP2048/TG128 | 64/128 rows | 32/64/128 rows |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1619.198 | 1618.254 |
+| Decode AR aggregate (tok/s) | 25.98456 | 25.98779 |
+| Gate/up in separate traces (ms) | 229.999 | 230.596 |
+
+Prefill changes by -0.058%. Three of four pairs favor the
+32-row branch. The 1653.389 tok/s native sample stays in the
+aggregate. All eight timed requests and two excluded warmups
+reproduce the same saved 128 output IDs. Keep the two-width
+gate/up selected. Review and replay match, 89 hashes verify
+and both external scans pass.
+[Original-model results](../evidence/halo-qwen-q4-current-short-tail-core2k-20261127-r1/local-review.json).
+Plan `a23bee8dd2e580be264566f37cf1a0d2e6db5d671ff6e61627ccf7700b08b0a4`,
+strong `d9dcf890d2f2dcbfe32570a3d43084300adf72cc0227c748f32ec92462969a91`,
+release `3e5ae011d132a925fc69ec72b1c881efd8ec747b3ebac01274bd63e81c861247`.
+
+### Prefetching two Q4_K code packets per K128
+
+The fixture changes the encoded weight load schedule alone. At
+the start of each half-superblock the paired projection fetches
+two 16-byte code packets per lane. It retains the original K64
+activation stages, source offsets, Q4_K reconstruction, and
+ordered K16 operations. The mixed kernel uses 172 VGPR instead
+of 178. Both have 16,896 bytes of LDS and zero private bytes or
+spills. A host replay verifies 1,280 lane and stage addresses.
+The timed fixture uses the current linked mixed control and
+the recorded layer-20 route with synthetic inputs.
+
+| Synthetic median, 24 samples per arm | Native | Two packets | Change | Favorable pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Gate/up alone (ms) | 4.84672 | 4.84758 | +0.018% | 10/24 |
+| Gate/up, down and ordered fold (ms) | 9.45403 | 9.45219 | -0.019% | 9/24 |
+
+The fixture matches 13,107,200 F16 gate/up words, 52,428,800
+F32 down words and 5,242,880 ordered outputs bit for bit.
+All 2,304 guards and 40 bounded FP64 witnesses pass. The retained
+mixed kernel still fetches all four packets with the superblock
+header. The median changes are small and the paired comparisons
+give no evidence of a repeatable gain. Review and replay match,
+all 17 hashes verify and both external checks pass.
+[Fixture results](../evidence/halo-qwen-q4-pair-k128-code-fetch-fixture-20261127-r1/local-review.json).
+Plan `6613fe7a5a7f7d7243b551b407943e62233cbf2e4e9d56820e2d9f5c11dfa559`,
+strong `2ca09d767b29e8b63227e8d7116a860710be7023b13c6d629c35acf26bf52913`,
+release `e9ce773622b0ab63eb2930fd366786ab8186a3cd9ce759c0cae91ab28130ed01`.
+
+### Zero activation row for Q4_K gate/up padding
+
+The exact PP2048 fixture appends one immutable 5 KiB F16 zero
+row. Both arms receive the same activation buffer. The candidate
+maps absent rows to that sentinel once, then loads unconditionally
+inside the K64 loop. The host address replay covers 655,680
+packets, including all sentinel packets, and the fixture checks
+that the extra row remains zero. The Q4_K loads, original WMMA
+order, route descriptors, down and ordered fold stay fixed.
+
+The first two GPU images allocate 80 private bytes in the mixed
+kernel. They are retained as compile-only results. The measured
+image uses explicit activation packets and zero private bytes.
+It reduces static conditional branch sites from 218 to 176
+and increases VGPR from 178 to 185, with 16,896 bytes of LDS
+in both cases. Static instruction counts give no execution-rate
+or memory-traffic estimate.
+
+| Synthetic median, 24 samples per arm | Native | Zero row | Change | Favorable pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Gate/up alone (ms) | 4.83958 | 4.85368 | +0.291% | 6/24 |
+| Gate/up, down and ordered fold (ms) | 9.41293 | 9.42881 | +0.169% | 9/24 |
+
+All 13,107,200 F16 gate/up words, 52,428,800 F32 down words,
+5,242,880 ordered outputs and 2,304 guards match. All 40 bounded
+FP64 witnesses pass. Keep native padding handling. Review and
+replay match, all 17 hashes verify and both external checks pass.
+[Fixture results](../evidence/halo-qwen-q4-pair-zero-activation-fixture-20261127-r1/local-review.json).
+Plan `3449e23ff0300cf7065b04006d132de3beb2adbdb799236e5dcadba0a5bcffd6`,
+strong `1b0996e30f242ff0e7827e0b303fd764f25d536b3ed1ef558d3b80fc65a30518`,
+release `eb7bfc45d8d1822b50e9665ddd2218cefd5f34062d6ef2d0c4814465ddd171df`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
