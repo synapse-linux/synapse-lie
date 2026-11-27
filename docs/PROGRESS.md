@@ -7960,6 +7960,70 @@ Plan `12d9fa4767ce176769911bd050eb38e2e8e8c61e3bc9fb4183a7acd44fc00220`,
 strong `6692b0b728deaa8e916436ee2066a3b7902fdcee71faf615f9004c8459f32399`,
 release `d3a4d30832b47a731f3f98346da5e8ed872e70bb237d87d94c8626d22b2ace30`.
 
+### Group LDS reads for two Q4_K token tiles
+
+The integrated PP2048 control reaches 1664.888 tok/s without profiling.
+The conversion to the 1700 tok/s target requires 25.407 ms per
+2,048-token request. A separately collected control trace covers
+1,376 prefill launches. Its device span is 1302.655 ms, including
+8.414 ms between kernels. The 48 routed gate/up calls account for
+232.969 ms. The 95 MXFP4 down calls and the 34 Grid4 vector-window
+projections account for 163.887 and 163.527 ms respectively.
+Recovering the full time from gate/up alone would require about
+10.9% less kernel time if the traced stage savings carried over.
+The gate/up trace measures 27.078 useful TFLOP/s including the
+dequantization and epilogue interval, counting 47 full routed layers
+and the compact final token. DRAM traffic and hardware stall counters
+were unmeasured.
+[Current stage accounting](../evidence/qwen-q4-gate-lds-pair-issue-build-r1/current-attribution.json).
+
+The synthetic tests retain the layer-20 histogram, 361 mixed
+descriptors and 3,610 gate/up workgroups. They leave the Q4_K codes,
+the activation LDS layout, each accumulator's K16 dependency order
+and the linked MXFP4 down bodies intact. The mixed gate/up control
+matches the current provider's machine body and resources. The
+fixtures use the retained earlier fixed-F16 MXFP4 down bodies
+for all arms. The current model dispatch uses persistent-zero
+down kernels, so the chain timings describe the fixture.
+[Gate/up ISA comparison](../evidence/qwen-q4-gate-lds-pair-issue-build-r1/current-gate-isa.json).
+The first fixture issues the LDS loads for both token tiles before
+their WMMA work, on BN128 alone
+and on both widths. The second fixture tests BN128 alone with either
+two K16 operands live at a time or the original operations with a
+compiler memory fence every two token tiles. It keeps BN64 native.
+
+| Fixture and schedule | Gate/up median (ms) | Gate/up and down median (ms) | Faster chain pairs |
+| --- | ---: | ---: | ---: |
+| R1 native | 4.790303 | 8.530313 | |
+| R1 K32 pairs on BN128 | 5.324110 | 9.069739 (+6.324%) | 0/24 |
+| R1 K32 pairs on both widths | 5.421408 | 9.163837 (+7.427%) | 0/24 |
+| R2 native | 4.812362 | 8.619890 | |
+| R2 K16 pairs on BN128 | 5.308851 | 9.061699 (+5.125%) | 0/24 |
+| R2 compiler-scheduled pairs on BN128 | 4.866041 | 8.713387 (+1.085%) | 1/24 |
+
+The mixed reference uses 178 VGPRs. Forced K32 pairs use 216,
+forced K16 pairs 208 and the compiler-scheduled pairs 191. All
+images use 16,896 LDS bytes, 18 static barriers and zero scratch
+or spills. The forced K16 variant adds 64 static 128-bit LDS
+loads in duplicated tail code. This is an ISA count rather than
+a hardware instruction counter. All 13,107,200 F16 gate/up and
+52,428,800 F32 projection outputs and their guards match bit for
+bit. The benchmark excludes an initial six timing samples per
+interval and includes 24 samples per arm. Keep the native LDS
+issue schedule. There is no original-GGUF result for these candidates.
+
+Both fixtures and reviews exit zero. Local replay verifies all
+17 hashes per run. Both external scans verify retirement, an
+empty KFD and the original model's unchanged metadata.
+[R1 replay](../evidence/halo-qwen-q4-gate-lds-pair-issue-fixture-20261127-r1/replay.json) ·
+[R2 replay](../evidence/halo-qwen-q4-gate-lds-pair-issue-fixture-20261127-r2/replay.json).
+R1 plan `35595dee9b48aea5cfd5b71e17d3dee542628002edae7f33b7580605a9f3bb47`,
+strong `a59f77355b02779e0e6ed0889918cd98473878e0d78cc4a90095d0bcd3905714`,
+release `e7f5d83c3cf06d6fede3611f71e300ec1bf41a53e115fb5aa620828fc056a0b1`.
+R2 plan `fc6ed07e17a54c303de92d92ac85ea0e73eddbc95c2f8b6f15231803f9496531`,
+strong `4b27c97c58c2fb505825bc10262a045c5d0257e0b8e0a53b984205840f4c2fea`,
+release `976674979238fc298de53974066c2ca47d55766bd697454cae4b42e51afb0357`.
+
 ### Fixed loop bounds in the PP2048 Panel16 GDN
 
 At PP2048 all 512 four-token windows are complete. Removing the
