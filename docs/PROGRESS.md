@@ -6199,6 +6199,81 @@ R2 plan `4878d01d4890da0239e17ee9e66999f8318e23dd59e733b9e2129b610957e762`,
 strong `e71c994a31ac918fb78a3563113b4c295b3c353fa12484c658c7844827cbebc0`,
 release `a694054f8fa12dc87a2e51afe612e32fce742d98e5b3c3fefd7250695a8d7702`.
 
+### Vector stores after paired Q4_K gate/up
+
+The mixed Q4_K fixture uses the saved PP2048 layer-20 shape with
+147 wide and 214 narrow descriptors. The three trials change the
+epilogue after the same SwiGLU. Two retain the LDS transpose and
+write 8 or 16 bytes per lane per store, with 68- or 72-half scratch
+strides. The direct 8-byte trial exchanges already rounded half2
+words between the two halves of each wave and uses no output
+scratch. No trial changes the K64 input stage, Q4_K decoding,
+K16 WMMA order, routed token destinations, or the down kernel.
+
+| Synthetic PP2048 layer, 24 samples per arm | Gate/up (ms) | Gate/up and down (ms) | Change with down |
+| --- | ---: | ---: | ---: |
+| Native half2 stores | 5.117552 | 8.288532 | |
+| 8-byte LDS/vector stores | 5.064933 | 8.238974 | -0.598% |
+| 16-byte LDS/vector stores | 5.084032 | 8.235393 | -0.641% |
+| 8-byte direct wave stores | 5.088172 | 8.255173 | -0.402% |
+
+The 8-byte LDS variant improves 20 of 24 paired samples both
+with and without the down projection. Its medians decline
+1.028% and 0.598%. Its VGPR count is 179 versus 178, and LDS
+is 17,408 versus 16,896 bytes. The 16-byte variant uses 180
+VGPR and 18,432 LDS bytes. The direct variant retains native
+VGPR and LDS and removes two static block barrier sites in
+the mixed-width body. All compile with zero spills. The
+8-byte LDS arm has the best median paired change with down
+and a smaller LDS increase than the 16-byte arm.
+
+Each variant matches all 13,107,200 F16 gate/up words and
+52,428,800 F32 down words and all guards bit for bit. Review
+and replay match, 17 artifacts verify, and both external scans
+pass. [Fixture review](../evidence/halo-qwen-q4-gate-store-width-fixture-20261127-r1/local-review.json).
+Plan `dcee7cdb17c8bd72472902c22cdcb39649fa1fd2610306dac2fdfea8f504d017`,
+strong `9c1a46fe9fd49205401e5d4bc98d8fccb0110b8090cad7845d7ffc79675ac0dc`,
+release `7b843cf1447bde5f33c1ef61b1c989a01901532f0c0951a012e98097bce7bf3d`.
+
+The private original-model relink replaces only `routed.hip.o`
+in the current provider archive. The candidate body matches the
+fixture's 8-byte LDS device code. 42 existing functions remain
+byte-identical. Ten IQ2 symbols shift two PC-relative literals each.
+The audit resolves both literals to the same named, byte-identical
+tables in each code object and checks all remaining instruction
+words and resource metadata. The initial strict whole-function
+hash check recorded those ten mismatches before the address-aware
+replay. [Build and ISA evidence](../evidence/qwen-q4-gate-store-width-model-build-r1/isa-review.json).
+
+On the original Antirez Q4 GGUF, both arms use this same binary,
+the same 2,048 physical prompt IDs, C1 AR, chunk 2048, TG128 and
+disabled caches. The native benchmark uses two excluded warmups
+and eight requests in balanced ABBA/BAAB order. The ten complete
+128-token streams match the saved reference.
+
+| Original Q4 PP2048/TG128 | Native half2 stores | 8-byte LDS stores |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1623.688 | 1619.752 |
+| Unprofiled AR decode (tok/s) | 25.98950 | 25.99682 |
+| Gate/up sum, separate TG1 traces (ms) | 233.621 | 229.145 |
+
+The separate traces change exactly 48 gate/up dispatches with
+matched launch shapes. All other prefill and decode signatures
+match. The gate/up trace improves by 4.476 ms (-1.916%). The
+unprofiled end-to-end prefill aggregate changes by -0.242%.
+The two orders are -0.564% and +0.080%, with two of four
+pairs favorable. The result qualifies the local kernel saving
+as trace evidence and leaves the native gate/up store selected.
+The best replicated original-model prefill remains 1,627.171 tok/s,
+53.920 ms per chunk from the 1,700 target.
+
+The run and review exit zero. The independent replay matches,
+all 89 hashes verify, and both external process and KFD scans
+pass. [Model comparison](../evidence/halo-qwen-q4-gate-lds-store8-core2k-20261127-r1/local-review.json).
+Plan `1b9a6de3109a3ed7e560b1b2f30ad9b971452c9ebdbc751c6eacb0c5a976d141`,
+strong `90f2741ff0a402d5ebb48080edc8de5a72c560f7ada65036d36f218b80afe9d9`,
+release `784d63f613ac269369956750ce99b1a1c73332011256987b4d9ed45d397ad84a`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
