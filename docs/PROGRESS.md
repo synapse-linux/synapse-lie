@@ -7380,6 +7380,160 @@ Plan `b5fbface3e3534311538711f400d0a9c36034ea4f15464046bf1838f6e5df647`,
 strong `2150b327ceed10d71ce7644469c6b342ac10ec3cbbcc9ef0f0f28a69a21052e7`,
 release `6f8976e21771bf6cb9a892ec82dd9dfec54f70c618ddb1957fadbc7c1c7e7811`.
 
+### Fixed head counts and stride for GDN Panel16
+
+The current-model control trace measures 156.377 ms for the 34
+packed Grid4 launches, 95.929 ms for 36 GDN launches and 71.834 ms
+for 36 GDN output projections. This excludes the two row-major
+Grid4 launches and convolution boundaries. The reached stacked SSM
+projection uses a 16,384-float Z row stride. The diagnostic also
+checks a dense 6,144-float stride independently.
+
+The candidate fixes the 16 Q/K heads, 48 value heads and Z stride
+in the existing full-2048 Panel16 device body. Both native fixture
+kernels match the selected archive. The two candidates keep 208 VGPR,
+22,688 LDS bytes, four static barriers and zero scratch or spills.
+SGPR use falls from 32 to 28. The fixture preserves each F32
+state word, F16 panel word, F32 projection word, padding and guards.
+The 17-, 127- and 2,049-row cases keep the dynamic route. All 120
+independent FP64 projection witnesses pass.
+
+| Synthetic PP2048, 24 pairs per stride | Selected GDN (ms) | Fixed GDN (ms) | Selected chain (ms) | Fixed chain (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Stacked Z, stride 16,384 | 2.463400 | 2.463580 | 4.378950 | 4.367950 |
+| Dense Z, stride 6,144 | 2.474160 | 2.465200 | 4.390170 | 4.370490 |
+
+The target GDN body is flat at the reached stride, with twelve
+faster GDN pairs. Changes in the unchanged output projection
+account for the apparent chain gain. The dense-stride native
+repeat reaches 4.372110 ms for the chain. Keep the current body.
+The fixture gives no new original-model throughput measurement.
+
+Review and local replay agree and verify all 17 hashes. Both
+external scans are empty.
+[Fixture review](../evidence/halo-qwen-q4-gdn-fixed-shape-fixture-20261127-r1/local-review.json).
+Plan `f783d1c200a3805d95bc1a06df939bf3676eeb53b922891b5c8239a600cf032b`,
+strong `5f15cdeb7a44c8a5d3c9131bd449419196d546c13ba4be48ebcd905d929faaab`,
+release `85701aeb4ec283e2b70a3a36160e675a196cf35020653f0099cedf77c53b256f`.
+
+### Register SwiGLU in the shared Q8 gate/up pair
+
+The current PP2048 trace attributes 24.451 ms to 48 shared Q8
+gate/up pairs at M640/K2560. Each lane already owns the corresponding
+gate and up accumulators. Native transposes both F32 values through
+LDS before applying SwiGLU. The candidate applies the same F32 SiLU
+and multiplication in registers and transposes only the final F16
+result. Logical epilogue writes and reads drop from two F32 values
+to one F16 value per output. The K32 math and output layout stay
+unchanged. This is an LDS traffic calculation.
+
+Both bodies use 180 VGPR, 18,432 LDS bytes, three static block
+barriers and zero private bytes or spills. The LDS allocation is
+set by the operand stage. Two source variants for the final global
+store compile to the same device bytes. The fixture uses one of
+those images and repeats the native body on a separate output.
+
+All 1,481,371 F16 outputs per arm and 2,307 guard words match.
+The fixture includes PP2048, an odd K32 count with partial token
+and feature tiles, and an unaligned output. A host map independently
+checks all 256 destinations per wave tile.
+
+| Synthetic PP2048 shared Q8 pair, 24 samples per arm | Median (ms) | Faster pairs |
+| --- | ---: | ---: |
+| Native | 0.507927 | — |
+| Register SwiGLU | 0.474068 (-6.666%) | 21/24 |
+| Native repeat | 0.509107 (+0.232%) | 12/24 |
+
+Median paired changes by order are -6.922% and -6.813%.
+If the median per-call difference transfers to all 48 original
+calls, it saves about 1.63 ms per chunk. This is a projection
+from the fixture and has no bearing on the full-model rate
+without a separate comparison. The review and replay agree and
+verify 17 hashes. Both external scans are empty.
+[Fixture review](../evidence/halo-qwen-q4-shared-q8-register-epilogue-fixture-20261127-r1/local-review.json).
+Plan `65733eee01beaf700136ad19cc18bd0834ec9b77b065704311516ab20487be59`,
+strong `d2dc022229180c497eb6140327f63985ea28dbf6e41fe59af6ca682ca9ddbe79`,
+release `55a818beca7d378f8fa8efdd2831ebe5e8f13cf3d1464135616de63282b9d677`.
+
+The first original-weight comparison omitted the immediate HIP
+last-error query on the private candidate branch. The owner retired
+that exact supervisor during its first warmup after both traces had
+closed. No timed throughput sample was collected. Review was
+skipped and the failure receipt remains. The two completed
+diagnostic traces each reached 48 expected calls (25.505 and
+23.755 ms). The corrected wrapper restores the native HIP check
+on both branches with matching device kernels.
+[Interruption and release](../evidence/halo-qwen-q4-shared-q8-register-epilogue-core2k-20261127-r1/verified-interruption.json).
+R1 plan `a0865b189109fed4e89999d76ca9c059fc036ab6f9a6d4546b09652c1edcd501`,
+strong `c69f40798ec6f887517791faf8e41a9334a59ab7abd8fd45b6d2998d036d9f56`,
+release `3892a8338f04c4c85c49d7838de111ea9b527d073a3752815936d7665846809f`.
+The interruption inventory verifies 42 artifacts and two empty
+external scans.
+
+The corrected original-model PP2048/TG128 C1 AR comparison uses
+one executable with only the Q8 SwiGLU epilogue toggle. Both
+clients pass masked build-info. All five retained functions in
+the relinked HIP archive member match the original machine bytes,
+and the new body matches the fixture. Two host launch/layout
+CTests pass with ASan/UBSan.
+
+| Original Q4 | Selected | Register SwiGLU |
+| --- | ---: | ---: |
+| Unprofiled PP (tok/s) | 1651.276 | 1663.512 (+0.741%) |
+| Unprofiled AR (tok/s) | 26.01571 | 26.01460 |
+| TG1 trace shared Q8 pair (ms) | 24.604686 | 23.230037 |
+
+Both traces replace exactly 48 Q8 pairs and all remaining dispatch
+signatures match, including decode. The measured stage saves
+1.375 ms (-5.587%). First logits, three restored continuation pairs
+and all generated 128-ID streams match. The prefill aggregate
+includes one 1614.222 tok/s control. Two of four pairs improve and
+the median paired change is +0.090%. The ABBA and BAAB aggregates
+move by +1.839% and -0.354%. The isolated stage effect replicates.
+The comparison leaves the whole-model benefit unresolved and
+keeps the candidate outside the selected route.
+
+The frozen review and local replay match all 101 artifact
+hashes. Both external scans are empty.
+[Corrected original model review](../evidence/halo-qwen-q4-shared-q8-register-epilogue-core2k-20261127-r2/local-review.json).
+R2 plan `8f0f28180cc3fce9a570c8a7d3e215793311a1869a4f767405321c22707da8b5`,
+strong `df3c4f803adb4fc6478d5e974569d6c573117b85007ce4208aeb4bac3de9e6e7`,
+release `273ecf4bdabbd66eec09268d436d40ac3a5588c68b79a11d73b42619658a5041`.
+
+### Balanced wave ownership within the packed Grid4 tile
+
+The packed Grid4 geometry stays at 256 features by 128 tokens
+and eight Wave32 waves. The native 8-by-1 arrangement assigns
+32 features and 128 tokens to each wave. The candidate uses a
+4-by-2 arrangement with 64 features and 64 tokens per wave.
+Every wave still performs 16 output tiles with the same K16
+instructions and ordering. The host audit checks all 32,768
+output coordinates of the workgroup and the original Grid4
+global map. The rolling convolution still uses 32-token windows.
+
+The four native control bodies match production. The new shader
+uses 228 rather than 211 VGPRs, 49,152 LDS bytes and zero scratch
+or spills. Both retain 64 static matrix instructions and two
+static block barriers. The candidate has 140 rather than 156
+static 16-byte LDS load instructions. These are instruction
+counts and do not measure physical data movement.
+
+| Synthetic PP2048, 24 pairs per arm | Grid4 and boundary (ms) | Mixer, Grid4 and alpha/beta (ms) |
+| --- | ---: | ---: |
+| Native | 4.952430 | 6.056090 |
+| Balanced waves | 5.043120 (+1.831%) | 6.149530 (+1.543%) |
+| Native repeat | 4.925755 | 6.026910 |
+
+The candidate loses all 24 pairs for both intervals. The complete
+raw and convolution surfaces, F16 packed input, alpha/beta and
+guards match bit for bit. The current Grid4 remains selected.
+This is a synthetic result. The frozen review and local replay
+verify all 17 hashes and two empty external scans.
+[Fixture review](../evidence/halo-qwen-ssm-packed-grid4-balanced-waves-fixture-20261127-r1/local-review.json).
+Plan `b18496c5b59432acbfb692a136e0fd8d845b544ec978b9ea25ac1f99e5c7af39`,
+strong `8ef9e74159679715e94b86bbecb9952cefb90e8de8cafd5cf3dde58fb70f58dc`,
+release `99b513158261fcdec1f2e2e4a151b03272ffc98d738ceac6450cf4be8bc9d51b`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
