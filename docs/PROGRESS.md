@@ -7243,6 +7243,143 @@ after the mismatch. The review and its offline replay retain exit 1.
 All 17 hashes and the external release checks pass.
 [Failure receipt](../evidence/halo-qwen-q4-mxfp4-half-operand-fixture-20261127-r1/local-review.json).
 
+The corrected layout gives both 16-lane groups the full low and high
+fragments before WMMA. Each lane decodes one fragment, obtains the
+other with a half-wave permutation and selects the proper order.
+Both arms use the selected persistent zero. All 37,724,160 F32
+results and guards match, with 2,632 FP64 witnesses per width. The
+candidate uses two additional VGPRs and 32 static lane exchanges at
+each width. There are no spills or private bytes.
+
+| Synthetic down, 24 pairs per width | Selected (ms) | Replicated operands (ms) | Faster pairs |
+| --- | ---: | ---: | ---: |
+| BN64 | 1.016710 | 1.013670 (-0.299%) | 16/24 |
+| BN128 | 1.481680 | 1.484600 (+0.197%) | 9/24 |
+
+The selected kernels stay in use. Review and replay pass with 17
+verified artifacts and two clean external scans.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-replicated-peer-fixture-20261127-r1/local-review.json).
+
+### Pair tokens in the Q4 HC retirement
+
+The comparison pairs two independent tokens per workgroup while
+preserving the F32 residual, normalization and next-injection order.
+The pair shares gamma and next-injection weight loads. Odd row counts
+use native. At 2048 tokens, the paired body uses 1,024 workgroups and
+144 VGPRs per thread, versus 2,048 workgroups and 92 VGPRs per thread.
+Static 16-byte global load sites are 102 per pair and 81 per native
+token. Neither body spills or uses private memory.
+
+All outputs and guards match with aliased and separate injection at 96,
+129, 2048 and 2049 rows. At PP2048, medians over 24 timing triplets are
+2.202325 ms for native, 2.287320 ms for the paired body (+3.859%) and
+2.200565 ms for the native repeat. The paired variant loses all 24
+comparisons. Review and replay agree on 17 hashes and both external
+scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-two-token-fixture-20261127-r1/local-review.json).
+
+### Replace indexed LDS exchanges in the Q4 HC reductions
+
+The register-permutation and immediate LDS-swizzle variants both failed
+the first F32 normalization scale check, after matching the preceding
+residual. The first scale differed at word zero (`41157e60` versus
+`41d1f634`). Both fixtures stopped before timing. Each failure retained
+13 verified artifacts, an exit code of 1 and two clean release scans.
+[Register permutation failure](../evidence/halo-qwen-q4-hc-register-shuffle-fixture-20261127-r1/verified-failure.json).
+[Immediate swizzle failure](../evidence/halo-qwen-q4-hc-swizzle-fixture-20261127-r1/verified-failure.json).
+
+Two follow-ups keep the native indexed LDS exchange. One explicitly
+requests Wave32 in the HIP XOR shuffle. The other computes the byte
+address directly from the local lane and the XOR offset. Both retain
+92 VGPRs and pass the exact numerical and guard checks at 96, 129, 2048
+and 2049 rows. Neither change produces a consistent timing benefit.
+
+| HC retirement, 24 timing triplets at PP2048 | Median (ms) | Faster than control |
+| --- | ---: | ---: |
+| Selected | 2.200560 | — |
+| Explicit Wave32 shuffle | 2.197860 (-0.123%) | 15/24 |
+| Direct byte address | 2.203420 (+0.130%) | 12/24 |
+
+The selected kernel stays in use. Review and replay agree on all 17
+artifact hashes and the two external scans pass.
+[Exact fixture review](../evidence/halo-qwen-q4-hc-fixed-xor-fixture-20261127-r1/local-review.json).
+
+### Scalar live-tile prefix for Q4_K gate/up
+
+The latest PP2048 TG1 trace of the selected chain sums 1,283.914 ms
+across 1,376 prefill launches. Gate/up takes 229.898 ms, MXFP4 down
+164.481 ms, packed Grid4 161.717 ms, F32 HC retirement 100.409 ms,
+and GDN recurrence 98.212 ms. The physical DRAM traffic for these
+operators was not measured.
+
+Explicit wave scalarization of the live token-tile count preserves the
+218 static conditional branch sites and the 178 VGPR count. Exiting
+the unrolled prefix early compiles to 256 VGPRs and 144 private bytes.
+Both candidates stop after the local ISA audit. The original gate/up
+continues to use its existing guards.
+[ISA comparison](../evidence/qwen-q4-gate-uniform-prefix-build-r1/result.json).
+
+#### Recheck the complete BN128 tile with fenced intrinsics
+
+An audited original PP2048 route capture places 5,884 of 7,047 BN128
+descriptors on the complete 128-slot case. Bank layout, negative row
+sentinels, K16 accumulation and SwiGLU stay unchanged. As with the
+earlier complete-tile experiment, removing the live-prefix checks
+directly introduces spills. The separate BN128 launch uses 3,052
+private bytes before fencing, while the in-place full-or-tail branch
+uses 3,180. Placing an accumulator dependency after each pair of
+ordinary WMMA intrinsics eliminates the separate launch's scratch.
+It compiles to Wave32, 177 VGPRs, 16,896 LDS bytes and no spills.
+The selected mixed gate/up uses 178 VGPRs and the same LDS.
+
+| Synthetic layer 20, 24 pairs | Selected (ms) | Separate complete BN128 (ms) | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Gate/up | 5.137589 | 5.266806 (+2.515%) | 2/24 |
+| Gate/up, MXFP4 down and ordered fold | 9.010111 | 9.238865 (+2.539%) | 1/24 |
+
+The fixture times both candidate gate launches. Routes are prepared
+before timing. All 13,107,200 F16 gate/up words, 52,428,800 F32 down
+values, 5,242,880 F32 folded values and 768 guards match. The current
+mixed route stays selected. Review and replay agree on 17 artifacts.
+Both external scans are empty.
+[ISA audit](../evidence/qwen-q4-gate-full128-fenced-build-r1/result.json).
+[Fixture review](../evidence/halo-qwen-q4-gate-full128-fenced-fixture-20261127-r1/local-review.json).
+Plan `dcdf2f9d08971bb2791c8a73f2316275251dc8017d6e8d017c4a99a260e17877`,
+strong `4f378bb295227d3b92714f36755e1968cdd0c8f78ab0d677ee4a4ab74b779caf`,
+release `6ec2ca717770869fc8fb2c9bf0e833ae7e89984e36e7d51c6f9bb445dfdc67be`.
+
+### GDN boundary fusion on the selected Q4 profile
+
+Both arms use the selected MXFP4 persistent zero, FFN Panel32 and
+compact final route. The candidate moves the first three positions of
+each 32-token convolution window into the GDN Q/K/V loader for the 34
+packed Grid4 layers. It uses the original four F32 taps and retires
+history after the fused computation. The two row-major layers retain
+their separate boundary launches. Native symbols used in the comparison
+match the selected provider's device bytes.
+
+| Original Q4, C1 PP2048/TG128 AR | Selected | Fused GDN boundary |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1664.814 | 1657.097 (-0.463%) |
+| AR decode (tok/s) | 26.02003 | 26.02311 |
+| Boundary plus recurrence, TG1 trace (ms) | 101.375836 | 97.356901 |
+| All prefill kernels, TG1 trace (ms) | 1261.591839 | 1255.115728 |
+
+Full first logits, restored continuation logits and all 128 output
+IDs match. The trace verifies 34 substitutions, the two native
+fallbacks, and consistent remaining dispatch geometry. The stage
+saves 4.019 ms in the profiled request. Two of the four unprofiled pairs
+improve. The paired prefill changes are +1.349%, +0.036%, -3.025%, and
+-0.116%. Retain the current default. The new control measurement remains
+about 25.46 ms per chunk short of 1,700 tok/s.
+
+All workloads and the frozen review exit zero. Local replay matches
+all 101 hashes and both external process and KFD scans are empty.
+[Model review](../evidence/halo-qwen-q4-gdn-boundary-wmma-zero-core2k-20261127-r1/local-review.json).
+Plan `b5fbface3e3534311538711f400d0a9c36034ea4f15464046bf1838f6e5df647`,
+strong `2150b327ceed10d71ce7644469c6b342ac10ec3cbbcc9ef0f0f28a69a21052e7`,
+release `6f8976e21771bf6cb9a892ec82dd9dfec54f70c618ddb1957fadbc7c1c7e7811`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
