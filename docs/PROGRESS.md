@@ -9350,6 +9350,113 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### Group vector reads in the Q4 F32 expert retirement
+
+The selected PP2048 trace spends about 100 ms in 46 F32 expert
+retirements. The two candidates issue ordinary vector reads
+in groups of two or four before the ordered ten-term FMA fold.
+They retain the runtime slot bound, unlike the earlier fixed-ten
+experiment. The F32 residual, RMS scales, F16 publication,
+reconstructed norm and next injection keep their native arithmetic.
+All outputs and guards match at 96, 129, 2048 and 2049 rows, with
+aliased and separate injection. The native device body matches
+the selected provider. All three use 92 VGPRs, 512 LDS bytes,
+two static barriers and zero private bytes or spills.
+
+| Synthetic full retirement at PP2048 | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Selected | 2.199650 | | |
+| Two expert vectors | 2.179250 | -0.927% | 22/24 |
+| Four expert vectors | 2.182250 | -0.791% | 22/24 |
+
+Both groups improve in both timing orders. The subsequent original
+model run uses the two-vector variant and the selected path in the
+same executable. Only one archive member changes. Its retained
+device functions match, and the additional body matches the fixture.
+Both bench and server pass GPU-masked identity. Ten focused host
+checks pass under ASan and UBSan with leak detection disabled. Local
+relink first encountered a saved command field named `step` and the
+initial CTest call needed the configured tool path. Both were fixed
+before the corresponding successful commands.
+
+| Original Q4 C1 PP2048 / TG128 AR | Selected | Two expert vectors |
+| --- | ---: | ---: |
+| Unprofiled PP (tok/s) | 1664.172 | 1657.701 |
+| Unprofiled AR (tok/s) | 25.99822 | 25.99488 |
+| 46 matching retirements in separate TG1 traces (ms) | 100.401211 | 99.267836 |
+
+Eight balanced pairs follow two excluded warmups on the original
+Antirez weights and the same 2,048 physical IDs, with prefix reuse
+and speculation off. Full first and restored logits match the
+saved reference. All 128 output IDs match. Exactly 46 prefill
+symbols change and every other prefill and decode signature
+matches. The kernel interval decreases by 1.133 ms, while other
+prefill kernels sum to 14.752 ms more in the candidate capture.
+
+Unprofiled PP is -0.389% overall and four pairs improve. The
+aggregate is +0.162% control-first and -0.939% candidate-first.
+The median paired change is +0.052%. Removing the complete
+slowest-candidate pair for sensitivity gives +0.064%, with that
+pair retained in the primary result. Keep the selected route.
+This window's control is about 25.94 ms per chunk from 1,700 tok/s.
+
+The fixture and model frozen reviews match their local replays.
+The inventories verify 17 and 149 hashes. Both external release
+checks confirm two empty owned-process and KFD scans with the
+unchanged original model identity.
+[Fixture review](../evidence/halo-qwen-q4-hc-expert-read-groups-fixture-20261128-r1/local-review.json) ·
+[Native paired timings and trace](../evidence/halo-qwen-q4-hc-expert-read-groups-core2k-20261128-r1/paired-analysis.json).
+Fixture plan `0f8a46992ea4753860d00c4c6bf9bc95e3c185db33fe5d96460dc93e760ae4e6`,
+strong `556ebe615975a229c8ab3e7bd2a3414024df62a118e28a2f4d52e030f2ebe21b`,
+release `3f29a0d39a5529b7c6a7b48bf106cdfc1c4401015540754ea56f0de858558e7e`.
+Model plan `71fa0c6d0dd9230fbc860fb74f55a3ca6d0a3fe5c6ee008f04d09514fdcd8ea9`,
+strong `d21babf2a0ebbbc9615dd715566160c0d838c7cad1a4ea028eb505628ea7cf2d`,
+release `9913ac785eca01db4c28488a791c2e951820b3fa11905260ffc621e5dc79ac92`.
+
+### Separate the F32 Z plane in the packed SSM projection
+
+The selected packed Grid4 path places the QKV boundary rows
+and the GDN Z rows in a 16,384-float-stride scratch surface.
+The candidate partitions the existing allocation into an
+80 MiB raw QKV region with a 10,240-float stride and a 48 MiB
+Z region with a 6,144-float stride. Both preserve the original
+sparse boundary stores. Boundary convolution, history shift
+and Panel16 GDN read the new strides through their existing
+arguments. The projection writes the new addresses directly.
+The variant adds no allocation or transposition kernel.
+
+A CPU replay verifies disjoint aligned stores for 3,932,160
+QKV boundary words and 12,582,912 Z words, all 7,802,880 raw
+QKV convolution reads and all 30,720 history words. The GPU
+fixture matches all live values, untouched raw words and guards,
+20,971,520 convolved words, 196,608 alpha/beta words, the complete
+history and final GDN state, and all 12,582,912 F16 output words.
+The four fixture controls match the selected provider's device
+instructions and metadata. Candidate Grid4 uses 211 VGPRs,
+49,152 LDS bytes and zero private bytes or spills.
+
+| Synthetic PP2048 interval | Stacked (ms) | Separate Z plane (ms) |
+| --- | ---: | ---: |
+| Grid4 and boundary | 4.775955 | 4.787076 |
+| History and GDN | 2.634770 | 2.635610 |
+| Complete chain including the packed input and alpha/beta | 8.462320 | 8.499920 |
+
+The complete interval grows by 0.444%. Seven of 24 adjacent
+pairs improve and both order medians favor stacked. The tested
+row stride leaves the recurrence interval flat. Keep the selected
+layout. This comparison covers the exact data movement and
+recurrence in a synthetic PP2048 chain.
+
+Masked preflight, the fixture and the frozen review exit zero.
+Local replay verifies all 17 artifact hashes. Both external scans
+find retired owned processes and empty KFD with unchanged model
+metadata.
+[Layout replay](../evidence/qwen-q4-ssm-planar-z-build-r1/layout.json) ·
+[Kernel timings and review](../evidence/halo-qwen-q4-ssm-planar-z-fixture-20261128-r1/local-review.json).
+Plan `57370827d816bb5954c2184dc24ad6e46a7e4479af404075a1550d739e615513`,
+strong `9143735351883fe42662c5193f55e1e9402a35416cb8124197f5f82db8fd66e0`,
+release `6e1850e4df101738f2f4653d9668cf4edd50cc374cc256c4f25e2c9bb971f073`.
+
 ### Aligned LDS gate exchange in the selected Q4 FFN mixer
 
 The current PP2048 profile spends about 51 ms in 47 packed FFN
