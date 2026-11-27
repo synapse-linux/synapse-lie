@@ -7220,6 +7220,59 @@ Plan `17d869f8bf15ea32c3719d440f9ca1d30a2ec8a3161745e34ce9c8590a60f82c`,
 strong `a4283002890f1ef8579c85270fe1a72eac5f343c49fb36ece143996b749962d7`,
 release `bcaa2335f46b81ffdf9acee958242565e0b5e1d7fef094ed6ad1d33f1f9e5934`.
 
+### Combined Q4 gate stores, expert reads and final-layer slicing
+
+Four switches in one private relink enable the previously measured
+8-byte gate/up stores, non-temporal HC expert reads, last-row HC
+retirement and selection of the original routed tiles needed by
+the last token. The control uses normal stores and reads and the
+full final FFN. Both arms use the current packed SSM and fixed GDN
+with normalization-weight reuse. The archive changes three members
+and adds the qualified tile selector. The other 54 members remain
+identical to the current provider. The combined HC device image
+matches all 31 audited functions and both clients pass masked
+build-info.
+
+On the original Antirez Q4 C1 PP2048/TG128 AR walk, the two arms
+use the same physical IDs and disable prefix reuse. Two warmups
+are excluded from eight balanced measured walks. First-frontier
+logits, restored 16-step greedy and sampled continuation logits
+and output IDs match bit for bit. Both warmups and all eight timed
+walks reproduce the saved 128-ID reference.
+
+| Q4 measure | Control | Combined |
+| --- | ---: | ---: |
+| PP2048 (tok/s) | 1633.963 | 1620.738 |
+| TG128 AR (tok/s) | 25.98566 | 25.98833 |
+| Earlier gate/up in separate TG1 traces (ms) | 232.236 | 228.167 |
+| HC expert retirement in separate traces (ms) | 100.267 | 96.789 |
+| Final FFN including retirement in separate traces (ms) | 14.872 | 4.996 |
+| Full prefill GPU kernel sum in separate traces (ms) | 1326.212 | 1305.217 |
+
+The review detects all 48 gate and 46 HC dispatch replacements,
+251 versus 10 final routed tiles, and final retirement on 2,048
+versus one row. All other prefill and decode signatures match.
+The affected traced stages sum to 17.424 ms less. Native prefill
+moves 10.228 ms in the opposite direction. It falls 0.809% overall
+and improves in one of four pairs. Keep the control dispatch.
+Its four-sample window is the best observed balanced aggregate at
+1633.963 tok/s, leaving 48.688 ms per 2,048-token chunk to reach
+1700. The previous separate window at 1627.171 establishes the
+earlier comparison and does not independently reproduce 1633.963.
+
+The original reviewer exits 1 because the templated candidate's
+demangled symbol includes a leading return type. Offline replay
+normalizes only that prefix on the known gate/up replacement and
+verifies the original dispatch, numerical and timing gates.
+All workload commands exit zero. The 101 artifact hashes match,
+including the local copy of the staged binary. Both external
+retirement and KFD scans are empty.
+[Corrected offline review](../evidence/halo-qwen-q4-exact-prefill-composition-core2k-20261127-r1/review-offline.json).
+[Timing reconciliation](../evidence/halo-qwen-q4-exact-prefill-composition-core2k-20261127-r1/timing-summary.json).
+Plan `3e9a58c62d3f0b7e85c21220574c77e8a1ac3a7d3a3f126c35a930d1787c1162`,
+strong `0d1d34e72b41498188219af7e0ea790dd5b578e572a8d508bcf3fc7c56342a1b`,
+release `7c114d45c7a6fa1186f7335804d6e19903fb09d43f1d020b4b784abff21bb890`.
+
 ### Alternating K32 operand panels in packed Grid4
 
 The original PP2048 Q4 trace spends 156.596 ms across 34 packed
