@@ -7555,6 +7555,85 @@ Plan `b18496c5b59432acbfb692a136e0fd8d845b544ec978b9ea25ac1f99e5c7af39`,
 strong `8ef9e74159679715e94b86bbecb9952cefb90e8de8cafd5cf3dde58fb70f58dc`,
 release `99b513158261fcdec1f2e2e4a151b03272ffc98d738ceac6450cf4be8bc9d51b`.
 
+### Vector LDS reads for GDN recurrence coefficients
+
+The PP2048 Panel16 body packs `inv_k`, `q_scale`, `kq` and `beta`
+into one `float4` per token. Decay and all ordered F32 arithmetic
+retain their original representations. Control GDN and Q8 output
+projection instructions match the selected provider. The candidate
+uses 211 instead of 208 VGPR, with the same 22,688 LDS bytes, four
+static barriers and zero spills. The number of static two-address
+32-bit LDS loads drops from 12 to six. The number of 128-bit LDS
+loads increases from 48 to 51.
+
+| Synthetic PP2048, 24 samples per arm | Native GDN (ms) | Packed GDN (ms) | Chain change | Faster chain pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Reached Z stride 16384 | 2.49804 | 2.61934 | +2.358% | 0/24 |
+| Secondary Z stride 6144 | 2.39976 | 2.51634 | +2.726% | 0/24 |
+
+Both layouts reproduce the F32 state, the F16 panel and the F32
+projection bit for bit, with guards and 120 independent FP64
+witnesses across five cases. The fixture also exercises the existing
+17-, 127- and 2049-row fallback. The original coefficient layout
+remains selected.
+[Fixture review](../evidence/halo-qwen-q4-gdn-packed-coeff-fixture-20261127-r1/local-review.json).
+Plan `c0c101dc2f3f2f5bd147e798efd283f7892a2dded7fe6c23193e9a5f39e3b0c8`,
+strong `65a4587f022e3f661a7fe12ab41192880ab60883b9427ee4f9db48bc7600153b`,
+release `15e65ed13aaf952f234fd93e4a0ea061babe614e0a0147a27709df1ff347eccc`.
+
+### Physical-token K64 panels and compact alternating LDS for routed Q4_K gate/up
+
+The selected model trace spends 226.273 ms in the 48 mixed-width
+Q4_K gate/up calls. Two fixtures retain the layer-20 route histogram,
+original Q4_K weight format and WMMA order, and the current MXFP4
+down bodies. The first lays out the same F16 activations as K64 panels
+over 16 or 32 physical tokens. The 1,310,720 vector address checks
+cover both layouts. Packing runs outside event time, so even the
+measured chain provides a lower bound for an implementation with an
+additional packing step.
+
+The second compares the padded alternating banks with a 32 KiB
+variant. A cyclic offset per activation stripe preserves the low
+address bits of the padded mapping without carrying its pad vector.
+The barrier at stage `n` ensures completion of the reads from
+stage `n - 1` before either bank is overwritten. A final barrier
+protects the aliased SwiGLU scratch. The two variants have 12
+static barriers instead of 18, 33,024 and 32,768 LDS bytes instead
+of 16,896, and 178 and 185 VGPR instead of 178. Neither spills.
+The padded layout repeats an earlier synchronization hypothesis on
+this fixture. The compact layout brings the whole workgroup
+allocation back to 32 KiB and changes the address calculation.
+
+| Synthetic PP2048, 24 samples per arm | Gate/up change | Gate/up, down and fold change | Faster chain pairs |
+| --- | ---: | ---: | ---: |
+| Physical-token Panel16 | +1.623% | +0.722% | 6/24 |
+| Physical-token Panel32 | +1.813% | +0.460% | 5/24 |
+| Padded alternating banks | +0.427% | -0.167% | 11/24 |
+| Compact alternating banks | +0.183% | -0.432% | 10/24 |
+
+Both alternating variants have positive paired median chain deltas
+(+0.035% and +0.185%). Both layouts regress the gate/up interval
+in either timing order. Each fixture matches all 13,107,200 F16
+gate/up values, 52,428,800 F32 down values, 5,242,880 ordered F32
+outputs and 768 guards. The native mixed kernel remains selected.
+
+All three fixture reviews in this update replay, verify 17 hashes
+per run and pass both external retirement and KFD scans. The first
+GDN submit wrapper collided with the runner's exclusive local log
+creation before SSH. Its logs and exit 1 are retained. The frozen
+plan subsequently completed unchanged. The best balanced original
+Q4 result on the selected route remains 1664.814 tok/s. Reaching
+1700 tok/s still requires about 25.462 ms per 2,048-token chunk.
+
+[Physical-token panel review](../evidence/halo-qwen-q4-gate-input-panel-fixture-20261127-r1/local-review.json) ·
+[Alternating LDS review](../evidence/halo-qwen-q4-gate-alternating-lds-fixture-20261127-r1/local-review.json).
+Panel plan `47143dc02eb8842ec49ba84829b0f2a2988c96b87faff2073a433015dde49334`,
+strong `6d4609c3819efe5d082a433a37ab202bf6b9fee50fc68e0138d475e23c933a4a`,
+release `40ed3d823b1df31a0401f9426052a2c0ceda31c25f1e22f8308f82dbd8e80b19`.
+Alternating LDS plan `c617b88bba12fa144302a56d0e255ba8f1d60989f87cf68d5051490ccf543c8a`,
+strong `ec4afc62b7d290180abc8c7bdfb9098b1439d66c081b8aa584b9640b5c78453b`,
+release `10810a7a62e66276ddfc5f2c2fbf2a6ab6702559c0c41630da243e4cabb1c6c9`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
