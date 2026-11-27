@@ -6149,6 +6149,56 @@ Plan `7b4ab3471cde16158c9eba36e684b2da2ad0344ed9f9454e5ef6ea493a221a3a`,
 strong `dff252cb0f9dee9017aebfd66d2b4eb787f3312b13550fea9339b3390932696b`,
 release `97f4b8cf742964a7568bf8685c8ef58c4c2d4cfd0b47cb5ac0bc27aa302b3ccd`.
 
+### MXFP4 down wave count for one live 16-token subtile
+
+The saved PP2048 route histograms have 7,083 single-subtile
+descriptors among 9,938 BN64 descriptors across 48 layers. The
+layer-20 fixture selects its 143 single-subtile descriptors from the
+214 BN64 descriptors and preserves their 64-row descriptor stride.
+The four BN16 bodies use 8, 4, 2 or 1 wave32 per workgroup. Each wave
+still owns 16 features. All use the same K64 staging, F16 operands,
+ordered pair of K16 instructions per K32, scaled F32 accumulation
+and original token destinations. The full tail comparison includes
+the separate dispatch for the 71 unchanged BN64 descriptors.
+
+| Synthetic PP2048 down | Short tiles (ms) | All BN64 tail tiles (ms) | Full tail change |
+| --- | ---: | ---: | ---: |
+| Native BN64, eight waves | 0.636764 | 1.144811 | |
+| BN16, eight waves | 0.757901 | 1.278108 | +11.64% |
+| BN16, four waves | 0.808440 | 1.314788 | +14.85% |
+| BN16, two waves | 0.659144 | 1.176250 | +2.75% |
+| BN16, one wave | 0.654204 | 1.170810 | +2.27% |
+
+Each of the four alternatives loses all 24 adjacent comparisons in
+both timing groups. The 8/4/2/1-wave variants use 91/91/102/113 VGPR
+and 8,704/4,608/2,560/2,176 LDS bytes per workgroup. All have zero
+spills. The one-wave body removes static block barriers, and uses
+eight times as many workgroups for the same features. The result
+includes that additional scheduling and logical activation demand.
+It gives no basis to replace the current native BN64 path, which
+already skips inactive WMMA token groups.
+
+The first fixture exited 1 before producing timings. Its output
+sentinel reset used the default stream while the tested kernels
+used a nonblocking stream. The second scope orders the reset on the
+measured kernels' stream and retains the same device operators.
+It checks all 52,428,800 F32 results and 256 guards per geometry
+against the linked native control before timing. All four comparisons
+are bitwise equal. The first scope retains 13 verified artifacts
+including the failing exit, and the second scope passes independent
+review and replay with 17 verified artifacts. Both pass two external
+retirement and KFD scans. The original-model throughput reference
+remains 1,627.171 tok/s.
+
+[R1 failure](../evidence/halo-qwen-q4-down-single-subtile-waves-fixture-20261127-r1/verified-failure.json).
+[R2 measurement](../evidence/halo-qwen-q4-down-single-subtile-waves-fixture-20261127-r2/local-review.json).
+R1 plan `a034973b6d107071dcd439c2b3167e2157c3f61ded0c18e0bc3728d6559268bd`,
+strong `a6a7f957c9040d9de93e34bd69f638b36abae9fbe5571fd33b2207f04c9b83f3`,
+release `4f8224967a2cb97139722f4d7a1703573b40bd93711029221afb1a4a6196e93e`.
+R2 plan `4878d01d4890da0239e17ee9e66999f8318e23dd59e733b9e2129b610957e762`,
+strong `e71c994a31ac918fb78a3563113b4c295b3c353fa12484c658c7844827cbebc0`,
+release `a694054f8fa12dc87a2e51afe612e32fce742d98e5b3c3fefd7250695a8d7702`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
