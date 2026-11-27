@@ -22,9 +22,16 @@ inline constexpr KernelTag RoutedPairSmallTailMixedWidthKernel{
 template<WeightType T,int BN=128,bool RowScale=false>
 inline constexpr KernelTag RoutedDownF16Kernel{
     "RoutedDownF16Kernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
+template<WeightType T, int BN, bool RowScale>
+inline constexpr KernelTag RoutedDownWmmaZeroKernel{
+    "RoutedDownWmmaZeroKernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
 template<WeightType T,int BN,bool RowScale>
 inline constexpr KernelTag RoutedDownLdsOnlyKernel{
     "RoutedDownLdsOnlyKernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
+inline constexpr KernelTag RoutedDownMxfp4Bn64Bm256{
+    "RoutedDownMxfp4Bn64Bm256",uint32_t(WeightType::kMXFP4),256,64,2,false,false,false,true};
+inline constexpr KernelTag BuildLastQ4Route{"BuildLastQ4Route",0,0,0,0,false,false,false};
+inline constexpr KernelTag SelectLastQ4RouteTiles{"SelectLastQ4RouteTiles",0,0,0,0,false,false,false};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
 inline constexpr KernelTag RoutedF16GEMMKernel{"RoutedF16GEMMKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>

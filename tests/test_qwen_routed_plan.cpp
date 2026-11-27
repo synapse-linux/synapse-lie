@@ -11,6 +11,7 @@
 #define LIE_QWEN_ROUTED_HPP
 #define LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
 #define LIE_HIP_QWEN_ROUTED_WIDE_PAIR_HPP
+#define LIE_HIP_QWEN_ROUTED_COMPACT_FINAL_HPP
 #define LIE_QWEN_Q4_WIDE_DOWN_GFX1151 1
 namespace lie::qwen_hip::routed {
 using namespace lie::routed_reference;
@@ -217,8 +218,11 @@ int main() {
                     "MXFP4 entered the Gufo Q5_1/Q8_0 kernel");
         }
         const char *lds_override = std::getenv("LIE_DIAG_Q4_DOWN_LDS_FENCE");
-        const char *mxfp4_kernel = lds_override && std::strcmp(lds_override, "1") == 0
-                                       ? "RoutedDownLdsOnlyKernel" : "RoutedDownF16Kernel";
+        const bool reuse_zero = lie_kernel_variant_enabled(
+            true, std::getenv("LIE_DIAG_QWEN_Q4_DOWN_WMMA_ZERO"));
+        const char *mxfp4_kernel = reuse_zero ? "RoutedDownWmmaZeroKernel" : "RoutedDownF16Kernel";
+        if (lds_override && std::strcmp(lds_override, "1") == 0)
+            mxfp4_kernel = "RoutedDownLdsOnlyKernel";
         for (uint32_t bn : {64u, 128u}) {
             lie_qwen_routed_request r{LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN,
                 LIE_GGUF_MXFP4, bn, 17, 2560, 640, false};

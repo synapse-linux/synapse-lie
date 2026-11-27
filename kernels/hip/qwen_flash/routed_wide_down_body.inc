@@ -113,6 +113,14 @@
     }
   };
 
+  // Keep the first K16's zero input separate from the mutable partial so
+  // the compiler can reuse it across K32 blocks and live token subtiles.
+  v8f zero{};
+  if constexpr (kMxPersistentZero) {
+    static_assert(kMxRowScale);
+    asm volatile("" : "+v"(zero));
+  }
+
   v8f acc[kTokTiles];
 #pragma unroll
   for (int j = 0; j < kTokTiles; ++j)
@@ -217,7 +225,7 @@
         if constexpr (kMx) {
           v8f partial{};
           if constexpr (kMxRowScale) {
-            partial = Wmma(b_lo, a_lo, partial);
+            partial = Wmma(b_lo, a_lo, kMxPersistentZero ? zero : partial);
             partial = Wmma(b_hi, a_hi, partial);
           } else {
             partial = Wmma(a_lo, b_lo, partial);
@@ -262,6 +270,8 @@
 
   // Lane (token n, rows 2i + half) holds acc[j][i]. Stage the values
   // and store each token's feature stripe as 16-byte chunks.
+  if constexpr (kMxPersistentZero)
+    asm volatile("" :: "v"(zero));
   Output* scratch = reinterpret_cast<Output*>(lds);
 #pragma unroll
   for (int part = 0; part < BN / kEpiTokens; ++part) {

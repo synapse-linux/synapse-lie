@@ -7147,6 +7147,102 @@ Plan `c739ef594b17dc789a21d5ed6e94edd57b7df95df80c1463d702b093339c1665`,
 strong `786d1f670c125d56a27dd2e1decf1b069a084f5f3b58df5de6e98b6c0634eec9`,
 release `6409d4891c5b18f4fd53f0b44f6881ba8fd0b5686e1b3a93a847eb662987b5bf`.
 
+### Q4_K gate/up on gfx1151 Wave64
+
+The fixture retains the layer-20 routing histogram, BN64 and BN128,
+64 output features per workgroup and eight waves per workgroup. The
+Wave64 object uses 512 threads and four F32 accumulator elements per
+lane. The Wave32 control uses 256 threads and eight accumulator elements.
+Both preserve Q4_K reconstruction, K16 accumulation order and the native
+SwiGLU output. The MXFP4 down kernels and the ordered fold are shared.
+
+| Synthetic PP2048 layer, 24 samples per arm | Wave32 (ms) | Wave64 (ms) |
+| --- | ---: | ---: |
+| Gate/up | 5.043675 | 7.356477 (+45.856%) |
+| Gate/up, down and ordered fold | 9.151133 | 11.187741 (+22.255%) |
+
+Wave64 uses 119 VGPRs per thread versus 178 for Wave32. Both bodies
+use 16,896 LDS bytes, 18 static barriers, 192 static WMMA instructions
+and zero spills. Wave64 loses all 24 paired timings in both intervals.
+All 13,107,200 F16 gate/up values, 52,428,800 F32 down values,
+5,242,880 F32 fold values and 768 guards match bit for bit. Wave32
+remains selected. The frozen review and replay agree on all 17 hashes.
+Both external process and KFD scans passed.
+[Fixture review](../evidence/halo-qwen-q4-gate-wave64-fixture-20261127-r1/local-review.json).
+Plan `326121eb076e06f7ff1e0b1bf9f5c924848d510d2e09895229b71458a489780e`,
+strong `acdcb9a002f3a269a4af887a90cae0ab9fc9ec5447991af1b6bba229dc5a8d5f`,
+release `b33ac2ed6260baf9bcc2d6b7a2f2c07b85d6c6e52101fcba9174115b6e267709`.
+
+### Reuse the zero accumulator in MXFP4 down
+
+The selected down kernels repeatedly copy zeros into the mutable F32
+partial before the first K16 WMMA of each K32 block. The candidate keeps
+one Wave32 zero fragment live across the loop and passes it as a separate
+source. The second K16 still uses the first result and the original F32 FMA
+applies the E8M0 scale at the same point. The untied WMMA is encoded by
+the compiler. The constraints emit no GPU instruction.
+
+At BN64, 16 of 32 static WMMAs read the persistent zero tuple. At BN128,
+32 of 64 do so. The native bodies tie the destination and accumulator in
+all WMMAs. The new bodies retain 122/170 VGPRs and 17,408 LDS bytes with
+zero private bytes or spills. Static single-register move sites fall
+from 155 to 24 at BN64 and from 306 to 25 at BN128.
+
+| Synthetic MXFP4 down, 24 pairs per width | Native (ms) | Persistent zero (ms) |
+| --- | ---: | ---: |
+| BN64 | 1.040750 | 1.007500 (-3.195%) |
+| BN128 | 1.552380 | 1.484300 (-4.386%) |
+
+The candidate improves all 24 pairs at both widths. All 37,724,160
+F32 outputs and guards match. Both widths pass 2,632 FP64 witnesses.
+The masked preflight, fixture, frozen review and replay pass. All 17
+hashes and both external checks verify.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-wmma-zero-fixture-20261127-r1/local-review.json).
+Plan `31bd3b11b6857fd18d7cd7dcb8429d5f4a633ce86d56de1bc46400f91dbcc9ca`,
+strong `073dff87c9c65053b84ec1d532f3d47bbef979801ffc7a98803eba87a0e61bcb`,
+release `0fd43e06befdcb02c7e400dbcd758f7bb6e2f23d2781888349206a1b7bd9392a`.
+
+With the original Antirez Q4_K/MXFP4 model, both arms use the selected
+FFN Panel32 and compact final route. Two warmups precede four balanced
+C1 PP2048/TG128 AR pairs on identical physical IDs. Prefill increases
+from 1,641.573 to 1,661.557 tok/s (+1.217%, 15.005 ms per chunk).
+Three pairs improve. The two order aggregates improve by 1.937% and
+0.502%. Decode measures 26.01392 and 26.00690 tok/s with the same
+dispatches. All first logits, restored continuation logits and 128
+generated IDs match. The 1,700 target requires another 27.873 ms per
+chunk at the measured candidate rate.
+
+The separate TG1 traces verify 48 BN64 and 47 BN128 substitutions.
+Their GPU kernel sums move from 58.526 to 58.309 ms at BN64 and
+from 114.453 to 106.172 ms at BN128. The remaining prefill and decode
+symbols and geometries match. The shared HIP provider selects the
+measured bodies by default for the validated MXFP4 wide down operation.
+The diagnostic override `LIE_DIAG_QWEN_Q4_DOWN_WMMA_ZERO=0` selects the
+old variant. The rebuilt bench and server use the fixture-matched
+machine code. The host launch test passes on the default and both
+retained fallback selections under ASan/UBSan. Its first rebuild exposed
+stale diagnostics from the compact-final and BM256 changes. The
+compact route device definitions now have their own header and the
+host recorder covers both existing paths.
+
+The remote review and local replay pass with 101 artifact hashes.
+The external checks verify release and two empty owned/KFD scans.
+[Original model review](../evidence/halo-qwen-q4-mxfp4-wmma-zero-core2k-20261127-r1/local-review.json)
+and [selected build](../evidence/qwen-q4-mxfp4-wmma-zero-default-build-r1/isa.json).
+Plan `d0372a2359d434d12038aa2bed8b7d8c3c88791454119fa2e51166fc91203e6e`,
+strong `2f3470a38f5e96aa4ac4e2a2fa284a69a3a59e40fc6053dde1cf34b969fd1fb3`,
+release `5d7cb167e5d90a1129f44fd7003928698ca9ec12e8be347f2d65a0f106829871`.
+
+### Decode one MXFP4 K16 operand per lane
+
+The separate half-wave exchange fixture uses the Q4_K A-operand
+lane ownership for the MXFP4 B operand. The attempt fails the exact
+comparison on half the F32 output words at each width and on 1,368
+of 2,632 FP64 witnesses per width. The fixture suppresses timing
+after the mismatch. The review and its offline replay retain exit 1.
+All 17 hashes and the external release checks pass.
+[Failure receipt](../evidence/halo-qwen-q4-mxfp4-half-operand-fixture-20261127-r1/local-review.json).
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
