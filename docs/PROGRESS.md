@@ -7648,6 +7648,79 @@ Band plan `6a669ea239b2c8de86655b0545d3c9e26ae8f06d017d7334e10d1c6052db9a5c`,
 strong `fe8025431f5dca7420fd9705383076eb1b037ecc32caa1fc1a1869b84ce422ef`,
 release `5251d5bd71b2aeb47836f29c0c50630d682493051ddb539fdf78b1979fe41ca0`.
 
+#### Scope Q4_K gate/up synchronization to LDS
+
+The integrated PP2048 trace assigns 227.601 ms to the 48 mixed-width
+gate/up kernels. Their K64 stage has two workgroup barriers. The first
+publishes the F16 activation panel and the second retires its readers
+before reuse. The diagnostic replaces the memory waits attached to
+either or both barriers with an explicit LDS wait and workgroup
+barrier. Each wave still waits for its own private loads before using
+them. All global stores and the epilogue barrier retain their original
+behavior. Both native down consumer bodies match the selected kernels.
+
+| Synthetic PP2048 layer, 24 samples per arm | Gate/up (ms) | Gate/up and down (ms) | Faster gate/up pairs |
+| --- | ---: | ---: | ---: |
+| Native | 5.072450 | 8.271327 | |
+| LDS wait on publication | 5.047451 | 8.231428 | 18/24 |
+| LDS wait on retirement | 5.041471 | 8.244768 | 17/24 |
+| LDS wait on both | 5.038711 | 8.246548 | 21/24 |
+
+The LDS-wait variants retain the 178 VGPRs, 16,896 LDS bytes, 18
+static barrier sites and zero spills. The fixture compares 13,107,200
+F16 gate/up and 52,428,800 F32 down outputs plus guards. Each of the
+three alternatives matches the control bit for bit. The median
+gate/up gain with both LDS waits is 0.665% and the combined chain
+gains 0.300%. All 17 artifacts verify, the independent review
+replays and both external release scans pass.
+
+[Gate/up LDS fixture review](../evidence/halo-qwen-q4-gate-lds-stage-fixture-20261127-r1/local-review.json).
+Plan `f571d95acbf54ea70fc4a6fe1e3546d596f0b404b68a5646fbd854222d680d07`,
+strong `9cbe05cbbdb1e4eb91907448551cdaaf06404a1a36bf565a6d932e59074edf97`,
+release `423a02ac6a5beb82469c54838138cb9320ff5e8d22b514b5c175d3b8cdbdc03d`.
+
+The original-model comparison uses the same binary, original GGUF,
+2,048 physical IDs, C1 PP2048/TG128 AR, zero prefix reuse and compact
+final layer in both arms. Two excluded warmups precede sixteen timed
+walks balanced by order. The relink changes only the routed HIP archive
+member. The candidate machine code matches the fixture. The audit
+matches 43 existing bodies byte for byte and ten after resolving their
+two unchanged IQ2 table targets. Both client identities and two focused
+sanitized expert-route tests pass. An earlier local plan validation
+retains its phase-order failure before any remote contact.
+
+| Original Antirez Q4 | Native | LDS wait on both | Change |
+| --- | ---: | ---: | ---: |
+| Aggregate prefill (tok/s) | 1641.781 | 1644.637 | +0.174% |
+| Aggregate AR decode (tok/s) | 26.00245 | 25.98783 | -0.056% |
+| Gate/up time in separate TG1 traces (ms) | 226.985 | 226.885 | -0.044% |
+
+Six of eight prefill pairs improve. The order aggregates are
+-0.438% and +0.794%. All 18 native warmup and measurement streams
+match the 128-ID reference. Both state probes reproduce the full
+first logits and restored continuation digests. The strict
+frozen reviewer exits one because the final ten MXFP4 down tiles
+are divided 5/5 between BN128/BN64 in the control and 8/2 in the
+candidate. The dispatcher selects each original tile containing
+a last-token assignment. Its source uses atomic scatter, so the
+placement of a slot within its expert bucket may vary. This is a
+source-supported explanation. Per-slot scatter locations were
+not retained in the traces.
+
+Offline analysis verifies all 149 hashes and the exact ordered
+geometry of the remaining prefill after accounting for the intended
+gate/up symbol and the two final down grids. Ordinary decode signatures
+match. Both external retirement and KFD scans pass, and the model
+metadata matches. The mixed order results and the frozen trace-gate
+failure leave the native gate/up policy selected. The best measured
+original Q4 PP2048 aggregate remains 1647.949 tok/s.
+
+[Offline diagnosis and timings](../evidence/halo-qwen-q4-gate-lds-stage-core2k-20261127-r1/offline-diagnosis.json) ·
+[Gate/up machine-code audit](../evidence/qwen-q4-gate-lds-stage-model-build-r1/isa-review.json).
+Plan `348ff9978f6207b3a8698d29c96f117834278c5aa445984d9b57b42ed27459dc`,
+strong `294df2dcf5b17d2682a34cd62a687b3c5034c082be36394829eec1a9c9b7dfb6`,
+release `6659b204524f80c5140f54a2bace08c77e7dee404ab8a2342ee0d68e6bc65a99`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
