@@ -7069,6 +7069,40 @@ Plan `2e7525a04e48cb27471a94c452a1884a98f711fafab4a19ab0cdf33367df9569`,
 strong `79a56b7eb5fb33928e6fbfade4652795306b115f73022b50ee3b5c50bb95eb56`,
 release `6e0b953b9f5e18b301694d23b44ab6bf7c7dd23aabfe270f211c62acd23a698d`.
 
+### Q4_K gate/up with 80 features per workgroup
+
+The integrated PP2048 trace attributes 227.703 ms to the 48 mixed-width
+gate/up launches with the FFN panel selected. The synthetic
+gate/up candidate replaces ten 64-feature workgroups with eight
+80-feature workgroups for each token tile. Both cover 640 features
+using the same 80 waves and the same K16 order. The new geometry
+stages the input activations in fewer workgroups. This reduces
+logical requests and leaves physical memory traffic unmeasured.
+
+The host address audit checks complete coverage of the staged
+activation and output tiles at BN64 and BN128. The two native down
+kernel bodies match the tracked provider. The wider gate/up uses
+181 VGPRs and 20,992 LDS bytes, versus 178 and 16,896. Both have
+18 static barrier sites and zero spills.
+
+| Synthetic PP2048 layer, 24 samples per arm | Gate/up (ms) | Gate/up, down and fold (ms) |
+| --- | ---: | ---: |
+| Native | 5.082314 | 9.245709 |
+| 80 features | 5.643280 (+11.038%) | 9.644859 (+4.317%) |
+| Native repeat | 5.071914 | 9.188131 |
+
+All 13,107,200 F16 gate/up words, 52,428,800 F32 down words,
+5,242,880 ordered fold words and 768 guards match bit for bit.
+The wider tile loses all 24 paired comparisons in both intervals.
+The native gate/up remains selected. These are synthetic timings.
+
+Frozen review and replay agree on all 17 hashes, and both post-release
+owned-process and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-q4-gate-bm80-fixture-20261127-r1/local-review.json).
+Plan `2e2d06fc36ad77ac8f37db7e91c6b8b4400794ecef81ad55a4ce3edf526a8b22`,
+strong `578a9adb8aabb7746bc6774a3e6a56d99dcb746a244fd009b9e0ff93c5cbc0d0`,
+release `d5464044c22d17c347034d019d42d1e252a49f6385b65789d4cb34f5026b256e`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
