@@ -5987,6 +5987,90 @@ Plan `7556d0bf08a2941f6cba37a79ea4e38aaf01f934e1a84b25da7566475999c7ec`,
 strong `f2dd9400c0f14c854998e91066c31ad93a5cfec783b28e5016b7b4509a131ad5`,
 release `43b896a2ceaf3a6bcd65c1d2dace4e2fcaff1226216371ec7d2897cc73ea503c`.
 
+### Fixed ten-slot F32 retirement on Qwen Q4
+
+The current trace attributes 100.499 ms to the 46 ordered dimension-owner
+retirements. Each launch reads F32 expert outputs for ten routed slots,
+applies the same weighted FMA order and publishes the next injection.
+The HIP caller already fixes the ten slots. The candidates encode that
+count as a compile-time bound and unroll the loads and FMAs by two or
+by ten. Every output dimension retains the original FMA order and
+keeps the residual, RMS, half conversion and injection arithmetic.
+
+| Synthetic PP2048 retirement | Median (ms) | Change | Favorable pairs |
+| --- | ---: | ---: | ---: |
+| Current dimension owner | 2.204165 | | |
+| Ten slots, unroll by two | 2.181210 | -1.041% | 24/24 |
+| Ten slots, full unroll | 2.207365 | +0.145% | 10/24 |
+
+The fixed-pair kernel keeps 92 VGPR, while full unroll uses 115.
+All three have 512 LDS bytes, two block barriers and zero private
+bytes or spills. The fixture uses aliased and separate injection
+buffers at 96, 129, 2048 and 2049 rows. The residual, F32 scales,
+F16 norm, F32 reconstruction, injection outputs and guards match.
+The native fixture kernel and current production kernel match
+byte for byte. The private bench and server bind the same fixed-pair
+body tested in the fixture. The other 56 archive members and all 30
+existing device functions in the rebuilt member match byte for byte.
+Three focused HC host tests pass with ASan/UBSan.
+
+The fixture verifies all 17 collected hashes, the independent
+replay matches and both external retirement scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-ten-slot-retirement-fixture-20261127-r1/local-review.json).
+Plan `c344321b8f55481d60d19c16be069b896eaebf8fa70e013371ba212524a0325d`,
+strong `3a81a843c896dbfbfea0102fdb245d6ce07038b13908432270845ebfd48a1fc1`,
+release `71b0f34af690c205271aa06749831b3908e712257cd81409d0b3334df14c1942`.
+
+The same private binary ran two excluded warmups and eight original
+Q4 requests in ABBA and BAAB order, using the fixed 2,048-token
+physical prefix, PP2048/TG128 C1 AR and no prefix reuse. All ten
+requests match the saved 128 output IDs. Separate TG1 traces replace
+exactly the 46 retirements and match every other prefill and decode
+launch signature and geometry.
+
+| Original Q4 | Native | Fixed pairs |
+| --- | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1608.843 | 1606.314 |
+| Unprofiled AR decode (tok/s) | 25.97784 | 25.99328 |
+| Retirement in the TG1 traces (ms) | 100.546 | 99.185 |
+
+The trace records a 1.361 ms reduction in the targeted kernel.
+Unprofiled prefill declines by 0.157%, with one favorable pair out
+of four. The native dispatch remains selected. All 89 hashes,
+the independent reviewer replay and both external retirement
+scans pass.
+[Original Q4 comparison](../evidence/halo-qwen-q4-hc-ten-slot-retirement-core2k-20261127-r1/local-review.json).
+Plan `ce7b7a122b7c2bff48a5d7136a8f09d28106639b727e66e3cfeeb7acc36499ff`,
+strong `5642cd4ec913976023fc164f944776860c54fe59b20d0a59f720fd7a92108f4e`,
+release `e1590ac2de6edb0b1f2d2656bb82089aa38da50052d07de2aabd0ba6704121f5`.
+
+### Ordered RMS scales shared within a wave
+
+The same register-held HC retirement computes four F32 normalization
+scales after its block barrier. The trial assigns one of the four
+streams to each lane and broadcasts the four scales within wave32.
+Every stream still reads and adds its eight partials in the original
+order. The ten-slot fold, residual, normalization outputs and
+injection path use the same storage and arithmetic.
+
+The native fixture body matches the current archive. The alternative
+uses 82 VGPR instead of 92. Both use 512 LDS bytes, two block
+barriers and zero private bytes or spills. All residual, scale,
+F16 norm, reconstructed F32 norm, injection and guard comparisons
+are exact at 96, 129, 2048 and 2049 rows, for aliased and separate
+injection buffers.
+
+In 24 PP2048 samples per arm, the native median is 2.198540 ms and
+the shared-scale median is 2.205660 ms (+0.324%). Eight adjacent
+pairs favor the trial. Both order medians regress (+0.332% and
++0.408%). The native scale calculation stays selected.
+The review and replay match, 17 hashes verify, and the external
+checker passes two empty owned-process and KFD scans.
+[Fixture review](../evidence/halo-qwen-q4-hc-wave-scales-fixture-20261127-r1/local-review.json).
+Plan `c7898da76e50381ee68d602e495f21b9a8efb54fc08815325b5596b482377b69`,
+strong `38c6bdf76e6d28e74b6027fca8097d6abf8814918dbeec4f7448231730f030cd`,
+release `fcacae335247d4568133c0e06f331b1621d38cd8782de6c0ca6d3c0097f74c19`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
