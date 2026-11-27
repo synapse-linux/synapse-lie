@@ -7905,6 +7905,58 @@ Plan `e476014c1918ec341c6250e2df11a4e8069b5464d658f2251064b1f4924be0c2`,
 strong `ce64973467178b5d8e09f296f0b6a26d9337c7ed2fbe588e4b2317d1c5070823`,
 release `fa4cc889c89205cccaa37ec3f2e6b1a56c74d815d96a4787dc9449285aa8c0c1`.
 
+##### Reuse the F32 routed scratch across token bands
+
+The tracked PP2048 control spends 1,314.161 ms in GPU kernels.
+The mixed Q4_K pair takes 234.151 ms, packed SSM Grid4 takes
+160.824 ms, native MXFP4 down takes 175.018 ms, and the F32
+dimension-owner retirement takes 100.548 ms. The original
+Q2 R627 recheck above already reproduces the absolute prefill
+gap on the unchanged October executable. Matching the old
+throughput requires measured improvement on the current host.
+
+The synthetic PP2048 layer reuses the current provider's compiled
+mixed Q4_K gate/up and both native MXFP4 down entry points through
+the original C17 contracts. One, two or four successive token
+bands share a single gate/up and down scratch per arm. Each band
+retains the expert assignment of every valid slot, renumbers only
+scratch destinations, and folds the ten F32 terms in order before
+overwriting that scratch. The maps are derived from the original
+layer-20 expert count vector and the fixture's reproducible
+synthetic token assignment. Route preparation is outside the
+timed interval. Timing includes gate/up, both down calls and the
+standalone ordered F32 fold for every band.
+
+| Synthetic full routed chain | F32 scratch | Mixed descriptors | Live K16 token groups | GPU-event median (ms) | Faster pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One band | 200 MiB | 361 | 1437 | 9.44703 | |
+| Two bands | 100 MiB | 417 | 1475 | 10.07555 (+6.653%) | 0/24 |
+| Four bands | 50 MiB | 512 | 1554 | 11.24870 (+19.071%) | 0/24 |
+
+Separate bands reintroduce per-expert tails and repeated weight
+requests. At fixed output geometry their extra descriptors request
+151.962 MB or 409.754 MB more logical Q4_K and MXFP4 weights,
+respectively. Actual traffic and cache occupancy were unmeasured.
+Each band matches all of its F16 gates and F32 down values bit for bit.
+The complete fold matches all 5,242,880 output words. All 4,352 guard
+words and 40 independent FP64 fold witnesses pass. The routed
+dispatcher keeps its full scratch, with this fixture outside the
+original-model benchmark.
+
+An initial local link registered duplicate HIP stubs. The fixture
+was corrected to call the saved provider through its existing C ABI.
+A subsequent compile removed an unnecessary half pointer cast.
+The initial collection replay accidentally used the remote path
+on the local host. Replay against the collected archive reproduces
+the frozen review, all 17 hashes verify, and both external scans
+find no owned process or KFD client.
+
+[Fixture review](../evidence/halo-qwen-q4-token-bands-fixture-20261127-r1/local-review.json) ·
+[Host route audit](../evidence/qwen-q4-token-bands-build-r1/map-audit.json).
+Plan `1c30554a1731a142e476009cbe0c7f6d19210edff2955c753c334ba43450a822`,
+strong `d042c782aca995b63aa90cfcd6d5d3a856d7dcdde20c40fe12a8b654416b19c5`,
+release `6be3bdf3908ced7e36ba07c95705956235d52e706de91940ecae9bea2303d213`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
