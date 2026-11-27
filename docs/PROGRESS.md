@@ -7373,6 +7373,48 @@ Plan `41b1c6f646033465e436bc304efe8125d316b85341bd26f4d3d6bd77d2e61d27`,
 strong `48acdb581c676479b5320fe504e68f2be5bbddf5c9da7bc94f4ff4baa65ad512`,
 release `35490e989424b2d6e46d23dbe6b069551951fdb208f0377791a26d1b1133f6ea`.
 
+### Aligned raw MXFP4 weight-pair loads
+
+The current original-Q4 PP2048 trace assigns 174.438 ms to the 96
+routed down launches. The fixture uses the retained layer-20 route,
+the original BK2 schedule and 147 BN128 plus 214 BN64 descriptors.
+Each row spans 340 original bytes. For each K64 step the variant
+loads 36 bytes from a four-byte-aligned address and reconstructs
+the two original scale bytes and two unmodified 16-byte code blocks.
+It retains the same WMMA and ordered F32 scale/FMA. The host check
+reconstructs all 1,360 source bytes across the ten stages at each
+of the four row alignments modulo 16. Every read stays within its
+row, including the final K64 of the final row.
+
+Both native device bodies match the retained production bodies.
+For each width the variant replaces six static byte loads with
+three dword loads and emits 20 static byte-align instructions.
+The vector-load, WMMA and barrier counts stay unchanged. VGPR use
+changes from 170 to 169 at BN128 and from 122 to 121 at BN64.
+All four bodies use 17,408 LDS bytes and zero private bytes and
+spills. The fixture checks 52,428,800 F32 values and their guards
+against native output before timing.
+
+| Synthetic PP2048 down | Native median (ms) | Aligned median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Both widths | 3.548932 | 3.579771 | +0.869% | 3/24 |
+| BN128 | 2.338982 | 2.356241 | +0.738% | 2/24 |
+| BN64 | 1.149091 | 1.155351 | +0.545% | 3/24 |
+
+The aligned reader loses at both widths and in the combined path.
+The ISA counts do not by themselves determine memory latency.
+Keep the native raw reader. The fixture leaves model dispatch
+untouched and supplies no original-model throughput measurement.
+The best balanced original-Q4 prefill remains 1,633.963 tok/s.
+
+All commands and the independent review exit zero. The replay
+matches, 17 artifacts verify and the two external owned-process
+and KFD scans are empty. Original model metadata matches.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-aligned-pair-fixture-20261127-r1/local-review.json).
+Plan `d22d0328f9b831696d5451b49213aad76570f165278faafc64e27933728bd1ff`,
+strong `e46732af7e73a011b836d579b3add7ac57f7701d77a7eb76c4cd214bd0b04be7`,
+release `0535795ca7c0e79c611581e12e20d61c9ffb9efe58f45816e7cc741a043f12c5`.
+
 ### Reuse temporary buffers across Q4 prefill phases
 
 The unmodified native provider allocates separate buffers for the
