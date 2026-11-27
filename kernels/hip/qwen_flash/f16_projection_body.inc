@@ -1068,13 +1068,13 @@
           value.y *= 0.25F;
           value.z *= 0.25F;
           value.w *= 0.25F;
-          *reinterpret_cast<float4*>(y + token * hidden + h) = value;
 #if defined(LIE_QWEN_PACKED_SSM_HC)
           auto* packed = static_cast<__half*>(mixed_q8) +
               lie_ssm_packed_input_offset(token, h, hidden);
           *reinterpret_cast<__half2*>(packed) = __floats2half2_rn(value.x, value.y);
           *reinterpret_cast<__half2*>(packed + 2) = __floats2half2_rn(value.z, value.w);
 #else
+          *reinterpret_cast<float4*>(y + token * hidden + h) = value;
           if (mixed_half != nullptr) {
             *reinterpret_cast<__half2*>(mixed_half + token * hidden + h) =
                 __floats2half2_rn(value.x, value.y);

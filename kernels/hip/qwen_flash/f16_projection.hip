@@ -781,16 +781,16 @@ extern "C" bool lie_hip_qwen_ssm_project_panel16(const void* weights,
 }
 
 extern "C" bool lie_hip_qwen_hc_pack_ssm_input(const void* up, const void* low,
-    const lie_qwen_hc_norm_state* norm, float* mixed, void* packed, void* stream) {
+    const lie_qwen_hc_norm_state* norm, void* packed, void* stream) {
   lie_qwen_f16_projection_plan p{};
   if (!norm || norm->rows != 2048 || !norm->residual || !norm->gamma || !norm->scales ||
-      !up || !low || !mixed || !packed ||
+      !up || !low || !packed ||
       !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_HC_MIX_RAW, 2048, 10240, 320, &p))
     return false;
   using namespace lie::qwen_hip::f16_projection;
   hipLaunchKernelGGL((HcNormViewWithSsmPanel<>), dim3(p.grid_x, p.grid_y), dim3(p.threads), 0,
       static_cast<hipStream_t>(stream), up, static_cast<const __half*>(low),
-      mixed, 2048, norm->residual, nullptr, packed, norm->gamma, norm->scales);
+      nullptr, 2048, norm->residual, nullptr, packed, norm->gamma, norm->scales);
   return hipGetLastError() == hipSuccess;
 }
 

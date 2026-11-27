@@ -6671,8 +6671,8 @@ All 128 output IDs match across the measured requests. The prefill
 pairs are +0.543%, +0.216%, -0.448% and +3.786%. The last pair includes
 the slowest control (1566.696 tok/s), so the +1.021% aggregate overstates
 the typical pair (+0.379% median). The confirmed stage saving is
-1.477 ms in the two traces. The model experiment uses an explicit
-diagnostic option and leaves default dispatch unchanged.
+1.477 ms in the two traces. The model comparison uses a same-binary
+diagnostic switch.
 
 Replay matches the frozen review and verifies 89 artifacts. Both
 external scans find no owned process or KFD client.
@@ -6680,6 +6680,15 @@ external scans find no owned process or KFD client.
 Plan `678a8e5c81136a773e40ef1bf5d11853e020acdacad0bdd96676142358c5fd9d`,
 strong `6aab01a7068bb4ec27866126b5605253378f78f92c3bfe00883958d4437e7965`,
 release `f6991e3bc036ace6a28e623cadd6526a430244da3be79acb1005dc8a0f24f0ea`.
+
+The tracked packed-only producer now exposes only the F16 loan. Its
+C bridge and generated executor no longer take an F32 destination.
+Both linked clients pass masked build-info checks. The device audit
+matches the measured mixer, packed Grid4, alpha/beta and boundary
+instructions and resources. Three focused ASan/UBSan checks pass
+for recurrence, GDN routing and SSM operands. The ordinary row-major
+producer still publishes its F32 result.
+[Selected build audit](../evidence/qwen-ssm-packed-publication-default-20261127-r1/audit.json).
 
 ### Final-layer row work after Qwen Q4 state publication
 
@@ -6693,6 +6702,85 @@ subtracting the cost of evaluating any retained tail rows.
 The attribution is a bound. A narrower path still needs numerical
 checks of published state, logits and subsequent decode.
 [Trace attribution](../evidence/qwen-q4-last-layer-tail-attribution-20261127-r1/attribution.json).
+
+#### FFN on the last 128 rows
+
+A private host relink preserves all original attention launches and
+their output projection. It runs the final FFN and its HC updates for
+the last 128 rows. It changes the reached FFN dispatch. In the TG1
+traces, the final FFN takes 14.742 ms on the control and 6.088 ms on
+the candidate, with 19 and 28 launches. The other prefill and decode
+launch signatures match. The full prefill kernel sum rises from
+1312.421 to 1331.830 ms across the two diagnostic traces.
+
+| Original Q4 C1 PP2048/TG128 | Full FFN | Last 128 rows |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1604.646 | 1589.918 |
+| Decode AR (tok/s) | 25.987 | 26.004 |
+
+Eight timed requests preserve all 128 output IDs after two excluded
+warmups. Prefill falls 0.918%, with one favorable pair out of four.
+Full-logit hashes differ at the first frontier. For example, the
+leading logit for ID 11 changes from 11.79305 to 11.78446.
+Each arm independently restores its state and matches its own fresh
+logits and 16-step greedy and sampled continuations. The two arms
+give equal output IDs in those continuations. Keep the 128-row
+dispatch private.
+
+Independent review and replay pass for the diagnostic, 101 hashes
+verify and two external retirement scans are empty.
+[FFN-tail review](../evidence/halo-qwen-q4-final-ffn-tail-core2k-20261127-r1/local-review.json).
+Plan `6f76597e43861ee7f2b68b1d42a9a73093daec450cb93e8e6f6468cc0c2581e1`,
+strong `33b4adee021f7d378e75cc2508c589012e135856c7f049993e786693275bd37b`,
+release `d2cdb17c92da932373d0fce2a428cae5772063cd36262a6f9a2479316bf21570`.
+
+#### Retire only the last row after the original FFN
+
+Both arms use the packed-only SSM producer and the original full
+FFN. The candidate binds the existing HC retirement kernel to row
+2047, launches one workgroup and omits the unused normalization.
+The existing head recomputes its own norm. Outside the retirement
+grid, the two traces have identical prefill and decode kernels
+and launch geometries. The HIP object's `.text`, `.rodata`
+and kernel metadata match the control.
+
+| Original Q4 C1 PP2048/TG128 | Full retirement | Last row |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1615.383 | 1610.550 |
+| Decode AR (tok/s) | 25.990 | 25.986 |
+| Retirement kernel in a separate TG1 trace (ms) | 2.554417 | 0.026520 |
+
+The first full logits and all three greedy/sampled 16-step
+continuation digests match across arms and on restored state.
+All eight timed requests reproduce the original 128 output IDs.
+Two of four timing pairs improve. The aggregate prefill falls
+0.299%, including a 1570.745 tok/s candidate sample. The isolated
+2.528 ms trace saving is real for those samples. The model-level
+benefit is unresolved, so the one-row retirement stays private
+as the consumer for the routed-tile experiment below.
+
+Remote review and local replay pass and 101 hashes verify.
+Both external scans confirm retirement and empty KFD.
+[Last-row retirement review](../evidence/halo-qwen-q4-final-hc-retirement-core2k-20261127-r1/local-review.json).
+Plan `9a8eb26d2723528c8a3e548f287d2014f7fd1be51be3e2fe4c2508313273eeb3`,
+strong `0b4e41f9ed700cb302193abc47d0b2e43fe8e3ff0359c092c2eff2b3b86b58da`,
+release `2886f27e7d5dd56c5c382041ebe77414f0158c8da6197760e9dff6b58a17c2ce`.
+
+#### Retain only the routed tiles consumed by the last row
+
+The 128-row experiment changes the matrix path because the original
+mixed dispatch requires 2048 rows. Keeping the full routing and
+selecting only existing tiles can preserve each retained row's
+original position in its WMMA cohort. The last layer's original
+trace has 155 wide and 96 narrow descriptors for both gate/up and
+down. Those three launches total 7.961 ms. A single retained row
+has ten routed slots. At most ten unmodified descriptors cover
+them. A CPU replay verifies every slot belongs to exactly one
+descriptor across 48 archived histograms and four scatter
+permutations per layer (3,932,160 checks). It also checks both final
+width counts against the current trace. The GPU selector compiles
+for gfx1151. Its model dispatch and numerical gate remain open.
+[Coverage and trace pricing](../evidence/qwen-q4-last-route-tiles-20261127-r1/coverage.json).
 
 ### Reusing GDN Q/K statistics across value heads
 

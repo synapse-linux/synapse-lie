@@ -62,10 +62,10 @@ bool lie_hip_qwen_hc_mix_parallel(const lie_qwen_hmp_binding *,void *stream);
 bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
     const float *conv_weights,const float *history,float *qkv,float *convolved,
     uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
-/* Fixed PP2048 paired producer/consumer. The packed F16 loan is usable only
- * by the adjacent SSM and alpha/beta launches on this stream. */
+/* Publish only the fixed PP2048 F16 panel. The loan is usable by the
+ * adjacent SSM and alpha/beta launches on this stream. */
 bool lie_hip_qwen_hc_pack_ssm_input(const void *up, const void *low,
-    const lie_qwen_hc_norm_state *, float *mixed, void *packed, void *stream);
+    const lie_qwen_hc_norm_state *, void *packed, void *stream);
 bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding *, void *stream);
 /* Q8_0 M2560/K6144 projection over the matching PP2048 GDN loan. */
 bool lie_hip_qwen_ssm_project_panel16(const void *weights, const void *panel,

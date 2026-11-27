@@ -21,7 +21,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    if (q4_norm.rows) {\n      if ((!reused_deferred && !fused_inject) ||",
-      "new": "#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    if (q4_norm.rows && request_packed_ssm && reused_deferred && !fused_inject) {\n      if (!lie_hip_qwen_hc_pack_ssm_input(m.up.data, s_.hc_gate, &q4_norm, mixed,\n                                         s_.x_half, stream_)) {\n        AssignError(error_msg, \"packed SSM producer failed\");\n        return false;\n      }\n      *packed_ssm = true;\n    } else\n#endif\n    if (q4_norm.rows) {\n      if ((!reused_deferred && !fused_inject) ||"
+      "new": "#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n    if (q4_norm.rows && request_packed_ssm && reused_deferred && !fused_inject) {\n      if (!lie_hip_qwen_hc_pack_ssm_input(m.up.data, s_.hc_gate, &q4_norm,\n                                         s_.x_half, stream_)) {\n        AssignError(error_msg, \"packed SSM producer failed\");\n        return false;\n      }\n      *packed_ssm = true;\n    } else\n#endif\n    if (q4_norm.rows) {\n      if ((!reused_deferred && !fused_inject) ||"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
