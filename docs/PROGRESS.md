@@ -9420,6 +9420,75 @@ R2 plan `23f3a8fa5f5b00a6feb7a9fed20c3df57cccf7915078225542694ef8f82d1028`,
 strong `7cc830fae399a505d0972f14ad4e0f198be600afabbb901e6deaaee203bdab52`,
 release `8e8fc4be41e319957704e07a06fc9f28e4fdf207b12c65a88ce7f63a90cd1eda`.
 
+#### Match the accumulator value before converting its bits
+
+An independently reviewed four-arm fixture compares the embedded
+selected module with a locally rebuilt LDS path, a direct scalar store
+from the accumulator, and the explicit DPP variant. The local LDS
+and scalar arms match all 52,429,056 output and guard words. The DPP
+arm differs in 45,196,800 words. A HIP shuffle in place of the DPP
+moves reproduces the same first mismatch. Its first build also used
+56 private bytes per thread with a reference-capturing selector.
+Explicit scalar selects remove those scratch accesses.
+
+A minimal Clang 22 reproducer shows that
+`__builtin_bit_cast(unsigned, acc[3])` on an extended-vector element
+lvalue loads byte offset 0. Assigning the same subscript to a float
+first loads byte offset 12. The failing gfx1151 ISA likewise feeds
+repeated source registers into the exchanges. The repaired HIP
+epilogue uses `__float_as_uint(acc[j][i])`, which passes the scalar
+value. Its ISA passes four distinct registers into the first DPP
+exchange. This fixes the fixture without changing the accumulator
+math, its layout or the output-address mapping.
+
+The repaired two-pass DPP variant matches all 13,107,200 F16
+gate/up values, 52,428,800 F32 output words and 1,024 guards.
+Across 24 balanced pairs, the isolated down median goes from
+3.219599 to 3.224340 ms (+0.147%), with a slowdown in both paired
+orders. The gate/down chain moves from 8.330231 to 8.305573 ms
+(−0.296%). Eleven pairs improve and the order medians disagree
+(−0.081% and +0.174%). These are synthetic results.
+
+The isolation and repaired timing fixtures each exit zero and
+verify 17 hashes. The intermediate shuffle exits one before timing
+and verifies 13 hashes. All three external checks pass two empty
+process and KFD scans with unchanged model metadata.
+[Isolated accumulator paths](../evidence/halo-qwen-q4-mxfp4-quad-output-isolate-20261128-r1/local-review.json) ·
+[Clang IR reproducer](../evidence/qwen-q4-mxfp4-quad-output-convert-build-r1/vector-component.ll) ·
+[Repaired fixture timing](../evidence/halo-qwen-q4-mxfp4-quad-output-convert-20261128-r1/local-review.json).
+Isolation plan `4a0c1837616b979bf466430336f8f31a74ce74082adb35f77aea7cc7b381bbd8`,
+strong `bfa03db42d3ec3e93d3df8b9136bc3e87894795f7906fb4549116bca805c5ac5`,
+release `4029f97a7d1e645a812f8f789664a9d79345786312a84e93b74dd28d476691ce`.
+Shuffle plan `97cebfda04718a140f56206b349cc18c95e81b7a78b0ea1b3580902b64102371`,
+strong `d6deb75d3e1ed1b384ee331b8ae0f59eef69dcb1fa236e2583a18789b118b5c2`,
+release `9a001f6452271c121e19b168f60d939cd3bb21ddaf5ac7883c45ef143788d8b6`.
+Repaired DPP plan `a3f6125e87d33c38b0ca8079358b7fd089956b5b824c8fe94375688c938a3fd3`,
+strong `2b50115eda5cef326aab57f4aef86d42fc5993ad024a564cef477ed75f3547b6`,
+release `529135e1c070fcc14b84431e645d400c00f9dc8c1aca600d3e3ae0f78e4a9905`.
+
+The narrower DPP variant selects values per lane before exchanging
+three peer values. It keeps the scalar value bit conversion and the
+same vector stores. The fixture also times the direct scalar path.
+The rebuilt LDS path, three-move DPP path and scalar path each match
+all 52,428,800 F32 outputs and 256 guards from the selected module.
+
+| Synthetic scope, 24 balanced pairs per candidate | Three-move DPP median change | Scalar median change |
+| --- | ---: | ---: |
+| Gate/up and down | −0.215% | +2.564% |
+| BN64 down | −0.018% | +1.418% |
+| BN128 down | +0.123% | +7.657% |
+
+The three-move DPP chain wins 15 of 24 pairs, with paired order
+medians of −0.275% and −0.078%. Neither isolated width shows a
+repeatable reduction. The scalar variant slows both widths. The
+selected MXFP4 epilogue remains active. No original-model timing
+was taken in these fixture windows. Review and replay match all
+17 hashes, and two external scans confirm release.
+[Three-move and scalar comparison](../evidence/halo-qwen-q4-mxfp4-epilogue-lean-fixture-20261128-r1/local-review.json).
+Plan `60af0d6fd6a337b97a31676dce3c82ad74a9d93292f68e2844bd3157ca56c752`,
+strong `158dcb1483212aff648d2395b4619b54191319139e44dda01e7efdb489067474`,
+release `1b7c55dac014869dd59ca02708d1fc39e410b88f0fc4fde150bf6fa10081f488`.
+
 ### Group vector reads in the Q4 F32 expert retirement
 
 The selected PP2048 trace spends about 100 ms in 46 F32 expert
