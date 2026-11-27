@@ -6569,6 +6569,131 @@ Plan `334a7e4f25c023e95805c523a0978fb59f023e298a78dcafa0fee832635c88b9`,
 strong `2edfedd2be3b310fd8bdaaa29f39f4134060bf2f44fa4b3815fb329d1eeb62d0`,
 release `a7484d057043030a25d6eccaf7d78095fb1f3382d43ab5ef74bba712834d5405`.
 
+### HC-down direct weight fragments and wider feature tiles
+
+The selected PP2048 F16 HC down takes 84.796 ms in 96 launches.
+The reached shape is M320, K10240, N2048. The existing workgroup
+has 64 features, 32 tokens, 256 lanes and a K256 stage. Two tests
+retain the original F16 operands, both ordered F32 K16 chains and
+the two SiLU output surfaces. The native device body matches the
+current provider byte for byte in both tests.
+
+The direct-weight arms stage only X in LDS. A wave loads each
+weight fragment directly from the original rows or from a lossless
+layout indexed by K16 group, output feature and element within the
+group. The fixture proves all 3,276,800 F16 weights map exactly once.
+The packed weights are prepared outside timing. Both variants use
+16,896 LDS bytes instead of 50,688. Register counts are 85/86 versus
+138 in the control, with zero spills and the same three static
+barriers. Direct loads leave two token-wave groups requesting the
+same weight, which the control shares in LDS.
+
+The feature-reuse variants retain LDS staging for W and X. BM80
+with 320 threads keeps K256. BM160 with 640 threads uses K128 to
+fit the larger tile in LDS. The output grid changes from 5 to 4
+or 2 feature workgroups per token tile. The two variants request
+160 or 80 MiB of logical X data across the full launch versus 200
+MiB for native. These counts do not measure physical memory traffic.
+Both candidate maps cover each of the 655,360 output positions
+once. BM80 uses 140 VGPR, 59,136 LDS bytes and zero spills.
+BM160 uses 91 VGPR, 52,224 LDS bytes and zero spills.
+
+| Synthetic PP2048, 24 samples per arm | Native median (ms) | Candidate median (ms) | Change |
+| --- | ---: | ---: | ---: |
+| Direct W, original rows | 0.620190 | 0.967506 | +56.002% |
+| Direct W, K16 panel | 0.620190 | 1.492175 | +140.600% |
+| Shared LDS, BM80 | 0.659688 | 0.876193 | +32.819% |
+| Shared LDS, BM160 | 0.659688 | 0.763446 | +15.728% |
+
+All variants match 655,360 F32 outputs, 655,360 F16 outputs and
+both 128-word sentinels. None wins an adjacent comparison.
+Keep the original staged BM64. Separate fixture windows explain the
+different control medians. Each review and replay passes, all 17
+hashes verify per window and both external release scans pass.
+[Direct-weight fixture](../evidence/halo-qwen-q4-hc-down-direct-weight-fixture-20261127-r1/local-review.json).
+[Feature-reuse fixture](../evidence/halo-qwen-q4-hc-down-feature-reuse-fixture-20261127-r1/local-review.json).
+Direct W plan `61a2eb0624a795a7f4578afe96a35e4417138345218ba4806f1d51b38bb78e38`,
+strong `d279109d7e89bad190298f0c2c334c4a88fa29172c1a3dd5ca3f19fe0d8b3df1`,
+release `8431edc16ce3c3ac7c425a7736f49fa49622523f296c8445aec13ea31d1c8e0e`.
+BM reuse plan `b531cf201433f2eadf4fe5dd50cc6aba148a0383036cca0a57d020a4a5889e3e`,
+strong `7e7b05e6bcdccff1f57ec2c3a31f4dab988bf1d7ce7f2479266f8dd57c0e6c20`,
+release `d3556b3e181e3bf99b73a4eea1a7cbf774f4b366c5f6769ce3e3c4750afc96e6`.
+
+### Omit the unused F32 output of the packed SSM mixer
+
+The 34 packed SSM calls in the original PP2048 profile consume
+the F16 panel in Grid4 and alpha/beta. The mixer also writes a
+row-major F32 activation of 20 MiB per call. On that host branch,
+the F32 activation identity is invalidated and is not published
+for reuse. The packed binding reads only the F16 panel. A failed
+packed enqueue stops the workload. The unrelated trace, vision,
+steering, speculative and non-packed routes keep their current
+eligibility and outputs.
+
+The candidate removes only the F32 store and keeps the full F32
+mixer arithmetic and F16 narrowing. The four native fixture
+bodies match the current provider. The mixer uses 249 instead
+of 251 VGPR, with 24,576 LDS bytes and zero scratch or spills.
+The fixture checks all 5,242,880 F32 destination words stay
+untouched and matches the complete F16 panel, the raw output
+including its 16,515,072 written words, 20,971,520 convolved
+words, 196,608 alpha/beta words and guards bit for bit.
+
+| Synthetic PP2048, 24 samples per arm | Full publication (ms) | F16 panel only (ms) |
+| --- | ---: | ---: |
+| Mixer | 1.034790 | 0.995934 |
+| Mixer, Grid4/boundary and alpha/beta | 6.031870 | 5.975630 |
+
+The synthetic chain takes 0.932% less time and wins 18 of 24
+adjacent comparisons. Both order medians favor the candidate
+(-1.213% and -0.990%). The corresponding original model writes
+680 MiB less logical data per PP2048 chunk when the 34 calls
+reach the candidate. GPU memory-bus traffic is unmeasured.
+
+Review and replay pass. All 17 hashes and both external scans
+verify. [Fixture review](../evidence/halo-qwen-ssm-packed-only-mixer-fixture-20261127-r1/local-review.json).
+Plan `c3c0f43535f66fa8080ed78a7b659c446b416094281743c4a8cd35b1ff0a6906`,
+strong `d7a2ed515eefa5312b7d702d4d002a28b06d806f86d0ac6add371d0ee45bdf03`,
+release `7b73e29eb0a3c42507d0f253984069bae11bb5fda12e6512b66533f5a6446ef1`.
+
+On the original Antirez Qwen Q4, two matched TG1 traces replace only
+the 34 mixer launches. Their summed time falls from 32.994 to
+31.518 ms. The other prefill and decode launch signatures and the
+first output ID match. The trace is diagnostic.
+
+| Original Q4 C1 AR | Control (tok/s) | F16 panel only (tok/s) |
+| --- | ---: | ---: |
+| PP2048 | 1606.423 | 1622.829 |
+| TG128 | 25.970 | 25.992 |
+
+Two warmups precede eight cache-off requests in ABBA/BAAB order.
+All 128 output IDs match across the measured requests. The prefill
+pairs are +0.543%, +0.216%, -0.448% and +3.786%. The last pair includes
+the slowest control (1566.696 tok/s), so the +1.021% aggregate overstates
+the typical pair (+0.379% median). The confirmed stage saving is
+1.477 ms in the two traces. The model experiment uses an explicit
+diagnostic option and leaves default dispatch unchanged.
+
+Replay matches the frozen review and verifies 89 artifacts. Both
+external scans find no owned process or KFD client.
+[Original model review](../evidence/halo-qwen-q4-ssm-packed-only-core2k-20261127-r1/local-review.json).
+Plan `678a8e5c81136a773e40ef1bf5d11853e020acdacad0bdd96676142358c5fd9d`,
+strong `6aab01a7068bb4ec27866126b5605253378f78f92c3bfe00883958d4437e7965`,
+release `f6991e3bc036ace6a28e623cadd6526a430244da3be79acb1005dc8a0f24f0ea`.
+
+### Final-layer row work after Qwen Q4 state publication
+
+In the current reference PP2048 trace, the final layer's last
+`PoolBlocksKernel` publishes its compressed state. Three later
+attention and output-projection launches total 7.435 ms, and the
+19 final-layer FFN launches total 14.920 ms before the eight head
+launches. The current single-logit path consumes only the last
+output row. These post-publication slices total 22.354 ms before
+subtracting the cost of evaluating any retained tail rows.
+The attribution is a bound. A narrower path still needs numerical
+checks of published state, logits and subsequent decode.
+[Trace attribution](../evidence/qwen-q4-last-layer-tail-attribution-20261127-r1/attribution.json).
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
@@ -7128,6 +7253,12 @@ strong closure `4571e460524f673fd964209b1e8cf205a6507c394218454f56576f4143a41e7f
 release `593db127ad17a94d35fbb35b32cdbce92d0d4b7a80128c2f2785ec70da7b3f8e`.
 
 ## November 27 — DeepSeek V4.1 with DS4's recommended SSD settings
+
+The pinned [Strix Halo guide](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/STRIX_HALO.md#deepseek-v41-flash)
+specific to ROCm starts with Q2, SSD streaming, automatic expert budgeting
+and a 4096-token context. The November 26 comparison below covers that
+allocation with a common 2048-token chunk. Both comparisons use the same
+USB4 model. The guide recommends a fast local SSD.
 
 The [Antirez model guide](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/MODELS.md#deepseek-v41-flash)
 starts V4.1 Q2 with SSD streaming, automatic expert budgeting and 32K
