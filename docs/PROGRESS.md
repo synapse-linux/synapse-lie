@@ -7758,6 +7758,177 @@ Plan `4130d8568837fbf720ef4ec2492ae5e04eff5647a50b8e62464d70e53600a022`,
 strong `ae5ff90b2452822c1b2e659e05838d41f8871a6b042e626802a145e1a39e7ffb`,
 release `f2d97070b9fb420d39257b23a32ffec02a5470e7170a17aca30e3c4b57e6ee6c`.
 
+The synthetic repeat uses the current packed-sign provider as control.
+BN64 takes 1.014375 versus 1.012735 ms (-0.162%, 14/24 faster).
+BN128 takes 1.474500 versus 1.470500 ms (-0.271%, 12/24 faster).
+BN64 changes direction between the two fixtures. The model comparison
+therefore enables the candidate only for BN128. The repeat passes the
+same exact oracle, independent review, all 17 hashes and both release scans.
+[Repeat fixture](../evidence/halo-qwen-q4-mxfp4-retire16-fixture-20261127-r2/local-review.json).
+Plan `9e937805b6dc50d463f14d98d17b3324cf43a09feecf78a5ebbe3d7a57bbbbab`,
+strong `d77c0d694d9bfc073e8ae06d06fcea23ceedd548bcb50c56d4ee83d1eaeab2a1`,
+release `55a4f17ca7cf52e6e904413cfc97c1f305d2cf2b7be5055ce160d62ec388394d`.
+
+The private original-weight relink changes one HIP archive member and
+adds one kernel. The audit verifies the existing device functions,
+including the equivalents after resolving the original IQ2 tables.
+The same binary runs PP2048/TG128 AR with the original physical IDs,
+disabled prefix reuse, two warmups and four balanced timed pairs.
+Full first logits, restored continuation logits and all 128 IDs match.
+Traces confirm 47 BN128 substitutions and 48 unchanged BN64 launches.
+The remaining ordered prefill and AR dispatch signatures match.
+
+| Original Q4 | 32-token transpose | BN128 16-token transpose | Change |
+| --- | ---: | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1661.740 | 1665.577 | +0.231% |
+| Unprofiled AR (tok/s) | 26.01693 | 26.00181 | -0.058% |
+| BN128 in separate TG1 traces (ms) | 105.604 | 103.125 | -2.347% |
+
+Three of four prefill pairs are faster. One timing order includes a
+-0.440% pair. The traced kernels outside BN128 also total 23.764 ms
+less in the candidate process, so the trace alone cannot isolate the
+2.479 ms BN128 difference. Native selection stays in place pending
+a repeat. [Trace partition](../evidence/halo-qwen-q4-mxfp4-retire16-core2k-20261127-r1/attribution.json).
+Review and replay pass and verify all 101 hashes. Two external scans
+confirm retirement, empty KFD and unchanged model metadata.
+[Original-model comparison](../evidence/halo-qwen-q4-mxfp4-retire16-core2k-20261127-r1/local-review.json).
+Plan `0fd5f96ac1a037e740c440a18f4a1dfa559e684efacb71fdaad3dcb330405c83`,
+strong `38bb75f098c8010df82848c7cd59e54f6b0c3c34a2ae9c920902628efa952a32`,
+release `cb59b25bc505f9995f1bc8263060541211d48d02f8d9dbfaad1fe37cd7f7837f`.
+
+The repeat reverses state, trace, warmup and each adjacent pair.
+Prefill is 1658.565 to 1660.384 tok/s (+0.110%), and the BN128
+trace moves from 106.680 to 105.167 ms. Across both windows all
+eight pairs give 1660.151 to 1662.976 tok/s (+0.170%). Five prefill
+pairs improve. The aggregates by which arm runs first are
++1.181% (native first) and -0.837% (candidate first). The identical
+AR dispatch measures 26.01662 and 25.99841 tok/s. The native
+selection remains in place because the whole-model result varies
+with order. Exact first logits, restored continuation logits and
+128-token parity pass again. Review, all 101 hashes and both
+post-release scans pass.
+[Combined review](../evidence/halo-qwen-q4-mxfp4-retire16-core2k-20261127-r2/combined-review.json).
+Plan `05d0f39c208390cb5758f27fff8856ecc5209f2a96e2077678d1ae76c5acce2e`,
+strong `7f9968dc8e9a7a76cc6466bee970615979c3ae5ef1f0b526d4bfe87dbbd118f6`,
+release `da617f24193b9786205fbd70b19fa4cc9d1772763e47b4684fae7ebc65f7d91c`.
+
+### Omit the unused F32 output in the packed FFN mixer
+
+The selected trace spends 52.693 ms in 47 Q4 deferred FFN mixer
+dispatches. Each ordinary PP2048 call publishes 20 MiB of F32
+activations and the F16 and tiled-Q8 operands. The candidate
+leaves the F32 buffer untouched and keeps the conversions and
+packed buffers exactly. Across 47 calls the removed writes
+represent 940 MiB of logical output, with physical traffic unmeasured.
+
+The linked fixture control matches production. ISA retains
+28 static block barriers, 252 VGPRs, 24,576 LDS bytes and zero
+scratch or spills. The candidate removes the eight static
+16-byte global store sites. For 96, 129, 2048 and 2049 rows,
+all 11,064,320 live half words and 12,533,760 tiled-Q8 bytes
+match, including the tiled tails. The same number of F32 words
+in the omitted output and all output guards retain the sentinel.
+The median PP2048 mixer time moves from 1.004278 to 0.959399 ms
+(-4.469%, all 24 timing pairs favorable). The paired medians
+are -2.913% and -6.095% by order. This measures the synthetic
+mixer alone. Review and replay pass, 17 hashes verify, and both
+external retirement scans pass.
+[Packed FFN fixture review](../evidence/halo-qwen-q4-hc-packed-ffn-fixture-20261127-r1/local-review.json).
+Plan `7438ec50566a8fa28c0b131041a9395943363ed4875b3475828b45a374b3558b`,
+strong `8023a46821ef392cd0ebd9eaaa95e79cfdef348fb58b0e18c59d3209edd49fc0`,
+release `4799788a28691cb3baf5065cd1530cf7695cbba26c364d624f0a947dc0988f15`.
+
+The original-weight candidate checks the existing F16 router,
+paired Q8 shared-expert and F16 routed-expert admission before
+omitting F32. SSM, decode, MTP, observers and unmatched inputs
+retain the native publication. One local link attempt duplicated
+the native HIP exports. The corrected relink adds the candidate
+to the owning projection unit and matches all 35 prior device
+functions byte for byte. Bench and server pass masked identity.
+Four focused host CTests pass with ASan and UBSan after building
+the missing gated-dense test target.
+
+| Original Q4 | Native FFN outputs | Packed-only FFN outputs | Change |
+| --- | ---: | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1657.795 | 1665.737 | +0.479% |
+| Unprofiled AR (tok/s) | 25.98904 | 26.02478 | +0.138% |
+| FFN mixer in separate TG1 traces (ms) | 53.217 | 50.041 | -5.966% |
+
+Both traces retain 47 mixer calls and the other ordered prefill
+and decode launch signatures. Full first logits, restored
+continuations and all 128 generated IDs match. Two of four
+prefill pairs improve. The aggregate includes a 1618.377 tok/s
+control and the timing orders move in opposite directions.
+Leave the native path selected while the whole-model effect is
+unresolved. The frozen CPU review and replay verify all 101
+hashes, and both external retirement and KFD scans pass.
+[Original-model comparison](../evidence/halo-qwen-q4-hc-packed-ffn-core2k-20261127-r1/local-review.json).
+Plan `172ab02367dfb77a2a3b632d8417102227df9c05e5ddc10233322c97495baabb`,
+strong `08f8357b95a0ddc7ff89ee0931e1d157e3bebedaf9d478b052192a0dd3fc5d08`,
+release `1f4e0e9d648598bdfe7744f3ced633f438cdd44d9939a3a5fafaf84f923b9d06`.
+
+### Compose the exact Q4 output epilogues
+
+The relink composes the BN128 output transpose, packed-only FFN
+mixer and register SwiGLU for the Q8 shared expert. Each candidate
+reuses the exact archived member already tested separately, under
+its existing guard. The other 53 members match the selected
+archive and both clients pass masked identity. The same binary
+selects all native or all candidate branches under the usual
+C1 PP2048/TG128 AR protocol.
+
+| Original Q4 | Native | Three epilogues | Change |
+| --- | ---: | ---: | ---: |
+| Unprofiled prefill (tok/s) | 1645.978 | 1666.211 | +1.229% |
+| Unprofiled AR (tok/s) | 25.99381 | 25.99345 | -0.001% |
+| Traced BN128 down, 47 calls (ms) | 106.229 | 103.378 | -2.684% |
+| Traced FFN mixer, 47 calls (ms) | 53.330 | 50.198 | -5.874% |
+| Traced shared Q8 pair, 48 calls (ms) | 25.557 | 23.839 | -6.723% |
+
+All four timed prefill pairs improve. The primary aggregate
+includes the 1611.597 tok/s last control. Using only the other
+three pairs gives +0.403%. The three selected kernel families
+sum to 7.701 ms less in the separate TG1 captures. The remaining
+launch signatures and AR dispatch match. Full first logits,
+restored continuation logits and all 128 generated IDs match.
+Review, all 101 hashes, replay and both external scans pass.
+[Original-model composition](../evidence/halo-qwen-q4-composed-epilogues-core2k-20261127-r1/local-review.json).
+Plan `af5485533164b4579827e58c7e364a0b0f43c06b2550fe8f577346e711d4b38f`,
+strong `aa358f5907c7d4a62abf6a7e8f88b0eb869f82b7e11cbb465ba7955697f04a1e`,
+release `13be468686834a24bb85adb6800201cf4c510e3af4a87aa80171195d63cb6a49`.
+
+The repeat reverses state, trace, warmup and timing order, on the
+same executable. All eight pairs across the two windows give
+1641.831 to 1660.222 tok/s (+1.120%, seven faster). The aggregates
+by order improve 1.943% with native first and 0.303% with the
+candidate first. The secondary sensitivity excluding the weakest
+control still gives +0.752%. Decode with identical dispatch
+measures 25.99843 and 25.99104 tok/s (-0.028%). The three target
+families save 7.701 and 8.458 ms in the two separate traces. The
+other kernel times also vary, keeping the traced savings separate
+from the unprofiled throughput result.
+
+The full first logits, captured-state continuation logits and all
+128 IDs match again. All 101 artifacts and the frozen review match
+on replay. Both external owned-process and KFD scans are empty and
+model metadata matches. The measured composition remains in a
+private executable and the selected build remains at 1666.124
+tok/s. The 1700 tok/s target remains open.
+[Combined composition review](../evidence/halo-qwen-q4-composed-epilogues-core2k-20261127-r2/combined-review.json).
+Plan `fd0aba9f0a01aef89b300699de016677b88080b3dbe4fbe273cf3cf66e6b2f35`,
+strong `df97912f170a1a09e089f2ffdbe2483b41951e894d0250d293fa87b43d695e62`,
+release `36c488adc1456257e65aedfc8fd6ff1bdd405cd594a1a3b73a4af42d9adcce8f`.
+
+A separate GPU-masked relink factors the native and alternate
+epilogues into their owning templates while preserving the
+independently measured machine code. It verifies six shared Q8,
+36 mixer and 58 routed device bodies and all resource metadata.
+For ten IQ2 functions it resolves both PC-relative references to
+the unchanged table bytes before comparing the remaining code.
+The private bench and server pass masked identity. The rebase
+has no new original-model timing result.
+[Template rebase bindings](../evidence/qwen-q4-composed-epilogues-rebased-model-build-r1/result.json).
+
 ### Fixed loop bounds in the PP2048 Panel16 GDN
 
 At PP2048 all 512 four-token windows are complete. Removing the
