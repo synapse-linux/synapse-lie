@@ -8613,6 +8613,81 @@ Plan `eb5ce4322b6cfb31145c3b1c0c05ee1312baab53612eaaaf844909b56a1b2e29`,
 strong `a8322cc24c3c9c780ca87aea56ec13afe95b486f2f7ce5094cab908083624eb7`,
 release `5787fab356ada14fcfec9cdb6fbbcbc8c6bff632978227b36c4c70032682c7d2`.
 
+### Expert-ordered F16 handoff from Q4_K gate/up to MXFP4 down
+
+The synthetic PP2048 fixture loads one byte-identical copy of the
+production HIP image and calls the same mixed gate/up and both
+persistent-zero down kernels in all three arms. Only the gate/up
+destination map and the matching down input map change. Down still
+writes the original token/slot F32 destinations. All arms use 361
+mixed descriptors, the same weights, activations, widths and grid.
+
+The dense bucket map packs 20,480 live rows into their existing
+footprint. The padded map reuses logical bucket addresses, reserving
+22,992 rows in the layer-20 histogram. The fixture verifies the full
+13,107,200 F16 handoff words under both inverse maps, all 52,428,800
+F32 down words, untouched padding and every guard bit for bit.
+The maps are prepared outside event timing.
+
+| Synthetic PP2048, 24 samples per arm | Token/slot (ms) | Dense bucket (ms) | Padded bucket (ms) |
+| --- | ---: | ---: | ---: |
+| Gate/up | 4.827076 | 4.810937 | 4.821996 |
+| Gate/up and down | 8.252048 | 8.242669 | 8.263548 |
+
+The two paired order medians for the chain increase by +0.121% and
++0.250% for dense buckets and by +0.150% and +0.347% for padded
+buckets. The small raw-median improvement of the dense arm is absent
+from the paired comparison even before charging map construction.
+Retain the existing token/slot handoff. The frozen review and CPU
+replay pass, all 17 hashes verify and both external scans are empty.
+[Fixture review](../evidence/halo-qwen-q4-gate-compact-buckets-fixture-20261127-r1/local-review.json) ·
+[Paired order deltas](../evidence/halo-qwen-q4-gate-compact-buckets-fixture-20261127-r1/paired-order.json).
+Plan `898af48c47ba4eb9f508ab5111db14ce111152810286c5427e165facd986170b`,
+strong `6ec974200f1056f92f593581c43329d8a9586eb1549125638bc535631458a86f`,
+release `109a0fc8d4d80e6345d44b555a229982043f135d96cd7d896df4bc7afd601511`.
+
+### Paired Q4_K header-field extraction in mixed gate/up
+
+The candidate uses one byte permutation to assemble scale and
+minimum fields from the Q4_K header, then reconstructs the two
+six-bit factors together. The packed half FMA preserves the native
+scale/bias rounding and signed-zero behavior. The early variant
+uses the new extraction for the first two of four stages. The
+full variant also merges the high bits and low nibbles in stages
+two and three. Original nibble decoding, all K16 dependencies,
+SwiGLU, dispatch geometry and the persistent-zero down stay fixed.
+[AMD RDNA3 instruction set](https://www.amd.com/content/dam/amd/en/documents/radeon-tech-docs/instruction-set-architectures/rdna3-shader-instruction-set-architecture-feb-2023_0.pdf).
+
+The host check covers 32,768 field/selector cases. A separate
+GPU oracle checks 32,505,856 packed coefficient pairs, covering
+all finite binary16 patterns at every six-bit factor, four stages
+and both lane halves. The full synthetic layer reproduces all
+13,107,200 F16 gate/up and 52,428,800 F32 down words and guards
+bit for bit. The control loads the exact production HIP image.
+The three bodies use 178, 178 and 177 VGPR, with 16,896 LDS bytes,
+192 static WMMA sites and zero spills. The full candidate has
+1,917 static vector sites versus 1,952 in the control.
+
+| Synthetic PP2048, 24 samples per arm | Native (ms) | First two stages (ms) | All stages (ms) |
+| --- | ---: | ---: | ---: |
+| Gate/up | 4.838176 | 4.842797 | 4.832896 |
+| Gate/up and down | 8.396806 | 8.405825 | 8.390966 |
+
+The full candidate improves the raw chain median by 0.070%,
+wins 11 of 24 pairs, and moves the two paired order medians by
+−0.218% and +0.384%. The paired data do not establish a reproducible
+advantage. Keep the native model dispatch. Frozen review and
+local replay agree, 17 hashes verify and both release scans pass.
+An initial local freeze carried the wrong expected coefficient
+count. The corrected reviewer derives it from the finite-pattern,
+factor and stage extents. The initial plan was withdrawn before
+stage and is retained with its hash.
+[Fixture review](../evidence/halo-qwen-q4-gate-paired-header-fixture-20261127-r1/local-review.json) ·
+[ISA counts](../evidence/qwen-q4-gate-paired-header-build-r1/isa-counts.json).
+Plan `8db222b6b4d9eec8bc2b80128275e17d8a6ed7a2e967771006142031e9f20a44`,
+strong `17b37cb815efb52a5ee3202f58c5ef8394ac7653ac4ba7e0a6da72cf247cdcfd`,
+release `ce6239350f9f883c24f2a84f41600bdf51a1fb7adcb9bbaded26c6ec0de9e81e`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
