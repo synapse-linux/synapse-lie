@@ -9231,6 +9231,62 @@ Plan `3d1123e123afef9baceafbae9b2adf7b6920130b355ea43a143222b059d1a37e`,
 strong `88dcf25f16bfbf3a5b95f9e9eeae5b6b0383d37d6d58faf0786cfbb7937ad3d5`,
 release `0ca4b53f671feadc6c05cfb419fddbd1fdee6189d4b1243e6b5e3bb374afc813`.
 
+### Restrict the terminal Q4 router and shared expert to the final tile
+
+The compact final route publishes all K/V and pooled state before the
+last layer's FFN. Its direct routed mapper and residual retirement
+consume only row 2,047. The original path computes the router and
+shared expert across 2,048 rows anyway. A private executor relink
+passes the final 128-row tile of the existing F16 and Q8 activations
+to the same projections and runs top-k on row 2,047 alone. The row
+offset is aligned to the original tile boundaries. The 56 other
+provider archive members match byte for byte. Bench and server
+both link and report the same masked build identity.
+
+Both arms use original Antirez Q4, C1 PP2048/TG128 AR, capacity 4096,
+chunk 2048 and prefix reuse off. Only the candidate enables the final
+tile. Two excluded warmups precede four balanced timing pairs. Both
+full first-logit and restored-continuation hashes match. All eight
+timed output streams match the 128 reference token IDs. The two TG1
+traces verify exactly four smaller launch grids, with the same
+kernel symbols, workgroup shapes and decode dispatches.
+
+| Original Q4 | Full FFN rows | Final FFN tile |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1657.025 | 1674.688 |
+| AR decode (tok/s) | 26.02944 | 25.99729 |
+| Four changed kernels in separate TG1 traces (ms) | 1.338648 | 0.210275 |
+
+Prefill improves in three pairs. The aggregate change is +1.066%.
+The two order groups measure +0.284% and +1.849%. One control sample
+measures 1622.303 tok/s. The aggregate with that entire pair omitted
+is +0.304%; the primary aggregate retains the pair. Decode changes
+by -0.124%, with all four pairs favoring the control. Full prefill
+GPU kernel time differs by 31.086 ms in the two traces. The four
+changed kernels account for 1.128 ms of that gap. The run supports
+the reduced terminal work and exactness; selection requires a repeat
+of the small whole-model effect. The candidate is still 18.208 ms
+per chunk from the 1700 tok/s target.
+
+The adjacent terminal HC producer, down and mix still run all rows.
+They occupy 2.75 ms in the preceding trace. A CPU replay with the
+current stage and launch planners verifies all 1,310,720 F16 Panel32
+suffix offsets, the 40 mixer tiles and 10,240 Q8 tile-row bindings for
+the same 128-row slice. This checks the rebasing geometry only.
+A terminal HC candidate needs to carry the suffix extent to its
+direct consumers and avoid publishing a full-row scratch identity.
+
+All workload and review commands exit zero. Local replay matches,
+101 artifact hashes verify and both external retirement and KFD scans
+pass. Four focused host CTests pass with ASan and UBSan and sandbox
+leak detection disabled.
+[Original-model review](../evidence/halo-qwen-q4-final-wide-ffn-rows-core2k-20261127-r1/local-review.json) ·
+[Local build](../evidence/qwen-q4-final-wide-ffn-rows-build-r1/result.json) ·
+[CPU suffix layout replay](../evidence/qwen-q4-final-wide-ffn-rows-build-r1/terminal-hc-layout.json).
+Plan `9316f73875d0b74fb4f8cd042dc7f301eeaa8e1b5d4ca4c1c66445aab831bd10`,
+strong `898595abc432646b2383d21568b126a6aa726089549d6ad3c1d5cfcee7002731`,
+release `a3bcca46d4caeaf7601288b752f8692d8ae19a5c2aaa5f9b1a01b9b69c2da3f3`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
