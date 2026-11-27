@@ -6773,6 +6773,56 @@ Plan `fdc78e8323b10e8462439b634b6d81112222559d366be37d7992280ee46b1a1c`,
 strong `78a937b814c928129cb050cca8ab5218d4fa93a8d3bdb688dd991e33c20747ee`,
 release `0ca5126cb63d62d2162a72e03cc0c7fb37c4cff18b6ecee1112bb5f68ee37812`.
 
+### Exact grouped-exponent encoding for the Q4 expert scratch
+
+A gather-only build sampled the original Q4 PP2048 F32 expert scratch
+immediately before five HC retirements at ordinals 0, 11, 23, 35 and 45.
+The sample takes one rotating group of 32 contiguous features from every
+one of the 20,480 rows at each retirement. The 3,276,800 sampled words
+round-trip bit for bit. Of 102,400 groups, 102,247 (99.85%) have an
+exponent span of 15 or less. Encoding the base exponent and retaining
+the sign and all 23 mantissa bits lowers the sample's logical size by
+10.92% with a two-byte group header, including raw fallback. The
+four-byte header used in the GPU prototype would lower it by 9.36%.
+Aligned adaptive groups of 8 and 16 increase the sample size by
+6.25% and 3.125%, respectively. The original-model run used one AR
+output to collect values and supplies no performance measurement.
+
+The gfx1151 fixture retains both native MXFP4 down widths, their
+original WMMA arithmetic and the ten ordered F32 FMAs in the fold.
+The candidate packs in the down stores and unpacks at the fold reads.
+Its extra graph node resets the fallback counter. The two native down
+bodies match the selected production bodies byte for byte. Both
+packed widths retain their VGPR and LDS use without spills. The fold
+grows from 53 to 64 VGPR and from 736 to 5,540 code bytes.
+
+| Synthetic PP2048, 24 event samples per arm | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native down and ordered standalone fold | 4.241065 | | |
+| Exact grouped-exponent scratch | 4.424325 | +4.321% | 0/24 |
+| Native repeat | 4.243240 | +0.051% | 12/24 |
+
+The fixture checks all 52,428,800 intermediate words and 5,242,880
+final F32 words bit for bit. All 2,560 guard words and 40 bounded FP64
+checks pass. Of 1,638,400 groups, 4,045 used unique raw fallback slots.
+The logical representation fell from 209,715,200 to 190,119,120 bytes
+(-9.34%). This excludes unused reserved fallback space and does not
+measure DRAM traffic. The encoding and decoding cost exceeded the
+benefit on the full synthetic chain. Keep the native F32 handoff.
+The packed path was not added to the provider or timed on a model.
+
+Both frozen reviews and their replays pass. The sample and fixture
+verify 24 and 17 hashes, respectively. Both releases passed two
+external owned-process and KFD scans and preserved model metadata.
+[Original sample](../evidence/halo-qwen-q4-expert-exponent-sample-20261127-r1/local-review.json).
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-exponent-pack-fixture-20261127-r1/local-review.json).
+Sample plan `83376175ab66131c5d2471fa9a5611a35a183fabf893ba07e3f0c38df34818fe`,
+strong `52b02b08368775472937a6257858cbb6d6781070d9c8b8de6aeb33583f4f2bc0`,
+release `7e12c0ebda9b0e0be2d1b81ea8f53cf9995aed076496b3902c98fb0f222c3f70`.
+Fixture plan `8ba69d44e5015509ca883ae6035328679056ceb02f2f20e4b7f9f44dabaf11ae`,
+strong `706c9e1d2c18dfaa53073e0d1f2626da1d1c1949c83e080d0708cc4c055b05f2`,
+release `1b0f84b28585386b5be5d29d95f2645748ae2c45cb96ac2f385159a4b20bafd4`.
+
 ### HC-down direct weight fragments and wider feature tiles
 
 The selected PP2048 F16 HC down takes 84.796 ms in 96 launches.
