@@ -5854,6 +5854,57 @@ Plan `c2c91f966f835cb5c1959560299606abb3dceb5408ff4facc1b0d57311149f60`,
 strong `e3fe10f96d48cb5ec250c3995a8b40f376031c30e680aa8d7b110982ec78b06d`,
 release `477aceb0614feedafd98cb8816ce10ce5d291ef90d00e3271d628be1b01c03ea`.
 
+### Q4_K gate/up with complete 128-slot tiles
+
+The selected mixed gate/up takes 229.999 ms across the 48 prefill
+launches in the current original Q4 trace. In a separate retained
+PP2048 route capture, 5,884 of 7,047 wide descriptors have space for
+128 slots. Of these, 235 still contain padded rows. The experiment
+removes bounds and live-WMMA-tile checks for those descriptors while
+keeping negative input and output row IDs guarded. The CPU replay
+checks 15,616 full-tile address ranges for routed counts from zero
+through 2,048, including 240 ranges containing padded row IDs.
+
+The synthetic fixture uses the original layer-20 routing shape with
+116 complete wide descriptors, 31 partial wide and 214 narrow.
+It retains the Q4_K operand decoding, ordered K16 F32 accumulation,
+SwiGLU, the original MXFP4 down bodies and ordered F32 fold.
+Two initial compiles using the ordinary WMMA intrinsics allocate
+3,052 private bytes and report 794 VGPR spills. They were stopped
+before GPU execution. The timed bodies issue the same two WMMA
+operations together in inline assembly with an early-clobber
+accumulator. Both use 180 VGPR and 16,896 LDS bytes with zero private
+bytes and spills. The native mixed body uses 178 VGPR and the same LDS.
+
+| Synthetic comparison, 24 samples per arm | Native gate/up (ms) | Candidate gate/up (ms) | Native chain (ms) | Candidate chain (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Full descriptors in a separate launch | 4.82310 | 5.04911 (+4.686%) | 9.30723 | 9.47744 (+1.829%) |
+| Complete and partial descriptors in one launch | 4.82194 | 4.84968 (+0.575%) | 9.35733 | 9.39553 (+0.408%) |
+
+The separate launch wins one gate/up pair and two full-chain pairs.
+The single-launch body wins seven pairs in each interval. Both
+fixtures match all 13,107,200 F16 gate/up words, 52,428,800 F32 down
+words, 5,242,880 ordered output words, 2,304 guards and 40 bounded
+FP64 witnesses. Keep the native mixed body selected.
+
+Both fixture commands pass and both release checks find empty owned
+process and KFD scans. The single-launch fixture omits the
+`full_tiles` field printed by the separate launch, so its frozen
+review exits 1. The corrected CPU replay checks the remaining fields
+and timings from the same unmodified raw output. The 116 complete
+descriptors are established by the independently checked fixture
+route map and static selection predicate. Each inventory verifies
+all 17 hashes.
+[Separate-launch review](../evidence/halo-qwen-q4-pair-full-tile-fixture-20261127-r1/local-review.json).
+[Single-launch replay](../evidence/halo-qwen-q4-pair-full-tile-fixture-20261127-r2/replay.json).
+[Original route coverage](../evidence/qwen-q4-pair-full-tile-fixture-build-r4/coverage.json).
+Separate-launch plan `bc07603a40316793f63d8ca472969455fb505b265f670cfc1e8684d0a04f45e7`,
+strong `087c528c2b4691ad861560a8b86919f8d40ebf11a8fd6b80cc74fcd7e4cc2bae`,
+release `44410702a28fdda6babb368bee5ad748ac928353044f2ca88f6d1dd918b8fac5`.
+Single-launch plan `8a45bb52adf05b7deeadecc2c2df80e682e7bcb37e0137d150c16d749122b785`,
+strong `fc9c0409b34348c9d8f897c2bc0cc381e01c62eb1c9839134522df858bdebf7a`,
+release `ef6ee8672c535c078533758d455b7bb4fe37dbdf9b5fb1db1d447964a000e592`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison
