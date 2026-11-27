@@ -4103,6 +4103,44 @@ Plan `7b172980f4be3f3cebef156fff3268a1eee8b7aaf25be49c599ba1f7f41675b8`,
 strong `a447f9fa7ff7671c1eb13d6248b94a5f6b927d20e3e667e81e0772d373f43ae8`,
 release `0829af3064b2f39e6e3d8f13537756a4fa39e5a23832846ddcaae988ba2da1a2`.
 
+### Q4 route-count wait with a sleeping host thread
+
+Both arms use the qualified rolling-vector Grid4 and fixed-2048 GDN
+composition. All 35 HIP archive members and the Grid4 bridge match
+that profile. The host-only diagnostic checks readiness on the
+existing count event, sleeping for 100 microseconds between pending
+queries. The original synchronization call still retires the event
+before the CPU reads the route counts. Errors propagate and the probe
+falls back to the original wait after 4,096 pending queries. Six
+CPU contract cases pass with ASan and UBSan and leak detection off.
+
+| Original Q4, C1 PP2048/TG128, cache off | Existing wait | Sleeping wait |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1614.131 | 1624.840 |
+| AR decode (tok/s) | 25.99834 | 26.01763 |
+| CPU time in 48 waits in separate TG1 traces (ms) | 1269.711 | 22.596 |
+| Wall time in the same waits (ms) | 1274.442 | 1280.378 |
+
+All four unprofiled pairs improve in prefill. The two order effects
+are +0.358% and +0.970%, with +0.663% pooled. All ten 128-ID streams,
+route counts, and prefill and decode launch signatures match. CPU time
+inside the waits falls 98.22%. The HIP API trace confirms 8,314
+pending polls, 48 ready queries and 48 final synchronizations. No wait
+reaches the poll limit. These two traces give busy-clock medians of
+1805.5 and 1779.0 MHz, with median socket power of 68.939 and 68.836 W.
+They do not show higher GPU clocks with the sleeping wait. The largest
+GPU gaps are 2.984 and 4.513 ms, both dominated by time inside a
+`hipLaunchKernel` call. The earlier 1,355.850 ms gap does not recur.
+
+The wait variant shows a within-window improvement and a substantial
+CPU saving. Its absolute prefill remains below the separate combined
+SSM best of 1627.171 tok/s. The tested private selector is
+`LIE_DIAG_QWEN_ROUTING_SLEEP_WAIT=1`. Review and replay match, 93 hashes
+verify and both external scans pass.
+Plan `f3928379a6587e384e450ae58b56583747b915ad1bae20aaffc7594442f758bd`,
+strong `b17812ef7e82f3e22b61cc7cb89e506df9e9aae99fdece5893928415cf5bd441`,
+release `701216ec2984ad2d62126ced5e1aac2aea384ed516eab6dbf0adb9f5f1ebe5e6`.
+
 ### Q4 fixed-grid reader for routed gate/up descriptors
 
 A synthetic fixture reuses the exact 361 mixed-width descriptors from
@@ -4806,6 +4844,50 @@ scans pass.
 Plan `c88568a01c6d5c520b7775c5d98c199b48354f7e77de7691a9e44d1db435531b`,
 strong `5231f59f35be1dc3364a5d53bac61a8e6b9c78c6c8e9475622370e8030a33070`,
 release `b6f421cf0ea875fedefc6d2cf636f0d55168bffa049011683a6bc9baa71b2209`.
+
+#### Combined Grid4 and GDN selection on original Q4
+
+One private executable links the audited rolling-vector Grid4 bridge
+and the fixed-2048 GDN object. Only `recurrent.hip.o` changes in the
+previous vector-capable provider archive. The remaining 57 members and
+the linked Grid4 object match byte for byte. The bench and server pass
+masked build-info.
+
+The original Antirez Q4 comparison uses PP2048/TG128 C1 AR with no
+prefix reuse, the same 2,048 physical IDs and two excluded warmups.
+Four balanced blocks place every profile once in every position. The
+four separate TG1 traces and 16 measured requests use the same
+binary. The 34 Grid4 and 36 GDN launches change only with their own
+selectors. All other prefill and decode signatures, the exact route
+histograms and all 18 full 128-token output streams match.
+
+| Original Q4 profile | Prefill (tok/s) | AR decode (tok/s) | Change in prefill |
+| --- | ---: | ---: | ---: |
+| Packed input, dynamic GDN | 1604.908 | 25.99789 | |
+| Rolling-vector Grid4 only | 1615.818 | 26.00625 | +0.680% |
+| Fixed-2048 GDN only | 1608.913 | 26.00424 | +0.250% |
+| Both | 1627.171 | 26.00209 | +1.387% |
+
+The combined profile improves all four blocks by +2.963%, +1.195%,
++1.403% and +0.020%. The fastest individual case reaches 1648.461
+tok/s. The two isolated selectors each improve three blocks. The
+combined trace spends 102.507 ms in GDN versus 104.998 ms for the
+control, while the 34 Grid4 launches measure 164.637 vs 164.456 ms.
+The separate traces do not attribute the whole gain to the named
+kernels. The benchmark aggregate keeps all four measurements.
+
+The combined private profile is the new measured reference with
+`LIE_DIAG_QWEN_SSM_PACKED_INPUT=1`, `LIE_DIAG_QWEN_SSM_VECTOR_WINDOW=1`
+and `LIE_DIAG_QWEN_GDN_FIXED2048=1`, atop the previous composed
+routes. It takes 1258.626 ms per 2,048-token chunk. The 1700 target
+requires a further 53.920 ms per chunk. Bench SHA-256
+`15ff55768b8560739e2dc45ef04f4522020e946cc266a80d09bb6ef55ec3d340`.
+
+Review and local replay match, all 153 artifacts verify and both
+external owned-process and KFD scans are empty.
+Plan `759f0a797aebbfe8c6ab42664201f21d6f8588e86f9e22cfaba8957b4ad0fae0`,
+strong `b0e54af833343046ed093062cc7b9c257ba466d9808518318ff9f5da5276b675`,
+release `f59f0be4f7500a623e3312203d6cb7a94910571f8dace7f3866dd0c02636611c`.
 
 ### F16 panels from GDN to the shared SSM output projection
 
