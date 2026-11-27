@@ -4335,6 +4335,63 @@ R2 plan `85802e80dbe922a38e8a0655374ee436a0e496f2eb03986e1bd718325e368059`,
 strong `87c794ba741f9eb8ed32be5dcdb066f42b3b9c8c144471b24df9df373f279e1e`,
 release `50f20f8d92708c838a2cd050ccc432fc444e8c4e815b3268f1730cadf707e5e7`.
 
+### Exact F16 operands for repeatedly used Q4_K experts
+
+Layer 20 has seven experts with at least 768 live routed rows. They
+own 76 of the 147 BN128 descriptors. The fixture expands their
+original Q4_K weights with the same half scales, bias and half FMA as
+the linked gate/up control. The 76 descriptors read the prepared bits
+and retain the original sequence of K16 FP32 accumulations and SwiGLU.
+The other 285 descriptors use the linked native mixed kernel.
+Both MXFP4 down kernels and the ordered expert fold are unchanged.
+The two down controls match the retained device bodies.
+
+The extra F16 representation occupies 45,875,200 bytes for the fixture.
+Applying the same threshold to the 48 saved original-model histograms
+covers 3,868 of 7,047 wide descriptors. The largest layer would need
+78,643,200 bytes of scratch. Preparing the operands anew would write
+2.405 GB across 48 layers and read at least 0.676 GB of distinct
+encoded weight bytes. For the replaced descriptors, demand for
+logical weight bytes rises from 7.129 to 25.349 GB. These sizes and
+address requests do not measure physical DRAM traffic.
+
+R1 lays out the F16 operands by output row and superblock. Its reader
+loads both K16 halves directly. R2 packs the same bits into planes by
+stage, operand, K32 block and half fragment, with consecutive output
+rows contiguous. R2 compares direct loads with explicitly exchanging
+the other half across the wave. The row-major, plane-direct and
+plane-exchange gate/up bodies use 192, 195 and 162 VGPR, respectively,
+with 16,896 LDS bytes and zero scratch or spills.
+
+| Synthetic arm, 24 samples each | Gate/up including any timed pack (ms) | Full layer (ms) | Gate/up change |
+| --- | ---: | ---: | ---: |
+| R1 original Q4_K | 4.66766 | 9.27006 | |
+| R1 expanded rows, pack excluded | 4.91649 | 9.53772 | +5.331% |
+| R1 expanded rows, pack included | 5.18711 | 9.75601 | +11.129% |
+| R2 original Q4_K | 4.66236 | 9.33238 | |
+| R2 stage planes, direct loads, pack excluded | 4.73408 | 9.33332 | +1.538% |
+| R2 stage planes, lane exchange, pack excluded | 4.72788 | 9.35996 | +1.405% |
+
+The two plane readers win zero and two of 24 gate/up pairs against
+the original, respectively. Including packing increases the cost of
+the row layout. The more coalesced plane layouts still do not improve
+gate/up with already-prepared operands. Keep the original Q4_K
+dispatch. Neither fixture measures original-model throughput.
+
+All 13,107,200 F16, 52,428,800 F32 down and 5,242,880 folded output
+words match, and all 2,304 guards and 40 independent FP64 witnesses
+pass per fixture. The reviewer replays match and each scope verifies
+17 hashes. Both external scans pass per scope. The initial local
+generator needed a corrected source anchor before compilation.
+[R1 measurements](../evidence/halo-qwen-q4-pair-hot-f16-fixture-20261127-r1/local-review.json).
+[R2 measurements](../evidence/halo-qwen-q4-pair-hot-f16-fixture-20261127-r2/local-review.json).
+R1 plan `7416ffef31ec03a250f8d5ee5a1827ec8eaff5cf0c060161ba9083654a9fa078`,
+strong `38b4cf9855fedb96be6206395c8cd0b97e2062dc0c7e354d0914f54ff14eebb7`,
+release `2dfb20573e0bc3d7e4cc5268352f8f925b696f951b5a75f3889a992b54f59977`.
+R2 plan `8e4d518e80ffacf93d6b121f0212cc12bd54bc75d537e8dc0e3757a0a81fd4f8`,
+strong `1d9a7b2ab96d62712a431ef55a828458a5359a3efe6c9960703dfc00293f503b`,
+release `0e81886912a1cc4da8b8924f79ac23769277b8313911408287eac9ef92a0aec6`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
