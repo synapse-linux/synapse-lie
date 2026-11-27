@@ -6685,6 +6685,94 @@ Plan `15c32cb17e5cdb3dea4efd8b18751ffe876874a35dee640b6efcf480a513beae`,
 strong `1ed52ed34703afab4463a47f0d03f3510c95e60f9983c1ed84df132d47860fbe`,
 release `bbaf7f4d3b068b3dbf57cd7bdb3e1b17e66a7a99b0ba6e06d958d43640c4bde3`.
 
+### Cache hints on the F32 MXFP4 expert handoff
+
+The projection and reduction still exchange the same 200 MiB
+F32 surface. The first fixture changes the non-temporal hint
+on either the two MXFP4 producer stores or the vector loads
+of the standalone ordered fold. Both widths use the original
+weight and activation formats. All three captured graphs have
+three nodes and two ordered dependencies. The native down
+instructions match the selected archive. The build emits the
+GFX11 `slc dlc` flags on the changed 16-byte accesses. This is a
+verified code property. Physical traffic and cache-hit counts
+were not measured.
+[LLVM AMDGPU cache lowering](https://llvm.org/doxygen/SIMemoryLegalizer_8cpp_source.html).
+
+| Synthetic PP2048 down and standalone fold, 24 samples per arm | Median (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: |
+| Standard policy | 4.112280 | | |
+| Non-temporal expert stores | 4.093500 | -0.457% | 16/24 |
+| Non-temporal expert reads | 4.017340 | -2.309% | 24/24 |
+
+The fixture matches 52,428,800 expert F32 words, 5,242,880
+reduced words and 1,536 guards. All 40 independent FP64 witnesses
+pass. The original production path uses a fused HC consumer.
+The second fixture moves the same hint to its three expert
+load sites and keeps the producer unchanged. The matched native
+and duplicate control bodies use 92 VGPR and 52 SGPR. The hint
+uses 92 and 48. All use 512 LDS bytes, two static barriers and
+no scratch or spills. Residual, F32 RMS, F16 output, reconstructed
+norm, next injection and guards match bit for bit at 96, 129,
+2048 and 2049 rows, both with aliased and separate injection.
+
+| Synthetic fused Q4 HC at PP2048, 24 samples per arm | Median (ms) | Change | Faster groups |
+| --- | ---: | ---: | ---: |
+| Native dimension owner | 2.204660 | | |
+| Native repeat | 2.195160 | -0.431% | 15/24 |
+| Non-temporal expert reads | 2.137265 | -3.057% | 23/24 |
+
+The hint on reads reduces median elapsed time by 0.067395 ms in
+the fused operator. Both fixture reviews replay. Each verifies
+17 hashes and two empty external process and KFD scans.
+[Down and fold fixture](../evidence/halo-qwen-q4-mxfp4-scratch-cache-fixture-20261127-r1/local-review.json).
+[Fused HC fixture](../evidence/halo-qwen-q4-hc-scratch-stream-fixture-20261127-r1/local-review.json).
+Down/fold plan `96aaa414115e3f6bd522237e40f0200e54fd269caed0f1c27d95147fbdeff165`,
+strong `247ff77308d9aacd902576ef888ce85f6f799def6133c93809b8ef8339376ac5`,
+release `88c4f8a17a22de5a283b3014e92ec0414273012a3b5170a8232af9c6b56d552d`.
+HC plan `516f2ad578f2526b09f918e5dd1fd14e5647966d48b0b107467937cc56116ff5`,
+strong `fbbf902617d4562f27a7d5ce26d99f9c3e8695446f92bde391e3f2e889d31998`,
+release `52433b17472db5d4c7e2ebba8dbb006dd8ad68c9c2e65a969b3176d7de2044bb`.
+
+The same-binary original Antirez Q4 comparison uses the current
+packed SSM and fixed GDN normalization-weight build in both arms.
+Only the HIP HC archive member changes from that parent. The
+candidate's device body matches the qualified fixture. All 30
+retained device functions in the member match. Both clients pass
+masked build-info and three focused ASan/UBSan HC tests pass with
+leak detection disabled.
+
+Two excluded warmups precede eight unprofiled C1 PP2048/TG128
+AR requests on the same physical IDs with prefix reuse off.
+All ten 128-token streams match the saved reference. Separate
+TG1 traces replace exactly 46 HC retirements and preserve the
+remaining 1,337 prefill signatures and all decode signatures.
+
+| Original Q4, C1 AR | Standard policy | Non-temporal expert reads |
+| --- | ---: | ---: |
+| PP2048 (tok/s) | 1616.638 | 1608.434 |
+| TG128 (tok/s) | 25.98766 | 25.97953 |
+| HC retirement in separate traces (ms) | 100.339 | 96.742 |
+| Complete summed prefill kernel time in traces (ms) | 1298.159 | 1333.558 |
+
+The targeted trace stage saves 3.597 ms. Other kernel time is
+38.996 ms longer in the candidate trace, including +9.171 ms in
+HC down, +5.739 ms in packed Grid4, and +5.618 ms in gate/up.
+These two traces verify the observed variation and dispatch
+identity. They cannot separate a cross-kernel cache effect from
+run-to-run variation. Native prefill declines 0.507%, with one
+favorable pair out of four. Keep the standard cache policy.
+The previous best replicated 1627.171 tok/s remains the Q4
+reference for the 1700 tok/s target.
+
+Independent review and CPU replay match, all 89 artifact hashes
+verify and both external retirement and KFD scans are empty.
+[Model review](../evidence/halo-qwen-q4-hc-scratch-stream-core2k-20261127-r1/local-review.json).
+[Reconciled trace attribution](../evidence/halo-qwen-q4-hc-scratch-stream-core2k-20261127-r1/trace-delta.json).
+Plan `fdc78e8323b10e8462439b634b6d81112222559d366be37d7992280ee46b1a1c`,
+strong `78a937b814c928129cb050cca8ab5218d4fa93a8d3bdb688dd991e33c20747ee`,
+release `0ca5126cb63d62d2162a72e03cc0c7fb37c4cff18b6ecee1112bb5f68ee37812`.
+
 ### HC-down direct weight fragments and wider feature tiles
 
 The selected PP2048 F16 HC down takes 84.796 ms in 96 launches.
