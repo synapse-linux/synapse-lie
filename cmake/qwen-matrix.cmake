@@ -97,7 +97,8 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-mixed-gate-edits.json
   adapters/gufo-state/qwen-packed-ssm-edits.json
-  adapters/gufo-state/qwen-gdn-panel16-edits.json)
+  adapters/gufo-state/qwen-gdn-panel16-edits.json
+  adapters/gufo-state/qwen-q4-route-wait-edits.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json

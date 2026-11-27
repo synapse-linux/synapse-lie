@@ -5762,6 +5762,98 @@ Plan `3449e23ff0300cf7065b04006d132de3beb2adbdb799236e5dcadba0a5bcffd6`,
 strong `1b0996e30f242ff0e7827e0b303fd764f25d536b3ed1ef558d3b80fc65a30518`,
 release `eb7bfc45d8d1822b50e9665ddd2218cefd5f34062d6ef2d0c4814465ddd171df`.
 
+### Current and private Q4 prefill attribution
+
+Two independently collected TG1 traces cover all 1,383 prefill
+launches in each configuration. The current trace was retrieved
+against its strong-closure inventory. The older private trace and
+review match their recorded hashes. Both use the same PP2048
+physical prompt.
+
+| GPU interval (ms) | Current provider | Private composition |
+| --- | ---: | ---: |
+| Prefill span | 1309.870 | 1351.310 |
+| Idle between kernels | 10.302 | 13.934 |
+| Routing and routed projections | 409.922 | 419.020 |
+| HC mixing and residual work excluding HC down | 244.173 | 246.970 |
+| SSM input and convolution | 171.987 | 180.260 |
+
+The independent unprofiled C1 PP2048/TG128 aggregates are
+1619.198 and 1627.171 tok/s, respectively. The profiling and
+throughput results have opposite orderings. The current trace
+contains 10.302 ms of idle time. The independent current native
+measurement needs 60.118 ms less per chunk to reach 1700 tok/s.
+Stage timings rank the work by measured cost.
+[Full stage attribution](../evidence/qwen-q4-current-reference-trace-20261127-r1/result.json).
+
+The explicit byte-permute MXFP4 reader reproduced all 1,350 and
+2,309 instruction mnemonics in order from the earlier aligned-pair
+reader at BN64 and BN128. The disassembly has different operands
+at 155 and 274 positions, respectively, and identical VGPR, LDS,
+private bytes and global-load instruction counts. The host verifier
+checks all 20,480 pairs across 2,048 rows including the final packet
+boundary. The historical device study measured +0.421% and +1.063%
+kernel latency with the aligned-pair reader. The explicit lowering
+stops after compilation and ISA comparison.
+[ISA comparison](../evidence/qwen-q4-mxfp4-byte-permute-load-build-r2/compare-prior.json).
+[Earlier numerical and timing result](../evidence/halo-qwen-q4-mxfp4-paired-load-fixture-20261126-r1/local-review.json).
+
+### Bounded count-event wait on current Q4
+
+Both arms use the same provider (all 56 other archive members
+match the existing build). The experiment changes how the host
+waits for routed expert counts. The candidate polls the same HIP
+event with a 100-microsecond sleep between pending queries. Up to
+4,096 pending queries are permitted before synchronizing directly.
+The same final HIP synchronization precedes the host read. The
+existing error path handles query errors and failed synchronizations.
+
+| Original Q4, C1 PP2048/TG128 | Direct wait | Bounded sleeping wait |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1613.986 | 1626.759 |
+| AR decode aggregate (tok/s) | 25.97084 | 25.97912 |
+| Thread CPU in 48 waits, diagnostic traces (ms) | 1281.140 | 9.381 |
+| Elapsed time in the same waits (ms) | 1283.871 | 1273.756 |
+| Idle between GPU kernels (ms) | 10.232 | 10.681 |
+
+Prefill improves by 0.791%, with three favorable pairs out of four.
+All ten 128-token streams match the saved reference. Both traces
+reach 48 count waits and match all 1,383 prefill and all decode
+launch signatures. The candidate records 8,391 pending polls, with
+no use of the poll limit in the trace. GPU idle intervals increase
+by 0.449 ms, while the host CPU time in the traced waits falls by
+99.268%. The benchmark throughput does not attribute the gain to
+a reduction in GPU idle time.
+
+The reconstructed provider selects this bounded wait for the existing
+first PP2048 Q4 expert-major dispatch. The internal
+`LIE_DIAG_QWEN_ROUTING_SLEEP_WAIT=0` control reproduces a direct wait.
+Review and replay match, all 89 hashes verify and both external
+scans pass for the balanced comparison.
+[Original-model comparison](../evidence/halo-qwen-q4-current-route-wait-core2k-20261127-r1/local-review.json).
+Plan `c42275c497b053447015b96fbc0fc0063272670b293ad1c1e2e2f3d5b3929b68`,
+strong `5877251da51f99685630138c525e697a701ee114780c29ed50d53a298d23d47c`,
+release `c6296ebf825c756501e8d815bfb4319f8f186a55309791039aaedb37e9951644`.
+
+The tracked adapter changes one generated source file and one
+host archive member. Both masked bench and server identities
+match the preceding provider. The four route, tail, host admission
+and launch-contract tests pass with ASan/UBSan and leak detection
+disabled. A separate host stub exercises immediate readiness,
+pending queries, query errors, interrupted sleep, non-interruption
+sleep errors and the 4,096-query limit under the same sanitizers.
+
+The default-selection trace records 8,312 HIP event queries and
+48 synchronizations with the diagnostic variables absent. One
+separate unprofiled request matches all 128 reference IDs at
+1620.927 tok/s prefill and 25.975 tok/s decode. This single
+request verifies selection and output identity. Review and replay
+match, 28 hashes verify and both external scans pass.
+[Default selection](../evidence/halo-qwen-q4-route-wait-default-core2k-20261127-r1/local-review.json).
+Plan `c2c91f966f835cb5c1959560299606abb3dceb5408ff4facc1b0d57311149f60`,
+strong `e3fe10f96d48cb5ec250c3995a8b40f376031c30e680aa8d7b110982ec78b06d`,
+release `477aceb0614feedafd98cb8816ce10ce5d291ef90d00e3271d628be1b01c03ea`.
+
 ### Reusing GDN Q/K statistics across value heads
 
 The original 48 value heads share 16 Q/K heads. A synthetic comparison

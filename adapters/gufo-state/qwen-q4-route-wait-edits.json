@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include <cmath>",
+      "new": "#include <cerrno>\n#include <cmath>\n#include <time.h>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "void AssignError(std::string* error_msg,",
+      "new": "hipError_t WaitExpertCounts(hipEvent_t event) {\n  constexpr timespec pause{0, 100000};\n  for (unsigned attempt = 0; attempt < 4096; ++attempt) {\n    const auto status = hipEventQuery(event);\n    if (status == hipSuccess)\n      break;\n    if (status != hipErrorNotReady)\n      return status;\n    if (nanosleep(&pause, nullptr) != 0 && errno != EINTR)\n      break;\n  }\n  return hipEventSynchronize(event);\n}\n\nvoid AssignError(std::string* error_msg,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!Check(hipEventSynchronize(counts_ready_), \"expert counts\", error_msg))\n    return false;",
+      "new": "  static const bool sleep_wait = lie_kernel_variant_enabled(\n      true, std::getenv(\"LIE_DIAG_QWEN_ROUTING_SLEEP_WAIT\"));\n  const auto counts_status = sleep_wait && expert_major_pair && n_tokens == 2048\n      ? WaitExpertCounts(counts_ready_) : hipEventSynchronize(counts_ready_);\n  if (!Check(counts_status, \"expert counts\", error_msg))\n    return false;"
+    }
+  ],
+  "purpose": "Bounded count-event wait for the qualified initial Q4 expert-major prefill",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e"
+}
