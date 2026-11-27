@@ -7600,6 +7600,54 @@ Plan `9f60c4c2f29400bba9cd1bfd1319ceda7bf5005069894b1b26077b8db24ea7a3`,
 strong `efb079d6702ba504fd98b76f48ae158d26b82f45f3c5f9c924575f9b16b73e7d`,
 release `cb98a36b7d814137e6fbe7e71bf9afed9dfdec1e62875a999f4c011bab5c0306`.
 
+#### F32 MXFP4 expert output layout and scratch reuse
+
+The integrated PP2048 trace through the second token embedding records
+1,281.441 ms of GPU kernels. MXFP4 down uses 171.567 ms in 96 dispatches
+and the dimension-owner retirement uses 100.540 ms in 46 dispatches.
+The 2,048-token, ten-slot, 2,560-feature output holds 200 MiB of F32.
+Nominal surface bytes divided by stage time do not measure DRAM bandwidth.
+
+Two isolated gfx1151 fixtures preserve the native WMMA and ordered F32
+fold. The first lays out each token by feature tile before the original
+expert slot and preserves the 200 MiB allocation. The second projects
+and folds one feature band at a time so later bands can overwrite the
+same 10 or 40 MiB scratch. Both include all producer and consumer nodes
+in event time. The consumer is the stand-alone ordered expert fold
+before the shared expert and hyper-connection.
+
+| Fixture | Layout or live surface | Graph nodes | Median (ms) | Delta | Faster pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Feature tiles | Native 200 MiB | 3 | 4.09664 | | |
+| Feature tiles | 128 features, 200 MiB | 3 | 4.22923 | +3.237% | 0/24 |
+| Feature tiles | 512 features, 200 MiB | 3 | 4.22284 | +3.080% | 0/24 |
+| Scratch reuse | Native 200 MiB | 3 | 4.10678 | | |
+| Scratch reuse | 128 features, 10 MiB | 60 | 6.06519 | +47.687% | 0/24 |
+| Scratch reuse | 512 features, 40 MiB | 15 | 4.54663 | +10.710% | 0/24 |
+
+In each fixture both candidates match 52,428,800 projection words and
+5,242,880 folded words bit for bit. All 1,536 guard words pass. All 40
+FP64 witnesses fall inside the declared error bound. The host binary32
+reference disagrees on 18 witnesses of the common control. The tiled
+and native projections have the same vector stores, WMMA count, VGPR
+counts, LDS, barriers and zero spills. None of the four variants enters
+the native dispatch. The best verified original Q4 PP2048 aggregate
+remains 1,647.949 tok/s.
+
+Both GPU-masked preflights, fixtures and reviewers exit zero. Local
+replays match both reviews and verify 17 artifacts per scope. Each
+post-release verifier sees two empty owned-process and KFD scans and
+unchanged model metadata.
+
+[Feature tile review](../evidence/halo-qwen-q4-mxfp4-output-tiles-fixture-20261127-r1/local-review.json) ·
+[Scratch band review](../evidence/halo-qwen-q4-mxfp4-output-bands-fixture-20261127-r1/local-review.json).
+Tile plan `336a9c964b172c8f2e1f2e15e7013dfa83ed6cf88b0319999e51d840b5fc826f`,
+strong `35fb4533fae17860639637d10a31bd24aab307a574cb2c8ed4bf7a86553f24a8`,
+release `1dc76d4dd7fc9ecc22a37cbe4dcbef76a8107121a068ca5e34ad6dc7af3fc44e`.
+Band plan `6a669ea239b2c8de86655b0545d3c9e26ae8f06d017d7334e10d1c6052db9a5c`,
+strong `fe8025431f5dca7420fd9705383076eb1b037ecc32caa1fc1a1869b84ce422ef`,
+release `5251d5bd71b2aeb47836f29c0c50630d682493051ddb539fdf78b1979fe41ca0`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
