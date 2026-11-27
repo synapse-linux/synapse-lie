@@ -22,8 +22,13 @@
       float normalized, weighted;
       asm volatile("v_mul_f32 %0, %1, %2" : "=v"(normalized)
                    : "v"(v[r]), "v"(scale));
+#ifdef LIE_GDN_PREFILL_PANEL16
+      const float weight = norm_lane[r];
+#else
+      const float weight = norm_w[i];
+#endif
       asm volatile("v_mul_f32 %0, %1, %2" : "=v"(weighted)
-                   : "v"(normalized), "v"(norm_w[i]));
+                   : "v"(normalized), "v"(weight));
       const float value = weighted * SigmoidF(zrow[i]);
 #else
       const float value = v[r] * scale * norm_w[i] * SigmoidF(zrow[i]);

@@ -6815,6 +6815,80 @@ Plan `ce50c12f40f507d32aba2d17cdc4aab0f2705747568b8012add1c43e113e4d15`,
 strong `2cac0c47022cad96adf7070d07e355489d26ce033f57e69a58673732a93ce20b`,
 release `9a9a0a4b7401eea8785056747d5230efca807695ca50e72eb47b452f8708722e`.
 
+### Reuse normalization weights in the fixed GDN Panel16 route
+
+In the PP2048 Panel16 recurrence, each lane owns the same four
+normalization weights at every epilogue window. The candidate loads
+these immutable F32 words before the window loop and retains the
+existing two explicit F32 multiply round points. The recurrence,
+gates, state layout, F16 panel and Q8 output projection stay the same.
+The compiled fixed kernel uses 208 VGPR instead of 206. Static
+`global_load_b32` sites fall from 18 to 10. LDS stays at 22,688 bytes
+with four static barriers, zero private bytes and zero spills.
+
+The synthetic fixture covers 17, 127, 2,048 and 2,049 tokens. The
+non-2048 shapes keep the original route. At 2,048, all 786,432 F32
+state words, 12,582,912 F16 panel words and 5,242,880 F32 output words
+match the baseline bit for bit. Padding and guards pass. The fixture
+also checks 96 independently computed FP64 witnesses across shapes.
+
+| Synthetic PP2048, 24 samples per arm | Native (ms) | Native repeat (ms) | Register reuse (ms) |
+| --- | ---: | ---: | ---: |
+| GDN recurrence and epilogue | 2.553920 | 2.560780 | 2.461100 |
+| Panel16 recurrence plus output projection | 4.445010 | 4.448410 | 4.370130 |
+
+Register reuse reduces the median GDN time by 3.634% and the
+complete chain by 1.685%. Both improve in all 24 adjacent pairs.
+The masked preflight, fixture and independent review pass. Replay
+matches, 17 hashes verify and the two external retirement scans
+are empty. [Fixture review](../evidence/halo-qwen-gdn-panel16-norm-register-fixture-20261127-r1/local-review.json).
+Plan `bafc95603f770fc0a49675d30df7106b5e695f7d255d4c0021806609e55b367e`,
+strong `ded93ec95f7e85893f1bbce0d7abffed37222823bfa31e5dca91c99c7a97baf9`,
+release `4f757955ebe62be1e5c234fe4f6ffd90f07c4cf56132a66f19c728d98df81f2d`.
+
+On the original Antirez Q4, the same binary runs two excluded
+warmups and eight unprofiled C1 PP2048/TG128 AR requests on the
+same 2,048 physical input IDs with prefix reuse off. All 128 output
+IDs match the saved reference in every request. Separate TG1 traces
+replace just the 36 GDN kernels. The other prefill and decode
+kernel names and geometries match.
+
+| Original Q4 C1 AR | Native | Register reuse |
+| --- | ---: | ---: |
+| PP2048 (tok/s) | 1614.732 | 1623.083 |
+| TG128 (tok/s) | 25.9800 | 25.9764 |
+| GDN sum in separate TG1 traces (ms) | 98.834 | 95.742 |
+| Full GPU prefill span in separate TG1 traces (ms) | 1305.794 | 1306.053 |
+
+Native prefill improves 0.517% aggregate. The four paired changes
+are +2.114%, +3.278%, +0.389% and -3.522%. The fastest candidate
+sample (1666.492 tok/s) and the slowest (1570.046 tok/s) illustrate
+the spread. The directly attributed GDN reduction is 3.092 ms.
+The aggregate remains below the previous best replicated 1627.171
+tok/s and the 1700 tok/s target.
+
+The first reviewer expected the diagnostic SSM mixer's old name.
+The selected F16-only implementation now uses the historical
+`HcNormViewWithSsmPanel` name. The frozen reviewer and its replay
+both retain exit 1. A separate offline replay corrects only the
+name predicate, rechecks all comparisons from the 89 hash-verified
+artifacts and exits zero. External verification passes with empty
+owned-process and KFD scans and unchanged model metadata.
+[Offline review](../evidence/halo-qwen-q4-gdn-norm-register-core2k-20261127-r1/review-offline.json).
+Plan `d09bede61af246aa35fe64df2034b35986a258012e5b7228e9b18a145f62edd5`,
+strong `a65159d8af5bc5cb722c375baa435894c1d67945b0f9232231a682fc31a93eb3`,
+release `e8cd776b40428bf375bec324749752b8d1583996316ab64f6746673ac80f4bfe`.
+
+The shared HIP fixed PP2048 Panel16 kernel now uses register reuse
+under its existing launch contract. The normalized-weight hoist
+keeps the same outputs and adds no runtime switch. The direct build
+matches the candidate's measured device instructions and resources.
+The generic fused kernel also matches its prior instructions and
+resources. Bench and server pass masked build-info checks, and
+all three focused recurrence, GDN routing and SSM operand tests
+pass under ASan/UBSan with leak detection disabled. The original
+model comparison covers Q4. [Selected build audit](../evidence/qwen-gdn-panel16-norm-register-default-20261127-r1/audit.json).
+
 ### Half-width token tiles for the packed Grid4 consumer
 
 The current 34 packed Grid4 projections account for 156.596 ms in

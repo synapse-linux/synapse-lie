@@ -172,6 +172,13 @@ __launch_bounds__(kGdnPrefillWaves * 32) __global__
   };
 
   const int epilogue_group = wave / kW;
+#ifdef LIE_GDN_PREFILL_PANEL16
+  // Each epilogue reuses the same four weights per lane.
+  float norm_lane[d / 32];
+#pragma unroll
+  for (int row = 0; row < d / 32; ++row)
+    norm_lane[row] = norm_w[row * 32 + lane];
+#endif
   const auto epilogue = [&](int w, int zslot) {
     const int t = (w * kW) + load_token;
     if (t >= static_cast<int>(n_tokens)) {
