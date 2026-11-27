@@ -8112,6 +8112,72 @@ Plan `d979053a0b6ae08884eb92dc01ff9d29936e0864755a3d123b0f45f1af794dec`,
 strong `15e8d1db7fa4304d6106efdc35372cf65ea3f772e5e7eef87d9c1c8d3fe689e0`,
 release `e6c0da82cb9f5d4891e2319eafb97aa65ccb07b29b9e6abcd648fa1283f46c15`.
 
+#### Alternate K64 activation banks in Q4_K gate/up
+
+The same gfx1151 layer-20 fixture alternates two K64 activation banks
+and retains the padded address mapping within each bank. A workgroup
+barrier after each stage both publishes the next bank and retires the
+current reads. The last barrier precedes the aliased SwiGLU scratch.
+The host check verifies all producer and consumer addresses and 40
+stage transitions. The tested width executes 42 instead of 81 block
+barriers per tile. The WMMA and F32 accumulation order is unchanged.
+
+| Synthetic PP2048, 24 samples per arm | Gate/up (ms) | Full routed chain (ms) |
+| --- | ---: | ---: |
+| Native | 5.10479 | 9.13579 |
+| Alternate on BN64 | 5.12275 | 9.17916 (+0.475%) |
+| Alternate on both widths | 5.39826 | 9.44570 (+3.392%) |
+| Alternate on BN128 | 5.25395 | 9.36796 (+2.541%) |
+
+All three candidates use 179 VGPR and zero spills, versus 178 VGPR
+for native. The BN64-only candidate retains 16,896 LDS bytes. The
+two using both banks on BN128 need 33,024 bytes. All candidates match
+13,107,200 F16 gate/up, 52,428,800 F32 down and 5,242,880 folded F32
+values and 768 guards. The fastest alternate mode wins seven of 24
+full-chain pairs. Keep the native path. The fixture and review exit
+zero, the replay verifies 17 hashes, and both external scans pass.
+
+[Fixture review](../evidence/halo-qwen-q4-gate-alternating-k64-fixture-20261127-r1/local-review.json).
+Plan `8627e5376bb56a38a02dbdf996ebe41688cacc3bd5f819a120dce240537edd5c`,
+strong `35fab7ea745deec863f543e01242297fbf097ce3536b46d8aee1598f44e729bd`,
+release `9867d7723a1ecde1b5342fdfd1857dc796038faad838f861b4953bfd426ab5d0`.
+
+#### Preexpand Q4_K gate/up affine coefficients
+
+The layer-20 fixture keeps the original 128 nibble-code bytes per
+Q4_K block. A host packer replaces the 16-byte header with two
+16-byte packets, each holding the original rounded F16 scale and
+negative offset for one lane half at all four stages. Each lane
+loads one packet at the previous header-fetch point. The output
+retains the original nibble reconstruction, WMMA order and stores.
+The host audit checks header fields, packet offsets and code copies.
+The linked native gate and both down widths match the retained build.
+
+The expanded mixed kernel uses 171 VGPR versus 178, without spills,
+and retains 16,896 LDS bytes, 18 static barrier sites and the same
+static global-load counts. The packed representation adds 100 MiB
+per pair of layer tensors, or 4.688 GiB over 48 equivalent layers.
+Packing the two synthetic tensors on the host takes 0.758 s outside
+the GPU timing. These counts measure storage and instructions, not
+physical memory traffic.
+
+| Synthetic PP2048, 24 samples per arm | Native (ms) | Expanded (ms) | Change |
+| --- | ---: | ---: | ---: |
+| Mixed gate/up | 5.12951 | 5.15639 | +0.524% |
+| Gate/up, down and ordered fold | 9.33942 | 9.37712 | +0.404% |
+
+The expanded arm wins nine gate/up pairs and five full-chain pairs.
+Both timing orders regress in the paired medians. All 13,107,200 F16
+gate/up, 52,428,800 F32 down and 5,242,880 F32 folded words and 768
+guards match exactly. The native header stays selected. Frozen
+review and local replay agree on 17 artifacts and two external scans
+confirm release.
+
+[Fixture review](../evidence/halo-qwen-q4-gate-expanded-affine-fixture-20261127-r1/local-review.json).
+Plan `0056b97939c4f19f1e261369c0ee43778f01dbd0165dc9f217ce1ce98982cc86`,
+strong `f6e9f9a566c094bb06529638230a99f97e8f3dd45384f6deb07aa7a12d7341e2`,
+release `a7d465669cfbdd8c1a382f01aecd94406c629d520dab009817c5a4e5121fb049`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
