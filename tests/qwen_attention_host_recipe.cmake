@@ -31,7 +31,9 @@ if(compact_qkv LESS 0 OR publish LESS 0 OR compact_attention LESS 0 OR
   message(FATAL_ERROR "Compact Q4 attention must publish full history before its tail")
 endif()
 foreach(scope IN ITEMS
-    "false, std::getenv(\"LIE_DIAG_QWEN_Q4_COMPACT_FINAL\")"
+    "compact_final_default, std::getenv(\"LIE_DIAG_QWEN_Q4_COMPACT_FINAL\")"
+    "c.num_experts == 512 && c.num_experts_used == 10"
+    "l.ffn_down_exps.experts == 512;"
     "end_layer == c.num_layers && n_logits == 1"
     "n == 2048 && first_layer == 0 && start_pos == 0 && prefill_phase"
     "!l.linear && !sparse && !speculative && !correction_hidden"

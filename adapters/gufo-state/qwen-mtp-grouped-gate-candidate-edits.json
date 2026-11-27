@@ -5,7 +5,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n                   std::uint32_t n_tokens, std::string* error_msg,\n                   bool last_only) const {\n",
-      "new": "bool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n                          std::uint32_t n_tokens, std::string* error_msg) const {\n  // Shared grouped preparation keeps its existing expert-count publication.\n  [[maybe_unused]] constexpr bool direct_last_route = false;\n"
+      "new": "#define LIE_QWEN_GROUPED_MOE_PREPARE 1\nbool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n                          std::uint32_t n_tokens, std::string* error_msg) const {\n  // Shared grouped preparation keeps its existing expert-count publication.\n  [[maybe_unused]] constexpr bool direct_last_route = false;\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

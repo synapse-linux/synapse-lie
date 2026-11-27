@@ -4022,16 +4022,15 @@ deferred HC for full 2,048-token continuations through the 8K frontier.
 The qualification uses original weights and verifies exact restored
 logits and output IDs.
 [Continuation qualification](docs/PROGRESS.md#retain-fixed-ssm-gdn-and-hc-in-continued-q4-prefill).
-The same gfx1151 WMMA bench and server provider build supports
-`LIE_DIAG_QWEN_Q4_COMPACT_FINAL=1` for the initial 2,048-row Q4 final
-layer. This option preserves full K/V and indexer state. The complete
-final layer remains the default following the integrated comparison.
-[Compact final-layer qualification](docs/PROGRESS.md#compact-final-layer-in-the-shared-provider).
-The compact path accepts `LIE_DIAG_Q4_DIRECT_LAST_ROUTE=1` to build
-the final expert map on the GPU from the last token's ten routed IDs.
-The tested composition also enables `LIE_QWEN_Q4_DOWN_BM256=1`
-for the existing narrow MXFP4 down tiles.
-[Direct final-route qualification](docs/PROGRESS.md#tracked-q4-compact-prefill-composition).
+The gfx1151 WMMA bench and server provider selects the compact final
+layer automatically under the qualified wide Q4 profile for the initial
+2,048-row ordinary prefill. It preserves full K/V and indexer state and
+builds the final expert map on the GPU from the last token's ten routed
+IDs. Set `LIE_DIAG_QWEN_Q4_COMPACT_FINAL=0` to use the complete final layer
+or `LIE_DIAG_Q4_DIRECT_LAST_ROUTE=0` to use the earlier compact route map.
+The optional `LIE_QWEN_Q4_DOWN_BM256=1` controls the narrow MXFP4 down tile
+independently.
+[Automatic compact final-layer qualification](docs/PROGRESS.md#automatic-compact-final-route-in-the-wide-q4-profile).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

@@ -6873,6 +6873,40 @@ BM reuse plan `b531cf201433f2eadf4fe5dd50cc6aba148a0383036cca0a57d020a4a5889e3e`
 strong `7e7b05e6bcdccff1f57ec2c3a31f4dab988bf1d7ce7f2479266f8dd57c0e6c20`,
 release `d3556b3e181e3bf99b73a4eea1a7cbf774f4b366c5f6769ce3e3c4750afc96e6`.
 
+### Packed F16 activation panels for HC down
+
+The compact Q4 PP2048 trace spends 83.388 ms across 96 fixed HC
+down calls. The fixture changes only the layout of the F16 input
+to the same M320/K10240 projection. It groups K256 slices by 32
+or 128 tokens. The F16 weights, both ordered K16 accumulation chains,
+F32 SiLU, F16 narrowing and launch geometry stay the same.
+The two packed inputs each match all 20,971,520 original F16 words
+with intact guards. The native fixture matches the previously
+verified production body. The three projection kernels use 138 VGPR,
+50,688 LDS bytes and zero scratch or spills.
+
+| Synthetic PP2048, 24 samples per arm | Median (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Native row-major input | 0.704613 | | |
+| Prepacked 32-token panels | 0.679723 | -3.532% | 24/24 |
+| Prepacked 128-token panels | 0.665793 | -5.509% | 24/24 |
+| Pack and consume 32-token panels | 1.078130 | +53.010% | 0/24 |
+
+All 655,360 F32 and 655,360 F16 projection words and both
+output guards match exactly. Applying the isolated 128-token
+median difference to 96 calls would save about 3.73 ms if the
+same layout could be emitted by the producer at no extra cost.
+The fixture measures no producer-integrated path and no original
+model throughput. A separate packing launch is slower in both
+timing orders. The native row-major input remains selected.
+
+Masked preflight, fixture and review pass. The replay matches,
+17 artifact hashes verify and both external scans pass.
+[Fixture review](../evidence/halo-qwen-q4-hc-down-input-panel-fixture-20261127-r1/local-review.json).
+Plan `f79ca1566fb3a89310ffe83f395d5c3fdfb256939c3b4cdc56c3fd3a5bf03163`,
+strong `bda0b76a14c8dfc8a3bca2224dd53a188012eb6bc25bfc85fe18da3a124b0ee6`,
+release `b764e8d90a7d3e980fd7f177b2da8ea474a13a5f5d5485782c3f34cc8213df15`.
+
 ### Omit the unused F32 output of the packed SSM mixer
 
 The 34 packed SSM calls in the original PP2048 profile consume
@@ -7179,6 +7213,44 @@ KFD scans are empty.
 Plan `c83c5dc89952385cb586616c7ad8efb332cebce1a06a29fd075a99aebc2d5a72`,
 strong `81bde6c65471feb18574a72bd889defd74b04c43f1c93cc0b265c62c0f00c729`,
 release `87a766d3778e68e685ca96aa43a0cf8e7a74e311aaa289225b0d21c4c319b3d3`.
+
+### Half-width feature tiles for the packed Grid4 consumer
+
+The gfx1151 fixture keeps the native PP2048 K64 loop, packed F16
+activation panels, original Q8 weights and 128-token tiles. It splits
+each 256-feature tile into two 128-feature tiles. One arm uses eight
+waves (four feature by two token groups). The other uses four waves
+(four feature groups and one token group). Each reaches the original
+per-wave convolution epilogue and the same boundary kernel. The host
+check covers all 2,048 output tiles and each K64 panel coordinate for
+both cooperative loaders.
+
+| Synthetic PP2048, 24 samples per arm | Grid4 and boundary (ms) | Mixer through alpha/beta (ms) |
+| --- | ---: | ---: |
+| Native 256 features, eight waves | 4.93872 | 6.03967 |
+| 128 features, eight waves | 5.04585 | 6.13755 (+1.621%) |
+| 128 features, four waves | 5.27613 | 6.37516 (+5.555%) |
+
+The linked mixer, native Grid4, boundary and alpha/beta bodies match
+the selected provider. VGPR and LDS use are 211/49,152 for native,
+132/36,864 for the eight-wave candidate and 227/32,768 for four waves.
+All three bodies compile with zero spills. Both alternatives double
+the logical activation-panel requests and keep the global output
+extent. Neither measured chain gains from reduced LDS use. The
+eight-wave arm wins five of 24 full-chain pairs and the four-wave
+arm wins one. Each order median regresses.
+
+All packed input, written raw, convolved and alpha/beta words match
+bit for bit, including unwritten sentinels and output guards. The
+first local generator stopped on an incorrect fixture-label lookup
+before compilation. The corrected fixture and independent review pass.
+The replay matches the frozen review, all 17 hashes verify and both
+external scans pass. The native 256-feature tile remains selected.
+
+[Fixture review](../evidence/halo-qwen-ssm-packed-grid4-bm128-fixture-20261127-r1/local-review.json).
+Plan `794e2ed56392b982bf187d23abfbdbdc47f7594fef03c47d2c43f88a17e9917d`,
+strong `0978e32b19c7860737704f7a2bddcda79080873fb0198fc9a9fc47a23943263c`,
+release `16ca3cd36361f2c0bfedf9e4bdd30fb1a502be7e3572672688e1ea79f94d9eb5`.
 
 ### Workgroup ordering for the packed SSM projection
 
@@ -8083,6 +8155,57 @@ scans confirm that owned processes and KFD clients are absent.
 Plan `b031a46b94f841baa6860784eea01a211f841d79ce44af505dee55110362cd9f`,
 strong `b2196efc47600b46347b14e3316e89c81e3e76031f27122db541d90c0a03ba98`,
 release `976987bc6184e7a421ba2d782f2e14ca3b20358c5d6cc89b86146d61741f253c`.
+
+#### Automatic compact final route in the wide Q4 profile
+
+The selected gfx1151 branch enables compact final QKV, attention and
+direct expert routing under the existing wide profile. It checks the
+original Q4_K/Q4_K/MXFP4 shapes, 512 experts with ten selected, hidden
+width 2560, expert width 640, four HC streams and low rank 320.
+The initial PP2048, ordinary AR, single-logit and full state
+publication guards still apply. The grouped MTP build keeps its
+explicit selection and count-publication policy. A compact switch
+override restores the full final layer. Both measured arms keep
+standard BM128 MXFP4 down.
+
+One binary runs the original Antirez Q4 GGUF with the fixed 2,048
+physical IDs, C1, context 4096, chunk2048 and TG128 ordinary AR.
+Prefix reuse is disabled. Two excluded warmups precede 16 timed
+requests in two balanced ABBA/BAAB rounds.
+
+| Original Q4 | Explicit full layer | Automatic compact layer |
+| --- | ---: | ---: |
+| Aggregate PP (tok/s) | 1624.621 | 1649.959 |
+| Aggregate AR TG (tok/s) | 25.99390 | 25.98781 |
+| Final QKV in separate TG1 traces (ms) | 5.213 | 0.779 |
+| Final pool to logits boundary in separate TG1 traces (ms) | 22.477 | 5.651 |
+
+All eight matched pairs improve in prefill (+1.560% aggregate),
+with order aggregates of +1.817% and +1.301%. The fastest compact
+request reaches 1687.669 tok/s. AR differs by -0.023%. This result
+needs about 36.5 ms less per 2,048 tokens to reach 1700 tok/s.
+The best private aggregate remains 1650.783 tok/s.
+
+First-frontier logits, restored decode logits and all 128 output
+IDs match bit for bit. The TG1 traces see 251 final expert tiles
+for the full layer and ten for compact. Other pre-final, readout
+and decode dispatch geometry matches. The regenerated source
+manifest matches the saved bench and server build recipes. The
+frozen review and replay match across 149 artifacts. Both external
+retirement scans find no owned processes or KFD clients.
+
+Attention, expert and grouped source composition checks pass.
+The broader HC, GDN and routed host check builds eight missing test
+targets and refreshes stale source assertions for the prepared HC
+caller, packed SSM operand and branch order. The selector subprocess
+honors the sanitizer caller's leak setting. The repeated run passes
+all 31 tests under ASan/UBSan with leak detection disabled. The
+original host test failures are retained.
+
+[Original-model review](../evidence/halo-qwen-q4-compact-auto-core2k-20261127-r1/local-review.json).
+Plan `dc1778ae488e93f226858f6765c337ed408f232778dd8ac31a2a2b044915ed0a`,
+strong `a9b1b6a06bdcd1baf681a1e9588d2eea76ad24ac12313acb786f0f85b4a8ac7f`,
+release `a2cf7fee4c6968416f29f558fc991bd035a143698b82b4d00ead535f9f360fb5`.
 
 #### Test compact activation layouts for routed Q4_K gate/up
 
