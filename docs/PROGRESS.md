@@ -4162,6 +4162,93 @@ Plan `d9ea212080701b4ae1c56ca7bfa5a86528f4e701398cd3d04deeb7949a126e3a`,
 strong `c25be701689235eacff26249b68ea7915a1b8a46d0a4288ca0767b1bdc4a887b`,
 release `67984e21faac3fd5c108ae8338a20e6169877068a1ade1b55183cfc45fb3f5af`.
 
+### GPU-owned Q4 expert tile maps
+
+The existing plan downloads 512 expert counts and constructs three
+maps per layer before submitting gate/up and down. The new fixture
+builds the same expert-major, paired-128 and tail-64 maps in one
+wave32 HIP workgroup, from device-resident counts. The existing
+arithmetic and slot order remain the control. The maximum grids use
+668 mixed descriptors, 315 paired descriptors and 512 tail descriptors
+for up to 20,480 assignments across 512 experts. A workgroup passes its
+device count guard before using LDS or reading a descriptor.
+
+Five map tests cover the observed layer-20 histogram, no assignments,
+a fully concentrated expert, rounding boundaries across a wave, and
+a tail for every expert. Descriptor order, live counts and unused
+padding match the host maps. The complete chain matches 13,107,200
+F16 and 57,671,680 F32 output words, plus 2,304 guards and 40 FP64
+witnesses. The planning kernel uses 23 VGPR and 128 LDS bytes. The
+guarded gate/up and two down kernels have zero spills and no private
+segment. The two unguarded down controls match the retained ISA metrics.
+
+| Synthetic routed layer, 24 samples per arm | Gate/up, down and fold (ms) | Down (ms) |
+| --- | ---: | ---: |
+| Host map already resident, exact grids | 9.35239 | 3.46615 |
+| Device map, grids sized to the live descriptor counts | 9.35833 | 3.46710 |
+| Device map, maximum grids | 9.39519 | 3.47090 |
+
+The bounded arm adds 0.04280 ms per synthetic layer (+0.458%).
+The device arms include the planning kernel. The host control excludes
+the production host rendezvous, so this measures the cost to offset
+in a native run. The fixture used the recorded layer-20 histogram
+and synthetic weights and activations.
+
+Both reviews pass, 17 artifacts verify, and both external scans
+find no owned process or KFD client.
+Plan `09b04172b08f9d71b7dbfc46d33da2731e551c0e9c05044d31f2afadb9cb7d1c`,
+strong `e29ff8f98596c95eebb9ef3c098471558946643e2633da5eb7a012b3501c184d`,
+release `526e79fd77399a67fdefba4906ffb35fce08e95e474e0301e71ebb231cc98d0e`.
+
+The private bench and server now link the measured planner and consumers.
+All four compiled kernel bodies match the fixture byte for byte. The original route is
+the default. The candidate selector is
+`LIE_DIAG_QWEN_DEVICE_ROUTE_PLAN=1` on the composed Q4 profile.
+It reuses the existing route scratch and applies only to the admitted
+Q4_K gate/up and MXFP4 down PP2048 shape. The model executor skips the
+count download, event and host map upload for those layers.
+
+The first runner stopped after two successful original-model traces.
+Its pre-review check expected the control gate/up symbol in the
+candidate. A read-only replay verifies 29 hashes and confirms that
+48 device plans and 48 guarded gate/up launches reached the intended
+layers. Kernel traces show 96 fewer copy kernels and no routing waits.
+The unrelated prefill and decode launch signatures match. The external
+release check passed. The corrected replay counts the removed copy
+kernels explicitly.
+R1 plan `59ae06cddd2d7f40e97a5ff6d18ee4f820b292684a5b50101b05f26a67d693f3`,
+strong `2d647276611412507a1b7ccc65fd0d595a5d90eee56b91af44f3b7c7e937613f`,
+release `69ebd2ffb06744f4c0d9ad53ef1c3bf3f7bd2f346bda1702ad7e8c9d8aca35b3`.
+
+The corrected window uses the original Antirez Q4 on .157, the saved
+physical prompt, PP2048/TG128 C1 AR, and no prefix reuse. Two TG1 traces
+are separate from the two excluded warmups and eight timed requests.
+All ten 128-token streams match the saved reference.
+
+| Original-model result | Host route plan | Device route plan |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1616.968 | 1619.885 |
+| Decode AR aggregate (tok/s) | 26.02390 | 26.00101 |
+| Profiled route waits | 48 | 0 |
+| Profiled copy kernels | 98 | 2 |
+| Profiled prefill kernel span (ms) | 1334.149 | 1333.647 |
+
+The prefill aggregate improves 0.180%, with two of four favorable
+pairs. The two order aggregates are +0.686% and -0.322%. The 48
+control waits consume 1262.316 ms of thread CPU time in the profiled
+process. The device plans total 0.136 ms on the GPU. The separate
+traces preserve the unrelated prefill launches and all decode
+signatures. The throughput difference does not qualify the private
+selector as a faster default. The measured Q4 reference remains
+1627.171 tok/s and the target remains 1700 tok/s.
+
+The independent reviewer and its replay match, 93 artifact hashes
+verify, and the two external retirement and KFD scans pass.
+[Candidate measurements](../evidence/halo-qwen-q4-device-route-plan-core2k-20261127-r2/local-review.json).
+R2 plan `5607c3674b165ee93d1a80f6f53a3d9586ec5ab01f1c241b66cab0871a28b6e3`,
+strong `0d7761fd182e4cdc8114c37762565e76a1aeeb43e19b6536c1d57e060c08cefa`,
+release `ed33b220632c5a637bae3f55076315c37b46a7621a5dd1f628b54b766d88769f`.
+
 ### Shared SSM Grid4 Q8 weight-cache policy
 
 The earlier R878 cache-policy candidate now runs the complete
