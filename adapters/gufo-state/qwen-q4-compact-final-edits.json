@@ -6,7 +6,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "#include \"src/core/hip/snapshot_transfer.hpp\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n",
-      "new": "#include \"src/core/hip/snapshot_transfer.hpp\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n#include \"lie/hip_qwen_attention.h\"\n\n#define LIE_QWEN_COMPACT_FINAL_GFX1151 (LIE_QWEN_COMPACT_FINAL_NATIVE && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151 && LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED)\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\nextern \"C\" void lie_hip_qwen_w8a8_wave64(const void*,const void*,float*,\n    size_t,size_t,size_t,void*);\n#endif\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n"
+      "new": "#include \"src/core/hip/snapshot_transfer.hpp\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n#include \"lie/hip_qwen_attention.h\"\n#include \"lie/hip_qwen_routed.h\"\n\n#define LIE_QWEN_COMPACT_FINAL_GFX1151 (LIE_QWEN_COMPACT_FINAL_NATIVE && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_Q4_WIDE_DOWN_GFX1151 && LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED)\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\nextern \"C\" void lie_hip_qwen_w8a8_wave64(const void*,const void*,float*,\n    size_t,size_t,size_t,void*);\n#endif\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -25,13 +25,23 @@
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {\n",
-      "new": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n                   bool compact_q4_final) const {\n"
+      "old": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {\n  const Config& c = config();\n",
+      "new": "                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n                   bool compact_q4_final) const {\n  const Config& c = config();\n  const bool direct_last_route = [&] {\n#if LIE_QWEN_COMPACT_FINAL_GFX1151\n    static const bool enabled = lie_kernel_variant_enabled(\n        false, std::getenv(\"LIE_DIAG_Q4_DIRECT_LAST_ROUTE\"));\n    if (!enabled || !compact_q4_final || out || !iq2_scope ||\n        !iq2_scope->ordinary_prefill || iq2_scope->prefix_tokens != 0 ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\")) ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) ||\n        !lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\")))\n      return false;\n    const lie_qwen_moe_host_request request{\n        {static_cast<std::uint32_t>(l.ffn_gate_exps.type),\n         l.ffn_gate_exps.cols, l.ffn_gate_exps.rows, l.ffn_gate_exps.experts},\n        {static_cast<std::uint32_t>(l.ffn_up_exps.type),\n         l.ffn_up_exps.cols, l.ffn_up_exps.rows, l.ffn_up_exps.experts},\n        {static_cast<std::uint32_t>(l.ffn_down_exps.type),\n         l.ffn_down_exps.cols, l.ffn_down_exps.rows, l.ffn_down_exps.experts},\n        n_tokens, c.num_experts_used, c.hidden_size, c.expert_ff, c.hc_count, c.hc_low_rank,\n        prefill_phase, wide_mixer_, false};\n    return c.num_experts == 512 && lie_qwen_moe_mxfp4_mixed_prefill_eligible(&request);\n#else\n    return false;\n#endif\n  }();\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "                    iq2_scope);\n",
       "new": "                    iq2_scope, compact_q4_final);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (ExpertMatrixRows(n_tokens)) {\n    ExpertCounts(s_.ids, s_.expert_counts, n_tokens, c.num_experts, used,\n",
+      "new": "  if (!direct_last_route && ExpertMatrixRows(n_tokens)) {\n    ExpertCounts(s_.ids, s_.expert_counts, n_tokens, c.num_experts, used,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (last_only && l.ffn_gate_exps.type == GgmlType::kQ8_0 &&\n      l.ffn_up_exps.type == GgmlType::kQ8_0 &&\n      l.ffn_down_exps.type == GgmlType::kQ8_0) {\n",
+      "new": "#if LIE_QWEN_COMPACT_FINAL_GFX1151\n  if (direct_last_route) {\n    const auto selected = c.num_experts_used;\n    if (!lie_qwen_stage_match(&stage_cache_, LIE_QWEN_STAGE_F16, x, n_tokens, c.hidden_size)) {\n      NarrowActivations(x, s_.x_half, false, static_cast<std::size_t>(n_tokens) * c.hidden_size, stream_);\n      lie_qwen_stage_publish(&stage_cache_, LIE_QWEN_STAGE_F16, x, n_tokens, c.hidden_size);\n    }\n    const bool mapped = lie_hip_qwen_q4_build_last_route(s_.ids + static_cast<std::size_t>(n_tokens - 1) * selected,\n        s_.routed_tiles, s_.routed_bounds, s_.rows_token, s_.rows_slot, stream_);\n    const lie_qwen_routed_request gate{\n        LIE_QWEN_ROUTED_F16_PAIR, static_cast<std::uint32_t>(l.ffn_gate_exps.type),\n        128, selected, c.expert_ff, c.hidden_size, false};\n    const lie_qwen_routed_request down{\n        LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN, static_cast<std::uint32_t>(l.ffn_down_exps.type),\n        64, selected, c.hidden_size, c.expert_ff, false};\n    const lie_qwen_routed_bindings gate_binding{\n        l.ffn_gate_exps.data, l.ffn_up_exps.data, s_.x_half, nullptr, nullptr,\n        s_.routed_tiles, s_.routed_bounds, s_.rows_token, s_.rows_slot, nullptr,\n        reinterpret_cast<__half*>(s_.up_e)};\n    const lie_qwen_routed_bindings down_binding{\n        l.ffn_down_exps.data, nullptr, s_.up_e, nullptr, nullptr,\n        s_.routed_tiles, s_.routed_bounds, s_.rows_slot, s_.rows_slot, s_.down_e, nullptr};\n    if (!mapped || !lie_hip_qwen_routed_mixed_pair(&gate, &gate_binding, stream_) ||\n        !lie_hip_qwen_routed(&down, &down_binding, stream_)) {\n      AssignError(error_msg, \"Q4 direct last route submission failed\");\n      return false;\n    }\n    return true;\n  }\n#endif\n  if (last_only && l.ffn_gate_exps.type == GgmlType::kQ8_0 &&\n      l.ffn_up_exps.type == GgmlType::kQ8_0 &&\n      l.ffn_down_exps.type == GgmlType::kQ8_0) {\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

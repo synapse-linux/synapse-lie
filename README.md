@@ -4027,6 +4027,11 @@ The same gfx1151 WMMA bench and server provider build supports
 layer. This option preserves full K/V and indexer state. The complete
 final layer remains the default following the integrated comparison.
 [Compact final-layer qualification](docs/PROGRESS.md#compact-final-layer-in-the-shared-provider).
+The compact path accepts `LIE_DIAG_Q4_DIRECT_LAST_ROUTE=1` to build
+the final expert map on the GPU from the last token's ten routed IDs.
+The tested composition also enables `LIE_QWEN_Q4_DOWN_BM256=1`
+for the existing narrow MXFP4 down tiles.
+[Direct final-route qualification](docs/PROGRESS.md#tracked-q4-compact-prefill-composition).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including

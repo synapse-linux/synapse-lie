@@ -295,8 +295,53 @@ extern "C" bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *
 }
 
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
-// Reuse each original 64/128-row tile that contains a retained routed slot.
 namespace lie::qwen_hip::routed {
+__global__ void BuildLastQ4Route(
+    const std::int32_t* __restrict__ ids,
+    std::int32_t* __restrict__ tiles,
+    std::int32_t* __restrict__ bounds,
+    std::int32_t* __restrict__ rows_in,
+    std::int32_t* __restrict__ rows_out) {
+    constexpr unsigned used = 10, experts = 512, token = 2047, block_rows = 16;
+    // Each valid expert owns one padded 16-row bucket per selected slot.
+    // Duplicate IDs share the first tile and keep their original output slots.
+    constexpr int idle_tile = 3 << 16;  // 192 rows, beyond the full 160-row loan.
+    const unsigned lane = threadIdx.x;
+    __shared__ int selected[used];
+    if (lane < used)
+        selected[lane] = ids[lane];
+    if (lane < used * block_rows) {
+        rows_in[lane] = -1;
+        rows_out[lane] = -1;
+    }
+    __syncthreads();
+    for (unsigned e = lane; e <= experts; e += blockDim.x) {
+        unsigned before = 0;
+#pragma unroll
+        for (unsigned i = 0; i < used; ++i)
+            before += static_cast<unsigned>(selected[i]) < e;
+        bounds[e] = before * block_rows;
+    }
+    if (lane >= used)
+        return;
+    const unsigned expert = static_cast<unsigned>(selected[lane]);
+    if (expert >= experts) {
+        tiles[lane] = idle_tile;
+        return;
+    }
+    unsigned before = 0, prior_ties = 0;
+#pragma unroll
+    for (unsigned i = 0; i < used; ++i) {
+        before += static_cast<unsigned>(selected[i]) < expert;
+        prior_ties += i < lane && selected[i] == selected[lane];
+    }
+    const unsigned dst = before * block_rows + prior_ties;
+    rows_in[dst] = token;
+    rows_out[dst] = token * used + lane;
+    tiles[lane] = expert | (prior_ties ? idle_tile : 0);
+}
+
+// Reuse each original 64/128-row tile that contains a retained routed slot.
 __global__ void SelectLastQ4RouteTiles(
     const std::int32_t* __restrict__ descriptors,
     const std::int32_t* __restrict__ bounds,
@@ -315,6 +360,16 @@ __global__ void SelectLastQ4RouteTiles(
   if (slot >= first && slot < end)
     result[slot - first] = raw;
 }
+}
+
+extern "C" bool lie_hip_qwen_q4_build_last_route(const std::int32_t* last_ids,
+    std::int32_t* tiles, std::int32_t* bounds, std::int32_t* rows_in,
+    std::int32_t* rows_out, void* stream) {
+    if (!last_ids || !tiles || !bounds || !rows_in || !rows_out)
+        return false;
+    hipLaunchKernelGGL(lie::qwen_hip::routed::BuildLastQ4Route, dim3(1), dim3(256), 0,
+      static_cast<hipStream_t>(stream), last_ids, tiles, bounds, rows_in, rows_out);
+    return hipGetLastError() == hipSuccess;
 }
 
 extern "C" bool lie_hip_qwen_q4_select_last_route_tiles(

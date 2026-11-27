@@ -45,6 +45,13 @@ if(tail_guard LESS 0 OR tail_tiles LESS 0 OR tail_retire LESS 0 OR tail_launch L
    NOT tail_guard LESS tail_tiles OR NOT tail_tiles LESS tail_retire OR NOT tail_retire LESS tail_launch)
   message(FATAL_ERROR "Compact Q4 route selection or deferred residual retirement lost its guard")
 endif()
+string(FIND "${code}" "if (!direct_last_route && ExpertMatrixRows(n_tokens))" direct_skip_counts)
+string(FIND "${code}" "lie_hip_qwen_q4_build_last_route(" direct_map)
+string(FIND "${code}" "Q4 direct last route submission failed" direct_error)
+if(direct_skip_counts LESS 0 OR direct_map LESS 0 OR direct_error LESS 0 OR
+   NOT direct_skip_counts LESS direct_map OR NOT direct_map LESS direct_error)
+  message(FATAL_ERROR "Direct Q4 final route lost its count bypass or submission check")
+endif()
 string(FIND "${code}" "const bool same_shape = a.type == b.type" prior_gate)
 string(FIND "${code}" "const bool tiled =\n      (prefill_phase || n_rows > 4 * kVecBatch)" prior_tile)
 string(FIND "${code}" "const bool iq2_wmma = ExpertMatrixRows(n_tokens)" prior_moe)

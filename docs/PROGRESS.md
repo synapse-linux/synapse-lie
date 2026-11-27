@@ -7957,6 +7957,106 @@ Plan `1c30554a1731a142e476009cbe0c7f6d19210edff2955c753c334ba43450a822`,
 strong `d042c782aca995b63aa90cfcd6d5d3a856d7dcdde20c40fe12a8b654416b19c5`,
 release `6be3bdf3908ced7e36ba07c95705956235d52e706de91940ecae9bea2303d213`.
 
+#### Tracked Q4 compact prefill composition
+
+The shared provider now exposes the direct final expert map under
+`LIE_DIAG_Q4_DIRECT_LAST_ROUTE=1`. That switch acts only when the
+qualifying compact final layer is selected. The GPU maps the final
+token's ten router IDs to ten BN64 descriptors and borrows the
+existing scratch and stream. The ordinary prefill skips the count
+download and uses the existing C17 gate/up and down bindings.
+The grouped MTP diagnostic source still composes with the shared
+preparation path and retains its count publication. The compact
+qualification uses ordinary AR and preserves every K/V row and
+every complete indexer block. The existing final-layer shape,
+model and session gates still apply.
+
+Both the bench and server link the tracked source. The new mapper
+matches the earlier measured wave32 device body and resource metadata
+byte for byte. It uses 20 VGPRs, 40 LDS bytes and no private bytes or
+spills. The audit retains all 54 prior device functions, including
+the BN64 BM256 body, and resolves the ten IQ2 table relocations to
+identical table bytes before comparing instruction words. The
+provider archive replaces only the executor and routed HIP members.
+
+R1 compares the ordinary full layer against the composed compact
+QKV and attention, direct last route and BN64 BM256 switches on one
+binary. The original Antirez Q4 uses 2048 fixed physical IDs,
+C1, 4096 allocated context, PP2048/TG128 AR and prefix reuse off.
+Two warmups are excluded. Eight unprofiled requests follow ABBA
+and BAAB order. Both state witnesses match all first and restored
+logits. The measured and warmup requests match all 128 token IDs.
+
+| Original Q4 R1 | Full control | Compact composition |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1628.096 | 1645.192 |
+| Aggregate AR decode (tok/s) | 26.00599 | 25.99645 |
+| Final QKV in separate TG1 traces (ms) | 5.02048 | 0.74786 |
+| Final pool to logits boundary in separate TG1 traces (ms) | 21.58321 | 5.61903 |
+| All prefill GPU kernels in separate TG1 traces (ms) | 1311.23938 | 1270.75174 |
+
+The native prefill improves in all four pairs and both order
+aggregates (+1.360% and +0.741%). It saves 13.072 ms per chunk.
+The measured last-layer QKV and post-pool interval together fall
+by 20.237 ms in the separate TG1 traces. The narrow down calls
+before the last layer save 0.627 ms in the pair of captures.
+The remaining kernels vary by 19.624 ms despite matching
+normalized signatures. The 40.488 ms difference in the diagnostic
+kernel sum therefore should not be used as the native effect.
+The composition remains opt-in.
+
+R1 freezes the initial tracked build. A later source recipe check
+found that the grouped MTP configuration moves the count logic
+into its common prepare entry point. The integration now anchors
+the count bypass at the shared shape check and lets that MTP
+preparation continue publishing counts. The guarded ordinary-AR
+behavior remains the same. Source checks cover normal attention,
+expert host binding, format-only isolation and the grouped
+MTP/attention recipe. Two focused CTests pass with ASan and UBSan
+and leak detection disabled.
+
+R1 independent review and replay match, all 101 hashes verify,
+and both external process and KFD scans pass.
+[R1 model review](../evidence/halo-qwen-q4-direct-final-tracked-core2k-20261127-r1/local-review.json) ·
+[R1 timing ledger](../evidence/halo-qwen-q4-direct-final-tracked-core2k-20261127-r1/timing-ledger.json).
+R1 plan `31212648d119400080434e8e1456a2957e8c369ef77c2a47088a02fcd003273e`,
+strong `c017427b82c9273c9795a01e9f02a1eea9f8f82ea8c810ade97842e8c1ce1144`,
+release `61c740748d24a6bb16e2ef7bdd3a71cb3b590550958df7217ba2e7b81316bb01`.
+
+The rebuilt source uses the same frozen comparison. The R2
+review confirms the final QKV and direct route, 48 narrow down
+substitutions, matching other pre-final and decode geometry,
+and exact logits and 128 generated IDs.
+
+| Original Q4 R2 | Full control | Compact composition |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1622.165 | 1639.038 |
+| Aggregate AR decode (tok/s) | 26.00086 | 25.97323 |
+| Final QKV in separate TG1 traces (ms) | 5.10184 | 0.78874 |
+| Final pool to logits boundary in separate TG1 traces (ms) | 21.80127 | 5.69946 |
+| All prefill GPU kernels in separate TG1 traces (ms) | 1312.07873 | 1308.87895 |
+
+All four pairs improve again. Both order aggregates improve
+(+1.424% and +0.660%). The native average per chunk falls by
+12.997 ms. The target last-layer interval decreases by
+20.415 ms in the diagnostic capture. The pre-final narrow
+down sum differs by 0.058 ms, so this comparison does not
+isolate a performance contribution from BM256.
+
+Pooling the two windows gives 1625.125 to 1642.109 tok/s
+(+1.045%), with eight of eight faster prefill pairs and
+25.985 versus 26.003 AR tok/s. The verified source build is
+44.807 ms per chunk from 1700. The best original-model
+aggregate remains the private 1650.783 tok/s measurement.
+The R2 replay verifies 101 hashes and both external owned
+process and KFD scans pass.
+
+[R2 model review](../evidence/halo-qwen-q4-direct-final-tracked-core2k-20261127-r2/local-review.json) ·
+[R2 timing ledger](../evidence/halo-qwen-q4-direct-final-tracked-core2k-20261127-r2/timing-ledger.json).
+R2 plan `aae258e0d175d5bd9a92bd680247b09fe849e0cb86ca3fda294329ec37d238a7`,
+strong `74e7a3c7623bf63dccf6ac3377b3597e0dc7d6984c76d34fd2bd1ec303ff7834`,
+release `5dbd6dd0a6f8dc11df61b4496cea4fab6db7ccafbd47aac04cd2879a7c894ec9`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536

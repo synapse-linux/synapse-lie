@@ -12,6 +12,11 @@ bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_
                          void *stream);
 bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
+/* Build the final PP2048 Q4 route from ten device IDs. The caller lends
+ * 10 descriptors, 513 bounds, and 160 entries per row map on one stream. */
+bool lie_hip_qwen_q4_build_last_route(const int32_t *last_ids,
+    int32_t *tiles, int32_t *bounds, int32_t *rows_in, int32_t *rows_out,
+    void *stream);
 /* Select the original expert tiles containing the last PP2048 Q4 row. */
 bool lie_hip_qwen_q4_select_last_route_tiles(const int32_t *mixed,
     const int32_t *bounds, const int32_t *slots, uint32_t *selected,
