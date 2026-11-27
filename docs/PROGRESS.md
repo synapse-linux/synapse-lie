@@ -8688,6 +8688,41 @@ Plan `8db222b6b4d9eec8bc2b80128275e17d8a6ed7a2e967771006142031e9f20a44`,
 strong `17b37cb815efb52a5ee3202f58c5ef8394ac7653ac4ba7e0a6da72cf247cdcfd`,
 release `ce6239350f9f883c24f2a84f41600bdf51a1fb7adcb9bbaded26c6ec0de9e81e`.
 
+### Complete both MXFP4 K32 updates before advancing the token tile
+
+The selected original-Q4 trace spends 163.887 ms across 95 MXFP4
+down launches. The candidate changes independent work ordering within
+each K64 stage. It prepares both weight fragments, then applies their
+two updates in native K32 order for each live token tile before moving
+to the next. The F16 operands, E8M0 scaling, F32 accumulation, live
+and tail coverage, and output stores are identical. The host verifies
+the K32 update order for each possible live tile count at both widths.
+
+The two native fixture bodies match the reference provider. The new
+schedule reduces static conditional branches from 46 to 38 at BN64
+and from 96 to 80 at BN128. It raises VGPR use from 122 to 155 and
+from 170 to 203 respectively. Static WMMA, LDS load/store and barrier
+counts are unchanged. Both variants use 17,408 LDS bytes and no spills.
+
+| Synthetic MXFP4 down, 24 pairs per width | Native (ms) | Candidate (ms) | Change | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| BN64 | 0.996094 | 1.077390 | +8.161% | 0/24 |
+| BN128 | 1.468260 | 1.563065 | +6.457% | 1/24 |
+
+All 37,724,160 F32 output words and 1,536 guard words match bit for
+bit. All 5,264 FP64 witnesses pass. Both paired orders regress at
+both widths. Keep one decoded K32 fragment live at a time in the
+native dispatch. The fixture does not measure achieved occupancy or
+original-model throughput. The first local audit shadowed the native
+object path with a Python list and stopped after compilation. The
+corrected audit and frozen GPU review pass. Local replay matches,
+all 17 artifacts verify and both external process and KFD scans pass.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-token-outer-fixture-20261127-r1/local-review.json) ·
+[ISA counts](../evidence/qwen-q4-mxfp4-token-outer-build-r1/result.json).
+Plan `790c20c0828253479f3b7f98f46add312493b6361005aa70c7d2b58b9c599cb5`,
+strong `3081d400bf6d06bf49a1dfb5a970d2e68545ca5cfdbe04c9ec57a04fea14b5b5`,
+release `a426cc352f53394256d0b4e05f22289c4d6f4f877f978194469045bd5e972fb7`.
+
 ### Memory requests in the selected Qwen Q4 prefill
 
 The same stock binary as the Grid4 original-model control runs two
