@@ -7721,6 +7721,58 @@ Plan `348ff9978f6207b3a8698d29c96f117834278c5aa445984d9b57b42ed27459dc`,
 strong `294df2dcf5b17d2682a34cd62a687b3c5034c082be36394829eec1a9c9b7dfb6`,
 release `6659b204524f80c5140f54a2bace08c77e7dee404ab8a2342ee0d68e6bc65a99`.
 
+#### Fixed last-token Q4 expert map on the device
+
+The saved compact-final traces retain ten routed tiles. The atomically
+assigned positions of the last token varied within the expert buckets,
+which changed the final BN128/BN64 split. In those captures the interval
+from the final router's top-k to just before residual retirement takes
+1.552 to 1.968 ms. The earlier 47 layers are outside this experiment.
+
+The private candidate uses the existing last token's ten expert IDs
+directly. One device kernel writes the expert bounds, padded source
+and destination rows, and ten BN64 descriptors. The gate/up and down
+kernels use the original operands, K16 computations, and destination
+slot numbers. Shared-expert projections and the final residual stay on
+the existing path. This removes the count download, full compact
+scatter, final descriptor readback and tile upload. A separate host
+geometry replay covers 517 deterministic route maps with 5,167
+assignments, including padded, repeated and inactive slots.
+
+The mapper uses 20 VGPRs, 40 LDS bytes and one workgroup barrier,
+with zero private bytes and spills. In the private relink only the
+executor and routed HIP archive members differ. The two clients pass
+masked build-info, and two existing expert-route host checks pass
+under ASan and UBSan with leak detection disabled.
+
+| Original Q4 C1, PP2048/TG128 AR | Original compact selector | Direct map |
+| --- | ---: | ---: |
+| Prefill (tok/s) | 1635.981 | 1642.286 |
+| AR decode (tok/s) | 25.99272 | 25.98365 |
+| Final routed-stage launches in the separate trace | 18 | 5 |
+| Final stage interval after top-k through down (ms) | 1.41877 | 1.15909 |
+| Last layer down tiles BN128/BN64 | 5/5 | 0/10 |
+
+The two captures match the ordered signatures for the rest of
+prefill, the retained shared expert and gate/up geometry, and all
+1,473 ordinary decode launches. Both state witnesses reproduce the
+full first logits and the restored continuations bit for bit. The
+two warmups and eight timed runs reproduce the 128-token reference.
+All runs use the same binary, physical IDs and disabled prefix reuse.
+
+The traced final interval drops by 0.260 ms. The native prefill
+aggregate improves by 0.385%, with one of four faster pairs.
+Performance varies by more than the measured local saving, so the
+candidate remains private. The original-model best remains 1647.949
+tok/s. The reviewer and replay agree, all 101 artifacts verify, and
+both external scans find no owned processes or KFD clients.
+
+[Model review](../evidence/halo-qwen-q4-direct-last-route-core2k-20261127-r1/local-review.json) ·
+[Map verification](../evidence/qwen-q4-direct-last-route-model-build-r1/route-cpu-audit.json).
+Plan `403a54d0e075cb02a2d6638630ad3293cea7761dfd1121520b2bf6e78107ae7c`,
+strong `df6cecf3be0f0f944940ff526b8521100123ef01bf713d7ebb5189d01f6e04f4`,
+release `8ab0ea6a67939b49f4195f811c97ddca254f104bb6602c57674fa70f3cdcdcb5`.
+
 #### Test KV-head scheduling in dense attention
 
 A gfx1151 fixture used the 2,048-token launch geometry with 1,536
