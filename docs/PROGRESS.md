@@ -9919,6 +9919,85 @@ Plan `fbe4e597f014984669e50f8809c67b1451fd6995092a25cfa4c36aff525f551f`,
 strong `24e36225961a1970f2b92f5d2e40ecf5a0246f56e2051142529381cb37855299`,
 release `083c2090fe0b19db4b2ee604ecacf87a422cd42a079d3c457b332f0e38db7df4`.
 
+#### Verify the Plane16 upload and both native layouts
+
+The retained Plane16 pack fixture executes the exact kernel embedded
+in the new two-layout client. It checks all 445644800 source bytes
+after inverse address mapping, 8192 guard bytes, and refusals for
+aliased, short and misaligned bindings. The median of seven pack
+kernel samples is 4.15738 ms for one tensor. This synthetic kernel
+interval excludes resource allocation and the retained model's
+48 upload transitions. The fixture and independent review pass,
+the replay verifies all 17 hashes, and two external scans confirm
+retirement and the same model metadata.
+
+A private same-binary build preserves the automatic composed path
+for both layouts. The two BN64, two BN128 and two AR bodies match
+their qualified fixture images. The rebuilt HIP members retain
+all 124 existing functions, including the renamed byte-identical
+Plane128 packer. Twenty-six IQ2 functions match after resolving
+their relocated table references. The other 53 archive members
+remain byte-identical. Bench and server pass GPU-masked build-info.
+
+[Plane16 pack review](../evidence/halo-qwen-q4-mxfp4-plane16-upload-fixture-20261128-r1/local-review.json) ·
+[Both native layouts](../evidence/qwen-q4-mxfp4-two-planes-model-build-r1/result.json) ·
+[Retained device functions](../evidence/qwen-q4-mxfp4-two-planes-model-build-r1/retained-device-audit.json).
+Pack strong `65f9cddb57bbb9d433d1c51e67cf154ed8bcde48ceaecec78fe4e0be1dc209f2`,
+release `bae7a5bbc6522487a9eb00e32d121fd23d0b4426db7a42d058e6d4f691139918`.
+
+#### Plane16 against Plane128 on the original Antirez Q4 model
+
+One binary keeps the automatic composed prefill path and selects
+the plane height before uploading the same MXFP4 down tensors.
+Both layouts use a single resident copy and a 445648896-byte
+temporary tensor. The C1 corpus walk uses 2048 identical physical
+IDs, a 2048-token chunk, 4096 allocated tokens and TG128 AR with
+prefix reuse disabled. Two excluded warmups precede eight balanced
+pairs. All initial and restored logits and all 128-ID streams match.
+
+| Original Q4 C1 | Plane128 | Plane16 |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1694.907 | 1700.968 |
+| Prefill median (tok/s) | 1703.241 | 1701.894 |
+| Prefill, Plane128 first (tok/s) | 1705.626 | 1699.349 |
+| Prefill, Plane16 first (tok/s) | 1684.322 | 1702.590 |
+| AR decode aggregate (tok/s) | 26.11674 | 26.08133 |
+| Median pack of all 48 layers (s) | 0.501 | 0.494 |
+| Median model load to ready (s) | 19.842 | 21.277 |
+
+Plane16 reaches the 1700 target on this aggregate and in five of
+eight samples. It wins two pairs and the median paired change is
+-0.129%. Pair four measures 1633.174 versus 1703.469 tok/s. The
+primary aggregate includes it. The seven-pair sensitivity analysis
+gives 1704.109 versus 1700.611 tok/s (-0.205%). One order stratum
+is below 1700 and AR is 0.136% slower. Retain Plane128 as the
+comparison baseline. The private Plane16 result reaches the
+target once and repeatable qualification remains open.
+
+Separate TG1 dispatch traces verify 48 uploads, 48 BN64 down
+calls, 47 BN128 down calls and 48 packed AR down calls for each
+arm. The normalized ordered prefill and AR dispatches match.
+Plane16 adds 0.816 ms at BN64 and saves 1.411 ms at BN128.
+The other kernels account for 11.646 ms of the total trace
+difference. The one-step AR down subset takes 2.195 versus
+2.235 ms. These traced intervals are separate from native
+throughput. In the preceding raw-versus-Plane128 trace,
+Plane128 improved all 48 BN64 intervals despite an increase
+in untargeted GPU time.
+
+All original-model commands and the independent review exit
+zero. Local replay matches and all 151 hashes verify. Two
+external scans find empty owned groups and KFD with the
+unchanged original model metadata.
+
+[Reviewed benchmark](../evidence/halo-qwen-q4-mxfp4-plane16-core2k-20261128-r1/local-review.json) ·
+[All samples and paired order](../evidence/halo-qwen-q4-mxfp4-plane16-core2k-20261128-r1/paired-analysis.json) ·
+[Paired sensitivity](../evidence/halo-qwen-q4-mxfp4-plane16-core2k-20261128-r1/order-sensitivity.json) ·
+[Per-layer trace](../evidence/halo-qwen-q4-mxfp4-plane16-core2k-20261128-r1/trace-layer-times.json).
+Plan `71f49f59160f626e03ad048a9aeed7c664434a49d5b264659e81029805ce5ef8`,
+strong `c7b18c1cf6e6f5d77567bda686740a66df0dee864e09bbcba4134c4cd02030e8`,
+release `7847402942d5dba8308e3e1b1602db30c2cdb70a67578e88d9403f979b43d2b2`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
