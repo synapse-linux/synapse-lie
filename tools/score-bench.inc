@@ -11,7 +11,7 @@ static int score_main(int argc,char **argv) {
                  "  --output NEW-JSONL [--pp 2048] [--tg 256]\n"
                  "  [--prefill-chunk 2048] [--ctx-alloc 262144] [--frontier-details]\n"
                  "FILE contains the prefix followed by the fixed continuation.\n"
-                 "Scores raw next-token logits; forces each expected token including EOS.\n"
+                 "Scores raw next-token logits and forces tokens admitted by the executor.\n"
                  "Frontier details include the native float logit hash and top-two scores.\n"
                  "Conditional perplexity covers only the continuation, not the prefix.\n"
                  "Quality diagnostic only; no throughput claim or acceptance threshold.");

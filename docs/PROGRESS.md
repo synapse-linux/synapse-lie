@@ -10419,6 +10419,26 @@ sampling margin. The diagnostic does not measure throughput.
 [Device images](../evidence/qwen-q4-plane128-frontier-score-owned-r1/device-image-parity.json) ·
 [Sanitized score test](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/score-frontier-ctest-r3.log).
 
+The first score run records 29 rows and exits 1 when the original
+executor refuses stop token 248046 as a forced continuation token.
+The bounded correction ends before that token and keeps the original
+prompt and the first 29 continuation IDs. Four scoring commands
+complete in raw, Plane128, Plane128, raw order using the same executable.
+All 29 full-logit hashes match across all four commands. At output
+position 22, each reports ID 11 at 15.5879517 and runner-up ID 198 at
+13.1702290. The fixed-history witness uses direct executor scoring.
+It leaves the intermittent discrepancy in free reactive-core
+generation unresolved. Plane128 stays opt-in.
+
+Local replay matches the corrected review and all 37 hashes.
+The first attempt has a separate failure record with 14 verified
+hashes. Both attempts pass the external release checks.
+[First score attempt](../evidence/halo-qwen-q4-plane128-same-history-core2k-20261128-r1/local-failure.json) ·
+[Same-history review](../evidence/halo-qwen-q4-plane128-same-history-core2k-20261128-r2/local-review.json).
+Plan `70170802a9ac02f02f574106f0232623d07bb743e2aefdd8a273f1843bea26c8`,
+strong `d48bdf508b47f231d5e4a160c6e1623dc02f011020546d24f41c762115f56fc3`,
+release `61c636768b49813882ed5a3d3e9ff01bb446da4bd35c210fb270048ab9955444`.
+
 ##### Stream only routed F32 reads in the shared Q4 HC retirement
 
 The ordinary first PP2048 path has 46 dimension-owner HC retirements
@@ -10442,6 +10462,36 @@ isolated throughput gain to this change.
 [ISA comparison](../evidence/qwen-q4-hc-stream-expert-owned-r1/isa.json) ·
 [Linked clients](../evidence/qwen-q4-hc-stream-expert-owned-r1/result.json) ·
 [Host tests](../evidence/qwen-q4-hc-stream-expert-owned-r1/host-ctest.log).
+
+The original model comparison holds the raw MXFP4 layout in both
+arms, with physical PP2048, chunk 2048, context 4096, C1 TG128 AR
+and prefix reuse off. Two excluded warmups precede eight balanced
+pairs. Full initial and restored logits and all 128 output IDs match.
+The separate TG1 traces identify 46 requested substitutions in PP.
+All other ordered dispatch signatures and launch shapes match.
+
+| Original Q4 | Native HC | Streamed expert reads |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1659.781 | 1645.473 |
+| Prefill, native first (tok/s) | 1653.300 | 1624.479 |
+| Prefill, streamed first (tok/s) | 1666.314 | 1667.017 |
+| AR decode aggregate (tok/s) | 25.98846 | 25.99519 |
+| 46 HC retirements in separate TG1 traces (ms) | 100.543 | 96.859 |
+
+The isolated HC interval drops by 3.684 ms. Full prefill drops by
+0.862% in throughput, with three favorable pairs and a paired
+median of -0.263%. Keep the native dispatch. All samples remain
+in the aggregate, including three streamed cases near 1612 tok/s.
+Whole-command counters report no direct reclaim or swap-out.
+The native aggregate needs another 29.192 ms per PP2048 chunk
+to reach 1700 tok/s. All workload and review exits are zero.
+Local replay matches 151 hashes and two external scans confirm
+retired groups, empty KFD and unchanged original model metadata.
+[Paired timings and dispatch](../evidence/halo-qwen-q4-hc-stream-expert-owned-core2k-20261128-r1/paired-analysis.json) ·
+[Independent replay](../evidence/halo-qwen-q4-hc-stream-expert-owned-core2k-20261128-r1/local-review.json).
+Plan `17ba789c676e6bc443376e8e96aa6028ff2d0c08c8e6c5bf5a4f838813821843`,
+strong `bdeb89326d158a78549a10b0e9239363f6b4aa314d799a7489188ab764509268`,
+release `db3ad6f60d09b10fa976ccf81eda3f1867da02b31892e5aee33bebf5244e67bb`.
 
 ### Routed Q4 gate and down with empty activation stripes
 
