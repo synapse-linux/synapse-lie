@@ -54,6 +54,7 @@ if(LIE_COMPILE_HIP)
   endif()
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${LIE_ROOT}/kernels/hip/qwen_flash/attention_wmma.hpp"
+    "${LIE_ROOT}/tools/qualification/attention_qualified_source.py"
     "${LIE_ROOT}/tools/qualification/attention-uniform-keys-compose.py")
   add_library(attention_uniform_keys OBJECT ../attention-uniform-keys.hip)
   target_include_directories(attention_uniform_keys PRIVATE "${LIE_ROOT}/include"

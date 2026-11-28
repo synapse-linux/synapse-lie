@@ -31,6 +31,9 @@ typedef lie_diag_attention_query_group_plan lie_qwen_attention_view_plan;
  * memory. Refusal leaves the output plan untouched. No allocation or wait. */
 bool lie_qwen_attention_view_plan_make(const lie_qwen_attention_view*,
     uint32_t queries_per_CTA,lie_qwen_attention_view_plan*);
+/* Dense first-chunk V transposition borrows a disjoint 2 MiB span. */
+bool lie_qwen_attention_packed_v_plan(const lie_qwen_attention_view*, void *scratch,
+    size_t scratch_bytes, lie_qwen_attention_plan*);
 #ifdef __cplusplus
 }
 #endif

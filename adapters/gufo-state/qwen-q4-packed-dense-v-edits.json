@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select the packed dense V reader on the exact first Q4 PP2048 surface.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  lie_attention_refusal refusal = LIE_ATTENTION_REFUSAL_NONE;\n#if LIE_ATTENTION_DISPATCH_STATS\n  auto* observer = prefill_phase ? lie_attention_dispatch_ : nullptr;\n#else\n  lie_attention_dispatch_counter* observer = nullptr;\n#endif\n",
+      "new": "  lie_attention_refusal refusal = LIE_ATTENTION_REFUSAL_NONE;\n#if LIE_ATTENTION_DISPATCH_STATS\n  auto* observer = prefill_phase ? lie_attention_dispatch_ : nullptr;\n#else\n  lie_attention_dispatch_counter* observer = nullptr;\n#endif\n#if defined(LIE_QWEN_ATTENTION_PACKED_V_ENABLED)\n  static const bool packed_v_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_DENSE_PACKED_V\"));\n  if (packed_v_enabled && ordinary_indexer_prefill && prefill_phase &&\n      attention_route.prefer_wmma && !last_only && !mask && start_pos == 0 &&\n      n_tokens == 2048 && max_context == 4096 && options_.max_batch >= n_tokens &&\n      c.num_heads == 24 && c.num_kv_heads == 2 && c.head_dim == 256 &&\n      c.compress_ratio == 4 && lie_gufo::activation_observer == nullptr &&\n      l.ffn_gate_exps.type == GgmlType::kQ4_K && l.ffn_up_exps.type == GgmlType::kQ4_K &&\n      l.ffn_down_exps.type == GgmlType::kMXFP4) {\n    const std::size_t query_bytes =\n        static_cast<std::size_t>(n_tokens) * c.AttentionQDim() * sizeof(float);\n    const std::size_t kv_bytes =\n        static_cast<std::size_t>(n_tokens) * kv_row * sizeof(__half);\n    const lie_qwen_attention_view view{s_.q, s_.attn_gate, s.k_cache, s.v_cache,\n        nullptr, s_.ctx, query_bytes, query_bytes, kv_bytes, kv_bytes, 0,\n        query_bytes, n_tokens, start_pos, 0, false};\n    // StoreKv has completed its last ordered read of this F32 scratch.\n    // The persistent F16 V cache remains in its native layout.\n    if (!lie_hip_qwen_attention_packed_v(&view, s_.v, 2 * kv_bytes, stream_)) {\n      AssignError(error_msg, \"Q4 packed dense V submission failed\");\n      return false;\n    }\n    if (observer) (void)lie_attention_dispatch_record(observer,\n        LIE_ATTENTION_MATRIX_DENSE, n_tokens, 0, LIE_ATTENTION_REFUSAL_NONE);\n    return !project_output || Dense(l.attn_out, s_.ctx, out, n_tokens, error_msg);\n  }\n#endif\n"
+    }
+  ]
+}

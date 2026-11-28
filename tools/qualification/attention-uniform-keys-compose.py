@@ -3,10 +3,9 @@
 import hashlib,json
 from pathlib import Path
 import sys
+from attention_qualified_source import SOURCE_SHA256, qualified_sparse_source
 
 Q=Path(__file__).resolve().parent
-SOURCE_SHA256='c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384'
-DENSE_SOURCE_SHA256='26987aca99b6046b344a374c2aec91add0daa0b860f4b16116386115e838e216'
 STEM='WmmaTaggedUniformKeysKernel'
 HELPER='''  // All lanes reach both gather calls with the same cursor and shared list.
   // Broadcast integer metadata inside each full wave; retain every ID/flag.
@@ -28,32 +27,6 @@ EDITS=(
   '    cursor = gather_tile(cursor, pre);\n    wave_uniform_tile(pre);'),
 )
 
-
-def qualified_sparse_source(source):
-    # Restore the R780 sparse signature and exact body from the source that
-    # also instantiates ordered dense PP2048. Keep both source digests pinned.
-    if hashlib.sha256(source).hexdigest()==DENSE_SOURCE_SHA256:
-        signature = b'kMaskCapacity = kWmmaMaxMaskWords,\n         bool kOrderedDenseK16 = false>'
-        assert source.count(signature)==1
-        source=source.replace(signature,b'kMaskCapacity = kWmmaMaxMaskWords>',1)
-        for dense in (
-            b'  static_assert(!kOrderedDenseK16 || (!kPackHeads && !kLateV &&\n'
-            b'                kQueryRows == 16 && kKeys == 16));\n',
-            b'    if constexpr (kOrderedDenseK16) {\n'
-            b'      // The admission plan selects a complete first PP2048 chunk.\n'
-            b'      // Each 16-query group ends at a complete, consecutive K16 tile.\n'
-            b'      tile.block[0] = b;\n'
-            b'      tile.count = b < n_blocks ? kBlocksPerTile : 0;\n'
-            b'      return b + tile.count;\n'
-            b'    }\n',
-            b'    if constexpr (kOrderedDenseK16) {\n'
-            b'      return tile.block[0] * ratio + r;\n'
-            b'    }\n',
-        ):
-            assert source.count(dense)==1
-            source=source.replace(dense,b'',1)
-    assert hashlib.sha256(source).hexdigest()==SOURCE_SHA256,'Selected attention changed'
-    return source
 
 
 def compose(source):

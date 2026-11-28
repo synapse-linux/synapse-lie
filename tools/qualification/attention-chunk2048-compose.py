@@ -1,16 +1,13 @@
 # SPDX-License-Identifier: MIT
 """Reversible parameter specialization of the exact selected attention body."""
-import hashlib
 import json
 from pathlib import Path
 import sys
-
-PARENT_SHA256 = 'c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384'
+from attention_qualified_source import SOURCE_SHA256 as PARENT_SHA256, qualified_sparse_source
 
 
 def compose(source):
-    assert hashlib.sha256(source).hexdigest() == PARENT_SHA256, 'Selected attention source changed'
-    text = source.decode()
+    text = qualified_sparse_source(source).decode()
     edits = [
         ('WmmaCausalAttentionKernel(', 'WmmaTaggedChunk2048Kernel('),
         ('float* __restrict__ out, std::uint32_t start_pos, std::uint32_t n_tokens,\n'

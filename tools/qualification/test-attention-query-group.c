@@ -51,8 +51,49 @@ static void ownership(unsigned rows,bool last,unsigned width) {
             CHECK(seen[((size_t)row*24+head)*256+dim]==(row>=p.first_output_row));
     free(seen);
 }
+
+static void packed_v_view(void) {
+    lie_qwen_attention_view dense = view(2048, 0, false);
+    dense.mask = NULL;
+    dense.mask_bytes = dense.mask_words = 0;
+    void *scratch = (void *)UINT64_C(0x8000000000);
+    const size_t bytes = 2048u * 512u * sizeof(uint16_t);
+    lie_qwen_attention_plan plan;
+    CHECK(lie_qwen_attention_packed_v_plan(&dense, scratch, bytes, &plan));
+    CHECK(plan.ordered_dense_k16 && !plan.sparse && plan.first_query_group == 0);
+    CHECK(plan.launch.x == 128 && plan.launch.y == 12 &&
+          plan.launch.z == 1 && plan.launch.threads == 256);
+    dense.gate = NULL;
+    dense.gate_bytes = 0;
+    CHECK(lie_qwen_attention_packed_v_plan(&dense, scratch, bytes, &plan));
+    CHECK(!lie_qwen_attention_packed_v_plan(&dense, (void *)dense.v, bytes, &plan));
+    CHECK(!lie_qwen_attention_packed_v_plan(&dense, dense.out, bytes, &plan));
+    CHECK(!lie_qwen_attention_packed_v_plan(&dense, scratch, bytes - 1, &plan));
+    CHECK(!lie_qwen_attention_packed_v_plan(&dense, (void *)(UINTPTR_MAX - 15), bytes, &plan));
+    memset(&plan, 0xa5, sizeof(plan));
+    lie_qwen_attention_plan saved;
+    memcpy(&saved, &plan, sizeof(saved));
+    lie_qwen_attention_view bad = dense;
+    bad.rows = 2047;
+    CHECK(!lie_qwen_attention_packed_v_plan(&bad, scratch, bytes, &plan));
+    bad = dense;
+    bad.start_pos = 2048;
+    CHECK(!lie_qwen_attention_packed_v_plan(&bad, scratch, bytes, &plan));
+    bad = dense;
+    bad.last_only = true;
+    CHECK(!lie_qwen_attention_packed_v_plan(&bad, scratch, bytes, &plan));
+    bad = dense;
+    bad.mask_words = 1;
+    CHECK(!lie_qwen_attention_packed_v_plan(&bad, scratch, bytes, &plan));
+    bad = dense;
+    --bad.v_bytes;
+    CHECK(!lie_qwen_attention_packed_v_plan(&bad, scratch, bytes, &plan));
+    CHECK(!memcmp(&plan, &saved, sizeof(plan)));
+}
+
 int main(void) {
     _Static_assert(sizeof(uintptr_t)==8,"Qualification targets a64-bit host");
+    packed_v_view();
     const unsigned rows[]={1,2,3,4,5,7,15,16,17,511,1025,2047,2048};
     const unsigned starts[]={0,3,6144,30720,65535,65536,129024,260096};
     for(unsigned a=0;a<sizeof(rows)/sizeof(rows[0]);++a)

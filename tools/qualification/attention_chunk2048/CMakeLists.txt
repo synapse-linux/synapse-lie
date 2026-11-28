@@ -49,6 +49,7 @@ if(LIE_COMPILE_HIP)
   endif()
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${LIE_ROOT}/kernels/hip/qwen_flash/attention_wmma.hpp"
+    "${LIE_ROOT}/tools/qualification/attention_qualified_source.py"
     "${LIE_ROOT}/tools/qualification/attention-chunk2048-compose.py")
   add_library(attention_chunk2048 OBJECT ../attention-chunk2048.hip)
   target_include_directories(attention_chunk2048 PRIVATE "${LIE_ROOT}/include"

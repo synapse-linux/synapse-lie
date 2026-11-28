@@ -47,3 +47,32 @@ bool lie_qwen_attention_view_plan_make(const lie_qwen_attention_view *v,
     }
     *out=p;return true;
 }
+
+bool lie_qwen_attention_packed_v_plan(const lie_qwen_attention_view *v,
+        void *scratch, size_t scratch_bytes, lie_qwen_attention_plan *out) {
+    const size_t query = 2048u * 24u * 256u * sizeof(float);
+    const size_t kv = 2048u * 2u * 256u * sizeof(uint16_t);
+    if (!extent((uintptr_t)v, sizeof(*v), _Alignof(lie_qwen_attention_view)) ||
+        !extent((uintptr_t)out, sizeof(*out), _Alignof(lie_qwen_attention_plan)) ||
+        v->rows != 2048 || v->start_pos || v->mask || v->mask_bytes ||
+        v->mask_words || v->last_only || scratch_bytes < kv ||
+        v->q_bytes < query || v->k_bytes < kv || v->v_bytes < kv ||
+        v->out_bytes < query || (v->gate ? v->gate_bytes < query : v->gate_bytes))
+        return false;
+
+    const uintptr_t ptr[] = {(uintptr_t)v, (uintptr_t)out, (uintptr_t)scratch,
+        (uintptr_t)v->out, (uintptr_t)v->q, (uintptr_t)v->k, (uintptr_t)v->v,
+        (uintptr_t)v->gate};
+    const size_t bytes[] = {sizeof(*v), sizeof(*out), scratch_bytes,
+        v->out_bytes, v->q_bytes, v->k_bytes, v->v_bytes, v->gate_bytes};
+    const size_t align[] = {_Alignof(lie_qwen_attention_view),
+        _Alignof(lie_qwen_attention_plan), 16, 4, 16, 16, 16, 4};
+    for (size_t i = 0; i < sizeof(ptr) / sizeof(ptr[0]); ++i) {
+        if (ptr[i] == 0 && bytes[i] == 0) continue;
+        if (!extent(ptr[i], bytes[i], align[i])) return false;
+        for (size_t j = 0; j < i; ++j)
+            if (overlaps(ptr[i], bytes[i], ptr[j], bytes[j])) return false;
+    }
+    return lie_qwen_attention_wmma_plan(v->rows, v->start_pos, 24, 2, 256, 4,
+        0, false, false, false, out, NULL);
+}

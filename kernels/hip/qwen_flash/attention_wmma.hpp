@@ -76,6 +76,9 @@ constexpr std::uint32_t kWmmaLongMaskWords = 8192;
 /// tiles are gathered from the union of the block's query selections and
 /// four selections overlap far less than 32 (measured at 16k depth: 846
 /// versus 2,478 selected blocks against 512 per query).
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+#define WmmaCausalAttentionKernel WmmaDensePackedVKernel
+#endif
 template<std::uint32_t kQueryRows, std::uint32_t kKeys, bool kPackHeads,
          bool kLateV = false,
          std::uint32_t kMaskCapacity = kWmmaMaxMaskWords,
@@ -91,6 +94,9 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   constexpr std::uint32_t ratio = kWmmaRatio;
   static_assert(!kOrderedDenseK16 || (!kPackHeads && !kLateV &&
                 kQueryRows == 16 && kKeys == 16));
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+  static_assert(kOrderedDenseK16, "packed V requires an ordered, complete dense K16 tile");
+#endif
   constexpr std::uint32_t kHeadDim = kWmmaHeadDim;
   constexpr std::uint32_t kRowBlocks = kPackHeads
                                            ? (kQueryRows * kWmmaGqa + 15) / 16
@@ -434,6 +440,36 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     k_stage_packet[n] = lie_attn_k_wave_packet(tid, n);
 #endif
 
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+  static_assert(kKRegs == 2 && kVRegs == 2);
+  struct Packets {
+    uint4 first, second;
+  };
+  const auto load_v = [&](const Tile& tile) -> Packets {
+    const unsigned tile_index = tile.block[0] / kBlocksPerTile;
+    const auto* packed = reinterpret_cast<const uint4*>(v_cache) +
+        (static_cast<std::size_t>(tile_index) * kWmmaKvHeads + kv_head) * kHeadDim * 2;
+    return {packed[tid], packed[tid + 256]};
+  };
+  const auto load_k_packet = [&](const Tile& tile, unsigned packet) {
+    const unsigned index = tid + packet * 256;
+    const unsigned key_position = tile_key(tile, index / (kHeadDim / 8));
+    const unsigned offset = (index % (kHeadDim / 8)) * 8;
+    return key_position < context_end
+        ? *reinterpret_cast<const uint4*>(k_base + static_cast<std::size_t>(key_position) * kWmmaKvWidth + offset)
+        : make_uint4(0, 0, 0, 0);
+  };
+  const auto load_k = [&](const Tile& tile) -> Packets {
+    return {load_k_packet(tile, 0), load_k_packet(tile, 1)};
+  };
+  Packets k_cur{}, v_cur{}, k_pre{}, v_pre{};
+  Tile cur, pre;
+  std::uint32_t cursor = gather_tile(0, cur);
+  if (cur.count != 0) {
+    k_cur = load_k(cur);
+    v_cur = load_v(cur);
+  }
+#else
   const auto load_v = [&](const Tile& tile, uint4* dst) {
     const std::uint32_t key_position = tile_key(tile, v_key);
     const bool live = key_position < context_end;
@@ -481,6 +517,7 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     load_k(cur, k_cur);
     load_v(cur, v_cur);
   }
+#endif
 
   while (cur.count != 0) {
     // --- stage K from the registers the previous iteration prefetched
@@ -501,7 +538,11 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
       const std::uint32_t key_row = idx / (kHeadDim / 8);
       const std::uint32_t d8 = (idx % (kHeadDim / 8)) * 8;
       *reinterpret_cast<uint4*>(&kv_lds[(key_row * kWmmaKStride) + d8]) =
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+          n == 0 ? k_cur.first : k_cur.second;
+#else
           k_cur[n];
+#endif
 #endif
     }
 #if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
@@ -519,9 +560,14 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     // --- prefetch the next tile. Everything below covers its latency.
     cursor = gather_tile(cursor, pre);
     if (pre.count != 0) {
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+      k_pre = load_k(pre);
+      v_pre = load_v(pre);
+#else
       load_k(pre, k_pre);
       if constexpr (!kLateV)
         load_v(pre, v_pre);
+#endif
     }
 
     // --- S = Q K^T ---
@@ -559,6 +605,16 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     // QK has finished reading K. V and softmax P use separate LDS, so
     // their writes can share the barrier at the end of softmax.
     {
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+#pragma unroll
+      for (std::uint32_t packet = 0; packet < kVRegs; ++packet) {
+        const unsigned index = tid + packet * 256;
+        const unsigned dim = index / 2;
+        const unsigned key = (index % 2) * 8;
+        *reinterpret_cast<uint4*>(&kv_lds[dim * kVtStride + key]) =
+            packet == 0 ? v_cur.first : v_cur.second;
+      }
+#else
 #pragma unroll
       for (std::uint32_t j = 0; j < kVRegs; ++j) {
         const auto* packed = reinterpret_cast<const __half*>(&v_cur[j]);
@@ -567,11 +623,14 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
           kv_lds[((v_slice + (j * 8) + i) * kVtStride) + v_key] = packed[i];
         }
       }
+#endif
     }
+#if !defined(LIE_QWEN_PACKED_DENSE_V_BODY)
     if constexpr (kLateV) {
       if (pre.count != 0)
         load_v(pre, v_pre);
     }
+#endif
 
     // --- online softmax: kSoftmaxLanes threads per query row ---
     {
@@ -705,6 +764,12 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
       }
     }
 
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+    if (pre.count == 0)
+      break;
+    k_cur = k_pre;
+    v_cur = v_pre;
+#else
 #pragma unroll
     for (std::uint32_t n = 0; n < kKRegs; ++n) {
       k_cur[n] = k_pre[n];
@@ -713,6 +778,7 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     for (std::uint32_t n = 0; n < kVRegs; ++n) {
       v_cur[n] = v_pre[n];
     }
+#endif
     cur = pre;
   }
   if (tid < kRows * kSoftmaxLanes && tid % kSoftmaxLanes == 0)
@@ -746,6 +812,9 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     }
   }
 }
+#if defined(LIE_QWEN_PACKED_DENSE_V_BODY)
+#undef WmmaCausalAttentionKernel
+#endif
 
 }
 #endif

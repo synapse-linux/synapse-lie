@@ -13,9 +13,10 @@ spec.loader.exec_module(module)
 class Composition(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parent=(HERE.parents[1]/'kernels/hip/qwen_flash/attention_wmma.hpp').read_bytes()
+        cls.shared=(HERE.parents[1]/'kernels/hip/qwen_flash/attention_wmma.hpp').read_bytes()
+        cls.parent=module.qualified_sparse_source(cls.shared)
     def test_exact_reversible_body(self):
-        text,edits=module.compose(self.parent)
+        text,edits=module.compose(self.shared)
         for before,after in reversed(edits):
             self.assertEqual(text.count(after),1)
             text=text.replace(after,before,1)

@@ -266,6 +266,14 @@ set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/recurrent.hip"
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+  set(packed_v "${LIE_ROOT}/kernels/hip/qwen_flash/attention_packed_v.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${packed_v}")
+  set_source_files_properties("${packed_v}" PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    LIE_QWEN_ATTENTION_PACKED_V_ENABLED=1)
+endif()
 option(LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC "Build the Qwen Q4 MXFP4 prefill MMQ comparison" OFF)
 if(LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")

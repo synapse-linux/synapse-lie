@@ -6722,6 +6722,46 @@ scans with unchanged original model metadata.
 Strong `c2994895d3283362dd14661087ca5380d3b5f140806d6f1976b7b3ce792d9c0e`,
 release `70d3c21618e64c3dc441c0a9d4c0a6785c3e5fc2152f31f57f14e173e097cb07`.
 
+### Shared packed V on the selected Q4 terminal route
+
+The latest terminal trace spends 46.886 ms in 11 complete dense
+attention calls, about 3.70% of the prefill kernel interval. The
+compact attention call and its query subset are separate. The older
+original-model comparison measured a 3.349 ms reduction for the
+complete pack-and-attend chain over twelve calls. It supplies an
+operator estimate while the new same-binary test measures throughput.
+
+The shared HIP attention body can stage V as 16-key packets. It
+keeps the original Q/K operands, arithmetic, causal tail and F32
+publication. The launcher uses an aligned 2 MiB prefix of the existing
+transient V scratch once its earlier stream read is retired. The
+persistent F16 cache retains the original layout. The C17 view
+validator rejects overlapping, truncated and unaligned spans. The
+gfx1151 provider offers `LIE_DIAG_QWEN_DENSE_PACKED_V=1` only for
+the exact initial Q4 PP2048/context4096 guard.
+
+Both new HIP bodies match the earlier independently checked fixture.
+The reader uses 232 VGPR, 18,432 LDS bytes, no private bytes and no
+spills. All eight existing attention device bodies match after
+recompilation. Both clients link and pass masked build-info. Three
+launch/policy CTests, two Q2 source contracts and the sanitized view
+fixture pass. The private sparse composers restore the exact previous
+source digest from the common header and retain their patch-reversal
+checks. The initial C plan compile and relink failures are retained,
+as are the source-anchor failures corrected before staging.
+[Build and link](../evidence/qwen-q4-packed-dense-v-owned-r1/build-result.json) ·
+[Device audit](../evidence/qwen-q4-packed-dense-v-owned-r1/isa.json) ·
+[Host checks](../evidence/qwen-q4-packed-dense-v-owned-r1/host-ctest.log).
+
+The original-model comparison fixes Plane128 and the default
+terminal tile in both arms. It evaluates exactly eleven additional
+pack launches paired with the specialized reader. Following two
+excluded warmups, eight balanced PP2048/TG128 pairs measure the
+isolated scope. Full initial/restored logits and all output IDs
+remain the acceptance witnesses.
+[Frozen plan](../evidence/halo-qwen-q4-packed-dense-v-owned-core2k-20261128-r1/plan.json).
+Plan `a5efe68ce39af01cdd20ac39bbfd5964ff7237688c2d6fcf826d083b31832526`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez

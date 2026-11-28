@@ -95,6 +95,8 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/routed_wide_pair_body.inc
   kernels/hip/qwen_flash/routed_wide_down.hpp
   kernels/hip/qwen_flash/routed_wide_down_body.inc
+  kernels/hip/qwen_flash/attention_wmma.hpp
+  kernels/hip/qwen_flash/attention_packed_v.hip
   kernels/hip/qwen_flash/ssm_conv4.hpp)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-mixed-gate-edits.json
@@ -105,7 +107,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-prefill-epilogue-edits.json
   adapters/gufo-state/qwen-q4-gate-ds-edits.json
   adapters/gufo-state/qwen-q4-gdn-packed-boundary-edits.json
-  adapters/gufo-state/qwen-q4-terminal-ffn-edits.json)
+  adapters/gufo-state/qwen-q4-terminal-ffn-edits.json
+  adapters/gufo-state/qwen-q4-packed-dense-v-edits.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json

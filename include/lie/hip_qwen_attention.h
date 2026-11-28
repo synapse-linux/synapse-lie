@@ -2,11 +2,14 @@
 #ifndef LIE_HIP_QWEN_ATTENTION_H
 #define LIE_HIP_QWEN_ATTENTION_H
 #include "lie/qwen_attention.h"
+#include "lie/qwen_attention_view.h"
 #include "lie/qwen_indexer.h"
 #include "lie/qwen_device_rope.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
+bool lie_hip_qwen_attention_packed_v(const lie_qwen_attention_view *,
+    void *scratch, size_t scratch_bytes, void *stream_handle);
 /* Borrowed views/ordered stream. Half KV/pooled keys are opaque; queries,
  * probabilities and scalar accumulators retain F32. No allocation, wait,
  * implicit quantization or HIP last-error query. True means enqueue/no-op;

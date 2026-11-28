@@ -17,8 +17,9 @@ assert text.count('__builtin_amdgcn_readfirstlane')==3
 assert 'constexpr std::uint32_t n_tokens = 2048;'not in text
 assert text.count('if(cur.query_flags &')==source.decode().count('if(cur.query_flags &')
 refused=0
+native=m.qualified_sparse_source(source)
 for old,new in m.EDITS:
- for bad in (source.replace(old.encode(),b'',1),source+old.encode()):
+ for bad in (native.replace(old.encode(),b'',1),native+old.encode()):
   try:m.compose(bad)
   except AssertionError:refused+=1
   else:raise AssertionError('Changed selected source accepted')
