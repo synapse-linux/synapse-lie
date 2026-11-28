@@ -9350,6 +9350,97 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### DS transport for half-wave Q4_K gate/up operands
+
+The selected execution-counter pass reports 5,384 VALU instructions
+per wave across 48 mixed-width Q4_K gate/up launches, taking 229.682 ms.
+The candidate sends each already-rounded weight dword to lane
+`lane ^ 16` using `ds_swizzle_b32` in place of `v_permlanex16_b32`.
+A second arm also moves the scale/bias dword through the DS instruction.
+Each arm keeps the original Q4_K format and coefficient rounding,
+activation staging, K16 WMMA order and F16 SwiGLU boundary. A host
+enumeration confirms the same source lane for all 32 lanes.
+
+The selected and both private mixed-width bodies use 178 VGPR,
+16,896 LDS bytes and 18 static barriers, with no scratch or spills.
+The weights-only body has 128 static DS swizzles and eight remaining
+VALU exchanges. The full DS body has 136 DS swizzles and no remaining
+VALU exchanges. The control is the exact selected HIP image. The layer-20
+fixture uses the saved 147 wide and 214 narrow descriptors. It matches
+13,107,200 F16 gate/up values, 52,428,800 F32 values after the unchanged
+MXFP4 down, and 2,048 guard words across the four compared allocations.
+
+| Synthetic path, 24 balanced pairs | Native (ms) | DS weights (ms) | DS weights and scales (ms) |
+| --- | ---: | ---: | ---: |
+| Gate/up | 4.820198 | 4.755140 | 4.755260 |
+| Gate/up and down | 8.255571 | 8.153733 | 8.200713 |
+
+Weights-only improves the chain 1.234%, wins 23 of 24 pairs, and
+reduces the paired order medians by 1.547% and 1.068%. DS weights
+and scales improves 20 pairs and the chain median by 0.664%. The
+extra native arm changes the raw chain median by −0.099%, with
+opposing paired medians by order. The weights-only arm is the
+original-model candidate. The benchmark relink retains 55 archive
+members and 60 existing device functions, allowing ten verified
+IQ2 table relocations. Its one new kernel matches the exact fixture
+body. Both masked clients link and pass identity.
+
+The fixture, independent review and exact replay exit zero. All
+17 hashes verify and both external release scans pass.
+[Fixture timings](../evidence/halo-qwen-q4-gate-half-wave-ds-fixture-20261128-r1/local-review.json) ·
+[Relink and unchanged member audit](../evidence/qwen-q4-gate-half-wave-ds-model-build-r1/result.json).
+Fixture plan `c6e9e20557fbab4c608cef162d09ebcfd023c49d2e6d4704575b6711a45bc11c`,
+strong `24ac98c81577312fe99d3192cb6d28db694e2eb8c9b84b5c2667392fc5cd57d9`,
+release `b3868d19605fa695e3ac746a06130182b9600fd1506a63e36838a0724c56a30a`.
+
+The original-model comparison uses the same linked binary in both
+arms, with Antirez Q4, C1 PP2048/TG128 AR, 4096 allocated tokens, the
+same physical IDs and disabled prefix reuse. Two excluded warmups
+precede eight balanced timed pairs. The state witnesses match the
+saved full first and restored logits and all 128 IDs match.
+
+| Original Q4 interval | Native | DS weights only |
+| --- | ---: | ---: |
+| PP aggregate (tok/s) | 1669.227 | 1677.118 |
+| AR aggregate (tok/s) | 25.99059 | 26.00175 |
+| 48 gate/up calls, separate TG1 traces (ms) | 227.169 | 221.780 |
+
+The 48 substitutions preserve launch geometry. The other prefill and
+decode signatures match in sequence. The affected stage takes
+5.389 ms less (−2.372%). End-to-end PP improves 0.473%, with four
+favorable pairs, a +0.242% paired median and order aggregates of
+−0.076% and +1.025%. One candidate sample reaches 1710.101 tok/s.
+Omitting its matched pair in a sensitivity calculation gives
+1670.506 versus 1672.510 tok/s (+0.120%). The primary result retains
+all eight pairs. The tested aggregate is 16.436 ms per PP2048 chunk
+short of 1700 tok/s. The change stays opt-in in the measured archive.
+All workloads and the original reviewer exit zero. Replay agrees
+on all 149 hashes. Both external scans pass.
+[Original-model review](../evidence/halo-qwen-q4-gate-half-wave-ds-core2k-20261128-r1/local-review.json) ·
+[Paired orders](../evidence/halo-qwen-q4-gate-half-wave-ds-core2k-20261128-r1/paired-analysis.json).
+Model plan `a8aa1277f7a8bb53eab9dc5ed5e76edf244b9d5bfdcca0beb35770b4da4eba1a`,
+strong `ae4d168108c365078caaca6f197a991a800a3945532dca5356b2a03fe9ba0533`,
+release `6f8cd2b56d1ca558552a77538f16e32492d8a540f68670ef531edd88f645e0f1`.
+
+A fresh synthetic fixture compares all weight exchanges through DS
+with DS on alternating dwords and DS on the first four dwords. The
+split arms each use 64 static DS and 72 VALU exchanges. All arms
+retain 178 VGPR, the same LDS and no scratch. They match the same
+F16 and F32 checks and guards.
+
+| Synthetic scope, 24 balanced pairs | Native (ms) | All DS (ms) | Alternating (ms) | First four (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Gate/up | 4.816019 | 4.742401 | 4.778840 | 4.801799 |
+| Gate/up and down | 8.236754 | 8.213674 | 8.227374 | 8.254813 |
+
+All-DS wins 22 full-chain pairs and leads both split arms. The two
+split arms do not warrant a separate original-model measurement.
+Review and replay match all 17 hashes and both external scans pass.
+[Split comparison](../evidence/halo-qwen-q4-gate-half-wave-split-fixture-20261128-r1/local-review.json).
+Plan `0266e9c9a37d0030bf410b8230b0f5e7ee0d766cb6b43822bda9ee270eac2dc9`,
+strong `408d972734bb1e9c691f031d788af23a4872980555f19880040ea4ded5a771e9`,
+release `a223fb5efbbda87a20a14fcb7ff3d2f62b4d983b626ccd3e203e35dc4bfa8412`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
