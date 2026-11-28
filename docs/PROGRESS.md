@@ -6604,6 +6604,29 @@ entire GPU image from the original Plane128 comparison, SHA
 [Host checks](../evidence/qwen-q4-core-ar-frontiers-r1/host-ctest-loopback.log) ·
 [Numerical plan](../evidence/halo-qwen-q4-plane128-reactive-frontiers-20261128-r1/plan.json).
 
+All eight free-generation commands and their independent review exit
+zero. The 1,024 observed rows have matching dense-logit hashes at every
+position across the four native and four Plane128 requests. Every
+sampler-selected ID matches both the highest score and the ID published
+by the core. At physical position 2069 the sampler selects ID 11 with
+a margin of 2.4177227 over ID 198 in every run. The previous mismatch
+does not reproduce in this instrumented run. Its failure evidence
+remains retained and Plane128 stays opt-in pending uninstrumented
+qualification. Local replay matches all 61 hashes and both external
+retirement scans pass.
+[Free-generation review](../evidence/halo-qwen-q4-plane128-reactive-frontiers-20261128-r1/local-review.json).
+Plan `62572249252dbf6bdfcb0051e679657726f0ede4d56dc8190b0937210a9d0d31`,
+strong `573d9c449c23f53d451f693a3005621ae8528fd1bf347056ee9bf61e12f6cf4f`,
+release `849614b2f951941334f5d71219810a27e15908401517693c2bba47ae0545bb43`.
+
+The follow-up uses the uninstrumented shared-core binary with the DS
+gate enabled by the selected first-chunk policy. Two state commands
+and two trace commands precede one excluded warmup per layout and
+eight balanced timed pairs.
+The trace gate also verifies 48 reached DS prefill launches in each arm.
+[Uninstrumented plan](../evidence/halo-qwen-q4-plane128-ds-owned-core2k-20261128-r1/plan.json).
+Plan `a0835b60eae383ee036a522a7dbb9daab68823b742f6309cc3f4923104ab309b`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez
