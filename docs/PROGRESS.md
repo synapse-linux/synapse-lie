@@ -9547,10 +9547,104 @@ the default, rollback, four prerequisite overrides, Q2 format,
 noninitial positions, continuation capacity, short chunks,
 observer, and altered expert geometry. Its initial invocation
 looked for a separately linked option parser. The successful test
-uses the inline C17 parser from the owning header. Original-model
-default dispatch and throughput still require qualification.
+uses the inline C17 parser from the owning header.
 [Guarded relink](../evidence/qwen-q4-composed-default-build-r1/result.json) ·
 [Host guard](../evidence/qwen-q4-composed-default-build-r1/check-host-guard.log).
+
+The original Antirez Q4 C1 `corpus-walk-core` compares the same
+binary with the selector omitted and set to zero. Both arms use
+the wide profile, PP2048/TG128 AR, chunk 2048, capacity 4096 and
+no prefix reuse. Neither arm sets the final HC diagnostic switch.
+Two warmups precede eight balanced timed pairs.
+
+| Original Q4 | Rollback | Automatic |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1666.604 | 1671.069 |
+| Median prefill (tok/s) | 1666.337 | 1684.892 |
+| Peak prefill (tok/s) | 1673.414 | 1691.370 |
+| Aggregate AR decode (tok/s) | 26.00581 | 26.01153 |
+
+Automatic selection improves six of eight pairs, three of four in
+each order. Its paired median is +0.936% and the aggregate is
++0.268%. Two automatic samples at about 1626.7 tok/s are included.
+Whole-command VM counters show no direct reclaim or swap-out in
+the measured intervals. These counters cannot attribute the two
+slow prefill samples. The result is 20.857 ms per 2048 tokens
+short of 1700 tok/s on the aggregate. It qualifies the selector
+on the exact geometry. The private build has no general throughput
+claim outside that profile.
+
+Full first-frontier and restored logits and all timed 128-ID
+streams match. The automatic trace reaches all six selected
+mechanisms and the normalized AR dispatch matches the rollback.
+First-prefill GPU sums are 1257.968 and 1250.076 ms in the
+separately profiled TG1 runs. The frozen review and local replay
+agree for 151 artifacts. Two external scans are empty and the
+original model metadata are unchanged.
+[Automatic-selection review](../evidence/halo-qwen-q4-composed-default-core2k-20261128-r1/local-review.json) ·
+[All paired observations](../evidence/halo-qwen-q4-composed-default-core2k-20261128-r1/paired-analysis.json) ·
+[Trace and VM attribution](../evidence/halo-qwen-q4-composed-default-core2k-20261128-r1/attribution.json).
+Plan `29ed1cf3e2b5dec929b6aa3254dc1d70951a75e3c97f0bc702aca4a7d3dda39f`,
+strong `c90eb2030a865fc5f5536ecd09922e477c99fc5ed0ffc3ec3d3951980b8c9beb`,
+release `78dd2b3c8e7fe23b09369eec568c9e5dfd72e66d5727518367b0e791f51edd14`.
+
+The same provider is reached through the private loopback server.
+One C1 chat request records 2048 physical prompt IDs, one prefill
+call, zero cached tokens and a single AR output. With the two
+composition switches absent, the profiled server launches 48 DS
+gate/up, 46 streaming HC, 34 fused GDN, 11 packed attention V,
+47 register SwiGLU and one compact terminal HC mix. This request
+checks dispatch and protocol. It uses a different prompt and
+profiling, so its duration is outside the corpus throughput table.
+
+The first probe completed both requests and wrote its trace.
+SIGTERM reentered the installed rocprofv3 handler, and the probe
+reached its graceful-retirement timeout. The owned group retired
+under the scoped shutdown and all 26 hashes verify. The rerun
+sets `--disable-signal-handlers true` in rocprofv3. Both requests,
+server shutdown, review and local replay exit zero. The 30
+artifact hashes match. The two external scans are empty and both
+private loopback ports can be rebound.
+[HTTP review](../evidence/halo-qwen-q4-composed-default-http-20261128-r2/local-review.json) ·
+[Initial retirement failure](../evidence/halo-qwen-q4-composed-default-http-20261128-r1/local-review.json).
+R2 plan `bde14a2878fc73574c196b0bf8075ad96e42a23163a8633c97b1bad0f0c94c52`,
+strong `49fa94728c28a566482715277301dadd8723775f6c975d2c27a57857afc879fd`,
+release `40a9bd939d225950f541cba2b6e6f76354c63f4b1661c0e698ddc035cce517d3`.
+
+### Uniform convolution boundary in the selected GDN recurrence
+
+The automatic trace spends 98.171 ms in GDN with its boundary
+handling. The fixture starts from the selected 2048-token
+recurrence and the matching Q8 Panel16 projection. The uniform
+variant evaluates the edge predicate from the four-token window
+index. The bounded variant also skips the last unused lookahead
+loads. The CPU schedule checks 512 window commits and 2060 load
+predicates. Both keep the recurrent F32 operation order, 22688
+bytes of LDS, four static barriers and zero spills. The device
+bodies use 216 VGPR against 217 in the control.
+
+The fixture passes bitwise checks of all 786432 F32 state words,
+12582912 F16 panel words, 5242880 downstream F32 values and 1152
+guards. All 24 independent FP64 projection checks pass. The
+initial GPU-masked build lacked the fused-GDN compile definition.
+The corrected build matches both production control bodies.
+
+| Synthetic PP2048 median, 24 samples per arm | Control | Uniform | Bounded |
+| --- | ---: | ---: | ---: |
+| GDN and Q8 projection (ms) | 4.35553 | 4.38257 | 4.38441 |
+| GDN (ms) | 2.47134 | 2.49458 | 2.49142 |
+
+The combined interval regresses 0.621% and 0.663%. Both order
+medians regress. Uniform wins eight of 24 paired comparisons.
+Bounded wins three. Keep the existing dispatch. Timing and the
+exactness result cover the synthetic operator. The workload,
+review and replay pass with 17 verified hashes and two external
+scans showing empty owned groups and KFD.
+[Fixture and timing review](../evidence/halo-qwen-q4-gdn-boundary-window-fixture-20261128-r1/local-review.json) ·
+[ISA audit](../evidence/qwen-q4-gdn-boundary-window-build-r1/result.json).
+Plan `cce2c2cde2a024e03cfb3c0237cad76c2f73dc80d205bb2bc67cf4c4f6943821`,
+strong `df601890c145cabe43dbc9bf2e08d2772023d93ccd8e099f48fa529201861d20`,
+release `186c8590a101cb0430a0716c4dd31d59f597e47d5c4e845fd32d506b9e85092e`.
 
 ### DS transport for half-wave Q4_K gate/up operands
 
