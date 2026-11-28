@@ -6627,6 +6627,74 @@ The trace gate also verifies 48 reached DS prefill launches in each arm.
 [Uninstrumented plan](../evidence/halo-qwen-q4-plane128-ds-owned-core2k-20261128-r1/plan.json).
 Plan `a0835b60eae383ee036a522a7dbb9daab68823b742f6309cc3f4923104ab309b`.
 
+The uninstrumented run passes the complete first and restored logit
+checks and matches the 128 output IDs in both warmups and all 16 timed
+requests. The separate TG1 traces cover 95 matrix down and 48 vector
+down calls per arm, and confirm the default DS route in both. Only the
+MXFP4 weight layout and its corresponding readers differ.
+
+| Original Q4 C1 PP2048/TG128 AR | Raw | Plane128 |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1669.791 | 1680.282 |
+| Prefill, raw first (tok/s) | 1674.307 | 1667.503 |
+| Prefill, Plane128 first (tok/s) | 1665.300 | 1693.257 |
+| Aggregate AR decode (tok/s) | 25.98525 | 26.11070 |
+| MXFP4 matrix work in separate TG1 traces (ms) | 161.030 | 156.877 |
+
+Six of eight prefill pairs improve and eight of eight decode pairs
+improve. The aggregate prefill gain is +0.628% and the paired median
+is +1.120%. The two execution orders disagree in aggregate prefill.
+No candidate sample reaches 1700. At the candidate aggregate the
+remaining gap is 14.137 ms per 2048-token chunk. Keep Plane128 opt-in.
+The independent review and local replay match all 151 artifacts.
+Two external retirement and KFD scans pass.
+[Unprofiled paired results](../evidence/halo-qwen-q4-plane128-ds-owned-core2k-20261128-r1/paired-analysis.json) ·
+[Local review](../evidence/halo-qwen-q4-plane128-ds-owned-core2k-20261128-r1/local-review.json).
+Strong `5553154bfb4ace6b7c7d90878e0dcc9f3a9cdc64286b7126501301c90167a617`,
+release `0303da6157c55c4227bf78230add0eb6edbd112e4d9663aba737b4b1290ff004`.
+
+### Shared Q4 terminal HC and FFN suffix
+
+The shared provider now has the previously measured terminal 128-row
+route under `LIE_DIAG_QWEN_Q4_TERMINAL_TILE=1`. The existing compact
+final guard still requires the initial, full-state prefill and one final
+logit row. The C17 binder validates the full HC view, then lends the
+aligned F16, Q8, F32 and weight suffix spans. The HIP launchers reuse
+the existing producer, Panel32 projection and packed-only mixer. The
+direct FFN consumes only that suffix. The complete original weight
+and residual bindings remain available to the single-row retirement.
+
+Three focused ASan/UBSan tests pass with leak detection disabled.
+The optimized provider relink replaces four archive members, preserves
+53 byte for byte, and reports the masked identity from both bench and
+server. The three GPU members retain 69 existing device bodies and
+their resources. The first ISA audit also detects the tracked optional
+streaming HC body missing from the older control archive. A second
+audit matches it to the retained streaming build byte for byte. Its
+selector stays off in both arms. The original audit result is saved.
+[Build receipt](../evidence/qwen-q4-terminal-ffn-owned-r1/build-result.json) ·
+[ISA audit](../evidence/qwen-q4-terminal-ffn-owned-r1/isa.json) ·
+[Focused host tests](../evidence/qwen-q4-terminal-ffn-owned-r1/host-ctest.log).
+
+The first source-contract replay exposed narrower-than-needed exact
+anchors in the generated executor. The final recipe uses the common
+HC trace boundary and preserves the existing MTP-specific dispatch.
+All four focused source contracts pass for HC down, fixed surfaces,
+optimized Q2 and optimized Q2 cache-off. The final normal-source
+rebuild matches the running model binary's executor object byte for
+byte with debug sections removed.
+[Source contract replay](../evidence/qwen-q4-terminal-ffn-owned-r1/source-ctest.log) ·
+[Executor comparison](../evidence/qwen-q4-terminal-ffn-owned-r1/executor-stripped-sha256.txt).
+
+The same-binary original-model comparison keeps Plane128 and DS in
+both arms to measure the terminal change on the faster observed path.
+It gates throughput on exact state and trace agreement, with the seven
+terminal grids normalized only after the full attention state is
+published. One warmup per arm precedes eight balanced timed pairs.
+The candidate stays opt-in pending qualification.
+[Original-model plan](../evidence/halo-qwen-q4-terminal-ffn-owned-core2k-20261128-r1/plan.json).
+Plan `fe9ec8c737de77e3fce7207f3c442956c72c5b595b58ca372dd273f952205254`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez

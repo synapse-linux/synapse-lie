@@ -20,9 +20,11 @@ typedef struct {
     bool packed_mix_only;
 } lie_qwen_hc_q4_residual;
 
-static inline bool lie_qwen_hc_q4_residual_view_valid(
+enum { LIE_QWEN_Q4_TERMINAL_ROWS = LIE_QWEN_Q8_MACRO_TOKENS };
+
+static inline bool lie_qwen_hc_q4_residual_spans_valid(
         const lie_qwen_hqv_binding *view, const lie_qwen_hc_q4_residual *state) {
-    if (!view || view->rows != 2048 || !state || !state->panel ||
+    if (!view || !state || !state->panel ||
         (uintptr_t)state->panel % 16 || !lie_qwen_hqv_valid(view))
         return false;
     const size_t bytes = (size_t)view->rows * 4 * sizeof(float);
@@ -42,6 +44,67 @@ static inline bool lie_qwen_hc_q4_residual_view_valid(
     return true;
 }
 
+static inline bool lie_qwen_hc_q4_residual_view_valid(
+        const lie_qwen_hqv_binding *view, const lie_qwen_hc_q4_residual *state) {
+    return view && view->rows == 2048 &&
+        lie_qwen_hc_q4_residual_spans_valid(view, state);
+}
+
+static inline bool lie_qwen_hc_q4_terminal_view_valid(
+        const lie_qwen_hqv_binding *view, const lie_qwen_hc_q4_residual *state) {
+    return view && view->rows == LIE_QWEN_Q4_TERMINAL_ROWS &&
+        state && state->panel32_input && state->packed_mix_only &&
+        lie_qwen_hc_q4_residual_spans_valid(view, state);
+}
+
+typedef struct {
+    lie_qwen_hqv_binding view;
+    lie_qwen_hc_q4_residual residual;
+    lie_qwen_hc_down_chain_bindings down;
+} lie_qwen_hc_q4_terminal_binding;
+
+/* Derive a one-use suffix from a complete full-row binding. The caller
+ * retains the original binding for final retirement and owns stream order. */
+static inline bool lie_qwen_hc_q4_terminal_bind(const lie_qwen_hqv_binding *full,
+        const lie_qwen_hc_q4_residual *state, lie_qwen_hc_q4_terminal_binding *out) {
+    if (!out || !lie_qwen_hc_q4_residual_view_valid(full, state) ||
+        state->pending || !state->panel32_input || !state->packed_mix_only)
+        return false;
+    const size_t first = full->rows - LIE_QWEN_Q4_TERMINAL_ROWS;
+    const size_t row_bytes[LIE_QWEN_HQV_COUNT] = {
+        10240u * 4u, 2560u * 4u, 12u * 4u, 0, 0, 10240u * 4u, 10240u * 2u,
+        4u * 4u, 12u * 4u, 0, 0, 320u * 4u, 320u * 2u, 2560u * 4u, 2560u * 2u, 0
+    };
+    lie_qwen_q8_stage_plan prefix;
+    if (!lie_qwen_q8_stage_plan_make(first, 2560, &prefix)) return false;
+    lie_qwen_hc_q4_terminal_binding bound;
+    bound.view = *full;
+    bound.view.rows = LIE_QWEN_Q4_TERMINAL_ROWS;
+    for (unsigned role = 0; role < LIE_QWEN_HQV_COUNT; ++role) {
+        const size_t skip = role == LIE_QWEN_HQV_Q8 ? prefix.bytes : first * row_bytes[role];
+        lie_qwen_hqv_span *span = &bound.view.span[role];
+        if (span->bytes <= skip) return false;
+        span->data = (void *)((uintptr_t)span->data + skip);
+        span->bytes -= skip;
+    }
+    bound.residual = *state;
+    bound.residual.weights.data = (void *)((uintptr_t)state->weights.data + first * 4 * sizeof(float));
+    bound.residual.weights.bytes -= first * 4 * sizeof(float);
+    const lie_qwen_hqv_span w = bound.view.span[LIE_QWEN_HQV_DOWN_W],
+        x = bound.view.span[LIE_QWEN_HQV_NORM_HALF], d = bound.view.span[LIE_QWEN_HQV_LOW],
+        h = bound.view.span[LIE_QWEN_HQV_LOW_HALF];
+    const lie_qwen_hc_down_chain_bindings down = {
+        w.data, x.data, (float *)d.data, h.data, w.bytes, x.bytes, d.bytes, h.bytes,
+        LIE_QWEN_Q4_TERMINAL_ROWS, 320, 10240, 4
+    };
+    bound.down = down;
+    lie_qwen_hc_down_chain_plan plan;
+    if (!lie_qwen_hc_q4_terminal_view_valid(&bound.view, &bound.residual) ||
+        !lie_qwen_hc_down_chain_plan_make(&bound.down, &plan)) return false;
+    *out = bound;
+    return true;
+}
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -52,6 +115,7 @@ bool lie_hip_qwen_hc_q4_residual_mix(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, void *stream);
 bool lie_hip_qwen_hc_q4_residual_mix_packed_ffn(const lie_qwen_hqv_binding *,
     const lie_qwen_hc_q4_residual *, void *stream);
+bool lie_hip_qwen_hc_q4_terminal_down(const lie_qwen_hc_down_chain_bindings *, void *stream);
 /* Select exactly one F32 publication: materialized normal, or scales
  * borrowed by the next ordinary layer. Both paths write norm_half.
  * With scales and next_weights, retire the incoming inject partials before

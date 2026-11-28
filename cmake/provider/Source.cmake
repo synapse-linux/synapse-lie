@@ -471,7 +471,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
         qwen-gdn-panel16-edits.json qwen-q4-route-wait-edits.json
         qwen-q4-compact-final-edits.json qwen-q4-prefill-epilogue-edits.json
         qwen-q4-mxfp4-plane128-edits.json qwen-q4-gate-ds-edits.json
-        qwen-q4-gdn-packed-boundary-edits.json)
+        qwen-q4-gdn-packed-boundary-edits.json qwen-q4-terminal-ffn-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

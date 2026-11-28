@@ -84,7 +84,10 @@ static bool HcQ4ResidualMix(const lie_qwen_hqv_binding* b,
     const lie_qwen_hc_q4_residual* state,void* stream,bool publish_f32) {
   using lie::qwen_hip::f16_projection::HcQ4ResidualPanelMix;
   lie_qwen_f16_projection_plan plan{};
-  if (!lie_qwen_hc_q4_residual_view_valid(b,state)||!state->pending||
+  const bool valid = b && b->rows == LIE_QWEN_Q4_TERMINAL_ROWS
+      ? !publish_f32 && lie_qwen_hc_q4_terminal_view_valid(b, state)
+      : lie_qwen_hc_q4_residual_view_valid(b, state);
+  if (!valid||!state->pending||
       !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_HC_MIX_RAW_Q8,
           b->rows,10240,320,&plan)) return false;
   const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};

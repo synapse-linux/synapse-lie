@@ -14,6 +14,7 @@
 #undef LIE_QWEN_HC_DOWN_TEMPLATE_ONLY
 
 #if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED
+#include "lie/qwen_hc_q4_residual.h"
 #include "hc_down_input_panel.hpp"
 #endif
 
@@ -61,15 +62,27 @@ extern "C" bool lie_hip_qwen_hc_down_fixed_surface(
 }
 
 #if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED
-extern "C" bool lie_hip_qwen_hc_down_panel32(
-    const lie_qwen_hc_down_chain_bindings* b,void* stream) {
-  lie_qwen_hc_down_chain_plan p{};
-  if(!lie_qwen_hc_down_fixed_surface_plan_make(b,&p))return false;
+static bool LaunchHcDownPanel32(const lie_qwen_hc_down_chain_bindings* b,
+    const lie_qwen_hc_down_chain_plan& p, void* stream) {
   hipLaunchKernelGGL((lie::qwen_hip::hc_down::HcDownPackedPanel<32>),
       dim3(p.grid_x,p.grid_y),dim3(p.threads),0,static_cast<hipStream_t>(stream),
       static_cast<const std::uint16_t*>(b->weights),
       static_cast<const std::uint16_t*>(b->input),b->activated,
       static_cast<__half*>(b->half));
   return hipGetLastError()==hipSuccess;
+}
+
+extern "C" bool lie_hip_qwen_hc_down_panel32(
+    const lie_qwen_hc_down_chain_bindings* b,void* stream) {
+  lie_qwen_hc_down_chain_plan p{};
+  return lie_qwen_hc_down_fixed_surface_plan_make(b, &p) &&
+      LaunchHcDownPanel32(b, p, stream);
+}
+
+extern "C" bool lie_hip_qwen_hc_q4_terminal_down(
+    const lie_qwen_hc_down_chain_bindings* b, void* stream) {
+  lie_qwen_hc_down_chain_plan p{};
+  return b && b->rows == LIE_QWEN_Q4_TERMINAL_ROWS &&
+      lie_qwen_hc_down_chain_plan_make(b, &p) && LaunchHcDownPanel32(b, p, stream);
 }
 #endif

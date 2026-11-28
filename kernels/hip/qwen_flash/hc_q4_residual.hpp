@@ -111,7 +111,10 @@ __global__ void Q4StreamingExpertNextInject(float* res,const float* expert_out,c
 
 extern "C" bool lie_hip_qwen_hc_q4_residual_produce(const lie_qwen_hqv_binding* b,
     const lie_qwen_hc_q4_residual* state,float eps,void* stream) {
-  if (!lie_qwen_hc_q4_residual_view_valid(b,state) || state->pending ||
+  const bool valid = b && b->rows == LIE_QWEN_Q4_TERMINAL_ROWS
+      ? lie_qwen_hc_q4_terminal_view_valid(b, state)
+      : lie_qwen_hc_q4_residual_view_valid(b, state);
+  if (!valid || state->pending ||
       !__builtin_isfinite(eps) || eps<=0) return false;
   const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
   const auto kernel = state->panel32_input ? lie::qwen_hip::hc::HcResidualInputReuse<1>

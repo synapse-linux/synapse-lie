@@ -80,6 +80,33 @@ int main(void) {
     b.rows=2049;
     assert(!lie_qwen_hc_q4_residual_view_valid(&b,&state));
     b.rows=2048;
+    lie_qwen_hc_q4_terminal_binding terminal;
+    lie_hqv_binding aliased=b;
+    aliased.span[LIE_HQV_NEXT]=aliased.span[LIE_HQV_INJECT];
+    aliased.span[LIE_HQV_MIX_HALF]=aliased.span[LIE_HQV_NORM_HALF];
+    assert(!lie_qwen_hc_q4_terminal_bind(&aliased,&state,&terminal));
+    lie_qwen_hc_q4_residual packed=state;
+    packed.panel32_input=packed.packed_mix_only=true;
+    assert(lie_qwen_hc_q4_terminal_bind(&aliased,&packed,&terminal));
+    assert(lie_qwen_hc_q4_terminal_view_valid(&terminal.view,&terminal.residual));
+    assert(!lie_qwen_hc_q4_residual_view_valid(&terminal.view,&terminal.residual));
+    assert(terminal.view.rows==128 && terminal.down.rows==128);
+    assert(terminal.view.span[LIE_HQV_NEXT].data==terminal.view.span[LIE_HQV_INJECT].data);
+    assert(terminal.view.span[LIE_HQV_MIX_HALF].data==
+        (char*)terminal.view.span[LIE_HQV_NORM_HALF].data-1920u*(10240u-2560u)*2u);
+    lie_qwen_q8_stage_plan prefix;
+    assert(lie_qwen_q8_stage_plan_make(1920,2560,&prefix));
+    assert(terminal.view.span[LIE_HQV_Q8].data==(char*)aliased.span[LIE_HQV_Q8].data+prefix.bytes);
+    assert(terminal.residual.weights.bytes==128u*4u*sizeof(float));
+    assert(terminal.residual.weights.data==(char*)packed.weights.data+1920u*4u*sizeof(float));
+    for (unsigned i=0; i<LIE_HQV_COUNT; ++i) {
+        lie_hqv_binding invalid=aliased;
+        invalid.span[i].bytes=1;
+        assert(!lie_qwen_hc_q4_terminal_bind(&invalid,&packed,&terminal));
+    }
+    packed.pending=true;
+    assert(!lie_qwen_hc_q4_terminal_bind(&aliased,&packed,&terminal));
+    assert(terminal.view.rows==128);
     lie_qwen_hqv_ticket t={0};
     assert(lie_qwen_hqv_publish(&t,&b));
     assert(lie_qwen_hqv_take(&t,&b,true,true));
