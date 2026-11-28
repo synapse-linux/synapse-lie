@@ -9425,6 +9425,133 @@ Plan `2f67bc113abd92b9665505d99b5c5e167caad73d5e60db2526a858789e17ff73`,
 strong `24f8a977257e05d0024da18f861988cd846301857188955ba5698c3a1e7590d9`,
 release `407e68b570b19767f4541303ea569cfbb76b61982d34af4d16eb9a0266209692`.
 
+### Activation load predicates in the composed Q4 gate/up
+
+The composed PP2048 trace spends 225.468 ms in the 48 routed Q4_K
+gate/up calls. An isolated fixture keeps the composed DS weight
+transport, K16 order, SwiGLU and paired MXFP4 down. It changes only
+how the F16 activation loads handle an invalid token position.
+The compiled guarded control matches the selected device body
+and resource metadata byte for byte.
+
+The fixture recreates the original layer-20 route counts with
+147 BN128 and 214 BN64 descriptors and 20,480 destinations.
+The first valid input row is nonzero. The row-alias arms use it, or
+initialize an additional zero row inside the timed event interval.
+The CPU address replay confirms that all live destinations read
+their original packets and all substituted packets belong to
+discarded token columns. It prices 38,502,400 logical padded
+128-bit packets including repeated feature CTAs. These are source
+requests before cache coalescing.
+
+The descriptor fixture uses the same DS gate/up with a typed gfx1151
+buffer resource bounded to the 2048-by-2560 F16 input. Both variants
+move exactly 30 static activation loads from global pointers to
+buffer instructions and retain all 20 global weight-load sites.
+Sending invalid offsets past the descriptor bound returns zero.
+The bounded first-row arm uses the same transport and a valid alias.
+Six boundary probes verify exact words against a physically
+allocated nonzero guard row. All arms retain 192 static WMMA sites,
+128 DS swizzles, 18 barriers and 16,896 LDS bytes. Static save-exec
+sites move from 44 to 2 with the bounded descriptor. The global
+alias uses 186 VGPRs and the guarded control uses 178. No arms spill.
+
+| Synthetic layer, 24 matched groups | Gate/up (ms) | Gate/up and down (ms) | Faster chain pairs |
+| --- | ---: | ---: | ---: |
+| Guarded DS, global-alias scope | 4.752301 | 8.222815 | |
+| Read first row through global address | 4.775001 | 8.228295 | 11/24 |
+| Read extra zero row, including initialization | 4.753981 | 8.231594 | 12/24 |
+| Guarded DS, bounded-descriptor scope | 4.731162 | 8.098698 | |
+| Bounded buffer returning zero | 4.712403 | 8.074958 | 16/24 |
+| Bounded buffer aliasing the first row | 4.742722 | 8.147976 | 10/24 |
+
+Both scopes reproduce all 13,107,200 F16 gate/up results,
+52,428,800 F32 down results and 2,048 guards. Bounded zero wins
+20 of 24 isolated gate/up pairs and reduces its median by 0.397%.
+The chain median decreases by 0.293%, with paired order medians
+of -0.045% and -0.366%. The exact rebuilt control shows 0.515%
+gate variation between the two loaded module instances. These
+measurements support an original-model screen against the
+composed provider. The global aliases remain diagnostic.
+
+The first local audit counted duplicate device symbol entries.
+The bounded audit initially expected 24 buffer load sites and
+corrected the count after reconciling all 50 wide loads. Collection
+also retained the initial JSON summary before pulling the archived
+inventory. Both GPU commands and reviews exit zero, both local
+replays verify all 17 hashes per scope, and both external checks pass.
+[Global-alias fixture](../evidence/halo-qwen-q4-gate-unconditional-activation-fixture-20261128-r1/local-review.json) ·
+[Bounded fixture](../evidence/halo-qwen-q4-gate-ds-bounded-activation-fixture-20261128-r1/local-review.json) ·
+[Descriptor device audit](../evidence/qwen-q4-gate-ds-bounded-activation-build-r1/result.json).
+Global-alias plan `d508c9c1c99baaf3fb53ddbf4096393fdb8f12320997ea0094fe6aa7ef9df511`,
+strong `8eaa60cd5d192f241939050146f6c03e0da3a1d1ec1748de221fb8073fea29ed`,
+release `63cd41293a44af31e13ad0ad3cd48030d41eda1b27b686899de412b3939685d0`.
+Bounded plan `3cf6902c8c6d83123dde05fded91e03ecc0d76b8e4cc56497a1d158bb32a3380`,
+strong `c6691097543f24fc10f2a85c138555230d313029d72fe4acbb2e175c473b29cb`,
+release `12c8b704246070812ce2c97e16a9f83c5912f77564364cd0c42c585bc42a135e`.
+
+The native comparison links the bounded-zero body into both clients.
+It preserves 56 archive members and all 61 original routed device
+bodies, including ten verified IQ2 table relocations. The new body
+matches the fixture's instructions and resources. Both masked
+identities and four targeted ASan/UBSan host CTests pass.
+
+| Original Q4 C1 PP2048/TG128 AR | Composed control | Bounded activation | Change |
+| --- | ---: | ---: | ---: |
+| Prefill aggregate (tok/s) | 1668.802 | 1676.124 | +0.439% |
+| Prefill, control first (tok/s) | 1685.918 | 1678.647 | -0.431% |
+| Prefill, candidate first (tok/s) | 1652.029 | 1673.609 | +1.306% |
+| AR decode aggregate (tok/s) | 26.01802 | 26.02193 | +0.015% |
+| 48 gate/up calls in separate TG1 traces (ms) | 221.658 | 222.084 | +0.192% |
+
+Both arms use the six-stage composition with identical input and
+disabled prefix reuse. Two excluded warmups precede eight balanced
+pairs. Full first and restored logits, all 128 IDs and every other
+normalized launch signature match. Four prefill pairs improve,
+all with the candidate first. The paired median is -0.044%. Two
+control samples below 1625 tok/s dominate the aggregate. Excluding
+their complete pairs as a sensitivity check changes the six-pair
+aggregate from 1684.533 to 1680.783 tok/s (-0.223%). The primary
+comparison retains all eight. Prefill kernel sums grow by 7.313 ms
+in the two traces. Gate/up accounts for 0.426 ms and the remaining
+families account for 6.887 ms of that difference. Keep the guarded
+global loads in the composed reference, which previously measured
+1683.455 tok/s with all eight pairs favorable.
+
+The native commands and frozen review exit zero. Local replay verifies
+151 hashes, and both external scans pass with empty owned groups and KFD.
+[Original-mode comparison](../evidence/halo-qwen-q4-gate-ds-bounded-activation-core2k-20261128-r1/local-review.json) ·
+[All samples and paired order](../evidence/halo-qwen-q4-gate-ds-bounded-activation-core2k-20261128-r1/paired-analysis.json) ·
+[Relink audit](../evidence/qwen-q4-gate-ds-bounded-activation-model-build-r1/result.json).
+Plan `fc52ecbe64dc212c1331e4c30e63f6686118aae70cd41ad0ca5c3d36a5cc140f`,
+strong `672eacaf5360d288b46b96ed882a88aac8d864460abffddd7ccb81b63559ad80`,
+release `23b5b2d6a308627a25186a1749a19262818702d48ca6030e0bd832e907e505b1`.
+
+#### Guarded selection of the composed provider
+
+A separate local relink makes the measured composition the default
+inside the existing wide Q4 profile. It centralizes activation
+behind one selector and the ordinary first PP2048 request at
+4096 allocated tokens, with the original Q4_K/MXFP4 shapes.
+It forwards this decision to boundary GDN and HC retirement.
+The existing batch-call symbols and the original HC C entry
+remain available. Ordinary attention and decode share their
+existing fallback. Setting the selector to zero reverts the six
+composed changes together.
+
+Both masked bench and server identities match. The two changed
+archive members keep all 32 device bodies in the recompiled HIP
+member bit-identical and retain the other 55 members. A host-only
+ASan/UBSan witness extracts the actual selection code and checks
+the default, rollback, four prerequisite overrides, Q2 format,
+noninitial positions, continuation capacity, short chunks,
+observer, and altered expert geometry. Its initial invocation
+looked for a separately linked option parser. The successful test
+uses the inline C17 parser from the owning header. Original-model
+default dispatch and throughput still require qualification.
+[Guarded relink](../evidence/qwen-q4-composed-default-build-r1/result.json) ·
+[Host guard](../evidence/qwen-q4-composed-default-build-r1/check-host-guard.log).
+
 ### DS transport for half-wave Q4_K gate/up operands
 
 The selected execution-counter pass reports 5,384 VALU instructions
