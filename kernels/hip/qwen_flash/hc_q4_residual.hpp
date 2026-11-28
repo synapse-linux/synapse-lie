@@ -94,6 +94,16 @@ __global__ void Q4DimensionOwnerNextInject(float* res,const float* expert_out,co
     const float* inject,std::uint32_t inject_parts,const float* gamma,std::uint32_t hidden,
     float eps,__half* norm_half,const float* prior_out,const float* prior_weight,float* norm_scales,
     const float* next_w,float* next_inject) {
+  constexpr bool kStreamExpertLoads = false;
+#include "hc_q4_register_epilogue.inc"
+}
+
+__global__ void Q4StreamingExpertNextInject(float* res,const float* expert_out,const float* weights,
+    const float* shared_out,const float* gate,std::uint32_t gate_stride,std::uint32_t used,
+    const float* inject,std::uint32_t inject_parts,const float* gamma,std::uint32_t hidden,
+    float eps,__half* norm_half,const float* prior_out,const float* prior_weight,float* norm_scales,
+    const float* next_w,float* next_inject) {
+  constexpr bool kStreamExpertLoads = true;
 #include "hc_q4_register_epilogue.inc"
 }
 
@@ -132,8 +142,14 @@ extern "C" bool lie_hip_qwen_hc_q4_residual_resume(float* res,const float* prior
     // publishing the next ones into the same allocation.
     static const bool dimension_owner = lie_kernel_variant_enabled(true,
         std::getenv("LIE_DIAG_Q4_HC_DIMENSION_OWNER"));
-    const auto kernel = dimension_owner ? lie::qwen_hip::hc::Q4DimensionOwnerNextInject
-                                       : lie::qwen_hip::hc::FusedQ4MoeNextInject;
+    static const bool stream_experts = lie_kernel_variant_enabled(false,
+        std::getenv("LIE_DIAG_Q4_HC_STREAM_EXPERT"));
+    // The exact first-chunk FFN publishes the matching 16-byte-aligned rows.
+    const bool use_streamed = stream_experts && state->packed_mix_only &&
+                             reinterpret_cast<uintptr_t>(expert) % 16 == 0;
+    const auto ordered = use_streamed ? lie::qwen_hip::hc::Q4StreamingExpertNextInject
+                                      : lie::qwen_hip::hc::Q4DimensionOwnerNextInject;
+    const auto kernel = dimension_owner ? ordered : lie::qwen_hip::hc::FusedQ4MoeNextInject;
     hipLaunchKernelGGL(kernel,dim3(2048),dim3(256),0,
         st,res,expert,expert_weight,shared,gate,513,10,inject,3,gamma,2560,eps,
         half,prior_out,prior_weight,norm_scales,next_w,inject);

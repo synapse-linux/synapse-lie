@@ -10380,6 +10380,30 @@ release. Both clients contain the checked Plane128 upload entry.
 [Corrected original-model plan](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/plan.json).
 Plan `c0f19a275c9a9e505abaffc97e532910aa788bae98cb7a8727f070681c240379`.
 
+##### Stream only routed F32 reads in the shared Q4 HC retirement
+
+The ordinary first PP2048 path has 46 dimension-owner HC retirements
+in the retained stock trace. The separately selectable alternative
+changes the ten per-output routed F32 vector reads to non-temporal
+loads. It preserves the four-component FMA order, shared expert
+addition, prior residual, normalization and next injection. It
+uses the same producer, buffer extent and stage lifetime. The
+binding also requires the exact packed FFN view and aligned expert
+rows. Later chunks and decode retain their previous dispatch.
+
+The code shares the current HC body and replaces only one HIP archive
+member. The candidate matches the earlier composed run's streamed
+device instructions and resources. All 31 prior kernels in the
+member and the other 56 archive members match. Bench and server
+pass masked build-info. Four focused host tests pass under ASan and
+UBSan with leak detection disabled. The independent HC experiment
+uses `LIE_DIAG_Q4_HC_STREAM_EXPERT=1`, with the same weight layout
+in both arms. The earlier composed model run does not attribute an
+isolated throughput gain to this change.
+[ISA comparison](../evidence/qwen-q4-hc-stream-expert-owned-r1/isa.json) ·
+[Linked clients](../evidence/qwen-q4-hc-stream-expert-owned-r1/result.json) ·
+[Host tests](../evidence/qwen-q4-hc-stream-expert-owned-r1/host-ctest.log).
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token

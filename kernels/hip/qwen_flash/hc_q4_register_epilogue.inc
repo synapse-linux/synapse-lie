@@ -30,8 +30,16 @@ for (unsigned p = 0; p < parts; ++p) {
     if (i < width) {
         const float* expert_row = expert_out + static_cast<std::size_t>(token) * used * hidden + i;
         float4 acc{};
-        for (unsigned s = 0; s < used; ++s)
-            Accumulate4(acc, weights[token * used + s], Load4(expert_row + static_cast<std::size_t>(s) * hidden));
+        for (unsigned s = 0; s < used; ++s) {
+            const auto* src = expert_row + static_cast<std::size_t>(s) * hidden;
+            if constexpr (kStreamExpertLoads) {
+                using ExpertWords = std::uint32_t __attribute__((ext_vector_type(4), may_alias));
+                const auto words = __builtin_nontemporal_load(reinterpret_cast<const ExpertWords*>(src));
+                Accumulate4(acc, weights[token * used + s], __builtin_bit_cast(float4, words));
+            } else {
+                Accumulate4(acc, weights[token * used + s], Load4(src));
+            }
+        }
         Accumulate4(acc, g, Load4(shared_out + token_dim + i));
         const auto prior = Load4(prior_out + token_dim + i);
 #pragma unroll
