@@ -70,6 +70,8 @@ bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
 bool lie_hip_qwen_hc_pack_ssm_input(const void *up, const void *low,
     const lie_qwen_hc_norm_state *, void *packed, void *stream);
 bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding *, void *stream);
+/* The paired boundary-aware GDN consumes the omitted convolution rows. */
+bool lie_hip_qwen_f16_ssm_packed_interior(const lie_qwen_ssm_packed_binding *, void *stream);
 /* Q8_0 M2560/K6144 projection over the matching PP2048 GDN loan. */
 bool lie_hip_qwen_ssm_project_panel16(const void *weights, const void *panel,
     float *out, void *stream);

@@ -4,6 +4,7 @@
 #define LIE_QWEN_HIP_RECURRENT_HPP
 #include "lie/qwen_recurrent.h"
 #include "scalar.hpp"
+#include "ssm_conv4.hpp"
 #include "reductions.hpp"
 #include "q8_layout.hpp"
 #include <hip/hip_runtime.h>
@@ -442,6 +443,9 @@ __global__ void GdnEpilogueKernel(const float* raw, const float* z,
 #include "gdn_prefill_fused.inc"
 #define LIE_GDN_PREFILL_PANEL16 1
 #include "gdn_prefill_fused.inc"
+#define LIE_GDN_PREFILL_BOUNDARY 1
+#include "gdn_prefill_fused.inc"
+#undef LIE_GDN_PREFILL_BOUNDARY
 #undef LIE_GDN_PREFILL_PANEL16
 #endif
 

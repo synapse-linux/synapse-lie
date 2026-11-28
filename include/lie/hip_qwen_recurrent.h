@@ -39,6 +39,10 @@ bool lie_hip_qwen_gdn_prefill_fused(const lie_qwen_gdn_bindings *, uint32_t rows
 /* Exact PP2048 convolved input, no snapshots. F16 output is Panel16. */
 bool lie_hip_qwen_gdn_prefill_panel16(const lie_qwen_gdn_bindings *,
     bool row_split, void *stream);
+/* Matching interior-only projection. Consume raw boundary rows before
+ * publishing the next convolution history. */
+bool lie_hip_qwen_gdn_prefill_boundary_panel16(const lie_qwen_gdn_bindings *,
+    bool row_split, void *stream);
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);

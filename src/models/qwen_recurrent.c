@@ -202,6 +202,19 @@ bool lie_qwen_gdn_prefill_fused_plan(uint32_t rows, uint32_t kh, uint32_t vh,
     *out = p;
     return true;
 }
+bool lie_qwen_gdn_prefill_boundary_plan(bool row_split, bool state_snapshots,
+        bool conv_snapshots, bool half_output, lie_qwen_recurrent_plan *out) {
+    lie_qwen_recurrent_plan p;
+    if (!out || !lie_qwen_gdn_prefill_fused_plan(2048, 16, 48, 128, 4, row_split,
+            true, state_snapshots, conv_snapshots, half_output, &p))
+        return false;
+    const lie_qwen_recurrent_step recurrence = p.steps[2];
+    p.steps[2] = p.steps[1];
+    p.steps[1] = p.steps[0];
+    p.steps[0] = recurrence;
+    *out = p;
+    return true;
+}
 bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t kh, uint32_t vh,
                              lie_qwen_recurrent_plan *out) {
     lie_qwen_recurrent_plan p = {0};

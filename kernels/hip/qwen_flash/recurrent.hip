@@ -101,17 +101,31 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
     return lie_hip_qwen_gdn_window(b, rows, kh, vh, dim, kernel, row_split,
                                     convolved, window, queue);
 }
-template<bool fused_half, bool fused_prefill = false, bool panel16 = false>
+template<bool fused_half, bool fused_prefill = false, bool panel16 = false,
+         bool packed_boundary = false>
 static bool gdn_window_owned(const lie_qwen_gdn_bindings *b, uint32_t rows,
     uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
     bool convolved, uint32_t window, void *queue) {
     lie_qwen_recurrent_plan p{};
     if (!b) return false;
     if constexpr (fused_prefill) {
-        if (!lie_qwen_gdn_prefill_fused_plan(rows, kh, vh, dim, kernel, row_split, convolved,
-                b->state_snapshots.rows[0] != nullptr, b->conv_snapshots.rows[0] != nullptr,
-                b->out_half && !b->out_q8, &p) ||
-            reinterpret_cast<std::uintptr_t>(b->conv_scratch) % 16 ||
+        const bool state_snapshots = b->state_snapshots.rows[0] != nullptr;
+        const bool conv_snapshots = b->conv_snapshots.rows[0] != nullptr;
+        const bool half_output = b->out_half && !b->out_q8;
+        if constexpr (packed_boundary) {
+            static_assert(panel16);
+            if (b->qkv_stride != 16384 || !b->conv_w ||
+                (reinterpret_cast<std::uintptr_t>(b->qkv) |
+                 reinterpret_cast<std::uintptr_t>(b->conv_w) |
+                 reinterpret_cast<std::uintptr_t>(b->conv_state)) % 16 ||
+                !lie_qwen_gdn_prefill_boundary_plan(row_split, state_snapshots,
+                    conv_snapshots, half_output, &p))
+                return false;
+        } else if (!lie_qwen_gdn_prefill_fused_plan(rows, kh, vh, dim, kernel, row_split,
+                convolved, state_snapshots, conv_snapshots, half_output, &p)) {
+            return false;
+        }
+        if (reinterpret_cast<std::uintptr_t>(b->conv_scratch) % 16 ||
             reinterpret_cast<std::uintptr_t>(b->state) % 16 ||
             reinterpret_cast<std::uintptr_t>(b->z) % 16 ||
             reinterpret_cast<std::uintptr_t>(b->out_half) % 2 || b->z_stride % 4)
@@ -200,7 +214,13 @@ static bool gdn_window_owned(const lie_qwen_gdn_bindings *b, uint32_t rows,
 #endif
 #if defined(LIE_QWEN_GDN_PREFILL_FUSED_GFX1151) && LIE_QWEN_GDN_PREFILL_FUSED_GFX1151
         case LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF:
-            if constexpr (panel16) {
+            if constexpr (packed_boundary) {
+                hipLaunchKernelGGL(GdnPrefillBoundary2048Panel16Kernel, grid(s),
+                    dim3(s.grid.threads), 0, stream, b->conv_scratch, b->alpha_beta,
+                    b->a, b->dt, b->z, b->z_stride, b->norm_w, b->state,
+                    static_cast<__half *>(b->out_half), rows, kh, vh, b->eps,
+                    b->qkv, b->conv_w, b->conv_state);
+            } else if constexpr (panel16) {
                 hipLaunchKernelGGL(GdnPrefillFull2048Panel16Kernel, grid(s),
                     dim3(s.grid.threads), 0, stream, b->conv_scratch, b->alpha_beta,
                     b->a, b->dt, b->z, b->z_stride, b->norm_w, b->state,
@@ -248,6 +268,13 @@ extern "C" bool lie_hip_qwen_gdn_prefill_panel16(const lie_qwen_gdn_bindings *b,
     return b && (reinterpret_cast<std::uintptr_t>(b->out_half) & 15u) == 0 &&
         gdn_window_owned<false, true, true>(b, 2048, 16, 48, 128, 4,
                                            row_split, true, 4, queue) &&
+        hipGetLastError() == hipSuccess;
+}
+extern "C" bool lie_hip_qwen_gdn_prefill_boundary_panel16(const lie_qwen_gdn_bindings *b,
+    bool row_split, void *queue) {
+    return b && (reinterpret_cast<std::uintptr_t>(b->out_half) & 15u) == 0 &&
+        gdn_window_owned<false, true, true, true>(b, 2048, 16, 48, 128, 4,
+                                                 row_split, true, 4, queue) &&
         hipGetLastError() == hipSuccess;
 }
 #endif

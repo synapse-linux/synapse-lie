@@ -264,6 +264,18 @@ int main() {
     CHECK(!lie_qwen_gdn_prefill_fused_plan(8, 16, 48, 128, 4, false, false,
           true, true, true, &p));
     CHECK(!std::memcmp(&p, &saved, sizeof(p)));
+    CHECK(lie_qwen_gdn_prefill_boundary_plan(true, false, false, true, &p));
+    CHECK(p.step_count == saved.step_count && p.elements == saved.elements &&
+          p.history_elements == saved.history_elements);
+    CHECK(!std::memcmp(&p.steps[0], &saved.steps[2], sizeof(p.steps[0])));
+    CHECK(!std::memcmp(&p.steps[1], &saved.steps[0], sizeof(p.steps[1])));
+    CHECK(!std::memcmp(&p.steps[2], &saved.steps[1], sizeof(p.steps[2])));
+    saved = p;
+    CHECK(!lie_qwen_gdn_prefill_boundary_plan(false, false, false, true, &p));
+    CHECK(!lie_qwen_gdn_prefill_boundary_plan(true, true, false, true, &p));
+    CHECK(!lie_qwen_gdn_prefill_boundary_plan(true, false, true, true, &p));
+    CHECK(!lie_qwen_gdn_prefill_boundary_plan(true, false, false, false, &p));
+    CHECK(!std::memcmp(&p, &saved, sizeof(p)));
     lie_qwen_rollback_rows rows{};
     rows.rows[0] = storage;
     CHECK(lie_qwen_rollback_rows_valid(rows, 1) && !lie_qwen_rollback_rows_valid(rows, 3));

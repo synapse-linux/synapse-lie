@@ -6519,6 +6519,29 @@ Plan `e9eeb633f395a84232f65368d488be085db282e8a3dd4b1fe4eba82deab58014`,
 strong `47816d70a715c77cc85f6a5a62caf426cba0ce61f7e4e2892ae16afdee378a06`,
 release `7c8556bae04fb56facae2fbd0c2f2b6ec193c3545f7f8567a1454d8ee1ee4de3`.
 
+The shared provider now builds that boundary-aware consumer from the
+same GDN body as the standard Panel16 path. The interior projection and
+the GDN consumer share the same four-tap F32 expression. One opt-in
+decision, `LIE_DIAG_QWEN_Q4_GDN_PACKED_BOUNDARY=1`, controls both halves
+on original Q4 packed PP2048. The C17 plan executes the recurrence
+before publishing convolution history. Its plan fixture checks exact
+step descriptors and rejects snapshots, non-split recurrence and a
+non-F16 output. Other shapes keep the existing projection and history
+order.
+
+The linked candidate matches the earlier combined-model GDN device
+body. The other 23 recurrence and 36 projection bodies match their
+selected controls byte for byte. Both shared clients link and pass
+masked identity. Three focused ASan/UBSan host checks pass with leak
+detection disabled. The retained model traces were replayed to verify
+that the 34 packed projection, recurrence and history chains match
+after accounting for the removed boundary and the delayed history
+update. The shared-provider throughput comparison remains pending.
+[Build receipt](../evidence/qwen-q4-gdn-boundary-owned-r1/build-result.json) ·
+[ISA comparison](../evidence/qwen-q4-gdn-boundary-owned-r1/isa.json) ·
+[Host checks](../evidence/qwen-q4-gdn-boundary-owned-r1/host-ctest.log) ·
+[Trace replay](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r1/retained-trace-check.json).
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez

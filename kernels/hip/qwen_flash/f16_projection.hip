@@ -9,6 +9,7 @@
 #include "hc_norm.hpp"
 #include "rope.hpp"
 #include "scalar.hpp"
+#include "ssm_conv4.hpp"
 #include <type_traits>
 #if (defined(LIE_QWEN_SSM_LDS_COLOUR_ENABLED) && LIE_QWEN_SSM_LDS_COLOUR_ENABLED) || \
     (defined(LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC)
@@ -30,20 +31,11 @@ using namespace q8_layout;
 using scalar::kThreads;
 using scalar::SigmoidF;
 using scalar::SiluF;
+using scalar::SsmConv4Value;
 using scalar::WaveSum;
 using hc_mix::HcMixEpilogueVec4Kernel;
 using hc_mix::HcMixEpilogueF16Kernel;
 namespace {
-// Keep the separate four-tap convolution's F32 rounding order when its
-// inputs come from the projection's LDS tile.
-__device__ __forceinline__ float SsmConv4Value(float4 w, float x0, float x1,
-                                               float x2, float x3) {
-  float acc = __fmaf_rn(w.x, x0, __fmul_rn(w.y, x1));
-  acc = __fmaf_rn(w.z, x2, acc);
-  acc = __fmaf_rn(w.w, x3, acc);
-  return SiluF(acc);
-}
-
 constexpr unsigned kSsmProjectionTileTokens = 32;
 
 // The fused projection leaves each 32-token tile's first and last three
@@ -794,7 +786,8 @@ extern "C" bool lie_hip_qwen_hc_pack_ssm_input(const void* up, const void* low,
   return hipGetLastError() == hipSuccess;
 }
 
-extern "C" bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding* b, void* stream) {
+static bool PackedSsmProjection(const lie_qwen_ssm_packed_binding* b,
+                                bool publish_boundary, void* stream) {
   lie_qwen_f16_projection_plan ssm{}, alpha{};
   if (!lie_qwen_ssm_packed_plan(b, &ssm, &alpha))
     return false;
@@ -806,14 +799,22 @@ extern "C" bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding* b
       nullptr, nullptr, nullptr, b->coefficients, b->convolved, AttentionProjectionOutput{});
   if (hipGetLastError() != hipSuccess)
     return false;
-  hipLaunchKernelGGL(SsmConvBoundaryKernel, dim3(ssm.boundary_grid_x, ssm.boundary_grid_y, 3),
-      dim3(256), 0, queue, b->qkv, b->coefficients, b->history, b->convolved, 2048, 10240, 16384);
-  if (hipGetLastError() != hipSuccess)
-    return false;
+  if (publish_boundary) {
+    hipLaunchKernelGGL(SsmConvBoundaryKernel, dim3(ssm.boundary_grid_x, ssm.boundary_grid_y, 3),
+        dim3(256), 0, queue, b->qkv, b->coefficients, b->history, b->convolved, 2048, 10240, 16384);
+    if (hipGetLastError() != hipSuccess)
+      return false;
+  }
   hipLaunchKernelGGL((DenseF16AlphaBetaPackedOnlyKernel<64,64,2,2,4,1,false,false,false,true>),
       dim3(alpha.grid_x, alpha.grid_y), dim3(alpha.threads), 0, queue, b->alpha_weights,
       input, b->alpha_beta, 2048, 96, 2560);
   return hipGetLastError() == hipSuccess;
+}
+extern "C" bool lie_hip_qwen_f16_ssm_packed(const lie_qwen_ssm_packed_binding* b, void* stream) {
+  return PackedSsmProjection(b, true, stream);
+}
+extern "C" bool lie_hip_qwen_f16_ssm_packed_interior(const lie_qwen_ssm_packed_binding* b, void* stream) {
+  return PackedSsmProjection(b, false, stream);
 }
 #endif
 

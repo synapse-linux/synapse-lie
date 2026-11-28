@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Pair the interior-only packed SSM projection with the GDN consumer that reads the preceding convolution history.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool convolved = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n  if (packed_ssm) {",
+      "new": "  bool convolved = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED\n  const bool panel_shape = panel_gdn && gdn_route.output == LIE_QWEN_GDN_OUTPUT_HALF &&\n      c.ssm_num_k_heads == 16 && c.ssm_num_v_heads == 48 &&\n      c.ssm_head_dim == 128 && c.ssm_conv_kernel == 4 &&\n      l.ssm_out.type == GgmlType::kQ8_0 &&\n      l.ssm_out.rows == 2560 && l.ssm_out.cols == 6144;\n  static const bool enable_boundary = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_Q4_GDN_PACKED_BOUNDARY\"));\n  const bool fuse_boundary = enable_boundary && packed_ssm && panel_shape &&\n      !speculative && n_tokens == 2048 && gdn_route.row_split &&\n      l.ffn_gate_exps.type == GgmlType::kQ4_K &&\n      l.ffn_down_exps.type == GgmlType::kMXFP4;\n  if (packed_ssm) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!gdn_route.probe_convolved_f16 || !DenseF16Route(l.ssm_in, n_tokens) ||\n        !lie_hip_qwen_f16_ssm_packed(&binding, stream_)) {",
+      "new": "    const auto project = fuse_boundary ? lie_hip_qwen_f16_ssm_packed_interior\n                                       : lie_hip_qwen_f16_ssm_packed;\n    if (!gdn_route.probe_convolved_f16 || !DenseF16Route(l.ssm_in, n_tokens) ||\n        !project(&binding, stream_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (panel_gdn && convolved && gdn_route.output == LIE_QWEN_GDN_OUTPUT_HALF &&\n      c.ssm_num_k_heads == 16 && c.ssm_num_v_heads == 48 &&\n      c.ssm_head_dim == 128 && c.ssm_conv_kernel == 4 &&\n      l.ssm_out.type == GgmlType::kQ8_0 &&\n      l.ssm_out.rows == 2560 && l.ssm_out.cols == 6144) {",
+      "new": "  if (panel_shape && convolved) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!lie_hip_qwen_gdn_prefill_panel16(&binding, gdn_route.row_split, stream_) ||",
+      "new": "    const auto recurrence = fuse_boundary ? lie_hip_qwen_gdn_prefill_boundary_panel16\n                                          : lie_hip_qwen_gdn_prefill_panel16;\n    if (!recurrence(&binding, gdn_route.row_split, stream_) ||"
+    }
+  ]
+}

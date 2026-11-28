@@ -33,7 +33,9 @@ static __device__ __forceinline__ float GdnPrefillRounded(float value) {
 
 #endif
 __launch_bounds__(kGdnPrefillWaves * 32) __global__
-#ifdef LIE_GDN_PREFILL_PANEL16
+#if defined(LIE_GDN_PREFILL_BOUNDARY)
+    void GdnPrefillBoundary2048Panel16Kernel(const float* conv_out, const float* alpha_beta,
+#elif defined(LIE_GDN_PREFILL_PANEL16)
     void GdnPrefillFull2048Panel16Kernel(const float* conv_out, const float* alpha_beta,
 #else
     void GdnPrefillFusedHalfKernel(const float* conv_out, const float* alpha_beta,
@@ -46,7 +48,11 @@ __launch_bounds__(kGdnPrefillWaves * 32) __global__
                                    float* state, __half* out_half, std::uint32_t n_tokens,
 #endif
                                    std::uint32_t k_heads, std::uint32_t v_heads,
-                                   float eps) {
+                                   float eps
+#ifdef LIE_GDN_PREFILL_BOUNDARY
+                                   , const float* raw, const float* taps, const float* history
+#endif
+                                   ) {
 #ifdef LIE_GDN_PREFILL_PANEL16
   constexpr unsigned PanelTokens = 16;
   constexpr std::uint32_t n_tokens = 2048;
@@ -124,11 +130,42 @@ __launch_bounds__(kGdnPrefillWaves * 32) __global__
   Window r0;
   Window r1;
   Window r2;
+#ifdef LIE_GDN_PREFILL_BOUNDARY
+  constexpr unsigned raw_stride = 16384;
+  constexpr unsigned tile_tokens = 32;
+  // The packed projection leaves the first three rows of each tile raw.
+  const auto load_boundary = [&](const float* source, unsigned token) {
+    const unsigned channel = static_cast<unsigned>(source - conv_out);
+    float4 rows[4];
+#pragma unroll
+    for (int tap = 0; tap < 4; ++tap) {
+      const int row = static_cast<int>(token) - 3 + tap;
+      const float* ptr = row < 0 ? history + (row + 3) * channels
+                                : raw + static_cast<std::size_t>(row) * raw_stride;
+      rows[tap] = *reinterpret_cast<const float4*>(ptr + channel);
+    }
+    const auto* weights = reinterpret_cast<const float4*>(taps + channel * 4);
+    using scalar::SsmConv4Value;
+    return float4{SsmConv4Value(weights[0], rows[0].x, rows[1].x, rows[2].x, rows[3].x),
+                  SsmConv4Value(weights[1], rows[0].y, rows[1].y, rows[2].y, rows[3].y),
+                  SsmConv4Value(weights[2], rows[0].z, rows[1].z, rows[2].z, rows[3].z),
+                  SsmConv4Value(weights[3], rows[0].w, rows[1].w, rows[2].w, rows[3].w)};
+  };
+#endif
   // Past the last token the rows are clamped to it and never used.
   const auto load_window = [&](int w, Window& r) {
     const auto t = static_cast<std::size_t>(min((w * kW) + load_token, last));
-    r.x0 = *reinterpret_cast<const float4*>(src0 + t * channels);
-    r.x1 = *reinterpret_cast<const float4*>(src1 + t * stride1);
+#ifdef LIE_GDN_PREFILL_BOUNDARY
+    if (t % tile_tokens < 3) {
+      r.x0 = load_boundary(src0, t);
+      r.x1 = qk_wave ? load_boundary(src1, t)
+                     : *reinterpret_cast<const float4*>(src1 + t * stride1);
+    } else
+#endif
+    {
+      r.x0 = *reinterpret_cast<const float4*>(src0 + t * channels);
+      r.x1 = *reinterpret_cast<const float4*>(src1 + t * stride1);
+    }
     r.gate = gate_src[t * 2 * v_heads];
   };
   const auto commit_window = [&](const Window& r, int lds, int zslot) {
