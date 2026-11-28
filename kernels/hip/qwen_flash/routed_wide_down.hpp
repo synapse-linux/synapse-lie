@@ -6,6 +6,8 @@
 #ifndef LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
 #define LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
 #include "routed.hpp"
+#include "lie/qwen_moe_vector.h"
+#include "lie/qwen_ssm_q8_address.h"
 #include "../packed_dot.hpp"
 #include "../quantized_codebooks.hpp"
 #include "../quantized_support.hpp"
@@ -73,6 +75,7 @@ __launch_bounds__(256) __global__
   constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   constexpr int kMxfp4EpilogueTokens = 32;
+  constexpr bool kPlane128 = false, kTypedPlane = false;
 #include "routed_wide_down_body.inc"
 }
 
@@ -92,6 +95,7 @@ __launch_bounds__(256) __global__
   constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   static_assert(kMxfp4EpilogueTokens == 32 || (BN == 128 && kMxfp4EpilogueTokens == 16));
+  constexpr bool kPlane128 = false, kTypedPlane = false;
 #include "routed_wide_down_body.inc"
 }
 
@@ -110,6 +114,7 @@ __launch_bounds__(256) __global__
   constexpr bool kLdsOnlyStageBarrier = false, kMxPersistentZero = true;
   constexpr bool kMxPaddingRow = true;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
+  constexpr bool kPlane128 = false, kTypedPlane = false;
 #include "routed_wide_down_body.inc"
 }
 
@@ -129,6 +134,42 @@ __launch_bounds__(256) __global__
   constexpr bool kMxPaddingRow = false;
   constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
   constexpr int kMxfp4EpilogueTokens = 32;
+  constexpr bool kPlane128 = false, kTypedPlane = false;
+#include "routed_wide_down_body.inc"
+}
+
+static __global__ void Mxfp4Plane128Pack(const std::uint8_t* __restrict__ raw,
+                                         std::uint8_t* __restrict__ packed) {
+  constexpr unsigned plane = LIE_QWEN_MXFP4_PLANE_ROWS;
+  constexpr unsigned stages = LIE_QWEN_MXFP4_DOWN_K / 64;
+  const unsigned task = blockIdx.x * blockDim.x + threadIdx.x;
+  const unsigned within_plane = task % plane;
+  const unsigned panel = task / plane;
+  const unsigned stage = panel % stages;
+  const unsigned row = (panel / stages) * plane + within_plane;
+  const auto* source = raw + (row * stages + stage) * 34;
+  auto* target = packed + panel * (plane * 34);
+  auto* codes = target + within_plane * 16;
+  __builtin_memcpy(__builtin_assume_aligned(codes, 16), source + 1, 16);
+  __builtin_memcpy(__builtin_assume_aligned(codes + plane * 16, 16), source + 18, 16);
+  const std::uint16_t scales = source[0] | (static_cast<std::uint16_t>(source[17]) << 8);
+  __builtin_memcpy(__builtin_assume_aligned(target + plane * 32 + within_plane * 2, 2),
+                   &scales, sizeof(scales));
+}
+
+template<int BN, bool kMxPaddingRow, bool kTypedPlane = false>
+__launch_bounds__(256) __global__ void RoutedDownPlane128Kernel(
+    const void* __restrict__ w, const __half* __restrict__ x,
+    const std::int32_t* __restrict__ tiles, const std::int32_t* __restrict__ pad_bounds,
+    const std::int32_t* __restrict__ rows_in, const std::int32_t* __restrict__ rows_out,
+    float* __restrict__ out, std::size_t requested_m, std::size_t requested_k) {
+  static_assert(BN == 64 || BN == 128);
+  static_assert(!kTypedPlane || (BN == 128 && kMxPaddingRow));
+  constexpr WeightType kType = WeightType::kMXFP4;
+  constexpr bool kMxRowScale = true, kLdsOnlyStageBarrier = false, kMxPersistentZero = true;
+  constexpr bool kPlane128 = true;
+  constexpr int kFeatureTile = 128, kWorkgroupThreads = 256;
+  constexpr int kMxfp4EpilogueTokens = 32;
 #include "routed_wide_down_body.inc"
 }
 
@@ -146,6 +187,7 @@ __launch_bounds__(512) static __global__ void RoutedDownMxfp4Bn64Bm256(
   constexpr int kFeatureTile = 256, kWorkgroupThreads = 512;
   constexpr int kMxfp4EpilogueTokens = 16;
   static_assert(requested_m % kFeatureTile == 0);
+  constexpr bool kPlane128 = false, kTypedPlane = false;
 #include "routed_wide_down_body.inc"
 }
 }

@@ -31,6 +31,11 @@ inline constexpr KernelTag RoutedDownPadAliasKernel{
 template<WeightType T,int BN,bool RowScale>
 inline constexpr KernelTag RoutedDownLdsOnlyKernel{
     "RoutedDownLdsOnlyKernel",uint32_t(T),128,BN,2,false,false,false,RowScale};
+template<int BN, bool Alias, bool Typed = false>
+inline constexpr KernelTag RoutedDownPlane128Kernel{
+    "RoutedDownPlane128Kernel",uint32_t(WeightType::kMXFP4),128,BN,2,Alias,false,Typed,true};
+inline constexpr KernelTag Mxfp4Plane128Pack{
+    "Mxfp4Plane128Pack",uint32_t(WeightType::kMXFP4),0,0,0,false,false,false};
 inline constexpr KernelTag RoutedDownMxfp4Bn64Bm256{
     "RoutedDownMxfp4Bn64Bm256",uint32_t(WeightType::kMXFP4),256,64,2,false,false,false,true};
 inline constexpr KernelTag BuildLastQ4Route{"BuildLastQ4Route",0,0,0,0,false,false,false};

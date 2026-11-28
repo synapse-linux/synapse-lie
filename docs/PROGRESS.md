@@ -10320,6 +10320,49 @@ Plan `bcc950190c4093a8f6b0638fd9f1a9c5686d76dcbdbb328518010246dc704af2`,
 strong `53636c5d46ff2339c29f3a53dfd26780a5bf8a8ddcf46135d5d950b7c72de07e`,
 release `e9a10f0aaef253636968ac64f2c2776676e73890f97e961d7100428d200839fa`.
 
+##### Owned Plane128 upload and routed prefill
+
+The optimized provider marks the device tensor only after the
+lossless conversion and guard clear complete. A single packed
+allocation replaces the same-sized raw allocation. Each
+conversion needs one temporary 445,648,896-byte allocation.
+The same provider is used by bench and server. The comparison
+switch is `LIE_QWEN_Q4_MXFP4_PLANE128=1` on the original
+48-layer Q4_K/MXFP4 trunk, gfx1151 wave32 and AR model load.
+
+The packed tensor selects an explicit reader in direct decode,
+batched decode, the final-row shortcut and wide routed prefill.
+The wide path supports separate maps and partial tiles. Only
+the 20,480-slot aliased BN128 binding uses the typed activation
+and weight resources. Other packed wide cases use ordinary
+loads. The raw entry refuses a packed operation. Packed and raw
+kernels share the ordered K16 computation, output retirement
+and launch plan.
+
+The .157 fixture verifies all 445,644,800 packed bytes and
+2,419,200 F32 words in five BN64/BN128 cases. They include
+partial tiles, expert 511, separate and aliased row maps, and
+activation rows at the end of the typed resource. Unwritten
+rows and 2,560 output guard words remain intact. The frozen
+review matches local replay, all 17 hashes pass, and both
+external scans report no owned processes or KFD clients.
+Two focused launch CTests pass with ASan/UBSan and leak
+detection disabled. The ISA audit retains 60 raw kernels,
+including ten checked IQ2 table relocations. The new provider
+rebuild matches the six fixture pack/down device bodies and
+the previously checked vector body. Both linked entry points
+pass masked identity. The prior source-generation failure
+used an obsolete executor anchor. The verified variant uses
+the current upstream checkpoint and the normal CMake recipe.
+
+[Pack and prefill fixture](../evidence/halo-qwen-q4-mxfp4-plane128-routed-owned-20261128-r1/local-review.json) ·
+[Preserved raw device bodies](../evidence/qwen-q4-mxfp4-plane128-routed-owned-r1/isa.json) ·
+[Provider and fixture device match](../evidence/qwen-q4-mxfp4-plane128-routed-owned-r1/provider-kernels.json) ·
+[Original-model A/B plan](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r1/plan.json).
+Fixture plan `6f9e1cdbd21596a88e015e621ae00a4d92394435256e1cfe11473c949027efc1`,
+strong `4fe23e51e6fc89766853f77474848700fad0b233e187dd5f0a1642ac2486b8eb`,
+release `5b39b0e64f9ad2b63739d83f86f9854b1602f2899c9478c36e8049577cf240ce`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token

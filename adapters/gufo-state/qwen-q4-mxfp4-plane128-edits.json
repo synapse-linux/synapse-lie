@@ -1,0 +1,72 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind the MXFP4 layout per loaded tensor and route every reader explicitly.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  lie_qwen_q8_planar_binding lie_planar_vocabulary{};",
+      "new": "  lie_qwen_q8_planar_binding lie_planar_vocabulary{};\n  std::size_t lie_mxfp4_plane128_bytes{0};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "#include \"lie/hip_qwen_q8_planar.h\"",
+      "new": "#include \"lie/hip_qwen_q8_planar.h\"\n#include \"lie/hip_qwen_routed.h\"\n#include \"lie/qwen_moe_vector.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "  // Qualified ordinary-decode preparation.",
+      "new": "#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151 && LIE_QWEN_MXFP4_ROWS4_GFX1151\n  const char* plane = std::getenv(\"LIE_QWEN_Q4_MXFP4_PLANE128\");\n  if (plane && std::strcmp(plane, \"1\") == 0 && mtp == nullptr &&\n      w.layers.size() == 48 && w.config.num_experts_used == 10 &&\n      std::all_of(w.layers.begin(), w.layers.end(), [](const LayerWeights& l) {\n        const auto& down = l.ffn_down_exps;\n        return l.ffn_gate_exps.type == core::GgmlType::kQ4_K &&\n            l.ffn_up_exps.type == core::GgmlType::kQ4_K &&\n            down.type == core::GgmlType::kMXFP4 &&\n            down.rows == LIE_QWEN_MXFP4_DOWN_M && down.cols == LIE_QWEN_MXFP4_DOWN_K &&\n            down.experts == LIE_QWEN_MXFP4_DOWN_EXPERTS &&\n            down.SizeBytes() == LIE_QWEN_MXFP4_DOWN_BYTES;\n      })) {\n    hipDeviceProp_t device{};\n    std::size_t free = 0, total = 0;\n    constexpr std::size_t payload = LIE_QWEN_MXFP4_DOWN_BYTES;\n    constexpr std::size_t allocation = payload + kTailMargin;\n    if (hipGetDeviceProperties(&device, 0) == hipSuccess && device.warpSize == 32 &&\n        std::strncmp(device.gcnArchName, \"gfx1151\", 7) == 0 &&\n        (device.gcnArchName[7] == '\\0' || device.gcnArchName[7] == ':') &&\n        hipMemGetInfo(&free, &total) == hipSuccess && free >= allocation) {\n      for (auto& layer : m->layers_) {\n        auto& tensor = layer.ffn_down_exps;\n        void* packed = nullptr;\n        if (!lie::hip_resources::Take(m->resources_, LIE_GPU_DEVICE, allocation, 100, &packed, error_msg))\n          return false;\n        if (!lie_hip_qwen_mxfp4_plane128_pack(tensor.data, payload, packed, payload, nullptr) ||\n            !lie::hip_resources::ZeroAsync(m->resources_, static_cast<std::uint8_t*>(packed) + payload,\n                                           kTailMargin, nullptr, error_msg) ||\n            hipStreamSynchronize(nullptr) != hipSuccess) {\n          up.Fail(\"MXFP4 Plane128 weight conversion failed\");\n          return false;\n        }\n        if (!lie::hip_resources::Release(m->resources_, tensor.data, error_msg))\n          return false;\n        tensor.data = packed;\n        tensor.lie_mxfp4_plane128_bytes = payload;\n      }\n      std::fprintf(stderr, \"LIE_Q4_MXFP4_PLANE128 {\\\"layers\\\":%zu,\\\"resident_delta_bytes\\\":0,\"\n                           \"\\\"temporary_bytes\\\":%zu}\\n\", m->layers_.size(), allocation);\n    }\n  }\n#endif\n  // Qualified ordinary-decode preparation."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "                    int input_k = 0);\n\n// Q4_K",
+      "new": "                    int input_k = 0, size_t plane128_bytes = 0);\n\n// Q4_K"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                                 float* out_b, bool gated, int input_k = 0) {",
+      "new": "                                 float* out_b, bool gated, int input_k = 0,\n                                 size_t plane128_bytes = 0) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "  const int input_stride = ne10_padded / QK8_1;\n  if (gated)",
+      "new": "  const int input_stride = ne10_padded / QK8_1;\n  if (plane128_bytes) {\n    if (gated || W_b)\n      return -1;\n    const lie_qwen_moe_vector_shape shape{static_cast<uint32_t>(weight_type),\n        static_cast<uint32_t>(K), static_cast<uint32_t>(M), static_cast<uint32_t>(n_tokens),\n        static_cast<uint32_t>(n_expert_used), static_cast<uint32_t>(input_stride), false, false};\n    return lie_hip_qwen_moe_mxfp4_plane128(&shape, n_experts, W, plane128_bytes,\n        src1_q8_1_ptr, ids, out_f32, stream) && hipGetLastError() == hipSuccess ? 0 : -3;\n  }\n  if (gated)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                               float* out_b, int input_k) {",
+      "new": "                               float* out_b, int input_k, size_t plane128_bytes) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                               out_b, false, input_k);",
+      "new": "                               out_b, false, input_k, plane128_bytes);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "            rows * c.num_experts_used, c.num_experts, 1, stream_) != 0)",
+      "new": "            rows * c.num_experts_used, c.num_experts, 1, stream_, nullptr, nullptr,\n            0, l.ffn_down_exps.lie_mxfp4_plane128_bytes) != 0)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const lie_qwen_experts_request expert_request{",
+      "new": "  if (w.lie_mxfp4_plane128_bytes) {\n    if (lie_qwen_mmq_moe_vec(mmq_scratch_, static_cast<int>(w.type), w.data,\n                            x, ids, out, M, K, T, E, U, stream_, nullptr, nullptr,\n                            K, w.lie_mxfp4_plane128_bytes) == 0)\n      return true;\n    AssignError(error_msg, \"routed MXFP4 Plane128 vector projection failed\");\n    return false;\n  }\n  const lie_qwen_experts_request expert_request{"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "namespace {\nbool Q4PrefillWideGeometry(",
+      "new": "namespace {\nbool Q4Mxfp4Down(const DeviceTensor& tensor, lie_qwen_routed_request request,\n                 const lie_qwen_routed_bindings& binding, std::uint32_t activation_rows,\n                 bool plane_alias, bool retire16, void* stream) {\n  if (tensor.lie_mxfp4_plane128_bytes) {\n    request.operation = LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN;\n    return lie_hip_qwen_q4_down_plane128(&request, &binding, tensor.lie_mxfp4_plane128_bytes,\n                                        activation_rows, plane_alias, stream);\n  }\n  if (retire16)\n    return lie_hip_qwen_q4_down_retire16(&request, &binding, stream);\n  return plane_alias ? lie_hip_qwen_q4_down_padding_row(&request, &binding, stream)\n                     : lie_hip_qwen_routed(&request, &binding, stream);\n}\n\nbool Q4PrefillWideGeometry("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const auto launch_down = Q4PrefillPaddingRow(l, iq2_scope)\n        ? lie_hip_qwen_q4_down_padding_row : lie_hip_qwen_routed;\n    if (!mapped || !lie_hip_qwen_routed_mixed_pair(&gate, &gate_binding, stream_) ||\n        !launch_down(&down, &down_binding, stream_)) {",
+      "new": "    if (!mapped || !lie_hip_qwen_routed_mixed_pair(&gate, &gate_binding, stream_) ||\n        !Q4Mxfp4Down(l.ffn_down_exps, down, down_binding, selected,\n                     Q4PrefillPaddingRow(l, iq2_scope), false, stream_)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (rows == 128 && Q4PrefillEpilogues(l, iq2_scope))\n        return lie_hip_qwen_q4_down_retire16(&request, &binding, stream_);\n      if (Q4PrefillPaddingRow(l, iq2_scope))\n        return lie_hip_qwen_q4_down_padding_row(&request, &binding, stream_);\n      return lie_hip_qwen_routed(&request, &binding, stream_);",
+      "new": "      return Q4Mxfp4Down(l.ffn_down_exps, request, binding, slots,\n                         Q4PrefillPaddingRow(l, iq2_scope),\n                         rows == 128 && Q4PrefillEpilogues(l, iq2_scope), stream_);"
+    }
+  ]
+}

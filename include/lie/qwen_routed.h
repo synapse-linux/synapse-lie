@@ -22,7 +22,8 @@ typedef enum {
     /* Diagnostic only: exact Q2 down shape, qualified target required. */
     LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS,
     LIE_QWEN_ROUTED_F16_WIDE_DOWN,
-    LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN
+    LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN,
+    LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN
 } lie_qwen_routed_operation;
 typedef struct {
     lie_qwen_routed_operation operation;

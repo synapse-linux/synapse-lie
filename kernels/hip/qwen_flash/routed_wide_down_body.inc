@@ -61,7 +61,13 @@
   // Activation fetch: BN tokens x (BK * 64) bytes per stage in 16-byte
   // chunks, eight per token.
   constexpr int kActFetch = BN * BK * 4 / kWorkgroupThreads;
+  constexpr unsigned kActivationBytes = 20480u * LIE_QWEN_MXFP4_DOWN_K * sizeof(__half);
+  const auto act_buffer = __builtin_amdgcn_make_buffer_rsrc(const_cast<__half*>(x),
+      0, kActivationBytes, LIE_SSM_Q8_GFX1151_RESOURCE_FLAGS);
+  const auto weight_buffer = __builtin_amdgcn_make_buffer_rsrc(const_cast<void*>(w),
+      0, LIE_QWEN_MXFP4_DOWN_BYTES, LIE_SSM_Q8_GFX1151_RESOURCE_FLAGS);
   const __half* a_src[kActFetch];
+  std::uint32_t a_offsets[kActFetch];
   int a_slot[kActFetch];
 #pragma unroll
   for (int i = 0; i < kActFetch; ++i) {
@@ -71,7 +77,9 @@
     const int c_row = t_local + t;
     const std::int32_t src =
         c_row < bucket_rows ? rows_in[bucket_begin + c_row] : -1;
-    if constexpr (kMxPaddingRow) {
+    if constexpr (kTypedPlane) {
+      a_offsets[i] = (static_cast<unsigned>(src >= 0 ? src : 0) * 640u + sub * 8u) * sizeof(__half);
+    } else if constexpr (kMxPaddingRow) {
       // Padded columns are independent and the output map discards them.
       a_src[i] = x + (static_cast<std::size_t>(src >= 0 ? src : 0) * k) + (sub * 8);
     } else {
@@ -80,6 +88,15 @@
     }
     a_slot[i] = (sub * kActStride) + t;
   }
+
+  // Each K64 plane stores aligned code vectors and a single pair
+  // of scale bytes for each output row. Total bytes equal the original.
+  constexpr std::size_t kStages = 640 / 64;
+  constexpr int plane_rows = LIE_QWEN_MXFP4_PLANE_ROWS;
+  const auto* plane_base = static_cast<const std::uint8_t*>(w) +
+      (static_cast<std::size_t>(expert) * LIE_QWEN_MXFP4_DOWN_M +
+       (row / plane_rows) * plane_rows) * (kStages * 34);
+  const unsigned row_in_plane = row % plane_rows;
 
   // Raw weights (scale word and 16 code bytes per K32 block) in two sets:
   // a stage computes from one while the next stage loads into the other.
@@ -94,27 +111,58 @@
   for (int i = 0; i < kActFetch; ++i)
     a_data[i] = make_uint4(0u, 0u, 0u, 0u);
   const auto fetch_stage = [&]<int S>(int kb0) {
+    if constexpr (kTypedPlane) {
+      static_assert(kPlane128);
+      const unsigned plane_row = static_cast<unsigned>(expert) * LIE_QWEN_MXFP4_DOWN_M
+          + (static_cast<unsigned>(row) & ~(plane_rows - 1u));
+      const unsigned panel = plane_row * 340u + static_cast<unsigned>(kb0 / BK) * (plane_rows * 34u);
+      const unsigned code_offset = panel + row_in_plane * 16u;
+      const unsigned scale_offset = panel + (plane_rows * 32u) + row_in_plane * 2u;
+      const auto pair = static_cast<std::uint16_t>(
+          __builtin_amdgcn_raw_buffer_load_b16(weight_buffer, scale_offset, 0, 0));
+      w_codes[S][0] = __builtin_bit_cast(uint4,
+          __builtin_amdgcn_raw_buffer_load_b128(weight_buffer, code_offset, 0, 0));
+      w_codes[S][1] = __builtin_bit_cast(uint4,
+          __builtin_amdgcn_raw_buffer_load_b128(weight_buffer, code_offset + plane_rows * 16u, 0, 0));
+      w_head[S][0] = pair & 0xffu;
+      w_head[S][1] = pair >> 8;
+    } else if constexpr (kPlane128) {
+      static_assert(kMx && kMxRowScale);
+      const auto* panel = plane_base + (kb0 / BK) * (plane_rows * 34);
+      const auto* code = reinterpret_cast<const uint4*>(panel) + row_in_plane;
+      const auto pair = reinterpret_cast<const std::uint16_t*>(panel + plane_rows * 32)[row_in_plane];
+      w_codes[S][0] = code[0];
+      w_codes[S][1] = code[plane_rows];
+      w_head[S][0] = pair & 0xffu;
+      w_head[S][1] = pair >> 8;
+    } else {
 #pragma unroll
-    for (int b = 0; b < BK; ++b) {
-      const std::uint8_t* blk = w_row + ((kb0 + b) * kBlockBytes);
-      if constexpr (kQ5) {
-        const uint2 head = *reinterpret_cast<const uint2*>(blk);
-        w_head[S][b] = head.x;
-        w_high[S][b] = head.y;
-        // The 24-byte stride leaves every other code panel only 8-byte aligned.
-        __builtin_memcpy(&w_codes[S][b], blk + 8, 16);
-      } else if constexpr (kMx) {
-        w_head[S][b] = *blk;
-        __builtin_memcpy(&w_codes[S][b], blk + 1, 16);
-      } else {
-        w_head[S][b] = *reinterpret_cast<const std::uint16_t*>(blk);
-        __builtin_memcpy(&w_codes[S][b], blk + 2 + (16 * f_c), 16);
+      for (int b = 0; b < BK; ++b) {
+        const std::uint8_t* blk = w_row + ((kb0 + b) * kBlockBytes);
+        if constexpr (kQ5) {
+          const uint2 head = *reinterpret_cast<const uint2*>(blk);
+          w_head[S][b] = head.x;
+          w_high[S][b] = head.y;
+          // The 24-byte stride leaves every other code panel only 8-byte aligned.
+          __builtin_memcpy(&w_codes[S][b], blk + 8, 16);
+        } else if constexpr (kMx) {
+          w_head[S][b] = *blk;
+          __builtin_memcpy(&w_codes[S][b], blk + 1, 16);
+        } else {
+          w_head[S][b] = *reinterpret_cast<const std::uint16_t*>(blk);
+          __builtin_memcpy(&w_codes[S][b], blk + 2 + (16 * f_c), 16);
+        }
       }
     }
 #pragma unroll
     for (int i = 0; i < kActFetch; ++i) {
-      if (kMxPaddingRow || a_src[i] != nullptr)
+      if constexpr (kTypedPlane) {
+        const unsigned offset = a_offsets[i] + static_cast<unsigned>(kb0) * 64u;
+        a_data[i] = __builtin_bit_cast(uint4,
+            __builtin_amdgcn_raw_buffer_load_b128(act_buffer, offset, 0, 0));
+      } else if (kMxPaddingRow || a_src[i] != nullptr) {
         a_data[i] = *reinterpret_cast<const uint4*>(a_src[i] + (kb0 * 32));
+      }
     }
   };
 

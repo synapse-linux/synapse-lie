@@ -16,6 +16,15 @@ bool lie_hip_qwen_q4_down_retire16(const lie_qwen_routed_request *,
 /* Initial Q4 PP2048 wide down with the same slot map for input and output. */
 bool lie_hip_qwen_q4_down_padding_row(const lie_qwen_routed_request *,
     const lie_qwen_routed_bindings *, void *stream);
+/* Lossless GGUF-to-Plane128 conversion. Both views have the original payload
+ * size, exclude guard bytes and must be disjoint. Enqueue on the borrowed stream. */
+bool lie_hip_qwen_mxfp4_plane128_pack(const void *raw, size_t raw_bytes,
+    void *packed, size_t packed_bytes, void *stream);
+/* Packed mode is explicit. Alias row 0 only when both maps are the same
+ * and the caller supplies an input extent containing that row. */
+bool lie_hip_qwen_q4_down_plane128(const lie_qwen_routed_request *,
+    const lie_qwen_routed_bindings *, size_t weight_bytes, uint32_t activation_rows,
+    bool padding_alias, void *stream);
 bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
 /* Build the final PP2048 Q4 route from ten device IDs. The caller lends

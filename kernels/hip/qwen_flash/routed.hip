@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Original selected numerical bodies and arguments; C17 owns eligibility/grid.
 #include "lie/hip_qwen_routed.h"
+#include "lie/qwen_moe_vector.h"
 #include "routed.hpp"
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
 #include "lie/kernel_plan.h"
@@ -130,6 +131,8 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
         }
 #endif
         return false;
+    case LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN:
+        return false; // The explicit packed binding owns this operation.
     case LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN:
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
         if constexpr (BN == 64 || BN == 128) {
@@ -281,6 +284,64 @@ extern "C" bool lie_hip_qwen_q4_down_padding_row(const lie_qwen_routed_request *
                                     : enqueue<128>(*r, *b, p, stream, false, true);
     return ok && (!p.last_error_query || hipGetLastError() == hipSuccess);
 }
+extern "C" bool lie_hip_qwen_mxfp4_plane128_pack(const void *raw, size_t raw_bytes,
+    void *packed, size_t packed_bytes, void *opaque) {
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+    constexpr size_t bytes = LIE_QWEN_MXFP4_DOWN_BYTES;
+    const auto src = reinterpret_cast<uintptr_t>(raw);
+    const auto dst = reinterpret_cast<uintptr_t>(packed);
+    if (!raw || !packed || raw_bytes != bytes || packed_bytes != bytes || dst % 16 ||
+        src > UINTPTR_MAX - bytes || dst > UINTPTR_MAX - bytes ||
+        (src < dst ? dst - src : src - dst) < bytes)
+        return false;
+    constexpr unsigned tasks = LIE_QWEN_MXFP4_DOWN_M * LIE_QWEN_MXFP4_DOWN_EXPERTS *
+                               (LIE_QWEN_MXFP4_DOWN_K / 64);
+    static_assert(tasks % 256 == 0 && tasks * 34u == bytes);
+    hipLaunchKernelGGL(Mxfp4Plane128Pack, dim3(tasks / 256), dim3(256), 0,
+        static_cast<hipStream_t>(opaque), static_cast<const std::uint8_t*>(raw),
+        static_cast<std::uint8_t*>(packed));
+    return hipGetLastError() == hipSuccess;
+#else
+    (void)raw; (void)raw_bytes; (void)packed; (void)packed_bytes; (void)opaque;
+    return false;
+#endif
+}
+
+extern "C" bool lie_hip_qwen_q4_down_plane128(const lie_qwen_routed_request *r,
+    const lie_qwen_routed_bindings *b, size_t weight_bytes, uint32_t activation_rows,
+    bool padding_alias, void *opaque) {
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+    lie_qwen_routed_plan p;
+    if (!r || r->operation != LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN ||
+        weight_bytes != LIE_QWEN_MXFP4_DOWN_BYTES || !activation_rows ||
+        !lie_qwen_routed_plan_make(r, &p) || !lie_qwen_routed_bindings_valid(r, b) ||
+        reinterpret_cast<uintptr_t>(b->weights) % 16 ||
+        reinterpret_cast<uintptr_t>(b->input) % 16 || (padding_alias && b->rows_in != b->rows_out))
+        return false;
+    const dim3 grid(p.grid.x, p.grid.y, p.grid.z), threads(p.grid.threads);
+    const auto queue = static_cast<hipStream_t>(opaque);
+    const auto launch = [&]<int BN, bool Alias, bool Typed = false>() {
+        hipLaunchKernelGGL((RoutedDownPlane128Kernel<BN, Alias, Typed>), grid, threads, 0, queue,
+            b->weights, static_cast<const __half*>(b->input), b->tiles, b->bounds,
+            b->rows_in, b->rows_out, static_cast<float*>(b->output), r->m, r->k);
+    };
+    if (p.tile_rows == 64) {
+        if (padding_alias) launch.template operator()<64, true>();
+        else launch.template operator()<64, false>();
+    } else if (padding_alias && activation_rows == 20480) {
+        launch.template operator()<128, true, true>();
+    } else if (padding_alias) {
+        launch.template operator()<128, true>();
+    } else {
+        launch.template operator()<128, false>();
+    }
+    return hipGetLastError() == hipSuccess;
+#else
+    (void)r; (void)b; (void)weight_bytes; (void)activation_rows; (void)padding_alias; (void)opaque;
+    return false;
+#endif
+}
+
 extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *request,
                                       const lie_qwen_routed_bindings *binding, void *stream) {
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151

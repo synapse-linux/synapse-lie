@@ -92,6 +92,7 @@ static bool original(const lie_qwen_routed_request &r, bool half = false) {
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
     case LIE_QWEN_ROUTED_F16_WIDE_DOWN:
+    case LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN:
     case LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN:
         return false; // New diagnostic has a separate explicit dispatch test.
     }
@@ -142,8 +143,51 @@ static void compare(const lie_qwen_routed_request &r, bool half = false) {
         same(expected[i], ref::launches[i]);
     ++cases;
 }
+static void mxfp4_plane128_contract() {
+    constexpr size_t bytes = LIE_QWEN_MXFP4_DOWN_BYTES;
+    const auto *raw = reinterpret_cast<void *>(0x1000);
+    auto *packed = reinterpret_cast<void *>(0x80000000);
+    ref::launches.clear();
+    require(!lie_hip_qwen_mxfp4_plane128_pack(raw, bytes, packed, bytes - 1, nullptr) &&
+                !lie_hip_qwen_mxfp4_plane128_pack(raw, bytes, reinterpret_cast<void *>(0x2000),
+                                                 bytes, nullptr) && ref::launches.empty(),
+            "invalid packed copy launched");
+    require(lie_hip_qwen_mxfp4_plane128_pack(raw, bytes, packed, bytes, nullptr) &&
+                ref::launches.size() == 1 &&
+                ref::launches.front().kernel == "Mxfp4Plane128Pack" &&
+                ref::launches.front().grid.x == bytes / (34 * 256),
+            "packed copy grid changed");
+
+    lie_qwen_routed_request request{LIE_QWEN_ROUTED_MXFP4_PLANE128_DOWN, LIE_GGUF_MXFP4,
+                                   128, 3, LIE_QWEN_MXFP4_DOWN_M, LIE_QWEN_MXFP4_DOWN_K, false};
+    auto b = views(request);
+    ref::launches.clear();
+    require(!lie_hip_qwen_routed(&request, &b, nullptr) &&
+                !lie_hip_qwen_q4_down_plane128(&request, &b, bytes, 20480, true, nullptr) &&
+                ref::launches.empty(), "raw dispatch or an invalid padded binding accepted");
+    const auto check = [&](uint32_t rows, bool alias, bool typed) {
+        ref::launches.clear();
+        const auto binding = b;
+        require(lie_hip_qwen_q4_down_plane128(&request, &binding, bytes, rows, alias, nullptr) &&
+                    ref::launches.size() == 1, "valid packed down launch refused");
+        const auto& call = ref::launches.front();
+        require(call.kernel == "RoutedDownPlane128Kernel" && call.tag.bn == request.tile_rows &&
+                    call.tag.pair == alias && call.tag.scaled == typed &&
+                    call.grid.x == 20 && call.grid.y == 3 && call.block.x == 256,
+                "wrong packed down launch");
+    };
+    check(73, false, false);
+    b.rows_out = b.rows_in;
+    check(20480, true, true);
+    check(20479, true, false);
+    request.tile_rows = 64;
+    check(20480, true, false);
+    check(20480, false, false);
+}
+
 int main() {
     try {
+        mxfp4_plane128_contract();
         const lie_qwen_routed_request mixed{
             LIE_QWEN_ROUTED_F16_PAIR, LIE_GGUF_Q4_K, 128, 361, 640, 2560, false};
         auto mixed_binding = views(mixed);
