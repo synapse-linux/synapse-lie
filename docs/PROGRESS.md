@@ -9350,6 +9350,81 @@ Plan `3f8fdce445914be178514d7d7e7ea009ff30a073c101c3c068546287dcbfc362`,
 strong `91860fbcee592041cd183f62e92629564fede09e28585c92ef218246a791c6c7`,
 release `2df8f13797e413cab55ca29ffaa38fd132827e836dae0639404fba735b46b3ee`.
 
+### Combined exact Q4 prefill stages
+
+The private gfx1151 provider combines the DS weight exchange in Q4_K
+gate/up, the streaming F32 HC fold, boundary convolution in GDN, packed
+attention V, register SwiGLU in the shared Q8 pair, and the 128-row
+terminal HC and FFN tile. The GDN binding uses the selected four cached
+normalization weights per epilogue lane. The packed-V attention retains
+the compact final attention path.
+
+The same provider archive links into bench and server. The build audit
+accounts for six replaced archive members and 51 byte-identical
+members relative to the terminal FFN build. It checks 158 existing
+device bodies, including ten IQ2 table relocations, and five new device
+bodies. Both masked identities and nine focused ASan/UBSan host tests
+pass with leak detection disabled. [Provider build and device audit](../evidence/qwen-q4-composed-ds-prefill-build-r1/result.json).
+
+The first scope passed the full initial and restored logit checks.
+The trace review stopped before warmup because the terminal HC flag
+was absent. The router and FFN used the suffix while the preceding
+three HC launches covered all 2048 rows. The retained pair of traces
+matches the remaining expected dispatches in a corrected CPU replay.
+All 38 collected hashes and both external retirement scans pass.
+The corrected scope adds the terminal HC flag to the candidate phases
+and recognizes the packed-V symbol as emitted by the profiler.
+[First scope closure](../evidence/halo-qwen-q4-composed-ds-prefill-core2k-20261128-r1/remote/strong-closure.json).
+Plan `b3009b19e5466cd01d42938ad8ef56f48377a1c8836275d1a900291a720926bd`,
+strong `09e3de94eba98bf5582442a8f7f7fe6e7746c28006f7d50385185c302fef08d8`,
+release `3ebd60c306d784cb818e2275302faa6d688ec769444c7f42e862a2fb3268026a`.
+
+The corrected scope ran the original Antirez Q4 on gfx1151 with
+2048 identical physical IDs, chunk 2048, context 4096, C1, TG128 AR
+and prefix reuse disabled. The trace gate confirmed all six changes,
+including the final three HC launch geometries. Two excluded warmups
+preceded eight unprofiled timed pairs, four in each order.
+
+| Original Q4 benchmark | Selected control | Combined candidate | Change |
+| --- | ---: | ---: | ---: |
+| Prefill, all pairs (tok/s) | 1668.632 | 1683.455 | +0.888% |
+| Prefill, control first (tok/s) | 1665.433 | 1683.139 | +1.063% |
+| Prefill, candidate first (tok/s) | 1671.844 | 1683.771 | +0.713% |
+| AR decode, all pairs (tok/s) | 25.99748 | 26.01002 | +0.048% |
+
+The candidate improves all eight prefill pairs and ranges from
+1678.297 to 1687.273 tok/s. The aggregate saves 10.807 ms per chunk
+and needs another 11.840 ms to reach 1700 tok/s. Full first and
+restored continuation logits and all 128 generated IDs match.
+
+| Separate PP2048/TG1 trace | Control (ms) | Candidate (ms) |
+| --- | ---: | ---: |
+| Q4_K routed gate/up | 231.278 | 225.468 |
+| GDN with boundary convolution | 106.220 | 98.101 |
+| Ordered dense attention, including V packing | 47.515 | 45.492 |
+| HC routed retirement | 100.689 | 96.602 |
+| Shared Q8 gate/up | 24.901 | 23.069 |
+| Seven terminal launches | 3.592 | 0.479 |
+| All prefill kernels | 1292.048 | 1256.634 |
+
+The terminal subtotal includes the last shared Q8 pair. Unchanged
+kernel families also vary between captures. The trace records 8.842 ms
+between candidate prefill kernels. Its largest interval is 3.071 ms
+before routed bounds. The combined candidate retains 225.468 ms in
+Q4_K gate/up, 159.300 ms in packed Grid4 and 158.625 ms in the two
+MXFP4 down families. Use this qualified composition as the comparison
+base for further work. The production selector still needs a guard
+for the measured Q4 geometry and a default-path qualification.
+
+The commands and independent review exit zero. Exact local replay
+verifies all 151 artifacts, and both external scans pass.
+[Original-model review](../evidence/halo-qwen-q4-composed-ds-prefill-core2k-20261128-r2/local-review.json) ·
+[All samples and pair orders](../evidence/halo-qwen-q4-composed-ds-prefill-core2k-20261128-r2/paired-analysis.json) ·
+[Prefill attribution](../evidence/halo-qwen-q4-composed-ds-prefill-core2k-20261128-r2/attribution.json).
+Plan `2f67bc113abd92b9665505d99b5c5e167caad73d5e60db2526a858789e17ff73`,
+strong `24f8a977257e05d0024da18f861988cd846301857188955ba5698c3a1e7590d9`,
+release `407e68b570b19767f4541303ea569cfbb76b61982d34af4d16eb9a0266209692`.
+
 ### DS transport for half-wave Q4_K gate/up operands
 
 The selected execution-counter pass reports 5,384 VALU instructions
