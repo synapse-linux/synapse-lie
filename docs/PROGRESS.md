@@ -10076,6 +10076,52 @@ paired dispatch check complete before the warmups.
 [Native device audit](../evidence/qwen-q4-mxfp4-plane128-buffer-model-build-r1/retained-device-audit.json) ·
 [Frozen model comparison](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-core2k-20261128-r1/plan.json).
 
+##### Original Antirez Q4 with typed reads on BN128 only
+
+On the original weights, both arms use the same composed
+provider, one Plane128 layout, the same physical PP2048 with
+capacity 4096, C1 TG128 AR, and prefix reuse disabled. Two
+warmups precede eight balanced pairs. Initial and restored
+logits and all 128 output IDs match. The separate TG1
+traces verify exactly 47 BN128 substitutions and match all
+other ordered prefill and AR signatures.
+
+| Original Q4 | Native Plane128 | Typed BN128 |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1695.553 | 1698.296 |
+| Prefill median (tok/s) | 1702.288 | 1705.555 |
+| Prefill, control first (tok/s) | 1686.717 | 1705.507 |
+| Prefill, candidate first (tok/s) | 1704.483 | 1691.146 |
+| AR decode aggregate (tok/s) | 26.12069 | 26.10598 |
+
+The candidate gains 0.162% across all samples and wins six
+of eight pairs. The median paired change is +0.191%. Seven
+samples per arm meet 1700. The two slow cases are 1642.638
+tok/s in control pair two and 1647.644 tok/s in candidate
+pair seven. Omitting both full pairs in a sensitivity check
+gives 1702.618 versus 1705.131 tok/s (+0.148%). The primary
+aggregate includes both pairs. It is 1.209 ms per PP2048
+chunk from the target. The opposite order aggregates leave
+the candidate awaiting further qualification.
+
+The BN128 GPU sum is 103.399 versus 97.023 ms, with 42 of
+47 intervals shorter. Untargeted GPU work takes 48.314 ms
+less in the same separate trace. This variation prevents
+attributing the full observed trace difference to the load
+mechanism. Native AR changes -0.056% with identical
+dispatch. The candidate stays available in the isolated
+build for further PP2048 comparisons.
+
+All workload and review commands exit zero. The local
+replay verifies 151 hashes and both external scans find empty
+owned process groups and KFD with unchanged model metadata.
+[Native results](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-core2k-20261128-r1/paired-analysis.json) ·
+[Paired sensitivity](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-core2k-20261128-r1/paired-sensitivity.json) ·
+[Per-layer trace](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-core2k-20261128-r1/trace-layer-times.json).
+Plan `d6d9619af676110039b4d3b234892b6408f2c1ca3a3ac5b32bce71a74c9338a5`,
+strong `3e89998f3d830577c26e376312165a04e19fce8e7dc714e87e2f779b2b34905c`,
+release `1644769c2c622a04f815b7c3178ddcd53928a8b21b3738530ee562b3683f6f58`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
