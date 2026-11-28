@@ -10122,6 +10122,126 @@ Plan `d6d9619af676110039b4d3b234892b6408f2c1ca3a3ac5b32bce71a74c9338a5`,
 strong `3e89998f3d830577c26e376312165a04e19fce8e7dc714e87e2f779b2b34905c`,
 release `1644769c2c622a04f815b7c3178ddcd53928a8b21b3738530ee562b3683f6f58`.
 
+#### Typed Q4_K gate/up reads from one paired resource
+
+The latest original-model control spends 230.349 ms in 48
+Q4_K gate/up calls. Its native kernel chooses one of two
+64-bit weight bases within the wave. The pilot places the
+unchanged gate and up tensors in one allocation. A common
+base allows each lane to express its original address as
+a 32-bit offset. Compare the two-pointer control, a global
+load over the compact offset and a typed buffer load over
+that same offset. The existing BN128 typed down and BN64
+global down consume the resulting F16 gate/up rows in all
+arms. No weight is requantized or retained twice.
+
+The second fixture inserts each tensor's original 4096-byte
+zero tail. The paired extent is 943726592 bytes, equal to
+the two native allocations together. The final valid
+16-byte code packet ends at the corresponding original
+tensor boundary. The fixture rereads 943718400 weight
+bytes and both guards and verifies every packed Plane128
+down byte. For each arm, it checks 13107200 F16 gate/up
+words, 52428800 F32 down words and 2048 output guards
+before timing. The native gate/up and both down images
+match the original-model build. The typed gate has 174
+versus 178 VGPRs and the same 16896 LDS bytes, 192 static
+WMMA sites, 18 barrier sites and zero spills.
+
+| Synthetic layer, 24 timings per arm | Native (ms) | Compact global offset (ms) | Typed buffer (ms) |
+| --- | ---: | ---: | ---: |
+| Gate/up, contiguous weights | 4.760021 | 4.768920 | 4.733801 |
+| Complete chain, contiguous weights | 7.871042 | 7.863723 | 7.850443 |
+| Gate/up, guarded weights | 4.755705 | 4.760246 | 4.727367 |
+| Complete chain, guarded weights | 7.919990 | 7.941849 | 7.893409 |
+
+The guarded typed arm wins 17 of 24 gate/up pairs and
+17 of 24 chain pairs. It improves both order medians at
+both intervals. Its isolated gate/up median falls 0.596%
+and the full chain median falls 0.336%. These are synthetic
+timings from the recorded layer-20 routing distribution.
+
+Both fixtures pass their frozen reviews and replay matches
+all 17 hashes per scope. External checks pass two empty
+owned-process and KFD scans for each release. The initial
+local fixture generator matched a reference call more than
+once. The corrected input isolates the parity-check block.
+
+The guarded original-model build allocates both Q4_K
+tensors as two views into one C17 resource, retains the
+zero tails, and enables the typed reader only on the
+selected composed first PP2048 path. The three relinked
+members are executor, device uploader and routed HIP.
+The new device body matches the guarded fixture precisely,
+all 68 retained routed device functions pass the audit
+including ten relocated IQ2 table references, and all other
+54 archive members match byte for byte. Bench and server
+pass masked build-info. The first local generator matched
+an upload conversion loop twice, and the corrected anchor
+follows completion of the original weight upload.
+The frozen native comparison uses the same allocation
+and typed BN128 down in both arms. Four focused CTests
+cover upload, staging transfers, resource ownership and
+routed launch planning under ASan/UBSan, with leak checks
+disabled. The first invocation found CMake missing from
+PATH. The retry uses the configured CMake and CTest paths.
+
+[Contiguous fixture](../evidence/halo-qwen-q4-gate-pair-resource-fixture-20261128-r1/local-review.json) ·
+[Guarded fixture](../evidence/halo-qwen-q4-gate-pair-guarded-fixture-20261128-r1/local-review.json) ·
+[Native relink](../evidence/qwen-q4-gate-pair-guarded-model-build-r1/result.json) ·
+[Retained device audit](../evidence/qwen-q4-gate-pair-guarded-model-build-r1/retained-device-audit.json) ·
+[Sanitized CTests](../evidence/qwen-q4-gate-pair-guarded-model-build-r1/host-ctest.log) ·
+[Frozen native comparison](../evidence/halo-qwen-q4-gate-pair-guarded-core2k-20261128-r1/plan.json).
+Contiguous plan `1e412e2447854a17a31eccfa65588c93872f0d2c43c71671c4c95fd2adac526d`,
+strong `567774e9c53914e354a793f1860447faee77f5c8436739af6e664967f5690feb`,
+release `98544629e196744f050729d894d3f53079062140db16794daee9f6d9e84daa7e`.
+Guarded plan `99ebb3f3b79056e1aed5276730ed8797b7009a046e9c702a4b50d73eafec316e`,
+strong `6123ce2e6ce029df3dac5de83cea234701ed458eb5beceb7eb9d5c2d2d032cc7`,
+release `130f9b802b780b20abfa816f75f7220e3caeda6828482f8f50fe3451241dc88d`.
+
+##### Original Q4 with guarded gate/up tensors in one allocation
+
+A private original-model comparison runs both readers from
+the same paired Q4_K allocation. The remaining profile,
+including typed BN128 down, matches across arms. The original
+2048 physical IDs, cap 4096, chunk 2048, TG128 AR, C1, no
+prefix reuse, two excluded warmups and eight balanced pairs
+follow the existing benchmark. The normalized dispatch review
+verifies exactly 48 mixed gate/up substitutions. All initial
+and restored logits and all 128 output IDs match. Each
+workload reports the expected 48 gate/up pairs with the
+original zero tails and zero additional resident bytes.
+
+| Original Q4 | Native gate/up, paired allocation | Typed gate/up, paired allocation |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1702.018 | 1685.850 |
+| Prefill median (tok/s) | 1703.750 | 1704.588 |
+| Prefill, control first (tok/s) | 1700.741 | 1689.856 |
+| Prefill, candidate first (tok/s) | 1703.298 | 1681.862 |
+| AR decode aggregate (tok/s) | 26.10780 | 26.10813 |
+| Routed gate/up in separate TG1 traces (ms) | 226.309 | 226.022 |
+
+The typed reader regresses by 0.950% in total native PP.
+Its paired median is +0.032%, with four favorable pairs.
+The primary result retains the three slow candidate observations
+at 1644.143, 1651.180 and 1662.053 tok/s. The observed decrease
+in the traced gate/up family is 0.288 ms. The frozen data
+does not establish the cause of the slow native samples.
+Keep the native gate/up reader. The control reaches 1702.018
+overall and exceeds 1700 in both execution-order groups.
+The separate-versus-paired comparison retains the native reader
+and toggles only the uploader on the same binary. Its GPU-masked
+preflight passes. [Allocation-only plan](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/plan.json).
+
+The workspace replay matches the frozen review and verifies
+151 hashes. The independent scans find owned process groups
+retired, KFD empty, and original model metadata unchanged.
+[Native PP and AR results](../evidence/halo-qwen-q4-gate-pair-guarded-core2k-20261128-r1/paired-analysis.json) ·
+[Per-layer trace](../evidence/halo-qwen-q4-gate-pair-guarded-core2k-20261128-r1/trace-layer-times.json).
+Plan `235a8d0bc7f9e519896c38c9070c315c3ebd975f46dab05c3df8106c72dafe6f`,
+strong `b47b7dacaf69a6e58cad61072dc5c1b183d5abd81bfde845406971bf4ab69c23`,
+release `56502942a84c53237c31d17dea34b6caff905ed7e448e1c419dbe46d450462eb`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
