@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Synthetic executor protocol/metric tests; never inference evidence."""
+import hashlib
 import json
 import math
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -35,6 +37,7 @@ with tempfile.TemporaryDirectory(prefix="lie-score-") as tmp:
         for actual, wanted in zip(scores, expected):
             assert actual["argmax_id"] == 255
             assert math.isclose(actual["nll"], wanted, abs_tol=1e-12)
+            assert "full_logits_sha256" not in actual
         result = next(r for r in rows if r["event"] == "score")
         assert math.isclose(result["nll_sum"], sum(expected), abs_tol=1e-11)
         assert math.isclose(result["conditional_perplexity"], math.exp(sum(expected) / len(expected)), rel_tol=1e-12)
@@ -43,6 +46,17 @@ with tempfile.TemporaryDirectory(prefix="lie-score-") as tmp:
         before = output.read_bytes()
         again, _, _ = run(name, model)
         assert again.returncode != 0 and output.read_bytes() == before
+    p, rows, _ = run("frontier", extra=("--frontier-details",))
+    assert p.returncode == 0, p.stderr
+    scores = [r for r in rows if r["event"] == "token_score"]
+    assert len(scores) == len(targets)
+    for i, (actual, target) in enumerate(zip(scores, targets, strict=True)):
+        logits = [i + k / 256 for k in range(256)]
+        assert actual["full_logits_sha256"] == hashlib.sha256(struct.pack("=256f", *logits)).hexdigest()
+        assert actual["argmax_id"] == 255 and actual["runner_up_id"] == 254
+        assert actual["argmax_logit"] == logits[255]
+        assert actual["runner_up_logit"] == logits[254]
+        assert actual["expected_logit"] == logits[target]
     p, rows, _ = run("nan", ":nan:")
     assert p.returncode == 1 and not any(r["event"] == "score" for r in rows)
     assert rows[-1]["exit_code"] == 1

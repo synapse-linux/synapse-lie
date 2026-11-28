@@ -10380,6 +10380,45 @@ release. Both clients contain the checked Plane128 upload entry.
 [Corrected original-model plan](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/plan.json).
 Plan `c0f19a275c9a9e505abaffc97e532910aa788bae98cb7a8727f070681c240379`.
 
+The corrected run completes all 23 commands. The independent
+review exits 1 because one of eight measured Plane128 requests
+differs from the original layout at generated token 22
+(raw ID 11, Plane128 ID 198). The remaining seven measured
+requests and both warmups match all 128 IDs. The separate
+initial and restored logit checks and paired dispatch check pass.
+
+| Diagnostic result | Raw | Plane128 |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1656.325 | 1673.683 |
+| Prefill, raw first (tok/s) | 1655.954 | 1674.201 |
+| Prefill, Plane128 first (tok/s) | 1656.697 | 1673.164 |
+| AR decode aggregate (tok/s) | 26.0089 | 26.0590 |
+| MXFP4 prefill kernels in separate TG1 traces (ms) | 160.498 | 156.703 |
+| MXFP4 decode kernels in separate TG1 traces (ms) | 2.406 | 2.209 |
+
+All sixteen timed samples enter the aggregate. Plane128 leads
+in seven pairs and remains unqualified because of the output
+divergence. The raw layout remains selected. Local replay
+reproduces the frozen failure, verifies all 151 artifact hashes
+and records the 105 differing token positions. Two external
+scans confirm retired groups, empty KFD and unchanged model metadata.
+[Local rejection replay and every sample](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/local-rejection.json).
+Strong `6c369b73f3eb70ac5f5b20254e141a3fc7a06f0a17a9f49847cc91a8fbbcf92d`,
+release `7bc097f70f68cb0314f0209a87aaffde1b9b3baa3aa7174c1a242b7d98810141`.
+
+The existing teacher-forced score diagnostic accepts
+`--frontier-details` to record each native F32 logits hash,
+the two highest scores and the expected token's score.
+The saved raw history provides 32 fixed continuation IDs covering
+the first mismatch. The separate linked scoring binary retains a
+byte-identical HIP fat binary. The synthetic score contract passes
+under ASan and UBSan with leak detection disabled. This allows a
+same-history comparison of the first altered logit row and the
+sampling margin. The diagnostic does not measure throughput.
+[Fixed continuation](../evidence/qwen-q4-plane128-frontier-score-owned-r1/control-history32.json) ·
+[Device images](../evidence/qwen-q4-plane128-frontier-score-owned-r1/device-image-parity.json) ·
+[Sanitized score test](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/score-frontier-ctest-r3.log).
+
 ##### Stream only routed F32 reads in the shared Q4 HC retirement
 
 The ordinary first PP2048 path has 46 dimension-owner HC retirements

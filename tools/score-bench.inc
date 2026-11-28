@@ -4,17 +4,20 @@
 static int score_main(int argc,char **argv) {
     struct config c={.suite="score",.execution="reactive",.chunk=2048,
         .pp=2048,.tg=256,.walk_context=262144};
+    bool frontier_details=false;
     for(int i=1;i<argc;++i) {
         if(!strcmp(argv[i],"--help")) {
             puts("Usage: synapse-lie-bench --suite score -m MODEL --prompt-ids FILE\n"
                  "  --output NEW-JSONL [--pp 2048] [--tg 256]\n"
-                 "  [--prefill-chunk 2048] [--ctx-alloc 262144]\n"
+                 "  [--prefill-chunk 2048] [--ctx-alloc 262144] [--frontier-details]\n"
                  "FILE contains the prefix followed by the fixed continuation.\n"
                  "Scores raw next-token logits; forces each expected token including EOS.\n"
+                 "Frontier details include the native float logit hash and top-two scores.\n"
                  "Conditional perplexity covers only the continuation, not the prefix.\n"
                  "Quality diagnostic only; no throughput claim or acceptance threshold.");
             return 0;
         }
+        if(!strcmp(argv[i],"--frontier-details")){frontier_details=true;continue;}
         if(i+1==argc)return 2;
         const char *key=argv[i],*value=argv[++i];
         if(!strcmp(key,"--suite")){if(strcmp(value,"score"))return 2;}
@@ -51,10 +54,20 @@ static int score_main(int argc,char **argv) {
     for(unsigned i=0;i<c.tg;++i) {
         size_t count=0;
         if(interrupted||lie_sequence_logits(q,logits,info.vocab_tokens,&count,&e)!=LIE_OK||count!=info.vocab_tokens)goto done;
-        unsigned best=0;
+        unsigned best=0,runner_up=0;
         for(unsigned k=0;k<count;++k){
             if(!isfinite(logits[k])){snprintf(e.message,sizeof(e.message),"Nonfinite raw score logits");goto done;}
-            if(logits[k]>logits[best])best=k;
+            if(logits[k]>logits[best]){
+                runner_up=best;
+                best=k;
+            }else if(k!=best&&(runner_up==best||logits[k]>logits[runner_up])){
+                runner_up=k;
+            }
+        }
+        char digest[65];
+        if(frontier_details&&(count<2||!hash(logits,count*sizeof(*logits),digest))){
+            snprintf(e.message,sizeof(e.message),"Could not fingerprint the raw score frontier");
+            goto done;
         }
         double sum=0;
         for(unsigned k=0;k<count;++k)sum+=exp((double)logits[k]-logits[best]);
@@ -68,6 +81,13 @@ static int score_main(int argc,char **argv) {
         total+=nll;hits+=(best==(unsigned)expected);
         j=event("token_score");num(j,"position",c.pp+i);num(j,"expected_id",expected);num(j,"argmax_id",best);
         json_object_object_add(j,"nll",json_object_new_double(nll));
+        if(frontier_details){
+            str(j,"full_logits_sha256",digest);
+            num(j,"runner_up_id",runner_up);
+            json_object_object_add(j,"argmax_logit",json_object_new_double(logits[best]));
+            json_object_object_add(j,"runner_up_logit",json_object_new_double(logits[runner_up]));
+            json_object_object_add(j,"expected_logit",json_object_new_double(logits[expected]));
+        }
         if(!emit(f,j))goto done;
     }
     j=event("score");num(j,"scored_tokens",c.tg);num(j,"argmax_hits",hits);
