@@ -10363,6 +10363,23 @@ Fixture plan `6f9e1cdbd21596a88e015e621ae00a4d92394435256e1cfe11473c949027efc1`,
 strong `4fe23e51e6fc89766853f77474848700fad0b233e187dd5f0a1642ac2486b8eb`,
 release `5b39b0e64f9ad2b63739d83f86f9854b1602f2899c9478c36e8049577cf240ce`.
 
+The first original-model run passed both state commands and matched
+initial and restored logits. The two traces both used the raw readers.
+The reviewer stopped the run before warmup because the uploader did
+not receive the gfx1151 compile definition. The CMake scope now gives
+the device model the same target definition as the routed dispatch.
+The failed run and its 38 verified artifacts are retained. Both
+external scans pass, with unchanged model metadata.
+[First model attempt](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r1/remote/strong-closure.json).
+Plan `46dacff1cec99e217148716575c52ba70324880cc33e45a33c84715fa315a85a`,
+strong `6855600f48d2a3126072a910db2361c846891d39285a1f2e96b1409cee1ae2b0`,
+release `6ef81b2182d23400e589fe6a1a323868be968ebd565fb46d919260794125270a`.
+
+The corrected model plan pins the rebuilt bench binary and the prior
+release. Both clients contain the checked Plane128 upload entry.
+[Corrected original-model plan](../evidence/halo-qwen-q4-mxfp4-plane128-owned-core2k-20261128-r2/plan.json).
+Plan `c0f19a275c9a9e505abaffc97e532910aa788bae98cb7a8727f070681c240379`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
