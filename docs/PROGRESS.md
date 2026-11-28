@@ -6560,6 +6560,50 @@ reviewer reads the fusion decision from the frozen phase.
 [Corrected model plan](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r2/plan.json).
 Plan `50f8fc08c205c74ca3cdadffe2e0823bfbf60adca8b6cad6fd427b8fdf79b2df`.
 
+R2 completes two excluded warmups and eight balanced timed pairs.
+Initial and restored logit hashes and all timed 128-ID streams match.
+The trace verifies 34 packed chains and removes 34 prefill launches.
+This time the boundary plus recurrence measures 94.560 ms with the
+standalone boundary and 94.633 ms with fusion.
+
+| Original Q4, C1 PP2048/TG128 AR | Standalone boundary | Packed boundary |
+| --- | ---: | ---: |
+| Aggregate prefill (tok/s) | 1674.588 | 1675.960 |
+| Aggregate AR decode (tok/s) | 25.99047 | 25.99083 |
+| Prefill, control first (tok/s) | 1677.107 | 1675.302 |
+| Prefill, candidate first (tok/s) | 1672.078 | 1676.619 |
+
+Four of eight pairs improve. The aggregate prefill change is +0.082%,
+the median paired change is -0.062%, and no sample reaches 1700 tok/s.
+Keep the packed path opt-in. The independent review and local replay
+agree on 151 artifacts. Two external retirement and KFD scans pass.
+[Paired analysis](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r2/paired-analysis.json) ·
+[Local review](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r2/local-review.json).
+Strong `506e14c35f7157d308ab3e4c2f5cf758c97e9c68dc64d8ffa77418e42eb8bd85`,
+release `c6b879451d50422ebc324afaed9892a80074606b3fd99cc7720c3de3573c4ff8`.
+
+### Plane128 free-generation frontier witness
+
+The earlier single Plane128 output divergence was absent in the
+fixed-history direct-executor comparison. The opt-in
+`--ar-frontier-details` captures the dense F32 row hash, top two
+logits and selected token at the production core's existing sampling
+observer. It checks the selected IDs against the confirmed output
+and requires one complete row per AR token. One-point physical C1
+walks qualify for this diagnostic with KV reuse and MTP disabled.
+The diagnostic has its own measurement contract because reading
+and hashing the logit rows adds work.
+
+Two ASan/UBSan host tests pass, with leak detection disabled. The
+unprivileged fixture attempt retains its loopback permission failure.
+The successful retry used the fixture's private loopback socket.
+The model witness relinks only the bench client and preserves the
+entire GPU image from the original Plane128 comparison, SHA
+`eccdd287328c803f176678a10aff85de1a20cb1f3f480fbfcc52b351df09257f`.
+[Build receipt](../evidence/qwen-q4-plane128-ar-frontiers-r1/build-result.json) ·
+[Host checks](../evidence/qwen-q4-core-ar-frontiers-r1/host-ctest-loopback.log) ·
+[Numerical plan](../evidence/halo-qwen-q4-plane128-reactive-frontiers-20261128-r1/plan.json).
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez

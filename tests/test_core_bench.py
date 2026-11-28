@@ -25,6 +25,35 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_ar_frontier_details_retains_unsupported_capture(self):
+        with tempfile.TemporaryDirectory(prefix='lie-ar-frontier-') as tmp:
+            root = Path(tmp)
+            source = root / 'tokens.json'
+            source.write_text(json.dumps([7] * 256))
+            output = root / 'details.jsonl'
+            args = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                    '--tokens-file', str(source), '--output', str(output),
+                    '--ctx-start', '128', '--ctx-max', '128', '--ctx-alloc', '512',
+                    '--prefill-chunk', '128', '--gen-tokens', '8',
+                    '--kv-cache-ram-mb', '0', '--kv-live-session-cache', 'off',
+                    '--restore', 'replay', '--ar-frontier-details']
+            result = subprocess.run(args, capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            rows = [json.loads(line) for line in output.read_text().splitlines()]
+            self.assertEqual(rows[0]['measurement_contract'], 'core-ar-frontier-v1')
+            job, = [row for row in rows if row['event'] == 'job']
+            self.assertEqual(len(job['output_ids']), 8)
+            summary, = [row for row in rows if row['event'] == 'ar_frontier_summary']
+            self.assertFalse(summary['complete'])
+            self.assertEqual(summary['captured_tokens'], 0)
+            self.assertEqual(summary['incomplete_scopes'], 8)
+            self.assertEqual(rows[-1]['event'], 'failed')
+            args[args.index('--ctx-max') + 1] = '256'
+            args[args.index('--output') + 1] = str(root / 'invalid.jsonl')
+            refused = subprocess.run(args, capture_output=True, text=True, timeout=15)
+            self.assertEqual(refused.returncode, 2, refused.stderr)
+            self.assertFalse((root / 'invalid.jsonl').exists())
+
     def test_cache_off_corpus_walk_needs_no_policy_overrides(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cold-walk-') as tmp:
             root = Path(tmp); source = root / 'tokens.json'
