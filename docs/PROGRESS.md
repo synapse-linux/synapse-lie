@@ -6542,6 +6542,24 @@ update. The shared-provider throughput comparison remains pending.
 [Host checks](../evidence/qwen-q4-gdn-boundary-owned-r1/host-ctest.log) ·
 [Trace replay](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r1/retained-trace-check.json).
 
+On the first shared-provider run, both state witnesses and trace
+commands exit zero. A stale variable name in the trace reviewer
+ends the window before warmups. The corrected CPU replay verifies
+all 38 hashes and confirms the 48 default DS gate launches in each
+arm, 34 packed GDN replacements, and the same normalized prefill
+and AR signatures. In this trace pair the packed boundary plus
+recurrence interval is 96.952 ms with the standalone boundary and
+94.963 ms with fusion. No timed throughput samples were taken in
+this window. Both external scans pass.
+[First scope and corrected replay](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r1/corrected-trace-replay.json).
+Strong `07ae1ebc592fdd1e43a276eec886f9f0bd196f18a53e8af1841c3a0b7d93ca30`,
+release `fd66c63b6f1d4533e555012f403c4b74c57a514547f779bf3d22ddc07c392d2e`.
+
+R2 keeps the same binary, original model and input. The repaired
+reviewer reads the fusion decision from the frozen phase.
+[Corrected model plan](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r2/plan.json).
+Plan `50f8fc08c205c74ca3cdadffe2e0823bfbf60adca8b6cad6fd427b8fdf79b2df`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez
