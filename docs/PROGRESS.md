@@ -6796,6 +6796,35 @@ the same AR dispatch.
 [Repeat plan](../evidence/halo-qwen-q4-packed-v-selected-core2k-20261128-r1/plan.json).
 Plan `d769ede7950daadab2dc915012bb6f6cc19c445e33ccf307d0bb5488ee827ac8`.
 
+The repeat passes on the original Antirez Q4_K/MXFP4 GGUF on Strix
+Halo. It uses `synapse-lie-bench --suite corpus-walk-core`, identical
+physical IDs, PP2048/chunk2048/TG128 AR, C1, capacity 4096 and prefix
+reuse off. All eight timed pairs follow two excluded warmups.
+
+| Original Q4 with Plane128 and the short terminal | Ordinary V rollback | Automatic packed V |
+| --- | ---: | ---: |
+| Aggregate PP2048 (tok/s) | 1699.533 | 1702.523 |
+| Prefill, rollback first (tok/s) | 1699.264 | 1702.087 |
+| Prefill, automatic first (tok/s) | 1699.802 | 1702.960 |
+| PP samples at or above 1700 | 3/8 | 6/8 |
+| Aggregate TG128 AR (tok/s) | 26.11357 | 26.10633 |
+| Complete V and dense attention chains, separate TG1 traces (ms) | 46.823 | 44.780 |
+
+Seven of eight pairs improve. The +0.176% aggregate gain is close
+to the +0.169% paired median. The automatic path reaches 1702.523
+tok/s and repeats the 1702.509 tok/s explicit-selection result.
+Each execution order clears 1700 in both windows. Across both
+windows, thirteen of sixteen packed-V samples clear the threshold.
+Full initial/restored logits, every 128-token output stream and
+ordered prefill and AR dispatch agree across builds. The masked
+preflight, independent review, all 151 artifact hashes and both
+external retirement scans pass for the repeat.
+[Repeat measurements](../evidence/halo-qwen-q4-packed-v-selected-core2k-20261128-r1/paired-analysis.json) ·
+[Cross-window audit](../evidence/halo-qwen-q4-packed-v-selected-core2k-20261128-r1/across-windows.json) ·
+[Release check](../evidence/halo-qwen-q4-packed-v-selected-core2k-20261128-r1/post-release.json).
+Strong `df240c56fb75c96a562da42ee135e3679a8d88da6946d515236d470758d04986`,
+release `b499f4e03d68475d187b8f1bf7d823ad45472f0c1e30c7bc256680a4be1d2998`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez

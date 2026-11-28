@@ -4049,6 +4049,14 @@ MXFP4 projections read padded activation columns from the first allocated
 row. Padded results are discarded by the original slot map. Set
 `LIE_DIAG_QWEN_MXFP4_PAD_ALIAS=0` to restore the nullable reads.
 [Matched prefill and decode results](docs/PROGRESS.md#native-pp2048-with-the-two-padding-read-kernels).
+With the qualified Plane128 profile selected, the shared provider
+chooses packed dense V and the compact terminal tile for the initial
+ordinary Q4 PP2048 chunk at context capacity 4096. The original Antirez
+Q4 measures 1702.523 prefill and 26.106 AR decode tok/s on Strix Halo
+in the C1 core corpus walk with TG128 and prefix reuse off. The preceding
+explicit-selection run measured 1702.509 prefill tok/s. Both windows
+match full initial/restored logits and generated IDs against ordinary V.
+[Repeated Q4 PP2048 comparison](docs/PROGRESS.md#shared-packed-v-on-the-selected-q4-terminal-route).
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has a native gfx1151 provider linked into bench and server. The model
 generated tokens using the original GGUF directly from USB4, including
