@@ -6695,6 +6695,33 @@ The candidate stays opt-in pending qualification.
 [Original-model plan](../evidence/halo-qwen-q4-terminal-ffn-owned-core2k-20261128-r1/plan.json).
 Plan `fe9ec8c737de77e3fce7207f3c442956c72c5b595b58ca372dd273f952205254`.
 
+The original-model comparison passes full initial and restored logits,
+all warmup and measured 128-ID streams, and both trace layouts. The
+seven final kernels take 4.177 ms in the control and 0.464 ms in the
+tile trace. The complete profiled kernel sum varies independently
+from 1262.671 to 1268.820 ms.
+
+| Original Q4 with Plane128 and DS | Complete terminal | 128-row terminal |
+| --- | ---: | ---: |
+| Aggregate PP2048 (tok/s) | 1665.002 | 1691.422 |
+| Prefill, complete first (tok/s) | 1680.652 | 1685.972 |
+| Prefill, 128 rows first (tok/s) | 1649.641 | 1696.908 |
+| Aggregate TG128 AR (tok/s) | 26.11606 | 26.12788 |
+| PP samples at or above 1700 | 0/8 | 3/8 |
+
+Six of eight prefill pairs improve, with a +1.932% paired median.
+The candidate peaks at 1703.213 tok/s. The aggregate remains
+6.109 ms per chunk from 1700. The default selects this tile only with
+the Plane128 binding and the existing exact Q4 guards. Raw keeps
+its prior selection. `LIE_DIAG_QWEN_Q4_TERMINAL_TILE=0` restores
+the full terminal stage. The independent review and local replay
+match all 151 hashes. External checks see empty owned process and KFD
+scans with unchanged original model metadata.
+[Paired terminal results](../evidence/halo-qwen-q4-terminal-ffn-owned-core2k-20261128-r1/paired-analysis.json) ·
+[Original-model review](../evidence/halo-qwen-q4-terminal-ffn-owned-core2k-20261128-r1/local-review.json).
+Strong `c2994895d3283362dd14661087ca5380d3b5f140806d6f1976b7b3ce792d9c0e`,
+release `70d3c21618e64c3dc441c0a9d4c0a6785c3e5fc2152f31f57f14e173e097cb07`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez
