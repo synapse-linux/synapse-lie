@@ -25,6 +25,9 @@ inline constexpr KernelTag RoutedDownF16Kernel{
 template<WeightType T, int BN, bool RowScale, uint32_t OutputStripe=32>
 inline constexpr KernelTag RoutedDownWmmaZeroKernel{
     "RoutedDownWmmaZeroKernel",uint32_t(T),128,BN,2,false,false,false,RowScale,OutputStripe};
+template<WeightType T, int BN, bool RowScale, uint32_t OutputStripe=32>
+inline constexpr KernelTag RoutedDownPadAliasKernel{
+    "RoutedDownPadAliasKernel",uint32_t(T),128,BN,2,false,false,false,RowScale,OutputStripe};
 template<WeightType T,int BN,bool RowScale>
 inline constexpr KernelTag RoutedDownLdsOnlyKernel{
     "RoutedDownLdsOnlyKernel",uint32_t(T),128,BN,2,false,false,false,RowScale};

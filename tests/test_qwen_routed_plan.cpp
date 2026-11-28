@@ -253,6 +253,25 @@ int main() {
                 same(expected, ref::launches.front());
             }
             ref::launches.clear();
+            ref::last_error_queries = 0;
+            require(!lie_hip_qwen_q4_down_padding_row(&r, &b, nullptr) &&
+                    ref::launches.empty() && ref::last_error_queries == 0,
+                    "MXFP4 padding row accepted separate maps");
+            auto aliased = b;
+            aliased.rows_in = aliased.rows_out;
+            require(lie_hip_qwen_q4_down_padding_row(&r, &aliased, nullptr) &&
+                    ref::launches.size() == 1 && ref::last_error_queries == 1,
+                    "MXFP4 padding row refused or changed launch cardinality");
+            auto padding = expected;
+            padding.args[4] = ref::arg(aliased.rows_in);
+            if (native_stripe) {
+                padding.kernel = "RoutedDownPadAliasKernel";
+                padding.tag.kernel = "RoutedDownPadAliasKernel";
+                padding.tag.output_stripe = 32;
+            }
+            same(padding, ref::launches.front());
+
+            ref::launches.clear();
             b.output_half = b.output;
             b.output = nullptr;
             require(!lie_hip_qwen_routed(&r, &b, nullptr) && ref::launches.empty(),

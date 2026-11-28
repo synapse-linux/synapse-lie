@@ -9804,6 +9804,121 @@ Vector plan `232ea020bc466431c2c26196cc2f383af4b3e8791dd194156622c520a17e8531`,
 strong `6649cdb1ccf715cc0142e0c96783895ac38740dc60d7cfa2955a303abf1ae905`,
 release `d7912feff572678e9d049c46288ff5e74b34dc6c6b381e4f09a19157d640107f`.
 
+### Recheck lossless MXFP4 weight planes on the selected down kernels
+
+The automatic PP2048 trace spends 158.660 ms in 48 BN64 and 47
+BN128 routed down launches. The fixture changes the weight reader
+in both selected persistent-zero, padding-row kernels. Each K64
+stage stores two aligned 16-byte code fragments and one paired
+two-byte scale for each output row. Plane16 and Plane128 pack
+16 or 128 rows together. They keep the original 34 bytes per
+row per stage, E2M1/E8M0 values, K16 WMMA order, activation
+mapping and F32 stores. Both layouts have the same total bytes
+as the original down tensor.
+
+The native image comes from the current automatic provider.
+Both rebuilt native device bodies match it byte for byte.
+The run uses four disjoint weight allocations. An inverse
+map checks all 891289600 bytes in the two packed tensors.
+All 13107200 F16 gate/up words, 52428800 F32 down words and
+2048 guards match. VGPR counts increase from 128 to 135 at
+BN64 and from 180 to 187 at BN128. Both retain 17408 LDS
+bytes, the native static WMMA/barrier counts and zero spills.
+
+| Synthetic PP2048, 24 balanced samples per arm | Native (ms) | Plane16 (ms) | Plane128 (ms) |
+| --- | ---: | ---: | ---: |
+| Both MXFP4 down widths | 3.21384 | 3.09096 | 3.06826 |
+| Gate/up and both down widths | 8.12142 | 7.95018 | 8.01050 |
+
+Plane128 reduces the down median by 4.530%, with 24 of 24
+faster pairs. Its two paired order medians are -4.494% and
+-4.405%. Plane16 reduces down by 3.823%, with 23 of 24 faster
+pairs, and has the lower raw full-chain median in this fixture.
+The full chains improve in both orders. This comparison times
+already-packed weights. The native benchmark must account for
+load-time packing and all consumers of the one resident copy.
+
+The first local generator matched a gate call twice. The
+corrected GPU-masked build succeeds. The first local freeze
+used the older review source and stopped before remote stage.
+The executed fixture and frozen review exit zero. Replay
+matches all 17 hashes and external retirement passes two
+empty scans with model metadata unchanged.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-current-planes-fixture-20261128-r1/local-review.json) ·
+[Device audit](../evidence/qwen-q4-mxfp4-current-planes-build-r1/result.json).
+Plan `c4b4c226a264d65ce4738a2f073ba2b716c1664b70a7f56fe9be5bb66535f62b`,
+strong `d26c9fe3a02b1ecae26106898a6ac0b81c9e5037be7bda905ff7ff303bdde492`,
+release `7eec5edceb8fc71c2e1b627bcc51e754ab8beaa9f97a35042a8ed14351315442`.
+
+#### Plane128 on the original Antirez Q4 model
+
+A private link keeps the automatic composed profile in both arms
+and changes the resident MXFP4 down layout for the candidate.
+Packs replace one tensor at a time. They use 445648896 temporary
+bytes at peak, including the guard tail, and leave the tracked
+resident allocation the same size. The exact packer and four-row
+AR reader match the previous qualified device bodies. Both prefill
+readers match this window's Plane128 fixture. The 53 untouched
+archive members are byte-identical. Across the two rebuilt HIP
+members, all 120 retained device bodies match after verification
+of 26 IQ2 table relocations. Bench and server pass masked build-info.
+The layout remains an explicit option on this private build.
+
+The original-model C1 corpus walk uses the same 2048 physical IDs,
+4096 allocated tokens, chunk 2048, TG128 AR and no prefix reuse.
+Two excluded warmups precede eight balanced pairs on one binary.
+The frozen reviewer verifies all 48 uploads before prefill, all
+48 BN64 and 47 BN128 prefill replacements, and all 48 four-row AR
+replacements. The other ordered launch signatures and physical
+IDs match. Full initial and restored logits and every 128-ID
+stream match.
+
+| Original Q4 | Native layout | Plane128 | Change |
+| --- | ---: | ---: | ---: |
+| PP aggregate (tok/s) | 1679.428 | 1688.837 | +0.560% |
+| PP median (tok/s) | 1681.677 | 1700.638 | |
+| PP control first aggregate (tok/s) | 1675.352 | 1688.291 | +0.772% |
+| PP candidate first aggregate (tok/s) | 1683.523 | 1689.383 | +0.348% |
+| AR aggregate (tok/s) | 26.00921 | 26.12170 | +0.433% |
+| Median complete model load to ready (s) | 21.747 | 21.926 | +0.180 s |
+
+Six PP pairs and all eight AR pairs improve. Five candidate
+PP samples reach 1700, with a maximum of 1708.397 tok/s. Two
+candidate samples near 1648.6 remain in the aggregate. The
+median exceeds 1700. The aggregate still needs 7.963 ms
+per PP2048 chunk to reach that target. The 48 upload-time packs
+cost a median of 0.500 s and finish before the prefill interval.
+
+Separate TG1 traces measure 57.334 to 52.479 ms in BN64 and
+101.345 to 105.978 ms in BN128. Together they save 0.223 ms
+in that capture. All other prefill kernels take 52.922 ms
+longer in the candidate trace. This variation prevents using
+the profiler pair to explain the +0.560% unprofiled change.
+The AR down reader drops from 2.294 to 2.194 ms in its
+separate one-step trace. The numerical and native timing
+results support retaining Plane128 for further qualification.
+
+A fresh CTest build found that the host recorder lacked the
+existing padding-row kernel tag. Its correction tests both
+widths, binding refusal with separate maps, and launch
+geometry with an aliased map. The upload, resource lifetime,
+expert-route, vector and routed launch checks pass under
+ASan/UBSan with leak detection disabled. The native WMMA
+rollback and LDS fence override each pass the launch check.
+The follow-up ISA audit verifies the actual table bytes for
+the vector IQ2 relocation counts, including grouped readers.
+
+All original-model commands and the independent review exit
+zero. The local replay verifies 151 hashes. Both external
+scans find the owned process groups retired and KFD empty,
+with the unchanged original model metadata.
+[Original-model review](../evidence/halo-qwen-q4-mxfp4-current-planes-core2k-20261128-r1/local-review.json) ·
+[All timings and model upload costs](../evidence/halo-qwen-q4-mxfp4-current-planes-core2k-20261128-r1/timing-reconciliation.json) ·
+[Retained device bodies](../evidence/qwen-q4-mxfp4-current-planes-model-build-r1/retained-device-audit.json).
+Plan `fbe4e597f014984669e50f8809c67b1451fd6995092a25cfa4c36aff525f551f`,
+strong `24e36225961a1970f2b92f5d2e40ecf5a0246f56e2051142529381cb37855299`,
+release `083c2090fe0b19db4b2ee604ecacf87a422cd42a079d3c457b332f0e38db7df4`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
