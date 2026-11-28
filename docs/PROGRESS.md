@@ -10229,10 +10229,6 @@ in the traced gate/up family is 0.288 ms. The frozen data
 does not establish the cause of the slow native samples.
 Keep the native gate/up reader. The control reaches 1702.018
 overall and exceeds 1700 in both execution-order groups.
-The separate-versus-paired comparison retains the native reader
-and toggles only the uploader on the same binary. Its GPU-masked
-preflight passes. [Allocation-only plan](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/plan.json).
-
 The workspace replay matches the frozen review and verifies
 151 hashes. The independent scans find owned process groups
 retired, KFD empty, and original model metadata unchanged.
@@ -10241,6 +10237,53 @@ retired, KFD empty, and original model metadata unchanged.
 Plan `235a8d0bc7f9e519896c38c9070c315c3ebd975f46dab05c3df8106c72dafe6f`,
 strong `b47b7dacaf69a6e58cad61072dc5c1b183d5abd81bfde845406971bf4ab69c23`,
 release `56502942a84c53237c31d17dea34b6caff905ed7e448e1c419dbe46d450462eb`.
+
+##### Isolating paired gate/up allocation on the original Q4 model
+
+The follow-up retains the native gate/up reader and typed BN128 down
+in both arms. It changes only how the uploader allocates the two
+Q4_K tensors. Both arms use the same binary, physical PP2048 prompt,
+C1, cap 4096, chunk 2048, TG128 AR and disabled prefix reuse, with
+two excluded warmups and eight balanced pairs. Each paired allocation
+keeps both guard tails and uses the same total device bytes. The full
+first and restored logits and all 128 output IDs match. Both separate
+TG1 traces have the same ordered kernel names and launch geometry.
+
+| Original Q4 | Separate allocations | Paired allocation |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1686.715 | 1681.939 |
+| Prefill median (tok/s) | 1700.571 | 1698.560 |
+| Prefill, separate first (tok/s) | 1683.808 | 1690.782 |
+| Prefill, paired first (tok/s) | 1689.633 | 1673.187 |
+| PP samples at or above 1700 | 4/8 | 3/8 |
+| AR decode aggregate (tok/s) | 26.11760 | 26.08859 |
+| Load to ready, median (s) | 25.226 | 24.792 |
+| Routed gate/up in separate TG1 traces (ms) | 228.443 | 235.135 |
+
+Paired allocation yields −0.283% aggregate PP and a −0.359% paired
+median, with three favorable pairs. All samples enter the aggregate.
+The two traces differ by 36.068 ms in summed prefill kernel time.
+Gate/up accounts for 6.692 ms of the difference. The other stages
+account for 29.376 ms, including 7.423 ms in the unchanged grid4 path.
+The trace leaves the cause of the variation unresolved.
+
+Keep the separate allocation. The earlier paired result of 1702.018
+tok/s is unconfirmed by this follow-up. The separate control needs
+9.488 ms less per PP2048 chunk to reach 1700. This comparison leaves
+Plane128 and typed BN128 enabled in both arms. Their integration needs
+a layout on the loaded tensor and compatible readers for direct decode,
+batched decode and continued prefill before automatic selection.
+
+All commands and the original reviewer exit zero. Local replay matches
+and verifies all 151 artifact hashes. Both external scans confirm
+empty owned process groups and KFD with unchanged model metadata.
+[Frozen plan](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/plan.json) ·
+[Full samples and paired orders](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/paired-analysis.json) ·
+[Timing and startup reconciliation](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/timing-reconciliation.json) ·
+[Independent review](../evidence/halo-qwen-q4-gate-pair-upload-core2k-20261128-r1/local-review.json).
+Plan `41d1d51abbc57a6c26a7caa5439b4bdf74212b38ed67596dd5bcd48940788110`,
+strong `bd617c191ba9bca4e742c870413cea0728ea9ac1e4c421cc7db6894780e33ade`,
+release `76aafa0cf761beeeac6d984a012322a9c741f4514506366c50f29fe91b739873`.
 
 ### Routed Q4 gate and down with empty activation stripes
 
