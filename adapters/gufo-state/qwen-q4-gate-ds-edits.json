@@ -6,7 +6,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "bool Q4PrefillPaddingRow(const DeviceLayer& l,",
-      "new": "bool Q4PrefillGateDsWeights(const DeviceLayer& l, const lie_qwen_iq2_prefill_scope* scope) {\n  static const bool enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_HALF_WAVE_DS\"));\n  return enabled && Q4PrefillWideGeometry(l, scope);\n}\n\nbool Q4PrefillPaddingRow(const DeviceLayer& l,"
+      "new": "bool Q4PrefillGateDsWeights(const DeviceLayer& l, const lie_qwen_iq2_prefill_scope* scope) {\n  static const bool enabled = lie_kernel_variant_enabled(\n      true, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_HALF_WAVE_DS\"));\n  return enabled && Q4PrefillWideGeometry(l, scope);\n}\n\nbool Q4PrefillPaddingRow(const DeviceLayer& l,"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

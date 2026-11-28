@@ -9742,7 +9742,7 @@ strong `ae4d168108c365078caaca6f197a991a800a3945532dca5356b2a03fe9ba0533`,
 release `6f8cd2b56d1ca558552a77538f16e32492d8a540f68670ef531edd88f645e0f1`.
 
 The shared provider now builds the weights-only DS variant from
-the same mixed-width body as the original gate/up. The opt-in
+the same mixed-width body as the original gate/up. The test
 selector uses the existing first-prefill Q4 geometry and the C17
 mixed-pair launch validator. The short-tail diagnostic keeps its
 existing route when selected. The rounded weights use the DS
@@ -9761,6 +9761,43 @@ version retains the original native call shape and exact code.
 [ISA audit](../evidence/qwen-q4-gate-ds-owned-r1/isa.json) ·
 [Shared linked clients](../evidence/qwen-q4-gate-ds-owned-r1/build-result.json) ·
 [Bound original-model comparison](../evidence/halo-qwen-q4-gate-ds-owned-core2k-20261128-r1/plan.json).
+
+Eight balanced pairs with the shared provider, original raw MXFP4
+weights and C1 PP2048/TG128 AR measure the same gain direction
+in both orders. Full initial and restored logits and every timed
+128-token output match.
+
+| Original Q4 | Native exchange | DS exchange |
+| --- | ---: | ---: |
+| Prefill aggregate (tok/s) | 1665.461 | 1672.300 |
+| Prefill, native first (tok/s) | 1664.842 | 1669.850 |
+| Prefill, DS first (tok/s) | 1666.080 | 1674.757 |
+| AR decode aggregate (tok/s) | 26.00081 | 25.98755 |
+| 48 gate/up calls, separate TG1 traces (ms) | 231.546 | 230.076 |
+
+The DS arm gains 0.411% overall and wins six of eight pairs.
+The 48 substitutions match the gate/up launch geometry. Every
+other ordered prefill and AR signature matches. The gate/up stage
+is 1.470 ms shorter in the separate trace. The aggregate needs
+another 19.955 ms per 2048-token chunk to reach 1700 tok/s.
+Keep the gain as the default inside the qualified first-prefill
+Q4 geometry. Set `LIE_DIAG_QWEN_Q4_GATE_HALF_WAVE_DS=0` for
+the native lane exchange.
+The default-selection relink changes only the executor archive
+member. Bench and server pass masked build-info. The follow-up
+GDN plan leaves the DS override absent in both arms and requires
+all 48 automatic DS gate launches in each trace.
+[Default-selection relink](../evidence/qwen-q4-gdn-boundary-owned-r2/build-result.json) ·
+[Default-selection trace gate](../evidence/halo-qwen-q4-gdn-boundary-owned-core2k-20261128-r1/plan.json).
+
+The commands and frozen review exit zero. The local replay verifies
+all 151 hashes. Two external scans confirm retired groups, empty KFD
+and unchanged model metadata.
+[Paired results and traces](../evidence/halo-qwen-q4-gate-ds-owned-core2k-20261128-r1/paired-analysis.json) ·
+[Local review](../evidence/halo-qwen-q4-gate-ds-owned-core2k-20261128-r1/local-review.json).
+Plan `baa36ef28739bf47a5f9626228c940f88dc86e22c234f3a0ff49f0a2ef481015`,
+strong `2b5f19099ee4c38960859b0226d9468eba6a58826b009a430a94334ef8cfba9d`,
+release `bd8bb4fa01b12c86cde424beadc3bfeb906a15ceb34235d45ce4e649fcb1bd2f`.
 
 A fresh synthetic fixture compares all weight exchanges through DS
 with DS on alternating dwords and DS on the first four dwords. The
