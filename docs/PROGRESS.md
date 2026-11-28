@@ -6762,6 +6762,40 @@ remain the acceptance witnesses.
 [Frozen plan](../evidence/halo-qwen-q4-packed-dense-v-owned-core2k-20261128-r1/plan.json).
 Plan `a5efe68ce39af01cdd20ac39bbfd5964ff7237688c2d6fcf826d083b31832526`.
 
+| Original Q4 with Plane128 and the short terminal | Ordinary V | Packed V |
+| --- | ---: | ---: |
+| Aggregate PP2048 (tok/s) | 1685.049 | 1702.509 |
+| Prefill, ordinary V first (tok/s) | 1701.014 | 1701.233 |
+| Prefill, packed V first (tok/s) | 1669.382 | 1703.787 |
+| PP samples at or above 1700 | 4/8 | 7/8 |
+| Aggregate TG128 AR (tok/s) | 26.11005 | 26.12096 |
+| Complete V and dense attention chains, separate TG1 traces (ms) | 47.867 | 46.397 |
+
+Seven of eight pairs improve and the median gain is 0.219%.
+Two slower ordinary-V runs account for most of the 1.036% aggregate
+gain. The direct trace measures 1.470 ms saved in the eleven chains.
+Full initial/restored logits, all free-generation IDs and the ordered
+trace signatures pass. Independent review and local replay match 151
+hashes. External checks find empty owned-process and KFD scans and
+unchanged original model metadata.
+[Paired packed V results](../evidence/halo-qwen-q4-packed-dense-v-owned-core2k-20261128-r1/paired-analysis.json) ·
+[Original-model review](../evidence/halo-qwen-q4-packed-dense-v-owned-core2k-20261128-r1/local-review.json).
+Strong `86532561177bb10fa5b796e5edadfc647deb46a32f57743b25b92689a8febc07`,
+release `365055d17c7f6e62988c415bbef57ebbdf7ab7a794c0269aff58c0b497dde197`.
+
+The provider now selects packed V when the model has the Plane128
+binding and the existing complete dense-attention guard passes.
+`LIE_DIAG_QWEN_DENSE_PACKED_V=0` restores ordinary V on that path.
+Bench and server link with identical masked identities. The build
+changes the executor and preserves 57 provider members byte for byte.
+The repeat keeps Plane128 in both arms and leaves the V override unset
+for the candidate. Its trace witnesses the eleven substitutions and
+the same AR dispatch.
+[Selected provider build](../evidence/qwen-q4-packed-v-selected-r1/build-result.json) ·
+[Host route and source checks](../evidence/qwen-q4-packed-v-selected-r1/host-ctest.log) ·
+[Repeat plan](../evidence/halo-qwen-q4-packed-v-selected-core2k-20261128-r1/plan.json).
+Plan `d769ede7950daadab2dc915012bb6f6cc19c445e33ccf307d0bb5488ee827ac8`.
+
 ### Matched current Qwen Q2 and Q4 on one executable
 
 The same selected LIE ROCm 7.2.4 executable runs both original Antirez
