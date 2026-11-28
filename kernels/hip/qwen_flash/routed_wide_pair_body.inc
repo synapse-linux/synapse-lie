@@ -144,8 +144,14 @@
       __builtin_memcpy(&own, &h[0], 32);
       v8u peer;
 #pragma unroll
-      for (int i = 0; i < 8; ++i)
-        peer[i] = SwapHalves(own[i]);
+      for (int i = 0; i < 8; ++i) {
+        if constexpr (DsWeights) {
+          // Wave32 bit-mode swizzle reads lane ^ 16.
+          peer[i] = __builtin_amdgcn_ds_swizzle(static_cast<int>(own[i]), 0x401f);
+        } else {
+          peer[i] = SwapHalves(own[i]);
+        }
+      }
       const v16h a_lo = __builtin_bit_cast(v16h, own);
       const v16h a_hi = __builtin_bit_cast(v16h, peer);
 #pragma unroll

@@ -9718,6 +9718,27 @@ Model plan `a8aa1277f7a8bb53eab9dc5ed5e76edf244b9d5bfdcca0beb35770b4da4eba1a`,
 strong `ae4d168108c365078caaca6f197a991a800a3945532dca5356b2a03fe9ba0533`,
 release `6f8cd2b56d1ca558552a77538f16e32492d8a540f68670ef531edd88f645e0f1`.
 
+The shared provider now builds the weights-only DS variant from
+the same mixed-width body as the original gate/up. The opt-in
+selector uses the existing first-prefill Q4 geometry and the C17
+mixed-pair launch validator. The short-tail diagnostic keeps its
+existing route when selected. The rounded weights use the DS
+exchange and the scale/bias values keep the original lane exchange.
+There is no additional allocation or change to decode.
+
+Both bench and server link the same archive. The gfx1151 audit
+matches the tested 178-VGPR, 16,896-byte LDS candidate bit for bit,
+with 128 DS swizzles, eight remaining half-wave permutations and
+zero spills. It verifies 66 retained GPU bodies, ten verified IQ2
+table relocations and 55 unchanged archive members. The default
+and short-tail host dispatch tests pass under ASan and UBSan.
+The initial CMake manifest needed a source pin, and the first
+wrapper shape changed the native instruction schedule. The final
+version retains the original native call shape and exact code.
+[ISA audit](../evidence/qwen-q4-gate-ds-owned-r1/isa.json) ·
+[Shared linked clients](../evidence/qwen-q4-gate-ds-owned-r1/build-result.json) ·
+[Bound original-model comparison](../evidence/halo-qwen-q4-gate-ds-owned-core2k-20261128-r1/plan.json).
+
 A fresh synthetic fixture compares all weight exchanges through DS
 with DS on alternating dwords and DS on the first four dwords. The
 split arms each use 64 static DS and 72 VALU exchanges. All arms

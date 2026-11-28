@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select DS transport for the rounded gate/up weights at the existing Q4 first-prefill boundary.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Q4PrefillPaddingRow(const DeviceLayer& l,",
+      "new": "bool Q4PrefillGateDsWeights(const DeviceLayer& l, const lie_qwen_iq2_prefill_scope* scope) {\n  static const bool enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_HALF_WAVE_DS\"));\n  return enabled && Q4PrefillWideGeometry(l, scope);\n}\n\nbool Q4PrefillPaddingRow(const DeviceLayer& l,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!mapped || !lie_hip_qwen_routed_mixed_pair(&gate, &gate_binding, stream_) ||",
+      "new": "    const auto gate_launch = Q4PrefillGateDsWeights(l, iq2_scope)\n        ? lie_hip_qwen_q4_gate_half_wave_ds : lie_hip_qwen_routed_mixed_pair;\n    if (!mapped || !gate_launch(&gate, &gate_binding, stream_) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      return lie_hip_qwen_routed_mixed_pair(&request, &binding, stream_);",
+      "new": "      const auto gate_launch = Q4PrefillGateDsWeights(l, iq2_scope)\n          ? lie_hip_qwen_q4_gate_half_wave_ds : lie_hip_qwen_routed_mixed_pair;\n      return gate_launch(&request, &binding, stream_);"
+    }
+  ]
+}

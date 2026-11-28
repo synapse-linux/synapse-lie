@@ -44,10 +44,11 @@ __launch_bounds__(256) __global__
   __shared__ __attribute__((aligned(16))) std::uint8_t lds[BN * 66 * sizeof(__half)];
   const std::int32_t tile = tiles[blockIdx.y];
   constexpr int TileStride = BN;
+  constexpr bool DsWeights = false;
 #include "routed_wide_pair_body.inc"
 }
 
-template<int BN, bool ShortTails = false>
+template<int BN, bool ShortTails = false, bool DsWeights = false>
 __device__ __forceinline__ void RoutedPairMixedTile(const void* __restrict__ w_gate,
     const void* __restrict__ w_up, const __half* __restrict__ x,
     const std::int32_t* __restrict__ pad_bounds, const std::int32_t* __restrict__ rows_in,
@@ -67,7 +68,18 @@ __launch_bounds__(256) __global__ void RoutedPairMixedWidthKernel(const void* w_
     RoutedPairMixedTile<128>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
   else
     RoutedPairMixedTile<64>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
+}
 
+__launch_bounds__(256) __global__ void RoutedPairDsHalfWaveKernel(const void* w_gate,
+    const void* w_up, const __half* x, const std::int32_t* tiles, const std::int32_t* bounds,
+    const std::int32_t* rows_in, const std::int32_t* rows_out, __half* out) {
+  __shared__ __attribute__((aligned(16))) std::uint8_t lds[128 * 66 * sizeof(__half)];
+  const auto raw = static_cast<std::uint32_t>(tiles[blockIdx.y]);
+  const auto tile = static_cast<std::int32_t>(raw & 0x7fffffffu);
+  if (raw >> 31)
+    RoutedPairMixedTile<128, false, true>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
+  else
+    RoutedPairMixedTile<64, false, true>(w_gate,w_up,x,bounds,rows_in,rows_out,out,tile,lds);
 }
 
 // The short tile keeps the C17 route map's 64-row descriptor stride.

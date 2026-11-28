@@ -199,7 +199,8 @@ int main() {
         const auto mixed_launch = ref::launches.front();
         ref::launches.clear();
         const char *short_override = std::getenv("LIE_DIAG_Q4_MIXED_SHORT_TAIL");
-        const auto mixed_kernel = short_override && std::strcmp(short_override, "1") == 0
+        const bool short_tails = short_override && std::strcmp(short_override, "1") == 0;
+        const auto mixed_kernel = short_tails
             ? ref::RoutedPairSmallTailMixedWidthKernel : ref::RoutedPairMixedWidthKernel;
         ref::record(mixed_kernel, ref::dim3(10,361), ref::dim3(256),
                     mixed_binding.weights, mixed_binding.up, mixed_binding.input,
@@ -207,15 +208,32 @@ int main() {
                     mixed_binding.rows_out, mixed_binding.output_half);
         same(mixed_launch, ref::launches.front());
         ref::launches.clear();
+        ref::last_error_queries = 0;
+        require(lie_hip_qwen_q4_gate_half_wave_ds(&mixed, &mixed_binding, nullptr) &&
+                    ref::launches.size() == 1 && ref::last_error_queries == 1,
+                "DS mixed pair launch or error query differs");
+        const auto ds_launch = ref::launches.front();
+        ref::launches.clear();
+        const auto ds_kernel = short_tails
+            ? ref::RoutedPairSmallTailMixedWidthKernel : ref::RoutedPairDsHalfWaveKernel;
+        ref::record(ds_kernel, ref::dim3(10,361), ref::dim3(256),
+                    mixed_binding.weights, mixed_binding.up, mixed_binding.input,
+                    mixed_binding.tiles, mixed_binding.bounds, mixed_binding.rows_in,
+                    mixed_binding.rows_out, mixed_binding.output_half);
+        same(ds_launch, ref::launches.front());
+        ref::launches.clear();
         auto wrong_width = mixed;
         wrong_width.tile_rows = 64;
         auto wrong_type = mixed;
         wrong_type.storage_type = LIE_GGUF_Q5_K;
         require(!lie_hip_qwen_routed_mixed_pair(&wrong_width, &mixed_binding, nullptr) &&
-                    !lie_hip_qwen_routed_mixed_pair(&wrong_type, &mixed_binding, nullptr),
+                    !lie_hip_qwen_routed_mixed_pair(&wrong_type, &mixed_binding, nullptr) &&
+                    !lie_hip_qwen_q4_gate_half_wave_ds(&wrong_width, &mixed_binding, nullptr) &&
+                    !lie_hip_qwen_q4_gate_half_wave_ds(&wrong_type, &mixed_binding, nullptr),
                 "mixed pair accepted the split-width format");
         mixed_binding.tiles = nullptr;
         require(!lie_hip_qwen_routed_mixed_pair(&mixed, &mixed_binding, nullptr) &&
+                    !lie_hip_qwen_q4_gate_half_wave_ds(&mixed, &mixed_binding, nullptr) &&
                     ref::launches.empty(), "invalid mixed pair launched");
         for (auto op :
              {LIE_QWEN_ROUTED_IQ2_PAIR, LIE_QWEN_ROUTED_Q2, LIE_QWEN_ROUTED_Q2_SCALED,

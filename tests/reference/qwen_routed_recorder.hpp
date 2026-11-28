@@ -17,6 +17,8 @@ template<int BN>
 inline constexpr KernelTag RoutedPairF16Kernel{"RoutedPairF16Kernel",12,64,BN,2,true,false,false};
 inline constexpr KernelTag RoutedPairMixedWidthKernel{
     "RoutedPairMixedWidthKernel",12,64,128,2,true,false,false};
+inline constexpr KernelTag RoutedPairDsHalfWaveKernel{
+    "RoutedPairDsHalfWaveKernel",12,64,128,2,true,false,false};
 inline constexpr KernelTag RoutedPairSmallTailMixedWidthKernel{
     "RoutedPairSmallTailMixedWidthKernel",12,64,128,2,true,false,false};
 template<WeightType T,int BN=128,bool RowScale=false>

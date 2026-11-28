@@ -342,8 +342,9 @@ extern "C" bool lie_hip_qwen_q4_down_plane128(const lie_qwen_routed_request *r,
 #endif
 }
 
-extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *request,
-                                      const lie_qwen_routed_bindings *binding, void *stream) {
+static bool launch_mixed_pair(const lie_qwen_routed_request *request,
+                              const lie_qwen_routed_bindings *binding, void *stream,
+                              bool ds_weights) {
 #if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
     lie_qwen_routed_plan plan;
     if (!lie_qwen_routed_mixed_pair_plan_make(request, &plan) ||
@@ -359,6 +360,10 @@ extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *re
         hipLaunchKernelGGL(RoutedPairSmallTailMixedWidthKernel, grid, threads, 0, queue,
             binding->weights, binding->up, input, binding->tiles, binding->bounds,
             binding->rows_in, binding->rows_out, output);
+    } else if (ds_weights) {
+        hipLaunchKernelGGL(RoutedPairDsHalfWaveKernel, grid, threads, 0, queue,
+            binding->weights, binding->up, input, binding->tiles, binding->bounds,
+            binding->rows_in, binding->rows_out, output);
     } else {
         hipLaunchKernelGGL(RoutedPairMixedWidthKernel, grid, threads, 0, queue,
             binding->weights, binding->up, input, binding->tiles, binding->bounds,
@@ -369,8 +374,17 @@ extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *re
     (void)request;
     (void)binding;
     (void)stream;
+    (void)ds_weights;
     return false;
 #endif
+}
+extern "C" bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *request,
+    const lie_qwen_routed_bindings *binding, void *stream) {
+    return launch_mixed_pair(request, binding, stream, false);
+}
+extern "C" bool lie_hip_qwen_q4_gate_half_wave_ds(const lie_qwen_routed_request *request,
+    const lie_qwen_routed_bindings *binding, void *stream) {
+    return launch_mixed_pair(request, binding, stream, true);
 }
 extern "C" bool lie_hip_qwen_routed_scaled_pack(const float *input, void *out, float *inverse,
                                                 uint32_t rows, uint32_t cols, void *opaque) {

@@ -27,6 +27,9 @@ bool lie_hip_qwen_q4_down_plane128(const lie_qwen_routed_request *,
     bool padding_alias, void *stream);
 bool lie_hip_qwen_routed_mixed_pair(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
+/* Exact Q4_K mixed-pair weight transport for the caller's first PP2048. */
+bool lie_hip_qwen_q4_gate_half_wave_ds(const lie_qwen_routed_request *,
+    const lie_qwen_routed_bindings *, void *stream);
 /* Build the final PP2048 Q4 route from ten device IDs. The caller lends
  * 10 descriptors, 513 bounds, and 160 entries per row map on one stream. */
 bool lie_hip_qwen_q4_build_last_route(const int32_t *last_ids,
