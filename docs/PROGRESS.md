@@ -9737,6 +9737,73 @@ Plan `0266e9c9a37d0030bf410b8230b0f5e7ee0d766cb6b43822bda9ee270eac2dc9`,
 strong `408d972734bb1e9c691f031d788af23a4872980555f19880040ea4ded5a771e9`,
 release `a223fb5efbbda87a20a14fcb7ff3d2f62b4d983b626ccd3e203e35dc4bfa8412`.
 
+### Transport Q4_K weight fragments before or after reconstruction
+
+The selected automatic PP2048 trace spends 223.514 ms in 48
+mixed-width Q4_K gate/up launches. Its wave32 kernel exchanges
+decoded halves with the complementary lane. Two controlled
+fixtures retain the original K16 accumulation order, SwiGLU,
+route descriptors and downstream MXFP4 kernels. Each loads the
+actual selected control and a byte-identical rebuild.
+
+The first fixture exchanges four encoded 32-bit words per K64
+stage and then reconstructs both fragments in each lane. It
+compares DS and VALU transport for the same source-lane map.
+A host check verifies the partner row and coefficient indices
+and checks 1048576 nibble selections. The encoded DS arm lowers
+static DS swizzles from 128 to 32. The encoded VALU arm uses
+zero DS swizzles. Both use 180 VGPR versus 178 and retain 16896
+bytes of LDS, 192 static WMMA sites and zero spills.
+
+The second fixture reconstructs each fragment once, as in the
+selected control. Two aligned LDS stores publish each lane's
+fragment into two planes private to its wave. Two aligned reads
+then fetch the complementary lane's fragment. A CPU check
+covers all 2048 dword locations in the eight slabs. The new
+gate/up body replaces the 128 DS swizzles with 32 vector stores
+and 32 vector loads. It uses 182 VGPR and 25088 LDS bytes, with
+the original 18 static block barriers and zero spills. The
+allocation-only control keeps the selected instruction bytes
+and reserves the same 25088 LDS bytes as the vector arm.
+
+| Synthetic PP2048 interval, 24 balanced samples per arm | Control (ms) | Candidate (ms) | Change |
+| --- | ---: | ---: | ---: |
+| Gate/up, encoded DS | 4.77092 | 5.02910 | +5.411% |
+| Gate/up, encoded VALU | 4.77092 | 5.01988 | +5.218% |
+| Gate/up and down, encoded DS | 8.18990 | 8.46747 | +3.389% |
+| Gate/up and down, encoded VALU | 8.18990 | 8.44537 | +3.119% |
+| Gate/up, vector LDS | 4.75108 | 4.94666 | +4.116% |
+| Gate/up and down, vector LDS | 8.06620 | 8.26010 | +2.404% |
+| Gate/up and down, allocation-only control | 8.06620 | 8.06348 | -0.034% |
+
+All three changed operators regress in both execution orders.
+The encoded DS, encoded VALU and vector LDS chains win one,
+zero and two of 24 paired comparisons, respectively. Both
+fixtures match all 13107200 F16 gate/up words, all 52428800
+downstream F32 words and 2048 guards bit for bit. Fewer static
+exchange instructions do not shorten this operator on gfx1151.
+Keep the decoded DS path. The fixtures leave the measured
+original-model throughput and the 1700 tok/s target unchanged.
+
+The initial encoded build generator missed a quoted C++ anchor.
+The fixed build passes masked identity. Its frozen timing
+review uses two inherited case labels. The separate label map
+checks the actual launch modes and preserves all timings and
+the original receipt. The first vector freeze stopped locally
+before submission due to a stale reviewer text match. Both
+executed masked preflights, fixtures and reviews exit zero.
+Local replay agrees, each inventory verifies 17 hashes, and
+the external checker verifies two empty scans per window.
+[Encoded ISA audit](../evidence/qwen-q4-gate-encoded-exchange-build-r1/result.json) ·
+[Encoded timing with mode labels](../evidence/halo-qwen-q4-gate-encoded-exchange-fixture-20261128-r1/corrected-labels.json) ·
+[Vector LDS review](../evidence/halo-qwen-q4-gate-wave-vector-exchange-fixture-20261128-r1/local-review.json).
+Encoded plan `314c63c668ff27f7d57d0901cfb278320e8bd8faba6c64e9b59c120f848d490c`,
+strong `90700a9c1780c12f42f5fdc0cc8db3085bce6b49ec77e71462d34e52926e1472`,
+release `1ec6fd41692c893a8f3c19b103cd0dc0141325d79154e244fa01f2ed9be5b268`.
+Vector plan `232ea020bc466431c2c26196cc2f383af4b3e8791dd194156622c520a17e8531`,
+strong `6649cdb1ccf715cc0142e0c96783895ac38740dc60d7cfa2955a303abf1ae905`,
+release `d7912feff572678e9d049c46288ff5e74b34dc6c6b381e4f09a19157d640107f`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
