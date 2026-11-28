@@ -9998,6 +9998,84 @@ Plan `71f49f59160f626e03ad048a9aeed7c664434a49d5b264659e81029805ce5ef8`,
 strong `c7b18c1cf6e6f5d77567bda686740a66df0dee864e09bbcba4134c4cd02030e8`,
 release `7847402942d5dba8308e3e1b1602db30c2cdb70a67578e88d9403f979b43d2b2`.
 
+#### Typed buffer reads on the same Plane128 layout
+
+On the Plane128 trace, 47 BN128 calls take 106.525 ms and
+48 BN64 calls take 52.677 ms. The raw dispatch addresses
+use lane-private 64-bit addresses. A logical request model
+uses the archived 47 full-layer route histograms to screen
+a different workgroup order first. A two-descriptor,
+ten-feature stripe raises estimated weight-plus-activation
+requests by 2.05–4.58% across the three assumed reuse windows.
+No tested order reduces that estimate at windows of both 64
+and 128 workgroups. The model assumes perfect reuse within
+each group and does not measure cache behavior or real
+workgroup scheduling. Keep native workgroup order.
+
+The new fixture applies the existing gfx1151 typed raw
+buffer load mechanism to the same Plane128 weight codes,
+scale pairs and F16 activation bytes. It compares weights
+only, activations only and both. The four arms share one
+packed weight allocation. The inputs and maps are fixed
+to the layer-20 geometry, 147 BN128 and 214 BN64 descriptors.
+The K32 WMMA/F32 order, zero and tail rules, stores and
+LDS use remain. The compiler keeps the same static WMMA
+and barrier counts. The combined reader uses 122 versus
+135 VGPR at BN64 and 173 versus 187 at BN128, with zero
+spills. Both scale and code offset calculations stay within
+the original allocation.
+
+| Synthetic layer, 24 timings per arm | Native (ms) | Weights (ms) | Activations (ms) | Both (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| BN64 down | 0.993914 | 0.993855 | 0.993914 | 0.993674 |
+| BN128 down | 2.000749 | 1.992809 | 2.003808 | 1.988429 |
+| Both down widths | 3.052841 | 3.047622 | 3.056402 | 3.039623 |
+| Gate/up and down | 7.893678 | 7.921597 | 7.887918 | 7.881418 |
+
+The combined loads on BN128 improve the median by 0.616%.
+The order-paired medians are -0.293% and -0.544%, with
+15 favorable pairs. BN64 has opposing order medians.
+The full gate/up and down chain also has opposing paired
+order medians. The evidence supports screening the BN128
+variant separately on the original model. These timings
+describe one synthetic routing distribution.
+
+The first compiled control had the same resource counts
+and different instruction bytes. The frozen fixture embeds
+the exact Plane128 image from the original-model comparison.
+The recorded fixture checks all 445644800 packed weight
+bytes, 13107200 F16 gate/up and 52428800 F32 down words,
+and 2048 guards. The fixture and reviewer exit zero.
+Local replay verifies 17 hashes and both external scans
+find empty owned groups and KFD.
+
+[Routed request model](../evidence/qwen-q4-mxfp4-plane128-raster-build-r1/cost.json) ·
+[Typed-load fixture](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-fixture-20261128-r1/local-review.json) ·
+[ISA and resource audit](../evidence/qwen-q4-mxfp4-plane128-buffer-build-r1/result.json).
+Plan `ef9add7330b0a18192d9a2de51ebd4d21d3e774b15cd7cdf306bfefdb11587f4`,
+strong `c47f389e5e8edc1cacf4a2c9c13747b85b8b7d22dff2750e098d5b8560e01c6f`,
+release `55c7c604589e16c1bb01199283d98f7abcf9d5aff5b1a1140bef7c25a8b79b3a`.
+
+The original-model candidate relinks only the executor and
+routed HIP archive members. The BN128 instructions and
+resources match the fixture. All 67 retained routed GPU
+functions match, including ten IQ2 table relocations, and
+all other 55 archive members are byte-identical. Both
+clients pass GPU-masked build-info. The first local bridge
+used the wrong launch-grid field and a later isolated
+translation unit registered existing HIP stubs twice. Both
+failures are retained. The corrected bridge uses the shared
+routed translation unit and the C17 launch plan.
+
+The benchmark holds the packed Plane128 weights in both arms
+and switches only the 47 BN128 calls on the first ordinary
+PP2048 request. Its footprint and guard require the validated
+Q4_K/MXFP4 trunk and 20480 routed slots. State checks and the
+paired dispatch check complete before the warmups.
+[Native relink](../evidence/qwen-q4-mxfp4-plane128-buffer-model-build-r1/result.json) ·
+[Native device audit](../evidence/qwen-q4-mxfp4-plane128-buffer-model-build-r1/retained-device-audit.json) ·
+[Frozen model comparison](../evidence/halo-qwen-q4-mxfp4-plane128-buffer-core2k-20261128-r1/plan.json).
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token
