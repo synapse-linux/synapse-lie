@@ -123,6 +123,18 @@ typedef struct {
  * are flattened prefill slots. Partition only output rows within a wave. */
 bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *,
                                                lie_qwen_moe_vector_plan *);
+/* Lossless K64 planes of 128 rows for the original Antirez MXFP4 down
+ * tensor. The caller supplies the byte extent excluding its guard tail. */
+enum {
+    LIE_QWEN_MXFP4_PLANE_ROWS = 128,
+    LIE_QWEN_MXFP4_DOWN_M = 2560,
+    LIE_QWEN_MXFP4_DOWN_K = 640,
+    LIE_QWEN_MXFP4_DOWN_EXPERTS = 512,
+    LIE_QWEN_MXFP4_DOWN_BYTES = 445644800
+};
+bool lie_qwen_moe_mxfp4_plane128_plan_make(const lie_qwen_moe_vector_shape *,
+    uint32_t experts, size_t weight_bytes, lie_qwen_moe_vector_plan *);
+
 /* Host metadata only; original formats, grouped/split and wave selection.
  * Device IDs and borrowed buffer extents remain the admitted caller contract.
  * Refusal leaves plan unchanged; there is no allocation or GPU readback. */

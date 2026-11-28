@@ -11,6 +11,12 @@ extern "C" {
 bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *, const void *weights, const void *up,
                              const void *input, const int32_t *ids, int32_t *groups, float *out,
                              void *stream);
+/* A packed weight binding is explicit and never falls back to a raw reader.
+ * The expert IDs are validated by the same caller as for the original path. */
+bool lie_hip_qwen_moe_mxfp4_plane128(const lie_qwen_moe_vector_shape *, uint32_t experts,
+                                    const void *weights, size_t weight_bytes,
+                                    const void *input, const int32_t *ids, float *out,
+                                    void *stream);
 /* Opt-in IQ2 fragment reuse, same borrowing and grouping contract. */
 bool lie_hip_qwen_moe_iq2_fragment(const lie_qwen_moe_vector_shape *, const void *gate,
                                    const void *up, const void *input, const int32_t *ids,

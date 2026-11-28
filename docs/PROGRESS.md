@@ -10285,6 +10285,41 @@ Plan `41d1d51abbc57a6c26a7caa5439b4bdf74212b38ed67596dd5bcd48940788110`,
 strong `bd617c191ba9bca4e742c870413cea0728ea9ac1e4c421cc7db6894780e33ade`,
 release `76aafa0cf761beeeac6d984a012322a9c741f4514506366c50f29fe91b739873`.
 
+##### Explicit Plane128 binding for MXFP4 vector projection
+
+The owned C17 plan and HIP entry now validate an explicit packed
+view of the original M2560/K640, 512-expert MXFP4 down tensor.
+The launcher rejects a mismatched format, byte extent, alignment
+or activation stride before enqueue. It reuses the normal Q8_1
+activation contract and preserves a four-row wave32 plan.
+C1, multiple decode rows, and an uneven continuation can invoke
+the same entry without relying on a process-wide format setting.
+
+The focused host launch test passes under ASan/UBSan with leak
+detection disabled. The gfx1151 audit retains 59 raw vector
+device bodies, 16 with verified IQ2 table relocations. The
+packed entry uses 64 VGPRs, no LDS and no private spill bytes.
+[Device audit](../evidence/qwen-q4-mxfp4-plane128-vector-owned-r1/isa.json) ·
+[Sanitized host test](../evidence/qwen-q4-mxfp4-plane128-vector-owned-r1/host-ctest.log).
+
+A synthetic fixture on .157 calls the linked raw and packed
+launchers at 1, 10, 20, 73, 80 and 241 flattened slots. Both
+tensors have the original byte extent and deterministic
+synthetic data. All 1,088,000 F32 words match bit for bit.
+That includes 148,480 zero words for inactive expert slots.
+All 3,072 guard words pass. Local replay matches the frozen
+review, all 17 hashes verify, and both external scans show
+empty owned groups and KFD. The first local fixture compile
+failed on a missing namespace close. The corrected binary
+is the one qualified here. The measured scope covers vector
+correctness, with no model throughput measured. The model
+uploader and the prefill reader still need the same layout
+binding before this entry can replace the private selection.
+[Fixture review](../evidence/halo-qwen-q4-mxfp4-plane128-vector-owned-20261128-r1/local-review.json).
+Plan `bcc950190c4093a8f6b0638fd9f1a9c5686d76dcbdbb328518010246dc704af2`,
+strong `53636c5d46ff2339c29f3a53dfd26780a5bf8a8ddcf46135d5d950b7c72de07e`,
+release `e9a10f0aaef253636968ac64f2c2776676e73890f97e961d7100428d200839fa`.
+
 ### Routed Q4 gate and down with empty activation stripes
 
 An exact-shape prototype skips staging an entirely empty 32-token

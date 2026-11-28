@@ -102,6 +102,26 @@ void launch(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &
     }
 }
 } // namespace
+extern "C" bool lie_hip_qwen_moe_mxfp4_plane128(const lie_qwen_moe_vector_shape *s,
+    uint32_t experts, const void *weights, size_t weight_bytes, const void *input,
+    const int32_t *ids, float *out, void *opaque) {
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+    lie_qwen_moe_vector_plan plan;
+    if (!weights || reinterpret_cast<uintptr_t>(weights) % 16 || !input || !ids || !out ||
+        !lie_qwen_moe_mxfp4_plane128_plan_make(s, experts, weight_bytes, &plan))
+        return false;
+    const auto& step = plan.steps[0];
+    hipLaunchKernelGGL(Mxfp4Plane128MoeVec, dim3(step.grid.x, step.grid.y, step.grid.z),
+        dim3(step.block_x, step.block_y), 0, static_cast<hipStream_t>(opaque),
+        static_cast<const std::uint8_t*>(weights), static_cast<const block_q8_1*>(input),
+        ids, out, s->tokens);
+    return true;
+#else
+    (void)s; (void)experts; (void)weights; (void)weight_bytes;
+    (void)input; (void)ids; (void)out; (void)opaque;
+    return false;
+#endif
+}
 extern "C" bool lie_hip_qwen_moe_iq2_fragment(const lie_qwen_moe_vector_shape *s,
                                                const void *gate, const void *up,
                                                const void *input, const int32_t *ids,

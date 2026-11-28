@@ -155,6 +155,68 @@ __launch_bounds__(mmvq_moe_max_batch(type) * (gated ? 64 : 32),
     }
 }
 
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+// The Q8_1 activation and wave reduction match the original MXFP4 vector path.
+__launch_bounds__(256) static __global__ void Mxfp4Plane128MoeVec(
+    const std::uint8_t* __restrict__ weights, const block_q8_1* __restrict__ input,
+    const int32_t* __restrict__ ids, float* __restrict__ output, uint32_t slots) {
+    constexpr unsigned plane_rows = LIE_QWEN_MXFP4_PLANE_ROWS;
+    constexpr unsigned m = LIE_QWEN_MXFP4_DOWN_M;
+    constexpr unsigned blocks = LIE_QWEN_MXFP4_DOWN_K / 32;
+    constexpr unsigned plane_bytes = plane_rows * blocks * 17;
+    constexpr unsigned panel_bytes = plane_rows * 34;
+    constexpr unsigned vdr = VDR_MXFP4_Q8_1_MMVQ;
+    constexpr unsigned lanes_per_block = ggml_hip_type_traits<GGML_TYPE_MXFP4>::qi / vdr;
+    static_assert(m % plane_rows == 0 && plane_rows % 4 == 0 && blocks % 2 == 0);
+    static_assert(plane_bytes * (m / plane_rows) * LIE_QWEN_MXFP4_DOWN_EXPERTS ==
+                  LIE_QWEN_MXFP4_DOWN_BYTES);
+    const unsigned slot = blockIdx.z * blockDim.y + threadIdx.y;
+    if (slot >= slots)
+        return;
+    const int expert = ids[slot];
+    const unsigned row = blockIdx.x * 4;
+    const unsigned lane = threadIdx.x;
+    float totals[4] = {};
+    if (expert >= 0) {
+        const auto* y = input + slot * 32;
+        const auto* plane = weights + (static_cast<unsigned>(expert) * (m / plane_rows) +
+                                      row / plane_rows) * plane_bytes;
+        const unsigned local_row = row % plane_rows;
+        const unsigned kqs = vdr * (lane % lanes_per_block);
+        for (unsigned kbx = lane / lanes_per_block; kbx < blocks; kbx += 32 / lanes_per_block) {
+            const auto* panel = plane + (kbx / 2) * panel_bytes;
+            const auto* codes = panel + (kbx % 2) * (plane_rows * 16) + local_row * 16;
+            const auto* scales = panel + plane_rows * 32 + local_row * 2 + kbx % 2;
+            const auto* q8 = reinterpret_cast<const int*>(y[kbx].qs) + kqs;
+#pragma unroll
+            for (unsigned r = 0; r < 4; ++r) {
+                int sum = 0;
+#pragma unroll
+                for (unsigned i = 0; i < vdr; ++i) {
+                    int bits;
+                    const auto* ptr = codes + r * 16 + (kqs + i) * 4;
+                    __builtin_memcpy(&bits, __builtin_assume_aligned(ptr, 4), sizeof(bits));
+                    const auto dot = ::lie::hip_dot::get_int_from_table_16(bits,
+                                                                          ::lie::hip_dot::kvalues_mxfp4);
+                    sum = ggml_hip_dp4a(dot.x, q8[i], sum);
+                    sum = ggml_hip_dp4a(dot.y, q8[i + 4], sum);
+                }
+                const float scale = ::lie::hip_dot::ggml_hip_e8m0_to_fp32(scales[r * 2]) *
+                                    0.5f * __low2float(y[kbx].ds);
+                totals[r] += scale * sum;
+            }
+        }
+    }
+#pragma unroll
+    for (auto& total : totals)
+        total = warp_reduce_sum<32>(total);
+    if (lane < 4) {
+        const float value = totals[lane];
+        output[slot * m + row + lane] = isfinite(value) ? value : 0.0f;
+    }
+}
+#endif
+
 // Keep one anchor per expert and a slot mask for each token. Duplicate
 // experts share their weights; inactive slots still get explicit zeroes.
 static __global__ void group_moe_slots(const int32_t* ids, int32_t* groups,

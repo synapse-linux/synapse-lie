@@ -168,6 +168,40 @@ static void mxfp4_rows4_contract() {
     require(ref::launches.size() == 1, "Expected one decode MXFP4 launch");
     same(expected, ref::launches[0]);
 }
+static void mxfp4_plane128_contract() {
+    constexpr unsigned experts = LIE_QWEN_MXFP4_DOWN_EXPERTS;
+    constexpr size_t bytes = LIE_QWEN_MXFP4_DOWN_BYTES;
+    auto *weights = reinterpret_cast<void *>(0x1000);
+    auto *input = reinterpret_cast<ref::block_q8_1 *>(0x2000);
+    auto *ids = reinterpret_cast<int32_t *>(0x3000);
+    auto *out = reinterpret_cast<float *>(0x4000);
+    lie_qwen_moe_vector_shape shape{39, 640, 2560, 1, 1, 32, false, false};
+    for (uint32_t slots : {1u, 10u, 73u, 80u, 20480u}) {
+        shape.tokens = slots;
+        const unsigned wave_rows = std::min(slots, 8u);
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_mxfp4_plane128(&shape, experts, weights, bytes,
+                    input, ids, out, nullptr), "valid packed MXFP4 binding refused");
+        const ref::Launch expected{ref::Mxfp4Plane128MoeVec,
+            ref::dim3(640, 1, (slots + wave_rows - 1) / wave_rows), ref::dim3(32, wave_rows),
+            {0x1000, 0x2000, 0x3000, 0x4000, slots}};
+        require(ref::launches.size() == 1, "expected one packed MXFP4 launch");
+        same(expected, ref::launches[0]);
+    }
+    ref::launches.clear();
+    lie_qwen_moe_vector_plan plan{};
+    require(!lie_qwen_moe_mxfp4_plane128_plan_make(&shape, experts - 1, bytes, &plan) &&
+            plan.count == 0, "invalid experts changed packed plan");
+    require(!lie_hip_qwen_moe_mxfp4_plane128(&shape, experts, weights, bytes - 1,
+                input, ids, out, nullptr), "short packed allocation accepted");
+    require(!lie_hip_qwen_moe_mxfp4_plane128(&shape, experts, reinterpret_cast<void *>(0x1001),
+                bytes, input, ids, out, nullptr), "misaligned packed allocation accepted");
+    shape.gated = true;
+    require(!lie_hip_qwen_moe_mxfp4_plane128(&shape, experts, weights, bytes,
+                input, ids, out, nullptr) && ref::launches.empty(),
+            "invalid packed binding launched");
+}
+
 static void fragment_candidate_contract() {
     const lie_qwen_gated_experts_request valid{{16, 2560, 640, 512},
                                                {16, 2560, 640, 512}, 8, 10, false};
@@ -262,6 +296,7 @@ int main() {
     try {
         plan_comparison_contract();
         mxfp4_rows4_contract();
+        mxfp4_plane128_contract();
         fragment_candidate_contract();
         // Sweep real and unsupported formats/row counts. Neither prefill nor
         // singleton decode may enter the diagnostic router reuse envelope.
