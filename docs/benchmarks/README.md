@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Benchmarks
 
-Latest Strix Halo Q2: [October20 AR/MTP corpus walk through256K](models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md), PP2048/TG128, all128 frontiers per mode.
+Latest Strix Halo: [original Antirez Qwen Q2 and Q4](models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md) in AR and MTP through 256K, with independent concurrent requests through C8.
 
 Choose a model and platform. Each results page contains the complete tables,
 graphs, measurement conditions and reproduction instructions together.

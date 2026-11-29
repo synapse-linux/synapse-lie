@@ -1,0 +1,28 @@
+{
+  "walk": {
+    "plan": "e748a8099921a14c831be915505e34771f0b1345cebeab1db3441047db29e085",
+    "strong": "278b421f60471b8686f64ab94b9237a433211e28c73602420ebe91ea5b1ecb85",
+    "release": "c3cb4de21239851cdf520757148376fed31bc3c0a6767dab9dae2ae16c00abdc",
+    "review": "45d062f18fa240e70fb4a2e2701f8e23dba832f4f04045f473885f2685872f4b",
+    "binary": "a1302784fea8fcf1bf32a6513b12fe52443887b9987cb502c1fc6e5e52bd7c0b",
+    "input": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "released_at": "2026-11-29T20:07:28.158060+00:00",
+    "thermal_limit_C": 100,
+    "peak_cpu_C": 90.75
+  },
+  "concurrent": {
+    "plan": "749a8909323dbbb25b10c90dcb08d2405811b7e4e29c696a3b603897d4c9c1ee",
+    "strong": "92f1f46af5857555d2dc19b1292086c53a2b3484309485c90e0b6b31aa63ac32",
+    "release": "9f10f66b35a06bfe525b7328efde51da464f92623890a50f51c98d050161fb00",
+    "review": "cd598a6491153c6eaf0e443160d0720f22d70b5a0aa5172159075499a72a71ae",
+    "binary": "24c51153eaf4407733ee6d2f97b7c26602609d2ff69804b6657b67463cc79f59",
+    "input": "86544731ce691ff0d1e64535328c74c6e002ea749eb43e309db0caf9b6d43dcf",
+    "released_at": "2026-11-29T20:35:57.176843+00:00",
+    "thermal_limit_C": 100,
+    "peak_cpu_C": 93.25
+  },
+  "csv": {
+    "corpus-walk-256k.csv": "84404631d55f7314cd5582c85a1958b23b6944dea8bf611ca1a38689538760b7",
+    "concurrent-8k.csv": "c62e39d12bf8e900e91406cb85b38d32cba94667198a984d7c571a015fe8b2ac"
+  }
+}

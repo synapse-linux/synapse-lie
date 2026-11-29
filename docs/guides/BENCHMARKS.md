@@ -2,10 +2,11 @@
 # Running benchmarks
 
 
-Latest measured original-Q2 Strix Halo results:
-[October20 shared-core AR/MTP through256K](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md),
-PP2048/TG128, C1, all128 physical frontiers. Exact options, checkpoint
-accounting, input/build identities and the complete CSV accompany the tables.
+Latest Strix Halo measurements:
+[original Qwen Q2 and Q4 in AR and MTP](../benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md).
+The release data cover every PP2048/TG128 C1 frontier through 256K and two
+samples per C1/C2/C4/C6/C8 cohort at 8K. The CSVs retain the two measurement
+contracts and the concurrent output-drift counts.
 
 [Results and graphs by model/platform](../benchmarks/README.md) · [Build](BUILD.md)
 

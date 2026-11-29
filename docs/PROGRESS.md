@@ -1,3 +1,14 @@
+## November 29 — Original Qwen Q2 and Q4 release measurements
+
+All four AR and MTP corpus walks passed through 262,144 physical tokens, with
+128 frontiers and fixed PP2048/TG128. All twenty 8K concurrent cases from C1
+through C8 also completed, with two samples per case. The original weights
+were unchanged and both device scopes passed independent retirement checks.
+Seven focused sanitized CTests passed. The concurrent results include the
+recorded output differences alongside the throughput and cohort-wall rates.
+
+[Performance tables, raw rates and verified receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md).
+
 ## November 29 — Qwen prefill and decode separation at C2
 
 The scheduler regression checks that each prefill or decode dispatch ends
