@@ -188,3 +188,11 @@ host/path, credential, raw test log, source-transfer payload or package download
 Responsive documentation comparison tables override the global650px minimum so
 the existing stacked layout can fit narrow screens. This shared rule is checked
 on the five affected pages; benchmark data/option tables keep their own styles.
+
+## Qwen Q2 and Q4 release measurements
+
+[`qwen-q2-q4-release-20261129.html`](qwen-q2-q4-release-20261129.html) renders the verified original Antirez Strix Halo
+results in AR and MTP. The two CSVs in `data/` contain all 512 single-user
+frontiers and all 40 concurrent samples. The companion receipt links to the
+frozen plans, build identities and closure digests. The older explorer
+campaigns keep their own input and timing rules.
