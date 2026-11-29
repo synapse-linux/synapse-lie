@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Admit the regular full-row target prefill in lazy MTP prompt calls.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
+      "new": "  // Lazy MTP needs the same full trunk state and the kept hidden tail.\n  // Only prompt forwards can borrow the regular prefill kernels.\n  static const bool share_prefill = lie_kernel_variant_enabled(true,\n      std::getenv(\"LIE_DIAG_QWEN_MTP_TARGET_PREFILL\"));\n  const bool share_mtp_prompt = session.mtp_enabled_ && share_prefill &&\n      LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden &&\n      n == 2048 && start_pos % 2048 == 0 &&\n      first_layer == 0 && end_layer == c.num_layers &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr;\n  const bool optimized_prompt = prefill_phase && !speculative &&\n      (!session.mtp_enabled_ || share_mtp_prompt);\n  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "prefill_phase && !session.mtp_enabled_ && !speculative",
+      "new": "optimized_prompt",
+      "count": 6
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "allow_q8_view=prefill_phase&&!session.mtp_enabled_&&!speculative&&",
+      "new": "allow_q8_view=optimized_prompt&&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "panel_gdn = enable_panel_gdn && l.linear && n == 2048 && prefill_phase &&\n        q4_fixed_prefill_position && !session.mtp_enabled_ && !speculative &&",
+      "new": "panel_gdn = enable_panel_gdn && l.linear && n == 2048 && optimized_prompt &&\n        q4_fixed_prefill_position &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "eligible_packed_ssm = enable_packed_ssm && prefill_phase && q4_fixed_prefill_position &&\n        !session.mtp_enabled_ && !speculative && !session.LieSteeringActive() &&",
+      "new": "eligible_packed_ssm = enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position &&\n        !session.LieSteeringActive() &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject,",
+      "new": "    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    (session.mtp_enabled_ && !share_mtp_prompt) || speculative\n                        ? nullptr : &next_inject,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        const bool allow_mtp_target_panels = false;",
+      "new": "        const bool allow_mtp_target_panels = lie_kernel_variant_enabled(true,\n            std::getenv(\"LIE_DIAG_QWEN_MTP_PREFILL_HC_PANEL\")) &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MTP_TARGET_PREFILL\"));"
+    }
+  ]
+}

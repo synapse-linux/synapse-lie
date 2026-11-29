@@ -25,7 +25,7 @@ bool Executor::LieHcUpPanelMix(const DeviceMixer& m,const lie_qwen_hqv_binding* 
     bool ordinary,bool fused_inject,const float* scales,const float* gamma,
     bool* handled,std::string* error) const {
   *handled=false;
-  if(model_->LieHcUpPanelMode()!=LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL||
+  if(!ordinary||rows!=2048||model_->LieHcUpPanelMode()!=LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL||
      !lie_hc_panel_borrow_.owner)return true;
   const unsigned kind=view?LIE_HCP_VIEW:LIE_HCP_DEFERRED;
   lie_gpu_weight_mirror_view weights{};lie_error detail{};

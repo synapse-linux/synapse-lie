@@ -89,7 +89,7 @@ struct DeviceModel {
     }
   }
   ~DeviceModel(){CHECK(LieCloseHcUpPanels(nullptr));CHECK(lie_gpu_resources_close(&resources_,nullptr)==LIE_OK);}
-  bool LiePrepareHcUpPanels(std::uint64_t,std::uint32_t,std::uint64_t,bool,std::string*);
+  bool LiePrepareHcUpPanels(std::uint64_t,std::uint32_t,std::uint64_t,bool,bool,std::string*);
   bool LieCloseHcUpPanels(std::string*);
   auto* LieHcUpPanelOwner()const{return lie_hc_panels_;}
   auto LieHcUpPanelMode()const{return lie_hc_panel_mode_;}
@@ -107,13 +107,13 @@ struct Executor {
       bool,bool,const float*,const float*,bool*,std::string*)const;
 };
 #include "hip/qwen-hc-up-panel-executor.inc"
-static void test_mode(const char* mode) {
+static void test_mode(const char* mode, bool mtp=false) {
   CHECK(!(mode?setenv("LIE_DIAG_HC_UP_PANEL",mode,1):unsetenv("LIE_DIAG_HC_UP_PANEL")));
   mirrors={UINT64_C(0x8000000000)};submits=0;residencies=0;
-  DeviceModel model;const size_t original=model.bytes_;std::string error;
-  CHECK(model.LiePrepareHcUpPanels(GiB,8,GiB,false,&error));
+  DeviceModel model;model.has_mtp_=mtp;const size_t original=model.bytes_;std::string error;
+  CHECK(model.LiePrepareHcUpPanels(GiB,8,GiB,false,mtp,&error));
   CHECK(model.bytes_==original+96u*LIE_HC_UP_PANEL_BYTES&&mirrors.packs==96&&residencies==5);
-  CHECK(!model.LiePrepareHcUpPanels(GiB,8,GiB,false,&error)&&mirrors.packs==96);
+  CHECK(!model.LiePrepareHcUpPanels(GiB,8,GiB,false,mtp,&error)&&mirrors.packs==96);
   Executor e{&model};CHECK(e.LieBindHcUpPanels(&error));bool handled=true;
   const auto* res=reinterpret_cast<float*>(UINT64_C(0x5200000000));
   auto* mixed=reinterpret_cast<float*>(UINT64_C(0x5300000000));
@@ -127,6 +127,11 @@ static void test_mode(const char* mode) {
   if(panel)CHECK(submitted.inject&&submitted.span[LIE_HCP_INJECT].data==inject);
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,1,true,false,scales,gamma,&handled,&error)&&!handled);
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,false,false,scales,gamma,&handled,&error)&&!handled);
+  if (mtp) {
+    const DeviceMixer predictor{};
+    CHECK(e.LieHcUpPanelMix(predictor,nullptr,res,mixed,inject,2048,false,false,
+                           scales,gamma,&handled,&error)&&!handled);
+  }
   if(panel) {
     lie_qwen_hqv_binding view{2048,{}};
     const size_t bytes[LIE_QWEN_HQV_COUNT]={2048u*10240*4,2048u*2560*4,2048u*12*4,10240*4,4*10240*4,
@@ -154,13 +159,13 @@ static void exclusions_and_failure() {
     if(scenario==4)fake_arch="gfx11510";
     if(scenario==5)fake_warp=64;
     if(scenario==6)fake_host_known=false;
-    CHECK(model.LiePrepareHcUpPanels(scenario==2?UINT64_MAX:GiB,8,GiB,scenario==7,&error));
+    CHECK(model.LiePrepareHcUpPanels(scenario==2?UINT64_MAX:GiB,8,GiB,scenario==7,false,&error));
     CHECK(!model.lie_hc_panels_&&!mirrors.allocs&&!mirrors.packs);
     fake_arch="gfx1151";fake_warp=32;fake_host_known=true;
   }
   mirrors={UINT64_C(0x8000000000)};DeviceModel model;std::string error;
   pack_failure=true;
-  CHECK(!model.LiePrepareHcUpPanels(GiB,8,GiB,false,&error)&&model.lie_hc_panels_);
+  CHECK(!model.LiePrepareHcUpPanels(GiB,8,GiB,false,false,&error)&&model.lie_hc_panels_);
   pack_failure=false;
   Executor e{&model};CHECK(!e.LieBindHcUpPanels(&error));
   CHECK(model.LieCloseHcUpPanels(&error)&&!mirrors.live);
@@ -171,6 +176,7 @@ int main() {
 #else
   test_mode(nullptr);test_mode("0");test_mode("prepared-native");test_mode("invalid-setting");
 #endif
+  test_mode("1",true);
   CHECK(!setenv("LIE_DIAG_HC_UP_PANEL","1",1));
   exclusions_and_failure();
   CHECK(!unsetenv("LIE_DIAG_HC_UP_PANEL"));

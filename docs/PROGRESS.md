@@ -1,3 +1,76 @@
+## November 29 — Qwen prefill and decode separation at C2
+
+The scheduler regression checks that each prefill or decode dispatch ends
+before another starts under mixed arrivals. Both focused sanitizer tests
+passed. Original Q2 and Q4 run on .157 with two requests, identical physical
+4K prompts, 2048-token chunks, TG32 and cache off. In all four AR and MTP
+traces, decode ran between prefill chunks with zero observed overlap between
+their GPU intervals. The checked prefill-only kernel families had zero
+dispatches in decode.
+
+Q2 AR and MTP and Q4 MTP each completed with identical IDs across the two
+requests. Q4 AR reports a difference at output token 15. The exact pre-fix
+binary reproduces both 32-token streams and the same first differing IDs.
+The original live probe also reports Q2 greedy drift when changing chunk
+size from 2048 to 4096. A serial AR control reproduces the chunk-width
+difference at output token 11. The fixed-chunk phase check retains both
+findings as separate numerical evidence.
+
+## November 28 — Qwen target prefill with MTP
+
+The ROCm provider uses the regular full-row target prefill path for
+aligned 2048-token chunks with the lazy embedded predictor. The same
+route is linked into bench and server. Existing per-kernel context
+selectors remain responsible for shape eligibility. The target keeps
+the F32 hidden tail needed to seed speculative decode. The HC panel
+budget includes speculative state and deferred scratch.
+
+The original Q2 phase comparison on .157 recovered prefill from
+1657.016 to 1747.748 tok/s. The separate GPU trace went from 1718 to
+1432 prompt dispatches. AR recorded 1431. The phase-only Q4 comparison
+measured 1512.616 to 1725.303 prefill tok/s, with wider variation in the
+Q4 control samples.
+
+The complete fix, including HC panel admission, produced these matched
+C1 core corpus-walk results at PP2048, TG128 and cache off.
+
+| Original model | AR PP tok/s | MTP PP tok/s | AR TG tok/s | MTP TG tok/s |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1753.015 | 1752.304 | 27.932 | 35.364 |
+| Q4 | 1598.163 | 1633.244 | 26.253 | 32.203 |
+
+The separate full-row Q4 traces recorded 1383 AR dispatches and 1384
+MTP dispatches. The extra dispatch is the retained hidden-state copy.
+Summed prompt kernel time was 1111.110 ms in full-row AR and 1110.145
+ms with MTP. The regular AR profile also supports the last-row-only Q4
+epilogue, which recorded 1093.280 ms in its trace. MTP retains multiple
+hidden rows and uses the full-row epilogue.
+
+The full logit rows matched bit for bit for both models at 2K, 4K, 6K
+and 8K. Each PP2048/TG128 run produced the same 128 IDs within its model.
+The 8K checkpoint restore repeated the same proposed, accepted and
+emitted MTP tokens.
+
+A further 16K walk used the same 2048-token chunk size and compared the
+final default with the legacy MTP route. The Q2 final chunk moved from
+1473.476 to 1529.707 tok/s. The Q4 final chunk moved from 1339.928 to
+1415.193 tok/s. The Q4 2K point in this walk was slower than its legacy
+sample. The separate paired 2K results and kernel traces above give the
+matched short-context comparison.
+
+For both models, every 128-token output stream matched from 2K to 16K.
+Full logits matched the legacy MTP path bit for bit at every boundary.
+The 16K snapshot restored the same target logit row and proposal,
+acceptance and output sequence. Remote and local reviews matched. The
+external check confirmed two empty process and KFD scans.
+
+Eight focused sanitizer and source tests passed.
+The original binding fixture requires Ninja and references an older
+panel digest. All ten binding cases passed with Unix Makefiles and
+the panel bodies reproduced from the exact parent sources.
+
+[Benchmark and closure receipts](development/validation/qwen-mtp-target-prefill-2026-11-28.json).
+
 ## November 26 — Antirez Qwen Q4 shared prefill build profile
 
 The Q4 target is 1,700 prefill tok/s on the standard Strix Halo C1

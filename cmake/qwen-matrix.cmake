@@ -108,7 +108,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-gate-ds-edits.json
   adapters/gufo-state/qwen-q4-gdn-packed-boundary-edits.json
   adapters/gufo-state/qwen-q4-terminal-ffn-edits.json
-  adapters/gufo-state/qwen-q4-packed-dense-v-edits.json)
+  adapters/gufo-state/qwen-q4-packed-dense-v-edits.json
+  adapters/gufo-state/qwen-mtp-target-prefill-edits.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json

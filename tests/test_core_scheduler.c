@@ -64,9 +64,18 @@ static void order(lie_schedule_mode mode){
     lie_job_info bi;lie_job_snapshot(b,&bi);assert(bi.retired&&bi.prefill_tokens==16);
     lie_schedule_info info=view(c);assert(info.trace_enabled&&info.counters_exact&&!info.trace_dropped);
     uint64_t id_a=0,id_b=0;unsigned b_completed=0,prefills=0;bool saw_first_a=false,a_retired=false;
+    lie_trace_kind pending_end=LIE_TRACE_ADMITTED;
     lie_schedule_event e;lie_schedule_event_init(&e);
     while(lie_core_trace_next(c,&e)==1){
         assert(e.clock_valid);
+        /* A peer can become ready while a device phase owns the worker. */
+        if(e.kind==LIE_TRACE_PREFILL_BEGIN || e.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(pending_end==LIE_TRACE_ADMITTED);
+            pending_end=e.kind==LIE_TRACE_PREFILL_BEGIN ? LIE_TRACE_PREFILL_END : LIE_TRACE_DECODE_END;
+        }else if(e.kind==LIE_TRACE_PREFILL_END || e.kind==LIE_TRACE_DECODE_END){
+            assert(e.kind==pending_end);
+            pending_end=LIE_TRACE_ADMITTED;
+        }
         if(e.kind==LIE_TRACE_ADMITTED){if(!id_a)id_a=e.jobs[0];else if(!id_b)id_b=e.jobs[0];}
         if(e.kind==LIE_TRACE_PREFILL_END&&e.jobs[0]==id_b)b_completed=e.positions[0];
         if(e.kind==LIE_TRACE_RETIRED&&e.jobs[0]==id_a)a_retired=true;

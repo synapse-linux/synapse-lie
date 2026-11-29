@@ -473,6 +473,11 @@ function(lie_variant_files state_access kvc out_files out_changed)
         qwen-q4-mxfp4-plane128-edits.json qwen-q4-gate-ds-edits.json
         qwen-q4-gdn-packed-boundary-edits.json qwen-q4-terminal-ffn-edits.json
         qwen-q4-packed-dense-v-edits.json)
+      # Full predictor replay consumes every prompt row, including a separate
+      # prefill forward. Qualify this fast path with the decode-seeded predictor.
+      if(NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+        list(APPEND manifests qwen-mtp-target-prefill-edits.json)
+      endif()
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

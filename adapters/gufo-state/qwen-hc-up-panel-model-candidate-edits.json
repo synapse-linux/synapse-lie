@@ -10,7 +10,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
       "old": "  const Config& config() const noexcept { return config_; }",
-      "new": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LiePrepareHcUpPanels(std::uint64_t,std::uint32_t,std::uint64_t,bool,std::string*);\n  bool LieCloseHcUpPanels(std::string*);\n  lie_gpu_weight_mirror_owner* LieHcUpPanelOwner() const noexcept { return lie_hc_panels_; }\n  lie_qwen_hc_up_panel_mode LieHcUpPanelMode() const noexcept { return lie_hc_panel_mode_; }\n#endif\n  const Config& config() const noexcept { return config_; }"
+      "new": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LiePrepareHcUpPanels(std::uint64_t,std::uint32_t,std::uint64_t,bool,bool,std::string*);\n  bool LieCloseHcUpPanels(std::string*);\n  lie_gpu_weight_mirror_owner* LieHcUpPanelOwner() const noexcept { return lie_hc_panels_; }\n  lie_qwen_hc_up_panel_mode LieHcUpPanelMode() const noexcept { return lie_hc_panel_mode_; }\n#endif\n  const Config& config() const noexcept { return config_; }"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
@@ -35,7 +35,7 @@
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "      case LIE_QWEN_BUILD_FINISH:\n        m->options_.lie_steering_values={};",
-      "new": "      case LIE_QWEN_BUILD_FINISH:\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n        if(!m->device_->LiePrepareHcUpPanels(\n              m->SessionBytes(core::SessionMode::kAutoregressive,options.max_context),\n              options.decode_concurrency,m->DeferredScratchBytes(),\n              static_cast<bool>(m->vision_ && *m->vision_),error_msg) ||\n           !m->executor_->LieBindHcUpPanels(error_msg))return LIE_BACKEND_FAILED;\n#endif\n        m->options_.lie_steering_values={};"
+      "new": "      case LIE_QWEN_BUILD_FINISH:\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n        {\n        const bool allow_mtp_target_panels = false;\n        const auto session_mode = m->mtp_weights_ ? core::SessionMode::kSpeculative\n                                                  : core::SessionMode::kAutoregressive;\n        if(!m->device_->LiePrepareHcUpPanels(\n              m->SessionBytes(session_mode,options.max_context),\n              options.decode_concurrency,m->DeferredScratchBytes(),\n              static_cast<bool>(m->vision_ && *m->vision_),allow_mtp_target_panels,error_msg) ||\n           !m->executor_->LieBindHcUpPanels(error_msg))return LIE_BACKEND_FAILED;\n        }\n#endif\n        m->options_.lie_steering_values={};"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",

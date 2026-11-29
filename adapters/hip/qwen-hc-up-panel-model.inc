@@ -3,7 +3,7 @@
 #if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED
 bool DeviceModel::LiePrepareHcUpPanels(std::uint64_t session_bytes,
     std::uint32_t sessions,std::uint64_t deferred_scratch,bool vision,
-    std::string* error) {
+    bool allow_mtp_target_panels,std::string* error) {
   if(lie_hc_panel_attempted_) {
     if(error)*error="HC panel preparation was already attempted";
     return false;
@@ -24,7 +24,7 @@ bool DeviceModel::LiePrepareHcUpPanels(std::uint64_t session_bytes,
     return true;
   };
   if(lie_hc_panel_mode_==LIE_QWEN_HC_UP_PANEL_DISABLED)return native("disabled");
-  if(has_mtp_||vision||layers_.size()!=48||config_.hidden_size!=2560||
+  if((has_mtp_&&!allow_mtp_target_panels)||vision||layers_.size()!=48||config_.hidden_size!=2560||
      config_.hc_count!=4||config_.hc_low_rank!=320)return native("model_scope");
   const auto generation=static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(this));
   std::uint32_t count=0;

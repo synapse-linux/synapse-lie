@@ -60,6 +60,26 @@ qualify the common boundary. [Matched whole256K intervention](benchmarks/models/
 measures recovery separately from [qualified normal creation/reuse](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md). No HTTP/task-quality,
 MTP or other GPU/geometry admission is inferred.
 
+## Qwen target prefill with a lazy embedded predictor
+
+The ROCm provider enables the regular full-row target prefill route for complete
+2048-token chunks at aligned positions. Each kernel retains its own context
+selector. The same provider serves the bench and server. A lazy predictor seeds its draft
+during decode. The target still retains its hidden tail and the complete
+checkpoint state needed by speculative verification.
+
+A single Qwen device owner alternates completed prefill chunks and decode
+batches, including when two requests are active. Prefill uses its own kernel
+selectors. Serial decode, batched decode and speculative verification select
+work from their respective runtime shapes.
+
+The target may also read the same lossless HC up panels used by AR. Panel
+admission accounts for the speculative session size and deferred scratch.
+Predictor, verification and decode calls stay outside the panel consumer
+scope. The last-row-only Q4 optimization remains exclusive to AR because the
+predictor keeps several hidden rows. Full predictor prefill replay, partial
+and instrumented forwards, steering and vision retain their existing routes.
+
 ## GLM53 canonical provider integration
 
 The optional GLM53 provider now links both product clients to the current C17
