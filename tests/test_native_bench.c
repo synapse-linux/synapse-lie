@@ -561,6 +561,36 @@ static void core_output_drift_contract(char *bench,char *tokens) {
       !strcmp(nb_string(last,"error"),"reproducible output drift"),"drift failure lost");
     json_object_put(rows);
   }
+  char output[2400];
+  path(output,"output-drift-reported.jsonl");
+  char *args[]={bench,"--suite","core","--model",":output-drift:","--tokens-file",tokens,
+    "--tg","16","--users","2","--warmups","0","--repetitions","1",
+    "--kv-cache-ram-mb","0","--ignore-eos","--report-output-drift","--output",output,NULL};
+  run(args,0);
+  json_object *rows=read_json("output-drift-reported.jsonl",true);
+  json_object *identity=json_object_array_get_idx(rows,0);
+  require(!strcmp(nb_string(identity,"output_drift_policy"),"report"),"lost report policy");
+  unsigned drifts=0,jobs=0,samples=0;
+  size_t count=json_object_array_length(rows);
+  for(size_t i=0;i<count;++i){
+    json_object *row=json_object_array_get_idx(rows,i);
+    const char *kind=nb_string(row,"event");
+    if(!strcmp(kind,"output_drift")){
+      ++drifts;
+      require(nb_number(row,"first_difference_index")==7,"lost reported drift index");
+    }else if(!strcmp(kind,"job")){
+      ++jobs;
+      require(nb_number(row,"output_tokens")==16,"reported drift lost a job");
+    }else if(!strcmp(kind,"sample")){
+      ++samples;
+      require(nb_number(row,"output_tokens")==32,"reported drift lost the cohort");
+    }
+  }
+  require(drifts==1&&jobs==2&&samples==1&&
+    !strcmp(nb_string(json_object_array_get_idx(rows,count-1),"event"),"complete"),
+    "reported drift was not retained alongside completed timings");
+  json_object_put(rows);
+
 }
 static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
   char output[2400], graphs[2400];

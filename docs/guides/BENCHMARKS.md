@@ -184,6 +184,14 @@ settings and no SSD tier, every request starts without reused KV.
 Verify actual `cached_tokens`, `live_cached_tokens` and `ssd_cached_tokens` in
 the saved jobs. Active attention KV remains necessary for generation.
 
+For a throughput diagnostic with physical IDs, `--suite core --users N`
+accepts `--report-output-drift` at C2–C8. It retains the first differing
+position and both token streams in the existing `output_drift` events, then
+records the timed cohort and all completed jobs. The default still rejects
+a differing output witness. The diagnostic is limited to raw JSONL and is
+unavailable in corpus walks and functional probes. Keep its output drift
+counts alongside PP, TG and cohort-wall rates.
+
 The physical-ID `corpus-walk-core` default uses a separate temporary checkpoint,
 even with a zero serving RAM budget. To measure genuinely cold full prefixes,
 select `--restore cold` with RAM and idle-live reuse disabled. That diagnostic
