@@ -14,6 +14,10 @@ extern "C" {
  * not proof of completed GPU work. Callers retain normal completion checks. */
 bool lie_hip_qwen_small_gemm(const void *weights,uint32_t storage_type,
     const float *input,float *output,uint32_t rows,uint32_t m,uint32_t k,void *stream);
+/* The gfx1151 AR caller validates the F16 stack shape through the C17 route
+ * policy. M is 96 or 513, K is 2560, and the inputs remain read-only. */
+bool lie_hip_qwen_f16_stack_ar(const void *weights, const float *input, float *output,
+                              uint32_t m, void *stream);
 /* Persistent predictor cache preparation: retain the generic row reduction
  * at every row count, bypassing scalar-only HC reduction specializations. */
 bool lie_hip_qwen_small_gemm_rows(const void *weights,uint32_t storage_type,

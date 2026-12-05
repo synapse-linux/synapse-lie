@@ -74,7 +74,8 @@ typedef enum {
     LIE_QWEN_RECURRENT_EPILOGUE,
     LIE_QWEN_RECURRENT_RESTORE,
     LIE_QWEN_RECURRENT_FUSED_HALF,
-    LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF
+    LIE_QWEN_RECURRENT_PREFILL_FUSED_HALF,
+    LIE_QWEN_RECURRENT_GDN_LOCAL_QK_C1
 } lie_qwen_recurrent_operation;
 typedef struct {
     lie_qwen_recurrent_operation operation;
@@ -99,6 +100,12 @@ bool lie_qwen_ple_inject_plan(size_t count, lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_plan(uint32_t rows, uint32_t k_heads, uint32_t v_heads, uint32_t dim,
                        uint32_t kernel, bool row_split, bool convolved, bool state_snapshots,
                        bool conv_snapshots, lie_qwen_recurrent_plan *out);
+/* Ordinary one-row SSM projection already publishes convolved QKV and commits
+ * all history planes. The recurrence must consume them exactly once. */
+bool lie_qwen_gdn_projected_c1_plan(bool state_snapshots, bool conv_snapshots,
+                                    lie_qwen_recurrent_plan *out);
+bool lie_qwen_gdn_projected_c1_local_qk_plan(bool state_snapshots, bool conv_snapshots,
+                                             lie_qwen_recurrent_plan *out);
 /* Diagnostic delivery override. Eight-token staging is prefill-row-split only;
  * scalar/speculative/snapshot routes retain the original four-token fallback.
  * Invalid window values fail without changing out. No arithmetic policy change. */

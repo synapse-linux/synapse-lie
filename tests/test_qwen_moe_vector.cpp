@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lie/qwen_moe_vector.h"
+#include "lie/gguf.h"
 #include "reference/qwen_moe_vector_launch.hpp"
 #include <iostream>
 #include <cstring>
@@ -25,6 +26,93 @@ static void require(bool ok, const char *what) {
         throw std::runtime_error(what);
 }
 static unsigned cases = 0;
+static void expert_input_loan_contract() {
+    for (const uint32_t type : {LIE_GGUF_IQ2_XXS, LIE_GGUF_Q4_K}) {
+        const lie_qwen_expert_binding gate{type, 2560, 640, 512};
+        const lie_qwen_gated_experts_request request{gate, gate, 1, 10, false};
+        require(lie_qwen_moe_input_reuse_eligible(&request), "Original one-row gate input refused");
+        auto changed = request;
+        changed.prefill = true;
+        require(!lie_qwen_moe_input_reuse_eligible(&changed), "Prefill borrowed a decode row");
+        changed = request;
+        changed.tokens = 2;
+        require(!lie_qwen_moe_input_reuse_eligible(&changed), "Batched decode borrowed a single row");
+        changed = request;
+        changed.used = 9;
+        require(!lie_qwen_moe_input_reuse_eligible(&changed), "Mismatched fan-out used a borrowed row");
+        changed = request;
+        changed.up.k = 768;
+        require(!lie_qwen_moe_input_reuse_eligible(&changed), "Different gate/up widths share an input");
+    }
+    const lie_qwen_expert_binding other{LIE_GGUF_Q8_0, 2560, 640, 512};
+    const lie_qwen_gated_experts_request request{other, other, 1, 10, false};
+    require(!lie_qwen_moe_input_reuse_eligible(&request), "Unsupported routed format used a borrowed row");
+    for (uint32_t position = 0; position <= 8320; ++position) {
+        require(lie_qwen_moe_input_reuse_default(position, true) ==
+                    (position >= 8192 && position < 8320),
+                "Q2 input reuse escaped the measured 8K suffix");
+        require(!lie_qwen_moe_input_reuse_default(position, false),
+                "Q4 input reuse should stay opt-in");
+    }
+    require(!lie_qwen_moe_input_reuse_default(UINT32_MAX, true), "Late context enabled reuse");
+    constexpr uint64_t prefix = UINT64_C(1) << 35;
+    constexpr uint64_t native = (UINT64_C(1) << 50) | 9;
+    constexpr uint64_t loan = UINT64_C(1) << 54;
+    require(lie_qwen_moe_input_reuse_graph_key(native, false) == native,
+            "Native graph key changed");
+    require(lie_qwen_moe_input_reuse_graph_key(native, true) == (native | loan) &&
+                lie_qwen_moe_input_reuse_graph_key(native | prefix, true) == (native | prefix | loan),
+            "Input reuse did not acquire distinct prefix and suffix graph keys");
+}
+static void routed_gate_pack_contract() {
+    const lie_qwen_expert_binding gate{LIE_GGUF_Q4_K, 2560, 640, 512};
+    const lie_qwen_expert_binding down{LIE_GGUF_MXFP4, 640, 2560, 512};
+    const lie_qwen_moe_host_request q4{gate, gate, down, 1, 10, 2560, 640, 4, 320,
+                                      false, true, true};
+    constexpr size_t bytes = 11520;
+    require(lie_qwen_moe_q4_gate_pack_eligible(&q4, true, bytes), "Q4 pack refused");
+    require(!lie_qwen_moe_q4_gate_pack_eligible(&q4, false, bytes), "Non-AR route admitted");
+    require(!lie_qwen_moe_q4_gate_pack_eligible(&q4, true, bytes - 1), "Short pack loan admitted");
+    require(!lie_qwen_moe_q4_gate_pack_eligible(nullptr, true, bytes), "Missing model admitted");
+    auto reject = [&](lie_qwen_moe_host_request changed) {
+        require(!lie_qwen_moe_q4_gate_pack_eligible(&changed, true, bytes),
+                "Q4 pack admitted a changed model binding");
+    };
+    auto changed = q4;
+    changed.prefill = true;
+    reject(changed);
+    changed = q4;
+    changed.output_is_block = false;
+    reject(changed);
+    changed = q4;
+    changed.tokens = 2;
+    reject(changed);
+    changed = q4;
+    changed.used = 9;
+    reject(changed);
+    changed = q4;
+    changed.gate.storage_type = LIE_GGUF_IQ2_XXS;
+    reject(changed);
+    changed = q4;
+    changed.up.experts = 511;
+    reject(changed);
+    changed = q4;
+    changed.down.k = 768;
+    reject(changed);
+    for (const uint32_t first : {2048u, 6144u, 8192u}) {
+        require(!lie_qwen_moe_q4_gate_pack_default(first - 1), "Before qualified Q4 frontier");
+        for (auto position = first; position < first + 128; ++position)
+            require(lie_qwen_moe_q4_gate_pack_default(position), "Qualified Q4 frontier");
+        require(!lie_qwen_moe_q4_gate_pack_default(first + 128), "After qualified Q4 frontier");
+    }
+    require(!lie_qwen_moe_q4_gate_pack_default(4096), "Unstable Q4 4K result must stay native");
+    require(!lie_qwen_moe_q4_gate_pack_default(UINT32_MAX), "Unqualified Q4 position");
+    constexpr uint64_t parent = (UINT64_C(1) << 50) | 9;
+    require(lie_qwen_routed_gate_pack_graph_key(parent, false) == parent,
+            "Native graph key changed");
+    require(lie_qwen_routed_gate_pack_graph_key(parent, true) ==
+            (parent | (UINT64_C(1) << 51)), "Fused graph key collided");
+}
 static bool same_plan_fields(const lie_qwen_moe_vector_plan &a,
                              const lie_qwen_moe_vector_plan &b) {
     if (a.count != b.count || a.row_group != b.row_group || a.row_stride != b.row_stride ||
@@ -167,6 +255,37 @@ static void mxfp4_rows4_contract() {
             "MXFP4 decode dispatch refused");
     require(ref::launches.size() == 1, "Expected one decode MXFP4 launch");
     same(expected, ref::launches[0]);
+
+    for (uint32_t slots = 0; slots <= 240; ++slots) {
+        decode.tokens = slots;
+        const uint32_t width = slots / 10;
+        const bool admitted = slots % 10 == 0 &&
+            ((width >= 9 && width <= 16) || width == 22 || width == 23);
+        auto planned = control;
+        ref::launches.clear();
+        require(lie_qwen_moe_mxfp4_decode_rows4_plan_make(&decode, &planned) == admitted,
+                "Unexpected wide MXFP4 decode admission");
+        if (!admitted) {
+            require(same_plan_fields(control, planned), "Refused MXFP4 decode changed the plan");
+            require(!lie_hip_qwen_moe_mxfp4_decode_rows4(
+                        &decode, weights, input, ids, output, nullptr) && ref::launches.empty(),
+                    "Refused MXFP4 decode enqueued a kernel");
+            continue;
+        }
+        expected = record_original(decode);
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_vector(&decode, weights, nullptr, input, ids, nullptr, output, nullptr),
+                "Ordinary wide MXFP4 decode refused");
+        require(ref::launches.size() == 1, "Expected one ordinary wide decode launch");
+        same(expected, ref::launches[0]);
+        expected.tag.rows = 4;
+        expected.grid.x = 640;
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_mxfp4_decode_rows4(&decode, weights, input, ids, output, nullptr),
+                "Wide MXFP4 decode candidate refused");
+        require(ref::launches.size() == 1, "Expected one candidate wide decode launch");
+        same(expected, ref::launches[0]);
+    }
 }
 static void mxfp4_plane128_contract() {
     constexpr unsigned experts = LIE_QWEN_MXFP4_DOWN_EXPERTS;
@@ -292,12 +411,50 @@ static void fragment_candidate_contract() {
                 "invalid fragment shape accepted or mutated output plan");
     }
 }
+static void iq2_cohort_contract() {
+    lie_qwen_gated_experts_request request{{16, 2560, 640, 512}, {16, 2560, 640, 512},
+                                           16, 10, false};
+    for (uint32_t count = 0; count <= 32; ++count) {
+        request.tokens = count;
+        lie_qwen_iq2_cohort_plan plan{};
+        const bool admitted = count >= 9 && count <= 24;
+        require(lie_qwen_moe_iq2_cohort_plan_make(&request, &plan) == admitted,
+                "Unexpected IQ2 decode cohort admission");
+        if (!admitted) {
+            require(plan.scratch.total_bytes == 0, "Refused IQ2 cohort changed scratch");
+            continue;
+        }
+        const size_t group_bytes = sizeof(int32_t) + count * 10 * sizeof(lie_qwen_moe_batch_group);
+        require(plan.scratch.padded_k == 2560 && plan.scratch.q8_bytes == count * 2880 &&
+                plan.scratch.group_bytes == group_bytes &&
+                plan.scratch.total_bytes == plan.scratch.q8_bytes + group_bytes,
+                "IQ2 cohort scratch layout changed");
+        require(plan.grouping.x == (count * 10 + 127) / 128 &&
+                plan.grouping.y == 1 && plan.grouping.z == 1 && plan.grouping.threads == 128 &&
+                plan.gate.x == 320 && plan.gate.y == count * 10 &&
+                plan.gate.z == 1 && plan.gate.threads == 64,
+                "IQ2 cohort launch geometry changed");
+        lie_qwen_moe_scratch_plan original{};
+        require(!lie_qwen_moe_scratch_plan_make(16, 2560, 2560, count, 512, 10, true, &original),
+                "Ordinary IQ2 scratch silently widened");
+    }
+    request.tokens = 16;
+    request.prefill = true;
+    lie_qwen_iq2_cohort_plan plan{};
+    require(!lie_qwen_moe_iq2_cohort_plan_make(&request, &plan), "IQ2 cohort accepted prefill");
+    request.prefill = false;
+    request.up.experts = 511;
+    require(!lie_qwen_moe_iq2_cohort_plan_make(&request, &plan), "IQ2 cohort accepted wrong expert count");
+}
 int main() {
     try {
         plan_comparison_contract();
+        expert_input_loan_contract();
+        routed_gate_pack_contract();
         mxfp4_rows4_contract();
         mxfp4_plane128_contract();
         fragment_candidate_contract();
+        iq2_cohort_contract();
         // Sweep real and unsupported formats/row counts. Neither prefill nor
         // singleton decode may enter the diagnostic router reuse envelope.
         for (uint32_t type = 0; type < 32; ++type)

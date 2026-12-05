@@ -71,6 +71,8 @@ bool lie_hip_qwen_routed_iq2_halfwave(const lie_qwen_routed_request *,
 #endif
 bool lie_hip_qwen_routed_scaled_pack(const float *input, void *half_output, float *inverse,
                                      uint32_t rows, uint32_t cols, void *stream);
+bool lie_hip_qwen_routed_scaled_pack_early(const float *input, void *out, float *inverse,
+                                          uint32_t rows, uint32_t cols, void *stream);
 bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts, int32_t *bounds,
                                  int32_t *cursors, int32_t *rows_token, int32_t *rows_slot,
                                  uint32_t rows, uint32_t used, uint32_t experts, void *stream);

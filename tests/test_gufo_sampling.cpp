@@ -27,6 +27,20 @@ int main() {
   namespace qfn = gufo::models::qwen38_flash_next;
 #if LIE_C17_SAMPLING && LIE_QWEN_Q2_OPTIMIZED
   static_assert(!std::is_same_v<qfn::RequestSampler, SamplerState>);
+  {
+    qfn::RequestSampler unscored;
+    qfn::RequestSampler scored({}, {}, true);
+    assert(!unscored.RequiresDenseFrontier());
+    assert(scored.RequiresDenseFrontier());
+    assert(scored.config().can_use_unmodified_argmax());
+    assert(scored.WithoutConstraint().RequiresDenseFrontier());
+    unscored.CopyDrawStateFrom(scored);
+    assert(!unscored.RequiresDenseFrontier());
+    unscored = scored;
+    assert(unscored.RequiresDenseFrontier());
+    unscored = qfn::RequestSampler{};
+    assert(!unscored.RequiresDenseFrontier());
+  }
 #else
   static_assert(std::is_same_v<qfn::RequestSampler, SamplerState>);
 #endif

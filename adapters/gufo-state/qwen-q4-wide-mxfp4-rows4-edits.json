@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select four output rows per wave for original raw MXFP4 down at the qualified wide Q4 decode shapes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "                    int input_k = 0, size_t plane128_bytes = 0);",
+      "new": "                    int input_k = 0, size_t plane128_bytes = 0,\n                    bool mxfp4_decode_rows4 = false);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                                 size_t plane128_bytes = 0) {",
+      "new": "                                 size_t plane128_bytes = 0, bool mxfp4_decode_rows4 = false) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "  // Gate and up share one Q8 input. Each projection covers every slot in",
+      "new": "  if (mxfp4_decode_rows4 && !W_b && input_k == K && n_experts == LIE_QWEN_MXFP4_DOWN_EXPERTS) {\n    const lie_qwen_moe_vector_shape shape{\n        static_cast<uint32_t>(type), static_cast<uint32_t>(K), static_cast<uint32_t>(M),\n        static_cast<uint32_t>(n_tokens), static_cast<uint32_t>(n_expert_used),\n        static_cast<uint32_t>(input_stride), false, false};\n    if (lie_hip_qwen_moe_mxfp4_decode_rows4(&shape, W, src1_q8_1_ptr, ids, out_f32, stream))\n      return hipGetLastError() == hipSuccess ? 0 : -3;\n  }\n  // Gate and up share one Q8 input. Each projection covers every slot in"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                               float* out_b, int input_k, size_t plane128_bytes) {\n  return moe_vector_projection(arena_owner, weight_type, W, X_f32, ids, out_f32, M, K,\n                               n_tokens, n_experts, n_expert_used, stream, W_b,\n                               out_b, false, input_k, plane128_bytes);",
+      "new": "                               float* out_b, int input_k, size_t plane128_bytes, bool mxfp4_decode_rows4) {\n  return moe_vector_projection(arena_owner, weight_type, W, X_f32, ids, out_f32, M, K,\n                               n_tokens, n_experts, n_expert_used, stream, W_b,\n                               out_b, false, input_k, plane128_bytes, mxfp4_decode_rows4);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    // Share expert weights across request boundaries while retaining the\n    // scalar Q8 activation quantization and dot-product reduction.",
+      "new": "    // Share expert weights across request boundaries while retaining the\n    // scalar Q8 activation quantization and dot-product reduction.\n    static const bool wide_rows4 = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_Q4_WIDE_MXFP4_ROWS4\"));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "            0, l.ffn_down_exps.lie_mxfp4_plane128_bytes) != 0)",
+      "new": "            0, l.ffn_down_exps.lie_mxfp4_plane128_bytes,\n            wide_rows4 && route == MtpBatchTarget::kQ4) != 0)"
+    }
+  ]
+}

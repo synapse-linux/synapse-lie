@@ -1,0 +1,79 @@
+{
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                       bool panel_gdn = false) const;",
+      "new": "                       bool panel_gdn = false, bool allow_project_conv_c1 = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_recurrent.h\"",
+      "new": "#include \"lie/hip_qwen_recurrent.h\"\n#include \"lie/hip_qwen_ssm_project_conv.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                               [[maybe_unused]] bool panel_gdn) const {",
+      "new": "                               [[maybe_unused]] bool panel_gdn, bool allow_project_conv_c1) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool convolved = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED",
+      "new": "  static const bool weight_hint_enabled = [] {\n    const char* setting = std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\");\n    return !setting || std::strcmp(setting, \"1\") == 0;\n  }();\n  const lie_qwen_dense_request project_request{static_cast<std::uint32_t>(l.ssm_in.type),\n      l.ssm_in.cols, l.ssm_in.rows, n_tokens, prefill_phase, model_->max_half_cols()};\n  const bool project_conv = allow_project_conv_c1 && weight_hint_enabled &&\n      lie_qwen_model_q8_cu_route() == LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX &&\n      lie_qwen_ssm_project_conv_select(&project_request, ordinary_input_decode, gdn_request.matrix_rows,\n          speculative, projections_ready, packed_ssm, c.ssm_num_k_heads, c.ssm_num_v_heads,\n          c.ssm_head_dim, c.ssm_conv_kernel);\n  bool convolved = false;\n#if LIE_QWEN_SSM_GRID4_FIXED_ENABLED",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!projections_ready && !convolved &&\n        !Dense(l.ssm_in, x, s_.qkvz, n_tokens, error_msg, ordinary_input_decode)) {",
+      "new": "    if (project_conv) {\n      Q8Input input;\n      if (!Quantize(x, n_tokens, l.ssm_in.cols, &input, error_msg)) return false;\n      const lie_qwen_ssm_project_conv_binding binding{\n          {l.ssm_in.data, input.data, s_.qkvz, 16384u * 80u * 34u, 80u * 36u, 16384u * sizeof(float)},\n          l.ssm_conv1d.f32(), s.conv_state, s_.conv_scratch};\n      if (!lie_hip_qwen_ssm_project_conv_c1(&binding, &project_request, stream_)) {\n        AssignError(error_msg, \"Fused Q8 SSM projection binding or launch failed\");\n        return false;\n      }\n      lie_gufo::observe_dense(l.ssm_in.lie_matrix_plan, project_request.storage_type,\n          l.ssm_in.cols, l.ssm_in.rows, n_tokens, prefill_phase,\n          project_request.max_half_cols, LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT);\n    } else if (!projections_ready && !convolved &&\n        !Dense(l.ssm_in, x, s_.qkvz, n_tokens, error_msg, ordinary_input_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  GatedDeltaNet(qkv, qkv_stride, z, z_stride, s_.alpha_beta, l.ssm_conv1d.f32(),\n                l.ssm_a.f32(), l.ssm_dt.f32(), l.ssm_norm.f32(), s.conv_state,\n                s_.conv_scratch, s_.qn, s_.kn, s_.gdn_raw, s.state, s_.gdn_out,\n                gdn_route.tiled && !half_output ? s_.x_q8t : nullptr,\n                speculative ? s.state_snapshots : RollbackRows{},\n                speculative ? s.conv_snapshots : RollbackRows{}, n_tokens,\n                c.ssm_num_k_heads, c.ssm_num_v_heads, c.ssm_head_dim,\n                c.ssm_conv_kernel, gdn_route.row_split,\n                convolved, c.rms_eps, stream_, out_half);\n",
+      "new": "  if (project_conv) {\n    const lie_qwen_gdn_bindings binding{qkv,z,s_.alpha_beta,l.ssm_conv1d.f32(),l.ssm_a.f32(),\n        l.ssm_dt.f32(),l.ssm_norm.f32(),s.conv_state,s_.conv_scratch,s_.qn,s_.kn,\n        s_.gdn_raw,s.state,s_.gdn_out,nullptr,nullptr,{},{},qkv_stride,z_stride,c.rms_eps};\n    if (!lie_hip_qwen_gdn_projected_c1(&binding, stream_)) {\n      AssignError(error_msg, \"Recurrence after fused Q8 SSM projection failed\");\n      return false;\n    }\n  } else {\n    GatedDeltaNet(qkv, qkv_stride, z, z_stride, s_.alpha_beta, l.ssm_conv1d.f32(),\n                  l.ssm_a.f32(), l.ssm_dt.f32(), l.ssm_norm.f32(), s.conv_state,\n                  s_.conv_scratch, s_.qn, s_.kn, s_.gdn_raw, s.state, s_.gdn_out,\n                  gdn_route.tiled && !half_output ? s_.x_q8t : nullptr,\n                  speculative ? s.state_snapshots : RollbackRows{},\n                  speculative ? s.conv_snapshots : RollbackRows{}, n_tokens,\n                  c.ssm_num_k_heads, c.ssm_num_v_heads, c.ssm_head_dim,\n                  c.ssm_conv_kernel, gdn_route.row_split,\n                  convolved, c.rms_eps, stream_, out_half);\n  }\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           packed_ssm, panel_gdn)) {",
+      "new": "                           packed_ssm, panel_gdn,\n                           project_conv_requested &&\n                           !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // Everything the launched work reads from the host sits in pinned",
+      "new": "  static const char* project_conv_override = std::getenv(\"LIE_DIAG_Q8_SSM_PROJECTION_CONV_C1\");\n  static const auto project_conv_limit = lie_qwen_ssm_project_conv_context_limit(project_conv_override);\n  const bool project_conv_requested = mode == ForwardMode::kDecode && !prefill_phase &&\n      !speculative && !session.mtp_enabled_ && n == 1 &&\n      (lie_qwen_ssm_project_conv_context_enabled(\n           project_conv_limit, project_conv_override == nullptr, start_pos, session.max_context_) ||\n       (!project_conv_override && !model_->layers().empty() &&\n        lie_qwen_ssm_project_conv_model_default(start_pos, session.max_context_,\n          static_cast<std::uint32_t>(model_->layers().front().ffn_gate_exps.type),\n          static_cast<std::uint32_t>(model_->layers().front().ffn_up_exps.type),\n          static_cast<std::uint32_t>(model_->layers().front().ffn_down_exps.type))));\n  // Everything the launched work reads from the host sits in pinned",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                            (static_cast<std::uint64_t>(sparse) << 33) |",
+      "new": "                            (static_cast<std::uint64_t>(sparse) << 33) |\n                            (std::uint64_t{project_conv_requested} << 55) |",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   std::uint32_t start_pos, std::uint32_t pool_grid,",
+      "new": "                   std::uint32_t start_pos, bool project_conv_requested, std::uint32_t pool_grid,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool sparse, std::uint32_t start_pos,\n                           std::uint32_t pool_grid,",
+      "new": "                           bool sparse, std::uint32_t start_pos,\n                           bool project_conv_requested, std::uint32_t pool_grid,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "mode == ForwardMode::kCorrection, mode == ForwardMode::kDecode, sparse, start_pos,",
+      "new": "mode == ForwardMode::kCorrection, mode == ForwardMode::kDecode, sparse, start_pos, project_conv_requested,",
+      "count": 2
+    }
+  ],
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind the qualified gfx1151 one-row Q8 SSM projection and convolution epilogue",
+  "SPDX-License-Identifier": "MIT"
+}

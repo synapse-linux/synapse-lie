@@ -28,6 +28,15 @@ int main(void) {
   const uint32_t rows[]={0,1,2,4,8,16,128,2047,2049,4096};
   for(unsigned i=0;i<sizeof(rows)/sizeof(rows[0]);++i)
     assert(!lie_qwen_hc_moe_register_even_context_allowed(8192,rows[i],262273));
+  for (uint32_t prefix = 0; prefix < 262144; prefix += 2048)
+    assert(lie_qwen_hc_moe_half_resume_default(prefix, 2048, 262273));
+  assert(lie_qwen_hc_moe_half_resume_default(260096, 2048, 262144));
+  assert(!lie_qwen_hc_moe_half_resume_default(260096, 2048, 262143));
+  assert(!lie_qwen_hc_moe_half_resume_default(262144, 2048, 264192));
+  assert(!lie_qwen_hc_moe_half_resume_default(129024, 2048, 131071));
+  assert(!lie_qwen_hc_moe_half_resume_default(131073, 2048, 262273));
+  assert(!lie_qwen_hc_moe_half_resume_default(1, 2048, 8192));
+  assert(!lie_qwen_hc_moe_half_resume_default(0, 2047, 8192));
   lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
                                 .used=10,.parts=3,.gate_stride=513};
   assert(lie_qwen_hc_moe_register_even_shape(&b));
@@ -39,6 +48,23 @@ int main(void) {
   assert(lie_qwen_hc_moe_next_plan(&b));
   b.buffer[LIE_QWEN_HMN_NEXT]=b.buffer[LIE_QWEN_HMN_INJECT];
   assert(lie_qwen_hc_moe_next_plan(&b));
+  const lie_qwen_hc_moe_next_buffer prior_row = {
+      (void *)(uintptr_t)0x10000000000ull, 2048u * 2560u * sizeof(float)};
+  const lie_qwen_hc_moe_next_buffer prior_weights = {
+      (void *)(uintptr_t)0x20000000000ull, 2048u * 4u * sizeof(float)};
+  assert(lie_qwen_hc_moe_half_resume_plan(&b, prior_row, prior_weights));
+  lie_qwen_hc_moe_next_buffer short_row = prior_row;
+  --short_row.bytes;
+  assert(!lie_qwen_hc_moe_half_resume_plan(&b, short_row, prior_weights));
+  lie_qwen_hc_moe_next_buffer intersect = prior_weights;
+  for (unsigned i = 0; i < LIE_QWEN_HMN_BUFFERS; ++i) {
+    intersect.data = b.buffer[i].data;
+    assert(!lie_qwen_hc_moe_half_resume_plan(&b, prior_row, intersect));
+  }
+  intersect.data = prior_row.data;
+  assert(!lie_qwen_hc_moe_half_resume_plan(&b, prior_row, intersect));
+  intersect.data = (void *)(UINTPTR_MAX & ~(uintptr_t)15);
+  assert(!lie_qwen_hc_moe_half_resume_plan(&b, prior_row, intersect));
   for(unsigned n=0;n<=8193;++n) {
     lie_qwen_hc_moe_next_binding q=b;q.rows=n;
     assert(lie_qwen_hc_moe_register_even_shape(&q)==(n==2048));

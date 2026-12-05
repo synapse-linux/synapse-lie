@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind exact word-scan publication to the existing ordered partition plan and capture key",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const char* attention_pack_override = std::getenv(\"LIE_DIAG_QWEN_C1_ATTENTION_Q8_MERGE\");",
+      "new": "  static const char* partition_word_scan_override = std::getenv(\"LIE_DIAG_QWEN_C1_INDEXER_WORD_SCAN\");\n  partition_plan.publish_word_scan = partition && partition_plan.publish_ordered &&\n      lie_kernel_variant_enabled(composed_window && attention_antirez_q4, partition_word_scan_override);\n  static const char* attention_pack_override = std::getenv(\"LIE_DIAG_QWEN_C1_ATTENTION_Q8_MERGE\");",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_indexer_partition_graph_key(",
+      "new": "lie_qwen_indexer_partition_capture_key(",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr)",
+      "new": "lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition)",
+      "count": 1
+    }
+  ]
+}

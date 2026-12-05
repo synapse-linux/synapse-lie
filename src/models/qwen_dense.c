@@ -34,6 +34,14 @@ lie_status lie_qwen_dense_route_make(const lie_qwen_dense_request *r,
     return LIE_OK;
 }
 
+bool lie_qwen_f16_stack_ar_eligible(const lie_qwen_dense_request *request, lie_qwen_dense_route route,
+                                    bool ordinary_decode, uintptr_t weights, uintptr_t input) {
+    return ordinary_decode && route == LIE_QWEN_DENSE_SMALL && request && !request->prefill &&
+           request->storage_type == LIE_GGUF_F16 && request->rows == 1 && request->k == 2560 &&
+           (request->m == 96 || request->m == 513) && weights && input &&
+           weights % 8 == 0 && input % 16 == 0;
+}
+
 static bool gated_down_f16(const lie_qwen_gated_dense_request *r) {
     const lie_qwen_dense_request down={r->down.storage_type,r->down.k,
         r->down.m,r->rows,r->prefill,r->max_half_cols};
@@ -42,15 +50,32 @@ static bool gated_down_f16(const lie_qwen_gated_dense_request *r) {
         route==LIE_QWEN_DENSE_Q8_F16;
 }
 
-bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *r) {
-    return r && !r->prefill && r->has_down && r->rows >= 2 &&
-           r->rows <= LIE_QWEN_VEC_BATCH && r->rows <= r->max_batch &&
+static bool original_shared_q8(const lie_qwen_gated_dense_request *r) {
+    return r && !r->prefill && r->has_down && r->rows <= r->max_batch &&
            r->up.storage_type == LIE_GGUF_Q8_0 &&
            r->gate.storage_type == LIE_GGUF_Q8_0 &&
            r->down.storage_type == LIE_GGUF_Q8_0 &&
            r->up.k == 2560 && r->up.m == 640 &&
            r->gate.k == 2560 && r->gate.m == 640 &&
            r->down.k == 640 && r->down.m == 2560;
+}
+
+bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *r) {
+    return original_shared_q8(r) && r->rows >= 2 && r->rows <= LIE_QWEN_VEC_BATCH;
+}
+
+bool lie_qwen_shared_gate_pack_candidate(const lie_qwen_gated_dense_request *r,
+                                        bool ordinary_decode) {
+    return ordinary_decode && original_shared_q8(r) && r->rows == 1;
+}
+
+bool lie_qwen_shared_gate_pack_default(uint32_t position) {
+    /* Four original PP2048/TG128 corpus-walk suffixes through 8K. */
+    return position >= 2048 && position < 8192 + 128 && position % 2048 < 128;
+}
+
+uint64_t lie_qwen_shared_gate_pack_graph_key(uint64_t trunk, bool enabled) {
+    return enabled ? trunk | (UINT64_C(1) << 50) : trunk;
 }
 
 lie_qwen_gated_dense_route lie_qwen_gated_dense_pre_route(

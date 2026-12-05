@@ -5,6 +5,7 @@
 #include "lie/qwen_q8_fixed6144.h"
 #include "vector_math.hpp"
 #include "q8_native_math.hpp"
+#include "shared_gate_pack.hpp"
 namespace lie::qwen_hip::vector {
 using namespace vector_math;
 using native_q8::ScatterLevels;
@@ -503,6 +504,19 @@ extern "C" int lie_hip_qwen_q8_vector(const void* weights,const void* gate,
   lie_qwen_vector_plan p{};
   if(!weights||!input||!output||!lie_qwen_vector_plan_make(rows,m,k,gate!=nullptr,&p))return -1;
   return q8_vector_enqueue<false>(weights,gate,input,output,m,rows,k,queue,p);
+}
+extern "C" int lie_hip_qwen_shared_gate_pack(const void* up, const void* gate,
+    const void* input, void* packed, void* queue) {
+  if (!up || !gate || !input || !packed || input == packed ||
+      reinterpret_cast<uintptr_t>(up) % alignof(block_q8_0) ||
+      reinterpret_cast<uintptr_t>(gate) % alignof(block_q8_0) ||
+      reinterpret_cast<uintptr_t>(input) % alignof(block_q8_1) ||
+      reinterpret_cast<uintptr_t>(packed) % alignof(block_q8_1)) return -1;
+  SharedQ8GateUpPack<<<shared_down_blocks, shared_waves * shared_lanes, 0,
+                         static_cast<hipStream_t>(queue)>>>(
+      static_cast<const block_q8_0*>(up), static_cast<const block_q8_0*>(gate),
+      static_cast<const block_q8_1*>(input), static_cast<block_q8_1*>(packed));
+  return hipGetLastError() == hipSuccess ? 0 : -3;
 }
 extern "C" int lie_hip_qwen_q8_vector_cache(const void* weights,const void* gate,
     const void* input,float* output,size_t m,size_t rows,size_t k,void* queue) {

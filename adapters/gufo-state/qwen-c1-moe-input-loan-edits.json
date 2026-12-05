@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Use one typed native Q8_1 gate input for both prepared expert routes",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                    std::uint32_t n_tokens, std::uint32_t n_used,\n                    std::string* error_msg) const;\n  bool Experts",
+      "new": "                    std::uint32_t n_tokens, std::uint32_t n_used,\n                    std::string* error_msg, const Q8Input* reuse = nullptr) const;\n  bool Experts",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                            std::uint32_t n_tokens, std::uint32_t n_used,\n                            std::string* error_msg) const {\n  const lie_qwen_gated_experts_request",
+      "new": "                            std::uint32_t n_tokens, std::uint32_t n_used,\n                            std::string* error_msg, const Q8Input* reuse) const {\n  const lie_qwen_gated_experts_request",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (gated_route == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR) {",
+      "new": "  if (reuse) {\n    if (gated_route != LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR || !reuse->data ||\n        reuse->x != x || reuse->n != n_tokens || reuse->k != a.cols) {\n      AssignError(error_msg, \"invalid reused Q8_1 expert input\");\n      return false;\n    }\n    const lie_qwen_moe_vector_shape shape{\n        static_cast<std::uint32_t>(a.type), a.cols, a.rows, n_tokens, n_used,\n        a.cols / 32, true, false};\n    if (!lie_hip_qwen_moe_vector(&shape, a.data, b.data, reuse->data,\n            ids, nullptr, out, stream_) || hipGetLastError() != hipSuccess) {\n      AssignError(error_msg, \"reused Q8_1 expert vector projection failed\");\n      return false;\n    }\n    return true;\n  }\n  if (gated_route == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR) {",
+      "count": 1
+    }
+  ]
+}

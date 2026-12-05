@@ -94,6 +94,13 @@
     hi.w = __fmaf_rn(g, b.w, hi.w);
     *reinterpret_cast<float4*>(moe + i) = lo;
     *reinterpret_cast<float4*>(moe + i + 4) = hi;
+#if defined(LIE_HC_MOE_RESIDUAL_RESUME)
+    // Each dimension has one producer in this loop. These 2560 words
+    // are free until the original normalization path stages odd rows.
+    const float* prior_row = prior_out + static_cast<std::size_t>(t) * hidden + i;
+    *reinterpret_cast<float4*>(moe + hidden + i) = Load4(prior_row);
+    *reinterpret_cast<float4*>(moe + hidden + i + 4) = Load4(prior_row + 4);
+#endif
   }
 #endif
   // All lanes finish the shared row before any stream reads it.
@@ -113,7 +120,12 @@
       const std::uint32_t s = e / hidden;
       const std::uint32_t i = e - (s * hidden);
       const float ws = w[s];
+#if defined(LIE_HC_MOE_RESIDUAL_RESUME)
+      const float4 r = ApplyResidual4(Load4(dst + e), Load4(moe + hidden + i),
+                                         prior_weights[static_cast<std::size_t>(t) * kStreams + s]);
+#else
       const float4 r = *reinterpret_cast<const float4*>(dst + e);
+#endif
       const float4 b = *reinterpret_cast<const float4*>(src + i);
       v[c] = float4{r.x + b.x * ws, r.y + b.y * ws, r.z + b.z * ws,
                     r.w + b.w * ws};

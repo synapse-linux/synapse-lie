@@ -25,6 +25,9 @@ if(DEFINED TEST_FAULT)
   lie_variant_files(ON ON refused refused_changed)
   message(FATAL_ERROR "Invalid global32 model configuration was accepted")
 endif()
+# Both sides use the isolated provider defaults. The delivery flag is the
+# only difference in this address comparison.
+set(LIE_TEST_MATCHED_CONTROL_DIAGNOSTIC ON)
 set(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC OFF)
 lie_variant_files(ON ON native native_changed)
 set(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC ON)

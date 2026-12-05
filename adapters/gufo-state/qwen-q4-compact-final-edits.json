@@ -103,6 +103,11 @@
       "old": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;",
       "new": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr, bool compact_q4_final = false) const;",
       "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (deferred_q4 && allow_q8_view && q4_fixed_prefill_position && n == 2048 && next_norm &&",
+      "new": "    static const bool late_residual_enabled = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_Q4_LATE_RESIDUAL\"));\n    const bool late_residual = late_residual_enabled && !session.mtp_enabled_ &&\n        !correction_hidden && first_layer == 0 && end_layer == c.num_layers &&\n        lie_gufo::activation_observer == nullptr && start_pos >= 8192 &&\n        start_pos < 262144 && start_pos % 2048 == 0;\n    if (deferred_q4 && allow_q8_view &&\n        (q4_fixed_prefill_position || late_residual) && n == 2048 && next_norm &&"
     }
   ]
 }

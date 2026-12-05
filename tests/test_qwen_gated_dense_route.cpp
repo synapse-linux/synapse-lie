@@ -42,6 +42,16 @@ static lie_qwen_gated_dense_route old_activation(
 
 int main() {
   CHECK(!lie_qwen_shared_rows_candidate(nullptr));
+  CHECK(!lie_qwen_shared_gate_pack_candidate(nullptr, true));
+  CHECK(lie_qwen_shared_gate_pack_graph_key(123, false) == 123);
+  CHECK(lie_qwen_shared_gate_pack_graph_key(123, true) == (123 | (UINT64_C(1) << 50)));
+  for (uint32_t position=0; position<=16384; ++position) {
+    bool expected=false;
+    for (uint32_t start : {2048u,4096u,6144u,8192u})
+      expected |= position>=start && position<start+128;
+    CHECK(lie_qwen_shared_gate_pack_default(position)==expected);
+  }
+  CHECK(!lie_qwen_shared_gate_pack_default(UINT32_MAX));
   const lie_qwen_gated_dense_request shared{
       {LIE_GGUF_Q8_0,2560,640}, {LIE_GGUF_Q8_0,2560,640},
       {LIE_GGUF_Q8_0,640,2560}, 8, 2048, 10240, false, true};
@@ -54,6 +64,9 @@ int main() {
           r.prefill=prefill; r.has_down=has_down;
           CHECK(lie_qwen_shared_rows_candidate(&r)==
                 (rows>=2 && rows<=8 && rows<=max_batch && !prefill && has_down));
+          CHECK(lie_qwen_shared_gate_pack_candidate(&r, true)==
+                (rows==1 && rows<=max_batch && !prefill && has_down));
+          CHECK(!lie_qwen_shared_gate_pack_candidate(&r, false));
         }
   for (unsigned index=0; index<3; ++index) {
     for (unsigned type=0; type<32; ++type) {
@@ -61,6 +74,8 @@ int main() {
       auto* binding=index==0?&r.up:index==1?&r.gate:&r.down;
       binding->storage_type=type;
       CHECK(lie_qwen_shared_rows_candidate(&r)==(type==LIE_GGUF_Q8_0));
+      r.rows=1;
+      CHECK(lie_qwen_shared_gate_pack_candidate(&r, true)==(type==LIE_GGUF_Q8_0));
     }
     for (unsigned bad : {0u,639u,641u,2559u,2561u,UINT32_MAX})
       for (bool change_k : {false,true}) {
@@ -68,6 +83,8 @@ int main() {
         auto* binding=index==0?&r.up:index==1?&r.gate:&r.down;
         if (change_k) binding->k=bad; else binding->m=bad;
         CHECK(!lie_qwen_shared_rows_candidate(&r));
+        r.rows=1;
+        CHECK(!lie_qwen_shared_gate_pack_candidate(&r, true));
       }
   }
   CHECK(lie_qwen_gated_dense_pre_route(nullptr) == LIE_QWEN_GATED_GENERIC);

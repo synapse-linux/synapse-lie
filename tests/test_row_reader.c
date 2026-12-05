@@ -923,6 +923,62 @@ static void preparation_changed_chunk(int fd) {
     assert(lie_qwen_preparation_sequence_close(p, &seq, NULL) == LIE_OK);
     lie_qwen_preparation_destroy(p); lie_row_stage_destroy(stage); lie_row_reader_destroy(r);
 }
+static void staging_slices(int fd) {
+    lie_row_reader_options opts = options(fd);
+    opts.cache_bytes = 0;
+    lie_row_reader *reader = open_reader(opts);
+    lie_row_stage_options stage_opts;
+    lie_row_stage_options_init(&stage_opts);
+    stage_opts.reader = reader;
+    lie_row_stage *stage = NULL;
+    assert(lie_row_stage_create(&stage_opts, &stage) == LIE_ROW_OK);
+    lie_row_stage_key key = {.model=2, .sequence=17, .generation=1, .revision=1,
+                             .begin=4, .end=7};
+    const uint32_t rows[] = {7, 31, 11};
+    for (unsigned cancel = 0; cancel < 2; ++cancel) {
+        lie_row_ticket ticket;
+        assert(lie_row_stage_submit(stage, &key, rows, 3, &ticket) == LIE_ROW_OK);
+        float output[2 * DIM] = {0};
+        bool more = false;
+        assert(lie_row_stage_copy_start(stage, ticket, &key, rows, 1, output,
+                                       DIM) == LIE_ROW_STALE);
+        assert(lie_row_stage_copy_start_next(stage, ticket, &key, rows + 1, 1,
+                                            output, DIM, &more) == LIE_ROW_STALE && !more);
+        assert(lie_row_stage_copy_start_next(stage, ticket, &key, rows, 1,
+                                            output, DIM, &more) == LIE_ROW_OK && more);
+        lie_row_completion completion;
+        assert(lie_row_stage_copy_finish(stage, ticket, true, &completion) == LIE_ROW_OK);
+        assert(completion.status == LIE_ROW_OK && completion.rows == 1 &&
+               completion.elements == DIM && completion.tag == key.sequence);
+        exact(rows, 1, output);
+        lie_row_stage_info info;
+        assert(lie_row_stage_describe(stage, &info) == LIE_ROW_OK);
+        assert(info.active == 1 && info.ready == 1 && info.pending == 0 && !info.claimed);
+        assert(info.submitted == cancel + 1 && info.consumed == cancel);
+        lie_row_stage_view view;
+        assert(lie_row_stage_claim(stage, ticket, &key, rows, 3, &view) == LIE_ROW_STALE);
+        assert(lie_row_stage_copy_start_next(stage, ticket, &key, rows, 1, output,
+                                            DIM, &more) == LIE_ROW_STALE && more);
+        assert(lie_row_stage_copy_start_next(stage, ticket, &key, rows + 1, 2, output,
+                                            2 * DIM, &more) == LIE_ROW_OK && !more);
+        if (cancel) {
+            assert(lie_row_stage_release(stage, ticket) == LIE_ROW_OK);
+            assert(lie_row_stage_copy_finish(stage, ticket, true, &completion) == LIE_ROW_STALE);
+            exact(rows, 1, output); // Release never writes the detached output.
+        } else {
+            assert(lie_row_stage_copy_finish(stage, ticket, false, &completion) == LIE_ROW_OK);
+            assert(completion.status == LIE_ROW_OK && completion.rows == 2 &&
+                   completion.elements == 2 * DIM);
+            exact(rows + 1, 2, output);
+        }
+        assert(lie_row_stage_poll(stage, ticket, NULL) == LIE_ROW_STALE);
+        assert(lie_row_stage_describe(stage, &info) == LIE_ROW_OK && !info.active &&
+               !info.ready && info.submitted == cancel + 1 && info.consumed == 1 &&
+               info.discarded == cancel && info.timed_reads == cancel + 1);
+    }
+    lie_row_stage_destroy(stage);
+    lie_row_reader_destroy(reader);
+}
 static void preparation_async(int fd, unsigned mode) {
     lie_row_reader_options ro = options(fd); ro.cache_bytes = 0; ro.requests = 3;
     lie_row_reader *r = open_reader(ro);
@@ -1035,6 +1091,7 @@ int main(void) {
     direct_tail(fd);
     stage_owner_resume_timing(fd);
     staging(fd);
+    staging_slices(fd);
     preparation(fd);
     for (unsigned mode = 0; mode < 4; ++mode) preparation_lookahead(fd, mode);
     preparation_changed_chunk(fd);

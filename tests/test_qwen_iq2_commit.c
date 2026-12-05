@@ -79,6 +79,21 @@ int main(void) {
     for (uint32_t prefix=0;prefix<262144;prefix+=2048)
         assert(lie_qwen_iq2_commit_context_allowed(&normal,prefix,2048,262273));
     assert(!lie_qwen_iq2_commit_context_allowed(&normal,262144,2048,264192));
+    const lie_qwen_iq2_prefill_scope first = {0, 2048, 16384, true};
+    assert(lie_qwen_q2_pack_wave_max_allowed(&first));
+    const lie_qwen_iq2_prefill_scope second = {2048, 2048, 16384, true};
+    assert(lie_qwen_q2_pack_wave_max_allowed(&second));
+    const lie_qwen_iq2_prefill_scope later = {4096, 2048, 16384, true};
+    const lie_qwen_iq2_prefill_scope offset = {2047, 2048, 16384, true};
+    const lie_qwen_iq2_prefill_scope partial = {2048, 2047, 16384, true};
+    const lie_qwen_iq2_prefill_scope decode = {2048, 2048, 16384, false};
+    const lie_qwen_iq2_prefill_scope too_small = {2048, 2048, 4095, true};
+    assert(!lie_qwen_q2_pack_wave_max_allowed(&later));
+    assert(!lie_qwen_q2_pack_wave_max_allowed(&offset));
+    assert(!lie_qwen_q2_pack_wave_max_allowed(&partial));
+    assert(!lie_qwen_q2_pack_wave_max_allowed(&decode));
+    assert(!lie_qwen_q2_pack_wave_max_allowed(&too_small));
+    assert(!lie_qwen_q2_pack_wave_max_allowed(NULL));
     puts("IQ2 commit shared model scope/refusal passed; no GPU work");
     return 0;
 }

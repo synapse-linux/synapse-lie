@@ -1,0 +1,135 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Borrow the exact HC-up Q8_1 row at its first ordinary AR C1 projection",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      bool ordinary_decode = false) const;\n  /// Hashes the batch",
+      "new": "      bool ordinary_decode = false, Q8Input* prepared_hc = nullptr) const;\n  /// Hashes the batch",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool panel_gdn = false, bool allow_project_conv_c1 = false) const;",
+      "new": "bool panel_gdn = false, bool allow_project_conv_c1 = false,\n                       const Q8Input* prepared_hc = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false) const;",
+      "new": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false,\n                 const Q8Input* prepared_hc = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     bool* packed_ssm, bool ordinary_decode) const {",
+      "new": "                     bool* packed_ssm, bool ordinary_decode, Q8Input* prepared_hc) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      bool packed_up = false;\n      if (ordinary_decode && n_tokens == 1 &&\n          !LieHcUpTile12(m.up.data, s_.lo, xn, fused_inject ? m.inject.f32() : nullptr,\n              mixed, inject, &packed_up, error_msg)) return false;\n      if (!packed_up) {",
+      "new": "      bool packed_up = false;\n      void* packed_input = nullptr;\n      if (ordinary_decode && n_tokens == 1 &&\n          !LieHcUpTile12(m.up.data, s_.lo, xn, fused_inject ? m.inject.f32() : nullptr,\n              mixed, inject, &packed_up, error_msg, prepared_hc ? &packed_input : nullptr)) return false;\n      if (packed_input) *prepared_hc = {mixed, packed_input, n_tokens, c.hidden_size};\n      if (!packed_up) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                               [[maybe_unused]] bool panel_gdn, bool allow_project_conv_c1) const {",
+      "new": "                               [[maybe_unused]] bool panel_gdn, bool allow_project_conv_c1,\n                               const Q8Input* prepared_hc) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      Q8Input input;\n      if (!Quantize(x, n_tokens, l.ssm_in.cols, &input, error_msg)) return false;\n      const lie_qwen_ssm_project_conv_binding binding{",
+      "new": "      Q8Input input;\n      if (prepared_hc) {\n        input = *prepared_hc;\n      } else if (!Quantize(x, n_tokens, l.ssm_in.cols, &input, error_msg)) {\n        return false;\n      }\n      const lie_qwen_ssm_project_conv_binding binding{",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!projections_ready && !convolved &&\n        !Dense(l.ssm_in, x, s_.qkvz, n_tokens, error_msg, ordinary_input_decode)) {\n      return false;\n    }",
+      "new": "    } else if (!projections_ready && !convolved) {\n      const bool projected = prepared_hc\n          ? Dense(l.ssm_in, *prepared_hc, s_.qkvz, error_msg, ordinary_input_decode)\n          : Dense(l.ssm_in, x, s_.qkvz, n_tokens, error_msg, ordinary_input_decode);\n      if (!projected) return false;\n    }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         bool ordinary_indexer_prefill, bool compact_q4_final) const {",
+      "new": "                         bool ordinary_indexer_prefill, bool compact_q4_final,\n                         const Q8Input* prepared_hc) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        const bool projected = reuse_attention_input\n            ? Quantize(x, n_tokens, c.hidden_size, &attention_input, error_msg) &&\n                  Dense(l.attn_qkv, attention_input, s_.qg, error_msg, ordinary_input_decode)\n            : Dense(l.attn_qkv, x, s_.qg, n_tokens, error_msg, ordinary_input_decode);",
+      "new": "        if (reuse_attention_input) {\n          if (prepared_hc) {\n            attention_input = *prepared_hc;\n          } else if (!Quantize(x, n_tokens, c.hidden_size, &attention_input, error_msg)) {\n            return false;\n          }\n        }\n        const Q8Input* input = reuse_attention_input ? &attention_input : prepared_hc;\n        const bool projected = input\n            ? Dense(l.attn_qkv, *input, s_.qg, error_msg, ordinary_input_decode)\n            : Dense(l.attn_qkv, x, s_.qg, n_tokens, error_msg, ordinary_input_decode);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,",
+      "new": "    // The following projection borrows this row directly. No cached identity\n    // survives when the next mixer rewrites s_.mixed.\n    Q8Input hc_input{};\n    const auto& input_weight = l.linear ? l.ssm_in : l.attn_qkv;\n    const lie_qwen_dense_request input_request{static_cast<std::uint32_t>(input_weight.type),\n        input_weight.cols, input_weight.rows, n, prefill_phase, model_->max_half_cols()};\n    const bool pack_hc = hc_pack_requested &&\n        lie_qwen_hc_up_tile12_pack_q8_select(&input_request, ordinary_hc_decode, l.linear);\n    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               nullptr, nullptr, &q4_next_norm, &packed_ssm, ordinary_hc_decode)) {",
+      "new": "               nullptr, nullptr, &q4_next_norm, &packed_ssm, ordinary_hc_decode,\n               pack_hc ? &hc_input : nullptr)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0)) {",
+      "new": "                           !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0,\n                           hc_input.data ? &hc_input : nullptr)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          session.VisionLayout().PrefixLength()==0, compact_q4_final)) {",
+      "new": "                          session.VisionLayout().PrefixLength()==0, compact_q4_final,\n                          hc_input.data ? &hc_input : nullptr)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   std::string* error_msg, bool greedy = false) const;\n  bool MtpBody(",
+      "new": "                   std::string* error_msg, bool greedy, bool hc_pack_requested) const;\n  bool MtpBody(",
+      "count": 1,
+      "old_without_greedy": "                   std::string* error_msg) const;\n  bool MtpBody(",
+      "new_without_greedy": "                   std::string* error_msg, bool greedy, bool hc_pack_requested) const;\n  bool MtpBody("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           std::string* error_msg, bool greedy) const {\n  const Config& c = config();\n  if (first_layer == 0) {",
+      "new": "                           std::string* error_msg, bool greedy, bool hc_pack_requested) const {\n  const Config& c = config();\n  if (first_layer == 0) {",
+      "count": 1,
+      "old_without_greedy": "                           std::string* error_msg) const {\n  const Config& c = config();\n  if (first_layer == 0) {",
+      "new_without_greedy": "                           std::string* error_msg, [[maybe_unused]] bool greedy, bool hc_pack_requested) const {\n  const Config& c = config();\n  if (first_layer == 0) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = static_cast<std::uint64_t>(n) |\n                            (static_cast<std::uint64_t>(n_logits) << 16) |",
+      "new": "  static const auto hc_pack_mode =\n      lie_qwen_hc_up_pack_mode_make(std::getenv(\"LIE_DIAG_HC_UP_TILE12_PACK_Q8\"));\n  const bool hc_pack_ordinary = hc_pack_mode != LIE_QWEN_HC_UP_PACK_OFF &&\n      mode == ForwardMode::kDecode && !prefill_phase &&\n      !speculative && !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr;\n  bool antirez_q4 = false;\n  if (hc_pack_ordinary && hc_pack_mode == LIE_QWEN_HC_UP_PACK_Q4_6K) {\n    const auto& layer = model_->layers().front();\n    antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n  }\n  const bool hc_pack_requested =\n      lie_qwen_hc_up_pack_decode_select(hc_pack_mode, hc_pack_ordinary, antirez_q4, start_pos);\n  const std::uint64_t trunk_key = static_cast<std::uint64_t>(n) |\n                            (static_cast<std::uint64_t>(n_logits) << 16) |",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                            (std::uint64_t{greedy_output} << 37);\n  // PLE first consumes",
+      "new": "                            (std::uint64_t{greedy_output} << 37);\n  const std::uint64_t key = lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested);\n  // PLE first consumes",
+      "count": 1,
+      "old_without_greedy": "                            (std::uint64_t{mode == ForwardMode::kCorrection} << 36);\n  // PLE first consumes",
+      "new_without_greedy": "                            (std::uint64_t{mode == ForwardMode::kCorrection} << 36);\n  const std::uint64_t key = lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested);\n  // PLE first consumes"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         graph_pool_grid, 0, first_layer, error_msg);",
+      "new": "                         graph_pool_grid, 0, first_layer, error_msg, false, hc_pack_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       first_layer, c.num_layers, error_msg,greedy_output);",
+      "new": "                       first_layer, c.num_layers, error_msg, greedy_output, hc_pack_requested);",
+      "count": 1,
+      "old_without_greedy": "                       first_layer, c.num_layers, error_msg);",
+      "new_without_greedy": "                       first_layer, c.num_layers, error_msg, false, hc_pack_requested);"
+    }
+  ]
+}

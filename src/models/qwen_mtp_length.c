@@ -10,11 +10,44 @@
 
 static uint32_t min_u(uint32_t a,uint32_t b){return a<b?a:b;}
 static uint32_t max_u(uint32_t a,uint32_t b){return a>b?a:b;}
+static float empirical_probability(const lie_qwen_mtp_length_state *s,
+                                   unsigned depth) {
+    return s->successes[depth] / (s->successes[depth] + s->failures[depth]);
+}
+
 static float probability(const lie_qwen_mtp_length *owner,unsigned depth) {
     const lie_qwen_mtp_length_state *s=&owner->state;
     return depth<s->explored_depth && (s->failed_depths&(1U<<depth))==0
-        ? 1.0F:s->successes[depth]/(s->successes[depth]+s->failures[depth]);
+        ? 1.0F:empirical_probability(s,depth);
 }
+
+bool lie_qwen_mtp_length_batch_second_draft(const lie_qwen_mtp_length *owner) {
+    if (!owner || owner->limit < 2 || owner->ds4_cycle_enabled ||
+        owner->state.explored_depth == 0 ||
+        !(empirical_probability(&owner->state, 0) >= 0.94F))
+        return false;
+    /* Fixed two-draft C8 expands target work on mixed prompts. Probe only
+     * after the first draft is reliable, then require measured second-draft
+     * acceptance before continuing to submit wider verification rows. */
+    return owner->state.explored_depth == 1 ||
+           empirical_probability(&owner->state, 1) >= 0.80F;
+}
+
+uint32_t lie_qwen_mtp_length_batch_second_draft_mask(
+        const lie_qwen_mtp_batch_depth_row *rows, size_t count, bool cohort_gate) {
+    if (!rows || count != 8)
+        return 0;
+    uint32_t mask = 0;
+    unsigned eligible = 0;
+    for (size_t i = 0; i < count; ++i) {
+        if (rows[i].max_tokens >= 3 && lie_qwen_mtp_length_batch_second_draft(rows[i].length)) {
+            mask |= UINT32_C(1) << i;
+            ++eligible;
+        }
+    }
+    return cohort_gate && eligible < 6 ? 0 : mask;
+}
+
 static uint32_t best_length(const lie_qwen_mtp_length *owner,uint32_t cap,
     uint32_t context) {
     float costs[8];lie_qwen_mtp_cycle_costs_for(owner->policy,context,
@@ -42,6 +75,7 @@ static uint32_t best_length(const lie_qwen_mtp_length *owner,uint32_t cap,
 }
 void lie_qwen_mtp_length_reset(lie_qwen_mtp_length *owner) {
     if(!owner)return;
+    owner->batch_seeded=false;
     owner->ds4_seeded=false;
     owner->ds4_pending_valid=false;
     owner->ds4_depth3_engaged=false;
@@ -97,10 +131,15 @@ void lie_qwen_mtp_length_set_ds4_depth(lie_qwen_mtp_length *owner,uint8_t depth)
         owner->ds4_forced_depth=depth;
 }
 void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *owner) {
-    if(owner && owner->ds4_cycle_enabled) {
+    if(!owner)return;
+    owner->batch_seeded=false;
+    if(owner->ds4_cycle_enabled) {
         owner->ds4_seeded=false;
         owner->ds4_pending_valid=false;
     }
+}
+bool lie_qwen_mtp_length_batch_seeded(const lie_qwen_mtp_length *owner) {
+    return owner && owner->batch_seeded;
 }
 void lie_qwen_mtp_length_set_ds4_pending(lie_qwen_mtp_length *owner,
     uint32_t position,int32_t parent) {
@@ -186,6 +225,7 @@ float lie_qwen_mtp_length_expected(const lie_qwen_mtp_length *owner,
 void lie_qwen_mtp_length_observe(lie_qwen_mtp_length *owner,size_t accepted,
     size_t drafted,uint32_t context) {
     if(!owner || owner->limit<1 || owner->limit>7 || drafted==0)return;
+    owner->batch_seeded=true;
     if(drafted>owner->limit)drafted=owner->limit;
     if(accepted>drafted)accepted=drafted;
     if(owner->ds4_cycle_enabled) {
@@ -233,11 +273,13 @@ void lie_qwen_mtp_length_observe(lie_qwen_mtp_length *owner,size_t accepted,
             owner->concurrency==1?owner->retry_period:16;
 }
 void lie_qwen_mtp_length_observe_ar_token(lie_qwen_mtp_length *owner) {
-    if(owner && owner->ds4_cycle_enabled) {
+    if(!owner)return;
+    owner->batch_seeded=true;
+    if(owner->ds4_cycle_enabled) {
         owner->ds4_seeded=true;
         return;
     }
-    if(owner && owner->state.retry_tokens!=0 &&
+    if(owner->state.retry_tokens!=0 &&
        --owner->state.retry_tokens==0 && owner->exact_serial_verifier)
         owner->state.probe_depth=1;
 }
@@ -254,6 +296,7 @@ bool lie_qwen_mtp_length_restore(lie_qwen_mtp_length *owner,
             return false;
     }
     owner->state=*s;
+    owner->batch_seeded=false;
     if(owner->policy==LIE_QWEN_MTP_POLICY_CACHED_VECTOR &&
        owner->concurrency==1 && !owner->exact_serial_verifier &&
        !owner->ds4_cycle_enabled &&

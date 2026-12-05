@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_moe_vector.h"
 #include "lie/gguf.h"
+#include "lie/kernel_plan.h"
 #include "lie/qwen_hc_state.h"
 #include "lie/qwen_matrix.h"
+#include "lie/qwen_vector.h"
 #include <limits.h>
 static bool gated_type(uint32_t t);
 bool lie_qwen_iq2_fragment_candidate(const lie_qwen_gated_experts_request *r) {
@@ -14,6 +16,38 @@ bool lie_qwen_iq2_fragment_candidate(const lie_qwen_gated_experts_request *r) {
            r->gate.experts == 512 && r->up.experts == 512 &&
            lie_qwen_gated_experts_route_select(r) == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR;
 }
+bool lie_qwen_moe_q4_gate_pack_eligible(const lie_qwen_moe_host_request *r,
+                                      bool ordinary_decode, size_t packed_capacity) {
+    const size_t packed_bytes = 10 * (1024 / 32) * LIE_QWEN_Q8_1_BLOCK_BYTES;
+    return ordinary_decode && r && !r->prefill && r->output_is_block &&
+           r->tokens == 1 && r->used == 10 && r->hidden_size == 2560 &&
+           r->expert_ff == 640 && r->hc_count == 4 && packed_capacity >= packed_bytes &&
+           r->gate.storage_type == LIE_GGUF_Q4_K && r->up.storage_type == LIE_GGUF_Q4_K &&
+           r->gate.k == 2560 && r->up.k == 2560 && r->gate.m == 640 && r->up.m == 640 &&
+           r->down.storage_type == LIE_GGUF_MXFP4 && r->down.k == 640 && r->down.m == 2560 &&
+           r->gate.experts == 512 && r->up.experts == 512 && r->down.experts == 512;
+}
+
+bool lie_qwen_moe_q4_gate_pack_default(uint32_t position) {
+    /* Both warm ABBA pairs improve within these original Q4 AR ranges. */
+    return (position >= 2048 && position < 2176) ||
+           (position >= 6144 && position < 6272) ||
+           (position >= 8192 && position < 8320);
+}
+
+bool lie_qwen_moe_input_reuse_default(uint32_t position, bool antirez_q2) {
+    /* Q2 has exact logits and gains in both PP and TG pairs at 8K. */
+    return antirez_q2 && position >= 8192 && position < 8320;
+}
+
+uint64_t lie_qwen_moe_input_reuse_graph_key(uint64_t trunk, bool enabled) {
+    return enabled ? trunk | (UINT64_C(1) << 54) : trunk;
+}
+
+uint64_t lie_qwen_routed_gate_pack_graph_key(uint64_t trunk, bool enabled) {
+    return enabled ? trunk | (UINT64_C(1) << 51) : trunk;
+}
+
 bool lie_qwen_router_rows_candidate(uint32_t storage_type, uint32_t k,
                                     uint32_t m, uint32_t rows, bool prefill) {
     return !prefill && rows >= 2 && rows <= 8 &&
@@ -73,6 +107,14 @@ lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
         return LIE_QWEN_GATED_EXPERTS_Q4_PAIR;
     return LIE_QWEN_GATED_EXPERTS_GENERIC;
 }
+
+bool lie_qwen_moe_input_reuse_eligible(const lie_qwen_gated_experts_request *r) {
+    return r && !r->prefill && r->tokens == 1 && r->used == 10 &&
+           r->gate.k == 2560 && r->gate.m == 640 && r->gate.experts == 512 &&
+           (r->gate.storage_type == LIE_GGUF_IQ2_XXS || r->gate.storage_type == LIE_GGUF_Q4_K) &&
+           lie_qwen_gated_experts_route_select(r) == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR;
+}
+
 lie_qwen_moe_host_admission lie_qwen_moe_host_admit(
     const lie_qwen_moe_host_request *r) {
     lie_qwen_moe_host_admission a = {0};
@@ -144,6 +186,19 @@ bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *r,
 bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *r) {
     return wide_down_shape(r) && r->tokens == 2048 && mxfp4_wide_formats(r);
 }
+
+uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override) {
+    return lie_kernel_variant_enabled(true, override) ? 262144 : 8192;
+}
+
+bool lie_qwen_moe_q4_mixed_gate_prefix(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity, bool continued, uint32_t frontier_limit) {
+    if (chunk_tokens != 2048 || prefix_tokens % 2048 != 0 ||
+        context_capacity < prefix_tokens || context_capacity - prefix_tokens < chunk_tokens)
+        return false;
+    return prefix_tokens == 0 || (continued && prefix_tokens < frontier_limit);
+}
+
 static uint32_t block(uint32_t t) {
     switch (t) {
     case LIE_GGUF_Q5_1:
@@ -240,11 +295,11 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
     *out = p;
     return true;
 }
-bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *s,
-                                               lie_qwen_moe_vector_plan *out) {
-    if (!s || !out || s->storage_type != LIE_GGUF_MXFP4 || s->gated ||
-        s->fixed_q2_down || s->k != 640 || s->m != 2560 ||
-        s->tokens != 2048u * 10u || s->used != 1 || s->input_stride != 32)
+static bool mxfp4_rows4_plan(const lie_qwen_moe_vector_shape *s,
+                            lie_qwen_moe_vector_plan *out) {
+    if (!out || s->storage_type != LIE_GGUF_MXFP4 || s->gated || s->fixed_q2_down ||
+        s->k != LIE_QWEN_MXFP4_DOWN_K || s->m != LIE_QWEN_MXFP4_DOWN_M ||
+        s->used != 1 || s->input_stride != 32)
         return false;
     lie_qwen_moe_vector_plan plan;
     if (!lie_qwen_moe_vector_plan_make(s, &plan))
@@ -253,6 +308,20 @@ bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape 
     plan.steps[0].grid.x = s->m / plan.row_group;
     *out = plan;
     return true;
+}
+
+bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *s,
+                                               lie_qwen_moe_vector_plan *out) {
+    return s && s->tokens == 2048u * 10u && mxfp4_rows4_plan(s, out);
+}
+
+bool lie_qwen_moe_mxfp4_decode_rows4_plan_make(const lie_qwen_moe_vector_shape *s,
+                                              lie_qwen_moe_vector_plan *out) {
+    if (!s || s->tokens % 10u != 0)
+        return false;
+    const uint32_t rows = s->tokens / 10u;
+    return ((rows >= 9u && rows <= 16u) || rows == 22u || rows == 23u) &&
+        mxfp4_rows4_plan(s, out);
 }
 
 bool lie_qwen_moe_mxfp4_plane128_plan_make(const lie_qwen_moe_vector_shape *s,
@@ -284,6 +353,21 @@ bool lie_qwen_moe_iq2_fragment_plan_make(const lie_qwen_moe_vector_shape *s,
     return true;
 }
 
+static bool moe_scratch_size(uint32_t k, uint32_t tokens, uint32_t used, bool gated,
+                             lie_qwen_moe_scratch_plan *out) {
+    lie_qwen_moe_scratch_plan p = {0};
+    p.padded_k = (k + 511) / 512 * 512;
+    if ((uint64_t)tokens * (p.padded_k / 32) > SIZE_MAX / 36 ||
+        !groups(tokens, used, gated, &p.group_bytes))
+        return false;
+    p.q8_bytes = (size_t)tokens * (p.padded_k / 32) * 36;
+    if (p.group_bytes > SIZE_MAX - p.q8_bytes)
+        return false;
+    p.total_bytes = p.q8_bytes + p.group_bytes;
+    *out = p;
+    return true;
+}
+
 bool lie_qwen_moe_scratch_plan_make(uint32_t storage, uint32_t k, uint32_t input_k, uint32_t tokens,
                                     uint32_t experts, uint32_t used, bool gated,
                                     lie_qwen_moe_scratch_plan *out) {
@@ -298,16 +382,24 @@ bool lie_qwen_moe_scratch_plan_make(uint32_t storage, uint32_t k, uint32_t input
     if (gated &&
         (!gated_type(storage) || used > 32 || tokens > (storage == LIE_GGUF_Q4_K ? 64u : 8u)))
         return false;
-    lie_qwen_moe_scratch_plan p = {0};
-    p.padded_k = (k + 511) / 512 * 512;
-    if ((uint64_t)tokens * (p.padded_k / 32) > SIZE_MAX / 36 ||
-        !groups(tokens, used, gated, &p.group_bytes))
+    return moe_scratch_size(k, tokens, used, gated, out);
+}
+
+bool lie_qwen_moe_iq2_cohort_plan_make(const lie_qwen_gated_experts_request *r,
+                                     lie_qwen_iq2_cohort_plan *out) {
+    if (!r || !out || r->prefill || r->tokens < 9 || r->tokens > 24 || r->used != 10 ||
+        r->gate.storage_type != LIE_GGUF_IQ2_XXS || r->up.storage_type != LIE_GGUF_IQ2_XXS ||
+        r->gate.k != 2560 || r->up.k != 2560 || r->gate.m != 640 || r->up.m != 640 ||
+        r->gate.experts != 512 || r->up.experts != 512)
         return false;
-    p.q8_bytes = (size_t)tokens * (p.padded_k / 32) * 36;
-    if (p.group_bytes > SIZE_MAX - p.q8_bytes)
+    const uint32_t slots = r->tokens * r->used;
+    lie_qwen_iq2_cohort_plan plan = {
+        .grouping = {(slots + 127) / 128, 1, 1, 128},
+        .gate = {r->gate.m / 2, slots, 1, 64},
+    };
+    if (!moe_scratch_size(r->gate.k, r->tokens, r->used, true, &plan.scratch))
         return false;
-    p.total_bytes = p.q8_bytes + p.group_bytes;
-    *out = p;
+    *out = plan;
     return true;
 }
 

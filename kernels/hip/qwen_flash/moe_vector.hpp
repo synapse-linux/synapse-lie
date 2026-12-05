@@ -245,7 +245,31 @@ static __global__ void group_moe_slots(const int32_t* ids, int32_t* groups,
 }
 
 
-template<ggml_type type, int tokens, bool single_request, bool reuse_iq2>
+// Match the scalar Q4_K carry: add the scaled dot term before
+// subtracting the scaled minimum term from that rounded accumulator.
+static __device__ __forceinline__ float q4_grouped_accumulate(
+    const Q4MoeFragment& w, const block_q8_1* x, int iqs, float previous) {
+  const int offset = QR4_K * ((iqs / 2) / (QI8_1 / 2));
+  const auto* scales = reinterpret_cast<const uint8_t*>(w.aux);
+  float sum_d = 0.0F, sum_m = 0.0F;
+#pragma unroll
+  for (int i = 0; i < 2; ++i) {
+    const auto& block = x[offset + i];
+    const auto* q = reinterpret_cast<const int*>(block.qs) + ((iqs / 2) % 4);
+    const int v0 = (w.v[0] >> (4*i)) & 0x0F0F0F0F;
+    const int v1 = (w.v[1] >> (4*i)) & 0x0F0F0F0F;
+    const int dot = ggml_hip_dp4a(v1, q[4], ggml_hip_dp4a(v0, q[0], 0));
+    const int sum = ggml_hip_dp4a(0x01010101, q[4], ggml_hip_dp4a(0x01010101, q[0], 0));
+    const float d = __low2float(block.ds);
+    sum_d = __builtin_fmaf(d, static_cast<float>(dot * scales[i]), sum_d);
+    sum_m = __builtin_fmaf(d, static_cast<float>(sum * scales[i + 2]), sum_m);
+  }
+  float with_dot = __builtin_fmaf(__low2float(w.dm), sum_d, previous);
+  asm volatile("" : "+v"(with_dot));
+  return __builtin_fmaf(-__high2float(w.dm), sum_m, with_dot);
+}
+
+template<ggml_type type, int tokens, bool single_request, bool reuse_iq2, bool ordered_q4 = false>
 static __device__ __forceinline__
     void grouped_moe_body(const void* __restrict__ gate,
                                  const void* __restrict__ up,
@@ -313,8 +337,26 @@ static __device__ __forceinline__
         if (slots[t] == 0)
           continue;
         const auto* x = input + t * input_stride + kb * (qk / QK8_1);
-        sum[t][0] += w0.Dot(x, kqs);
-        sum[t][1] += w1.Dot(x, kqs);
+        if constexpr (ordered_q4) {
+          sum[t][0] = q4_grouped_accumulate(w0, x, kqs, sum[t][0]);
+          sum[t][1] = q4_grouped_accumulate(w1, x, kqs, sum[t][1]);
+        } else {
+          sum[t][0] += w0.Dot(x, kqs);
+          sum[t][1] += w1.Dot(x, kqs);
+        }
+      }
+    } else if constexpr (ordered_q4) {
+#pragma unroll
+      for (int t = 0; t < columns; ++t) {
+        if (slots[t] == 0) continue;
+        const auto* x = input +
+            (single_request ? token : t) * input_stride + kb * (qk / QK8_1);
+#pragma unroll
+        for (int r = 0; r < 2; ++r) {
+          const auto row = min(row0 + r, rows - 1);
+          const Q4MoeFragment w(weights, (expert * rows + row) * blocks_per_row + kb, kqs);
+          sum[t][r] = q4_grouped_accumulate(w, x, kqs, sum[t][r]);
+        }
       }
     } else if (reuse_iq2 && active_rows > 1) {
       const lie::hip_dot::iq2_ordered::WeightFragment w0(
@@ -380,13 +422,13 @@ static __device__ __forceinline__
   }
 }
 
-template<ggml_type type, int tokens, bool single_request = false>
+template<ggml_type type, int tokens, bool single_request = false, bool ordered_q4 = false>
 __launch_bounds__(64) static __global__
 void mul_mat_vec_moe_grouped(const void* __restrict__ gate, const void* __restrict__ up,
                             const block_q8_1* __restrict__ input,
                             const int32_t* __restrict__ groups, float* __restrict__ output,
                             int k, int rows, int experts_used, int input_stride) {
-  grouped_moe_body<type, tokens, single_request, false>(
+  grouped_moe_body<type, tokens, single_request, false, ordered_q4>(
       gate, up, input, groups, output, k, rows, experts_used, input_stride);
 }
 

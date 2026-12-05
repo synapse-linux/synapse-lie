@@ -21,14 +21,32 @@ endif()
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON declaration GET "${changed}" "${header}")
+if(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+  set(prompt_gate "prefill_phase && !session.mtp_enabled_ && !speculative")
+else()
+  set(prompt_gate "optimized_prompt")
+  foreach(fragment
+      "const bool share_mtp_prompt = session.mtp_enabled_ && share_prefill &&"
+      "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
+      "n == 2048 && start_pos % 2048 == 0"
+      "first_layer == 0 && end_layer == c.num_layers"
+      "!session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0"
+      "MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr"
+      "const bool optimized_prompt = prefill_phase && !speculative &&\n      (!session.mtp_enabled_ || share_mtp_prompt);")
+    string(FIND "${code}" "${fragment}" at)
+    if(at LESS 0)
+      message(FATAL_ERROR "HC shared-prefill guard lost ${fragment}")
+    endif()
+  endforeach()
+endif()
 foreach(fragment
     "defined(LIE_QWEN_HC_MOE_NEXT_ENABLED) && LIE_QWEN_HC_MOE_NEXT_ENABLED"
     "lie_qwen_hc_deferred_inject_ticket deferred_inject{};"
     "il + 1 < end_layer && !c.IsPleLayer(il + 1)"
-    "prefill_phase && !session.mtp_enabled_ && !speculative,\n        adjacent, steering_ffn"
+    "${prompt_gate},\n        adjacent, steering_ffn"
     "prepare_inject ? &layers[il + 1].hc_attn : nullptr, nullptr"
     "prepare_inject ? &deferred_inject : nullptr"
-    "!speculative, &deferred_inject,\n               nullptr, nullptr, &q4_next_norm, &packed_ssm)"
+    "${prompt_gate}, &deferred_inject"
     "lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)"
     "lie_qwen_hc_deferred_inject_publish(deferred_ticket,"
     "&hc_state_.deferred,next->inject.f32(),s_.inject)"

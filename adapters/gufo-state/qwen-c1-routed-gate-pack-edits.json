@@ -1,0 +1,85 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind the qualified Q4_K routed gate/up pack to the raw MXFP4 single-row down path",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_moe_vector.h\"",
+      "new": "#include \"lie/qwen_moe_vector.h\"\n#include \"lie/hip_qwen_moe_vector.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool shared_gate_pack_requested = false) const;",
+      "new": "                   bool shared_gate_pack_requested = false,\n                   bool routed_gate_pack_requested = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  RoutedExpertStop expert_stop = RoutedExpertStop::kComplete) const;\n  bool MoeBatch",
+      "new": "                  RoutedExpertStop expert_stop = RoutedExpertStop::kComplete,\n                  bool routed_gate_pack_requested = false) const;\n  bool MoeBatch",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool attention_pack_requested, bool shared_gate_pack_requested) const;\n  bool MtpBody",
+      "new": "                   bool attention_pack_requested, bool shared_gate_pack_requested,\n                   bool routed_gate_pack_requested) const;\n  bool MtpBody",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool shared_gate_pack_requested) const {",
+      "new": "                           bool shared_gate_pack_requested, bool routed_gate_pack_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg,\n                    iq2_scope, compact_q4_final, expert_stop);",
+      "new": "  return MoeExperts(l, x, out, n_tokens, error_msg, iq2_scope, compact_q4_final,\n                    expert_stop, routed_gate_pack_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool compact_q4_final, RoutedExpertStop expert_stop) const {",
+      "new": "                          bool compact_q4_final, RoutedExpertStop expert_stop,\n                          bool routed_gate_pack_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else {\n    if (expert_stop == RoutedExpertStop::kBeforeGate) return true;\n    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,",
+      "new": "  } else if (routed_gate_pack_requested && expert_stop == RoutedExpertStop::kComplete &&\n             l.ffn_down_exps.lie_mxfp4_plane128_bytes == 0 &&\n             lie_qwen_moe_q4_gate_pack_eligible(&host_request, true,\n                 qfn_mmq_q8_1_bytes(static_cast<int>(kVecBatch),\n                                    static_cast<int>(model_->max_q8_cols())))) {\n    Q8Input input;\n    if (!Quantize(x, n_tokens, c.hidden_size, &input, error_msg)) return false;\n    auto* packed = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n    if (lie_hip_qwen_moe_q4_gate_pack(l.ffn_gate_exps.data, l.ffn_up_exps.data,\n                                     input.data, s_.ids, packed, stream_) != 0) {\n      AssignError(error_msg, \"C1 routed Q4 gate/up Q8_1 pack failed\");\n      return false;\n    }\n    const lie_qwen_moe_vector_shape down{static_cast<std::uint32_t>(l.ffn_down_exps.type),\n        c.expert_ff, c.hidden_size, slots, 1, 32, false, false};\n    if (!lie_hip_qwen_moe_vector(&down, l.ffn_down_exps.data, nullptr, packed,\n                                s_.ids, nullptr, s_.down_e, stream_)) {\n      AssignError(error_msg, \"C1 routed Q4 MXFP4 down plan refused\");\n      return false;\n    }\n    if (!Check(hipGetLastError(), \"C1 routed Q4 MXFP4 down\", error_msg)) return false;\n  } else {\n    if (expert_stop == RoutedExpertStop::kBeforeGate) return true;\n    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = lie_qwen_shared_gate_pack_graph_key(\n",
+      "new": "  static const char* routed_gate_pack_override = std::getenv(\"LIE_DIAG_QWEN_C1_ROUTED_Q4_PACK\");\n  const bool routed_gate_pack_requested = ordinary_attention_decode && attention_antirez_q4 &&\n      lie_kernel_variant_enabled(!compact_decode && lie_qwen_moe_q4_gate_pack_default(start_pos),\n                                 routed_gate_pack_override);\n  const std::uint64_t key = lie_qwen_routed_gate_pack_graph_key(\n      lie_qwen_shared_gate_pack_graph_key(\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      lie_qwen_attention_q8_merge_graph_key(\n          lie_qwen_attention_ordered_decode_graph_key(\n              lie_qwen_attention_compact_decode_graph_key(\n                  lie_qwen_indexer_partition_graph_key(\n                      lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n                  compact_decode), ordered_decode), attention_pack_requested),\n      shared_gate_pack_requested);",
+      "new": "          lie_qwen_attention_q8_merge_graph_key(\n              lie_qwen_attention_ordered_decode_graph_key(\n                  lie_qwen_attention_compact_decode_graph_key(\n                      lie_qwen_indexer_partition_graph_key(\n                          lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n                      compact_decode), ordered_decode), attention_pack_requested),\n          shared_gate_pack_requested), routed_gate_pack_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         attention_pack_requested, shared_gate_pack_requested);",
+      "new": "                         attention_pack_requested, shared_gate_pack_requested, routed_gate_pack_requested);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool attention_pack_requested, bool shared_gate_pack_requested) const {",
+      "new": "                           bool attention_pack_requested, bool shared_gate_pack_requested,\n                           bool routed_gate_pack_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       RouterProjection::kCompute, shared_gate_pack_requested))",
+      "new": "                       RouterProjection::kCompute, shared_gate_pack_requested, routed_gate_pack_requested))",
+      "count": 1
+    }
+  ]
+}

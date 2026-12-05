@@ -23,7 +23,8 @@ struct dim3{uint32_t x,y,z;dim3(uint32_t a=1,uint32_t b=1,uint32_t c=1):x(a),y(b
 struct Tag{const char* name;uint32_t type,rows,tokens;bool gated,single;};
 template<QuantType T,int Rows,bool Gated=false>inline constexpr Tag mul_mat_vec_q_moe{"mul_mat_vec_q_moe",uint32_t(T),Rows,0,Gated,false};
 inline constexpr Tag Mxfp4Plane128MoeVec{"Mxfp4Plane128MoeVec",39,4,0,false,false};
-template<QuantType T,int Tokens,bool Single=false>inline constexpr Tag mul_mat_vec_moe_grouped{"mul_mat_vec_moe_grouped",uint32_t(T),2,Tokens,true,Single};
+template<QuantType T,int Tokens,bool Single=false,bool Ordered=false>
+inline constexpr Tag mul_mat_vec_moe_grouped{"mul_mat_vec_moe_grouped",uint32_t(T),2,Tokens,true,Single};
 template<int Tokens>inline constexpr Tag mul_mat_vec_iq2_fragment_grouped{"mul_mat_vec_iq2_fragment_grouped",16,2,Tokens,true,false};
 template<QuantType T,int Rows,bool Gated=false>inline constexpr Tag Q2DownRowsKernel{"Q2DownRowsKernel",uint32_t(T),Rows,0,Gated,false};
 template<bool Single>inline constexpr Tag mul_mat_vec_moe_batch{"mul_mat_vec_moe_batch",12,2,8,true,Single};
