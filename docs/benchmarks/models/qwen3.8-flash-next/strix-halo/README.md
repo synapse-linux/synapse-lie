@@ -3,6 +3,9 @@
 
 [All benchmarks](../../../README.md) · [Run these workloads](../../../../guides/BENCHMARKS.md)
 
+The [December 5 Antirez Q2/Q4 release run](release-2026-12-05/README.md)
+records all C1 AR and MTP frontiers through 256K and the separate C8 reference.
+
 **Latest kernel/model experiment results: November 5, 2026.** See the
 [test index](2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md) for
 completed GPU tests, measured regressions and explicit pending gates.

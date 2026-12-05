@@ -1,3 +1,14 @@
+## December 5 — Antirez Q2 and Q4 release benchmark and vision
+
+The same Strix Halo build completes all 128 physical frontiers through 256K
+on each model in AR and embedded MTP. Both modes match all 16,384 output
+IDs within each model. The report retains the timing differences and output
+agreement with the November 29 build. The separate Q8_0 projector passes four
+two-image requests on the original Q2 and Q4 weights with AR and MTP.
+
+[Corpus walk](benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md) ·
+[Vision receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/vision.json).
+
 ## November 29 — Original Qwen Q2 and Q4 release measurements
 
 All four AR and MTP corpus walks passed through 262,144 physical tokens, with

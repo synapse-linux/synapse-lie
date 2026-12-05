@@ -3,10 +3,11 @@
 
 [Documentation](../README.md) · [Run the server](USAGE.md)
 
-LIE currently targets Linux. The supported inference configuration on this
-branch is Qwen3.8 Flash Next, Unsloth UD-Q4_K_XL, on AMD Strix Halo (`gfx1151`)
-and Strix Point (`gfx1150`). Recorded GPU results remain tied to their runtime.
-Weights are external; a successful CPU build does not provide CPU inference.
+LIE targets Linux. Original-weight Qwen3.8 Flash Next records cover Unsloth
+UD-Q4_K_XL on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`), and
+original Antirez Q2 and Q4 on Strix Halo. The [model catalog](MODELS.md)
+records the optional providers and their qualification limits. Model weights
+come from their publishers. GPU inference requires a GPU-enabled build.
 
 The Q2 numerical optimizations default to `LIE_QWEN_Q2_OPTIMIZED=ON`.
 For a format-only control, pass `-DLIE_QWEN_Q2_OPTIMIZED=OFF` to both the

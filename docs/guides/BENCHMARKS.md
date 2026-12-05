@@ -93,6 +93,9 @@ adopted v2's ignore-EOS contract; v1 output is not a matched v2 comparison.
 
 ### Shared-core corpus walk
 
+The [Strix Halo Antirez Q2/Q4 release run](../benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+records all 128 frontiers per model and mode through 256K.
+
 `synapse-lie-bench --suite corpus-walk-core` runs an advancing physical-ID
 corpus through the same C17 core used by the server and `--suite core`. It is
 explicit because the default `corpus-walk-v2` remains the saved historical

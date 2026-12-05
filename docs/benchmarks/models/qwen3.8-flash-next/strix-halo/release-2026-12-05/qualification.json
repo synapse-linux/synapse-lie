@@ -1,0 +1,79 @@
+{
+  "context_allocation": 262273,
+  "context_max": 262144,
+  "context_stride": 2048,
+  "date": "2026-12-05",
+  "device": "AMD Strix Halo gfx1151",
+  "frontiers": 128,
+  "generated_tokens": 128,
+  "historical_date": "2026-11-29",
+  "last_point_timing": "Incremental PP2048 and TG128, without serving KV reuse; temporary checkpoint costs are separate",
+  "models": {
+    "q2": {
+      "aggregate": {
+        "ar": {
+          "decode_delta_pct": 7.171866616596612,
+          "decode_tps": 28.628121182631084,
+          "historical_decode_tps": 26.71234726651457,
+          "historical_prefill_tps": 1251.6212152345615,
+          "prefill_delta_pct": -9.293774679159094,
+          "prefill_tps": 1135.2983596541085
+        },
+        "mtp": {
+          "decode_delta_pct": -0.33317113150792554,
+          "decode_tps": 40.29110796297369,
+          "historical_decode_tps": 40.42579504173531,
+          "historical_prefill_tps": 1402.3373585948434,
+          "prefill_delta_pct": -10.339869478233599,
+          "prefill_tps": 1257.337506071628
+        }
+      },
+      "build_sha256": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+      "compared_output_ids": 16384,
+      "divergent_frontiers": 0,
+      "exact_ar_mtp_output": true,
+      "historical_frontier_agreement": {
+        "ar": 53,
+        "mtp": 53
+      },
+      "physical_input_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "plan_sha256": "8fa0f65ef627cd82f427734ece03a17f8bbc2524c5bff1339915428809e61ea2",
+      "release_sha256": "02fa6761e709a79ddc143a18516b48f13b9c9b7116199da6822f1ca4c8a614ef",
+      "strong_closure_sha256": "d0d5d97782699a2bdda8993f0dadb4a64ad1161bc3d914e8c2eb55b454912a5e"
+    },
+    "q4": {
+      "aggregate": {
+        "ar": {
+          "decode_delta_pct": 7.840383665273154,
+          "decode_tps": 27.058768876290543,
+          "historical_decode_tps": 25.091499080973716,
+          "historical_prefill_tps": 798.9493958518128,
+          "prefill_delta_pct": -0.4232472068975812,
+          "prefill_tps": 795.5678648493449
+        },
+        "mtp": {
+          "decode_delta_pct": 0.6880182266355117,
+          "decode_tps": 36.36899703086285,
+          "historical_decode_tps": 36.12048153435795,
+          "historical_prefill_tps": 787.3001590448142,
+          "prefill_delta_pct": -7.309054620213573,
+          "prefill_tps": 729.7559603952004
+        }
+      },
+      "build_sha256": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+      "compared_output_ids": 16384,
+      "divergent_frontiers": 0,
+      "exact_ar_mtp_output": true,
+      "historical_frontier_agreement": {
+        "ar": 44,
+        "mtp": 44
+      },
+      "physical_input_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "plan_sha256": "db6216957b5ffaaaad392328acdb770e846b3d6cac147f3bdf4c1cfecc1b1b03",
+      "release_sha256": "834e913bcbcfa0bf08860cc065b182d76763b5db6372ec6bd0426bf5c883093b",
+      "strong_closure_sha256": "13731fec02e087b2e6101411d8f4dc2e29faaa96867e904f44fa74141527e858"
+    }
+  },
+  "rope": "YaRN2",
+  "users": 1
+}
